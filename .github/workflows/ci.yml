@@ -25,6 +25,8 @@ jobs:
       - run: cargo clippy -p hoardd --all-targets --no-default-features --locked -- -D warnings
       # The desktop app without its updater, for a build something else updates.
       - run: cargo clippy -p hoard-desktop --no-default-features --locked -- -D warnings
+      # The desktop app as built for Steam (docs/STEAM.md).
+      - run: cargo clippy -p hoard-desktop --no-default-features --features steam --locked -- -D warnings
       # Every message the server and portal use is in English with the same variables, every translation's review
       # record is current, and the catalogs are formatted (see docs/translations.md).
       - run: cargo xtask translations check

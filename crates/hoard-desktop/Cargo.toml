@@ -23,11 +23,14 @@ tauri = { version = "2.12.6", features = [] }
 tauri-plugin-opener = "2.7.3"
 tauri-plugin-single-instance = "2.5.5"
 tauri-plugin-updater = { version = "2.14.1", optional = true }
+# The Steam build (docs/STEAM.md): achievements, and Steam starting the app.
+steamworks = { version = "0.13.1", optional = true }
 
 [features]
 default = ["updater"]
 # Updating itself from the GitHub releases: left out of a build that something else updates.
 updater = ["dep:tauri-plugin-updater"]
+steam = ["dep:steamworks"]
 
 [build-dependencies]
 tauri-build = { version = "2.7.5", features = [] }

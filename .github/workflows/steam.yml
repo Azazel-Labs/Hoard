@@ -1,0 +1,139 @@
+name: steam
+# Builds the desktop app sold on Steam (docs/STEAM.md) for Windows, macOS and Linux from a release's tag, and uploads it
+# to the app's beta branch on Steam. Started by hand from the Actions tab; it's never set live from here.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: The vX.Y.Z tag to build.
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  TAG: ${{ inputs.tag }}
+
+jobs:
+  web:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: "refs/tags/${{ env.TAG }}" }
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm, cache-dependency-path: web/package-lock.json }
+      - run: npm ci && npm run build
+        working-directory: web
+      - uses: actions/upload-artifact@v7
+        with: { name: web-dist, path: web/dist }
+
+  # Each system's copy is a folder Steam installs as it is: the app, the portal's files where the app looks for them,
+  # and the Steamworks library beside the app.
+  build:
+    needs: web
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-2025, depot: windows }
+          - { os: macos-15, depot: macos }
+          - { os: ubuntu-24.04, depot: linux }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: "refs/tags/${{ env.TAG }}" }
+      - name: Latest stable, with the components rust-toolchain.toml lists
+        run: rustup update --no-self-update stable && rustup toolchain install
+      - uses: Swatinem/rust-cache@v2
+        with: { key: "steam-${{ matrix.depot }}" }
+      - name: The web view's libraries
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libwebkit2gtk-4.1-dev libxdo-dev libssl-dev librsvg2-dev file
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - uses: actions/download-artifact@v8
+        with: { name: web-dist, path: web/dist }
+      - name: Build
+        shell: bash
+        working-directory: crates/hoard-desktop
+        env:
+          HOARD_STEAM_APP_ID: ${{ secrets.STEAM_APP_ID }}
+        run: |
+          [ -n "$HOARD_STEAM_APP_ID" ] || echo "::warning::STEAM_APP_ID isn't set, so this is built as Spacewar (480)"
+          version="${TAG#v}"
+          [ "$RUNNER_OS" = Windows ] && version="${version%%-*}"
+          # Linux finds the Steamworks library beside the app.
+          [ "$RUNNER_OS" = Linux ] && export RUSTFLAGS='-C link-arg=-Wl,-rpath,$ORIGIN'
+          config="$(printf '{"version":"%s","bundle":{"resources":{"../../web/dist/":"web/"},"createUpdaterArtifacts":false}}' "$version")"
+          case "$RUNNER_OS" in
+            Windows) bundle=(--no-bundle) ;;
+            macOS) bundle=(--bundles app) ;;
+            Linux) bundle=(--bundles deb) ;;
+          esac
+          npx --yes @tauri-apps/cli@2.12.5 build --ci --features steam "${bundle[@]}" --config "$config" -- --no-default-features
+      - name: Collect
+        shell: bash
+        run: |
+          lib=(target/release/build/steamworks-sys-*/out/*steam_api*)
+          [ -e "${lib[0]}" ] || { echo "::error::the Steamworks library wasn't built"; exit 1; }
+          mkdir depot
+          case "$RUNNER_OS" in
+            Windows)
+              cp target/release/hoard-desktop.exe depot/Hoard.exe
+              cp -r web/dist depot/web
+              cp target/release/build/steamworks-sys-*/out/steam_api64.dll depot/
+              ;;
+            macOS)
+              cp -R target/release/bundle/macos/Hoard.app depot/
+              cp target/release/build/steamworks-sys-*/out/libsteam_api.dylib depot/Hoard.app/Contents/MacOS/
+              ;;
+            Linux)
+              # The .deb's files as they'd be installed: the app in usr/bin finds the portal in usr/lib/Hoard.
+              dpkg-deb -x target/release/bundle/deb/*.deb depot
+              rm -rf depot/usr/share/doc
+              cp target/release/build/steamworks-sys-*/out/libsteam_api.so depot/usr/bin/
+              ;;
+          esac
+          echo "The app's files, for the launch options on the partner site:"
+          find depot -maxdepth 4 -type f \( -name '*.exe' -o -perm -u+x \) | sort
+      - uses: actions/upload-artifact@v7
+        with:
+          name: steam-${{ matrix.depot }}
+          path: depot
+
+  upload:
+    needs: build
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/download-artifact@v8
+        with: { pattern: steam-*, path: depots }
+      - name: Uploading needs the Steam secrets
+        id: secrets
+        env:
+          APP: ${{ secrets.STEAM_APP_ID }}
+          USER: ${{ secrets.STEAM_USERNAME }}
+          VDF: ${{ secrets.STEAM_CONFIG_VDF }}
+        run: |
+          if [ -z "$APP" ] || [ -z "$USER" ] || [ -z "$VDF" ]; then
+            echo "::warning::STEAM_APP_ID, STEAM_USERNAME and STEAM_CONFIG_VDF aren't all set, so nothing is uploaded"
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+          # Upload artifacts lose the executable bit.
+          chmod +x depots/steam-macos/Hoard.app/Contents/MacOS/* depots/steam-linux/usr/bin/*
+      - uses: game-ci/steam-deploy@v3
+        if: steps.secrets.outputs.ready == 'true'
+        with:
+          username: ${{ secrets.STEAM_USERNAME }}
+          configVdf: ${{ secrets.STEAM_CONFIG_VDF }}
+          appId: ${{ secrets.STEAM_APP_ID }}
+          buildDescription: ${{ env.TAG }}
+          rootPath: depots
+          depot1Path: steam-windows
+          depot2Path: steam-macos
+          depot3Path: steam-linux
+          releaseBranch: beta

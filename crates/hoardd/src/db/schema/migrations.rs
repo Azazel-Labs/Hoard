@@ -1266,4 +1266,17 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
        AND asset_id IN (SELECT a.id FROM assets a
                          WHERE a.kind IN ('model', 'animation') AND a.ext NOT IN ('gltf', 'obj', 'fbx')
                            AND EXISTS (SELECT 1 FROM asset_links l WHERE l.from_id = a.id));",
+    // 113: polysmelt 0.23.2 reads a glTF whose Draco-compressed primitives share an accessor (as Blender's exporter
+    // writes indices of the same count), which 0.23.1 refused: such a model got no thumbnail, viewer or takes. And the
+    // thumbnail renderer reads WebP textures (`EXT_texture_webp`) and draws a model without an image it can't read,
+    // where one such image cost the model its thumbnail. glTF models without a thumbnail are analyzed again in the
+    // background; their takes are made when the server next starts, and their viewer when next asked for.
+    "INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
+       SELECT 'retag', a.pack_id, json_object('assets', json_group_array(a.id), 'then_llm', json('false')),
+              strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
+              strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+       FROM assets a JOIN packs p ON p.id = a.pack_id
+       WHERE p.status = 'ready' AND p.archived_at IS NULL AND a.archived_at IS NULL
+         AND a.kind = 'model' AND a.ext IN ('glb', 'gltf') AND a.thumb_hash IS NULL
+       GROUP BY a.pack_id;",
 ];

@@ -927,6 +927,32 @@ fn search_rows_get_their_packs_words() {
 /// Collada and the other formats Hoard reads itself now are analyzed again in the background, apart from those
 /// Blender converted before, which keep their GLB.
 #[test]
+fn gltf_models_without_a_thumbnail_are_analyzed_again() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut conn = baseline_db(dir.path());
+    let step = MIGRATIONS.iter().position(|m| m.contains("a.ext IN ('glb', 'gltf') AND a.thumb_hash IS NULL")).unwrap();
+    migrate(&mut conn, &dir.path().join("backups"), &MIGRATIONS[..step]).unwrap();
+    conn.execute_batch(
+        "INSERT INTO blobs (hash, size, created_at) VALUES ('h', 1, 'x');
+         INSERT INTO assets (id, pack_id, blob_hash, path, name, ext, kind, created_at, updated_at) VALUES
+           ('rover', 'p1', 'h', 'rover.glb', 'rover', 'glb', 'model', 'x', 'x'),
+           ('helmet', 'p1', 'h', 'helmet.gltf', 'helmet', 'gltf', 'model', 'x', 'x'),
+           ('drawn', 'p1', 'h', 'drawn.glb', 'drawn', 'glb', 'model', 'x', 'x'),
+           ('crate', 'p1', 'h', 'crate.fbx', 'crate', 'fbx', 'model', 'x', 'x'),
+           ('walk', 'p1', 'h', 'walk.glb', 'walk', 'glb', 'animation', 'x', 'x');
+         UPDATE assets SET thumb_hash = 'h' WHERE id = 'drawn';",
+    )
+    .unwrap();
+    migrate(&mut conn, &dir.path().join("backups"), &MIGRATIONS[..=step]).unwrap();
+    let payload: String =
+        conn.query_row("SELECT payload FROM jobs WHERE kind = 'retag' AND pack_id = 'p1'", [], |r| r.get(0)).unwrap();
+    let payload: serde_json::Value = serde_json::from_str(&payload).unwrap();
+    let mut assets: Vec<&str> = payload["assets"].as_array().unwrap().iter().filter_map(|a| a.as_str()).collect();
+    assets.sort_unstable();
+    assert_eq!(assets, ["helmet", "rover"]);
+}
+
+#[test]
 fn models_hoard_reads_now_are_analyzed_again() {
     let dir = tempfile::tempdir().unwrap();
     let mut conn = baseline_db(dir.path());

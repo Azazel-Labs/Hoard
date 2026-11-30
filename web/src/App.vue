@@ -966,6 +966,8 @@ function goToNew(n: NewThing) {
     markSeen(n.id)
     setView('library')
     if (w.library.kind) filters.kind = w.library.kind
+    // Something done in the search box: there, ready to type in.
+    if (w.library.search) void nextTick(() => searchInput.value?.focus())
     return
   }
   if ('packs' in w) {

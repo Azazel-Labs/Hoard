@@ -9,8 +9,9 @@ import { auth, may } from './auth'
 import { t } from './i18n'
 import { toast } from './ui'
 
-/** Where a new thing lives: a page of Settings, the library (showing one kind of asset), or the packs list. */
-export type NewPlace = { settings: string } | { library: { kind?: string } } | { packs: true }
+/** Where a new thing lives: a page of Settings, the library (showing one kind of asset, or with its search box
+ *  ready to type in), or the packs list. */
+export type NewPlace = { settings: string } | { library: { kind?: string; search?: true } } | { packs: true }
 
 export interface NewThing {
   /** Kept in each account's record of what it's seen: short, lowercase, never reused. */
@@ -76,7 +77,7 @@ export const NEWS: NewThing[] = [
     crumb: () => [t('app-library')],
   },
   {
-    id: 'tags-under', date: '2026-11-22', where: { library: {} },
+    id: 'tags-under', date: '2026-11-22', where: { library: { search: true } },
     title: () => t('news-tags-under-title'), body: () => t('news-tags-under-body'),
     crumb: () => [t('app-library')],
   },

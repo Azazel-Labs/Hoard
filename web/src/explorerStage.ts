@@ -1114,14 +1114,14 @@ export class ExplorerStage {
     this.camera.updateMatrixWorld()
     this.projScreen.multiplyMatrices(this.camera.projectionMatrix, this.camera.matrixWorldInverse)
     this.frustum.setFromProjectionMatrix(this.projScreen)
-    // Pixels tall per metre tall, a metre away.
-    const perMetre = (this.renderer?.domElement.clientHeight ?? 0) / (2 * Math.tan((this.camera.fov * Math.PI) / 360))
+    // Pixels tall per meter tall, a meter away.
+    const perMeter = (this.renderer?.domElement.clientHeight ?? 0) / (2 * Math.tan((this.camera.fov * Math.PI) / 360))
     const cam = this.camera.position
     for (const cell of this.near) {
       if (!cell.holder) continue
       const away = Math.max(0.01, cam.distanceTo(cell.bounds.center))
-      const tall = ((cell.box.max.y - cell.box.min.y) * perMetre) / away
-      const small = cell !== this.selected && perMetre > 0 && tall < (cell.small ? SPRITE_TO_MODEL : MODEL_TO_SPRITE)
+      const tall = ((cell.box.max.y - cell.box.min.y) * perMeter) / away
+      const small = cell !== this.selected && perMeter > 0 && tall < (cell.small ? SPRITE_TO_MODEL : MODEL_TO_SPRITE)
       if (small !== cell.small) {
         cell.small = small
         // The streaming pass fetches its thumbnail if it has none yet.

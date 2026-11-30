@@ -2153,9 +2153,9 @@ dependencies = [
 
 [[package]]
 name = "farthing"
-version = "0.22.0"
+version = "0.23.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "771eb0d48938914766606faefc9683ff75b21685650340ef794933db5ec3a4ff"
+checksum = "44e902f99d73bb406cf454b520fe7ac52a744cad97a957e8f32a979f301fb123"
 dependencies = [
  "glam 0.34.3",
  "image 0.25.10",
@@ -6131,9 +6131,9 @@ dependencies = [
 
 [[package]]
 name = "polysmelt"
-version = "0.22.0"
+version = "0.23.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3ca9d9e3f089061b1fff98acb828960255e7460a7dc70088b55e75c8485bdff5"
+checksum = "eb917ed9e559f2be613554f96b2ccee1a7e97f7551254140f7a3bbdaca4882d8"
 dependencies = [
  "base64 0.22.1",
  "bytemuck",

@@ -22,7 +22,9 @@ const MIN_TRIANGLES: usize = 32;
 /// The longest side its textures keep: it's drawn a few hundred pixels across at most.
 pub(crate) const TEXTURE_SIDE: u32 = 512;
 /// Part of the cache key: raised when far copies are made differently, so the cached ones are made again.
-pub(crate) const REV: u32 = 1;
+///
+/// 2. farthing 0.23.0: dense meshes reduce in two passes.
+pub(crate) const REV: u32 = 2;
 
 /// Vertex attributes a far copy carries over. Others (a second set of joints, custom `_NAMED` data) keep a mesh
 /// whole when they matter for how it moves, and are dropped otherwise.

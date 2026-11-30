@@ -53,7 +53,7 @@ Figur abgespielt.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
-  <img alt="Ein Raster aus Animationen als bewegte Vorschaubilder ihrer Figuren, mit dem geöffneten Angriff eines Drachen, der neben seinen Tags und Downloads abgespielt wird" src="../img/animation-light.webp">
+  <img alt="Ein Raster aus Animationen als bewegte Vorschaubilder ihrer Figuren, mit dem geöffneten Tanz eines Mechs, der neben seinen Tags und Downloads abgespielt wird" src="../img/animation-light.webp">
 </picture>
 
 ### Lose Textur-Maps werden zu Materialien

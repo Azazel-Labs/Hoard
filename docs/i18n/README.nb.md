@@ -52,7 +52,7 @@ egen ressurs, med et miniatyrbilde som beveger seg, og spilles av på figuren si
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
-  <img alt="Et rutenett med animasjoner som bevegelige miniatyrbilder av figurene sine, med en drages angrep åpent og i avspilling ved siden av taggene og nedlastingene" src="../img/animation-light.webp">
+  <img alt="Et rutenett med animasjoner som bevegelige miniatyrbilder av figurene sine, med en mechs dans åpen og i avspilling ved siden av taggene og nedlastingene" src="../img/animation-light.webp">
 </picture>
 
 ### Løse teksturkart blir materialer

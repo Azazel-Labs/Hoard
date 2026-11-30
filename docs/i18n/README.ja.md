@@ -54,7 +54,7 @@ Blender ファイルはヘッドレスの Blender を通して取り込まれ、
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
-  <img alt="アニメーションのグリッド: キャラクターが動くサムネイルとして並び、開いたドラゴンの攻撃が、そのタグとダウンロードの横で再生されています" src="../img/animation-light.webp">
+  <img alt="アニメーションのグリッド: キャラクターが動くサムネイルとして並び、開いたメカのダンスが、そのタグとダウンロードの横で再生されています" src="../img/animation-light.webp">
 </picture>
 
 ### バラバラのテクスチャマップがマテリアルに

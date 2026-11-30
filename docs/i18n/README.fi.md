@@ -53,7 +53,7 @@ animaatiosta tulee oma resurssinsa, jolla on liikkuva pikkukuva, ja se toistuu o
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
-  <img alt="Ruudukko animaatioita hahmojensa liikkuvina pikkukuvina, ja lohikäärmeen hyökkäys avattuna ja toistumassa tunnisteidensa ja lataustensa vieressä" src="../img/animation-light.webp">
+  <img alt="Ruudukko animaatioita hahmojensa liikkuvina pikkukuvina, ja mecha-robotin tanssi avattuna ja toistumassa tunnisteidensa ja lataustensa vieressä" src="../img/animation-light.webp">
 </picture>
 
 ### Irralliset tekstuurikartat muuttuvat materiaaleiksi

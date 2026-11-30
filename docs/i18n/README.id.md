@@ -52,7 +52,7 @@ dalam sebuah berkas menjadi aset tersendiri, dengan thumbnail yang bergerak, dan
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
-  <img alt="Kisi animasi berupa thumbnail bergerak dari karakternya, dengan serangan seekor naga yang dibuka dan sedang diputar di samping tag dan unduhannya" src="../img/animation-light.webp">
+  <img alt="Kisi animasi berupa thumbnail bergerak dari karakternya, dengan tarian sebuah robot mecha yang dibuka dan sedang diputar di samping tag dan unduhannya" src="../img/animation-light.webp">
 </picture>
 
 ### Map tekstur yang lepas menjadi material

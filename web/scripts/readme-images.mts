@@ -26,7 +26,7 @@ async function pick(api: APIRequestContext): Promise<Picks> {
     sheet: await find(api, 'femaleAdventurer', 'sheet'),
     sound: await find(api, 'book flip 1', 'audio'),
     desktop: await find(api, 'lantern', 'model'),
-    animation: await find(api, 'Dragon', 'animation'),
+    animation: await find(api, 'Dance', 'animation'),
   }
 }
 
@@ -129,7 +129,7 @@ const SHOTS: Shot[] = [
   // Animations: their thumbnails tracing each character's path, one playing on its character beside them.
   {
     name: 'animation',
-    path: (p) => `/?sort=name&kind=animation&q=${encodeURIComponent('-pack:"Quaternius Mechs"')}#asset=${p.animation}`,
+    path: (p) => `/?sort=name&kind=animation#asset=${p.animation}`,
     prefs: { tilesAlwaysMove: true },
   },
   // Sounds: a grid of waveforms and one sound open.

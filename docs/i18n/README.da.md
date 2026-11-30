@@ -52,7 +52,7 @@ bliver sit eget asset med en miniature, der bevæger sig, og afspilles på sin f
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
-  <img alt="Et gitter af animationer som bevægelige miniaturer af deres figurer, med en drages angreb åbent og i gang ved siden af dens tags og downloads" src="../img/animation-light.webp">
+  <img alt="Et gitter af animationer som bevægelige miniaturer af deres figurer, med en mechs dans åben og i gang ved siden af dens tags og downloads" src="../img/animation-light.webp">
 </picture>
 
 ### Løse teksturmaps bliver til materialer

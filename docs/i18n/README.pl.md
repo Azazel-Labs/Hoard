@@ -52,7 +52,7 @@ pliku staje się osobnym zasobem z ruchomą miniaturą i odtwarza się na swojej
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
-  <img alt="Siatka animacji pokazanych jako ruchome miniatury ich postaci, a obok otwarty i odtwarzany atak smoka, wraz z jego tagami i pobraniami" src="../img/animation-light.webp">
+  <img alt="Siatka animacji pokazanych jako ruchome miniatury ich postaci, a obok otwarty i odtwarzany taniec mecha, wraz z jego tagami i pobraniami" src="../img/animation-light.webp">
 </picture>
 
 ### Luźne mapy tekstur stają się materiałami

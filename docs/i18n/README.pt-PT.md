@@ -52,7 +52,7 @@ animação de um ficheiro torna-se um recurso próprio, com uma miniatura que se
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
-  <img alt="Uma grelha de animações como miniaturas em movimento das suas personagens, com o ataque de um dragão aberto e a ser reproduzido ao lado das suas etiquetas e transferências" src="../img/animation-light.webp">
+  <img alt="Uma grelha de animações como miniaturas em movimento das suas personagens, com a dança de um mecha aberta e a ser reproduzida ao lado das suas etiquetas e transferências" src="../img/animation-light.webp">
 </picture>
 
 ### Mapas de textura soltos tornam-se materiais

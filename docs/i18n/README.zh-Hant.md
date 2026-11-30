@@ -42,7 +42,7 @@ Hoard 是一套自行架設的遊戲素材庫。放入一個 zip、一個 Unity 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
-  <img alt="以角色動態縮圖排成格狀的動畫，一條龍的攻擊動畫已開啟並正在播放，旁邊列出它的標籤與下載選項" src="../img/animation-light.webp">
+  <img alt="以角色動態縮圖排成格狀的動畫，一台機甲的舞蹈動畫已開啟並正在播放，旁邊列出它的標籤與下載選項" src="../img/animation-light.webp">
 </picture>
 
 ### 零散的貼圖變成材質

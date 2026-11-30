@@ -52,7 +52,7 @@ animação de um arquivo vira um asset próprio, com uma miniatura que se mexe, 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
-  <img alt="Uma grade de animações como miniaturas animadas dos seus personagens, com o ataque de um dragão aberto e sendo reproduzido ao lado das tags e dos downloads dele" src="../img/animation-light.webp">
+  <img alt="Uma grade de animações como miniaturas animadas dos seus personagens, com a dança de um mecha aberta e sendo reproduzida ao lado das tags e dos downloads dela" src="../img/animation-light.webp">
 </picture>
 
 ### Mapas de textura soltos viram materiais

@@ -54,7 +54,7 @@ nó.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
-  <img alt="Một lưới hoạt ảnh hiển thị dưới dạng ảnh thu nhỏ chuyển động của nhân vật, với đòn tấn công của một con rồng đang mở và phát bên cạnh thẻ và các lựa chọn tải xuống của nó" src="../img/animation-light.webp">
+  <img alt="Một lưới hoạt ảnh hiển thị dưới dạng ảnh thu nhỏ chuyển động của nhân vật, với điệu nhảy của một robot mecha đang mở và phát bên cạnh thẻ và các lựa chọn tải xuống của nó" src="../img/animation-light.webp">
 </picture>
 
 ### Map texture rời trở thành vật liệu

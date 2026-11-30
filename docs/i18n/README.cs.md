@@ -52,7 +52,7 @@ samostatným assetem s pohyblivým náhledem a přehrává se na své postavě.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
-  <img alt="Mřížka animací v podobě pohyblivých náhledů jejich postav, s otevřeným útokem draka, který se přehrává vedle svých štítků a stahování" src="../img/animation-light.webp">
+  <img alt="Mřížka animací v podobě pohyblivých náhledů jejich postav, s otevřeným tancem robotického mecha, který se přehrává vedle svých štítků a stahování" src="../img/animation-light.webp">
 </picture>
 
 ### Z volných texturových map se stanou materiály

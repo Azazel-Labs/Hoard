@@ -51,7 +51,7 @@ op sy eie, met 'n duimnaelskets wat beweeg, en speel op sy karakter.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
-  <img alt="'n Rooster animasies as bewegende duimnaelskete van hul karakters, met 'n draak se aanval oop en aan die speel langs sy etikette en aflaaie" src="../img/animation-light.webp">
+  <img alt="'n Rooster animasies as bewegende duimnaelskete van hul karakters, met 'n mech-robot se dans oop en aan die speel langs sy etikette en aflaaie" src="../img/animation-light.webp">
 </picture>
 
 ### Los tekstuurkaarte word materiale

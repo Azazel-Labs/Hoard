@@ -55,7 +55,7 @@ sur son personnage.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
-  <img alt="Une grille d’animations sous forme de miniatures animées de leurs personnages, avec l’attaque d’un dragon ouverte qui se joue à côté de ses étiquettes et téléchargements" src="../img/animation-light.webp">
+  <img alt="Une grille d’animations sous forme de miniatures animées de leurs personnages, avec la danse d’un mécha ouverte qui se joue à côté de ses étiquettes et téléchargements" src="../img/animation-light.webp">
 </picture>
 
 ### Les maps de texture éparses deviennent des matériaux

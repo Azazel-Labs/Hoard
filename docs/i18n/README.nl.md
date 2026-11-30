@@ -53,7 +53,7 @@ wordt een eigen asset, met een miniatuur die beweegt, en speelt af op het bijbeh
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
-  <img alt="Een raster van animaties als bewegende miniaturen van hun personages, met de aanval van een draak geopend en afspelend naast de tags en downloads ervan" src="../img/animation-light.webp">
+  <img alt="Een raster van animaties als bewegende miniaturen van hun personages, met de dans van een mech geopend en afspelend naast de tags en downloads ervan" src="../img/animation-light.webp">
 </picture>
 
 ### Losse texturemaps worden materialen

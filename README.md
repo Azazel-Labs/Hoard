@@ -53,7 +53,7 @@ own, with a thumbnail that moves, and plays on its character.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/animation-dark.webp">
-  <img alt="A grid of animations as moving thumbnails of their characters, with a dragon's attack open and playing beside its tags and downloads" src="docs/img/animation-light.webp">
+  <img alt="A grid of animations as moving thumbnails of their characters, with a mech's dance open and playing beside its tags and downloads" src="docs/img/animation-light.webp">
 </picture>
 
 ### Loose texture maps become materials

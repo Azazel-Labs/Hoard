@@ -53,7 +53,7 @@ animasyon, hareket eden bir küçük resmi olan ayrı bir varlığa dönüşür 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
-  <img alt="Karakterlerinin hareketli küçük resimleri olarak gösterilen bir animasyon ızgarası; yanda bir ejderhanın saldırısı, etiketleri ve indirmeleriyle birlikte açık ve oynatılıyor" src="../img/animation-light.webp">
+  <img alt="Karakterlerinin hareketli küçük resimleri olarak gösterilen bir animasyon ızgarası; yanda bir mech robotunun dansı, etiketleri ve indirmeleriyle birlikte açık ve oynatılıyor" src="../img/animation-light.webp">
 </picture>
 
 ### Dağınık doku haritaları malzemeye dönüşür

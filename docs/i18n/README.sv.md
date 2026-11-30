@@ -52,7 +52,7 @@ fil blir en egen resurs, med en miniatyr som rör sig, och spelas upp på sin fi
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
-  <img alt="Ett rutnät av animationer som rörliga miniatyrer av sina figurer, med en drakes attack öppen och uppspelad bredvid dess taggar och nedladdningar" src="../img/animation-light.webp">
+  <img alt="Ett rutnät av animationer som rörliga miniatyrer av sina figurer, med en mechs dans öppen och uppspelad bredvid dess taggar och nedladdningar" src="../img/animation-light.webp">
 </picture>
 
 ### Lösa texturkartor blir material

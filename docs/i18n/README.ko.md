@@ -50,7 +50,7 @@ Hoard가 일을 시작합니다. 모델은 텍스처와 함께 3D로 돌아가�
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
-  <img alt="캐릭터가 움직이는 썸네일로 표시된 애니메이션 그리드: 열린 드래곤의 공격 애니메이션이 태그와 다운로드 옆에서 재생되고 있습니다" src="../img/animation-light.webp">
+  <img alt="캐릭터가 움직이는 썸네일로 표시된 애니메이션 그리드: 열린 메카의 댄스 애니메이션이 태그와 다운로드 옆에서 재생되고 있습니다" src="../img/animation-light.webp">
 </picture>
 
 ### 흩어진 텍스처 맵이 머티리얼로

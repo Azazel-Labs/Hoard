@@ -52,7 +52,7 @@ animációja önálló asset lesz, mozgó bélyegképpel, és a saját karakter�
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
-  <img alt="Animációk rácsa a karaktereik mozgó bélyegképeiként, egy sárkány megnyitott, éppen lejátszódó támadásával a címkéi és letöltései mellett" src="../img/animation-light.webp">
+  <img alt="Animációk rácsa a karaktereik mozgó bélyegképeiként, egy mecha robot megnyitott, éppen lejátszódó táncával a címkéi és letöltései mellett" src="../img/animation-light.webp">
 </picture>
 
 ### A különálló textúratérképekből anyagok lesznek

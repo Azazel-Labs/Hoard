@@ -53,7 +53,7 @@ animación de un archivo se vuelve un recurso propio, con una miniatura que se m
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
-  <img alt="Una cuadrícula de animaciones como miniaturas en movimiento de sus personajes, con el ataque de un dragón abierto y reproduciéndose junto a sus etiquetas y descargas" src="../img/animation-light.webp">
+  <img alt="Una cuadrícula de animaciones como miniaturas en movimiento de sus personajes, con el baile de un mecha abierto y reproduciéndose junto a sus etiquetas y descargas" src="../img/animation-light.webp">
 </picture>
 
 ### Los mapas de textura sueltos se convierten en materiales

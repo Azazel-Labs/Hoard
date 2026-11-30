@@ -52,7 +52,7 @@ animație dintr-un fișier devine o resursă de sine stătătoare, cu o miniatur
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
-  <img alt="O grilă de animații afișate ca miniaturi animate ale personajelor lor, cu atacul unui dragon deschis și redat lângă etichetele și descărcările sale" src="../img/animation-light.webp">
+  <img alt="O grilă de animații afișate ca miniaturi animate ale personajelor lor, cu dansul unui robot mecha deschis și redat lângă etichetele și descărcările sale" src="../img/animation-light.webp">
 </picture>
 
 ### Hărțile de textură răzlețe devin materiale

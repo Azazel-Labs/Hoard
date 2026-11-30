@@ -53,7 +53,7 @@ animazione di un file diventa un asset a sé, con una miniatura in movimento, e 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
-  <img alt="Una griglia di animazioni come miniature in movimento dei loro personaggi, con l'attacco di un drago aperto e in riproduzione accanto ai suoi tag e download" src="../img/animation-light.webp">
+  <img alt="Una griglia di animazioni come miniature in movimento dei loro personaggi, con il ballo di un mecha aperto e in riproduzione accanto ai suoi tag e download" src="../img/animation-light.webp">
 </picture>
 
 ### Le mappe di texture sparse diventano materiali

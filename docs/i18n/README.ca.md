@@ -53,7 +53,7 @@ Cada animació d'un fitxer esdevé un recurs propi, amb una miniatura que es mou
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
-  <img alt="Una graella d'animacions com a miniatures en moviment dels seus personatges, amb l'atac d'un drac obert i reproduint-se al costat de les seves etiquetes i baixades" src="../img/animation-light.webp">
+  <img alt="Una graella d'animacions com a miniatures en moviment dels seus personatges, amb el ball d'un mecha obert i reproduint-se al costat de les seves etiquetes i baixades" src="../img/animation-light.webp">
 </picture>
 
 ### Els mapes de textura solts es converteixen en materials

@@ -53,7 +53,7 @@ Blender και τα πακέτα Unreal δείχνουν τι αποθήκευσ
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
-  <img alt="Ένα πλέγμα από animations ως κινούμενες μικρογραφίες των χαρακτήρων τους, με την επίθεση ενός δράκου ανοιχτή να παίζει δίπλα στις ετικέτες και τις λήψεις της" src="../img/animation-light.webp">
+  <img alt="Ένα πλέγμα από animations ως κινούμενες μικρογραφίες των χαρακτήρων τους, με τον χορό ενός ρομπότ mech ανοιχτό να παίζει δίπλα στις ετικέτες και τις λήψεις του" src="../img/animation-light.webp">
 </picture>
 
 ### Οι σκόρπιοι χάρτες υφών γίνονται υλικά

@@ -49,7 +49,7 @@ Hoard 是一个自托管的游戏资源库。丢进一个 zip、一个 Unity 包
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
-  <img alt="动画以其角色的动态缩略图排成网格，一条龙的攻击动画已打开并正在播放，旁边是它的标签和下载选项" src="../img/animation-light.webp">
+  <img alt="动画以其角色的动态缩略图排成网格，一台机甲的舞蹈动画已打开并正在播放，旁边是它的标签和下载选项" src="../img/animation-light.webp">
 </picture>
 
 ### 零散的纹理贴图变成材质

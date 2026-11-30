@@ -13,20 +13,20 @@ import { cache, fetchArt, fillLibrary, find, openServer, repo, web } from './dem
 
 const out = join(repo, 'docs', 'img')
 /** The asset the hero opens. */
-const HERO = 'treasure_chest'
+const HERO = 'Perseverance rover'
 
 /** The demo assets each shot opens, by kind and a word of their name. */
 type Picks = Record<'hero' | 'page' | 'material' | 'sheet' | 'sound' | 'desktop' | 'animation', string>
 
 async function pick(api: APIRequestContext): Promise<Picks> {
   return {
-    hero: await find(api, HERO.replaceAll('_', ' '), 'model'),
-    page: await find(api, 'chandelier', 'model'),
+    hero: await find(api, HERO, 'model'),
+    page: await find(api, 'Flight helmet', 'model'),
     material: await find(api, 'Bricks113A', 'material'),
     sheet: await find(api, 'femaleAdventurer', 'sheet'),
     sound: await find(api, 'book flip 1', 'audio'),
-    desktop: await find(api, 'lantern', 'model'),
-    animation: await find(api, 'Dance', 'animation'),
+    desktop: await find(api, 'Littlest Tokyo', 'model'),
+    animation: await find(api, 'dancing cool', 'animation'),
   }
 }
 
@@ -66,8 +66,8 @@ const panel = (page: Page) => page.getByRole('complementary', { name: 'Asset det
 
 // By name, so models and surfaces mix (newest would be the surfaces, whose materials are made last).
 const SHOTS: Shot[] = [
-  // The library with the treasure chest open beside it.
-  { name: 'hero', path: (p) => `/?sort=name&kind=model#asset=${p.hero}` },
+  // The library's models biggest first (the scans and detailed models lead), the rover open beside them.
+  { name: 'hero', path: (p) => `/?sort=size&kind=model#asset=${p.hero}` },
   // A model over the whole page: the 3D viewer big, its facts and downloads beside it.
   {
     name: 'page',
@@ -129,15 +129,15 @@ const SHOTS: Shot[] = [
   // Animations: their thumbnails tracing each character's path, one playing on its character beside them.
   {
     name: 'animation',
-    path: (p) => `/?sort=name&kind=animation#asset=${p.animation}`,
+    path: (p) => `/?sort=size&kind=animation#asset=${p.animation}`,
     prefs: { tilesAlwaysMove: true },
   },
   // Sounds: a grid of waveforms and one sound open.
   { name: 'sound', path: (p) => `/?sort=name&kind=audio#asset=${p.sound}` },
   // A search across kinds: models, materials and textures that are wood.
   { name: 'search', path: () => `/?q=wood` },
-  // The desktop app's window: the library on this computer, a lantern open.
-  { name: 'desktop', path: (p) => `/?sort=name#asset=${p.desktop}`, desktop: true },
+  // The desktop app's window: the library on this computer, Littlest Tokyo open.
+  { name: 'desktop', path: (p) => `/?sort=size&kind=model#asset=${p.desktop}`, desktop: true },
 ]
 
 async function shoot(browser: Browser, api: APIRequestContext, url: string, picks: Picks, shot: Shot, scheme: 'dark' | 'light'): Promise<Buffer> {
@@ -167,8 +167,11 @@ async function shoot(browser: Browser, api: APIRequestContext, url: string, pick
   // Thumbnails decoded, and the 3D previews given time to load their textures and draw.
   await page.waitForFunction(() => [...document.images].every((i) => i.complete))
   await tilesDrawn(page, shot.name)
+  // Big models (tens of megabytes of textures) take a while to come in, longer in software GL.
+  await page.waitForFunction(() => !document.body.innerText.includes('Loading model'), null, { timeout: 240_000 })
   await page.waitForTimeout(4000)
-  const png = await page.screenshot()
+  // A page drawing many moving thumbnails and big models answers slowly in software GL.
+  const png = await page.screenshot({ timeout: 120_000 })
   await ctx.close()
   return shot.desktop ? framed(browser, png, scheme) : png
 }

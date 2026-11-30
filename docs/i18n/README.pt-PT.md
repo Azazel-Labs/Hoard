@@ -26,7 +26,7 @@ ou uma aplicação no seu próprio computador, e é sua. Pense nele como uma loj
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/hero-dark.webp">
-  <img alt="A biblioteca do Hoard: modelos 3D numa grelha, com uma arca do tesouro aberta na pré-visualização 3D ao lado das suas etiquetas e transferências" src="../img/hero-light.webp">
+  <img alt="A biblioteca do Hoard: modelos 3D numa grelha, dos maiores para os mais pequenos (uma falésia digitalizada, a cápsula da Apollo 11, navios, Littlest Tokyo), com o rover Perseverance da NASA aberto na pré-visualização 3D ao lado das suas etiquetas e transferências" src="../img/hero-light.webp">
 </picture>
 
 ### Veja tudo antes de o usar
@@ -38,7 +38,7 @@ desenhadas no servidor, enquadradas sempre da mesma forma, para que um pacote in
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/page-dark.webp">
-  <img alt="Um lustre em página inteira: uma grande vista 3D ao lado dos seus dados, etiquetas, texturas ligadas e transferências" src="../img/page-light.webp">
+  <img alt="Um capacete de piloto em página inteira: uma grande vista 3D ao lado dos seus dados, etiquetas, materiais e transferências" src="../img/page-light.webp">
 </picture>
 
 O explorador de malhas coloca todos os modelos que uma pesquisa encontra num único chão para voar entre eles: os que
@@ -52,7 +52,7 @@ animação de um ficheiro torna-se um recurso próprio, com uma miniatura que se
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
-  <img alt="Uma grelha de animações como miniaturas em movimento das suas personagens, com a dança de um mecha aberta e a ser reproduzida ao lado das suas etiquetas e transferências" src="../img/animation-light.webp">
+  <img alt="Uma grelha de animações como miniaturas em movimento das suas personagens, com uma dança em captura de movimento aberta e a ser reproduzida numa mulher de fato ao lado das suas etiquetas e transferências" src="../img/animation-light.webp">
 </picture>
 
 ### Mapas de textura soltos tornam-se materiais
@@ -129,12 +129,17 @@ novas versões são transferidas em segundo plano e instaladas quando a fecha.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/desktop-dark.webp">
-  <img alt="A aplicação de ambiente de trabalho do Hoard numa janela do Windows: os modelos da biblioteca numa grelha, com uma lanterna aberta na pré-visualização 3D ao lado das suas etiquetas e transferências" src="../img/desktop-light.webp">
+  <img alt="A aplicação de ambiente de trabalho do Hoard numa janela do Windows: os modelos da biblioteca numa grelha, com o Littlest Tokyo aberto na pré-visualização 3D ao lado das suas etiquetas e transferências" src="../img/desktop-light.webp">
 </picture>
 
-<sub>A biblioteca de demonstração é arte CC0: modelos do [Poly Haven](https://polyhaven.com) (glTF e USD), superfícies do
+<sub>A biblioteca de demonstração é sobretudo arte CC0: modelos do [Poly Haven](https://polyhaven.com) (glTF e USD),
+digitalizações da [NASA](https://science.nasa.gov/resource/mars-perseverance-rover-3d-model/) e do
+[Smithsonian](https://3d.si.edu), o Flight Helmet dos
+[exemplos de glTF da Khronos](https://github.com/KhronosGroup/glTF-Sample-Assets), superfícies do
 [ambientCG](https://ambientcg.com), sons, folhas de sprites e tipos de letra do [Kenney](https://kenney.nl) e
-personagens animadas do [Quaternius](https://quaternius.com).
+personagens animadas do [Quaternius](https://quaternius.com). Também
+[Littlest Tokyo](https://www.artstation.com/artwork/1AGwX), de Glen Fox (CC BY 4.0), e pessoas com as suas capturas de
+movimento do [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) (MIT).
 O `node web/scripts/readme-images.mts` cria estas imagens e o cartão para redes sociais.</sub>
 
 ## Instalar a aplicação de ambiente de trabalho

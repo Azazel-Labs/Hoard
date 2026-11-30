@@ -25,7 +25,7 @@ Hoard 是一个自托管的游戏资源库。丢进一个 zip、一个 Unity 包
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/hero-dark.webp">
-  <img alt="Hoard 资源库：3D 模型以网格排列，旁边的 3D 预览中打开着一个宝箱，并显示其标签和下载选项" src="../img/hero-light.webp">
+  <img alt="Hoard 资源库：3D 模型以网格排列，最大的排在前面（一处扫描的悬崖、Apollo 11 太空舱、几艘船、Littlest Tokyo），旁边的 3D 预览中打开着 NASA 的 Perseverance 火星车，并显示其标签和下载选项" src="../img/hero-light.webp">
 </picture>
 
 ### 用之前先看个清楚
@@ -36,7 +36,7 @@ Hoard 是一个自托管的游戏资源库。丢进一个 zip、一个 Unity 包
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/page-dark.webp">
-  <img alt="整页显示的一盏吊灯：大幅 3D 视图旁边是它的信息、标签、关联纹理和下载选项" src="../img/page-light.webp">
+  <img alt="整页显示的一顶飞行头盔：大幅 3D 视图旁边是它的信息、标签、材质和下载选项" src="../img/page-light.webp">
 </picture>
 
 网格浏览器把一次搜索找到的所有模型摆在同一片地面上，供你在其间飞行：近处的模型以 3D 加载，带动画的角色会动起来，远处的则
@@ -49,7 +49,7 @@ Hoard 是一个自托管的游戏资源库。丢进一个 zip、一个 Unity 包
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
-  <img alt="动画以其角色的动态缩略图排成网格，一台机甲的舞蹈动画已打开并正在播放，旁边是它的标签和下载选项" src="../img/animation-light.webp">
+  <img alt="动画以其角色的动态缩略图排成网格，一段动作捕捉的舞蹈已打开，正在一位穿西装的女性身上播放，旁边是它的标签和下载选项" src="../img/animation-light.webp">
 </picture>
 
 ### 零散的纹理贴图变成材质
@@ -117,12 +117,16 @@ HTTP/3 均为内置功能。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/desktop-dark.webp">
-  <img alt="Windows 窗口中的 Hoard 桌面应用：资源库中的模型以网格排列，旁边的 3D 预览中打开着一盏灯笼，并显示其标签和下载选项" src="../img/desktop-light.webp">
+  <img alt="Windows 窗口中的 Hoard 桌面应用：资源库中的模型以网格排列，旁边的 3D 预览中打开着 Littlest Tokyo，并显示其标签和下载选项" src="../img/desktop-light.webp">
 </picture>
 
-<sub>演示资源库中的都是 CC0 作品：模型来自 [Poly Haven](https://polyhaven.com)（glTF 和 USD），表面材质来自
+<sub>演示资源库中大多是 CC0 作品：模型来自 [Poly Haven](https://polyhaven.com)（glTF 和 USD），扫描模型来自
+[NASA](https://science.nasa.gov/resource/mars-perseverance-rover-3d-model/) 和 [史密森学会](https://3d.si.edu)，Flight Helmet 来自
+[Khronos glTF 示例](https://github.com/KhronosGroup/glTF-Sample-Assets)，表面材质来自
 [ambientCG](https://ambientcg.com)，声音、精灵图集和字体来自 [Kenney](https://kenney.nl)，动画角色来自
-[Quaternius](https://quaternius.com)。这些图片和社交卡片由 `node web/scripts/readme-images.mts` 生成。</sub>
+[Quaternius](https://quaternius.com)。另有 Glen Fox 的 [Littlest Tokyo](https://www.artstation.com/artwork/1AGwX)（CC BY 4.0），以及来自
+[Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) 的人物及其动作捕捉数据（MIT）。这些图片和社交卡片由
+`node web/scripts/readme-images.mts` 生成。</sub>
 
 ## 安装桌面应用
 

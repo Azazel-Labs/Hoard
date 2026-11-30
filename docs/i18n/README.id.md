@@ -26,7 +26,7 @@ atau sebuah aplikasi di komputer Anda sendiri, dan itu milik Anda. Anggap saja t
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/hero-dark.webp">
-  <img alt="Pustaka Hoard: model 3D dalam kisi, dengan peti harta terbuka di pratinjau 3D di samping tag dan unduhannya" src="../img/hero-light.webp">
+  <img alt="Pustaka Hoard: model 3D dalam kisi, yang terbesar lebih dulu (tebing hasil pindaian, kapsul Apollo 11, kapal-kapal, Littlest Tokyo), dengan wahana penjelajah Perseverance milik NASA terbuka di pratinjau 3D di samping tag dan unduhannya" src="../img/hero-light.webp">
 </picture>
 
 ### Lihat semuanya sebelum Anda memakainya
@@ -38,7 +38,7 @@ server, dibingkai dengan cara yang sama setiap kali, sehingga seluruh paket bisa
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/page-dark.webp">
-  <img alt="Sebuah lampu gantung ditampilkan satu halaman penuh: tampilan 3D besar di samping fakta, tag, tekstur tertaut, dan unduhannya" src="../img/page-light.webp">
+  <img alt="Sebuah helm penerbang ditampilkan satu halaman penuh: tampilan 3D besar di samping fakta, tag, material, dan unduhannya" src="../img/page-light.webp">
 </picture>
 
 Penjelajah mesh menata semua model yang ditemukan sebuah pencarian di satu lantai untuk dijelajahi sambil terbang: model
@@ -52,7 +52,7 @@ dalam sebuah berkas menjadi aset tersendiri, dengan thumbnail yang bergerak, dan
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
-  <img alt="Kisi animasi berupa thumbnail bergerak dari karakternya, dengan tarian sebuah robot mecha yang dibuka dan sedang diputar di samping tag dan unduhannya" src="../img/animation-light.webp">
+  <img alt="Kisi animasi berupa thumbnail bergerak dari karakternya, dengan tarian hasil motion capture yang dibuka dan sedang diputar pada seorang perempuan bersetelan jas di samping tag dan unduhannya" src="../img/animation-light.webp">
 </picture>
 
 ### Map tekstur yang lepas menjadi material
@@ -129,12 +129,17 @@ sistem. Versi baru diunduh di latar belakang dan dipasang saat aplikasi ditutup.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/desktop-dark.webp">
-  <img alt="Aplikasi desktop Hoard di jendela Windows: model-model pustaka dalam kisi, dengan lentera yang dibuka di pratinjau 3D di samping tag dan unduhannya" src="../img/desktop-light.webp">
+  <img alt="Aplikasi desktop Hoard di jendela Windows: model-model pustaka dalam kisi, dengan Littlest Tokyo yang dibuka di pratinjau 3D di samping tag dan unduhannya" src="../img/desktop-light.webp">
 </picture>
 
-<sub>Pustaka demo berisi karya CC0: model dari [Poly Haven](https://polyhaven.com) (glTF dan USD), permukaan dari
+<sub>Pustaka demo sebagian besar berisi karya CC0: model dari [Poly Haven](https://polyhaven.com) (glTF dan USD), hasil
+pindaian dari [NASA](https://science.nasa.gov/resource/mars-perseverance-rover-3d-model/) dan
+[Smithsonian](https://3d.si.edu), Flight Helmet dari
+[sampel glTF Khronos](https://github.com/KhronosGroup/glTF-Sample-Assets), permukaan dari
 [ambientCG](https://ambientcg.com), suara, lembar sprite, dan font dari [Kenney](https://kenney.nl), serta karakter
-beranimasi dari [Quaternius](https://quaternius.com).
+beranimasi dari [Quaternius](https://quaternius.com). Juga [Littlest Tokyo](https://www.artstation.com/artwork/1AGwX)
+karya Glen Fox (CC BY 4.0), dan orang-orang beserta data motion capture mereka dari
+[Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) (MIT).
 `node web/scripts/readme-images.mts` membuat gambar-gambar ini dan kartu media sosialnya.</sub>
 
 ## Memasang aplikasi desktop

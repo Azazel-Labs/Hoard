@@ -26,7 +26,7 @@ serveru, nebo aplikace na vašem vlastním počítači, a patří vám. Předsta
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/hero-dark.webp">
-  <img alt="Knihovna Hoardu: 3D modely v mřížce, vedle toho otevřená truhla s pokladem ve 3D náhledu se svými štítky a stahováním" src="../img/hero-light.webp">
+  <img alt="Knihovna Hoardu: 3D modely v mřížce, od největších (naskenovaný útes, kapsle Apolla 11, lodě, Littlest Tokyo), vedle toho otevřené vozítko Perseverance od NASA ve 3D náhledu se svými štítky a stahováním" src="../img/hero-light.webp">
 </picture>
 
 ### Uvidíte všechno dřív, než to použijete
@@ -38,7 +38,7 @@ takže celý balíček přelétnete jediným pohledem.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/page-dark.webp">
-  <img alt="Lustr na celé stránce: velký 3D pohled vedle jeho údajů, štítků, propojených textur a stahování" src="../img/page-light.webp">
+  <img alt="Letecká přilba na celé stránce: velký 3D pohled vedle jejích údajů, štítků, materiálů a stahování" src="../img/page-light.webp">
 </picture>
 
 Průzkumník sítí rozestaví všechny modely, které hledání najde, na jednu podlahu, nad kterou můžete létat: ty poblíž se
@@ -52,7 +52,7 @@ samostatným assetem s pohyblivým náhledem a přehrává se na své postavě.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
-  <img alt="Mřížka animací v podobě pohyblivých náhledů jejich postav, s otevřeným tancem robotického mecha, který se přehrává vedle svých štítků a stahování" src="../img/animation-light.webp">
+  <img alt="Mřížka animací v podobě pohyblivých náhledů jejich postav, s otevřeným tancem nahraným pomocí motion capture, který se přehrává na ženě v kostýmku vedle svých štítků a stahování" src="../img/animation-light.webp">
 </picture>
 
 ### Z volných texturových map se stanou materiály
@@ -127,12 +127,17 @@ ukončíte.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/desktop-dark.webp">
-  <img alt="Desktopová aplikace Hoard v okně Windows: modely knihovny v mřížce, vedle toho otevřená lucerna ve 3D náhledu se svými štítky a stahováním" src="../img/desktop-light.webp">
+  <img alt="Desktopová aplikace Hoard v okně Windows: modely knihovny v mřížce, vedle toho otevřené Littlest Tokyo ve 3D náhledu se svými štítky a stahováním" src="../img/desktop-light.webp">
 </picture>
 
-<sub>Ukázková knihovna je grafika pod CC0: modely z [Poly Haven](https://polyhaven.com) (glTF a USD), povrchy z
+<sub>Ukázková knihovna je převážně grafika pod CC0: modely z [Poly Haven](https://polyhaven.com) (glTF a USD), skeny od
+[NASA](https://science.nasa.gov/resource/mars-perseverance-rover-3d-model/) a
+[Smithsonova institutu](https://3d.si.edu), Flight Helmet z
+[ukázek glTF od Khronosu](https://github.com/KhronosGroup/glTF-Sample-Assets), povrchy z
 [ambientCG](https://ambientcg.com), zvuky, listy spritů a písma od [Kenney](https://kenney.nl) a animované postavy od
-[Quaternius](https://quaternius.com).
+[Quaternius](https://quaternius.com). Dále [Littlest Tokyo](https://www.artstation.com/artwork/1AGwX) od Glena Foxe
+(CC BY 4.0) a postavy lidí včetně jejich motion capture z
+[Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) (MIT).
 `node web/scripts/readme-images.mts` vytváří tyto obrázky i kartu pro sociální sítě.</sub>
 
 ## Instalace desktopové aplikace

@@ -26,7 +26,7 @@ Hoard је самостално хостована библиотека ресу
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/hero-dark.webp">
-  <img alt="Hoard библиотека: 3D модели у мрежи, са отвореним ковчегом с благом у 3D прегледу поред његових ознака и преузимања" src="../img/hero-light.webp">
+  <img alt="Hoard библиотека: 3D модели у мрежи, од највећих (скенирана литица, капсула Apollo 11, бродови, Littlest Tokyo), са отвореним НАСА ровером Perseverance у 3D прегледу поред његових ознака и преузимања" src="../img/hero-light.webp">
 </picture>
 
 ### Видите све пре него што га употребите
@@ -38,7 +38,7 @@ Hoard је самостално хостована библиотека ресу
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/page-dark.webp">
-  <img alt="Лустер приказан на целој страници: велики 3D приказ поред његових података, ознака, повезаних текстура и преузимања" src="../img/page-light.webp">
+  <img alt="Пилотска кацига приказана на целој страници: велики 3D приказ поред њених података, ознака, материјала и преузимања" src="../img/page-light.webp">
 </picture>
 
 Истраживач мрежа поставља сваки модел који претрага пронађе на један под кроз који можете да летите: оближњи се
@@ -52,7 +52,7 @@ Hoard је самостално хостована библиотека ресу
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
-  <img alt="Мрежа анимација у виду покретних сличица њихових ликова, са плесом робота-меха отвореним и покренутим поред његових ознака и преузимања" src="../img/animation-light.webp">
+  <img alt="Мрежа анимација у виду покретних сличица њихових ликова, са плесом забележеним снимањем покрета, отвореним и покренутим на жени у оделу, поред његових ознака и преузимања" src="../img/animation-light.webp">
 </picture>
 
 ### Растурене мапе текстура постају материјали
@@ -129,13 +129,17 @@ Hoard сам означава све, ван мреже: `tileable`, `res:2k`, `
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/desktop-dark.webp">
-  <img alt="Hoard десктоп апликација у Windows прозору: модели из библиотеке у мрежи, са отвореним фењером у 3D прегледу поред његових ознака и преузимања" src="../img/desktop-light.webp">
+  <img alt="Hoard десктоп апликација у Windows прозору: модели из библиотеке у мрежи, са отвореним моделом Littlest Tokyo у 3D прегледу поред његових ознака и преузимања" src="../img/desktop-light.webp">
 </picture>
 
-<sub>Демо библиотека је CC0 уметност: модели са [Poly Haven](https://polyhaven.com)-а (glTF и USD), површине са
+<sub>Демо библиотека је углавном CC0 уметност: модели са [Poly Haven](https://polyhaven.com)-а (glTF и USD), скенови од
+[НАСА](https://science.nasa.gov/resource/mars-perseverance-rover-3d-model/)-е и [Смитсонијана](https://3d.si.edu),
+кацига Flight Helmet из [Khronos glTF примера](https://github.com/KhronosGroup/glTF-Sample-Assets), површине са
 [ambientCG](https://ambientcg.com)-а, звуци, листови спрајтова и фонтови са [Kenney](https://kenney.nl)-ја, и анимирани
-ликови са [Quaternius](https://quaternius.com)-а. `node web/scripts/readme-images.mts` прави ове слике и картицу за
-друштвене мреже.</sub>
+ликови са [Quaternius](https://quaternius.com)-а. Ту су и [Littlest Tokyo](https://www.artstation.com/artwork/1AGwX)
+аутора Glen Fox-а (CC BY 4.0), као и људи и снимци њихових покрета са
+[Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox)-а (MIT). `node web/scripts/readme-images.mts`
+прави ове слике и картицу за друштвене мреже.</sub>
 
 ## Инсталација десктоп апликације
 

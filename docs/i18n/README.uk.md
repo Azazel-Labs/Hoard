@@ -26,7 +26,7 @@ Fab або теку з десятьма тисячами файлів, і Hoard 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/hero-dark.webp">
-  <img alt="Бібліотека Hoard: 3D-моделі в сітці, а поруч у 3D-перегляді відкрита скриня зі скарбами, її теги й варіанти завантаження" src="../img/hero-light.webp">
+  <img alt="Бібліотека Hoard: 3D-моделі в сітці, спершу найбільші (відсканована скеля, капсула Apollo 11, кораблі, Littlest Tokyo), а поруч у 3D-перегляді відкритий марсохід NASA Perseverance, його теги й варіанти завантаження" src="../img/hero-light.webp">
 </picture>
 
 ### Побачте все, перш ніж використовувати
@@ -38,7 +38,7 @@ Fab або теку з десятьма тисячами файлів, і Hoard 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/page-dark.webp">
-  <img alt="Люстра на всю сторінку: великий 3D-перегляд поруч із її даними, тегами, пов’язаними текстурами й варіантами завантаження" src="../img/page-light.webp">
+  <img alt="Льотний шолом на всю сторінку: великий 3D-перегляд поруч із його даними, тегами, матеріалами й варіантами завантаження" src="../img/page-light.webp">
 </picture>
 
 Оглядач мешів розставляє всі моделі, які знайшов пошук, на одній підлозі, щоб між ними літати: ближні завантажуються в
@@ -52,7 +52,7 @@ Fab або теку з десятьма тисячами файлів, і Hoard 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
-  <img alt="Сітка анімацій у вигляді рухомих мініатюр їхніх персонажів; поруч відкритий і відтворюється танець робота-меха з його тегами й варіантами завантаження" src="../img/animation-light.webp">
+  <img alt="Сітка анімацій у вигляді рухомих мініатюр їхніх персонажів; поруч відкритий танець, записаний за допомогою захоплення рухів, що відтворюється на жінці в костюмі, з його тегами й варіантами завантаження" src="../img/animation-light.webp">
 </picture>
 
 ### Розрізнені текстурні карти стають матеріалами
@@ -129,13 +129,18 @@ HTTPS і HTTP/3 вбудовано.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/desktop-dark.webp">
-  <img alt="Настільний застосунок Hoard у вікні Windows: моделі бібліотеки в сітці, а поруч у 3D-перегляді відкритий ліхтар, його теги й варіанти завантаження" src="../img/desktop-light.webp">
+  <img alt="Настільний застосунок Hoard у вікні Windows: моделі бібліотеки в сітці, а поруч у 3D-перегляді відкрита модель Littlest Tokyo, її теги й варіанти завантаження" src="../img/desktop-light.webp">
 </picture>
 
-<sub>Демонстраційна бібліотека складається з робіт під CC0: моделі з [Poly Haven](https://polyhaven.com) (glTF і USD),
-поверхні з [ambientCG](https://ambientcg.com), звуки, аркуші спрайтів і шрифти з [Kenney](https://kenney.nl), а
-анімовані персонажі з [Quaternius](https://quaternius.com). `node web/scripts/readme-images.mts` створює ці зображення й
-картку для соцмереж.</sub>
+<sub>Демонстраційна бібліотека здебільшого складається з робіт під CC0: моделі з [Poly Haven](https://polyhaven.com)
+(glTF і USD), 3D-скани від [NASA](https://science.nasa.gov/resource/mars-perseverance-rover-3d-model/) і
+[Смітсонівського інституту](https://3d.si.edu), шолом Flight Helmet із
+[прикладів glTF від Khronos](https://github.com/KhronosGroup/glTF-Sample-Assets), поверхні з
+[ambientCG](https://ambientcg.com), звуки, аркуші спрайтів і шрифти з [Kenney](https://kenney.nl), а анімовані персонажі
+з [Quaternius](https://quaternius.com). Крім того, [Littlest Tokyo](https://www.artstation.com/artwork/1AGwX) від Glen
+Fox (CC BY 4.0) та люди разом із записами їхніх рухів з
+[Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) (MIT). `node web/scripts/readme-images.mts`
+створює ці зображення й картку для соцмереж.</sub>
 
 ## Встановлення настільного застосунку
 

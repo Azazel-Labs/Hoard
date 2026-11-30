@@ -27,7 +27,7 @@ không có quầy thanh toán.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/hero-dark.webp">
-  <img alt="Thư viện Hoard: các mô hình 3D xếp thành lưới, với một rương báu đang mở trong bản xem trước 3D bên cạnh thẻ và các lựa chọn tải xuống của nó" src="../img/hero-light.webp">
+  <img alt="Thư viện Hoard: các mô hình 3D xếp thành lưới từ lớn đến nhỏ (một vách đá được quét 3D, khoang tàu Apollo 11, các con tàu, Littlest Tokyo), với xe tự hành Perseverance của NASA đang mở trong bản xem trước 3D bên cạnh thẻ và các lựa chọn tải xuống của nó" src="../img/hero-light.webp">
 </picture>
 
 ### Xem mọi thứ trước khi dùng
@@ -39,7 +39,7 @@ khung giống nhau mọi lần, nên có thể lướt qua cả một gói chỉ
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/page-dark.webp">
-  <img alt="Một chiếc đèn chùm hiển thị toàn trang: khung xem 3D lớn bên cạnh thông tin, thẻ, texture liên kết và các lựa chọn tải xuống của nó" src="../img/page-light.webp">
+  <img alt="Một chiếc mũ phi công hiển thị toàn trang: khung xem 3D lớn bên cạnh thông tin, thẻ, vật liệu và các lựa chọn tải xuống của nó" src="../img/page-light.webp">
 </picture>
 
 Trình khám phá lưới bày mọi mô hình mà một lần tìm kiếm tìm được lên cùng một mặt sàn để bạn bay qua: những mô hình ở
@@ -54,7 +54,7 @@ nó.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
-  <img alt="Một lưới hoạt ảnh hiển thị dưới dạng ảnh thu nhỏ chuyển động của nhân vật, với điệu nhảy của một robot mecha đang mở và phát bên cạnh thẻ và các lựa chọn tải xuống của nó" src="../img/animation-light.webp">
+  <img alt="Một lưới hoạt ảnh hiển thị dưới dạng ảnh thu nhỏ chuyển động của nhân vật, với một điệu nhảy được ghi bằng motion capture đang mở và phát trên một người phụ nữ mặc vest bên cạnh thẻ và các lựa chọn tải xuống của nó" src="../img/animation-light.webp">
 </picture>
 
 ### Map texture rời trở thành vật liệu
@@ -130,13 +130,17 @@ chế độ nền và cài đặt khi bạn thoát ứng dụng.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/desktop-dark.webp">
-  <img alt="Ứng dụng desktop Hoard trong một cửa sổ Windows: các mô hình của thư viện xếp thành lưới, với một chiếc đèn lồng đang mở trong bản xem trước 3D bên cạnh thẻ và các lựa chọn tải xuống của nó" src="../img/desktop-light.webp">
+  <img alt="Ứng dụng desktop Hoard trong một cửa sổ Windows: các mô hình của thư viện xếp thành lưới, với Littlest Tokyo đang mở trong bản xem trước 3D bên cạnh thẻ và các lựa chọn tải xuống của nó" src="../img/desktop-light.webp">
 </picture>
 
-<sub>Thư viện demo là tác phẩm CC0: mô hình từ [Poly Haven](https://polyhaven.com) (glTF và USD), bề mặt từ
+<sub>Thư viện demo phần lớn là tác phẩm CC0: mô hình từ [Poly Haven](https://polyhaven.com) (glTF và USD), bản quét từ
+[NASA](https://science.nasa.gov/resource/mars-perseverance-rover-3d-model/) và [Smithsonian](https://3d.si.edu), Flight
+Helmet từ [các mẫu glTF của Khronos](https://github.com/KhronosGroup/glTF-Sample-Assets), bề mặt từ
 [ambientCG](https://ambientcg.com), âm thanh, bảng sprite cùng phông chữ từ [Kenney](https://kenney.nl), và nhân vật có
-hoạt ảnh từ [Quaternius](https://quaternius.com). `node web/scripts/readme-images.mts` tạo ra những hình này và thẻ mạng
-xã hội.</sub>
+hoạt ảnh từ [Quaternius](https://quaternius.com). Ngoài ra còn có
+[Littlest Tokyo](https://www.artstation.com/artwork/1AGwX) của Glen Fox (CC BY 4.0), cùng các nhân vật người và dữ liệu
+motion capture của họ từ [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) (MIT).
+`node web/scripts/readme-images.mts` tạo ra những hình này và thẻ mạng xã hội.</sub>
 
 ## Cài đặt ứng dụng desktop
 

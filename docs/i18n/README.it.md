@@ -26,7 +26,7 @@ Docker sul tuo server, o un'app sul tuo computer, ed è tua. Pensalo come uno st
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/hero-dark.webp">
-  <img alt="La libreria di Hoard: modelli 3D in una griglia, con un forziere del tesoro aperto nell'anteprima 3D accanto ai suoi tag e download" src="../img/hero-light.webp">
+  <img alt="La libreria di Hoard: modelli 3D in una griglia, a partire dai più grandi (una scogliera scansionata, la capsula dell'Apollo 11, navi, Littlest Tokyo), con il rover Perseverance della NASA aperto nell'anteprima 3D accanto ai suoi tag e download" src="../img/hero-light.webp">
 </picture>
 
 ### Guarda tutto prima di usarlo
@@ -39,7 +39,7 @@ d'occhio.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/page-dark.webp">
-  <img alt="Un lampadario mostrato a pagina intera: una grande vista 3D accanto alle sue informazioni, ai tag, alle texture collegate e ai download" src="../img/page-light.webp">
+  <img alt="Un casco da pilota mostrato a pagina intera: una grande vista 3D accanto alle sue informazioni, ai tag, ai materiali e ai download" src="../img/page-light.webp">
 </picture>
 
 L'esploratore di mesh dispone tutti i modelli trovati da una ricerca su un unico pavimento tra cui volare: quelli vicini
@@ -53,7 +53,7 @@ animazione di un file diventa un asset a sé, con una miniatura in movimento, e 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
-  <img alt="Una griglia di animazioni come miniature in movimento dei loro personaggi, con il ballo di un mecha aperto e in riproduzione accanto ai suoi tag e download" src="../img/animation-light.webp">
+  <img alt="Una griglia di animazioni come miniature in movimento dei loro personaggi, con un ballo in motion capture aperto e in riproduzione su una donna in tailleur accanto ai suoi tag e download" src="../img/animation-light.webp">
 </picture>
 
 ### Le mappe di texture sparse diventano materiali
@@ -130,12 +130,17 @@ in background e si installano quando la chiudi.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/desktop-dark.webp">
-  <img alt="L'app desktop di Hoard in una finestra di Windows: i modelli della libreria in una griglia, con una lanterna aperta nell'anteprima 3D accanto ai suoi tag e download" src="../img/desktop-light.webp">
+  <img alt="L'app desktop di Hoard in una finestra di Windows: i modelli della libreria in una griglia, con Littlest Tokyo aperto nell'anteprima 3D accanto ai suoi tag e download" src="../img/desktop-light.webp">
 </picture>
 
-<sub>La libreria di esempio è arte CC0: modelli da [Poly Haven](https://polyhaven.com) (glTF e USD), superfici da
+<sub>La libreria di esempio è per lo più arte CC0: modelli da [Poly Haven](https://polyhaven.com) (glTF e USD),
+scansioni dalla [NASA](https://science.nasa.gov/resource/mars-perseverance-rover-3d-model/) e dallo
+[Smithsonian](https://3d.si.edu), il Flight Helmet dagli
+[esempi glTF di Khronos](https://github.com/KhronosGroup/glTF-Sample-Assets), superfici da
 [ambientCG](https://ambientcg.com), suoni, fogli di sprite e font da [Kenney](https://kenney.nl), e personaggi animati
-da [Quaternius](https://quaternius.com).
+da [Quaternius](https://quaternius.com). Inoltre [Littlest Tokyo](https://www.artstation.com/artwork/1AGwX) di Glen Fox
+(CC BY 4.0), e persone con il loro motion capture da
+[Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) (MIT).
 `node web/scripts/readme-images.mts` crea queste immagini e la social card.</sub>
 
 ## Installazione dell'app desktop

@@ -21,7 +21,7 @@ Hoard 是一套自行架設的遊戲素材庫。放入一個 zip、一個 Unity 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/hero-dark.webp">
-  <img alt="Hoard 素材庫：格狀排列的 3D 模型，旁邊的 3D 預覽中開啟著一個寶箱，並列出它的標籤與下載選項" src="../img/hero-light.webp">
+  <img alt="Hoard 素材庫：格狀排列的 3D 模型，最大的排在最前面（一座掃描的懸崖、Apollo 11 太空艙、幾艘船、Littlest Tokyo），旁邊的 3D 預覽中開啟著 NASA 的 Perseverance 火星車，並列出它的標籤與下載選項" src="../img/hero-light.webp">
 </picture>
 
 ### 使用之前，先看個清楚
@@ -30,7 +30,7 @@ Hoard 是一套自行架設的遊戲素材庫。放入一個 zip、一個 Unity 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/page-dark.webp">
-  <img alt="以整頁顯示的吊燈：大型 3D 檢視旁列出它的資訊、標籤、連結的貼圖與下載選項" src="../img/page-light.webp">
+  <img alt="以整頁顯示的飛行頭盔：大型 3D 檢視旁列出它的資訊、標籤、材質與下載選項" src="../img/page-light.webp">
 </picture>
 
 網格瀏覽器會把一次搜尋找到的所有模型擺在同一片地面上，讓你在其間飛行：近處的模型以 3D 載入，含動畫的角色會動起來，遠處的則以縮圖代替。檔案中的每段動畫都會成為獨立的素材，擁有會動的縮圖，並在它的角色身上播放。
@@ -42,7 +42,7 @@ Hoard 是一套自行架設的遊戲素材庫。放入一個 zip、一個 Unity 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
-  <img alt="以角色動態縮圖排成格狀的動畫，一台機甲的舞蹈動畫已開啟並正在播放，旁邊列出它的標籤與下載選項" src="../img/animation-light.webp">
+  <img alt="以角色動態縮圖排成格狀的動畫，一段動作捕捉的舞蹈已開啟，正在一位穿西裝的女性身上播放，旁邊列出它的標籤與下載選項" src="../img/animation-light.webp">
 </picture>
 
 ### 零散的貼圖變成材質
@@ -98,10 +98,10 @@ Hoard 會離線自動為一切加上標籤：`tileable`、`res:2k`、`poly:low`�
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/desktop-dark.webp">
-  <img alt="Windows 視窗中的 Hoard 桌面應用程式：格狀排列的素材庫模型，旁邊的 3D 預覽中開啟著一盞燈籠，並列出它的標籤與下載選項" src="../img/desktop-light.webp">
+  <img alt="Windows 視窗中的 Hoard 桌面應用程式：格狀排列的素材庫模型，旁邊的 3D 預覽中開啟著 Littlest Tokyo，並列出它的標籤與下載選項" src="../img/desktop-light.webp">
 </picture>
 
-<sub>示範素材庫中的都是 CC0 作品：模型來自 [Poly Haven](https://polyhaven.com)（glTF 與 USD），表面材質來自 [ambientCG](https://ambientcg.com)，聲音、精靈圖表與字型來自 [Kenney](https://kenney.nl)，動畫角色來自 [Quaternius](https://quaternius.com)。這些圖片與社群預覽卡是由 `node web/scripts/readme-images.mts` 產生的。</sub>
+<sub>示範素材庫中大多是 CC0 作品：模型來自 [Poly Haven](https://polyhaven.com)（glTF 與 USD），掃描模型來自 [NASA](https://science.nasa.gov/resource/mars-perseverance-rover-3d-model/) 與 [史密森尼學會](https://3d.si.edu)，Flight Helmet 來自 [Khronos glTF 範例](https://github.com/KhronosGroup/glTF-Sample-Assets)，表面材質來自 [ambientCG](https://ambientcg.com)，聲音、精靈圖表與字型來自 [Kenney](https://kenney.nl)，動畫角色來自 [Quaternius](https://quaternius.com)。另有 Glen Fox 的 [Littlest Tokyo](https://www.artstation.com/artwork/1AGwX)（CC BY 4.0），以及來自 [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) 的人物與他們的動作捕捉資料（MIT）。這些圖片與社群預覽卡是由 `node web/scripts/readme-images.mts` 產生的。</sub>
 
 ## 安裝桌面應用程式
 

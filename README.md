@@ -27,7 +27,7 @@ your own computer, and it's yours. Think of it as an asset store with no checkou
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/hero-dark.webp">
-  <img alt="The Hoard library: 3D models in a grid, with a treasure chest open in the 3D preview beside its tags and downloads" src="docs/img/hero-light.webp">
+  <img alt="The Hoard library: 3D models in a grid, biggest first (a scanned cliff, the Apollo 11 capsule, ships, Littlest Tokyo), with NASA's Perseverance rover open in the 3D preview beside its tags and downloads" src="docs/img/hero-light.webp">
 </picture>
 
 ### See everything before you use it
@@ -39,7 +39,7 @@ the same way every time, so a whole pack can be skimmed at a glance.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/page-dark.webp">
-  <img alt="A chandelier shown full page: a large 3D view beside its facts, tags, linked textures and downloads" src="docs/img/page-light.webp">
+  <img alt="A flight helmet shown full page: a large 3D view beside its facts, tags, materials and downloads" src="docs/img/page-light.webp">
 </picture>
 
 The mesh explorer lays every model a search finds on one floor to fly through: those nearby load in 3D, animated
@@ -53,7 +53,7 @@ own, with a thumbnail that moves, and plays on its character.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/animation-dark.webp">
-  <img alt="A grid of animations as moving thumbnails of their characters, with a mech's dance open and playing beside its tags and downloads" src="docs/img/animation-light.webp">
+  <img alt="A grid of animations as moving thumbnails of their characters, with a motion-captured dance open and playing on a woman in a suit beside its tags and downloads" src="docs/img/animation-light.webp">
 </picture>
 
 ### Loose texture maps become materials
@@ -129,12 +129,17 @@ and install when it quits.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/desktop-dark.webp">
-  <img alt="The Hoard desktop app in a Windows window: the library's models in a grid, with a lantern open in the 3D preview beside its tags and downloads" src="docs/img/desktop-light.webp">
+  <img alt="The Hoard desktop app in a Windows window: the library's models in a grid, with Littlest Tokyo open in the 3D preview beside its tags and downloads" src="docs/img/desktop-light.webp">
 </picture>
 
-<sub>The demo library is CC0 art: models from [Poly Haven](https://polyhaven.com) (glTF and USD), surfaces from
+<sub>The demo library is mostly CC0 art: models from [Poly Haven](https://polyhaven.com) (glTF and USD), scans
+from [NASA](https://science.nasa.gov/resource/mars-perseverance-rover-3d-model/) and the
+[Smithsonian](https://3d.si.edu), the Flight Helmet from the
+[Khronos glTF samples](https://github.com/KhronosGroup/glTF-Sample-Assets), surfaces from
 [ambientCG](https://ambientcg.com), sounds, sprite sheets and fonts from [Kenney](https://kenney.nl), and animated
-characters from [Quaternius](https://quaternius.com).
+characters from [Quaternius](https://quaternius.com). Also [Littlest Tokyo](https://www.artstation.com/artwork/1AGwX)
+by Glen Fox (CC BY 4.0), and people and their motion capture from
+[Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) (MIT).
 `node web/scripts/readme-images.mts` makes these pictures and the social card.</sub>
 
 ## Install the desktop app

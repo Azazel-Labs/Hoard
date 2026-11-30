@@ -26,7 +26,7 @@ app op je eigen computer, en het is van jou. Zie het als een assetstore zonder k
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/hero-dark.webp">
-  <img alt="De Hoard-bibliotheek: 3D-modellen in een raster, met een geopende schatkist in het 3D-voorbeeld naast de tags en downloads ervan" src="../img/hero-light.webp">
+  <img alt="De Hoard-bibliotheek: 3D-modellen in een raster, de grootste eerst (een gescande klif, de Apollo 11-capsule, schepen, Littlest Tokyo), met NASA's Perseverance-rover geopend in het 3D-voorbeeld naast de tags en downloads ervan" src="../img/hero-light.webp">
 </picture>
 
 ### Bekijk alles voordat je het gebruikt
@@ -39,7 +39,7 @@ oogopslag doorziet.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/page-dark.webp">
-  <img alt="Een kroonluchter op een volledige pagina: een grote 3D-weergave naast de gegevens, tags, gekoppelde texturen en downloads ervan" src="../img/page-light.webp">
+  <img alt="Een vliegerhelm op een volledige pagina: een grote 3D-weergave naast de gegevens, tags, materialen en downloads ervan" src="../img/page-light.webp">
 </picture>
 
 De mesh-verkenner zet alle modellen die een zoekopdracht vindt op één vloer om tussendoor te vliegen: modellen dichtbij
@@ -53,7 +53,7 @@ wordt een eigen asset, met een miniatuur die beweegt, en speelt af op het bijbeh
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
-  <img alt="Een raster van animaties als bewegende miniaturen van hun personages, met de dans van een mech geopend en afspelend naast de tags en downloads ervan" src="../img/animation-light.webp">
+  <img alt="Een raster van animaties als bewegende miniaturen van hun personages, met een motion-capturedans geopend en afspelend op een vrouw in mantelpak naast de tags en downloads ervan" src="../img/animation-light.webp">
 </picture>
 
 ### Losse texturemaps worden materialen
@@ -130,12 +130,17 @@ worden op de achtergrond gedownload en geïnstalleerd wanneer je de app afsluit.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/desktop-dark.webp">
-  <img alt="De Hoard-desktop-app in een Windows-venster: de modellen uit de bibliotheek in een raster, met een lantaarn geopend in het 3D-voorbeeld naast de tags en downloads ervan" src="../img/desktop-light.webp">
+  <img alt="De Hoard-desktop-app in een Windows-venster: de modellen uit de bibliotheek in een raster, met Littlest Tokyo geopend in het 3D-voorbeeld naast de tags en downloads ervan" src="../img/desktop-light.webp">
 </picture>
 
-<sub>De demobibliotheek bestaat uit CC0-art: modellen van [Poly Haven](https://polyhaven.com) (glTF en USD),
-oppervlakken van [ambientCG](https://ambientcg.com), geluiden, spritesheets en lettertypen van
-[Kenney](https://kenney.nl) en geanimeerde personages van [Quaternius](https://quaternius.com).
+<sub>De demobibliotheek bestaat grotendeels uit CC0-art: modellen van [Poly Haven](https://polyhaven.com) (glTF en USD),
+scans van [NASA](https://science.nasa.gov/resource/mars-perseverance-rover-3d-model/) en het
+[Smithsonian](https://3d.si.edu), de Flight Helmet uit de
+[glTF-voorbeelden van Khronos](https://github.com/KhronosGroup/glTF-Sample-Assets), oppervlakken van
+[ambientCG](https://ambientcg.com), geluiden, spritesheets en lettertypen van [Kenney](https://kenney.nl) en geanimeerde
+personages van [Quaternius](https://quaternius.com). Verder [Littlest Tokyo](https://www.artstation.com/artwork/1AGwX)
+van Glen Fox (CC BY 4.0), en mensen met hun motion capture van
+[Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) (MIT).
 `node web/scripts/readme-images.mts` maakt deze afbeeldingen en de social card.</sub>
 
 ## De desktop-app installeren

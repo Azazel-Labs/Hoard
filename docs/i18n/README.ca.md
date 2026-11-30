@@ -27,7 +27,7 @@ pagar.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/hero-dark.webp">
-  <img alt="La biblioteca de Hoard: models 3D en una graella, amb un cofre del tresor obert a la previsualització 3D al costat de les seves etiquetes i baixades" src="../img/hero-light.webp">
+  <img alt="La biblioteca de Hoard: models 3D en una graella, els més grans primer (un penya-segat escanejat, la càpsula de l'Apollo 11, vaixells, Littlest Tokyo), amb el ròver Perseverance de la NASA obert a la previsualització 3D al costat de les seves etiquetes i baixades" src="../img/hero-light.webp">
 </picture>
 
 ### Vegeu-ho tot abans de fer-ho servir
@@ -39,7 +39,7 @@ al servidor, enquadrades sempre de la mateixa manera, de manera que es pot repas
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/page-dark.webp">
-  <img alt="Una aranya de llums a pàgina completa: una vista 3D gran al costat de les seves dades, etiquetes, textures enllaçades i baixades" src="../img/page-light.webp">
+  <img alt="Un casc d'aviador a pàgina completa: una vista 3D gran al costat de les seves dades, etiquetes, materials i baixades" src="../img/page-light.webp">
 </picture>
 
 L'explorador de malles disposa tots els models que troba una cerca sobre un mateix terra per volar-hi entre ells: els
@@ -53,7 +53,7 @@ Cada animació d'un fitxer esdevé un recurs propi, amb una miniatura que es mou
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
-  <img alt="Una graella d'animacions com a miniatures en moviment dels seus personatges, amb el ball d'un mecha obert i reproduint-se al costat de les seves etiquetes i baixades" src="../img/animation-light.webp">
+  <img alt="Una graella d'animacions com a miniatures en moviment dels seus personatges, amb un ball enregistrat amb captura de moviment obert i reproduint-se sobre una dona amb vestit jaqueta al costat de les seves etiquetes i baixades" src="../img/animation-light.webp">
 </picture>
 
 ### Els mapes de textura solts es converteixen en materials
@@ -130,12 +130,17 @@ Les versions noves es baixen en segon pla i s'instal·len quan es tanca.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/desktop-dark.webp">
-  <img alt="L'aplicació d'escriptori de Hoard en una finestra de Windows: els models de la biblioteca en una graella, amb un fanal obert a la previsualització 3D al costat de les seves etiquetes i baixades" src="../img/desktop-light.webp">
+  <img alt="L'aplicació d'escriptori de Hoard en una finestra de Windows: els models de la biblioteca en una graella, amb Littlest Tokyo obert a la previsualització 3D al costat de les seves etiquetes i baixades" src="../img/desktop-light.webp">
 </picture>
 
-<sub>La biblioteca de demostració és art CC0: models de [Poly Haven](https://polyhaven.com) (glTF i USD), superfícies
+<sub>La biblioteca de demostració és sobretot art CC0: models de [Poly Haven](https://polyhaven.com) (glTF i USD),
+escanejos de la [NASA](https://science.nasa.gov/resource/mars-perseverance-rover-3d-model/) i del
+[Smithsonian](https://3d.si.edu), el Flight Helmet de les
+[mostres glTF de Khronos](https://github.com/KhronosGroup/glTF-Sample-Assets), superfícies
 d'[ambientCG](https://ambientcg.com), sons, fulls de sprites i tipus de lletra de [Kenney](https://kenney.nl), i
-personatges animats de [Quaternius](https://quaternius.com).
+personatges animats de [Quaternius](https://quaternius.com). També
+[Littlest Tokyo](https://www.artstation.com/artwork/1AGwX) de Glen Fox (CC BY 4.0), i persones i la seva captura de
+moviment de [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) (MIT).
 `node web/scripts/readme-images.mts` genera aquestes imatges i la targeta per a xarxes socials.</sub>
 
 ## Instal·lació de l'aplicació d'escriptori

@@ -27,7 +27,7 @@ Hoard はゲームアセットのためのセルフホスト型ライブラリ�
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/hero-dark.webp">
-  <img alt="Hoard のライブラリ: 3D モデルがグリッドに並び、3D プレビューには開いた宝箱と、そのタグとダウンロードが表示されています" src="../img/hero-light.webp">
+  <img alt="Hoard のライブラリ: 3D モデルが大きい順にグリッドに並び（スキャンした崖、Apollo 11 のカプセル、船、Littlest Tokyo）、3D プレビューには開いた NASA の探査車 Perseverance と、そのタグとダウンロードが表示されています" src="../img/hero-light.webp">
 </picture>
 
 ### 使う前にすべてを確認
@@ -40,7 +40,7 @@ Blender ファイルはヘッドレスの Blender を通して取り込まれ、
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/page-dark.webp">
-  <img alt="シャンデリアの全ページ表示: 大きな 3D ビューの横に、その情報、タグ、リンクされたテクスチャ、ダウンロードが並んでいます" src="../img/page-light.webp">
+  <img alt="フライトヘルメットの全ページ表示: 大きな 3D ビューの横に、その情報、タグ、マテリアル、ダウンロードが並んでいます" src="../img/page-light.webp">
 </picture>
 
 メッシュエクスプローラーは、検索で見つかったすべてのモデルをひとつの床に並べ、その間を飛び回れるようにします。
@@ -54,7 +54,7 @@ Blender ファイルはヘッドレスの Blender を通して取り込まれ、
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
-  <img alt="アニメーションのグリッド: キャラクターが動くサムネイルとして並び、開いたメカのダンスが、そのタグとダウンロードの横で再生されています" src="../img/animation-light.webp">
+  <img alt="アニメーションのグリッド: キャラクターが動くサムネイルとして並び、開いたモーションキャプチャのダンスを、スーツ姿の女性がそのタグとダウンロードの横で踊っています" src="../img/animation-light.webp">
 </picture>
 
 ### バラバラのテクスチャマップがマテリアルに
@@ -135,12 +135,16 @@ Windows、macOS、Linux 向けのデスクトップアプリは、同じライ�
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/desktop-dark.webp">
-  <img alt="Windows のウィンドウで開いた Hoard のデスクトップアプリ: ライブラリのモデルがグリッドに並び、3D プレビューにはランタンが開かれ、そのタグとダウンロードが表示されています" src="../img/desktop-light.webp">
+  <img alt="Windows のウィンドウで開いた Hoard のデスクトップアプリ: ライブラリのモデルがグリッドに並び、3D プレビューには Littlest Tokyo が開かれ、そのタグとダウンロードが表示されています" src="../img/desktop-light.webp">
 </picture>
 
-<sub>デモライブラリは CC0 のアートです。モデルは [Poly Haven](https://polyhaven.com)（glTF と USD）、
+<sub>デモライブラリの大半は CC0 のアートです。モデルは [Poly Haven](https://polyhaven.com)（glTF と USD）、
+スキャンは [NASA](https://science.nasa.gov/resource/mars-perseverance-rover-3d-model/) と [スミソニアン](https://3d.si.edu)、
+Flight Helmet は [Khronos glTF サンプル](https://github.com/KhronosGroup/glTF-Sample-Assets)、
 サーフェスは [ambientCG](https://ambientcg.com)、サウンド、スプライトシート、
 フォントは [Kenney](https://kenney.nl)、アニメーション付きのキャラクターは [Quaternius](https://quaternius.com) のものです。
+ほかに Glen Fox の [Littlest Tokyo](https://www.artstation.com/artwork/1AGwX)（CC BY 4.0）と、
+[Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox)（MIT）の人物とそのモーションキャプチャも使っています。
 これらの画像とソーシャルカードは `node web/scripts/readme-images.mts` で作成しています。</sub>
 
 ## デスクトップアプリをインストール

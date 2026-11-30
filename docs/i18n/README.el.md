@@ -26,7 +26,7 @@ animations τους και όλα παίρνουν ετικέτες, ώστε ν
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/hero-dark.webp">
-  <img alt="Η βιβλιοθήκη του Hoard: μοντέλα 3D σε πλέγμα, με ένα ανοιχτό σεντούκι θησαυρού στην προεπισκόπηση 3D δίπλα στις ετικέτες και τις λήψεις του" src="../img/hero-light.webp">
+  <img alt="Η βιβλιοθήκη του Hoard: μοντέλα 3D σε πλέγμα, τα μεγαλύτερα πρώτα (ένας σαρωμένος γκρεμός, η κάψουλα του Apollo 11, πλοία, το Littlest Tokyo), με το ρόβερ Perseverance της NASA ανοιχτό στην προεπισκόπηση 3D δίπλα στις ετικέτες και τις λήψεις του" src="../img/hero-light.webp">
 </picture>
 
 ### Δείτε τα πάντα πριν τα χρησιμοποιήσετε
@@ -38,7 +38,7 @@ Blender και τα πακέτα Unreal δείχνουν τι αποθήκευσ
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/page-dark.webp">
-  <img alt="Ένας πολυέλαιος σε πλήρη σελίδα: μια μεγάλη προβολή 3D δίπλα στις πληροφορίες, τις ετικέτες, τις συνδεδεμένες υφές και τις λήψεις του" src="../img/page-light.webp">
+  <img alt="Ένα κράνος πιλότου σε πλήρη σελίδα: μια μεγάλη προβολή 3D δίπλα στις πληροφορίες, τις ετικέτες, τα υλικά και τις λήψεις του" src="../img/page-light.webp">
 </picture>
 
 Ο εξερευνητής πλεγμάτων απλώνει όλα τα μοντέλα που βρίσκει μια αναζήτηση σε ένα δάπεδο για να πετάτε ανάμεσά τους: όσα
@@ -53,7 +53,7 @@ Blender και τα πακέτα Unreal δείχνουν τι αποθήκευσ
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
-  <img alt="Ένα πλέγμα από animations ως κινούμενες μικρογραφίες των χαρακτήρων τους, με τον χορό ενός ρομπότ mech ανοιχτό να παίζει δίπλα στις ετικέτες και τις λήψεις του" src="../img/animation-light.webp">
+  <img alt="Ένα πλέγμα από animations ως κινούμενες μικρογραφίες των χαρακτήρων τους, με έναν χορό από motion capture ανοιχτό να παίζει πάνω σε μια γυναίκα με κοστούμι δίπλα στις ετικέτες και τις λήψεις του" src="../img/animation-light.webp">
 </picture>
 
 ### Οι σκόρπιοι χάρτες υφών γίνονται υλικά
@@ -131,12 +131,17 @@ sign-on), HTTPS και HTTP/3 είναι ενσωματωμένα.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/desktop-dark.webp">
-  <img alt="Η εφαρμογή επιφάνειας εργασίας του Hoard σε παράθυρο των Windows: τα μοντέλα της βιβλιοθήκης σε πλέγμα, με ένα φανάρι ανοιχτό στην προεπισκόπηση 3D δίπλα στις ετικέτες και τις λήψεις του" src="../img/desktop-light.webp">
+  <img alt="Η εφαρμογή επιφάνειας εργασίας του Hoard σε παράθυρο των Windows: τα μοντέλα της βιβλιοθήκης σε πλέγμα, με το Littlest Tokyo ανοιχτό στην προεπισκόπηση 3D δίπλα στις ετικέτες και τις λήψεις του" src="../img/desktop-light.webp">
 </picture>
 
-<sub>Η βιβλιοθήκη επίδειξης είναι έργα CC0: μοντέλα από το [Poly Haven](https://polyhaven.com) (glTF και USD),
-επιφάνειες από το [ambientCG](https://ambientcg.com), ήχοι, φύλλα sprite και γραμματοσειρές από το
-[Kenney](https://kenney.nl) και χαρακτήρες με animation από το [Quaternius](https://quaternius.com). Το
+<sub>Η βιβλιοθήκη επίδειξης είναι κυρίως έργα CC0: μοντέλα από το [Poly Haven](https://polyhaven.com) (glTF και USD),
+σαρώσεις από τη [NASA](https://science.nasa.gov/resource/mars-perseverance-rover-3d-model/) και το
+[Smithsonian](https://3d.si.edu), το Flight Helmet από τα
+[δείγματα glTF της Khronos](https://github.com/KhronosGroup/glTF-Sample-Assets), επιφάνειες από το
+[ambientCG](https://ambientcg.com), ήχοι, φύλλα sprite και γραμματοσειρές από το [Kenney](https://kenney.nl) και
+χαρακτήρες με animation από το [Quaternius](https://quaternius.com). Επίσης το
+[Littlest Tokyo](https://www.artstation.com/artwork/1AGwX) του Glen Fox (CC BY 4.0), καθώς και άνθρωποι μαζί με το
+motion capture τους από το [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) (MIT). Το
 `node web/scripts/readme-images.mts` δημιουργεί αυτές τις εικόνες και την κάρτα κοινωνικών δικτύων.</sub>
 
 ## Εγκατάσταση της εφαρμογής επιφάνειας εργασίας

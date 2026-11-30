@@ -26,7 +26,7 @@ serwerze albo aplikacja na własnym komputerze, i to na własność. To coś jak
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/hero-dark.webp">
-  <img alt="Biblioteka Hoard: modele 3D w siatce, a obok otwarta skrzynia ze skarbem w podglądzie 3D, wraz z jej tagami i pobraniami" src="../img/hero-light.webp">
+  <img alt="Biblioteka Hoard: modele 3D w siatce, od największych (zeskanowany klif, kapsuła Apollo 11, statki, Littlest Tokyo), a obok otwarty w podglądzie 3D łazik Perseverance od NASA, wraz z jego tagami i pobraniami" src="../img/hero-light.webp">
 </picture>
 
 ### Wszystko widać, zanim się tego użyje
@@ -38,7 +38,7 @@ razem kadrowane tak samo, więc całą paczkę da się przejrzeć jednym rzutem 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/page-dark.webp">
-  <img alt="Żyrandol na całej stronie: duży widok 3D obok jego danych, tagów, powiązanych tekstur i pobrań" src="../img/page-light.webp">
+  <img alt="Hełm lotniczy na całej stronie: duży widok 3D obok jego danych, tagów, materiałów i pobrań" src="../img/page-light.webp">
 </picture>
 
 Eksplorator siatek rozstawia wszystkie modele znalezione przez wyszukiwanie na jednej podłodze, nad którą można latać:
@@ -52,7 +52,7 @@ pliku staje się osobnym zasobem z ruchomą miniaturą i odtwarza się na swojej
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
-  <img alt="Siatka animacji pokazanych jako ruchome miniatury ich postaci, a obok otwarty i odtwarzany taniec mecha, wraz z jego tagami i pobraniami" src="../img/animation-light.webp">
+  <img alt="Siatka animacji pokazanych jako ruchome miniatury ich postaci, a obok otwarty taniec nagrany metodą motion capture, odtwarzany na kobiecie w garniturze, wraz z jego tagami i pobraniami" src="../img/animation-light.webp">
 </picture>
 
 ### Luźne mapy tekstur stają się materiałami
@@ -129,12 +129,17 @@ przy zamykaniu aplikacji.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/desktop-dark.webp">
-  <img alt="Aplikacja desktopowa Hoard w oknie Windows: modele z biblioteki w siatce, a obok otwarta w podglądzie 3D latarnia, wraz z jej tagami i pobraniami" src="../img/desktop-light.webp">
+  <img alt="Aplikacja desktopowa Hoard w oknie Windows: modele z biblioteki w siatce, a obok otwarte w podglądzie 3D Littlest Tokyo, wraz z jego tagami i pobraniami" src="../img/desktop-light.webp">
 </picture>
 
-<sub>Biblioteka demonstracyjna to grafiki na licencji CC0: modele z [Poly Haven](https://polyhaven.com) (glTF i USD),
-powierzchnie z [ambientCG](https://ambientcg.com), dźwięki, arkusze sprite’ów i fonty z [Kenney](https://kenney.nl) oraz
-animowane postacie z [Quaternius](https://quaternius.com).
+<sub>Biblioteka demonstracyjna to w większości grafiki na licencji CC0: modele z [Poly Haven](https://polyhaven.com)
+(glTF i USD), skany z [NASA](https://science.nasa.gov/resource/mars-perseverance-rover-3d-model/) i ze
+[Smithsonian](https://3d.si.edu), Flight Helmet z
+[przykładów glTF od Khronos](https://github.com/KhronosGroup/glTF-Sample-Assets), powierzchnie z
+[ambientCG](https://ambientcg.com), dźwięki, arkusze sprite’ów i fonty z [Kenney](https://kenney.nl) oraz animowane
+postacie z [Quaternius](https://quaternius.com). Do tego [Littlest Tokyo](https://www.artstation.com/artwork/1AGwX)
+autorstwa Glena Foxa (CC BY 4.0) oraz ludzie i ich motion capture z
+[Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) (MIT).
 `node web/scripts/readme-images.mts` tworzy te obrazy i kartę do mediów społecznościowych.</sub>
 
 ## Instalacja aplikacji desktopowej

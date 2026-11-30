@@ -26,7 +26,7 @@ kendi bilgisayarınızda bir uygulama ve tamamen sizin. Onu ödeme adımı olmay
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/hero-dark.webp">
-  <img alt="Hoard kütüphanesi: bir ızgarada 3B modeller; yanda, etiketleri ve indirmeleriyle birlikte 3B önizlemede açık bir hazine sandığı" src="../img/hero-light.webp">
+  <img alt="Hoard kütüphanesi: bir ızgarada en büyükten başlayarak 3B modeller (taranmış bir uçurum, Apollo 11 kapsülü, gemiler, Littlest Tokyo); yanda, etiketleri ve indirmeleriyle birlikte 3B önizlemede açık NASA’nın Perseverance keşif aracı" src="../img/hero-light.webp">
 </picture>
 
 ### Kullanmadan önce her şeyi görün
@@ -39,7 +39,7 @@ gezdirilebilir.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/page-dark.webp">
-  <img alt="Tam sayfada gösterilen bir avize: bilgilerinin, etiketlerinin, bağlı dokularının ve indirmelerinin yanında büyük bir 3B görünüm" src="../img/page-light.webp">
+  <img alt="Tam sayfada gösterilen bir pilot kaskı: bilgilerinin, etiketlerinin, malzemelerinin ve indirmelerinin yanında büyük bir 3B görünüm" src="../img/page-light.webp">
 </picture>
 
 Örgü gezgini, bir aramanın bulduğu her modeli aralarında uçabileceğiniz tek bir zemine dizer: yakındakiler 3B olarak
@@ -53,7 +53,7 @@ animasyon, hareket eden bir küçük resmi olan ayrı bir varlığa dönüşür 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
-  <img alt="Karakterlerinin hareketli küçük resimleri olarak gösterilen bir animasyon ızgarası; yanda bir mech robotunun dansı, etiketleri ve indirmeleriyle birlikte açık ve oynatılıyor" src="../img/animation-light.webp">
+  <img alt="Karakterlerinin hareketli küçük resimleri olarak gösterilen bir animasyon ızgarası; yanda hareket yakalamayla kaydedilmiş bir dans, etiketleri ve indirmeleriyle birlikte açık ve takım elbiseli bir kadının üzerinde oynatılıyor" src="../img/animation-light.webp">
 </picture>
 
 ### Dağınık doku haritaları malzemeye dönüşür
@@ -130,13 +130,18 @@ iner ve uygulamadan çıktığınızda kurulur.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/desktop-dark.webp">
-  <img alt="Bir Windows penceresinde Hoard masaüstü uygulaması: bir ızgarada kütüphanenin modelleri; yanda, etiketleri ve indirmeleriyle birlikte 3B önizlemede açık bir fener" src="../img/desktop-light.webp">
+  <img alt="Bir Windows penceresinde Hoard masaüstü uygulaması: bir ızgarada kütüphanenin modelleri; yanda, etiketleri ve indirmeleriyle birlikte 3B önizlemede açık Littlest Tokyo" src="../img/desktop-light.webp">
 </picture>
 
-<sub>Tanıtım kütüphanesi CC0 çizimlerden oluşur: [Poly Haven](https://polyhaven.com)’den modeller (glTF ve USD),
+<sub>Tanıtım kütüphanesi çoğunlukla CC0 çizimlerden oluşur: [Poly Haven](https://polyhaven.com)’den modeller (glTF
+ve USD), [NASA](https://science.nasa.gov/resource/mars-perseverance-rover-3d-model/) ve
+[Smithsonian](https://3d.si.edu)’dan taramalar,
+[Khronos glTF örneklerinden](https://github.com/KhronosGroup/glTF-Sample-Assets) Flight Helmet,
 [ambientCG](https://ambientcg.com)’den yüzeyler, [Kenney](https://kenney.nl)’den sesler, sprite sayfaları ile yazı
-tipleri ve [Quaternius](https://quaternius.com)’tan animasyonlu karakterler. Bu resimleri ve sosyal medya kartını
-`node web/scripts/readme-images.mts` oluşturur.</sub>
+tipleri ve [Quaternius](https://quaternius.com)’tan animasyonlu karakterler. Ayrıca Glen Fox’un
+[Littlest Tokyo](https://www.artstation.com/artwork/1AGwX) çalışması (CC BY 4.0) ile
+[Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox)’tan insanlar ve hareket yakalama kayıtları
+(MIT). Bu resimleri ve sosyal medya kartını `node web/scripts/readme-images.mts` oluşturur.</sub>
 
 ## Masaüstü uygulamasının kurulumu
 

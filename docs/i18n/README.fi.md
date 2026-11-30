@@ -26,7 +26,7 @@ tai sovellus omalla tietokoneellasi, ja se on sinun. Ajattele sitä resurssikaup
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/hero-dark.webp">
-  <img alt="Hoard-kirjasto: 3D-malleja ruudukossa ja aarrearkku avoinna 3D-esikatselussa tunnisteidensa ja latausten vieressä" src="../img/hero-light.webp">
+  <img alt="Hoard-kirjasto: 3D-malleja ruudukossa suurimmasta alkaen (skannattu jyrkänne, Apollo 11 -kapseli, laivoja, Littlest Tokyo) ja NASAn Perseverance-mönkijä avoinna 3D-esikatselussa tunnisteidensa ja latausten vieressä" src="../img/hero-light.webp">
 </picture>
 
 ### Näe kaikki ennen kuin käytät sitä
@@ -39,7 +39,7 @@ yhdellä vilkaisulla.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/page-dark.webp">
-  <img alt="Kattokruunu koko sivun näkymässä: suuri 3D-näkymä sen tietojen, tunnisteiden, linkitettyjen tekstuurien ja latausten vieressä" src="../img/page-light.webp">
+  <img alt="Lentäjän kypärä koko sivun näkymässä: suuri 3D-näkymä sen tietojen, tunnisteiden, materiaalien ja latausten vieressä" src="../img/page-light.webp">
 </picture>
 
 Mesh-tutkija asettaa kaikki haun löytämät mallit samalle lattialle, jonka yllä voi lennellä: lähellä olevat latautuvat
@@ -53,7 +53,7 @@ animaatiosta tulee oma resurssinsa, jolla on liikkuva pikkukuva, ja se toistuu o
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
-  <img alt="Ruudukko animaatioita hahmojensa liikkuvina pikkukuvina, ja mecha-robotin tanssi avattuna ja toistumassa tunnisteidensa ja lataustensa vieressä" src="../img/animation-light.webp">
+  <img alt="Ruudukko animaatioita hahmojensa liikkuvina pikkukuvina, ja liikekaappauksella tallennettu tanssi avattuna ja toistumassa jakkupukuisella naisella tunnisteidensa ja lataustensa vieressä" src="../img/animation-light.webp">
 </picture>
 
 ### Irralliset tekstuurikartat muuttuvat materiaaleiksi
@@ -130,12 +130,17 @@ taustalla ja asentuvat, kun sovellus suljetaan.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/desktop-dark.webp">
-  <img alt="Hoardin työpöytäsovellus Windows-ikkunassa: kirjaston mallit ruudukossa ja lyhty avoinna 3D-esikatselussa tunnisteidensa ja latausten vieressä" src="../img/desktop-light.webp">
+  <img alt="Hoardin työpöytäsovellus Windows-ikkunassa: kirjaston mallit ruudukossa ja Littlest Tokyo avoinna 3D-esikatselussa tunnisteidensa ja latausten vieressä" src="../img/desktop-light.webp">
 </picture>
 
-<sub>Esittelykirjaston grafiikka on CC0-lisensoitua: mallit [Poly Havenista](https://polyhaven.com) (glTF ja USD),
-pinnat [ambientCG:stä](https://ambientcg.com), äänet, sprite-arkit ja fontit [Kenneyltä](https://kenney.nl) sekä
-animoidut hahmot [Quaterniukselta](https://quaternius.com).
+<sub>Esittelykirjaston grafiikka on enimmäkseen CC0-lisensoitua: mallit [Poly Havenista](https://polyhaven.com) (glTF ja
+USD), skannaukset [NASAlta](https://science.nasa.gov/resource/mars-perseverance-rover-3d-model/) ja
+[Smithsonianilta](https://3d.si.edu), Flight Helmet
+[Khronosin glTF-esimerkeistä](https://github.com/KhronosGroup/glTF-Sample-Assets), pinnat
+[ambientCG:stä](https://ambientcg.com), äänet, sprite-arkit ja fontit [Kenneyltä](https://kenney.nl) sekä animoidut
+hahmot [Quaterniukselta](https://quaternius.com). Lisäksi Glen Foxin
+[Littlest Tokyo](https://www.artstation.com/artwork/1AGwX) (CC BY 4.0) sekä ihmiset liikekaappauksineen
+[Microsoft Rocketboxista](https://github.com/microsoft/Microsoft-Rocketbox) (MIT).
 `node web/scripts/readme-images.mts` tekee nämä kuvat ja some-kortin.</sub>
 
 ## Työpöytäsovelluksen asennus

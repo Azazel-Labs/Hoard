@@ -26,7 +26,7 @@ app på din egen datamaskin, og det er ditt. Tenk på det som en ressursbutikk u
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/hero-dark.webp">
-  <img alt="Hoard-biblioteket: 3D-modeller i et rutenett, med en åpen skattekiste i 3D-forhåndsvisningen ved siden av taggene og nedlastingene" src="../img/hero-light.webp">
+  <img alt="Hoard-biblioteket: 3D-modeller i et rutenett, de største først (en skannet klippe, Apollo 11-kapselen, skip, Littlest Tokyo), med NASAs Perseverance-rover åpen i 3D-forhåndsvisningen ved siden av taggene og nedlastingene" src="../img/hero-light.webp">
 </picture>
 
 ### Se alt før du bruker det
@@ -38,7 +38,7 @@ så en hel pakke kan skummes med ett blikk.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/page-dark.webp">
-  <img alt="En lysekrone vist på hel side: en stor 3D-visning ved siden av fakta, tagger, koblede teksturer og nedlastinger" src="../img/page-light.webp">
+  <img alt="En flyhjelm vist på hel side: en stor 3D-visning ved siden av fakta, tagger, materialer og nedlastinger" src="../img/page-light.webp">
 </picture>
 
 Mesh-utforskeren legger alle modellene et søk finner, på ett gulv du kan fly rundt over: de som er nær, lastes i 3D,
@@ -52,7 +52,7 @@ egen ressurs, med et miniatyrbilde som beveger seg, og spilles av på figuren si
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
-  <img alt="Et rutenett med animasjoner som bevegelige miniatyrbilder av figurene sine, med en mechs dans åpen og i avspilling ved siden av taggene og nedlastingene" src="../img/animation-light.webp">
+  <img alt="Et rutenett med animasjoner som bevegelige miniatyrbilder av figurene sine, med en motion capture-dans åpen og i avspilling på en kvinne i dress ved siden av taggene og nedlastingene" src="../img/animation-light.webp">
 </picture>
 
 ### Løse teksturkart blir materialer
@@ -126,12 +126,16 @@ bakgrunnen og installeres når du avslutter.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/desktop-dark.webp">
-  <img alt="Hoard-skrivebordsappen i et Windows-vindu: bibliotekets modeller i et rutenett, med en lykt åpen i 3D-forhåndsvisningen ved siden av taggene og nedlastingene" src="../img/desktop-light.webp">
+  <img alt="Hoard-skrivebordsappen i et Windows-vindu: bibliotekets modeller i et rutenett, med Littlest Tokyo åpen i 3D-forhåndsvisningen ved siden av taggene og nedlastingene" src="../img/desktop-light.webp">
 </picture>
 
-<sub>Demobiblioteket er CC0-kunst: modeller fra [Poly Haven](https://polyhaven.com) (glTF og USD), overflater fra
+<sub>Demobiblioteket er stort sett CC0-kunst: modeller fra [Poly Haven](https://polyhaven.com) (glTF og USD), skanninger
+fra [NASA](https://science.nasa.gov/resource/mars-perseverance-rover-3d-model/) og [Smithsonian](https://3d.si.edu),
+Flight Helmet fra [Khronos' glTF-eksempler](https://github.com/KhronosGroup/glTF-Sample-Assets), overflater fra
 [ambientCG](https://ambientcg.com), lyder, spriteark og fonter fra [Kenney](https://kenney.nl), og animerte figurer fra
-[Quaternius](https://quaternius.com).
+[Quaternius](https://quaternius.com). I tillegg [Littlest Tokyo](https://www.artstation.com/artwork/1AGwX) av Glen Fox
+(CC BY 4.0), og mennesker med tilhørende motion capture fra
+[Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) (MIT).
 `node web/scripts/readme-images.mts` lager disse bildene og delingskortet.</sub>
 
 ## Installere skrivebordsappen

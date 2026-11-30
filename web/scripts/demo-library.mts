@@ -1,5 +1,7 @@
 // The demo library: CC0 art (models from Poly Haven, as glTF and USD, surfaces from ambientCG, sounds, sprite sheets
-// and fonts from Kenney and animated characters from Quaternius, both by way of OpenGameArt) fetched into
+// and fonts from Kenney and animated characters from Quaternius, both by way of OpenGameArt), and detailed models to
+// show off with (NASA's and the Smithsonian's scans, Khronos' samples, Littlest Tokyo under CC BY, and Microsoft
+// Rocketbox's people and their motion capture under MIT, each pack with its credit beside it) fetched into
 // target/readme-assets (once; later runs reuse it), and a hoardd filled with it. Both the README's screenshots
 // (readme-images.mts) and the online demo (demo-site.mts) are made from it.
 //
@@ -30,6 +32,8 @@ const MODELS: Record<string, string[]> = {
   'Poly Haven Statues and Plants': [
     'marble_bust_01', 'horse_statue_01', 'concrete_cat_statue', 'potted_plant_04', 'rock_moss_set_02',
   ],
+  // Scans and dense models, the cliff in the millions of triangles.
+  'Poly Haven Scans': ['ship_pinnace', 'dutch_ship_large_01', 'lion_head', 'coastal_cliff_04'],
 }
 /** Poly Haven models that come as their 1k USDC instead. */
 const USD_MODELS = ['Drill_01', 'boombox', 'brass_vase_01', 'Rockingchair_01', 'vintage_video_camera', 'ornate_mirror_01']
@@ -45,13 +49,72 @@ const OPENGAMEART: { pack: string; zip: string; keep: RegExp }[] = [
   { pack: 'Kenney RPG Audio', zip: 'RPGsounds_Kenney.zip', keep: /(\.ogg|license\.txt)$/ },
   { pack: 'Kenney Fonts', zip: 'ken_fonts.zip', keep: /\.(ttf|txt)$/ },
   // Characters as FBX, each with its clips, which Hoard makes animations of their own; the previews become covers.
-  { pack: 'Quaternius Monsters', zip: 'Animated Monster Pack by @Quaternius.zip', keep: /\/(FBX\/[^/]+\.fbx|Preview\.jpg|License\.txt)$/ },
   {
     pack: 'Quaternius Mechs',
     zip: 'animated_mech_pack_-_march_2021.zip',
     keep: /\/(FBX\/[^/]+\.fbx|Textures\/[^/]+\.png|Preview2?\.(jpg|png)|License\.txt)$/,
   },
   { pack: 'Quaternius Farm Animals', zip: 'Farm Animals by @Quaternius.zip', keep: /\/(FBX\/[^/]+\.fbx|License\.txt)$/ },
+]
+
+const KHRONOS = 'https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/e124e8d8d7330a5372bc2b4d00d39a4a9d7997ea/Models'
+const THREE = 'https://raw.githubusercontent.com/mrdoob/three.js/8447d7a023233bc00491e4e656f8d68859fee274/examples/models/gltf'
+const ROCKETBOX = 'https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9'
+const SMITHSONIAN = 'https://3d-api.si.edu/content/document/3d_package:'
+const helmet = ['BaseColor', 'Normal', 'OcclusionRoughMetal'].flatMap((map) =>
+  ['GlassPlastic', 'LeatherParts', 'Lenses', 'MetalParts', 'RubberWood'].map((m) => `FlightHelmet_Materials_${m}Mat_${map}.png`),
+)
+const rocketbox = (avatar: string, code: string, clips: string[]) => ({
+  [`${avatar}/${avatar}.fbx`]: `${ROCKETBOX}/Assets/Avatars/Professions/${avatar}/Export/${avatar}.fbx`,
+  ...Object.fromEntries(
+    ['body_color', 'body_normal', 'body_specular', 'head_color', 'head_normal', 'head_specular', 'opacity_color'].map((t) => [
+      `${avatar}/Textures/${code}_${t}.tga`,
+      `${ROCKETBOX}/Assets/Avatars/Professions/${avatar}/Textures/${code}_${t}.tga`,
+    ]),
+  ),
+  ...Object.fromEntries(
+    clips.map((c) => [`${avatar}/Animations/${c}.fbx`, `${ROCKETBOX}/Assets/Animations/all_animations_max_motextr_static/${c}.max.fbx`]),
+  ),
+})
+/** Detailed models fetched as their makers keep them: each pack's files by where they go in it, a URL or the text of
+ *  the credit or license to file beside them. */
+const SHOWCASE: { pack: string; files: Record<string, string> }[] = [
+  {
+    pack: 'NASA and Smithsonian',
+    files: {
+      'Perseverance Rover.glb':
+        'https://assets.science.nasa.gov/content/dam/science/cds/3d/resources/model/mars-2020-perseverance-rover/Mars%202020%20Perseverance%20Rover.glb',
+      'Apollo 11 Command Module Columbia.glb': `${SMITHSONIAN}d8c6457e-4ebc-11ea-b77f-2e728ce88125/resources/apollo_exterior-150k-4096.glb`,
+      'Credits.txt':
+        'Perseverance Rover: NASA/JPL-Caltech (https://science.nasa.gov/resource/mars-perseverance-rover-3d-model/), not under copyright.\n' +
+        'Apollo 11 Command Module Columbia: Smithsonian National Air and Space Museum (https://3d.si.edu), CC0.\n',
+    },
+  },
+  {
+    pack: 'Khronos glTF Samples',
+    files: {
+      'FlightHelmet/FlightHelmet.gltf': `${KHRONOS}/FlightHelmet/glTF/FlightHelmet.gltf`,
+      'FlightHelmet/FlightHelmet.bin': `${KHRONOS}/FlightHelmet/glTF/FlightHelmet.bin`,
+      ...Object.fromEntries(helmet.map((f) => [`FlightHelmet/${f}`, `${KHRONOS}/FlightHelmet/glTF/${f}`])),
+      'Credits.txt': 'Flight Helmet from the Khronos glTF Sample Assets (https://github.com/KhronosGroup/glTF-Sample-Assets), CC0.\n',
+    },
+  },
+  {
+    pack: 'Littlest Tokyo',
+    files: {
+      'LittlestTokyo.glb': `${THREE}/LittlestTokyo.glb`,
+      'Credits.txt':
+        'Littlest Tokyo by Glen Fox (https://www.artstation.com/artwork/1AGwX), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).\n',
+    },
+  },
+  {
+    pack: 'Microsoft Rocketbox',
+    files: {
+      ...rocketbox('Business_Female_01', 'f014', ['f_dancing_cool', 'f_cheer_01', 'f_claphands_01']),
+      ...rocketbox('Business_Male_01', 'm005', ['m_dancing_silly', 'm_wave_01', 'm_cheer_01']),
+      'LICENSE.md': `${ROCKETBOX}/LICENSE.md`,
+    },
+  },
 ]
 
 async function download(url: string, to: string): Promise<void> {
@@ -93,6 +156,17 @@ export async function fetchArt(): Promise<void> {
     await download(`https://ambientcg.com/get?file=${id}_1K-JPG.zip`, zip)
     const dir = join(cache, 'ambientcg', `${id}_1K-JPG`)
     if (!existsSync(dir) || !readdirSync(dir).length) unzip(zip, dir)
+  }
+  for (const { pack, files } of SHOWCASE) {
+    for (const [path, from] of Object.entries(files)) {
+      const to = join(cache, 'showcase', pack, path)
+      if (from.startsWith('https://')) await download(from, to)
+      else if (!existsSync(to)) {
+        mkdirSync(dirname(to), { recursive: true })
+        writeFileSync(to, from)
+      }
+    }
+    console.log(`fetched ${pack}`)
   }
   for (const k of OPENGAMEART) {
     const zip = join(cache, 'opengameart', k.zip)
@@ -244,6 +318,10 @@ export async function fillLibrary(server: Server): Promise<APIRequestContext> {
   for (const k of OPENGAMEART) {
     const dir = join(cache, 'opengameart', k.zip.replace(/\.zip$/, ''))
     await add(k.pack, () => files(dir).filter((f) => k.keep.test(f.replaceAll('\\', '/'))), dir)
+  }
+  for (const { pack } of SHOWCASE) {
+    const dir = join(cache, 'showcase', pack)
+    await add(pack, () => files(dir), dir)
   }
   await settle(api, ids)
   return api

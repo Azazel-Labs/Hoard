@@ -26,7 +26,7 @@ o una aplicación en tu propio ordenador, y es tuya. Piensa en ella como una tie
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/hero-dark.webp">
-  <img alt="La biblioteca de Hoard: modelos 3D en una cuadrícula, con un cofre del tesoro abierto en la vista previa 3D junto a sus etiquetas y descargas" src="../img/hero-light.webp">
+  <img alt="La biblioteca de Hoard: modelos 3D en una cuadrícula, los más grandes primero (un acantilado escaneado, la cápsula del Apollo 11, barcos, Littlest Tokyo), con el rover Perseverance de la NASA abierto en la vista previa 3D junto a sus etiquetas y descargas" src="../img/hero-light.webp">
 </picture>
 
 ### Míralo todo antes de usarlo
@@ -38,7 +38,7 @@ dibujan en el servidor, encuadradas siempre del mismo modo, para que puedas repa
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/page-dark.webp">
-  <img alt="Una lámpara de araña a página completa: una vista 3D grande junto a sus datos, etiquetas, texturas vinculadas y descargas" src="../img/page-light.webp">
+  <img alt="Un casco de aviador a página completa: una vista 3D grande junto a sus datos, etiquetas, materiales y descargas" src="../img/page-light.webp">
 </picture>
 
 El explorador de mallas reúne todos los modelos que encuentra una búsqueda sobre un mismo suelo para volar entre ellos:
@@ -53,7 +53,7 @@ personaje.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
-  <img alt="Una cuadrícula de animaciones como miniaturas en movimiento de sus personajes, con el baile de un mecha abierto y reproduciéndose junto a sus etiquetas y descargas" src="../img/animation-light.webp">
+  <img alt="Una cuadrícula de animaciones como miniaturas en movimiento de sus personajes, con un baile de captura de movimiento abierto y reproduciéndose sobre una mujer con traje junto a sus etiquetas y descargas" src="../img/animation-light.webp">
 </picture>
 
 ### Los mapas de textura sueltos se convierten en materiales
@@ -130,12 +130,17 @@ nuevas se descargan en segundo plano y se instalan cuando la cierras.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/desktop-dark.webp">
-  <img alt="La aplicación de escritorio de Hoard en una ventana de Windows: los modelos de la biblioteca en una cuadrícula, con un farol abierto en la vista previa 3D junto a sus etiquetas y descargas" src="../img/desktop-light.webp">
+  <img alt="La aplicación de escritorio de Hoard en una ventana de Windows: los modelos de la biblioteca en una cuadrícula, con Littlest Tokyo abierto en la vista previa 3D junto a sus etiquetas y descargas" src="../img/desktop-light.webp">
 </picture>
 
-<sub>La biblioteca de demostración es arte CC0: modelos de [Poly Haven](https://polyhaven.com) (glTF y USD), superficies
-de [ambientCG](https://ambientcg.com), sonidos, hojas de sprites y fuentes de [Kenney](https://kenney.nl) y personajes
-animados de [Quaternius](https://quaternius.com).
+<sub>La biblioteca de demostración es en su mayoría arte CC0: modelos de [Poly Haven](https://polyhaven.com) (glTF y
+USD), escaneos de la [NASA](https://science.nasa.gov/resource/mars-perseverance-rover-3d-model/) y del
+[Smithsonian](https://3d.si.edu), el Flight Helmet de los
+[ejemplos glTF de Khronos](https://github.com/KhronosGroup/glTF-Sample-Assets), superficies de
+[ambientCG](https://ambientcg.com), sonidos, hojas de sprites y fuentes de [Kenney](https://kenney.nl) y personajes
+animados de [Quaternius](https://quaternius.com). También [Littlest Tokyo](https://www.artstation.com/artwork/1AGwX) de
+Glen Fox (CC BY 4.0), y personas con su captura de movimiento de
+[Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) (MIT).
 `node web/scripts/readme-images.mts` crea estas imágenes y la tarjeta para redes sociales.</sub>
 
 ## Instalación de la aplicación de escritorio

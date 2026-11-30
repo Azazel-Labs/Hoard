@@ -26,7 +26,7 @@ sau o aplicație pe propriul calculator și e a dvs. Gândiți-vă la el ca la u
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/hero-dark.webp">
-  <img alt="Biblioteca Hoard: modele 3D într-o grilă, cu un cufăr cu comori deschis în previzualizarea 3D, lângă etichetele și descărcările sale" src="../img/hero-light.webp">
+  <img alt="Biblioteca Hoard: modele 3D într-o grilă, cele mai mari primele (o faleză scanată, capsula Apollo 11, nave, Littlest Tokyo), cu roverul Perseverance al NASA deschis în previzualizarea 3D, lângă etichetele și descărcările sale" src="../img/hero-light.webp">
 </picture>
 
 ### Vedeți totul înainte de a-l folosi
@@ -38,7 +38,7 @@ headless, iar pachetele Unreal arată ce a salvat editorul despre ele, fără Un
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/page-dark.webp">
-  <img alt="Un candelabru afișat pe toată pagina: o vizualizare 3D mare lângă datele, etichetele, texturile legate și descărcările sale" src="../img/page-light.webp">
+  <img alt="O cască de pilot afișată pe toată pagina: o vizualizare 3D mare lângă datele, etichetele, materialele și descărcările sale" src="../img/page-light.webp">
 </picture>
 
 Exploratorul de mesh-uri așază pe o singură podea fiecare model găsit de o căutare, ca să puteți zbura printre ele: cele
@@ -52,7 +52,7 @@ animație dintr-un fișier devine o resursă de sine stătătoare, cu o miniatur
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
-  <img alt="O grilă de animații afișate ca miniaturi animate ale personajelor lor, cu dansul unui robot mecha deschis și redat lângă etichetele și descărcările sale" src="../img/animation-light.webp">
+  <img alt="O grilă de animații afișate ca miniaturi animate ale personajelor lor, cu un dans înregistrat prin captură de mișcare deschis și redat pe o femeie în costum, lângă etichetele și descărcările sale" src="../img/animation-light.webp">
 </picture>
 
 ### Hărțile de textură răzlețe devin materiale
@@ -129,12 +129,17 @@ noi se descarcă în fundal și se instalează când închideți aplicația.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/desktop-dark.webp">
-  <img alt="Aplicația desktop Hoard într-o fereastră Windows: modelele bibliotecii într-o grilă, cu un felinar deschis în previzualizarea 3D, lângă etichetele și descărcările sale" src="../img/desktop-light.webp">
+  <img alt="Aplicația desktop Hoard într-o fereastră Windows: modelele bibliotecii într-o grilă, cu Littlest Tokyo deschis în previzualizarea 3D, lângă etichetele și descărcările sale" src="../img/desktop-light.webp">
 </picture>
 
-<sub>Biblioteca demonstrativă conține grafică CC0: modele de pe [Poly Haven](https://polyhaven.com) (glTF și USD),
-suprafețe de pe [ambientCG](https://ambientcg.com), sunete, foi de sprite-uri și fonturi de la
-[Kenney](https://kenney.nl) și personaje animate de la [Quaternius](https://quaternius.com).
+<sub>Biblioteca demonstrativă conține în mare parte grafică CC0: modele de pe [Poly Haven](https://polyhaven.com)
+(glTF și USD), scanări de la [NASA](https://science.nasa.gov/resource/mars-perseverance-rover-3d-model/) și de la
+[Smithsonian](https://3d.si.edu), casca Flight Helmet din
+[exemplele glTF Khronos](https://github.com/KhronosGroup/glTF-Sample-Assets), suprafețe de pe
+[ambientCG](https://ambientcg.com), sunete, foi de sprite-uri și fonturi de la [Kenney](https://kenney.nl) și
+personaje animate de la [Quaternius](https://quaternius.com). Pe lângă acestea,
+[Littlest Tokyo](https://www.artstation.com/artwork/1AGwX) de Glen Fox (CC BY 4.0) și oameni împreună cu mișcările
+lor capturate de la [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) (MIT).
 `node web/scripts/readme-images.mts` creează aceste imagini și cardul pentru rețelele sociale.</sub>
 
 ## Instalarea aplicației desktop

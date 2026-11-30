@@ -25,7 +25,7 @@ Hoard가 일을 시작합니다. 모델은 텍스처와 함께 3D로 돌아가�
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/hero-dark.webp">
-  <img alt="Hoard 라이브러리: 3D 모델이 그리드로 표시되고, 3D 미리보기에서 열린 보물 상자 옆에 태그와 다운로드가 보입니다" src="../img/hero-light.webp">
+  <img alt="Hoard 라이브러리: 3D 모델이 큰 것부터 그리드로 표시되고(스캔한 절벽, Apollo 11 캡슐, 배, Littlest Tokyo), 3D 미리보기에서 열린 NASA의 Perseverance 로버 옆에 태그와 다운로드가 보입니다" src="../img/hero-light.webp">
 </picture>
 
 ### 쓰기 전에 모든 것을 확인하세요
@@ -37,7 +37,7 @@ Hoard가 일을 시작합니다. 모델은 텍스처와 함께 3D로 돌아가�
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/page-dark.webp">
-  <img alt="전체 페이지로 표시된 샹들리에: 큰 3D 뷰 옆에 정보, 태그, 연결된 텍스처, 다운로드가 있습니다" src="../img/page-light.webp">
+  <img alt="전체 페이지로 표시된 비행 헬멧: 큰 3D 뷰 옆에 정보, 태그, 머티리얼, 다운로드가 있습니다" src="../img/page-light.webp">
 </picture>
 
 메시 탐색기는 검색에서 찾은 모든 모델을 하나의 바닥 위에 늘어놓아 그 사이를 날아다닐 수 있게 합니다. 가까운 모델은 3D로 불러오고, 애니메이션이 있는 캐릭터는 움직이며, 멀리 있는
@@ -50,7 +50,7 @@ Hoard가 일을 시작합니다. 모델은 텍스처와 함께 3D로 돌아가�
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
-  <img alt="캐릭터가 움직이는 썸네일로 표시된 애니메이션 그리드: 열린 메카의 댄스 애니메이션이 태그와 다운로드 옆에서 재생되고 있습니다" src="../img/animation-light.webp">
+  <img alt="캐릭터가 움직이는 썸네일로 표시된 애니메이션 그리드: 열린 모션 캡처 댄스 애니메이션이 태그와 다운로드 옆에서 정장 차림의 여성 캐릭터로 재생되고 있습니다" src="../img/animation-light.webp">
 </picture>
 
 ### 흩어진 텍스처 맵이 머티리얼로
@@ -122,12 +122,15 @@ Hoard는 모든 것에 오프라인으로 직접 태그를 붙입니다. `tileab
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/desktop-dark.webp">
-  <img alt="Windows 창에서 실행한 Hoard 데스크톱 앱: 라이브러리의 모델이 그리드로 표시되고, 3D 미리보기에서 열린 랜턴 옆에 태그와 다운로드가 보입니다" src="../img/desktop-light.webp">
+  <img alt="Windows 창에서 실행한 Hoard 데스크톱 앱: 라이브러리의 모델이 그리드로 표시되고, 3D 미리보기에서 열린 Littlest Tokyo 옆에 태그와 다운로드가 보입니다" src="../img/desktop-light.webp">
 </picture>
 
-<sub>데모 라이브러리는 CC0 작품입니다. 모델은 [Poly Haven](https://polyhaven.com)(glTF 및 USD), 표면은
+<sub>데모 라이브러리는 대부분 CC0 작품입니다. 모델은 [Poly Haven](https://polyhaven.com)(glTF 및 USD), 스캔은
+[NASA](https://science.nasa.gov/resource/mars-perseverance-rover-3d-model/)와 [스미소니언](https://3d.si.edu),
+Flight Helmet은 [Khronos glTF 샘플](https://github.com/KhronosGroup/glTF-Sample-Assets), 표면은
 [ambientCG](https://ambientcg.com), 사운드, 스프라이트 시트, 글꼴은 [Kenney](https://kenney.nl), 애니메이션 캐릭터는
-[Quaternius](https://quaternius.com)에서 가져왔습니다.
+[Quaternius](https://quaternius.com)에서 가져왔습니다. 그 밖에 Glen Fox의 [Littlest Tokyo](https://www.artstation.com/artwork/1AGwX)(CC BY 4.0)와
+[Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox)(MIT)의 인물과 모션 캡처도 사용합니다.
 `node web/scripts/readme-images.mts`가 이 그림들과 소셜 카드를 만듭니다.</sub>
 
 ## 데스크톱 앱 설치

@@ -26,7 +26,7 @@ på din egen computer, og det er dit. Tænk på det som en asset-butik uden kass
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/hero-dark.webp">
-  <img alt="Hoard-biblioteket: 3D-modeller i et gitter, med en åben skattekiste i 3D-forhåndsvisningen ved siden af dens tags og downloads" src="../img/hero-light.webp">
+  <img alt="Hoard-biblioteket: 3D-modeller i et gitter, de største først (en scannet klippe, Apollo 11-kapslen, skibe, Littlest Tokyo), med NASA's Perseverance-rover åben i 3D-forhåndsvisningen ved siden af dens tags og downloads" src="../img/hero-light.webp">
 </picture>
 
 ### Se alt, før du bruger det
@@ -38,7 +38,7 @@ måde hver gang, så en hel pakke kan skimmes med et enkelt blik.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/page-dark.webp">
-  <img alt="En lysekrone vist på hele siden: en stor 3D-visning ved siden af dens fakta, tags, tilknyttede teksturer og downloads" src="../img/page-light.webp">
+  <img alt="En flyverhjelm vist på hele siden: en stor 3D-visning ved siden af dens fakta, tags, materialer og downloads" src="../img/page-light.webp">
 </picture>
 
 Mesh-udforskeren stiller alle de modeller, en søgning finder, op på ét gulv, som du kan flyve rundt over: dem tæt på
@@ -52,7 +52,7 @@ bliver sit eget asset med en miniature, der bevæger sig, og afspilles på sin f
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
-  <img alt="Et gitter af animationer som bevægelige miniaturer af deres figurer, med en mechs dans åben og i gang ved siden af dens tags og downloads" src="../img/animation-light.webp">
+  <img alt="Et gitter af animationer som bevægelige miniaturer af deres figurer, med en dans optaget med motion capture åben og i gang på en kvinde i jakkesæt ved siden af dens tags og downloads" src="../img/animation-light.webp">
 </picture>
 
 ### Løse teksturmaps bliver til materialer
@@ -126,12 +126,17 @@ installeres, når den afsluttes.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/desktop-dark.webp">
-  <img alt="Hoard-desktopappen i et Windows-vindue: bibliotekets modeller i et gitter, med en lanterne åben i 3D-forhåndsvisningen ved siden af dens tags og downloads" src="../img/desktop-light.webp">
+  <img alt="Hoard-desktopappen i et Windows-vindue: bibliotekets modeller i et gitter, med Littlest Tokyo åben i 3D-forhåndsvisningen ved siden af dens tags og downloads" src="../img/desktop-light.webp">
 </picture>
 
-<sub>Demobiblioteket er CC0-grafik: modeller fra [Poly Haven](https://polyhaven.com) (glTF og USD), overflader fra
+<sub>Demobiblioteket er overvejende CC0-grafik: modeller fra [Poly Haven](https://polyhaven.com) (glTF og USD),
+scanninger fra [NASA](https://science.nasa.gov/resource/mars-perseverance-rover-3d-model/) og
+[Smithsonian](https://3d.si.edu), Flight Helmet fra
+[Khronos' glTF-eksempler](https://github.com/KhronosGroup/glTF-Sample-Assets), overflader fra
 [ambientCG](https://ambientcg.com), lyde, sprite-ark og skrifttyper fra [Kenney](https://kenney.nl) og animerede figurer
-fra [Quaternius](https://quaternius.com).
+fra [Quaternius](https://quaternius.com). Desuden [Littlest Tokyo](https://www.artstation.com/artwork/1AGwX) af Glen Fox
+(CC BY 4.0) samt mennesker og deres motion capture fra
+[Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) (MIT).
 `node web/scripts/readme-images.mts` laver disse billeder og det sociale kort.</sub>
 
 ## Installation af desktopappen

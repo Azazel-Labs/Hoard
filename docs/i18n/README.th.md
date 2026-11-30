@@ -21,7 +21,7 @@ Hoard คือคลังแอสเซ็ตเกมที่คุณโ�
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/hero-dark.webp">
-  <img alt="คลังของ Hoard: โมเดล 3 มิติเรียงเป็นตาราง พร้อมหีบสมบัติที่เปิดอยู่ในตัวอย่าง 3 มิติ ข้างแท็กและการดาวน์โหลดของหีบนั้น" src="../img/hero-light.webp">
+  <img alt="คลังของ Hoard: โมเดล 3 มิติเรียงเป็นตาราง เริ่มจากชิ้นที่ใหญ่ที่สุด (หน้าผาที่สแกนมา แคปซูล Apollo 11 เรือ Littlest Tokyo) พร้อมยานสำรวจ Perseverance ของ NASA ที่เปิดอยู่ในตัวอย่าง 3 มิติ ข้างแท็กและการดาวน์โหลดของยานนั้น" src="../img/hero-light.webp">
 </picture>
 
 ### ดูทุกอย่างก่อนนำไปใช้
@@ -30,7 +30,7 @@ Hoard คือคลังแอสเซ็ตเกมที่คุณโ�
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/page-dark.webp">
-  <img alt="โคมระย้าที่แสดงเต็มหน้า: มุมมอง 3 มิติขนาดใหญ่ข้างข้อมูล แท็ก เท็กซ์เจอร์ที่เชื่อมโยง และการดาวน์โหลดของโคมนั้น" src="../img/page-light.webp">
+  <img alt="หมวกนักบินที่แสดงเต็มหน้า: มุมมอง 3 มิติขนาดใหญ่ข้างข้อมูล แท็ก แมทีเรียล และการดาวน์โหลดของหมวกนั้น" src="../img/page-light.webp">
 </picture>
 
 ตัวสำรวจเมชวางโมเดลทุกตัวที่ค้นเจอไว้บนพื้นเดียวกันให้บินชมได้ โมเดลที่อยู่ใกล้จะโหลดเป็น 3 มิติ ตัวละครที่มีแอนิเมชันจะขยับไปมา ส่วนโมเดลที่อยู่ไกลจะแสดงเป็นภาพย่อแทน แอนิเมชันแต่ละรายการในไฟล์จะกลายเป็นแอสเซ็ตของตัวเอง มีภาพย่อที่เคลื่อนไหวได้ และเล่นบนตัวละครของมัน
@@ -42,7 +42,7 @@ Hoard คือคลังแอสเซ็ตเกมที่คุณโ�
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
-  <img alt="ตารางแอนิเมชันที่แสดงเป็นภาพย่อเคลื่อนไหวของตัวละคร พร้อมท่าเต้นของหุ่นยนต์เมคที่เปิดเล่นอยู่ข้างแท็กและการดาวน์โหลดของท่านั้น" src="../img/animation-light.webp">
+  <img alt="ตารางแอนิเมชันที่แสดงเป็นภาพย่อเคลื่อนไหวของตัวละคร พร้อมท่าเต้นที่บันทึกด้วยโมชันแคปเจอร์ซึ่งเปิดเล่นอยู่บนผู้หญิงในชุดสูท ข้างแท็กและการดาวน์โหลดของท่านั้น" src="../img/animation-light.webp">
 </picture>
 
 ### แมปเท็กซ์เจอร์ที่กระจัดกระจายกลายเป็นแมทีเรียล
@@ -98,10 +98,10 @@ Hoard ติดแท็กทุกอย่างเองแบบออฟ�
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/desktop-dark.webp">
-  <img alt="แอปเดสก์ท็อป Hoard ในหน้าต่าง Windows: โมเดลในคลังเรียงเป็นตาราง พร้อมตะเกียงที่เปิดอยู่ในตัวอย่าง 3 มิติ ข้างแท็กและการดาวน์โหลดของตะเกียงนั้น" src="../img/desktop-light.webp">
+  <img alt="แอปเดสก์ท็อป Hoard ในหน้าต่าง Windows: โมเดลในคลังเรียงเป็นตาราง พร้อม Littlest Tokyo ที่เปิดอยู่ในตัวอย่าง 3 มิติ ข้างแท็กและการดาวน์โหลดของโมเดลนั้น" src="../img/desktop-light.webp">
 </picture>
 
-<sub>คลังตัวอย่างเป็นงานศิลป์ CC0: โมเดลจาก [Poly Haven](https://polyhaven.com) (glTF และ USD) พื้นผิวจาก [ambientCG](https://ambientcg.com) เสียง แผ่นสไปรต์ และฟอนต์จาก [Kenney](https://kenney.nl) และตัวละครที่มีแอนิเมชันจาก [Quaternius](https://quaternius.com) คำสั่ง `node web/scripts/readme-images.mts` ใช้สร้างภาพเหล่านี้และการ์ดโซเชียล</sub>
+<sub>คลังตัวอย่างส่วนใหญ่เป็นงานศิลป์ CC0: โมเดลจาก [Poly Haven](https://polyhaven.com) (glTF และ USD) งานสแกนจาก [NASA](https://science.nasa.gov/resource/mars-perseverance-rover-3d-model/) และ [Smithsonian](https://3d.si.edu) Flight Helmet จาก [ตัวอย่าง glTF ของ Khronos](https://github.com/KhronosGroup/glTF-Sample-Assets) พื้นผิวจาก [ambientCG](https://ambientcg.com) เสียง แผ่นสไปรต์ และฟอนต์จาก [Kenney](https://kenney.nl) และตัวละครที่มีแอนิเมชันจาก [Quaternius](https://quaternius.com) นอกจากนี้ยังมี [Littlest Tokyo](https://www.artstation.com/artwork/1AGwX) โดย Glen Fox (CC BY 4.0) และโมเดลคนพร้อมข้อมูลโมชันแคปเจอร์จาก [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) (MIT) คำสั่ง `node web/scripts/readme-images.mts` ใช้สร้างภาพเหล่านี้และการ์ดโซเชียล</sub>
 
 ## ติดตั้งแอปเดสก์ท็อป
 

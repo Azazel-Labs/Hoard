@@ -25,7 +25,7 @@ bediener, of 'n toep op jou eie rekenaar, en dit is joune. Dink daaraan as 'n ba
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/hero-dark.webp">
-  <img alt="Die Hoard-biblioteek: 3D-modelle in 'n rooster, met 'n oop skatkis in die 3D-voorskou langs sy etikette en aflaaie" src="../img/hero-light.webp">
+  <img alt="Die Hoard-biblioteek: 3D-modelle in 'n rooster, die grootstes eerste ('n geskandeerde krans, die Apollo 11-kapsule, skepe, Littlest Tokyo), met NASA se Perseverance-rover oop in die 3D-voorskou langs sy etikette en aflaaie" src="../img/hero-light.webp">
 </picture>
 
 ### Sien alles voordat jy dit gebruik
@@ -37,7 +37,7 @@ bediener geteken, elke keer op dieselfde manier geraam, sodat jy 'n hele pak in 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/page-dark.webp">
-  <img alt="'n Kandelaar op 'n volle bladsy: 'n groot 3D-aansig langs sy feite, etikette, gekoppelde teksture en aflaaie" src="../img/page-light.webp">
+  <img alt="'n Vlieghelm op 'n volle bladsy: 'n groot 3D-aansig langs sy feite, etikette, materiale en aflaaie" src="../img/page-light.webp">
 </picture>
 
 Die maasverkenner sit elke model wat 'n soektog vind op een vloer neer waaroor jy kan vlieg: dié naby word in 3D gelaai,
@@ -51,7 +51,7 @@ op sy eie, met 'n duimnaelskets wat beweeg, en speel op sy karakter.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
-  <img alt="'n Rooster animasies as bewegende duimnaelskete van hul karakters, met 'n mech-robot se dans oop en aan die speel langs sy etikette en aflaaie" src="../img/animation-light.webp">
+  <img alt="'n Rooster animasies as bewegende duimnaelskete van hul karakters, met 'n dans uit bewegingsvaslegging oop en aan die speel op 'n vrou in 'n pak langs sy etikette en aflaaie" src="../img/animation-light.webp">
 </picture>
 
 ### Los tekstuurkaarte word materiale
@@ -125,12 +125,16 @@ weergawes laai in die agtergrond af en word geïnstalleer wanneer dit toemaak.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/desktop-dark.webp">
-  <img alt="Die Hoard-rekenaartoep in 'n Windows-venster: die biblioteek se modelle in 'n rooster, met 'n lantern oop in die 3D-voorskou langs sy etikette en aflaaie" src="../img/desktop-light.webp">
+  <img alt="Die Hoard-rekenaartoep in 'n Windows-venster: die biblioteek se modelle in 'n rooster, met Littlest Tokyo oop in die 3D-voorskou langs sy etikette en aflaaie" src="../img/desktop-light.webp">
 </picture>
 
-<sub>Die demobiblioteek is CC0-kuns: modelle van [Poly Haven](https://polyhaven.com) (glTF en USD), oppervlakke van
+<sub>Die demobiblioteek is meestal CC0-kuns: modelle van [Poly Haven](https://polyhaven.com) (glTF en USD), skanderings
+van [NASA](https://science.nasa.gov/resource/mars-perseverance-rover-3d-model/) en die [Smithsonian](https://3d.si.edu),
+die Flight Helmet uit die [Khronos glTF-voorbeelde](https://github.com/KhronosGroup/glTF-Sample-Assets), oppervlakke van
 [ambientCG](https://ambientcg.com), klanke, sprite-blaaie en lettertipes van [Kenney](https://kenney.nl), en geanimeerde
-karakters van [Quaternius](https://quaternius.com).
+karakters van [Quaternius](https://quaternius.com). Ook [Littlest Tokyo](https://www.artstation.com/artwork/1AGwX) deur
+Glen Fox (CC BY 4.0), en mense en hul bewegingsvaslegging van
+[Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) (MIT).
 `node web/scripts/readme-images.mts` maak hierdie prente en die sosiale kaart.</sub>
 
 ## Installeer die rekenaartoep

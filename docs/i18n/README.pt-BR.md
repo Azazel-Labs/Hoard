@@ -26,7 +26,7 @@ um app no seu próprio computador, e ele é seu. Pense nele como uma loja de ass
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/hero-dark.webp">
-  <img alt="A biblioteca do Hoard: modelos 3D em uma grade, com um baú do tesouro aberto na prévia 3D ao lado das tags e dos downloads dele" src="../img/hero-light.webp">
+  <img alt="A biblioteca do Hoard: modelos 3D em uma grade, dos maiores para os menores (um penhasco escaneado, a cápsula da Apollo 11, navios, Littlest Tokyo), com o rover Perseverance da NASA aberto na prévia 3D ao lado das tags e dos downloads dele" src="../img/hero-light.webp">
 </picture>
 
 ### Veja tudo antes de usar
@@ -38,7 +38,7 @@ enquadradas sempre do mesmo jeito, para que um pacote inteiro possa ser visto de
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/page-dark.webp">
-  <img alt="Um lustre em página inteira: uma grande visualização 3D ao lado dos dados, das tags, das texturas vinculadas e dos downloads dele" src="../img/page-light.webp">
+  <img alt="Um capacete de piloto em página inteira: uma grande visualização 3D ao lado dos dados, das tags, dos materiais e dos downloads dele" src="../img/page-light.webp">
 </picture>
 
 O explorador de malhas coloca todos os modelos que uma busca encontra em um único piso para você voar entre eles: os que
@@ -52,7 +52,7 @@ animação de um arquivo vira um asset próprio, com uma miniatura que se mexe, 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
-  <img alt="Uma grade de animações como miniaturas animadas dos seus personagens, com a dança de um mecha aberta e sendo reproduzida ao lado das tags e dos downloads dela" src="../img/animation-light.webp">
+  <img alt="Uma grade de animações como miniaturas animadas dos seus personagens, com uma dança em captura de movimento aberta e sendo reproduzida em uma mulher de terno ao lado das tags e dos downloads dela" src="../img/animation-light.webp">
 </picture>
 
 ### Mapas de textura soltos viram materiais
@@ -129,12 +129,17 @@ plano e instaladas quando você o fecha.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/desktop-dark.webp">
-  <img alt="O app de desktop do Hoard em uma janela do Windows: os modelos da biblioteca em uma grade, com uma lanterna aberta na prévia 3D ao lado das tags e dos downloads dela" src="../img/desktop-light.webp">
+  <img alt="O app de desktop do Hoard em uma janela do Windows: os modelos da biblioteca em uma grade, com Littlest Tokyo aberto na prévia 3D ao lado das tags e dos downloads dele" src="../img/desktop-light.webp">
 </picture>
 
-<sub>A biblioteca de demonstração é arte CC0: modelos do [Poly Haven](https://polyhaven.com) (glTF e USD), superfícies do
+<sub>A biblioteca de demonstração é quase toda arte CC0: modelos do [Poly Haven](https://polyhaven.com) (glTF e USD),
+escaneamentos da [NASA](https://science.nasa.gov/resource/mars-perseverance-rover-3d-model/) e do
+[Smithsonian](https://3d.si.edu), o Flight Helmet dos
+[exemplos de glTF da Khronos](https://github.com/KhronosGroup/glTF-Sample-Assets), superfícies do
 [ambientCG](https://ambientcg.com), sons, folhas de sprites e fontes do [Kenney](https://kenney.nl) e personagens
-animados do [Quaternius](https://quaternius.com).
+animados do [Quaternius](https://quaternius.com). Também [Littlest Tokyo](https://www.artstation.com/artwork/1AGwX), de
+Glen Fox (CC BY 4.0), e pessoas com suas capturas de movimento do
+[Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) (MIT).
 `node web/scripts/readme-images.mts` gera estas imagens e o cartão social.</sub>
 
 ## Instalar o app de desktop

@@ -26,7 +26,7 @@ vagy egy alkalmazás a saját számítógépén, és az az Öné. Olyan, mint eg
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/hero-dark.webp">
-  <img alt="A Hoard könyvtára: 3D-modellek rácsban, a 3D-előnézetben egy nyitott kincsesláda a címkéi és letöltései mellett" src="../img/hero-light.webp">
+  <img alt="A Hoard könyvtára: 3D-modellek rácsban, elöl a legnagyobbak (egy beszkennelt sziklafal, az Apollo 11 kapszulája, hajók, a Littlest Tokyo), a 3D-előnézetben pedig a NASA Perseverance marsjárója a címkéi és letöltései mellett" src="../img/hero-light.webp">
 </picture>
 
 ### Lásson mindent, mielőtt használja
@@ -38,7 +38,7 @@ bélyegképeket a szerver rajzolja, mindig ugyanúgy keretezve, így egy teljes 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/page-dark.webp">
-  <img alt="Egy csillár teljes oldalas nézetben: nagy 3D-nézet az adatai, címkéi, kapcsolt textúrái és letöltései mellett" src="../img/page-light.webp">
+  <img alt="Egy repülősisak teljes oldalas nézetben: nagy 3D-nézet az adatai, címkéi, anyagai és letöltései mellett" src="../img/page-light.webp">
 </picture>
 
 A hálóböngésző egy keresés összes modelljét egyetlen padlóra állítja, amely fölött körbe lehet repülni: a közeliek
@@ -52,7 +52,7 @@ animációja önálló asset lesz, mozgó bélyegképpel, és a saját karakter�
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
-  <img alt="Animációk rácsa a karaktereik mozgó bélyegképeiként, egy mecha robot megnyitott, éppen lejátszódó táncával a címkéi és letöltései mellett" src="../img/animation-light.webp">
+  <img alt="Animációk rácsa a karaktereik mozgó bélyegképeiként, egy megnyitott, mozgásrögzítéssel felvett tánccal, amelyet egy kosztümös nő ad elő a címkéi és letöltései mellett" src="../img/animation-light.webp">
 </picture>
 
 ### A különálló textúratérképekből anyagok lesznek
@@ -129,13 +129,18 @@ háttérben töltődnek le, és kilépéskor települnek.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/desktop-dark.webp">
-  <img alt="A Hoard asztali alkalmazása egy Windows-ablakban: a könyvtár modelljei rácsban, a 3D-előnézetben egy lámpás a címkéi és letöltései mellett" src="../img/desktop-light.webp">
+  <img alt="A Hoard asztali alkalmazása egy Windows-ablakban: a könyvtár modelljei rácsban, a 3D-előnézetben a Littlest Tokyo a címkéi és letöltései mellett" src="../img/desktop-light.webp">
 </picture>
 
-<sub>A bemutatókönyvtár CC0 grafikákból áll: modellek a [Poly Havenről](https://polyhaven.com) (glTF és USD), felületek
-az [ambientCG-ről](https://ambientcg.com), hangok, spritelapok és betűtípusok a [Kenneytől](https://kenney.nl), animált
-karakterek pedig a [Quaterniustól](https://quaternius.com). A `node web/scripts/readme-images.mts` készíti ezeket a
-képeket és a közösségimédia-kártyát.</sub>
+<sub>A bemutatókönyvtár többnyire CC0 grafikákból áll: modellek a [Poly Havenről](https://polyhaven.com) (glTF és USD),
+szkennelt modellek a [NASA-tól](https://science.nasa.gov/resource/mars-perseverance-rover-3d-model/) és a
+[Smithsoniantól](https://3d.si.edu), a Flight Helmet a
+[Khronos glTF-mintái](https://github.com/KhronosGroup/glTF-Sample-Assets) közül, felületek az
+[ambientCG-ről](https://ambientcg.com), hangok, spritelapok és betűtípusok a [Kenneytől](https://kenney.nl), animált
+karakterek pedig a [Quaterniustól](https://quaternius.com). Emellett Glen Fox
+[Littlest Tokyo](https://www.artstation.com/artwork/1AGwX) című munkája (CC BY 4.0), valamint emberek és
+mozgásrögzítéseik a [Microsoft Rocketboxból](https://github.com/microsoft/Microsoft-Rocketbox) (MIT). A
+`node web/scripts/readme-images.mts` készíti ezeket a képeket és a közösségimédia-kártyát.</sub>
 
 ## Az asztali alkalmazás telepítése
 

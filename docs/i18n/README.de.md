@@ -26,7 +26,7 @@ oder eine App auf Ihrem eigenen Computer, und es gehört Ihnen. Stellen Sie es s
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/hero-dark.webp">
-  <img alt="Die Hoard-Bibliothek: 3D-Modelle in einem Raster, daneben eine geöffnete Schatztruhe in der 3D-Vorschau mit ihren Tags und Downloads" src="../img/hero-light.webp">
+  <img alt="Die Hoard-Bibliothek: 3D-Modelle in einem Raster, die größten zuerst (eine gescannte Klippe, die Apollo-11-Kapsel, Schiffe, Littlest Tokyo), daneben der geöffnete Perseverance-Rover der NASA in der 3D-Vorschau mit seinen Tags und Downloads" src="../img/hero-light.webp">
 </picture>
 
 ### Alles sehen, bevor Sie es verwenden
@@ -38,7 +38,7 @@ gezeichnet, jedes Mal gleich gerahmt, sodass sich ein ganzes Paket auf einen Bli
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/page-dark.webp">
-  <img alt="Ein Kronleuchter auf einer ganzen Seite: eine große 3D-Ansicht neben seinen Eckdaten, Tags, verknüpften Texturen und Downloads" src="../img/page-light.webp">
+  <img alt="Ein Fliegerhelm auf einer ganzen Seite: eine große 3D-Ansicht neben seinen Eckdaten, Tags, Materialien und Downloads" src="../img/page-light.webp">
 </picture>
 
 Der Mesh-Explorer stellt alle Modelle, die eine Suche findet, auf einen gemeinsamen Boden, über den Sie hinwegfliegen:
@@ -53,7 +53,7 @@ Figur abgespielt.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
-  <img alt="Ein Raster aus Animationen als bewegte Vorschaubilder ihrer Figuren, mit dem geöffneten Tanz eines Mechs, der neben seinen Tags und Downloads abgespielt wird" src="../img/animation-light.webp">
+  <img alt="Ein Raster aus Animationen als bewegte Vorschaubilder ihrer Figuren, mit einem geöffneten, per Motion Capture aufgenommenen Tanz, der neben seinen Tags und Downloads auf einer Frau im Hosenanzug abgespielt wird" src="../img/animation-light.webp">
 </picture>
 
 ### Lose Textur-Maps werden zu Materialien
@@ -130,13 +130,18 @@ Schlüsselbund des Systems. Neue Versionen werden im Hintergrund heruntergeladen
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/desktop-dark.webp">
-  <img alt="Die Hoard-Desktop-App in einem Windows-Fenster: die Modelle der Bibliothek in einem Raster, daneben eine geöffnete Laterne in der 3D-Vorschau mit ihren Tags und Downloads" src="../img/desktop-light.webp">
+  <img alt="Die Hoard-Desktop-App in einem Windows-Fenster: die Modelle der Bibliothek in einem Raster, daneben das geöffnete Littlest Tokyo in der 3D-Vorschau mit seinen Tags und Downloads" src="../img/desktop-light.webp">
 </picture>
 
-<sub>Die Demo-Bibliothek besteht aus CC0-Kunst: Modelle von [Poly Haven](https://polyhaven.com) (glTF und USD),
-Oberflächen von [ambientCG](https://ambientcg.com), Sounds, Spritesheets und Schriften von [Kenney](https://kenney.nl)
-sowie animierte Figuren von [Quaternius](https://quaternius.com). `node web/scripts/readme-images.mts` erstellt diese
-Bilder und die Social-Media-Karte.</sub>
+<sub>Die Demo-Bibliothek besteht größtenteils aus CC0-Kunst: Modelle von [Poly Haven](https://polyhaven.com) (glTF und
+USD), Scans der [NASA](https://science.nasa.gov/resource/mars-perseverance-rover-3d-model/) und des
+[Smithsonian](https://3d.si.edu), der Flight Helmet aus den
+[glTF-Beispielen von Khronos](https://github.com/KhronosGroup/glTF-Sample-Assets), Oberflächen von
+[ambientCG](https://ambientcg.com), Sounds, Spritesheets und Schriften von [Kenney](https://kenney.nl) sowie animierte
+Figuren von [Quaternius](https://quaternius.com). Dazu [Littlest Tokyo](https://www.artstation.com/artwork/1AGwX) von
+Glen Fox (CC BY 4.0) und Menschen samt ihren Motion-Capture-Aufnahmen aus
+[Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) (MIT). `node web/scripts/readme-images.mts`
+erstellt diese Bilder und die Social-Media-Karte.</sub>
 
 ## Installation der Desktop-App
 

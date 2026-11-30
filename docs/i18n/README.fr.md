@@ -27,7 +27,7 @@ ressources sans passage en caisse.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/hero-dark.webp">
-  <img alt="La bibliothèque Hoard : des modèles 3D en grille, avec un coffre au trésor ouvert dans l’aperçu 3D à côté de ses étiquettes et téléchargements" src="../img/hero-light.webp">
+  <img alt="La bibliothèque Hoard : des modèles 3D en grille, les plus grands d’abord (une falaise numérisée, la capsule d’Apollo 11, des navires, Littlest Tokyo), avec le rover Perseverance de la NASA ouvert dans l’aperçu 3D à côté de ses étiquettes et téléchargements" src="../img/hero-light.webp">
 </picture>
 
 ### Voyez tout avant de l’utiliser
@@ -40,7 +40,7 @@ se parcourt d’un coup d’œil.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/page-dark.webp">
-  <img alt="Un lustre affiché en pleine page : une grande vue 3D à côté de ses informations, étiquettes, textures liées et téléchargements" src="../img/page-light.webp">
+  <img alt="Un casque d’aviateur affiché en pleine page : une grande vue 3D à côté de ses informations, étiquettes, matériaux et téléchargements" src="../img/page-light.webp">
 </picture>
 
 L’explorateur de maillages dispose tous les modèles trouvés par une recherche sur un même sol, à survoler : ceux qui
@@ -55,7 +55,7 @@ sur son personnage.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
-  <img alt="Une grille d’animations sous forme de miniatures animées de leurs personnages, avec la danse d’un mécha ouverte qui se joue à côté de ses étiquettes et téléchargements" src="../img/animation-light.webp">
+  <img alt="Une grille d’animations sous forme de miniatures animées de leurs personnages, avec une danse en capture de mouvement ouverte qui se joue sur une femme en tailleur à côté de ses étiquettes et téléchargements" src="../img/animation-light.webp">
 </picture>
 
 ### Les maps de texture éparses deviennent des matériaux
@@ -133,12 +133,17 @@ le trousseau du système. Les nouvelles versions se téléchargent en arrière-p
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/desktop-dark.webp">
-  <img alt="L’application de bureau Hoard dans une fenêtre Windows : les modèles de la bibliothèque en grille, avec une lanterne ouverte dans l’aperçu 3D à côté de ses étiquettes et téléchargements" src="../img/desktop-light.webp">
+  <img alt="L’application de bureau Hoard dans une fenêtre Windows : les modèles de la bibliothèque en grille, avec Littlest Tokyo ouvert dans l’aperçu 3D à côté de ses étiquettes et téléchargements" src="../img/desktop-light.webp">
 </picture>
 
-<sub>La bibliothèque de démonstration est faite d’œuvres CC0 : des modèles de [Poly Haven](https://polyhaven.com) (glTF
-et USD), des surfaces de [ambientCG](https://ambientcg.com), des sons, planches de sprites et polices de
-[Kenney](https://kenney.nl), et des personnages animés de [Quaternius](https://quaternius.com).
+<sub>La bibliothèque de démonstration est surtout faite d’œuvres CC0 : des modèles de
+[Poly Haven](https://polyhaven.com) (glTF et USD), des numérisations de la
+[NASA](https://science.nasa.gov/resource/mars-perseverance-rover-3d-model/) et du [Smithsonian](https://3d.si.edu), le
+Flight Helmet des [exemples glTF de Khronos](https://github.com/KhronosGroup/glTF-Sample-Assets), des surfaces de
+[ambientCG](https://ambientcg.com), des sons, planches de sprites et polices de [Kenney](https://kenney.nl), et des
+personnages animés de [Quaternius](https://quaternius.com). Également
+[Littlest Tokyo](https://www.artstation.com/artwork/1AGwX) de Glen Fox (CC BY 4.0), ainsi que des personnes et leur
+capture de mouvement, issues de [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) (MIT).
 `node web/scripts/readme-images.mts` crée ces images et la carte pour les réseaux sociaux.</sub>
 
 ## Installer l’application de bureau

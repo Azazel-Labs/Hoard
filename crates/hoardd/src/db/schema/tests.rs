@@ -692,16 +692,24 @@ fn what_was_made_from_an_animated_fbx_is_made_again() {
            ('jump', 'as:view:0:glb', 'd11', 'x'), ('jump', 'motion', 'd12', 'x');",
     )
     .unwrap();
-    migrate(&mut conn, &dir.path().join("backups"), MIGRATIONS).unwrap();
+    // Up to this migration only: a later one makes everything from an FBX again.
+    migrate(&mut conn, &dir.path().join("backups"), &MIGRATIONS[..=fix]).unwrap();
     let strings = |sql: &str| -> Vec<String> {
         conn.prepare(sql).unwrap().query_map([], |r| r.get(0)).unwrap().flatten().collect()
     };
     // The still FBX, the GLB animation and the thumbnail keep theirs. The take's are dropped when it's made again,
-    // which its file's contents, no longer the ones it was made from, will have happen. (Every animation's motion
-    // thumbnail is drawn again later anyway, in its room.)
+    // which its file's contents, no longer the ones it was made from, will have happen. (Motion thumbnails are drawn
+    // again by a later migration, in their rooms.)
     assert_eq!(
         strings("SELECT asset_id || ' ' || kind FROM derivatives ORDER BY asset_id, kind"),
-        ["crate as:view:0:glb", "hero as:thumb.avif:abc", "jump as:view:0:glb", "run as:view:0:glb"]
+        [
+            "crate as:view:0:glb",
+            "hero as:thumb.avif:abc",
+            "jump as:view:0:glb",
+            "jump motion",
+            "run as:view:0:glb",
+            "run motion"
+        ]
     );
     assert_eq!(
         strings(
@@ -710,6 +718,55 @@ fn what_was_made_from_an_animated_fbx_is_made_again() {
         ),
         ["hero "]
     );
+}
+
+#[test]
+fn what_was_made_from_fbx_and_from_models_with_their_files_beside_them_is_made_again() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut conn = baseline_db(dir.path());
+    let fix = MIGRATIONS.iter().position(|m| m.contains("WHERE ext = 'fbx' AND thumb_source IS NULL")).unwrap();
+    migrate(&mut conn, &dir.path().join("backups"), &MIGRATIONS[..fix]).unwrap();
+    // An FBX character with a take and a clip drawn on it, an FBX with a thumbnail from the pack, a GLB with its
+    // images beside it, a GLB with none, and a glTF (always converted with its files).
+    conn.execute_batch(
+        "PRAGMA foreign_keys = OFF;
+         INSERT INTO assets (id, pack_id, blob_hash, path, name, ext, kind, meta, created_at, updated_at) VALUES
+           ('bat', 'p1', 'h1', 'Bat.fbx', 'Bat', 'fbx', 'model', '{}', 'x', 'x'),
+           ('fly', 'p1', 'h2', 'Bat@Fly.glb', 'Fly', 'glb', 'animation',
+              '{\"take_of\":\"bat\",\"take\":\"Fly\",\"take_from\":\"h1\"}', 'x', 'x'),
+           ('kick', 'p1', 'h3', 'kick.glb', 'kick', 'glb', 'animation', '{}', 'x', 'x'),
+           ('box', 'p1', 'h4', 'box.fbx', 'box', 'fbx', 'model', '{}', 'x', 'x'),
+           ('chest', 'p1', 'h5', 'chest.glb', 'chest', 'glb', 'model', '{}', 'x', 'x'),
+           ('tex', 'p1', 'h6', 'chest_diff.png', 'chest_diff', 'png', 'texture', '{}', 'x', 'x'),
+           ('ball', 'p1', 'h7', 'ball.glb', 'ball', 'glb', 'model', '{}', 'x', 'x'),
+           ('tree', 'p1', 'h8', 'tree.gltf', 'tree', 'gltf', 'model', '{}', 'x', 'x');
+         UPDATE assets SET thumb_drawn = 3;
+         UPDATE assets SET thumb_source = 'pack' WHERE id = 'box';
+         INSERT INTO drawn_on (asset_id, body_id) VALUES ('kick', 'bat');
+         INSERT INTO asset_links (from_id, to_id, rel) VALUES ('chest', 'tex', 'texture'), ('tree', 'tex', 'texture');
+         INSERT INTO derivatives (asset_id, kind, blob_hash, created_at) VALUES
+           ('bat', 'as:view:0:glb', 'd1', 'x'), ('bat', 'as:thumb.avif:abc', 'd2', 'x'),
+           ('fly', 'motion', 'd3', 'x'), ('kick', 'motion', 'd4', 'x'), ('kick', 'still', 'd5', 'x'),
+           ('box', 'as:view:0:glb', 'd6', 'x'), ('chest', 'as:view:0:glb', 'd7', 'x'),
+           ('ball', 'as:view:0:glb', 'd8', 'x'), ('tree', 'as:view:0:glb', 'd9', 'x');",
+    )
+    .unwrap();
+    migrate(&mut conn, &dir.path().join("backups"), MIGRATIONS).unwrap();
+    let strings = |sql: &str| -> Vec<String> {
+        conn.prepare(sql).unwrap().query_map([], |r| r.get(0)).unwrap().flatten().collect()
+    };
+    // The FBXes' copies, the motion thumbnails of a clip drawn on one and the linked GLB's copy go; the thumbnail
+    // image, the take's motion (its take is cut again, and drawn then), the plain GLB's and the glTF's stay.
+    assert_eq!(
+        strings("SELECT asset_id || ' ' || kind FROM derivatives ORDER BY asset_id, kind"),
+        ["ball as:view:0:glb", "bat as:thumb.avif:abc", "fly motion", "tree as:view:0:glb"]
+    );
+    // FBX thumbnails are drawn again, but not one the pack gave.
+    assert_eq!(
+        strings("SELECT id || ' ' || thumb_drawn FROM assets WHERE ext = 'fbx' ORDER BY id"),
+        ["bat 0", "box 3"]
+    );
+    assert_eq!(strings("SELECT json_extract(meta, '$.take_from') FROM assets WHERE id = 'fly'"), [""]);
 }
 
 #[test]

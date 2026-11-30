@@ -18,11 +18,12 @@ use anyhow::{Context, Result, bail};
 use glam::Vec3;
 use wgpu::util::DeviceExt;
 
-use bake::{bake, gltf_images};
+use bake::bake;
 use framing::{camera, centroid, clip_cameras, draw_trail, room, tiles, trail};
 
 mod bake;
 mod framing;
+mod load;
 pub mod sphere;
 
 const RENDER_SIZE: u32 = 512;
@@ -290,15 +291,15 @@ impl Renderer {
 
     /// Render a .gltf/.glb file; external buffers and images resolve relative to its folder.
     pub fn render_file(&self, path: &Path, size: u32) -> Result<image::RgbaImage> {
-        let (doc, buffers, images) = gltf::import(path).with_context(|| format!("load {}", path.display()))?;
-        self.render(&bake(&doc, &buffers), &gltf_images(&images), size, THREE_QUARTER)
+        let (doc, buffers, images) = load::file(path)?;
+        self.render(&bake(&doc, &buffers), &images, size, THREE_QUARTER)
     }
 
     /// Render a model from four directions (front 3/4, back 3/4, side, top) into a 2x2 sheet of `cell`-sized
     /// tiles. One image a vision model can read in place of four, in the spirit of `Cap3D`'s multi-view captions.
     pub fn render_views_file(&self, path: &Path, cell: u32) -> Result<image::RgbaImage> {
-        let (doc, buffers, images) = gltf::import(path).with_context(|| format!("load {}", path.display()))?;
-        let (draws, images) = (bake(&doc, &buffers), gltf_images(&images));
+        let (doc, buffers, images) = load::file(path)?;
+        let draws = bake(&doc, &buffers);
         let mut sheet = image::RgbaImage::new(cell * 2, cell * 2);
         for (i, dir) in VIEWS.iter().enumerate() {
             let tile = self.render(&draws, &images, cell, *dir)?;
@@ -316,12 +317,12 @@ impl Renderer {
         size: u32,
         color: image::RgbaImage,
     ) -> Result<Option<image::RgbaImage>> {
-        let (doc, buffers, images) = gltf::import(path).with_context(|| format!("load {}", path.display()))?;
+        let (doc, buffers, images) = load::file(path)?;
         let mut draws = bake(&doc, &buffers);
         if draws.iter().any(|d| d.texture.is_some()) {
             return Ok(None);
         }
-        let mut images = gltf_images(&images);
+        let mut images = images;
         images.push(Some(color));
         for d in &mut draws {
             d.texture = Some(images.len() - 1);
@@ -332,8 +333,8 @@ impl Renderer {
 
     /// Render a self-contained GLB (or glTF with embedded data URIs) from memory.
     pub fn render_slice(&self, bytes: &[u8], size: u32) -> Result<image::RgbaImage> {
-        let (doc, buffers, images) = gltf::import_slice(bytes).context("parse glTF")?;
-        self.render(&bake(&doc, &buffers), &gltf_images(&images), size, THREE_QUARTER)
+        let (doc, buffers, images) = load::slice(bytes)?;
+        self.render(&bake(&doc, &buffers), &images, size, THREE_QUARTER)
     }
 
     /// Render the frames of a clip, each a self-contained GLB of the model posed at one moment. A model that stays
@@ -342,14 +343,14 @@ impl Renderer {
     /// The frames are one model posed, so they share its textures: those are read from the first.
     pub fn render_frames(&self, frames: &[Vec<u8>], size: u32) -> Result<Vec<image::RgbaImage>> {
         let Some((first, rest)) = frames.split_first() else { return Ok(Vec::new()) };
-        let (doc, buffers, images) = gltf::import_slice(first).context("parse glTF")?;
+        let (doc, buffers, images) = load::slice(first)?;
         let mut posed = vec![bake(&doc, &buffers)];
         for f in rest {
             let g = gltf::Gltf::from_slice(f).context("parse glTF")?;
             let buffers = gltf::import_buffers(&g.document, None, g.blob).context("read glTF buffers")?;
             posed.push(bake(&g.document, &buffers));
         }
-        let mut images = gltf_images(&images);
+        let mut images = images;
         let room = room(&posed, THREE_QUARTER, images.len()).context("model has no vertices")?;
         images.push(Some(tiles()));
         let cameras = clip_cameras(&posed, &room, THREE_QUARTER).context("model has no vertices")?;

@@ -4,8 +4,9 @@ use glam::{Mat3, Mat4, Vec3};
 
 use super::{Alpha, Draw, Vertex};
 
-pub(super) fn gltf_images(images: &[gltf::image::Data]) -> Vec<Option<image::RgbaImage>> {
-    images.iter().map(|i| to_rgba8(i).and_then(|px| image::RgbaImage::from_raw(i.width, i.height, px))).collect()
+/// An image as the `gltf` crate decoded it, as RGBA.
+pub(super) fn gltf_image(i: &gltf::image::Data) -> Option<image::RgbaImage> {
+    to_rgba8(i).and_then(|px| image::RgbaImage::from_raw(i.width, i.height, px))
 }
 
 fn to_rgba8(img: &gltf::image::Data) -> Option<Vec<u8>> {

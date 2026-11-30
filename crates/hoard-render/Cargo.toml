@@ -17,4 +17,4 @@ gltf = { version = "1.4", features = ["utils", "import", "KHR_materials_emissive
 glam = { version = "0.34", features = ["bytemuck"] }
 bytemuck = { version = "1", features = ["derive"] }
 pollster = "1"
-image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"] }

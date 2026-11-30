@@ -40,6 +40,19 @@ Hoard가 일을 시작합니다. 모델은 텍스처와 함께 3D로 돌아가�
   <img alt="전체 페이지로 표시된 샹들리에: 큰 3D 뷰 옆에 정보, 태그, 연결된 텍스처, 다운로드가 있습니다" src="../img/page-light.webp">
 </picture>
 
+메시 탐색기는 검색에서 찾은 모든 모델을 하나의 바닥 위에 늘어놓아 그 사이를 날아다닐 수 있게 합니다. 가까운 모델은 3D로 불러오고, 애니메이션이 있는 캐릭터는 움직이며, 멀리 있는
+모델은 썸네일로 대신 표시됩니다. 파일 안의 애니메이션은 각각 별도의 에셋이 되어 움직이는 썸네일을 갖고, 해당 캐릭터 위에서 재생됩니다.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/explorer-dark.webp">
+  <img alt="메시 탐색기: 바닥 위에 모델과 애니메이션 캐릭터가 줄지어 서 있고, 각각 이름표가 붙어 있습니다" src="../img/explorer-light.webp">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
+  <img alt="캐릭터가 움직이는 썸네일로 표시된 애니메이션 그리드: 열린 드래곤의 공격 애니메이션이 태그와 다운로드 옆에서 재생되고 있습니다" src="../img/animation-light.webp">
+</picture>
+
 ### 흩어진 텍스처 맵이 머티리얼로
 
 `Rock_BaseColor.png`, `Rock_Normal.png`, `Rock_Roughness.png`는 조명을 받은 구 위의 Rock 머티리얼 하나가 됩니다. Hoard는
@@ -113,7 +126,8 @@ Hoard는 모든 것에 오프라인으로 직접 태그를 붙입니다. `tileab
 </picture>
 
 <sub>데모 라이브러리는 CC0 작품입니다. 모델은 [Poly Haven](https://polyhaven.com)(glTF 및 USD), 표면은
-[ambientCG](https://ambientcg.com), 사운드, 스프라이트 시트, 글꼴은 [Kenney](https://kenney.nl)에서 가져왔습니다.
+[ambientCG](https://ambientcg.com), 사운드, 스프라이트 시트, 글꼴은 [Kenney](https://kenney.nl), 애니메이션 캐릭터는
+[Quaternius](https://quaternius.com)에서 가져왔습니다.
 `node web/scripts/readme-images.mts`가 이 그림들과 소셜 카드를 만듭니다.</sub>
 
 ## 데스크톱 앱 설치

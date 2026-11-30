@@ -42,6 +42,20 @@ d'occhio.
   <img alt="Un lampadario mostrato a pagina intera: una grande vista 3D accanto alle sue informazioni, ai tag, alle texture collegate e ai download" src="../img/page-light.webp">
 </picture>
 
+L'esploratore di mesh dispone tutti i modelli trovati da una ricerca su un unico pavimento tra cui volare: quelli vicini
+si caricano in 3D, i personaggi animati si muovono e quelli lontani sono sostituiti dalle loro miniature. Ogni
+animazione di un file diventa un asset a sé, con una miniatura in movimento, e viene riprodotta sul suo personaggio.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/explorer-dark.webp">
+  <img alt="L'esploratore di mesh: modelli e personaggi animati disposti in file su un pavimento, ciascuno etichettato con il suo nome" src="../img/explorer-light.webp">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
+  <img alt="Una griglia di animazioni come miniature in movimento dei loro personaggi, con l'attacco di un drago aperto e in riproduzione accanto ai suoi tag e download" src="../img/animation-light.webp">
+</picture>
+
 ### Le mappe di texture sparse diventano materiali
 
 `Rock_BaseColor.png`, `Rock_Normal.png` e `Rock_Roughness.png` diventano un unico materiale Rock su una sfera
@@ -120,7 +134,8 @@ in background e si installano quando la chiudi.
 </picture>
 
 <sub>La libreria di esempio è arte CC0: modelli da [Poly Haven](https://polyhaven.com) (glTF e USD), superfici da
-[ambientCG](https://ambientcg.com), e suoni, fogli di sprite e font da [Kenney](https://kenney.nl).
+[ambientCG](https://ambientcg.com), suoni, fogli di sprite e font da [Kenney](https://kenney.nl), e personaggi animati
+da [Quaternius](https://quaternius.com).
 `node web/scripts/readme-images.mts` crea queste immagini e la social card.</sub>
 
 ## Installazione dell'app desktop

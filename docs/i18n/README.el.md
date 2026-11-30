@@ -41,6 +41,21 @@ Blender και τα πακέτα Unreal δείχνουν τι αποθήκευσ
   <img alt="Ένας πολυέλαιος σε πλήρη σελίδα: μια μεγάλη προβολή 3D δίπλα στις πληροφορίες, τις ετικέτες, τις συνδεδεμένες υφές και τις λήψεις του" src="../img/page-light.webp">
 </picture>
 
+Ο εξερευνητής πλεγμάτων απλώνει όλα τα μοντέλα που βρίσκει μια αναζήτηση σε ένα δάπεδο για να πετάτε ανάμεσά τους: όσα
+είναι κοντά φορτώνουν σε 3D, οι χαρακτήρες με animation κινούνται και όσα είναι μακριά εμφανίζονται ως οι μικρογραφίες
+τους. Κάθε animation ενός αρχείου γίνεται ξεχωριστό στοιχείο, με μικρογραφία που κινείται, και παίζει πάνω στον
+χαρακτήρα του.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/explorer-dark.webp">
+  <img alt="Ο εξερευνητής πλεγμάτων: μοντέλα και χαρακτήρες με animation στέκονται σε σειρές πάνω σε ένα δάπεδο, καθένα με μια ετικέτα με το όνομά του" src="../img/explorer-light.webp">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
+  <img alt="Ένα πλέγμα από animations ως κινούμενες μικρογραφίες των χαρακτήρων τους, με την επίθεση ενός δράκου ανοιχτή να παίζει δίπλα στις ετικέτες και τις λήψεις της" src="../img/animation-light.webp">
+</picture>
+
 ### Οι σκόρπιοι χάρτες υφών γίνονται υλικά
 
 Τα `Rock_BaseColor.png`, `Rock_Normal.png` και `Rock_Roughness.png` γίνονται ένα υλικό Rock πάνω σε μια φωτισμένη
@@ -120,9 +135,9 @@ sign-on), HTTPS και HTTP/3 είναι ενσωματωμένα.
 </picture>
 
 <sub>Η βιβλιοθήκη επίδειξης είναι έργα CC0: μοντέλα από το [Poly Haven](https://polyhaven.com) (glTF και USD),
-επιφάνειες από το [ambientCG](https://ambientcg.com) και ήχοι, φύλλα sprite και γραμματοσειρές από το
-[Kenney](https://kenney.nl). Το `node web/scripts/readme-images.mts` δημιουργεί αυτές τις εικόνες και την κάρτα
-κοινωνικών δικτύων.</sub>
+επιφάνειες από το [ambientCG](https://ambientcg.com), ήχοι, φύλλα sprite και γραμματοσειρές από το
+[Kenney](https://kenney.nl) και χαρακτήρες με animation από το [Quaternius](https://quaternius.com). Το
+`node web/scripts/readme-images.mts` δημιουργεί αυτές τις εικόνες και την κάρτα κοινωνικών δικτύων.</sub>
 
 ## Εγκατάσταση της εφαρμογής επιφάνειας εργασίας
 

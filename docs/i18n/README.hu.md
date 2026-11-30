@@ -41,6 +41,20 @@ bélyegképeket a szerver rajzolja, mindig ugyanúgy keretezve, így egy teljes 
   <img alt="Egy csillár teljes oldalas nézetben: nagy 3D-nézet az adatai, címkéi, kapcsolt textúrái és letöltései mellett" src="../img/page-light.webp">
 </picture>
 
+A hálóböngésző egy keresés összes modelljét egyetlen padlóra állítja, amely fölött körbe lehet repülni: a közeliek
+3D-ben töltődnek be, az animált karakterek mozognak, a távoliak helyén pedig a bélyegképük áll. Egy fájl minden
+animációja önálló asset lesz, mozgó bélyegképpel, és a saját karakterén játszódik le.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/explorer-dark.webp">
+  <img alt="A hálóböngésző: modellek és animált karakterek sorokban egy padlón, mindegyik a nevével felcímkézve" src="../img/explorer-light.webp">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
+  <img alt="Animációk rácsa a karaktereik mozgó bélyegképeiként, egy sárkány megnyitott, éppen lejátszódó támadásával a címkéi és letöltései mellett" src="../img/animation-light.webp">
+</picture>
+
 ### A különálló textúratérképekből anyagok lesznek
 
 A `Rock_BaseColor.png`, a `Rock_Normal.png` és a `Rock_Roughness.png` egyetlen Rock anyaggá áll össze egy megvilágított
@@ -119,8 +133,9 @@ háttérben töltődnek le, és kilépéskor települnek.
 </picture>
 
 <sub>A bemutatókönyvtár CC0 grafikákból áll: modellek a [Poly Havenről](https://polyhaven.com) (glTF és USD), felületek
-az [ambientCG-ről](https://ambientcg.com), hangok, spritelapok és betűtípusok pedig a [Kenneytől](https://kenney.nl). A
-`node web/scripts/readme-images.mts` készíti ezeket a képeket és a közösségimédia-kártyát.</sub>
+az [ambientCG-ről](https://ambientcg.com), hangok, spritelapok és betűtípusok a [Kenneytől](https://kenney.nl), animált
+karakterek pedig a [Quaterniustól](https://quaternius.com). A `node web/scripts/readme-images.mts` készíti ezeket a
+képeket és a közösségimédia-kártyát.</sub>
 
 ## Az asztali alkalmazás telepítése
 

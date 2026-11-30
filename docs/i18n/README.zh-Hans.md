@@ -39,6 +39,19 @@ Hoard 是一个自托管的游戏资源库。丢进一个 zip、一个 Unity 包
   <img alt="整页显示的一盏吊灯：大幅 3D 视图旁边是它的信息、标签、关联纹理和下载选项" src="../img/page-light.webp">
 </picture>
 
+网格浏览器把一次搜索找到的所有模型摆在同一片地面上，供你在其间飞行：近处的模型以 3D 加载，带动画的角色会动起来，远处的则
+以缩略图代替。文件中的每个动画都会成为一个独立的资源，拥有会动的缩略图，并在它的角色身上播放。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/explorer-dark.webp">
+  <img alt="网格浏览器：模型和带动画的角色成排站在地面上，每个都标着自己的名字" src="../img/explorer-light.webp">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
+  <img alt="动画以其角色的动态缩略图排成网格，一条龙的攻击动画已打开并正在播放，旁边是它的标签和下载选项" src="../img/animation-light.webp">
+</picture>
+
 ### 零散的纹理贴图变成材质
 
 `Rock_BaseColor.png`、`Rock_Normal.png` 和 `Rock_Roughness.png` 会合成一个 Rock 材质，显示在一个受光照的球体上。Hoard
@@ -108,8 +121,8 @@ HTTP/3 均为内置功能。
 </picture>
 
 <sub>演示资源库中的都是 CC0 作品：模型来自 [Poly Haven](https://polyhaven.com)（glTF 和 USD），表面材质来自
-[ambientCG](https://ambientcg.com)，声音、精灵图集和字体来自 [Kenney](https://kenney.nl)。这些图片和社交卡片由
-`node web/scripts/readme-images.mts` 生成。</sub>
+[ambientCG](https://ambientcg.com)，声音、精灵图集和字体来自 [Kenney](https://kenney.nl)，动画角色来自
+[Quaternius](https://quaternius.com)。这些图片和社交卡片由 `node web/scripts/readme-images.mts` 生成。</sub>
 
 ## 安装桌面应用
 

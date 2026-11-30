@@ -41,6 +41,21 @@ gezeichnet, jedes Mal gleich gerahmt, sodass sich ein ganzes Paket auf einen Bli
   <img alt="Ein Kronleuchter auf einer ganzen Seite: eine große 3D-Ansicht neben seinen Eckdaten, Tags, verknüpften Texturen und Downloads" src="../img/page-light.webp">
 </picture>
 
+Der Mesh-Explorer stellt alle Modelle, die eine Suche findet, auf einen gemeinsamen Boden, über den Sie hinwegfliegen:
+Modelle in der Nähe laden in 3D, animierte Figuren bewegen sich, und weit entfernte werden durch ihre Vorschaubilder
+vertreten. Jede Animation in einer Datei wird zu einem eigenen Asset mit einem bewegten Vorschaubild und wird auf ihrer
+Figur abgespielt.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/explorer-dark.webp">
+  <img alt="Der Mesh-Explorer: Modelle und animierte Figuren stehen in Reihen auf einem Boden, jedes mit seinem Namen beschriftet" src="../img/explorer-light.webp">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
+  <img alt="Ein Raster aus Animationen als bewegte Vorschaubilder ihrer Figuren, mit dem geöffneten Angriff eines Drachen, der neben seinen Tags und Downloads abgespielt wird" src="../img/animation-light.webp">
+</picture>
+
 ### Lose Textur-Maps werden zu Materialien
 
 `Rock_BaseColor.png`, `Rock_Normal.png` und `Rock_Roughness.png` werden zu einem einzigen Rock-Material auf einer
@@ -119,9 +134,9 @@ Schlüsselbund des Systems. Neue Versionen werden im Hintergrund heruntergeladen
 </picture>
 
 <sub>Die Demo-Bibliothek besteht aus CC0-Kunst: Modelle von [Poly Haven](https://polyhaven.com) (glTF und USD),
-Oberflächen von [ambientCG](https://ambientcg.com) sowie Sounds, Spritesheets und Schriften von
-[Kenney](https://kenney.nl). `node web/scripts/readme-images.mts` erstellt diese Bilder und die
-Social-Media-Karte.</sub>
+Oberflächen von [ambientCG](https://ambientcg.com), Sounds, Spritesheets und Schriften von [Kenney](https://kenney.nl)
+sowie animierte Figuren von [Quaternius](https://quaternius.com). `node web/scripts/readme-images.mts` erstellt diese
+Bilder und die Social-Media-Karte.</sub>
 
 ## Installation der Desktop-App
 

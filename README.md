@@ -42,6 +42,20 @@ the same way every time, so a whole pack can be skimmed at a glance.
   <img alt="A chandelier shown full page: a large 3D view beside its facts, tags, linked textures and downloads" src="docs/img/page-light.webp">
 </picture>
 
+The mesh explorer lays every model a search finds on one floor to fly through: those nearby load in 3D, animated
+characters move, and those far off stand in as their thumbnails. Each animation in a file becomes an asset of its
+own, with a thumbnail that moves, and plays on its character.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/explorer-dark.webp">
+  <img alt="The mesh explorer: models and animated characters standing in rows on a floor, each labeled with its name" src="docs/img/explorer-light.webp">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/animation-dark.webp">
+  <img alt="A grid of animations as moving thumbnails of their characters, with a dragon's attack open and playing beside its tags and downloads" src="docs/img/animation-light.webp">
+</picture>
+
 ### Loose texture maps become materials
 
 `Rock_BaseColor.png`, `Rock_Normal.png` and `Rock_Roughness.png` become one Rock material on a lit sphere. Hoard
@@ -119,7 +133,8 @@ and install when it quits.
 </picture>
 
 <sub>The demo library is CC0 art: models from [Poly Haven](https://polyhaven.com) (glTF and USD), surfaces from
-[ambientCG](https://ambientcg.com), and sounds, sprite sheets and fonts from [Kenney](https://kenney.nl).
+[ambientCG](https://ambientcg.com), sounds, sprite sheets and fonts from [Kenney](https://kenney.nl), and animated
+characters from [Quaternius](https://quaternius.com).
 `node web/scripts/readme-images.mts` makes these pictures and the social card.</sub>
 
 ## Install the desktop app

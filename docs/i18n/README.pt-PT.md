@@ -41,6 +41,20 @@ desenhadas no servidor, enquadradas sempre da mesma forma, para que um pacote in
   <img alt="Um lustre em página inteira: uma grande vista 3D ao lado dos seus dados, etiquetas, texturas ligadas e transferências" src="../img/page-light.webp">
 </picture>
 
+O explorador de malhas coloca todos os modelos que uma pesquisa encontra num único chão para voar entre eles: os que
+estão perto carregam em 3D, as personagens animadas mexem-se e os que estão longe aparecem como as suas miniaturas. Cada
+animação de um ficheiro torna-se um recurso próprio, com uma miniatura que se mexe, e é reproduzida na sua personagem.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/explorer-dark.webp">
+  <img alt="O explorador de malhas: modelos e personagens animadas em filas sobre um chão, cada um identificado com o seu nome" src="../img/explorer-light.webp">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
+  <img alt="Uma grelha de animações como miniaturas em movimento das suas personagens, com o ataque de um dragão aberto e a ser reproduzido ao lado das suas etiquetas e transferências" src="../img/animation-light.webp">
+</picture>
+
 ### Mapas de textura soltos tornam-se materiais
 
 `Rock_BaseColor.png`, `Rock_Normal.png` e `Rock_Roughness.png` tornam-se um único material Rock numa esfera iluminada.
@@ -119,7 +133,8 @@ novas versões são transferidas em segundo plano e instaladas quando a fecha.
 </picture>
 
 <sub>A biblioteca de demonstração é arte CC0: modelos do [Poly Haven](https://polyhaven.com) (glTF e USD), superfícies do
-[ambientCG](https://ambientcg.com), e sons, folhas de sprites e tipos de letra do [Kenney](https://kenney.nl).
+[ambientCG](https://ambientcg.com), sons, folhas de sprites e tipos de letra do [Kenney](https://kenney.nl) e
+personagens animadas do [Quaternius](https://quaternius.com).
 O `node web/scripts/readme-images.mts` cria estas imagens e o cartão para redes sociais.</sub>
 
 ## Instalar a aplicação de ambiente de trabalho

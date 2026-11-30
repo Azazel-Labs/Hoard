@@ -1,7 +1,7 @@
 // The demo library: CC0 art (models from Poly Haven, as glTF and USD, surfaces from ambientCG, sounds, sprite sheets
-// and fonts from Kenney by way of OpenGameArt) fetched into target/readme-assets (once; later runs reuse it), and a
-// hoardd filled with it. Both the README's screenshots (readme-images.mts) and the online demo (demo-site.mts) are
-// made from it.
+// and fonts from Kenney and animated characters from Quaternius, both by way of OpenGameArt) fetched into
+// target/readme-assets (once; later runs reuse it), and a hoardd filled with it. Both the README's screenshots
+// (readme-images.mts) and the online demo (demo-site.mts) are made from it.
 //
 // The server is a throwaway hoardd on its own data folder, unless HOARD_URL names one that's already running (the
 // release's container image, in CI), which is filled the same way.
@@ -38,12 +38,20 @@ const SURFACES = [
   'Bricks113A', 'Planks040', 'PavingStones152', 'Fabric086', 'Bark016', 'Wood096', 'Ground111', 'Concrete049',
   'Asphalt033', 'Tiles141', 'Grass005', 'Metal063', 'Rock064', 'Gravel043', 'Clay005',
 ]
-/** Kenney's CC0 packs as OpenGameArt keeps them: the pack's name, its zip, and which of its files to add. */
-const KENNEY: { pack: string; zip: string; keep: RegExp }[] = [
-  { pack: 'Kenney Toon Characters', zip: 'kenney_toonCharacters1.zip', keep: /\/Tilesheet\/[^/]+HD\.(png|xml)$/ },
+/** CC0 packs as OpenGameArt keeps them: the pack's name, its zip, and which of its files to add. */
+const OPENGAMEART: { pack: string; zip: string; keep: RegExp }[] = [
+  { pack: 'Kenney Toon Characters', zip: 'kenney_toonCharacters1.zip', keep: /\/(Tilesheet\/[^/]+HD\.(png|xml)|Preview\.png|License\.txt)$/ },
   { pack: 'Kenney Interface Sounds', zip: 'kenney_interfaceSounds.zip', keep: /(\.ogg|License\.txt)$/ },
-  { pack: 'Kenney RPG Audio', zip: 'RPGsounds_Kenney.zip', keep: /\.ogg$/ },
+  { pack: 'Kenney RPG Audio', zip: 'RPGsounds_Kenney.zip', keep: /(\.ogg|license\.txt)$/ },
   { pack: 'Kenney Fonts', zip: 'ken_fonts.zip', keep: /\.(ttf|txt)$/ },
+  // Characters as FBX, each with its clips, which Hoard makes animations of their own; the previews become covers.
+  { pack: 'Quaternius Monsters', zip: 'Animated Monster Pack by @Quaternius.zip', keep: /\/(FBX\/[^/]+\.fbx|Preview\.jpg|License\.txt)$/ },
+  {
+    pack: 'Quaternius Mechs',
+    zip: 'animated_mech_pack_-_march_2021.zip',
+    keep: /\/(FBX\/[^/]+\.fbx|Textures\/[^/]+\.png|Preview2?\.(jpg|png)|License\.txt)$/,
+  },
+  { pack: 'Quaternius Farm Animals', zip: 'Farm Animals by @Quaternius.zip', keep: /\/(FBX\/[^/]+\.fbx|License\.txt)$/ },
 ]
 
 async function download(url: string, to: string): Promise<void> {
@@ -86,9 +94,9 @@ export async function fetchArt(): Promise<void> {
     const dir = join(cache, 'ambientcg', `${id}_1K-JPG`)
     if (!existsSync(dir) || !readdirSync(dir).length) unzip(zip, dir)
   }
-  for (const k of KENNEY) {
-    const zip = join(cache, 'kenney', k.zip)
-    await download(`https://opengameart.org/sites/default/files/${k.zip}`, zip)
+  for (const k of OPENGAMEART) {
+    const zip = join(cache, 'opengameart', k.zip)
+    await download(`https://opengameart.org/sites/default/files/${encodeURIComponent(k.zip)}`, zip)
     const dir = zip.replace(/\.zip$/, '')
     if (!existsSync(dir) || !readdirSync(dir).length) unzip(zip, dir)
   }
@@ -233,8 +241,8 @@ export async function fillLibrary(server: Server): Promise<APIRequestContext> {
   await add('Poly Haven USD', () => USD_MODELS.flatMap((m) => files(join(usd, m))), usd)
   const surfaces = join(cache, 'ambientcg')
   await add('ambientCG Surfaces', () => SURFACES.flatMap((s) => surfaceMaps(join(surfaces, `${s}_1K-JPG`))), surfaces)
-  for (const k of KENNEY) {
-    const dir = join(cache, 'kenney', k.zip.replace(/\.zip$/, ''))
+  for (const k of OPENGAMEART) {
+    const dir = join(cache, 'opengameart', k.zip.replace(/\.zip$/, ''))
     await add(k.pack, () => files(dir).filter((f) => k.keep.test(f.replaceAll('\\', '/'))), dir)
   }
   await settle(api, ids)

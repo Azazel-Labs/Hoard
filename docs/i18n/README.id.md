@@ -41,6 +41,20 @@ server, dibingkai dengan cara yang sama setiap kali, sehingga seluruh paket bisa
   <img alt="Sebuah lampu gantung ditampilkan satu halaman penuh: tampilan 3D besar di samping fakta, tag, tekstur tertaut, dan unduhannya" src="../img/page-light.webp">
 </picture>
 
+Penjelajah mesh menata semua model yang ditemukan sebuah pencarian di satu lantai untuk dijelajahi sambil terbang: model
+yang dekat dimuat dalam 3D, karakter beranimasi bergerak, dan yang jauh diwakili oleh thumbnail-nya. Setiap animasi
+dalam sebuah berkas menjadi aset tersendiri, dengan thumbnail yang bergerak, dan diputar pada karakternya.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/explorer-dark.webp">
+  <img alt="Penjelajah mesh: model dan karakter beranimasi berdiri berjajar di lantai, masing-masing diberi label namanya" src="../img/explorer-light.webp">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
+  <img alt="Kisi animasi berupa thumbnail bergerak dari karakternya, dengan serangan seekor naga yang dibuka dan sedang diputar di samping tag dan unduhannya" src="../img/animation-light.webp">
+</picture>
+
 ### Map tekstur yang lepas menjadi material
 
 `Rock_BaseColor.png`, `Rock_Normal.png`, dan `Rock_Roughness.png` menjadi satu material Rock pada bola yang diterangi.
@@ -119,7 +133,8 @@ sistem. Versi baru diunduh di latar belakang dan dipasang saat aplikasi ditutup.
 </picture>
 
 <sub>Pustaka demo berisi karya CC0: model dari [Poly Haven](https://polyhaven.com) (glTF dan USD), permukaan dari
-[ambientCG](https://ambientcg.com), serta suara, lembar sprite, dan font dari [Kenney](https://kenney.nl).
+[ambientCG](https://ambientcg.com), suara, lembar sprite, dan font dari [Kenney](https://kenney.nl), serta karakter
+beranimasi dari [Quaternius](https://quaternius.com).
 `node web/scripts/readme-images.mts` membuat gambar-gambar ini dan kartu media sosialnya.</sub>
 
 ## Memasang aplikasi desktop

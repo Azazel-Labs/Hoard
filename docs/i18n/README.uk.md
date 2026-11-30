@@ -41,6 +41,20 @@ Fab або теку з десятьма тисячами файлів, і Hoard 
   <img alt="Люстра на всю сторінку: великий 3D-перегляд поруч із її даними, тегами, пов’язаними текстурами й варіантами завантаження" src="../img/page-light.webp">
 </picture>
 
+Оглядач мешів розставляє всі моделі, які знайшов пошук, на одній підлозі, щоб між ними літати: ближні завантажуються в
+3D, анімовані персонажі рухаються, а далекі показано їхніми мініатюрами. Кожна анімація у файлі стає окремим ресурсом із
+рухомою мініатюрою і відтворюється на своєму персонажі.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/explorer-dark.webp">
+  <img alt="Оглядач мешів: моделі й анімовані персонажі стоять рядами на підлозі, кожен підписаний своїм ім’ям" src="../img/explorer-light.webp">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
+  <img alt="Сітка анімацій у вигляді рухомих мініатюр їхніх персонажів; поруч відкрита й відтворюється атака дракона з її тегами й варіантами завантаження" src="../img/animation-light.webp">
+</picture>
+
 ### Розрізнені текстурні карти стають матеріалами
 
 `Rock_BaseColor.png`, `Rock_Normal.png` і `Rock_Roughness.png` стають одним матеріалом Rock на освітленій сфері. Hoard
@@ -119,8 +133,9 @@ HTTPS і HTTP/3 вбудовано.
 </picture>
 
 <sub>Демонстраційна бібліотека складається з робіт під CC0: моделі з [Poly Haven](https://polyhaven.com) (glTF і USD),
-поверхні з [ambientCG](https://ambientcg.com), а звуки, аркуші спрайтів і шрифти з [Kenney](https://kenney.nl).
-`node web/scripts/readme-images.mts` створює ці зображення й картку для соцмереж.</sub>
+поверхні з [ambientCG](https://ambientcg.com), звуки, аркуші спрайтів і шрифти з [Kenney](https://kenney.nl), а
+анімовані персонажі з [Quaternius](https://quaternius.com). `node web/scripts/readme-images.mts` створює ці зображення й
+картку для соцмереж.</sub>
 
 ## Встановлення настільного застосунку
 

@@ -41,6 +41,20 @@ headless, iar pachetele Unreal arată ce a salvat editorul despre ele, fără Un
   <img alt="Un candelabru afișat pe toată pagina: o vizualizare 3D mare lângă datele, etichetele, texturile legate și descărcările sale" src="../img/page-light.webp">
 </picture>
 
+Exploratorul de mesh-uri așază pe o singură podea fiecare model găsit de o căutare, ca să puteți zbura printre ele: cele
+din apropiere se încarcă în 3D, personajele animate se mișcă, iar cele îndepărtate apar ca miniaturile lor. Fiecare
+animație dintr-un fișier devine o resursă de sine stătătoare, cu o miniatură care se mișcă, și se redă pe personajul ei.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/explorer-dark.webp">
+  <img alt="Exploratorul de mesh-uri: modele și personaje animate stând în rânduri pe o podea, fiecare etichetat cu numele său" src="../img/explorer-light.webp">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
+  <img alt="O grilă de animații afișate ca miniaturi animate ale personajelor lor, cu atacul unui dragon deschis și redat lângă etichetele și descărcările sale" src="../img/animation-light.webp">
+</picture>
+
 ### Hărțile de textură răzlețe devin materiale
 
 `Rock_BaseColor.png`, `Rock_Normal.png` și `Rock_Roughness.png` devin un singur material Rock pe o sferă luminată. Hoard
@@ -119,9 +133,9 @@ noi se descarcă în fundal și se instalează când închideți aplicația.
 </picture>
 
 <sub>Biblioteca demonstrativă conține grafică CC0: modele de pe [Poly Haven](https://polyhaven.com) (glTF și USD),
-suprafețe de pe [ambientCG](https://ambientcg.com) și sunete, foi de sprite-uri și fonturi de la
-[Kenney](https://kenney.nl). `node web/scripts/readme-images.mts` creează aceste imagini și cardul pentru rețelele
-sociale.</sub>
+suprafețe de pe [ambientCG](https://ambientcg.com), sunete, foi de sprite-uri și fonturi de la
+[Kenney](https://kenney.nl) și personaje animate de la [Quaternius](https://quaternius.com).
+`node web/scripts/readme-images.mts` creează aceste imagini și cardul pentru rețelele sociale.</sub>
 
 ## Instalarea aplicației desktop
 

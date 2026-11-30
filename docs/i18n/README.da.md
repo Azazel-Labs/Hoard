@@ -41,6 +41,20 @@ måde hver gang, så en hel pakke kan skimmes med et enkelt blik.
   <img alt="En lysekrone vist på hele siden: en stor 3D-visning ved siden af dens fakta, tags, tilknyttede teksturer og downloads" src="../img/page-light.webp">
 </picture>
 
+Mesh-udforskeren stiller alle de modeller, en søgning finder, op på ét gulv, som du kan flyve rundt over: dem tæt på
+indlæses i 3D, animerede figurer bevæger sig, og dem langt væk vises som deres miniaturer. Hver animation i en fil
+bliver sit eget asset med en miniature, der bevæger sig, og afspilles på sin figur.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/explorer-dark.webp">
+  <img alt="Mesh-udforskeren: modeller og animerede figurer, der står i rækker på et gulv, hver mærket med sit navn" src="../img/explorer-light.webp">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
+  <img alt="Et gitter af animationer som bevægelige miniaturer af deres figurer, med en drages angreb åbent og i gang ved siden af dens tags og downloads" src="../img/animation-light.webp">
+</picture>
+
 ### Løse teksturmaps bliver til materialer
 
 `Rock_BaseColor.png`, `Rock_Normal.png` og `Rock_Roughness.png` bliver til ét Rock-materiale på en belyst kugle. Hoard
@@ -116,7 +130,8 @@ installeres, når den afsluttes.
 </picture>
 
 <sub>Demobiblioteket er CC0-grafik: modeller fra [Poly Haven](https://polyhaven.com) (glTF og USD), overflader fra
-[ambientCG](https://ambientcg.com) og lyde, sprite-ark og skrifttyper fra [Kenney](https://kenney.nl).
+[ambientCG](https://ambientcg.com), lyde, sprite-ark og skrifttyper fra [Kenney](https://kenney.nl) og animerede figurer
+fra [Quaternius](https://quaternius.com).
 `node web/scripts/readme-images.mts` laver disse billeder og det sociale kort.</sub>
 
 ## Installation af desktopappen

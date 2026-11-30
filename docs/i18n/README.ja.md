@@ -43,6 +43,20 @@ Blender ファイルはヘッドレスの Blender を通して取り込まれ、
   <img alt="シャンデリアの全ページ表示: 大きな 3D ビューの横に、その情報、タグ、リンクされたテクスチャ、ダウンロードが並んでいます" src="../img/page-light.webp">
 </picture>
 
+メッシュエクスプローラーは、検索で見つかったすべてのモデルをひとつの床に並べ、その間を飛び回れるようにします。
+近くのモデルは 3D で読み込まれ、アニメーション付きのキャラクターは動き、遠くのモデルはサムネイルで表示されます。
+ファイル内のアニメーションはそれぞれ独立したアセットになり、サムネイルも動き、そのキャラクターの上で再生されます。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/explorer-dark.webp">
+  <img alt="メッシュエクスプローラー: 床の上にモデルとアニメーション付きのキャラクターが列をなして立ち、それぞれに名前のラベルが付いています" src="../img/explorer-light.webp">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
+  <img alt="アニメーションのグリッド: キャラクターが動くサムネイルとして並び、開いたドラゴンの攻撃が、そのタグとダウンロードの横で再生されています" src="../img/animation-light.webp">
+</picture>
+
 ### バラバラのテクスチャマップがマテリアルに
 
 `Rock_BaseColor.png`、`Rock_Normal.png`、`Rock_Roughness.png` は、
@@ -126,7 +140,7 @@ Windows、macOS、Linux 向けのデスクトップアプリは、同じライ�
 
 <sub>デモライブラリは CC0 のアートです。モデルは [Poly Haven](https://polyhaven.com)（glTF と USD）、
 サーフェスは [ambientCG](https://ambientcg.com)、サウンド、スプライトシート、
-フォントは [Kenney](https://kenney.nl) のものです。
+フォントは [Kenney](https://kenney.nl)、アニメーション付きのキャラクターは [Quaternius](https://quaternius.com) のものです。
 これらの画像とソーシャルカードは `node web/scripts/readme-images.mts` で作成しています。</sub>
 
 ## デスクトップアプリをインストール

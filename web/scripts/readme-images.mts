@@ -3,8 +3,9 @@
 //   cargo build --release -p hoardd && (cd web && npm run build && node scripts/readme-images.mts)
 //
 // It fills a throwaway hoardd with the demo library of CC0 art (demo-library.mts), waits for thumbnails, then screenshots
-// the portal in dark and light and lays the card out around the dark hero. The desktop shot is the portal as the
-// desktop app shows it, drawn in a Windows 11 window.
+// the portal in dark and light and lays the card out from the dark hero and explorer. The desktop shot is the portal
+// as the desktop app shows it, drawn in a Windows 11 window. `node scripts/readme-images.mts social` lays out only the
+// card again, from the shots the last run kept, without a server.
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { chromium, type APIRequestContext, type Browser, type Page } from '@playwright/test'
@@ -15,7 +16,7 @@ const out = join(repo, 'docs', 'img')
 const HERO = 'treasure_chest'
 
 /** The demo assets each shot opens, by kind and a word of their name. */
-type Picks = Record<'hero' | 'page' | 'material' | 'sheet' | 'sound' | 'desktop', string>
+type Picks = Record<'hero' | 'page' | 'material' | 'sheet' | 'sound' | 'desktop' | 'animation', string>
 
 async function pick(api: APIRequestContext): Promise<Picks> {
   return {
@@ -25,6 +26,7 @@ async function pick(api: APIRequestContext): Promise<Picks> {
     sheet: await find(api, 'femaleAdventurer', 'sheet'),
     sound: await find(api, 'book flip 1', 'audio'),
     desktop: await find(api, 'lantern', 'model'),
+    animation: await find(api, 'Dragon', 'animation'),
   }
 }
 
@@ -48,8 +50,17 @@ async function webp(browser: Browser, png: Buffer, quality = 0.9): Promise<Buffe
   return Buffer.from(data.split(',')[1], 'base64')
 }
 
-/** A screenshot: where it opens, what it does there before the picture is taken, and whether it's the desktop app. */
-type Shot = { name: string; path: (p: Picks) => string; act?: (page: Page) => Promise<void>; desktop?: boolean }
+/**
+ * A screenshot: where it opens, what it does there before the picture is taken, whether it's the desktop app, and
+ * preferences it's taken with (as prefs.ts keeps them).
+ */
+type Shot = {
+  name: string
+  path: (p: Picks) => string
+  act?: (page: Page) => Promise<void>
+  desktop?: boolean
+  prefs?: Record<string, unknown>
+}
 
 const panel = (page: Page) => page.getByRole('complementary', { name: 'Asset details' })
 
@@ -82,6 +93,45 @@ const SHOTS: Shot[] = [
       await panel(page).getByRole('button', { name: 'Show full page' }).click()
     },
   },
+  // The mesh explorer: every model in the library on its floor, the nearest ones loaded, animated characters moving.
+  {
+    name: 'explorer',
+    path: () => `/?sort=name&kind=model`,
+    act: async (page) => {
+      await page.getByRole('button', { name: 'Explore these models in 3D' }).click()
+      const dialog = page.getByRole('dialog')
+      const hud = dialog.getByRole('status')
+      await hud.waitFor({ timeout: 60_000 })
+      // Loaded when nothing's been loading for a while.
+      let quiet = 0
+      for (let i = 0; i < 240 && quiet < 6; i++) {
+        quiet = /loading/i.test(await hud.innerText()) ? 0 : quiet + 1
+        await page.waitForTimeout(500)
+      }
+      // In among them: a step forward, looking a little less down.
+      const fly = async (key: string, ms: number) => {
+        await page.keyboard.down(key)
+        await page.waitForTimeout(ms)
+        await page.keyboard.up(key)
+      }
+      await fly('w', 350)
+      const box = (await dialog.locator('canvas').boundingBox())!
+      await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+      await page.mouse.down()
+      await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2 - 18, { steps: 8 })
+      await page.mouse.up()
+      for (let i = 0, quiet = 0; i < 240 && quiet < 6; i++) {
+        quiet = /loading/i.test(await hud.innerText()) ? 0 : quiet + 1
+        await page.waitForTimeout(500)
+      }
+    },
+  },
+  // Animations: their thumbnails tracing each character's path, one playing on its character beside them.
+  {
+    name: 'animation',
+    path: (p) => `/?sort=name&kind=animation&q=${encodeURIComponent('-pack:"Quaternius Mechs"')}#asset=${p.animation}`,
+    prefs: { tilesAlwaysMove: true },
+  },
   // Sounds: a grid of waveforms and one sound open.
   { name: 'sound', path: (p) => `/?sort=name&kind=audio#asset=${p.sound}` },
   // A search across kinds: models, materials and textures that are wood.
@@ -99,6 +149,9 @@ async function shoot(browser: Browser, api: APIRequestContext, url: string, pick
     colorScheme: scheme,
     reducedMotion: 'no-preference',
   })
+  if (shot.prefs) {
+    await ctx.addInitScript((p) => localStorage.setItem('hoard.prefs', JSON.stringify(p)), shot.prefs)
+  }
   const page = await ctx.newPage()
   // The desktop app's portal is this one told it's the desktop app: no accounts, guests or server settings.
   if (shot.desktop) {
@@ -113,10 +166,45 @@ async function shoot(browser: Browser, api: APIRequestContext, url: string, pick
   await shot.act?.(page)
   // Thumbnails decoded, and the 3D previews given time to load their textures and draw.
   await page.waitForFunction(() => [...document.images].every((i) => i.complete))
+  await tilesDrawn(page, shot.name)
   await page.waitForTimeout(4000)
   const png = await page.screenshot()
   await ctx.close()
   return shot.desktop ? framed(browser, png, scheme) : png
+}
+
+/**
+ * Waits for every tile in view to show its thumbnail, loaded and with something drawn in it, and fails naming the
+ * tiles that don't within a minute: a thumbnail still being made, or one drawn empty (an FBX whose materials read as
+ * invisible once made exactly that), shows as a blank square, which no screenshot should.
+ */
+async function tilesDrawn(page: Page, shot: string): Promise<void> {
+  const blank = () =>
+    page.evaluate(() => {
+      const c = document.createElement('canvas')
+      c.width = c.height = 16
+      const g = c.getContext('2d', { willReadFrequently: true })!
+      const inView = (r: DOMRect) => r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth
+      return [...document.querySelectorAll<HTMLElement>('.tile')]
+        .filter((t) => t.checkVisibility() && inView(t.getBoundingClientRect()))
+        .filter((t) => {
+          const img = t.querySelector<HTMLImageElement>('.art img')
+          if (!img || !img.complete || !img.naturalWidth) return true
+          g.clearRect(0, 0, 16, 16)
+          g.drawImage(img, 0, 0, 16, 16)
+          return !g.getImageData(0, 0, 16, 16).data.some((v, i) => i % 4 === 3 && v > 0)
+        })
+        .map((t) => t.querySelector('.hit')?.getAttribute('aria-label') ?? '?')
+    })
+  // Under the explorer or a viewer, the grid isn't what's pictured.
+  if (await page.getByRole('dialog').count()) return
+  let missing: string[] = []
+  for (let i = 0; i < 60; i++) {
+    missing = await blank()
+    if (!missing.length) return
+    await page.waitForTimeout(1000)
+  }
+  throw new Error(`${shot}: tiles without a thumbnail: ${missing.join('; ')}`)
 }
 
 /** Where the window sits in the desktop shot, around the 1440 × 860 portal and its 32 px title bar. */
@@ -154,36 +242,75 @@ async function framed(browser: Browser, shot: Buffer, scheme: 'dark' | 'light'):
   return png
 }
 
-function card(shot: Buffer): string {
+/** The dark shots the social card is laid out from, by name: those just taken, or else those the last run kept. */
+const CARD_SHOTS = ['hero', 'explorer'] as const
+
+const png64 = (b: Buffer) => `data:image/png;base64,${b.toString('base64')}`
+
+/**
+ * GitHub's social preview, 1280 × 640: what Hoard is and does beside the library as it's used most, its grid with an
+ * asset open, and the mesh explorer over its corner.
+ */
+function card(shots: Record<(typeof CARD_SHOTS)[number], Buffer>): string {
   const font = readFileSync(join(web, 'node_modules/@fontsource-variable/recursive/files/recursive-latin-wght-normal.woff2'))
   const icon = readFileSync(join(web, 'public/favicon.svg'), 'utf8')
+  const chips = [
+    'Self-hosted', 'Open source', '3D mesh explorer', 'Animations', 'Materials', 'Sprite sheets', 'Sounds',
+    'Auto-tagging', 'Godot · Unity · Unreal', 'MCP for AI agents',
+  ]
+  // The hero is 1440 × 860; the window shows it from the grid's left edge (the filters cut), scaled by S.
+  const S = 0.6
+  const cut = 240
   return `<!doctype html><html><head><style>
   @font-face { font-family: Recursive; src: url(data:font/woff2;base64,${font.toString('base64')}) format('woff2'); font-weight: 300 1000; }
   * { box-sizing: border-box; margin: 0; }
-  body { width: 1280px; height: 640px; overflow: hidden; font-family: Recursive, sans-serif; color: #e8eaf0;
-         background: radial-gradient(120% 140% at 0% 0%, #273047 0%, #161b26 55%, #10141c 100%); position: relative; }
-  .text { position: absolute; left: 72px; top: 0; bottom: 0; width: 470px; display: flex; flex-direction: column; justify-content: center; gap: 28px; }
-  .brand { display: flex; align-items: center; gap: 22px; }
-  .brand svg { width: 84px; height: 84px; }
-  h1 { font-size: 92px; font-weight: 750; letter-spacing: -0.02em; line-height: 1; }
-  p { font-size: 33px; line-height: 1.28; font-weight: 420; color: #c3c8d4; }
-  ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
-  li { font-size: 19px; font-weight: 560; padding: 7px 14px; border-radius: 999px; background: #ffffff12; color: #d6dae3; border: 1px solid #ffffff1a; }
-  /* The results and the open asset, without the filters or the top bar: the window is 1440 wide, drawn at 0.6. */
-  .shot { position: absolute; left: 580px; top: 80px; width: 740px; height: 480px; border-radius: 14px; overflow: hidden;
-          box-shadow: 0 30px 80px #0009, 0 0 0 1px #ffffff1f; }
-  .shot img { display: block; width: 864px; margin: -36px 0 0 -150px; }
+  body { width: 1280px; height: 640px; overflow: hidden; font-family: Recursive, sans-serif; color: #e8eaf0; position: relative;
+         background: radial-gradient(70% 90% at 100% 0%, #3a2c14 0%, #00000000 60%),
+                     radial-gradient(120% 140% at 0% 0%, #273047 0%, #161b26 55%, #10141c 100%); }
+  .text { position: absolute; left: 56px; top: 0; bottom: 0; width: 430px; display: flex; flex-direction: column; justify-content: center; gap: 24px; }
+  .brand { display: flex; align-items: center; gap: 18px; }
+  .brand svg { width: 70px; height: 70px; }
+  h1 { font-size: 80px; font-weight: 750; letter-spacing: -0.02em; line-height: 1; }
+  p { font-size: 28px; line-height: 1.25; font-weight: 420; color: #c3c8d4; }
+  p b { color: #f2c46d; font-weight: 600; }
+  ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  li { font-size: 17px; font-weight: 560; padding: 6px 12px; border-radius: 999px; background: #ffffff12; color: #d6dae3; border: 1px solid #ffffff1a; }
+  .shot { position: absolute; border-radius: 14px; overflow: hidden; background: #0c0f15 no-repeat;
+          box-shadow: 0 30px 80px #000a, 0 0 0 1px #ffffff24; }
+  .hero { left: 520px; top: 40px; width: ${Math.round((1440 - cut) * S)}px; height: ${Math.round(860 * S)}px;
+          background-image: url(${png64(shots.hero)}); background-size: ${1440 * S}px ${860 * S}px; background-position: -${cut * S}px 0; }
+  /* The explorer's floor, without its title bar or key help. */
+  .explorer { left: 488px; top: 392px; width: 380px; height: 220px; background-image: url(${png64(shots.explorer)});
+              background-size: 170%; background-position: 50% 58%; }
 </style></head><body>
   <div class="text">
     <div class="brand">${icon}<h1>Hoard</h1></div>
-    <p>A self-hosted asset library for game development.</p>
-    <ul><li>3D preview</li><li>Materials</li><li>Sprite sheets</li><li>Sounds</li><li>Auto-tagging</li><li>Engine plugins</li><li>MCP</li></ul>
+    <p>Every asset pack you own, <b>searchable</b>, <b>previewable</b> and one click from your game.</p>
+    <ul>${chips.map((c) => `<li>${c}</li>`).join('')}</ul>
   </div>
-  <div class="shot"><img src="data:image/png;base64,${shot.toString('base64')}"></div>
+  <div class="shot hero"></div>
+  <div class="shot explorer"></div>
 </body></html>`
 }
 
+async function socialCard(browser: Browser): Promise<void> {
+  const shots = Object.fromEntries(CARD_SHOTS.map((n) => [n, readFileSync(join(cache, `last-${n}-dark.png`))])) as Parameters<typeof card>[0]
+  const page = await browser.newPage({ viewport: { width: 1280, height: 640 } })
+  await page.setContent(card(shots))
+  await page.evaluate(() => document.fonts.ready)
+  writeFileSync(join(out, 'social.png'), await page.screenshot())
+  await page.close()
+}
+
 async function main(): Promise<void> {
+  // Only some of them when named: `node scripts/readme-images.mts sheet sound`.
+  const only = process.argv.slice(2)
+  if (only.length === 1 && only[0] === 'social') {
+    const browser = await chromium.launch()
+    await socialCard(browser).finally(() => browser.close())
+    console.log(`social.png: ${Math.round(statSync(join(out, 'social.png')).size / 1024)} KB`)
+    return
+  }
   if (!existsSync(join(web, 'dist/index.html'))) throw new Error('run `npm run build` in web first')
   await fetchArt()
   const server = await openServer()
@@ -192,26 +319,20 @@ async function main(): Promise<void> {
   try {
     const api = await fillLibrary(server)
     const picks = await pick(api)
+    // No "N new" in the top bar: what's new to this account isn't what Hoard looks like.
+    await api.put('/api/me/news', { data: { seen: {}, off: true } })
     mkdirSync(out, { recursive: true })
     const made: string[] = []
-    let hero: Buffer | undefined
-    // Only some of them when named: `node scripts/readme-images.mts sheet sound`.
-    const only = process.argv.slice(2)
     for (const shot of SHOTS.filter((s) => !only.length || only.includes(s.name))) {
       for (const scheme of ['dark', 'light'] as const) {
         const png = await shoot(browser, api, url, picks, shot, scheme)
         writeFileSync(join(cache, `last-${shot.name}-${scheme}.png`), png)
         writeFileSync(join(out, `${shot.name}-${scheme}.webp`), await webp(browser, png))
         made.push(`${shot.name}-${scheme}.webp`)
-        if (shot.name === 'hero' && scheme === 'dark') hero = png
       }
     }
-    if (hero) {
-      const page = await browser.newPage({ viewport: { width: 1280, height: 640 } })
-      await page.setContent(card(hero))
-      await page.evaluate(() => document.fonts.ready)
-      writeFileSync(join(out, 'social.png'), await page.screenshot())
-      await page.close()
+    if (!only.length || only.includes('social')) {
+      await socialCard(browser)
       made.push('social.png')
     }
     await api.dispose()

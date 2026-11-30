@@ -42,6 +42,21 @@ khung giống nhau mọi lần, nên có thể lướt qua cả một gói chỉ
   <img alt="Một chiếc đèn chùm hiển thị toàn trang: khung xem 3D lớn bên cạnh thông tin, thẻ, texture liên kết và các lựa chọn tải xuống của nó" src="../img/page-light.webp">
 </picture>
 
+Trình khám phá lưới bày mọi mô hình mà một lần tìm kiếm tìm được lên cùng một mặt sàn để bạn bay qua: những mô hình ở
+gần được tải dưới dạng 3D, nhân vật có hoạt ảnh thì chuyển động, còn những mô hình ở xa được thay bằng ảnh thu nhỏ của
+chúng. Mỗi hoạt ảnh trong một tệp trở thành một tài nguyên riêng, có ảnh thu nhỏ chuyển động, và phát trên nhân vật của
+nó.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/explorer-dark.webp">
+  <img alt="Trình khám phá lưới: các mô hình và nhân vật có hoạt ảnh đứng thành hàng trên mặt sàn, mỗi cái đều được gắn nhãn tên" src="../img/explorer-light.webp">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
+  <img alt="Một lưới hoạt ảnh hiển thị dưới dạng ảnh thu nhỏ chuyển động của nhân vật, với đòn tấn công của một con rồng đang mở và phát bên cạnh thẻ và các lựa chọn tải xuống của nó" src="../img/animation-light.webp">
+</picture>
+
 ### Map texture rời trở thành vật liệu
 
 `Rock_BaseColor.png`, `Rock_Normal.png` và `Rock_Roughness.png` trở thành một vật liệu Rock duy nhất trên một quả cầu
@@ -119,8 +134,9 @@ chế độ nền và cài đặt khi bạn thoát ứng dụng.
 </picture>
 
 <sub>Thư viện demo là tác phẩm CC0: mô hình từ [Poly Haven](https://polyhaven.com) (glTF và USD), bề mặt từ
-[ambientCG](https://ambientcg.com), và âm thanh, bảng sprite cùng phông chữ từ [Kenney](https://kenney.nl).
-`node web/scripts/readme-images.mts` tạo ra những hình này và thẻ mạng xã hội.</sub>
+[ambientCG](https://ambientcg.com), âm thanh, bảng sprite cùng phông chữ từ [Kenney](https://kenney.nl), và nhân vật có
+hoạt ảnh từ [Quaternius](https://quaternius.com). `node web/scripts/readme-images.mts` tạo ra những hình này và thẻ mạng
+xã hội.</sub>
 
 ## Cài đặt ứng dụng desktop
 

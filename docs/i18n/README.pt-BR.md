@@ -41,6 +41,20 @@ enquadradas sempre do mesmo jeito, para que um pacote inteiro possa ser visto de
   <img alt="Um lustre em página inteira: uma grande visualização 3D ao lado dos dados, das tags, das texturas vinculadas e dos downloads dele" src="../img/page-light.webp">
 </picture>
 
+O explorador de malhas coloca todos os modelos que uma busca encontra em um único piso para você voar entre eles: os que
+estão perto carregam em 3D, os personagens animados se mexem e os que estão longe aparecem como suas miniaturas. Cada
+animação de um arquivo vira um asset próprio, com uma miniatura que se mexe, e é reproduzida no seu personagem.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/explorer-dark.webp">
+  <img alt="O explorador de malhas: modelos e personagens animados em fileiras sobre um piso, cada um identificado pelo nome" src="../img/explorer-light.webp">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
+  <img alt="Uma grade de animações como miniaturas animadas dos seus personagens, com o ataque de um dragão aberto e sendo reproduzido ao lado das tags e dos downloads dele" src="../img/animation-light.webp">
+</picture>
+
 ### Mapas de textura soltos viram materiais
 
 `Rock_BaseColor.png`, `Rock_Normal.png` e `Rock_Roughness.png` viram um único material Rock em uma esfera iluminada. O
@@ -119,7 +133,8 @@ plano e instaladas quando você o fecha.
 </picture>
 
 <sub>A biblioteca de demonstração é arte CC0: modelos do [Poly Haven](https://polyhaven.com) (glTF e USD), superfícies do
-[ambientCG](https://ambientcg.com) e sons, folhas de sprites e fontes do [Kenney](https://kenney.nl).
+[ambientCG](https://ambientcg.com), sons, folhas de sprites e fontes do [Kenney](https://kenney.nl) e personagens
+animados do [Quaternius](https://quaternius.com).
 `node web/scripts/readme-images.mts` gera estas imagens e o cartão social.</sub>
 
 ## Instalar o app de desktop

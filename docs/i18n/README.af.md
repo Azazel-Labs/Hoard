@@ -40,6 +40,20 @@ bediener geteken, elke keer op dieselfde manier geraam, sodat jy 'n hele pak in 
   <img alt="'n Kandelaar op 'n volle bladsy: 'n groot 3D-aansig langs sy feite, etikette, gekoppelde teksture en aflaaie" src="../img/page-light.webp">
 </picture>
 
+Die maasverkenner sit elke model wat 'n soektog vind op een vloer neer waaroor jy kan vlieg: dié naby word in 3D gelaai,
+geanimeerde karakters beweeg, en dié ver weg word deur hul duimnaelskete vervang. Elke animasie in 'n lêer word 'n bate
+op sy eie, met 'n duimnaelskets wat beweeg, en speel op sy karakter.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/explorer-dark.webp">
+  <img alt="Die maasverkenner: modelle en geanimeerde karakters wat in rye op 'n vloer staan, elk met sy naam daarby" src="../img/explorer-light.webp">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
+  <img alt="'n Rooster animasies as bewegende duimnaelskete van hul karakters, met 'n draak se aanval oop en aan die speel langs sy etikette en aflaaie" src="../img/animation-light.webp">
+</picture>
+
 ### Los tekstuurkaarte word materiale
 
 `Rock_BaseColor.png`, `Rock_Normal.png` en `Rock_Roughness.png` word een Rock-materiaal op 'n beligte sfeer. Hoard lees
@@ -115,7 +129,8 @@ weergawes laai in die agtergrond af en word geïnstalleer wanneer dit toemaak.
 </picture>
 
 <sub>Die demobiblioteek is CC0-kuns: modelle van [Poly Haven](https://polyhaven.com) (glTF en USD), oppervlakke van
-[ambientCG](https://ambientcg.com), en klanke, sprite-blaaie en lettertipes van [Kenney](https://kenney.nl).
+[ambientCG](https://ambientcg.com), klanke, sprite-blaaie en lettertipes van [Kenney](https://kenney.nl), en geanimeerde
+karakters van [Quaternius](https://quaternius.com).
 `node web/scripts/readme-images.mts` maak hierdie prente en die sosiale kaart.</sub>
 
 ## Installeer die rekenaartoep

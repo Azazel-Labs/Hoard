@@ -42,6 +42,20 @@ oogopslag doorziet.
   <img alt="Een kroonluchter op een volledige pagina: een grote 3D-weergave naast de gegevens, tags, gekoppelde texturen en downloads ervan" src="../img/page-light.webp">
 </picture>
 
+De mesh-verkenner zet alle modellen die een zoekopdracht vindt op één vloer om tussendoor te vliegen: modellen dichtbij
+laden in 3D, geanimeerde personages bewegen en modellen ver weg staan er als hun miniatuur. Elke animatie in een bestand
+wordt een eigen asset, met een miniatuur die beweegt, en speelt af op het bijbehorende personage.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/explorer-dark.webp">
+  <img alt="De mesh-verkenner: modellen en geanimeerde personages in rijen op een vloer, elk met een label met de naam" src="../img/explorer-light.webp">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
+  <img alt="Een raster van animaties als bewegende miniaturen van hun personages, met de aanval van een draak geopend en afspelend naast de tags en downloads ervan" src="../img/animation-light.webp">
+</picture>
+
 ### Losse texturemaps worden materialen
 
 `Rock_BaseColor.png`, `Rock_Normal.png` en `Rock_Roughness.png` worden één Rock-materiaal op een belichte bol. Hoard
@@ -120,8 +134,9 @@ worden op de achtergrond gedownload en geïnstalleerd wanneer je de app afsluit.
 </picture>
 
 <sub>De demobibliotheek bestaat uit CC0-art: modellen van [Poly Haven](https://polyhaven.com) (glTF en USD),
-oppervlakken van [ambientCG](https://ambientcg.com), en geluiden, spritesheets en lettertypen van
-[Kenney](https://kenney.nl). `node web/scripts/readme-images.mts` maakt deze afbeeldingen en de social card.</sub>
+oppervlakken van [ambientCG](https://ambientcg.com), geluiden, spritesheets en lettertypen van
+[Kenney](https://kenney.nl) en geanimeerde personages van [Quaternius](https://quaternius.com).
+`node web/scripts/readme-images.mts` maakt deze afbeeldingen en de social card.</sub>
 
 ## De desktop-app installeren
 

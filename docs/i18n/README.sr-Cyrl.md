@@ -41,6 +41,20 @@ Hoard је самостално хостована библиотека ресу
   <img alt="Лустер приказан на целој страници: велики 3D приказ поред његових података, ознака, повезаних текстура и преузимања" src="../img/page-light.webp">
 </picture>
 
+Истраживач мрежа поставља сваки модел који претрага пронађе на један под кроз који можете да летите: оближњи се
+учитавају у 3D-у, анимирани ликови се крећу, а удаљене замењују њихове сличице. Свака анимација у датотеци постаје
+засебан ресурс, са сличицом која се креће, и пушта се на свом лику.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/explorer-dark.webp">
+  <img alt="Истраживач мрежа: модели и анимирани ликови стоје у редовима на поду, сваки означен својим именом" src="../img/explorer-light.webp">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
+  <img alt="Мрежа анимација у виду покретних сличица њихових ликова, са змајевим нападом отвореним и покренутим поред његових ознака и преузимања" src="../img/animation-light.webp">
+</picture>
+
 ### Растурене мапе текстура постају материјали
 
 `Rock_BaseColor.png`, `Rock_Normal.png` и `Rock_Roughness.png` постају један Rock материјал на осветљеној сфери. Hoard
@@ -119,8 +133,9 @@ Hoard сам означава све, ван мреже: `tileable`, `res:2k`, `
 </picture>
 
 <sub>Демо библиотека је CC0 уметност: модели са [Poly Haven](https://polyhaven.com)-а (glTF и USD), површине са
-[ambientCG](https://ambientcg.com)-а, и звуци, листови спрајтова и фонтови са [Kenney](https://kenney.nl)-ја.
-`node web/scripts/readme-images.mts` прави ове слике и картицу за друштвене мреже.</sub>
+[ambientCG](https://ambientcg.com)-а, звуци, листови спрајтова и фонтови са [Kenney](https://kenney.nl)-ја, и анимирани
+ликови са [Quaternius](https://quaternius.com)-а. `node web/scripts/readme-images.mts` прави ове слике и картицу за
+друштвене мреже.</sub>
 
 ## Инсталација десктоп апликације
 

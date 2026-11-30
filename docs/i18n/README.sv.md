@@ -41,6 +41,20 @@ och ramas in på samma sätt varje gång, så att ett helt paket kan skummas ige
   <img alt="En ljuskrona visad på helsida: en stor 3D-vy bredvid dess fakta, taggar, länkade texturer och nedladdningar" src="../img/page-light.webp">
 </picture>
 
+Mesh-utforskaren ställer upp varje modell som en sökning hittar på ett och samma golv att flyga runt bland: de som står
+nära laddas i 3D, animerade figurer rör sig och de som står långt bort visas som sina miniatyrer. Varje animation i en
+fil blir en egen resurs, med en miniatyr som rör sig, och spelas upp på sin figur.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/explorer-dark.webp">
+  <img alt="Mesh-utforskaren: modeller och animerade figurer som står i rader på ett golv, var och en märkt med sitt namn" src="../img/explorer-light.webp">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
+  <img alt="Ett rutnät av animationer som rörliga miniatyrer av sina figurer, med en drakes attack öppen och uppspelad bredvid dess taggar och nedladdningar" src="../img/animation-light.webp">
+</picture>
+
 ### Lösa texturkartor blir material
 
 `Rock_BaseColor.png`, `Rock_Normal.png` och `Rock_Roughness.png` blir ett enda Rock-material på en belyst sfär. Hoard
@@ -118,8 +132,9 @@ när du avslutar appen.
 </picture>
 
 <sub>Demobiblioteket består av CC0-grafik: modeller från [Poly Haven](https://polyhaven.com) (glTF och USD), ytor från
-[ambientCG](https://ambientcg.com), och ljud, spriteark och typsnitt från [Kenney](https://kenney.nl).
-`node web/scripts/readme-images.mts` skapar de här bilderna och delningsbilden.</sub>
+[ambientCG](https://ambientcg.com), ljud, spriteark och typsnitt från [Kenney](https://kenney.nl) och animerade figurer
+från [Quaternius](https://quaternius.com). `node web/scripts/readme-images.mts` skapar de här bilderna och
+delningsbilden.</sub>
 
 ## Installera skrivbordsappen
 

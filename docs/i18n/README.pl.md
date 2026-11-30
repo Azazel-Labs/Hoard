@@ -41,6 +41,20 @@ razem kadrowane tak samo, więc całą paczkę da się przejrzeć jednym rzutem 
   <img alt="Żyrandol na całej stronie: duży widok 3D obok jego danych, tagów, powiązanych tekstur i pobrań" src="../img/page-light.webp">
 </picture>
 
+Eksplorator siatek rozstawia wszystkie modele znalezione przez wyszukiwanie na jednej podłodze, nad którą można latać:
+te w pobliżu wczytują się w 3D, animowane postacie się ruszają, a te daleko zastępują ich miniatury. Każda animacja w
+pliku staje się osobnym zasobem z ruchomą miniaturą i odtwarza się na swojej postaci.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/explorer-dark.webp">
+  <img alt="Eksplorator siatek: modele i animowane postacie stojące w rzędach na podłodze, każdy z nich podpisany swoją nazwą" src="../img/explorer-light.webp">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
+  <img alt="Siatka animacji pokazanych jako ruchome miniatury ich postaci, a obok otwarty i odtwarzany atak smoka, wraz z jego tagami i pobraniami" src="../img/animation-light.webp">
+</picture>
+
 ### Luźne mapy tekstur stają się materiałami
 
 `Rock_BaseColor.png`, `Rock_Normal.png` i `Rock_Roughness.png` stają się jednym materiałem Rock na oświetlonej kuli.
@@ -119,7 +133,8 @@ przy zamykaniu aplikacji.
 </picture>
 
 <sub>Biblioteka demonstracyjna to grafiki na licencji CC0: modele z [Poly Haven](https://polyhaven.com) (glTF i USD),
-powierzchnie z [ambientCG](https://ambientcg.com) oraz dźwięki, arkusze sprite’ów i fonty z [Kenney](https://kenney.nl).
+powierzchnie z [ambientCG](https://ambientcg.com), dźwięki, arkusze sprite’ów i fonty z [Kenney](https://kenney.nl) oraz
+animowane postacie z [Quaternius](https://quaternius.com).
 `node web/scripts/readme-images.mts` tworzy te obrazy i kartę do mediów społecznościowych.</sub>
 
 ## Instalacja aplikacji desktopowej

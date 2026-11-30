@@ -41,6 +41,20 @@ takže celý balíček přelétnete jediným pohledem.
   <img alt="Lustr na celé stránce: velký 3D pohled vedle jeho údajů, štítků, propojených textur a stahování" src="../img/page-light.webp">
 </picture>
 
+Průzkumník sítí rozestaví všechny modely, které hledání najde, na jednu podlahu, nad kterou můžete létat: ty poblíž se
+načtou ve 3D, animované postavy se hýbou a ty vzdálené zastupují jejich náhledy. Každá animace v souboru se stane
+samostatným assetem s pohyblivým náhledem a přehrává se na své postavě.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/explorer-dark.webp">
+  <img alt="Průzkumník sítí: modely a animované postavy stojí v řadách na podlaze, každý popsaný svým jménem" src="../img/explorer-light.webp">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
+  <img alt="Mřížka animací v podobě pohyblivých náhledů jejich postav, s otevřeným útokem draka, který se přehrává vedle svých štítků a stahování" src="../img/animation-light.webp">
+</picture>
+
 ### Z volných texturových map se stanou materiály
 
 `Rock_BaseColor.png`, `Rock_Normal.png` a `Rock_Roughness.png` se stanou jedním materiálem Rock na osvětlené kouli.
@@ -117,7 +131,8 @@ ukončíte.
 </picture>
 
 <sub>Ukázková knihovna je grafika pod CC0: modely z [Poly Haven](https://polyhaven.com) (glTF a USD), povrchy z
-[ambientCG](https://ambientcg.com) a zvuky, listy spritů a písma od [Kenney](https://kenney.nl).
+[ambientCG](https://ambientcg.com), zvuky, listy spritů a písma od [Kenney](https://kenney.nl) a animované postavy od
+[Quaternius](https://quaternius.com).
 `node web/scripts/readme-images.mts` vytváří tyto obrázky i kartu pro sociální sítě.</sub>
 
 ## Instalace desktopové aplikace

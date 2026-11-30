@@ -33,6 +33,18 @@ Hoard 是一套自行架設的遊戲素材庫。放入一個 zip、一個 Unity 
   <img alt="以整頁顯示的吊燈：大型 3D 檢視旁列出它的資訊、標籤、連結的貼圖與下載選項" src="../img/page-light.webp">
 </picture>
 
+網格瀏覽器會把一次搜尋找到的所有模型擺在同一片地面上，讓你在其間飛行：近處的模型以 3D 載入，含動畫的角色會動起來，遠處的則以縮圖代替。檔案中的每段動畫都會成為獨立的素材，擁有會動的縮圖，並在它的角色身上播放。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/explorer-dark.webp">
+  <img alt="網格瀏覽器：模型與含動畫的角色成排站在地面上，每個都標有名稱" src="../img/explorer-light.webp">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
+  <img alt="以角色動態縮圖排成格狀的動畫，一條龍的攻擊動畫已開啟並正在播放，旁邊列出它的標籤與下載選項" src="../img/animation-light.webp">
+</picture>
+
 ### 零散的貼圖變成材質
 
 `Rock_BaseColor.png`、`Rock_Normal.png` 與 `Rock_Roughness.png` 會合成一個 Rock 材質，呈現在受光照的球體上。Hoard 看得懂 Megascans、Poly Haven、ambientCG、Substance 與 Unreal 的命名方式（包括打包貼圖），也能讀取 Unity 的 `.mat` 檔案。全螢幕檢視器可將材質呈現在球體、立方體或平面上，以真實世界的比例顯示，每張貼圖都能個別開關。
@@ -89,7 +101,7 @@ Hoard 會離線自動為一切加上標籤：`tileable`、`res:2k`、`poly:low`�
   <img alt="Windows 視窗中的 Hoard 桌面應用程式：格狀排列的素材庫模型，旁邊的 3D 預覽中開啟著一盞燈籠，並列出它的標籤與下載選項" src="../img/desktop-light.webp">
 </picture>
 
-<sub>示範素材庫中的都是 CC0 作品：模型來自 [Poly Haven](https://polyhaven.com)（glTF 與 USD），表面材質來自 [ambientCG](https://ambientcg.com)，聲音、精靈圖表與字型來自 [Kenney](https://kenney.nl)。這些圖片與社群預覽卡是由 `node web/scripts/readme-images.mts` 產生的。</sub>
+<sub>示範素材庫中的都是 CC0 作品：模型來自 [Poly Haven](https://polyhaven.com)（glTF 與 USD），表面材質來自 [ambientCG](https://ambientcg.com)，聲音、精靈圖表與字型來自 [Kenney](https://kenney.nl)，動畫角色來自 [Quaternius](https://quaternius.com)。這些圖片與社群預覽卡是由 `node web/scripts/readme-images.mts` 產生的。</sub>
 
 ## 安裝桌面應用程式
 

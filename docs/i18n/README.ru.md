@@ -41,6 +41,20 @@ Hoard читает сам, без установленных 3D-программ
   <img alt="Люстра на отдельной странице: большой 3D-вид рядом с её сведениями, тегами, связанными текстурами и вариантами скачивания" src="../img/page-light.webp">
 </picture>
 
+Обозреватель мешей расставляет все найденные поиском модели на одном полу, и между ними можно летать: ближние
+загружаются в 3D, анимированные персонажи двигаются, а дальние показаны своими миниатюрами. Каждая анимация из файла
+становится отдельным ассетом с движущейся миниатюрой и проигрывается на своём персонаже.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/explorer-dark.webp">
+  <img alt="Обозреватель мешей: модели и анимированные персонажи стоят рядами на полу, у каждого подписано имя" src="../img/explorer-light.webp">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
+  <img alt="Сетка анимаций в виде движущихся миниатюр их персонажей; рядом открыта и проигрывается атака дракона с её тегами и вариантами скачивания" src="../img/animation-light.webp">
+</picture>
+
 ### Разрозненные текстурные карты становятся материалами
 
 `Rock_BaseColor.png`, `Rock_Normal.png` и `Rock_Roughness.png` превращаются в один материал Rock на освещённой сфере.
@@ -118,8 +132,9 @@ sign-on), HTTPS и HTTP/3 встроены.
 </picture>
 
 <sub>Демонстрационная библиотека состоит из работ под CC0: модели с [Poly Haven](https://polyhaven.com) (glTF и USD),
-поверхности с [ambientCG](https://ambientcg.com), а также звуки, листы спрайтов и шрифты от [Kenney](https://kenney.nl).
-`node web/scripts/readme-images.mts` создаёт эти картинки и карточку для соцсетей.</sub>
+поверхности с [ambientCG](https://ambientcg.com), звуки, листы спрайтов и шрифты от [Kenney](https://kenney.nl), а также
+анимированные персонажи от [Quaternius](https://quaternius.com). `node web/scripts/readme-images.mts` создаёт эти
+картинки и карточку для соцсетей.</sub>
 
 ## Установка настольного приложения
 

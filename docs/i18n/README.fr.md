@@ -43,6 +43,21 @@ se parcourt d’un coup d’œil.
   <img alt="Un lustre affiché en pleine page : une grande vue 3D à côté de ses informations, étiquettes, textures liées et téléchargements" src="../img/page-light.webp">
 </picture>
 
+L’explorateur de maillages dispose tous les modèles trouvés par une recherche sur un même sol, à survoler : ceux qui
+sont proches se chargent en 3D, les personnages animés bougent, et ceux qui sont loin sont remplacés par leurs
+miniatures. Chaque animation d’un fichier devient une ressource à part entière, avec une miniature animée, et se joue
+sur son personnage.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/explorer-dark.webp">
+  <img alt="L’explorateur de maillages : des modèles et des personnages animés alignés en rangées sur un sol, chacun étiqueté de son nom" src="../img/explorer-light.webp">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
+  <img alt="Une grille d’animations sous forme de miniatures animées de leurs personnages, avec l’attaque d’un dragon ouverte qui se joue à côté de ses étiquettes et téléchargements" src="../img/animation-light.webp">
+</picture>
+
 ### Les maps de texture éparses deviennent des matériaux
 
 `Rock_BaseColor.png`, `Rock_Normal.png` et `Rock_Roughness.png` deviennent un seul matériau Rock sur une sphère
@@ -122,9 +137,9 @@ le trousseau du système. Les nouvelles versions se téléchargent en arrière-p
 </picture>
 
 <sub>La bibliothèque de démonstration est faite d’œuvres CC0 : des modèles de [Poly Haven](https://polyhaven.com) (glTF
-et USD), des surfaces de [ambientCG](https://ambientcg.com), et des sons, planches de sprites et polices de
-[Kenney](https://kenney.nl). `node web/scripts/readme-images.mts` crée ces images et la carte pour les réseaux
-sociaux.</sub>
+et USD), des surfaces de [ambientCG](https://ambientcg.com), des sons, planches de sprites et polices de
+[Kenney](https://kenney.nl), et des personnages animés de [Quaternius](https://quaternius.com).
+`node web/scripts/readme-images.mts` crée ces images et la carte pour les réseaux sociaux.</sub>
 
 ## Installer l’application de bureau
 

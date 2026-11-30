@@ -41,6 +41,21 @@ dibujan en el servidor, encuadradas siempre del mismo modo, para que puedas repa
   <img alt="Una lámpara de araña a página completa: una vista 3D grande junto a sus datos, etiquetas, texturas vinculadas y descargas" src="../img/page-light.webp">
 </picture>
 
+El explorador de mallas reúne todos los modelos que encuentra una búsqueda sobre un mismo suelo para volar entre ellos:
+los cercanos se cargan en 3D, los personajes animados se mueven y los lejanos aparecen como sus miniaturas. Cada
+animación de un archivo se convierte en un recurso propio, con una miniatura que se mueve, y se reproduce sobre su
+personaje.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/explorer-dark.webp">
+  <img alt="El explorador de mallas: modelos y personajes animados de pie en filas sobre un suelo, cada uno etiquetado con su nombre" src="../img/explorer-light.webp">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
+  <img alt="Una cuadrícula de animaciones como miniaturas en movimiento de sus personajes, con el ataque de un dragón abierto y reproduciéndose junto a sus etiquetas y descargas" src="../img/animation-light.webp">
+</picture>
+
 ### Los mapas de textura sueltos se convierten en materiales
 
 `Rock_BaseColor.png`, `Rock_Normal.png` y `Rock_Roughness.png` se convierten en un único material Rock sobre una esfera
@@ -119,7 +134,8 @@ nuevas se descargan en segundo plano y se instalan cuando la cierras.
 </picture>
 
 <sub>La biblioteca de demostración es arte CC0: modelos de [Poly Haven](https://polyhaven.com) (glTF y USD), superficies
-de [ambientCG](https://ambientcg.com) y sonidos, hojas de sprites y fuentes de [Kenney](https://kenney.nl).
+de [ambientCG](https://ambientcg.com), sonidos, hojas de sprites y fuentes de [Kenney](https://kenney.nl) y personajes
+animados de [Quaternius](https://quaternius.com).
 `node web/scripts/readme-images.mts` crea estas imágenes y la tarjeta para redes sociales.</sub>
 
 ## Instalación de la aplicación de escritorio

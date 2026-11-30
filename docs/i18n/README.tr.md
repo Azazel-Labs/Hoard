@@ -42,6 +42,20 @@ gezdirilebilir.
   <img alt="Tam sayfada gösterilen bir avize: bilgilerinin, etiketlerinin, bağlı dokularının ve indirmelerinin yanında büyük bir 3B görünüm" src="../img/page-light.webp">
 </picture>
 
+Örgü gezgini, bir aramanın bulduğu her modeli aralarında uçabileceğiniz tek bir zemine dizer: yakındakiler 3B olarak
+yüklenir, animasyonlu karakterler hareket eder, uzaktakiler ise küçük resimleriyle temsil edilir. Bir dosyadaki her
+animasyon, hareket eden bir küçük resmi olan ayrı bir varlığa dönüşür ve kendi karakteri üzerinde oynatılır.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/explorer-dark.webp">
+  <img alt="Örgü gezgini: bir zeminde sıralar hâlinde duran, her biri adıyla etiketlenmiş modeller ve animasyonlu karakterler" src="../img/explorer-light.webp">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
+  <img alt="Karakterlerinin hareketli küçük resimleri olarak gösterilen bir animasyon ızgarası; yanda bir ejderhanın saldırısı, etiketleri ve indirmeleriyle birlikte açık ve oynatılıyor" src="../img/animation-light.webp">
+</picture>
+
 ### Dağınık doku haritaları malzemeye dönüşür
 
 `Rock_BaseColor.png`, `Rock_Normal.png` ve `Rock_Roughness.png`, ışıklandırılmış bir küre üzerinde tek bir Rock
@@ -120,8 +134,9 @@ iner ve uygulamadan çıktığınızda kurulur.
 </picture>
 
 <sub>Tanıtım kütüphanesi CC0 çizimlerden oluşur: [Poly Haven](https://polyhaven.com)’den modeller (glTF ve USD),
-[ambientCG](https://ambientcg.com)’den yüzeyler ve [Kenney](https://kenney.nl)’den sesler, sprite sayfaları ve yazı
-tipleri. Bu resimleri ve sosyal medya kartını `node web/scripts/readme-images.mts` oluşturur.</sub>
+[ambientCG](https://ambientcg.com)’den yüzeyler, [Kenney](https://kenney.nl)’den sesler, sprite sayfaları ile yazı
+tipleri ve [Quaternius](https://quaternius.com)’tan animasyonlu karakterler. Bu resimleri ve sosyal medya kartını
+`node web/scripts/readme-images.mts` oluşturur.</sub>
 
 ## Masaüstü uygulamasının kurulumu
 

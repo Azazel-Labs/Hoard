@@ -42,6 +42,20 @@ yhdellä vilkaisulla.
   <img alt="Kattokruunu koko sivun näkymässä: suuri 3D-näkymä sen tietojen, tunnisteiden, linkitettyjen tekstuurien ja latausten vieressä" src="../img/page-light.webp">
 </picture>
 
+Mesh-tutkija asettaa kaikki haun löytämät mallit samalle lattialle, jonka yllä voi lennellä: lähellä olevat latautuvat
+3D:nä, animoidut hahmot liikkuvat ja kaukana olevien tilalla näkyvät niiden pikkukuvat. Jokaisesta tiedoston
+animaatiosta tulee oma resurssinsa, jolla on liikkuva pikkukuva, ja se toistuu omalla hahmollaan.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/explorer-dark.webp">
+  <img alt="Mesh-tutkija: malleja ja animoituja hahmoja riveissä lattialla, jokaisessa nimilappu" src="../img/explorer-light.webp">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/animation-dark.webp">
+  <img alt="Ruudukko animaatioita hahmojensa liikkuvina pikkukuvina, ja lohikäärmeen hyökkäys avattuna ja toistumassa tunnisteidensa ja lataustensa vieressä" src="../img/animation-light.webp">
+</picture>
+
 ### Irralliset tekstuurikartat muuttuvat materiaaleiksi
 
 `Rock_BaseColor.png`, `Rock_Normal.png` ja `Rock_Roughness.png` muuttuvat yhdeksi Rock-materiaaliksi valaistulla
@@ -120,7 +134,8 @@ taustalla ja asentuvat, kun sovellus suljetaan.
 </picture>
 
 <sub>Esittelykirjaston grafiikka on CC0-lisensoitua: mallit [Poly Havenista](https://polyhaven.com) (glTF ja USD),
-pinnat [ambientCG:stä](https://ambientcg.com) sekä äänet, sprite-arkit ja fontit [Kenneyltä](https://kenney.nl).
+pinnat [ambientCG:stä](https://ambientcg.com), äänet, sprite-arkit ja fontit [Kenneyltä](https://kenney.nl) sekä
+animoidut hahmot [Quaterniukselta](https://quaternius.com).
 `node web/scripts/readme-images.mts` tekee nämä kuvat ja some-kortin.</sub>
 
 ## Työpöytäsovelluksen asennus

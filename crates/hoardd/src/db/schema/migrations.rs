@@ -1245,4 +1245,25 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
     "UPDATE assets SET thumb_source = NULL
       WHERE kind = 'animation' AND thumb_source IS NOT NULL
         AND EXISTS (SELECT 1 FROM rigs r WHERE r.asset_id = assets.id);",
+    // 111: polysmelt 0.23.1 reads an FBX material that gives a transparent color but leaves its factor to the file's
+    // template as the template says, where 0.23.0 took the color alone: Blender's exports (white over a factor of 0)
+    // came out invisible, drawn as an empty thumbnail. What was made from an FBX is made again: its viewer, downloads
+    // and far copy when next asked for, its thumbnail when the drawing next runs, the motion thumbnail and still of
+    // an animation in one or drawn on a character in one, and its takes when the server next starts.
+    "DELETE FROM derivatives WHERE kind LIKE 'as:%' AND kind NOT LIKE 'as:thumb.avif:%'
+       AND asset_id IN (SELECT id FROM assets WHERE ext = 'fbx');
+     DELETE FROM derivatives WHERE kind IN ('motion', 'still')
+       AND asset_id IN (SELECT id FROM assets WHERE kind = 'animation' AND ext = 'fbx'
+                        UNION SELECT d.asset_id FROM drawn_on d JOIN assets b ON b.id = d.body_id WHERE b.ext = 'fbx');
+     UPDATE assets SET thumb_drawn = 0 WHERE ext = 'fbx' AND thumb_source IS NULL;
+     UPDATE assets SET meta = json_set(meta, '$.take_from', '')
+       WHERE json_extract(meta, '$.take_of') IN (SELECT id FROM assets WHERE ext = 'fbx');",
+    // 112: a model was converted with the files it points at beside it only when it was a .gltf, .obj or .fbx, so a
+    // .glb whose images are files of their own (a .gltf packed at import), or a USD or Collada file naming its
+    // textures, made a viewer copy and downloads without them, and the viewer said they weren't found. What was
+    // made from a model of another format that links to files is made again when next asked for.
+    "DELETE FROM derivatives WHERE kind LIKE 'as:%' AND kind NOT LIKE 'as:thumb.avif:%'
+       AND asset_id IN (SELECT a.id FROM assets a
+                         WHERE a.kind IN ('model', 'animation') AND a.ext NOT IN ('gltf', 'obj', 'fbx')
+                           AND EXISTS (SELECT 1 FROM asset_links l WHERE l.from_id = a.id));",
 ];

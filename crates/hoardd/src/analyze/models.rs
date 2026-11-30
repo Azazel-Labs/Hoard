@@ -121,9 +121,13 @@ pub(super) fn analyze_mesh(path: &Path, root: &Path, ext: &str, a: &mut Analysis
     render_mesh(&mesh, path, ext, a)
 }
 
-/// Thumbnail for a model Hoard converts itself (OBJ, FBX), keeping the facts the stats pass found.
+/// Thumbnail for a model Hoard converts itself (OBJ, FBX), keeping the facts the stats pass found and adding
+/// polysmelt's where it found none (an FBX's triangles, vertices and size).
 pub(super) fn mesh_thumb(path: &Path, root: &Path, ext: &str, a: &mut Analysis) -> anyhow::Result<()> {
     let model = crate::meshes::load_rigged(path, ext, root)?;
+    for (k, v) in model.facts {
+        a.meta.entry(k).or_insert(v);
+    }
     a.rig = model.rig;
     match model.mesh {
         Some(m) => render_mesh(&m, path, ext, a),

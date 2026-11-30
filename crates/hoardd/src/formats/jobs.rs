@@ -259,7 +259,9 @@ impl Job {
         let state = &self.state;
         let work = state.cfg.tmp_dir().join(format!("as-{}", uuid::Uuid::now_v7()));
         let result = async {
-            // A .gltf, .obj or .fbx needs its buffers, materials and images beside it, at their pack-relative paths.
+            // A model needs the buffers, materials and images it points at beside it, at their pack-relative paths: a
+            // .gltf, .obj or .fbx, and also a .glb whose images are files of their own, as a .gltf packed at import is,
+            // or a USD, Collada or 3DS file naming its textures.
             let sheet = crate::spritesheet::is_format(&self.format);
             let files = if sheet {
                 // The sheet, and its pages at their paths in the pack, as the library has them now.
@@ -291,7 +293,7 @@ impl Job {
                     Ok(files)
                 })
                 .await?
-            } else if matches!(self.ext.to_ascii_lowercase().as_str(), "gltf" | "obj" | "fbx") {
+            } else if crate::meshes::reads(&self.ext.to_ascii_lowercase()) {
                 let id = self.asset_id.clone();
                 db::call(&state.pool, move |c| {
                     let ids = db::dependency_closure(c, &id, false)?;

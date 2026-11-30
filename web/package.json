@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vue-tsc -b && vite build",
+    "build:demo": "vue-tsc -b && vite build --mode demo",
     "preview": "vite preview",
     "e2e": "tsc -p e2e/tsconfig.json && playwright test",
     "e2e:install": "playwright install chromium"

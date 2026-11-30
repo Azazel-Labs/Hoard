@@ -1,0 +1,119 @@
+name: pages
+# The online demo on GitHub Pages: the portal, answered by a service worker from a recording of the release's own
+# server (its container image) filled with CC0 art. See docs/demo.md.
+#
+# After auto-release finishes on main, the demo is recorded again when the latest release isn't the one it was
+# recorded from. Run it by hand to record any released version again.
+on:
+  workflow_run:
+    workflows: [auto-release]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: The release to record (X.Y.Z); empty for the latest.
+        type: string
+        default: ""
+
+# One at a time, and a newer one waits rather than cutting a deploy off halfway.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-26.04
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      record: ${{ steps.v.outputs.record }}
+    steps:
+      - id: v
+        name: Which release, and whether the demo has it already
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ASKED: ${{ inputs.version }}
+        run: |
+          v="${ASKED#v}"
+          [ -n "$v" ] || v="$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName -q .tagName)"
+          v="${v#v}"
+          site="https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}"
+          live="$(curl -sfL "$site/demo/index.json" | jq -r '.version // empty' || true)"
+          record=true
+          if [ -z "$ASKED" ] && [ "$live" = "$v" ]; then record=false; echo "The demo is already $v."; fi
+          # Releases from before the demo existed can't make it; wait quietly for the next one.
+          if [ -z "$ASKED" ] && ! gh api "repos/$GITHUB_REPOSITORY/contents/web/demo/sw.ts?ref=v$v" --silent 2>/dev/null; then
+            record=false; echo "v$v came before the online demo."
+          fi
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+          echo "record=$record" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: plan
+    if: needs.plan.outputs.record == 'true'
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: read
+      packages: read
+    env:
+      VERSION: ${{ needs.plan.outputs.version }}
+    steps:
+      # The release's own portal and recorder, so the portal and the server it was recorded from agree.
+      - uses: actions/checkout@v7
+        with: { ref: "refs/tags/v${{ needs.plan.outputs.version }}" }
+      - name: The release can make the demo
+        run: |
+          [ -f web/demo/sw.ts ] || { echo "::error::v$VERSION came before the online demo; record a later release"; exit 1; }
+      - name: Start the release's server
+        env: { TOKEN: "${{ github.token }}", ACTOR: "${{ github.actor }}" }
+        run: |
+          echo "$TOKEN" | docker login ghcr.io -u "$ACTOR" --password-stdin
+          docker run -d --name hoard -p 127.0.0.1:4627:4627 "ghcr.io/${GITHUB_REPOSITORY,,}:$VERSION"
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm, cache-dependency-path: web/package-lock.json }
+      - run: npm ci
+        working-directory: web
+      - id: pw
+        working-directory: web
+        run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ env.ImageOS }}-${{ steps.pw.outputs.version }}
+      - run: npx playwright install --with-deps chromium
+        working-directory: web
+      # The CC0 art (a few hundred MB from Poly Haven, ambientCG and OpenGameArt), fetched once for each list of it.
+      - uses: actions/cache@v6
+        with:
+          path: target/readme-assets
+          key: demo-art-${{ hashFiles('web/scripts/demo-library.mts') }}
+          restore-keys: demo-art-
+      - name: Build the demo
+        working-directory: web
+        run: HOARD_DEMO_BASE="/${GITHUB_REPOSITORY#*/}/" npm run build:demo
+      - name: Record the library
+        working-directory: web
+        env: { HOARD_URL: "http://127.0.0.1:4627" }
+        run: node scripts/demo-site.mts
+      - name: Server log, when that failed
+        if: failure()
+        run: docker logs --tail 200 hoard
+      - uses: actions/upload-pages-artifact@v5
+        with: { path: web/dist-demo }
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-26.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5

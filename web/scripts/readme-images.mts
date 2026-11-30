@@ -2,215 +2,23 @@
 //
 //   cargo build --release -p hoardd && (cd web && npm run build && node scripts/readme-images.mts)
 //
-// It fetches a demo library of CC0 art (models from Poly Haven, as glTF and USD, surfaces from ambientCG, sounds,
-// sprite sheets and fonts from Kenney by way of OpenGameArt) into target/readme-assets (once; later runs reuse it),
-// starts a throwaway hoardd on its own data folder, uploads the art as packs, waits for thumbnails, then screenshots
+// It fills a throwaway hoardd with the demo library of CC0 art (demo-library.mts), waits for thumbnails, then screenshots
 // the portal in dark and light and lays the card out around the dark hero. The desktop shot is the portal as the
 // desktop app shows it, drawn in a Windows 11 window.
-import { execFileSync, spawn, type ChildProcess } from 'node:child_process'
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
-import { createServer } from 'node:net'
-import { tmpdir } from 'node:os'
-import { dirname, join, relative, resolve } from 'node:path'
-import { fileURLToPath } from 'node:url'
-import { chromium, request, type APIRequestContext, type Browser, type Page } from '@playwright/test'
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { chromium, type APIRequestContext, type Browser, type Page } from '@playwright/test'
+import { cache, fetchArt, fillLibrary, find, openServer, repo, web } from './demo-library.mts'
 
-const web = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-const repo = resolve(web, '..')
-const cache = join(repo, 'target', 'readme-assets')
 const out = join(repo, 'docs', 'img')
-const USER = 'demo'
-const PASSWORD = 'demo-password-123'
-const HEADERS = { 'X-Hoard': '1' }
-
-/** Poly Haven models by pack; each comes as its 1k glTF with its textures. */
-const MODELS: Record<string, string[]> = {
-  'Poly Haven Props': [
-    'treasure_chest', 'Lantern_01', 'Barrel_01', 'Camera_01', 'Television_01', 'wine_bottles_01',
-    'rubber_duck_toy', 'Ukulele_01', 'chess_set', 'tea_set_01', 'food_apple_01',
-  ],
-  'Poly Haven Furniture': ['sofa_02', 'wooden_table_02', 'modern_arm_chair_01', 'GothicCabinet_01', 'Chandelier_03'],
-  'Poly Haven Statues and Plants': [
-    'marble_bust_01', 'horse_statue_01', 'concrete_cat_statue', 'potted_plant_04', 'rock_moss_set_02',
-  ],
-}
-/** Poly Haven models that come as their 1k USDC instead. */
-const USD_MODELS = ['Drill_01', 'boombox', 'brass_vase_01', 'Rockingchair_01', 'vintage_video_camera', 'ornate_mirror_01']
-/** ambientCG surfaces, as their 1K JPG zips. */
-const SURFACES = [
-  'Bricks113A', 'Planks040', 'PavingStones152', 'Fabric086', 'Bark016', 'Wood096', 'Ground111', 'Concrete049',
-  'Asphalt033', 'Tiles141', 'Grass005', 'Metal063', 'Rock064', 'Gravel043', 'Clay005',
-]
-/** Kenney's CC0 packs as OpenGameArt keeps them: the pack's name, its zip, and which of its files to add. */
-const KENNEY: { pack: string; zip: string; keep: RegExp }[] = [
-  { pack: 'Kenney Toon Characters', zip: 'kenney_toonCharacters1.zip', keep: /\/Tilesheet\/[^/]+HD\.(png|xml)$/ },
-  { pack: 'Kenney Interface Sounds', zip: 'kenney_interfaceSounds.zip', keep: /(\.ogg|License\.txt)$/ },
-  { pack: 'Kenney RPG Audio', zip: 'RPGsounds_Kenney.zip', keep: /\.ogg$/ },
-  { pack: 'Kenney Fonts', zip: 'ken_fonts.zip', keep: /\.(ttf|txt)$/ },
-]
 /** The asset the hero opens. */
 const HERO = 'treasure_chest'
-
-async function download(url: string, to: string): Promise<void> {
-  if (existsSync(to)) return
-  const res = await fetch(url)
-  if (!res.ok) throw new Error(`${url}: ${res.status}`)
-  mkdirSync(dirname(to), { recursive: true })
-  writeFileSync(to, Buffer.from(await res.arrayBuffer()))
-}
-
-type PolyFile = { url: string; include?: Record<string, { url: string }> }
-
-/** A Poly Haven model at 1k, in `format` (`gltf` or `usd`), with the textures it uses. */
-async function fetchModel(id: string, format: 'gltf' | 'usd', ext: string): Promise<void> {
-  const dir = join(cache, `polyhaven-${format}`, id)
-  if (existsSync(join(dir, `${id}_1k.${ext}`))) return
-  const files = (await (await fetch(`https://api.polyhaven.com/files/${id}`)).json()) as Record<string, Record<string, Record<string, PolyFile>>>
-  const f = files[format]['1k'][format]
-  for (const [path, inc] of Object.entries(f.include ?? {})) await download(inc.url, join(dir, path))
-  await download(f.url, join(dir, `${id}_1k.${ext}`))
-  console.log(`fetched ${id}.${ext}`)
-}
-
-/** Unpack a zip: Windows' own bsdtar reads zips (Git's GNU tar doesn't); elsewhere, unzip. */
-function unzip(zip: string, dir: string): void {
-  mkdirSync(dir, { recursive: true })
-  if (process.platform === 'win32') {
-    execFileSync(join(process.env.SystemRoot ?? 'C:\Windows', 'System32', 'tar.exe'), ['-xf', zip, '-C', dir])
-  } else {
-    execFileSync('unzip', ['-oq', zip, '-d', dir])
-  }
-}
-
-async function fetchArt(): Promise<void> {
-  for (const id of Object.values(MODELS).flat()) await fetchModel(id, 'gltf', 'gltf')
-  for (const id of USD_MODELS) await fetchModel(id, 'usd', 'usdc')
-  for (const id of SURFACES) {
-    const zip = join(cache, 'ambientcg', `${id}_1K-JPG.zip`)
-    await download(`https://ambientcg.com/get?file=${id}_1K-JPG.zip`, zip)
-    const dir = join(cache, 'ambientcg', `${id}_1K-JPG`)
-    if (!existsSync(dir) || !readdirSync(dir).length) unzip(zip, dir)
-  }
-  for (const k of KENNEY) {
-    const zip = join(cache, 'kenney', k.zip)
-    await download(`https://opengameart.org/sites/default/files/${k.zip}`, zip)
-    const dir = zip.replace(/\.zip$/, '')
-    if (!existsSync(dir) || !readdirSync(dir).length) unzip(zip, dir)
-  }
-}
-
-/** An ambientCG set's texture maps, without the Blender, USD, MaterialX and Godot files that come with them. */
-const surfaceMaps = (dir: string) => files(dir).filter((f) => /_(Color|NormalGL|Roughness|AmbientOcclusion|Displacement|Metalness|Opacity)\.jpg$/.test(f))
-
-function files(dir: string): string[] {
-  return readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
-    e.isDirectory() ? files(join(dir, e.name)) : [join(dir, e.name)],
-  )
-}
-
-async function upload(api: APIRequestContext, name: string, paths: string[], root: string): Promise<string> {
-  const form = new FormData()
-  form.append('name', name)
-  for (const p of paths) {
-    const rel = relative(root, p).replaceAll('\\', '/')
-    form.append('relpath', rel)
-    form.append('file', new Blob([new Uint8Array(readFileSync(p))]), rel.split('/').pop())
-  }
-  const res = await api.post('/api/packs', { multipart: form, timeout: 600_000 })
-  if (!res.ok()) throw new Error(`upload of ${name}: ${res.status()} ${await res.text()}`)
-  return ((await res.json()) as { id: string }).id
-}
-
-async function settle(api: APIRequestContext, ids: string[]): Promise<void> {
-  const deadline = Date.now() + 15 * 60_000
-  for (;;) {
-    const packs = (await (await api.get('/api/packs')).json()) as { id: string; name: string; status: string; error?: string }[]
-    const mine = packs.filter((p) => ids.includes(p.id))
-    const failed = mine.find((p) => p.status === 'failed')
-    if (failed) throw new Error(`${failed.name} failed: ${failed.error}`)
-    const jobs = (await (await api.get('/api/admin/jobs')).json()) as { status: string }[]
-    if (mine.every((p) => p.status === 'ready') && !jobs.some((j) => j.status === 'queued' || j.status === 'running')) return
-    if (Date.now() > deadline) throw new Error('the library took too long to settle')
-    await new Promise((r) => setTimeout(r, 1000))
-  }
-}
-
-function freePort(): Promise<number> {
-  return new Promise((ok, fail) => {
-    const srv = createServer()
-    srv.on('error', fail)
-    srv.listen(0, '127.0.0.1', () => {
-      const a = srv.address()
-      srv.close(() => ok(typeof a === 'object' && a ? a.port : 0))
-    })
-  })
-}
-
-function hoardd(): string {
-  if (process.env.HOARD_BIN) return resolve(process.env.HOARD_BIN)
-  const exe = process.platform === 'win32' ? 'hoardd.exe' : 'hoardd'
-  const found = ['target/release', 'target/debug', 'target/agent/release', 'target/agent/debug']
-    .map((d) => join(repo, d, exe))
-    .filter(existsSync)
-    .sort((a, b) => statSync(b).mtimeMs - statSync(a).mtimeMs)
-  if (!found.length) throw new Error('build hoardd first, or set HOARD_BIN')
-  return found[0]
-}
-
-async function startServer(root: string): Promise<{ url: string; child: ChildProcess }> {
-  const port = await freePort()
-  const url = `http://127.0.0.1:${port}`
-  mkdirSync(join(root, 'data'))
-  mkdirSync(join(root, 'library'))
-  const child = spawn(hoardd(), ['--listen', `127.0.0.1:${port}`, '--data-dir', join(root, 'data'), '--web-dir', join(web, 'dist')], {
-    stdio: 'ignore',
-  })
-  for (let i = 0; i < 600; i++) {
-    if (child.exitCode !== null) throw new Error(`hoardd exited (${child.exitCode})`)
-    try {
-      if ((await fetch(`${url}/api/auth/status`)).ok) return { url, child }
-    } catch {
-      // not up yet
-    }
-    await new Promise((r) => setTimeout(r, 100))
-  }
-  throw new Error('hoardd did not start')
-}
 
 /** The demo assets each shot opens, by kind and a word of their name. */
 type Picks = Record<'hero' | 'page' | 'material' | 'sheet' | 'sound' | 'desktop', string>
 
-async function find(api: APIRequestContext, q: string, kind: string): Promise<string> {
-  const found = (await (await api.get('/api/assets', { params: { q, kind, limit: 5 } })).json()) as { items: { id: string }[] }
-  if (!found.items.length) throw new Error(`no ${kind} called ${q}`)
-  return found.items[0].id
-}
-
-async function fillLibrary(url: string, root: string): Promise<{ api: APIRequestContext; picks: Picks }> {
-  const anon = await request.newContext({ baseURL: url, extraHTTPHeaders: HEADERS })
-  await anon.post('/api/auth/setup', { data: { username: USER, password: PASSWORD } })
-  await anon.dispose()
-  const api = await request.newContext({ baseURL: url, extraHTTPHeaders: HEADERS })
-  await api.post('/api/auth/login', { data: { username: USER, password: PASSWORD } })
-  await api.post('/api/admin/locations', {
-    data: { name: 'Library', mode: 'managed', path: join(root, 'library'), catch_all: true },
-  })
-  await api.put('/api/admin/settings', { data: { store_lookup: false, update_check: false } })
-  const ids: string[] = []
-  for (const [name, models] of Object.entries(MODELS)) {
-    const dir = join(cache, 'polyhaven-gltf')
-    ids.push(await upload(api, name, models.flatMap((m) => files(join(dir, m))), dir))
-  }
-  const usd = join(cache, 'polyhaven-usd')
-  ids.push(await upload(api, 'Poly Haven USD', USD_MODELS.flatMap((m) => files(join(usd, m))), usd))
-  const surfaces = join(cache, 'ambientcg')
-  ids.push(await upload(api, 'ambientCG Surfaces', SURFACES.flatMap((s) => surfaceMaps(join(surfaces, `${s}_1K-JPG`))), surfaces))
-  for (const k of KENNEY) {
-    const dir = join(cache, 'kenney', k.zip.replace(/\.zip$/, ''))
-    ids.push(await upload(api, k.pack, files(dir).filter((f) => k.keep.test(f.replaceAll('\\', '/'))), dir))
-  }
-  await settle(api, ids)
-  const picks: Picks = {
+async function pick(api: APIRequestContext): Promise<Picks> {
+  return {
     hero: await find(api, HERO.replaceAll('_', ' '), 'model'),
     page: await find(api, 'chandelier', 'model'),
     material: await find(api, 'Bricks113A', 'material'),
@@ -218,7 +26,6 @@ async function fillLibrary(url: string, root: string): Promise<{ api: APIRequest
     sound: await find(api, 'book flip 1', 'audio'),
     desktop: await find(api, 'lantern', 'model'),
   }
-  return { api, picks }
 }
 
 /** Re-encode a PNG as WebP in the browser (Chromium encodes WebP; Node doesn't without a dependency). */
@@ -379,11 +186,12 @@ function card(shot: Buffer): string {
 async function main(): Promise<void> {
   if (!existsSync(join(web, 'dist/index.html'))) throw new Error('run `npm run build` in web first')
   await fetchArt()
-  const root = mkdtempSync(join(tmpdir(), 'hoard-readme-'))
-  const { url, child } = await startServer(root)
+  const server = await openServer()
+  const url = server.url
   const browser = await chromium.launch({ args: ['--use-angle=default', '--ignore-gpu-blocklist'] })
   try {
-    const { api, picks } = await fillLibrary(url, root)
+    const api = await fillLibrary(server)
+    const picks = await pick(api)
     mkdirSync(out, { recursive: true })
     const made: string[] = []
     let hero: Buffer | undefined
@@ -410,9 +218,7 @@ async function main(): Promise<void> {
     for (const f of made) console.log(`${f}: ${Math.round(statSync(join(out, f)).size / 1024)} KB`)
   } finally {
     await browser.close()
-    child.kill()
-    await new Promise((r) => setTimeout(r, 500))
-    rmSync(root, { recursive: true, force: true })
+    await server.close()
   }
 }
 

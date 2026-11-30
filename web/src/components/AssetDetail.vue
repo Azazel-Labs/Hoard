@@ -812,7 +812,8 @@ onBeforeUnmount(() => unswipe())
           <span>{{ t('asset-download-maps', { count: needs.length }) }}</span>
           <span class="bytes">.zip · {{ humanBytes(bundleBytes) }}</span>
         </a>
-        <template v-else-if="needs.length || anims.length || character">
+        <!-- With nothing linked going in (its animations or character left out), the zip would be the file alone. -->
+        <template v-else-if="linkedCount">
           <a class="btn primary whole" :href="bundleUrl(asset, withAnimations, withCharacter ? character?.id : '')">
             <span>{{ t('asset-download-linked', { count: linkedCount }) }}</span>
             <span class="bytes">.zip · {{ humanBytes(bundleBytes) }}</span>

@@ -242,6 +242,10 @@ pub(crate) struct ThumbParams {
     /// `browser` (default) or `browser-partial`.
     #[serde(default)]
     source: Option<String>,
+    /// For a rigged animation, the character it was drawn on (empty for its own mesh). Kept only when that's the one
+    /// its skeleton plays on now, which is what its thumbnail shows (`animations::plays_on`).
+    #[serde(default)]
+    on: Option<String>,
 }
 
 /// Biggest picture a browser may send for a thumbnail.
@@ -264,9 +268,12 @@ pub(crate) async fn put_thumb(
         return Err(AppError::bad_request(tr!("error-thumbnail-too-big")));
     }
     let id2 = id.clone();
-    let (kind, current, old, plays) = db::call(&state.pool, move |c| {
+    let (kind, current, old, plays, rigged) = db::call(&state.pool, move |c| {
         Ok(c.query_row(
-            "SELECT kind, thumb_source, thumb_hash, (json_extract(meta, '$.lottie') IS NOT NULL OR json_extract(meta, '$.rive') IS NOT NULL) FROM assets WHERE id = ?1",
+            "SELECT kind, thumb_source, thumb_hash,
+                    (json_extract(meta, '$.lottie') IS NOT NULL OR json_extract(meta, '$.rive') IS NOT NULL),
+                    EXISTS (SELECT 1 FROM rigs r WHERE r.asset_id = assets.id)
+               FROM assets WHERE id = ?1",
             [&id2],
             |r| {
                 Ok((
@@ -274,6 +281,7 @@ pub(crate) async fn put_thumb(
                     r.get::<_, Option<String>>(1)?,
                     r.get::<_, Option<String>>(2)?,
                     r.get::<_, bool>(3)?,
+                    r.get::<_, bool>(4)?,
                 ))
             },
         )
@@ -288,6 +296,18 @@ pub(crate) async fn put_thumb(
     if rank(current.as_deref()) > rank(Some(source)) {
         return Ok(Json(json!({ "replaced": false, "thumb_source": current })));
     }
+    // A rigged animation's thumbnail shows it on its skeleton's character, as the server draws it and everything else
+    // plays it: a drawing on another character (picked in the viewer, or the one it played on before) isn't kept.
+    // Which character it was drawn on is kept, so choosing another draws it again (`motion::redraw`).
+    let drawn_on = if kind == "animation" && rigged {
+        let body = crate::animations::body_id(&state, id.clone()).await?.unwrap_or_default();
+        if p.on.as_deref() != Some(body.as_str()) {
+            return Ok(Json(json!({ "replaced": false, "thumb_source": current })));
+        }
+        Some(body)
+    } else {
+        None
+    };
     let bytes = crate::heavy::run("drawn thumbnail", move || -> anyhow::Result<Vec<u8>> {
         let img = image::load_from_memory(&body)?;
         let (w, h) = img.dimensions();
@@ -314,6 +334,13 @@ pub(crate) async fn put_thumb(
                AND (CASE thumb_source WHEN 'browser' THEN 2 WHEN 'browser-partial' THEN 1 ELSE 0 END) <= ?4",
             params![id2, hash, src, rank(Some(&src))],
         )?;
+        if let Some(body) = drawn_on.filter(|_| n > 0) {
+            tx.execute(
+                "INSERT INTO drawn_on (asset_id, body_id) VALUES (?1, ?2)
+                 ON CONFLICT (asset_id) DO UPDATE SET body_id = excluded.body_id",
+                params![id2, body],
+            )?;
+        }
         tx.commit()?;
         Ok(n > 0)
     })

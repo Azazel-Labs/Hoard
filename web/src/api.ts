@@ -79,9 +79,11 @@ function post<T>(path: string, body: unknown): Promise<T> {
 }
 
 export const api = {
-  /** A thumbnail this browser drew (a model in its 3D viewer, a Lottie animation); kept unless the one there came from a better source. */
-  putThumb: (id: string, png: Blob, source: ThumbSource) =>
-    request<ThumbUpload>(`/api/assets/${id}/thumb?source=${source}`, {
+  /** A thumbnail this browser drew (a model in its 3D viewer, a Lottie animation); kept unless the one there came from a better source.
+   *  `on` is the character a rigged animation was drawn on (empty for its own mesh): kept only when it's the one the
+   *  animation plays on. */
+  putThumb: (id: string, png: Blob, source: ThumbSource, on?: string) =>
+    request<ThumbUpload>(`/api/assets/${id}/thumb?source=${source}${on !== undefined ? `&on=${encodeURIComponent(on)}` : ''}`, {
       method: 'PUT',
       headers: { 'Content-Type': png.type || 'image/png' },
       body: png,

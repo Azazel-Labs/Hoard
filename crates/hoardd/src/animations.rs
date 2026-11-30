@@ -321,6 +321,12 @@ pub(crate) async fn plays_on(state: &AppState, id: String) -> Result<Option<Fit>
     .await
 }
 
+/// The id of the character animation `id` plays on, as [`drawn_on_another`] compares it with the one its thumbnail was
+/// drawn on: unlike [`plays_on`], also one that's archived. `None` for a model, or an animation that fits no character.
+pub(crate) async fn body_id(state: &AppState, id: String) -> Result<Option<String>> {
+    with_skeletons(state, move |c, all| body_of(c, all, &id)).await
+}
+
 /// For a character: whether it's the one its skeleton's animations play on.
 pub(crate) async fn plays_its_skeleton(state: &AppState, id: String) -> Result<bool> {
     with_skeletons(state, move |c, all| {
@@ -356,8 +362,9 @@ pub(crate) async fn choose_body(state: &AppState, id: String) -> Result<Option<V
     .await
 }
 
-/// The animations whose thumbnails were drawn on a character other than the one they now play on: since then a better
-/// dressed character with their skeleton came in, the one they were drawn on was archived, or their skeleton changed.
+/// The animations whose thumbnails were drawn while their skeleton played on another character than it does now (or
+/// on none, `''`): since then a better dressed character with their skeleton came in, the one they were drawn on was
+/// archived, or their skeleton changed.
 pub(crate) async fn drawn_on_another(state: &AppState) -> Result<Vec<String>> {
     with_skeletons(state, drawn_elsewhere).await
 }
@@ -978,5 +985,12 @@ mod tests {
         assert_eq!((shown.name.as_str(), shown.pack_name.as_str()), ("hero", "Heroes"));
         c.execute("UPDATE packs SET archived_at = 'x' WHERE id = 'p'", []).unwrap();
         assert_eq!(body("run").as_deref(), Some("knight"), "the one chosen is archived");
+
+        // One drawn while it played on no character is drawn again once it does, and one that still plays on none
+        // isn't drawn over and over.
+        c.execute("UPDATE packs SET archived_at = NULL WHERE id = 'p'", []).unwrap();
+        c.execute("DELETE FROM drawn_on", []).unwrap();
+        c.execute("INSERT INTO drawn_on (asset_id, body_id) VALUES ('beep', ''), ('nod', '')", []).unwrap();
+        assert_eq!(moved(), ["nod"], "nod has a character now; beep still fits none");
     }
 }

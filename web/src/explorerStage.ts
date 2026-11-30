@@ -8,10 +8,10 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { api, packFacings, thumbUrl, type Asset } from './api'
 import type { SearchParams } from './types/library'
 import { trying } from './experiments'
-import { farUrl, loadModel, sourceFor, textureLinks, type FarCopy } from './modelFiles'
+import { BLANK_PNG, IMAGE_EXTS, extOf, farUrl, loadModel, sourceFor, textureLinks, type FarCopy } from './modelFiles'
 import { MAP_SLOTS } from './modelMaterials'
-import { disposeObject, mergeStill } from './modelScene'
-import { dressModel, standardize, studioRoom, textureManager } from './modelStage'
+import { bindClip, disposeObject, mergeStill } from './modelScene'
+import { POSE_SECS, dressModel, standardize, studioRoom, textureManager } from './modelStage'
 import { isModelAsset } from './viewers'
 
 /** The width of one cell of the floor, and of the square each model is fitted into on it. */
@@ -19,8 +19,15 @@ const CELL = 2
 const FIT = 1.5
 /** The top of the slab each model stands on. */
 const DECK = 0.05
-/** Models are fetched this far from the camera, and kept while the budget allows. */
+/** Models are fetched this far from the camera, whichever way it looks, and kept until they're past UNLOAD_RADIUS:
+ *  turning round lets none go, it only stops drawing those out of view. */
 const LOAD_RADIUS = 24
+const UNLOAD_RADIUS = 34
+/** With the budget full, a loaded model makes way for one at least this much nearer the camera, so two at about the
+ *  same distance never take turns. */
+const RETAIN_MARGIN = 6
+/** What's behind the camera loads after what's in view at this much more distance. */
+const BEHIND = 8
 /** With far copies tried (Settings → Experimental), models with more triangles than this come as a far copy,
  *  simplified on the server to a few thousand (`farcopy::SMALL` in hoardd keeps smaller ones whole). One picked is
  *  loaded whole if it has no more than FULL_WHEN_PICKED; a bigger one only when asked (`loadFull`). */
@@ -38,9 +45,10 @@ const MAX_IN_FLIGHT = 5
 const MAX_THUMBS_IN_FLIGHT = 8
 /** The biggest a model stands with true size on, in meters: a landmark at its real 300 m would bury the rest. */
 const TRUE_MAX = 12
-/** What may stay loaded at once; the models looked at longest ago, then the farthest, go first. */
-const BUDGET = { models: 160, bytes: 768 * 2 ** 20, triangles: 15_000_000 }
-const MAX_THUMBS = 260
+/** What may stay loaded at once, enough for every model around the camera out to about LOAD_RADIUS; the farthest go
+ *  first. */
+const BUDGET = { models: 400, bytes: 1024 * 2 ** 20, triangles: 20_000_000 }
+const MAX_THUMBS = 480
 /** The most results laid out; past this, the rest of the search isn't shown. */
 export const MAX_CELLS = 10_000
 const PAGE = 100
@@ -62,6 +70,8 @@ interface Cell {
   natural: THREE.Box3 | null
   /** Where it stands in the world, for picking and framing. */
   box: THREE.Box3
+  /** Around its box with room for its clip to move it, for leaving it undrawn while it's out of view. */
+  bounds: THREE.Sphere
   mixer: THREE.AnimationMixer | null
   action: THREE.AnimationAction | null
   stopMaps: (() => void) | null
@@ -154,7 +164,8 @@ export class ExplorerStage {
   private search = new AbortController()
   private inFlight = 0
   private thumbsInFlight = 0
-  private thumbLoader = new THREE.TextureLoader()
+  /** The characters animations play on, by id (`bodyOf`). */
+  private bodies = new Map<string, Promise<TextureLinks | null>>()
   /** The cells near enough to matter, nearest (and in view) first: refreshed by each pass of `schedule`. */
   private near: Cell[] = []
   private selected: Cell | null = null
@@ -263,6 +274,7 @@ export class ExplorerStage {
         this.cells.push({
           index: i, asset: a, x, z, state: 'idle', holder: null, natural: null,
           box: new THREE.Box3(new THREE.Vector3(x - 0.8, 0, z - 0.8), new THREE.Vector3(x + 0.8, 1.6, z + 0.8)),
+          bounds: new THREE.Sphere(new THREE.Vector3(x, 0.8, z), CELL),
           mixer: null, action: null, stopMaps: null, bytes: 0, triangles: 0,
           detail: 'full', upgrading: false, wantsFull: false, gen: 0, far: null, seen: 0,
           sprite: null, thumb: a.has_thumb ? 'none' : 'failed', thumbSeen: 0, wire: null, dist: Infinity, inView: false,
@@ -365,20 +377,28 @@ export class ExplorerStage {
       }
       near.push(cell)
     }
-    // Nearest first, and what's in view well before what's behind.
-    const rank = (c: Cell) => (c.inView ? c.dist : c.dist * 2.5 + 6)
+    // Nearest first, what's in view a little before what's behind.
+    const rank = (c: Cell) => (c.inView ? c.dist : c.dist + BEHIND)
     near.sort((a, b) => rank(a) - rank(b))
     this.near = near
 
+    // Far off, a model goes back to its thumbnail. Only distance lets one go, never which way the camera looks.
+    for (const cell of near) if (cell.state === 'ready' && cell.dist > UNLOAD_RADIUS && cell !== this.selected) this.unload(cell)
+
     // Models: the most wanted first, while loads are free and the budget holds. With far copies tried, big ones come
     // as far copies, and one is loaded whole when it's picked and small enough, or asked for.
+    let crowded = Infinity
     for (const cell of near) {
       if (this.inFlight >= MAX_IN_FLIGHT) break
-      const load = cell.state === 'idle' && cell.dist <= LOAD_RADIUS
+      const load = cell.state === 'idle' && cell.dist <= LOAD_RADIUS && cell.dist < crowded
       const upgrade = cell.state === 'ready' && cell.detail === 'far' && !cell.upgrading && cell === this.selected && (cell.wantsFull || fullWhenPicked(cell))
       if (!load && !upgrade) continue
       const detail: Detail = load && wantsFar(cell) ? 'far' : 'full'
-      if (!this.makeRoom(cell, rank, detail)) break
+      if (!this.makeRoom(cell, detail)) {
+        // The budget's full of models nearer than this: none farther can make room either.
+        crowded = Math.min(crowded, cell.dist)
+        continue
+      }
       void this.loadCell(cell, detail)
     }
 
@@ -409,9 +429,10 @@ export class ExplorerStage {
     if (this.morePages && this.cells.length < (row + 16) * this.cols) void this.fetchPage()
   }
 
-  /** Free the budget for a model: let go of the loaded ones seen longest ago, then the farthest, but only those
-   *  wanted less than it, so two models never take turns. */
-  private makeRoom(cell: Cell, rank: (c: Cell) => number, detail: Detail): boolean {
+  /** Free the budget for a model: let go of the farthest loaded ones, but only those well farther than it
+   *  (RETAIN_MARGIN), so two models never take turns. Which way the camera looks doesn't count: turning round would
+   *  otherwise let go of what's behind, only to load it again on turning back. */
+  private makeRoom(cell: Cell, detail: Detail): boolean {
     // Loading it whole for its far copy doesn't add a model.
     const more = cell.state === 'ready' ? 0 : 1
     const over = (extra: { bytes: number; tris: number }) => {
@@ -423,10 +444,9 @@ export class ExplorerStage {
     const tris = detail === 'far' ? Math.min(measured, FAR_TRIANGLES) : measured
     const extra = { bytes: tris * 3 * 32 + (detail === 'far' ? 2 ** 20 : 4 * 2 ** 20), tris }
     if (!over(extra)) return true
-    const mine = rank(cell)
     const victims = this.cells
-      .filter((c) => c.state === 'ready' && c !== cell && c !== this.selected && !c.inView && rank(c) > mine)
-      .sort((a, b) => a.seen - b.seen || b.dist - a.dist)
+      .filter((c) => c.state === 'ready' && c !== cell && c !== this.selected && c.dist > cell.dist + RETAIN_MARGIN)
+      .sort((a, b) => b.dist - a.dist)
     for (const v of victims) {
       this.unload(v)
       if (!over(extra)) return true
@@ -514,12 +534,18 @@ export class ExplorerStage {
    *  materials made standard, the textures it doesn't name put on, turned as its pack's models face. `'empty'` for a
    *  file with nothing to draw, null if the explorer closed meanwhile. */
   private async build(cell: Cell, detail: Detail): Promise<Built | 'empty' | null> {
-    const { named, guesses, full } = await textureLinks(cell.asset)
+    const own = await textureLinks(cell.asset)
     if (this.disposed) return null
+    // An animation plays on the character its viewer and its thumbnail play it on, so the model that takes the
+    // thumbnail's place is the one the thumbnail shows.
+    const body = cell.asset.kind === 'animation' ? await this.bodyOf(own.full) : null
+    if (this.disposed) return null
+    const { named, guesses, full } = body ?? own
     const redraw = () => this.redraw()
     const manager = textureManager(full, named, guesses, false, { end: redraw })
     const url = detail === 'far' ? farUrl(full) : sourceFor(full).url
-    const { object, animations, far } = await loadModel(url, 'server-glb', manager)
+    const loaded = await loadModel(url, 'server-glb', manager)
+    const { object, far } = loaded
     if (this.disposed) {
       disposeObject(object)
       return null
@@ -529,6 +555,19 @@ export class ExplorerStage {
       disposeObject(object)
       return 'empty'
     }
+    let animations = loaded.animations
+    if (body) {
+      animations = await clipsOf(own.full, object)
+      if (this.disposed) {
+        disposeObject(object)
+        return null
+      }
+    }
+    // A skinned mesh's bounds are its rest pose's, so three.js would stop drawing it near the edge of the view while
+    // its clip still reaches in. The whole model is left undrawn out of view instead (`cull`).
+    object.traverse((o) => {
+      if ((o as THREE.SkinnedMesh).isSkinnedMesh) o.frustumCulled = false
+    })
     if (!animations.length) mergeStill(object, made.meshes)
     const dressed = dressModel(full, guesses, made.materials, made.textured, {
       fullTextures: false,
@@ -581,6 +620,27 @@ export class ExplorerStage {
     holder.position.set(cell.x - center.x * s, DECK - natural.min.y * s, cell.z - center.z * s)
     holder.updateMatrixWorld(true)
     cell.box.copy(natural).applyMatrix4(holder.matrixWorld)
+    cell.box.getBoundingSphere(cell.bounds)
+    // A clip moves a figure about, often a little past where it stands in its first frame.
+    cell.bounds.radius = cell.bounds.radius * (cell.mixer ? 1.6 : 1.1) + 0.1
+  }
+
+  /** The character an animation plays on, with its textures found, as the viewer has it: its skeleton's character
+   *  (`plays_on`), or else the file of takes it's one of. Null for one that has neither. */
+  private bodyOf(anim: Asset): Promise<TextureLinks | null> {
+    const takeOf = typeof anim.meta?.take_of === 'string' ? anim.meta.take_of : ''
+    const id = anim.plays_on?.id ?? takeOf
+    if (!id || id === anim.id) return Promise.resolve(null)
+    // Many animations play on one character: it's asked for once.
+    let found = this.bodies.get(id)
+    if (!found) {
+      found = api
+        .asset(id)
+        .then((b) => (b.kind === 'model' ? textureLinks(b) : null))
+        .catch(() => null)
+      this.bodies.set(id, found)
+    }
+    return found
   }
 
   private unload(cell: Cell) {
@@ -588,6 +648,7 @@ export class ExplorerStage {
     this.release(cell)
     cell.state = 'idle'
     cell.box.set(new THREE.Vector3(cell.x - 0.8, 0, cell.z - 0.8), new THREE.Vector3(cell.x + 0.8, 1.6, cell.z + 0.8))
+    cell.bounds.set(new THREE.Vector3(cell.x, 0.8, cell.z), CELL)
     if (cell.sprite) cell.sprite.visible = true
     this.colorDeck(cell)
   }
@@ -607,40 +668,51 @@ export class ExplorerStage {
     if (gone) cell.wantsFull = false
   }
 
+  /** A thumbnail standing in for the model: cut to the picture in it (thumbnails leave a margin round the model) and
+   *  as big as the model will be, its longer side FIT, standing on the slab, so the model doesn't grow when it comes. */
   private loadThumb(cell: Cell) {
     cell.thumb = 'loading'
     this.thumbsInFlight++
-    this.thumbLoader.load(
-      thumbUrl(cell.asset),
-      (tex) => {
-        this.thumbsInFlight--
-        if (this.disposed) return tex.dispose()
+    const done = (ok: boolean) => {
+      this.thumbsInFlight--
+      if (!ok) cell.thumb = 'failed'
+      this.dirty = true
+    }
+    fetch(thumbUrl(cell.asset))
+      .then((res) => {
+        if (!res.ok) throw new Error(`${res.status}`)
+        return res.blob()
+      })
+      .then((blob) => createImageBitmap(blob))
+      .then((img) => {
+        if (this.disposed) {
+          img.close()
+          return done(true)
+        }
+        const canvas = cropped(img)
+        img.close()
+        const tex = new THREE.CanvasTexture(canvas)
         tex.colorSpace = THREE.SRGBColorSpace
         const material = new THREE.SpriteNodeMaterial({ map: tex, transparent: true, alphaTest: 0.02, depthWrite: true })
         const sprite = new THREE.Sprite(material)
-        sprite.scale.set(FIT, FIT, 1)
-        sprite.position.set(cell.x, DECK + FIT / 2 + 0.05, cell.z)
+        const s = FIT / Math.max(canvas.width, canvas.height)
+        sprite.scale.set(canvas.width * s, canvas.height * s, 1)
+        sprite.position.set(cell.x, DECK + (canvas.height * s) / 2, cell.z)
         sprite.visible = cell.state !== 'ready'
         cell.sprite = sprite
         cell.thumb = 'ready'
         this.scene.add(sprite)
-        this.dirty = true
+        done(true)
         this.redraw()
-      },
-      undefined,
-      () => {
-        this.thumbsInFlight--
-        cell.thumb = 'failed'
-        this.dirty = true
-      },
-    )
+      })
+      .catch(() => done(false))
   }
 
-  /** Keep at most `MAX_THUMBS` thumbnails: those seen longest ago go, and come back from the browser's cache. */
+  /** Keep at most `MAX_THUMBS` thumbnails: the farthest go, and come back from the browser's cache. */
   private trimThumbs() {
     const held = this.cells.filter((c) => c.sprite)
     if (held.length <= MAX_THUMBS) return
-    held.sort((a, b) => a.thumbSeen - b.thumbSeen || b.dist - a.dist)
+    held.sort((a, b) => b.dist - a.dist)
     for (const cell of held.slice(0, held.length - MAX_THUMBS)) {
       const sprite = cell.sprite!
       sprite.removeFromParent()
@@ -991,11 +1063,12 @@ export class ExplorerStage {
     if ((moved || this.dirty) && now - this.lastSchedule > 100) this.schedule(now)
     else if (now - this.lastSchedule > 600) this.schedule(now)
 
-    // Only what's near and in view plays: a clip far off isn't worth a frame.
+    if (moved || this.dirty || now < this.redrawUntil) this.cull()
+    // Only what's near and drawn plays: a clip far off or out of view isn't worth a frame.
     let animating = false
     if (this.animate) {
       for (const cell of this.near) {
-        if (!cell.action || !cell.inView || cell.dist > LOAD_RADIUS) continue
+        if (!cell.action || !cell.holder?.visible || cell.dist > LOAD_RADIUS) continue
         cell.mixer!.update(dt)
         animating = true
       }
@@ -1014,6 +1087,15 @@ export class ExplorerStage {
       this.lastFps = now
     }
     this.emitStats(now)
+  }
+
+  /** Leave every loaded model out of view undrawn, but loaded: turning back shows it again at once. Each frame the
+   *  camera moves, as the streaming pass runs only a few times a second. */
+  private cull() {
+    this.camera.updateMatrixWorld()
+    this.projScreen.multiplyMatrices(this.camera.projectionMatrix, this.camera.matrixWorldInverse)
+    this.frustum.setFromProjectionMatrix(this.projScreen)
+    for (const cell of this.near) if (cell.holder) cell.holder.visible = this.frustum.intersectsSphere(cell.bounds)
   }
 
   private emitStats(now: number, force = false) {
@@ -1159,6 +1241,56 @@ interface Built {
   triangles: number
   bytes: number
   far: FarCopy | null
+}
+
+/** A model's detail record and the textures it names or might use (`textureLinks`). */
+type TextureLinks = Awaited<ReturnType<typeof textureLinks>>
+
+/** An animation's clips, bound to the character `body` it plays on, as the viewer binds them. Its own file only
+ *  lends its clips: its textures aren't fetched, and a pose saved beside a clip isn't one to play. */
+async function clipsOf(anim: Asset, body: THREE.Object3D): Promise<THREE.AnimationClip[]> {
+  const manager = new THREE.LoadingManager()
+  manager.setURLModifier((url) => (IMAGE_EXTS.has(extOf(url.split(/[?#]/)[0])) ? BLANK_PNG : url))
+  try {
+    const s = sourceFor(anim)
+    const loaded = await loadModel(s.url, s.ext, manager)
+    const takes = loaded.animations.filter((c) => c.duration >= POSE_SECS)
+    const clips = (takes.length ? takes : loaded.animations).map((c) => bindClip(c, body, loaded.object))
+    disposeObject(loaded.object)
+    return clips
+  } catch {
+    // The character stands still rather than not showing.
+    return []
+  }
+}
+
+/** A thumbnail cut to what's drawn in it: the box round its pixels that aren't see-through, or the whole picture when
+ *  it has no transparent margin. */
+function cropped(img: ImageBitmap): HTMLCanvasElement {
+  const { width: w, height: h } = img
+  const canvas = document.createElement('canvas')
+  canvas.width = w
+  canvas.height = h
+  const ctx = canvas.getContext('2d', { willReadFrequently: true })
+  if (!ctx || !w || !h) return canvas
+  ctx.drawImage(img, 0, 0)
+  const px = ctx.getImageData(0, 0, w, h).data
+  let [x0, y0, x1, y1] = [w, h, -1, -1]
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      if (px[(y * w + x) * 4 + 3] <= 16) continue
+      if (x < x0) x0 = x
+      if (x > x1) x1 = x
+      if (y < y0) y0 = y
+      if (y > y1) y1 = y
+    }
+  }
+  if (x1 < 0 || (x0 === 0 && y0 === 0 && x1 === w - 1 && y1 === h - 1)) return canvas
+  const out = document.createElement('canvas')
+  out.width = x1 - x0 + 1
+  out.height = y1 - y0 + 1
+  out.getContext('2d')!.drawImage(canvas, x0, y0, out.width, out.height, 0, 0, out.width, out.height)
+  return out
 }
 
 /** Whether a model is worth asking for a far copy of, with far copies tried. One the server hasn't measured asks

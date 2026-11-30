@@ -35,7 +35,9 @@ const QUALITY: f32 = 70.0;
 ///
 /// 1. A clip from a file in other units (an FBX in centimeters) moves the character it's drawn on by as much in its
 ///    own units, not 100 times as far.
-pub(crate) const DRAWN: i64 = 1;
+/// 2. Each records the character its skeleton played on when it was drawn (`drawn_on`), also when it was drawn on
+///    its own mesh or on none, so one drawn before its skeleton had a character is drawn again once it has.
+pub(crate) const DRAWN: i64 = 2;
 
 /// Whether a fill is running, and whether another was asked for while it ran.
 static BUSY: AtomicBool = AtomicBool::new(false);
@@ -142,6 +144,9 @@ async fn forget(state: &AppState, ids: Vec<String>) -> Result<()> {
             );
             drop(stmt);
             tx.prepare_cached("DELETE FROM derivatives WHERE asset_id = ?1 AND kind IN ('motion', 'still')")?
+                .execute([id])?;
+            // A thumbnail a browser drew on the character it played on then gives way to the new drawing too.
+            tx.prepare_cached("UPDATE assets SET thumb_source = NULL WHERE id = ?1 AND kind = 'animation'")?
                 .execute([id])?;
         }
         tx.commit()?;
@@ -306,6 +311,9 @@ async fn make(state: &AppState, t: &Todo, motion: bool, fps: u32) -> Result<()> 
         Ok((clip_facing, body_facing))
     })
     .await?;
+    // The character its skeleton plays on now, even when it moves none of that one's bones and is drawn on its own
+    // mesh: a change of character is what draws it again (`drawn_on_another`). Empty for none.
+    let drawn_on = crate::animations::body_id(state, t.id.clone()).await?.unwrap_or_default();
     let work = state.cfg.tmp_dir().join(format!("motion-{}", uuid::Uuid::now_v7()));
     let result = async {
         let clip = fetch(state, &t.id, &work.join("clip")).await?;
@@ -313,9 +321,8 @@ async fn make(state: &AppState, t: &Todo, motion: bool, fps: u32) -> Result<()> 
             Some((b, _)) => Some(fetch(state, b, &work.join("body")).await?),
             None => None,
         };
-        let (webp, still, on_body) =
+        let (webp, still, _on_body) =
             crate::heavy::run("motion", move || draw(&clip, local.as_ref(), facings, motion.then_some(fps))).await??;
-        let drawn_on = body.filter(|_| on_body).map(|(b, _)| b);
         let motion = match webp {
             Some(webp) => Some(state.blobs.put_cache_bytes(webp).await?),
             None => None,
@@ -364,14 +371,11 @@ async fn make(state: &AppState, t: &Todo, motion: bool, fps: u32) -> Result<()> 
                 "UPDATE assets SET thumb_hash = ?2 WHERE id = ?1 AND thumb_source IS NULL",
                 params![id, still.hash],
             )?;
-            match &drawn_on {
-                Some(b) => tx.execute(
-                    "INSERT INTO drawn_on (asset_id, body_id) VALUES (?1, ?2)
-                     ON CONFLICT (asset_id) DO UPDATE SET body_id = excluded.body_id",
-                    params![id, b],
-                )?,
-                None => tx.execute("DELETE FROM drawn_on WHERE asset_id = ?1", [&id])?,
-            };
+            tx.execute(
+                "INSERT INTO drawn_on (asset_id, body_id) VALUES (?1, ?2)
+                 ON CONFLICT (asset_id) DO UPDATE SET body_id = excluded.body_id",
+                params![id, drawn_on],
+            )?;
             tx.commit()?;
             Ok(old)
         })

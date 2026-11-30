@@ -81,7 +81,7 @@ export interface LoadOptions {
 }
 
 /** Clips shorter than this hold a pose ("Targeting Pose"), as the server reckons them (`animations::POSE_SECS`). */
-const POSE_SECS = 0.1
+export const POSE_SECS = 0.1
 
 /** A clip whose root travels: the node that carries it, where it starts, how far one play of it goes, and the laps
  *  played so far. */
@@ -129,6 +129,8 @@ export class ModelStage {
   private travel: Travel | null = null
   /** An animation played on a character, rather than a character playing its own clips. */
   private wearing = false
+  /** For an animation, the character it's drawn on (empty for its own mesh), which a thumbnail it draws says. */
+  drawnOn = ''
   /** An animation (on a character or its own mesh): its thumbnail shows it mid-clip. */
   private animation = false
   private resizeObs: ResizeObserver | null = null
@@ -272,6 +274,7 @@ export class ModelStage {
       ;({ named, guesses, full } = await textureLinks(body))
       clipLinks = [own]
       this.wearing = true
+      this.drawnOn = body.id
     }
     const manager = textureManager(full, named, guesses, this.fullTextures, {
       start: () => this.pending++,

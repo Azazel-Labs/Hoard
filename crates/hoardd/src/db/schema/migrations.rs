@@ -1239,4 +1239,10 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
          END
      ) VIRTUAL;
      CREATE INDEX assets_showcase ON assets (pack_id, path) WHERE showcase;",
+    // 110: a rigged animation's thumbnail that a browser drew may show it on another character than the one its
+    // skeleton plays on (the viewer's pick, or the one it played on before `plays_on`), and nothing said which. It
+    // gives way to the server's drawing on its skeleton's character, and a browser draws it again on that one.
+    "UPDATE assets SET thumb_source = NULL
+      WHERE kind = 'animation' AND thumb_source IS NOT NULL
+        AND EXISTS (SELECT 1 FROM rigs r WHERE r.asset_id = assets.id);",
 ];

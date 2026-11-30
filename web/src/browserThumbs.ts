@@ -47,7 +47,7 @@ export async function drawThumb(stage: ModelStage, a: Asset): Promise<ThumbUploa
   const source: ThumbSource = settled && !stage.missingTextures.length ? 'browser' : 'browser-partial'
   if (source === 'browser-partial' && a.thumb_source === 'browser-partial') return null
   const png = await stage.snapshot(256)
-  return api.putThumb(a.id, png, source)
+  return api.putThumb(a.id, png, source, a.kind === 'animation' ? stage.drawnOn : undefined)
 }
 
 /** The asset with a new thumbnail's details, for lists to show it. */

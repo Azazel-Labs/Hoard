@@ -17,8 +17,11 @@ import { isModelAsset } from './viewers'
 /** The width of one cell of the floor, and of the square each model is fitted into on it. */
 const CELL = 2
 const FIT = 1.5
-/** The top of the slab each model stands on. */
+/** Where each model stands: the top of its slab, give or take SINK. */
 const DECK = 0.05
+/** How far below its model each slab's top is drawn, so a model's flat bottom (a rug, a board, a coin) doesn't fight
+ *  the slab for the same pixels. With the slab also biased back in depth, this holds from far off too. */
+const SINK = 0.01
 /** Models are fetched this far from the camera, whichever way it looks, and kept until they're past UNLOAD_RADIUS:
  *  turning round lets none go, it only stops drawing those out of view. */
 const LOAD_RADIUS = 24
@@ -35,6 +38,12 @@ const FAR_OVER = 6000
 const FULL_WHEN_PICKED = 100_000
 /** About what a far copy draws (`farcopy::BUDGET`), for the budget's guess before it loads. */
 const FAR_TRIANGLES = 3000
+/** A loaded model looking smaller than this many pixels tall gives way to its thumbnail, staying loaded, and comes
+ *  back once it's taller than SPRITE_TO_MODEL (one fitted to its cell, about 19 m and 14 m off in a window 860 px
+ *  tall): a model far off costs one picture instead of all its triangles, and flying back to it shows it again at
+ *  once. */
+const MODEL_TO_SPRITE = 72
+const SPRITE_TO_MODEL = 96
 /** Thumbnails stand in for models not loaded yet this far out; past it, only the slabs show. */
 const THUMB_RADIUS = 46
 /** Names show this far out. */
@@ -89,6 +98,8 @@ interface Cell {
   /** When it was last in view, for the budget. */
   seen: number
   sprite: THREE.Sprite | null
+  /** Loaded, but small enough on screen that its thumbnail is drawn instead (see MODEL_TO_SPRITE). */
+  small: boolean
   thumb: 'none' | 'loading' | 'ready' | 'failed'
   thumbSeen: number
   wire: THREE.LineSegments | null
@@ -277,7 +288,7 @@ export class ExplorerStage {
           bounds: new THREE.Sphere(new THREE.Vector3(x, 0.8, z), CELL),
           mixer: null, action: null, stopMaps: null, bytes: 0, triangles: 0,
           detail: 'full', upgrading: false, wantsFull: false, gen: 0, far: null, seen: 0,
-          sprite: null, thumb: a.has_thumb ? 'none' : 'failed', thumbSeen: 0, wire: null, dist: Infinity, inView: false,
+          sprite: null, small: false, thumb: a.has_thumb ? 'none' : 'failed', thumbSeen: 0, wire: null, dist: Infinity, inView: false,
         })
         this.setDeck(this.cells[i])
       }
@@ -301,8 +312,11 @@ export class ExplorerStage {
   /** The slabs every model stands on, one draw for all of them. */
   private makeDecks(count: number) {
     const geometry = new RoundedBoxGeometry(CELL * 0.9, DECK, CELL * 0.9, 2, 0.04)
-    geometry.translate(0, DECK / 2, 0)
+    geometry.translate(0, DECK / 2 - SINK, 0)
     const material = new THREE.MeshStandardNodeMaterial({ roughness: 0.85, metalness: 0 })
+    material.polygonOffset = true
+    material.polygonOffsetFactor = 1
+    material.polygonOffsetUnits = 1
     const decks = new THREE.InstancedMesh(geometry, material, Math.max(1, count))
     decks.count = 0
     // Set for every slot so the color buffer exists before the first draw.
@@ -402,15 +416,16 @@ export class ExplorerStage {
       void this.loadCell(cell, detail)
     }
 
-    // Thumbnails stand in for what isn't loaded; a wire box for what has none.
+    // Thumbnails stand in for what isn't loaded, or is too small on screen to be worth drawing (`cull` picks which
+    // shows); a wire box for what has none.
     for (const cell of near) {
-      const wantsStandIn = cell.state !== 'ready' && cell.dist <= THUMB_RADIUS
+      const wantsStandIn = (cell.state !== 'ready' || cell.small) && cell.dist <= THUMB_RADIUS
       if (!wantsStandIn) {
         if (cell.wire) this.dropWire(cell)
         if (cell.sprite) cell.sprite.visible = false
         continue
       }
-      if (cell.thumb === 'ready' && cell.sprite) cell.sprite.visible = true
+      if (cell.thumb === 'ready' && cell.sprite) cell.sprite.visible = cell.state !== 'ready' || cell.small
       else if (cell.thumb === 'none' && this.thumbsInFlight < MAX_THUMBS_IN_FLIGHT) this.loadThumb(cell)
       if (cell.thumb === 'failed' && !cell.wire && cell.state !== 'empty') {
         cell.wire = new THREE.LineSegments(this.wireGeometry, this.wireMaterial)
@@ -504,6 +519,8 @@ export class ExplorerStage {
       this.scene.add(cell.holder!)
       cell.state = 'ready'
       if (cell.sprite) cell.sprite.visible = false
+      cell.small = false
+      this.dirty = true
       if (cell === this.selected) this.select(cell)
     } catch (e) {
       if (!upgrade && wanted()) cell.state = 'failed'
@@ -649,6 +666,7 @@ export class ExplorerStage {
     cell.state = 'idle'
     cell.box.set(new THREE.Vector3(cell.x - 0.8, 0, cell.z - 0.8), new THREE.Vector3(cell.x + 0.8, 1.6, cell.z + 0.8))
     cell.bounds.set(new THREE.Vector3(cell.x, 0.8, cell.z), CELL)
+    cell.small = false
     if (cell.sprite) cell.sprite.visible = true
     this.colorDeck(cell)
   }
@@ -698,7 +716,7 @@ export class ExplorerStage {
         const s = FIT / Math.max(canvas.width, canvas.height)
         sprite.scale.set(canvas.width * s, canvas.height * s, 1)
         sprite.position.set(cell.x, DECK + (canvas.height * s) / 2, cell.z)
-        sprite.visible = cell.state !== 'ready'
+        sprite.visible = cell.state !== 'ready' || cell.small
         cell.sprite = sprite
         cell.thumb = 'ready'
         this.scene.add(sprite)
@@ -1089,13 +1107,30 @@ export class ExplorerStage {
     this.emitStats(now)
   }
 
-  /** Leave every loaded model out of view undrawn, but loaded: turning back shows it again at once. Each frame the
-   *  camera moves, as the streaming pass runs only a few times a second. */
+  /** Leave every loaded model out of view undrawn, but loaded: turning back shows it again at once. One small on
+   *  screen shows its thumbnail instead, once it has one (the one picked never does). Each frame the camera moves,
+   *  as the streaming pass runs only a few times a second. */
   private cull() {
     this.camera.updateMatrixWorld()
     this.projScreen.multiplyMatrices(this.camera.projectionMatrix, this.camera.matrixWorldInverse)
     this.frustum.setFromProjectionMatrix(this.projScreen)
-    for (const cell of this.near) if (cell.holder) cell.holder.visible = this.frustum.intersectsSphere(cell.bounds)
+    // Pixels tall per metre tall, a metre away.
+    const perMetre = (this.renderer?.domElement.clientHeight ?? 0) / (2 * Math.tan((this.camera.fov * Math.PI) / 360))
+    const cam = this.camera.position
+    for (const cell of this.near) {
+      if (!cell.holder) continue
+      const away = Math.max(0.01, cam.distanceTo(cell.bounds.center))
+      const tall = ((cell.box.max.y - cell.box.min.y) * perMetre) / away
+      const small = cell !== this.selected && perMetre > 0 && tall < (cell.small ? SPRITE_TO_MODEL : MODEL_TO_SPRITE)
+      if (small !== cell.small) {
+        cell.small = small
+        // The streaming pass fetches its thumbnail if it has none yet.
+        this.dirty = true
+      }
+      const standIn = small && cell.thumb === 'ready' && !!cell.sprite
+      cell.holder.visible = !standIn && this.frustum.intersectsSphere(cell.bounds)
+      if (cell.sprite) cell.sprite.visible = standIn
+    }
   }
 
   private emitStats(now: number, force = false) {

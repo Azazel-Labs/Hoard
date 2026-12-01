@@ -202,7 +202,10 @@ export class ExplorerStage {
   private pitch = -0.42
   private speed = 5
   private keys = new Set<string>()
-  private pointers = new Map<number, { x: number; y: number; sx: number; sy: number; button: number; moved: boolean; mode: 'look' | 'orbit' | 'pan' }>()
+  private pointers = new Map<
+    number,
+    { x: number; y: number; sx: number; sy: number; button: number; moved: boolean; locked: boolean; mode: 'look' | 'orbit' | 'pan' }
+  >()
   private pinch: { dist: number; mid: { x: number; y: number } } | null = null
   private pivot = new THREE.Vector3()
   private lastTap = { time: 0, x: 0, y: 0 }
@@ -979,7 +982,7 @@ export class ExplorerStage {
       const touch = e.pointerType === 'touch'
       const mode = e.button === 1 ? 'pan' : e.altKey || (this.orbit && e.button === 0 && !touch) ? 'orbit' : 'look'
       if (mode === 'orbit') this.choosePivot()
-      this.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, button: e.button, moved: false, mode })
+      this.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, button: e.button, moved: false, locked: false, mode })
       if (this.pointers.size === 2) {
         const [a, b] = [...this.pointers.values()]
         this.pinch = { dist: Math.hypot(a.x - b.x, a.y - b.y), mid: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 } }
@@ -989,11 +992,24 @@ export class ExplorerStage {
     this.on(canvas, 'pointermove', (e) => {
       const p = this.pointers.get(e.pointerId)
       if (!p) return
-      const dx = e.clientX - p.x
-      const dy = e.clientY - p.y
-      p.x = e.clientX
-      p.y = e.clientY
-      if (Math.hypot(p.x - p.sx, p.y - p.sy) > 4) p.moved = true
+      // Dragging with the mouse takes it over, as a game's mouse look does: the pointer hides and stays put, and its
+      // raw movement turns the camera, so it never runs into the edge of the screen. Positions mean nothing while
+      // it's held, and the first event either side of taking it can jump, so that one only catches up.
+      const locked = document.pointerLockElement === canvas
+      if (locked !== p.locked) {
+        p.locked = locked
+        p.x = e.clientX
+        p.y = e.clientY
+        return
+      }
+      const dx = locked ? e.movementX : e.clientX - p.x
+      const dy = locked ? e.movementY : e.clientY - p.y
+      p.x = locked ? p.x : e.clientX
+      p.y = locked ? p.y : e.clientY
+      if (!p.moved && Math.hypot(p.x - p.sx, p.y - p.sy) > 4) {
+        p.moved = true
+        if (e.pointerType === 'mouse') this.holdMouse(canvas)
+      }
       if (!p.moved) return
       if (this.pointers.size >= 2 && this.pinch) {
         // Two fingers: pinch to move closer, drag both to pan.
@@ -1018,6 +1034,7 @@ export class ExplorerStage {
       const p = this.pointers.get(e.pointerId)
       this.pointers.delete(e.pointerId)
       if (this.pointers.size < 2) this.pinch = null
+      if (!this.pointers.size) this.letGoOfMouse()
       if (!p || p.moved || e.type === 'pointercancel') return
       if (p.button !== 0) return
       const cell = this.pick(e.clientX, e.clientY)
@@ -1058,6 +1075,31 @@ export class ExplorerStage {
       },
       { passive: false },
     )
+  }
+
+  /** Take the mouse over for a drag (see pointermove): raw movement where the browser has it, as a game asks for, so
+   *  the system's pointer speed and acceleration don't bend the look, or the movement as the pointer would move. */
+  private holdMouse(canvas: HTMLCanvasElement) {
+    if (document.pointerLockElement === canvas || !canvas.requestPointerLock) return
+    const plain = () => {
+      // Let go already, or not allowed: the drag carries on with the pointer.
+      if (!this.pointers.size || this.disposed) return
+      try {
+        void Promise.resolve(canvas.requestPointerLock()).catch(() => {})
+      } catch {
+        // Older browsers throw rather than reject.
+      }
+    }
+    try {
+      const asked = canvas.requestPointerLock({ unadjustedMovement: true }) as Promise<void> | undefined
+      if (asked) asked.catch(plain)
+    } catch {
+      plain()
+    }
+  }
+
+  private letGoOfMouse() {
+    if (document.pointerLockElement === this.renderer?.domElement) document.exitPointerLock()
   }
 
   // ---- Drawing ----
@@ -1203,6 +1245,7 @@ export class ExplorerStage {
 
   dispose() {
     this.disposed = true
+    this.letGoOfMouse()
     this.search.abort()
     for (const [el, type, fn, opts] of this.listeners) el.removeEventListener(type, fn, opts)
     this.resizeObs?.disconnect()

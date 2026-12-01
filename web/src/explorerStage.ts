@@ -8,6 +8,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { api, packFacings, thumbUrl, type Asset } from './api'
 import type { SearchParams } from './types/library'
 import { trying } from './experiments'
+import { TILE_PX, ThumbAtlas, type Tile } from './explorerAtlas'
 import { BLANK_PNG, IMAGE_EXTS, extOf, farUrl, loadModel, sourceFor, textureLinks, type FarCopy } from './modelFiles'
 import { MAP_SLOTS } from './modelMaterials'
 import { bindClip, disposeObject, mergeStill } from './modelScene'
@@ -44,14 +45,26 @@ const FAR_TRIANGLES = 3000
  *  once. */
 const MODEL_TO_SPRITE = 72
 const SPRITE_TO_MODEL = 96
-/** Thumbnails stand in for models not loaded yet this far out; past it, only the slabs show. */
-const THUMB_RADIUS = 46
+/** Thumbnails stand in for models not loaded yet this far out; past it, only the slabs show. Most are small tiles of
+ *  the atlas (explorerAtlas), many to a texture and one draw a page: only those near enough that a tile would be blown
+ *  up are drawn from the whole thumbnail (`sharp`), and never past SHARP_RADIUS. A tile is given back once its cell
+ *  is TILE_KEEP past the edge, so wandering along it doesn't fetch the same ones over and over. */
+const THUMB_RADIUS = 100
+const SHARP_RADIUS = 46
+const TILE_KEEP = 20
+/** A tile drawn bigger than this many times its own pixels makes way for the whole thumbnail. */
+const TILE_STRETCH = 1.25
+/** Boxes for models with no thumbnail show this far out. */
+const WIRE_RADIUS = 46
+/** The grid on the floor fades out about this far off. */
+const FLOOR_RADIUS = 46
 /** Names show this far out. */
 const LABEL_RADIUS = 18
 const MAX_LABELS = 64
 /** At most this many models load at once: the server converts each the first time, and the browser decodes each. */
 const MAX_IN_FLIGHT = 5
 const MAX_THUMBS_IN_FLIGHT = 8
+const MAX_TILES_IN_FLIGHT = 12
 /** The biggest a model stands with true size on, in meters: a landmark at its real 300 m would bury the rest. */
 const TRUE_MAX = 12
 /** What may stay loaded at once, enough for every model around the camera out to about LOAD_RADIUS; the farthest go
@@ -61,6 +74,8 @@ const MAX_THUMBS = 480
 /** The most results laid out; past this, the rest of the search isn't shown. */
 export const MAX_CELLS = 10_000
 const PAGE = 100
+/** How long to keep drawing for an atlas page waiting its turn to be sent. */
+const UPLOAD_WAIT = 200
 
 const COLORS = { background: 0x1a1c21, deck: 0x2b2f37, loading: 0x354157, failed: 0x4a2d30, empty: 0x2f333b }
 
@@ -102,6 +117,12 @@ interface Cell {
   small: boolean
   thumb: 'none' | 'loading' | 'ready' | 'failed'
   thumbSeen: number
+  /** Its tile in the atlas, and whether it's what's drawn for it now. */
+  tile: Tile | null
+  tileState: 'none' | 'loading' | 'ready' | 'failed'
+  tileShown: boolean
+  /** Near enough that its stand-in is the whole thumbnail rather than its tile (see THUMB_RADIUS). */
+  sharp: boolean
   wire: THREE.LineSegments | null
   /** Worked out by each pass of `schedule`. */
   dist: number
@@ -175,6 +196,8 @@ export class ExplorerStage {
   private search = new AbortController()
   private inFlight = 0
   private thumbsInFlight = 0
+  private tilesInFlight = 0
+  private atlas = new ThumbAtlas(this.scene)
   /** The characters animations play on, by id (`bodyOf`). */
   private bodies = new Map<string, Promise<TextureLinks | null>>()
   /** The cells near enough to matter, nearest (and in view) first: refreshed by each pass of `schedule`. */
@@ -241,7 +264,7 @@ export class ExplorerStage {
     this.envMap = studioRoom(renderer)
     this.scene.environment = this.envMap
     this.scene.background = new THREE.Color(COLORS.background)
-    this.scene.fog = new THREE.Fog(COLORS.background, THUMB_RADIUS * 0.7, THUMB_RADIUS * 2.2)
+    this.scene.fog = new THREE.Fog(COLORS.background, THUMB_RADIUS * 0.6, THUMB_RADIUS * 2.2)
     this.scene.add(this.hemi)
     this.camera.add(this.key, this.key.target)
     this.key.position.set(1.2, 1.6, 0.6)
@@ -294,7 +317,9 @@ export class ExplorerStage {
           bounds: new THREE.Sphere(new THREE.Vector3(x, 0.8, z), CELL),
           mixer: null, action: null, stopMaps: null, bytes: 0, triangles: 0,
           detail: 'full', upgrading: false, wantsFull: false, gen: 0, far: null, seen: 0,
-          sprite: null, small: false, thumb: a.has_thumb ? 'none' : 'failed', thumbSeen: 0, wire: null, dist: Infinity, inView: false,
+          sprite: null, small: false, thumb: a.has_thumb ? 'none' : 'failed', thumbSeen: 0,
+          tile: null, tileState: a.has_thumb ? 'none' : 'failed', tileShown: false, sharp: false,
+          wire: null, dist: Infinity, inView: false,
         })
         this.setDeck(this.cells[i])
       }
@@ -387,6 +412,8 @@ export class ExplorerStage {
       cell.dist = Math.sqrt(dx * dx + dy * dy + dz * dz)
       if (cell.dist > THUMB_RADIUS && cell.state !== 'ready') {
         cell.inView = false
+        if (cell.tileShown || cell.sprite?.visible) this.showStandIn(cell, false)
+        if (cell.tile && cell.dist > THUMB_RADIUS + TILE_KEEP) this.dropTile(cell)
         continue
       }
       sphere.center.set(cell.x, 0.6, cell.z)
@@ -423,17 +450,21 @@ export class ExplorerStage {
     }
 
     // Thumbnails stand in for what isn't loaded, or is too small on screen to be worth drawing (`cull` picks which
-    // shows); a wire box for what has none.
+    // shows): the whole thumbnail near, a tile of the atlas farther; a wire box for what has neither.
+    const perMeter = this.perMeter()
     for (const cell of near) {
       const wantsStandIn = (cell.state !== 'ready' || cell.small) && cell.dist <= THUMB_RADIUS
       if (!wantsStandIn) {
         if (cell.wire) this.dropWire(cell)
-        if (cell.sprite) cell.sprite.visible = false
+        this.showStandIn(cell, false)
         continue
       }
-      if (cell.thumb === 'ready' && cell.sprite) cell.sprite.visible = cell.state !== 'ready' || cell.small
-      else if (cell.thumb === 'none' && this.thumbsInFlight < MAX_THUMBS_IN_FLIGHT) this.loadThumb(cell)
-      if (cell.thumb === 'failed' && !cell.wire && cell.state !== 'empty') {
+      cell.sharp = cell.dist <= SHARP_RADIUS && (this.standInLength(cell) * perMeter) / cell.dist > TILE_PX * TILE_STRETCH
+      if (cell.sharp && cell.thumb === 'none' && this.thumbsInFlight < MAX_THUMBS_IN_FLIGHT) this.loadThumb(cell)
+      if (cell.tileState === 'none' && this.tilesInFlight < MAX_TILES_IN_FLIGHT) this.loadTile(cell)
+      this.showStandIn(cell, true)
+      const none = cell.tileState === 'failed' && cell.thumb !== 'ready'
+      if (none && !cell.wire && cell.state !== 'empty' && cell.dist <= WIRE_RADIUS) {
         cell.wire = new THREE.LineSegments(this.wireGeometry, this.wireMaterial)
         cell.wire.position.set(cell.x, DECK + 0.55, cell.z)
         this.scene.add(cell.wire)
@@ -441,7 +472,7 @@ export class ExplorerStage {
     }
     this.trimThumbs()
     // Far wire boxes go.
-    for (const cell of this.cells) if (cell.wire && (cell.dist > THUMB_RADIUS || cell.state === 'ready')) this.dropWire(cell)
+    for (const cell of this.cells) if (cell.wire && (cell.dist > WIRE_RADIUS || cell.state === 'ready')) this.dropWire(cell)
 
     // More of the search as the camera nears the end of what's laid out.
     const ahead = new THREE.Vector3()
@@ -524,8 +555,8 @@ export class ExplorerStage {
       this.place(cell)
       this.scene.add(cell.holder!)
       cell.state = 'ready'
-      if (cell.sprite) cell.sprite.visible = false
       cell.small = false
+      this.showStandIn(cell, false)
       this.dirty = true
       if (cell === this.selected) this.select(cell)
     } catch (e) {
@@ -673,7 +704,7 @@ export class ExplorerStage {
     cell.box.set(new THREE.Vector3(cell.x - 0.8, 0, cell.z - 0.8), new THREE.Vector3(cell.x + 0.8, 1.6, cell.z + 0.8))
     cell.bounds.set(new THREE.Vector3(cell.x, 0.8, cell.z), CELL)
     cell.small = false
-    if (cell.sprite) cell.sprite.visible = true
+    this.showStandIn(cell, cell.dist <= THUMB_RADIUS)
     this.colorDeck(cell)
   }
 
@@ -722,10 +753,11 @@ export class ExplorerStage {
         const s = FIT / Math.max(canvas.width, canvas.height)
         sprite.scale.set(canvas.width * s, canvas.height * s, 1)
         sprite.position.set(cell.x, DECK + (canvas.height * s) / 2, cell.z)
-        sprite.visible = cell.state !== 'ready' || cell.small
+        sprite.visible = false
         cell.sprite = sprite
         cell.thumb = 'ready'
         this.scene.add(sprite)
+        this.showStandIn(cell, (cell.state !== 'ready' || cell.small) && cell.dist <= THUMB_RADIUS)
         done(true)
         this.redraw()
       })
@@ -744,7 +776,97 @@ export class ExplorerStage {
       sprite.material.dispose()
       cell.sprite = null
       cell.thumb = 'none'
+      // Its tile stands in, if it has one.
+      if (cell.tileState === 'ready') this.showStandIn(cell, (cell.state !== 'ready' || cell.small) && cell.dist <= THUMB_RADIUS)
     }
+  }
+
+  /** A small copy of a cell's thumbnail into the atlas, from its whole thumbnail when that's already here, else
+   *  fetched again (the browser has it cached, mostly) and decoded small. */
+  private loadTile(cell: Cell) {
+    const tile = this.atlas.reserve()
+    // Full: what's past the edge gives its tile back as the camera moves on.
+    if (!tile) return
+    cell.tileState = 'loading'
+    this.tilesInFlight++
+    const whole = cell.sprite ? ((cell.sprite.material as THREE.SpriteNodeMaterial).map?.image as HTMLCanvasElement | undefined) : undefined
+    const picture: Promise<HTMLCanvasElement> = whole
+      ? Promise.resolve(whole)
+      : fetch(thumbUrl(cell.asset))
+          .then((res) => {
+            if (!res.ok) throw new Error(`${res.status}`)
+            return res.blob()
+          })
+          .then((blob) => createImageBitmap(blob, { resizeWidth: TILE_PX * 2, resizeQuality: 'medium' }))
+          .then((img) => {
+            const c = cropped(img)
+            img.close()
+            return c
+          })
+    picture
+      .then((pic) => {
+        if (this.disposed) return
+        if (cell.dist > THUMB_RADIUS + TILE_KEEP) {
+          this.atlas.free(tile)
+          cell.tileState = 'none'
+          return
+        }
+        this.atlas.draw(tile, pic)
+        cell.tile = tile
+        cell.tileState = 'ready'
+        this.showStandIn(cell, (cell.state !== 'ready' || cell.small) && cell.dist <= THUMB_RADIUS)
+        this.redraw()
+      })
+      .catch(() => {
+        if (this.disposed) return
+        this.atlas.free(tile)
+        cell.tileState = 'failed'
+        this.dirty = true
+      })
+      .finally(() => this.tilesInFlight--)
+  }
+
+  private dropTile(cell: Cell) {
+    if (!cell.tile) return
+    this.atlas.free(cell.tile)
+    cell.tile = null
+    cell.tileShown = false
+    cell.tileState = 'none'
+  }
+
+  /** Show what stands in for a cell's model, or hide it: its whole thumbnail when it's near (`sharp`) or has no tile
+   *  yet, else its tile. */
+  private showStandIn(cell: Cell, on: boolean) {
+    const sprite = on && !!cell.sprite && (cell.sharp || cell.tileState !== 'ready')
+    if (cell.sprite && cell.sprite.visible !== sprite) {
+      cell.sprite.visible = sprite
+      this.redraw()
+    }
+    const tile = on && !sprite && !!cell.tile
+    if (tile === cell.tileShown) return
+    cell.tileShown = tile
+    if (tile) this.placeTile(cell)
+    else if (cell.tile) this.atlas.hide(cell.tile)
+    this.redraw()
+  }
+
+  /** Stand a cell's tile where its whole thumbnail would stand, as big. */
+  private placeTile(cell: Cell) {
+    if (!cell.tile) return
+    const len = this.standInLength(cell)
+    const a = cell.tile.aspect
+    const [w, h] = a >= 1 ? [len, len / a] : [len * a, len]
+    this.atlas.show(cell.tile, cell.x, DECK + h / 2, cell.z, w, h)
+  }
+
+  /** The longer side of a cell's stand-in, in meters: as big as its model will stand. */
+  private standInLength(_cell: Cell): number {
+    return FIT
+  }
+
+  /** Pixels tall per meter tall, a meter from the camera. */
+  private perMeter(): number {
+    return (this.renderer?.domElement.clientHeight ?? 0) / (2 * Math.tan((this.camera.fov * Math.PI) / 360))
   }
 
   private dropWire(cell: Cell) {
@@ -1137,6 +1259,7 @@ export class ExplorerStage {
       }
     }
 
+    if (this.atlas.flush(now)) this.redraw(UPLOAD_WAIT)
     if (animating || now < this.redrawUntil) {
       // The floor follows the camera a cell at a time, so its edge is never reached.
       if (this.floor) this.floor.position.set(Math.round(this.camera.position.x / CELL) * CELL, 0, Math.round(this.camera.position.z / CELL) * CELL)
@@ -1159,8 +1282,7 @@ export class ExplorerStage {
     this.camera.updateMatrixWorld()
     this.projScreen.multiplyMatrices(this.camera.projectionMatrix, this.camera.matrixWorldInverse)
     this.frustum.setFromProjectionMatrix(this.projScreen)
-    // Pixels tall per meter tall, a meter away.
-    const perMeter = (this.renderer?.domElement.clientHeight ?? 0) / (2 * Math.tan((this.camera.fov * Math.PI) / 360))
+    const perMeter = this.perMeter()
     const cam = this.camera.position
     for (const cell of this.near) {
       if (!cell.holder) continue
@@ -1172,9 +1294,9 @@ export class ExplorerStage {
         // The streaming pass fetches its thumbnail if it has none yet.
         this.dirty = true
       }
-      const standIn = small && cell.thumb === 'ready' && !!cell.sprite
+      const standIn = small && (!!cell.sprite || !!cell.tile)
       cell.holder.visible = !standIn && this.frustum.intersectsSphere(cell.bounds)
-      if (cell.sprite) cell.sprite.visible = standIn
+      this.showStandIn(cell, standIn)
     }
   }
 
@@ -1257,6 +1379,7 @@ export class ExplorerStage {
       }
     }
     this.cells = []
+    this.atlas.dispose()
     for (const l of this.labels) l.remove()
     this.highlight?.dispose()
     this.wireGeometry.dispose()
@@ -1284,7 +1407,7 @@ export class ExplorerStage {
  *  between, crisp at any distance (each line as wide as a pixel), fading out with distance into the fog. It moves
  *  with the camera, a whole cell at a time, so the lines stay put. */
 function makeFloor(): THREE.Mesh {
-  const geometry = new THREE.PlaneGeometry(THUMB_RADIUS * 5, THUMB_RADIUS * 5)
+  const geometry = new THREE.PlaneGeometry(FLOOR_RADIUS * 5, FLOOR_RADIUS * 5)
   geometry.rotateX(-Math.PI / 2)
   const material = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false })
   material.fog = false
@@ -1297,7 +1420,7 @@ function makeFloor(): THREE.Mesh {
   const major = lines(CELL, CELL / 2)
   const minor = lines(CELL / 4, 0)
   const dist = length(p.sub(cameraPosition.xz))
-  const fade = float(1).sub(smoothstep(float(THUMB_RADIUS * 0.3), float(THUMB_RADIUS * 1.9), dist))
+  const fade = float(1).sub(smoothstep(float(FLOOR_RADIUS * 0.3), float(FLOOR_RADIUS * 1.9), dist))
   const near = float(1).sub(smoothstep(float(4), float(22), dist))
   // The rows start at the floor's red and blue axes, as an editor's do.
   const axisX = float(1).sub(min(abs(p.y.sub(CELL / 2)).div(fwidth(p.y)).mul(0.6), float(1)))

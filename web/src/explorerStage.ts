@@ -64,7 +64,7 @@ const MAX_LABELS = 64
 /** At most this many models load at once: the server converts each the first time, and the browser decodes each. */
 const MAX_IN_FLIGHT = 5
 const MAX_THUMBS_IN_FLIGHT = 8
-const MAX_TILES_IN_FLIGHT = 12
+const MAX_TILES_IN_FLIGHT = 16
 /** The biggest a model stands with true size on, in meters: a landmark at its real 300 m would bury the rest. */
 const TRUE_MAX = 12
 /** What may stay loaded at once, enough for every model around the camera out to about LOAD_RADIUS; the farthest go
@@ -478,7 +478,8 @@ export class ExplorerStage {
     const ahead = new THREE.Vector3()
     this.camera.getWorldDirection(ahead)
     const row = Math.max(0, -(cam.z + ahead.z * 12) / CELL)
-    if (this.morePages && this.cells.length < (row + 16) * this.cols) void this.fetchPage()
+    // As far ahead as thumbnails show, so the rows never seem to end short of where they'd fade out.
+    if (this.morePages && this.cells.length < (row + Math.ceil((THUMB_RADIUS + TILE_KEEP) / CELL)) * this.cols) void this.fetchPage()
   }
 
   /** Free the budget for a model: let go of the farthest loaded ones, but only those well farther than it
@@ -815,6 +816,8 @@ export class ExplorerStage {
         cell.tile = tile
         cell.tileState = 'ready'
         this.showStandIn(cell, (cell.state !== 'ready' || cell.small) && cell.dist <= THUMB_RADIUS)
+        // The streaming pass starts the next ones at once, rather than at its idle pace.
+        this.dirty = true
         this.redraw()
       })
       .catch(() => {

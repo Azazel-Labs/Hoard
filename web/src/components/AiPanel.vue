@@ -8,6 +8,7 @@ import ChatGptAccount from './ChatGptAccount.vue'
 import LocalModelServer from './LocalModelServer.vue'
 import ResetButton from './ResetButton.vue'
 import { trimUrl, useSettings } from './settingsContext'
+import { notALogin } from '../notALogin'
 
 const { s, busy, save, onTake, unauthorized } = useSettings()
 
@@ -304,6 +305,7 @@ onMounted(() => {
           <label for="llm-url">{{ t('settings-ai-url') }}</label>
           <input
             id="llm-url"
+            v-bind="notALogin"
             v-model="llm.url"
             class="field mono"
             type="url"
@@ -317,6 +319,7 @@ onMounted(() => {
           <div class="key">
             <input
               id="llm-key"
+              v-bind="notALogin"
               v-model="llm.key"
               class="field mono"
               type="password"

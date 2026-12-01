@@ -5,6 +5,7 @@ import { computed, onMounted, onUnmounted, reactive, ref, watch } from 'vue'
 import { ApiError, api, type Settings, type UpdateStatus } from '../api'
 import { formatDate, t } from '../i18n'
 import { showError, showOk } from '../ui'
+import { notALogin } from '../notALogin'
 
 const props = defineProps<{ settings: Settings }>()
 const emit = defineEmits<{ saved: [Settings]; unauthorized: [] }>()
@@ -107,6 +108,7 @@ const line = computed((): { state: string; text: string } | null => {
       <label for="hook-url">{{ t('updates-url') }}</label>
       <input
         id="hook-url"
+        v-bind="notALogin"
         v-model="form.url"
         class="field mono"
         type="url"
@@ -118,6 +120,7 @@ const line = computed((): { state: string; text: string } | null => {
       <div class="key">
         <input
           id="hook-auth"
+          v-bind="notALogin"
           v-model="form.auth"
           class="field mono"
           type="password"

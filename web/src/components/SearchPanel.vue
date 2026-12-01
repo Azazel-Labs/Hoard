@@ -5,6 +5,7 @@ import type { HostedSearch, SearchModelSetting, SettingsPatch } from '../api'
 import { t } from '../i18n'
 import ResetButton from './ResetButton.vue'
 import { onOff, trimUrl, useSettings } from './settingsContext'
+import { notALogin } from '../notALogin'
 
 const { s, busy, save, onTake } = useSettings()
 
@@ -116,11 +117,12 @@ function modelStatus(c: SearchModelSetting, which: 'clip' | 'clap'): string {
           <option v-for="p in s.clip.hosted.providers" :key="p.id" :value="p.id">{{ p.name }}</option>
         </select>
         <label for="clip-model">{{ t('settings-ai-model') }}</label>
-        <input id="clip-model" v-model="hosted.model" class="field mono" type="text" spellcheck="false" autocomplete="off" :placeholder="hostedProvider?.model" />
+        <input id="clip-model" v-bind="notALogin" v-model="hosted.model" class="field mono" type="text" spellcheck="false" autocomplete="off" :placeholder="hostedProvider?.model" />
         <label for="clip-key">{{ t('settings-ai-key') }}</label>
         <div class="key">
           <input
             id="clip-key"
+            v-bind="notALogin"
             v-model="hosted.key"
             class="field mono"
             type="password"

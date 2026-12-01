@@ -4,6 +4,7 @@ import { computed, onMounted, reactive, ref } from 'vue'
 import { ApiError, api, type S3Setting, type SettingsPatch } from '../api'
 import { t } from '../i18n'
 import { showError, showOk } from '../ui'
+import { notALogin } from '../notALogin'
 
 const props = defineProps<{
   /** Part of adding a bucket location: no card or heading of its own, and it's saved when the location is added. */
@@ -98,12 +99,13 @@ async function save(): Promise<boolean> {
       <input id="s3-region" v-model="form.region" class="field mono short" type="text" spellcheck="false" placeholder="us-east-1" :disabled="busy" />
 
       <label class="lbl" for="s3-access">{{ t('locations-s3-access-key') }}</label>
-      <input id="s3-access" v-model="form.access_key" class="field mono" type="text" spellcheck="false" autocomplete="off" :disabled="busy" />
+      <input id="s3-access" v-bind="notALogin" v-model="form.access_key" class="field mono" type="text" spellcheck="false" autocomplete="off" :disabled="busy" />
 
       <label class="lbl" for="s3-secret">{{ t('locations-s3-secret-key') }}</label>
       <div class="key">
         <input
           id="s3-secret"
+          v-bind="notALogin"
           v-model="form.secret_key"
           class="field mono"
           type="password"

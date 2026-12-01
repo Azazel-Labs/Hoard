@@ -6,6 +6,7 @@ import { computed, onMounted, ref } from 'vue'
 import { api, type AuthConfig, type AuthMethod, type LdapConfig, type LdapTestResult, type LdapTls, type Role } from '../api'
 import { t } from '../i18n'
 import { copyText, showError, showOk } from '../ui'
+import { notALogin } from '../notALogin'
 
 const cfg = ref<AuthConfig | null>(null)
 const saved = ref('')
@@ -332,6 +333,7 @@ async function copyCallback() {
             <label for="ldap-bind">{{ t('auth-reader-account') }}</label>
             <input
               id="ldap-bind"
+              v-bind="notALogin"
               v-model="dir.bind_dn"
               class="field mono"
               :placeholder="dirKind === 'ad' ? 'hoard@example.com' : 'cn=hoard,ou=services,dc=example,dc=com'"
@@ -342,6 +344,7 @@ async function copyCallback() {
             <div class="row">
               <input
                 id="ldap-pw"
+                v-bind="notALogin"
                 v-model="dir.bind_password"
                 class="field grow"
                 type="password"
@@ -379,9 +382,9 @@ async function copyCallback() {
         <p class="what">{{ t('auth-test-hint') }}</p>
         <form class="add" @submit.prevent="test">
           <label class="visually-hidden" for="ldap-test-user">{{ t('auth-test-user') }}</label>
-          <input id="ldap-test-user" v-model="testUser" class="field" :placeholder="t('auth-test-user-placeholder')" autocomplete="off" />
+          <input id="ldap-test-user" v-bind="notALogin" v-model="testUser" class="field" :placeholder="t('auth-test-user-placeholder')" autocomplete="off" />
           <label class="visually-hidden" for="ldap-test-pw">{{ t('auth-test-password') }}</label>
-          <input id="ldap-test-pw" v-model="testPassword" class="field" type="password" :placeholder="t('auth-test-password')" autocomplete="new-password" />
+          <input id="ldap-test-pw" v-bind="notALogin" v-model="testPassword" class="field" type="password" :placeholder="t('auth-test-password')" autocomplete="new-password" />
           <button type="submit" class="btn" :disabled="testing">{{ testing ? t('auth-testing') : t('auth-test-connectivity') }}</button>
         </form>
         <ul v-if="tested" class="results" role="status">
@@ -427,10 +430,11 @@ async function copyCallback() {
             </form>
           </template>
           <label for="oauth-client">{{ t('auth-client-id') }}</label>
-          <input id="oauth-client" v-model="cfg.oauth.client_id" class="field mono" autocomplete="off" spellcheck="false" />
+          <input id="oauth-client" v-bind="notALogin" v-model="cfg.oauth.client_id" class="field mono" autocomplete="off" spellcheck="false" />
           <label for="oauth-secret">{{ t('auth-client-secret') }}</label>
           <input
             id="oauth-secret"
+            v-bind="notALogin"
             v-model="cfg.oauth.client_secret"
             class="field"
             type="password"

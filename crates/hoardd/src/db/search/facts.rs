@@ -7,7 +7,8 @@ use rusqlite::Connection;
 
 use super::tag_rows::{Rows, tag_rows};
 use super::{
-    Counts, LIVE, SUPPORTING, SearchQuery, Tree, Words, asked_kinds, browsed_folder, chosen_order, kind_facets, words_in,
+    Counts, LIVE, SUPPORTING, SearchQuery, Tree, Words, asked_kinds, browsed_folder, chosen_order, kind_facets,
+    words_in,
 };
 
 /// What a search tells assets apart by, for every asset in the library by its row: its kind and pack, whether it's in

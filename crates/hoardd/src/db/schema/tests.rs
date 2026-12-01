@@ -997,11 +997,7 @@ fn models_without_a_size_are_measured() {
         .collect();
     let want = |pack: &str, ids: &[&str]| (pack.to_owned(), ids.iter().map(|s| (*s).to_owned()).collect::<Vec<_>>());
     assert_eq!(jobs, [want("kit", &["ship"]), want("p1", &["crate", "rover", "walk"])]);
-    assert_eq!(
-        crate::jobs::MEASURE,
-        "measure_models",
-        "the migration queues the job by this name, so it can't change"
-    );
+    assert_eq!(crate::jobs::MEASURE, "measure_models", "the migration queues the job by this name, so it can't change");
 }
 
 #[test]

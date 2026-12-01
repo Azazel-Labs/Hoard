@@ -58,7 +58,11 @@ fn several_kinds_a_comma_apart_find_each_of_them() {
     // The newest first is searched in the facts kept in memory; by name, in SQL. Each kind is still counted.
     assert_eq!(found(both()), want);
     assert_eq!(found(SearchQuery { sort: Some("name".into()), ..both() }), want);
-    assert_eq!(found(SearchQuery { kind: Some(",".into()), ..Default::default() }).1, 3, "no kind at all is every kind");
+    assert_eq!(
+        found(SearchQuery { kind: Some(",".into()), ..Default::default() }).1,
+        3,
+        "no kind at all is every kind"
+    );
 }
 
 #[test]

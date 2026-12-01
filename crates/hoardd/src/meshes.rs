@@ -183,7 +183,8 @@ fn children(node: &Value) -> &[Value] {
 /// (`KHR_mesh_quantization`) are stored integers, which a normalized accessor scales to -1..1 or 0..1.
 fn position_bounds(accessors: &[Value], accessor: Option<usize>) -> Option<([f64; 3], [f64; 3])> {
     let acc = accessors.get(accessor?)?;
-    let scale = match (acc.get("normalized").and_then(Value::as_bool), acc.get("componentType").and_then(Value::as_u64)) {
+    let scale = match (acc.get("normalized").and_then(Value::as_bool), acc.get("componentType").and_then(Value::as_u64))
+    {
         (Some(true), Some(5120)) => 127.0,
         (Some(true), Some(5121)) => 255.0,
         (Some(true), Some(5122)) => 32767.0,

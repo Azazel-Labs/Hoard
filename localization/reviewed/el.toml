@@ -5545,8 +5545,8 @@ source = "True size"
 translation = "Πραγματικό μέγεθος"
 
 [messages.explorer-true-size-title]
-source = "Show each model at its real size in meters, up to 12 m, instead of fitted to its square (T)"
-translation = "Εμφάνιση κάθε μοντέλου στο πραγματικό του μέγεθος σε μέτρα, έως 12 m, αντί να προσαρμόζεται στο τετράγωνό του (T)"
+source = "Show each model at its real size in meters, up to 24 m, instead of fitted to its square (T)"
+translation = "Εμφάνιση κάθε μοντέλου στο πραγματικό του μέγεθος σε μέτρα, έως 24 m, αντί να προσαρμόζεται στο τετράγωνό του (T)"
 
 [messages.folders-browse]
 source = "Browse…"
@@ -8180,6 +8180,14 @@ translation = "Οι Ρυθμίσεις › Πειραματικά δείχνου
 [messages.news-experiments-title]
 source = "Try features early"
 translation = "Δοκιμάστε λειτουργίες νωρίς"
+
+[messages.news-explorer-far-body]
+source = "Models show as thumbnails up to 100 m away. True size lays the rows out so each model takes as many floor squares as it needs, and dragging to look holds the mouse, as a game does."
+translation = "Τα μοντέλα εμφανίζονται ως μικρογραφίες έως και 100 m μακριά. Το Πραγματικό μέγεθος διατάσσει τις σειρές ώστε κάθε μοντέλο να πιάνει όσα τετράγωνα του δαπέδου χρειάζεται, και το σύρσιμο για να κοιτάξετε γύρω κρατά το ποντίκι, όπως σε παιχνίδι."
+
+[messages.news-explorer-far-title]
+source = "The mesh explorer sees farther"
+translation = "Ο εξερευνητής πλεγμάτων βλέπει πιο μακριά"
 
 [messages.news-got-it]
 source = "Got it"

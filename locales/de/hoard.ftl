@@ -2253,7 +2253,7 @@ explorer-dialog = Mesh-Explorer: zwischen den Modellen dieser Ergebnisse umherfl
 explorer-title = Mesh-Explorer
 explorer-group-view = Ansicht
 explorer-true-size = Echte Größe
-explorer-true-size-title = Jedes Modell in seiner echten Größe in Metern zeigen, bis 12 m, statt es in sein Feld einzupassen (T)
+explorer-true-size-title = Jedes Modell in seiner echten Größe in Metern zeigen, bis 24 m, statt es in sein Feld einzupassen (T)
 explorer-animate = Animieren
 explorer-animate-title = Den ersten Clip jedes animierten Modells abspielen (Leertaste)
 explorer-orbit = Kreisen
@@ -3370,6 +3370,8 @@ news-marked-seen =
         [one] { $count } Neuheit als gesehen markiert
        *[other] { $count } Neuheiten als gesehen markiert
     }
+news-explorer-far-title = Der Mesh-Explorer sieht weiter
+news-explorer-far-body = Modelle erscheinen als Vorschaubilder bis 100 m Entfernung. Echte Größe ordnet die Reihen so an, dass jedes Modell so viele Bodenfelder belegt, wie es braucht, und Ziehen zum Umsehen fängt die Maus ein wie in einem Spiel.
 news-experiments-title = Funktionen früh ausprobieren
 news-experiments-body = Einstellungen › Experimentell listet Funktionen, an denen noch gearbeitet wird, jede aus, bis Sie sie in Ihrem Browser einschalten. Als Erstes: Fernkopien im Mesh-Explorer.
 news-pack-covers-title = Pakete zeigen ihre eigenen Bilder

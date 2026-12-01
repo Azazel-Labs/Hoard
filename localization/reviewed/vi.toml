@@ -5381,8 +5381,8 @@ source = "True size"
 translation = "Kích thước thật"
 
 [messages.explorer-true-size-title]
-source = "Show each model at its real size in meters, up to 12 m, instead of fitted to its square (T)"
-translation = "Hiển thị mỗi mô hình ở kích thước thật tính bằng mét, tối đa 12 m, thay vì vừa với ô của nó (T)"
+source = "Show each model at its real size in meters, up to 24 m, instead of fitted to its square (T)"
+translation = "Hiển thị mỗi mô hình ở kích thước thật tính bằng mét, tối đa 24 m, thay vì vừa với ô của nó (T)"
 
 [messages.folders-browse]
 source = "Browse…"
@@ -7931,6 +7931,14 @@ translation = "Cài đặt › Thử nghiệm liệt kê các tính năng vẫn 
 [messages.news-experiments-title]
 source = "Try features early"
 translation = "Dùng thử tính năng sớm"
+
+[messages.news-explorer-far-body]
+source = "Models show as thumbnails up to 100 m away. True size lays the rows out so each model takes as many floor squares as it needs, and dragging to look holds the mouse, as a game does."
+translation = "Mô hình hiện dưới dạng hình thu nhỏ ở khoảng cách tới 100 m. Kích thước thật xếp các hàng để mỗi mô hình chiếm bao nhiêu ô sàn tùy theo nhu cầu, và kéo để nhìn quanh sẽ giữ chuột lại như khi chơi game."
+
+[messages.news-explorer-far-title]
+source = "The mesh explorer sees farther"
+translation = "Trình khám phá lưới nhìn xa hơn"
 
 [messages.news-got-it]
 source = "Got it"

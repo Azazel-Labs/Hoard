@@ -5576,8 +5576,8 @@ source = "True size"
 translation = "Стварна величина"
 
 [messages.explorer-true-size-title]
-source = "Show each model at its real size in meters, up to 12 m, instead of fitted to its square (T)"
-translation = "Прикажи сваки модел у стварној величини у метрима, до 12 m, уместо уклопљеног у своје поље (T)"
+source = "Show each model at its real size in meters, up to 24 m, instead of fitted to its square (T)"
+translation = "Прикажи сваки модел у стварној величини у метрима, до 24 m, уместо уклопљеног у своје поље (T)"
 
 [messages.folders-browse]
 source = "Browse…"
@@ -8198,6 +8198,14 @@ translation = "Подешавања › Експериментално наво�
 [messages.news-experiments-title]
 source = "Try features early"
 translation = "Испробајте функције раније"
+
+[messages.news-explorer-far-body]
+source = "Models show as thumbnails up to 100 m away. True size lays the rows out so each model takes as many floor squares as it needs, and dragging to look holds the mouse, as a game does."
+translation = "Модели се приказују као сличице до 100 m удаљености. Стварна величина распоређује редове тако да сваки модел заузме онолико поља на поду колико му треба, а превлачење ради разгледања задржава миша, као у игри."
+
+[messages.news-explorer-far-title]
+source = "The mesh explorer sees farther"
+translation = "Истраживач мрежа види даље"
 
 [messages.news-got-it]
 source = "Got it"

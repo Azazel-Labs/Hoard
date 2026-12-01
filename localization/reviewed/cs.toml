@@ -5602,8 +5602,8 @@ source = "True size"
 translation = "Skutečná velikost"
 
 [messages.explorer-true-size-title]
-source = "Show each model at its real size in meters, up to 12 m, instead of fitted to its square (T)"
-translation = "Zobrazit každý model ve skutečné velikosti v metrech, nejvýš 12 m, místo přizpůsobení jeho čtverci (T)"
+source = "Show each model at its real size in meters, up to 24 m, instead of fitted to its square (T)"
+translation = "Zobrazit každý model ve skutečné velikosti v metrech, nejvýš 24 m, místo přizpůsobení jeho čtverci (T)"
 
 [messages.folders-browse]
 source = "Browse…"
@@ -8266,6 +8266,14 @@ translation = "Nastavení › Experimentální uvádí funkce, na kterých se je
 [messages.news-experiments-title]
 source = "Try features early"
 translation = "Vyzkoušejte funkce dřív"
+
+[messages.news-explorer-far-body]
+source = "Models show as thumbnails up to 100 m away. True size lays the rows out so each model takes as many floor squares as it needs, and dragging to look holds the mouse, as a game does."
+translation = "Modely se zobrazují jako náhledy až do vzdálenosti 100 m. Skutečná velikost rozloží řady tak, aby každý model zabral tolik políček podlahy, kolik potřebuje, a tažení pro rozhlížení zachytí myš jako ve hře."
+
+[messages.news-explorer-far-title]
+source = "The mesh explorer sees farther"
+translation = "Průzkumník sítí vidí dál"
 
 [messages.news-got-it]
 source = "Got it"

@@ -5450,8 +5450,8 @@ source = "True size"
 translation = "Valódi méret"
 
 [messages.explorer-true-size-title]
-source = "Show each model at its real size in meters, up to 12 m, instead of fitted to its square (T)"
-translation = "Minden modell valódi méretében, méterben, legfeljebb 12 m-ig, ahelyett hogy a négyzetébe lenne igazítva (T)"
+source = "Show each model at its real size in meters, up to 24 m, instead of fitted to its square (T)"
+translation = "Minden modell valódi méretében, méterben, legfeljebb 24 m-ig, ahelyett hogy a négyzetébe lenne igazítva (T)"
 
 [messages.folders-browse]
 source = "Browse…"
@@ -8002,6 +8002,14 @@ translation = "A Beállítások › Kísérleti a még fejlesztés alatt álló 
 [messages.news-experiments-title]
 source = "Try features early"
 translation = "Próbáljon ki funkciókat korán"
+
+[messages.news-explorer-far-body]
+source = "Models show as thumbnails up to 100 m away. True size lays the rows out so each model takes as many floor squares as it needs, and dragging to look holds the mouse, as a game does."
+translation = "A modellek 100 m távolságig bélyegképként látszanak. A Valódi méret úgy rendezi el a sorokat, hogy minden modell annyi padlómezőt foglaljon, amennyi kell neki, a körülnézéshez húzás pedig megfogja az egeret, mint egy játékban."
+
+[messages.news-explorer-far-title]
+source = "The mesh explorer sees farther"
+translation = "A hálóböngésző messzebbre lát"
 
 [messages.news-got-it]
 source = "Got it"

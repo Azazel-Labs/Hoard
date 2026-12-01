@@ -5529,8 +5529,8 @@ source = "True size"
 translation = "Mida real"
 
 [messages.explorer-true-size-title]
-source = "Show each model at its real size in meters, up to 12 m, instead of fitted to its square (T)"
-translation = "Mostra cada model a la seva mida real en metres, fins a 12 m, en lloc d'ajustar-lo al seu quadrat (T)"
+source = "Show each model at its real size in meters, up to 24 m, instead of fitted to its square (T)"
+translation = "Mostra cada model a la seva mida real en metres, fins a 24 m, en lloc d'ajustar-lo al seu quadrat (T)"
 
 [messages.folders-browse]
 source = "Browse…"
@@ -8139,6 +8139,14 @@ translation = "Configuració › Experimental mostra funcions encara en desenvol
 [messages.news-experiments-title]
 source = "Try features early"
 translation = "Proveu funcions abans d’hora"
+
+[messages.news-explorer-far-body]
+source = "Models show as thumbnails up to 100 m away. True size lays the rows out so each model takes as many floor squares as it needs, and dragging to look holds the mouse, as a game does."
+translation = "Els models es mostren com a miniatures fins a 100 m de distància. Mida real disposa les files perquè cada model ocupi tants quadrats del terra com necessiti, i arrossegar per mirar reté el ratolí, com en un joc."
+
+[messages.news-explorer-far-title]
+source = "The mesh explorer sees farther"
+translation = "L’explorador de malles hi veu més lluny"
 
 [messages.news-got-it]
 source = "Got it"

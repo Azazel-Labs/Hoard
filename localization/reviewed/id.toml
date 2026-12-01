@@ -5412,8 +5412,8 @@ source = "True size"
 translation = "Ukuran asli"
 
 [messages.explorer-true-size-title]
-source = "Show each model at its real size in meters, up to 12 m, instead of fitted to its square (T)"
-translation = "Tampilkan setiap model dalam ukuran aslinya dalam meter, hingga 12 m, alih-alih disesuaikan dengan kotaknya (T)"
+source = "Show each model at its real size in meters, up to 24 m, instead of fitted to its square (T)"
+translation = "Tampilkan setiap model dalam ukuran aslinya dalam meter, hingga 24 m, alih-alih disesuaikan dengan kotaknya (T)"
 
 [messages.folders-browse]
 source = "Browse…"
@@ -7963,6 +7963,14 @@ translation = "Pengaturan › Eksperimental berisi fitur yang masih dikerjakan, 
 [messages.news-experiments-title]
 source = "Try features early"
 translation = "Coba fitur lebih awal"
+
+[messages.news-explorer-far-body]
+source = "Models show as thumbnails up to 100 m away. True size lays the rows out so each model takes as many floor squares as it needs, and dragging to look holds the mouse, as a game does."
+translation = "Model tampil sebagai gambar mini hingga sejauh 100 m. Ukuran asli menata baris agar setiap model menempati petak lantai sebanyak yang dibutuhkannya, dan menyeret untuk melihat sekeliling mengunci mouse, seperti dalam game."
+
+[messages.news-explorer-far-title]
+source = "The mesh explorer sees farther"
+translation = "Penjelajah mesh melihat lebih jauh"
 
 [messages.news-got-it]
 source = "Got it"

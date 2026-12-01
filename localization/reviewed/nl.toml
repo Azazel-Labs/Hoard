@@ -5529,8 +5529,8 @@ source = "True size"
 translation = "Ware grootte"
 
 [messages.explorer-true-size-title]
-source = "Show each model at its real size in meters, up to 12 m, instead of fitted to its square (T)"
-translation = "Elk model op zijn ware grootte in meters tonen, tot 12 m, in plaats van passend in zijn vak (T)"
+source = "Show each model at its real size in meters, up to 24 m, instead of fitted to its square (T)"
+translation = "Elk model op zijn ware grootte in meters tonen, tot 24 m, in plaats van passend in zijn vak (T)"
 
 [messages.folders-browse]
 source = "Browse…"
@@ -8138,6 +8138,14 @@ translation = "Instellingen › Experimenteel toont functies waar nog aan gewerk
 [messages.news-experiments-title]
 source = "Try features early"
 translation = "Probeer functies vroeg"
+
+[messages.news-explorer-far-body]
+source = "Models show as thumbnails up to 100 m away. True size lays the rows out so each model takes as many floor squares as it needs, and dragging to look holds the mouse, as a game does."
+translation = "Modellen verschijnen als miniaturen tot 100 m ver. Ware grootte deelt de rijen zo in dat elk model zoveel vloervakken inneemt als het nodig heeft, en slepen om rond te kijken houdt de muis vast, zoals in een game."
+
+[messages.news-explorer-far-title]
+source = "The mesh explorer sees farther"
+translation = "De mesh-verkenner kijkt verder"
 
 [messages.news-got-it]
 source = "Got it"

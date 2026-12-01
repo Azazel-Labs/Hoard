@@ -32,6 +32,11 @@ const settingsCrumb = (page: () => string) => () => [t('settings-title'), page()
 /** Newest first. Take things off the end once they're well past NEW_FOR_DAYS. */
 export const NEWS: NewThing[] = [
   {
+    id: 'explorer-far', date: '2026-11-30', where: { library: { kind: 'model' } },
+    title: () => t('news-explorer-far-title'), body: () => t('news-explorer-far-body'),
+    crumb: () => [t('app-library')],
+  },
+  {
     id: 'experiments', date: '2026-11-25', where: { settings: 'experimental' },
     title: () => t('news-experiments-title'), body: () => t('news-experiments-body'),
     crumb: settingsCrumb(() => t('settings-page-experimental')),

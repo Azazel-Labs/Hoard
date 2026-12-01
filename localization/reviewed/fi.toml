@@ -5545,8 +5545,8 @@ source = "True size"
 translation = "Todellinen koko"
 
 [messages.explorer-true-size-title]
-source = "Show each model at its real size in meters, up to 12 m, instead of fitted to its square (T)"
-translation = "Näytä jokainen malli todellisessa koossaan metreinä, enintään 12 m, sen sijaan että se sovitetaan ruutuunsa (T)"
+source = "Show each model at its real size in meters, up to 24 m, instead of fitted to its square (T)"
+translation = "Näytä jokainen malli todellisessa koossaan metreinä, enintään 24 m, sen sijaan että se sovitetaan ruutuunsa (T)"
 
 [messages.folders-browse]
 source = "Browse…"
@@ -8162,6 +8162,14 @@ translation = "Asetukset › Kokeelliset luettelee vielä työn alla olevia omin
 [messages.news-experiments-title]
 source = "Try features early"
 translation = "Kokeile ominaisuuksia etukäteen"
+
+[messages.news-explorer-far-body]
+source = "Models show as thumbnails up to 100 m away. True size lays the rows out so each model takes as many floor squares as it needs, and dragging to look holds the mouse, as a game does."
+translation = "Mallit näkyvät pikkukuvina jopa 100 metrin päähän. Todellinen koko asettelee rivit niin, että kukin malli vie niin monta lattiaruutua kuin tarvitsee, ja vetämällä ympärilleen katsominen kaappaa hiiren kuin pelissä."
+
+[messages.news-explorer-far-title]
+source = "The mesh explorer sees farther"
+translation = "Mesh-tutkija näkee kauemmas"
 
 [messages.news-got-it]
 source = "Got it"

@@ -2259,7 +2259,7 @@ explorer-dialog = Explorador de malles: vola entre els models d'aquests resultat
 explorer-title = Explorador de malles
 explorer-group-view = Vista
 explorer-true-size = Mida real
-explorer-true-size-title = Mostra cada model a la seva mida real en metres, fins a 12 m, en lloc d'ajustar-lo al seu quadrat (T)
+explorer-true-size-title = Mostra cada model a la seva mida real en metres, fins a 24 m, en lloc d'ajustar-lo al seu quadrat (T)
 explorer-animate = Anima
 explorer-animate-title = Reprodueix el primer clip de cada model animat (Espai)
 explorer-orbit = Òrbita
@@ -3379,6 +3379,8 @@ news-marked-seen =
         [one] S’ha marcat { $count } novetat com a vista
        *[other] S’han marcat { $count } novetats com a vistes
     }
+news-explorer-far-title = L’explorador de malles hi veu més lluny
+news-explorer-far-body = Els models es mostren com a miniatures fins a 100 m de distància. Mida real disposa les files perquè cada model ocupi tants quadrats del terra com necessiti, i arrossegar per mirar reté el ratolí, com en un joc.
 news-experiments-title = Proveu funcions abans d’hora
 news-experiments-body = Configuració › Experimental mostra funcions encara en desenvolupament, cadascuna desactivada fins que l’activeu al vostre navegador. La primera: còpies llunyanes a l’explorador de malles.
 news-pack-covers-title = Els paquets mostren les seves pròpies imatges

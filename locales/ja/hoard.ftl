@@ -2040,7 +2040,7 @@ explorer-dialog = メッシュエクスプローラー：この結果のモデ�
 explorer-title = メッシュエクスプローラー
 explorer-group-view = 表示
 explorer-true-size = 実寸
-explorer-true-size-title = 各モデルをマス目に合わせず、メートル単位の実寸（最大 12 m）で表示する（T）
+explorer-true-size-title = 各モデルをマス目に合わせず、メートル単位の実寸（最大 24 m）で表示する（T）
 explorer-animate = アニメーション
 explorer-animate-title = アニメーション付きモデルの最初のクリップを再生する（Space）
 explorer-orbit = 周回
@@ -3100,6 +3100,8 @@ news-marked-seen =
     { $count ->
        *[other] { $count } 件を確認済みにしました
     }
+news-explorer-far-title = メッシュエクスプローラーがより遠くまで見えるように
+news-explorer-far-body = 100 m 先までのモデルがサムネイルで表示されます。実寸では各モデルが必要なだけ床のマスを使うように並べ直され、ドラッグで見回すとゲームのようにマウスが固定されます。
 news-experiments-title = 新機能をいち早く試す
 news-experiments-body = 設定 › 試験運用 に開発中の機能が並びます。どれもブラウザーでオンにするまではオフです。最初は、メッシュエクスプローラーの遠景コピーです。
 news-pack-covers-title = パックが自身の画像を表示

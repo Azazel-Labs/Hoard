@@ -65,8 +65,12 @@ const MAX_LABELS = 64
 const MAX_IN_FLIGHT = 5
 const MAX_THUMBS_IN_FLIGHT = 8
 const MAX_TILES_IN_FLIGHT = 16
-/** The biggest a model stands with true size on, in meters: a landmark at its real 300 m would bury the rest. */
-const TRUE_MAX = 12
+/** The biggest a model stands with true size on, in meters: a landmark at its real 300 m would bury the rest. With
+ *  true size on, each model takes as many cells of the floor as it needs (see `footprint`), so the widest takes
+ *  TRUE_SPAN, and the rows are never narrower than that. MARGIN keeps neighbors apart. */
+const TRUE_MAX = 24
+const MARGIN = 0.4
+const TRUE_SPAN = Math.ceil((TRUE_MAX + MARGIN) / CELL)
 /** What may stay loaded at once, enough for every model around the camera out to about LOAD_RADIUS; the farthest go
  *  first. */
 const BUDGET = { models: 400, bytes: 1024 * 2 ** 20, triangles: 20_000_000 }
@@ -86,8 +90,11 @@ type Detail = 'far' | 'full'
 interface Cell {
   index: number
   asset: Asset
+  /** The middle of the cells of the floor it takes, and how many across and deep (one each, but with true size on). */
   x: number
   z: number
+  across: number
+  deep: number
   state: CellState
   /** The model, scaled and placed in its cell (see `place`), and its bounds unscaled, as it faces. */
   holder: THREE.Group | null
@@ -188,7 +195,14 @@ export class ExplorerStage {
   private highlight: THREE.Box3Helper | null = null
   private query: SearchParams
   private cells: Cell[] = []
+  /** How many cells wide the rows are, and how wide they are with true size off. */
   private cols = 8
+  private baseCols = 8
+  /** Which cell takes each square of the floor (by row, then column), how many rows are taken, and the first row
+   *  with room left, as `pack` lays the cells out. */
+  private grid: (Cell | undefined)[] = []
+  private rows = 0
+  private firstOpen = 0
   private total = 0
   private nextPage = 0
   private morePages = true
@@ -301,7 +315,8 @@ export class ExplorerStage {
         this.total = Math.min(res.total, MAX_CELLS)
         // Roughly square, so the far corner is never far: wide enough to see a row at once, not so wide that a row
         // runs off into the fog.
-        this.cols = Math.min(24, Math.max(3, Math.ceil(Math.sqrt(this.total))))
+        this.baseCols = Math.min(24, Math.max(3, Math.ceil(Math.sqrt(this.total))))
+        this.cols = this.trueSize ? Math.max(this.baseCols, TRUE_SPAN) : this.baseCols
         this.makeDecks(this.total)
       }
       this.nextPage++
@@ -309,18 +324,18 @@ export class ExplorerStage {
       for (const a of res.items) {
         if (!isModelAsset(a) || this.cells.length >= this.total) continue
         const i = this.cells.length
-        const x = (i % this.cols) * CELL
-        const z = -Math.floor(i / this.cols) * CELL
         this.cells.push({
-          index: i, asset: a, x, z, state: 'idle', holder: null, natural: null,
-          box: new THREE.Box3(new THREE.Vector3(x - 0.8, 0, z - 0.8), new THREE.Vector3(x + 0.8, 1.6, z + 0.8)),
-          bounds: new THREE.Sphere(new THREE.Vector3(x, 0.8, z), CELL),
+          index: i, asset: a, x: 0, z: 0, across: 1, deep: 1, state: 'idle', holder: null, natural: null,
+          box: new THREE.Box3(),
+          bounds: new THREE.Sphere(),
           mixer: null, action: null, stopMaps: null, bytes: 0, triangles: 0,
           detail: 'full', upgrading: false, wantsFull: false, gen: 0, far: null, seen: 0,
           sprite: null, small: false, thumb: a.has_thumb ? 'none' : 'failed', thumbSeen: 0,
           tile: null, tileState: a.has_thumb ? 'none' : 'failed', tileShown: false, sharp: false,
           wire: null, dist: Infinity, inView: false,
         })
+        this.pack(this.cells[i])
+        this.restBox(this.cells[i])
         this.setDeck(this.cells[i])
       }
       this.morePages = res.items.length === PAGE && this.nextPage * PAGE < this.total
@@ -357,10 +372,80 @@ export class ExplorerStage {
     this.scene.add(decks)
   }
 
+  /** Lay a cell out in the first place along the rows with room for it, as many cells across and deep as its model
+   *  takes (`footprint`): those after it fill the gaps a wide one leaves. */
+  private pack(cell: Cell) {
+    const [across, deep] = this.footprint(cell)
+    const cols = this.cols
+    const free = (row: number, col: number) => {
+      for (let r = row; r < row + deep; r++) for (let c = col; c < col + across; c++) if (this.grid[r * cols + c]) return false
+      return true
+    }
+    for (let row = this.firstOpen; ; row++) {
+      for (let col = 0; col + across <= cols; col++) {
+        if (!free(row, col)) continue
+        for (let r = row; r < row + deep; r++) for (let c = col; c < col + across; c++) this.grid[r * cols + c] = cell
+        cell.across = across
+        cell.deep = deep
+        cell.x = (col + (across - 1) / 2) * CELL
+        cell.z = -(row + (deep - 1) / 2) * CELL
+        this.rows = Math.max(this.rows, row + deep)
+        while (this.rowFull(this.firstOpen)) this.firstOpen++
+        return
+      }
+    }
+  }
+
+  private rowFull(row: number): boolean {
+    for (let c = 0; c < this.cols; c++) if (!this.grid[row * this.cols + c]) return false
+    return true
+  }
+
+  /** How many cells across and deep a cell's model takes: one each, fitted to its cell, with true size off or when
+   *  the server hasn't measured it; with true size on, as many as its measured size needs, turned as it faces. */
+  private footprint(cell: Cell): [number, number] {
+    const size = this.trueSize ? measured(cell.asset) : null
+    if (!size) return [1, 1]
+    const s = trueScale(size)
+    const across = Math.min(TRUE_SPAN, Math.max(1, Math.ceil((size[0] * s + MARGIN) / CELL)))
+    const deep = Math.min(TRUE_SPAN, Math.max(1, Math.ceil((size[2] * s + MARGIN) / CELL)))
+    return [across, deep]
+  }
+
+  /** Lay every cell out again (true size switched), and move all of each to where it now stands. */
+  private relayout() {
+    this.cols = this.trueSize ? Math.max(this.baseCols, TRUE_SPAN) : this.baseCols
+    this.grid = []
+    this.rows = 0
+    this.firstOpen = 0
+    for (const cell of this.cells) this.pack(cell)
+    for (const cell of this.cells) {
+      this.setDeck(cell)
+      if (cell.holder) this.place(cell)
+      else this.restBox(cell)
+      this.placeSprite(cell)
+      if (cell.tileShown) this.placeTile(cell)
+      cell.wire?.position.set(cell.x, DECK + 0.55, cell.z)
+    }
+    if (this.decks) this.decks.computeBoundingSphere()
+  }
+
+  /** The space a cell's model will take, before it's loaded: for picking it, and for leaving it undrawn out of view. */
+  private restBox(cell: Cell) {
+    const hx = (cell.across * CELL - MARGIN) / 2
+    const hz = (cell.deep * CELL - MARGIN) / 2
+    const tall = Math.max(this.standInLength(cell), 0.2)
+    cell.box.set(new THREE.Vector3(cell.x - hx, 0, cell.z - hz), new THREE.Vector3(cell.x + hx, tall, cell.z + hz))
+    cell.box.getBoundingSphere(cell.bounds)
+    cell.bounds.radius += 0.2
+  }
+
   private setDeck(cell: Cell) {
     const decks = this.decks
     if (!decks) return
-    const m = new THREE.Matrix4().makeTranslation(cell.x, 0, cell.z)
+    // The slab is a cell's; a model taking more cells stands on one as big as all of them.
+    const k = (n: number) => (n * CELL - 0.2) / (CELL * 0.9)
+    const m = new THREE.Matrix4().makeScale(k(cell.across), 1, k(cell.deep)).setPosition(cell.x, 0, cell.z)
     decks.setMatrixAt(cell.index, m)
     decks.instanceMatrix.needsUpdate = true
     this.colorDeck(cell)
@@ -403,7 +488,7 @@ export class ExplorerStage {
     this.camera.updateMatrixWorld()
     this.projScreen.multiplyMatrices(this.camera.projectionMatrix, this.camera.matrixWorldInverse)
     this.frustum.setFromProjectionMatrix(this.projScreen)
-    const sphere = new THREE.Sphere(new THREE.Vector3(), CELL * 0.75)
+    const sphere = new THREE.Sphere()
     const near: Cell[] = []
     for (const cell of this.cells) {
       const dx = cell.x - cam.x
@@ -417,6 +502,7 @@ export class ExplorerStage {
         continue
       }
       sphere.center.set(cell.x, 0.6, cell.z)
+      sphere.radius = Math.max(cell.across, cell.deep) * CELL * 0.75
       cell.inView = this.frustum.intersectsSphere(sphere)
       if (cell.inView) {
         cell.seen = now
@@ -479,7 +565,7 @@ export class ExplorerStage {
     this.camera.getWorldDirection(ahead)
     const row = Math.max(0, -(cam.z + ahead.z * 12) / CELL)
     // As far ahead as thumbnails show, so the rows never seem to end short of where they'd fade out.
-    if (this.morePages && this.cells.length < (row + Math.ceil((THUMB_RADIUS + TILE_KEEP) / CELL)) * this.cols) void this.fetchPage()
+    if (this.morePages && this.rows < row + Math.ceil((THUMB_RADIUS + TILE_KEEP) / CELL)) void this.fetchPage()
   }
 
   /** Free the budget for a model: let go of the farthest loaded ones, but only those well farther than it
@@ -662,15 +748,23 @@ export class ExplorerStage {
     }
   }
 
-  /** Scale a loaded model to the cell's footprint (or as big as it is, in meters, with true size on) and stand it on
-   *  its slab, centered. */
+  /** Scale a loaded model to the cell's footprint (or as big as it is, in meters, with true size on, kept to the cells
+   *  it takes) and stand it on its slab, centered. */
   private place(cell: Cell) {
     const { holder, natural } = cell
     if (!holder || !natural) return
     const size = natural.getSize(new THREE.Vector3())
     const center = natural.getCenter(new THREE.Vector3())
     const biggest = Math.max(size.x, size.y, size.z, 1e-6)
-    const s = this.trueSize ? Math.min(1, TRUE_MAX / biggest) : FIT / biggest
+    const s =
+      this.trueSize && measured(cell.asset)
+        ? Math.min(
+            1,
+            TRUE_MAX / biggest,
+            (cell.across * CELL - MARGIN) / Math.max(size.x, 1e-6),
+            (cell.deep * CELL - MARGIN) / Math.max(size.z, 1e-6),
+          )
+        : FIT / biggest
     holder.scale.setScalar(s)
     holder.position.set(cell.x - center.x * s, DECK - natural.min.y * s, cell.z - center.z * s)
     holder.updateMatrixWorld(true)
@@ -702,8 +796,7 @@ export class ExplorerStage {
     if (cell.state !== 'ready') return
     this.release(cell)
     cell.state = 'idle'
-    cell.box.set(new THREE.Vector3(cell.x - 0.8, 0, cell.z - 0.8), new THREE.Vector3(cell.x + 0.8, 1.6, cell.z + 0.8))
-    cell.bounds.set(new THREE.Vector3(cell.x, 0.8, cell.z), CELL)
+    this.restBox(cell)
     cell.small = false
     this.showStandIn(cell, cell.dist <= THUMB_RADIUS)
     this.colorDeck(cell)
@@ -751,11 +844,9 @@ export class ExplorerStage {
         tex.colorSpace = THREE.SRGBColorSpace
         const material = new THREE.SpriteNodeMaterial({ map: tex, transparent: true, alphaTest: 0.02, depthWrite: true })
         const sprite = new THREE.Sprite(material)
-        const s = FIT / Math.max(canvas.width, canvas.height)
-        sprite.scale.set(canvas.width * s, canvas.height * s, 1)
-        sprite.position.set(cell.x, DECK + (canvas.height * s) / 2, cell.z)
         sprite.visible = false
         cell.sprite = sprite
+        this.placeSprite(cell)
         cell.thumb = 'ready'
         this.scene.add(sprite)
         this.showStandIn(cell, (cell.state !== 'ready' || cell.small) && cell.dist <= THUMB_RADIUS)
@@ -853,6 +944,16 @@ export class ExplorerStage {
     this.redraw()
   }
 
+  /** Stand a cell's whole thumbnail on its slab, as big as its model will stand. */
+  private placeSprite(cell: Cell) {
+    const sprite = cell.sprite
+    const pic = (sprite?.material as THREE.SpriteNodeMaterial | undefined)?.map?.image as { width: number; height: number } | undefined
+    if (!sprite || !pic) return
+    const k = this.standInLength(cell) / Math.max(pic.width, pic.height, 1)
+    sprite.scale.set(pic.width * k, pic.height * k, 1)
+    sprite.position.set(cell.x, DECK + (pic.height * k) / 2, cell.z)
+  }
+
   /** Stand a cell's tile where its whole thumbnail would stand, as big. */
   private placeTile(cell: Cell) {
     if (!cell.tile) return
@@ -863,8 +964,12 @@ export class ExplorerStage {
   }
 
   /** The longer side of a cell's stand-in, in meters: as big as its model will stand. */
-  private standInLength(_cell: Cell): number {
-    return FIT
+  private standInLength(cell: Cell): number {
+    const size = this.trueSize ? measured(cell.asset) : null
+    if (!size) return FIT
+    const s = trueScale(size)
+    // Kept to the cells it takes, as `place` keeps the model.
+    return Math.min(Math.max(size[0], size[1], size[2]) * s, Math.max(cell.across, cell.deep) * CELL - MARGIN)
   }
 
   /** Pixels tall per meter tall, a meter from the camera. */
@@ -879,11 +984,14 @@ export class ExplorerStage {
 
   // ---- Switches ----
 
-  /** Every model at its own size, in meters, rather than fitted to its cell (up to TRUE_MAX). */
+  /** Every model at its own size, in meters, rather than fitted to its cell (up to TRUE_MAX), the rows laid out again
+   *  so each takes as many cells as it needs. */
   setTrueSize(on: boolean) {
+    if (on === this.trueSize) return
     this.trueSize = on
-    for (const cell of this.cells) this.place(cell)
+    this.relayout()
     if (this.selected) this.select(this.selected)
+    this.dirty = true
     this.redraw()
   }
 
@@ -921,7 +1029,7 @@ export class ExplorerStage {
     const col = Math.round(hit.x / CELL)
     const row = Math.round(-hit.z / CELL)
     if (col < 0 || col >= this.cols || row < 0) return null
-    return this.cells[row * this.cols + col] ?? null
+    return this.grid[row * this.cols + col] ?? null
   }
 
   select(cell: Cell | null) {
@@ -1498,6 +1606,28 @@ function cropped(img: ImageBitmap): HTMLCanvasElement {
   out.height = y1 - y0 + 1
   out.getContext('2d')!.drawImage(canvas, x0, y0, out.width, out.height, 0, 0, out.width, out.height)
   return out
+}
+
+/** A model's width, height and depth in meters as the server measured them (`meta.dimensions`), turned as its pack's
+ *  models face; null when it hasn't measured them. */
+function measured(a: Asset): [number, number, number] | null {
+  const d = a.meta?.dimensions
+  if (!Array.isArray(d) || d.length !== 3) return null
+  const [w, h, l] = d.map(Number)
+  if (![w, h, l].every((n) => Number.isFinite(n) && n >= 0) || Math.max(w, h, l) <= 0) return null
+  // Tilted about X, then turned about Y, as `build` turns the model.
+  const facing = packFacings.get(a.pack_id) ?? a.facing ?? { turn: 0, tilt: 0 }
+  const tilt = (facing.tilt * Math.PI) / 180
+  const turn = (facing.turn * Math.PI) / 180
+  const [ct, st] = [Math.abs(Math.cos(tilt)), Math.abs(Math.sin(tilt))]
+  const [h1, l1] = [h * ct + l * st, h * st + l * ct]
+  const [cy, sy] = [Math.abs(Math.cos(turn)), Math.abs(Math.sin(turn))]
+  return [w * cy + l1 * sy, h1, w * sy + l1 * cy]
+}
+
+/** How much a model of this size is shrunk with true size on: not at all, unless it's bigger than TRUE_MAX. */
+function trueScale(size: [number, number, number]): number {
+  return Math.min(1, TRUE_MAX / Math.max(size[0], size[1], size[2], 1e-6))
 }
 
 /** Whether a model is worth asking for a far copy of, with far copies tried. One the server hasn't measured asks

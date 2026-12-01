@@ -2310,7 +2310,7 @@ explorer-dialog = Mesh-tutkija: lennä näiden tulosten mallien seassa
 explorer-title = Mesh-tutkija
 explorer-group-view = Näkymä
 explorer-true-size = Todellinen koko
-explorer-true-size-title = Näytä jokainen malli todellisessa koossaan metreinä, enintään 12 m, sen sijaan että se sovitetaan ruutuunsa (T)
+explorer-true-size-title = Näytä jokainen malli todellisessa koossaan metreinä, enintään 24 m, sen sijaan että se sovitetaan ruutuunsa (T)
 explorer-animate = Animoi
 explorer-animate-title = Toista jokaisen animoidun mallin ensimmäinen leike (välilyönti)
 explorer-orbit = Kiertoliike
@@ -3460,6 +3460,8 @@ news-marked-seen =
         [one] { $count } asia merkitty nähdyksi
        *[other] { $count } asiaa merkitty nähdyiksi
     }
+news-explorer-far-title = Mesh-tutkija näkee kauemmas
+news-explorer-far-body = Mallit näkyvät pikkukuvina jopa 100 metrin päähän. Todellinen koko asettelee rivit niin, että kukin malli vie niin monta lattiaruutua kuin tarvitsee, ja vetämällä ympärilleen katsominen kaappaa hiiren kuin pelissä.
 news-experiments-title = Kokeile ominaisuuksia etukäteen
 news-experiments-body = Asetukset › Kokeelliset luettelee vielä työn alla olevia ominaisuuksia, kukin pois päältä, kunnes kytket sen päälle selaimessasi. Ensimmäisenä: kaukokopiot mesh-tutkijassa.
 news-pack-covers-title = Paketit näyttävät omat kuvansa

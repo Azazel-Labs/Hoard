@@ -2283,7 +2283,7 @@ explorer-dialog = Explorateur de maillages : volez parmi les modèles de ces ré
 explorer-title = Explorateur de maillages
 explorer-group-view = Vue
 explorer-true-size = Taille réelle
-explorer-true-size-title = Afficher chaque modèle à sa taille réelle en mètres, jusqu'à 12 m, au lieu de l'ajuster à sa case (T)
+explorer-true-size-title = Afficher chaque modèle à sa taille réelle en mètres, jusqu'à 24 m, au lieu de l'ajuster à sa case (T)
 explorer-animate = Animer
 explorer-animate-title = Lire le premier clip de chaque modèle animé (Espace)
 explorer-orbit = Orbite
@@ -3417,6 +3417,8 @@ news-marked-seen =
         [one] { $count } nouveauté marquée comme vue
        *[other] { $count } nouveautés marquées comme vues
     }
+news-explorer-far-title = L’explorateur de maillages voit plus loin
+news-explorer-far-body = Les modèles s’affichent en vignettes jusqu’à 100 m. Taille réelle dispose les rangées pour que chaque modèle occupe autant de cases du sol qu’il lui en faut, et faire glisser pour regarder autour capture la souris, comme dans un jeu.
 news-experiments-title = Essayez des fonctionnalités en avance
 news-experiments-body = Paramètres › Expérimental liste des fonctionnalités encore en chantier, chacune désactivée jusqu’à ce que vous l’activiez dans votre navigateur. Pour commencer : les copies lointaines dans l’explorateur de maillages.
 news-pack-covers-title = Les packs montrent leurs propres images

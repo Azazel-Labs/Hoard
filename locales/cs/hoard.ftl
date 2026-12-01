@@ -2429,7 +2429,7 @@ explorer-dialog = Průzkumník sítí: létejte mezi modely z těchto výsledků
 explorer-title = Průzkumník sítí
 explorer-group-view = Zobrazení
 explorer-true-size = Skutečná velikost
-explorer-true-size-title = Zobrazit každý model ve skutečné velikosti v metrech, nejvýš 12 m, místo přizpůsobení jeho čtverci (T)
+explorer-true-size-title = Zobrazit každý model ve skutečné velikosti v metrech, nejvýš 24 m, místo přizpůsobení jeho čtverci (T)
 explorer-animate = Animovat
 explorer-animate-title = Přehrát první klip každého animovaného modelu (Mezerník)
 explorer-orbit = Orbit
@@ -3646,6 +3646,8 @@ news-marked-seen =
         [many] { $count } novinky označeno jako zobrazené
        *[other] { $count } novinek označeno jako zobrazené
     }
+news-explorer-far-title = Průzkumník sítí vidí dál
+news-explorer-far-body = Modely se zobrazují jako náhledy až do vzdálenosti 100 m. Skutečná velikost rozloží řady tak, aby každý model zabral tolik políček podlahy, kolik potřebuje, a tažení pro rozhlížení zachytí myš jako ve hře.
 news-experiments-title = Vyzkoušejte funkce dřív
 news-experiments-body = Nastavení › Experimentální uvádí funkce, na kterých se ještě pracuje; každá je vypnutá, dokud ji ve svém prohlížeči nezapnete. Jako první: vzdálené kopie v průzkumníku sítí.
 news-pack-covers-title = Balíčky ukazují vlastní obrázky

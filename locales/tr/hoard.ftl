@@ -2089,7 +2089,7 @@ explorer-dialog = Örgü gezgini: bu sonuçlardaki modellerin arasında uçun
 explorer-title = Örgü gezgini
 explorer-group-view = Görünüm
 explorer-true-size = Gerçek boyut
-explorer-true-size-title = Her modeli karesine sığdırmak yerine metre cinsinden gerçek boyutunda, en fazla 12 m, göster (T)
+explorer-true-size-title = Her modeli karesine sığdırmak yerine metre cinsinden gerçek boyutunda, en fazla 24 m, göster (T)
 explorer-animate = Canlandır
 explorer-animate-title = Her animasyonlu modelin ilk klibini oynat (Boşluk)
 explorer-orbit = Yörünge
@@ -3166,6 +3166,8 @@ news-marked-seen =
         [one] { $count } şey görüldü olarak işaretlendi
        *[other] { $count } şey görüldü olarak işaretlendi
     }
+news-explorer-far-title = Örgü gezgini daha uzağı görüyor
+news-explorer-far-body = Modeller 100 m uzaklığa kadar küçük resim olarak görünür. Gerçek boyut, sıraları her model ihtiyaç duyduğu kadar zemin karesi kaplayacak şekilde dizer; etrafa bakmak için sürüklemek de fareyi bir oyundaki gibi yakalar.
 news-experiments-title = Özellikleri erkenden deneyin
 news-experiments-body = Ayarlar › Deneysel, hâlâ üzerinde çalışılan özellikleri listeler; her biri siz tarayıcınızda açana kadar kapalıdır. İlki: örgü gezgininde uzak kopyalar.
 news-pack-covers-title = Paketler kendi resimlerini gösteriyor

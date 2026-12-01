@@ -2427,7 +2427,7 @@ explorer-dialog = Explorator de mesh-uri: zboară printre modelele din aceste re
 explorer-title = Explorator de mesh-uri
 explorer-group-view = Vizualizare
 explorer-true-size = Mărime reală
-explorer-true-size-title = Arată fiecare model la mărimea lui reală în metri, până la 12 m, în loc să fie încadrat în pătratul lui (T)
+explorer-true-size-title = Arată fiecare model la mărimea lui reală în metri, până la 24 m, în loc să fie încadrat în pătratul lui (T)
 explorer-animate = Animează
 explorer-animate-title = Redă primul clip al fiecărui model animat (Spațiu)
 explorer-orbit = Orbită
@@ -3626,6 +3626,8 @@ news-marked-seen =
         [few] { $count } noutăți marcate ca văzute
        *[other] { $count } de noutăți marcate ca văzute
     }
+news-explorer-far-title = Exploratorul de mesh-uri vede mai departe
+news-explorer-far-body = Modelele apar ca miniaturi până la 100 m distanță. Mărime reală așază rândurile astfel încât fiecare model să ocupe câte pătrate de pe podea îi trebuie, iar tragerea pentru a privi în jur captează mouse-ul, ca într-un joc.
 news-experiments-title = Încercați funcții din timp
 news-experiments-body = Setări › Experimental listează funcții la care încă se lucrează, fiecare oprită până o porniți în browser. Prima: copii îndepărtate în exploratorul de mesh-uri.
 news-pack-covers-title = Pachetele își arată propriile imagini

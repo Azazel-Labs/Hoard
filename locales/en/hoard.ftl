@@ -2521,7 +2521,7 @@ explorer-dialog = Mesh explorer: fly among the models in these results
 explorer-title = Mesh explorer
 explorer-group-view = View
 explorer-true-size = True size
-explorer-true-size-title = Show each model at its real size in meters, up to 12 m, instead of fitted to its square (T)
+explorer-true-size-title = Show each model at its real size in meters, up to 24 m, instead of fitted to its square (T)
 explorer-animate = Animate
 explorer-animate-title = Play each animated model's first clip (Space)
 # Orbit: dragging turns the camera around the selected model (or the floor ahead) instead of looking around.
@@ -3785,6 +3785,8 @@ news-marked-seen =
        *[other] { $count } things marked seen
     }
 # The new things themselves: a short title and a sentence or two on what it is.
+news-explorer-far-title = The mesh explorer sees farther
+news-explorer-far-body = Models show as thumbnails up to 100 m away. True size lays the rows out so each model takes as many floor squares as it needs, and dragging to look holds the mouse, as a game does.
 news-experiments-title = Try features early
 news-experiments-body = Settings › Experimental lists features still being worked on, each off until you turn it on in your browser. First up: far copies in the mesh explorer.
 news-pack-covers-title = Packs show their own pictures

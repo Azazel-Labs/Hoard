@@ -2255,7 +2255,7 @@ explorer-dialog = Mesh-udforsker: flyv rundt blandt modellerne i disse resultate
 explorer-title = Mesh-udforsker
 explorer-group-view = Visning
 explorer-true-size = Faktisk størrelse
-explorer-true-size-title = Vis hver model i dens faktiske størrelse i meter, op til 12 m, i stedet for tilpasset dens felt (T)
+explorer-true-size-title = Vis hver model i dens faktiske størrelse i meter, op til 24 m, i stedet for tilpasset dens felt (T)
 explorer-animate = Animer
 explorer-animate-title = Afspil hver animeret models første klip (Mellemrum)
 explorer-orbit = Kredsløb
@@ -3374,6 +3374,8 @@ news-marked-seen =
         [one] { $count } ting markeret som set
        *[other] { $count } ting markeret som set
     }
+news-explorer-far-title = Mesh-udforskeren ser længere
+news-explorer-far-body = Modeller vises som miniaturer op til 100 m væk. Faktisk størrelse lægger rækkerne ud, så hver model fylder så mange felter på gulvet, som den behøver, og når du trækker for at se dig om, holdes musen fast som i et spil.
 news-experiments-title = Prøv funktioner før tid
 news-experiments-body = Indstillinger › Eksperimentelt viser funktioner, der stadig arbejdes på, hver slået fra, indtil du slår den til i din browser. Først: fjernkopier i mesh-udforskeren.
 news-pack-covers-title = Pakker viser deres egne billeder

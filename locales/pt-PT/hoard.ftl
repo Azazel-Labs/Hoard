@@ -2259,7 +2259,7 @@ explorer-dialog = Explorador de malhas: voe entre os modelos destes resultados
 explorer-title = Explorador de malhas
 explorer-group-view = Vista
 explorer-true-size = Tamanho real
-explorer-true-size-title = Mostrar cada modelo no seu tamanho real em metros, até 12 m, em vez de ajustado ao seu quadro (T)
+explorer-true-size-title = Mostrar cada modelo no seu tamanho real em metros, até 24 m, em vez de ajustado ao seu quadro (T)
 explorer-animate = Animar
 explorer-animate-title = Reproduzir o primeiro clipe de cada modelo animado (Espaço)
 explorer-orbit = Órbita
@@ -3381,6 +3381,8 @@ news-marked-seen =
         [one] { $count } novidade marcada como vista
        *[other] { $count } novidades marcadas como vistas
     }
+news-explorer-far-title = O explorador de malhas vê mais longe
+news-explorer-far-body = Os modelos aparecem como miniaturas até 100 m de distância. Tamanho real dispõe as filas para que cada modelo ocupe tantos quadrados do chão quantos precisar, e arrastar para olhar em redor captura o rato, como num jogo.
 news-experiments-title = Experimente funcionalidades mais cedo
 news-experiments-body = Definições › Experimental lista funcionalidades ainda em desenvolvimento, cada uma desativada até a ativar no seu navegador. A primeira: cópias distantes no explorador de malhas.
 news-pack-covers-title = Os pacotes mostram as suas próprias imagens

@@ -5529,8 +5529,8 @@ source = "True size"
 translation = "Tamanho real"
 
 [messages.explorer-true-size-title]
-source = "Show each model at its real size in meters, up to 12 m, instead of fitted to its square (T)"
-translation = "Mostrar cada modelo no seu tamanho real em metros, até 12 m, em vez de ajustado ao seu quadro (T)"
+source = "Show each model at its real size in meters, up to 24 m, instead of fitted to its square (T)"
+translation = "Mostrar cada modelo no seu tamanho real em metros, até 24 m, em vez de ajustado ao seu quadro (T)"
 
 [messages.folders-browse]
 source = "Browse…"
@@ -8142,6 +8142,14 @@ translation = "Definições › Experimental lista funcionalidades ainda em dese
 [messages.news-experiments-title]
 source = "Try features early"
 translation = "Experimente funcionalidades mais cedo"
+
+[messages.news-explorer-far-body]
+source = "Models show as thumbnails up to 100 m away. True size lays the rows out so each model takes as many floor squares as it needs, and dragging to look holds the mouse, as a game does."
+translation = "Os modelos aparecem como miniaturas até 100 m de distância. Tamanho real dispõe as filas para que cada modelo ocupe tantos quadrados do chão quantos precisar, e arrastar para olhar em redor captura o rato, como num jogo."
+
+[messages.news-explorer-far-title]
+source = "The mesh explorer sees farther"
+translation = "O explorador de malhas vê mais longe"
 
 [messages.news-got-it]
 source = "Got it"

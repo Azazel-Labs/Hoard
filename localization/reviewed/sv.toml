@@ -5529,8 +5529,8 @@ source = "True size"
 translation = "Verklig storlek"
 
 [messages.explorer-true-size-title]
-source = "Show each model at its real size in meters, up to 12 m, instead of fitted to its square (T)"
-translation = "Visa varje modell i verklig storlek i meter, upp till 12 m, i stället för anpassad till sin ruta (T)"
+source = "Show each model at its real size in meters, up to 24 m, instead of fitted to its square (T)"
+translation = "Visa varje modell i verklig storlek i meter, upp till 24 m, i stället för anpassad till sin ruta (T)"
 
 [messages.folders-browse]
 source = "Browse…"
@@ -8139,6 +8139,14 @@ translation = "Inställningar › Experimentellt listar funktioner som fortfaran
 [messages.news-experiments-title]
 source = "Try features early"
 translation = "Prova funktioner tidigt"
+
+[messages.news-explorer-far-body]
+source = "Models show as thumbnails up to 100 m away. True size lays the rows out so each model takes as many floor squares as it needs, and dragging to look holds the mouse, as a game does."
+translation = "Modeller visas som miniatyrer upp till 100 m bort. Verklig storlek lägger ut raderna så att varje modell tar så många golvrutor som den behöver, och när du drar för att se dig omkring hålls musen fast som i ett spel."
+
+[messages.news-explorer-far-title]
+source = "The mesh explorer sees farther"
+translation = "Mesh-utforskaren ser längre"
 
 [messages.news-got-it]
 source = "Got it"

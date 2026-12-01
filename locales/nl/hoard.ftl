@@ -2253,7 +2253,7 @@ explorer-dialog = Mesh-verkenner: vlieg tussen de modellen in deze resultaten
 explorer-title = Mesh-verkenner
 explorer-group-view = Weergave
 explorer-true-size = Ware grootte
-explorer-true-size-title = Elk model op zijn ware grootte in meters tonen, tot 12 m, in plaats van passend in zijn vak (T)
+explorer-true-size-title = Elk model op zijn ware grootte in meters tonen, tot 24 m, in plaats van passend in zijn vak (T)
 explorer-animate = Animeren
 explorer-animate-title = De eerste clip van elk geanimeerd model afspelen (Spatie)
 explorer-orbit = Draaien
@@ -3370,6 +3370,8 @@ news-marked-seen =
         [one] { $count } ding als gezien gemarkeerd
        *[other] { $count } dingen als gezien gemarkeerd
     }
+news-explorer-far-title = De mesh-verkenner kijkt verder
+news-explorer-far-body = Modellen verschijnen als miniaturen tot 100 m ver. Ware grootte deelt de rijen zo in dat elk model zoveel vloervakken inneemt als het nodig heeft, en slepen om rond te kijken houdt de muis vast, zoals in een game.
 news-experiments-title = Probeer functies vroeg
 news-experiments-body = Instellingen › Experimenteel toont functies waar nog aan gewerkt wordt, elk uit tot je het in je browser aanzet. Als eerste: verre kopieën in de mesh-verkenner.
 news-pack-covers-title = Pakketten tonen hun eigen afbeeldingen

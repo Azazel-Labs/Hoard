@@ -2267,7 +2267,7 @@ explorer-dialog = Esploratore di mesh: vola tra i modelli di questi risultati
 explorer-title = Esploratore di mesh
 explorer-group-view = Vista
 explorer-true-size = Dimensioni reali
-explorer-true-size-title = Mostra ogni modello nelle sue dimensioni reali in metri, fino a 12 m, invece di adattarlo al suo riquadro (T)
+explorer-true-size-title = Mostra ogni modello nelle sue dimensioni reali in metri, fino a 24 m, invece di adattarlo al suo riquadro (T)
 explorer-animate = Anima
 explorer-animate-title = Riproduci la prima clip di ogni modello animato (Spazio)
 explorer-orbit = Orbita
@@ -3384,6 +3384,8 @@ news-marked-seen =
         [one] { $count } novità segnata come vista
        *[other] { $count } novità segnate come viste
     }
+news-explorer-far-title = L’esploratore di mesh vede più lontano
+news-explorer-far-body = I modelli appaiono come miniature fino a 100 m di distanza. Dimensioni reali dispone le file in modo che ogni modello occupi tutti i riquadri del pavimento che gli servono, e trascinare per guardarsi intorno cattura il mouse, come in un gioco.
 news-experiments-title = Prova le funzioni in anticipo
 news-experiments-body = Impostazioni › Sperimentale elenca funzioni ancora in lavorazione, ognuna disattivata finché non la attivi nel tuo browser. La prima: copie lontane nell’esploratore di mesh.
 news-pack-covers-title = I pacchetti mostrano le proprie immagini

@@ -2072,7 +2072,7 @@ explorer-dialog = Penjelajah mesh: terbang di antara model dalam hasil ini
 explorer-title = Penjelajah mesh
 explorer-group-view = Tampilan
 explorer-true-size = Ukuran asli
-explorer-true-size-title = Tampilkan setiap model dalam ukuran aslinya dalam meter, hingga 12 m, alih-alih disesuaikan dengan kotaknya (T)
+explorer-true-size-title = Tampilkan setiap model dalam ukuran aslinya dalam meter, hingga 24 m, alih-alih disesuaikan dengan kotaknya (T)
 explorer-animate = Animasikan
 explorer-animate-title = Putar klip pertama setiap model beranimasi (Spasi)
 explorer-orbit = Orbit
@@ -3132,6 +3132,8 @@ news-marked-seen =
     { $count ->
        *[other] { $count } hal ditandai sudah dilihat
     }
+news-explorer-far-title = Penjelajah mesh melihat lebih jauh
+news-explorer-far-body = Model tampil sebagai gambar mini hingga sejauh 100 m. Ukuran asli menata baris agar setiap model menempati petak lantai sebanyak yang dibutuhkannya, dan menyeret untuk melihat sekeliling mengunci mouse, seperti dalam game.
 news-experiments-title = Coba fitur lebih awal
 news-experiments-body = Pengaturan › Eksperimental berisi fitur yang masih dikerjakan, masing-masing nonaktif sampai Anda mengaktifkannya di browser Anda. Yang pertama: salinan jauh di penjelajah mesh.
 news-pack-covers-title = Paket menampilkan gambarnya sendiri

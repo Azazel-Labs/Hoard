@@ -5387,8 +5387,8 @@ source = "True size"
 translation = "實際尺寸"
 
 [messages.explorer-true-size-title]
-source = "Show each model at its real size in meters, up to 12 m, instead of fitted to its square (T)"
-translation = "以公尺為單位按實際尺寸顯示每個模型（最大 12 m），而不是縮放到格子內（T）"
+source = "Show each model at its real size in meters, up to 24 m, instead of fitted to its square (T)"
+translation = "以公尺為單位按實際尺寸顯示每個模型（最大 24 m），而不是縮放到格子內（T）"
 
 [messages.folders-browse]
 source = "Browse…"
@@ -7937,6 +7937,14 @@ translation = "設定 › 實驗性功能 列出了仍在開發中的功能，�
 [messages.news-experiments-title]
 source = "Try features early"
 translation = "搶先試用新功能"
+
+[messages.news-explorer-far-body]
+source = "Models show as thumbnails up to 100 m away. True size lays the rows out so each model takes as many floor squares as it needs, and dragging to look holds the mouse, as a game does."
+translation = "100 m 以內的模型都會顯示為縮圖。實際尺寸會重新排列各列，讓每個模型依需要佔用多個地面格子；拖曳環顧時會像遊戲一樣鎖定滑鼠。"
+
+[messages.news-explorer-far-title]
+source = "The mesh explorer sees farther"
+translation = "網格瀏覽器看得更遠了"
 
 [messages.news-got-it]
 source = "Got it"

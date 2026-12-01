@@ -2016,7 +2016,7 @@ explorer-dialog = 메시 탐색기: 이 결과의 모델 사이를 날아다니�
 explorer-title = 메시 탐색기
 explorer-group-view = 보기
 explorer-true-size = 실제 크기
-explorer-true-size-title = 각 모델을 칸에 맞추지 않고 미터 단위의 실제 크기(최대 12m)로 표시 (T)
+explorer-true-size-title = 각 모델을 칸에 맞추지 않고 미터 단위의 실제 크기(최대 24m)로 표시 (T)
 explorer-animate = 애니메이션
 explorer-animate-title = 애니메이션이 있는 각 모델의 첫 번째 클립 재생 (Space)
 explorer-orbit = 궤도
@@ -3067,6 +3067,8 @@ news-marked-seen =
     { $count ->
        *[other] 항목 { $count }개를 확인함으로 표시했습니다
     }
+news-explorer-far-title = 메시 탐색기가 더 멀리 봅니다
+news-explorer-far-body = 모델이 100m 거리까지 썸네일로 표시됩니다. 실제 크기는 각 모델이 필요한 만큼 바닥 칸을 차지하도록 줄을 배치하고, 드래그해서 둘러볼 때는 게임처럼 마우스를 붙잡아 둡니다.
 news-experiments-title = 새 기능 미리 써 보기
 news-experiments-body = 설정 › 실험 기능에서 아직 개발 중인 기능을 볼 수 있으며, 각각 브라우저에서 켜기 전까지 꺼져 있습니다. 첫 번째는 메시 탐색기의 원거리 사본입니다.
 news-pack-covers-title = 팩이 자체 이미지를 보여 줍니다

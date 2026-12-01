@@ -2253,7 +2253,7 @@ explorer-dialog = Maasverkenner: vlieg tussen die modelle in hierdie resultate
 explorer-title = Maasverkenner
 explorer-group-view = Aansig
 explorer-true-size = Ware grootte
-explorer-true-size-title = Wys elke model op sy ware grootte in meter, tot 12 m, in plaas daarvan om in sy vierkant te pas (T)
+explorer-true-size-title = Wys elke model op sy ware grootte in meter, tot 24 m, in plaas daarvan om in sy vierkant te pas (T)
 explorer-animate = Animeer
 explorer-animate-title = Speel elke geanimeerde model se eerste snit (Spasie)
 explorer-orbit = Wentel
@@ -3368,6 +3368,8 @@ news-marked-seen =
         [one] { $count } ding as gesien gemerk
        *[other] { $count } dinge as gesien gemerk
     }
+news-explorer-far-title = Die maasverkenner sien verder
+news-explorer-far-body = Modelle wys as duimnaels tot 100 m ver. Ware grootte lê die rye so uit dat elke model soveel vloerblokke kry as wat dit nodig het, en sleep om rond te kyk hou die muis vas, soos in ’n speletjie.
 news-experiments-title = Probeer funksies vroeg
 news-experiments-body = Instellings › Eksperimenteel lys funksies waaraan nog gewerk word, elkeen af totdat jy dit in jou blaaier aanskakel. Eerste: ver kopieë in die maasverkenner.
 news-pack-covers-title = Pakke wys hul eie prente

@@ -2046,7 +2046,7 @@ explorer-dialog = 網格瀏覽器：在這些結果的模型之間飛行
 explorer-title = 網格瀏覽器
 explorer-group-view = 檢視
 explorer-true-size = 實際尺寸
-explorer-true-size-title = 以公尺為單位按實際尺寸顯示每個模型（最大 12 m），而不是縮放到格子內（T）
+explorer-true-size-title = 以公尺為單位按實際尺寸顯示每個模型（最大 24 m），而不是縮放到格子內（T）
 explorer-animate = 動畫
 explorer-animate-title = 播放每個含動畫模型的第一個片段（空白鍵）
 explorer-orbit = 環繞
@@ -3106,6 +3106,8 @@ news-marked-seen =
     { $count ->
        *[other] 已將 { $count } 項標為已看過
     }
+news-explorer-far-title = 網格瀏覽器看得更遠了
+news-explorer-far-body = 100 m 以內的模型都會顯示為縮圖。實際尺寸會重新排列各列，讓每個模型依需要佔用多個地面格子；拖曳環顧時會像遊戲一樣鎖定滑鼠。
 news-experiments-title = 搶先試用新功能
 news-experiments-body = 設定 › 實驗性功能 列出了仍在開發中的功能，每項在你於瀏覽器中開啟前都是關閉的。首個功能：網格瀏覽器中的遠景副本。
 news-pack-covers-title = 素材包顯示自己的圖片

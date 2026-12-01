@@ -2117,7 +2117,7 @@ explorer-dialog = Hálóböngésző: repülj a találatok modelljei között
 explorer-title = Hálóböngésző
 explorer-group-view = Nézet
 explorer-true-size = Valódi méret
-explorer-true-size-title = Minden modell valódi méretében, méterben, legfeljebb 12 m-ig, ahelyett hogy a négyzetébe lenne igazítva (T)
+explorer-true-size-title = Minden modell valódi méretében, méterben, legfeljebb 24 m-ig, ahelyett hogy a négyzetébe lenne igazítva (T)
 explorer-animate = Animálás
 explorer-animate-title = Minden animált modell első klipjének lejátszása (Szóköz)
 explorer-orbit = Keringés
@@ -3194,6 +3194,8 @@ news-marked-seen =
         [one] { $count } elem megjelölve látottként
        *[other] { $count } elem megjelölve látottként
     }
+news-explorer-far-title = A hálóböngésző messzebbre lát
+news-explorer-far-body = A modellek 100 m távolságig bélyegképként látszanak. A Valódi méret úgy rendezi el a sorokat, hogy minden modell annyi padlómezőt foglaljon, amennyi kell neki, a körülnézéshez húzás pedig megfogja az egeret, mint egy játékban.
 news-experiments-title = Próbáljon ki funkciókat korán
 news-experiments-body = A Beállítások › Kísérleti a még fejlesztés alatt álló funkciókat sorolja fel, mindegyik ki van kapcsolva, amíg a böngészőjében be nem kapcsolja. Elsőként: távoli másolatok a hálóböngészőben.
 news-pack-covers-title = A csomagok a saját képeiket mutatják

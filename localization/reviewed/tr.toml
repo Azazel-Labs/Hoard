@@ -5422,8 +5422,8 @@ source = "True size"
 translation = "Gerçek boyut"
 
 [messages.explorer-true-size-title]
-source = "Show each model at its real size in meters, up to 12 m, instead of fitted to its square (T)"
-translation = "Her modeli karesine sığdırmak yerine metre cinsinden gerçek boyutunda, en fazla 12 m, göster (T)"
+source = "Show each model at its real size in meters, up to 24 m, instead of fitted to its square (T)"
+translation = "Her modeli karesine sığdırmak yerine metre cinsinden gerçek boyutunda, en fazla 24 m, göster (T)"
 
 [messages.folders-browse]
 source = "Browse…"
@@ -7974,6 +7974,14 @@ translation = "Ayarlar › Deneysel, hâlâ üzerinde çalışılan özellikleri
 [messages.news-experiments-title]
 source = "Try features early"
 translation = "Özellikleri erkenden deneyin"
+
+[messages.news-explorer-far-body]
+source = "Models show as thumbnails up to 100 m away. True size lays the rows out so each model takes as many floor squares as it needs, and dragging to look holds the mouse, as a game does."
+translation = "Modeller 100 m uzaklığa kadar küçük resim olarak görünür. Gerçek boyut, sıraları her model ihtiyaç duyduğu kadar zemin karesi kaplayacak şekilde dizer; etrafa bakmak için sürüklemek de fareyi bir oyundaki gibi yakalar."
+
+[messages.news-explorer-far-title]
+source = "The mesh explorer sees farther"
+translation = "Örgü gezgini daha uzağı görüyor"
 
 [messages.news-got-it]
 source = "Got it"

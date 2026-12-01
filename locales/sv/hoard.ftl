@@ -2256,7 +2256,7 @@ explorer-dialog = Mesh-utforskare: flyg runt bland modellerna i de här resultat
 explorer-title = Mesh-utforskare
 explorer-group-view = Vy
 explorer-true-size = Verklig storlek
-explorer-true-size-title = Visa varje modell i verklig storlek i meter, upp till 12 m, i stället för anpassad till sin ruta (T)
+explorer-true-size-title = Visa varje modell i verklig storlek i meter, upp till 24 m, i stället för anpassad till sin ruta (T)
 explorer-animate = Animera
 explorer-animate-title = Spela upp det första klippet för varje animerad modell (Blanksteg)
 explorer-orbit = Omloppsbana
@@ -3378,6 +3378,8 @@ news-marked-seen =
         [one] { $count } sak markerad som sedd
        *[other] { $count } saker markerade som sedda
     }
+news-explorer-far-title = Mesh-utforskaren ser längre
+news-explorer-far-body = Modeller visas som miniatyrer upp till 100 m bort. Verklig storlek lägger ut raderna så att varje modell tar så många golvrutor som den behöver, och när du drar för att se dig omkring hålls musen fast som i ett spel.
 news-experiments-title = Prova funktioner tidigt
 news-experiments-body = Inställningar › Experimentellt listar funktioner som fortfarande är under arbete, var och en av tills du slår på den i din webbläsare. Först ut: fjärrkopior i mesh-utforskaren.
 news-pack-covers-title = Paket visar sina egna bilder

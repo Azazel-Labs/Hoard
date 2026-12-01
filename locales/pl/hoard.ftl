@@ -2452,7 +2452,7 @@ explorer-dialog = Eksplorator siatek: lataj między modelami z tych wyników
 explorer-title = Eksplorator siatek
 explorer-group-view = Widok
 explorer-true-size = Rzeczywisty rozmiar
-explorer-true-size-title = Pokaż każdy model w rzeczywistym rozmiarze w metrach, do 12 m, zamiast dopasowywać go do jego pola (T)
+explorer-true-size-title = Pokaż każdy model w rzeczywistym rozmiarze w metrach, do 24 m, zamiast dopasowywać go do jego pola (T)
 explorer-animate = Animuj
 explorer-animate-title = Odtwarzaj pierwszy klip każdego animowanego modelu (Spacja)
 explorer-orbit = Orbita
@@ -3675,6 +3675,8 @@ news-marked-seen =
         [many] Oznaczono { $count } nowości jako obejrzane
        *[other] Oznaczono { $count } nowości jako obejrzane
     }
+news-explorer-far-title = Eksplorator siatek widzi dalej
+news-explorer-far-body = Modele są widoczne jako miniatury z odległości do 100 m. Rzeczywisty rozmiar układa rzędy tak, by każdy model zajmował tyle pól podłogi, ile potrzebuje, a przeciąganie, by się rozejrzeć, przechwytuje mysz jak w grze.
 news-experiments-title = Nowe funkcje do wypróbowania wcześniej
 news-experiments-body = Ustawienia › Eksperymentalne wymieniają funkcje, nad którymi wciąż trwają prace, każdą wyłączoną, dopóki nie zostanie włączona w przeglądarce. Na początek: dalekie kopie w eksploratorze siatek.
 news-pack-covers-title = Paczki pokazują własne obrazy

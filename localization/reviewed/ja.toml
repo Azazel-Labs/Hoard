@@ -5387,8 +5387,8 @@ source = "True size"
 translation = "実寸"
 
 [messages.explorer-true-size-title]
-source = "Show each model at its real size in meters, up to 12 m, instead of fitted to its square (T)"
-translation = "各モデルをマス目に合わせず、メートル単位の実寸（最大 12 m）で表示する（T）"
+source = "Show each model at its real size in meters, up to 24 m, instead of fitted to its square (T)"
+translation = "各モデルをマス目に合わせず、メートル単位の実寸（最大 24 m）で表示する（T）"
 
 [messages.folders-browse]
 source = "Browse…"
@@ -7945,6 +7945,14 @@ translation = "設定 › 試験運用 に開発中の機能が並びます。�
 [messages.news-experiments-title]
 source = "Try features early"
 translation = "新機能をいち早く試す"
+
+[messages.news-explorer-far-body]
+source = "Models show as thumbnails up to 100 m away. True size lays the rows out so each model takes as many floor squares as it needs, and dragging to look holds the mouse, as a game does."
+translation = "100 m 先までのモデルがサムネイルで表示されます。実寸では各モデルが必要なだけ床のマスを使うように並べ直され、ドラッグで見回すとゲームのようにマウスが固定されます。"
+
+[messages.news-explorer-far-title]
+source = "The mesh explorer sees farther"
+translation = "メッシュエクスプローラーがより遠くまで見えるように"
 
 [messages.news-got-it]
 source = "Got it"

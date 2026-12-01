@@ -2040,7 +2040,7 @@ explorer-dialog = Trình khám phá lưới: bay giữa các mô hình trong k�
 explorer-title = Trình khám phá lưới
 explorer-group-view = Xem
 explorer-true-size = Kích thước thật
-explorer-true-size-title = Hiển thị mỗi mô hình ở kích thước thật tính bằng mét, tối đa 12 m, thay vì vừa với ô của nó (T)
+explorer-true-size-title = Hiển thị mỗi mô hình ở kích thước thật tính bằng mét, tối đa 24 m, thay vì vừa với ô của nó (T)
 explorer-animate = Chuyển động
 explorer-animate-title = Phát đoạn clip đầu tiên của mỗi mô hình có chuyển động (Space)
 explorer-orbit = Quỹ đạo
@@ -3100,6 +3100,8 @@ news-marked-seen =
     { $count ->
        *[other] Đã đánh dấu { $count } điều là đã xem
     }
+news-explorer-far-title = Trình khám phá lưới nhìn xa hơn
+news-explorer-far-body = Mô hình hiện dưới dạng hình thu nhỏ ở khoảng cách tới 100 m. Kích thước thật xếp các hàng để mỗi mô hình chiếm bao nhiêu ô sàn tùy theo nhu cầu, và kéo để nhìn quanh sẽ giữ chuột lại như khi chơi game.
 news-experiments-title = Dùng thử tính năng sớm
 news-experiments-body = Cài đặt › Thử nghiệm liệt kê các tính năng vẫn đang phát triển, mỗi tính năng tắt cho đến khi bạn bật trong trình duyệt của mình. Đầu tiên: bản sao xa trong trình khám phá lưới.
 news-pack-covers-title = Gói hiển thị hình ảnh của chính nó

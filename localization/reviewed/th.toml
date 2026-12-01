@@ -5384,8 +5384,8 @@ source = "True size"
 translation = "ขนาดจริง"
 
 [messages.explorer-true-size-title]
-source = "Show each model at its real size in meters, up to 12 m, instead of fitted to its square (T)"
-translation = "แสดงแต่ละโมเดลตามขนาดจริงเป็นเมตร สูงสุด 12 m แทนการปรับให้พอดีกับช่อง (T)"
+source = "Show each model at its real size in meters, up to 24 m, instead of fitted to its square (T)"
+translation = "แสดงแต่ละโมเดลตามขนาดจริงเป็นเมตร สูงสุด 24 m แทนการปรับให้พอดีกับช่อง (T)"
 
 [messages.folders-browse]
 source = "Browse…"
@@ -7934,6 +7934,14 @@ translation = "การตั้งค่า › ทดลอง แสดง�
 [messages.news-experiments-title]
 source = "Try features early"
 translation = "ลองฟีเจอร์ก่อนใคร"
+
+[messages.news-explorer-far-body]
+source = "Models show as thumbnails up to 100 m away. True size lays the rows out so each model takes as many floor squares as it needs, and dragging to look holds the mouse, as a game does."
+translation = "โมเดลแสดงเป็นภาพย่อได้ไกลถึง 100 m ขนาดจริงจัดแถวให้แต่ละโมเดลใช้ช่องบนพื้นมากเท่าที่ต้องการ และการลากเพื่อมองไปรอบ ๆ จะจับเมาส์ไว้เหมือนในเกม"
+
+[messages.news-explorer-far-title]
+source = "The mesh explorer sees farther"
+translation = "ตัวสำรวจเมชมองเห็นได้ไกลขึ้น"
 
 [messages.news-got-it]
 source = "Got it"

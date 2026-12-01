@@ -5616,8 +5616,8 @@ source = "True size"
 translation = "Mărime reală"
 
 [messages.explorer-true-size-title]
-source = "Show each model at its real size in meters, up to 12 m, instead of fitted to its square (T)"
-translation = "Arată fiecare model la mărimea lui reală în metri, până la 12 m, în loc să fie încadrat în pătratul lui (T)"
+source = "Show each model at its real size in meters, up to 24 m, instead of fitted to its square (T)"
+translation = "Arată fiecare model la mărimea lui reală în metri, până la 24 m, în loc să fie încadrat în pătratul lui (T)"
 
 [messages.folders-browse]
 source = "Browse…"
@@ -8263,6 +8263,14 @@ translation = "Setări › Experimental listează funcții la care încă se luc
 [messages.news-experiments-title]
 source = "Try features early"
 translation = "Încercați funcții din timp"
+
+[messages.news-explorer-far-body]
+source = "Models show as thumbnails up to 100 m away. True size lays the rows out so each model takes as many floor squares as it needs, and dragging to look holds the mouse, as a game does."
+translation = "Modelele apar ca miniaturi până la 100 m distanță. Mărime reală așază rândurile astfel încât fiecare model să ocupe câte pătrate de pe podea îi trebuie, iar tragerea pentru a privi în jur captează mouse-ul, ca într-un joc."
+
+[messages.news-explorer-far-title]
+source = "The mesh explorer sees farther"
+translation = "Exploratorul de mesh-uri vede mai departe"
 
 [messages.news-got-it]
 source = "Got it"

@@ -5656,8 +5656,8 @@ source = "True size"
 translation = "Справжній розмір"
 
 [messages.explorer-true-size-title]
-source = "Show each model at its real size in meters, up to 12 m, instead of fitted to its square (T)"
-translation = "Показувати кожну модель у справжньому розмірі в метрах, до 12 м, а не вписувати її в клітинку (T)"
+source = "Show each model at its real size in meters, up to 24 m, instead of fitted to its square (T)"
+translation = "Показувати кожну модель у справжньому розмірі в метрах, до 24 м, а не вписувати її в клітинку (T)"
 
 [messages.folders-browse]
 source = "Browse…"
@@ -8319,6 +8319,14 @@ translation = "Налаштування › Експериментальне п�
 [messages.news-experiments-title]
 source = "Try features early"
 translation = "Пробуйте функції раніше"
+
+[messages.news-explorer-far-body]
+source = "Models show as thumbnails up to 100 m away. True size lays the rows out so each model takes as many floor squares as it needs, and dragging to look holds the mouse, as a game does."
+translation = "Моделі видно мініатюрами на відстані до 100 м. Справжній розмір розкладає ряди так, щоб кожна модель займала стільки клітинок підлоги, скільки їй потрібно, а перетягування для огляду захоплює мишу, як у грі."
+
+[messages.news-explorer-far-title]
+source = "The mesh explorer sees farther"
+translation = "Оглядач мешів бачить далі"
 
 [messages.news-got-it]
 source = "Got it"

@@ -9,6 +9,8 @@
 [![Discord](https://img.shields.io/badge/discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/zf9ncS4EW)
 [![Demo](https://img.shields.io/badge/demo-try_it_online-e8a33d)](https://azazel-labs.github.io/Hoard/)
 
+**[Telepítés](#installation)**
+
 [English](../../README.md)&nbsp;· [Afrikaans](README.af.md)&nbsp;· [Català](README.ca.md)&nbsp;· [Čeština](README.cs.md)&nbsp;· [Dansk](README.da.md)&nbsp;· [Deutsch](README.de.md)&nbsp;· [Ελληνικά](README.el.md)&nbsp;· [Español&nbsp;(Latinoamérica)](README.es-419.md)&nbsp;· [Español&nbsp;(España)](README.es-ES.md)&nbsp;· [Suomi](README.fi.md)&nbsp;· [Français](README.fr.md)&nbsp;· Magyar&nbsp;· [Bahasa&nbsp;Indonesia](README.id.md)&nbsp;· [Italiano](README.it.md)&nbsp;· [日&#8288;本&#8288;語](README.ja.md)&nbsp;· [한&#8288;국&#8288;어](README.ko.md)&nbsp;· [Norsk&nbsp;bokmål](README.nb.md)&nbsp;· [Nederlands](README.nl.md)&nbsp;· [Polski](README.pl.md)&nbsp;· [Português&nbsp;(Brasil)](README.pt-BR.md)&nbsp;· [Português&nbsp;(Portugal)](README.pt-PT.md)&nbsp;· [Română](README.ro.md)&nbsp;· [Русский](README.ru.md)&nbsp;· [Српски](README.sr-Cyrl.md)&nbsp;· [Svenska](README.sv.md)&nbsp;· [ไ&#8288;ท&#8288;ย](README.th.md)&nbsp;· [Türkçe](README.tr.md)&nbsp;· [Українська](README.uk.md)&nbsp;· [Tiếng&nbsp;Việt](README.vi.md)&nbsp;· [简&#8288;体&#8288;中&#8288;文](README.zh-Hans.md)&nbsp;· [繁&#8288;體&#8288;中&#8288;文](README.zh-Hant.md)
 
 </div>
@@ -142,7 +144,17 @@ karakterek pedig a [Quaterniustól](https://quaternius.com). Emellett Glen Fox
 mozgásrögzítéseik a [Microsoft Rocketboxból](https://github.com/microsoft/Microsoft-Rocketbox) (MIT). A
 `node web/scripts/readme-images.mts` készíti ezeket a képeket és a közösségimédia-kártyát.</sub>
 
-## Az asztali alkalmazás telepítése
+<a id="installation"></a>
+
+## Telepítés
+
+- [Az asztali alkalmazás telepítése](#desktop) (Windows, macOS, Linux)
+- [Telepítés Dockerrel](#docker)
+- [Fordítás forrásból](../DEVELOPMENT.md#build-from-source)
+
+<a id="desktop"></a>
+
+### Az asztali alkalmazás telepítése
 
 Töltse le a [legújabb kiadásból](https://github.com/Azazel-Labs/Hoard/releases/latest): Windowsra a `-setup.exe`, Apple
 chipes Macen futó macOS-re a `.dmg`, Linuxra az `.AppImage` vagy a `.deb` fájlt. Windowson csak az Ön számára települ,
@@ -156,10 +168,11 @@ Ezután magától naprakész marad, semmire sem kell kattintania: az új kiadás
 települ, így amikor legközelebb megnyitja a Hoardot, már az új verzió indul el. A `.deb` csomagot a következő
 telepítésével lehet frissíteni.
 
-## Telepítés Dockerrel
+<a id="docker"></a>
 
-A Hoard egyetlen képfájlként érhető el amd64-re és arm64-re: `ghcr.io/azazel-labs/hoard`. Mentse ezt `compose.yml`
-néven (ez a [deploy/compose.yml](../../deploy/compose.yml)):
+### Telepítés Dockerrel
+
+Mentsd ezt `compose.yml` néven:
 
 ```yaml
 services:
@@ -188,73 +201,16 @@ maga is választhat felhasználót).
 Ezután indítsa el:
 
 ```sh
-docker compose up -d        # open http://<host>:4627
+docker compose up -d
 ```
 
-Az első látogatáskor létre kell hoznia egy fiókot, majd egy rövid beállítás következik, amely megkérdezi, hol legyen a könyvtára. A `/library` mappát javasolja, a fenti kötetet; válassza
-ezt, és dobjon egy csomagot a portálra. További helyeket később adhat hozzá a **Beállítások → Tárolási helyek** oldalon:
+Nyisd meg a `http://<host>:4627` címet, hozz létre fiókot, a beállításkor válaszd a `/library` mappát, és add hozzá az első csomagodat.
 
-- **A Hoard által kezelt könyvtár** másolatot kap arról, amit feltölt vagy importál. Mindegyiknél be van jelölve,
-  milyen fájltípusokat fogad (a hangokat az egyik lemezre, a modelleket a másikra), és egy közülük a gyűjtőhely a
-  többinek. Ha módosítja, mit fogad egy hely, az az új fájlokra vonatkozik; a **Tárolt fájlok áthelyezése** a már
-  tároltakat is áthelyezi. Az **Eltávolítás** előbb típus szerint átviszi a hely fájljait a többire, és akkor
-  távolítja el, amikor kiürült. A régi másolat törlése előtt minden fájl ellenőrződik a hash-e alapján. Az a hely,
-  amelynek a lemeze eltűnt, így is eltávolítható, és a fájljai ezután hiányzóként jelennek meg.
-- **A figyelt mappa** egy meglévő csomagokat tartalmazó mappa. A benne lévő minden mappa egy csomag lesz, amelyet a
-  Hoard a helyén indexel. A Hoard soha semmit nem módosít, helyez át vagy töröl benne. Csatolhatja csak olvashatóként
-  is. A Hoard indításkor, majd 15 percenként (vagy amikor a **Vizsgálat most** gombra kattint) átnézi, és észreveszi
-  az új mappákat, a csomagokhoz hozzáadott vagy belőlük eltávolított fájlokat, valamint azokat a csomagokat, amelyek
-  mappája eltűnt. Egy hirtelen üressé vagy elérhetetlenné vált mappát nem csatolt lemeznek tekint, és megtartja a
-  csomagjait. Azt a csomagot, amelynek mappája hiányzik, három napig megtartja a címkéivel és jegyzeteivel együtt,
-  arra az esetre, ha a mappa visszakerülne. Amit egy figyelt csomagból véglegesen töröl, az a mappa újravizsgálatakor
-  is törölve marad, pedig a fájljai még ott vannak.
+[Docker + AI](../../deploy/compose.yml) · [Installation (English)](../INSTALLATION.md) · [Deployment (English)](../DEPLOYMENT.md)
 
-Hely bármely mappa lehet, amelyet a szerver lát, ezért Dockerben előbb csatolja a konténerbe.
+## Dokumentáció
 
-**Frissítés.** A fejléc jelvényt mutat, ha újabb kiadás érhető el. A frissítéshez futtassa a
-`docker compose pull && docker compose up -d` parancsot; a Hoard induláskor frissíti az adatbázisát, és előtte
-másolatot ment róla a `/config/backups` mappába. Ha csak javítókiadásokat szeretne, változtassa a képcímkét `:1.3`
-értékre. Ha automatikusan szeretne frissíteni anélkül, hogy a Hoard feltöltés közben újraindulna, adjon meg egy
-meghívandó címet a **Beállítások → Karbantartás → Frissítések** alatt: a Hoard akkor hívja meg, amikor megjelent egy
-kiadás, és semmi sincs folyamatban (a Watchtower HTTP API-ja, egy Portainer-webhook, egy szkript; lásd:
-[docs/DEPLOYMENT.md](../DEPLOYMENT.md#updating)).
-
-**GPU (nem kötelező).** A Hoard a GPU-n rendereli a 3D-modellek bélyegképeit, ha lát egyet, és szoftveresen, ha nem.
-A csomagok oldala megmutatja, melyik történik (`GPU: ...` vagy `No GPU found`). A GPU átadásához adja hozzá a
-hardverének megfelelő kiegészítő compose-fájlt:
-
-```sh
-# NVIDIA: needs the NVIDIA driver and the NVIDIA Container Toolkit on the host
-docker compose -f compose.yml -f compose.gpu-nvidia.yml up -d
-
-# Intel or AMD, including integrated graphics: needs /dev/dri on the host
-echo "RENDER_GID=$(getent group render | cut -d: -f3)" >> .env
-docker compose -f compose.yml -f compose.gpu-dri.yml up -d
-```
-
-Mindkét kiegészítő fájl megtalálható itt: [deploy/](../../deploy/). Ezek a helyi modellszervert (MI-címkézés) is a GPU-ra teszik. A NAS-on tárolt fájlokról, az S3-tárolásról, a Cloudflare-en
-vagy Tailscale-en keresztüli távoli elérésről és a biztonsági mentésekről a [docs/DEPLOYMENT.md](../DEPLOYMENT.md) szól.
-
-## Fordítás forrásból
-
-```sh
-# Server (stable Rust via rust-toolchain.toml, MSRV 1.100; rustup installs it automatically)
-cargo build --release
-(cd web && npm ci && npm run build)
-./target/release/hoardd                      # http://127.0.0.1:4627
-
-# Try it with a generated sample pack (textures, PBR set, sprites, audio, glTF/OBJ/GLB models, CC0 license)
-python3 tools/make_sample_pack.py /tmp/sample       # needs Pillow + numpy; ffmpeg optional
-./target/release/hoard --token <token> upload /tmp/sample/forest-starter-kit.zip   # make the token in Settings → Account
-```
-
-Vagy dobja a zipet a portálra.
-
-## A README többi része
-
-Hogy mi történik egy csomaggal, hogyan kerülnek az assetek egy játékmotorba, valamint az Unreal-csomagok, a keresés,
-a forrásmegjelölés, az MCP, a tárolás, a HTTPS, a konfiguráció, a biztonság, a fiókok, az API,
-továbbá a tények és számok leírása az [angol README-ben](../../README.md) található.
+[Reference (English)](../REFERENCE.md) · [Installation (English)](../INSTALLATION.md) · [API (English)](../API.md) · [Development (English)](../DEVELOPMENT.md) · [Store sync (English)](../STORE-SYNC.md)
 
 ## Fordítások
 

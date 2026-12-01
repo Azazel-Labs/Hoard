@@ -78,7 +78,31 @@ function post<T>(path: string, body: unknown): Promise<T> {
   return request<T>(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
 }
 
+export interface FabStatus {
+  connected: boolean; name: string | null; login_url: string; enabled: boolean; running: boolean;
+  last_sync: string | null; current: string | null; done: number; total: number;
+  imported: number; skipped: number; failed: number; problem: string | null; waiting_editor: number;
+}
+
+export type StoreId = 'itch' | 'polyhaven' | 'ambientcg' | 'blenderkit' | 'unity'
+export interface StoreOptions { resolution: number; models: boolean; materials: boolean; hdris: boolean; folder: string }
+export interface StoreStatus {
+  id: StoreId; name: string; connected: boolean; enabled: boolean; options: StoreOptions;
+  running: boolean; current: string | null; done: number; total: number; last_sync: string | null;
+  imported: number; skipped: number; failed: number; problem: string | null; waiting_editor: number;
+}
+
 export const api = {
+  stores: () => request<StoreStatus[]>('/api/admin/stores'),
+  storeConnect: (id: StoreId, token: string, options: StoreOptions) => post<StoreStatus[]>(`/api/admin/stores/${id}/connect`, { token, options }),
+  storeSync: (id: StoreId) => post<StoreStatus[]>(`/api/admin/stores/${id}/sync`, {}),
+  storePause: (id: StoreId) => post<StoreStatus[]>(`/api/admin/stores/${id}/pause`, {}),
+  storeDisconnect: (id: StoreId) => request<StoreStatus[]>(`/api/admin/stores/${id}`, { method: 'DELETE' }),
+  fab: () => request<FabStatus>('/api/admin/stores/fab'),
+  fabConnect: (code: string) => post<FabStatus>('/api/admin/stores/fab/connect', { code }),
+  fabSync: () => post<FabStatus>('/api/admin/stores/fab/sync', {}),
+  fabPause: () => post<FabStatus>('/api/admin/stores/fab/pause', {}),
+  fabDisconnect: () => request<FabStatus>('/api/admin/stores/fab', { method: 'DELETE' }),
   /** A thumbnail this browser drew (a model in its 3D viewer, a Lottie animation); kept unless the one there came from a better source.
    *  `on` is the character a rigged animation was drawn on (empty for its own mesh): kept only when it's the one the
    *  animation plays on. */

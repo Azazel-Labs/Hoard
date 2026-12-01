@@ -1,8 +1,8 @@
 version = 2
 
 [readme]
-source = "9c5579e0a0f25d243f31b6d418a793f05c8008125fad2789d97d966f12f83173"
-translation = "58c07fd950f57a6901befaf8cad28aa73289ddba8272425497bdaf4c07845dfa"
+source = "a45f04f33cd1c2aa2db2c7dee90eb4bea912c9879aa870c747efbb2004708b2d"
+translation = "44a159a0534bc03ce7a3f9307940ee1ea20496031fe02ac3b4adcdf7d37a54e4"
 
 [messages.about-blender]
 source = "Converts 3D models and makes their thumbnails."
@@ -5352,8 +5352,8 @@ source = "true size"
 translation = "真实尺寸"
 
 [messages.explorer-keys-mouse]
-source = "Click to select · drag to look · middle-drag to pan · Alt-drag to orbit · scroll to move, with the right button held to change speed · double-click to frame"
-translation = "单击选择 · 拖动环顾 · 中键拖动平移 · Alt+拖动环绕 · 滚动前后移动，按住右键滚动可调整速度 · 双击聚焦"
+source = "Click to select · drag to look · middle-drag to pan · Alt-drag to orbit · scroll to move, with the right button held to change speed · double-click to frame · Left + right drag to pan"
+translation = "单击选择 · 拖动环顾 · 中键拖动平移 · Alt+拖动环绕 · 滚动前后移动，按住右键滚动可调整速度 · 双击聚焦 · 同时按住左键和右键拖动以平移"
 
 [messages.explorer-open]
 source = "Open"
@@ -5386,6 +5386,46 @@ translation = "真实尺寸"
 [messages.explorer-true-size-title]
 source = "Show each model at its real size in meters, up to 24 m, instead of fitted to its square (T)"
 translation = "以米为单位按真实尺寸显示每个模型（最大 24 m），而不是缩放到格子内（T）"
+
+[messages.fab-code-invalid]
+source = "Paste the authorizationCode or the JSON from Epic’s sign-in page."
+translation = "请粘贴 Epic 登录页面的 authorizationCode 或 JSON。"
+
+[messages.fab-counts]
+source = "Queued: { $imported } · Unchanged/skipped: { $skipped } · Failed: { $failed }"
+translation = "已排队：{ $imported } · 未更改／已跳过：{ $skipped } · 失败：{ $failed }"
+
+[messages.fab-login]
+source = "Sign in with Epic"
+translation = "使用 Epic 登录"
+
+[messages.fab-paste]
+source = "Paste Epic’s JSON or authorization code here. Finishing connects this library to your account and starts downloads."
+translation = "在此粘贴 Epic 的 JSON 或授权码。完成后会将此库连接到您的账户并开始下载。"
+
+[messages.fab-pause]
+source = "Pause sync"
+translation = "暂停同步"
+
+[messages.fab-signin-failed]
+source = "Epic sign-in failed. Open the sign-in page again for a fresh code."
+translation = "Epic 登录失败。请重新打开登录页面获取新代码。"
+
+[messages.fab-sync]
+source = "Sync now"
+translation = "立即同步"
+
+[messages.fab-sync-failed]
+source = "Fab sync could not finish. It will retry; check your connection or sign in again."
+translation = "Fab 同步未完成。稍后将重试；请检查连接或重新登录。"
+
+[messages.fab-title]
+source = "Fab library sync"
+translation = "Fab 库同步"
+
+[messages.fab-what]
+source = "Automatically import your Fab Unreal library. Native conversion and hoard unreal-worker keep portable assets; Blueprints and levels are skipped."
+translation = "自动导入您的 Fab Unreal 库。内置转换和 hoard unreal-worker 保留可移植的资源，跳过蓝图和关卡。"
 
 [messages.folders-browse]
 source = "Browse…"
@@ -7954,6 +7994,46 @@ translation = "100 m 以内的模型都会显示为缩略图。真实尺寸会�
 source = "The mesh explorer sees farther"
 translation = "网格浏览器看得更远了"
 
+[messages.news-explorer-navigation-body]
+source = "Left + right drag to pan · In true size, larger models load from farther away."
+translation = "同时按住左键和右键拖动以平移 · 在实际大小模式下，较大的模型会从更远处开始加载。"
+
+[messages.news-explorer-navigation-title]
+source = """
+{ explorer-title }
+
+# reference explorer-title
+Mesh explorer"""
+translation = """
+{ explorer-title }
+
+# reference explorer-title
+网格浏览器"""
+
+[messages.news-fab-sync-body]
+source = """
+{ fab-what }
+
+# reference fab-what
+Automatically import your Fab Unreal library. Native conversion and hoard unreal-worker keep portable assets; Blueprints and levels are skipped."""
+translation = """
+{ fab-what }
+
+# reference fab-what
+自动导入您的 Fab Unreal 库。内置转换和 hoard unreal-worker 保留可移植的资源，跳过蓝图和关卡。"""
+
+[messages.news-fab-sync-title]
+source = """
+{ fab-title }
+
+# reference fab-title
+Fab library sync"""
+translation = """
+{ fab-title }
+
+# reference fab-title
+Fab 库同步"""
+
 [messages.news-got-it]
 source = "Got it"
 translation = "知道了"
@@ -8052,6 +8132,14 @@ translation = "最近看过"
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"
 translation = "不再提示新功能"
+
+[messages.news-store-sync-body]
+source = "Import itch.io purchases, Poly Haven and ambientCG catalogs, BlenderKit bookmarks, and downloaded Unity packages from Settings → Adding."
+translation = "在设置 → 添加中导入 itch.io 购买内容、Poly Haven 和 ambientCG 目录、BlenderKit 收藏以及已下载的 Unity 包。"
+
+[messages.news-store-sync-title]
+source = "More stores in Hoard"
+translation = "Hoard 支持更多商店"
 
 [messages.news-tag-lookalikes-body]
 source = "Tags that seem to be the same one, such as a plural, words run together, a letter out or a bare word and its namespaced twin, are listed to merge or mark as different."
@@ -12214,6 +12302,38 @@ translation = "出现在多个资源包中或按商店文件命名、但没有�
 [messages.storefiles-yours]
 source = "Yours"
 translation = "我的"
+
+[messages.stores-blenderkit]
+source = "Import your bookmarked models and HDRIs using your BlenderKit API key. Paid assets require access on your account; scenes and procedural materials are skipped."
+translation = "使用 BlenderKit API 密钥导入已收藏的模型和 HDRI。付费资产需要你的账户拥有访问权限；场景和程序化材质会被跳过。"
+
+[messages.stores-catalog]
+source = "Sync this public catalog automatically. Choose asset types and a maximum resolution before starting downloads."
+translation = "自动同步此公开目录。开始下载前，请选择资产类型和最高分辨率。"
+
+[messages.stores-connect-failed]
+source = "Could not connect. Check your API key and network connection."
+translation = "无法连接。请检查 API 密钥和网络连接。"
+
+[messages.stores-invalid]
+source = "Check the API key and import options."
+translation = "请检查 API 密钥和导入选项。"
+
+[messages.stores-itch]
+source = "Import owned itch.io asset packs using your API key. Games and tools are skipped."
+translation = "使用 API 密钥导入你拥有的 itch.io 资产包。游戏和工具会被跳过。"
+
+[messages.stores-start]
+source = "Start importing"
+translation = "开始导入"
+
+[messages.stores-sync-failed]
+source = "Sync could not finish. Check the connection or reconnect the store; Hoard will retry."
+translation = "同步未能完成。请检查连接或重新连接商店；Hoard 将重试。"
+
+[messages.stores-unity]
+source = "Import downloaded .unitypackage files from Unity’s Asset Store cache. Download purchases in Unity first; Hoard checks this folder every five minutes and keeps usable assets."
+translation = "从 Unity Asset Store 缓存导入已下载的 .unitypackage 文件。请先在 Unity 中下载购买的内容；Hoard 每五分钟检查此文件夹并保留可用资产。"
 
 [messages.tag-accept]
 source = "Keep tag { $tag }"

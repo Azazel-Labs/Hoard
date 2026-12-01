@@ -9,6 +9,8 @@
 [![Discord](https://img.shields.io/badge/discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/zf9ncS4EW)
 [![Demo](https://img.shields.io/badge/demo-try_it_online-e8a33d)](https://azazel-labs.github.io/Hoard/)
 
+**[Εγκατάσταση](#installation)**
+
 [English](../../README.md)&nbsp;· [Afrikaans](README.af.md)&nbsp;· [Català](README.ca.md)&nbsp;· [Čeština](README.cs.md)&nbsp;· [Dansk](README.da.md)&nbsp;· [Deutsch](README.de.md)&nbsp;· Ελληνικά&nbsp;· [Español&nbsp;(Latinoamérica)](README.es-419.md)&nbsp;· [Español&nbsp;(España)](README.es-ES.md)&nbsp;· [Suomi](README.fi.md)&nbsp;· [Français](README.fr.md)&nbsp;· [Magyar](README.hu.md)&nbsp;· [Bahasa&nbsp;Indonesia](README.id.md)&nbsp;· [Italiano](README.it.md)&nbsp;· [日&#8288;本&#8288;語](README.ja.md)&nbsp;· [한&#8288;국&#8288;어](README.ko.md)&nbsp;· [Norsk&nbsp;bokmål](README.nb.md)&nbsp;· [Nederlands](README.nl.md)&nbsp;· [Polski](README.pl.md)&nbsp;· [Português&nbsp;(Brasil)](README.pt-BR.md)&nbsp;· [Português&nbsp;(Portugal)](README.pt-PT.md)&nbsp;· [Română](README.ro.md)&nbsp;· [Русский](README.ru.md)&nbsp;· [Српски](README.sr-Cyrl.md)&nbsp;· [Svenska](README.sv.md)&nbsp;· [ไ&#8288;ท&#8288;ย](README.th.md)&nbsp;· [Türkçe](README.tr.md)&nbsp;· [Українська](README.uk.md)&nbsp;· [Tiếng&nbsp;Việt](README.vi.md)&nbsp;· [简&#8288;体&#8288;中&#8288;文](README.zh-Hans.md)&nbsp;· [繁&#8288;體&#8288;中&#8288;文](README.zh-Hant.md)
 
 </div>
@@ -144,7 +146,17 @@ sign-on), HTTPS και HTTP/3 είναι ενσωματωμένα.
 motion capture τους από το [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) (MIT). Το
 `node web/scripts/readme-images.mts` δημιουργεί αυτές τις εικόνες και την κάρτα κοινωνικών δικτύων.</sub>
 
-## Εγκατάσταση της εφαρμογής επιφάνειας εργασίας
+<a id="installation"></a>
+
+## Εγκατάσταση
+
+- [Εγκατάσταση της εφαρμογής επιφάνειας εργασίας](#desktop) (Windows, macOS, Linux)
+- [Εγκατάσταση με Docker](#docker)
+- [Δημιουργία από τον πηγαίο κώδικα](../DEVELOPMENT.md#build-from-source)
+
+<a id="desktop"></a>
+
+### Εγκατάσταση της εφαρμογής επιφάνειας εργασίας
 
 Κατεβάστε την από την [τελευταία έκδοση](https://github.com/Azazel-Labs/Hoard/releases/latest): το `-setup.exe` για
 Windows, το `.dmg` για macOS σε Apple silicon, το `.AppImage` ή το `.deb` για Linux. Στα Windows εγκαθίσταται μόνο για
@@ -159,10 +171,11 @@ Microsoft, οπότε τα Windows ρωτούν πριν εκτελέσουν τ
 παρασκήνιο και εγκαθίσταται όταν την κλείσετε, οπότε την επόμενη φορά που θα ανοίξετε το Hoard θα είναι ήδη η νέα
 έκδοση. Ένα `.deb` ενημερώνεται με την εγκατάσταση του επόμενου.
 
-## Εγκατάσταση με Docker
+<a id="docker"></a>
 
-Το Hoard διατίθεται ως μία εικόνα για amd64 και arm64: `ghcr.io/azazel-labs/hoard`. Αποθηκεύστε το παρακάτω ως
-`compose.yml` (είναι το [deploy/compose.yml](../../deploy/compose.yml)):
+### Εγκατάσταση με Docker
+
+Αποθηκεύστε το παρακάτω ως `compose.yml`:
 
 ```yaml
 services:
@@ -191,76 +204,16 @@ volumes:
 Έπειτα ξεκινήστε το:
 
 ```sh
-docker compose up -d        # open http://<host>:4627
+docker compose up -d
 ```
 
-Η πρώτη επίσκεψη σας ζητά να δημιουργήσετε λογαριασμό και μετά ανοίγει μια σύντομη αρχική ρύθμιση που ρωτά πού θα
-βρίσκεται η βιβλιοθήκη σας. Προτείνει το `/library`, το παραπάνω volume· επιλέξτε το και ρίξτε ένα πακέτο στην πύλη.
-Περισσότερες τοποθεσίες προστίθενται αργότερα, από τις **Ρυθμίσεις → Τοποθεσίες βιβλιοθήκης**:
+Ανοίξτε το `http://<host>:4627`, δημιουργήστε λογαριασμό, επιλέξτε `/library` κατά τη ρύθμιση και προσθέστε το πρώτο σας πακέτο.
 
-- **Μια βιβλιοθήκη που φυλάει το Hoard** παίρνει αντίγραφα όσων μεταφορτώνετε ή εισάγετε. Στην καθεμία τσεκάρετε τους
-  τύπους αρχείων που δέχεται (ήχος σε έναν δίσκο, μοντέλα σε άλλον), και μία είναι η τοποθεσία για όλα τα υπόλοιπα.
-  Η αλλαγή του τι δέχεται μια τοποθεσία ισχύει για τα νέα αρχεία· η **Μετακίνηση αποθηκευμένων αρχείων ώστε να
-  ταιριάζουν** μετακινεί όσα είναι ήδη αποθηκευμένα. Η **Κατάργηση** μετακινεί πρώτα τα αρχεία μιας τοποθεσίας στις
-  άλλες, ανά τύπο, και την καταργεί μόλις αδειάσει. Κάθε αρχείο ελέγχεται με βάση το hash του πριν διαγραφεί το παλιό
-  αντίγραφο. Μια τοποθεσία της οποίας ο δίσκος έχει χαθεί μπορεί να καταργηθεί ούτως ή άλλως, και τότε τα αρχεία της
-  εμφανίζονται ως ελλείποντα.
-- **Ένας παρακολουθούμενος φάκελος** είναι ένας φάκελος με πακέτα που έχετε ήδη. Κάθε φάκελος μέσα του γίνεται ένα
-  πακέτο, που ευρετηριάζεται εκεί όπου βρίσκεται. Το Hoard δεν αλλάζει, δεν μετακινεί και δεν διαγράφει ποτέ τίποτα
-  εκεί. Αν θέλετε, προσαρτήστε τον μόνο για ανάγνωση. Το Hoard τον εξετάζει κατά την εκκίνηση και κάθε 15 λεπτά μετά
-  (ή όταν πατάτε **Σάρωση τώρα**), εντοπίζοντας νέους φακέλους, αρχεία που προστέθηκαν σε ένα πακέτο ή αφαιρέθηκαν από
-  αυτό, και πακέτα των οποίων ο φάκελος έχει χαθεί. Ένας φάκελος που ξαφνικά είναι άδειος ή απρόσιτος θεωρείται δίσκος
-  που δεν έχει προσαρτηθεί, και τα πακέτα του διατηρούνται. Ένα πακέτο του οποίου ο φάκελος λείπει διατηρείται για
-  τρεις ημέρες, με τις ετικέτες και τις σημειώσεις του, σε περίπτωση που ο φάκελος επιστρέψει. Ό,τι διαγράφετε
-  οριστικά από ένα παρακολουθούμενο πακέτο μένει διαγραμμένο όταν ο φάκελος σαρωθεί ξανά, παρόλο που τα αρχεία του
-  βρίσκονται ακόμη εκεί.
+[Docker + AI](../../deploy/compose.yml) · [Installation (English)](../INSTALLATION.md) · [Deployment (English)](../DEPLOYMENT.md)
 
-Τοποθεσία είναι οποιοσδήποτε φάκελος βλέπει ο διακομιστής, οπότε στο Docker προσαρτήστε τον πρώτα στο container.
+## Τεκμηρίωση
 
-**Ενημέρωση.** Η κεφαλίδα εμφανίζει ένα σήμα όταν υπάρχει νεότερη έκδοση. Εκτελέστε `docker compose pull && docker compose up -d`
-για να την πάρετε· το Hoard αναβαθμίζει τη βάση δεδομένων του κατά την εκκίνηση, αφού πρώτα αποθηκεύσει ένα αντίγραφο
-στο `/config/backups`. Αλλάξτε την ετικέτα της εικόνας σε `:1.3` για να παίρνετε μόνο διορθωτικές εκδόσεις. Για
-αυτόματη ενημέρωση χωρίς να επανεκκινείται το Hoard στη μέση μιας μεταφόρτωσης, δώστε στις
-**Ρυθμίσεις → Συντήρηση → Ενημερώσεις** μια διεύθυνση για κλήση: το Hoard την καλεί μόλις κυκλοφορήσει μια έκδοση και
-δεν γίνεται τίποτα (το HTTP API του Watchtower, ένα webhook του Portainer, ένα script· δείτε το
-[docs/DEPLOYMENT.md](../DEPLOYMENT.md#updating)).
-
-**GPU (προαιρετικά).** Το Hoard δημιουργεί τις μικρογραφίες των μοντέλων 3D στη GPU όταν βλέπει μία και με λογισμικό
-όταν δεν βλέπει. Η σελίδα των πακέτων δείχνει ποιο από τα δύο (`GPU: ...` ή `No GPU found`). Για να περάσετε τη GPU
-στο container, προσθέστε το overlay για το υλικό σας:
-
-```sh
-# NVIDIA: needs the NVIDIA driver and the NVIDIA Container Toolkit on the host
-docker compose -f compose.yml -f compose.gpu-nvidia.yml up -d
-
-# Intel or AMD, including integrated graphics: needs /dev/dri on the host
-echo "RENDER_GID=$(getent group render | cut -d: -f3)" >> .env
-docker compose -f compose.yml -f compose.gpu-dri.yml up -d
-```
-
-Πάρτε και τα δύο overlays από το [deploy/](../../deploy/). Βάζουν επίσης στη GPU τον τοπικό διακομιστή μοντέλων (Ετικέτες με AI). Τα αρχεία σε NAS, ο χώρος αποθήκευσης S3, η απομακρυσμένη πρόσβαση μέσω Cloudflare
-ή Tailscale και τα αντίγραφα ασφαλείας περιγράφονται στο [docs/DEPLOYMENT.md](../DEPLOYMENT.md).
-
-## Δημιουργία από τον πηγαίο κώδικα
-
-```sh
-# Server (stable Rust via rust-toolchain.toml, MSRV 1.100; rustup installs it automatically)
-cargo build --release
-(cd web && npm ci && npm run build)
-./target/release/hoardd                      # http://127.0.0.1:4627
-
-# Try it with a generated sample pack (textures, PBR set, sprites, audio, glTF/OBJ/GLB models, CC0 license)
-python3 tools/make_sample_pack.py /tmp/sample       # needs Pillow + numpy; ffmpeg optional
-./target/release/hoard --token <token> upload /tmp/sample/forest-starter-kit.zip   # make the token in Settings → Account
-```
-
-Ή ρίξτε το zip στην πύλη.
-
-## Το υπόλοιπο αυτού του README
-
-Τι συμβαίνει σε ένα πακέτο, πώς φέρνετε στοιχεία σε μια μηχανή παιχνιδιών, τα πακέτα Unreal, η αναζήτηση, τα credits,
-το MCP, η αποθήκευση, το HTTPS, η διαμόρφωση, η ασφάλεια, οι λογαριασμοί, το API, καθώς και βασικά στοιχεία και
-αριθμοί περιγράφονται στο [αγγλικό README](../../README.md).
+[Reference (English)](../REFERENCE.md) · [Installation (English)](../INSTALLATION.md) · [API (English)](../API.md) · [Development (English)](../DEVELOPMENT.md) · [Store sync (English)](../STORE-SYNC.md)
 
 ## Μεταφράσεις
 

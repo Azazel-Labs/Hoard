@@ -186,6 +186,8 @@ pub(super) async fn unreal_status(
 pub(super) struct PendingParams {
     #[serde(default)]
     limit: Option<u32>,
+    #[serde(default)]
+    offset: u32,
 }
 
 pub(super) async fn unreal_pending(
@@ -193,7 +195,7 @@ pub(super) async fn unreal_pending(
     Query(p): Query<PendingParams>,
 ) -> ApiResult<Json<Vec<hoard_core::PendingPackage>>> {
     let limit = p.limit.unwrap_or(500).clamp(1, 5000);
-    Ok(Json(db::call(&state.pool, move |c| crate::extract::pending(c, limit)).await?))
+    Ok(Json(db::call(&state.pool, move |c| crate::extract::pending(c, limit, p.offset)).await?))
 }
 
 #[derive(Deserialize, schemars::JsonSchema)]
@@ -286,6 +288,11 @@ pub(super) async fn unreal_finish(State(state): State<AppState>, Path(id): Path<
     if !found {
         return Err(AppError::not_found(tr!("error-pack-not-found", id = id)));
     }
+    let pid = id.clone();
+    if db::call(&state.pool, move |c| crate::fab::finish_pack(c, &pid)).await? {
+        jobs::gc(&state).await?;
+        return Ok(StatusCode::ACCEPTED);
+    }
     crate::extract::after_changes(&state, &id, true, None).await?;
     Ok(StatusCode::ACCEPTED)
 }
@@ -326,4 +333,32 @@ pub(super) async fn unconvert_asset(State(state): State<AppState>, Path(id): Pat
     .map_err(AppError::bad_request)?;
     state.wake.notify_one();
     Ok(Json(json!({ "pack_id": pack })))
+}
+
+#[derive(Deserialize, schemars::JsonSchema)]
+pub(super) struct ExportReport {
+    /// IDs whose editor export explicitly failed or was unsupported. Upload/network failures stay pending.
+    failed: Vec<String>,
+}
+
+pub(super) async fn unreal_report(
+    State(state): State<AppState>,
+    Path(id): Path<String>,
+    Json(report): Json<ExportReport>,
+) -> ApiResult<StatusCode> {
+    if report.failed.len() > 5000 {
+        return Err(AppError::bad_request(tr!("error-too-many-assets")));
+    }
+    let pid = id.clone();
+    db::call(&state.pool, move |c| {
+        let tx = c.transaction()?;
+        for asset in report.failed {
+            tx.execute("UPDATE unreal_status SET status = 'failed', reason = 'Unreal Editor could not export this asset', updated_at = ?3
+                WHERE asset_id = ?1 AND status = 'needs_editor' AND asset_id IN (SELECT id FROM assets WHERE pack_id = ?2)",
+                rusqlite::params![asset, pid, db::now()])?;
+        }
+        tx.commit()?;
+        Ok(())
+    }).await?;
+    unreal_finish(State(state), Path(id)).await
 }

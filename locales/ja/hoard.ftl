@@ -2060,7 +2060,7 @@ explorer-hud-far-title = 詳細なモデルは、サーバーが作る簡略な�
 explorer-hud-memory = ~{ $mb } MB
 explorer-hud-speed = 速度 { $speed } m/s
 explorer-hud-fps = { $fps } fps
-explorer-keys-mouse = クリックで選択 · ドラッグで見回す · 中ボタンドラッグで移動 · Alt+ドラッグで周回 · スクロールで前後に移動、右ボタンを押しながらで速度を変更 · ダブルクリックで画面に収める
+explorer-keys-mouse = クリックで選択 · ドラッグで見回す · 中ボタンドラッグで移動 · Alt+ドラッグで周回 · スクロールで前後に移動、右ボタンを押しながらで速度を変更 · ダブルクリックで画面に収める · 左＋右ボタンを押してドラッグで平行移動
 explorer-key-fly = 飛行
 explorer-key-down-up = 下降、上昇
 explorer-key-faster = 速く
@@ -3658,3 +3658,33 @@ error-github-no-app = このサーバーにはサインインに使う GitHub �
 error-github-unreachable = GitHub に接続できません。
 # $reason is GitHub's own explanation, in English.
 error-github-refused = GitHub がサインインを拒否しました: { $reason }
+
+## Fab account sync
+
+fab-title = Fabライブラリの同期
+fab-what = FabのUnrealライブラリを自動で取り込みます。内蔵変換とhoard unreal-workerで移植可能なアセットを保持し、Blueprintとレベルはスキップします。
+fab-login = Epicでサインイン
+fab-paste = EpicのJSONまたは認証コードをここに貼り付けます。完了すると、このライブラリがアカウントに接続され、ダウンロードが始まります。
+fab-sync = 今すぐ同期
+fab-pause = 同期を一時停止
+fab-counts = 待機中: { $imported } · 変更なし／スキップ: { $skipped } · 失敗: { $failed }
+fab-code-invalid = EpicのサインインページのauthorizationCodeまたはJSONを貼り付けてください。
+fab-signin-failed = Epicへのサインインに失敗しました。ページを開き直して新しいコードを取得してください。
+fab-sync-failed = Fabの同期を完了できませんでした。再試行します。接続を確認するか、もう一度サインインしてください。
+news-fab-sync-title = { fab-title }
+news-fab-sync-body = { fab-what }
+news-explorer-navigation-title = { explorer-title }
+news-explorer-navigation-body = 左＋右ボタンを押してドラッグで平行移動 · 実寸表示では、大きいモデルをより遠くから読み込みます。
+
+## Store account and catalog imports
+
+stores-itch = APIキーを使って所有するitch.ioのアセットパックをインポートします。ゲームとツールはスキップします。
+stores-catalog = この公開カタログを自動同期します。ダウンロード開始前にアセットの種類と最大解像度を選んでください。
+stores-blenderkit = BlenderKitのAPIキーを使ってブックマークしたモデルとHDRIをインポートします。有料アセットにはアカウントの利用権限が必要です。シーンとプロシージャルマテリアルはスキップします。
+stores-unity = Unity Asset Storeのキャッシュからダウンロード済みの.unitypackageファイルをインポートします。先にUnityで購入品をダウンロードしてください。Hoardは5分ごとにフォルダーを確認し、利用可能なアセットを取り込みます。
+stores-start = インポートを開始
+stores-invalid = APIキーとインポート設定を確認してください。
+stores-connect-failed = 接続できませんでした。APIキーとネットワーク接続を確認してください。
+stores-sync-failed = 同期を完了できませんでした。接続を確認するか、ストアに再接続してください。Hoardは再試行します。
+news-store-sync-title = Hoardで使えるストアが増えました
+news-store-sync-body = 設定 → 追加から、itch.ioの購入品、Poly HavenとambientCGのカタログ、BlenderKitのブックマーク、ダウンロード済みのUnityパッケージをインポートできます。

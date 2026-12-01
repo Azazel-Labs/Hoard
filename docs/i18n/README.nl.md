@@ -9,6 +9,8 @@
 [![Discord](https://img.shields.io/badge/discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/zf9ncS4EW)
 [![Demo](https://img.shields.io/badge/demo-try_it_online-e8a33d)](https://azazel-labs.github.io/Hoard/)
 
+**[Installatie](#installation)**
+
 [English](../../README.md)&nbsp;· [Afrikaans](README.af.md)&nbsp;· [Català](README.ca.md)&nbsp;· [Čeština](README.cs.md)&nbsp;· [Dansk](README.da.md)&nbsp;· [Deutsch](README.de.md)&nbsp;· [Ελληνικά](README.el.md)&nbsp;· [Español&nbsp;(Latinoamérica)](README.es-419.md)&nbsp;· [Español&nbsp;(España)](README.es-ES.md)&nbsp;· [Suomi](README.fi.md)&nbsp;· [Français](README.fr.md)&nbsp;· [Magyar](README.hu.md)&nbsp;· [Bahasa&nbsp;Indonesia](README.id.md)&nbsp;· [Italiano](README.it.md)&nbsp;· [日&#8288;本&#8288;語](README.ja.md)&nbsp;· [한&#8288;국&#8288;어](README.ko.md)&nbsp;· [Norsk&nbsp;bokmål](README.nb.md)&nbsp;· Nederlands&nbsp;· [Polski](README.pl.md)&nbsp;· [Português&nbsp;(Brasil)](README.pt-BR.md)&nbsp;· [Português&nbsp;(Portugal)](README.pt-PT.md)&nbsp;· [Română](README.ro.md)&nbsp;· [Русский](README.ru.md)&nbsp;· [Српски](README.sr-Cyrl.md)&nbsp;· [Svenska](README.sv.md)&nbsp;· [ไ&#8288;ท&#8288;ย](README.th.md)&nbsp;· [Türkçe](README.tr.md)&nbsp;· [Українська](README.uk.md)&nbsp;· [Tiếng&nbsp;Việt](README.vi.md)&nbsp;· [简&#8288;体&#8288;中&#8288;文](README.zh-Hans.md)&nbsp;· [繁&#8288;體&#8288;中&#8288;文](README.zh-Hant.md)
 
 </div>
@@ -143,7 +145,17 @@ van Glen Fox (CC BY 4.0), en mensen met hun motion capture van
 [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) (MIT).
 `node web/scripts/readme-images.mts` maakt deze afbeeldingen en de social card.</sub>
 
-## De desktop-app installeren
+<a id="installation"></a>
+
+## Installatie
+
+- [De desktop-app installeren](#desktop) (Windows, macOS, Linux)
+- [Installeren met Docker](#docker)
+- [Bouwen vanaf de broncode](../DEVELOPMENT.md#build-from-source)
+
+<a id="desktop"></a>
+
+### De desktop-app installeren
 
 Download hem van de [nieuwste release](https://github.com/Azazel-Labs/Hoard/releases/latest): de `-setup.exe` voor
 Windows, de `.dmg` voor macOS op een Mac met Apple-chip, de `.AppImage` of `.deb` voor Linux. Op Windows installeert hij
@@ -158,10 +170,11 @@ Daarna houdt hij zichzelf up-to-date, zonder dat je ergens op hoeft te klikken: 
 achtergrond gedownload en geïnstalleerd zodra je hem afsluit, dus de volgende keer dat je Hoard opent, is het de nieuwe
 versie. Een `.deb` werk je bij door de volgende te installeren.
 
-## Installeren met Docker
+<a id="docker"></a>
 
-Hoard wordt geleverd als één image voor amd64 en arm64: `ghcr.io/azazel-labs/hoard`. Sla dit op als `compose.yml`
-(het is [deploy/compose.yml](../../deploy/compose.yml)):
+### Installeren met Docker
+
+Sla dit op als `compose.yml`:
 
 ```yaml
 services:
@@ -190,75 +203,16 @@ geen chown nodig: Hoard neemt `/config` en `/cache` over en draait als de eigena
 Start het daarna:
 
 ```sh
-docker compose up -d        # open http://<host>:4627
+docker compose up -d
 ```
 
-Bij het eerste bezoek word je gevraagd een account aan te maken, waarna een korte installatie opent die vraagt waar je bibliotheek komt. Die stelt `/library` voor, het volume hierboven; kies
-dat en zet een pakket neer in het portaal. Meer locaties volgen later, via **Instellingen → Bibliotheeklocaties**:
+Open `http://<host>:4627`, maak je account aan, kies `/library` tijdens het instellen en voeg je eerste pakket toe.
 
-- **Een bibliotheek die Hoard zelf bewaart** krijgt kopieën van wat je uploadt of importeert. Bij elke bibliotheek
-  vink je aan welke soorten bestanden ze aanneemt (audio op de ene schijf, modellen op de andere), en één is de
-  opvanglocatie voor de rest. Wijzigen wat een locatie aanneemt, geldt voor nieuwe bestanden; **Opgeslagen bestanden
-  mee verplaatsen** verplaatst wat al is opgeslagen. **Verwijderen** verplaatst de bestanden van een locatie eerst
-  per soort naar de andere, en verwijdert de locatie zodra ze leeg is. Elk bestand wordt aan zijn hash getoetst
-  voordat de oude kopie wordt verwijderd. Een locatie waarvan de schijf weg is, kan toch worden verwijderd; de
-  bestanden ervan worden dan als ontbrekend getoond.
-- **Een bewaakte map** is een map met pakketten die je al hebt. Elke map daarin wordt een pakket, geïndexeerd waar
-  het staat. Hoard wijzigt, verplaatst of verwijdert daar nooit iets. Mount hem gerust alleen-lezen. Hoard doorzoekt
-  hem bij het opstarten en daarna elke 15 minuten (of als je op **Nu scannen** drukt), en pikt nieuwe mappen op,
-  bestanden die aan een pakket zijn toegevoegd of eruit zijn verwijderd, en pakketten waarvan de map weg is. Een map
-  die plotseling leeg of onbereikbaar is, wordt gezien als een schijf die niet is gemount, en de pakketten ervan
-  blijven bewaard. Een pakket waarvan de map ontbreekt, blijft drie dagen bewaard, met zijn tags en notities, voor
-  het geval de map terugkomt. Wat je definitief uit een bewaakt pakket verwijdert, blijft verwijderd als de map
-  opnieuw wordt gescand, ook al staan de bestanden er nog.
+[Docker + AI](../../deploy/compose.yml) · [Installation (English)](../INSTALLATION.md) · [Deployment (English)](../DEPLOYMENT.md)
 
-Een locatie is elke map die de server kan zien, dus mount hem in Docker eerst in de container.
+## Documentatie
 
-**Bijwerken.** De bovenbalk toont een badge als er een nieuwere release is. Voer
-`docker compose pull && docker compose up -d` uit om die binnen te halen; Hoard werkt bij het starten zijn database
-bij en bewaart eerst een kopie in `/config/backups`. Wijzig de image-tag in `:1.3` om alleen patchreleases te krijgen.
-Om automatisch bij te werken zonder dat Hoard midden in een upload herstart, geef je
-**Instellingen → Onderhoud → Updates** een adres om aan te roepen: Hoard roept het aan zodra er een release uit is en
-er niets gebeurt (de HTTP-API van Watchtower, een Portainer-webhook, een script; zie
-[docs/DEPLOYMENT.md](../DEPLOYMENT.md#updating)).
-
-**GPU (optioneel).** Hoard rendert miniaturen van 3D-modellen op de GPU als het er een ziet, en in software als dat
-niet zo is. De pakkettenpagina laat zien welke van de twee (`GPU: ...` of `No GPU found`). Om de GPU door te geven,
-voeg je de overlay voor je hardware toe:
-
-```sh
-# NVIDIA: needs the NVIDIA driver and the NVIDIA Container Toolkit on the host
-docker compose -f compose.yml -f compose.gpu-nvidia.yml up -d
-
-# Intel or AMD, including integrated graphics: needs /dev/dri on the host
-echo "RENDER_GID=$(getent group render | cut -d: -f3)" >> .env
-docker compose -f compose.yml -f compose.gpu-dri.yml up -d
-```
-
-Beide overlays vind je in [deploy/](../../deploy/). Ze zetten ook de lokale modelserver (AI-tagging) op de GPU.
-Bestanden op een NAS, S3-opslag, toegang op afstand via Cloudflare of Tailscale, en back-ups worden behandeld in
-[docs/DEPLOYMENT.md](../DEPLOYMENT.md).
-
-## Bouwen vanaf de broncode
-
-```sh
-# Server (stable Rust via rust-toolchain.toml, MSRV 1.100; rustup installs it automatically)
-cargo build --release
-(cd web && npm ci && npm run build)
-./target/release/hoardd                      # http://127.0.0.1:4627
-
-# Try it with a generated sample pack (textures, PBR set, sprites, audio, glTF/OBJ/GLB models, CC0 license)
-python3 tools/make_sample_pack.py /tmp/sample       # needs Pillow + numpy; ffmpeg optional
-./target/release/hoard --token <token> upload /tmp/sample/forest-starter-kit.zip   # make the token in Settings → Account
-```
-
-Of zet de zip neer in het portaal.
-
-## De rest van deze README
-
-Wat er met een pakket gebeurt, assets in een engine krijgen, Unreal-pakketten, zoeken, vermeldingen, MCP, opslag,
-HTTPS, configuratie, beveiliging, accounts, de API en feiten en cijfers worden beschreven in de
-[Engelse README](../../README.md).
+[Reference (English)](../REFERENCE.md) · [Installation (English)](../INSTALLATION.md) · [API (English)](../API.md) · [Development (English)](../DEVELOPMENT.md) · [Store sync (English)](../STORE-SYNC.md)
 
 ## Vertalingen
 

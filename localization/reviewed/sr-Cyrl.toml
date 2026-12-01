@@ -1,8 +1,8 @@
 version = 2
 
 [readme]
-source = "9c5579e0a0f25d243f31b6d418a793f05c8008125fad2789d97d966f12f83173"
-translation = "aa7528fad29124c54401065e7e74f0434c4da8e7dd1984e4e8320e6135671afa"
+source = "a45f04f33cd1c2aa2db2c7dee90eb4bea912c9879aa870c747efbb2004708b2d"
+translation = "917e96fcf8d65a083a73801f0b517b880801ba1341bf49810916a4e2a88ed37c"
 
 [messages.about-blender]
 source = "Converts 3D models and makes their thumbnails."
@@ -5544,8 +5544,8 @@ source = "true size"
 translation = "стварна величина"
 
 [messages.explorer-keys-mouse]
-source = "Click to select · drag to look · middle-drag to pan · Alt-drag to orbit · scroll to move, with the right button held to change speed · double-click to frame"
-translation = "Клик за избор · превлачење за разгледање · превлачење средњим тастером за померање · Alt и превлачење за кружење · скроловање за кретање, уз држање десног тастера за промену брзине · двоклик за уклапање"
+source = "Click to select · drag to look · middle-drag to pan · Alt-drag to orbit · scroll to move, with the right button held to change speed · double-click to frame · Left + right drag to pan"
+translation = "Клик за избор · превлачење за разгледање · превлачење средњим тастером за померање · Alt и превлачење за кружење · скроловање за кретање, уз држање десног тастера за промену брзине · двоклик за уклапање · Превлачите левим + десним тастером за померање"
 
 [messages.explorer-open]
 source = "Open"
@@ -5578,6 +5578,46 @@ translation = "Стварна величина"
 [messages.explorer-true-size-title]
 source = "Show each model at its real size in meters, up to 24 m, instead of fitted to its square (T)"
 translation = "Прикажи сваки модел у стварној величини у метрима, до 24 m, уместо уклопљеног у своје поље (T)"
+
+[messages.fab-code-invalid]
+source = "Paste the authorizationCode or the JSON from Epic’s sign-in page."
+translation = "Налепите authorizationCode или JSON са Epic странице за пријаву."
+
+[messages.fab-counts]
+source = "Queued: { $imported } · Unchanged/skipped: { $skipped } · Failed: { $failed }"
+translation = "На чекању: { $imported } · Непромењено/прескочено: { $skipped } · Неуспело: { $failed }"
+
+[messages.fab-login]
+source = "Sign in with Epic"
+translation = "Пријави се преко Epic-а"
+
+[messages.fab-paste]
+source = "Paste Epic’s JSON or authorization code here. Finishing connects this library to your account and starts downloads."
+translation = "Налепите Epic JSON или код за ауторизацију овде. Завршетак повезује ову библиотеку са налогом и покреће преузимања."
+
+[messages.fab-pause]
+source = "Pause sync"
+translation = "Паузирај синхронизацију"
+
+[messages.fab-signin-failed]
+source = "Epic sign-in failed. Open the sign-in page again for a fresh code."
+translation = "Epic пријава није успела. Поново отворите страницу за нови код."
+
+[messages.fab-sync]
+source = "Sync now"
+translation = "Синхронизуј сада"
+
+[messages.fab-sync-failed]
+source = "Fab sync could not finish. It will retry; check your connection or sign in again."
+translation = "Fab синхронизација није завршена. Покушаће се поново; проверите везу или се поново пријавите."
+
+[messages.fab-title]
+source = "Fab library sync"
+translation = "Синхронизација Fab библиотеке"
+
+[messages.fab-what]
+source = "Automatically import your Fab Unreal library. Native conversion and hoard unreal-worker keep portable assets; Blueprints and levels are skipped."
+translation = "Аутоматски увози вашу Unreal библиотеку са Fab-а. Уграђена конверзија и hoard unreal-worker задржавају преносиве ресурсе; Blueprint-и и нивои се прескачу."
 
 [messages.folders-browse]
 source = "Browse…"
@@ -8207,6 +8247,46 @@ translation = "Модели се приказују као сличице до 1
 source = "The mesh explorer sees farther"
 translation = "Истраживач мрежа види даље"
 
+[messages.news-explorer-navigation-body]
+source = "Left + right drag to pan · In true size, larger models load from farther away."
+translation = "Превлачите левим + десним тастером за померање · У стварној величини, већи модели се учитавају са веће удаљености."
+
+[messages.news-explorer-navigation-title]
+source = """
+{ explorer-title }
+
+# reference explorer-title
+Mesh explorer"""
+translation = """
+{ explorer-title }
+
+# reference explorer-title
+Истраживач мрежа"""
+
+[messages.news-fab-sync-body]
+source = """
+{ fab-what }
+
+# reference fab-what
+Automatically import your Fab Unreal library. Native conversion and hoard unreal-worker keep portable assets; Blueprints and levels are skipped."""
+translation = """
+{ fab-what }
+
+# reference fab-what
+Аутоматски увози вашу Unreal библиотеку са Fab-а. Уграђена конверзија и hoard unreal-worker задржавају преносиве ресурсе; Blueprint-и и нивои се прескачу."""
+
+[messages.news-fab-sync-title]
+source = """
+{ fab-title }
+
+# reference fab-title
+Fab library sync"""
+translation = """
+{ fab-title }
+
+# reference fab-title
+Синхронизација Fab библиотеке"""
+
 [messages.news-got-it]
 source = "Got it"
 translation = "Важи"
@@ -8309,6 +8389,14 @@ translation = "Недавно виђено"
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"
 translation = "Не истичи новине"
+
+[messages.news-store-sync-body]
+source = "Import itch.io purchases, Poly Haven and ambientCG catalogs, BlenderKit bookmarks, and downloaded Unity packages from Settings → Adding."
+translation = "Увезите itch.io куповине, Poly Haven и ambientCG каталоге, BlenderKit обележиваче и преузете Unity пакете из Подешавања → Додавање."
+
+[messages.news-store-sync-title]
+source = "More stores in Hoard"
+translation = "Још продавница у Hoard-у"
 
 [messages.news-tag-lookalikes-body]
 source = "Tags that seem to be the same one, such as a plural, words run together, a letter out or a bare word and its namespaced twin, are listed to merge or mark as different."
@@ -12612,6 +12700,38 @@ translation = "Датотеке у више пакета или назване �
 [messages.storefiles-yours]
 source = "Yours"
 translation = "Ваш"
+
+[messages.stores-blenderkit]
+source = "Import your bookmarked models and HDRIs using your BlenderKit API key. Paid assets require access on your account; scenes and procedural materials are skipped."
+translation = "Увезите моделе и HDRI из обележивача помоћу BlenderKit API кључа. Плаћени ресурси захтевају приступ на вашем налогу; сцене и процедурални материјали се прескачу."
+
+[messages.stores-catalog]
+source = "Sync this public catalog automatically. Choose asset types and a maximum resolution before starting downloads."
+translation = "Аутоматски синхронизујте овај јавни каталог. Пре преузимања изаберите врсте ресурса и највећу резолуцију."
+
+[messages.stores-connect-failed]
+source = "Could not connect. Check your API key and network connection."
+translation = "Повезивање није успело. Проверите API кључ и мрежну везу."
+
+[messages.stores-invalid]
+source = "Check the API key and import options."
+translation = "Проверите API кључ и опције увоза."
+
+[messages.stores-itch]
+source = "Import owned itch.io asset packs using your API key. Games and tools are skipped."
+translation = "Увезите пакете ресурса које поседујете на itch.io помоћу API кључа. Игре и алати се прескачу."
+
+[messages.stores-start]
+source = "Start importing"
+translation = "Покрени увоз"
+
+[messages.stores-sync-failed]
+source = "Sync could not finish. Check the connection or reconnect the store; Hoard will retry."
+translation = "Синхронизација није завршена. Проверите везу или поново повежите продавницу; Hoard ће покушати поново."
+
+[messages.stores-unity]
+source = "Import downloaded .unitypackage files from Unity’s Asset Store cache. Download purchases in Unity first; Hoard checks this folder every five minutes and keeps usable assets."
+translation = "Увезите преузете .unitypackage датотеке из кеша Unity Asset Store-а. Прво преузмите куповине у Unity-ју; Hoard проверава фасциклу сваких пет минута и задржава употребљиве ресурсе."
 
 [messages.tag-accept]
 source = "Keep tag { $tag }"

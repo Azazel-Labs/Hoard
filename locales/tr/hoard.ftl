@@ -2109,7 +2109,7 @@ explorer-hud-far-title = Ayrıntılı modeller, sunucunun yaptığı daha basit 
 explorer-hud-memory = ~{ $mb } MB
 explorer-hud-speed = Hız { $speed } m/s
 explorer-hud-fps = { $fps } fps
-explorer-keys-mouse = Seçmek için tıklayın · bakmak için sürükleyin · kaydırmak için orta tuşla sürükleyin · yörünge için Alt ile sürükleyin · ilerlemek için tekerleği çevirin, hızı değiştirmek için sağ tuşu basılı tutun · sığdırmak için çift tıklayın
+explorer-keys-mouse = Seçmek için tıklayın · bakmak için sürükleyin · kaydırmak için orta tuşla sürükleyin · yörünge için Alt ile sürükleyin · ilerlemek için tekerleği çevirin, hızı değiştirmek için sağ tuşu basılı tutun · sığdırmak için çift tıklayın · Kaydırmak için sol + sağ tuşla sürükleyin
 explorer-key-fly = uç
 explorer-key-down-up = aşağı, yukarı
 explorer-key-faster = daha hızlı
@@ -3707,3 +3707,33 @@ error-github-no-app = Bu sunucuda oturum açmak için bir GitHub uygulaması yok
 error-github-unreachable = GitHub’a ulaşılamıyor.
 # $reason is GitHub's own explanation, in English.
 error-github-refused = GitHub oturum açmayı reddetti: { $reason }
+
+## Fab account sync
+
+fab-title = Fab kitaplığı eşitleme
+fab-what = Fab Unreal kitaplığınızı otomatik olarak içe aktarır. Yerel dönüştürme ve hoard unreal-worker taşınabilir varlıkları korur; Blueprint ve seviyeler atlanır.
+fab-login = Epic ile giriş yap
+fab-paste = Epic JSON yanıtını veya yetkilendirme kodunu buraya yapıştırın. Tamamlamak bu kitaplığı hesabınıza bağlar ve indirmeleri başlatır.
+fab-sync = Şimdi eşitle
+fab-pause = Eşitlemeyi duraklat
+fab-counts = Kuyrukta: { $imported } · Değişmedi/atlandı: { $skipped } · Başarısız: { $failed }
+fab-code-invalid = Epic giriş sayfasındaki authorizationCode değerini veya JSON yanıtını yapıştırın.
+fab-signin-failed = Epic girişi başarısız. Yeni bir kod için giriş sayfasını yeniden açın.
+fab-sync-failed = Fab eşitlemesi tamamlanamadı. Yeniden denenecek; bağlantınızı kontrol edin veya tekrar giriş yapın.
+news-fab-sync-title = { fab-title }
+news-fab-sync-body = { fab-what }
+news-explorer-navigation-title = { explorer-title }
+news-explorer-navigation-body = Kaydırmak için sol + sağ tuşla sürükleyin · Gerçek boyutta, daha büyük modeller daha uzaktan yüklenir.
+
+## Store account and catalog imports
+
+stores-itch = Sahip olduğunuz itch.io varlık paketlerini API anahtarınızla içe aktarın. Oyunlar ve araçlar atlanır.
+stores-catalog = Bu herkese açık kataloğu otomatik eşitleyin. İndirmeden önce varlık türlerini ve en yüksek çözünürlüğü seçin.
+stores-blenderkit = Yer imlerinize eklediğiniz modelleri ve HDRI’ları BlenderKit API anahtarınızla içe aktarın. Ücretli varlıklar hesabınızda erişim gerektirir; sahneler ve prosedürel malzemeler atlanır.
+stores-unity = Unity Asset Store önbelleğindeki indirilmiş .unitypackage dosyalarını içe aktarın. Önce satın aldıklarınızı Unity’de indirin; Hoard klasörü beş dakikada bir kontrol eder ve kullanılabilir varlıkları tutar.
+stores-start = İçe aktarmayı başlat
+stores-invalid = API anahtarını ve içe aktarma seçeneklerini kontrol edin.
+stores-connect-failed = Bağlanılamadı. API anahtarınızı ve ağ bağlantınızı kontrol edin.
+stores-sync-failed = Eşitleme tamamlanamadı. Bağlantıyı kontrol edin veya mağazayı yeniden bağlayın; Hoard tekrar deneyecek.
+news-store-sync-title = Hoard’da daha fazla mağaza
+news-store-sync-body = Ayarlar → Ekleme bölümünden itch.io satın alımlarını, Poly Haven ve ambientCG kataloglarını, BlenderKit yer imlerini ve indirilmiş Unity paketlerini içe aktarın.

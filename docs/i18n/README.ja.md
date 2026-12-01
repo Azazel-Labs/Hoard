@@ -9,6 +9,8 @@
 [![Discord](https://img.shields.io/badge/discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/zf9ncS4EW)
 [![Demo](https://img.shields.io/badge/demo-try_it_online-e8a33d)](https://azazel-labs.github.io/Hoard/)
 
+**[インストール](#installation)**
+
 [English](../../README.md)&nbsp;· [Afrikaans](README.af.md)&nbsp;· [Català](README.ca.md)&nbsp;· [Čeština](README.cs.md)&nbsp;· [Dansk](README.da.md)&nbsp;· [Deutsch](README.de.md)&nbsp;· [Ελληνικά](README.el.md)&nbsp;· [Español&nbsp;(Latinoamérica)](README.es-419.md)&nbsp;· [Español&nbsp;(España)](README.es-ES.md)&nbsp;· [Suomi](README.fi.md)&nbsp;· [Français](README.fr.md)&nbsp;· [Magyar](README.hu.md)&nbsp;· [Bahasa&nbsp;Indonesia](README.id.md)&nbsp;· [Italiano](README.it.md)&nbsp;· 日&#8288;本&#8288;語&nbsp;· [한&#8288;국&#8288;어](README.ko.md)&nbsp;· [Norsk&nbsp;bokmål](README.nb.md)&nbsp;· [Nederlands](README.nl.md)&nbsp;· [Polski](README.pl.md)&nbsp;· [Português&nbsp;(Brasil)](README.pt-BR.md)&nbsp;· [Português&nbsp;(Portugal)](README.pt-PT.md)&nbsp;· [Română](README.ro.md)&nbsp;· [Русский](README.ru.md)&nbsp;· [Српски](README.sr-Cyrl.md)&nbsp;· [Svenska](README.sv.md)&nbsp;· [ไ&#8288;ท&#8288;ย](README.th.md)&nbsp;· [Türkçe](README.tr.md)&nbsp;· [Українська](README.uk.md)&nbsp;· [Tiếng&nbsp;Việt](README.vi.md)&nbsp;· [简&#8288;体&#8288;中&#8288;文](README.zh-Hans.md)&nbsp;· [繁&#8288;體&#8288;中&#8288;文](README.zh-Hant.md)
 
 </div>
@@ -147,7 +149,17 @@ Flight Helmet は [Khronos glTF サンプル](https://github.com/KhronosGroup/gl
 [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox)（MIT）の人物とそのモーションキャプチャも使っています。
 これらの画像とソーシャルカードは `node web/scripts/readme-images.mts` で作成しています。</sub>
 
-## デスクトップアプリをインストール
+<a id="installation"></a>
+
+## インストール
+
+- [デスクトップアプリをインストール](#desktop) (Windows, macOS, Linux)
+- [Docker でインストール](#docker)
+- [ソースからビルド](../DEVELOPMENT.md#build-from-source)
+
+<a id="desktop"></a>
+
+### デスクトップアプリをインストール
 
 [最新リリース](https://github.com/Azazel-Labs/Hoard/releases/latest) からダウンロードしてください。
 Windows は `-setup.exe`、Apple シリコン搭載 Mac の macOS は `.dmg`、Linux は `.AppImage` または `.deb` です。
@@ -164,10 +176,11 @@ macOS ではアプリを初めて開く前に確認が表示されます（シ�
 次に Hoard を開いたときには新しいバージョンになっています。
 `.deb` は次のバージョンをインストールすると更新されます。
 
-## Docker でインストール
+<a id="docker"></a>
 
-Hoard は amd64 と arm64 向けの 1 つのイメージ `ghcr.io/azazel-labs/hoard` として提供されています。次の内容を `compose.yml` として保存してください（
-[deploy/compose.yml](../../deploy/compose.yml) と同じものです）:
+### Docker でインストール
+
+以下を `compose.yml` として保存します。
 
 ```yaml
 services:
@@ -195,68 +208,16 @@ volumes:
 それから起動します:
 
 ```sh
-docker compose up -d        # open http://<host>:4627
+docker compose up -d
 ```
 
-最初にアクセスするとアカウントの作成を求められ、続いてライブラリの置き場所を尋ねる短いセットアップが開きます。上のボリュームである `/library` が提案されるので、
-それを選び、ポータルにパックをドロップしてください。保存場所は後から **設定 → ライブラリの保存場所** で追加できます:
+`http://<host>:4627` を開き、アカウントを作成し、セットアップで `/library` を選んで最初のパックを追加してください。
 
-- **Hoard が管理するライブラリ** には、アップロードやインポートしたもののコピーが入ります。それぞれ受け取るファイルの種類にチェックを入れ
-  （オーディオはこのディスク、モデルはあのディスク）、1 つが残りを受け取る受け皿になります。保存場所が受け取る種類の変更は
-  新しいファイルに適用されます。**保存済みのファイルを合わせて移動** を押すと、すでに保存されているものが移動します。**削除** は、まず保存場所の
-  ファイルを種類ごとにほかの保存場所へ移し、空になったら削除します。古いコピーを削除する前に、各ファイルをハッシュで
-  確認します。ディスクがなくなった保存場所もそのまま削除でき、その場合ファイルは見つからないものとして表示されます。
-- **監視フォルダー** は、すでに持っているパックのフォルダーです。中の各フォルダーがパックになり、その場で
-  インデックスされます。Hoard はそこにあるものを一切変更、移動、削除しません。読み取り専用でマウントしてもかまいません。Hoard は起動時と
-  その後 15 分ごとに（または **今すぐスキャン** を押したときに）中を調べ、新しいフォルダー、パックに追加された、またはパックから
-  削除されたファイル、フォルダーがなくなったパックを拾います。突然空になったフォルダーや到達できなくなったフォルダーは、
-  マウントされていないディスクとみなされ、そのパックは保持されます。フォルダーが見つからないパックは、フォルダーが戻ってくる場合に備えて、
-  タグやメモとともに 3 日間保持されます。監視パックから完全に削除したものは、ファイルがまだ残っていても、
-  フォルダーを再スキャンしたときに削除されたままになります。
+[Docker + AI](../../deploy/compose.yml) · [Installation (English)](../INSTALLATION.md) · [Deployment (English)](../DEPLOYMENT.md)
 
-保存場所はサーバーから見える任意のフォルダーです。そのため Docker では、まずコンテナーにマウントしてください。
+## ドキュメント
 
-**更新。** 新しいリリースがあると、ヘッダーにバッジが表示されます。`docker compose pull && docker compose up -d`
-を実行すると更新できます。Hoard は起動時にデータベースをアップグレードし、その前に `/config/backups` にコピーを保存します。パッチリリースだけを受け取るには、イメージのタグを
-`:1.3` に変更してください。アップロードの途中で Hoard を再起動せずに自動で更新するには、
-**設定 → メンテナンス → 更新** に呼び出すアドレスを指定してください。リリースが出て何も処理していないときに、Hoard がそれを呼び出します
-（Watchtower の HTTP API、Portainer の Webhook、スクリプトなど。[docs/DEPLOYMENT.md](../DEPLOYMENT.md#updating) を参照）。
-
-**GPU（任意）。** Hoard は、GPU が見えるときは GPU で、見えないときはソフトウェアで 3D モデルのサムネイルを描画します。
-どちらを使っているかはパックのページに表示されます（`GPU: ...` または `No GPU found`）。GPU を渡すには、お使いの
-ハードウェア用のオーバーレイを追加します:
-
-```sh
-# NVIDIA: needs the NVIDIA driver and the NVIDIA Container Toolkit on the host
-docker compose -f compose.yml -f compose.gpu-nvidia.yml up -d
-
-# Intel or AMD, including integrated graphics: needs /dev/dri on the host
-echo "RENDER_GID=$(getent group render | cut -d: -f3)" >> .env
-docker compose -f compose.yml -f compose.gpu-dri.yml up -d
-```
-
-どちらのオーバーレイも [deploy/](../../deploy/) から入手できます。これらはローカルのモデルサーバー（AI タグ付け）も GPU で動かします。NAS 上のファイル、S3 ストレージ、Cloudflare
-や Tailscale を通したリモートアクセス、バックアップについては [docs/DEPLOYMENT.md](../DEPLOYMENT.md) で説明しています。
-
-## ソースからビルド
-
-```sh
-# Server (stable Rust via rust-toolchain.toml, MSRV 1.100; rustup installs it automatically)
-cargo build --release
-(cd web && npm ci && npm run build)
-./target/release/hoardd                      # http://127.0.0.1:4627
-
-# Try it with a generated sample pack (textures, PBR set, sprites, audio, glTF/OBJ/GLB models, CC0 license)
-python3 tools/make_sample_pack.py /tmp/sample       # needs Pillow + numpy; ffmpeg optional
-./target/release/hoard --token <token> upload /tmp/sample/forest-starter-kit.zip   # make the token in Settings → Account
-```
-
-または、zip をポータルにドロップしてください。
-
-## この README の続き
-
-パックに起きること、アセットをエンジンに取り込む方法、Unreal パック、検索、クレジット、MCP、ストレージ、HTTPS、
-構成、セキュリティ、アカウント、API、ファクトと数値については、[英語の README](../../README.md) で説明しています。
+[Reference (English)](../REFERENCE.md) · [Installation (English)](../INSTALLATION.md) · [API (English)](../API.md) · [Development (English)](../DEVELOPMENT.md) · [Store sync (English)](../STORE-SYNC.md)
 
 ## 翻訳
 

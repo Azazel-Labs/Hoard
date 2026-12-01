@@ -9,6 +9,8 @@
 [![Discord](https://img.shields.io/badge/discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/zf9ncS4EW)
 [![Demo](https://img.shields.io/badge/demo-try_it_online-e8a33d)](https://azazel-labs.github.io/Hoard/)
 
+**[安裝](#installation)**
+
 [English](../../README.md)&nbsp;· [Afrikaans](README.af.md)&nbsp;· [Català](README.ca.md)&nbsp;· [Čeština](README.cs.md)&nbsp;· [Dansk](README.da.md)&nbsp;· [Deutsch](README.de.md)&nbsp;· [Ελληνικά](README.el.md)&nbsp;· [Español&nbsp;(Latinoamérica)](README.es-419.md)&nbsp;· [Español&nbsp;(España)](README.es-ES.md)&nbsp;· [Suomi](README.fi.md)&nbsp;· [Français](README.fr.md)&nbsp;· [Magyar](README.hu.md)&nbsp;· [Bahasa&nbsp;Indonesia](README.id.md)&nbsp;· [Italiano](README.it.md)&nbsp;· [日&#8288;本&#8288;語](README.ja.md)&nbsp;· [한&#8288;국&#8288;어](README.ko.md)&nbsp;· [Norsk&nbsp;bokmål](README.nb.md)&nbsp;· [Nederlands](README.nl.md)&nbsp;· [Polski](README.pl.md)&nbsp;· [Português&nbsp;(Brasil)](README.pt-BR.md)&nbsp;· [Português&nbsp;(Portugal)](README.pt-PT.md)&nbsp;· [Română](README.ro.md)&nbsp;· [Русский](README.ru.md)&nbsp;· [Српски](README.sr-Cyrl.md)&nbsp;· [Svenska](README.sv.md)&nbsp;· [ไ&#8288;ท&#8288;ย](README.th.md)&nbsp;· [Türkçe](README.tr.md)&nbsp;· [Українська](README.uk.md)&nbsp;· [Tiếng&nbsp;Việt](README.vi.md)&nbsp;· [简&#8288;体&#8288;中&#8288;文](README.zh-Hans.md)&nbsp;· 繁&#8288;體&#8288;中&#8288;文
 
 </div>
@@ -103,7 +105,17 @@ Hoard 會離線自動為一切加上標籤：`tileable`、`res:2k`、`poly:low`�
 
 <sub>示範素材庫中大多是 CC0 作品：模型來自 [Poly Haven](https://polyhaven.com)（glTF 與 USD），掃描模型來自 [NASA](https://science.nasa.gov/resource/mars-perseverance-rover-3d-model/) 與 [史密森尼學會](https://3d.si.edu)，Flight Helmet 來自 [Khronos glTF 範例](https://github.com/KhronosGroup/glTF-Sample-Assets)，表面材質來自 [ambientCG](https://ambientcg.com)，聲音、精靈圖表與字型來自 [Kenney](https://kenney.nl)，動畫角色來自 [Quaternius](https://quaternius.com)。另有 Glen Fox 的 [Littlest Tokyo](https://www.artstation.com/artwork/1AGwX)（CC BY 4.0），以及來自 [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) 的人物與他們的動作捕捉資料（MIT）。這些圖片與社群預覽卡是由 `node web/scripts/readme-images.mts` 產生的。</sub>
 
-## 安裝桌面應用程式
+<a id="installation"></a>
+
+## 安裝
+
+- [安裝桌面應用程式](#desktop) (Windows, macOS, Linux)
+- [使用 Docker 安裝](#docker)
+- [從原始碼建置](../DEVELOPMENT.md#build-from-source)
+
+<a id="desktop"></a>
+
+### 安裝桌面應用程式
 
 從[最新版本](https://github.com/Azazel-Labs/Hoard/releases/latest)下載：Windows 用 `-setup.exe`，Apple 晶片的 macOS 用 `.dmg`，Linux 用 `.AppImage` 或 `.deb`。在 Windows 上，它只會為你一個人安裝，不需要系統管理員權限。安裝程式尚未經過 Apple 或 Microsoft 簽署，因此 Windows 會在執行安裝程式前詢問（其他資訊 → 仍要執行），macOS 則會在第一次開啟應用程式前詢問（系統設定 → 隱私權與安全性 → 強制打開）。
 
@@ -111,10 +123,11 @@ Hoard 會離線自動為一切加上標籤：`tileable`、`res:2k`、`poly:low`�
 
 之後它會自動保持最新，什麼都不用點：新版本會在背景下載，並在你結束應用程式時安裝，下次開啟 Hoard 時就已經是新版本了。`.deb` 則要安裝下一版來更新。
 
-## 使用 Docker 安裝
+<a id="docker"></a>
 
-Hoard 以單一映像檔發布，支援 amd64 與 arm64：`ghcr.io/azazel-labs/hoard`。將以下內容儲存為 `compose.yml`（也就是
-[deploy/compose.yml](../../deploy/compose.yml)）：
+### 使用 Docker 安裝
+
+將以下內容儲存為 `compose.yml`：
 
 ```yaml
 services:
@@ -141,53 +154,16 @@ volumes:
 接著啟動它：
 
 ```sh
-docker compose up -d        # open http://<host>:4627
+docker compose up -d
 ```
 
-第一次造訪時會請你建立帳號，然後開啟簡短的設定流程，詢問你的素材庫要放在哪裡。它會建議 `/library`，也就是上面的磁碟區；選擇它，然後把素材包拖放到入口網頁上即可。之後可以在 **設定 → 素材庫位置** 中新增更多位置：
+開啟 `http://<host>:4627`，建立帳號，在設定中選擇 `/library`，然後新增第一個資產包。
 
-- **由 Hoard 保管的素材庫** 會存放你上傳或匯入的檔案副本。每個素材庫會勾選它接收的檔案種類（例如音訊放在一個磁碟、模型放在另一個），其中一個是接收其餘所有檔案的位置。變更位置接收的種類只會套用到新檔案；**移動已儲存的檔案以符合設定** 則會移動已經儲存的檔案。**移除** 會先依種類將該位置的檔案移到其他位置，等它清空後再將它移除。每個檔案在刪除舊副本之前，都會先以雜湊值檢查。磁碟已經不在的位置仍然可以移除，之後它的檔案會顯示為遺失。
-- **監看資料夾** 是你已經擁有的素材包資料夾。其中的每個資料夾都會成為一個素材包，並在原位置建立索引。Hoard 絕不會變更、移動或刪除其中的任何內容。你也可以用唯讀方式掛載它。Hoard 會在啟動時以及之後每 15 分鐘（或在你按下 **立即掃描** 時）檢查它，找出新的資料夾、加入素材包或從素材包移除的檔案，以及資料夾已經不在的素材包。突然變空或無法存取的資料夾會被視為尚未掛載的磁碟，其中的素材包會保留。資料夾遺失的素材包會連同標籤與筆記保留三天，以防資料夾再次出現。你從監看素材包中永久刪除的任何內容，在重新掃描資料夾時仍會維持刪除狀態，即使它的檔案仍在原處。
+[Docker + AI](../../deploy/compose.yml) · [Installation (English)](../INSTALLATION.md) · [Deployment (English)](../DEPLOYMENT.md)
 
-位置可以是伺服器能看到的任何資料夾，因此在 Docker 中，請先將它掛載到容器中。
+## 文件
 
-**更新。** 有較新的版本時，頂端列會顯示標記。執行 `docker compose pull && docker compose up -d`
-即可更新；Hoard 會在啟動時升級資料庫，並先在 `/config/backups` 中儲存一份副本。將映像檔標籤改為
-`:1.3` 就只會取得修補版本。若要自動更新，又不想讓 Hoard 在上傳途中重新啟動，請在
-**設定 → 維護 → 更新** 中提供一個要呼叫的網址：Hoard 會在新版本推出且沒有任何工作進行時呼叫它（Watchtower 的 HTTP API、Portainer webhook、指令碼；請參閱 [docs/DEPLOYMENT.md](../DEPLOYMENT.md#updating)）。
-
-**GPU（選用）。** Hoard 能看到 GPU 時會用 GPU 算繪 3D 模型縮圖，看不到時則使用軟體算繪。素材包頁面會顯示使用的是哪一種（`GPU: ...` 或 `No GPU found`）。若要將 GPU 傳遞給容器，請加上適合你硬體的覆疊檔：
-
-```sh
-# NVIDIA: needs the NVIDIA driver and the NVIDIA Container Toolkit on the host
-docker compose -f compose.yml -f compose.gpu-nvidia.yml up -d
-
-# Intel or AMD, including integrated graphics: needs /dev/dri on the host
-echo "RENDER_GID=$(getent group render | cut -d: -f3)" >> .env
-docker compose -f compose.yml -f compose.gpu-dri.yml up -d
-```
-
-兩個覆疊檔都可以從 [deploy/](../../deploy/) 取得。它們也會讓本機模型伺服器（AI 標記）使用 GPU。將檔案放在 NAS 或 S3 儲存空間、透過 Cloudflare
-或 Tailscale 遠端存取，以及備份等內容，都在 [docs/DEPLOYMENT.md](../DEPLOYMENT.md) 中說明。
-
-## 從原始碼建置
-
-```sh
-# Server (stable Rust via rust-toolchain.toml, MSRV 1.100; rustup installs it automatically)
-cargo build --release
-(cd web && npm ci && npm run build)
-./target/release/hoardd                      # http://127.0.0.1:4627
-
-# Try it with a generated sample pack (textures, PBR set, sprites, audio, glTF/OBJ/GLB models, CC0 license)
-python3 tools/make_sample_pack.py /tmp/sample       # needs Pillow + numpy; ffmpeg optional
-./target/release/hoard --token <token> upload /tmp/sample/forest-starter-kit.zip   # make the token in Settings → Account
-```
-
-或者直接將 zip 拖放到入口網頁上。
-
-## 本 README 的其餘內容
-
-素材包會經過哪些處理、如何將素材匯入引擎、Unreal 素材包、搜尋、致謝名單、MCP、儲存空間、HTTPS、組態設定、安全性、帳號、API 與概況數據等內容，都在[英文版 README](../../README.md) 中說明。
+[Reference (English)](../REFERENCE.md) · [Installation (English)](../INSTALLATION.md) · [API (English)](../API.md) · [Development (English)](../DEVELOPMENT.md) · [Store sync (English)](../STORE-SYNC.md)
 
 ## 翻譯
 

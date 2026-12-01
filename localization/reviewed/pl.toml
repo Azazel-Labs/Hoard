@@ -1,8 +1,8 @@
 version = 2
 
 [readme]
-source = "9c5579e0a0f25d243f31b6d418a793f05c8008125fad2789d97d966f12f83173"
-translation = "fb52688de9a488c61479bef43877f6c3f8336c188e14ba6ef75571fe2d6664be"
+source = "a45f04f33cd1c2aa2db2c7dee90eb4bea912c9879aa870c747efbb2004708b2d"
+translation = "81aa887fe5c5bfd29ef5389446a8a69251e73841830197d85292c59f7a9b2556"
 
 [messages.about-blender]
 source = "Converts 3D models and makes their thumbnails."
@@ -5605,8 +5605,8 @@ source = "true size"
 translation = "rzeczywisty rozmiar"
 
 [messages.explorer-keys-mouse]
-source = "Click to select · drag to look · middle-drag to pan · Alt-drag to orbit · scroll to move, with the right button held to change speed · double-click to frame"
-translation = "Kliknięcie zaznacza · przeciąganie rozgląda się · przeciąganie środkowym przyciskiem przesuwa · Alt i przeciąganie krąży · przewijanie porusza, z wciśniętym prawym przyciskiem zmienia prędkość · dwuklik kadruje"
+source = "Click to select · drag to look · middle-drag to pan · Alt-drag to orbit · scroll to move, with the right button held to change speed · double-click to frame · Left + right drag to pan"
+translation = "Kliknięcie zaznacza · przeciąganie rozgląda się · przeciąganie środkowym przyciskiem przesuwa · Alt i przeciąganie krąży · przewijanie porusza, z wciśniętym prawym przyciskiem zmienia prędkość · dwuklik kadruje · Przeciągaj lewym + prawym przyciskiem, aby przesuwać"
 
 [messages.explorer-open]
 source = "Open"
@@ -5639,6 +5639,46 @@ translation = "Rzeczywisty rozmiar"
 [messages.explorer-true-size-title]
 source = "Show each model at its real size in meters, up to 24 m, instead of fitted to its square (T)"
 translation = "Pokaż każdy model w rzeczywistym rozmiarze w metrach, do 24 m, zamiast dopasowywać go do jego pola (T)"
+
+[messages.fab-code-invalid]
+source = "Paste the authorizationCode or the JSON from Epic’s sign-in page."
+translation = "Wklej authorizationCode lub JSON ze strony logowania Epic."
+
+[messages.fab-counts]
+source = "Queued: { $imported } · Unchanged/skipped: { $skipped } · Failed: { $failed }"
+translation = "W kolejce: { $imported } · Bez zmian/pominięte: { $skipped } · Błędy: { $failed }"
+
+[messages.fab-login]
+source = "Sign in with Epic"
+translation = "Zaloguj przez Epic"
+
+[messages.fab-paste]
+source = "Paste Epic’s JSON or authorization code here. Finishing connects this library to your account and starts downloads."
+translation = "Wklej tutaj JSON lub kod autoryzacji Epic. Zakończenie połączy tę bibliotekę z Twoim kontem i rozpocznie pobieranie."
+
+[messages.fab-pause]
+source = "Pause sync"
+translation = "Wstrzymaj synchronizację"
+
+[messages.fab-signin-failed]
+source = "Epic sign-in failed. Open the sign-in page again for a fresh code."
+translation = "Logowanie do Epic nie powiodło się. Otwórz stronę ponownie, aby uzyskać nowy kod."
+
+[messages.fab-sync]
+source = "Sync now"
+translation = "Synchronizuj teraz"
+
+[messages.fab-sync-failed]
+source = "Fab sync could not finish. It will retry; check your connection or sign in again."
+translation = "Synchronizacja Fab nie została ukończona. Nastąpi kolejna próba; sprawdź połączenie lub zaloguj się ponownie."
+
+[messages.fab-title]
+source = "Fab library sync"
+translation = "Synchronizacja biblioteki Fab"
+
+[messages.fab-what]
+source = "Automatically import your Fab Unreal library. Native conversion and hoard unreal-worker keep portable assets; Blueprints and levels are skipped."
+translation = "Automatycznie importuj bibliotekę Unreal z Fab. Konwersja natywna i hoard unreal-worker zachowują przenośne zasoby; Blueprinty i poziomy są pomijane."
 
 [messages.folders-browse]
 source = "Browse…"
@@ -8301,6 +8341,46 @@ translation = "Modele są widoczne jako miniatury z odległości do 100 m. Rzecz
 source = "The mesh explorer sees farther"
 translation = "Eksplorator siatek widzi dalej"
 
+[messages.news-explorer-navigation-body]
+source = "Left + right drag to pan · In true size, larger models load from farther away."
+translation = "Przeciągaj lewym + prawym przyciskiem, aby przesuwać · W rzeczywistej wielkości większe modele wczytują się z większej odległości."
+
+[messages.news-explorer-navigation-title]
+source = """
+{ explorer-title }
+
+# reference explorer-title
+Mesh explorer"""
+translation = """
+{ explorer-title }
+
+# reference explorer-title
+Eksplorator siatek"""
+
+[messages.news-fab-sync-body]
+source = """
+{ fab-what }
+
+# reference fab-what
+Automatically import your Fab Unreal library. Native conversion and hoard unreal-worker keep portable assets; Blueprints and levels are skipped."""
+translation = """
+{ fab-what }
+
+# reference fab-what
+Automatycznie importuj bibliotekę Unreal z Fab. Konwersja natywna i hoard unreal-worker zachowują przenośne zasoby; Blueprinty i poziomy są pomijane."""
+
+[messages.news-fab-sync-title]
+source = """
+{ fab-title }
+
+# reference fab-title
+Fab library sync"""
+translation = """
+{ fab-title }
+
+# reference fab-title
+Synchronizacja biblioteki Fab"""
+
 [messages.news-got-it]
 source = "Got it"
 translation = "Rozumiem"
@@ -8404,6 +8484,14 @@ translation = "Ostatnio obejrzane"
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"
 translation = "Przestań wskazywać nowości"
+
+[messages.news-store-sync-body]
+source = "Import itch.io purchases, Poly Haven and ambientCG catalogs, BlenderKit bookmarks, and downloaded Unity packages from Settings → Adding."
+translation = "Importuj zakupy itch.io, katalogi Poly Haven i ambientCG, zakładki BlenderKit i pobrane pakiety Unity w Ustawienia → Dodawanie."
+
+[messages.news-store-sync-title]
+source = "More stores in Hoard"
+translation = "Więcej sklepów w Hoard"
 
 [messages.news-tag-lookalikes-body]
 source = "Tags that seem to be the same one, such as a plural, words run together, a letter out or a bare word and its namespaced twin, are listed to merge or mark as different."
@@ -12743,6 +12831,38 @@ translation = "Pliki występujące w więcej niż jednej paczce lub nazwane jak 
 [messages.storefiles-yours]
 source = "Yours"
 translation = "Własny"
+
+[messages.stores-blenderkit]
+source = "Import your bookmarked models and HDRIs using your BlenderKit API key. Paid assets require access on your account; scenes and procedural materials are skipped."
+translation = "Importuj modele i HDRI z zakładek za pomocą klucza API BlenderKit. Płatne zasoby wymagają dostępu na Twoim koncie; sceny i materiały proceduralne są pomijane."
+
+[messages.stores-catalog]
+source = "Sync this public catalog automatically. Choose asset types and a maximum resolution before starting downloads."
+translation = "Automatycznie synchronizuj ten publiczny katalog. Przed rozpoczęciem pobierania wybierz typy zasobów i maksymalną rozdzielczość."
+
+[messages.stores-connect-failed]
+source = "Could not connect. Check your API key and network connection."
+translation = "Nie udało się połączyć. Sprawdź klucz API i połączenie sieciowe."
+
+[messages.stores-invalid]
+source = "Check the API key and import options."
+translation = "Sprawdź klucz API i opcje importu."
+
+[messages.stores-itch]
+source = "Import owned itch.io asset packs using your API key. Games and tools are skipped."
+translation = "Importuj posiadane paczki zasobów itch.io za pomocą klucza API. Gry i narzędzia są pomijane."
+
+[messages.stores-start]
+source = "Start importing"
+translation = "Rozpocznij import"
+
+[messages.stores-sync-failed]
+source = "Sync could not finish. Check the connection or reconnect the store; Hoard will retry."
+translation = "Nie udało się ukończyć synchronizacji. Sprawdź połączenie lub połącz sklep ponownie; Hoard spróbuje jeszcze raz."
+
+[messages.stores-unity]
+source = "Import downloaded .unitypackage files from Unity’s Asset Store cache. Download purchases in Unity first; Hoard checks this folder every five minutes and keeps usable assets."
+translation = "Importuj pobrane pliki .unitypackage z pamięci podręcznej Unity Asset Store. Najpierw pobierz zakupy w Unity; Hoard sprawdza folder co pięć minut i zachowuje użyteczne zasoby."
 
 [messages.tag-accept]
 source = "Keep tag { $tag }"

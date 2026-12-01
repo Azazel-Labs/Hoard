@@ -1,8 +1,8 @@
 version = 2
 
 [readme]
-source = "9c5579e0a0f25d243f31b6d418a793f05c8008125fad2789d97d966f12f83173"
-translation = "addeafb0bb5a6ce5ae1773786cfcfec7f59978804020873b9c1840b9fa43e97f"
+source = "a45f04f33cd1c2aa2db2c7dee90eb4bea912c9879aa870c747efbb2004708b2d"
+translation = "38bdec9eb815956b59e10bc7da10dd403a5fc8592f9ae49dacf82435d91781a9"
 
 [messages.about-blender]
 source = "Converts 3D models and makes their thumbnails."
@@ -5346,8 +5346,8 @@ source = "true size"
 translation = "실제 크기"
 
 [messages.explorer-keys-mouse]
-source = "Click to select · drag to look · middle-drag to pan · Alt-drag to orbit · scroll to move, with the right button held to change speed · double-click to frame"
-translation = "클릭하여 선택 · 드래그하여 둘러보기 · 가운데 버튼 드래그로 이동 · Alt+드래그로 궤도 회전 · 스크롤로 전진/후진, 오른쪽 버튼을 누른 채로 속도 변경 · 더블클릭으로 화면에 맞추기"
+source = "Click to select · drag to look · middle-drag to pan · Alt-drag to orbit · scroll to move, with the right button held to change speed · double-click to frame · Left + right drag to pan"
+translation = "클릭하여 선택 · 드래그하여 둘러보기 · 가운데 버튼 드래그로 이동 · Alt+드래그로 궤도 회전 · 스크롤로 전진/후진, 오른쪽 버튼을 누른 채로 속도 변경 · 더블클릭으로 화면에 맞추기 · 왼쪽 + 오른쪽 버튼을 누르고 드래그하여 이동"
 
 [messages.explorer-open]
 source = "Open"
@@ -5380,6 +5380,46 @@ translation = "실제 크기"
 [messages.explorer-true-size-title]
 source = "Show each model at its real size in meters, up to 24 m, instead of fitted to its square (T)"
 translation = "각 모델을 칸에 맞추지 않고 미터 단위의 실제 크기(최대 24m)로 표시 (T)"
+
+[messages.fab-code-invalid]
+source = "Paste the authorizationCode or the JSON from Epic’s sign-in page."
+translation = "Epic 로그인 페이지의 authorizationCode 또는 JSON을 붙여넣으세요."
+
+[messages.fab-counts]
+source = "Queued: { $imported } · Unchanged/skipped: { $skipped } · Failed: { $failed }"
+translation = "대기: { $imported } · 변경 없음/건너뜀: { $skipped } · 실패: { $failed }"
+
+[messages.fab-login]
+source = "Sign in with Epic"
+translation = "Epic으로 로그인"
+
+[messages.fab-paste]
+source = "Paste Epic’s JSON or authorization code here. Finishing connects this library to your account and starts downloads."
+translation = "Epic의 JSON 또는 인증 코드를 여기에 붙여넣으세요. 완료하면 이 라이브러리가 계정에 연결되고 다운로드가 시작됩니다."
+
+[messages.fab-pause]
+source = "Pause sync"
+translation = "동기화 일시 중지"
+
+[messages.fab-signin-failed]
+source = "Epic sign-in failed. Open the sign-in page again for a fresh code."
+translation = "Epic 로그인에 실패했습니다. 로그인 페이지를 다시 열어 새 코드를 받으세요."
+
+[messages.fab-sync]
+source = "Sync now"
+translation = "지금 동기화"
+
+[messages.fab-sync-failed]
+source = "Fab sync could not finish. It will retry; check your connection or sign in again."
+translation = "Fab 동기화를 완료하지 못했습니다. 다시 시도합니다. 연결을 확인하거나 다시 로그인하세요."
+
+[messages.fab-title]
+source = "Fab library sync"
+translation = "Fab 라이브러리 동기화"
+
+[messages.fab-what]
+source = "Automatically import your Fab Unreal library. Native conversion and hoard unreal-worker keep portable assets; Blueprints and levels are skipped."
+translation = "Fab Unreal 라이브러리를 자동으로 가져옵니다. 기본 변환과 hoard unreal-worker가 이식 가능한 에셋을 보존하며, 블루프린트와 레벨은 건너뜁니다."
 
 [messages.folders-browse]
 source = "Browse…"
@@ -7934,6 +7974,46 @@ translation = "모델이 100m 거리까지 썸네일로 표시됩니다. 실제 
 source = "The mesh explorer sees farther"
 translation = "메시 탐색기가 더 멀리 봅니다"
 
+[messages.news-explorer-navigation-body]
+source = "Left + right drag to pan · In true size, larger models load from farther away."
+translation = "왼쪽 + 오른쪽 버튼을 누르고 드래그하여 이동 · 실제 크기에서는 큰 모델이 더 먼 거리에서 로드됩니다."
+
+[messages.news-explorer-navigation-title]
+source = """
+{ explorer-title }
+
+# reference explorer-title
+Mesh explorer"""
+translation = """
+{ explorer-title }
+
+# reference explorer-title
+메시 탐색기"""
+
+[messages.news-fab-sync-body]
+source = """
+{ fab-what }
+
+# reference fab-what
+Automatically import your Fab Unreal library. Native conversion and hoard unreal-worker keep portable assets; Blueprints and levels are skipped."""
+translation = """
+{ fab-what }
+
+# reference fab-what
+Fab Unreal 라이브러리를 자동으로 가져옵니다. 기본 변환과 hoard unreal-worker가 이식 가능한 에셋을 보존하며, 블루프린트와 레벨은 건너뜁니다."""
+
+[messages.news-fab-sync-title]
+source = """
+{ fab-title }
+
+# reference fab-title
+Fab library sync"""
+translation = """
+{ fab-title }
+
+# reference fab-title
+Fab 라이브러리 동기화"""
+
 [messages.news-got-it]
 source = "Got it"
 translation = "확인"
@@ -8032,6 +8112,14 @@ translation = "최근에 확인함"
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"
 translation = "새로운 것 알려 주지 않기"
+
+[messages.news-store-sync-body]
+source = "Import itch.io purchases, Poly Haven and ambientCG catalogs, BlenderKit bookmarks, and downloaded Unity packages from Settings → Adding."
+translation = "설정 → 추가에서 itch.io 구매 항목, Poly Haven 및 ambientCG 카탈로그, BlenderKit 북마크, 다운로드한 Unity 패키지를 가져오세요."
+
+[messages.news-store-sync-title]
+source = "More stores in Hoard"
+translation = "Hoard에서 더 많은 스토어 지원"
 
 [messages.news-tag-lookalikes-body]
 source = "Tags that seem to be the same one, such as a plural, words run together, a letter out or a bare word and its namespaced twin, are listed to merge or mark as different."
@@ -12167,6 +12255,38 @@ translation = "둘 이상의 팩에 있거나 스토어 파일 같은 이름인�
 [messages.storefiles-yours]
 source = "Yours"
 translation = "내 형식"
+
+[messages.stores-blenderkit]
+source = "Import your bookmarked models and HDRIs using your BlenderKit API key. Paid assets require access on your account; scenes and procedural materials are skipped."
+translation = "BlenderKit API 키로 북마크한 모델과 HDRI를 가져옵니다. 유료 에셋에는 계정의 이용 권한이 필요하며, 씬과 프로시저럴 머티리얼은 건너뜁니다."
+
+[messages.stores-catalog]
+source = "Sync this public catalog automatically. Choose asset types and a maximum resolution before starting downloads."
+translation = "이 공개 카탈로그를 자동으로 동기화합니다. 다운로드를 시작하기 전에 에셋 유형과 최대 해상도를 선택하세요."
+
+[messages.stores-connect-failed]
+source = "Could not connect. Check your API key and network connection."
+translation = "연결할 수 없습니다. API 키와 네트워크 연결을 확인하세요."
+
+[messages.stores-invalid]
+source = "Check the API key and import options."
+translation = "API 키와 가져오기 옵션을 확인하세요."
+
+[messages.stores-itch]
+source = "Import owned itch.io asset packs using your API key. Games and tools are skipped."
+translation = "API 키로 소유한 itch.io 에셋 팩을 가져옵니다. 게임과 도구는 건너뜁니다."
+
+[messages.stores-start]
+source = "Start importing"
+translation = "가져오기 시작"
+
+[messages.stores-sync-failed]
+source = "Sync could not finish. Check the connection or reconnect the store; Hoard will retry."
+translation = "동기화를 완료하지 못했습니다. 연결을 확인하거나 스토어를 다시 연결하세요. Hoard가 재시도합니다."
+
+[messages.stores-unity]
+source = "Import downloaded .unitypackage files from Unity’s Asset Store cache. Download purchases in Unity first; Hoard checks this folder every five minutes and keeps usable assets."
+translation = "Unity Asset Store 캐시에서 다운로드한 .unitypackage 파일을 가져옵니다. 먼저 Unity에서 구매 항목을 다운로드하세요. Hoard는 5분마다 폴더를 확인하고 사용 가능한 에셋을 보관합니다."
 
 [messages.tag-accept]
 source = "Keep tag { $tag }"

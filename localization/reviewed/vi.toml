@@ -1,8 +1,8 @@
 version = 2
 
 [readme]
-source = "9c5579e0a0f25d243f31b6d418a793f05c8008125fad2789d97d966f12f83173"
-translation = "6094dd02c83669e72690f1adb0bd76c0a9d0306abe133dd6f31253754ced4b38"
+source = "a45f04f33cd1c2aa2db2c7dee90eb4bea912c9879aa870c747efbb2004708b2d"
+translation = "5199ac6ce6b88c6e959703e448dd266e76f53aa67c6c036ff007c80e6d80b3a3"
 
 [messages.about-blender]
 source = "Converts 3D models and makes their thumbnails."
@@ -5349,8 +5349,8 @@ source = "true size"
 translation = "kích thước thật"
 
 [messages.explorer-keys-mouse]
-source = "Click to select · drag to look · middle-drag to pan · Alt-drag to orbit · scroll to move, with the right button held to change speed · double-click to frame"
-translation = "Nhấp để chọn · kéo để nhìn quanh · kéo bằng nút giữa để di chuyển ngang · Alt-kéo để xoay quỹ đạo · cuộn để di chuyển, giữ nút phải để đổi tốc độ · nhấp đúp để căn khung"
+source = "Click to select · drag to look · middle-drag to pan · Alt-drag to orbit · scroll to move, with the right button held to change speed · double-click to frame · Left + right drag to pan"
+translation = "Nhấp để chọn · kéo để nhìn quanh · kéo bằng nút giữa để di chuyển ngang · Alt-kéo để xoay quỹ đạo · cuộn để di chuyển, giữ nút phải để đổi tốc độ · nhấp đúp để căn khung · Giữ nút trái + phải rồi kéo để di chuyển"
 
 [messages.explorer-open]
 source = "Open"
@@ -5383,6 +5383,46 @@ translation = "Kích thước thật"
 [messages.explorer-true-size-title]
 source = "Show each model at its real size in meters, up to 24 m, instead of fitted to its square (T)"
 translation = "Hiển thị mỗi mô hình ở kích thước thật tính bằng mét, tối đa 24 m, thay vì vừa với ô của nó (T)"
+
+[messages.fab-code-invalid]
+source = "Paste the authorizationCode or the JSON from Epic’s sign-in page."
+translation = "Dán authorizationCode hoặc JSON từ trang đăng nhập Epic."
+
+[messages.fab-counts]
+source = "Queued: { $imported } · Unchanged/skipped: { $skipped } · Failed: { $failed }"
+translation = "Đang chờ: { $imported } · Không đổi/bỏ qua: { $skipped } · Lỗi: { $failed }"
+
+[messages.fab-login]
+source = "Sign in with Epic"
+translation = "Đăng nhập bằng Epic"
+
+[messages.fab-paste]
+source = "Paste Epic’s JSON or authorization code here. Finishing connects this library to your account and starts downloads."
+translation = "Dán JSON hoặc mã ủy quyền của Epic vào đây. Hoàn tất sẽ kết nối thư viện này với tài khoản và bắt đầu tải xuống."
+
+[messages.fab-pause]
+source = "Pause sync"
+translation = "Tạm dừng đồng bộ"
+
+[messages.fab-signin-failed]
+source = "Epic sign-in failed. Open the sign-in page again for a fresh code."
+translation = "Đăng nhập Epic thất bại. Mở lại trang đăng nhập để lấy mã mới."
+
+[messages.fab-sync]
+source = "Sync now"
+translation = "Đồng bộ ngay"
+
+[messages.fab-sync-failed]
+source = "Fab sync could not finish. It will retry; check your connection or sign in again."
+translation = "Đồng bộ Fab chưa hoàn tất. Sẽ thử lại; hãy kiểm tra kết nối hoặc đăng nhập lại."
+
+[messages.fab-title]
+source = "Fab library sync"
+translation = "Đồng bộ thư viện Fab"
+
+[messages.fab-what]
+source = "Automatically import your Fab Unreal library. Native conversion and hoard unreal-worker keep portable assets; Blueprints and levels are skipped."
+translation = "Tự động nhập thư viện Unreal trên Fab. Chuyển đổi tích hợp và hoard unreal-worker giữ lại tài nguyên dùng được ngoài Unreal; bỏ qua Blueprint và màn chơi."
 
 [messages.folders-browse]
 source = "Browse…"
@@ -7940,6 +7980,46 @@ translation = "Mô hình hiện dưới dạng hình thu nhỏ ở khoảng các
 source = "The mesh explorer sees farther"
 translation = "Trình khám phá lưới nhìn xa hơn"
 
+[messages.news-explorer-navigation-body]
+source = "Left + right drag to pan · In true size, larger models load from farther away."
+translation = "Giữ nút trái + phải rồi kéo để di chuyển · Ở kích thước thực, mô hình lớn hơn được tải từ xa hơn."
+
+[messages.news-explorer-navigation-title]
+source = """
+{ explorer-title }
+
+# reference explorer-title
+Mesh explorer"""
+translation = """
+{ explorer-title }
+
+# reference explorer-title
+Trình khám phá lưới"""
+
+[messages.news-fab-sync-body]
+source = """
+{ fab-what }
+
+# reference fab-what
+Automatically import your Fab Unreal library. Native conversion and hoard unreal-worker keep portable assets; Blueprints and levels are skipped."""
+translation = """
+{ fab-what }
+
+# reference fab-what
+Tự động nhập thư viện Unreal trên Fab. Chuyển đổi tích hợp và hoard unreal-worker giữ lại tài nguyên dùng được ngoài Unreal; bỏ qua Blueprint và màn chơi."""
+
+[messages.news-fab-sync-title]
+source = """
+{ fab-title }
+
+# reference fab-title
+Fab library sync"""
+translation = """
+{ fab-title }
+
+# reference fab-title
+Đồng bộ thư viện Fab"""
+
 [messages.news-got-it]
 source = "Got it"
 translation = "Đã hiểu"
@@ -8038,6 +8118,14 @@ translation = "Đã xem gần đây"
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"
 translation = "Ngừng đánh dấu những điều mới"
+
+[messages.news-store-sync-body]
+source = "Import itch.io purchases, Poly Haven and ambientCG catalogs, BlenderKit bookmarks, and downloaded Unity packages from Settings → Adding."
+translation = "Nhập các mục đã mua trên itch.io, danh mục Poly Haven và ambientCG, dấu trang BlenderKit và gói Unity đã tải từ Cài đặt → Thêm."
+
+[messages.news-store-sync-title]
+source = "More stores in Hoard"
+translation = "Thêm cửa hàng trong Hoard"
 
 [messages.news-tag-lookalikes-body]
 source = "Tags that seem to be the same one, such as a plural, words run together, a letter out or a bare word and its namespaced twin, are listed to merge or mark as different."
@@ -12200,6 +12288,38 @@ translation = "Các tệp có trong nhiều gói, hoặc được đặt tên gi
 [messages.storefiles-yours]
 source = "Yours"
 translation = "Của bạn"
+
+[messages.stores-blenderkit]
+source = "Import your bookmarked models and HDRIs using your BlenderKit API key. Paid assets require access on your account; scenes and procedural materials are skipped."
+translation = "Nhập mô hình và HDRI đã đánh dấu bằng khóa API BlenderKit. Tài nguyên trả phí cần quyền truy cập trên tài khoản của bạn; bỏ qua cảnh và vật liệu thủ tục."
+
+[messages.stores-catalog]
+source = "Sync this public catalog automatically. Choose asset types and a maximum resolution before starting downloads."
+translation = "Tự động đồng bộ danh mục công khai này. Chọn loại tài nguyên và độ phân giải tối đa trước khi bắt đầu tải xuống."
+
+[messages.stores-connect-failed]
+source = "Could not connect. Check your API key and network connection."
+translation = "Không thể kết nối. Kiểm tra khóa API và kết nối mạng."
+
+[messages.stores-invalid]
+source = "Check the API key and import options."
+translation = "Kiểm tra khóa API và tùy chọn nhập."
+
+[messages.stores-itch]
+source = "Import owned itch.io asset packs using your API key. Games and tools are skipped."
+translation = "Nhập các gói tài nguyên itch.io bạn sở hữu bằng khóa API. Bỏ qua trò chơi và công cụ."
+
+[messages.stores-start]
+source = "Start importing"
+translation = "Bắt đầu nhập"
+
+[messages.stores-sync-failed]
+source = "Sync could not finish. Check the connection or reconnect the store; Hoard will retry."
+translation = "Không thể hoàn tất đồng bộ. Kiểm tra kết nối hoặc kết nối lại cửa hàng; Hoard sẽ thử lại."
+
+[messages.stores-unity]
+source = "Import downloaded .unitypackage files from Unity’s Asset Store cache. Download purchases in Unity first; Hoard checks this folder every five minutes and keeps usable assets."
+translation = "Nhập tệp .unitypackage đã tải từ bộ nhớ đệm Unity Asset Store. Trước tiên hãy tải các mục đã mua trong Unity; Hoard kiểm tra thư mục mỗi năm phút và giữ lại tài nguyên dùng được."
 
 [messages.tag-accept]
 source = "Keep tag { $tag }"

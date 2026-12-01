@@ -9,6 +9,8 @@
 [![Discord](https://img.shields.io/badge/discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/zf9ncS4EW)
 [![Demo](https://img.shields.io/badge/demo-try_it_online-e8a33d)](https://azazel-labs.github.io/Hoard/)
 
+**[Instalace](#installation)**
+
 [English](../../README.md)&nbsp;· [Afrikaans](README.af.md)&nbsp;· [Català](README.ca.md)&nbsp;· Čeština&nbsp;· [Dansk](README.da.md)&nbsp;· [Deutsch](README.de.md)&nbsp;· [Ελληνικά](README.el.md)&nbsp;· [Español&nbsp;(Latinoamérica)](README.es-419.md)&nbsp;· [Español&nbsp;(España)](README.es-ES.md)&nbsp;· [Suomi](README.fi.md)&nbsp;· [Français](README.fr.md)&nbsp;· [Magyar](README.hu.md)&nbsp;· [Bahasa&nbsp;Indonesia](README.id.md)&nbsp;· [Italiano](README.it.md)&nbsp;· [日&#8288;本&#8288;語](README.ja.md)&nbsp;· [한&#8288;국&#8288;어](README.ko.md)&nbsp;· [Norsk&nbsp;bokmål](README.nb.md)&nbsp;· [Nederlands](README.nl.md)&nbsp;· [Polski](README.pl.md)&nbsp;· [Português&nbsp;(Brasil)](README.pt-BR.md)&nbsp;· [Português&nbsp;(Portugal)](README.pt-PT.md)&nbsp;· [Română](README.ro.md)&nbsp;· [Русский](README.ru.md)&nbsp;· [Српски](README.sr-Cyrl.md)&nbsp;· [Svenska](README.sv.md)&nbsp;· [ไ&#8288;ท&#8288;ย](README.th.md)&nbsp;· [Türkçe](README.tr.md)&nbsp;· [Українська](README.uk.md)&nbsp;· [Tiếng&nbsp;Việt](README.vi.md)&nbsp;· [简&#8288;体&#8288;中&#8288;文](README.zh-Hans.md)&nbsp;· [繁&#8288;體&#8288;中&#8288;文](README.zh-Hant.md)
 
 </div>
@@ -140,7 +142,17 @@ ukončíte.
 [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) (MIT).
 `node web/scripts/readme-images.mts` vytváří tyto obrázky i kartu pro sociální sítě.</sub>
 
-## Instalace desktopové aplikace
+<a id="installation"></a>
+
+## Instalace
+
+- [Instalace desktopové aplikace](#desktop) (Windows, macOS, Linux)
+- [Instalace přes Docker](#docker)
+- [Sestavení ze zdrojového kódu](../DEVELOPMENT.md#build-from-source)
+
+<a id="desktop"></a>
+
+### Instalace desktopové aplikace
 
 Stáhněte si ji z [nejnovějšího vydání](https://github.com/Azazel-Labs/Hoard/releases/latest): `-setup.exe` pro Windows,
 `.dmg` pro macOS na Apple silicon, `.AppImage` nebo `.deb` pro Linux. Ve Windows se nainstaluje jen pro vás a o
@@ -153,10 +165,11 @@ Při prvním spuštění se zeptá, kam knihovnu uložit. Všechno ostatní najd
 Pak se sama udržuje aktuální a nemusíte na nic klikat: nová verze se stáhne na pozadí a nainstaluje se, když aplikaci
 ukončíte, takže až Hoard příště otevřete, poběží už nová verze. Balíček `.deb` aktualizujete instalací dalšího.
 
-## Instalace přes Docker
+<a id="docker"></a>
 
-Hoard se dodává jako jeden image pro amd64 a arm64: `ghcr.io/azazel-labs/hoard`. Uložte toto jako `compose.yml` (je to
-[deploy/compose.yml](../../deploy/compose.yml)):
+### Instalace přes Docker
+
+Uložte toto jako `compose.yml`:
 
 ```yaml
 services:
@@ -184,69 +197,16 @@ disk, zatímco databáze zůstane malá a snadno se zálohuje. Připojené slož
 Pak ho spusťte:
 
 ```sh
-docker compose up -d        # open http://<host>:4627
+docker compose up -d
 ```
 
-První návštěva vás požádá o vytvoření účtu a pak otevře krátké nastavení, které se zeptá, kde má být vaše knihovna. Navrhne `/library`, svazek výše; vyberte
-ho a přetáhněte na portál balíček. Další umístění přidáte později v **Nastavení → Umístění knihovny**:
+Otevřete `http://<host>:4627`, vytvořte si účet, při nastavení vyberte `/library` a přidejte první balíček.
 
-- **Knihovna, kterou Hoard spravuje**, dostává kopie toho, co nahrajete nebo importujete. Každá má zaškrtnuté druhy
-  souborů, které přijímá (zvuk na jednom disku, modely na jiném), a jedna je záchytné umístění pro zbytek. Změna toho,
-  co umístění přijímá, platí pro nové soubory; **Přesunout uložené soubory podle nastavení** přesune to, co už je uložené.
-  **Odebrat** nejdřív přesune soubory umístění podle druhu do ostatních a umístění odebere, jakmile je prázdné. Každý
-  soubor se před smazáním staré kopie ověří podle svého hashe. Umístění, jehož disk zmizel, lze odebrat i tak a jeho
-  soubory se pak zobrazí jako chybějící.
-- **Sledovaná složka** je složka s balíčky, které už máte. Každá složka v ní se stane balíčkem indexovaným tam, kde je.
-  Hoard v ní nikdy nic nemění, nepřesouvá ani nemaže. Klidně ji připojte jen pro čtení. Hoard ji prochází při startu
-  a pak každých 15 minut (nebo když stisknete **Prohledat teď**) a zachytí nové složky, soubory přidané do balíčku nebo
-  z něj odebrané a balíčky, jejichž složka zmizela. Složka, která je náhle prázdná nebo nedostupná, se považuje za
-  nepřipojený disk a její balíčky zůstanou. Balíček, jehož složka chybí, se i se štítky a poznámkami uchovává tři dny,
-  kdyby se složka vrátila. Cokoli trvale smažete ze sledovaného balíčku, zůstane smazané i po novém prohledání složky,
-  přestože jeho soubory tam stále jsou.
+[Docker + AI](../../deploy/compose.yml) · [Installation (English)](../INSTALLATION.md) · [Deployment (English)](../DEPLOYMENT.md)
 
-Umístění je jakákoli složka, kterou server vidí, takže v Dockeru ji nejdřív připojte do kontejneru.
+## Dokumentace
 
-**Aktualizace.** Když existuje novější verze, horní lišta zobrazí odznak. Spusťte `docker compose pull && docker compose up -d`
-a nainstalujete ji; Hoard při startu aktualizuje svou databázi a předtím uloží kopii do `/config/backups`. Změňte tag
-image na `:1.3`, chcete-li jen opravné verze. Chcete-li aktualizovat automaticky, aniž by se Hoard restartoval uprostřed
-nahrávání, zadejte v **Nastavení → Údržba → Aktualizace** adresu k volání: Hoard ji zavolá, jakmile vyjde nová verze
-a nic se neděje (HTTP API Watchtoweru, webhook Portaineru, skript; viz [docs/DEPLOYMENT.md](../DEPLOYMENT.md#updating)).
-
-**GPU (volitelné).** Hoard vykresluje miniatury 3D modelů na GPU, když nějakou vidí, a softwarově, když ne.
-Stránka balíčků ukazuje, jak to je (`GPU: ...` nebo `No GPU found`). Chcete-li GPU zpřístupnit, přidejte overlay pro svůj
-hardware:
-
-```sh
-# NVIDIA: needs the NVIDIA driver and the NVIDIA Container Toolkit on the host
-docker compose -f compose.yml -f compose.gpu-nvidia.yml up -d
-
-# Intel or AMD, including integrated graphics: needs /dev/dri on the host
-echo "RENDER_GID=$(getent group render | cut -d: -f3)" >> .env
-docker compose -f compose.yml -f compose.gpu-dri.yml up -d
-```
-
-Oba overlaye najdete v [deploy/](../../deploy/). Na GPU přesunou také místní server modelů (štítkování pomocí AI). Soubory na NAS, úložiště S3, vzdálený přístup přes Cloudflare
-nebo Tailscale a zálohy popisuje [docs/DEPLOYMENT.md](../DEPLOYMENT.md).
-
-## Sestavení ze zdrojového kódu
-
-```sh
-# Server (stable Rust via rust-toolchain.toml, MSRV 1.100; rustup installs it automatically)
-cargo build --release
-(cd web && npm ci && npm run build)
-./target/release/hoardd                      # http://127.0.0.1:4627
-
-# Try it with a generated sample pack (textures, PBR set, sprites, audio, glTF/OBJ/GLB models, CC0 license)
-python3 tools/make_sample_pack.py /tmp/sample       # needs Pillow + numpy; ffmpeg optional
-./target/release/hoard --token <token> upload /tmp/sample/forest-starter-kit.zip   # make the token in Settings → Account
-```
-
-Nebo zip přetáhněte na portál.
-
-## Zbytek tohoto README
-
-Co se s balíčkem děje, jak dostat assety do enginu, balíčky z Unrealu, hledání, poděkování, MCP, úložiště, HTTPS,
-konfiguraci, zabezpečení, účty, API a fakta a čísla popisuje [anglické README](../../README.md).
+[Reference (English)](../REFERENCE.md) · [Installation (English)](../INSTALLATION.md) · [API (English)](../API.md) · [Development (English)](../DEVELOPMENT.md) · [Store sync (English)](../STORE-SYNC.md)
 
 ## Překlady
 

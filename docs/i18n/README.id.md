@@ -9,6 +9,8 @@
 [![Discord](https://img.shields.io/badge/discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/zf9ncS4EW)
 [![Demo](https://img.shields.io/badge/demo-try_it_online-e8a33d)](https://azazel-labs.github.io/Hoard/)
 
+**[Instalasi](#installation)**
+
 [English](../../README.md)&nbsp;· [Afrikaans](README.af.md)&nbsp;· [Català](README.ca.md)&nbsp;· [Čeština](README.cs.md)&nbsp;· [Dansk](README.da.md)&nbsp;· [Deutsch](README.de.md)&nbsp;· [Ελληνικά](README.el.md)&nbsp;· [Español&nbsp;(Latinoamérica)](README.es-419.md)&nbsp;· [Español&nbsp;(España)](README.es-ES.md)&nbsp;· [Suomi](README.fi.md)&nbsp;· [Français](README.fr.md)&nbsp;· [Magyar](README.hu.md)&nbsp;· Bahasa&nbsp;Indonesia&nbsp;· [Italiano](README.it.md)&nbsp;· [日&#8288;本&#8288;語](README.ja.md)&nbsp;· [한&#8288;국&#8288;어](README.ko.md)&nbsp;· [Norsk&nbsp;bokmål](README.nb.md)&nbsp;· [Nederlands](README.nl.md)&nbsp;· [Polski](README.pl.md)&nbsp;· [Português&nbsp;(Brasil)](README.pt-BR.md)&nbsp;· [Português&nbsp;(Portugal)](README.pt-PT.md)&nbsp;· [Română](README.ro.md)&nbsp;· [Русский](README.ru.md)&nbsp;· [Српски](README.sr-Cyrl.md)&nbsp;· [Svenska](README.sv.md)&nbsp;· [ไ&#8288;ท&#8288;ย](README.th.md)&nbsp;· [Türkçe](README.tr.md)&nbsp;· [Українська](README.uk.md)&nbsp;· [Tiếng&nbsp;Việt](README.vi.md)&nbsp;· [简&#8288;体&#8288;中&#8288;文](README.zh-Hans.md)&nbsp;· [繁&#8288;體&#8288;中&#8288;文](README.zh-Hant.md)
 
 </div>
@@ -142,7 +144,17 @@ karya Glen Fox (CC BY 4.0), dan orang-orang beserta data motion capture mereka d
 [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) (MIT).
 `node web/scripts/readme-images.mts` membuat gambar-gambar ini dan kartu media sosialnya.</sub>
 
-## Memasang aplikasi desktop
+<a id="installation"></a>
+
+## Instalasi
+
+- [Memasang aplikasi desktop](#desktop) (Windows, macOS, Linux)
+- [Memasang dengan Docker](#docker)
+- [Membangun dari sumber](../DEVELOPMENT.md#build-from-source)
+
+<a id="desktop"></a>
+
+### Memasang aplikasi desktop
 
 Unduh dari [rilis terbaru](https://github.com/Azazel-Labs/Hoard/releases/latest): `-setup.exe` untuk Windows, `.dmg`
 untuk macOS di Apple silicon, `.AppImage` atau `.deb` untuk Linux. Di Windows, aplikasi ini terpasang hanya untuk Anda,
@@ -157,10 +169,11 @@ Setelah itu, aplikasi akan memperbarui dirinya sendiri tanpa perlu Anda mengekli
 belakang dan dipasang saat Anda keluar, jadi saat berikutnya Anda membuka Hoard, versinya sudah yang baru. `.deb`
 diperbarui dengan memasang versi berikutnya.
 
-## Memasang dengan Docker
+<a id="docker"></a>
 
-Hoard dirilis sebagai satu image untuk amd64 dan arm64: `ghcr.io/azazel-labs/hoard`. Simpan ini sebagai `compose.yml`
-(isinya sama dengan [deploy/compose.yml](../../deploy/compose.yml)):
+### Memasang dengan Docker
+
+Simpan ini sebagai `compose.yml`:
 
 ```yaml
 services:
@@ -189,73 +202,16 @@ pengguna sendiri).
 Lalu jalankan:
 
 ```sh
-docker compose up -d        # open http://<host>:4627
+docker compose up -d
 ```
 
-Kunjungan pertama meminta Anda membuat akun, lalu membuka penyiapan singkat yang menanyakan di mana pustaka Anda
-disimpan. Penyiapan itu menyarankan `/library`, volume di atas; pilih itu dan jatuhkan sebuah paket ke portal. Lokasi
-lain bisa ditambahkan nanti, dari **Pengaturan → Lokasi pustaka**:
+Buka `http://<host>:4627`, buat akun, pilih `/library` saat penyiapan, lalu tambahkan paket pertama Anda.
 
-- **Pustaka yang disimpan Hoard** mendapat salinan dari apa yang Anda unggah atau impor. Masing-masing mencentang
-  jenis berkas yang diterimanya (audio di satu disk, model di disk lain), dan satu menjadi lokasi penampung untuk
-  sisanya. Mengubah apa yang diterima sebuah lokasi berlaku untuk berkas baru; **Pindahkan berkas tersimpan agar
-  sesuai** memindahkan apa yang sudah tersimpan. **Hapus** memindahkan berkas sebuah lokasi ke lokasi lain lebih
-  dulu, menurut jenisnya, dan menghapus lokasi itu setelah kosong. Setiap berkas diperiksa terhadap hash-nya sebelum
-  salinan lama dihapus. Lokasi yang disknya sudah tidak ada tetap dapat dihapus, dan berkasnya lalu tampil hilang.
-- **Folder pantauan** adalah folder berisi paket yang sudah Anda miliki. Setiap folder di dalamnya menjadi sebuah
-  paket, diindeks di tempatnya. Hoard tidak pernah mengubah, memindahkan, atau menghapus apa pun di sana. Mount saja
-  sebagai read-only jika mau. Hoard memeriksanya saat mulai dan setiap 15 menit setelahnya (atau saat Anda menekan
-  **Pindai sekarang**), menangkap folder baru, berkas yang ditambahkan ke atau dihapus dari sebuah paket, dan paket
-  yang foldernya sudah tidak ada. Folder yang tiba-tiba kosong atau tidak terjangkau dianggap sebagai disk yang
-  tidak ter-mount, dan paketnya tetap disimpan. Paket yang foldernya hilang disimpan selama tiga hari, beserta tag
-  dan catatannya, kalau-kalau foldernya kembali. Apa pun yang Anda hapus permanen dari paket pantauan tetap terhapus
-  saat folder dipindai ulang, meskipun berkasnya masih ada.
+[Docker + AI](../../deploy/compose.yml) · [Installation (English)](../INSTALLATION.md) · [Deployment (English)](../DEPLOYMENT.md)
 
-Lokasi adalah folder apa pun yang dapat dilihat server, jadi di Docker, mount dulu folder itu ke dalam container.
+## Dokumentasi
 
-**Memperbarui.** Bilah atas menampilkan lencana saat ada rilis yang lebih baru. Jalankan
-`docker compose pull && docker compose up -d` untuk mengambilnya; Hoard meningkatkan database-nya saat mulai, dengan
-menyimpan salinan di `/config/backups` lebih dulu. Ubah tag image ke `:1.3` untuk hanya mendapat rilis patch. Untuk
-memperbarui otomatis tanpa memulai ulang Hoard di tengah unggahan, berikan alamat untuk dipanggil di
-**Pengaturan → Pemeliharaan → Pembaruan**: Hoard memanggilnya begitu rilis keluar dan tidak ada yang sedang berjalan
-(HTTP API Watchtower, webhook Portainer, skrip; lihat [docs/DEPLOYMENT.md](../DEPLOYMENT.md#updating)).
-
-**GPU (opsional).** Hoard merender gambar mini model 3D di GPU jika dapat melihatnya, dan dengan software jika tidak.
-Halaman paket menunjukkan yang mana (`GPU: ...` atau `No GPU found`). Untuk meneruskan GPU, tambahkan overlay untuk
-perangkat keras Anda:
-
-```sh
-# NVIDIA: needs the NVIDIA driver and the NVIDIA Container Toolkit on the host
-docker compose -f compose.yml -f compose.gpu-nvidia.yml up -d
-
-# Intel or AMD, including integrated graphics: needs /dev/dri on the host
-echo "RENDER_GID=$(getent group render | cut -d: -f3)" >> .env
-docker compose -f compose.yml -f compose.gpu-dri.yml up -d
-```
-
-Ambil kedua overlay dari [deploy/](../../deploy/). Keduanya juga menaruh server model lokal (penandaan AI) di GPU.
-Berkas di NAS, penyimpanan S3, akses jarak jauh melalui Cloudflare atau Tailscale, dan pencadangan dibahas di
-[docs/DEPLOYMENT.md](../DEPLOYMENT.md).
-
-## Membangun dari sumber
-
-```sh
-# Server (stable Rust via rust-toolchain.toml, MSRV 1.100; rustup installs it automatically)
-cargo build --release
-(cd web && npm ci && npm run build)
-./target/release/hoardd                      # http://127.0.0.1:4627
-
-# Try it with a generated sample pack (textures, PBR set, sprites, audio, glTF/OBJ/GLB models, CC0 license)
-python3 tools/make_sample_pack.py /tmp/sample       # needs Pillow + numpy; ffmpeg optional
-./target/release/hoard --token <token> upload /tmp/sample/forest-starter-kit.zip   # make the token in Settings → Account
-```
-
-Atau jatuhkan zip-nya ke portal.
-
-## Sisa README ini
-
-Apa yang terjadi pada sebuah paket, memasukkan aset ke engine, paket Unreal, pencarian, kredit, MCP, penyimpanan,
-HTTPS, konfigurasi, keamanan, akun, API, serta fakta dan angka dijelaskan di [README bahasa Inggris](../../README.md).
+[Reference (English)](../REFERENCE.md) · [Installation (English)](../INSTALLATION.md) · [API (English)](../API.md) · [Development (English)](../DEVELOPMENT.md) · [Store sync (English)](../STORE-SYNC.md)
 
 ## Terjemahan
 

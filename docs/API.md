@@ -1,0 +1,204 @@
+# Hoard API reference
+
+This reference is maintained in English. [Overview](../README.md) · [User reference](REFERENCE.md)
+
+## API overview
+
+Every request needs a signed-in session or `Authorization: Bearer <token>`, except reads while guest browsing is on.
+Requests that change something are marked 🔒: guests and accounts that can only look can't make them. Those under
+`/api/admin/` (except your own tokens and connected apps), deleting a pack and emptying the archive need an admin. A
+browser session's changes must also carry an `X-Hoard` header, which pages on other sites can't add.
+
+`GET /api/openapi.json` describes every operation as OpenAPI 3.1: its name, what it does, who may call it, and the
+parameters and body it takes, read off the server's own types. It's the same catalog the server's routes and the MCP
+operation tools are built from, so it can't fall behind them.
+
+**Assets**
+
+| Method | Path | |
+|---|---|---|
+| GET | `/api/assets` | search: `q`, `kind`, `tags=a,b`, `pack`, `collection`, `ext`, `similar=<asset id>`, `color=<hex>`, `imitation=<word>` (sounds shaped like it), `favorites=true` (whoever's asking), `project` (name or id), `sort`, `limit`, `offset`, `hide_supporting`; results plus kind/tag facets |
+| GET | `/api/assets/{id}` | one asset, with tags, metadata and dependencies |
+| GET | `/api/duplicates?offset=&limit=` | the library's sets of near copies, the best of each first, the most space taken by the rest first, and how much they take in all |
+| PATCH 🔒 | `/api/assets/{id}` | rename, recategorize, describe, tag; `apply_to_family` for a whole variant family |
+| GET | `/api/assets/{id}/file` | the file (`?download=1` to save it) |
+| GET | `/api/assets/{id}/thumb` | thumbnail (`?v=` its `thumb_rev`, for a URL that's cached for good) |
+| PUT 🔒 | `/api/assets/{id}/thumb` | a model's thumbnail drawn by a browser (PNG/JPEG/WebP body, `?source=browser` or `browser-partial`); kept only if it's no worse than the one there |
+| GET | `/api/assets/{id}/lite` | a texture's light preview (at most 2048 px), made on first request if it has none |
+| GET | `/api/assets/{id}/lottie.json` | a Lottie animation to play: a `.json` as it is, a `.lottie`'s first animation with its images inlined |
+| GET | `/api/assets/{id}/frames.png` | an Aseprite file's frames on one sheet, as many columns as rows, each its `width`×`height`, to play with its `frame_ms` |
+| GET | `/api/assets/{id}/original` | the file as it came in, when it was converted on ingest |
+| GET | `/api/assets/{id}/derivative/{kind}` | `glb`, `views`, or `source` (a recovered WAV/PNG) |
+| GET | `/api/assets/{id}/as/{format}` | download converted (`?max=` size, `?wait=` seconds); `/status` to follow a slow one |
+| GET | `/api/assets/{id}/bundle.zip` | the asset and everything it needs (`?animations=1`) |
+| POST 🔒 | `/api/assets/{id}/replace?ext=` | swap in a new file (body is the file) |
+| POST 🔒 | `/api/assets/{id}/unconvert` | put back the original a conversion rule replaced |
+| GET | `/api/bundle.zip?ids=a,b,c` | a selection as one zip (`&deps=0`, `&sources=1`, `&glb=1` for models as GLBs) |
+| POST | `/api/manifest` | a flat file list (hash, path, URL) for `ids` or a search, with `include_deps`; what engine tools pull from |
+| POST | `/api/credits` | credits for `packs` (ids or names), `collections`, asset `ids` and `selections` (manifest requests); `?format=md` for `CREDITS.md` |
+| GET | `/api/blobs/{hash}` | raw content by BLAKE3 hash |
+| GET | `/api/tags?prefix=` | tag autocomplete (`anywhere=true` matches inside names, for Settings → Tags) |
+| GET | `/api/tags/suggest?q=` | what the tag box offers for what's typed: matches (an old, merged name leads to the tag it became), whether it's a tag in use, and tags in use a new one looks like |
+| POST 🔒 | `/api/tags/merge` | `{from: [...], into}`: retag those assets and remember the old names |
+| GET, DELETE 🔒 | `/api/tags/aliases` | merged-away names; `DELETE ?tag=` allows one again |
+
+**Packs**
+
+| Method | Path | |
+|---|---|---|
+| GET | `/api/packs` | all packs |
+| POST 🔒 | `/api/packs` | upload a pack in one request (multipart) |
+| GET | `/api/packs/{id}` | one pack and its status |
+| PATCH 🔒 | `/api/packs/{id}` | rename it (`{name}`), turn its models (`{facing: {turn, tilt}}`, quarter turns in degrees) |
+| DELETE 🔒 | `/api/packs/{id}` | delete it (blobs go at the next `gc`); admins only |
+| POST 🔒 | `/api/packs/{id}/retag` | run the tagger again |
+| POST 🔒 | `/api/packs/{id}/read-files` | read the pack's store files again (name, tags, description) |
+| GET, PUT 🔒 | `/api/packs/{id}/context` | store link, seller, license, README and notes the tagger reads |
+| GET 🔒 | `/api/packs/{id}/store-matches` | likely store pages (`q` to search for something else, `fresh` to search again) |
+| POST 🔒 | `/api/packs/{id}/store/undo` | take off a store page that was found automatically |
+| GET | `/api/packs/{id}/files/{path}` | a pack file by its original path (the 3D viewer uses this) |
+| GET | `/api/packs/{id}/bundle.zip` | the whole pack |
+| GET | `/api/packs/{id}/credits` | seller, license and credit line as JSON (`?format=md` for `CREDITS.md`) |
+
+**Archive**
+
+| Method | Path | |
+|---|---|---|
+| GET | `/api/packs?archived=true`, `/api/assets?archived=true` | what's in the archive |
+| POST 🔒 | `/api/archive` | `{packs?, assets?}`: archive them |
+| POST 🔒 | `/api/archive/restore` | `{packs?, assets?}`: put them back |
+| POST 🔒 | `/api/archive/purge` | `{packs?, assets?, all?}`: delete archived ones for good; admins only |
+
+**Resumable uploads** (what the portal and `hoard push` use)
+
+| Method | Path | |
+|---|---|---|
+| POST 🔒 | `/api/uploads` | start: the list of files and sizes |
+| PUT 🔒 | `/api/uploads/{id}/chunk?path=&offset=` | one part of a large file (`part_bytes` each, any order, several at once) |
+| POST 🔒 | `/api/uploads/{id}/batch` | many small files in one request |
+| GET, DELETE 🔒 | `/api/uploads/{id}` | what's arrived (to resume), or abandon it |
+| POST 🔒 | `/api/uploads/{id}/complete` | all there: ingest it |
+
+**Collections**
+
+| Method | Path | |
+|---|---|---|
+| GET, POST 🔒 | `/api/collections` | list, or create |
+| GET, PATCH 🔒, DELETE 🔒 | `/api/collections/{id}` | one collection |
+| POST 🔒 | `/api/collections/{id}/assets` | `add` / `remove` assets |
+| GET | `/api/collections/{id}/bundle.zip` | all of it as a zip (`?sources=1`) |
+| GET | `/api/collections/{id}/credits` | credits for its packs (`?format=md`) |
+
+**Projects** (what each `hoard sync` last had)
+
+| Method | Path | |
+|---|---|---|
+| GET | `/api/projects` | every project, with how many assets it has and when and by whom it last synced |
+| PUT | `/api/projects/{name}` | `{assets: [{id, path}]}`: what this project has now, replacing the last report; looking is enough |
+| DELETE 🔒 | `/api/projects/{name}` | forget it |
+| POST | `/api/usage` | `{packs?, assets?, archived?}`: the projects using any of these, with how many and a few of their paths |
+
+**Favorites, saved searches and the hoard** (each person's own, so a guest has none; looking is enough)
+
+| Method | Path | |
+|---|---|---|
+| GET, POST | `/api/me/favorites` | your favorite asset ids, or change them: `{add?: [ids], remove?: [ids]}` |
+| GET, POST | `/api/me/searches` | your saved searches, or save one: `{name, query}` (the portal's query string, like `q=rock&kind=texture`) |
+| PUT | `/api/me/searches/{id}` | change one: any of `{name, query, default}`; `default: true` makes it what the library opens to (only one is) |
+| DELETE | `/api/me/searches/{id}` | forget one |
+| GET, PUT | `/api/me/hoard` | how many assets of each kind you've collected into your hoard (`{seen: {kind: count}}`, `null` before you have), or record it |
+
+**Unreal**
+
+| Method | Path | |
+|---|---|---|
+| GET | `/api/packs/{id}/unreal` | what's converted and what's waiting |
+| POST 🔒 | `/api/packs/{id}/unreal/convert` | convert (`discard_originals`, `drop_unsupported`) |
+| POST 🔒 | `/api/packs/{id}/unreal/finish` | after a worker's replacements: retag, queue previews, free discarded originals |
+| GET | `/api/unreal/pending?limit=` | Unreal packages still waiting for the Unreal worker |
+
+**Server**
+
+| Method | Path | |
+|---|---|---|
+| GET | `/api/health` | `{"ok": true}` |
+| GET | `/api/stats` | counts, storage, renderer, a newer release if there is one |
+| GET | `/api/activity` | background work in progress |
+| GET | `/api/admin/jobs` | the job queue |
+| GET 🔒 | `/api/admin/profile?after=` | the profiler: processor and memory use each second, what's running, and each request's time in the database, on disk and sending, for the last ten minutes or since `after` |
+| GET 🔒, PUT 🔒 | `/api/admin/settings` | Settings: read, or change some (`null` goes back to the flag) |
+| POST 🔒 | `/api/admin/conversions/preview` | what conversion rules (`{"rules": …}`) would convert in the library, and what they'd leave alone |
+| POST 🔒 | `/api/admin/conversions/run` | convert files already in the library by the saved rules |
+| GET 🔒 | `/api/admin/update` | this version, the newer release if one is out, whether Hoard is idle and what's keeping it busy, the last call to the update address |
+| POST 🔒 | `/api/admin/update/hook` | call the update address now |
+| GET, POST 🔒 | `/api/admin/store-formats` | the store file formats, and files that look like a store's that none reads; `{toml, replaces?}` saves one in the data folder and reads the packs with such a file again |
+| POST 🔒 | `/api/admin/store-formats/try` | `{toml, example?}`: what a format reads in a file and in the library's files with a name it takes, without saving |
+| POST 🔒 | `/api/admin/store-formats/share` | `{toml, example}`: a zip of the format, its sample and what the sample reads as, laid out like the repository |
+| DELETE 🔒 | `/api/admin/store-formats/{file}` | remove one of the data folder's formats |
+| GET 🔒, PUT 🔒 | `/api/admin/https` | Settings → Connection: what's served, or change it: `{mode?: "off"\|"own"\|"custom", names?, http3?, redirect?, cert?, key?}` (tried before it's switched to; 400 with the reason if it doesn't work) |
+| POST 🔒 | `/api/admin/https/check` | `{cert, key}`: what a certificate covers and until when, and whether the key matches, without saving |
+| GET | `/api/https/ca.crt` | Hoard's certificate authority, to install on devices |
+| GET 🔒, POST 🔒 | `/api/admin/locations` | library locations (with whether each is reachable and its pack count), or add one: `{mode, path, kinds, catch_all, name?}` |
+| PATCH 🔒, DELETE 🔒 | `/api/admin/locations/{id}` | rename one, change its kinds or make it the catch-all; or remove it. A managed one must be empty (409 otherwise), and one that can't be reached is refused with 503 unless `?force=true` |
+| POST 🔒 | `/api/admin/locations/{id}/empty` | move a managed location's files to the other locations by kind, then remove it; returns 202 and runs as a job |
+| POST 🔒 | `/api/admin/locations/rebalance` | move every stored file to the location its kind goes to now; returns 202 and runs as a job |
+| POST 🔒 | `/api/admin/locations/{id}/scan` | look through a watched folder now; returns 202 and the scan runs as a job |
+| GET 🔒 | `/api/admin/fs?path=` | the folders in a folder on the server, for picking a location |
+| POST 🔒 | `/api/admin/llm/models` | `{url, api_key?}`: the models an AI service offers (also a connection test) |
+| POST 🔒 | `/api/admin/scrub` | re-hash every blob |
+| POST 🔒 | `/api/admin/gc` | delete blobs nothing uses |
+| POST 🔒 | `/api/admin/backup` | snapshot the database |
+| GET 🔒 | `/api/admin/maintenance` | maintenance tasks, what's running, past runs |
+| POST 🔒 | `/api/admin/maintenance/{task}` | start `backup`, `scrub`, `reanalyze`, `clear_cache` or `gc` |
+| POST 🔒 | `/api/admin/maintenance/{task}/stop` | stop `scrub` or `reanalyze` after the item it's on |
+| POST 🔒 | `/api/admin/jobs/{id}/stop` | take a waiting job off the queue, or stop a running background one (not ingests) |
+| POST 🔒 | `/api/admin/jobs/stop` | `{"kind": "llm_tag"}`: stop every job of a kind, waiting or running; returns `{"stopped": n}` |
+| POST | `/mcp` | MCP over streamable HTTP (needs a sign-in: OAuth or an access token) |
+| GET | `/.well-known/oauth-protected-resource/mcp`, `/.well-known/oauth-authorization-server` | OAuth discovery for MCP apps |
+| POST | `/oauth/register`, `/oauth/token` | OAuth dynamic client registration; codes and refresh tokens for access tokens |
+| GET 🔒 | `/api/admin/connections` | apps signed in over OAuth: your own, or everyone's for an admin (`DELETE /api/admin/connections/{id}` disconnects one) |
+
+**Accounts**
+
+| Method | Path | |
+|---|---|---|
+| GET | `/api/auth/status` | whether there's an account yet, and who's signed in with what role |
+| POST | `/api/auth/setup`, `/api/auth/login`, `/api/auth/logout` | the first account; signing in and out |
+| POST 🔒 | `/api/auth/password` | change your password |
+| GET 🔒, POST 🔒 | `/api/admin/tokens` | your access tokens (an admin sees all), or make one: `{name, role?}` (it defaults to yours) |
+| PATCH 🔒, DELETE 🔒 | `/api/admin/tokens/{id}` | change what one can do, `{role}` (up to what you and the account that made it can; the token itself stays the same), or revoke it |
+| GET 🔒, POST 🔒 | `/api/admin/users` | accounts, or add one: `{username, password, role?, source?}` (role `view`, `edit`, the default, or `admin`; source `internal`, the default, or `ldap` or `oauth` with no password); admins only |
+| GET 🔒, PUT 🔒 | `/api/admin/auth` | Settings → Authentication, and the OAuth redirect address; secrets are never sent back, and left empty they're kept; admins only |
+| POST 🔒 | `/api/admin/auth/ldap/test`, `/api/admin/auth/oauth/discover` | test an LDAP setup (`{kind, config, username?, password?}`); read a provider's addresses from its issuer (`{issuer}`); admins only |
+| GET | `/api/auth/oauth/start`, `/api/auth/oauth/callback` | signing in with the OAuth provider |
+| PATCH 🔒, DELETE 🔒 | `/api/admin/users/{id}` | change another account's role (`{role}`), or remove it; admins only |
+
+
+## Store accounts
+
+Fab connects one Epic account to the shared library. All `/api/admin/stores/fab` routes require an administrator.
+
+| Method | Path | Purpose |
+|---|---|---|
+| GET | `/api/admin/stores/fab` | Connection name, login URL, sync progress, last run and pending worker count. Never returns tokens. |
+| POST | `/api/admin/stores/fab/connect` | Portal-only: `{code}` accepts Epic JSON, a one-use code or its localhost redirect URL. Starts automatic imports. |
+| POST | `/api/admin/stores/fab/sync` | Enable sync and request a check now. |
+| POST | `/api/admin/stores/fab/pause` | Pause downloads and automatic checks. |
+| DELETE | `/api/admin/stores/fab` | Portal-only: forget the local session; imported packs remain. |
+| POST | `/api/packs/{id}/unreal/report` | Editor access: `{failed: [asset_ids]}` reports explicit worker export failures/unsupported results. Only still-pending assets in that pack are affected. Completes processing and removes unusable packages from Fab imports. |
+
+See [Store sync](STORE-SYNC.md) for login, supported assets, worker setup and sync behavior. Authentication codes belong in the request body, never a URL or a job payload.
+
+### Additional store connectors
+
+`store` is `itch`, `polyhaven`, `ambientcg`, `blenderkit` or `unity`. All routes require administrator access. Connect and disconnect require a person using the portal; API/MCP tokens cannot submit store credentials or local folder paths.
+
+| Method | Path | Purpose |
+|---|---|---|
+| GET | `/api/admin/stores` | Array of connector IDs/names, connected/enabled flags, public options, progress counts, pending Unreal worker counts and last sync. Never returns keys. |
+| POST | `/api/admin/stores/{store}/connect` | `{token?, options?: {resolution: 2, models: true, materials: true, hdris: true, folder: ""}}`. Enable imports. itch.io and BlenderKit require an API key; Unity requires an existing absolute cache folder (blank selects the platform default). |
+| POST | `/api/admin/stores/{store}/sync` | Resume an existing connection and request an immediate check. |
+| POST | `/api/admin/stores/{store}/pause` | Cancel downloads and pause automatic checks, retaining the connection and imports. |
+| DELETE | `/api/admin/stores/{store}` | Forget the connection and stop downloads. Imported packs remain. |
+
+Mutation responses return the same array as GET. `resolution` is 1, 2, 4 or 8 (K). Category and resolution options apply to public catalogs and BlenderKit; BlenderKit supports models and HDRIs. Unity imports local downloads, not remote purchases. See [supported content and limits](STORE-SYNC.md#other-stores).

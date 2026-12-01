@@ -1,8 +1,8 @@
 version = 2
 
 [readme]
-source = "9c5579e0a0f25d243f31b6d418a793f05c8008125fad2789d97d966f12f83173"
-translation = "525ec84ca0ed790dc3d9fa01cbaba3de263b332411f1baf1dd152be9019c5d33"
+source = "a45f04f33cd1c2aa2db2c7dee90eb4bea912c9879aa870c747efbb2004708b2d"
+translation = "9f5bd3ff0b904b89921b9bcbdd611e11258f3f80e4ae6165dfbcab10c535825a"
 
 [messages.about-blender]
 source = "Converts 3D models and makes their thumbnails."
@@ -5570,8 +5570,8 @@ source = "true size"
 translation = "skutečná velikost"
 
 [messages.explorer-keys-mouse]
-source = "Click to select · drag to look · middle-drag to pan · Alt-drag to orbit · scroll to move, with the right button held to change speed · double-click to frame"
-translation = "Kliknutím vyberete · tažením se rozhlížíte · tažením prostředním tlačítkem posouváte · tažením s Alt obíháte · kolečkem se pohybujete, s podrženým pravým tlačítkem měníte rychlost · dvojklikem zaměříte"
+source = "Click to select · drag to look · middle-drag to pan · Alt-drag to orbit · scroll to move, with the right button held to change speed · double-click to frame · Left + right drag to pan"
+translation = "Kliknutím vyberete · tažením se rozhlížíte · tažením prostředním tlačítkem posouváte · tažením s Alt obíháte · kolečkem se pohybujete, s podrženým pravým tlačítkem měníte rychlost · dvojklikem zaměříte · Tažením s levým + pravým tlačítkem posouvejte"
 
 [messages.explorer-open]
 source = "Open"
@@ -5604,6 +5604,46 @@ translation = "Skutečná velikost"
 [messages.explorer-true-size-title]
 source = "Show each model at its real size in meters, up to 24 m, instead of fitted to its square (T)"
 translation = "Zobrazit každý model ve skutečné velikosti v metrech, nejvýš 24 m, místo přizpůsobení jeho čtverci (T)"
+
+[messages.fab-code-invalid]
+source = "Paste the authorizationCode or the JSON from Epic’s sign-in page."
+translation = "Vložte authorizationCode nebo JSON z přihlašovací stránky Epic."
+
+[messages.fab-counts]
+source = "Queued: { $imported } · Unchanged/skipped: { $skipped } · Failed: { $failed }"
+translation = "Ve frontě: { $imported } · Beze změn/přeskočeno: { $skipped } · Selhalo: { $failed }"
+
+[messages.fab-login]
+source = "Sign in with Epic"
+translation = "Přihlásit přes Epic"
+
+[messages.fab-paste]
+source = "Paste Epic’s JSON or authorization code here. Finishing connects this library to your account and starts downloads."
+translation = "Vložte sem JSON nebo autorizační kód od Epic. Dokončením propojíte tuto knihovnu se svým účtem a zahájíte stahování."
+
+[messages.fab-pause]
+source = "Pause sync"
+translation = "Pozastavit synchronizaci"
+
+[messages.fab-signin-failed]
+source = "Epic sign-in failed. Open the sign-in page again for a fresh code."
+translation = "Přihlášení k Epic selhalo. Otevřete stránku znovu a získejte nový kód."
+
+[messages.fab-sync]
+source = "Sync now"
+translation = "Synchronizovat nyní"
+
+[messages.fab-sync-failed]
+source = "Fab sync could not finish. It will retry; check your connection or sign in again."
+translation = "Synchronizace Fab se nedokončila. Zkusí se znovu; zkontrolujte připojení nebo se znovu přihlaste."
+
+[messages.fab-title]
+source = "Fab library sync"
+translation = "Synchronizace knihovny Fab"
+
+[messages.fab-what]
+source = "Automatically import your Fab Unreal library. Native conversion and hoard unreal-worker keep portable assets; Blueprints and levels are skipped."
+translation = "Automaticky importuje vaši knihovnu Unreal z Fab. Nativní převod a hoard unreal-worker zachovají přenositelné prostředky; Blueprinty a úrovně se přeskočí."
 
 [messages.folders-browse]
 source = "Browse…"
@@ -8275,6 +8315,46 @@ translation = "Modely se zobrazují jako náhledy až do vzdálenosti 100 m. Sku
 source = "The mesh explorer sees farther"
 translation = "Průzkumník sítí vidí dál"
 
+[messages.news-explorer-navigation-body]
+source = "Left + right drag to pan · In true size, larger models load from farther away."
+translation = "Tažením s levým + pravým tlačítkem posouvejte · Ve skutečné velikosti se větší modely načítají z větší vzdálenosti."
+
+[messages.news-explorer-navigation-title]
+source = """
+{ explorer-title }
+
+# reference explorer-title
+Mesh explorer"""
+translation = """
+{ explorer-title }
+
+# reference explorer-title
+Průzkumník sítí"""
+
+[messages.news-fab-sync-body]
+source = """
+{ fab-what }
+
+# reference fab-what
+Automatically import your Fab Unreal library. Native conversion and hoard unreal-worker keep portable assets; Blueprints and levels are skipped."""
+translation = """
+{ fab-what }
+
+# reference fab-what
+Automaticky importuje vaši knihovnu Unreal z Fab. Nativní převod a hoard unreal-worker zachovají přenositelné prostředky; Blueprinty a úrovně se přeskočí."""
+
+[messages.news-fab-sync-title]
+source = """
+{ fab-title }
+
+# reference fab-title
+Fab library sync"""
+translation = """
+{ fab-title }
+
+# reference fab-title
+Synchronizace knihovny Fab"""
+
 [messages.news-got-it]
 source = "Got it"
 translation = "Rozumím"
@@ -8378,6 +8458,14 @@ translation = "Nedávno zobrazené"
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"
 translation = "Přestat upozorňovat na novinky"
+
+[messages.news-store-sync-body]
+source = "Import itch.io purchases, Poly Haven and ambientCG catalogs, BlenderKit bookmarks, and downloaded Unity packages from Settings → Adding."
+translation = "V Nastavení → Přidávání importujte nákupy itch.io, katalogy Poly Haven a ambientCG, záložky BlenderKit a stažené balíčky Unity."
+
+[messages.news-store-sync-title]
+source = "More stores in Hoard"
+translation = "Další obchody v Hoard"
 
 [messages.news-tag-lookalikes-body]
 source = "Tags that seem to be the same one, such as a plural, words run together, a letter out or a bare word and its namespaced twin, are listed to merge or mark as different."
@@ -12707,6 +12795,38 @@ translation = "Soubory ve více než jednom balíčku nebo pojmenované jako sou
 [messages.storefiles-yours]
 source = "Yours"
 translation = "Vlastní"
+
+[messages.stores-blenderkit]
+source = "Import your bookmarked models and HDRIs using your BlenderKit API key. Paid assets require access on your account; scenes and procedural materials are skipped."
+translation = "Importujte modely a HDRI ze záložek pomocí klíče API BlenderKit. Placené prostředky vyžadují přístup ve vašem účtu; scény a procedurální materiály se přeskočí."
+
+[messages.stores-catalog]
+source = "Sync this public catalog automatically. Choose asset types and a maximum resolution before starting downloads."
+translation = "Automaticky synchronizujte tento veřejný katalog. Před stahováním zvolte typy prostředků a maximální rozlišení."
+
+[messages.stores-connect-failed]
+source = "Could not connect. Check your API key and network connection."
+translation = "Připojení se nezdařilo. Zkontrolujte klíč API a síťové připojení."
+
+[messages.stores-invalid]
+source = "Check the API key and import options."
+translation = "Zkontrolujte klíč API a možnosti importu."
+
+[messages.stores-itch]
+source = "Import owned itch.io asset packs using your API key. Games and tools are skipped."
+translation = "Importujte vlastněné balíčky prostředků itch.io pomocí svého klíče API. Hry a nástroje se přeskočí."
+
+[messages.stores-start]
+source = "Start importing"
+translation = "Zahájit import"
+
+[messages.stores-sync-failed]
+source = "Sync could not finish. Check the connection or reconnect the store; Hoard will retry."
+translation = "Synchronizaci se nepodařilo dokončit. Zkontrolujte připojení nebo obchod znovu připojte; Hoard to zkusí znovu."
+
+[messages.stores-unity]
+source = "Import downloaded .unitypackage files from Unity’s Asset Store cache. Download purchases in Unity first; Hoard checks this folder every five minutes and keeps usable assets."
+translation = "Importujte stažené soubory .unitypackage z mezipaměti Unity Asset Store. Nákupy nejprve stáhněte v Unity; Hoard složku kontroluje každých pět minut a ponechá použitelné prostředky."
 
 [messages.tag-accept]
 source = "Keep tag { $tag }"

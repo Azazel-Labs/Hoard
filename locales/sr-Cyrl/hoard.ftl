@@ -2372,7 +2372,7 @@ explorer-hud-far-title = Детаљни модели се цртају из је
 explorer-hud-memory = ~{ $mb } MB
 explorer-hud-speed = Брзина { $speed } m/s
 explorer-hud-fps = { $fps } fps
-explorer-keys-mouse = Клик за избор · превлачење за разгледање · превлачење средњим тастером за померање · Alt и превлачење за кружење · скроловање за кретање, уз држање десног тастера за промену брзине · двоклик за уклапање
+explorer-keys-mouse = Клик за избор · превлачење за разгледање · превлачење средњим тастером за померање · Alt и превлачење за кружење · скроловање за кретање, уз држање десног тастера за промену брзине · двоклик за уклапање · Превлачите левим + десним тастером за померање
 explorer-key-fly = лет
 explorer-key-down-up = доле, горе
 explorer-key-faster = брже
@@ -4097,3 +4097,33 @@ error-github-no-app = Овај сервер нема GitHub апликацију
 error-github-unreachable = GitHub није доступан.
 # $reason is GitHub's own explanation, in English.
 error-github-refused = GitHub је одбио пријаву: { $reason }
+
+## Fab account sync
+
+fab-title = Синхронизација Fab библиотеке
+fab-what = Аутоматски увози вашу Unreal библиотеку са Fab-а. Уграђена конверзија и hoard unreal-worker задржавају преносиве ресурсе; Blueprint-и и нивои се прескачу.
+fab-login = Пријави се преко Epic-а
+fab-paste = Налепите Epic JSON или код за ауторизацију овде. Завршетак повезује ову библиотеку са налогом и покреће преузимања.
+fab-sync = Синхронизуј сада
+fab-pause = Паузирај синхронизацију
+fab-counts = На чекању: { $imported } · Непромењено/прескочено: { $skipped } · Неуспело: { $failed }
+fab-code-invalid = Налепите authorizationCode или JSON са Epic странице за пријаву.
+fab-signin-failed = Epic пријава није успела. Поново отворите страницу за нови код.
+fab-sync-failed = Fab синхронизација није завршена. Покушаће се поново; проверите везу или се поново пријавите.
+news-fab-sync-title = { fab-title }
+news-fab-sync-body = { fab-what }
+news-explorer-navigation-title = { explorer-title }
+news-explorer-navigation-body = Превлачите левим + десним тастером за померање · У стварној величини, већи модели се учитавају са веће удаљености.
+
+## Store account and catalog imports
+
+stores-itch = Увезите пакете ресурса које поседујете на itch.io помоћу API кључа. Игре и алати се прескачу.
+stores-catalog = Аутоматски синхронизујте овај јавни каталог. Пре преузимања изаберите врсте ресурса и највећу резолуцију.
+stores-blenderkit = Увезите моделе и HDRI из обележивача помоћу BlenderKit API кључа. Плаћени ресурси захтевају приступ на вашем налогу; сцене и процедурални материјали се прескачу.
+stores-unity = Увезите преузете .unitypackage датотеке из кеша Unity Asset Store-а. Прво преузмите куповине у Unity-ју; Hoard проверава фасциклу сваких пет минута и задржава употребљиве ресурсе.
+stores-start = Покрени увоз
+stores-invalid = Проверите API кључ и опције увоза.
+stores-connect-failed = Повезивање није успело. Проверите API кључ и мрежну везу.
+stores-sync-failed = Синхронизација није завршена. Проверите везу или поново повежите продавницу; Hoard ће покушати поново.
+news-store-sync-title = Још продавница у Hoard-у
+news-store-sync-body = Увезите itch.io куповине, Poly Haven и ambientCG каталоге, BlenderKit обележиваче и преузете Unity пакете из Подешавања → Додавање.

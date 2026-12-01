@@ -27,6 +27,10 @@ keychain = ["dep:keyring-core", "dep:ring", "dep:windows-native-keyring-store", 
 hoard-core.workspace = true
 hoard-render.workspace = true
 hoard-unreal.workspace = true
+# MIT-licensed Epic manifest reader; authentication and sync are managed by Hoard.
+egs-api = "0.14"
+sha1 = { package = "sha-1", version = "0.10" }
+md5 = { package = "md-5", version = "0.10" }
 anyhow.workspace = true
 blake3.workspace = true
 clap.workspace = true

@@ -9,6 +9,8 @@
 [![Discord](https://img.shields.io/badge/discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/zf9ncS4EW)
 [![Demo](https://img.shields.io/badge/demo-try_it_online-e8a33d)](https://azazel-labs.github.io/Hoard/)
 
+**[Cài đặt](#installation)**
+
 [English](../../README.md)&nbsp;· [Afrikaans](README.af.md)&nbsp;· [Català](README.ca.md)&nbsp;· [Čeština](README.cs.md)&nbsp;· [Dansk](README.da.md)&nbsp;· [Deutsch](README.de.md)&nbsp;· [Ελληνικά](README.el.md)&nbsp;· [Español&nbsp;(Latinoamérica)](README.es-419.md)&nbsp;· [Español&nbsp;(España)](README.es-ES.md)&nbsp;· [Suomi](README.fi.md)&nbsp;· [Français](README.fr.md)&nbsp;· [Magyar](README.hu.md)&nbsp;· [Bahasa&nbsp;Indonesia](README.id.md)&nbsp;· [Italiano](README.it.md)&nbsp;· [日&#8288;本&#8288;語](README.ja.md)&nbsp;· [한&#8288;국&#8288;어](README.ko.md)&nbsp;· [Norsk&nbsp;bokmål](README.nb.md)&nbsp;· [Nederlands](README.nl.md)&nbsp;· [Polski](README.pl.md)&nbsp;· [Português&nbsp;(Brasil)](README.pt-BR.md)&nbsp;· [Português&nbsp;(Portugal)](README.pt-PT.md)&nbsp;· [Română](README.ro.md)&nbsp;· [Русский](README.ru.md)&nbsp;· [Српски](README.sr-Cyrl.md)&nbsp;· [Svenska](README.sv.md)&nbsp;· [ไ&#8288;ท&#8288;ย](README.th.md)&nbsp;· [Türkçe](README.tr.md)&nbsp;· [Українська](README.uk.md)&nbsp;· Tiếng&nbsp;Việt&nbsp;· [简&#8288;体&#8288;中&#8288;文](README.zh-Hans.md)&nbsp;· [繁&#8288;體&#8288;中&#8288;文](README.zh-Hant.md)
 
 </div>
@@ -142,7 +144,17 @@ hoạt ảnh từ [Quaternius](https://quaternius.com). Ngoài ra còn có
 motion capture của họ từ [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) (MIT).
 `node web/scripts/readme-images.mts` tạo ra những hình này và thẻ mạng xã hội.</sub>
 
-## Cài đặt ứng dụng desktop
+<a id="installation"></a>
+
+## Cài đặt
+
+- [Cài đặt ứng dụng desktop](#desktop) (Windows, macOS, Linux)
+- [Cài đặt bằng Docker](#docker)
+- [Build từ mã nguồn](../DEVELOPMENT.md#build-from-source)
+
+<a id="desktop"></a>
+
+### Cài đặt ứng dụng desktop
 
 Tải về từ [bản phát hành mới nhất](https://github.com/Azazel-Labs/Hoard/releases/latest): `-setup.exe` cho Windows,
 `.dmg` cho macOS trên Apple silicon, `.AppImage` hoặc `.deb` cho Linux. Trên Windows, ứng dụng chỉ cài cho riêng bạn và
@@ -155,10 +167,11 @@ Lần đầu mở, ứng dụng sẽ hỏi bạn muốn đặt thư viện ở �
 Sau đó ứng dụng tự cập nhật mà bạn không cần bấm gì: bản phát hành mới được tải về ở chế độ nền và được cài khi bạn
 thoát, nên lần sau mở Hoard, bạn đã có phiên bản mới. Gói `.deb` được cập nhật bằng cách cài bản tiếp theo.
 
-## Cài đặt bằng Docker
+<a id="docker"></a>
 
-Hoard được phát hành dưới dạng một image cho amd64 và arm64: `ghcr.io/azazel-labs/hoard`. Hãy lưu nội dung này thành
-`compose.yml` (đây là [deploy/compose.yml](../../deploy/compose.yml)):
+### Cài đặt bằng Docker
+
+Lưu nội dung này thành `compose.yml`:
 
 ```yaml
 services:
@@ -186,72 +199,16 @@ quản `/config` và `/cache` và chạy dưới quyền chủ sở hữu của 
 Sau đó khởi động nó:
 
 ```sh
-docker compose up -d        # open http://<host>:4627
+docker compose up -d
 ```
 
-Lần truy cập đầu tiên sẽ yêu cầu bạn tạo tài khoản, rồi mở một bước thiết lập ngắn hỏi thư viện của bạn đặt ở đâu. Nó
-gợi ý `/library`, volume ở trên; hãy chọn nó và thả một gói vào cổng web. Có thể thêm vị trí khác sau, từ
-**Cài đặt → Vị trí thư viện**:
+Mở `http://<host>:4627`, tạo tài khoản, chọn `/library` khi thiết lập và thêm gói đầu tiên của bạn.
 
-- **Thư viện do Hoard quản lý** nhận bản sao của những gì bạn tải lên hoặc nhập vào. Mỗi thư viện đánh dấu các loại tệp
-  nó nhận (âm thanh trên một ổ đĩa, mô hình trên ổ khác), và một thư viện là vị trí chứa mọi loại cho phần còn lại. Thay
-  đổi những gì một vị trí nhận sẽ áp dụng cho tệp mới; **Chuyển tệp đã lưu cho khớp** chuyển những gì đã được lưu.
-  **Gỡ** chuyển tệp của một vị trí sang các vị trí khác trước, theo loại, và gỡ nó khi đã trống. Mỗi tệp được kiểm tra
-  với mã băm của nó trước khi bản cũ bị xóa. Một vị trí mà ổ đĩa đã mất vẫn có thể gỡ được, và khi đó các tệp của nó
-  hiện là bị thiếu.
-- **Thư mục theo dõi** là một thư mục chứa các gói bạn đã có. Mỗi thư mục bên trong nó trở thành một gói, được lập chỉ
-  mục tại chỗ. Hoard không bao giờ thay đổi, di chuyển hay xóa bất cứ thứ gì ở đó. Bạn có thể gắn nó ở chế độ chỉ đọc
-  nếu muốn. Hoard xem qua nó khi khởi động và mỗi 15 phút sau đó (hoặc khi bạn nhấn **Quét ngay**), tìm các thư mục
-  mới, các tệp được thêm vào hoặc gỡ khỏi một gói, và các gói mà thư mục đã mất. Một thư mục đột nhiên trống hoặc không
-  truy cập được sẽ được coi là ổ đĩa chưa được gắn, và các gói của nó được giữ lại. Một gói bị thiếu thư mục được giữ
-  trong ba ngày, cùng thẻ và ghi chú của nó, phòng khi thư mục quay lại. Bất cứ thứ gì bạn xóa vĩnh viễn khỏi một gói
-  được theo dõi sẽ vẫn bị xóa khi thư mục được quét lại, dù các tệp của nó vẫn còn đó.
+[Docker + AI](../../deploy/compose.yml) · [Installation (English)](../INSTALLATION.md) · [Deployment (English)](../DEPLOYMENT.md)
 
-Vị trí là bất kỳ thư mục nào máy chủ nhìn thấy được, nên trong Docker, hãy gắn nó vào container trước.
+## Tài liệu
 
-**Cập nhật.** Thanh trên cùng hiện một huy hiệu khi có bản phát hành mới hơn. Chạy
-`docker compose pull && docker compose up -d` để cập nhật; Hoard nâng cấp cơ sở dữ liệu khi khởi động, sau khi lưu một
-bản sao vào `/config/backups`. Đổi tag của image thành `:1.3` để chỉ nhận các bản vá. Để tự động cập nhật mà không khởi
-động lại Hoard giữa lúc đang tải lên, hãy đưa cho **Cài đặt → Bảo trì → Cập nhật** một địa chỉ để gọi: Hoard gọi nó khi
-có bản phát hành và không có việc gì đang chạy (HTTP API của Watchtower, một webhook Portainer, một script; xem
-[docs/DEPLOYMENT.md](../DEPLOYMENT.md#updating)).
-
-**GPU (tùy chọn).** Hoard kết xuất ảnh thu nhỏ mô hình 3D trên GPU khi nó thấy GPU, và bằng phần mềm khi không thấy.
-Trang gói cho biết cách nào đang được dùng (`GPU: ...` hoặc `No GPU found`). Để chuyển GPU vào container, hãy thêm
-tệp overlay cho phần cứng của bạn:
-
-```sh
-# NVIDIA: needs the NVIDIA driver and the NVIDIA Container Toolkit on the host
-docker compose -f compose.yml -f compose.gpu-nvidia.yml up -d
-
-# Intel or AMD, including integrated graphics: needs /dev/dri on the host
-echo "RENDER_GID=$(getent group render | cut -d: -f3)" >> .env
-docker compose -f compose.yml -f compose.gpu-dri.yml up -d
-```
-
-Lấy cả hai overlay từ [deploy/](../../deploy/). Chúng cũng đưa máy chủ mô hình cục bộ (gắn thẻ AI) lên GPU. Tệp trên
-NAS, lưu trữ S3, truy cập từ xa qua Cloudflare hoặc Tailscale, và sao lưu được trình bày trong
-[docs/DEPLOYMENT.md](../DEPLOYMENT.md).
-
-## Build từ mã nguồn
-
-```sh
-# Server (stable Rust via rust-toolchain.toml, MSRV 1.100; rustup installs it automatically)
-cargo build --release
-(cd web && npm ci && npm run build)
-./target/release/hoardd                      # http://127.0.0.1:4627
-
-# Try it with a generated sample pack (textures, PBR set, sprites, audio, glTF/OBJ/GLB models, CC0 license)
-python3 tools/make_sample_pack.py /tmp/sample       # needs Pillow + numpy; ffmpeg optional
-./target/release/hoard --token <token> upload /tmp/sample/forest-starter-kit.zip   # make the token in Settings → Account
-```
-
-Hoặc thả tệp zip vào cổng web.
-
-## Phần còn lại của README này
-
-Những gì xảy ra với một gói, đưa tài nguyên vào engine, gói Unreal, tìm kiếm, ghi công, MCP, lưu trữ, HTTPS, cấu hình,
-bảo mật, tài khoản, API cùng thông tin và số liệu được mô tả trong [README tiếng Anh](../../README.md).
+[Reference (English)](../REFERENCE.md) · [Installation (English)](../INSTALLATION.md) · [API (English)](../API.md) · [Development (English)](../DEVELOPMENT.md) · [Store sync (English)](../STORE-SYNC.md)
 
 ## Bản dịch
 

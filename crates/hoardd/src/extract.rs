@@ -40,11 +40,13 @@ pub(crate) struct Request {
 /// the conversion job then finishes the ingest pipeline.
 pub(crate) fn maybe_enqueue(state: &AppState, conn: &Connection, pack_id: &str) -> Result<bool> {
     let mode = state.settings.get().unreal_convert;
-    if mode == UnrealConvert::Off || count_packages(conn, pack_id)? == 0 {
+    // Fab imports need native and worker exports, regardless of manual-import preferences.
+    let fab = crate::fab::is_import(conn, pack_id)?;
+    if (!fab && mode == UnrealConvert::Off) || count_packages(conn, pack_id)? == 0 {
         return Ok(false);
     }
     // A watched folder's packages stay: they're files Hoard doesn't own, and a rescan would only find them again.
-    let discard = mode == UnrealConvert::Replace && crate::locations::watched_root(conn, pack_id)?.is_none();
+    let discard = !fab && mode == UnrealConvert::Replace && crate::locations::watched_root(conn, pack_id)?.is_none();
     let req = Request { discard_originals: discard, drop_unsupported: false, then_llm: Some(true) };
     db::enqueue(conn, jobs::UNREAL, Some(pack_id), &serde_json::to_value(req)?)?;
     state.wake.notify_one();
@@ -121,6 +123,8 @@ pub(crate) fn replace_asset(
         })
         .optional()?
         .context("asset is gone")?;
+    // Fab exports may need this package as a dependency on a later worker retry. finish_pack releases it.
+    let keep_original = keep_original || crate::fab::is_import(tx, &pack_id)?;
     // Converting twice keeps the first origin (the package, not an intermediate file), and its hash for good.
     let prior: Option<(String, String, Option<String>, Option<String>)> = tx
         .query_row("SELECT path, ext, blob_hash, orig_hash FROM asset_origin WHERE asset_id = ?1", [asset_id], |r| {
@@ -218,8 +222,35 @@ pub(crate) fn set_status(
     Ok(())
 }
 
+/// Classes the bundled Unreal worker actually exports (`tools/unreal_export.py`).
+pub(crate) fn editor_can_export(class: Option<&str>) -> bool {
+    matches!(class, Some("StaticMesh" | "SkeletalMesh" | "AnimSequence" | "Texture2D" | "TextureCube" | "SoundWave"))
+}
+
 /// Convert one package's bytes, off the async runtime.
 fn convert_file(local: &Path) -> (Outcome, Origin) {
+    // Inspect large sources by their header; a worker can export them without loading them into Hoard.
+    if std::fs::metadata(local).is_ok_and(|m| m.len() > 512 * 1024 * 1024) {
+        let pkg = match hoard_unreal::read(local) {
+            Ok(pkg) => pkg,
+            Err(e) => return (Outcome::Failed(format!("{e:#}")), Origin::default()),
+        };
+        let outcome = if editor_can_export(pkg.class.as_deref()) {
+            Outcome::NeedsEditor("large source package: export with Unreal Editor".into())
+        } else {
+            Outcome::Unsupported("large package without a portable editor export".into())
+        };
+        return (
+            outcome,
+            Origin {
+                class: pkg.class,
+                engine: Some(pkg.engine),
+                dependencies: pkg.dependencies,
+                method: "native",
+                ..Origin::default()
+            },
+        );
+    }
     let data = match std::fs::read(local) {
         Ok(d) => d,
         Err(e) => return (Outcome::Failed(format!("read: {e}")), Origin::default()),
@@ -281,6 +312,8 @@ pub(crate) async fn convert_pack(state: &AppState, pack_id: &str, mut req: Reque
     };
     let work = state.cfg.tmp_dir().join(format!("unreal-{pack_id}"));
     tokio::fs::create_dir_all(&work).await?;
+    let pid = pack_id.to_owned();
+    let fab = db::call(&state.pool, move |c| crate::fab::is_import(c, &pid)).await?;
     let mut sum = Summary::default();
     for (n, (id, path, hash)) in todo.iter().enumerate() {
         crate::activity::job_progress(jobs::UNREAL, Some(pack_id), n, todo.len(), "packages");
@@ -297,6 +330,11 @@ pub(crate) async fn convert_pack(state: &AppState, pack_id: &str, mut req: Reque
         tokio::fs::remove_file(&local).await.ok();
         let (outcome, mut origin) =
             converted.unwrap_or_else(|e| (Outcome::Failed(format!("{e:#}")), Origin::default()));
+        let outcome = if fab && matches!(&outcome, Outcome::Failed(_)) && editor_can_export(origin.class.as_deref()) {
+            Outcome::NeedsEditor("native extraction failed; try the Unreal worker".into())
+        } else {
+            outcome
+        };
         let class = origin.class.clone();
         let id2 = id.clone();
         match outcome {
@@ -354,7 +392,12 @@ pub(crate) async fn convert_pack(state: &AppState, pack_id: &str, mut req: Reque
         let (n, bytes) = jobs::gc(state).await?;
         tracing::info!(released, blobs = n, bytes, "discarded kept originals");
     }
-    let changed = sum.converted + sum.merged + sum.dropped > 0;
+    let pid = pack_id.to_owned();
+    if db::call(&state.pool, move |c| crate::fab::finish_pack(c, &pid)).await? {
+        jobs::gc(state).await?;
+        return Ok(sum);
+    }
+    let changed = fab || sum.converted + sum.merged + sum.dropped > 0;
     // What Unreal packages became may be what a conversion rule converts; that job reads the pack again after.
     let then = crate::reformat::Request { then_llm: req.then_llm, changed };
     let (s, pid) = (std::sync::Arc::clone(state), pack_id.to_owned());
@@ -428,13 +471,13 @@ pub(crate) fn pack_status(conn: &Connection, pack_id: &str) -> Result<UnrealPack
 }
 
 /// Work for `hoard unreal-worker`: packages that need Unreal Editor, in pack order.
-pub(crate) fn pending(conn: &Connection, limit: u32) -> Result<Vec<PendingPackage>> {
+pub(crate) fn pending(conn: &Connection, limit: u32, offset: u32) -> Result<Vec<PendingPackage>> {
     let mut stmt = conn.prepare(
         "SELECT a.id, a.pack_id, a.path, u.class, u.reason FROM unreal_status u JOIN assets a ON a.id = u.asset_id
-         WHERE u.status = 'needs_editor' ORDER BY a.pack_id, a.path LIMIT ?1",
+         WHERE u.status = 'needs_editor' AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.pack_id = a.pack_id AND j.kind IN ('ingest', 'unreal_convert') AND j.status IN ('queued', 'running')) ORDER BY a.pack_id, a.path LIMIT ?1 OFFSET ?2",
     )?;
     let rows = stmt
-        .query_map([limit], |r| {
+        .query_map([limit, offset], |r| {
             Ok(PendingPackage {
                 asset_id: r.get(0)?,
                 pack_id: r.get(1)?,

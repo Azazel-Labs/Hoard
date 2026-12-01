@@ -1045,8 +1045,10 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1aa79e62e7697b8e29b513a68abacf485adcd1fe8284a4316c5ae868e6633327"
 dependencies = [
  "iana-time-zone",
+ "js-sys",
  "num-traits",
  "serde",
+ "wasm-bindgen",
  "windows-link",
 ]
 
@@ -1255,8 +1257,27 @@ version = "0.18.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1a373e3602691c3cdea496d2f0ee5935151e6168fe87739483c463db1b2f2f87"
 dependencies = [
+ "percent-encoding",
  "time",
  "version_check",
+]
+
+[[package]]
+name = "cookie_store"
+version = "0.22.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "15b2c103cf610ec6cae3da84a766285b42fd16aad564758459e6ecf128c75206"
+dependencies = [
+ "cookie",
+ "document-features",
+ "idna",
+ "log",
+ "publicsuffix",
+ "serde",
+ "serde_derive",
+ "serde_json",
+ "time",
+ "url",
 ]
 
 [[package]]
@@ -1953,6 +1974,27 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "24d81940bab8d2040f5175030abe9ba15df7a9d4f582209ebe13c9e10d0422b7"
 dependencies = [
  "roxmltree 0.21.2",
+]
+
+[[package]]
+name = "egs-api"
+version = "0.14.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "923b18d898ef3b7bfedb527f6ce2efcfebf2ca47b5cc0c4affed2b00360a6d2a"
+dependencies = [
+ "chrono",
+ "flate2",
+ "log",
+ "num",
+ "reqwest",
+ "serde",
+ "serde_json",
+ "serde_with",
+ "sha-1",
+ "time",
+ "tokio",
+ "url",
+ "uuid",
 ]
 
 [[package]]
@@ -3340,7 +3382,7 @@ dependencies = [
 
 [[package]]
 name = "hoard"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "anyhow",
  "blake3",
@@ -3357,7 +3399,7 @@ dependencies = [
 
 [[package]]
 name = "hoard-core"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "icu_normalizer",
  "icu_properties",
@@ -3368,7 +3410,7 @@ dependencies = [
 
 [[package]]
 name = "hoard-desktop"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "anyhow",
  "hoardd",
@@ -3385,7 +3427,7 @@ dependencies = [
 
 [[package]]
 name = "hoard-render"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "anyhow",
  "bytemuck",
@@ -3398,7 +3440,7 @@ dependencies = [
 
 [[package]]
 name = "hoard-unreal"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "anyhow",
  "hoard-core",
@@ -3410,7 +3452,7 @@ dependencies = [
 
 [[package]]
 name = "hoardd"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "ab_glyph",
  "allsorts",
@@ -3428,6 +3470,7 @@ dependencies = [
  "candle-nn",
  "clap",
  "ddsfile",
+ "egs-api",
  "farthing",
  "flacenc",
  "flate2",
@@ -3459,6 +3502,7 @@ dependencies = [
  "lewton",
  "lofty",
  "lzma-rust2 0.25.0",
+ "md-5 0.10.6",
  "midly",
  "mime_guess",
  "object_store",
@@ -3486,6 +3530,7 @@ dependencies = [
  "serde",
  "serde_json",
  "sevenz-rust2",
+ "sha-1",
  "sha2 0.11.1",
  "symphonia",
  "sysinfo",
@@ -6300,6 +6345,22 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3d595e54a326bc53c1c197b32d295e14b169e3cfeaa8dc82b529f947fba6bcf5"
 
 [[package]]
+name = "psl-types"
+version = "2.0.11"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "33cb294fe86a74cbcf50d4445b37da762029549ebeea341421c7c70370f86cac"
+
+[[package]]
+name = "publicsuffix"
+version = "2.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6f42ea446cab60335f76979ec15e12619a2165b5ae2c12166bef27d283a9fadf"
+dependencies = [
+ "idna",
+ "psl-types",
+]
+
+[[package]]
 name = "pulp"
 version = "0.22.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -6734,6 +6795,9 @@ checksum = "16a1cfa75cc186dd73d5818e510e042e40927bccc9c236b061cea97e1eb08029"
 dependencies = [
  "base64 0.23.1",
  "bytes",
+ "cookie",
+ "cookie_store",
+ "encoding_rs",
  "futures-core",
  "futures-util",
  "h2",
@@ -6745,6 +6809,7 @@ dependencies = [
  "hyper-util",
  "js-sys",
  "log",
+ "mime",
  "mime_guess",
  "percent-encoding",
  "pin-project-lite",
@@ -7428,6 +7493,17 @@ dependencies = [
  "ppmd-rust",
  "wasm-bindgen",
  "zstd",
+]
+
+[[package]]
+name = "sha-1"
+version = "0.10.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f5058ada175748e33390e40e872bd0fe59a19f265d0158daa551c5a88a76009c"
+dependencies = [
+ "cfg-if",
+ "cpufeatures 0.2.17",
+ "digest 0.10.7",
 ]
 
 [[package]]
@@ -10364,7 +10440,7 @@ dependencies = [
 
 [[package]]
 name = "xtask"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "anyhow",
  "clap",

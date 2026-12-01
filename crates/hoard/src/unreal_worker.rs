@@ -49,17 +49,27 @@ pub(crate) async fn run(client: &Client, args: &WorkerArgs) -> Result<()> {
     if !args.dry_run && !args.editor.is_file() {
         bail!("{} isn't a file; point --editor at UnrealEditor-Cmd", args.editor.display());
     }
-    // In polling mode, packages the editor couldn't export stay pending on the server; don't retry them forever.
+    // Try every pending item once per sweep, including pages behind unresolved network/upload failures.
     let mut tried: HashSet<String> = HashSet::new();
     loop {
-        let pending: Vec<PendingPackage> = client.json(client.http.get(client.url("/api/unreal/pending"))).await?;
-        let fresh: Vec<PendingPackage> = pending.into_iter().filter(|p| !tried.contains(&p.asset_id)).collect();
+        let fresh = match fresh_pending(client, &tried).await {
+            Ok(fresh) => fresh,
+            Err(error) if args.once => return Err(error),
+            Err(error) => {
+                eprintln!("could not fetch pending exports: {error:#}");
+                tokio::time::sleep(Duration::from_secs(args.poll.max(1))).await;
+                continue;
+            }
+        };
         if fresh.is_empty() {
             if args.once {
-                println!("Nothing waiting for Unreal Editor.");
+                println!("No unattempted packages remain in this sweep.");
                 return Ok(());
             }
-            tokio::time::sleep(Duration::from_secs(args.poll)).await;
+            tokio::time::sleep(Duration::from_secs(args.poll.max(1))).await;
+            if !args.dry_run {
+                tried.clear();
+            }
             continue;
         }
         let mut by_pack: BTreeMap<String, Vec<PendingPackage>> = BTreeMap::new();
@@ -72,9 +82,21 @@ pub(crate) async fn run(client: &Client, args: &WorkerArgs) -> Result<()> {
                 eprintln!("pack {pack_id}: {e:#}");
             }
         }
-        if args.once {
-            return Ok(());
+    }
+}
+
+/// Page past unresolved assets already attempted in this sweep, so they cannot starve later packs.
+async fn fresh_pending(client: &Client, tried: &HashSet<String>) -> Result<Vec<PendingPackage>> {
+    let mut offset = 0u32;
+    loop {
+        let url = client.url(&format!("/api/unreal/pending?limit=500&offset={offset}"));
+        let page: Vec<PendingPackage> = client.json(client.http.get(url)).await?;
+        let count = page.len();
+        let fresh: Vec<_> = page.into_iter().filter(|p| !tried.contains(&p.asset_id)).collect();
+        if !fresh.is_empty() || count < 500 {
+            return Ok(fresh);
         }
+        offset = offset.checked_add(u32::try_from(count)?).context("too many pending packages")?;
     }
 }
 
@@ -149,6 +171,8 @@ struct Report {
     exported: Vec<ReportEntry>,
     #[serde(default)]
     failed: Vec<ReportEntry>,
+    #[serde(default)]
+    skipped: Vec<ReportEntry>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -175,7 +199,7 @@ async fn convert_pack(client: &Client, args: &WorkerArgs, pack_id: &str, items: 
         if let Some(d) = a.meta.get("ue_dependencies").and_then(|v| v.as_array()) {
             deps.extend(d.iter().filter_map(|x| x.as_str().map(str::to_owned)));
         }
-        if matches!(a.ext.as_str(), "uasset" | "umap") {
+        if matches!(a.ext.as_str(), "uasset" | "umap" | "uexp" | "ubulk" | "uptnl") {
             packages.push((a.path.clone(), a, false));
         } else if let Some(p) = original(a) {
             packages.push((p, a, true));
@@ -302,7 +326,16 @@ async fn convert_pack(client: &Client, args: &WorkerArgs, pack_id: &str, items: 
     for e in &report.failed {
         eprintln!("  {}: the editor couldn't export it", e.package);
     }
-    if uploaded > 0 {
+    let failed: Vec<&String> =
+        report.failed.iter().chain(&report.skipped).filter_map(|entry| by_package.get(&entry.package)).collect();
+    if !failed.is_empty() {
+        let response = client
+            .auth(client.http.post(client.url(&format!("/api/packs/{pack_id}/unreal/report"))))
+            .json(&serde_json::json!({ "failed": failed }))
+            .send()
+            .await?;
+        response.error_for_status()?;
+    } else if uploaded > 0 {
         let r =
             client.auth(client.http.post(client.url(&format!("/api/packs/{pack_id}/unreal/finish")))).send().await?;
         r.error_for_status()?;
@@ -329,6 +362,54 @@ fn script_arg(cmd: &mut tokio::process::Command, script: &Path) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[tokio::test]
+    async fn an_unresolved_first_page_does_not_hide_later_packs() {
+        use tokio::io::{AsyncReadExt as _, AsyncWriteExt as _};
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let address = listener.local_addr().unwrap();
+        let server = tokio::spawn(async move {
+            for (offset, count) in [(0, 500), (500, 1)] {
+                let (mut stream, _) = listener.accept().await.unwrap();
+                let mut request = Vec::new();
+                loop {
+                    let mut bytes = [0; 1024];
+                    let n = stream.read(&mut bytes).await.unwrap();
+                    assert!(n > 0 && request.len() < 8192);
+                    request.extend_from_slice(&bytes[..n]);
+                    if request.windows(4).any(|w| w == b"\r\n\r\n") {
+                        break;
+                    }
+                }
+                assert!(
+                    String::from_utf8_lossy(&request)
+                        .starts_with(&format!("GET /api/unreal/pending?limit=500&offset={offset} "))
+                );
+                let rows: Vec<_> = (offset..offset + count)
+                    .map(|n| {
+                        serde_json::json!({
+                            "asset_id": n.to_string(), "pack_id": "p", "path": format!("{n}.uasset"),
+                            "class": "StaticMesh", "reason": "export"
+                        })
+                    })
+                    .collect();
+                let body = serde_json::to_vec(&rows).unwrap();
+                let header = format!(
+                    "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",
+                    body.len()
+                );
+                stream.write_all(header.as_bytes()).await.unwrap();
+                stream.write_all(&body).await.unwrap();
+            }
+        });
+        let client = Client::new(&format!("http://{address}"), None).unwrap();
+        let tried = (0..500).map(|n| n.to_string()).collect();
+        let fresh =
+            tokio::time::timeout(Duration::from_secs(10), fresh_pending(&client, &tried)).await.unwrap().unwrap();
+        assert_eq!(fresh.len(), 1);
+        assert_eq!(fresh[0].asset_id, "500");
+        server.await.unwrap();
+    }
 
     #[test]
     fn layout_recovers_the_mount() {

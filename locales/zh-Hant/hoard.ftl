@@ -2066,7 +2066,7 @@ explorer-hud-far-title = 細節豐富的模型由伺服器產生的簡化副本�
 explorer-hud-memory = ~{ $mb } MB
 explorer-hud-speed = 速度 { $speed } m/s
 explorer-hud-fps = { $fps } fps
-explorer-keys-mouse = 按一下選取 · 拖曳環顧 · 中鍵拖曳平移 · Alt+拖曳環繞 · 捲動前後移動，按住右鍵捲動可調整速度 · 按兩下聚焦
+explorer-keys-mouse = 按一下選取 · 拖曳環顧 · 中鍵拖曳平移 · Alt+拖曳環繞 · 捲動前後移動，按住右鍵捲動可調整速度 · 按兩下聚焦 · 同時按住左鍵和右鍵拖曳以平移
 explorer-key-fly = 飛行
 explorer-key-down-up = 下降、上升
 explorer-key-faster = 加速
@@ -3647,3 +3647,33 @@ error-github-no-app = 此伺服器沒有可用來登入的 GitHub 應用程式�
 error-github-unreachable = 無法連線到 GitHub。
 # $reason is GitHub's own explanation, in English.
 error-github-refused = GitHub 拒絕了登入：{ $reason }
+
+## Fab account sync
+
+fab-title = Fab 資源庫同步
+fab-what = 自動匯入您的 Fab Unreal 資源庫。內建轉換和 hoard unreal-worker 保留可攜式資源，略過藍圖和關卡。
+fab-login = 使用 Epic 登入
+fab-paste = 在此貼上 Epic 的 JSON 或授權碼。完成後會將此資源庫連接至您的帳戶並開始下載。
+fab-sync = 立即同步
+fab-pause = 暫停同步
+fab-counts = 已排入佇列：{ $imported } · 未變更／已略過：{ $skipped } · 失敗：{ $failed }
+fab-code-invalid = 請貼上 Epic 登入頁面的 authorizationCode 或 JSON。
+fab-signin-failed = Epic 登入失敗。請重新開啟登入頁面取得新代碼。
+fab-sync-failed = Fab 同步未完成。稍後將重試；請檢查連線或重新登入。
+news-fab-sync-title = { fab-title }
+news-fab-sync-body = { fab-what }
+news-explorer-navigation-title = { explorer-title }
+news-explorer-navigation-body = 同時按住左鍵和右鍵拖曳以平移 · 在實際大小模式下，較大的模型會從更遠處開始載入。
+
+## Store account and catalog imports
+
+stores-itch = 使用 API 金鑰匯入你擁有的 itch.io 資產包。遊戲和工具會被略過。
+stores-catalog = 自動同步此公開目錄。開始下載前，請選擇資產類型和最高解析度。
+stores-blenderkit = 使用 BlenderKit API 金鑰匯入已收藏的模型和 HDRI。付費資產需要你的帳號擁有存取權限；場景和程序化材質會被略過。
+stores-unity = 從 Unity Asset Store 快取匯入已下載的 .unitypackage 檔案。請先在 Unity 中下載購買的內容；Hoard 每五分鐘檢查此資料夾並保留可用資產。
+stores-start = 開始匯入
+stores-invalid = 請檢查 API 金鑰和匯入選項。
+stores-connect-failed = 無法連線。請檢查 API 金鑰和網路連線。
+stores-sync-failed = 同步未能完成。請檢查連線或重新連接商店；Hoard 將重試。
+news-store-sync-title = Hoard 支援更多商店
+news-store-sync-body = 在設定 → 新增中匯入 itch.io 購買內容、Poly Haven 和 ambientCG 目錄、BlenderKit 收藏以及已下載的 Unity 套件。

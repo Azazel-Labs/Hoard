@@ -2320,7 +2320,7 @@ explorer-hud-far-title = Los modelos detallados se dibujan a partir de copias m�
 explorer-hud-memory = ~{ $mb } MB
 explorer-hud-speed = Velocidad { $speed } m/s
 explorer-hud-fps = { $fps } fps
-explorer-keys-mouse = Haz clic para seleccionar · arrastra para mirar · arrastra con el botón central para desplazar · Alt y arrastra para orbitar · usa la rueda para moverte, con el botón derecho pulsado para cambiar la velocidad · doble clic para encuadrar
+explorer-keys-mouse = Haz clic para seleccionar · arrastra para mirar · arrastra con el botón central para desplazar · Alt y arrastra para orbitar · usa la rueda para moverte, con el botón derecho pulsado para cambiar la velocidad · doble clic para encuadrar · Arrastra con izquierdo + derecho para desplazar
 explorer-key-fly = volar
 explorer-key-down-up = bajar, subir
 explorer-key-faster = más rápido
@@ -3990,3 +3990,33 @@ error-github-no-app = Este servidor no tiene una aplicación de GitHub con la qu
 error-github-unreachable = No se puede conectar con GitHub.
 # $reason is GitHub's own explanation, in English.
 error-github-refused = GitHub ha rechazado el inicio de sesión: { $reason }
+
+## Fab account sync
+
+fab-title = Sincronización de la biblioteca de Fab
+fab-what = Importa automáticamente tu biblioteca Unreal de Fab. La conversión nativa y hoard unreal-worker conservan recursos portables; se omiten Blueprints y niveles.
+fab-login = Iniciar sesión con Epic
+fab-paste = Pega aquí el JSON o código de autorización de Epic. Al finalizar, esta biblioteca se conecta a tu cuenta y comienzan las descargas.
+fab-sync = Sincronizar ahora
+fab-pause = Pausar sincronización
+fab-counts = En cola: { $imported } · Sin cambios/omitidos: { $skipped } · Fallidos: { $failed }
+fab-code-invalid = Pega authorizationCode o el JSON de la página de inicio de sesión de Epic.
+fab-signin-failed = No se pudo iniciar sesión en Epic. Abre de nuevo la página para obtener otro código.
+fab-sync-failed = La sincronización con Fab no terminó. Se reintentará; comprueba la conexión o inicia sesión de nuevo.
+news-fab-sync-title = { fab-title }
+news-fab-sync-body = { fab-what }
+news-explorer-navigation-title = { explorer-title }
+news-explorer-navigation-body = Arrastra con izquierdo + derecho para desplazar · En tamaño real, los modelos más grandes se cargan desde más lejos.
+
+## Store account and catalog imports
+
+stores-itch = Importa los paquetes de recursos que tienes en itch.io con tu clave API. Se omiten los juegos y las herramientas.
+stores-catalog = Sincroniza este catálogo público automáticamente. Elige los tipos de recursos y la resolución máxima antes de iniciar las descargas.
+stores-blenderkit = Importa tus modelos y HDRI favoritos con tu clave API de BlenderKit. Los recursos de pago requieren acceso en tu cuenta; se omiten las escenas y los materiales procedimentales.
+stores-unity = Importa archivos .unitypackage descargados de la caché de Unity Asset Store. Descarga primero las compras en Unity; Hoard revisa esta carpeta cada cinco minutos y conserva los recursos utilizables.
+stores-start = Iniciar importación
+stores-invalid = Comprueba la clave API y las opciones de importación.
+stores-connect-failed = No se pudo conectar. Comprueba tu clave API y la conexión de red.
+stores-sync-failed = No se pudo completar la sincronización. Comprueba la conexión o vuelve a conectar la tienda; Hoard lo intentará de nuevo.
+news-store-sync-title = Más tiendas en Hoard
+news-store-sync-body = Importa compras de itch.io, catálogos de Poly Haven y ambientCG, favoritos de BlenderKit y paquetes de Unity descargados desde Ajustes → Añadir.

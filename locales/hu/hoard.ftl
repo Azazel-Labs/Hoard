@@ -2137,7 +2137,7 @@ explorer-hud-far-title = A részletes modellek a szerver által készített egys
 explorer-hud-memory = ~{ $mb } MB
 explorer-hud-speed = Sebesség: { $speed } m/s
 explorer-hud-fps = { $fps } fps
-explorer-keys-mouse = Kattintás: kijelölés · húzás: körbenézés · középső gombos húzás: mozgatás · Alt-húzás: keringés · görgetés: haladás, jobb gombot nyomva tartva: sebesség · dupla kattintás: igazítás
+explorer-keys-mouse = Kattintás: kijelölés · húzás: körbenézés · középső gombos húzás: mozgatás · Alt-húzás: keringés · görgetés: haladás, jobb gombot nyomva tartva: sebesség · dupla kattintás: igazítás · Mozgatás húzással, bal + jobb gombbal
 explorer-key-fly = repülés
 explorer-key-down-up = le, fel
 explorer-key-faster = gyorsabban
@@ -3735,3 +3735,33 @@ error-github-no-app = Ezen a szerveren nincs GitHub-alkalmazás a bejelentkezés
 error-github-unreachable = A GitHub nem érhető el.
 # $reason is GitHub's own explanation, in English.
 error-github-refused = A GitHub elutasította a bejelentkezést: { $reason }
+
+## Fab account sync
+
+fab-title = Fab-könyvtár szinkronizálása
+fab-what = Automatikusan importálja a Fab Unreal-könyvtáradat. A natív konverzió és a hoard unreal-worker megtartja a hordozható elemeket; a Blueprint és pálya kimarad.
+fab-login = Bejelentkezés az Epic-fiókkal
+fab-paste = Illeszd be az Epic JSON-válaszát vagy engedélyezési kódját. A befejezés összekapcsolja ezt a könyvtárat a fiókoddal, és elindítja a letöltéseket.
+fab-sync = Szinkronizálás most
+fab-pause = Szinkronizálás szüneteltetése
+fab-counts = Sorban: { $imported } · Változatlan/kihagyott: { $skipped } · Sikertelen: { $failed }
+fab-code-invalid = Illeszd be az authorizationCode értékét vagy az Epic bejelentkezési oldalának JSON-válaszát.
+fab-signin-failed = Az Epic-bejelentkezés sikertelen. Nyisd meg újra az oldalt új kódért.
+fab-sync-failed = A Fab-szinkronizálás nem fejeződött be. Újrapróbáljuk; ellenőrizd a kapcsolatot, vagy jelentkezz be újra.
+news-fab-sync-title = { fab-title }
+news-fab-sync-body = { fab-what }
+news-explorer-navigation-title = { explorer-title }
+news-explorer-navigation-body = Mozgatás húzással, bal + jobb gombbal · Valós méretben a nagyobb modellek távolabbról töltődnek be.
+
+## Store account and catalog imports
+
+stores-itch = Importáld a birtokodban lévő itch.io-erőforráscsomagokat az API-kulcsoddal. A játékokat és eszközöket kihagyjuk.
+stores-catalog = A nyilvános katalógus automatikus szinkronizálása. A letöltés előtt válaszd ki az erőforrástípusokat és a maximális felbontást.
+stores-blenderkit = Importáld a könyvjelzőzött modelleket és HDRI-ket a BlenderKit API-kulcsoddal. A fizetős erőforrásokhoz fiókhozzáférés kell; a jeleneteket és procedurális anyagokat kihagyjuk.
+stores-unity = Importálj letöltött .unitypackage fájlokat a Unity Asset Store gyorsítótárából. Előbb töltsd le a vásárlásokat a Unityben; a Hoard ötpercenként ellenőrzi a mappát, és megtartja a használható erőforrásokat.
+stores-start = Importálás indítása
+stores-invalid = Ellenőrizd az API-kulcsot és az importálási beállításokat.
+stores-connect-failed = Nem sikerült csatlakozni. Ellenőrizd az API-kulcsot és a hálózati kapcsolatot.
+stores-sync-failed = A szinkronizálás nem fejeződött be. Ellenőrizd a kapcsolatot, vagy csatlakoztasd újra az áruházat; a Hoard újrapróbálja.
+news-store-sync-title = További áruházak a Hoardban
+news-store-sync-body = Importálj itch.io-vásárlásokat, Poly Haven- és ambientCG-katalógusokat, BlenderKit-könyvjelzőket és letöltött Unity-csomagokat a Beállítások → Hozzáadás alatt.

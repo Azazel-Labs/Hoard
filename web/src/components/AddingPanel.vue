@@ -4,10 +4,13 @@
 import type { UnrealConvert } from '../api'
 import { t } from '../i18n'
 import ConversionRules from './ConversionRules.vue'
+import FabAccount from './FabAccount.vue'
+import StoreAccounts from './StoreAccounts.vue'
 import ResetButton from './ResetButton.vue'
 import { onOff, useSettings } from './settingsContext'
 
 const { s, busy, save, take, resetOpt, changed, unauthorized } = useSettings()
+const showStores = import.meta.env.MODE !== 'demo'
 
 const UNREAL: { value: UnrealConvert; readonly label: string; readonly hint: string }[] = [
   { value: 'off', get label() { return t('settings-unreal-off') }, get hint() { return t('settings-unreal-off-hint') } },
@@ -17,6 +20,8 @@ const UNREAL: { value: UnrealConvert; readonly label: string; readonly hint: str
 </script>
 
 <template>
+  <FabAccount v-if="showStores" />
+  <StoreAccounts v-if="showStores" />
   <section>
     <div class="sh"><h3>{{ t('settings-store-pages') }}</h3></div>
     <p class="what">{{ t('settings-store-pages-what') }}</p>

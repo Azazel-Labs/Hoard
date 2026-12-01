@@ -9,6 +9,8 @@
 [![Discord](https://img.shields.io/badge/discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/zf9ncS4EW)
 [![Demo](https://img.shields.io/badge/demo-try_it_online-e8a33d)](https://azazel-labs.github.io/Hoard/)
 
+**[설치](#installation)**
+
 [English](../../README.md)&nbsp;· [Afrikaans](README.af.md)&nbsp;· [Català](README.ca.md)&nbsp;· [Čeština](README.cs.md)&nbsp;· [Dansk](README.da.md)&nbsp;· [Deutsch](README.de.md)&nbsp;· [Ελληνικά](README.el.md)&nbsp;· [Español&nbsp;(Latinoamérica)](README.es-419.md)&nbsp;· [Español&nbsp;(España)](README.es-ES.md)&nbsp;· [Suomi](README.fi.md)&nbsp;· [Français](README.fr.md)&nbsp;· [Magyar](README.hu.md)&nbsp;· [Bahasa&nbsp;Indonesia](README.id.md)&nbsp;· [Italiano](README.it.md)&nbsp;· [日&#8288;本&#8288;語](README.ja.md)&nbsp;· 한&#8288;국&#8288;어&nbsp;· [Norsk&nbsp;bokmål](README.nb.md)&nbsp;· [Nederlands](README.nl.md)&nbsp;· [Polski](README.pl.md)&nbsp;· [Português&nbsp;(Brasil)](README.pt-BR.md)&nbsp;· [Português&nbsp;(Portugal)](README.pt-PT.md)&nbsp;· [Română](README.ro.md)&nbsp;· [Русский](README.ru.md)&nbsp;· [Српски](README.sr-Cyrl.md)&nbsp;· [Svenska](README.sv.md)&nbsp;· [ไ&#8288;ท&#8288;ย](README.th.md)&nbsp;· [Türkçe](README.tr.md)&nbsp;· [Українська](README.uk.md)&nbsp;· [Tiếng&nbsp;Việt](README.vi.md)&nbsp;· [简&#8288;体&#8288;中&#8288;文](README.zh-Hans.md)&nbsp;· [繁&#8288;體&#8288;中&#8288;文](README.zh-Hant.md)
 
 </div>
@@ -133,7 +135,17 @@ Flight Helmet은 [Khronos glTF 샘플](https://github.com/KhronosGroup/glTF-Samp
 [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox)(MIT)의 인물과 모션 캡처도 사용합니다.
 `node web/scripts/readme-images.mts`가 이 그림들과 소셜 카드를 만듭니다.</sub>
 
-## 데스크톱 앱 설치
+<a id="installation"></a>
+
+## 설치
+
+- [데스크톱 앱 설치](#desktop) (Windows, macOS, Linux)
+- [Docker로 설치](#docker)
+- [소스에서 빌드](../DEVELOPMENT.md#build-from-source)
+
+<a id="desktop"></a>
+
+### 데스크톱 앱 설치
 
 [최신 릴리스](https://github.com/Azazel-Labs/Hoard/releases/latest)에서 내려받으세요. Windows는 `-setup.exe`, Apple
 실리콘 Mac의 macOS는 `.dmg`, Linux는 `.AppImage` 또는 `.deb`입니다. Windows에서는 관리자 권한을 요구하지 않고 현재
@@ -146,10 +158,11 @@ Flight Helmet은 [Khronos glTF 샘플](https://github.com/KhronosGroup/glTF-Samp
 그 뒤로는 아무것도 누를 필요 없이 스스로 최신 상태를 유지합니다. 새 릴리스는 백그라운드에서 내려받고 앱을 종료할 때
 설치되므로, 다음에 Hoard를 열면 새 버전이 실행됩니다. `.deb`는 다음 버전을 설치하면 업데이트됩니다.
 
-## Docker로 설치
+<a id="docker"></a>
 
-Hoard는 amd64와 arm64용 이미지 하나로 배포됩니다: `ghcr.io/azazel-labs/hoard`. 다음을 `compose.yml`로 저장하세요
-([deploy/compose.yml](../../deploy/compose.yml)과 같습니다):
+### Docker로 설치
+
+다음을 `compose.yml`로 저장하세요:
 
 ```yaml
 services:
@@ -177,67 +190,16 @@ volumes:
 그런 다음 시작합니다:
 
 ```sh
-docker compose up -d        # open http://<host>:4627
+docker compose up -d
 ```
 
-처음 접속하면 계정을 만들라고 하고, 이어서 라이브러리를 어디에 둘지 묻는 짧은 설정이 열립니다. 위의 볼륨인 `/library`를 제안하니,
-그것을 고르고 포털에 팩을 놓으세요. 나중에 **설정 → 라이브러리 위치**에서 위치를 더 추가할 수 있습니다:
+`http://<host>:4627`을 열고 계정을 만든 다음, 설정에서 `/library`를 선택하고 첫 번째 팩을 추가하세요.
 
-- **Hoard가 보관하는 라이브러리**에는 업로드하거나 가져온 파일의 사본이 들어갑니다. 각 위치는 받을 파일 종류에 체크하고
-  (오디오는 이 디스크, 모델은 저 디스크), 하나는 나머지를 받는 기본 위치가 됩니다. 위치가 받는 종류를 바꾸면
-  새 파일에 적용되며, **저장된 파일을 설정에 맞게 옮기기**는 이미 저장된 파일을 옮깁니다. **제거**는 먼저 위치의
-  파일을 종류에 따라 다른 위치로 옮기고, 비고 나면 위치를 제거합니다. 이전 사본을 삭제하기 전에 각 파일을 해시와
-  대조해 확인합니다. 디스크가 사라진 위치도 제거할 수 있으며, 그러면 그 파일은 없는 것으로 표시됩니다.
-- **감시 폴더**는 이미 가지고 있는 팩 폴더입니다. 그 안의 각 폴더가 팩이 되며, 있는 자리에서 색인됩니다.
-  Hoard는 그곳의 어떤 것도 변경, 이동, 삭제하지 않습니다. 원하면 읽기 전용으로 마운트하세요. Hoard는 시작할 때와
-  그 뒤 15분마다(또는 **지금 검사**를 누르면) 폴더를 살펴보고, 새 폴더, 팩에 추가되거나 팩에서 제거된 파일, 폴더가
-  사라진 팩을 찾아냅니다. 갑자기 비었거나 접근할 수 없는 폴더는 마운트되지 않은 디스크로 보고 그 팩을 유지합니다.
-  폴더가 없어진 팩은 폴더가 돌아올 경우를 대비해 태그와 메모와 함께 3일 동안 유지됩니다. 감시 중인 팩에서
-  영구 삭제한 것은 파일이 그대로 있더라도 폴더를 다시 검사할 때 삭제된 상태로 남습니다.
+[Docker + AI](../../deploy/compose.yml) · [Installation (English)](../INSTALLATION.md) · [Deployment (English)](../DEPLOYMENT.md)
 
-위치는 서버가 볼 수 있는 폴더라면 어디든 됩니다. 따라서 Docker에서는 먼저 컨테이너에 마운트하세요.
+## 문서
 
-**업데이트.** 새 릴리스가 있으면 헤더에 배지가 표시됩니다. `docker compose pull && docker compose up -d`를 실행하면
-적용되며, Hoard는 시작할 때 데이터베이스를 업그레이드하기 전에 `/config/backups`에 사본을 저장합니다. 패치 릴리스만
-받으려면 이미지 태그를 `:1.3`로 바꾸세요. 업로드 도중에 Hoard를 다시 시작하지 않고 자동으로 업데이트하려면
-**설정 → 유지 관리 → 업데이트**에 호출할 주소를 입력하세요. 릴리스가 나오고 진행 중인 작업이 없을 때 Hoard가
-그 주소를 호출합니다(Watchtower의 HTTP API, Portainer 웹훅, 스크립트 등. [docs/DEPLOYMENT.md](../DEPLOYMENT.md#updating) 참고).
-
-**GPU(선택 사항).** Hoard는 GPU가 보이면 GPU로, 보이지 않으면 소프트웨어로 3D 모델 썸네일을 렌더링합니다.
-팩 페이지에 어느 쪽인지 표시됩니다(`GPU: ...` 또는 `No GPU found`). GPU를 넘겨주려면 하드웨어에 맞는 오버레이를
-추가하세요:
-
-```sh
-# NVIDIA: needs the NVIDIA driver and the NVIDIA Container Toolkit on the host
-docker compose -f compose.yml -f compose.gpu-nvidia.yml up -d
-
-# Intel or AMD, including integrated graphics: needs /dev/dri on the host
-echo "RENDER_GID=$(getent group render | cut -d: -f3)" >> .env
-docker compose -f compose.yml -f compose.gpu-dri.yml up -d
-```
-
-두 오버레이는 [deploy/](../../deploy/)에서 받을 수 있습니다. 로컬 모델 서버(AI 태깅)도 GPU에서 실행되게 합니다. NAS의 파일, S3 스토리지, Cloudflare나
-Tailscale을 통한 원격 접속, 백업은 [docs/DEPLOYMENT.md](../DEPLOYMENT.md)에서 다룹니다.
-
-## 소스에서 빌드
-
-```sh
-# Server (stable Rust via rust-toolchain.toml, MSRV 1.100; rustup installs it automatically)
-cargo build --release
-(cd web && npm ci && npm run build)
-./target/release/hoardd                      # http://127.0.0.1:4627
-
-# Try it with a generated sample pack (textures, PBR set, sprites, audio, glTF/OBJ/GLB models, CC0 license)
-python3 tools/make_sample_pack.py /tmp/sample       # needs Pillow + numpy; ffmpeg optional
-./target/release/hoard --token <token> upload /tmp/sample/forest-starter-kit.zip   # make the token in Settings → Account
-```
-
-또는 zip을 포털에 놓으세요.
-
-## 이 README의 나머지 내용
-
-팩이 어떻게 처리되는지, 엔진으로 에셋 가져오기, Unreal 팩, 검색, 크레디트, MCP, 스토리지, HTTPS,
-구성, 보안, 계정, API, 사실과 수치는 [영어 README](../../README.md)에 설명되어 있습니다.
+[Reference (English)](../REFERENCE.md) · [Installation (English)](../INSTALLATION.md) · [API (English)](../API.md) · [Development (English)](../DEVELOPMENT.md) · [Store sync (English)](../STORE-SYNC.md)
 
 ## 번역
 

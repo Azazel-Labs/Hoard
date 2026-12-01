@@ -1,8 +1,8 @@
 version = 2
 
 [readme]
-source = "9c5579e0a0f25d243f31b6d418a793f05c8008125fad2789d97d966f12f83173"
-translation = "e640317d2950772eaf88401219a0dc343040e710847f504c171707844dbf3e34"
+source = "a45f04f33cd1c2aa2db2c7dee90eb4bea912c9879aa870c747efbb2004708b2d"
+translation = "beeadf879aa42655e9eae6ab520f4a86cf5a1c0139c2199c17f5a57fc874c15b"
 
 [messages.about-blender]
 source = "Converts 3D models and makes their thumbnails."
@@ -5513,8 +5513,8 @@ source = "true size"
 translation = "todellinen koko"
 
 [messages.explorer-keys-mouse]
-source = "Click to select · drag to look · middle-drag to pan · Alt-drag to orbit · scroll to move, with the right button held to change speed · double-click to frame"
-translation = "Napsauta valitaksesi · vedä katsoaksesi ympärillesi · vedä keskipainikkeella siirtääksesi · Alt-veto kiertää · vieritä liikkuaksesi, oikea painike pohjassa muuttaaksesi nopeutta · kaksoisnapsauta sovittaaksesi"
+source = "Click to select · drag to look · middle-drag to pan · Alt-drag to orbit · scroll to move, with the right button held to change speed · double-click to frame · Left + right drag to pan"
+translation = "Napsauta valitaksesi · vedä katsoaksesi ympärillesi · vedä keskipainikkeella siirtääksesi · Alt-veto kiertää · vieritä liikkuaksesi, oikea painike pohjassa muuttaaksesi nopeutta · kaksoisnapsauta sovittaaksesi · Siirrä vetämällä vasen + oikea painike painettuna"
 
 [messages.explorer-open]
 source = "Open"
@@ -5547,6 +5547,46 @@ translation = "Todellinen koko"
 [messages.explorer-true-size-title]
 source = "Show each model at its real size in meters, up to 24 m, instead of fitted to its square (T)"
 translation = "Näytä jokainen malli todellisessa koossaan metreinä, enintään 24 m, sen sijaan että se sovitetaan ruutuunsa (T)"
+
+[messages.fab-code-invalid]
+source = "Paste the authorizationCode or the JSON from Epic’s sign-in page."
+translation = "Liitä authorizationCode tai JSON Epicin kirjautumissivulta."
+
+[messages.fab-counts]
+source = "Queued: { $imported } · Unchanged/skipped: { $skipped } · Failed: { $failed }"
+translation = "Jonossa: { $imported } · Ennallaan/ohitettu: { $skipped } · Epäonnistui: { $failed }"
+
+[messages.fab-login]
+source = "Sign in with Epic"
+translation = "Kirjaudu Epicillä"
+
+[messages.fab-paste]
+source = "Paste Epic’s JSON or authorization code here. Finishing connects this library to your account and starts downloads."
+translation = "Liitä tähän Epicin JSON tai valtuutuskoodi. Viimeistely yhdistää tämän kirjaston tiliisi ja käynnistää lataukset."
+
+[messages.fab-pause]
+source = "Pause sync"
+translation = "Keskeytä synkronointi"
+
+[messages.fab-signin-failed]
+source = "Epic sign-in failed. Open the sign-in page again for a fresh code."
+translation = "Epic-kirjautuminen epäonnistui. Avaa sivu uudelleen saadaksesi uuden koodin."
+
+[messages.fab-sync]
+source = "Sync now"
+translation = "Synkronoi nyt"
+
+[messages.fab-sync-failed]
+source = "Fab sync could not finish. It will retry; check your connection or sign in again."
+translation = "Fab-synkronointi jäi kesken. Sitä yritetään uudelleen; tarkista yhteys tai kirjaudu uudelleen."
+
+[messages.fab-title]
+source = "Fab library sync"
+translation = "Fab-kirjaston synkronointi"
+
+[messages.fab-what]
+source = "Automatically import your Fab Unreal library. Native conversion and hoard unreal-worker keep portable assets; Blueprints and levels are skipped."
+translation = "Tuo Fab-Unreal-kirjastosi automaattisesti. Natiivi muunnos ja hoard unreal-worker säilyttävät siirrettävät resurssit; Blueprintit ja tasot ohitetaan."
 
 [messages.folders-browse]
 source = "Browse…"
@@ -8171,6 +8211,46 @@ translation = "Mallit näkyvät pikkukuvina jopa 100 metrin päähän. Todelline
 source = "The mesh explorer sees farther"
 translation = "Mesh-tutkija näkee kauemmas"
 
+[messages.news-explorer-navigation-body]
+source = "Left + right drag to pan · In true size, larger models load from farther away."
+translation = "Siirrä vetämällä vasen + oikea painike painettuna · Todellisessa koossa suuremmat mallit ladataan kauempaa."
+
+[messages.news-explorer-navigation-title]
+source = """
+{ explorer-title }
+
+# reference explorer-title
+Mesh explorer"""
+translation = """
+{ explorer-title }
+
+# reference explorer-title
+Mesh-tutkija"""
+
+[messages.news-fab-sync-body]
+source = """
+{ fab-what }
+
+# reference fab-what
+Automatically import your Fab Unreal library. Native conversion and hoard unreal-worker keep portable assets; Blueprints and levels are skipped."""
+translation = """
+{ fab-what }
+
+# reference fab-what
+Tuo Fab-Unreal-kirjastosi automaattisesti. Natiivi muunnos ja hoard unreal-worker säilyttävät siirrettävät resurssit; Blueprintit ja tasot ohitetaan."""
+
+[messages.news-fab-sync-title]
+source = """
+{ fab-title }
+
+# reference fab-title
+Fab library sync"""
+translation = """
+{ fab-title }
+
+# reference fab-title
+Fab-kirjaston synkronointi"""
+
 [messages.news-got-it]
 source = "Got it"
 translation = "Selvä"
@@ -8270,6 +8350,14 @@ translation = "Äskettäin nähdyt"
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"
 translation = "Lopeta uusista asioista huomauttaminen"
+
+[messages.news-store-sync-body]
+source = "Import itch.io purchases, Poly Haven and ambientCG catalogs, BlenderKit bookmarks, and downloaded Unity packages from Settings → Adding."
+translation = "Tuo itch.io-ostokset, Poly Haven- ja ambientCG-luettelot, BlenderKit-kirjanmerkit ja ladatut Unity-paketit kohdasta Asetukset → Lisääminen."
+
+[messages.news-store-sync-title]
+source = "More stores in Hoard"
+translation = "Lisää kauppoja Hoardissa"
 
 [messages.news-tag-lookalikes-body]
 source = "Tags that seem to be the same one, such as a plural, words run together, a letter out or a bare word and its namespaced twin, are listed to merge or mark as different."
@@ -12537,6 +12625,38 @@ translation = "Useammassa kuin yhdessä paketissa olevat tai kauppatiedoston tap
 [messages.storefiles-yours]
 source = "Yours"
 translation = "Oma"
+
+[messages.stores-blenderkit]
+source = "Import your bookmarked models and HDRIs using your BlenderKit API key. Paid assets require access on your account; scenes and procedural materials are skipped."
+translation = "Tuo kirjanmerkkeihin tallennetut mallit ja HDRI-kuvat BlenderKit-API-avaimellasi. Maksulliset resurssit edellyttävät tilisi käyttöoikeutta; kohtaukset ja proseduraaliset materiaalit ohitetaan."
+
+[messages.stores-catalog]
+source = "Sync this public catalog automatically. Choose asset types and a maximum resolution before starting downloads."
+translation = "Synkronoi tämä julkinen luettelo automaattisesti. Valitse resurssityypit ja enimmäisresoluutio ennen latausten aloittamista."
+
+[messages.stores-connect-failed]
+source = "Could not connect. Check your API key and network connection."
+translation = "Yhdistäminen epäonnistui. Tarkista API-avain ja verkkoyhteys."
+
+[messages.stores-invalid]
+source = "Check the API key and import options."
+translation = "Tarkista API-avain ja tuontiasetukset."
+
+[messages.stores-itch]
+source = "Import owned itch.io asset packs using your API key. Games and tools are skipped."
+translation = "Tuo omistamasi itch.io-resurssipaketit API-avaimellasi. Pelit ja työkalut ohitetaan."
+
+[messages.stores-start]
+source = "Start importing"
+translation = "Aloita tuonti"
+
+[messages.stores-sync-failed]
+source = "Sync could not finish. Check the connection or reconnect the store; Hoard will retry."
+translation = "Synkronointia ei voitu viimeistellä. Tarkista yhteys tai yhdistä kauppa uudelleen; Hoard yrittää uudelleen."
+
+[messages.stores-unity]
+source = "Import downloaded .unitypackage files from Unity’s Asset Store cache. Download purchases in Unity first; Hoard checks this folder every five minutes and keeps usable assets."
+translation = "Tuo ladatut .unitypackage-tiedostot Unity Asset Storen välimuistista. Lataa ostokset ensin Unityssä; Hoard tarkistaa kansion viiden minuutin välein ja säilyttää käyttökelpoiset resurssit."
 
 [messages.tag-accept]
 source = "Keep tag { $tag }"

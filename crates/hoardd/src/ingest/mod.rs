@@ -701,6 +701,32 @@ fn read_pack_files(state: &AppState, rt: &Handle, pack_id: &str, auto_name: bool
     issues::clear_in(state, &[issues::STORE_FILES], issues::At::pack(pack_id));
 }
 
+/// Store archives are unpacked within the regular budget, then filtered before analysis.
+/// Metadata and model dependencies remain until ingest has consumed them.
+pub(crate) fn prepare_store(staging: &Path, max: u64, pack: &str) -> Result<usize> {
+    let budget = Budget::new(max, pack);
+    expand_archives(staging, &budget, 0)?;
+    anyhow::ensure!(
+        budget.unpack_failures.lock().unwrap_or_else(std::sync::PoisonError::into_inner).is_empty(),
+        "store archive could not be unpacked"
+    );
+    let mut count = 0;
+    for path in listed(staging)? {
+        let rel = rel_of(staging, &path);
+        if !crate::stores::candidate(&rel) {
+            fs::remove_file(path)?;
+            continue;
+        }
+        let ext = ext_of(&rel);
+        if ext == "uasset"
+            || !matches!(AssetKind::from_ext(&ext), AssetKind::Other | AssetKind::Document | AssetKind::Data)
+        {
+            count += 1;
+        }
+    }
+    Ok(count)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

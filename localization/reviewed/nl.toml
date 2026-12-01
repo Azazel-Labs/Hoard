@@ -1,8 +1,8 @@
 version = 2
 
 [readme]
-source = "9c5579e0a0f25d243f31b6d418a793f05c8008125fad2789d97d966f12f83173"
-translation = "82d5e050a2341db09854d75c9cc47d91dbe1834f686088f45c9c61201db4e860"
+source = "a45f04f33cd1c2aa2db2c7dee90eb4bea912c9879aa870c747efbb2004708b2d"
+translation = "c7e0377a3346d42438578414c4d69a2a9d9c08c38f42181dd69c59d374c8c7d3"
 
 [messages.about-blender]
 source = "Converts 3D models and makes their thumbnails."
@@ -5497,8 +5497,8 @@ source = "true size"
 translation = "ware grootte"
 
 [messages.explorer-keys-mouse]
-source = "Click to select · drag to look · middle-drag to pan · Alt-drag to orbit · scroll to move, with the right button held to change speed · double-click to frame"
-translation = "Klik om te selecteren · sleep om rond te kijken · sleep met de middelste knop om te verschuiven · Alt-slepen om te draaien · scroll om te bewegen, met de rechterknop ingedrukt om de snelheid te wijzigen · dubbelklik om in te passen"
+source = "Click to select · drag to look · middle-drag to pan · Alt-drag to orbit · scroll to move, with the right button held to change speed · double-click to frame · Left + right drag to pan"
+translation = "Klik om te selecteren · sleep om rond te kijken · sleep met de middelste knop om te verschuiven · Alt-slepen om te draaien · scroll om te bewegen, met de rechterknop ingedrukt om de snelheid te wijzigen · dubbelklik om in te passen · Sleep met links + rechts om te verschuiven"
 
 [messages.explorer-open]
 source = "Open"
@@ -5531,6 +5531,46 @@ translation = "Ware grootte"
 [messages.explorer-true-size-title]
 source = "Show each model at its real size in meters, up to 24 m, instead of fitted to its square (T)"
 translation = "Elk model op zijn ware grootte in meters tonen, tot 24 m, in plaats van passend in zijn vak (T)"
+
+[messages.fab-code-invalid]
+source = "Paste the authorizationCode or the JSON from Epic’s sign-in page."
+translation = "Plak authorizationCode of de JSON van de Epic-aanmeldpagina."
+
+[messages.fab-counts]
+source = "Queued: { $imported } · Unchanged/skipped: { $skipped } · Failed: { $failed }"
+translation = "In wachtrij: { $imported } · Ongewijzigd/overgeslagen: { $skipped } · Mislukt: { $failed }"
+
+[messages.fab-login]
+source = "Sign in with Epic"
+translation = "Aanmelden met Epic"
+
+[messages.fab-paste]
+source = "Paste Epic’s JSON or authorization code here. Finishing connects this library to your account and starts downloads."
+translation = "Plak hier de JSON of autorisatiecode van Epic. Voltooien koppelt deze bibliotheek aan je account en start downloads."
+
+[messages.fab-pause]
+source = "Pause sync"
+translation = "Synchronisatie pauzeren"
+
+[messages.fab-signin-failed]
+source = "Epic sign-in failed. Open the sign-in page again for a fresh code."
+translation = "Aanmelden bij Epic mislukt. Open de pagina opnieuw voor een nieuwe code."
+
+[messages.fab-sync]
+source = "Sync now"
+translation = "Nu synchroniseren"
+
+[messages.fab-sync-failed]
+source = "Fab sync could not finish. It will retry; check your connection or sign in again."
+translation = "Fab-synchronisatie niet voltooid. Er volgt een nieuwe poging; controleer je verbinding of meld je opnieuw aan."
+
+[messages.fab-title]
+source = "Fab library sync"
+translation = "Fab-bibliotheek synchroniseren"
+
+[messages.fab-what]
+source = "Automatically import your Fab Unreal library. Native conversion and hoard unreal-worker keep portable assets; Blueprints and levels are skipped."
+translation = "Importeer automatisch je Fab-Unreal-bibliotheek. Native conversie en hoard unreal-worker behouden bruikbare assets; Blueprints en levels worden overgeslagen."
 
 [messages.folders-browse]
 source = "Browse…"
@@ -8147,6 +8187,46 @@ translation = "Modellen verschijnen als miniaturen tot 100 m ver. Ware grootte d
 source = "The mesh explorer sees farther"
 translation = "De mesh-verkenner kijkt verder"
 
+[messages.news-explorer-navigation-body]
+source = "Left + right drag to pan · In true size, larger models load from farther away."
+translation = "Sleep met links + rechts om te verschuiven · Op ware grootte laden grotere modellen vanaf grotere afstand."
+
+[messages.news-explorer-navigation-title]
+source = """
+{ explorer-title }
+
+# reference explorer-title
+Mesh explorer"""
+translation = """
+{ explorer-title }
+
+# reference explorer-title
+Mesh-verkenner"""
+
+[messages.news-fab-sync-body]
+source = """
+{ fab-what }
+
+# reference fab-what
+Automatically import your Fab Unreal library. Native conversion and hoard unreal-worker keep portable assets; Blueprints and levels are skipped."""
+translation = """
+{ fab-what }
+
+# reference fab-what
+Importeer automatisch je Fab-Unreal-bibliotheek. Native conversie en hoard unreal-worker behouden bruikbare assets; Blueprints en levels worden overgeslagen."""
+
+[messages.news-fab-sync-title]
+source = """
+{ fab-title }
+
+# reference fab-title
+Fab library sync"""
+translation = """
+{ fab-title }
+
+# reference fab-title
+Fab-bibliotheek synchroniseren"""
+
 [messages.news-got-it]
 source = "Got it"
 translation = "Begrepen"
@@ -8246,6 +8326,14 @@ translation = "Onlangs gezien"
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"
 translation = "Nieuwe dingen niet meer aanwijzen"
+
+[messages.news-store-sync-body]
+source = "Import itch.io purchases, Poly Haven and ambientCG catalogs, BlenderKit bookmarks, and downloaded Unity packages from Settings → Adding."
+translation = "Importeer itch.io-aankopen, Poly Haven- en ambientCG-catalogi, BlenderKit-bladwijzers en gedownloade Unity-pakketten via Instellingen → Toevoegen."
+
+[messages.news-store-sync-title]
+source = "More stores in Hoard"
+translation = "Meer winkels in Hoard"
 
 [messages.news-tag-lookalikes-body]
 source = "Tags that seem to be the same one, such as a plural, words run together, a letter out or a bare word and its namespaced twin, are listed to merge or mark as different."
@@ -12466,6 +12554,38 @@ translation = "Bestanden in meer dan één pakket, of genoemd zoals die van een 
 [messages.storefiles-yours]
 source = "Yours"
 translation = "Van jou"
+
+[messages.stores-blenderkit]
+source = "Import your bookmarked models and HDRIs using your BlenderKit API key. Paid assets require access on your account; scenes and procedural materials are skipped."
+translation = "Importeer je opgeslagen modellen en HDRI’s met je BlenderKit-API-sleutel. Betaalde assets vereisen toegang via je account; scènes en procedurele materialen worden overgeslagen."
+
+[messages.stores-catalog]
+source = "Sync this public catalog automatically. Choose asset types and a maximum resolution before starting downloads."
+translation = "Synchroniseer deze openbare catalogus automatisch. Kies assettypen en een maximale resolutie voordat je downloads start."
+
+[messages.stores-connect-failed]
+source = "Could not connect. Check your API key and network connection."
+translation = "Kan geen verbinding maken. Controleer je API-sleutel en netwerkverbinding."
+
+[messages.stores-invalid]
+source = "Check the API key and import options."
+translation = "Controleer de API-sleutel en importopties."
+
+[messages.stores-itch]
+source = "Import owned itch.io asset packs using your API key. Games and tools are skipped."
+translation = "Importeer itch.io-assetpakketten die je bezit met je API-sleutel. Games en hulpmiddelen worden overgeslagen."
+
+[messages.stores-start]
+source = "Start importing"
+translation = "Importeren starten"
+
+[messages.stores-sync-failed]
+source = "Sync could not finish. Check the connection or reconnect the store; Hoard will retry."
+translation = "Synchronisatie kon niet worden voltooid. Controleer de verbinding of verbind de winkel opnieuw; Hoard probeert het opnieuw."
+
+[messages.stores-unity]
+source = "Import downloaded .unitypackage files from Unity’s Asset Store cache. Download purchases in Unity first; Hoard checks this folder every five minutes and keeps usable assets."
+translation = "Importeer gedownloade .unitypackage-bestanden uit de cache van Unity Asset Store. Download aankopen eerst in Unity; Hoard controleert deze map elke vijf minuten en behoudt bruikbare assets."
 
 [messages.tag-accept]
 source = "Keep tag { $tag }"

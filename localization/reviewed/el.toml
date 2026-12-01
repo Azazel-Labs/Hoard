@@ -1,8 +1,8 @@
 version = 2
 
 [readme]
-source = "9c5579e0a0f25d243f31b6d418a793f05c8008125fad2789d97d966f12f83173"
-translation = "5dc18b52dc640a9e5c93f2c7024542990d7573e2743c675b1192399e21d6a82b"
+source = "a45f04f33cd1c2aa2db2c7dee90eb4bea912c9879aa870c747efbb2004708b2d"
+translation = "5161515c35d8ebcd9dc5c93e7a80450070a4ce0005f9984dbdfd40bb83723762"
 
 [messages.about-blender]
 source = "Converts 3D models and makes their thumbnails."
@@ -5513,8 +5513,8 @@ source = "true size"
 translation = "πραγματικό μέγεθος"
 
 [messages.explorer-keys-mouse]
-source = "Click to select · drag to look · middle-drag to pan · Alt-drag to orbit · scroll to move, with the right button held to change speed · double-click to frame"
-translation = "Κλικ για επιλογή · σύρσιμο για να κοιτάξετε γύρω · σύρσιμο με το μεσαίο κουμπί για μετατόπιση · Alt και σύρσιμο για τροχιά · κύλιση για κίνηση, με πατημένο το δεξί κουμπί για αλλαγή ταχύτητας · διπλό κλικ για καδράρισμα"
+source = "Click to select · drag to look · middle-drag to pan · Alt-drag to orbit · scroll to move, with the right button held to change speed · double-click to frame · Left + right drag to pan"
+translation = "Κλικ για επιλογή · σύρσιμο για να κοιτάξετε γύρω · σύρσιμο με το μεσαίο κουμπί για μετατόπιση · Alt και σύρσιμο για τροχιά · κύλιση για κίνηση, με πατημένο το δεξί κουμπί για αλλαγή ταχύτητας · διπλό κλικ για καδράρισμα · Σύρετε με αριστερό + δεξί κουμπί για μετατόπιση"
 
 [messages.explorer-open]
 source = "Open"
@@ -5547,6 +5547,46 @@ translation = "Πραγματικό μέγεθος"
 [messages.explorer-true-size-title]
 source = "Show each model at its real size in meters, up to 24 m, instead of fitted to its square (T)"
 translation = "Εμφάνιση κάθε μοντέλου στο πραγματικό του μέγεθος σε μέτρα, έως 24 m, αντί να προσαρμόζεται στο τετράγωνό του (T)"
+
+[messages.fab-code-invalid]
+source = "Paste the authorizationCode or the JSON from Epic’s sign-in page."
+translation = "Επικολλήστε το authorizationCode ή το JSON από τη σελίδα σύνδεσης της Epic."
+
+[messages.fab-counts]
+source = "Queued: { $imported } · Unchanged/skipped: { $skipped } · Failed: { $failed }"
+translation = "Σε αναμονή: { $imported } · Αμετάβλητα/παραλείφθηκαν: { $skipped } · Αποτυχίες: { $failed }"
+
+[messages.fab-login]
+source = "Sign in with Epic"
+translation = "Σύνδεση με Epic"
+
+[messages.fab-paste]
+source = "Paste Epic’s JSON or authorization code here. Finishing connects this library to your account and starts downloads."
+translation = "Επικολλήστε εδώ το JSON ή τον κωδικό εξουσιοδότησης της Epic. Η ολοκλήρωση συνδέει αυτή τη βιβλιοθήκη με τον λογαριασμό σας και ξεκινά τις λήψεις."
+
+[messages.fab-pause]
+source = "Pause sync"
+translation = "Παύση συγχρονισμού"
+
+[messages.fab-signin-failed]
+source = "Epic sign-in failed. Open the sign-in page again for a fresh code."
+translation = "Η σύνδεση στην Epic απέτυχε. Ανοίξτε ξανά τη σελίδα για νέο κωδικό."
+
+[messages.fab-sync]
+source = "Sync now"
+translation = "Συγχρονισμός τώρα"
+
+[messages.fab-sync-failed]
+source = "Fab sync could not finish. It will retry; check your connection or sign in again."
+translation = "Ο συγχρονισμός Fab δεν ολοκληρώθηκε. Θα επαναληφθεί· ελέγξτε τη σύνδεση ή συνδεθείτε ξανά."
+
+[messages.fab-title]
+source = "Fab library sync"
+translation = "Συγχρονισμός βιβλιοθήκης Fab"
+
+[messages.fab-what]
+source = "Automatically import your Fab Unreal library. Native conversion and hoard unreal-worker keep portable assets; Blueprints and levels are skipped."
+translation = "Εισάγει αυτόματα τη βιβλιοθήκη Unreal του Fab. Η εγγενής μετατροπή και το hoard unreal-worker κρατούν φορητούς πόρους· παραλείπονται Blueprints και επίπεδα."
 
 [messages.folders-browse]
 source = "Browse…"
@@ -8189,6 +8229,46 @@ translation = "Τα μοντέλα εμφανίζονται ως μικρογρ�
 source = "The mesh explorer sees farther"
 translation = "Ο εξερευνητής πλεγμάτων βλέπει πιο μακριά"
 
+[messages.news-explorer-navigation-body]
+source = "Left + right drag to pan · In true size, larger models load from farther away."
+translation = "Σύρετε με αριστερό + δεξί κουμπί για μετατόπιση · Σε πραγματικό μέγεθος, τα μεγαλύτερα μοντέλα φορτώνονται από μεγαλύτερη απόσταση."
+
+[messages.news-explorer-navigation-title]
+source = """
+{ explorer-title }
+
+# reference explorer-title
+Mesh explorer"""
+translation = """
+{ explorer-title }
+
+# reference explorer-title
+Εξερευνητής πλεγμάτων"""
+
+[messages.news-fab-sync-body]
+source = """
+{ fab-what }
+
+# reference fab-what
+Automatically import your Fab Unreal library. Native conversion and hoard unreal-worker keep portable assets; Blueprints and levels are skipped."""
+translation = """
+{ fab-what }
+
+# reference fab-what
+Εισάγει αυτόματα τη βιβλιοθήκη Unreal του Fab. Η εγγενής μετατροπή και το hoard unreal-worker κρατούν φορητούς πόρους· παραλείπονται Blueprints και επίπεδα."""
+
+[messages.news-fab-sync-title]
+source = """
+{ fab-title }
+
+# reference fab-title
+Fab library sync"""
+translation = """
+{ fab-title }
+
+# reference fab-title
+Συγχρονισμός βιβλιοθήκης Fab"""
+
 [messages.news-got-it]
 source = "Got it"
 translation = "Εντάξει"
@@ -8288,6 +8368,14 @@ translation = "Πρόσφατα ειδωμένα"
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"
 translation = "Διακοπή επισήμανσης νέων πραγμάτων"
+
+[messages.news-store-sync-body]
+source = "Import itch.io purchases, Poly Haven and ambientCG catalogs, BlenderKit bookmarks, and downloaded Unity packages from Settings → Adding."
+translation = "Εισαγάγετε αγορές itch.io, καταλόγους Poly Haven και ambientCG, σελιδοδείκτες BlenderKit και ληφθέντα πακέτα Unity από Ρυθμίσεις → Προσθήκη."
+
+[messages.news-store-sync-title]
+source = "More stores in Hoard"
+translation = "Περισσότερα καταστήματα στο Hoard"
 
 [messages.news-tag-lookalikes-body]
 source = "Tags that seem to be the same one, such as a plural, words run together, a letter out or a bare word and its namespaced twin, are listed to merge or mark as different."
@@ -12543,6 +12631,38 @@ translation = "Αρχεία που υπάρχουν σε περισσότερα 
 [messages.storefiles-yours]
 source = "Yours"
 translation = "Δική σας"
+
+[messages.stores-blenderkit]
+source = "Import your bookmarked models and HDRIs using your BlenderKit API key. Paid assets require access on your account; scenes and procedural materials are skipped."
+translation = "Εισαγάγετε μοντέλα και HDRI από τους σελιδοδείκτες σας με το κλειδί API BlenderKit. Οι επί πληρωμή πόροι απαιτούν πρόσβαση στον λογαριασμό σας· σκηνές και διαδικαστικά υλικά παραλείπονται."
+
+[messages.stores-catalog]
+source = "Sync this public catalog automatically. Choose asset types and a maximum resolution before starting downloads."
+translation = "Συγχρονίστε αυτόματα αυτόν τον δημόσιο κατάλογο. Επιλέξτε τύπους πόρων και μέγιστη ανάλυση πριν ξεκινήσετε τις λήψεις."
+
+[messages.stores-connect-failed]
+source = "Could not connect. Check your API key and network connection."
+translation = "Αποτυχία σύνδεσης. Ελέγξτε το κλειδί API και τη σύνδεση δικτύου."
+
+[messages.stores-invalid]
+source = "Check the API key and import options."
+translation = "Ελέγξτε το κλειδί API και τις επιλογές εισαγωγής."
+
+[messages.stores-itch]
+source = "Import owned itch.io asset packs using your API key. Games and tools are skipped."
+translation = "Εισαγάγετε πακέτα πόρων που κατέχετε στο itch.io με το κλειδί API σας. Τα παιχνίδια και τα εργαλεία παραλείπονται."
+
+[messages.stores-start]
+source = "Start importing"
+translation = "Έναρξη εισαγωγής"
+
+[messages.stores-sync-failed]
+source = "Sync could not finish. Check the connection or reconnect the store; Hoard will retry."
+translation = "Ο συγχρονισμός δεν ολοκληρώθηκε. Ελέγξτε τη σύνδεση ή επανασυνδέστε το κατάστημα· το Hoard θα ξαναπροσπαθήσει."
+
+[messages.stores-unity]
+source = "Import downloaded .unitypackage files from Unity’s Asset Store cache. Download purchases in Unity first; Hoard checks this folder every five minutes and keeps usable assets."
+translation = "Εισαγάγετε ληφθέντα αρχεία .unitypackage από την προσωρινή μνήμη του Unity Asset Store. Κατεβάστε πρώτα τις αγορές στο Unity· το Hoard ελέγχει τον φάκελο κάθε πέντε λεπτά και κρατά τους χρήσιμους πόρους."
 
 [messages.tag-accept]
 source = "Keep tag { $tag }"

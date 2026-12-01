@@ -9,6 +9,8 @@
 [![Discord](https://img.shields.io/badge/discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/zf9ncS4EW)
 [![Demo](https://img.shields.io/badge/demo-try_it_online-e8a33d)](https://azazel-labs.github.io/Hoard/)
 
+**[Instal·lació](#installation)**
+
 [English](../../README.md)&nbsp;· [Afrikaans](README.af.md)&nbsp;· Català&nbsp;· [Čeština](README.cs.md)&nbsp;· [Dansk](README.da.md)&nbsp;· [Deutsch](README.de.md)&nbsp;· [Ελληνικά](README.el.md)&nbsp;· [Español&nbsp;(Latinoamérica)](README.es-419.md)&nbsp;· [Español&nbsp;(España)](README.es-ES.md)&nbsp;· [Suomi](README.fi.md)&nbsp;· [Français](README.fr.md)&nbsp;· [Magyar](README.hu.md)&nbsp;· [Bahasa&nbsp;Indonesia](README.id.md)&nbsp;· [Italiano](README.it.md)&nbsp;· [日&#8288;本&#8288;語](README.ja.md)&nbsp;· [한&#8288;국&#8288;어](README.ko.md)&nbsp;· [Norsk&nbsp;bokmål](README.nb.md)&nbsp;· [Nederlands](README.nl.md)&nbsp;· [Polski](README.pl.md)&nbsp;· [Português&nbsp;(Brasil)](README.pt-BR.md)&nbsp;· [Português&nbsp;(Portugal)](README.pt-PT.md)&nbsp;· [Română](README.ro.md)&nbsp;· [Русский](README.ru.md)&nbsp;· [Српски](README.sr-Cyrl.md)&nbsp;· [Svenska](README.sv.md)&nbsp;· [ไ&#8288;ท&#8288;ย](README.th.md)&nbsp;· [Türkçe](README.tr.md)&nbsp;· [Українська](README.uk.md)&nbsp;· [Tiếng&nbsp;Việt](README.vi.md)&nbsp;· [简&#8288;体&#8288;中&#8288;文](README.zh-Hans.md)&nbsp;· [繁&#8288;體&#8288;中&#8288;文](README.zh-Hant.md)
 
 </div>
@@ -143,7 +145,17 @@ personatges animats de [Quaternius](https://quaternius.com). També
 moviment de [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) (MIT).
 `node web/scripts/readme-images.mts` genera aquestes imatges i la targeta per a xarxes socials.</sub>
 
-## Instal·lació de l'aplicació d'escriptori
+<a id="installation"></a>
+
+## Instal·lació
+
+- [Instal·lació de l'aplicació d'escriptori](#desktop) (Windows, macOS, Linux)
+- [Instal·lació amb Docker](#docker)
+- [Compilació des del codi font](../DEVELOPMENT.md#build-from-source)
+
+<a id="desktop"></a>
+
+### Instal·lació de l'aplicació d'escriptori
 
 Baixeu-la de la [versió més recent](https://github.com/Azazel-Labs/Hoard/releases/latest): el `-setup.exe` per a
 Windows, el `.dmg` per a macOS amb Apple silicon, el `.AppImage` o el `.deb` per a Linux. A Windows s'instal·la només
@@ -157,10 +169,11 @@ Després es manté al dia tota sola, sense haver de fer clic enlloc: una versió
 quan la tanqueu, de manera que la pròxima vegada que obriu Hoard ja és la versió nova. Un `.deb` s'actualitza
 instal·lant el següent.
 
-## Instal·lació amb Docker
+<a id="docker"></a>
 
-Hoard es distribueix com una sola imatge per a amd64 i arm64: `ghcr.io/azazel-labs/hoard`. Deseu això com a
-`compose.yml` (és [deploy/compose.yml](../../deploy/compose.yml)):
+### Instal·lació amb Docker
+
+Desa això com a `compose.yml`:
 
 ```yaml
 services:
@@ -189,74 +202,16 @@ necessiten chown: Hoard s'apropia de `/config` i `/cache` i s'executa amb l'usua
 Després, inicieu-lo:
 
 ```sh
-docker compose up -d        # open http://<host>:4627
+docker compose up -d
 ```
 
-La primera visita us demana que creeu un compte i després obre una configuració breu que us pregunta on és la vostra
-biblioteca. Suggereix `/library`, el volum de més amunt; trieu-lo i deixeu anar un paquet al portal. Més endavant podeu
-afegir més ubicacions, des de **Configuració → Ubicacions de la biblioteca**:
+Obre `http://<host>:4627`, crea el teu compte, tria `/library` durant la configuració i afegeix el primer paquet.
 
-- **Una biblioteca que gestiona Hoard** rep còpies del que pugeu o importeu. Cadascuna marca els tipus de fitxer que
-  accepta (l'àudio en un disc, els models en un altre), i una és la general per a la resta. Canviar el que accepta una
-  ubicació s'aplica als fitxers nous; **Mou els fitxers desats perquè hi coincideixin** mou el que ja està desat.
-  **Elimina** primer mou els fitxers d'una ubicació a les altres, segons el tipus, i l'elimina quan queda buida. Cada
-  fitxer es comprova amb el seu hash abans de suprimir la còpia antiga. Una ubicació el disc de la qual ha desaparegut
-  es pot eliminar igualment, i llavors els seus fitxers es mostren com a absents.
-- **Una carpeta vigilada** és una carpeta de paquets que ja teniu. Cada carpeta que conté es converteix en un paquet,
-  indexat on és. Hoard no hi canvia, mou ni suprimeix mai res. Si voleu, munteu-la només de lectura. Hoard la revisa en
-  iniciar-se i després cada 15 minuts (o quan premeu **Escaneja ara**), i incorpora les carpetes noves, els fitxers
-  afegits a un paquet o eliminats, i els paquets la carpeta dels quals ha desaparegut. Una carpeta que de cop és buida o
-  inaccessible es considera un disc que no està muntat, i se'n conserven els paquets. Un paquet la carpeta del qual
-  falta es conserva tres dies, amb les seves etiquetes i notes, per si la carpeta torna. Tot el que suprimiu
-  definitivament d'un paquet vigilat continua suprimit quan es torna a escanejar la carpeta, encara que els fitxers hi
-  siguin.
+[Docker + AI](../../deploy/compose.yml) · [Installation (English)](../INSTALLATION.md) · [Deployment (English)](../DEPLOYMENT.md)
 
-Una ubicació és qualsevol carpeta que el servidor pugui veure, així que a Docker primer l'heu de muntar al contenidor.
+## Documentació
 
-**Actualitzacions.** La capçalera mostra una insígnia quan hi ha una versió més nova. Executeu
-`docker compose pull && docker compose up -d` per instal·lar-la; Hoard actualitza la seva base de dades en iniciar-se, i
-abans en desa una còpia a `/config/backups`. Canvieu l'etiqueta de la imatge a `:1.3` per rebre només versions de
-correcció. Per actualitzar automàticament sense reiniciar Hoard enmig d'una pujada, doneu a
-**Configuració → Manteniment → Actualitzacions** una adreça a cridar: Hoard la crida quan surt una versió i no passa res
-(l'API HTTP de Watchtower, un webhook de Portainer, un script; vegeu [docs/DEPLOYMENT.md](../DEPLOYMENT.md#updating)).
-
-**GPU (opcional).** Hoard renderitza les miniatures dels models 3D a la GPU quan en veu una, i per programari quan no.
-La pàgina de paquets mostra quina de les dues (`GPU: ...` o `No GPU found`). Per passar-hi la GPU, afegiu la
-superposició per al vostre maquinari:
-
-```sh
-# NVIDIA: needs the NVIDIA driver and the NVIDIA Container Toolkit on the host
-docker compose -f compose.yml -f compose.gpu-nvidia.yml up -d
-
-# Intel or AMD, including integrated graphics: needs /dev/dri on the host
-echo "RENDER_GID=$(getent group render | cut -d: -f3)" >> .env
-docker compose -f compose.yml -f compose.gpu-dri.yml up -d
-```
-
-Obteniu les dues superposicions de [deploy/](../../deploy/). També posen a la GPU el servidor de models local
-(etiquetatge amb IA). Els fitxers en un NAS, l'emmagatzematge S3, l'accés remot a través de Cloudflare o Tailscale i les
-còpies de seguretat s'expliquen a [docs/DEPLOYMENT.md](../DEPLOYMENT.md).
-
-## Compilació des del codi font
-
-```sh
-# Server (stable Rust via rust-toolchain.toml, MSRV 1.100; rustup installs it automatically)
-cargo build --release
-(cd web && npm ci && npm run build)
-./target/release/hoardd                      # http://127.0.0.1:4627
-
-# Try it with a generated sample pack (textures, PBR set, sprites, audio, glTF/OBJ/GLB models, CC0 license)
-python3 tools/make_sample_pack.py /tmp/sample       # needs Pillow + numpy; ffmpeg optional
-./target/release/hoard --token <token> upload /tmp/sample/forest-starter-kit.zip   # make the token in Settings → Account
-```
-
-O deixeu anar el zip al portal.
-
-## La resta d'aquest README
-
-Què li passa a un paquet, com portar els recursos a un motor, els paquets d'Unreal, la cerca, els crèdits, MCP,
-l'emmagatzematge, HTTPS, la configuració, la seguretat, els comptes, l'API i les dades i xifres es descriuen al
-[README en anglès](../../README.md).
+[Reference (English)](../REFERENCE.md) · [Installation (English)](../INSTALLATION.md) · [API (English)](../API.md) · [Development (English)](../DEVELOPMENT.md) · [Store sync (English)](../STORE-SYNC.md)
 
 ## Traduccions
 

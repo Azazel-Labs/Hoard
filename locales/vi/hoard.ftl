@@ -2060,7 +2060,7 @@ explorer-hud-far-title = Mô hình chi tiết được vẽ từ các bản sao 
 explorer-hud-memory = ~{ $mb } MB
 explorer-hud-speed = Tốc độ { $speed } m/s
 explorer-hud-fps = { $fps } fps
-explorer-keys-mouse = Nhấp để chọn · kéo để nhìn quanh · kéo bằng nút giữa để di chuyển ngang · Alt-kéo để xoay quỹ đạo · cuộn để di chuyển, giữ nút phải để đổi tốc độ · nhấp đúp để căn khung
+explorer-keys-mouse = Nhấp để chọn · kéo để nhìn quanh · kéo bằng nút giữa để di chuyển ngang · Alt-kéo để xoay quỹ đạo · cuộn để di chuyển, giữ nút phải để đổi tốc độ · nhấp đúp để căn khung · Giữ nút trái + phải rồi kéo để di chuyển
 explorer-key-fly = bay
 explorer-key-down-up = xuống, lên
 explorer-key-faster = nhanh hơn
@@ -3641,3 +3641,33 @@ error-github-no-app = Máy chủ này không có ứng dụng GitHub để đăn
 error-github-unreachable = Không kết nối được GitHub.
 # $reason is GitHub's own explanation, in English.
 error-github-refused = GitHub đã từ chối đăng nhập: { $reason }
+
+## Fab account sync
+
+fab-title = Đồng bộ thư viện Fab
+fab-what = Tự động nhập thư viện Unreal trên Fab. Chuyển đổi tích hợp và hoard unreal-worker giữ lại tài nguyên dùng được ngoài Unreal; bỏ qua Blueprint và màn chơi.
+fab-login = Đăng nhập bằng Epic
+fab-paste = Dán JSON hoặc mã ủy quyền của Epic vào đây. Hoàn tất sẽ kết nối thư viện này với tài khoản và bắt đầu tải xuống.
+fab-sync = Đồng bộ ngay
+fab-pause = Tạm dừng đồng bộ
+fab-counts = Đang chờ: { $imported } · Không đổi/bỏ qua: { $skipped } · Lỗi: { $failed }
+fab-code-invalid = Dán authorizationCode hoặc JSON từ trang đăng nhập Epic.
+fab-signin-failed = Đăng nhập Epic thất bại. Mở lại trang đăng nhập để lấy mã mới.
+fab-sync-failed = Đồng bộ Fab chưa hoàn tất. Sẽ thử lại; hãy kiểm tra kết nối hoặc đăng nhập lại.
+news-fab-sync-title = { fab-title }
+news-fab-sync-body = { fab-what }
+news-explorer-navigation-title = { explorer-title }
+news-explorer-navigation-body = Giữ nút trái + phải rồi kéo để di chuyển · Ở kích thước thực, mô hình lớn hơn được tải từ xa hơn.
+
+## Store account and catalog imports
+
+stores-itch = Nhập các gói tài nguyên itch.io bạn sở hữu bằng khóa API. Bỏ qua trò chơi và công cụ.
+stores-catalog = Tự động đồng bộ danh mục công khai này. Chọn loại tài nguyên và độ phân giải tối đa trước khi bắt đầu tải xuống.
+stores-blenderkit = Nhập mô hình và HDRI đã đánh dấu bằng khóa API BlenderKit. Tài nguyên trả phí cần quyền truy cập trên tài khoản của bạn; bỏ qua cảnh và vật liệu thủ tục.
+stores-unity = Nhập tệp .unitypackage đã tải từ bộ nhớ đệm Unity Asset Store. Trước tiên hãy tải các mục đã mua trong Unity; Hoard kiểm tra thư mục mỗi năm phút và giữ lại tài nguyên dùng được.
+stores-start = Bắt đầu nhập
+stores-invalid = Kiểm tra khóa API và tùy chọn nhập.
+stores-connect-failed = Không thể kết nối. Kiểm tra khóa API và kết nối mạng.
+stores-sync-failed = Không thể hoàn tất đồng bộ. Kiểm tra kết nối hoặc kết nối lại cửa hàng; Hoard sẽ thử lại.
+news-store-sync-title = Thêm cửa hàng trong Hoard
+news-store-sync-body = Nhập các mục đã mua trên itch.io, danh mục Poly Haven và ambientCG, dấu trang BlenderKit và gói Unity đã tải từ Cài đặt → Thêm.

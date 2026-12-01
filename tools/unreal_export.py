@@ -80,6 +80,7 @@ def main(argv):
     registry = unreal.AssetRegistryHelpers.get_asset_registry()
     registry.search_all_assets(True)
     assets = registry.get_assets_by_path(root, recursive=True)
+    wanted = None
     if args.only:
         with open(args.only, encoding="utf-8") as f:
             wanted = {line.strip() for line in f if line.strip()}
@@ -95,7 +96,12 @@ def main(argv):
         if not types:
             report["skipped"].append({"package": package, "class": cls})
             continue
-        obj = data.get_asset()
+        try:
+            obj = data.get_asset()
+        except Exception as e:
+            unreal.log_warning(f"hoard: {package} could not load: {e}")
+            report["failed"].append({"package": package, "class": cls})
+            continue
         done = None
         for ext in types:
             filename = os.path.join(out, rel + "." + ext)
@@ -110,6 +116,11 @@ def main(argv):
             report["exported"].append({"package": package, "class": cls, "file": os.path.relpath(done, out)})
         else:
             report["failed"].append({"package": package, "class": cls})
+
+    if wanted is not None:
+        seen = {str(data.package_name) for data in assets}
+        for package in sorted(wanted - seen):
+            report["failed"].append({"package": package, "reason": "not found by Unreal Editor"})
 
     with open(os.path.join(out, "hoard-export.json"), "w", encoding="utf-8") as f:
         json.dump(report, f, indent=2)

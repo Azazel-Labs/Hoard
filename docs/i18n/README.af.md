@@ -9,6 +9,8 @@
 [![Discord](https://img.shields.io/badge/discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/zf9ncS4EW)
 [![Demo](https://img.shields.io/badge/demo-try_it_online-e8a33d)](https://azazel-labs.github.io/Hoard/)
 
+**[Installering](#installation)**
+
 [English](../../README.md)&nbsp;· Afrikaans&nbsp;· [Català](README.ca.md)&nbsp;· [Čeština](README.cs.md)&nbsp;· [Dansk](README.da.md)&nbsp;· [Deutsch](README.de.md)&nbsp;· [Ελληνικά](README.el.md)&nbsp;· [Español&nbsp;(Latinoamérica)](README.es-419.md)&nbsp;· [Español&nbsp;(España)](README.es-ES.md)&nbsp;· [Suomi](README.fi.md)&nbsp;· [Français](README.fr.md)&nbsp;· [Magyar](README.hu.md)&nbsp;· [Bahasa&nbsp;Indonesia](README.id.md)&nbsp;· [Italiano](README.it.md)&nbsp;· [日&#8288;本&#8288;語](README.ja.md)&nbsp;· [한&#8288;국&#8288;어](README.ko.md)&nbsp;· [Norsk&nbsp;bokmål](README.nb.md)&nbsp;· [Nederlands](README.nl.md)&nbsp;· [Polski](README.pl.md)&nbsp;· [Português&nbsp;(Brasil)](README.pt-BR.md)&nbsp;· [Português&nbsp;(Portugal)](README.pt-PT.md)&nbsp;· [Română](README.ro.md)&nbsp;· [Русский](README.ru.md)&nbsp;· [Српски](README.sr-Cyrl.md)&nbsp;· [Svenska](README.sv.md)&nbsp;· [ไ&#8288;ท&#8288;ย](README.th.md)&nbsp;· [Türkçe](README.tr.md)&nbsp;· [Українська](README.uk.md)&nbsp;· [Tiếng&nbsp;Việt](README.vi.md)&nbsp;· [简&#8288;体&#8288;中&#8288;文](README.zh-Hans.md)&nbsp;· [繁&#8288;體&#8288;中&#8288;文](README.zh-Hant.md)
 
 </div>
@@ -137,7 +139,17 @@ Glen Fox (CC BY 4.0), en mense en hul bewegingsvaslegging van
 [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) (MIT).
 `node web/scripts/readme-images.mts` maak hierdie prente en die sosiale kaart.</sub>
 
-## Installeer die rekenaartoep
+<a id="installation"></a>
+
+## Installering
+
+- [Installeer die rekenaartoep](#desktop) (Windows, macOS, Linux)
+- [Installeer met Docker](#docker)
+- [Bou vanaf bronkode](../DEVELOPMENT.md#build-from-source)
+
+<a id="desktop"></a>
+
+### Installeer die rekenaartoep
 
 Laai dit af van die [nuutste vrystelling](https://github.com/Azazel-Labs/Hoard/releases/latest): die `-setup.exe` vir
 Windows, die `.dmg` vir macOS op Apple silicon, die `.AppImage` of `.deb` vir Linux. Op Windows installeer dit net vir
@@ -152,10 +164,11 @@ Daarna hou dit homself op datum, sonder dat jy iets hoef te klik: 'n nuwe vryste
 geïnstalleer wanneer jy die toep toemaak, so die volgende keer dat jy Hoard oopmaak, is dit die nuwe weergawe. 'n `.deb`
 word bygewerk deur die volgende een te installeer.
 
-## Installeer met Docker
+<a id="docker"></a>
 
-Hoard kom as een beeld vir amd64 en arm64: `ghcr.io/azazel-labs/hoard`. Stoor dit as `compose.yml` (dit is
-[deploy/compose.yml](../../deploy/compose.yml)):
+### Installeer met Docker
+
+Stoor dit as `compose.yml`:
 
 ```yaml
 services:
@@ -184,71 +197,16 @@ te kies).
 Begin dit dan:
 
 ```sh
-docker compose up -d        # open http://<host>:4627
+docker compose up -d
 ```
 
-Die eerste besoek vra jou om 'n rekening te maak, en maak dan 'n kort opstelling oop wat vra waar jou biblioteek woon. Dit stel `/library` voor, die volume hierbo; kies
-dit en los 'n pak op die portaal. Meer liggings kom later, vanaf **Instellings → Biblioteekliggings**:
+Maak `http://<host>:4627` oop, skep jou rekening, kies `/library` tydens opstelling en voeg jou eerste pakket by.
 
-- **'n Biblioteek wat Hoard hou** kry kopieë van wat jy oplaai of invoer. Elkeen merk die soorte lêers wat dit neem
-  (klank op een skyf, modelle op 'n ander), en een is die vang-alles vir die res. Om te verander wat 'n ligging neem,
-  geld vir nuwe lêers; **Skuif gestoorde lêers om te pas** skuif wat reeds gestoor is. **Verwyder** skuif eers 'n
-  ligging se lêers na die ander, volgens soort, en verwyder dit sodra dit leeg is. Elke lêer word teen sy hash
-  nagegaan voordat die ou kopie uitgevee word. 'n Ligging waarvan die skyf weg is, kan in elk geval verwyder word, en
-  sy lêers wys dan as vermis.
-- **'n Gemonitorde vouer** is 'n vouer met pakke wat jy reeds het. Elke vouer daarin word 'n pak, geïndekseer waar dit
-  is. Hoard verander, skuif of vee nooit enigiets daar uit nie. Koppel dit net-lees as jy wil. Hoard kyk daardeur by
-  die opstart en elke 15 minute daarna (of wanneer jy **Skandeer nou** druk), en tel nuwe vouers op, lêers wat by 'n
-  pak gevoeg of daaruit verwyder is, en pakke waarvan die vouer weg is. 'n Vouer wat skielik leeg of onbereikbaar is,
-  word aangeneem as 'n skyf wat nie gekoppel is nie, en sy pakke word gehou. 'n Pak waarvan die vouer vermis is, word
-  drie dae lank gehou, met sy etikette en notas, ingeval die vouer terugkom. Enigiets wat jy vir altyd uit 'n
-  gemonitorde pak uitvee, bly uitgevee wanneer die vouer weer geskandeer word, al is sy lêers nog daar.
+[Docker + AI](../../deploy/compose.yml) · [Installation (English)](../INSTALLATION.md) · [Deployment (English)](../DEPLOYMENT.md)
 
-'n Ligging is enige vouer wat die bediener kan sien, so in Docker, koppel dit eers in die houer.
+## Dokumentasie
 
-**Bywerk.** Die kopstrook wys 'n kenteken wanneer daar 'n nuwer weergawe is. Voer `docker compose pull && docker compose up -d`
-uit om dit te kry; Hoard gradeer sy databasis by die begin op, en stoor eers 'n kopie in `/config/backups`. Verander die
-beeld-etiket na `:1.3` om net reggemaakte weergawes te kry. Om outomaties by te werk sonder om Hoard in die middel van
-'n oplaai te herbegin, gee **Instellings → Instandhouding → Bywerkings** 'n adres om te roep: Hoard roep dit sodra 'n
-weergawe uit is en niks aan die gang is nie (Watchtower se HTTP API, 'n Portainer-webhook, 'n skrip; sien
-[docs/DEPLOYMENT.md](../DEPLOYMENT.md#updating)).
-
-**GPU (opsioneel).** Hoard lewer duimnaels van 3D-modelle op die GPU wanneer dit een kan sien, en in sagteware wanneer
-nie. Die pakke-bladsy wys watter (`GPU: ...` of `No GPU found`). Om die GPU deur te gee, voeg die oorlegger vir jou
-hardeware by:
-
-```sh
-# NVIDIA: needs the NVIDIA driver and the NVIDIA Container Toolkit on the host
-docker compose -f compose.yml -f compose.gpu-nvidia.yml up -d
-
-# Intel or AMD, including integrated graphics: needs /dev/dri on the host
-echo "RENDER_GID=$(getent group render | cut -d: -f3)" >> .env
-docker compose -f compose.yml -f compose.gpu-dri.yml up -d
-```
-
-Kry albei oorleggers van [deploy/](../../deploy/). Hulle sit ook die plaaslike modelbediener (KI-etikettering) op die GPU. Lêers op 'n NAS, S3-berging, afstandtoegang deur Cloudflare
-of Tailscale, en rugsteune word in [docs/DEPLOYMENT.md](../DEPLOYMENT.md) behandel.
-
-## Bou vanaf bronkode
-
-```sh
-# Server (stable Rust via rust-toolchain.toml, MSRV 1.100; rustup installs it automatically)
-cargo build --release
-(cd web && npm ci && npm run build)
-./target/release/hoardd                      # http://127.0.0.1:4627
-
-# Try it with a generated sample pack (textures, PBR set, sprites, audio, glTF/OBJ/GLB models, CC0 license)
-python3 tools/make_sample_pack.py /tmp/sample       # needs Pillow + numpy; ffmpeg optional
-./target/release/hoard --token <token> upload /tmp/sample/forest-starter-kit.zip   # make the token in Settings → Account
-```
-
-Of los die zip op die portaal.
-
-## Die res van hierdie README
-
-Wat met 'n pak gebeur, bates in 'n enjin kry, Unreal-pakke, soektog, erkennings, MCP, berging, HTTPS,
-konfigurasie, sekuriteit, rekeninge, die API, en feite en syfers word in die [Engelse README](../../README.md)
-beskryf.
+[Reference (English)](../REFERENCE.md) · [Installation (English)](../INSTALLATION.md) · [API (English)](../API.md) · [Development (English)](../DEVELOPMENT.md) · [Store sync (English)](../STORE-SYNC.md)
 
 ## Vertalings
 

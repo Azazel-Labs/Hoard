@@ -9,6 +9,8 @@
 [![Discord](https://img.shields.io/badge/discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/zf9ncS4EW)
 [![Demo](https://img.shields.io/badge/demo-try_it_online-e8a33d)](https://azazel-labs.github.io/Hoard/)
 
+**[Instalación](#installation)**
+
 [English](../../README.md)&nbsp;· [Afrikaans](README.af.md)&nbsp;· [Català](README.ca.md)&nbsp;· [Čeština](README.cs.md)&nbsp;· [Dansk](README.da.md)&nbsp;· [Deutsch](README.de.md)&nbsp;· [Ελληνικά](README.el.md)&nbsp;· Español&nbsp;(Latinoamérica)&nbsp;· [Español&nbsp;(España)](README.es-ES.md)&nbsp;· [Suomi](README.fi.md)&nbsp;· [Français](README.fr.md)&nbsp;· [Magyar](README.hu.md)&nbsp;· [Bahasa&nbsp;Indonesia](README.id.md)&nbsp;· [Italiano](README.it.md)&nbsp;· [日&#8288;本&#8288;語](README.ja.md)&nbsp;· [한&#8288;국&#8288;어](README.ko.md)&nbsp;· [Norsk&nbsp;bokmål](README.nb.md)&nbsp;· [Nederlands](README.nl.md)&nbsp;· [Polski](README.pl.md)&nbsp;· [Português&nbsp;(Brasil)](README.pt-BR.md)&nbsp;· [Português&nbsp;(Portugal)](README.pt-PT.md)&nbsp;· [Română](README.ro.md)&nbsp;· [Русский](README.ru.md)&nbsp;· [Српски](README.sr-Cyrl.md)&nbsp;· [Svenska](README.sv.md)&nbsp;· [ไ&#8288;ท&#8288;ย](README.th.md)&nbsp;· [Türkçe](README.tr.md)&nbsp;· [Українська](README.uk.md)&nbsp;· [Tiếng&nbsp;Việt](README.vi.md)&nbsp;· [简&#8288;体&#8288;中&#8288;文](README.zh-Hans.md)&nbsp;· [繁&#8288;體&#8288;中&#8288;文](README.zh-Hant.md)
 
 </div>
@@ -143,7 +145,17 @@ Glen Fox (CC BY 4.0), y personas con su captura de movimiento de
 [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) (MIT).
 `node web/scripts/readme-images.mts` genera estas imágenes y la tarjeta para redes sociales.</sub>
 
-## Instalar la aplicación de escritorio
+<a id="installation"></a>
+
+## Instalación
+
+- [Instalar la aplicación de escritorio](#desktop) (Windows, macOS, Linux)
+- [Instalar con Docker](#docker)
+- [Compilar desde el código fuente](../DEVELOPMENT.md#build-from-source)
+
+<a id="desktop"></a>
+
+### Instalar la aplicación de escritorio
 
 Descárgala desde la [versión más reciente](https://github.com/Azazel-Labs/Hoard/releases/latest): el `-setup.exe` para
 Windows, el `.dmg` para macOS en Apple silicon, el `.AppImage` o el `.deb` para Linux. En Windows se instala solo para
@@ -157,10 +169,11 @@ Después se mantiene actualizada sola, sin que tengas que hacer clic en nada: un
 plano y se instala cuando la cierras, así que la próxima vez que abras Hoard ya es la versión nueva. Un `.deb` se
 actualiza instalando el siguiente.
 
-## Instalar con Docker
+<a id="docker"></a>
 
-Hoard se distribuye como una sola imagen para amd64 y arm64: `ghcr.io/azazel-labs/hoard`. Guarda esto como
-`compose.yml` (es [deploy/compose.yml](../../deploy/compose.yml)):
+### Instalar con Docker
+
+Guarda esto como `compose.yml`:
 
 ```yaml
 services:
@@ -189,74 +202,16 @@ montes no necesitan chown: Hoard se encarga de `/config` y `/cache` y se ejecuta
 Luego inícialo:
 
 ```sh
-docker compose up -d        # open http://<host>:4627
+docker compose up -d
 ```
 
-La primera visita te pide crear una cuenta y luego abre una breve configuración que pregunta dónde está tu biblioteca. Sugiere `/library`, el volumen de arriba; elígelo
-y suelta un paquete en el portal. Más adelante puedes agregar más ubicaciones desde **Configuración → Ubicaciones de la biblioteca**:
+Abre `http://<host>:4627`, crea tu cuenta, elige `/library` durante la configuración y agrega tu primer paquete.
 
-- **Una biblioteca que guarda Hoard** recibe copias de lo que subes o importas. Cada una marca los tipos de archivo
-  que acepta (audio en un disco, modelos en otro), y una es la general para el resto. Cambiar lo que acepta una
-  ubicación se aplica a los archivos nuevos; **Mover los archivos guardados según esto** mueve lo que ya está guardado.
-  **Quitar** primero mueve los archivos de una ubicación a las demás, según su tipo, y la quita cuando queda vacía.
-  Cada archivo se comprueba con su hash antes de eliminar la copia anterior. Una ubicación cuyo disco ya no está se
-  puede quitar de todas formas, y entonces sus archivos aparecen como faltantes.
-- **Una carpeta vigilada** es una carpeta de paquetes que ya tienes. Cada carpeta dentro de ella se convierte en un
-  paquete, indexado donde está. Hoard nunca cambia, mueve ni elimina nada ahí. Puedes montarla como solo lectura si
-  quieres. Hoard la revisa al iniciar y cada 15 minutos después (o cuando presionas **Escanear ahora**), y detecta
-  carpetas nuevas, archivos agregados a un paquete o quitados de él, y paquetes cuya carpeta ya no está. Una carpeta
-  que de pronto está vacía o inaccesible se toma por un disco que no está montado, y sus paquetes se conservan. Un
-  paquete cuya carpeta falta se conserva durante tres días, con sus etiquetas y notas, por si la carpeta vuelve. Lo
-  que elimines definitivamente de un paquete vigilado sigue eliminado cuando se vuelve a escanear la carpeta, aunque
-  sus archivos sigan ahí.
+[Docker + AI](../../deploy/compose.yml) · [Installation (English)](../INSTALLATION.md) · [Deployment (English)](../DEPLOYMENT.md)
 
-Una ubicación es cualquier carpeta que el servidor pueda ver, así que en Docker, móntala primero en el contenedor.
+## Documentación
 
-**Actualizar.** La barra superior muestra una insignia cuando hay una versión más reciente. Ejecuta
-`docker compose pull && docker compose up -d` para instalarla; Hoard actualiza su base de datos al iniciar, y antes
-guarda una copia en `/config/backups`. Cambia la etiqueta de la imagen a `:1.3` para recibir solo versiones de
-corrección. Para actualizar automáticamente sin reiniciar Hoard en medio de una subida, indica en
-**Configuración → Mantenimiento → Actualizaciones** una dirección a la que llamar: Hoard la llama cuando sale una
-versión y no hay nada en curso (la API HTTP de Watchtower, un webhook de Portainer, un script; consulta
-[docs/DEPLOYMENT.md](../DEPLOYMENT.md#updating)).
-
-**GPU (opcional).** Hoard genera las miniaturas de los modelos 3D en la GPU cuando puede ver una, y por software
-cuando no. La página de paquetes muestra cuál usa (`GPU: ...` o `No GPU found`). Para darle acceso a la GPU, agrega
-el overlay para tu hardware:
-
-```sh
-# NVIDIA: needs the NVIDIA driver and the NVIDIA Container Toolkit on the host
-docker compose -f compose.yml -f compose.gpu-nvidia.yml up -d
-
-# Intel or AMD, including integrated graphics: needs /dev/dri on the host
-echo "RENDER_GID=$(getent group render | cut -d: -f3)" >> .env
-docker compose -f compose.yml -f compose.gpu-dri.yml up -d
-```
-
-Obtén ambos overlays en [deploy/](../../deploy/). También ponen en la GPU el servidor de modelos local (etiquetado
-con IA). Los archivos en un NAS, el almacenamiento S3, el acceso remoto a través de Cloudflare o Tailscale y los
-respaldos se explican en [docs/DEPLOYMENT.md](../DEPLOYMENT.md).
-
-## Compilar desde el código fuente
-
-```sh
-# Server (stable Rust via rust-toolchain.toml, MSRV 1.100; rustup installs it automatically)
-cargo build --release
-(cd web && npm ci && npm run build)
-./target/release/hoardd                      # http://127.0.0.1:4627
-
-# Try it with a generated sample pack (textures, PBR set, sprites, audio, glTF/OBJ/GLB models, CC0 license)
-python3 tools/make_sample_pack.py /tmp/sample       # needs Pillow + numpy; ffmpeg optional
-./target/release/hoard --token <token> upload /tmp/sample/forest-starter-kit.zip   # make the token in Settings → Account
-```
-
-O suelta el zip en el portal.
-
-## El resto de este README
-
-Lo que le pasa a un paquete, cómo llevar recursos a un motor, los paquetes de Unreal, la búsqueda, los créditos, MCP,
-el almacenamiento, HTTPS, la configuración, la seguridad, las cuentas, la API y los datos y cifras se describen en
-el [README en inglés](../../README.md).
+[Reference (English)](../REFERENCE.md) · [Installation (English)](../INSTALLATION.md) · [API (English)](../API.md) · [Development (English)](../DEVELOPMENT.md) · [Store sync (English)](../STORE-SYNC.md)
 
 ## Traducciones
 

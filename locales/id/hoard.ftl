@@ -2092,7 +2092,7 @@ explorer-hud-far-title = Model yang detail digambar dari salinan lebih sederhana
 explorer-hud-memory = ~{ $mb } MB
 explorer-hud-speed = Kecepatan { $speed } m/s
 explorer-hud-fps = { $fps } fps
-explorer-keys-mouse = Klik untuk memilih · seret untuk melihat · seret dengan tombol tengah untuk menggeser · Alt-seret untuk orbit · gulir untuk bergerak, sambil menahan tombol kanan untuk mengubah kecepatan · klik dua kali untuk membingkai
+explorer-keys-mouse = Klik untuk memilih · seret untuk melihat · seret dengan tombol tengah untuk menggeser · Alt-seret untuk orbit · gulir untuk bergerak, sambil menahan tombol kanan untuk mengubah kecepatan · klik dua kali untuk membingkai · Seret dengan tombol kiri + kanan untuk menggeser
 explorer-key-fly = terbang
 explorer-key-down-up = turun, naik
 explorer-key-faster = lebih cepat
@@ -3673,3 +3673,33 @@ error-github-no-app = Server ini tidak punya aplikasi GitHub untuk masuk; gunaka
 error-github-unreachable = Tidak bisa menjangkau GitHub.
 # $reason is GitHub's own explanation, in English.
 error-github-refused = GitHub menolak proses masuk: { $reason }
+
+## Fab account sync
+
+fab-title = Sinkronisasi pustaka Fab
+fab-what = Impor pustaka Unreal Fab Anda secara otomatis. Konversi bawaan dan hoard unreal-worker menyimpan aset portabel; Blueprint dan level dilewati.
+fab-login = Masuk dengan Epic
+fab-paste = Tempel JSON atau kode otorisasi Epic di sini. Menyelesaikan langkah ini menghubungkan pustaka ke akun Anda dan memulai unduhan.
+fab-sync = Sinkronkan sekarang
+fab-pause = Jeda sinkronisasi
+fab-counts = Antrean: { $imported } · Tetap/dilewati: { $skipped } · Gagal: { $failed }
+fab-code-invalid = Tempel authorizationCode atau JSON dari halaman masuk Epic.
+fab-signin-failed = Gagal masuk ke Epic. Buka kembali halaman masuk untuk kode baru.
+fab-sync-failed = Sinkronisasi Fab belum selesai. Akan dicoba lagi; periksa koneksi atau masuk kembali.
+news-fab-sync-title = { fab-title }
+news-fab-sync-body = { fab-what }
+news-explorer-navigation-title = { explorer-title }
+news-explorer-navigation-body = Seret dengan tombol kiri + kanan untuk menggeser · Dalam ukuran sebenarnya, model yang lebih besar dimuat dari jarak lebih jauh.
+
+## Store account and catalog imports
+
+stores-itch = Impor paket aset itch.io yang Anda miliki menggunakan kunci API. Game dan alat dilewati.
+stores-catalog = Sinkronkan katalog publik ini secara otomatis. Pilih jenis aset dan resolusi maksimum sebelum memulai unduhan.
+stores-blenderkit = Impor model dan HDRI yang Anda tandai menggunakan kunci API BlenderKit. Aset berbayar memerlukan akses pada akun Anda; adegan dan material prosedural dilewati.
+stores-unity = Impor berkas .unitypackage yang diunduh dari cache Unity Asset Store. Unduh pembelian di Unity terlebih dahulu; Hoard memeriksa folder ini setiap lima menit dan menyimpan aset yang dapat digunakan.
+stores-start = Mulai mengimpor
+stores-invalid = Periksa kunci API dan opsi impor.
+stores-connect-failed = Tidak dapat terhubung. Periksa kunci API dan koneksi jaringan Anda.
+stores-sync-failed = Sinkronisasi tidak selesai. Periksa koneksi atau hubungkan kembali toko; Hoard akan mencoba lagi.
+news-store-sync-title = Lebih banyak toko di Hoard
+news-store-sync-body = Impor pembelian itch.io, katalog Poly Haven dan ambientCG, markah BlenderKit, serta paket Unity yang diunduh melalui Pengaturan → Penambahan.

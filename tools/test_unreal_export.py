@@ -1,0 +1,45 @@
+"""The worker must report terminal export failures without confusing them with a missing worker/report."""
+import importlib.util
+import json
+from pathlib import Path
+import sys
+import tempfile
+import types
+import unittest
+from unittest.mock import patch
+
+
+class ExportReporting(unittest.TestCase):
+    def test_load_failure_does_not_stop_other_exports_and_missing_packages_are_reported(self):
+        def asset(name, cls, broken=False):
+            def get_asset():
+                if broken:
+                    raise RuntimeError('unreadable source')
+                return object()
+            return types.SimpleNamespace(package_name=name, asset_class=cls, get_asset=get_asset)
+
+        assets = [asset('/Game/Broken', 'StaticMesh', True), asset('/Game/Good', 'Texture2D'),
+                  asset('/Game/Logic', 'Blueprint')]
+        registry = types.SimpleNamespace(search_all_assets=lambda _: None, get_assets_by_path=lambda *a, **kw: assets)
+        unreal = types.SimpleNamespace(AssetRegistryHelpers=types.SimpleNamespace(get_asset_registry=lambda: registry),
+                                       log=lambda _: None, log_warning=lambda _: None)
+        with patch.dict(sys.modules, unreal=unreal), tempfile.TemporaryDirectory() as folder:
+            spec = importlib.util.spec_from_file_location('hoard_export_test', Path(__file__).with_name('unreal_export.py'))
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            root = Path(folder)
+            only = root / 'only.txt'
+            only.write_text('/Game/Broken\n/Game/Good\n/Game/Logic\n/Game/Missing\n', encoding='utf-8')
+            def export(obj, filename, ext):
+                Path(filename).write_bytes(b'portable output')
+                return True
+            with patch.object(module, 'export_one', export):
+                module.main(['--out', str(root / 'out'), '--only', str(only)])
+            report = json.loads((root / 'out' / 'hoard-export.json').read_text(encoding='utf-8'))
+            self.assertEqual([e['package'] for e in report['exported']], ['/Game/Good'])
+            self.assertEqual([e['package'] for e in report['skipped']], ['/Game/Logic'])
+            self.assertEqual({e['package'] for e in report['failed']}, {'/Game/Broken', '/Game/Missing'})
+
+
+if __name__ == '__main__':
+    unittest.main()

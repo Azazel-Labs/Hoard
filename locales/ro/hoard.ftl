@@ -2452,7 +2452,7 @@ explorer-hud-far-title = Modelele detaliate sunt desenate din copii mai simple p
 explorer-hud-memory = ~{ $mb } MB
 explorer-hud-speed = Viteză { $speed } m/s
 explorer-hud-fps = { $fps } fps
-explorer-keys-mouse = Clic pentru selectare · trage pentru a privi · trage cu butonul din mijloc pentru deplasare · Alt și trage pentru orbită · derulează pentru a te mișca, cu butonul drept apăsat pentru a schimba viteza · dublu clic pentru încadrare
+explorer-keys-mouse = Clic pentru selectare · trage pentru a privi · trage cu butonul din mijloc pentru deplasare · Alt și trage pentru orbită · derulează pentru a te mișca, cu butonul drept apăsat pentru a schimba viteza · dublu clic pentru încadrare · Trage cu stânga + dreapta pentru deplasare
 explorer-key-fly = zbor
 explorer-key-down-up = jos, sus
 explorer-key-faster = mai repede
@@ -4196,3 +4196,33 @@ error-github-no-app = Acest server nu are o aplicație GitHub prin care să te c
 error-github-unreachable = GitHub nu poate fi accesat.
 # $reason is GitHub's own explanation, in English.
 error-github-refused = GitHub a refuzat conectarea: { $reason }
+
+## Fab account sync
+
+fab-title = Sincronizarea bibliotecii Fab
+fab-what = Importă automat biblioteca Unreal din Fab. Conversia nativă și hoard unreal-worker păstrează resursele portabile; Blueprint-urile și nivelurile sunt omise.
+fab-login = Autentificare cu Epic
+fab-paste = Lipește aici JSON-ul sau codul de autorizare Epic. Finalizarea conectează această bibliotecă la contul tău și pornește descărcările.
+fab-sync = Sincronizează acum
+fab-pause = Pauză sincronizare
+fab-counts = În coadă: { $imported } · Neschimbate/omise: { $skipped } · Eșuate: { $failed }
+fab-code-invalid = Lipește authorizationCode sau JSON-ul din pagina de autentificare Epic.
+fab-signin-failed = Autentificarea Epic a eșuat. Redeschide pagina pentru un cod nou.
+fab-sync-failed = Sincronizarea Fab nu s-a încheiat. Va fi reîncercată; verifică conexiunea sau autentifică-te din nou.
+news-fab-sync-title = { fab-title }
+news-fab-sync-body = { fab-what }
+news-explorer-navigation-title = { explorer-title }
+news-explorer-navigation-body = Trage cu stânga + dreapta pentru deplasare · La dimensiune reală, modelele mai mari se încarcă de la o distanță mai mare.
+
+## Store account and catalog imports
+
+stores-itch = Importă pachetele de resurse itch.io pe care le deții folosind cheia API. Jocurile și instrumentele sunt omise.
+stores-catalog = Sincronizează automat acest catalog public. Alege tipurile de resurse și rezoluția maximă înainte de a începe descărcările.
+stores-blenderkit = Importă modelele și HDRI-urile marcate ca favorite folosind cheia API BlenderKit. Resursele plătite necesită acces în contul tău; scenele și materialele procedurale sunt omise.
+stores-unity = Importă fișierele .unitypackage descărcate din memoria cache Unity Asset Store. Descarcă mai întâi achizițiile în Unity; Hoard verifică dosarul la fiecare cinci minute și păstrează resursele utilizabile.
+stores-start = Începe importul
+stores-invalid = Verifică cheia API și opțiunile de import.
+stores-connect-failed = Conectarea nu a reușit. Verifică cheia API și conexiunea la rețea.
+stores-sync-failed = Sincronizarea nu s-a încheiat. Verifică conexiunea sau reconectează magazinul; Hoard va reîncerca.
+news-store-sync-title = Mai multe magazine în Hoard
+news-store-sync-body = Importă achiziții itch.io, cataloage Poly Haven și ambientCG, favorite BlenderKit și pachete Unity descărcate din Setări → Adăugare.

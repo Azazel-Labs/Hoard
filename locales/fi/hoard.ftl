@@ -2334,7 +2334,7 @@ explorer-hud-far-title = Yksityiskohtaiset mallit piirretään palvelimen tekemi
 explorer-hud-memory = ~{ $mb } Mt
 explorer-hud-speed = Nopeus { $speed } m/s
 explorer-hud-fps = { $fps } fps
-explorer-keys-mouse = Napsauta valitaksesi · vedä katsoaksesi ympärillesi · vedä keskipainikkeella siirtääksesi · Alt-veto kiertää · vieritä liikkuaksesi, oikea painike pohjassa muuttaaksesi nopeutta · kaksoisnapsauta sovittaaksesi
+explorer-keys-mouse = Napsauta valitaksesi · vedä katsoaksesi ympärillesi · vedä keskipainikkeella siirtääksesi · Alt-veto kiertää · vieritä liikkuaksesi, oikea painike pohjassa muuttaaksesi nopeutta · kaksoisnapsauta sovittaaksesi · Siirrä vetämällä vasen + oikea painike painettuna
 explorer-key-fly = lennä
 explorer-key-down-up = alas, ylös
 explorer-key-faster = nopeammin
@@ -4024,3 +4024,33 @@ error-github-no-app = Tällä palvelimella ei ole GitHub-sovellusta kirjautumist
 error-github-unreachable = GitHubiin ei saada yhteyttä.
 # $reason is GitHub's own explanation, in English.
 error-github-refused = GitHub hylkäsi kirjautumisen: { $reason }
+
+## Fab account sync
+
+fab-title = Fab-kirjaston synkronointi
+fab-what = Tuo Fab-Unreal-kirjastosi automaattisesti. Natiivi muunnos ja hoard unreal-worker säilyttävät siirrettävät resurssit; Blueprintit ja tasot ohitetaan.
+fab-login = Kirjaudu Epicillä
+fab-paste = Liitä tähän Epicin JSON tai valtuutuskoodi. Viimeistely yhdistää tämän kirjaston tiliisi ja käynnistää lataukset.
+fab-sync = Synkronoi nyt
+fab-pause = Keskeytä synkronointi
+fab-counts = Jonossa: { $imported } · Ennallaan/ohitettu: { $skipped } · Epäonnistui: { $failed }
+fab-code-invalid = Liitä authorizationCode tai JSON Epicin kirjautumissivulta.
+fab-signin-failed = Epic-kirjautuminen epäonnistui. Avaa sivu uudelleen saadaksesi uuden koodin.
+fab-sync-failed = Fab-synkronointi jäi kesken. Sitä yritetään uudelleen; tarkista yhteys tai kirjaudu uudelleen.
+news-fab-sync-title = { fab-title }
+news-fab-sync-body = { fab-what }
+news-explorer-navigation-title = { explorer-title }
+news-explorer-navigation-body = Siirrä vetämällä vasen + oikea painike painettuna · Todellisessa koossa suuremmat mallit ladataan kauempaa.
+
+## Store account and catalog imports
+
+stores-itch = Tuo omistamasi itch.io-resurssipaketit API-avaimellasi. Pelit ja työkalut ohitetaan.
+stores-catalog = Synkronoi tämä julkinen luettelo automaattisesti. Valitse resurssityypit ja enimmäisresoluutio ennen latausten aloittamista.
+stores-blenderkit = Tuo kirjanmerkkeihin tallennetut mallit ja HDRI-kuvat BlenderKit-API-avaimellasi. Maksulliset resurssit edellyttävät tilisi käyttöoikeutta; kohtaukset ja proseduraaliset materiaalit ohitetaan.
+stores-unity = Tuo ladatut .unitypackage-tiedostot Unity Asset Storen välimuistista. Lataa ostokset ensin Unityssä; Hoard tarkistaa kansion viiden minuutin välein ja säilyttää käyttökelpoiset resurssit.
+stores-start = Aloita tuonti
+stores-invalid = Tarkista API-avain ja tuontiasetukset.
+stores-connect-failed = Yhdistäminen epäonnistui. Tarkista API-avain ja verkkoyhteys.
+stores-sync-failed = Synkronointia ei voitu viimeistellä. Tarkista yhteys tai yhdistä kauppa uudelleen; Hoard yrittää uudelleen.
+news-store-sync-title = Lisää kauppoja Hoardissa
+news-store-sync-body = Tuo itch.io-ostokset, Poly Haven- ja ambientCG-luettelot, BlenderKit-kirjanmerkit ja ladatut Unity-paketit kohdasta Asetukset → Lisääminen.

@@ -347,6 +347,9 @@ pub(crate) fn operations() -> Vec<Operation> {
             "finish_unreal_pack",
             "After a batch of converted files: retag the pack, draw previews again and free the replaced originals.",
         ),
+        Editor.post("/api/packs/{id}/unreal/report", convert::unreal_report).named(
+            "report_unreal_exports", "Report assets the Unreal worker could not export. Fab imports discard failed packages once all exports have finished; other packs keep their originals.",
+        ),
         // The library as a whole.
         Reader.get("/api/stats", stats::stats).named(
             "get_stats",
@@ -486,6 +489,8 @@ pub(crate) fn operations() -> Vec<Operation> {
     ];
     ops.extend(settings::operations());
     ops.extend(github::operations());
+    ops.extend(crate::fab::operations());
+    ops.extend(crate::stores::operations());
     ops.extend(crate::jobs::operations());
     ops.extend(crate::format_wizard::operations());
     ops.extend(crate::uploads::operations());

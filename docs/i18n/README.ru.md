@@ -9,6 +9,8 @@
 [![Discord](https://img.shields.io/badge/discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/zf9ncS4EW)
 [![Demo](https://img.shields.io/badge/demo-try_it_online-e8a33d)](https://azazel-labs.github.io/Hoard/)
 
+**[Установка](#installation)**
+
 [English](../../README.md)&nbsp;· [Afrikaans](README.af.md)&nbsp;· [Català](README.ca.md)&nbsp;· [Čeština](README.cs.md)&nbsp;· [Dansk](README.da.md)&nbsp;· [Deutsch](README.de.md)&nbsp;· [Ελληνικά](README.el.md)&nbsp;· [Español&nbsp;(Latinoamérica)](README.es-419.md)&nbsp;· [Español&nbsp;(España)](README.es-ES.md)&nbsp;· [Suomi](README.fi.md)&nbsp;· [Français](README.fr.md)&nbsp;· [Magyar](README.hu.md)&nbsp;· [Bahasa&nbsp;Indonesia](README.id.md)&nbsp;· [Italiano](README.it.md)&nbsp;· [日&#8288;本&#8288;語](README.ja.md)&nbsp;· [한&#8288;국&#8288;어](README.ko.md)&nbsp;· [Norsk&nbsp;bokmål](README.nb.md)&nbsp;· [Nederlands](README.nl.md)&nbsp;· [Polski](README.pl.md)&nbsp;· [Português&nbsp;(Brasil)](README.pt-BR.md)&nbsp;· [Português&nbsp;(Portugal)](README.pt-PT.md)&nbsp;· [Română](README.ro.md)&nbsp;· Русский&nbsp;· [Српски](README.sr-Cyrl.md)&nbsp;· [Svenska](README.sv.md)&nbsp;· [ไ&#8288;ท&#8288;ย](README.th.md)&nbsp;· [Türkçe](README.tr.md)&nbsp;· [Українська](README.uk.md)&nbsp;· [Tiếng&nbsp;Việt](README.vi.md)&nbsp;· [简&#8288;体&#8288;中&#8288;文](README.zh-Hans.md)&nbsp;· [繁&#8288;體&#8288;中&#8288;文](README.zh-Hant.md)
 
 </div>
@@ -141,7 +143,17 @@ sign-on), HTTPS и HTTP/3 встроены.
 [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) (MIT). `node web/scripts/readme-images.mts`
 создаёт эти картинки и карточку для соцсетей.</sub>
 
-## Установка настольного приложения
+<a id="installation"></a>
+
+## Установка
+
+- [Установка настольного приложения](#desktop) (Windows, macOS, Linux)
+- [Установка через Docker](#docker)
+- [Сборка из исходников](../DEVELOPMENT.md#build-from-source)
+
+<a id="desktop"></a>
+
+### Установка настольного приложения
 
 Скачайте его из [последнего выпуска](https://github.com/Azazel-Labs/Hoard/releases/latest): `-setup.exe` для Windows,
 `.dmg` для macOS на Apple silicon, `.AppImage` или `.deb` для Linux. В Windows оно устанавливается только для вас и не
@@ -155,10 +167,11 @@ sign-on), HTTPS и HTTP/3 встроены.
 закрываете приложение, так что в следующий раз Hoard откроется уже в новой версии. `.deb` обновляется установкой
 следующего.
 
-## Установка через Docker
+<a id="docker"></a>
 
-Hoard поставляется одним образом для amd64 и arm64: `ghcr.io/azazel-labs/hoard`. Сохраните это как `compose.yml`
-(это [deploy/compose.yml](../../deploy/compose.yml)):
+### Установка через Docker
+
+Сохраните это как `compose.yml`:
 
 ```yaml
 services:
@@ -187,71 +200,16 @@ volumes:
 Затем запустите его:
 
 ```sh
-docker compose up -d        # open http://<host>:4627
+docker compose up -d
 ```
 
-При первом визите вас попросят создать учётную запись, а затем откроется короткая настройка, которая спросит, где будет храниться библиотека. Она предложит `/library` — том выше; выберите
-его и перетащите пак на портал. Другие места хранения можно добавить позже в **«Настройки → Места хранения»**:
+Откройте `http://<host>:4627`, создайте учётную запись, выберите `/library` при настройке и добавьте первый пакет.
 
-- **Библиотека, которую хранит Hoard**, получает копии того, что вы загружаете или импортируете. В каждой отмечены
-  виды файлов, которые она берёт (аудио на одном диске, модели на другом), и одна из них — место для всего остального.
-  Изменение того, что берёт место хранения, касается новых файлов; **«Перенести сохранённые файлы»** переносит уже
-  сохранённое. **«Удалить»** сначала переносит файлы места хранения в остальные, по видам, и удаляет его, когда оно
-  опустеет. Перед удалением старой копии каждый файл сверяется со своим хешем. Место хранения, диск которого пропал,
-  всё равно можно удалить, и тогда его файлы будут показаны как отсутствующие.
-- **Отслеживаемая папка** — это папка с уже имеющимися у вас паками. Каждая папка внутри неё становится паком и
-  индексируется там, где лежит. Hoard никогда ничего в ней не меняет, не перемещает и не удаляет. Если хотите,
-  подключите её только для чтения. Hoard просматривает её при запуске и затем каждые 15 минут (или когда вы нажимаете
-  **«Сканировать»**), подхватывая новые папки, файлы, добавленные в пак или удалённые из него, и паки, папка которых
-  пропала. Папка, которая вдруг стала пустой или недоступной, считается диском, который не подключён, и её паки
-  сохраняются. Пак, папка которого пропала, хранится три дня вместе с тегами и заметками на случай, если папка
-  вернётся. То, что вы навсегда удалили из отслеживаемого пака, остаётся удалённым при повторном сканировании папки,
-  хотя его файлы по-прежнему там.
+[Docker + AI](../../deploy/compose.yml) · [Installation (English)](../INSTALLATION.md) · [Deployment (English)](../DEPLOYMENT.md)
 
-Место хранения — это любая папка, которую видит сервер, поэтому в Docker сначала подключите её в контейнер.
+## Документация
 
-**Обновление.** Когда выходит новый выпуск, в заголовке появляется значок. Выполните
-`docker compose pull && docker compose up -d`, чтобы его установить; при запуске Hoard обновляет свою базу данных,
-сначала сохранив копию в `/config/backups`. Измените тег образа на `:1.3`, чтобы получать только патч-выпуски. Чтобы
-обновляться автоматически, не перезапуская Hoard посреди загрузки, укажите в **«Настройки → Обслуживание →
-Обновления»** адрес для вызова: Hoard вызовет его, когда выпуск выйдет и ничего не будет происходить (HTTP API
-Watchtower, вебхук Portainer, скрипт; см. [docs/DEPLOYMENT.md](../DEPLOYMENT.md#updating)).
-
-**GPU (необязательно).** Hoard рендерит миниатюры 3D-моделей на GPU, если видит его, а если нет — программно.
-Страница паков показывает, как именно (`GPU: ...` или `No GPU found`). Чтобы пробросить GPU, добавьте оверлей для
-своего оборудования:
-
-```sh
-# NVIDIA: needs the NVIDIA driver and the NVIDIA Container Toolkit on the host
-docker compose -f compose.yml -f compose.gpu-nvidia.yml up -d
-
-# Intel or AMD, including integrated graphics: needs /dev/dri on the host
-echo "RENDER_GID=$(getent group render | cut -d: -f3)" >> .env
-docker compose -f compose.yml -f compose.gpu-dri.yml up -d
-```
-
-Оба оверлея лежат в [deploy/](../../deploy/). Они также переносят на GPU локальный сервер моделей (теги от ИИ). Файлы на NAS, хранилище S3, удалённый доступ через Cloudflare
-или Tailscale и резервное копирование описаны в [docs/DEPLOYMENT.md](../DEPLOYMENT.md).
-
-## Сборка из исходников
-
-```sh
-# Server (stable Rust via rust-toolchain.toml, MSRV 1.100; rustup installs it automatically)
-cargo build --release
-(cd web && npm ci && npm run build)
-./target/release/hoardd                      # http://127.0.0.1:4627
-
-# Try it with a generated sample pack (textures, PBR set, sprites, audio, glTF/OBJ/GLB models, CC0 license)
-python3 tools/make_sample_pack.py /tmp/sample       # needs Pillow + numpy; ffmpeg optional
-./target/release/hoard --token <token> upload /tmp/sample/forest-starter-kit.zip   # make the token in Settings → Account
-```
-
-Или перетащите zip на портал.
-
-## Остальная часть этого README
-
-Что происходит с паком, как перенести ассеты в движок, паки Unreal, поиск, авторы, MCP, хранение, HTTPS, настройка,
-безопасность, учётные записи, API, а также факты и цифры описаны в [README на английском](../../README.md).
+[Reference (English)](../REFERENCE.md) · [Installation (English)](../INSTALLATION.md) · [API (English)](../API.md) · [Development (English)](../DEVELOPMENT.md) · [Store sync (English)](../STORE-SYNC.md)
 
 ## Переводы
 

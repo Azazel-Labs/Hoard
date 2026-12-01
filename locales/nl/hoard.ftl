@@ -2277,7 +2277,7 @@ explorer-hud-far-title = Gedetailleerde modellen worden getekend uit eenvoudiger
 explorer-hud-memory = ~{ $mb } MB
 explorer-hud-speed = Snelheid { $speed } m/s
 explorer-hud-fps = { $fps } fps
-explorer-keys-mouse = Klik om te selecteren · sleep om rond te kijken · sleep met de middelste knop om te verschuiven · Alt-slepen om te draaien · scroll om te bewegen, met de rechterknop ingedrukt om de snelheid te wijzigen · dubbelklik om in te passen
+explorer-keys-mouse = Klik om te selecteren · sleep om rond te kijken · sleep met de middelste knop om te verschuiven · Alt-slepen om te draaien · scroll om te bewegen, met de rechterknop ingedrukt om de snelheid te wijzigen · dubbelklik om in te passen · Sleep met links + rechts om te verschuiven
 explorer-key-fly = vliegen
 explorer-key-down-up = omlaag, omhoog
 explorer-key-faster = sneller
@@ -3937,3 +3937,33 @@ error-github-no-app = Deze server heeft geen GitHub-app om mee in te loggen; geb
 error-github-unreachable = GitHub is niet bereikbaar.
 # $reason is GitHub's own explanation, in English.
 error-github-refused = GitHub heeft het inloggen geweigerd: { $reason }
+
+## Fab account sync
+
+fab-title = Fab-bibliotheek synchroniseren
+fab-what = Importeer automatisch je Fab-Unreal-bibliotheek. Native conversie en hoard unreal-worker behouden bruikbare assets; Blueprints en levels worden overgeslagen.
+fab-login = Aanmelden met Epic
+fab-paste = Plak hier de JSON of autorisatiecode van Epic. Voltooien koppelt deze bibliotheek aan je account en start downloads.
+fab-sync = Nu synchroniseren
+fab-pause = Synchronisatie pauzeren
+fab-counts = In wachtrij: { $imported } · Ongewijzigd/overgeslagen: { $skipped } · Mislukt: { $failed }
+fab-code-invalid = Plak authorizationCode of de JSON van de Epic-aanmeldpagina.
+fab-signin-failed = Aanmelden bij Epic mislukt. Open de pagina opnieuw voor een nieuwe code.
+fab-sync-failed = Fab-synchronisatie niet voltooid. Er volgt een nieuwe poging; controleer je verbinding of meld je opnieuw aan.
+news-fab-sync-title = { fab-title }
+news-fab-sync-body = { fab-what }
+news-explorer-navigation-title = { explorer-title }
+news-explorer-navigation-body = Sleep met links + rechts om te verschuiven · Op ware grootte laden grotere modellen vanaf grotere afstand.
+
+## Store account and catalog imports
+
+stores-itch = Importeer itch.io-assetpakketten die je bezit met je API-sleutel. Games en hulpmiddelen worden overgeslagen.
+stores-catalog = Synchroniseer deze openbare catalogus automatisch. Kies assettypen en een maximale resolutie voordat je downloads start.
+stores-blenderkit = Importeer je opgeslagen modellen en HDRI’s met je BlenderKit-API-sleutel. Betaalde assets vereisen toegang via je account; scènes en procedurele materialen worden overgeslagen.
+stores-unity = Importeer gedownloade .unitypackage-bestanden uit de cache van Unity Asset Store. Download aankopen eerst in Unity; Hoard controleert deze map elke vijf minuten en behoudt bruikbare assets.
+stores-start = Importeren starten
+stores-invalid = Controleer de API-sleutel en importopties.
+stores-connect-failed = Kan geen verbinding maken. Controleer je API-sleutel en netwerkverbinding.
+stores-sync-failed = Synchronisatie kon niet worden voltooid. Controleer de verbinding of verbind de winkel opnieuw; Hoard probeert het opnieuw.
+news-store-sync-title = Meer winkels in Hoard
+news-store-sync-body = Importeer itch.io-aankopen, Poly Haven- en ambientCG-catalogi, BlenderKit-bladwijzers en gedownloade Unity-pakketten via Instellingen → Toevoegen.

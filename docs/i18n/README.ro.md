@@ -9,6 +9,8 @@
 [![Discord](https://img.shields.io/badge/discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/zf9ncS4EW)
 [![Demo](https://img.shields.io/badge/demo-try_it_online-e8a33d)](https://azazel-labs.github.io/Hoard/)
 
+**[Instalare](#installation)**
+
 [English](../../README.md)&nbsp;· [Afrikaans](README.af.md)&nbsp;· [Català](README.ca.md)&nbsp;· [Čeština](README.cs.md)&nbsp;· [Dansk](README.da.md)&nbsp;· [Deutsch](README.de.md)&nbsp;· [Ελληνικά](README.el.md)&nbsp;· [Español&nbsp;(Latinoamérica)](README.es-419.md)&nbsp;· [Español&nbsp;(España)](README.es-ES.md)&nbsp;· [Suomi](README.fi.md)&nbsp;· [Français](README.fr.md)&nbsp;· [Magyar](README.hu.md)&nbsp;· [Bahasa&nbsp;Indonesia](README.id.md)&nbsp;· [Italiano](README.it.md)&nbsp;· [日&#8288;本&#8288;語](README.ja.md)&nbsp;· [한&#8288;국&#8288;어](README.ko.md)&nbsp;· [Norsk&nbsp;bokmål](README.nb.md)&nbsp;· [Nederlands](README.nl.md)&nbsp;· [Polski](README.pl.md)&nbsp;· [Português&nbsp;(Brasil)](README.pt-BR.md)&nbsp;· [Português&nbsp;(Portugal)](README.pt-PT.md)&nbsp;· Română&nbsp;· [Русский](README.ru.md)&nbsp;· [Српски](README.sr-Cyrl.md)&nbsp;· [Svenska](README.sv.md)&nbsp;· [ไ&#8288;ท&#8288;ย](README.th.md)&nbsp;· [Türkçe](README.tr.md)&nbsp;· [Українська](README.uk.md)&nbsp;· [Tiếng&nbsp;Việt](README.vi.md)&nbsp;· [简&#8288;体&#8288;中&#8288;文](README.zh-Hans.md)&nbsp;· [繁&#8288;體&#8288;中&#8288;文](README.zh-Hant.md)
 
 </div>
@@ -142,7 +144,17 @@ personaje animate de la [Quaternius](https://quaternius.com). Pe lângă acestea
 lor capturate de la [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) (MIT).
 `node web/scripts/readme-images.mts` creează aceste imagini și cardul pentru rețelele sociale.</sub>
 
-## Instalarea aplicației desktop
+<a id="installation"></a>
+
+## Instalare
+
+- [Instalarea aplicației desktop](#desktop) (Windows, macOS, Linux)
+- [Instalare cu Docker](#docker)
+- [Compilare din sursă](../DEVELOPMENT.md#build-from-source)
+
+<a id="desktop"></a>
+
+### Instalarea aplicației desktop
 
 Descărcați-o din [cea mai nouă versiune](https://github.com/Azazel-Labs/Hoard/releases/latest): `-setup.exe` pentru
 Windows, `.dmg` pentru macOS pe Apple silicon, `.AppImage` sau `.deb` pentru Linux. Pe Windows se instalează doar pentru
@@ -156,10 +168,11 @@ După aceea se actualizează singură, fără să fie nevoie să apăsați nimic
 instalează când închideți aplicația, așa că data viitoare când deschideți Hoard, rulează deja versiunea nouă. Un `.deb`
 se actualizează instalându-l pe următorul.
 
-## Instalare cu Docker
+<a id="docker"></a>
 
-Hoard vine ca o singură imagine pentru amd64 și arm64: `ghcr.io/azazel-labs/hoard`. Salvați asta ca `compose.yml` (este
-[deploy/compose.yml](../../deploy/compose.yml)):
+### Instalare cu Docker
+
+Salvează acest conținut ca `compose.yml`:
 
 ```yaml
 services:
@@ -188,75 +201,16 @@ singur un utilizator).
 Apoi porniți-l:
 
 ```sh
-docker compose up -d        # open http://<host>:4627
+docker compose up -d
 ```
 
-La prima vizită vi se cere să creați un cont, apoi se deschide o configurare scurtă care vă întreabă unde stă biblioteca
-dvs. Vă sugerează `/library`, volumul de mai sus; alegeți-l și plasați un pachet în portal. Alte locații vin mai
-târziu, din **Setări → Locații ale bibliotecii**:
+Deschide `http://<host>:4627`, creează-ți contul, alege `/library` la configurare și adaugă primul pachet.
 
-- **O bibliotecă păstrată de Hoard** primește copii ale celor încărcate sau importate. Fiecare bifează tipurile de
-  fișiere pe care le acceptă (audio pe un disc, modele pe altul), iar una este locația implicită pentru restul.
-  Schimbarea a ceea ce acceptă o locație se aplică fișierelor noi; **Mutați fișierele stocate în consecință** mută ce
-  este deja stocat. **Eliminați** mută mai întâi fișierele unei locații în celelalte, după tip, și o elimină după ce
-  se golește. Fiecare fișier este verificat după hash înainte ca vechea copie să fie ștearsă. O locație al cărei disc
-  a dispărut poate fi eliminată oricum, iar fișierele ei apar apoi ca lipsă.
-- **Un dosar urmărit** este un dosar cu pachete pe care le aveți deja. Fiecare dosar din el devine un pachet, indexat
-  acolo unde se află. Hoard nu schimbă, nu mută și nu șterge niciodată nimic acolo. Dacă doriți, montați-l doar
-  pentru citire. Hoard îl parcurge la pornire și apoi la fiecare 15 minute (sau când apăsați **Scanați acum**),
-  preluând dosarele noi, fișierele adăugate în sau eliminate dintr-un pachet și pachetele al căror dosar a dispărut.
-  Un dosar care devine brusc gol sau inaccesibil este considerat un disc nemontat, iar pachetele lui sunt păstrate.
-  Un pachet al cărui dosar lipsește este păstrat trei zile, cu etichetele și notele sale, în caz că dosarul revine.
-  Tot ce ștergeți definitiv dintr-un pachet urmărit rămâne șters când dosarul este scanat din nou, chiar dacă
-  fișierele lui sunt încă acolo.
+[Docker + AI](../../deploy/compose.yml) · [Installation (English)](../INSTALLATION.md) · [Deployment (English)](../DEPLOYMENT.md)
 
-O locație este orice dosar pe care îl poate vedea serverul, așa că în Docker montați-l mai întâi în container.
+## Documentație
 
-**Actualizare.** Bara de sus afișează o insignă când există o versiune mai nouă. Rulați
-`docker compose pull && docker compose up -d` pentru a o instala; Hoard își actualizează baza de date la pornire,
-salvând mai întâi o copie în `/config/backups`. Schimbați eticheta imaginii în `:1.3` pentru a primi doar versiunile
-de corecție. Pentru actualizare automată fără ca Hoard să fie repornit în mijlocul unei încărcări, dați în
-**Setări → Întreținere → Actualizări** o adresă de apelat: Hoard o apelează după ce apare o versiune și nu se întâmplă
-nimic (API-ul HTTP al Watchtower, un webhook Portainer, un script; vedeți
-[docs/DEPLOYMENT.md](../DEPLOYMENT.md#updating)).
-
-**GPU (opțional).** Hoard randează miniaturile modelelor 3D pe GPU când vede unul și în software când nu vede.
-Pagina de pachete arată care dintre ele (`GPU: ...` sau `No GPU found`). Pentru a transmite GPU-ul în container,
-adăugați overlayul pentru hardware-ul dvs.:
-
-```sh
-# NVIDIA: needs the NVIDIA driver and the NVIDIA Container Toolkit on the host
-docker compose -f compose.yml -f compose.gpu-nvidia.yml up -d
-
-# Intel or AMD, including integrated graphics: needs /dev/dri on the host
-echo "RENDER_GID=$(getent group render | cut -d: -f3)" >> .env
-docker compose -f compose.yml -f compose.gpu-dri.yml up -d
-```
-
-Ambele overlayuri se găsesc în [deploy/](../../deploy/). Ele pun pe GPU și serverul de modele locale (Etichetare AI).
-Fișierele pe un NAS, stocarea S3, accesul de la distanță prin Cloudflare sau Tailscale și copiile de rezervă sunt
-descrise în [docs/DEPLOYMENT.md](../DEPLOYMENT.md).
-
-## Compilare din sursă
-
-```sh
-# Server (stable Rust via rust-toolchain.toml, MSRV 1.100; rustup installs it automatically)
-cargo build --release
-(cd web && npm ci && npm run build)
-./target/release/hoardd                      # http://127.0.0.1:4627
-
-# Try it with a generated sample pack (textures, PBR set, sprites, audio, glTF/OBJ/GLB models, CC0 license)
-python3 tools/make_sample_pack.py /tmp/sample       # needs Pillow + numpy; ffmpeg optional
-./target/release/hoard --token <token> upload /tmp/sample/forest-starter-kit.zip   # make the token in Settings → Account
-```
-
-Sau plasați arhiva zip în portal.
-
-## Restul acestui README
-
-Ce se întâmplă cu un pachet, cum ajung resursele într-un motor de joc, pachetele Unreal, căutarea, creditele, MCP,
-stocarea, HTTPS, configurarea, securitatea, conturile, API-ul, precum și datele și cifrele sunt descrise în
-[README-ul în engleză](../../README.md).
+[Reference (English)](../REFERENCE.md) · [Installation (English)](../INSTALLATION.md) · [API (English)](../API.md) · [Development (English)](../DEVELOPMENT.md) · [Store sync (English)](../STORE-SYNC.md)
 
 ## Traduceri
 

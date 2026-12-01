@@ -9,6 +9,8 @@
 [![Discord](https://img.shields.io/badge/discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/zf9ncS4EW)
 [![Demo](https://img.shields.io/badge/demo-try_it_online-e8a33d)](https://azazel-labs.github.io/Hoard/)
 
+**[Installation](#installation)**
+
 [English](../../README.md)&nbsp;· [Afrikaans](README.af.md)&nbsp;· [Català](README.ca.md)&nbsp;· [Čeština](README.cs.md)&nbsp;· [Dansk](README.da.md)&nbsp;· Deutsch&nbsp;· [Ελληνικά](README.el.md)&nbsp;· [Español&nbsp;(Latinoamérica)](README.es-419.md)&nbsp;· [Español&nbsp;(España)](README.es-ES.md)&nbsp;· [Suomi](README.fi.md)&nbsp;· [Français](README.fr.md)&nbsp;· [Magyar](README.hu.md)&nbsp;· [Bahasa&nbsp;Indonesia](README.id.md)&nbsp;· [Italiano](README.it.md)&nbsp;· [日&#8288;本&#8288;語](README.ja.md)&nbsp;· [한&#8288;국&#8288;어](README.ko.md)&nbsp;· [Norsk&nbsp;bokmål](README.nb.md)&nbsp;· [Nederlands](README.nl.md)&nbsp;· [Polski](README.pl.md)&nbsp;· [Português&nbsp;(Brasil)](README.pt-BR.md)&nbsp;· [Português&nbsp;(Portugal)](README.pt-PT.md)&nbsp;· [Română](README.ro.md)&nbsp;· [Русский](README.ru.md)&nbsp;· [Српски](README.sr-Cyrl.md)&nbsp;· [Svenska](README.sv.md)&nbsp;· [ไ&#8288;ท&#8288;ย](README.th.md)&nbsp;· [Türkçe](README.tr.md)&nbsp;· [Українська](README.uk.md)&nbsp;· [Tiếng&nbsp;Việt](README.vi.md)&nbsp;· [简&#8288;体&#8288;中&#8288;文](README.zh-Hans.md)&nbsp;· [繁&#8288;體&#8288;中&#8288;文](README.zh-Hant.md)
 
 </div>
@@ -143,7 +145,17 @@ Glen Fox (CC BY 4.0) und Menschen samt ihren Motion-Capture-Aufnahmen aus
 [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) (MIT). `node web/scripts/readme-images.mts`
 erstellt diese Bilder und die Social-Media-Karte.</sub>
 
-## Installation der Desktop-App
+<a id="installation"></a>
+
+## Installation
+
+- [Installation der Desktop-App](#desktop) (Windows, macOS, Linux)
+- [Installation mit Docker](#docker)
+- [Aus dem Quellcode bauen](../DEVELOPMENT.md#build-from-source)
+
+<a id="desktop"></a>
+
+### Installation der Desktop-App
 
 Laden Sie sie aus dem [neuesten Release](https://github.com/Azazel-Labs/Hoard/releases/latest) herunter: die
 `-setup.exe` für Windows, die `.dmg` für macOS auf Apple silicon, das `.AppImage` oder die `.deb` für Linux. Unter
@@ -159,10 +171,11 @@ Danach hält sie sich selbst auf dem neuesten Stand, ohne dass Sie etwas anklick
 Hintergrund heruntergeladen und beim Beenden installiert, sodass Sie beim nächsten Öffnen von Hoard schon die neue
 Version haben. Eine `.deb` wird aktualisiert, indem Sie die nächste installieren.
 
-## Installation mit Docker
+<a id="docker"></a>
 
-Hoard wird als ein Image für amd64 und arm64 ausgeliefert: `ghcr.io/azazel-labs/hoard`. Speichern Sie dies als
-`compose.yml` (es ist [deploy/compose.yml](../../deploy/compose.yml)):
+### Installation mit Docker
+
+Speichern Sie dies als `compose.yml`:
 
 ```yaml
 services:
@@ -191,77 +204,16 @@ brauchen kein chown: Hoard übernimmt `/config` und `/cache` und läuft als der 
 Dann starten Sie es:
 
 ```sh
-docker compose up -d        # open http://<host>:4627
+docker compose up -d
 ```
 
-Beim ersten Besuch werden Sie gebeten, ein Konto anzulegen; danach öffnet sich eine kurze Einrichtung, die fragt, wo
-Ihre Bibliothek liegen soll. Sie schlägt `/library` vor, das Volume von oben; wählen Sie es und legen Sie ein Paket im
-Portal ab. Weitere Speicherorte kommen später hinzu, unter **Einstellungen → Speicherorte**:
+Öffnen Sie `http://<host>:4627`, erstellen Sie Ihr Konto, wählen Sie bei der Einrichtung `/library` und fügen Sie Ihr erstes Paket hinzu.
 
-- **Eine Bibliothek, die Hoard verwaltet**, erhält Kopien dessen, was Sie hochladen oder importieren. Bei jeder sind
-  die Dateiarten angehakt, die sie aufnimmt (Audio auf einem Datenträger, Modelle auf einem anderen), und eine ist der
-  Auffangort für den Rest. Eine Änderung dessen, was ein Speicherort aufnimmt, gilt für neue Dateien; **Gespeicherte
-  Dateien entsprechend verschieben** verschiebt, was bereits gespeichert ist. **Entfernen** verschiebt die Dateien eines
-  Speicherorts zuerst nach Art auf die anderen und entfernt ihn, sobald er leer ist. Jede Datei wird anhand ihres
-  Hashes geprüft, bevor die alte Kopie gelöscht wird. Ein Speicherort, dessen Datenträger fehlt, lässt sich trotzdem
-  entfernen; seine Dateien werden dann als fehlend angezeigt.
-- **Ein überwachter Ordner** ist ein Ordner mit Paketen, die Sie bereits haben. Jeder Ordner darin wird zu einem
-  Paket, das dort indiziert wird, wo es liegt. Hoard ändert, verschiebt oder löscht dort niemals etwas. Binden Sie ihn
-  gern schreibgeschützt ein. Hoard scannt ihn beim Start und danach alle 15 Minuten (oder wenn Sie
-  **Jetzt scannen** drücken) und erfasst neue Ordner, Dateien, die einem Paket hinzugefügt oder daraus entfernt
-  wurden, und Pakete, deren Ordner verschwunden ist. Ein Ordner, der plötzlich leer oder nicht erreichbar ist, gilt als
-  nicht eingebundener Datenträger, und seine Pakete bleiben erhalten. Ein Paket, dessen Ordner fehlt, wird samt Tags
-  und Notizen drei Tage lang behalten, falls der Ordner zurückkehrt. Was Sie aus einem überwachten Paket endgültig
-  löschen, bleibt gelöscht, wenn der Ordner erneut gescannt wird, auch wenn seine Dateien noch dort liegen.
+[Docker + AI](../../deploy/compose.yml) · [Installation (English)](../INSTALLATION.md) · [Deployment (English)](../DEPLOYMENT.md)
 
-Ein Speicherort ist jeder Ordner, den der Server sehen kann; binden Sie ihn unter Docker also zuerst in den Container
-ein.
+## Dokumentation
 
-**Aktualisieren.** In der Kopfzeile erscheint ein Hinweis, wenn es eine neuere Version gibt. Führen Sie
-`docker compose pull && docker compose up -d` aus, um sie zu übernehmen; Hoard aktualisiert seine Datenbank beim
-Start und legt vorher eine Kopie in `/config/backups` ab. Ändern Sie den Image-Tag auf `:1.3`, um nur Patch-Releases
-zu bekommen. Um automatisch zu aktualisieren, ohne Hoard mitten in einem Upload neu zu starten, geben Sie unter
-**Einstellungen → Wartung → Updates** eine Adresse zum Aufrufen an: Hoard ruft sie auf, sobald eine Version
-erschienen ist und gerade nichts läuft (die HTTP-API von Watchtower, ein Portainer-Webhook, ein Skript; siehe
-[docs/DEPLOYMENT.md](../DEPLOYMENT.md#updating)).
-
-**GPU (optional).** Hoard rendert Vorschaubilder von 3D-Modellen auf der GPU, wenn es eine sieht, und andernfalls per
-Software. Die Paketseite zeigt, welches von beiden (`GPU: ...` oder `No GPU found`). Um die GPU durchzureichen, fügen
-Sie das Overlay für Ihre Hardware hinzu:
-
-```sh
-# NVIDIA: needs the NVIDIA driver and the NVIDIA Container Toolkit on the host
-docker compose -f compose.yml -f compose.gpu-nvidia.yml up -d
-
-# Intel or AMD, including integrated graphics: needs /dev/dri on the host
-echo "RENDER_GID=$(getent group render | cut -d: -f3)" >> .env
-docker compose -f compose.yml -f compose.gpu-dri.yml up -d
-```
-
-Beide Overlays finden Sie unter [deploy/](../../deploy/). Sie legen auch den lokalen Modellserver (KI-Tagging) auf die
-GPU. Dateien auf einem NAS, S3-Speicher, Fernzugriff über Cloudflare oder Tailscale sowie Backups werden in
-[docs/DEPLOYMENT.md](../DEPLOYMENT.md) behandelt.
-
-## Aus dem Quellcode bauen
-
-```sh
-# Server (stable Rust via rust-toolchain.toml, MSRV 1.100; rustup installs it automatically)
-cargo build --release
-(cd web && npm ci && npm run build)
-./target/release/hoardd                      # http://127.0.0.1:4627
-
-# Try it with a generated sample pack (textures, PBR set, sprites, audio, glTF/OBJ/GLB models, CC0 license)
-python3 tools/make_sample_pack.py /tmp/sample       # needs Pillow + numpy; ffmpeg optional
-./target/release/hoard --token <token> upload /tmp/sample/forest-starter-kit.zip   # make the token in Settings → Account
-```
-
-Oder legen Sie das Zip im Portal ab.
-
-## Der Rest dieses README
-
-Was mit einem Paket geschieht, wie Assets in eine Engine kommen, Unreal-Pakete, Suche, Credits, MCP, Speicher, HTTPS,
-Konfiguration, Sicherheit, Konten, die API sowie Zahlen und Fakten werden im [englischen README](../../README.md)
-beschrieben.
+[Reference (English)](../REFERENCE.md) · [Installation (English)](../INSTALLATION.md) · [API (English)](../API.md) · [Development (English)](../DEVELOPMENT.md) · [Store sync (English)](../STORE-SYNC.md)
 
 ## Übersetzungen
 

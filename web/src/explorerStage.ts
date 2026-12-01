@@ -23,10 +23,13 @@ const DECK = 0.05
 /** How far below its model each slab's top is drawn, so a model's flat bottom (a rug, a board, a coin) doesn't fight
  *  the slab for the same pixels. With the slab also biased back in depth, this holds from far off too. */
 const SINK = 0.01
-/** Models are fetched this far from the camera, whichever way it looks, and kept until they're past UNLOAD_RADIUS:
- *  turning round lets none go, it only stops drawing those out of view. */
+/** Normal-size models load and unload at these distances. True-size models use equivalent priorities from their
+ *  estimated screen extent. Turning around lets none go; it only stops drawing those out of view. */
 const LOAD_RADIUS = 24
 const UNLOAD_RADIUS = 34
+/** In true-size mode, start fetching at this estimated screen extent. The unload radius below gives a lower
+ *  threshold (about 42 px), so crossing the boundary does not repeatedly fetch and discard the model. */
+const LOAD_PIXELS = 60
 /** With the budget full, a loaded model makes way for one at least this much nearer the camera, so two at about the
  *  same distance never take turns. */
 const RETAIN_MARGIN = 6
@@ -133,6 +136,8 @@ interface Cell {
   wire: THREE.LineSegments | null
   /** Worked out by each pass of `schedule`. */
   dist: number
+  /** Distance used for streaming priority: screen-size equivalent in true-size mode, world meters otherwise. */
+  priority: number
   inView: boolean
 }
 
@@ -241,7 +246,7 @@ export class ExplorerStage {
   private keys = new Set<string>()
   private pointers = new Map<
     number,
-    { x: number; y: number; sx: number; sy: number; button: number; moved: boolean; locked: boolean; mode: 'look' | 'orbit' | 'pan' }
+    { x: number; y: number; sx: number; sy: number; button: number; buttons: number; chorded: boolean; moved: boolean; locked: boolean; mode: 'look' | 'orbit' | 'pan' }
   >()
   private pinch: { dist: number; mid: { x: number; y: number } } | null = null
   private pivot = new THREE.Vector3()
@@ -332,7 +337,7 @@ export class ExplorerStage {
           detail: 'full', upgrading: false, wantsFull: false, gen: 0, far: null, seen: 0,
           sprite: null, small: false, thumb: a.has_thumb ? 'none' : 'failed', thumbSeen: 0,
           tile: null, tileState: a.has_thumb ? 'none' : 'failed', tileShown: false, sharp: false,
-          wire: null, dist: Infinity, inView: false,
+          wire: null, dist: Infinity, priority: Infinity, inView: false,
         })
         this.pack(this.cells[i])
         this.restBox(this.cells[i])
@@ -488,48 +493,47 @@ export class ExplorerStage {
     this.camera.updateMatrixWorld()
     this.projScreen.multiplyMatrices(this.camera.projectionMatrix, this.camera.matrixWorldInverse)
     this.frustum.setFromProjectionMatrix(this.projScreen)
-    const sphere = new THREE.Sphere()
+    const perMeter = this.perMeter()
     const near: Cell[] = []
     for (const cell of this.cells) {
-      const dx = cell.x - cam.x
-      const dz = cell.z - cam.z
-      const dy = 0.6 - cam.y
-      cell.dist = Math.sqrt(dx * dx + dy * dy + dz * dz)
-      if (cell.dist > THUMB_RADIUS && cell.state !== 'ready') {
+      cell.dist = cam.distanceTo(cell.bounds.center)
+      const pixels = this.screenExtent(cell, perMeter)
+      cell.priority = this.trueSize && pixels > 0 ? LOAD_RADIUS * LOAD_PIXELS / pixels : cell.dist
+      const distant = cell.dist > THUMB_RADIUS && cell.priority > UNLOAD_RADIUS
+      const beyondClip = cell.dist - cell.bounds.radius > this.camera.far
+      if ((distant || beyondClip) && cell.state !== 'ready' && cell !== this.selected) {
         cell.inView = false
         if (cell.tileShown || cell.sprite?.visible) this.showStandIn(cell, false)
         if (cell.tile && cell.dist > THUMB_RADIUS + TILE_KEEP) this.dropTile(cell)
         continue
       }
-      sphere.center.set(cell.x, 0.6, cell.z)
-      sphere.radius = Math.max(cell.across, cell.deep) * CELL * 0.75
-      cell.inView = this.frustum.intersectsSphere(sphere)
+      cell.inView = this.frustum.intersectsSphere(cell.bounds)
       if (cell.inView) {
         cell.seen = now
         cell.thumbSeen = now
       }
       near.push(cell)
     }
-    // Nearest first, what's in view a little before what's behind.
-    const rank = (c: Cell) => (c.inView ? c.dist : c.dist + BEHIND)
+    // Highest priority first: nearby, or large on screen in true size; what is in view gets a head start.
+    const rank = (c: Cell) => (c.inView ? c.priority : c.priority + BEHIND)
     near.sort((a, b) => rank(a) - rank(b))
     this.near = near
 
     // Far off, a model goes back to its thumbnail. Only distance lets one go, never which way the camera looks.
-    for (const cell of near) if (cell.state === 'ready' && cell.dist > UNLOAD_RADIUS && cell !== this.selected) this.unload(cell)
+    for (const cell of near) if (cell.state === 'ready' && cell.priority > UNLOAD_RADIUS && cell !== this.selected) this.unload(cell)
 
     // Models: the most wanted first, while loads are free and the budget holds. With far copies tried, big ones come
     // as far copies, and one is loaded whole when it's picked and small enough, or asked for.
     let crowded = Infinity
     for (const cell of near) {
       if (this.inFlight >= MAX_IN_FLIGHT) break
-      const load = cell.state === 'idle' && cell.dist <= LOAD_RADIUS && cell.dist < crowded
+      const load = cell.state === 'idle' && cell.priority <= LOAD_RADIUS && cell.priority < crowded
       const upgrade = cell.state === 'ready' && cell.detail === 'far' && !cell.upgrading && cell === this.selected && (cell.wantsFull || fullWhenPicked(cell))
       if (!load && !upgrade) continue
       const detail: Detail = load && wantsFar(cell) ? 'far' : 'full'
       if (!this.makeRoom(cell, detail)) {
         // The budget's full of models nearer than this: none farther can make room either.
-        crowded = Math.min(crowded, cell.dist)
+        crowded = Math.min(crowded, cell.priority)
         continue
       }
       void this.loadCell(cell, detail)
@@ -537,15 +541,14 @@ export class ExplorerStage {
 
     // Thumbnails stand in for what isn't loaded, or is too small on screen to be worth drawing (`cull` picks which
     // shows): the whole thumbnail near, a tile of the atlas farther; a wire box for what has neither.
-    const perMeter = this.perMeter()
     for (const cell of near) {
-      const wantsStandIn = (cell.state !== 'ready' || cell.small) && cell.dist <= THUMB_RADIUS
+      const wantsStandIn = (cell.state !== 'ready' || cell.small) && (cell.dist <= THUMB_RADIUS || cell.priority <= UNLOAD_RADIUS)
       if (!wantsStandIn) {
         if (cell.wire) this.dropWire(cell)
         this.showStandIn(cell, false)
         continue
       }
-      cell.sharp = cell.dist <= SHARP_RADIUS && (this.standInLength(cell) * perMeter) / cell.dist > TILE_PX * TILE_STRETCH
+      cell.sharp = cell.priority <= SHARP_RADIUS && (this.standInLength(cell) * perMeter) / cell.dist > TILE_PX * TILE_STRETCH
       if (cell.sharp && cell.thumb === 'none' && this.thumbsInFlight < MAX_THUMBS_IN_FLIGHT) this.loadThumb(cell)
       if (cell.tileState === 'none' && this.tilesInFlight < MAX_TILES_IN_FLIGHT) this.loadTile(cell)
       this.showStandIn(cell, true)
@@ -568,8 +571,8 @@ export class ExplorerStage {
     if (this.morePages && this.rows < row + Math.ceil((THUMB_RADIUS + TILE_KEEP) / CELL)) void this.fetchPage()
   }
 
-  /** Free the budget for a model: let go of the farthest loaded ones, but only those well farther than it
-   *  (RETAIN_MARGIN), so two models never take turns. Which way the camera looks doesn't count: turning round would
+  /** Free the budget for a model: evict lower-priority models, with RETAIN_MARGIN so similar priorities never take
+   *  turns. True size ranks by estimated screen extent. Which way the camera looks doesn't count: turning round would
    *  otherwise let go of what's behind, only to load it again on turning back. */
   private makeRoom(cell: Cell, detail: Detail): boolean {
     // Loading it whole for its far copy doesn't add a model.
@@ -584,8 +587,8 @@ export class ExplorerStage {
     const extra = { bytes: tris * 3 * 32 + (detail === 'far' ? 2 ** 20 : 4 * 2 ** 20), tris }
     if (!over(extra)) return true
     const victims = this.cells
-      .filter((c) => c.state === 'ready' && c !== cell && c !== this.selected && c.dist > cell.dist + RETAIN_MARGIN)
-      .sort((a, b) => b.dist - a.dist)
+      .filter((c) => c.state === 'ready' && c !== cell && c !== this.selected && c.priority > cell.priority + RETAIN_MARGIN)
+      .sort((a, b) => b.priority - a.priority)
     for (const v of victims) {
       this.unload(v)
       if (!over(extra)) return true
@@ -798,7 +801,7 @@ export class ExplorerStage {
     cell.state = 'idle'
     this.restBox(cell)
     cell.small = false
-    this.showStandIn(cell, cell.dist <= THUMB_RADIUS)
+    this.showStandIn(cell, cell.dist <= THUMB_RADIUS || cell.priority <= UNLOAD_RADIUS)
     this.colorDeck(cell)
   }
 
@@ -849,7 +852,7 @@ export class ExplorerStage {
         this.placeSprite(cell)
         cell.thumb = 'ready'
         this.scene.add(sprite)
-        this.showStandIn(cell, (cell.state !== 'ready' || cell.small) && cell.dist <= THUMB_RADIUS)
+        this.showStandIn(cell, (cell.state !== 'ready' || cell.small) && (cell.dist <= THUMB_RADIUS || cell.priority <= UNLOAD_RADIUS))
         done(true)
         this.redraw()
       })
@@ -860,7 +863,7 @@ export class ExplorerStage {
   private trimThumbs() {
     const held = this.cells.filter((c) => c.sprite)
     if (held.length <= MAX_THUMBS) return
-    held.sort((a, b) => b.dist - a.dist)
+    held.sort((a, b) => b.priority - a.priority)
     for (const cell of held.slice(0, held.length - MAX_THUMBS)) {
       const sprite = cell.sprite!
       sprite.removeFromParent()
@@ -869,7 +872,7 @@ export class ExplorerStage {
       cell.sprite = null
       cell.thumb = 'none'
       // Its tile stands in, if it has one.
-      if (cell.tileState === 'ready') this.showStandIn(cell, (cell.state !== 'ready' || cell.small) && cell.dist <= THUMB_RADIUS)
+      if (cell.tileState === 'ready') this.showStandIn(cell, (cell.state !== 'ready' || cell.small) && (cell.dist <= THUMB_RADIUS || cell.priority <= UNLOAD_RADIUS))
     }
   }
 
@@ -898,7 +901,7 @@ export class ExplorerStage {
     picture
       .then((pic) => {
         if (this.disposed) return
-        if (cell.dist > THUMB_RADIUS + TILE_KEEP) {
+        if (cell.dist > THUMB_RADIUS + TILE_KEEP && cell.priority > UNLOAD_RADIUS) {
           this.atlas.free(tile)
           cell.tileState = 'none'
           return
@@ -906,7 +909,7 @@ export class ExplorerStage {
         this.atlas.draw(tile, pic)
         cell.tile = tile
         cell.tileState = 'ready'
-        this.showStandIn(cell, (cell.state !== 'ready' || cell.small) && cell.dist <= THUMB_RADIUS)
+        this.showStandIn(cell, (cell.state !== 'ready' || cell.small) && (cell.dist <= THUMB_RADIUS || cell.priority <= UNLOAD_RADIUS))
         // The streaming pass starts the next ones at once, rather than at its idle pace.
         this.dirty = true
         this.redraw()
@@ -967,9 +970,19 @@ export class ExplorerStage {
   private standInLength(cell: Cell): number {
     const size = this.trueSize ? measured(cell.asset) : null
     if (!size) return FIT
-    const s = trueScale(size)
-    // Kept to the cells it takes, as `place` keeps the model.
-    return Math.min(Math.max(size[0], size[1], size[2]) * s, Math.max(cell.across, cell.deep) * CELL - MARGIN)
+    // Apply the same horizontal footprint limits as `place`; a tall narrow model must not be shrunk to its slab.
+    const s = Math.min(trueScale(size), (cell.across * CELL - MARGIN) / Math.max(size[0], 1e-6),
+      (cell.deep * CELL - MARGIN) / Math.max(size[2], 1e-6))
+    return Math.max(...size) * s
+  }
+
+  /** Approximate projected extent, independent of view direction so turning around doesn't evict models.
+   *  Use all three dimensions: a wide, flat object can occupy much of the screen without being tall. */
+  private screenExtent(cell: Cell, perMeter: number): number {
+    const length = cell.holder
+      ? Math.max(cell.box.max.x - cell.box.min.x, cell.box.max.y - cell.box.min.y, cell.box.max.z - cell.box.min.z)
+      : this.standInLength(cell)
+    return length * perMeter / Math.max(0.01, this.camera.position.distanceTo(cell.bounds.center))
   }
 
   /** Pixels tall per meter tall, a meter from the camera. */
@@ -1207,15 +1220,20 @@ export class ExplorerStage {
     this.listeners.push([el, type, fn as EventListener, opts])
   }
 
+  private dragMode(buttons: number, alt: boolean, touch: boolean): 'pan' | 'orbit' | 'look' {
+    if (!touch && ((buttons & 4) !== 0 || (buttons & 3) === 3)) return 'pan'
+    return alt || (this.orbit && (buttons & 1) !== 0 && !touch) ? 'orbit' : 'look'
+  }
+
   private bindInput(canvas: HTMLCanvasElement) {
     this.on(canvas, 'contextmenu', (e) => e.preventDefault())
     this.on(canvas, 'pointerdown', (e) => {
       canvas.setPointerCapture(e.pointerId)
       this.glide = null
       const touch = e.pointerType === 'touch'
-      const mode = e.button === 1 ? 'pan' : e.altKey || (this.orbit && e.button === 0 && !touch) ? 'orbit' : 'look'
+      const mode = this.dragMode(e.buttons, e.altKey, touch)
       if (mode === 'orbit') this.choosePivot()
-      this.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, button: e.button, moved: false, locked: false, mode })
+      this.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, button: e.button, buttons: e.buttons, chorded: (e.buttons & 3) === 3, moved: false, locked: false, mode })
       if (this.pointers.size === 2) {
         const [a, b] = [...this.pointers.values()]
         this.pinch = { dist: Math.hypot(a.x - b.x, a.y - b.y), mid: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 } }
@@ -1225,6 +1243,14 @@ export class ExplorerStage {
     this.on(canvas, 'pointermove', (e) => {
       const p = this.pointers.get(e.pointerId)
       if (!p) return
+      // Additional mouse buttons produce pointermove, not another pointerdown. Switch immediately, in either order.
+      p.buttons = e.buttons
+      if (e.pointerType === 'mouse') {
+        p.chorded ||= (e.buttons & 3) === 3
+        const mode = this.dragMode(e.buttons, e.altKey, false)
+        if (mode !== p.mode && mode === 'orbit') this.choosePivot()
+        p.mode = mode
+      }
       // Dragging with the mouse takes it over, as a game's mouse look does: the pointer hides and stays put, and its
       // raw movement turns the camera, so it never runs into the edge of the screen. Positions mean nothing while
       // it's held, and the first event either side of taking it can jump, so that one only catches up.
@@ -1268,7 +1294,7 @@ export class ExplorerStage {
       this.pointers.delete(e.pointerId)
       if (this.pointers.size < 2) this.pinch = null
       if (!this.pointers.size) this.letGoOfMouse()
-      if (!p || p.moved || e.type === 'pointercancel') return
+      if (!p || p.moved || p.chorded || e.type === 'pointercancel') return
       if (p.button !== 0) return
       const cell = this.pick(e.clientX, e.clientY)
       if (e.pointerType === 'touch') {
@@ -1297,7 +1323,7 @@ export class ExplorerStage {
         e.preventDefault()
         const delta = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY
         // With the right button held, the wheel sets the flying speed; otherwise it moves along the view.
-        const looking = [...this.pointers.values()].some((p) => p.button === 2)
+        const looking = [...this.pointers.values()].some((p) => (p.buttons & 2) !== 0)
         if (looking) this.nudgeSpeed(-Math.sign(delta))
         else {
           if (this.orbit) this.choosePivot()
@@ -1364,7 +1390,7 @@ export class ExplorerStage {
     let animating = false
     if (this.animate) {
       for (const cell of this.near) {
-        if (!cell.action || !cell.holder?.visible || cell.dist > LOAD_RADIUS) continue
+        if (!cell.action || !cell.holder?.visible || cell.priority > LOAD_RADIUS) continue
         cell.mixer!.update(dt)
         animating = true
       }
@@ -1398,7 +1424,7 @@ export class ExplorerStage {
     for (const cell of this.near) {
       if (!cell.holder) continue
       const away = Math.max(0.01, cam.distanceTo(cell.bounds.center))
-      const tall = ((cell.box.max.y - cell.box.min.y) * perMeter) / away
+      const tall = this.trueSize ? this.screenExtent(cell, perMeter) : ((cell.box.max.y - cell.box.min.y) * perMeter) / away
       const small = cell !== this.selected && perMeter > 0 && tall < (cell.small ? SPRITE_TO_MODEL : MODEL_TO_SPRITE)
       if (small !== cell.small) {
         cell.small = small

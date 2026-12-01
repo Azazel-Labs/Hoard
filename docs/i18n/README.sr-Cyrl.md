@@ -9,6 +9,8 @@
 [![Discord](https://img.shields.io/badge/discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/zf9ncS4EW)
 [![Demo](https://img.shields.io/badge/demo-try_it_online-e8a33d)](https://azazel-labs.github.io/Hoard/)
 
+**[Инсталација](#installation)**
+
 [English](../../README.md)&nbsp;· [Afrikaans](README.af.md)&nbsp;· [Català](README.ca.md)&nbsp;· [Čeština](README.cs.md)&nbsp;· [Dansk](README.da.md)&nbsp;· [Deutsch](README.de.md)&nbsp;· [Ελληνικά](README.el.md)&nbsp;· [Español&nbsp;(Latinoamérica)](README.es-419.md)&nbsp;· [Español&nbsp;(España)](README.es-ES.md)&nbsp;· [Suomi](README.fi.md)&nbsp;· [Français](README.fr.md)&nbsp;· [Magyar](README.hu.md)&nbsp;· [Bahasa&nbsp;Indonesia](README.id.md)&nbsp;· [Italiano](README.it.md)&nbsp;· [日&#8288;本&#8288;語](README.ja.md)&nbsp;· [한&#8288;국&#8288;어](README.ko.md)&nbsp;· [Norsk&nbsp;bokmål](README.nb.md)&nbsp;· [Nederlands](README.nl.md)&nbsp;· [Polski](README.pl.md)&nbsp;· [Português&nbsp;(Brasil)](README.pt-BR.md)&nbsp;· [Português&nbsp;(Portugal)](README.pt-PT.md)&nbsp;· [Română](README.ro.md)&nbsp;· [Русский](README.ru.md)&nbsp;· Српски&nbsp;· [Svenska](README.sv.md)&nbsp;· [ไ&#8288;ท&#8288;ย](README.th.md)&nbsp;· [Türkçe](README.tr.md)&nbsp;· [Українська](README.uk.md)&nbsp;· [Tiếng&nbsp;Việt](README.vi.md)&nbsp;· [简&#8288;体&#8288;中&#8288;文](README.zh-Hans.md)&nbsp;· [繁&#8288;體&#8288;中&#8288;文](README.zh-Hant.md)
 
 </div>
@@ -141,7 +143,17 @@ Hoard сам означава све, ван мреже: `tileable`, `res:2k`, `
 [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox)-а (MIT). `node web/scripts/readme-images.mts`
 прави ове слике и картицу за друштвене мреже.</sub>
 
-## Инсталација десктоп апликације
+<a id="installation"></a>
+
+## Инсталација
+
+- [Инсталација десктоп апликације](#desktop) (Windows, macOS, Linux)
+- [Инсталација помоћу Docker-а](#docker)
+- [Изградња из изворног кода](../DEVELOPMENT.md#build-from-source)
+
+<a id="desktop"></a>
+
+### Инсталација десктоп апликације
 
 Преузмите је из [најновијег издања](https://github.com/Azazel-Labs/Hoard/releases/latest): `-setup.exe` за Windows,
 `.dmg` за macOS на Apple silicon рачунарима, `.AppImage` или `.deb` за Linux. На Windows-у се инсталира само за вас, без
@@ -155,10 +167,11 @@ Privacy & Security → Open Anyway).
 изађете из апликације, тако да следећи пут када отворите Hoard већ ради нова верзија. `.deb` се ажурира инсталирањем
 следећег.
 
-## Инсталација помоћу Docker-а
+<a id="docker"></a>
 
-Hoard се испоручује као једна слика за amd64 и arm64: `ghcr.io/azazel-labs/hoard`. Сачувајте ово као `compose.yml` (то је
-[deploy/compose.yml](../../deploy/compose.yml)):
+### Инсталација помоћу Docker-а
+
+Сачувајте ово као `compose.yml`:
 
 ```yaml
 services:
@@ -186,71 +199,16 @@ volumes:
 Затим га покрените:
 
 ```sh
-docker compose up -d        # open http://<host>:4627
+docker compose up -d
 ```
 
-При првој посети тражи се да направите налог, а затим се отвара кратко подешавање које пита где ће бити ваша библиотека. Предлаже
-`/library`, волумен изнад; изаберите га и превуците пакет на портал. Касније можете да додате још локација, у
-**Подешавања → Локације библиотеке**:
+Отворите `http://<host>:4627`, направите налог, изаберите `/library` при подешавању и додајте први пакет.
 
-- **Библиотека коју Hoard чува** добија копије онога што отпремате или увозите. Свака има означене врсте датотека које прима
-  (звук на једном диску, модели на другом), а једна је локација за све остало. Промена онога што локација прима
-  важи за нове датотеке; **Премести сачуване датотеке у складу с тим** премешта оно што је већ сачувано. **Уклони** прво
-  премешта датотеке локације на остале, према врсти, и уклања је кад се испразни. Свака датотека се проверава према свом хешу пре
-  него што се стара копија обрише. Локација чији је диск нестао може ипак да се уклони, а њене датотеке се тада приказују као
-  недостајуће.
-- **Праћена фасцикла** је фасцикла с пакетима које већ имате. Свака фасцикла у њој постаје пакет, индексиран тамо где
-  јесте. Hoard никад ништа не мења, премешта ни брише тамо. Ако желите, монтирајте је само за читање. Hoard је прегледа
-  при покретању и затим на сваких 15 минута (или кад притиснете **Скенирај сада**) и проналази нове фасцикле, датотеке додате у
-  пакет или уклоњене из њега и пакете чија је фасцикла нестала. Фасцикла која је изненада празна или недоступна сматра се
-  диском који није монтиран, и њени пакети се задржавају. Пакет чија фасцикла недостаје задржава се три дана, с ознакама и
-  белешкама, за случај да се фасцикла врати. Све што трајно обришете из праћеног пакета остаје обрисано кад се фасцикла
-  поново скенира, иако су његове датотеке и даље тамо.
+[Docker + AI](../../deploy/compose.yml) · [Installation (English)](../INSTALLATION.md) · [Deployment (English)](../DEPLOYMENT.md)
 
-Локација је било која фасцикла коју сервер види, па је у Docker-у прво монтирајте у контејнер.
+## Документација
 
-**Ажурирање.** Горња трака приказује ознаку кад постоји новије издање. Покрените `docker compose pull && docker compose up -d`
-да бисте га преузели; Hoard надограђује своју базу података при покретању, а пре тога чува копију у `/config/backups`. Промените
-ознаку слике у `:1.3` да бисте добијали само закрпе. Да бисте ажурирали аутоматски, а да се Hoard не поново покреће усред
-отпремања, у **Подешавања → Одржавање → Ажурирања** унесите адресу за позивање: Hoard је позива кад изађе издање и кад се ништа
-не дешава (HTTP API Watchtower-а, Portainer вебхук, скрипта; погледајте [docs/DEPLOYMENT.md](../DEPLOYMENT.md#updating)).
-
-**GPU (опционо).** Hoard исцртава сличице 3D модела на GPU-у кад га види, а софтверски кад га не види.
-Страница пакета показује шта се користи (`GPU: ...` или `No GPU found`). Да бисте проследили GPU, додајте overlay датотеку за свој
-хардвер:
-
-```sh
-# NVIDIA: needs the NVIDIA driver and the NVIDIA Container Toolkit on the host
-docker compose -f compose.yml -f compose.gpu-nvidia.yml up -d
-
-# Intel or AMD, including integrated graphics: needs /dev/dri on the host
-echo "RENDER_GID=$(getent group render | cut -d: -f3)" >> .env
-docker compose -f compose.yml -f compose.gpu-dri.yml up -d
-```
-
-Обе overlay датотеке преузмите из [deploy/](../../deploy/). Оне на GPU стављају и локални сервер модела (означавање помоћу ВИ).
-Датотеке на NAS-у, S3 складиште, даљински приступ преко Cloudflare-а или Tailscale-а и резервне копије описани су у
-[docs/DEPLOYMENT.md](../DEPLOYMENT.md).
-
-## Изградња из изворног кода
-
-```sh
-# Server (stable Rust via rust-toolchain.toml, MSRV 1.100; rustup installs it automatically)
-cargo build --release
-(cd web && npm ci && npm run build)
-./target/release/hoardd                      # http://127.0.0.1:4627
-
-# Try it with a generated sample pack (textures, PBR set, sprites, audio, glTF/OBJ/GLB models, CC0 license)
-python3 tools/make_sample_pack.py /tmp/sample       # needs Pillow + numpy; ffmpeg optional
-./target/release/hoard --token <token> upload /tmp/sample/forest-starter-kit.zip   # make the token in Settings → Account
-```
-
-Или превуците zip на портал.
-
-## Остатак овог README-а
-
-Шта се дешава с пакетом, пребацивање ресурса у енџин, Unreal пакети, претрага, заслуге, MCP, складиште, HTTPS,
-конфигурација, безбедност, налози, API, као и чињенице и бројке описани су у [README-у на енглеском](../../README.md).
+[Reference (English)](../REFERENCE.md) · [Installation (English)](../INSTALLATION.md) · [API (English)](../API.md) · [Development (English)](../DEVELOPMENT.md) · [Store sync (English)](../STORE-SYNC.md)
 
 ## Преводи
 

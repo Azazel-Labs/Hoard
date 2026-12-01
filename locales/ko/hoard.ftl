@@ -2036,7 +2036,7 @@ explorer-hud-far-title = 세밀한 모델은 서버가 만든 더 단순한 사�
 explorer-hud-memory = ~{ $mb } MB
 explorer-hud-speed = 속도 { $speed } m/s
 explorer-hud-fps = { $fps } fps
-explorer-keys-mouse = 클릭하여 선택 · 드래그하여 둘러보기 · 가운데 버튼 드래그로 이동 · Alt+드래그로 궤도 회전 · 스크롤로 전진/후진, 오른쪽 버튼을 누른 채로 속도 변경 · 더블클릭으로 화면에 맞추기
+explorer-keys-mouse = 클릭하여 선택 · 드래그하여 둘러보기 · 가운데 버튼 드래그로 이동 · Alt+드래그로 궤도 회전 · 스크롤로 전진/후진, 오른쪽 버튼을 누른 채로 속도 변경 · 더블클릭으로 화면에 맞추기 · 왼쪽 + 오른쪽 버튼을 누르고 드래그하여 이동
 explorer-key-fly = 비행
 explorer-key-down-up = 아래, 위
 explorer-key-faster = 더 빠르게
@@ -3608,3 +3608,33 @@ error-github-no-app = 이 서버에는 로그인에 쓸 GitHub 앱이 없습니�
 error-github-unreachable = GitHub에 연결할 수 없습니다.
 # $reason is GitHub's own explanation, in English.
 error-github-refused = GitHub가 로그인을 거부했습니다: { $reason }
+
+## Fab account sync
+
+fab-title = Fab 라이브러리 동기화
+fab-what = Fab Unreal 라이브러리를 자동으로 가져옵니다. 기본 변환과 hoard unreal-worker가 이식 가능한 에셋을 보존하며, 블루프린트와 레벨은 건너뜁니다.
+fab-login = Epic으로 로그인
+fab-paste = Epic의 JSON 또는 인증 코드를 여기에 붙여넣으세요. 완료하면 이 라이브러리가 계정에 연결되고 다운로드가 시작됩니다.
+fab-sync = 지금 동기화
+fab-pause = 동기화 일시 중지
+fab-counts = 대기: { $imported } · 변경 없음/건너뜀: { $skipped } · 실패: { $failed }
+fab-code-invalid = Epic 로그인 페이지의 authorizationCode 또는 JSON을 붙여넣으세요.
+fab-signin-failed = Epic 로그인에 실패했습니다. 로그인 페이지를 다시 열어 새 코드를 받으세요.
+fab-sync-failed = Fab 동기화를 완료하지 못했습니다. 다시 시도합니다. 연결을 확인하거나 다시 로그인하세요.
+news-fab-sync-title = { fab-title }
+news-fab-sync-body = { fab-what }
+news-explorer-navigation-title = { explorer-title }
+news-explorer-navigation-body = 왼쪽 + 오른쪽 버튼을 누르고 드래그하여 이동 · 실제 크기에서는 큰 모델이 더 먼 거리에서 로드됩니다.
+
+## Store account and catalog imports
+
+stores-itch = API 키로 소유한 itch.io 에셋 팩을 가져옵니다. 게임과 도구는 건너뜁니다.
+stores-catalog = 이 공개 카탈로그를 자동으로 동기화합니다. 다운로드를 시작하기 전에 에셋 유형과 최대 해상도를 선택하세요.
+stores-blenderkit = BlenderKit API 키로 북마크한 모델과 HDRI를 가져옵니다. 유료 에셋에는 계정의 이용 권한이 필요하며, 씬과 프로시저럴 머티리얼은 건너뜁니다.
+stores-unity = Unity Asset Store 캐시에서 다운로드한 .unitypackage 파일을 가져옵니다. 먼저 Unity에서 구매 항목을 다운로드하세요. Hoard는 5분마다 폴더를 확인하고 사용 가능한 에셋을 보관합니다.
+stores-start = 가져오기 시작
+stores-invalid = API 키와 가져오기 옵션을 확인하세요.
+stores-connect-failed = 연결할 수 없습니다. API 키와 네트워크 연결을 확인하세요.
+stores-sync-failed = 동기화를 완료하지 못했습니다. 연결을 확인하거나 스토어를 다시 연결하세요. Hoard가 재시도합니다.
+news-store-sync-title = Hoard에서 더 많은 스토어 지원
+news-store-sync-body = 설정 → 추가에서 itch.io 구매 항목, Poly Haven 및 ambientCG 카탈로그, BlenderKit 북마크, 다운로드한 Unity 패키지를 가져오세요.

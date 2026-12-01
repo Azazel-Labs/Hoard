@@ -2063,7 +2063,7 @@ explorer-hud-far-title = โมเดลที่มีรายละเอี�
 explorer-hud-memory = ~{ $mb } MB
 explorer-hud-speed = ความเร็ว { $speed } m/s
 explorer-hud-fps = { $fps } fps
-explorer-keys-mouse = คลิกเพื่อเลือก · ลากเพื่อมองไปรอบ ๆ · ลากด้วยปุ่มกลางเพื่อเลื่อน · Alt+ลากเพื่อโคจร · เลื่อนล้อเพื่อเคลื่อนที่ กดปุ่มขวาค้างไว้เพื่อเปลี่ยนความเร็ว · ดับเบิลคลิกเพื่อจัดให้พอดี
+explorer-keys-mouse = คลิกเพื่อเลือก · ลากเพื่อมองไปรอบ ๆ · ลากด้วยปุ่มกลางเพื่อเลื่อน · Alt+ลากเพื่อโคจร · เลื่อนล้อเพื่อเคลื่อนที่ กดปุ่มขวาค้างไว้เพื่อเปลี่ยนความเร็ว · ดับเบิลคลิกเพื่อจัดให้พอดี · กดปุ่มซ้าย + ขวาค้างแล้วลากเพื่อเลื่อน
 explorer-key-fly = บิน
 explorer-key-down-up = ลง, ขึ้น
 explorer-key-faster = เร็วขึ้น
@@ -3644,3 +3644,33 @@ error-github-no-app = เซิร์ฟเวอร์นี้ไม่มี�
 error-github-unreachable = เชื่อมต่อ GitHub ไม่ได้
 # $reason is GitHub's own explanation, in English.
 error-github-refused = GitHub ปฏิเสธการลงชื่อเข้าใช้: { $reason }
+
+## Fab account sync
+
+fab-title = ซิงค์คลัง Fab
+fab-what = นำเข้าคลัง Unreal ของคุณจาก Fab โดยอัตโนมัติ การแปลงในตัวและ hoard unreal-worker จะเก็บแอสเซ็ตที่ใช้ข้ามระบบได้ และข้าม Blueprint กับเลเวล
+fab-login = เข้าสู่ระบบด้วย Epic
+fab-paste = วาง JSON หรือรหัสอนุญาตของ Epic ที่นี่ เมื่อเสร็จสิ้นจะเชื่อมคลังนี้กับบัญชีของคุณและเริ่มดาวน์โหลด
+fab-sync = ซิงค์ตอนนี้
+fab-pause = พักการซิงค์
+fab-counts = เข้าคิว: { $imported } · ไม่เปลี่ยน/ข้าม: { $skipped } · ล้มเหลว: { $failed }
+fab-code-invalid = วาง authorizationCode หรือ JSON จากหน้าเข้าสู่ระบบ Epic
+fab-signin-failed = เข้าสู่ระบบ Epic ไม่สำเร็จ เปิดหน้าเข้าสู่ระบบอีกครั้งเพื่อรับรหัสใหม่
+fab-sync-failed = ซิงค์ Fab ไม่เสร็จสมบูรณ์ จะลองอีกครั้ง โปรดตรวจสอบการเชื่อมต่อหรือเข้าสู่ระบบใหม่
+news-fab-sync-title = { fab-title }
+news-fab-sync-body = { fab-what }
+news-explorer-navigation-title = { explorer-title }
+news-explorer-navigation-body = กดปุ่มซ้าย + ขวาค้างแล้วลากเพื่อเลื่อน · ในโหมดขนาดจริง โมเดลขนาดใหญ่จะโหลดจากระยะที่ไกลขึ้น
+
+## Store account and catalog imports
+
+stores-itch = นำเข้าแพ็กแอสเซต itch.io ที่คุณเป็นเจ้าของด้วยคีย์ API โดยข้ามเกมและเครื่องมือ
+stores-catalog = ซิงค์แค็ตตาล็อกสาธารณะนี้โดยอัตโนมัติ เลือกประเภทแอสเซตและความละเอียดสูงสุดก่อนเริ่มดาวน์โหลด
+stores-blenderkit = นำเข้าโมเดลและ HDRI ที่บุ๊กมาร์กไว้ด้วยคีย์ API ของ BlenderKit แอสเซตแบบเสียเงินต้องมีสิทธิ์เข้าถึงในบัญชีของคุณ โดยข้ามฉากและวัสดุแบบโพรซีเยอรัล
+stores-unity = นำเข้าไฟล์ .unitypackage ที่ดาวน์โหลดไว้จากแคช Unity Asset Store ดาวน์โหลดรายการที่ซื้อใน Unity ก่อน โดย Hoard จะตรวจสอบโฟลเดอร์ทุกห้านาทีและเก็บแอสเซตที่ใช้งานได้
+stores-start = เริ่มนำเข้า
+stores-invalid = ตรวจสอบคีย์ API และตัวเลือกการนำเข้า
+stores-connect-failed = เชื่อมต่อไม่ได้ ตรวจสอบคีย์ API และการเชื่อมต่อเครือข่าย
+stores-sync-failed = ซิงค์ไม่สำเร็จ ตรวจสอบการเชื่อมต่อหรือเชื่อมต่อร้านค้าใหม่ Hoard จะลองอีกครั้ง
+news-store-sync-title = ร้านค้าเพิ่มเติมใน Hoard
+news-store-sync-body = นำเข้ารายการซื้อ itch.io แค็ตตาล็อก Poly Haven และ ambientCG บุ๊กมาร์ก BlenderKit และแพ็กเกจ Unity ที่ดาวน์โหลดไว้จากการตั้งค่า → การเพิ่ม

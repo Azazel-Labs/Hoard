@@ -2454,7 +2454,7 @@ explorer-hud-far-title = Podrobné modely se kreslí z jednodušších kopií, k
 explorer-hud-memory = ~{ $mb } MB
 explorer-hud-speed = Rychlost { $speed } m/s
 explorer-hud-fps = { $fps } fps
-explorer-keys-mouse = Kliknutím vyberete · tažením se rozhlížíte · tažením prostředním tlačítkem posouváte · tažením s Alt obíháte · kolečkem se pohybujete, s podrženým pravým tlačítkem měníte rychlost · dvojklikem zaměříte
+explorer-keys-mouse = Kliknutím vyberete · tažením se rozhlížíte · tažením prostředním tlačítkem posouváte · tažením s Alt obíháte · kolečkem se pohybujete, s podrženým pravým tlačítkem měníte rychlost · dvojklikem zaměříte · Tažením s levým + pravým tlačítkem posouvejte
 explorer-key-fly = let
 explorer-key-down-up = dolů, nahoru
 explorer-key-faster = rychleji
@@ -4220,3 +4220,33 @@ error-github-no-app = Tento server nemá aplikaci GitHub, přes kterou by se dal
 error-github-unreachable = GitHub není dostupný.
 # $reason is GitHub's own explanation, in English.
 error-github-refused = GitHub přihlášení odmítl: { $reason }
+
+## Fab account sync
+
+fab-title = Synchronizace knihovny Fab
+fab-what = Automaticky importuje vaši knihovnu Unreal z Fab. Nativní převod a hoard unreal-worker zachovají přenositelné prostředky; Blueprinty a úrovně se přeskočí.
+fab-login = Přihlásit přes Epic
+fab-paste = Vložte sem JSON nebo autorizační kód od Epic. Dokončením propojíte tuto knihovnu se svým účtem a zahájíte stahování.
+fab-sync = Synchronizovat nyní
+fab-pause = Pozastavit synchronizaci
+fab-counts = Ve frontě: { $imported } · Beze změn/přeskočeno: { $skipped } · Selhalo: { $failed }
+fab-code-invalid = Vložte authorizationCode nebo JSON z přihlašovací stránky Epic.
+fab-signin-failed = Přihlášení k Epic selhalo. Otevřete stránku znovu a získejte nový kód.
+fab-sync-failed = Synchronizace Fab se nedokončila. Zkusí se znovu; zkontrolujte připojení nebo se znovu přihlaste.
+news-fab-sync-title = { fab-title }
+news-fab-sync-body = { fab-what }
+news-explorer-navigation-title = { explorer-title }
+news-explorer-navigation-body = Tažením s levým + pravým tlačítkem posouvejte · Ve skutečné velikosti se větší modely načítají z větší vzdálenosti.
+
+## Store account and catalog imports
+
+stores-itch = Importujte vlastněné balíčky prostředků itch.io pomocí svého klíče API. Hry a nástroje se přeskočí.
+stores-catalog = Automaticky synchronizujte tento veřejný katalog. Před stahováním zvolte typy prostředků a maximální rozlišení.
+stores-blenderkit = Importujte modely a HDRI ze záložek pomocí klíče API BlenderKit. Placené prostředky vyžadují přístup ve vašem účtu; scény a procedurální materiály se přeskočí.
+stores-unity = Importujte stažené soubory .unitypackage z mezipaměti Unity Asset Store. Nákupy nejprve stáhněte v Unity; Hoard složku kontroluje každých pět minut a ponechá použitelné prostředky.
+stores-start = Zahájit import
+stores-invalid = Zkontrolujte klíč API a možnosti importu.
+stores-connect-failed = Připojení se nezdařilo. Zkontrolujte klíč API a síťové připojení.
+stores-sync-failed = Synchronizaci se nepodařilo dokončit. Zkontrolujte připojení nebo obchod znovu připojte; Hoard to zkusí znovu.
+news-store-sync-title = Další obchody v Hoard
+news-store-sync-body = V Nastavení → Přidávání importujte nákupy itch.io, katalogy Poly Haven a ambientCG, záložky BlenderKit a stažené balíčky Unity.

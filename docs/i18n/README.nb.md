@@ -9,6 +9,8 @@
 [![Discord](https://img.shields.io/badge/discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/zf9ncS4EW)
 [![Demo](https://img.shields.io/badge/demo-try_it_online-e8a33d)](https://azazel-labs.github.io/Hoard/)
 
+**[Installasjon](#installation)**
+
 [English](../../README.md)&nbsp;· [Afrikaans](README.af.md)&nbsp;· [Català](README.ca.md)&nbsp;· [Čeština](README.cs.md)&nbsp;· [Dansk](README.da.md)&nbsp;· [Deutsch](README.de.md)&nbsp;· [Ελληνικά](README.el.md)&nbsp;· [Español&nbsp;(Latinoamérica)](README.es-419.md)&nbsp;· [Español&nbsp;(España)](README.es-ES.md)&nbsp;· [Suomi](README.fi.md)&nbsp;· [Français](README.fr.md)&nbsp;· [Magyar](README.hu.md)&nbsp;· [Bahasa&nbsp;Indonesia](README.id.md)&nbsp;· [Italiano](README.it.md)&nbsp;· [日&#8288;本&#8288;語](README.ja.md)&nbsp;· [한&#8288;국&#8288;어](README.ko.md)&nbsp;· Norsk&nbsp;bokmål&nbsp;· [Nederlands](README.nl.md)&nbsp;· [Polski](README.pl.md)&nbsp;· [Português&nbsp;(Brasil)](README.pt-BR.md)&nbsp;· [Português&nbsp;(Portugal)](README.pt-PT.md)&nbsp;· [Română](README.ro.md)&nbsp;· [Русский](README.ru.md)&nbsp;· [Српски](README.sr-Cyrl.md)&nbsp;· [Svenska](README.sv.md)&nbsp;· [ไ&#8288;ท&#8288;ย](README.th.md)&nbsp;· [Türkçe](README.tr.md)&nbsp;· [Українська](README.uk.md)&nbsp;· [Tiếng&nbsp;Việt](README.vi.md)&nbsp;· [简&#8288;体&#8288;中&#8288;文](README.zh-Hans.md)&nbsp;· [繁&#8288;體&#8288;中&#8288;文](README.zh-Hant.md)
 
 </div>
@@ -138,7 +140,17 @@ Flight Helmet fra [Khronos' glTF-eksempler](https://github.com/KhronosGroup/glTF
 [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) (MIT).
 `node web/scripts/readme-images.mts` lager disse bildene og delingskortet.</sub>
 
-## Installere skrivebordsappen
+<a id="installation"></a>
+
+## Installasjon
+
+- [Installere skrivebordsappen](#desktop) (Windows, macOS, Linux)
+- [Installere med Docker](#docker)
+- [Bygge fra kildekoden](../DEVELOPMENT.md#build-from-source)
+
+<a id="desktop"></a>
+
+### Installere skrivebordsappen
 
 Last den ned fra [siste versjon](https://github.com/Azazel-Labs/Hoard/releases/latest): `-setup.exe` for Windows, `.dmg`
 for macOS på Mac med Apple-chip, `.AppImage` eller `.deb` for Linux. På Windows installeres den bare for deg, uten å be
@@ -152,10 +164,11 @@ Etter det holder den seg oppdatert av seg selv, uten at du trenger å klikke på
 bakgrunnen og installeres når du avslutter, så neste gang du åpner Hoard, er det den nye versjonen. En `.deb` oppdateres
 ved å installere den neste.
 
-## Installere med Docker
+<a id="docker"></a>
 
-Hoard leveres som ett image for amd64 og arm64: `ghcr.io/azazel-labs/hoard`. Lagre dette som `compose.yml` (det er
-[deploy/compose.yml](../../deploy/compose.yml)):
+### Installere med Docker
+
+Lagre dette som `compose.yml`:
 
 ```yaml
 services:
@@ -183,68 +196,16 @@ store disken, mens databasen forblir liten og enkel å sikkerhetskopiere. Mapper
 Start den deretter:
 
 ```sh
-docker compose up -d        # open http://<host>:4627
+docker compose up -d
 ```
 
-Det første besøket ber deg lage en konto, og åpner deretter et kort oppsett som spør hvor biblioteket ditt skal ligge. Det foreslår `/library`, volumet ovenfor; velg
-det og slipp en pakke på portalen. Flere plasseringer kommer senere, fra **Innstillinger → Biblioteksplasseringer**:
+Åpne `http://<host>:4627`, opprett kontoen din, velg `/library` under oppsettet og legg til din første pakke.
 
-- **Et bibliotek som Hoard holder** får kopier av det du laster opp eller importerer. Hvert av dem krysser av for filtypene det tar imot
-  (lyd på én disk, modeller på en annen), og ett er oppsamlingsplasseringen for resten. Endringer i hva en plassering tar imot,
-  gjelder nye filer; **Flytt lagrede filer så de stemmer** flytter det som allerede er lagret. **Fjern** flytter først filene til en plassering
-  til de andre, etter type, og fjerner den når den er tom. Hver fil sjekkes mot hashen sin før
-  den gamle kopien slettes. En plassering der disken er borte, kan fjernes likevel, og filene vises da som manglende.
-- **En overvåket mappe** er en mappe med pakker du allerede har. Hver mappe inni den blir en pakke, indeksert der den
-  ligger. Hoard endrer, flytter eller sletter aldri noe der. Monter den skrivebeskyttet hvis du vil. Hoard går gjennom den
-  ved oppstart og hvert 15. minutt etterpå (eller når du trykker **Skann nå**), og fanger opp nye mapper, filer som er lagt til i eller
-  fjernet fra en pakke, og pakker der mappen er borte. En mappe som plutselig er tom eller utilgjengelig, antas å være en
-  disk som ikke er montert, og pakkene i den beholdes. En pakke der mappen mangler, beholdes i tre dager, med
-  tagger og notater, i tilfelle mappen kommer tilbake. Alt du sletter for godt fra en overvåket pakke, forblir slettet når
-  mappen skannes på nytt, selv om filene fortsatt ligger der.
+[Docker + AI](../../deploy/compose.yml) · [Installation (English)](../INSTALLATION.md) · [Deployment (English)](../DEPLOYMENT.md)
 
-En plassering er hvilken som helst mappe serveren kan se, så i Docker må du først montere den inn i containeren.
+## Dokumentasjon
 
-**Oppdatering.** Topplinjen viser et merke når en nyere versjon finnes. Kjør `docker compose pull && docker compose up -d`
-for å ta den i bruk; Hoard oppgraderer databasen ved oppstart og lagrer først en kopi i `/config/backups`. Endre image-taggen til
-`:1.3` for bare å få feilrettingsversjoner. For å oppdatere automatisk uten at Hoard startes på nytt midt i en opplasting, gi
-**Innstillinger → Vedlikehold → Oppdateringer** en adresse å kalle: Hoard kaller den når en ny versjon er ute og ingenting pågår
-(Watchtowers HTTP-API, en Portainer-webhook, et skript; se [docs/DEPLOYMENT.md](../DEPLOYMENT.md#updating)).
-
-**GPU (valgfritt).** Hoard rendrer miniatyrbilder av 3D-modeller på GPU-en når den ser en, og i programvare når den ikke gjør det.
-Pakkesiden viser hvilken (`GPU: ...` eller `No GPU found`). For å sende GPU-en gjennom legger du til overlegget for
-maskinvaren din:
-
-```sh
-# NVIDIA: needs the NVIDIA driver and the NVIDIA Container Toolkit on the host
-docker compose -f compose.yml -f compose.gpu-nvidia.yml up -d
-
-# Intel or AMD, including integrated graphics: needs /dev/dri on the host
-echo "RENDER_GID=$(getent group render | cut -d: -f3)" >> .env
-docker compose -f compose.yml -f compose.gpu-dri.yml up -d
-```
-
-Hent begge overleggene fra [deploy/](../../deploy/). De legger også den lokale modellserveren (AI-tagging) på GPU-en. Filer på en NAS, S3-lagring, fjerntilgang via Cloudflare
-eller Tailscale, og sikkerhetskopier er beskrevet i [docs/DEPLOYMENT.md](../DEPLOYMENT.md).
-
-## Bygge fra kildekoden
-
-```sh
-# Server (stable Rust via rust-toolchain.toml, MSRV 1.100; rustup installs it automatically)
-cargo build --release
-(cd web && npm ci && npm run build)
-./target/release/hoardd                      # http://127.0.0.1:4627
-
-# Try it with a generated sample pack (textures, PBR set, sprites, audio, glTF/OBJ/GLB models, CC0 license)
-python3 tools/make_sample_pack.py /tmp/sample       # needs Pillow + numpy; ffmpeg optional
-./target/release/hoard --token <token> upload /tmp/sample/forest-starter-kit.zip   # make the token in Settings → Account
-```
-
-Eller slipp zip-filen på portalen.
-
-## Resten av denne README-en
-
-Hva som skjer med en pakke, hvordan du får ressurser inn i en motor, Unreal-pakker, søk, kreditering, MCP, lagring, HTTPS,
-konfigurasjon, sikkerhet, kontoer, API-et samt fakta og tall er beskrevet i den [engelske README-en](../../README.md).
+[Reference (English)](../REFERENCE.md) · [Installation (English)](../INSTALLATION.md) · [API (English)](../API.md) · [Development (English)](../DEVELOPMENT.md) · [Store sync (English)](../STORE-SYNC.md)
 
 ## Oversettelser
 

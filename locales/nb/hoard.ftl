@@ -2279,7 +2279,7 @@ explorer-hud-far-title = Detaljerte modeller tegnes fra enklere kopier som serve
 explorer-hud-memory = ~{ $mb } MB
 explorer-hud-speed = Fart { $speed } m/s
 explorer-hud-fps = { $fps } fps
-explorer-keys-mouse = Klikk for å velge · dra for å se deg rundt · dra med midtknappen for å panorere · Alt-dra for å gå i bane · rull for å bevege deg, med høyre knapp holdt inne for å endre farten · dobbeltklikk for å tilpasse
+explorer-keys-mouse = Klikk for å velge · dra for å se deg rundt · dra med midtknappen for å panorere · Alt-dra for å gå i bane · rull for å bevege deg, med høyre knapp holdt inne for å endre farten · dobbeltklikk for å tilpasse · Dra med venstre + høyre knapp for å panorere
 explorer-key-fly = fly
 explorer-key-down-up = ned, opp
 explorer-key-faster = raskere
@@ -3941,3 +3941,33 @@ error-github-no-app = Denne serveren har ingen GitHub-app å logge på gjennom; 
 error-github-unreachable = Får ikke kontakt med GitHub.
 # $reason is GitHub's own explanation, in English.
 error-github-refused = GitHub avviste påloggingen: { $reason }
+
+## Fab account sync
+
+fab-title = Synkronisering av Fab-bibliotek
+fab-what = Importer Fab-Unreal-biblioteket ditt automatisk. Innebygd konvertering og hoard unreal-worker beholder portable ressurser; Blueprints og nivåer hoppes over.
+fab-login = Logg inn med Epic
+fab-paste = Lim inn Epics JSON eller autorisasjonskode her. Når du fullfører, kobles dette biblioteket til kontoen din, og nedlastinger starter.
+fab-sync = Synkroniser nå
+fab-pause = Sett synkronisering på pause
+fab-counts = I kø: { $imported } · Uendret/hoppet over: { $skipped } · Mislyktes: { $failed }
+fab-code-invalid = Lim inn authorizationCode eller JSON fra Epics innloggingsside.
+fab-signin-failed = Epic-innlogging mislyktes. Åpne siden på nytt for en ny kode.
+fab-sync-failed = Fab-synkronisering ble ikke fullført. Den prøves igjen; kontroller forbindelsen eller logg inn på nytt.
+news-fab-sync-title = { fab-title }
+news-fab-sync-body = { fab-what }
+news-explorer-navigation-title = { explorer-title }
+news-explorer-navigation-body = Dra med venstre + høyre knapp for å panorere · I virkelig størrelse lastes større modeller fra lengre avstand.
+
+## Store account and catalog imports
+
+stores-itch = Importer itch.io-ressurspakker du eier med API-nøkkelen din. Spill og verktøy hoppes over.
+stores-catalog = Synkroniser denne offentlige katalogen automatisk. Velg ressurstyper og maksimal oppløsning før du starter nedlastingene.
+stores-blenderkit = Importer bokmerkede modeller og HDRI-er med BlenderKit-API-nøkkelen din. Betalte ressurser krever tilgang på kontoen din; scener og prosedyrematerialer hoppes over.
+stores-unity = Importer nedlastede .unitypackage-filer fra hurtigbufferen til Unity Asset Store. Last ned kjøpene i Unity først; Hoard sjekker mappen hvert femte minutt og beholder brukbare ressurser.
+stores-start = Start import
+stores-invalid = Kontroller API-nøkkelen og importvalgene.
+stores-connect-failed = Kunne ikke koble til. Kontroller API-nøkkelen og nettverksforbindelsen.
+stores-sync-failed = Synkroniseringen kunne ikke fullføres. Kontroller forbindelsen eller koble til butikken igjen; Hoard prøver på nytt.
+news-store-sync-title = Flere butikker i Hoard
+news-store-sync-body = Importer itch.io-kjøp, Poly Haven- og ambientCG-kataloger, BlenderKit-bokmerker og nedlastede Unity-pakker fra Innstillinger → Legge til.

@@ -1,8 +1,8 @@
 version = 2
 
 [readme]
-source = "9c5579e0a0f25d243f31b6d418a793f05c8008125fad2789d97d966f12f83173"
-translation = "c987880c34b2052dc55aff3b143cca041071cd8dc46f56e90994203af124f32c"
+source = "a45f04f33cd1c2aa2db2c7dee90eb4bea912c9879aa870c747efbb2004708b2d"
+translation = "55424cdc43fc6a204d76a5706074c7c50f0ea264f17fe1bd4579914e776f6273"
 
 [messages.about-blender]
 source = "Converts 3D models and makes their thumbnails."
@@ -5584,8 +5584,8 @@ source = "true size"
 translation = "mărime reală"
 
 [messages.explorer-keys-mouse]
-source = "Click to select · drag to look · middle-drag to pan · Alt-drag to orbit · scroll to move, with the right button held to change speed · double-click to frame"
-translation = "Clic pentru selectare · trage pentru a privi · trage cu butonul din mijloc pentru deplasare · Alt și trage pentru orbită · derulează pentru a te mișca, cu butonul drept apăsat pentru a schimba viteza · dublu clic pentru încadrare"
+source = "Click to select · drag to look · middle-drag to pan · Alt-drag to orbit · scroll to move, with the right button held to change speed · double-click to frame · Left + right drag to pan"
+translation = "Clic pentru selectare · trage pentru a privi · trage cu butonul din mijloc pentru deplasare · Alt și trage pentru orbită · derulează pentru a te mișca, cu butonul drept apăsat pentru a schimba viteza · dublu clic pentru încadrare · Trage cu stânga + dreapta pentru deplasare"
 
 [messages.explorer-open]
 source = "Open"
@@ -5618,6 +5618,46 @@ translation = "Mărime reală"
 [messages.explorer-true-size-title]
 source = "Show each model at its real size in meters, up to 24 m, instead of fitted to its square (T)"
 translation = "Arată fiecare model la mărimea lui reală în metri, până la 24 m, în loc să fie încadrat în pătratul lui (T)"
+
+[messages.fab-code-invalid]
+source = "Paste the authorizationCode or the JSON from Epic’s sign-in page."
+translation = "Lipește authorizationCode sau JSON-ul din pagina de autentificare Epic."
+
+[messages.fab-counts]
+source = "Queued: { $imported } · Unchanged/skipped: { $skipped } · Failed: { $failed }"
+translation = "În coadă: { $imported } · Neschimbate/omise: { $skipped } · Eșuate: { $failed }"
+
+[messages.fab-login]
+source = "Sign in with Epic"
+translation = "Autentificare cu Epic"
+
+[messages.fab-paste]
+source = "Paste Epic’s JSON or authorization code here. Finishing connects this library to your account and starts downloads."
+translation = "Lipește aici JSON-ul sau codul de autorizare Epic. Finalizarea conectează această bibliotecă la contul tău și pornește descărcările."
+
+[messages.fab-pause]
+source = "Pause sync"
+translation = "Pauză sincronizare"
+
+[messages.fab-signin-failed]
+source = "Epic sign-in failed. Open the sign-in page again for a fresh code."
+translation = "Autentificarea Epic a eșuat. Redeschide pagina pentru un cod nou."
+
+[messages.fab-sync]
+source = "Sync now"
+translation = "Sincronizează acum"
+
+[messages.fab-sync-failed]
+source = "Fab sync could not finish. It will retry; check your connection or sign in again."
+translation = "Sincronizarea Fab nu s-a încheiat. Va fi reîncercată; verifică conexiunea sau autentifică-te din nou."
+
+[messages.fab-title]
+source = "Fab library sync"
+translation = "Sincronizarea bibliotecii Fab"
+
+[messages.fab-what]
+source = "Automatically import your Fab Unreal library. Native conversion and hoard unreal-worker keep portable assets; Blueprints and levels are skipped."
+translation = "Importă automat biblioteca Unreal din Fab. Conversia nativă și hoard unreal-worker păstrează resursele portabile; Blueprint-urile și nivelurile sunt omise."
 
 [messages.folders-browse]
 source = "Browse…"
@@ -8272,6 +8312,46 @@ translation = "Modelele apar ca miniaturi până la 100 m distanță. Mărime re
 source = "The mesh explorer sees farther"
 translation = "Exploratorul de mesh-uri vede mai departe"
 
+[messages.news-explorer-navigation-body]
+source = "Left + right drag to pan · In true size, larger models load from farther away."
+translation = "Trage cu stânga + dreapta pentru deplasare · La dimensiune reală, modelele mai mari se încarcă de la o distanță mai mare."
+
+[messages.news-explorer-navigation-title]
+source = """
+{ explorer-title }
+
+# reference explorer-title
+Mesh explorer"""
+translation = """
+{ explorer-title }
+
+# reference explorer-title
+Explorator de mesh-uri"""
+
+[messages.news-fab-sync-body]
+source = """
+{ fab-what }
+
+# reference fab-what
+Automatically import your Fab Unreal library. Native conversion and hoard unreal-worker keep portable assets; Blueprints and levels are skipped."""
+translation = """
+{ fab-what }
+
+# reference fab-what
+Importă automat biblioteca Unreal din Fab. Conversia nativă și hoard unreal-worker păstrează resursele portabile; Blueprint-urile și nivelurile sunt omise."""
+
+[messages.news-fab-sync-title]
+source = """
+{ fab-title }
+
+# reference fab-title
+Fab library sync"""
+translation = """
+{ fab-title }
+
+# reference fab-title
+Sincronizarea bibliotecii Fab"""
+
 [messages.news-got-it]
 source = "Got it"
 translation = "Am înțeles"
@@ -8373,6 +8453,14 @@ translation = "Văzute recent"
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"
 translation = "Nu mai semnalați noutățile"
+
+[messages.news-store-sync-body]
+source = "Import itch.io purchases, Poly Haven and ambientCG catalogs, BlenderKit bookmarks, and downloaded Unity packages from Settings → Adding."
+translation = "Importă achiziții itch.io, cataloage Poly Haven și ambientCG, favorite BlenderKit și pachete Unity descărcate din Setări → Adăugare."
+
+[messages.news-store-sync-title]
+source = "More stores in Hoard"
+translation = "Mai multe magazine în Hoard"
 
 [messages.news-tag-lookalikes-body]
 source = "Tags that seem to be the same one, such as a plural, words run together, a letter out or a bare word and its namespaced twin, are listed to merge or mark as different."
@@ -12676,6 +12764,38 @@ translation = "Fișiere aflate în mai multe pachete sau denumite ca ale unui ma
 [messages.storefiles-yours]
 source = "Yours"
 translation = "Ale dvs."
+
+[messages.stores-blenderkit]
+source = "Import your bookmarked models and HDRIs using your BlenderKit API key. Paid assets require access on your account; scenes and procedural materials are skipped."
+translation = "Importă modelele și HDRI-urile marcate ca favorite folosind cheia API BlenderKit. Resursele plătite necesită acces în contul tău; scenele și materialele procedurale sunt omise."
+
+[messages.stores-catalog]
+source = "Sync this public catalog automatically. Choose asset types and a maximum resolution before starting downloads."
+translation = "Sincronizează automat acest catalog public. Alege tipurile de resurse și rezoluția maximă înainte de a începe descărcările."
+
+[messages.stores-connect-failed]
+source = "Could not connect. Check your API key and network connection."
+translation = "Conectarea nu a reușit. Verifică cheia API și conexiunea la rețea."
+
+[messages.stores-invalid]
+source = "Check the API key and import options."
+translation = "Verifică cheia API și opțiunile de import."
+
+[messages.stores-itch]
+source = "Import owned itch.io asset packs using your API key. Games and tools are skipped."
+translation = "Importă pachetele de resurse itch.io pe care le deții folosind cheia API. Jocurile și instrumentele sunt omise."
+
+[messages.stores-start]
+source = "Start importing"
+translation = "Începe importul"
+
+[messages.stores-sync-failed]
+source = "Sync could not finish. Check the connection or reconnect the store; Hoard will retry."
+translation = "Sincronizarea nu s-a încheiat. Verifică conexiunea sau reconectează magazinul; Hoard va reîncerca."
+
+[messages.stores-unity]
+source = "Import downloaded .unitypackage files from Unity’s Asset Store cache. Download purchases in Unity first; Hoard checks this folder every five minutes and keeps usable assets."
+translation = "Importă fișierele .unitypackage descărcate din memoria cache Unity Asset Store. Descarcă mai întâi achizițiile în Unity; Hoard verifică dosarul la fiecare cinci minute și păstrează resursele utilizabile."
 
 [messages.tag-accept]
 source = "Keep tag { $tag }"

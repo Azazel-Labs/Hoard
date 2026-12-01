@@ -2283,7 +2283,7 @@ explorer-hud-far-title = Els models detallats es dibuixen a partir de còpies m�
 explorer-hud-memory = ~{ $mb } MB
 explorer-hud-speed = Velocitat { $speed } m/s
 explorer-hud-fps = { $fps } fps
-explorer-keys-mouse = Fes clic per seleccionar · arrossega per mirar · arrossega amb el botó del mig per desplaçar · Alt i arrossega per orbitar · desplaça la roda per moure't, amb el botó dret premut per canviar la velocitat · doble clic per enquadrar
+explorer-keys-mouse = Fes clic per seleccionar · arrossega per mirar · arrossega amb el botó del mig per desplaçar · Alt i arrossega per orbitar · desplaça la roda per moure't, amb el botó dret premut per canviar la velocitat · doble clic per enquadrar · Arrossega amb esquerre + dret per desplaçar
 explorer-key-fly = volar
 explorer-key-down-up = baixar, pujar
 explorer-key-faster = més ràpid
@@ -3943,3 +3943,33 @@ error-github-no-app = Aquest servidor no té cap aplicació de GitHub per inicia
 error-github-unreachable = No es pot connectar amb GitHub.
 # $reason is GitHub's own explanation, in English.
 error-github-refused = GitHub ha rebutjat l’inici de sessió: { $reason }
+
+## Fab account sync
+
+fab-title = Sincronització de la biblioteca de Fab
+fab-what = Importa automàticament la teva biblioteca Unreal de Fab. La conversió nativa i hoard unreal-worker conserven recursos portables; els Blueprints i nivells s’ometen.
+fab-login = Inicia sessió amb Epic
+fab-paste = Enganxa aquí el JSON o codi d’autorització d’Epic. En acabar, aquesta biblioteca es connecta al teu compte i comencen les baixades.
+fab-sync = Sincronitza ara
+fab-pause = Pausa la sincronització
+fab-counts = En cua: { $imported } · Sense canvis/omesos: { $skipped } · Fallits: { $failed }
+fab-code-invalid = Enganxa authorizationCode o el JSON de la pàgina d’inici de sessió d’Epic.
+fab-signin-failed = No s’ha pogut iniciar sessió a Epic. Torna a obrir la pàgina per obtenir un codi nou.
+fab-sync-failed = La sincronització de Fab no ha acabat. Es tornarà a provar; comprova la connexió o torna a iniciar sessió.
+news-fab-sync-title = { fab-title }
+news-fab-sync-body = { fab-what }
+news-explorer-navigation-title = { explorer-title }
+news-explorer-navigation-body = Arrossega amb esquerre + dret per desplaçar · A mida real, els models més grans es carreguen des de més lluny.
+
+## Store account and catalog imports
+
+stores-itch = Importa els paquets de recursos que tens a itch.io amb la teva clau API. S’ometen els jocs i les eines.
+stores-catalog = Sincronitza automàticament aquest catàleg públic. Tria els tipus de recursos i la resolució màxima abans de començar les baixades.
+stores-blenderkit = Importa els models i HDRI desats als preferits amb la teva clau API de BlenderKit. Els recursos de pagament requereixen accés al teu compte; s’ometen les escenes i els materials procedimentals.
+stores-unity = Importa fitxers .unitypackage baixats de la memòria cau de l’Asset Store d’Unity. Baixa primer les compres a Unity; Hoard comprova aquesta carpeta cada cinc minuts i conserva els recursos utilitzables.
+stores-start = Comença a importar
+stores-invalid = Comprova la clau API i les opcions d’importació.
+stores-connect-failed = No s’ha pogut connectar. Comprova la clau API i la connexió de xarxa.
+stores-sync-failed = La sincronització no s’ha pogut completar. Comprova la connexió o torna a connectar la botiga; Hoard ho tornarà a provar.
+news-store-sync-title = Més botigues a Hoard
+news-store-sync-body = Importa compres d’itch.io, catàlegs de Poly Haven i ambientCG, preferits de BlenderKit i paquets d’Unity baixats des de Configuració → Afegir.

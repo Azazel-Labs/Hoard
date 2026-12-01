@@ -2555,7 +2555,7 @@ explorer-hud-speed = Speed { $speed } m/s
 # Frames drawn per second; none while nothing moves.
 explorer-hud-fps = { $fps } fps
 # The key help along the bottom; the words after each key.
-explorer-keys-mouse = Click to select · drag to look · middle-drag to pan · Alt-drag to orbit · scroll to move, with the right button held to change speed · double-click to frame
+explorer-keys-mouse = Click to select · drag to look · middle-drag to pan · Alt-drag to orbit · scroll to move, with the right button held to change speed · double-click to frame · Left + right drag to pan
 explorer-key-fly = fly
 explorer-key-down-up = down, up
 explorer-key-faster = faster
@@ -4427,3 +4427,33 @@ error-github-no-app = This server has no GitHub app to sign in through; use a to
 error-github-unreachable = Can’t reach GitHub.
 # $reason is GitHub's own explanation, in English.
 error-github-refused = GitHub turned the sign-in down: { $reason }
+
+## Fab account sync
+
+fab-title = Fab library sync
+fab-what = Automatically import your Fab Unreal library. Native conversion and hoard unreal-worker keep portable assets; Blueprints and levels are skipped.
+fab-login = Sign in with Epic
+fab-paste = Paste Epic’s JSON or authorization code here. Finishing connects this library to your account and starts downloads.
+fab-sync = Sync now
+fab-pause = Pause sync
+fab-counts = Queued: { $imported } · Unchanged/skipped: { $skipped } · Failed: { $failed }
+fab-code-invalid = Paste the authorizationCode or the JSON from Epic’s sign-in page.
+fab-signin-failed = Epic sign-in failed. Open the sign-in page again for a fresh code.
+fab-sync-failed = Fab sync could not finish. It will retry; check your connection or sign in again.
+news-fab-sync-title = { fab-title }
+news-fab-sync-body = { fab-what }
+news-explorer-navigation-title = { explorer-title }
+news-explorer-navigation-body = Left + right drag to pan · In true size, larger models load from farther away.
+
+## Store account and catalog imports
+
+stores-itch = Import owned itch.io asset packs using your API key. Games and tools are skipped.
+stores-catalog = Sync this public catalog automatically. Choose asset types and a maximum resolution before starting downloads.
+stores-blenderkit = Import your bookmarked models and HDRIs using your BlenderKit API key. Paid assets require access on your account; scenes and procedural materials are skipped.
+stores-unity = Import downloaded .unitypackage files from Unity’s Asset Store cache. Download purchases in Unity first; Hoard checks this folder every five minutes and keeps usable assets.
+stores-start = Start importing
+stores-invalid = Check the API key and import options.
+stores-connect-failed = Could not connect. Check your API key and network connection.
+stores-sync-failed = Sync could not finish. Check the connection or reconnect the store; Hoard will retry.
+news-store-sync-title = More stores in Hoard
+news-store-sync-body = Import itch.io purchases, Poly Haven and ambientCG catalogs, BlenderKit bookmarks, and downloaded Unity packages from Settings → Adding.

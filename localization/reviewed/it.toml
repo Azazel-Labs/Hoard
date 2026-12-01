@@ -1,8 +1,8 @@
 version = 2
 
 [readme]
-source = "9c5579e0a0f25d243f31b6d418a793f05c8008125fad2789d97d966f12f83173"
-translation = "d7482d341e9eddc6bdffbc47354e4e19bd2df5a4c087d0ddd2147f9c4cc549e4"
+source = "a45f04f33cd1c2aa2db2c7dee90eb4bea912c9879aa870c747efbb2004708b2d"
+translation = "aad1592ec7efb34bb637d14ca722867e736d1cf7a5966c9533305b3729bce216"
 
 [messages.about-blender]
 source = "Converts 3D models and makes their thumbnails."
@@ -5505,8 +5505,8 @@ source = "true size"
 translation = "dimensioni reali"
 
 [messages.explorer-keys-mouse]
-source = "Click to select · drag to look · middle-drag to pan · Alt-drag to orbit · scroll to move, with the right button held to change speed · double-click to frame"
-translation = "Clic per selezionare · trascina per guardarti intorno · trascina col tasto centrale per spostare · Alt-trascina per orbitare · scorri per muoverti, col tasto destro premuto per cambiare velocità · doppio clic per inquadrare"
+source = "Click to select · drag to look · middle-drag to pan · Alt-drag to orbit · scroll to move, with the right button held to change speed · double-click to frame · Left + right drag to pan"
+translation = "Clic per selezionare · trascina per guardarti intorno · trascina col tasto centrale per spostare · Alt-trascina per orbitare · scorri per muoverti, col tasto destro premuto per cambiare velocità · doppio clic per inquadrare · Trascina con sinistro + destro per spostare"
 
 [messages.explorer-open]
 source = "Open"
@@ -5539,6 +5539,46 @@ translation = "Dimensioni reali"
 [messages.explorer-true-size-title]
 source = "Show each model at its real size in meters, up to 24 m, instead of fitted to its square (T)"
 translation = "Mostra ogni modello nelle sue dimensioni reali in metri, fino a 24 m, invece di adattarlo al suo riquadro (T)"
+
+[messages.fab-code-invalid]
+source = "Paste the authorizationCode or the JSON from Epic’s sign-in page."
+translation = "Incolla authorizationCode o il JSON della pagina di accesso Epic."
+
+[messages.fab-counts]
+source = "Queued: { $imported } · Unchanged/skipped: { $skipped } · Failed: { $failed }"
+translation = "In coda: { $imported } · Invariati/saltati: { $skipped } · Non riusciti: { $failed }"
+
+[messages.fab-login]
+source = "Sign in with Epic"
+translation = "Accedi con Epic"
+
+[messages.fab-paste]
+source = "Paste Epic’s JSON or authorization code here. Finishing connects this library to your account and starts downloads."
+translation = "Incolla qui il JSON o il codice di autorizzazione di Epic. Completando, colleghi questa libreria al tuo account e avvii i download."
+
+[messages.fab-pause]
+source = "Pause sync"
+translation = "Sospendi sincronizzazione"
+
+[messages.fab-signin-failed]
+source = "Epic sign-in failed. Open the sign-in page again for a fresh code."
+translation = "Accesso a Epic non riuscito. Riapri la pagina per ottenere un nuovo codice."
+
+[messages.fab-sync]
+source = "Sync now"
+translation = "Sincronizza ora"
+
+[messages.fab-sync-failed]
+source = "Fab sync could not finish. It will retry; check your connection or sign in again."
+translation = "Sincronizzazione Fab incompleta. Verrà riprovata; controlla la connessione o accedi di nuovo."
+
+[messages.fab-title]
+source = "Fab library sync"
+translation = "Sincronizzazione della libreria Fab"
+
+[messages.fab-what]
+source = "Automatically import your Fab Unreal library. Native conversion and hoard unreal-worker keep portable assets; Blueprints and levels are skipped."
+translation = "Importa automaticamente la tua libreria Unreal di Fab. La conversione nativa e hoard unreal-worker conservano le risorse portabili; Blueprint e livelli vengono saltati."
 
 [messages.folders-browse]
 source = "Browse…"
@@ -8155,6 +8195,46 @@ translation = "I modelli appaiono come miniature fino a 100 m di distanza. Dimen
 source = "The mesh explorer sees farther"
 translation = "L’esploratore di mesh vede più lontano"
 
+[messages.news-explorer-navigation-body]
+source = "Left + right drag to pan · In true size, larger models load from farther away."
+translation = "Trascina con sinistro + destro per spostare · A dimensioni reali, i modelli più grandi vengono caricati da più lontano."
+
+[messages.news-explorer-navigation-title]
+source = """
+{ explorer-title }
+
+# reference explorer-title
+Mesh explorer"""
+translation = """
+{ explorer-title }
+
+# reference explorer-title
+Esploratore di mesh"""
+
+[messages.news-fab-sync-body]
+source = """
+{ fab-what }
+
+# reference fab-what
+Automatically import your Fab Unreal library. Native conversion and hoard unreal-worker keep portable assets; Blueprints and levels are skipped."""
+translation = """
+{ fab-what }
+
+# reference fab-what
+Importa automaticamente la tua libreria Unreal di Fab. La conversione nativa e hoard unreal-worker conservano le risorse portabili; Blueprint e livelli vengono saltati."""
+
+[messages.news-fab-sync-title]
+source = """
+{ fab-title }
+
+# reference fab-title
+Fab library sync"""
+translation = """
+{ fab-title }
+
+# reference fab-title
+Sincronizzazione della libreria Fab"""
+
 [messages.news-got-it]
 source = "Got it"
 translation = "Ho capito"
@@ -8254,6 +8334,14 @@ translation = "Viste di recente"
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"
 translation = "Non segnalare più le novità"
+
+[messages.news-store-sync-body]
+source = "Import itch.io purchases, Poly Haven and ambientCG catalogs, BlenderKit bookmarks, and downloaded Unity packages from Settings → Adding."
+translation = "Importa acquisti itch.io, cataloghi Poly Haven e ambientCG, preferiti BlenderKit e pacchetti Unity scaricati da Impostazioni → Aggiunta."
+
+[messages.news-store-sync-title]
+source = "More stores in Hoard"
+translation = "Altri negozi in Hoard"
 
 [messages.news-tag-lookalikes-body]
 source = "Tags that seem to be the same one, such as a plural, words run together, a letter out or a bare word and its namespaced twin, are listed to merge or mark as different."
@@ -12480,6 +12568,38 @@ translation = "File presenti in più di un pacchetto, o con un nome da file di s
 [messages.storefiles-yours]
 source = "Yours"
 translation = "Tuo"
+
+[messages.stores-blenderkit]
+source = "Import your bookmarked models and HDRIs using your BlenderKit API key. Paid assets require access on your account; scenes and procedural materials are skipped."
+translation = "Importa modelli e HDRI dai preferiti con la tua chiave API BlenderKit. Le risorse a pagamento richiedono l’accesso dal tuo account; scene e materiali procedurali vengono ignorati."
+
+[messages.stores-catalog]
+source = "Sync this public catalog automatically. Choose asset types and a maximum resolution before starting downloads."
+translation = "Sincronizza automaticamente questo catalogo pubblico. Scegli i tipi di risorse e la risoluzione massima prima di avviare i download."
+
+[messages.stores-connect-failed]
+source = "Could not connect. Check your API key and network connection."
+translation = "Connessione non riuscita. Controlla la chiave API e la connessione di rete."
+
+[messages.stores-invalid]
+source = "Check the API key and import options."
+translation = "Controlla la chiave API e le opzioni di importazione."
+
+[messages.stores-itch]
+source = "Import owned itch.io asset packs using your API key. Games and tools are skipped."
+translation = "Importa i pacchetti di risorse che possiedi su itch.io con la tua chiave API. Giochi e strumenti vengono ignorati."
+
+[messages.stores-start]
+source = "Start importing"
+translation = "Avvia importazione"
+
+[messages.stores-sync-failed]
+source = "Sync could not finish. Check the connection or reconnect the store; Hoard will retry."
+translation = "Sincronizzazione non completata. Controlla la connessione o ricollega il negozio; Hoard riproverà."
+
+[messages.stores-unity]
+source = "Import downloaded .unitypackage files from Unity’s Asset Store cache. Download purchases in Unity first; Hoard checks this folder every five minutes and keeps usable assets."
+translation = "Importa i file .unitypackage scaricati dalla cache di Unity Asset Store. Scarica prima gli acquisti in Unity; Hoard controlla la cartella ogni cinque minuti e conserva le risorse utilizzabili."
 
 [messages.tag-accept]
 source = "Keep tag { $tag }"

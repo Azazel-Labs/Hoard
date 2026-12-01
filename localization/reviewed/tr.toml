@@ -1,8 +1,8 @@
 version = 2
 
 [readme]
-source = "9c5579e0a0f25d243f31b6d418a793f05c8008125fad2789d97d966f12f83173"
-translation = "65597448b22aee46e5b0ab1b915e0a3dd206b6a251b469717cdbf07dbc7ffd8a"
+source = "a45f04f33cd1c2aa2db2c7dee90eb4bea912c9879aa870c747efbb2004708b2d"
+translation = "58ce73776a7cf0594bd201ce96002fedd6de86e0e1568b695cfe89cd849a9175"
 
 [messages.about-blender]
 source = "Converts 3D models and makes their thumbnails."
@@ -5390,8 +5390,8 @@ source = "true size"
 translation = "gerçek boyut"
 
 [messages.explorer-keys-mouse]
-source = "Click to select · drag to look · middle-drag to pan · Alt-drag to orbit · scroll to move, with the right button held to change speed · double-click to frame"
-translation = "Seçmek için tıklayın · bakmak için sürükleyin · kaydırmak için orta tuşla sürükleyin · yörünge için Alt ile sürükleyin · ilerlemek için tekerleği çevirin, hızı değiştirmek için sağ tuşu basılı tutun · sığdırmak için çift tıklayın"
+source = "Click to select · drag to look · middle-drag to pan · Alt-drag to orbit · scroll to move, with the right button held to change speed · double-click to frame · Left + right drag to pan"
+translation = "Seçmek için tıklayın · bakmak için sürükleyin · kaydırmak için orta tuşla sürükleyin · yörünge için Alt ile sürükleyin · ilerlemek için tekerleği çevirin, hızı değiştirmek için sağ tuşu basılı tutun · sığdırmak için çift tıklayın · Kaydırmak için sol + sağ tuşla sürükleyin"
 
 [messages.explorer-open]
 source = "Open"
@@ -5424,6 +5424,46 @@ translation = "Gerçek boyut"
 [messages.explorer-true-size-title]
 source = "Show each model at its real size in meters, up to 24 m, instead of fitted to its square (T)"
 translation = "Her modeli karesine sığdırmak yerine metre cinsinden gerçek boyutunda, en fazla 24 m, göster (T)"
+
+[messages.fab-code-invalid]
+source = "Paste the authorizationCode or the JSON from Epic’s sign-in page."
+translation = "Epic giriş sayfasındaki authorizationCode değerini veya JSON yanıtını yapıştırın."
+
+[messages.fab-counts]
+source = "Queued: { $imported } · Unchanged/skipped: { $skipped } · Failed: { $failed }"
+translation = "Kuyrukta: { $imported } · Değişmedi/atlandı: { $skipped } · Başarısız: { $failed }"
+
+[messages.fab-login]
+source = "Sign in with Epic"
+translation = "Epic ile giriş yap"
+
+[messages.fab-paste]
+source = "Paste Epic’s JSON or authorization code here. Finishing connects this library to your account and starts downloads."
+translation = "Epic JSON yanıtını veya yetkilendirme kodunu buraya yapıştırın. Tamamlamak bu kitaplığı hesabınıza bağlar ve indirmeleri başlatır."
+
+[messages.fab-pause]
+source = "Pause sync"
+translation = "Eşitlemeyi duraklat"
+
+[messages.fab-signin-failed]
+source = "Epic sign-in failed. Open the sign-in page again for a fresh code."
+translation = "Epic girişi başarısız. Yeni bir kod için giriş sayfasını yeniden açın."
+
+[messages.fab-sync]
+source = "Sync now"
+translation = "Şimdi eşitle"
+
+[messages.fab-sync-failed]
+source = "Fab sync could not finish. It will retry; check your connection or sign in again."
+translation = "Fab eşitlemesi tamamlanamadı. Yeniden denenecek; bağlantınızı kontrol edin veya tekrar giriş yapın."
+
+[messages.fab-title]
+source = "Fab library sync"
+translation = "Fab kitaplığı eşitleme"
+
+[messages.fab-what]
+source = "Automatically import your Fab Unreal library. Native conversion and hoard unreal-worker keep portable assets; Blueprints and levels are skipped."
+translation = "Fab Unreal kitaplığınızı otomatik olarak içe aktarır. Yerel dönüştürme ve hoard unreal-worker taşınabilir varlıkları korur; Blueprint ve seviyeler atlanır."
 
 [messages.folders-browse]
 source = "Browse…"
@@ -7983,6 +8023,46 @@ translation = "Modeller 100 m uzaklığa kadar küçük resim olarak görünür.
 source = "The mesh explorer sees farther"
 translation = "Örgü gezgini daha uzağı görüyor"
 
+[messages.news-explorer-navigation-body]
+source = "Left + right drag to pan · In true size, larger models load from farther away."
+translation = "Kaydırmak için sol + sağ tuşla sürükleyin · Gerçek boyutta, daha büyük modeller daha uzaktan yüklenir."
+
+[messages.news-explorer-navigation-title]
+source = """
+{ explorer-title }
+
+# reference explorer-title
+Mesh explorer"""
+translation = """
+{ explorer-title }
+
+# reference explorer-title
+Örgü gezgini"""
+
+[messages.news-fab-sync-body]
+source = """
+{ fab-what }
+
+# reference fab-what
+Automatically import your Fab Unreal library. Native conversion and hoard unreal-worker keep portable assets; Blueprints and levels are skipped."""
+translation = """
+{ fab-what }
+
+# reference fab-what
+Fab Unreal kitaplığınızı otomatik olarak içe aktarır. Yerel dönüştürme ve hoard unreal-worker taşınabilir varlıkları korur; Blueprint ve seviyeler atlanır."""
+
+[messages.news-fab-sync-title]
+source = """
+{ fab-title }
+
+# reference fab-title
+Fab library sync"""
+translation = """
+{ fab-title }
+
+# reference fab-title
+Fab kitaplığı eşitleme"""
+
 [messages.news-got-it]
 source = "Got it"
 translation = "Anladım"
@@ -8082,6 +8162,14 @@ translation = "Son görülenler"
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"
 translation = "Yeni şeyleri işaretlemeyi bırak"
+
+[messages.news-store-sync-body]
+source = "Import itch.io purchases, Poly Haven and ambientCG catalogs, BlenderKit bookmarks, and downloaded Unity packages from Settings → Adding."
+translation = "Ayarlar → Ekleme bölümünden itch.io satın alımlarını, Poly Haven ve ambientCG kataloglarını, BlenderKit yer imlerini ve indirilmiş Unity paketlerini içe aktarın."
+
+[messages.news-store-sync-title]
+source = "More stores in Hoard"
+translation = "Hoard’da daha fazla mağaza"
 
 [messages.news-tag-lookalikes-body]
 source = "Tags that seem to be the same one, such as a plural, words run together, a letter out or a bare word and its namespaced twin, are listed to merge or mark as different."
@@ -12266,6 +12354,38 @@ translation = "Birden fazla pakette bulunan ya da bir mağazanınki gibi adland�
 [messages.storefiles-yours]
 source = "Yours"
 translation = "Sizin"
+
+[messages.stores-blenderkit]
+source = "Import your bookmarked models and HDRIs using your BlenderKit API key. Paid assets require access on your account; scenes and procedural materials are skipped."
+translation = "Yer imlerinize eklediğiniz modelleri ve HDRI’ları BlenderKit API anahtarınızla içe aktarın. Ücretli varlıklar hesabınızda erişim gerektirir; sahneler ve prosedürel malzemeler atlanır."
+
+[messages.stores-catalog]
+source = "Sync this public catalog automatically. Choose asset types and a maximum resolution before starting downloads."
+translation = "Bu herkese açık kataloğu otomatik eşitleyin. İndirmeden önce varlık türlerini ve en yüksek çözünürlüğü seçin."
+
+[messages.stores-connect-failed]
+source = "Could not connect. Check your API key and network connection."
+translation = "Bağlanılamadı. API anahtarınızı ve ağ bağlantınızı kontrol edin."
+
+[messages.stores-invalid]
+source = "Check the API key and import options."
+translation = "API anahtarını ve içe aktarma seçeneklerini kontrol edin."
+
+[messages.stores-itch]
+source = "Import owned itch.io asset packs using your API key. Games and tools are skipped."
+translation = "Sahip olduğunuz itch.io varlık paketlerini API anahtarınızla içe aktarın. Oyunlar ve araçlar atlanır."
+
+[messages.stores-start]
+source = "Start importing"
+translation = "İçe aktarmayı başlat"
+
+[messages.stores-sync-failed]
+source = "Sync could not finish. Check the connection or reconnect the store; Hoard will retry."
+translation = "Eşitleme tamamlanamadı. Bağlantıyı kontrol edin veya mağazayı yeniden bağlayın; Hoard tekrar deneyecek."
+
+[messages.stores-unity]
+source = "Import downloaded .unitypackage files from Unity’s Asset Store cache. Download purchases in Unity first; Hoard checks this folder every five minutes and keeps usable assets."
+translation = "Unity Asset Store önbelleğindeki indirilmiş .unitypackage dosyalarını içe aktarın. Önce satın aldıklarınızı Unity’de indirin; Hoard klasörü beş dakikada bir kontrol eder ve kullanılabilir varlıkları tutar."
 
 [messages.tag-accept]
 source = "Keep tag { $tag }"

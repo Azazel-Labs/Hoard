@@ -9,6 +9,8 @@
 [![Discord](https://img.shields.io/badge/discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/zf9ncS4EW)
 [![Demo](https://img.shields.io/badge/demo-try_it_online-e8a33d)](https://azazel-labs.github.io/Hoard/)
 
+**[Kurulum](#installation)**
+
 [English](../../README.md)&nbsp;· [Afrikaans](README.af.md)&nbsp;· [Català](README.ca.md)&nbsp;· [Čeština](README.cs.md)&nbsp;· [Dansk](README.da.md)&nbsp;· [Deutsch](README.de.md)&nbsp;· [Ελληνικά](README.el.md)&nbsp;· [Español&nbsp;(Latinoamérica)](README.es-419.md)&nbsp;· [Español&nbsp;(España)](README.es-ES.md)&nbsp;· [Suomi](README.fi.md)&nbsp;· [Français](README.fr.md)&nbsp;· [Magyar](README.hu.md)&nbsp;· [Bahasa&nbsp;Indonesia](README.id.md)&nbsp;· [Italiano](README.it.md)&nbsp;· [日&#8288;本&#8288;語](README.ja.md)&nbsp;· [한&#8288;국&#8288;어](README.ko.md)&nbsp;· [Norsk&nbsp;bokmål](README.nb.md)&nbsp;· [Nederlands](README.nl.md)&nbsp;· [Polski](README.pl.md)&nbsp;· [Português&nbsp;(Brasil)](README.pt-BR.md)&nbsp;· [Português&nbsp;(Portugal)](README.pt-PT.md)&nbsp;· [Română](README.ro.md)&nbsp;· [Русский](README.ru.md)&nbsp;· [Српски](README.sr-Cyrl.md)&nbsp;· [Svenska](README.sv.md)&nbsp;· [ไ&#8288;ท&#8288;ย](README.th.md)&nbsp;· Türkçe&nbsp;· [Українська](README.uk.md)&nbsp;· [Tiếng&nbsp;Việt](README.vi.md)&nbsp;· [简&#8288;体&#8288;中&#8288;文](README.zh-Hans.md)&nbsp;· [繁&#8288;體&#8288;中&#8288;文](README.zh-Hant.md)
 
 </div>
@@ -143,7 +145,17 @@ tipleri ve [Quaternius](https://quaternius.com)’tan animasyonlu karakterler. A
 [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox)’tan insanlar ve hareket yakalama kayıtları
 (MIT). Bu resimleri ve sosyal medya kartını `node web/scripts/readme-images.mts` oluşturur.</sub>
 
-## Masaüstü uygulamasının kurulumu
+<a id="installation"></a>
+
+## Kurulum
+
+- [Masaüstü uygulamasının kurulumu](#desktop) (Windows, macOS, Linux)
+- [Docker ile kurulum](#docker)
+- [Kaynaktan derleme](../DEVELOPMENT.md#build-from-source)
+
+<a id="desktop"></a>
+
+### Masaüstü uygulamasının kurulumu
 
 Uygulamayı [en son sürümden](https://github.com/Azazel-Labs/Hoard/releases/latest) indirin: Windows için `-setup.exe`,
 Apple silicon’lı macOS için `.dmg`, Linux için `.AppImage` ya da `.deb`. Windows’ta yalnızca sizin için kurulur ve
@@ -157,10 +169,11 @@ Sonrasında hiçbir şeye tıklamanıza gerek kalmadan kendini güncel tutar: ye
 çıktığınızda kurulur, böylece Hoard’u bir sonraki açışınızda yeni sürüm karşınızda olur. `.deb` paketi ise bir sonrakini
 kurarak güncellenir.
 
-## Docker ile kurulum
+<a id="docker"></a>
 
-Hoard, amd64 ve arm64 için tek bir imaj olarak gelir: `ghcr.io/azazel-labs/hoard`. Bunu `compose.yml` olarak kaydedin
-(bu dosya [deploy/compose.yml](../../deploy/compose.yml)):
+### Docker ile kurulum
+
+Bunu `compose.yml` olarak kaydedin:
 
 ```yaml
 services:
@@ -189,70 +202,16 @@ kendiniz seçmek için `PUID` ve `PGID` ayarlayın).
 Ardından başlatın:
 
 ```sh
-docker compose up -d        # open http://<host>:4627
+docker compose up -d
 ```
 
-İlk ziyaret sizden bir hesap oluşturmanızı ister, ardından kütüphanenizin nerede duracağını soran kısa bir kurulum açar. Yukarıdaki birim olan `/library` klasörünü önerir;
-onu seçin ve portala bir paket bırakın. Daha fazla konum daha sonra **Ayarlar → Kütüphane konumları** bölümünden eklenir:
+`http://<host>:4627` adresini açın, hesabınızı oluşturun, kurulumda `/library` seçin ve ilk paketinizi ekleyin.
 
-- **Hoard’un tuttuğu bir kütüphane**, yüklediğiniz ya da içe aktardığınız şeylerin kopyalarını alır. Her biri aldığı
-  dosya türlerini işaretler (bir diskte ses, başka birinde modeller) ve biri geri kalanlar için genel konumdur. Bir
-  konumun aldığı türleri değiştirmek yeni dosyalara uygulanır; **Saklanan dosyaları buna göre taşı** zaten saklananları
-  taşır. **Kaldır**, bir konumun dosyalarını önce türlerine göre diğerlerine taşır ve konum boşalınca onu kaldırır. Eski
-  kopya silinmeden önce her dosya karmasına göre denetlenir. Diski artık olmayan bir konum yine de kaldırılabilir; o
-  zaman dosyaları kayıp olarak görünür.
-- **İzlenen bir klasör**, zaten sahip olduğunuz bir paket klasörüdür. İçindeki her klasör, bulunduğu yerde dizinlenen
-  bir paket olur. Hoard oradaki hiçbir şeyi asla değiştirmez, taşımaz ya da silmez. İsterseniz onu salt okunur bağlayın.
-  Hoard başlangıçta ve sonra her 15 dakikada bir (ya da **Şimdi tara**’ya bastığınızda) ona bakar; yeni klasörleri, bir
-  pakete eklenen ya da paketten kaldırılan dosyaları ve klasörü kaybolan paketleri algılar. Birden boşalan ya da
-  erişilemeyen bir klasör bağlanmamış bir disk sayılır ve paketleri tutulur. Klasörü kayıp olan bir paket, klasör geri
-  gelir diye etiketleri ve notlarıyla birlikte üç gün tutulur. İzlenen bir paketten kalıcı olarak sildiğiniz her şey,
-  dosyaları hâlâ orada olsa bile, klasör yeniden tarandığında silinmiş olarak kalır.
+[Docker + AI](../../deploy/compose.yml) · [Installation (English)](../INSTALLATION.md) · [Deployment (English)](../DEPLOYMENT.md)
 
-Konum, sunucunun görebildiği herhangi bir klasördür; bu yüzden Docker’da onu önce konteynere bağlayın.
+## Belgeler
 
-**Güncelleme.** Daha yeni bir sürüm olduğunda üst çubukta bir rozet görünür. Almak için `docker compose pull && docker compose up -d`
-komutunu çalıştırın; Hoard başlarken veritabanını yükseltir, önce bir kopyasını `/config/backups` içine kaydeder. Yalnızca
-yama sürümlerini almak için imaj etiketini `:1.3` olarak değiştirin. Hoard’u bir yüklemenin ortasında yeniden başlatmadan
-otomatik olarak güncellemek için **Ayarlar → Bakım → Güncellemeler** bölümüne çağrılacak bir adres verin: bir sürüm
-çıktığında ve hiçbir şey yapılmıyorken Hoard o adresi çağırır (Watchtower’ın HTTP API’si, bir Portainer webhook’u, bir
-betik; bkz. [docs/DEPLOYMENT.md](../DEPLOYMENT.md#updating)).
-
-**GPU (isteğe bağlı).** Hoard, bir GPU görebildiğinde 3B model küçük resimlerini GPU’da, göremediğinde yazılımla çizer.
-Paketler sayfası hangisi olduğunu gösterir (`GPU: ...` ya da `No GPU found`). GPU’yu konteynere geçirmek için
-donanımınıza uygun ek dosyayı ekleyin:
-
-```sh
-# NVIDIA: needs the NVIDIA driver and the NVIDIA Container Toolkit on the host
-docker compose -f compose.yml -f compose.gpu-nvidia.yml up -d
-
-# Intel or AMD, including integrated graphics: needs /dev/dri on the host
-echo "RENDER_GID=$(getent group render | cut -d: -f3)" >> .env
-docker compose -f compose.yml -f compose.gpu-dri.yml up -d
-```
-
-Her iki ek dosyayı [deploy/](../../deploy/) klasöründen alın. Bunlar yerel model sunucusunu (yapay zekâ etiketleme) da GPU’ya taşır. NAS üzerindeki dosyalar, S3 depolama, Cloudflare
-ya da Tailscale üzerinden uzaktan erişim ve yedeklemeler [docs/DEPLOYMENT.md](../DEPLOYMENT.md) içinde anlatılır.
-
-## Kaynaktan derleme
-
-```sh
-# Server (stable Rust via rust-toolchain.toml, MSRV 1.100; rustup installs it automatically)
-cargo build --release
-(cd web && npm ci && npm run build)
-./target/release/hoardd                      # http://127.0.0.1:4627
-
-# Try it with a generated sample pack (textures, PBR set, sprites, audio, glTF/OBJ/GLB models, CC0 license)
-python3 tools/make_sample_pack.py /tmp/sample       # needs Pillow + numpy; ffmpeg optional
-./target/release/hoard --token <token> upload /tmp/sample/forest-starter-kit.zip   # make the token in Settings → Account
-```
-
-Ya da zip’i portala bırakın.
-
-## Bu README’nin geri kalanı
-
-Bir pakete ne olduğu, varlıkları bir motora aktarma, Unreal paketleri, arama, emeği geçenler, MCP, depolama, HTTPS,
-yapılandırma, güvenlik, hesaplar, API, temel bilgiler ve rakamlar [İngilizce README](../../README.md)’de anlatılır.
+[Reference (English)](../REFERENCE.md) · [Installation (English)](../INSTALLATION.md) · [API (English)](../API.md) · [Development (English)](../DEVELOPMENT.md) · [Store sync (English)](../STORE-SYNC.md)
 
 ## Çeviriler
 

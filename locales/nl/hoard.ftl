@@ -418,6 +418,7 @@ server-job-embed = Leren wat afbeeldingen tonen
 server-job-hear = Leren hoe geluiden klinken
 server-job-materials = Materialen zoeken in { $pack }
 server-job-read-files = De bestanden van { $pack } lezen
+server-job-measure = De modellen in { $pack } opmeten
 server-job-store-lookup = Een storepagina opzoeken
 server-maintenance-backup = Back-up van de database maken
 server-maintenance-backup-blurb = Een consistente kopie van de database (pakketten, tags, notities, collecties en Instellingen) in de map backups ernaast. De bestanden van de bibliotheek zitten er niet in: die veranderen nooit meer nadat ze zijn opgeslagen, dus elke bestandssynchronisatie maakt er een back-up van.

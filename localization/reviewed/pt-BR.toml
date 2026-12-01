@@ -9837,6 +9837,10 @@ translation = "Identificando cores e aparências"
 source = "Finding materials in { $pack }"
 translation = "Procurando materiais em { $pack }"
 
+[messages.server-job-measure]
+source = "Measuring the models in { $pack }"
+translation = "Medindo os modelos de { $pack }"
+
 [messages.server-job-read-files]
 source = "Reading the files of { $pack }"
 translation = "Lendo os arquivos de { $pack }"

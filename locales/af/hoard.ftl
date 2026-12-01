@@ -418,6 +418,7 @@ server-job-embed = Leer wat prente wys
 server-job-hear = Leer hoe klanke klink
 server-job-materials = Soek materiale in { $pack }
 server-job-read-files = Lees die lêers van { $pack }
+server-job-measure = Meet die modelle in { $pack }
 server-job-store-lookup = Soek 'n winkelbladsy op
 server-maintenance-backup = Rugsteun die databasis
 server-maintenance-backup-blurb = 'n Konsekwente kopie van die databasis (pakke, etikette, notas, versamelings en Instellings) in die rugsteunvouer langsaan. Die biblioteek se lêers is nie daarin nie: hulle verander nooit nadat hulle gestoor is nie, dus rugsteun enige lêersinkronisering hulle.

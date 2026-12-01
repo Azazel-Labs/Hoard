@@ -418,6 +418,7 @@ server-job-embed = Đang tìm hiểu nội dung hình ảnh
 server-job-hear = Đang tìm hiểu âm thanh nghe ra sao
 server-job-materials = Đang tìm vật liệu trong { $pack }
 server-job-read-files = Đang đọc các tệp của { $pack }
+server-job-measure = Đang đo các mô hình của { $pack }
 server-job-store-lookup = Đang tra cứu trang cửa hàng
 server-maintenance-backup = Sao lưu cơ sở dữ liệu
 server-maintenance-backup-blurb = Một bản sao nhất quán của cơ sở dữ liệu (gói, thẻ, ghi chú, bộ sưu tập và Cài đặt) trong thư mục backups bên cạnh nó. Tệp của thư viện không có trong đó: chúng không bao giờ thay đổi sau khi lưu, nên bất kỳ công cụ đồng bộ tệp nào cũng sao lưu được.

@@ -9877,6 +9877,10 @@ translation = "Selvitetään värejä ja ulkonäköä"
 source = "Finding materials in { $pack }"
 translation = "Etsitään materiaaleja: { $pack }"
 
+[messages.server-job-measure]
+source = "Measuring the models in { $pack }"
+translation = "Mitataan malleja: { $pack }"
+
 [messages.server-job-read-files]
 source = "Reading the files of { $pack }"
 translation = "Luetaan tiedostoja: { $pack }"

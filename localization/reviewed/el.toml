@@ -9887,6 +9887,10 @@ translation = "Ανάλυση χρωμάτων και εμφάνισης"
 source = "Finding materials in { $pack }"
 translation = "Εύρεση υλικών: { $pack }"
 
+[messages.server-job-measure]
+source = "Measuring the models in { $pack }"
+translation = "Μέτρηση μοντέλων: { $pack }"
+
 [messages.server-job-read-files]
 source = "Reading the files of { $pack }"
 translation = "Ανάγνωση αρχείων: { $pack }"

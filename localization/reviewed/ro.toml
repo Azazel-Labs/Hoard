@@ -9992,6 +9992,10 @@ translation = "Se determină culorile și aspectul"
 source = "Finding materials in { $pack }"
 translation = "Se caută materialele din { $pack }"
 
+[messages.server-job-measure]
+source = "Measuring the models in { $pack }"
+translation = "Se măsoară modelele din { $pack }"
+
 [messages.server-job-read-files]
 source = "Reading the files of { $pack }"
 translation = "Se citesc fișierele din { $pack }"

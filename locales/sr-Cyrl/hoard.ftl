@@ -428,6 +428,7 @@ server-job-embed = Учење шта слике приказују
 server-job-hear = Учење како звуци звуче
 server-job-materials = Тражење материјала: { $pack }
 server-job-read-files = Читање датотека: { $pack }
+server-job-measure = Мерење модела: { $pack }
 server-job-store-lookup = Тражење странице у продавници
 server-maintenance-backup = Направи резервну копију базе
 server-maintenance-backup-blurb = Доследна копија базе података (пакети, ознаке, белешке, колекције и Подешавања) у фасцикли backups поред ње. Датотеке библиотеке нису у њој: оне се никад не мењају кад се сачувају, па их свака синхронизација датотека чува.

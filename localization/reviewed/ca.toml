@@ -9834,6 +9834,10 @@ translation = "Deduint colors i aspecte"
 source = "Finding materials in { $pack }"
 translation = "Cercant materials a { $pack }"
 
+[messages.server-job-measure]
+source = "Measuring the models in { $pack }"
+translation = "Mesurant els models de { $pack }"
+
 [messages.server-job-read-files]
 source = "Reading the files of { $pack }"
 translation = "Llegint els fitxers de { $pack }"

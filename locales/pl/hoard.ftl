@@ -430,6 +430,7 @@ server-job-embed = Rozpoznawanie, co przedstawiają obrazy
 server-job-hear = Rozpoznawanie, jak brzmią dźwięki
 server-job-materials = Wyszukiwanie materiałów: { $pack }
 server-job-read-files = Odczytywanie plików: { $pack }
+server-job-measure = Mierzenie modeli: { $pack }
 server-job-store-lookup = Wyszukiwanie strony w sklepie
 server-maintenance-backup = Kopia zapasowa bazy danych
 server-maintenance-backup-blurb = Spójna kopia bazy danych (paczki, tagi, notatki, kolekcje i Ustawienia) w folderze kopii zapasowych obok niej. Nie zawiera plików biblioteki: raz zapisane nigdy się nie zmieniają, więc kopię zrobi każda synchronizacja plików.

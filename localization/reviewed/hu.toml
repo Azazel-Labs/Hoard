@@ -9665,6 +9665,10 @@ translation = "Színek és megjelenés elemzése"
 source = "Finding materials in { $pack }"
 translation = "Anyagok keresése: { $pack }"
 
+[messages.server-job-measure]
+source = "Measuring the models in { $pack }"
+translation = "Modellek lemérése: { $pack }"
+
 [messages.server-job-read-files]
 source = "Reading the files of { $pack }"
 translation = "Fájlok beolvasása: { $pack }"

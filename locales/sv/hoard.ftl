@@ -418,6 +418,7 @@ server-job-embed = Lär sig vad bilder visar
 server-job-hear = Lär sig hur ljud låter
 server-job-materials = Letar efter material i { $pack }
 server-job-read-files = Läser filerna i { $pack }
+server-job-measure = Mäter modellerna i { $pack }
 server-job-store-lookup = Slår upp en butikssida
 server-maintenance-backup = Säkerhetskopiera databasen
 server-maintenance-backup-blurb = En konsekvent kopia av databasen (paket, taggar, anteckningar, samlingar och inställningar) i mappen backups bredvid den. Bibliotekets filer ingår inte: de ändras aldrig när de väl har lagrats, så vilken filsynkronisering som helst säkerhetskopierar dem.

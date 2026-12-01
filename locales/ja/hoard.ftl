@@ -418,6 +418,7 @@ server-job-embed = 画像の内容を学習中
 server-job-hear = サウンドの聞こえ方を学習中
 server-job-materials = { $pack } のマテリアルを検出中
 server-job-read-files = { $pack } のファイルを読み取り中
+server-job-measure = { $pack } のモデルを計測中
 server-job-store-lookup = ストアページを検索中
 server-maintenance-backup = データベースをバックアップ
 server-maintenance-backup-blurb = データベース（パック、タグ、メモ、コレクション、設定）の整合性のとれたコピーを、その隣の backups フォルダーに作ります。ライブラリのファイルは含まれません。ファイルは一度保存すると変わらないので、どのファイル同期ツールでもバックアップできます。

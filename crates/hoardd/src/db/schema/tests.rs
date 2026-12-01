@@ -952,6 +952,58 @@ fn gltf_models_without_a_thumbnail_are_analyzed_again() {
     assert_eq!(assets, ["helmet", "rover"]);
 }
 
+/// Models and animations with no size yet are measured in the background, one job a pack, unless their pack isn't
+/// ready or is archived, they're archived, Hoard doesn't read their format, they're takes, or they have one.
+#[test]
+fn models_without_a_size_are_measured() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut conn = baseline_db(dir.path());
+    let step = MIGRATIONS.iter().position(|m| m.contains("'measure_models'")).unwrap();
+    migrate(&mut conn, &dir.path().join("backups"), &MIGRATIONS[..step]).unwrap();
+    conn.execute_batch(
+        "INSERT INTO blobs (hash, size, created_at) VALUES ('h', 1, 'x');
+         INSERT INTO packs (id, name, status, created_at) VALUES
+           ('kit', 'Kit', 'ready', 'x'), ('busy', 'Busy', 'ingesting', 'x'), ('old', 'Old', 'ready', 'x');
+         UPDATE packs SET archived_at = 'x' WHERE id = 'old';
+         INSERT INTO assets (id, pack_id, blob_hash, path, name, ext, kind, meta, created_at, updated_at) VALUES
+           ('rover', 'p1', 'h', 'rover.glb', 'rover', 'glb', 'model', '{}', 'x', 'x'),
+           ('crate', 'p1', 'h', 'crate.fbx', 'crate', 'fbx', 'model', '{\"triangles\":12}', 'x', 'x'),
+           ('walk', 'p1', 'h', 'walk.fbx', 'walk', 'fbx', 'animation', '{}', 'x', 'x'),
+           ('sized', 'p1', 'h', 'sized.obj', 'sized', 'obj', 'model', '{\"dimensions\":[1,2,3]}', 'x', 'x'),
+           ('take', 'p1', 'h', 'walk@Run.glb', 'run', 'glb', 'animation', '{\"take_of\":\"walk\"}', 'x', 'x'),
+           ('room', 'p1', 'h', 'room.blend', 'room', 'blend', 'model', '{}', 'x', 'x'),
+           ('mocap', 'p1', 'h', 'mocap.bvh', 'mocap', 'bvh', 'animation', '{}', 'x', 'x'),
+           ('wood', 'p1', 'h', 'wood.png', 'wood', 'png', 'texture', '{}', 'x', 'x'),
+           ('gone', 'p1', 'h', 'gone.stl', 'gone', 'stl', 'model', '{}', 'x', 'x'),
+           ('ship', 'kit', 'h', 'ship.dae', 'ship', 'dae', 'model', '{}', 'x', 'x'),
+           ('half', 'busy', 'h', 'half.glb', 'half', 'glb', 'model', '{}', 'x', 'x'),
+           ('dusty', 'old', 'h', 'dusty.glb', 'dusty', 'glb', 'model', '{}', 'x', 'x');
+         UPDATE assets SET archived_at = 'x' WHERE id = 'gone';",
+    )
+    .unwrap();
+    migrate(&mut conn, &dir.path().join("backups"), &MIGRATIONS[..=step]).unwrap();
+    let jobs: Vec<(String, Vec<String>)> = conn
+        .prepare("SELECT pack_id, payload FROM jobs WHERE kind = 'measure_models' ORDER BY pack_id")
+        .unwrap()
+        .query_map([], |r| Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?)))
+        .unwrap()
+        .map(|row| {
+            let (pack, payload) = row.unwrap();
+            let payload: serde_json::Value = serde_json::from_str(&payload).unwrap();
+            let mut ids: Vec<String> = serde_json::from_value(payload["assets"].clone()).unwrap();
+            ids.sort_unstable();
+            (pack, ids)
+        })
+        .collect();
+    let want = |pack: &str, ids: &[&str]| (pack.to_owned(), ids.iter().map(|s| (*s).to_owned()).collect::<Vec<_>>());
+    assert_eq!(jobs, [want("kit", &["ship"]), want("p1", &["crate", "rover", "walk"])]);
+    assert_eq!(
+        crate::jobs::MEASURE,
+        "measure_models",
+        "the migration queues the job by this name, so it can't change"
+    );
+}
+
 #[test]
 fn models_hoard_reads_now_are_analyzed_again() {
     let dir = tempfile::tempdir().unwrap();

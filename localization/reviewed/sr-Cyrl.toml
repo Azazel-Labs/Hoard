@@ -9923,6 +9923,10 @@ translation = "Утврђивање боја и изгледа"
 source = "Finding materials in { $pack }"
 translation = "Тражење материјала: { $pack }"
 
+[messages.server-job-measure]
+source = "Measuring the models in { $pack }"
+translation = "Мерење модела: { $pack }"
+
 [messages.server-job-read-files]
 source = "Reading the files of { $pack }"
 translation = "Читање датотека: { $pack }"

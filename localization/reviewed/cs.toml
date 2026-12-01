@@ -10007,6 +10007,10 @@ translation = "Zjišťování barev a vzhledu"
 source = "Finding materials in { $pack }"
 translation = "Hledání materiálů: { $pack }"
 
+[messages.server-job-measure]
+source = "Measuring the models in { $pack }"
+translation = "Měření modelů: { $pack }"
+
 [messages.server-job-read-files]
 source = "Reading the files of { $pack }"
 translation = "Čtení souborů: { $pack }"

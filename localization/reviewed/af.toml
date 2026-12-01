@@ -9824,6 +9824,10 @@ translation = "Werk kleure en voorkoms uit"
 source = "Finding materials in { $pack }"
 translation = "Soek materiale in { $pack }"
 
+[messages.server-job-measure]
+source = "Measuring the models in { $pack }"
+translation = "Meet die modelle in { $pack }"
+
 [messages.server-job-read-files]
 source = "Reading the files of { $pack }"
 translation = "Lees die lêers van { $pack }"

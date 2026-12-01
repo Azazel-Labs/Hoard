@@ -1279,4 +1279,20 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
        WHERE p.status = 'ready' AND p.archived_at IS NULL AND a.archived_at IS NULL
          AND a.kind = 'model' AND a.ext IN ('glb', 'gltf') AND a.thumb_hash IS NULL
        GROUP BY a.pack_id;",
+    // 114: each model's size in meters, `dimensions` in its meta, is recorded as it's analyzed, so the mesh explorer
+    // can lay models out at their true size before loading them. Models and animations analyzed before have none: a
+    // light background job (`measure_models`) reads just their geometry and adds it, one job a pack. Only the formats
+    // Hoard reads itself are listed, less the clip-only ones (BVH, VRMA), which draw nothing to measure; takes are
+    // made from their files and aren't read on their own.
+    "INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
+       SELECT 'measure_models', a.pack_id, json_object('assets', json_group_array(a.id)),
+              strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
+              strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+       FROM assets a JOIN packs p ON p.id = a.pack_id
+       WHERE p.status = 'ready' AND p.archived_at IS NULL AND a.archived_at IS NULL
+         AND a.kind IN ('model', 'animation') AND json_type(a.meta, '$.dimensions') IS NULL
+         AND json_extract(a.meta, '$.take_of') IS NULL
+         AND a.ext IN ('stl', 'ply', 'vox', 'obj', 'fbx', '3ds', '3mf', 'usd', 'usda', 'usdc', 'usdz', 'gltf', 'glb',
+                       'skp', 'dae', 'zae', 'off', 'vrm', 'x3d', 'x3dv', 'x3dz', 'wrl', 'wrz', 'splat', 'spz')
+       GROUP BY a.pack_id;",
 ];

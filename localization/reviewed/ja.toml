@@ -9600,6 +9600,10 @@ translation = "色と見た目を分析中"
 source = "Finding materials in { $pack }"
 translation = "{ $pack } のマテリアルを検出中"
 
+[messages.server-job-measure]
+source = "Measuring the models in { $pack }"
+translation = "{ $pack } のモデルを計測中"
+
 [messages.server-job-read-files]
 source = "Reading the files of { $pack }"
 translation = "{ $pack } のファイルを読み取り中"

@@ -426,6 +426,7 @@ server-job-embed = Aprendiendo qué muestran las imágenes
 server-job-hear = Aprendiendo cómo suenan los sonidos
 server-job-materials = Buscando materiales en { $pack }
 server-job-read-files = Leyendo los archivos de { $pack }
+server-job-measure = Midiendo los modelos de { $pack }
 server-job-store-lookup = Consultando una página de tienda
 server-maintenance-backup = Hacer copia de seguridad de la base de datos
 server-maintenance-backup-blurb = Una copia coherente de la base de datos (paquetes, etiquetas, notas, colecciones y Ajustes) en la carpeta de copias de seguridad que hay junto a ella. Los archivos de la biblioteca no van en ella: nunca cambian una vez guardados, así que cualquier sincronización de archivos les hace copia de seguridad.

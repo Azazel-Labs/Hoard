@@ -418,6 +418,7 @@ server-job-embed = A képek tartalmának megtanulása
 server-job-hear = A hangok hangzásának megtanulása
 server-job-materials = Anyagok keresése: { $pack }
 server-job-read-files = Fájlok beolvasása: { $pack }
+server-job-measure = Modellek lemérése: { $pack }
 server-job-store-lookup = Áruházi oldal keresése
 server-maintenance-backup = Adatbázis biztonsági mentése
 server-maintenance-backup-blurb = Konzisztens másolat az adatbázisról (csomagok, címkék, jegyzetek, gyűjtemények és beállítások) a mellette lévő backups mappában. A könyvtár fájljai nincsenek benne: tárolás után sosem változnak, így bármilyen fájlszinkronizálás menti őket.

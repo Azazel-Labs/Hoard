@@ -9586,6 +9586,10 @@ translation = "Đang xác định màu sắc và diện mạo"
 source = "Finding materials in { $pack }"
 translation = "Đang tìm vật liệu trong { $pack }"
 
+[messages.server-job-measure]
+source = "Measuring the models in { $pack }"
+translation = "Đang đo các mô hình của { $pack }"
+
 [messages.server-job-read-files]
 source = "Reading the files of { $pack }"
 translation = "Đang đọc các tệp của { $pack }"

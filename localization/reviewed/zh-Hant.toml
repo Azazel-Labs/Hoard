@@ -9592,6 +9592,10 @@ translation = "正在分析顏色與外觀"
 source = "Finding materials in { $pack }"
 translation = "正在尋找 { $pack } 中的材質"
 
+[messages.server-job-measure]
+source = "Measuring the models in { $pack }"
+translation = "正在測量 { $pack } 的模型"
+
 [messages.server-job-read-files]
 source = "Reading the files of { $pack }"
 translation = "正在讀取 { $pack } 的檔案"

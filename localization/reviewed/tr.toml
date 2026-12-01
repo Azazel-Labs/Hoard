@@ -9637,6 +9637,10 @@ translation = "Renkler ve görünümler çıkarılıyor"
 source = "Finding materials in { $pack }"
 translation = "Malzemeler aranıyor: { $pack }"
 
+[messages.server-job-measure]
+source = "Measuring the models in { $pack }"
+translation = "Modeller ölçülüyor: { $pack }"
+
 [messages.server-job-read-files]
 source = "Reading the files of { $pack }"
 translation = "Dosyalar okunuyor: { $pack }"

@@ -10057,6 +10057,10 @@ translation = "Определение цветов и внешнего вида"
 source = "Finding materials in { $pack }"
 translation = "Поиск материалов: { $pack }"
 
+[messages.server-job-measure]
+source = "Measuring the models in { $pack }"
+translation = "Измерение моделей: { $pack }"
+
 [messages.server-job-read-files]
 source = "Reading the files of { $pack }"
 translation = "Чтение файлов: { $pack }"

@@ -2,6 +2,7 @@
 //! is re-queued at startup.
 
 use std::collections::{HashMap, HashSet};
+use std::path::PathBuf;
 use std::sync::{Arc, LazyLock, Mutex, PoisonError};
 use std::time::Duration;
 
@@ -38,13 +39,16 @@ pub(crate) const HEAR: &str = "hear";
 pub(crate) const READ_FILES: &str = "read_files";
 /// Look up the next pack's store page (see [`crate::store_lookup`]).
 pub(crate) const STORE_LOOKUP: &str = "store_lookup";
+/// Record the size of some of a pack's models, `{"assets": [ids]}`, without analyzing them again (see
+/// [`measure_models`]).
+pub(crate) const MEASURE: &str = "measure_models";
 
 /// Work someone is waiting on, run before anything else: a pack being read, a watched folder looked over, the library
 /// moved.
 pub(crate) const URGENT: &[&str] = &[INGEST, SCAN, RELOCATE];
-/// Work nobody is waiting on, run after everything else: the AI's tags, search, "more like this", store pages. It
-/// never has every worker at once, and stops partway when asked (see [`stop`]).
-pub(crate) const BACKGROUND: &[&str] = &[LLM_TAG, LOOKS, SOUNDS, EMBED, HEAR, STORE_LOOKUP];
+/// Work nobody is waiting on, run after everything else: the AI's tags, search, "more like this", store pages, models'
+/// sizes. It never has every worker at once, and stops partway when asked (see [`stop`]).
+pub(crate) const BACKGROUND: &[&str] = &[LLM_TAG, LOOKS, SOUNDS, EMBED, HEAR, STORE_LOOKUP, MEASURE];
 
 /// The running background jobs, by id, with what stops each.
 static STOPPERS: LazyLock<Mutex<HashMap<i64, Arc<tokio::sync::Notify>>>> = LazyLock::new(Default::default);
@@ -118,6 +122,7 @@ pub(crate) fn job_label(kind: &str, pack: Option<&str>) -> String {
         MATERIALS => tr!("server-job-materials", pack = pack),
         READ_FILES => tr!("server-job-read-files", pack = pack),
         STORE_LOOKUP => tr!("server-job-store-lookup"),
+        MEASURE => tr!("server-job-measure", pack = pack),
         other => format!("{other} {pack}"),
     }
 }
@@ -201,6 +206,7 @@ async fn run(state: &AppState, job: db::JobRow) {
             MATERIALS => blocking(state, move |s, rt| crate::materials::run_job(s, rt, &pack_id)).await,
             READ_FILES => read_files(state, &pack_id).await,
             STORE_LOOKUP => crate::store_lookup::run(state, &activity).await,
+            MEASURE => measure_models(state, &pack_id, &job.payload).await,
             other => Err(anyhow::anyhow!("unknown job kind {other}")),
         }
     };
@@ -290,6 +296,7 @@ fn static_kind(kind: &str) -> &'static str {
         MATERIALS,
         READ_FILES,
         STORE_LOOKUP,
+        MEASURE,
     ]
     .into_iter()
     .find(|k| *k == kind)
@@ -468,6 +475,79 @@ pub(crate) async fn read_unread_files(state: &AppState) -> Result<()> {
         state.wake.notify_one();
     }
     Ok(())
+}
+
+/// Record each listed model's size, `dimensions` in its meta (see [`crate::meshes::facts`]), where it has none. Only
+/// the model's file and the buffers or files it links in are fetched, never its textures, and nothing else in its meta
+/// changes: analyzing it again would draw its thumbnail again too, far too much for a whole library. A model that
+/// can't be fetched or read is left without, and its pack stays as it is.
+async fn measure_models(state: &AppState, pack_id: &str, payload: &serde_json::Value) -> Result<()> {
+    let ids: Vec<String> =
+        payload.get("assets").and_then(|a| serde_json::from_value(a.clone()).ok()).unwrap_or_default();
+    let (total, mut measured) = (ids.len(), 0usize);
+    for (done, id) in ids.into_iter().enumerate() {
+        crate::activity::job_progress(MEASURE, Some(pack_id), done, total, "models");
+        let size = match measure_model(state, &id).await {
+            Ok(size) => size,
+            Err(e) => {
+                tracing::debug!(asset = %id, error = %format!("{e:#}"), "model not measured");
+                None
+            }
+        };
+        let Some(size) = size else { continue };
+        db::call(&state.pool, move |c| {
+            c.prepare_cached("UPDATE assets SET meta = json_set(meta, '$.dimensions', json(?2)) WHERE id = ?1")?
+                .execute(params![id, size.to_string()])?;
+            Ok(())
+        })
+        .await?;
+        measured += 1;
+    }
+    tracing::info!(pack = pack_id, measured, of = total, "measured the pack's models");
+    Ok(())
+}
+
+/// One model's `dimensions`, read from a copy of its file in a scratch folder laid out like its pack; `None` when it
+/// has them already, is gone, or isn't in a format Hoard reads.
+async fn measure_model(state: &AppState, id: &str) -> Result<Option<serde_json::Value>> {
+    use rusqlite::OptionalExtension as _;
+    let id = id.to_owned();
+    let found = db::call(&state.pool, move |c| {
+        let model: Option<(String, String, String)> = c
+            .query_row(
+                "SELECT path, ext, blob_hash FROM assets WHERE id = ?1 AND json_type(meta, '$.dimensions') IS NULL",
+                [&id],
+                |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
+            )
+            .optional()?;
+        let Some((path, ext, hash)) = model.filter(|(_, ext, _)| crate::meshes::reads(ext)) else { return Ok(None) };
+        // A glTF's buffers and the files a model links in hold its geometry; its textures and materials don't.
+        let linked: Vec<(String, String)> = c
+            .prepare_cached(
+                "SELECT a.path, a.blob_hash FROM asset_links l JOIN assets a ON a.id = l.to_id
+                  WHERE l.from_id = ?1 AND l.rel IN ('buffer', 'library')",
+            )?
+            .query_map([&id], |r| Ok((r.get(0)?, r.get(1)?)))?
+            .collect::<rusqlite::Result<_>>()?;
+        Ok(Some((path, ext, hash, linked)))
+    })
+    .await?;
+    let Some((path, ext, hash, linked)) = found else { return Ok(None) };
+    std::fs::create_dir_all(state.cfg.tmp_dir())?;
+    let work = tempfile::Builder::new().prefix("measure-").tempdir_in(state.cfg.tmp_dir())?;
+    let place = |rel: &str| ingest::safe_rel_path(rel).map(|p| work.path().join(p));
+    let model = place(&path).ok_or_else(|| anyhow::anyhow!("unsafe path in pack: {path}"))?;
+    let files: Vec<(PathBuf, String)> = std::iter::once((model.clone(), hash))
+        .chain(linked.into_iter().filter_map(|(rel, hash)| Some((place(&rel)?, hash))))
+        .collect();
+    for (dest, hash) in files {
+        if let Some(parent) = dest.parent() {
+            std::fs::create_dir_all(parent)?;
+        }
+        state.blobs.download_to(&hash, &dest).await?;
+    }
+    let facts = crate::heavy::run("measure", move || crate::meshes::facts(&model, &ext, work.path())).await??;
+    Ok(facts.get("dimensions").cloned())
 }
 
 /// Run CPU/disk-heavy work on a low-priority thread, with a runtime handle for storage calls.

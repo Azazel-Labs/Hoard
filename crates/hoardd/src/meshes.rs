@@ -113,7 +113,138 @@ fn facts_of(doc: &polysmelt::Document, ext: &str) -> Map<String, Value> {
     {
         facts.entry("application").or_insert(Value::String(tool));
     }
+    if let Some(size) = dimensions(doc.json()) {
+        facts.insert("dimensions".into(), serde_json::json!(size));
+    }
     facts
+}
+
+/// The width, height and depth in meters of the box around what a glTF document's default scene draws, in its own
+/// space (Y up, unturned), rounded to the millimeter: what the mesh explorer lays a model out by before it loads it.
+/// It's read from the JSON alone, from each position accessor's `min` and `max`, which glTF requires and which
+/// Draco and meshopt leave in place, so no buffer is read or decoded. A skinned mesh is measured where its node
+/// puts it rather than where its bones would, which is close enough to choose a grid cell. `None` when nothing
+/// draws or the numbers aren't finite.
+fn dimensions(json: &Map<String, Value>) -> Option<[f64; 3]> {
+    let list = |key: &str| json.get(key).and_then(Value::as_array).map_or(&[][..], Vec::as_slice);
+    let index = |v: Option<&Value>| v.and_then(Value::as_u64).and_then(|i| usize::try_from(i).ok());
+    let (nodes, meshes, accessors) = (list("nodes"), list("meshes"), list("accessors"));
+    // The scene a viewer shows: the one `scene` names, else the first. A file without scenes draws every node
+    // nothing else holds.
+    let roots: Vec<usize> = match list("scenes") {
+        [] => {
+            let held: std::collections::HashSet<usize> =
+                nodes.iter().flat_map(children).filter_map(|c| index(Some(c))).collect();
+            (0..nodes.len()).filter(|i| !held.contains(i)).collect()
+        }
+        scenes => {
+            let scene = scenes.get(index(json.get("scene")).unwrap_or(0))?;
+            scene.get("nodes").and_then(Value::as_array)?.iter().filter_map(|n| index(Some(n))).collect()
+        }
+    };
+    let mut lo = [f64::INFINITY; 3];
+    let mut hi = [f64::NEG_INFINITY; 3];
+    // A node is visited once, so a file whose nodes hold each other in a loop still ends.
+    let mut seen = vec![false; nodes.len()];
+    let mut todo: Vec<(usize, [f64; 16])> = roots.into_iter().map(|r| (r, IDENTITY)).collect();
+    while let Some((n, parent)) = todo.pop() {
+        let Some(node) = nodes.get(n).filter(|_| !std::mem::replace(&mut seen[n], true)) else { continue };
+        let world = multiply(&parent, &local_matrix(node));
+        let primitives = index(node.get("mesh"))
+            .and_then(|m| meshes.get(m))
+            .and_then(|m| m.get("primitives"))
+            .and_then(Value::as_array)
+            .map_or(&[][..], Vec::as_slice);
+        for p in primitives {
+            let Some((min, max)) = position_bounds(accessors, index(p.pointer("/attributes/POSITION"))) else {
+                continue;
+            };
+            for corner in 0..8 {
+                let local = std::array::from_fn(|k| if corner & (1 << k) == 0 { min[k] } else { max[k] });
+                let at = transform(&world, local);
+                for k in 0..3 {
+                    lo[k] = lo[k].min(at[k]);
+                    hi[k] = hi[k].max(at[k]);
+                }
+            }
+        }
+        todo.extend(children(node).iter().filter_map(|c| index(Some(c))).map(|c| (c, world)));
+    }
+    let size: [f64; 3] = std::array::from_fn(|k| ((hi[k] - lo[k]) * 1000.0).round() / 1000.0);
+    size.iter().all(|s| s.is_finite()).then_some(size)
+}
+
+/// A glTF node's `children`.
+fn children(node: &Value) -> &[Value] {
+    node.get("children").and_then(Value::as_array).map_or(&[][..], Vec::as_slice)
+}
+
+/// A position accessor's `min` and `max` as the numbers they stand for: a quantized one's
+/// (`KHR_mesh_quantization`) are stored integers, which a normalized accessor scales to -1..1 or 0..1.
+fn position_bounds(accessors: &[Value], accessor: Option<usize>) -> Option<([f64; 3], [f64; 3])> {
+    let acc = accessors.get(accessor?)?;
+    let scale = match (acc.get("normalized").and_then(Value::as_bool), acc.get("componentType").and_then(Value::as_u64)) {
+        (Some(true), Some(5120)) => 127.0,
+        (Some(true), Some(5121)) => 255.0,
+        (Some(true), Some(5122)) => 32767.0,
+        (Some(true), Some(5123)) => 65535.0,
+        _ => 1.0,
+    };
+    let three = |key: &str| -> Option<[f64; 3]> {
+        let v = acc.get(key)?.as_array()?;
+        let mut out = [0.0; 3];
+        for (o, x) in out.iter_mut().zip(v) {
+            let x = x.as_f64()? / scale;
+            // A signed normalized value's smallest integer stands for -1, as the one above it does.
+            *o = if scale > 1.0 { x.max(-1.0) } else { x };
+        }
+        (v.len() >= 3).then_some(out)
+    };
+    Some((three("min")?, three("max")?))
+}
+
+/// The 4×4 identity, column by column as glTF writes matrices.
+const IDENTITY: [f64; 16] = [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0];
+
+/// A node's transform relative to its parent: its `matrix`, or its translation, rotation and scale put together.
+fn local_matrix(node: &Value) -> [f64; 16] {
+    let floats = |key: &str, n: usize| -> Option<Vec<f64>> {
+        let v: Vec<f64> = node.get(key)?.as_array()?.iter().map(Value::as_f64).collect::<Option<_>>()?;
+        (v.len() == n).then_some(v)
+    };
+    if let Some(m) = floats("matrix", 16) {
+        return std::array::from_fn(|i| m[i]);
+    }
+    let shift = floats("translation", 3).unwrap_or_else(|| vec![0.0; 3]);
+    let [qx, qy, qz, qw] = floats("rotation", 4).map_or([0.0, 0.0, 0.0, 1.0], |q| [q[0], q[1], q[2], q[3]]);
+    let size = floats("scale", 3).unwrap_or_else(|| vec![1.0; 3]);
+    // The rotation's columns, each then scaled, with the translation as the last column.
+    let turn = [
+        [1.0 - 2.0 * (qy * qy + qz * qz), 2.0 * (qx * qy + qz * qw), 2.0 * (qx * qz - qy * qw)],
+        [2.0 * (qx * qy - qz * qw), 1.0 - 2.0 * (qx * qx + qz * qz), 2.0 * (qy * qz + qx * qw)],
+        [2.0 * (qx * qz + qy * qw), 2.0 * (qy * qz - qx * qw), 1.0 - 2.0 * (qx * qx + qy * qy)],
+    ];
+    let mut out = IDENTITY;
+    for col in 0..3 {
+        for row in 0..3 {
+            out[col * 4 + row] = turn[col][row] * size[col];
+        }
+        out[12 + col] = shift[col];
+    }
+    out
+}
+
+/// The column-major product `a × b`: `b` applied first, then `a`, as a parent's transform takes its child's.
+fn multiply(a: &[f64; 16], b: &[f64; 16]) -> [f64; 16] {
+    std::array::from_fn(|i| {
+        let (c, row) = (i / 4, i % 4);
+        (0..4).map(|k| a[k * 4 + row] * b[c * 4 + k]).sum()
+    })
+}
+
+/// A point moved by a column-major transform.
+fn transform(m: &[f64; 16], p: [f64; 3]) -> [f64; 3] {
+    std::array::from_fn(|row| m[row] * p[0] + m[4 + row] * p[1] + m[8 + row] * p[2] + m[12 + row])
 }
 
 /// A model as analysis takes it in: its rest-pose mesh and facts, as [`load`] gives them, and its skeleton and clips
@@ -435,6 +566,126 @@ mod tests {
         ];
         for facts in read {
             assert_eq!(facts.get("application"), Some(&Value::from("BambuStudio-01.10.00.00")), "{facts:?}");
+        }
+    }
+
+    /// A one-mesh glTF whose position accessor is `accessor` and whose nodes are `nodes`, the mesh being 0.
+    fn sized(nodes: Value, accessor: Value) -> Map<String, Value> {
+        let mut doc = Map::new();
+        doc.insert("nodes".into(), nodes);
+        doc.insert("meshes".into(), serde_json::json!([{ "primitives": [{ "attributes": { "POSITION": 0 } }] }]));
+        doc.insert("accessors".into(), Value::Array(vec![accessor]));
+        doc
+    }
+
+    /// A unit cube's position accessor, centered on the origin.
+    fn unit_cube() -> Value {
+        serde_json::json!({ "componentType": 5126, "count": 8, "type": "VEC3", "min": [-0.5, -0.5, -0.5], "max": [0.5, 0.5, 0.5] })
+    }
+
+    /// A node's scale sizes what it draws and its translation moves it without changing its size, whether given apart
+    /// or as a matrix.
+    #[test]
+    fn a_models_size_takes_its_nodes_translation_and_scale() {
+        let trs = sized(serde_json::json!([{ "mesh": 0, "translation": [5, -3, 2], "scale": [2, 3, 4] }]), unit_cube());
+        assert_eq!(dimensions(&trs), Some([2.0, 3.0, 4.0]));
+        let matrix = sized(
+            serde_json::json!([{ "mesh": 0, "matrix": [2, 0, 0, 0, 0, 3, 0, 0, 0, 0, 4, 0, 5, -3, 2, 1] }]),
+            unit_cube(),
+        );
+        assert_eq!(dimensions(&matrix), Some([2.0, 3.0, 4.0]));
+    }
+
+    /// A nested node is placed by its parents' transforms as well as its own, and every mesh the scene draws counts:
+    /// here a 1 × 2 × 3 box turned a quarter about Y under a parent scaled by 2, beside a unit cube moved 10 m along X.
+    #[test]
+    fn a_nested_node_is_measured_where_its_parents_put_it() {
+        let half = std::f64::consts::FRAC_1_SQRT_2;
+        let doc = serde_json::json!({
+            "scene": 0,
+            "scenes": [{ "nodes": [0, 2] }],
+            "nodes": [
+                { "scale": [2, 2, 2], "children": [1] },
+                { "mesh": 0, "rotation": [0, half, 0, half] },
+                { "mesh": 1, "translation": [10, 0, 0] },
+                // Not in the scene: it isn't drawn.
+                { "mesh": 1, "translation": [0, 100, 0] },
+            ],
+            "meshes": [
+                { "primitives": [{ "attributes": { "POSITION": 0 } }] },
+                { "primitives": [{ "attributes": { "POSITION": 1 } }] },
+            ],
+            "accessors": [
+                { "componentType": 5126, "count": 8, "type": "VEC3", "min": [0, 0, 0], "max": [1, 2, 3] },
+                unit_cube(),
+            ],
+        });
+        // The box spans x 0..6 (its depth, doubled), y 0..4 and z -2..0; the cube x 9.5..10.5, y and z -0.5..0.5.
+        assert_eq!(dimensions(doc.as_object().unwrap()), Some([10.5, 4.5, 2.5]));
+    }
+
+    /// A quantized model's integer bounds stand for what they're scaled to: a normalized accessor's to 0..1 or -1..1,
+    /// which its node then sizes, and a plain integer accessor's as they are.
+    #[test]
+    fn quantized_positions_are_measured_as_the_numbers_they_stand_for() {
+        let normalized = serde_json::json!({
+            "componentType": 5123, "normalized": true, "count": 8, "type": "VEC3",
+            "min": [0, 0, 0], "max": [65535, 32767.5, 0],
+        });
+        let doc = sized(serde_json::json!([{ "mesh": 0, "scale": [2, 2, 2] }]), normalized);
+        assert_eq!(dimensions(&doc), Some([2.0, 1.0, 0.0]));
+        let signed = serde_json::json!({
+            "componentType": 5120, "normalized": true, "count": 8, "type": "VEC3",
+            "min": [-128, -127, 0], "max": [127, 127, 127],
+        });
+        assert_eq!(dimensions(&sized(serde_json::json!([{ "mesh": 0 }]), signed)), Some([2.0, 2.0, 1.0]));
+        let plain = serde_json::json!({
+            "componentType": 5122, "count": 8, "type": "VEC3", "min": [-10, 0, 0], "max": [10, 5, 1],
+        });
+        let doc = sized(serde_json::json!([{ "mesh": 0, "scale": [0.01, 0.01, 0.01] }]), plain);
+        assert_eq!(dimensions(&doc), Some([0.2, 0.05, 0.01]));
+    }
+
+    /// A document that draws nothing, or whose bounds aren't there, has no size.
+    #[test]
+    fn a_model_without_meshes_has_no_size() {
+        let empty = serde_json::json!({ "asset": { "version": "2.0" } });
+        assert_eq!(dimensions(empty.as_object().unwrap()), None);
+        let bones = serde_json::json!({ "scenes": [{ "nodes": [0] }], "nodes": [{ "children": [1] }, {}] });
+        assert_eq!(dimensions(bones.as_object().unwrap()), None);
+        let unbounded = serde_json::json!({ "componentType": 5126, "count": 8, "type": "VEC3" });
+        assert_eq!(dimensions(&sized(serde_json::json!([{ "mesh": 0 }]), unbounded)), None);
+    }
+
+    /// The size reaches the facts each way a model is read: a glTF counted from its JSON, and a model polysmelt
+    /// builds (an OBJ here), whose positions it gives bounds of its own.
+    #[test]
+    fn facts_carry_the_models_size() {
+        let dir = tempfile::tempdir().unwrap();
+        let floats: [f32; 9] = [0., 0., 0., 1., 0., 0., 0., 2., 0.];
+        let bin: Vec<u8> = floats.iter().flat_map(|f| f.to_le_bytes()).collect();
+        std::fs::write(dir.path().join("t.bin"), &bin).unwrap();
+        let gltf = serde_json::json!({
+            "asset": { "version": "2.0" },
+            "scene": 0,
+            "scenes": [{ "nodes": [0] }],
+            "nodes": [{ "mesh": 0, "scale": [3, 3, 3] }],
+            "meshes": [{ "primitives": [{ "attributes": { "POSITION": 0 } }] }],
+            "buffers": [{ "byteLength": bin.len(), "uri": "t.bin" }],
+            "bufferViews": [{ "buffer": 0, "byteOffset": 0, "byteLength": 36 }],
+            "accessors": [
+                { "bufferView": 0, "componentType": 5126, "count": 3, "type": "VEC3", "min": [0, 0, 0], "max": [1, 2, 0] },
+            ],
+        });
+        let path = dir.path().join("t.gltf");
+        std::fs::write(&path, gltf.to_string()).unwrap();
+        let read = facts(&path, "gltf", dir.path()).unwrap();
+        assert_eq!(read.get("dimensions"), Some(&serde_json::json!([3.0, 6.0, 0.0])), "{read:?}");
+
+        let obj = dir.path().join("t.obj");
+        std::fs::write(&obj, "v 0 0 0\nv 1 0 0\nv 0 2 0.5\nf 1 2 3\n").unwrap();
+        for read in [facts(&obj, "obj", dir.path()).unwrap(), load_rigged(&obj, "obj", dir.path()).unwrap().facts] {
+            assert_eq!(read.get("dimensions"), Some(&serde_json::json!([1.0, 2.0, 0.5])), "{read:?}");
         }
     }
 

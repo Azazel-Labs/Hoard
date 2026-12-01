@@ -9589,6 +9589,10 @@ translation = "กำลังวิเคราะห์สีและลั�
 source = "Finding materials in { $pack }"
 translation = "กำลังค้นหาแมทีเรียลใน { $pack }"
 
+[messages.server-job-measure]
+source = "Measuring the models in { $pack }"
+translation = "กำลังวัดขนาดโมเดลของ { $pack }"
+
 [messages.server-job-read-files]
 source = "Reading the files of { $pack }"
 translation = "กำลังอ่านไฟล์ของ { $pack }"

@@ -5,7 +5,7 @@ members = ["crates/hoard-core", "crates/hoard-unreal", "crates/hoardd", "crates/
 [workspace.package]
 # Hoard's version, and the one place it's set: when a push to main that passes ci has a version no release has yet,
 # auto-release.yml tags that commit vX.Y.Z and releases it. Raise it with `cargo xtask bump patch|minor|major|X.Y.Z`.
-version = "1.18.25"
+version = "2.0.0"
 edition = "2024"
 rust-version = "1.100"
 license = "MIT-0"

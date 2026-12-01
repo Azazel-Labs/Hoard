@@ -6,7 +6,9 @@ use anyhow::Result;
 use rusqlite::Connection;
 
 use super::tag_rows::{Rows, tag_rows};
-use super::{Counts, LIVE, SUPPORTING, SearchQuery, Tree, Words, browsed_folder, chosen_order, kind_facets, words_in};
+use super::{
+    Counts, LIVE, SUPPORTING, SearchQuery, Tree, Words, asked_kinds, browsed_folder, chosen_order, kind_facets, words_in,
+};
 
 /// What a search tells assets apart by, for every asset in the library by its row: its kind and pack, whether it's in
 /// the library rather than the archive, whether it supports another, and where browsing shows it. With these, a
@@ -424,10 +426,11 @@ pub(super) fn search_facts(
         s.tags.iter().map(|t| Rows::of(kept.rows_of(t).iter().map(|&r| i64::from(r)))).collect()
     };
     // A kind or pack no asset has finds nothing (`u16`/`u32::MAX`, which no asset is of).
-    let kind = s
-        .kind
-        .as_deref()
-        .map(|k| facts.kinds.iter().position(|n| n == k).map_or(NO_ASSET, |k| u16::try_from(k).unwrap_or(NO_ASSET)));
+    let kind: Option<Vec<u16>> = asked_kinds(s.kind.as_deref()).map(|ks| {
+        ks.iter()
+            .map(|k| facts.kinds.iter().position(|n| n == k).map_or(NO_ASSET, |k| u16::try_from(k).unwrap_or(NO_ASSET)))
+            .collect()
+    });
     let pack = s.pack.as_deref().map(|p| facts.packs.get(p).copied().unwrap_or(NO_ROW));
     let candidates: Box<dyn Iterator<Item = u32>> = match matched {
         Some(rows) if s.ranked => Box::new(rows.into_iter()),
@@ -450,7 +453,7 @@ pub(super) fn search_facts(
         {
             continue;
         }
-        let of_kind = kind.is_none_or(|kind| kind == k);
+        let of_kind = kind.as_ref().is_none_or(|ks| ks.contains(&k));
         // Kinds count every kind; the rest only the kind asked for. Supporting files count only as hidden ones.
         if s.hide_supporting && flags & SUPPORTS != 0 {
             supporting_hidden += i64::from(of_kind);

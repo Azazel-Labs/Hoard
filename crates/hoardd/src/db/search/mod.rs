@@ -257,6 +257,13 @@ fn music_filter(q: &SearchQuery, f: &mut Filter) {
     }
 }
 
+/// The kinds a search asks for: one (`model`), several a comma apart (`model,animation`, as the mesh explorer asks
+/// when no kind is chosen), or `None` for every kind.
+pub(super) fn asked_kinds(kind: Option<&str>) -> Option<Vec<&str>> {
+    let kinds: Vec<&str> = kind?.split(',').map(str::trim).filter(|k| !k.is_empty()).collect();
+    (!kinds.is_empty()).then_some(kinds)
+}
+
 fn build_filter(q: &SearchQuery, include_kind: bool, look: Option<&LookRank>, tree: &Tree) -> Filter {
     let mut f = Filter { join: String::new(), clauses: Vec::new(), params: Vec::new(), ranked: false, as_found: false };
     let Words { find: fts, without, short, .. } = q.q.as_deref().map_or_else(Words::default, |t| words_in(t, tree));
@@ -289,9 +296,9 @@ fn build_filter(q: &SearchQuery, include_kind: bool, look: Option<&LookRank>, tr
         f.clauses.push("a.id != ?".to_owned());
         f.params.push(SqlValue::Text(id.to_owned()));
     }
-    if include_kind && let Some(kind) = q.kind.as_deref().filter(|k| !k.is_empty()) {
-        f.clauses.push("a.kind = ?".to_owned());
-        f.params.push(SqlValue::Text(kind.to_owned()));
+    if include_kind && let Some(kinds) = asked_kinds(q.kind.as_deref()) {
+        f.clauses.push(format!("a.kind IN ({})", vec!["?"; kinds.len()].join(", ")));
+        f.params.extend(kinds.into_iter().map(|k| SqlValue::Text(k.to_owned())));
     }
     if let Some(pack) = q.pack.as_deref().filter(|p| !p.is_empty()) {
         f.clauses.push("a.pack_id = ?".to_owned());
@@ -424,14 +431,14 @@ fn count(
         w.where_sql()
     ))?;
     let mut rows = stmt.query(params_from_iter(&params))?;
-    let asked = q.kind.as_deref().filter(|k| !k.is_empty());
+    let asked = asked_kinds(q.kind.as_deref());
     let (mut total, mut supporting_hidden) = (0, 0);
     let mut kinds = std::collections::HashMap::<String, i64>::new();
     let mut folders = std::collections::BTreeMap::<String, i64>::new();
     let mut found = Vec::new();
     while let Some(r) = rows.next()? {
         let kind = r.get_ref(0)?.as_str()?;
-        let of_kind = asked.is_none_or(|k| k == kind);
+        let of_kind = asked.as_ref().is_none_or(|ks| ks.contains(&kind));
         let supports = r.get::<_, bool>(1)?;
         let rest = r.get_ref(2)?.as_str()?;
         // Kinds count every kind; the rest only the kind asked for. Supporting files count only as hidden ones.
@@ -506,12 +513,12 @@ fn rank_and_count(
         w.where_sql()
     ))?;
     let mut rows = stmt.query(params_from_iter(&w.params))?;
-    let asked = q.kind.as_deref().filter(|k| !k.is_empty());
+    let asked = asked_kinds(q.kind.as_deref());
     let (mut found, mut supporting_hidden) = (Vec::new(), 0);
     let mut kinds = std::collections::HashMap::<String, i64>::new();
     while let Some(r) = rows.next()? {
         let kind = r.get_ref(1)?.as_str()?;
-        let of_kind = asked.is_none_or(|k| k == kind);
+        let of_kind = asked.as_ref().is_none_or(|ks| ks.contains(&kind));
         // Kinds count every kind; the rest only the kind asked for. Supporting files count only as hidden ones.
         if r.get::<_, bool>(2)? {
             supporting_hidden += i64::from(of_kind);

@@ -225,7 +225,8 @@ function search(d: Data, p: URLSearchParams) {
   for (const k of ['collection', 'project', 'archived', 'favorites', 'imitation']) if (p.get(k) && p.get(k) !== 'false') return empty
   const limit = Math.min(Number(p.get('limit') ?? 60) || 60, 500)
   const offset = Number(p.get('offset') ?? 0) || 0
-  const kind = p.get('kind') ?? ''
+  // One kind, or several a comma apart (the mesh explorer's `model,animation`), as the server reads it.
+  const asked = (p.get('kind') ?? '').split(',').map((k) => k.trim()).filter(Boolean)
   const tags = (p.get('tags') ?? '').split(',').filter(Boolean)
   const pack = p.get('pack')
   const folder = pack ? p.get('folder') : null
@@ -276,7 +277,7 @@ function search(d: Data, p: URLSearchParams) {
       if (s < 0.05) continue
       score.set(a.id, s)
     }
-    const ofKind = !kind || a.kind === kind
+    const ofKind = !asked.length || asked.includes(a.kind)
     const supports = hide && d.supporting.has(a.id)
     const slash = browsing ? rest.indexOf('/') : -1
     if (slash >= 0) {

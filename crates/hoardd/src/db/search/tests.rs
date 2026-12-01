@@ -34,6 +34,34 @@ fn counts_are_kept_until_the_library_changes() {
 }
 
 #[test]
+fn several_kinds_a_comma_apart_find_each_of_them() {
+    let dir = tempfile::tempdir().unwrap();
+    let pool = open(&dir.path().join("hoard.db"), &dir.path().join("backups")).unwrap();
+    let conn = pool.get().unwrap();
+    conn.execute_batch(
+        "INSERT INTO blobs (hash, size, created_at) VALUES ('h', 1, 'x');
+         INSERT INTO packs (id, name, status, created_at) VALUES ('p1', 'Kit', 'ready', 'x');
+         INSERT INTO assets (id, pack_id, blob_hash, path, name, ext, kind, created_at, updated_at) VALUES
+           ('m', 'p1', 'h', 'm.glb', 'm', 'glb', 'model', 'x', 'x'),
+           ('n', 'p1', 'h', 'n.fbx', 'n', 'fbx', 'animation', 'x', 'x'),
+           ('t', 'p1', 'h', 't.png', 't', 'png', 'texture', 'x', 'x');",
+    )
+    .unwrap();
+    let found = |q: SearchQuery| {
+        let found = search(&conn, &q, true).unwrap();
+        let mut ids = found.items.iter().map(|a| a.id.clone()).collect::<Vec<_>>();
+        ids.sort();
+        (ids, found.total, found.kinds.len())
+    };
+    let both = || SearchQuery { kind: Some("model, animation".into()), ..Default::default() };
+    let want = (vec!["m".to_owned(), "n".to_owned()], 2, 3);
+    // The newest first is searched in the facts kept in memory; by name, in SQL. Each kind is still counted.
+    assert_eq!(found(both()), want);
+    assert_eq!(found(SearchQuery { sort: Some("name".into()), ..both() }), want);
+    assert_eq!(found(SearchQuery { kind: Some(",".into()), ..Default::default() }).1, 3, "no kind at all is every kind");
+}
+
+#[test]
 fn tag_rows_put_right_in_place_are_as_if_read_again() {
     let dir = tempfile::tempdir().unwrap();
     let pool = open(&dir.path().join("hoard.db"), &dir.path().join("backups")).unwrap();

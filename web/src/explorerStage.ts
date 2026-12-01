@@ -213,7 +213,10 @@ export class ExplorerStage {
     this.host = host
     this.labelHost = labelHost
     this.opts = opts
-    this.query = { ...query, kind: query.kind === 'animation' ? 'animation' : 'model' }
+    // What the search asks for when it names models or animations; otherwise (nothing searched yet, or another kind)
+    // both, as the explorer stands either up.
+    const kind = query.kind === 'model' || query.kind === 'animation' ? query.kind : 'model,animation'
+    this.query = { ...query, kind }
   }
 
   async start(): Promise<void> {

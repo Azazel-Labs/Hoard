@@ -58,6 +58,9 @@ export function usePanelFit(els: PanelFitElements) {
   })
   /** The panel's width while its edge is being dragged. */
   const detailDrag = ref<number | null>(null)
+  /** The panel's width held while the tile size slider is dragged: the panel otherwise takes what the columns leave,
+   *  so it (and the grid's toolbar, slider and all) would shift under the pointer with every step. */
+  const held = ref<number | null>(null)
   /** With the panel open: the columns to show, their width, and the panel's width. The tiles keep their size; the
    *  grid drops columns to make room. */
   const fit = computed(() => {
@@ -68,7 +71,7 @@ export function usePanelFit(els: PanelFitElements) {
     const n = Math.max(1, Math.floor((space + gap) / (prefs.tile + gap)))
     const col = (space - gap * (n - 1)) / n
     const used = (cols: number) => cols * col + (cols - 1) * gap
-    const want = detailDrag.value ?? prefs.detailWidth
+    const want = detailDrag.value ?? held.value ?? prefs.detailWidth
     if (want === null) {
       // Left alone, the panel takes what's over once enough columns go for it to fit.
       const cols = Math.floor((space - DETAIL_MIN + gap) / (col + gap))
@@ -80,7 +83,7 @@ export function usePanelFit(els: PanelFitElements) {
     if (detail < DETAIL_MIN) return null
     let cols = Math.max(1, Math.floor((space - detail + gap) / (col + gap)))
     // Mid-drag the edge follows the pointer; let go, and it settles on the nearest column so no gap is left over.
-    if (detailDrag.value !== null) return { col, cols, detail }
+    if (detailDrag.value !== null || held.value !== null) return { col, cols, detail }
     if (space - used(cols + 1) >= DETAIL_MIN && space - used(cols + 1) > detail - (col + gap) / 2) cols++
     return { col, cols, detail: Math.floor(space - used(cols)) }
   })
@@ -109,6 +112,12 @@ export function usePanelFit(els: PanelFitElements) {
     handle.addEventListener('pointerup', up)
     handle.addEventListener('pointercancel', up)
   }
+  /** Hold the panel's width while the tile size slider is dragged (from pointer down until it's let go anywhere). */
+  function holdPanel() {
+    held.value = fit.value?.detail ?? null
+    window.addEventListener('pointerup', () => (held.value = null), { once: true })
+    window.addEventListener('pointercancel', () => (held.value = null), { once: true })
+  }
   function resizeBy(e: KeyboardEvent) {
     const delta = e.key === 'ArrowLeft' ? 1 : e.key === 'ArrowRight' ? -1 : 0
     if (e.key === 'Home') prefs.detailWidth = null
@@ -130,5 +139,5 @@ export function usePanelFit(els: PanelFitElements) {
     }
     return s
   })
-  return { isNarrow, detailDrag, fit, startResize, resizeBy, appStyle }
+  return { isNarrow, detailDrag, fit, startResize, resizeBy, holdPanel, appStyle }
 }

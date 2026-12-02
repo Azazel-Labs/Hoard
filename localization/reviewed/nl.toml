@@ -5545,32 +5545,72 @@ source = "Sign in with Epic"
 translation = "Aanmelden met Epic"
 
 [messages.fab-paste]
-source = "Paste Epic’s JSON or authorization code here. Finishing connects this library to your account and starts downloads."
-translation = "Plak hier de JSON of autorisatiecode van Epic. Voltooien koppelt deze bibliotheek aan je account en start downloads."
+source = """
+{ fab-code-invalid }
+
+# reference fab-code-invalid
+Paste the authorizationCode or the JSON from Epic’s sign-in page."""
+translation = """
+{ fab-code-invalid }
+
+# reference fab-code-invalid
+Plak authorizationCode of de JSON van de Epic-aanmeldpagina."""
 
 [messages.fab-pause]
-source = "Pause sync"
-translation = "Synchronisatie pauzeren"
+source = """
+{ upload-cancel }
+
+# reference upload-cancel
+Cancel"""
+translation = """
+{ upload-cancel }
+
+# reference upload-cancel
+Annuleren"""
 
 [messages.fab-signin-failed]
 source = "Epic sign-in failed. Open the sign-in page again for a fresh code."
 translation = "Aanmelden bij Epic mislukt. Open de pagina opnieuw voor een nieuwe code."
 
 [messages.fab-sync]
-source = "Sync now"
-translation = "Nu synchroniseren"
+source = """
+{ store-wizard-open }
+
+# reference store-wizard-open
+Choose items"""
+translation = """
+{ store-wizard-open }
+
+# reference store-wizard-open
+Items kiezen"""
 
 [messages.fab-sync-failed]
-source = "Fab sync could not finish. It will retry; check your connection or sign in again."
-translation = "Fab-synchronisatie niet voltooid. Er volgt een nieuwe poging; controleer je verbinding of meld je opnieuw aan."
+source = """
+{ store-wizard-failed }
+
+# reference store-wizard-failed
+Import could not finish. Check the connection or sign in again."""
+translation = """
+{ store-wizard-failed }
+
+# reference store-wizard-failed
+De import kon niet worden voltooid. Controleer de verbinding of meld je opnieuw aan."""
 
 [messages.fab-title]
-source = "Fab library sync"
-translation = "Fab-bibliotheek synchroniseren"
+source = "Fab"
+translation = "Fab"
 
 [messages.fab-what]
-source = "Automatically import your Fab Unreal library. Native conversion and hoard unreal-worker keep portable assets; Blueprints and levels are skipped."
-translation = "Importeer automatisch je Fab-Unreal-bibliotheek. Native conversie en hoard unreal-worker behouden bruikbare assets; Blueprints en levels worden overgeslagen."
+source = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
+translation = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+Kies items voor een eenmalige import. Nieuwe items zijn standaard geselecteerd. Hoard onthoudt eerdere imports, ook na verwijderen of afmelden. Niets wordt automatisch gesynchroniseerd."""
 
 [messages.folders-browse]
 source = "Browse…"
@@ -8208,24 +8248,30 @@ source = """
 { fab-what }
 
 # reference fab-what
-Automatically import your Fab Unreal library. Native conversion and hoard unreal-worker keep portable assets; Blueprints and levels are skipped."""
+{ store-wizard-help }
+
+# reference store-wizard-help
+Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
 translation = """
 { fab-what }
 
 # reference fab-what
-Importeer automatisch je Fab-Unreal-bibliotheek. Native conversie en hoard unreal-worker behouden bruikbare assets; Blueprints en levels worden overgeslagen."""
+{ store-wizard-help }
+
+# reference store-wizard-help
+Kies items voor een eenmalige import. Nieuwe items zijn standaard geselecteerd. Hoard onthoudt eerdere imports, ook na verwijderen of afmelden. Niets wordt automatisch gesynchroniseerd."""
 
 [messages.news-fab-sync-title]
 source = """
 { fab-title }
 
 # reference fab-title
-Fab library sync"""
+Fab"""
 translation = """
 { fab-title }
 
 # reference fab-title
-Fab-bibliotheek synchroniseren"""
+Fab"""
 
 [messages.news-got-it]
 source = "Got it"
@@ -8326,6 +8372,30 @@ translation = "Onlangs gezien"
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"
 translation = "Nieuwe dingen niet meer aanwijzen"
+
+[messages.news-store-import-body]
+source = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
+translation = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+Kies items voor een eenmalige import. Nieuwe items zijn standaard geselecteerd. Hoard onthoudt eerdere imports, ook na verwijderen of afmelden. Niets wordt automatisch gesynchroniseerd."""
+
+[messages.news-store-import-title]
+source = """
+{ store-wizard-open }
+
+# reference store-wizard-open
+Choose items"""
+translation = """
+{ store-wizard-open }
+
+# reference store-wizard-open
+Items kiezen"""
 
 [messages.news-store-sync-body]
 source = "Import itch.io purchases, Poly Haven and ambientCG catalogs, BlenderKit bookmarks, and downloaded Unity packages from Settings → Adding."
@@ -12351,6 +12421,70 @@ translation = "{ $count } zonder tags"
 source = "Updating…"
 translation = "Bijwerken…"
 
+[messages.store-phase-catalog]
+source = "Reading the library…"
+translation = "Bibliotheek lezen…"
+
+[messages.store-phase-download]
+source = "Downloading…"
+translation = "Downloaden…"
+
+[messages.store-phase-extract]
+source = "Unpacking…"
+translation = "Uitpakken…"
+
+[messages.store-phase-inspect]
+source = "Checking portable assets…"
+translation = "Overdraagbare assets controleren…"
+
+[messages.store-wizard-back]
+source = "Back"
+translation = "Terug"
+
+[messages.store-wizard-failed]
+source = "Import could not finish. Check the connection or sign in again."
+translation = "De import kon niet worden voltooid. Controleer de verbinding of meld je opnieuw aan."
+
+[messages.store-wizard-force]
+source = "Reimport the selected previous imports: replace all their existing assets and asset edits, and restore deleted files."
+translation = "Geselecteerde eerdere imports opnieuw importeren: vervang al hun assets en bewerkingen en herstel verwijderde bestanden."
+
+[messages.store-wizard-fresh]
+source = "New"
+translation = "Nieuw"
+
+[messages.store-wizard-help]
+source = "Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."
+translation = "Kies items voor een eenmalige import. Nieuwe items zijn standaard geselecteerd. Hoard onthoudt eerdere imports, ook na verwijderen of afmelden. Niets wordt automatisch gesynchroniseerd."
+
+[messages.store-wizard-import]
+source = "Import selected"
+translation = "Selectie importeren"
+
+[messages.store-wizard-known]
+source = "Previously imported"
+translation = "Eerder geïmporteerd"
+
+[messages.store-wizard-more]
+source = "Show more"
+translation = "Meer tonen"
+
+[messages.store-wizard-new]
+source = "Select new"
+translation = "Nieuwe selecteren"
+
+[messages.store-wizard-open]
+source = "Choose items"
+translation = "Items kiezen"
+
+[messages.store-wizard-progress]
+source = "{ $bytes } KiB · { $seconds } s · { $files } / { $total }"
+translation = "{ $bytes } KiB · { $seconds } s · { $files } / { $total }"
+
+[messages.store-wizard-review]
+source = "Review import"
+translation = "Import controleren"
+
 [messages.storefiles-built-in]
 source = "Built in"
 translation = "Ingebouwd"
@@ -12568,8 +12702,16 @@ source = "Import your bookmarked models and HDRIs using your BlenderKit API key.
 translation = "Importeer je opgeslagen modellen en HDRI’s met je BlenderKit-API-sleutel. Betaalde assets vereisen toegang via je account; scènes en procedurele materialen worden overgeslagen."
 
 [messages.stores-catalog]
-source = "Sync this public catalog automatically. Choose asset types and a maximum resolution before starting downloads."
-translation = "Synchroniseer deze openbare catalogus automatisch. Kies assettypen en een maximale resolutie voordat je downloads start."
+source = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
+translation = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+Kies items voor een eenmalige import. Nieuwe items zijn standaard geselecteerd. Hoard onthoudt eerdere imports, ook na verwijderen of afmelden. Niets wordt automatisch gesynchroniseerd."""
 
 [messages.stores-connect-failed]
 source = "Could not connect. Check your API key and network connection."
@@ -12584,16 +12726,32 @@ source = "Import owned itch.io asset packs using your API key. Games and tools a
 translation = "Importeer itch.io-assetpakketten die je bezit met je API-sleutel. Games en hulpmiddelen worden overgeslagen."
 
 [messages.stores-start]
-source = "Start importing"
-translation = "Importeren starten"
+source = """
+{ settings-ai-connect }
+
+# reference settings-ai-connect
+Connect"""
+translation = """
+{ settings-ai-connect }
+
+# reference settings-ai-connect
+Verbinden"""
 
 [messages.stores-sync-failed]
-source = "Sync could not finish. Check the connection or reconnect the store; Hoard will retry."
-translation = "Synchronisatie kon niet worden voltooid. Controleer de verbinding of verbind de winkel opnieuw; Hoard probeert het opnieuw."
+source = """
+{ store-wizard-failed }
+
+# reference store-wizard-failed
+Import could not finish. Check the connection or sign in again."""
+translation = """
+{ store-wizard-failed }
+
+# reference store-wizard-failed
+De import kon niet worden voltooid. Controleer de verbinding of meld je opnieuw aan."""
 
 [messages.stores-unity]
-source = "Import downloaded .unitypackage files from Unity’s Asset Store cache. Download purchases in Unity first; Hoard checks this folder every five minutes and keeps usable assets."
-translation = "Importeer gedownloade .unitypackage-bestanden uit de cache van Unity Asset Store. Download aankopen eerst in Unity; Hoard controleert deze map elke vijf minuten en behoudt bruikbare assets."
+source = "Import .unitypackage files downloaded with Unity. Choose the Asset Store cache folder on the machine running Hoard."
+translation = "Importeer .unitypackage-bestanden die met Unity zijn gedownload. Kies de Asset Store-cachemap op de computer waarop Hoard draait."
 
 [messages.tag-accept]
 source = "Keep tag { $tag }"

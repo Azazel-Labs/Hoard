@@ -1,6 +1,7 @@
-//! Optional account/catalog sync. Imports are library-wide administrator settings.
+//! Manual store imports. Saved connections and history belong to the shared library.
 mod http;
 mod providers;
+pub(crate) mod wizard;
 
 use crate::{
     AppState,
@@ -83,7 +84,6 @@ struct Account {
     connected: bool,
     enabled: bool,
     options: Options,
-    next_sync: i64,
     last_sync: Option<String>,
     running: bool,
     current: Option<String>,
@@ -94,6 +94,8 @@ struct Account {
     failed: usize,
     problem: Option<String>,
     items: BTreeMap<String, Imported>,
+    selection: wizard::Selection,
+    results: Vec<wizard::Outcome>,
 }
 #[derive(Clone, Serialize, Deserialize)]
 struct Imported {
@@ -107,9 +109,6 @@ fn cancel(store: Store) {
     if let Some(old) = tokens.insert(store, CancellationToken::new()) {
         old.cancel();
     }
-}
-fn now() -> i64 {
-    time::OffsetDateTime::now_utc().unix_timestamp()
 }
 fn load(c: &Connection, store: Store) -> Result<Account> {
     let value: Option<String> =
@@ -158,7 +157,7 @@ fn view(store: Store, a: &Account) -> Value {
         options.folder = providers::unity_default();
     }
     json!({"id":store, "name":store.name(), "connected":a.connected, "enabled":a.enabled,
-        "options":options, "running":a.running, "current":a.current, "done":a.done, "total":a.total,
+        "results":a.results, "progress":wizard::view(store.id()), "options":options, "running":a.running, "current":a.current, "done":a.done, "total":a.total,
         "last_sync":a.last_sync, "imported":a.imported, "skipped":a.skipped, "failed":a.failed, "problem":a.problem})
 }
 pub(crate) fn operations() -> Vec<crate::catalog::Operation> {
@@ -166,7 +165,8 @@ pub(crate) fn operations() -> Vec<crate::catalog::Operation> {
     vec![
         Admin.get("/api/admin/stores", status).named("get_store_sync", "Account and catalog import progress; credentials are never returned."),
         Admin.post("/api/admin/stores/{store}/connect", connect).named("connect_store", "Connect itch.io or BlenderKit with an API key, enable a public catalog, or import a Unity cache folder.").limit(16384).for_people("store credentials and local folders are entered by the person using Hoard"),
-        Admin.post("/api/admin/stores/{store}/sync", sync_now).named("sync_store", "Resume automatic store imports and check for updates now."),
+        Admin.post("/api/admin/stores/{store}/library", library).named("store_library", "List available items with prior import hints; does not download assets."),
+        Admin.post("/api/admin/stores/{store}/import", sync_now).named("import_store", "Import only the selected items, optionally replacing explicitly selected prior imports.").limit(4 << 20),
         Admin.post("/api/admin/stores/{store}/pause", pause).named("pause_store", "Stop store downloads; imported packs stay."),
         Admin.delete("/api/admin/stores/{store}", disconnect).named("disconnect_store", "Forget this connection; imported packs stay.").for_people("disconnecting a store is for the person using it"),
     ]
@@ -203,6 +203,9 @@ async fn connect(
         return Err(AppError::bad_request(tr!("stores-invalid")));
     }
     input.token = input.token.trim().to_owned();
+    if input.token.is_empty() && store.needs_token() {
+        input.token = read(&state, store).await?.token;
+    }
     if store.needs_token()
         && (input.token.is_empty() || input.token.len() > 8192 || input.token.chars().any(char::is_whitespace))
     {
@@ -237,7 +240,7 @@ async fn connect(
                 generation: uuid::Uuid::new_v4().to_string(),
                 token: input.token,
                 connected: true,
-                enabled: true,
+                enabled: false,
                 options: input.options,
                 items: old.items,
                 ..Account::default()
@@ -249,33 +252,63 @@ async fn connect(
     .await?;
     status(State(state)).await
 }
-async fn sync_now(State(state): State<AppState>, Path(store): Path<Store>) -> ApiResult<Json<Value>> {
+async fn library(State(state): State<AppState>, Path(store): Path<Store>) -> ApiResult<Json<Value>> {
+    let a = read(&state, store).await?;
+    if !a.connected || a.enabled || a.running {
+        return Err(AppError::bad_request(tr!("stores-sync-failed")));
+    }
+    let items = providers::library(store, &a.token, &a.options)
+        .await
+        .map_err(|_| AppError::bad_request(tr!("stores-sync-failed")))?;
+    let entries = db::call(&state.pool, move |c| {
+        wizard::entries(
+            c,
+            store.id(),
+            items.into_iter().map(|i| {
+                let receipt = a.items.get(&i.id).map(|p| wizard::Receipt { pack: p.pack.clone() });
+                (i.id, i.title, receipt)
+            }),
+        )
+    })
+    .await?;
+    Ok(Json(json!(entries)))
+}
+async fn sync_now(
+    State(state): State<AppState>,
+    Path(store): Path<Store>,
+    Json(selection): Json<wizard::Selection>,
+) -> ApiResult<Json<Value>> {
+    selection.validate().map_err(|e| AppError::bad_request(e.to_string()))?;
     let _control = CONTROL.lock().await;
     db::call(&state.pool, move |c| {
-        let tx = db::transaction(c, "stores::mod::sync_now")?;
+        let tx = db::transaction(c, "stores::select")?;
         let mut a = load(&tx, store)?;
-        ensure!(a.connected, tr!("stores-connect-failed"));
+        ensure!(a.connected && !a.enabled && !a.running, "store is disconnected or busy");
+        a.generation = uuid::Uuid::new_v4().to_string();
         a.enabled = true;
-        if !a.running {
-            a.next_sync = 0;
-        }
+        a.selection = selection;
+        a.problem = None;
         save(&tx, store, &a)?;
         tx.commit()?;
         Ok(())
     })
     .await?;
+    cancel(store);
     status(State(state)).await
 }
 async fn pause(State(state): State<AppState>, Path(store): Path<Store>) -> ApiResult<Json<Value>> {
     let _control = CONTROL.lock().await;
     cancel(store);
     db::call(&state.pool, move |c| {
-        let mut a = load(c, store)?;
+        let tx = db::transaction(c, "stores::pause")?;
+        let mut a = load(&tx, store)?;
         a.enabled = false;
         a.running = false;
         a.current = None;
         a.generation = uuid::Uuid::new_v4().to_string();
-        save(c, store, &a)
+        save(&tx, store, &a)?;
+        tx.commit()?;
+        Ok(())
     })
     .await?;
     status(State(state)).await
@@ -288,7 +321,14 @@ async fn disconnect(
     who.person()?;
     let _control = CONTROL.lock().await;
     cancel(store);
-    db::call(&state.pool, move |c| save(c, store, &Account::default())).await?;
+    db::call(&state.pool, move |c| {
+        let tx = db::transaction(c, "stores::disconnect")?;
+        let old = load(&tx, store)?;
+        save(&tx, store, &Account { items: old.items, ..Account::default() })?;
+        tx.commit()?;
+        Ok(())
+    })
+    .await?;
     status(State(state)).await
 }
 
@@ -300,9 +340,11 @@ pub(crate) fn keep_synced(state: &AppState) {
 async fn worker(state: AppState, store: Store) {
     if let Ok(a) = read(&state, store).await {
         let _ = change(&state, store, a.generation, |a| {
-            if a.running {
-                a.next_sync = 0;
+            if a.enabled || a.running {
+                a.problem = Some(tr!("upload-interrupted"));
             }
+            a.enabled = false;
+            a.selection = wizard::Selection::default();
             a.running = false;
             a.current = None;
         })
@@ -312,7 +354,7 @@ async fn worker(state: AppState, store: Store) {
         tokio::time::sleep(Duration::from_secs(3)).await;
         let control = CONTROL.lock().await;
         let Ok(mut a) = read(&state, store).await else { continue };
-        if !a.connected || !a.enabled || a.next_sync > now() {
+        if !a.connected || !a.enabled || a.selection.items.is_empty() {
             continue;
         }
         let token = CANCEL.lock().unwrap_or_else(PoisonError::into_inner).entry(store).or_default().clone();
@@ -325,6 +367,7 @@ async fn worker(state: AppState, store: Store) {
             a.skipped = 0;
             a.failed = 0;
             a.problem = None;
+            a.results.clear();
         })
         .await
         .is_err()
@@ -332,20 +375,15 @@ async fn worker(state: AppState, store: Store) {
             continue;
         }
         drop(control);
-        let result = run(&state, store, &mut a, &token).await;
+        wizard::start(store.id());
+        let result = wizard::STORE.scope(store.id().to_owned(), run(&state, store, &mut a, &token)).await;
         let canceled = token.is_cancelled(); // spelling: allow (Tokio API)
         let failed = result.is_err() && !canceled;
         let _ = change(&state, store, a.generation, move |a| {
             a.running = false;
             a.current = None;
-            a.next_sync = now()
-                + if failed || a.failed > 0 {
-                    900
-                } else if store == Store::Unity {
-                    300
-                } else {
-                    6 * 3600
-                };
+            a.enabled = false;
+            a.selection = wizard::Selection::default();
             if failed {
                 a.problem = Some(tr!("stores-sync-failed"));
             }
@@ -358,31 +396,54 @@ async fn worker(state: AppState, store: Store) {
 }
 async fn run(state: &AppState, store: Store, a: &mut Account, cancel: &CancellationToken) -> Result<()> {
     let items = tokio::select! { () = cancel.cancelled() => bail!("canceled"), r = providers::library(store, &a.token, &a.options) => r? }; // spelling: allow (Tokio API)
-    let total = items.len();
+    let items: BTreeMap<_, _> = items.into_iter().map(|i| (i.id.clone(), i)).collect();
+    let selected = a.selection.clone();
+    let total = selected.items.len();
     change(state, store, a.generation.clone(), move |a| a.total = total).await?;
-    for (index, item) in items.into_iter().enumerate() {
+    for (index, id) in selected.items.iter().enumerate() {
+        let item = items.get(id);
         ensure!(!cancel.is_cancelled(), "canceled"); // spelling: allow (Tokio API)
-        let title = item.title.clone();
+        let title = item.map_or_else(|| id.clone(), |i| i.title.clone());
         change(state, store, a.generation.clone(), move |a| {
-            a.current = Some(title);
+            a.current = Some(title.clone());
             a.done = index;
         })
         .await?;
-        let result = import(state, store, a, &item, cancel).await;
+        wizard::phase("download");
+        let result = match item {
+            Some(item) => import(state, store, a, item, cancel, selected.force(id)).await,
+            None => Err(anyhow::anyhow!("item is no longer available")),
+        };
         ensure!(!cancel.is_cancelled(), "canceled"); // spelling: allow (Tokio API)
         let (imported, skipped, failed) = match result {
             Ok(true) => (1, 0, 0),
             Ok(false) => (0, 1, 0),
             Err(_) => {
-                tracing::warn!(store = store.id(), item = %item.id, "Store item could not be imported");
+                tracing::warn!(issue_scope = "library", store = store.id(), item = %id, "Store item could not be imported");
                 (0, 0, 1)
             }
         };
+        let outcome = wizard::Outcome {
+            id: id.clone(),
+            title: item.map_or_else(|| id.clone(), |i| i.title.clone()),
+            state: if failed > 0 {
+                "failed"
+            } else if imported > 0 {
+                "queued"
+            } else {
+                "skipped"
+            }
+            .into(),
+        };
         change(state, store, a.generation.clone(), move |a| {
             a.done = index + 1;
+            a.results.push(outcome);
             a.imported += imported;
             a.skipped += skipped;
             a.failed += failed;
+            if failed > 0 {
+                a.problem = Some(tr!("stores-sync-failed"));
+            }
         })
         .await?;
     }
@@ -394,7 +455,14 @@ async fn import(
     a: &mut Account,
     item: &providers::Item,
     cancel: &CancellationToken,
+    force: bool,
 ) -> Result<bool> {
+    let key = format!("{}:{}", store.id(), item.id);
+    let id = item.id.clone();
+    let previous = db::call(&state.pool, move |c| wizard::previous(c, store.id(), &id)).await?;
+    if !force && (a.items.contains_key(&item.id) || previous.is_some()) {
+        return Ok(false);
+    }
     let item = tokio::select! { () = cancel.cancelled() => bail!("canceled"), r = providers::resolve(store, &a.token, item) => r? }; // spelling: allow (Tokio API)
     let item = &item;
     let variant = if matches!(store, Store::Itch | Store::Unity) {
@@ -403,28 +471,7 @@ async fn import(
         format!(":{}:{}:{}:{}", a.options.resolution, a.options.models, a.options.materials, a.options.hdris)
     };
     let revision = format!("{}:r1:native-r{}{variant}", item.revision, hoard_unreal::convert::REVISION);
-    if let Some(previous) = a.items.get(&item.id).filter(|p| p.revision == revision) {
-        let pack = previous.pack.clone();
-        if db::call(&state.pool, move |c| {
-            Ok(match pack {
-                Some(p) => db::get_pack(c, &p)?.is_some(),
-                None => true,
-            })
-        })
-        .await?
-        {
-            return Ok(false);
-        }
-    }
-    let key = format!("{}:{}", store.id(), item.id);
-    let key2 = key.clone();
-    let rev2 = revision.clone();
-    let exists = db::call(&state.pool, move |c| Ok(c.query_row(
-        "SELECT EXISTS(SELECT 1 FROM packs p JOIN settings s ON s.key='store_pack:' || p.id WHERE json_extract(s.value,'$.item')=?1 AND json_extract(s.value,'$.revision')=?2)",
-        rusqlite::params![key2, rev2], |r| r.get::<_,bool>(0))?)).await?;
-    if exists {
-        return Ok(false);
-    }
+    let replacement = a.items.get(&item.id).and_then(|p| p.pack.clone()).or(previous);
     let pack = uuid::Uuid::new_v4().to_string();
     let staging = state.cfg.staging_dir().join(&pack);
     tokio::fs::create_dir_all(&staging).await?;
@@ -438,6 +485,7 @@ async fn import(
             tokio::select! { () = cancel.cancelled() => bail!("canceled"), r = providers::download(store, &a.token, &a.options, item, &staging, max) => r? }; // spelling: allow (Tokio API)
         }
         ensure!(!cancel.is_cancelled(), "canceled"); // spelling: allow (Tokio API)
+        wizard::phase("extract");
         let dir = staging.clone();
         let pid = pack.clone();
         // Wait for blocking extraction to finish before removing its directory on cancellation.
@@ -454,7 +502,7 @@ async fn import(
         }
     };
     let entry = Imported { revision, pack: (kept > 0).then(|| pack.clone()) };
-    let entry2 = entry.clone();
+    let mut entry2 = entry.clone();
     let id = item.id.clone();
     let generation = a.generation.clone();
     let title = item.title.clone();
@@ -465,22 +513,32 @@ async fn import(
         let mut account = load(&tx, store)?;
         ensure!(account.generation == generation && account.enabled, "store sync stopped");
         if kept > 0 {
-            tx.execute(
+            let replacing = wizard::replacement(&tx, replacement.as_deref())?;
+            let target = replacing.as_deref().unwrap_or(&pack);
+            if replacing.is_none() {
+                tx.execute(
                 "INSERT INTO packs(id,name,status,source,files_total,created_at) VALUES (?1,?2,'ingesting',?3,?4,?5)",
                 rusqlite::params![pack, title, key, kept as i64, db::now()],
             )?;
+                tx.execute(
+                    "INSERT INTO pack_context(pack_id,store,store_url,store_text) VALUES (?1,?2,?3,?4)",
+                    rusqlite::params![pack, store.name(), url, description],
+                )?;
+            }
             tx.execute(
-                "INSERT INTO pack_context(pack_id,store,store_url,store_text) VALUES (?1,?2,?3,?4)",
-                rusqlite::params![pack, store.name(), url, description],
-            )?;
-            tx.execute(
-                "INSERT INTO settings(key,value) VALUES (?1,?2)",
+                "INSERT INTO settings(key,value) VALUES (?1,?2) ON CONFLICT(key) DO UPDATE SET value=excluded.value",
                 [
-                    format!("store_pack:{pack}"),
+                    format!("store_pack:{target}"),
                     json!({"item":key,"revision":entry2.revision,"store":store}).to_string(),
                 ],
             )?;
-            db::enqueue(&tx, crate::jobs::INGEST, Some(&pack), &json!({"auto_name":false}))?;
+            db::enqueue(
+                &tx,
+                crate::jobs::INGEST,
+                Some(target),
+                &json!({"auto_name":false,"from":pack,"store_replace":replacing.is_some()}),
+            )?;
+            entry2.pack = Some(target.to_owned());
         }
         account.items.insert(id, entry2);
         save(&tx, store, &account)?;
@@ -492,7 +550,7 @@ async fn import(
         tokio::fs::remove_dir_all(&staging).await.ok();
     }
     committed?;
-    a.items.insert(item.id.clone(), entry);
+    a.items = read(state, store).await?.items;
     state.wake.notify_one();
     Ok(kept > 0)
 }
@@ -652,23 +710,39 @@ mod tests {
         let items = providers::library(Store::Unity, "", &account.options).await.unwrap();
         assert_eq!(items.len(), 1);
         let token = CancellationToken::new();
-        assert!(import(&state, Store::Unity, &mut account, &items[0], &token).await.unwrap());
-        assert!(!import(&state, Store::Unity, &mut account, &items[0], &token).await.unwrap());
+        assert!(import(&state, Store::Unity, &mut account, &items[0], &token, false).await.unwrap());
+        assert!(!import(&state, Store::Unity, &mut account, &items[0], &token, false).await.unwrap());
+        let old_pack = account.items[&items[0].id].pack.clone().unwrap();
+        let mut updated = items[0].clone();
+        updated.revision = "new upstream version".into();
+        assert!(!import(&state, Store::Unity, &mut account, &updated, &token, false).await.unwrap());
+        // A selected reimport waits for the old pack's work instead of racing its conversion jobs.
+        assert!(import(&state, Store::Unity, &mut account, &items[0], &token, true).await.is_err());
+        state.pool.get().unwrap().execute("UPDATE jobs SET status='done'", []).unwrap();
+        assert!(import(&state, Store::Unity, &mut account, &items[0], &token, true).await.unwrap());
+        assert_eq!(account.items[&items[0].id].pack.as_deref(), Some(old_pack.as_str()));
         // A reconnect loses in-memory history, but the durable pack marker still prevents duplication.
         account.items.clear();
-        assert!(!import(&state, Store::Unity, &mut account, &items[0], &token).await.unwrap());
+        assert!(!import(&state, Store::Unity, &mut account, &items[0], &token, false).await.unwrap());
         let mut fresh = items[0].clone();
         fresh.id = "another-package".into();
         save(&state.pool.get().unwrap(), Store::Unity, &Account::default()).unwrap();
-        assert!(import(&state, Store::Unity, &mut account, &fresh, &token).await.is_err());
+        assert!(import(&state, Store::Unity, &mut account, &fresh, &token, false).await.is_err());
         assert!(source.is_file());
         let conn = state.pool.get().unwrap();
         assert_eq!(conn.query_row("SELECT COUNT(*) FROM packs", [], |r| r.get::<_, i64>(0)).unwrap(), 1);
-        assert_eq!(std::fs::read_dir(state.cfg.staging_dir()).unwrap().count(), 1);
+        assert_eq!(std::fs::read_dir(state.cfg.staging_dir()).unwrap().count(), 2);
         // A canceled attempt never creates a pack, even if its original account is connected again.
         save(&conn, Store::Unity, &account).unwrap();
         token.cancel();
-        assert!(import(&state, Store::Unity, &mut account, &fresh, &token).await.is_err());
+        assert!(import(&state, Store::Unity, &mut account, &fresh, &token, false).await.is_err());
         assert_eq!(conn.query_row("SELECT COUNT(*) FROM packs", [], |r| r.get::<_, i64>(0)).unwrap(), 1);
+        drop(conn);
+        let mut conn = state.pool.get().unwrap();
+        db::delete_pack(&mut conn, &old_pack).unwrap();
+        let token = CancellationToken::new();
+        assert!(!import(&state, Store::Unity, &mut account, &items[0], &token, false).await.unwrap());
+        assert!(import(&state, Store::Unity, &mut account, &items[0], &token, true).await.unwrap());
+        assert_ne!(account.items[&items[0].id].pack.as_deref(), Some(old_pack.as_str()));
     }
 }

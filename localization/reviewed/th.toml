@@ -5400,32 +5400,72 @@ source = "Sign in with Epic"
 translation = "เข้าสู่ระบบด้วย Epic"
 
 [messages.fab-paste]
-source = "Paste Epic’s JSON or authorization code here. Finishing connects this library to your account and starts downloads."
-translation = "วาง JSON หรือรหัสอนุญาตของ Epic ที่นี่ เมื่อเสร็จสิ้นจะเชื่อมคลังนี้กับบัญชีของคุณและเริ่มดาวน์โหลด"
+source = """
+{ fab-code-invalid }
+
+# reference fab-code-invalid
+Paste the authorizationCode or the JSON from Epic’s sign-in page."""
+translation = """
+{ fab-code-invalid }
+
+# reference fab-code-invalid
+วาง authorizationCode หรือ JSON จากหน้าเข้าสู่ระบบ Epic"""
 
 [messages.fab-pause]
-source = "Pause sync"
-translation = "พักการซิงค์"
+source = """
+{ upload-cancel }
+
+# reference upload-cancel
+Cancel"""
+translation = """
+{ upload-cancel }
+
+# reference upload-cancel
+ยกเลิก"""
 
 [messages.fab-signin-failed]
 source = "Epic sign-in failed. Open the sign-in page again for a fresh code."
 translation = "เข้าสู่ระบบ Epic ไม่สำเร็จ เปิดหน้าเข้าสู่ระบบอีกครั้งเพื่อรับรหัสใหม่"
 
 [messages.fab-sync]
-source = "Sync now"
-translation = "ซิงค์ตอนนี้"
+source = """
+{ store-wizard-open }
+
+# reference store-wizard-open
+Choose items"""
+translation = """
+{ store-wizard-open }
+
+# reference store-wizard-open
+เลือกรายการ"""
 
 [messages.fab-sync-failed]
-source = "Fab sync could not finish. It will retry; check your connection or sign in again."
-translation = "ซิงค์ Fab ไม่เสร็จสมบูรณ์ จะลองอีกครั้ง โปรดตรวจสอบการเชื่อมต่อหรือเข้าสู่ระบบใหม่"
+source = """
+{ store-wizard-failed }
+
+# reference store-wizard-failed
+Import could not finish. Check the connection or sign in again."""
+translation = """
+{ store-wizard-failed }
+
+# reference store-wizard-failed
+นำเข้าไม่สำเร็จ ตรวจสอบการเชื่อมต่อหรือเข้าสู่ระบบอีกครั้ง"""
 
 [messages.fab-title]
-source = "Fab library sync"
-translation = "ซิงค์คลัง Fab"
+source = "Fab"
+translation = "Fab"
 
 [messages.fab-what]
-source = "Automatically import your Fab Unreal library. Native conversion and hoard unreal-worker keep portable assets; Blueprints and levels are skipped."
-translation = "นำเข้าคลัง Unreal ของคุณจาก Fab โดยอัตโนมัติ การแปลงในตัวและ hoard unreal-worker จะเก็บแอสเซ็ตที่ใช้ข้ามระบบได้ และข้าม Blueprint กับเลเวล"
+source = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
+translation = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+เลือกรายการเพื่อนำเข้าครั้งเดียว รายการใหม่จะถูกเลือกไว้ให้ Hoard จำประวัติการนำเข้าแม้จะลบหรือออกจากระบบแล้ว ไม่มีการซิงค์อัตโนมัติ"""
 
 [messages.folders-browse]
 source = "Browse…"
@@ -8004,24 +8044,30 @@ source = """
 { fab-what }
 
 # reference fab-what
-Automatically import your Fab Unreal library. Native conversion and hoard unreal-worker keep portable assets; Blueprints and levels are skipped."""
+{ store-wizard-help }
+
+# reference store-wizard-help
+Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
 translation = """
 { fab-what }
 
 # reference fab-what
-นำเข้าคลัง Unreal ของคุณจาก Fab โดยอัตโนมัติ การแปลงในตัวและ hoard unreal-worker จะเก็บแอสเซ็ตที่ใช้ข้ามระบบได้ และข้าม Blueprint กับเลเวล"""
+{ store-wizard-help }
+
+# reference store-wizard-help
+เลือกรายการเพื่อนำเข้าครั้งเดียว รายการใหม่จะถูกเลือกไว้ให้ Hoard จำประวัติการนำเข้าแม้จะลบหรือออกจากระบบแล้ว ไม่มีการซิงค์อัตโนมัติ"""
 
 [messages.news-fab-sync-title]
 source = """
 { fab-title }
 
 # reference fab-title
-Fab library sync"""
+Fab"""
 translation = """
 { fab-title }
 
 # reference fab-title
-ซิงค์คลัง Fab"""
+Fab"""
 
 [messages.news-got-it]
 source = "Got it"
@@ -8121,6 +8167,30 @@ translation = "เห็นเมื่อเร็ว ๆ นี้"
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"
 translation = "หยุดชี้สิ่งใหม่"
+
+[messages.news-store-import-body]
+source = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
+translation = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+เลือกรายการเพื่อนำเข้าครั้งเดียว รายการใหม่จะถูกเลือกไว้ให้ Hoard จำประวัติการนำเข้าแม้จะลบหรือออกจากระบบแล้ว ไม่มีการซิงค์อัตโนมัติ"""
+
+[messages.news-store-import-title]
+source = """
+{ store-wizard-open }
+
+# reference store-wizard-open
+Choose items"""
+translation = """
+{ store-wizard-open }
+
+# reference store-wizard-open
+เลือกรายการ"""
 
 [messages.news-store-sync-body]
 source = "Import itch.io purchases, Poly Haven and ambientCG catalogs, BlenderKit bookmarks, and downloaded Unity packages from Settings → Adding."
@@ -12092,6 +12162,70 @@ translation = "ไม่มีแท็ก { $count } รายการ"
 source = "Updating…"
 translation = "กำลังอัปเดต…"
 
+[messages.store-phase-catalog]
+source = "Reading the library…"
+translation = "กำลังอ่านคลัง…"
+
+[messages.store-phase-download]
+source = "Downloading…"
+translation = "กำลังดาวน์โหลด…"
+
+[messages.store-phase-extract]
+source = "Unpacking…"
+translation = "กำลังแตกไฟล์…"
+
+[messages.store-phase-inspect]
+source = "Checking portable assets…"
+translation = "กำลังตรวจสอบแอสเซ็ตที่ใช้งานข้ามระบบได้…"
+
+[messages.store-wizard-back]
+source = "Back"
+translation = "ย้อนกลับ"
+
+[messages.store-wizard-failed]
+source = "Import could not finish. Check the connection or sign in again."
+translation = "นำเข้าไม่สำเร็จ ตรวจสอบการเชื่อมต่อหรือเข้าสู่ระบบอีกครั้ง"
+
+[messages.store-wizard-force]
+source = "Reimport the selected previous imports: replace all their existing assets and asset edits, and restore deleted files."
+translation = "นำเข้ารายการเดิมที่เลือกอีกครั้ง โดยแทนที่แอสเซ็ตและการแก้ไขทั้งหมด และกู้คืนไฟล์ที่ลบไป"
+
+[messages.store-wizard-fresh]
+source = "New"
+translation = "ใหม่"
+
+[messages.store-wizard-help]
+source = "Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."
+translation = "เลือกรายการเพื่อนำเข้าครั้งเดียว รายการใหม่จะถูกเลือกไว้ให้ Hoard จำประวัติการนำเข้าแม้จะลบหรือออกจากระบบแล้ว ไม่มีการซิงค์อัตโนมัติ"
+
+[messages.store-wizard-import]
+source = "Import selected"
+translation = "นำเข้ารายการที่เลือก"
+
+[messages.store-wizard-known]
+source = "Previously imported"
+translation = "เคยนำเข้าแล้ว"
+
+[messages.store-wizard-more]
+source = "Show more"
+translation = "แสดงเพิ่มเติม"
+
+[messages.store-wizard-new]
+source = "Select new"
+translation = "เลือกรายการใหม่"
+
+[messages.store-wizard-open]
+source = "Choose items"
+translation = "เลือกรายการ"
+
+[messages.store-wizard-progress]
+source = "{ $bytes } KiB · { $seconds } s · { $files } / { $total }"
+translation = "{ $bytes } KiB · { $seconds } s · { $files } / { $total }"
+
+[messages.store-wizard-review]
+source = "Review import"
+translation = "ตรวจสอบการนำเข้า"
+
 [messages.storefiles-built-in]
 source = "Built in"
 translation = "ในตัว"
@@ -12305,8 +12439,16 @@ source = "Import your bookmarked models and HDRIs using your BlenderKit API key.
 translation = "นำเข้าโมเดลและ HDRI ที่บุ๊กมาร์กไว้ด้วยคีย์ API ของ BlenderKit แอสเซตแบบเสียเงินต้องมีสิทธิ์เข้าถึงในบัญชีของคุณ โดยข้ามฉากและวัสดุแบบโพรซีเยอรัล"
 
 [messages.stores-catalog]
-source = "Sync this public catalog automatically. Choose asset types and a maximum resolution before starting downloads."
-translation = "ซิงค์แค็ตตาล็อกสาธารณะนี้โดยอัตโนมัติ เลือกประเภทแอสเซตและความละเอียดสูงสุดก่อนเริ่มดาวน์โหลด"
+source = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
+translation = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+เลือกรายการเพื่อนำเข้าครั้งเดียว รายการใหม่จะถูกเลือกไว้ให้ Hoard จำประวัติการนำเข้าแม้จะลบหรือออกจากระบบแล้ว ไม่มีการซิงค์อัตโนมัติ"""
 
 [messages.stores-connect-failed]
 source = "Could not connect. Check your API key and network connection."
@@ -12321,16 +12463,32 @@ source = "Import owned itch.io asset packs using your API key. Games and tools a
 translation = "นำเข้าแพ็กแอสเซต itch.io ที่คุณเป็นเจ้าของด้วยคีย์ API โดยข้ามเกมและเครื่องมือ"
 
 [messages.stores-start]
-source = "Start importing"
-translation = "เริ่มนำเข้า"
+source = """
+{ settings-ai-connect }
+
+# reference settings-ai-connect
+Connect"""
+translation = """
+{ settings-ai-connect }
+
+# reference settings-ai-connect
+เชื่อมต่อ"""
 
 [messages.stores-sync-failed]
-source = "Sync could not finish. Check the connection or reconnect the store; Hoard will retry."
-translation = "ซิงค์ไม่สำเร็จ ตรวจสอบการเชื่อมต่อหรือเชื่อมต่อร้านค้าใหม่ Hoard จะลองอีกครั้ง"
+source = """
+{ store-wizard-failed }
+
+# reference store-wizard-failed
+Import could not finish. Check the connection or sign in again."""
+translation = """
+{ store-wizard-failed }
+
+# reference store-wizard-failed
+นำเข้าไม่สำเร็จ ตรวจสอบการเชื่อมต่อหรือเข้าสู่ระบบอีกครั้ง"""
 
 [messages.stores-unity]
-source = "Import downloaded .unitypackage files from Unity’s Asset Store cache. Download purchases in Unity first; Hoard checks this folder every five minutes and keeps usable assets."
-translation = "นำเข้าไฟล์ .unitypackage ที่ดาวน์โหลดไว้จากแคช Unity Asset Store ดาวน์โหลดรายการที่ซื้อใน Unity ก่อน โดย Hoard จะตรวจสอบโฟลเดอร์ทุกห้านาทีและเก็บแอสเซตที่ใช้งานได้"
+source = "Import .unitypackage files downloaded with Unity. Choose the Asset Store cache folder on the machine running Hoard."
+translation = "นำเข้าไฟล์ .unitypackage ที่ดาวน์โหลดด้วย Unity เลือกโฟลเดอร์แคช Asset Store บนเครื่องที่ใช้งาน Hoard"
 
 [messages.tag-accept]
 source = "Keep tag { $tag }"

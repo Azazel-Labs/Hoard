@@ -5672,32 +5672,72 @@ source = "Sign in with Epic"
 translation = "Увійти через Epic"
 
 [messages.fab-paste]
-source = "Paste Epic’s JSON or authorization code here. Finishing connects this library to your account and starts downloads."
-translation = "Вставте сюди JSON або код авторизації Epic. Завершення підключить цю бібліотеку до вашого облікового запису й почне завантаження."
+source = """
+{ fab-code-invalid }
+
+# reference fab-code-invalid
+Paste the authorizationCode or the JSON from Epic’s sign-in page."""
+translation = """
+{ fab-code-invalid }
+
+# reference fab-code-invalid
+Вставте authorizationCode або JSON зі сторінки входу Epic."""
 
 [messages.fab-pause]
-source = "Pause sync"
-translation = "Призупинити"
+source = """
+{ upload-cancel }
+
+# reference upload-cancel
+Cancel"""
+translation = """
+{ upload-cancel }
+
+# reference upload-cancel
+Скасувати"""
 
 [messages.fab-signin-failed]
 source = "Epic sign-in failed. Open the sign-in page again for a fresh code."
 translation = "Не вдалося ввійти в Epic. Відкрийте сторінку знову для нового коду."
 
 [messages.fab-sync]
-source = "Sync now"
-translation = "Синхронізувати"
+source = """
+{ store-wizard-open }
+
+# reference store-wizard-open
+Choose items"""
+translation = """
+{ store-wizard-open }
+
+# reference store-wizard-open
+Вибрати елементи"""
 
 [messages.fab-sync-failed]
-source = "Fab sync could not finish. It will retry; check your connection or sign in again."
-translation = "Синхронізацію Fab не завершено. Спроба повториться; перевірте з’єднання або ввійдіть знову."
+source = """
+{ store-wizard-failed }
+
+# reference store-wizard-failed
+Import could not finish. Check the connection or sign in again."""
+translation = """
+{ store-wizard-failed }
+
+# reference store-wizard-failed
+Не вдалося завершити імпорт. Перевірте з’єднання або ввійдіть знову."""
 
 [messages.fab-title]
-source = "Fab library sync"
-translation = "Синхронізація бібліотеки Fab"
+source = "Fab"
+translation = "Fab"
 
 [messages.fab-what]
-source = "Automatically import your Fab Unreal library. Native conversion and hoard unreal-worker keep portable assets; Blueprints and levels are skipped."
-translation = "Автоматично імпортує бібліотеку Unreal із Fab. Вбудоване перетворення та hoard unreal-worker зберігають переносні ресурси; Blueprints і рівні пропускаються."
+source = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
+translation = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+Виберіть елементи для одноразового імпорту. Нові вибрано за замовчуванням. Hoard пам’ятає попередні імпорти навіть після видалення чи виходу з облікового запису. Автоматичної синхронізації немає."""
 
 [messages.folders-browse]
 source = "Browse…"
@@ -8389,24 +8429,30 @@ source = """
 { fab-what }
 
 # reference fab-what
-Automatically import your Fab Unreal library. Native conversion and hoard unreal-worker keep portable assets; Blueprints and levels are skipped."""
+{ store-wizard-help }
+
+# reference store-wizard-help
+Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
 translation = """
 { fab-what }
 
 # reference fab-what
-Автоматично імпортує бібліотеку Unreal із Fab. Вбудоване перетворення та hoard unreal-worker зберігають переносні ресурси; Blueprints і рівні пропускаються."""
+{ store-wizard-help }
+
+# reference store-wizard-help
+Виберіть елементи для одноразового імпорту. Нові вибрано за замовчуванням. Hoard пам’ятає попередні імпорти навіть після видалення чи виходу з облікового запису. Автоматичної синхронізації немає."""
 
 [messages.news-fab-sync-title]
 source = """
 { fab-title }
 
 # reference fab-title
-Fab library sync"""
+Fab"""
 translation = """
 { fab-title }
 
 # reference fab-title
-Синхронізація бібліотеки Fab"""
+Fab"""
 
 [messages.news-got-it]
 source = "Got it"
@@ -8512,6 +8558,30 @@ translation = "Нещодавно переглянуте"
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"
 translation = "Не позначати нове"
+
+[messages.news-store-import-body]
+source = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
+translation = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+Виберіть елементи для одноразового імпорту. Нові вибрано за замовчуванням. Hoard пам’ятає попередні імпорти навіть після видалення чи виходу з облікового запису. Автоматичної синхронізації немає."""
+
+[messages.news-store-import-title]
+source = """
+{ store-wizard-open }
+
+# reference store-wizard-open
+Choose items"""
+translation = """
+{ store-wizard-open }
+
+# reference store-wizard-open
+Вибрати елементи"""
 
 [messages.news-store-sync-body]
 source = "Import itch.io purchases, Poly Haven and ambientCG catalogs, BlenderKit bookmarks, and downloaded Unity packages from Settings → Adding."
@@ -12676,6 +12746,70 @@ translation = "Без тегів: { $count }"
 source = "Updating…"
 translation = "Оновлюється…"
 
+[messages.store-phase-catalog]
+source = "Reading the library…"
+translation = "Читання бібліотеки…"
+
+[messages.store-phase-download]
+source = "Downloading…"
+translation = "Завантаження…"
+
+[messages.store-phase-extract]
+source = "Unpacking…"
+translation = "Розпакування…"
+
+[messages.store-phase-inspect]
+source = "Checking portable assets…"
+translation = "Перевірка переносних ресурсів…"
+
+[messages.store-wizard-back]
+source = "Back"
+translation = "Назад"
+
+[messages.store-wizard-failed]
+source = "Import could not finish. Check the connection or sign in again."
+translation = "Не вдалося завершити імпорт. Перевірте з’єднання або ввійдіть знову."
+
+[messages.store-wizard-force]
+source = "Reimport the selected previous imports: replace all their existing assets and asset edits, and restore deleted files."
+translation = "Повторно імпортувати вибрані попередні імпорти: замінити всі їхні ресурси та зміни й відновити видалені файли."
+
+[messages.store-wizard-fresh]
+source = "New"
+translation = "Нове"
+
+[messages.store-wizard-help]
+source = "Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."
+translation = "Виберіть елементи для одноразового імпорту. Нові вибрано за замовчуванням. Hoard пам’ятає попередні імпорти навіть після видалення чи виходу з облікового запису. Автоматичної синхронізації немає."
+
+[messages.store-wizard-import]
+source = "Import selected"
+translation = "Імпортувати вибране"
+
+[messages.store-wizard-known]
+source = "Previously imported"
+translation = "Раніше імпортовано"
+
+[messages.store-wizard-more]
+source = "Show more"
+translation = "Показати ще"
+
+[messages.store-wizard-new]
+source = "Select new"
+translation = "Вибрати нові"
+
+[messages.store-wizard-open]
+source = "Choose items"
+translation = "Вибрати елементи"
+
+[messages.store-wizard-progress]
+source = "{ $bytes } KiB · { $seconds } s · { $files } / { $total }"
+translation = "{ $bytes } KiB · { $seconds } s · { $files } / { $total }"
+
+[messages.store-wizard-review]
+source = "Review import"
+translation = "Перевірити імпорт"
+
 [messages.storefiles-built-in]
 source = "Built in"
 translation = "Вбудований"
@@ -12895,8 +13029,16 @@ source = "Import your bookmarked models and HDRIs using your BlenderKit API key.
 translation = "Імпортуйте моделі та HDRI із закладок за допомогою ключа API BlenderKit. Платні ресурси потребують доступу у вашому обліковому записі; сцени та процедурні матеріали пропускаються."
 
 [messages.stores-catalog]
-source = "Sync this public catalog automatically. Choose asset types and a maximum resolution before starting downloads."
-translation = "Автоматично синхронізуйте цей загальнодоступний каталог. Перед завантаженням виберіть типи ресурсів і максимальну роздільність."
+source = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
+translation = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+Виберіть елементи для одноразового імпорту. Нові вибрано за замовчуванням. Hoard пам’ятає попередні імпорти навіть після видалення чи виходу з облікового запису. Автоматичної синхронізації немає."""
 
 [messages.stores-connect-failed]
 source = "Could not connect. Check your API key and network connection."
@@ -12911,16 +13053,32 @@ source = "Import owned itch.io asset packs using your API key. Games and tools a
 translation = "Імпортуйте належні вам пакунки ресурсів itch.io за допомогою ключа API. Ігри та інструменти пропускаються."
 
 [messages.stores-start]
-source = "Start importing"
-translation = "Почати імпорт"
+source = """
+{ settings-ai-connect }
+
+# reference settings-ai-connect
+Connect"""
+translation = """
+{ settings-ai-connect }
+
+# reference settings-ai-connect
+Підключити"""
 
 [messages.stores-sync-failed]
-source = "Sync could not finish. Check the connection or reconnect the store; Hoard will retry."
-translation = "Не вдалося завершити синхронізацію. Перевірте з’єднання або підключіть магазин знову; Hoard повторить спробу."
+source = """
+{ store-wizard-failed }
+
+# reference store-wizard-failed
+Import could not finish. Check the connection or sign in again."""
+translation = """
+{ store-wizard-failed }
+
+# reference store-wizard-failed
+Не вдалося завершити імпорт. Перевірте з’єднання або ввійдіть знову."""
 
 [messages.stores-unity]
-source = "Import downloaded .unitypackage files from Unity’s Asset Store cache. Download purchases in Unity first; Hoard checks this folder every five minutes and keeps usable assets."
-translation = "Імпортуйте завантажені файли .unitypackage з кешу Unity Asset Store. Спочатку завантажте покупки в Unity; Hoard перевіряє теку кожні п’ять хвилин і зберігає придатні ресурси."
+source = "Import .unitypackage files downloaded with Unity. Choose the Asset Store cache folder on the machine running Hoard."
+translation = "Імпортуйте файли .unitypackage, завантажені через Unity. Виберіть папку кешу Asset Store на комп’ютері, де працює Hoard."
 
 [messages.tag-accept]
 source = "Keep tag { $tag }"

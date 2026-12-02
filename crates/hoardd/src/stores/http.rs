@@ -93,6 +93,7 @@ pub(super) async fn download(
         while let Some(chunk) = response.chunk().await.map_err(|_| anyhow::anyhow!("store download interrupted"))? {
             *left = left.checked_sub(chunk.len() as u64).context("store download exceeds pack size limit")?;
             written += chunk.len() as u64;
+            super::wizard::bytes(chunk.len());
             file.write_all(&chunk).await?;
         }
         file.flush().await?;

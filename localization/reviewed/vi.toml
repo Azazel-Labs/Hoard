@@ -5397,32 +5397,72 @@ source = "Sign in with Epic"
 translation = "Đăng nhập bằng Epic"
 
 [messages.fab-paste]
-source = "Paste Epic’s JSON or authorization code here. Finishing connects this library to your account and starts downloads."
-translation = "Dán JSON hoặc mã ủy quyền của Epic vào đây. Hoàn tất sẽ kết nối thư viện này với tài khoản và bắt đầu tải xuống."
+source = """
+{ fab-code-invalid }
+
+# reference fab-code-invalid
+Paste the authorizationCode or the JSON from Epic’s sign-in page."""
+translation = """
+{ fab-code-invalid }
+
+# reference fab-code-invalid
+Dán authorizationCode hoặc JSON từ trang đăng nhập Epic."""
 
 [messages.fab-pause]
-source = "Pause sync"
-translation = "Tạm dừng đồng bộ"
+source = """
+{ upload-cancel }
+
+# reference upload-cancel
+Cancel"""
+translation = """
+{ upload-cancel }
+
+# reference upload-cancel
+Hủy"""
 
 [messages.fab-signin-failed]
 source = "Epic sign-in failed. Open the sign-in page again for a fresh code."
 translation = "Đăng nhập Epic thất bại. Mở lại trang đăng nhập để lấy mã mới."
 
 [messages.fab-sync]
-source = "Sync now"
-translation = "Đồng bộ ngay"
+source = """
+{ store-wizard-open }
+
+# reference store-wizard-open
+Choose items"""
+translation = """
+{ store-wizard-open }
+
+# reference store-wizard-open
+Chọn mục"""
 
 [messages.fab-sync-failed]
-source = "Fab sync could not finish. It will retry; check your connection or sign in again."
-translation = "Đồng bộ Fab chưa hoàn tất. Sẽ thử lại; hãy kiểm tra kết nối hoặc đăng nhập lại."
+source = """
+{ store-wizard-failed }
+
+# reference store-wizard-failed
+Import could not finish. Check the connection or sign in again."""
+translation = """
+{ store-wizard-failed }
+
+# reference store-wizard-failed
+Không thể hoàn tất nhập. Kiểm tra kết nối hoặc đăng nhập lại."""
 
 [messages.fab-title]
-source = "Fab library sync"
-translation = "Đồng bộ thư viện Fab"
+source = "Fab"
+translation = "Fab"
 
 [messages.fab-what]
-source = "Automatically import your Fab Unreal library. Native conversion and hoard unreal-worker keep portable assets; Blueprints and levels are skipped."
-translation = "Tự động nhập thư viện Unreal trên Fab. Chuyển đổi tích hợp và hoard unreal-worker giữ lại tài nguyên dùng được ngoài Unreal; bỏ qua Blueprint và màn chơi."
+source = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
+translation = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+Chọn mục để nhập một lần. Các mục mới được chọn sẵn. Hoard ghi nhớ các lần nhập trước ngay cả sau khi xóa hoặc đăng xuất. Không có đồng bộ tự động."""
 
 [messages.folders-browse]
 source = "Browse…"
@@ -8001,24 +8041,30 @@ source = """
 { fab-what }
 
 # reference fab-what
-Automatically import your Fab Unreal library. Native conversion and hoard unreal-worker keep portable assets; Blueprints and levels are skipped."""
+{ store-wizard-help }
+
+# reference store-wizard-help
+Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
 translation = """
 { fab-what }
 
 # reference fab-what
-Tự động nhập thư viện Unreal trên Fab. Chuyển đổi tích hợp và hoard unreal-worker giữ lại tài nguyên dùng được ngoài Unreal; bỏ qua Blueprint và màn chơi."""
+{ store-wizard-help }
+
+# reference store-wizard-help
+Chọn mục để nhập một lần. Các mục mới được chọn sẵn. Hoard ghi nhớ các lần nhập trước ngay cả sau khi xóa hoặc đăng xuất. Không có đồng bộ tự động."""
 
 [messages.news-fab-sync-title]
 source = """
 { fab-title }
 
 # reference fab-title
-Fab library sync"""
+Fab"""
 translation = """
 { fab-title }
 
 # reference fab-title
-Đồng bộ thư viện Fab"""
+Fab"""
 
 [messages.news-got-it]
 source = "Got it"
@@ -8118,6 +8164,30 @@ translation = "Đã xem gần đây"
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"
 translation = "Ngừng đánh dấu những điều mới"
+
+[messages.news-store-import-body]
+source = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
+translation = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+Chọn mục để nhập một lần. Các mục mới được chọn sẵn. Hoard ghi nhớ các lần nhập trước ngay cả sau khi xóa hoặc đăng xuất. Không có đồng bộ tự động."""
+
+[messages.news-store-import-title]
+source = """
+{ store-wizard-open }
+
+# reference store-wizard-open
+Choose items"""
+translation = """
+{ store-wizard-open }
+
+# reference store-wizard-open
+Chọn mục"""
 
 [messages.news-store-sync-body]
 source = "Import itch.io purchases, Poly Haven and ambientCG catalogs, BlenderKit bookmarks, and downloaded Unity packages from Settings → Adding."
@@ -12089,6 +12159,70 @@ translation = "{ $count } chưa có thẻ"
 source = "Updating…"
 translation = "Đang cập nhật…"
 
+[messages.store-phase-catalog]
+source = "Reading the library…"
+translation = "Đang đọc thư viện…"
+
+[messages.store-phase-download]
+source = "Downloading…"
+translation = "Đang tải xuống…"
+
+[messages.store-phase-extract]
+source = "Unpacking…"
+translation = "Đang giải nén…"
+
+[messages.store-phase-inspect]
+source = "Checking portable assets…"
+translation = "Đang kiểm tra tài nguyên dùng được trên nhiều nền tảng…"
+
+[messages.store-wizard-back]
+source = "Back"
+translation = "Quay lại"
+
+[messages.store-wizard-failed]
+source = "Import could not finish. Check the connection or sign in again."
+translation = "Không thể hoàn tất nhập. Kiểm tra kết nối hoặc đăng nhập lại."
+
+[messages.store-wizard-force]
+source = "Reimport the selected previous imports: replace all their existing assets and asset edits, and restore deleted files."
+translation = "Nhập lại các mục cũ đã chọn: thay thế mọi tài nguyên và chỉnh sửa của chúng, đồng thời khôi phục các tệp đã xóa."
+
+[messages.store-wizard-fresh]
+source = "New"
+translation = "Mới"
+
+[messages.store-wizard-help]
+source = "Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."
+translation = "Chọn mục để nhập một lần. Các mục mới được chọn sẵn. Hoard ghi nhớ các lần nhập trước ngay cả sau khi xóa hoặc đăng xuất. Không có đồng bộ tự động."
+
+[messages.store-wizard-import]
+source = "Import selected"
+translation = "Nhập mục đã chọn"
+
+[messages.store-wizard-known]
+source = "Previously imported"
+translation = "Đã nhập trước đây"
+
+[messages.store-wizard-more]
+source = "Show more"
+translation = "Hiện thêm"
+
+[messages.store-wizard-new]
+source = "Select new"
+translation = "Chọn mục mới"
+
+[messages.store-wizard-open]
+source = "Choose items"
+translation = "Chọn mục"
+
+[messages.store-wizard-progress]
+source = "{ $bytes } KiB · { $seconds } s · { $files } / { $total }"
+translation = "{ $bytes } KiB · { $seconds } s · { $files } / { $total }"
+
+[messages.store-wizard-review]
+source = "Review import"
+translation = "Xem lại lần nhập"
+
 [messages.storefiles-built-in]
 source = "Built in"
 translation = "Có sẵn"
@@ -12302,8 +12436,16 @@ source = "Import your bookmarked models and HDRIs using your BlenderKit API key.
 translation = "Nhập mô hình và HDRI đã đánh dấu bằng khóa API BlenderKit. Tài nguyên trả phí cần quyền truy cập trên tài khoản của bạn; bỏ qua cảnh và vật liệu thủ tục."
 
 [messages.stores-catalog]
-source = "Sync this public catalog automatically. Choose asset types and a maximum resolution before starting downloads."
-translation = "Tự động đồng bộ danh mục công khai này. Chọn loại tài nguyên và độ phân giải tối đa trước khi bắt đầu tải xuống."
+source = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
+translation = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+Chọn mục để nhập một lần. Các mục mới được chọn sẵn. Hoard ghi nhớ các lần nhập trước ngay cả sau khi xóa hoặc đăng xuất. Không có đồng bộ tự động."""
 
 [messages.stores-connect-failed]
 source = "Could not connect. Check your API key and network connection."
@@ -12318,16 +12460,32 @@ source = "Import owned itch.io asset packs using your API key. Games and tools a
 translation = "Nhập các gói tài nguyên itch.io bạn sở hữu bằng khóa API. Bỏ qua trò chơi và công cụ."
 
 [messages.stores-start]
-source = "Start importing"
-translation = "Bắt đầu nhập"
+source = """
+{ settings-ai-connect }
+
+# reference settings-ai-connect
+Connect"""
+translation = """
+{ settings-ai-connect }
+
+# reference settings-ai-connect
+Kết nối"""
 
 [messages.stores-sync-failed]
-source = "Sync could not finish. Check the connection or reconnect the store; Hoard will retry."
-translation = "Không thể hoàn tất đồng bộ. Kiểm tra kết nối hoặc kết nối lại cửa hàng; Hoard sẽ thử lại."
+source = """
+{ store-wizard-failed }
+
+# reference store-wizard-failed
+Import could not finish. Check the connection or sign in again."""
+translation = """
+{ store-wizard-failed }
+
+# reference store-wizard-failed
+Không thể hoàn tất nhập. Kiểm tra kết nối hoặc đăng nhập lại."""
 
 [messages.stores-unity]
-source = "Import downloaded .unitypackage files from Unity’s Asset Store cache. Download purchases in Unity first; Hoard checks this folder every five minutes and keeps usable assets."
-translation = "Nhập tệp .unitypackage đã tải từ bộ nhớ đệm Unity Asset Store. Trước tiên hãy tải các mục đã mua trong Unity; Hoard kiểm tra thư mục mỗi năm phút và giữ lại tài nguyên dùng được."
+source = "Import .unitypackage files downloaded with Unity. Choose the Asset Store cache folder on the machine running Hoard."
+translation = "Nhập tệp .unitypackage được tải bằng Unity. Chọn thư mục bộ nhớ đệm Asset Store trên máy đang chạy Hoard."
 
 [messages.tag-accept]
 source = "Keep tag { $tag }"

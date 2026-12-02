@@ -1,4 +1,4 @@
-//! Fab account sync. Epic sign-in stays in the user's browser; only its one-use code reaches Hoard.
+//! Manual Fab imports. Epic sign-in stays in the user's browser; only its one-use code reaches Hoard.
 //! The account is a library-wide administrator setting. Tokens never appear in API responses or job payloads.
 mod client;
 mod download;
@@ -23,6 +23,8 @@ use crate::{
     i18n::tr,
 };
 
+use crate::stores::wizard;
+
 const KEY: &str = "fab_account";
 static CONTROL: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
 static CANCEL: LazyLock<Mutex<CancellationToken>> = LazyLock::new(|| Mutex::new(CancellationToken::new()));
@@ -33,7 +35,6 @@ struct Account {
     generation: String,
     session: Option<client::Session>,
     enabled: bool,
-    next_sync: i64,
     last_sync: Option<String>,
     running: bool,
     current: Option<String>,
@@ -44,6 +45,8 @@ struct Account {
     failed: usize,
     problem: Option<String>,
     items: BTreeMap<String, Imported>,
+    selection: wizard::Selection,
+    results: Vec<wizard::Outcome>,
 }
 
 #[derive(Clone, Serialize, Deserialize)]
@@ -117,11 +120,31 @@ fn cancel() {
 pub(crate) fn operations() -> Vec<crate::catalog::Operation> {
     use crate::catalog::Access::Admin;
     vec![
-        Admin.get("/api/admin/stores/fab", status).named("get_fab_sync", "Fab connection and automatic library import progress; no credentials."),
-        Admin.post("/api/admin/stores/fab/connect", connect).named("connect_fab", "Connect Fab using the one-use code from Epic, then automatically import portable assets from the library.").limit(8192).for_people("Epic authorization codes must be entered by the person in Hoard"),
-        Admin.post("/api/admin/stores/fab/sync", sync_now).named("sync_fab", "Enable Fab sync and check the whole owned library now."),
-        Admin.post("/api/admin/stores/fab/pause", pause).named("pause_fab", "Pause automatic Fab downloads; imported packs stay."),
-        Admin.delete("/api/admin/stores/fab", disconnect).named("disconnect_fab", "Forget the Fab session and stop syncing; imported packs stay.").for_people("disconnecting an account is for the person using it"),
+        Admin
+            .get("/api/admin/stores/fab", status)
+            .named("get_fab_sync", "Fab connection and selected import progress; no credentials."),
+        Admin
+            .post("/api/admin/stores/fab/connect", connect)
+            .named(
+                "connect_fab",
+                "Connect Fab using the one-use code from Epic, then choose portable assets to import.",
+            )
+            .limit(8192)
+            .for_people("Epic authorization codes must be entered by the person in Hoard"),
+        Admin
+            .post("/api/admin/stores/fab/library", library)
+            .named("fab_library", "List owned items with prior import hints; does not download assets."),
+        Admin
+            .post("/api/admin/stores/fab/import", sync_now)
+            .named("import_fab", "Import only selected Fab items; replacement requires explicit reimport selection.")
+            .limit(4 << 20),
+        Admin
+            .post("/api/admin/stores/fab/pause", pause)
+            .named("pause_fab", "Cancel remaining Fab downloads; imported packs and history stay."),
+        Admin
+            .delete("/api/admin/stores/fab", disconnect)
+            .named("disconnect_fab", "Forget the Fab session and stop downloading; imported packs and history stay.")
+            .for_people("disconnecting an account is for the person using it"),
     ]
 }
 
@@ -138,7 +161,7 @@ async fn status(State(state): State<AppState>) -> ApiResult<Json<Value>> {
     .await?;
     Ok(Json(json!({
         "connected": a.session.is_some(), "name": a.session.as_ref().map(|s| &s.display_name),
-        "login_url": client::LOGIN, "enabled": a.enabled, "running": a.running,
+        "results":a.results, "progress": wizard::view("fab"), "login_url": client::LOGIN, "enabled": a.enabled, "running": a.running,
         "last_sync": a.last_sync, "current": a.current, "done": a.done, "total": a.total,
         "imported": a.imported, "skipped": a.skipped, "failed": a.failed, "problem": a.problem, "waiting_editor": waiting_editor,
     })))
@@ -164,17 +187,13 @@ async fn connect(
     db::call(&state.pool, move |c| {
         let tx = db::transaction(c, "fab::mod::connect")?;
         let old = load(&tx)?;
-        let items = if old.session.as_ref().is_some_and(|s| s.account_id == session.account_id) {
-            old.items
-        } else {
-            BTreeMap::new()
-        };
+        let items = old.items;
         save(
             &tx,
             &Account {
                 generation: uuid::Uuid::new_v4().to_string(),
                 session: Some(session),
-                enabled: true,
+                enabled: false,
                 items,
                 ..Account::default()
             },
@@ -186,21 +205,47 @@ async fn connect(
     status(State(state)).await
 }
 
-async fn sync_now(State(state): State<AppState>) -> ApiResult<Json<Value>> {
+async fn library(State(state): State<AppState>) -> ApiResult<Json<Value>> {
     let _control = CONTROL.lock().await;
-    db::call(&state.pool, |c| {
-        let tx = db::transaction(c, "fab::mod::sync_now")?;
+    let mut a = read(&state).await?;
+    if a.enabled || a.running {
+        return Err(AppError::bad_request(tr!("fab-sync-failed")));
+    }
+    refresh(&state, &mut a).await.map_err(|_| AppError::bad_request(tr!("fab-signin-failed")))?;
+    let items = client::library(a.session.as_ref().context("Fab is disconnected")?, &CancellationToken::new())
+        .await
+        .map_err(|_| AppError::bad_request(tr!("fab-signin-failed")))?;
+    let entries = db::call(&state.pool, move |c| {
+        wizard::entries(
+            c,
+            "fab",
+            items.into_iter().map(|i| {
+                let key = format!("{}:{}", i.asset_namespace, i.asset_id);
+                let receipt = a.items.get(&key).map(|p| wizard::Receipt { pack: p.pack.clone() });
+                (key, i.title, receipt)
+            }),
+        )
+    })
+    .await?;
+    Ok(Json(json!(entries)))
+}
+async fn sync_now(State(state): State<AppState>, Json(selection): Json<wizard::Selection>) -> ApiResult<Json<Value>> {
+    selection.validate().map_err(|e| AppError::bad_request(e.to_string()))?;
+    let _control = CONTROL.lock().await;
+    db::call(&state.pool, move |c| {
+        let tx = db::transaction(c, "fab::select")?;
         let mut a = load(&tx)?;
-        anyhow::ensure!(a.session.is_some(), tr!("fab-signin-failed"));
+        anyhow::ensure!(a.session.is_some() && !a.enabled && !a.running, "Fab is disconnected or busy");
+        a.generation = uuid::Uuid::new_v4().to_string();
         a.enabled = true;
-        if !a.running {
-            a.next_sync = 0;
-        }
+        a.selection = selection;
+        a.problem = None;
         save(&tx, &a)?;
         tx.commit()?;
         Ok(())
     })
     .await?;
+    cancel();
     status(State(state)).await
 }
 
@@ -211,6 +256,9 @@ async fn pause(State(state): State<AppState>) -> ApiResult<Json<Value>> {
         let tx = db::transaction(c, "fab::mod::pause")?;
         let mut a = load(&tx)?;
         a.enabled = false;
+        a.running = false;
+        a.current = None;
+        a.generation = uuid::Uuid::new_v4().to_string();
         save(&tx, &a)?;
         tx.commit()?;
         Ok(())
@@ -223,17 +271,26 @@ async fn disconnect(State(state): State<AppState>, Extension(who): Extension<Who
     who.person()?;
     let _control = CONTROL.lock().await;
     cancel();
-    db::call(&state.pool, |c| save(c, &Account::default())).await?;
+    db::call(&state.pool, |c| {
+        let tx = db::transaction(c, "fab::disconnect")?;
+        let old = load(&tx)?;
+        save(&tx, &Account { items: old.items, ..Account::default() })?;
+        tx.commit()?;
+        Ok(())
+    })
+    .await?;
     status(State(state)).await
 }
 
-/// One sync at a time, resumed after a restart, every six hours while enabled. No browser has to stay open.
+/// One explicitly selected batch at a time. No recurring or startup imports.
 pub(crate) async fn keep_synced(state: AppState) {
     if let Ok(a) = read(&state).await {
         let _ = change(&state, a.generation, |a| {
-            if a.running {
-                a.next_sync = 0;
+            if a.enabled || a.running {
+                a.problem = Some(tr!("upload-interrupted"));
             }
+            a.enabled = false;
+            a.selection = wizard::Selection::default();
             a.running = false;
             a.current = None;
         })
@@ -243,7 +300,7 @@ pub(crate) async fn keep_synced(state: AppState) {
         tokio::time::sleep(Duration::from_secs(3)).await;
         let control = CONTROL.lock().await;
         let Ok(mut account) = read(&state).await else { continue };
-        if !account.enabled || account.session.is_none() || account.next_sync > now() {
+        if !account.enabled || account.session.is_none() || account.selection.items.is_empty() {
             continue;
         }
         let cancel = CANCEL.lock().unwrap_or_else(PoisonError::into_inner).clone();
@@ -257,19 +314,22 @@ pub(crate) async fn keep_synced(state: AppState) {
             a.skipped = 0;
             a.failed = 0;
             a.problem = None;
+            a.results.clear();
         })
         .await;
         if started.is_err() {
             continue;
         }
         drop(control);
-        let result = run(&state, &mut account, &cancel).await;
+        wizard::start("fab");
+        let result = wizard::STORE.scope("fab".into(), run(&state, &mut account, &cancel)).await;
         let canceled = cancel.is_cancelled(); // spelling: allow (Tokio API)
         let failed = result.is_err() && !canceled;
         let _ = change(&state, generation, move |a| {
             a.running = false;
             a.current = None;
-            a.next_sync = now() + if failed { 900 } else { 6 * 3600 };
+            a.enabled = false;
+            a.selection = wizard::Selection::default();
             if failed {
                 a.problem = Some(tr!("fab-sync-failed"));
             }
@@ -285,32 +345,56 @@ async fn run(state: &AppState, account: &mut Account, cancel: &CancellationToken
     refresh(state, account).await?;
     let session = account.session.as_ref().context("Fab is disconnected")?;
     let items = client::library(session, cancel).await?;
-    let total = items.len();
+    let items: BTreeMap<_, _> =
+        items.into_iter().map(|i| (format!("{}:{}", i.asset_namespace, i.asset_id), i)).collect();
+    let selected = account.selection.clone();
+    let total = selected.items.len();
     change(state, account.generation.clone(), move |a| a.total = total).await?;
-    for (index, item) in items.iter().enumerate() {
+    for (index, id) in selected.items.iter().enumerate() {
+        let item = items.get(id);
         anyhow::ensure!(!cancel.is_cancelled(), "canceled"); // spelling: allow (Tokio API)
         refresh(state, account).await?;
-        let title = item.title.clone();
+        let title = item.map_or_else(|| id.clone(), |i| i.title.clone());
         change(state, account.generation.clone(), move |a| {
-            a.current = Some(title);
+            a.current = Some(title.clone());
             a.done = index;
         })
         .await?;
-        let result = import(state, account, item, cancel).await;
+        wizard::phase("download");
+        let result = match item {
+            Some(item) => import(state, account, item, cancel, selected.force(id)).await,
+            None => Err(anyhow::anyhow!("item is no longer available")),
+        };
         anyhow::ensure!(!cancel.is_cancelled(), "canceled"); // spelling: allow (Tokio API)
         let (imported, skipped, failed) = match result {
             Ok(true) => (1, 0, 0),
             Ok(false) => (0, 1, 0),
             Err(error) => {
-                tracing::warn!(item = %item.asset_id, error = %error, "Fab item could not be imported");
+                tracing::warn!(issue_scope = "library", item = %id, error = %error, "Fab item could not be imported");
                 (0, 0, 1)
             }
         };
+        let outcome = wizard::Outcome {
+            id: id.clone(),
+            title: item.map_or_else(|| id.clone(), |i| i.title.clone()),
+            state: if failed > 0 {
+                "failed"
+            } else if imported > 0 {
+                "queued"
+            } else {
+                "skipped"
+            }
+            .into(),
+        };
         change(state, account.generation.clone(), move |a| {
             a.done = index + 1;
+            a.results.push(outcome);
             a.imported += imported;
             a.skipped += skipped;
             a.failed += failed;
+            if failed > 0 {
+                a.problem = Some(tr!("fab-sync-failed"));
+            }
         })
         .await?;
     }
@@ -336,42 +420,19 @@ async fn import(
     account: &mut Account,
     item: &client::Item,
     cancel: &CancellationToken,
+    force: bool,
 ) -> Result<bool> {
+    let key = format!("{}:{}", item.asset_namespace, item.asset_id);
+    let lookup_key = key.clone();
+    let previous = db::call(&state.pool, move |c| wizard::previous(c, "fab", &lookup_key)).await?;
+    if !force && (account.items.contains_key(&key) || previous.is_some()) {
+        return Ok(false);
+    }
     let Some(version) = item.latest() else { return Ok(false) };
     let session = account.session.as_ref().context("Fab is disconnected")?;
     let build = client::manifest(session, item, &version.artifact_id).await?;
-    let key = format!("{}:{}", item.asset_namespace, item.asset_id);
-    // Keep old versions intact. A changed build becomes another pack, never an overwrite of someone's edits.
     let revision = format!("{}:{}:native-r{}", version.artifact_id, build.version, hoard_unreal::convert::REVISION);
-    if let Some(previous) = account.items.get(&key).filter(|old| old.build == revision) {
-        let pack = previous.pack.clone();
-        let exists = db::call(&state.pool, move |c| {
-            Ok(match pack {
-                Some(id) => db::get_pack(c, &id)?.is_some(),
-                None => true,
-            })
-        })
-        .await?;
-        if exists {
-            return Ok(false);
-        }
-    }
-    // Imports belong to the shared library, so reconnecting or changing the Epic account cannot duplicate them.
-    let lookup_key = key.clone();
-    let lookup_revision = revision.clone();
-    let existing = db::call(&state.pool, move |c| {
-        Ok(c.query_row(
-            "SELECT p.id FROM packs p JOIN settings s ON s.key = 'fab_pack:' || p.id
-            WHERE json_extract(s.value, '$.item') = ?1 AND json_extract(s.value, '$.build') = ?2 LIMIT 1",
-            rusqlite::params![lookup_key, lookup_revision],
-            |r| r.get::<_, String>(0),
-        )
-        .optional()?)
-    })
-    .await?;
-    if existing.is_some() {
-        return Ok(false);
-    }
+    let replacement = account.items.get(&key).and_then(|p| p.pack.clone()).or(previous);
     let pack = uuid::Uuid::new_v4().to_string();
     let staging = state.cfg.staging_dir().join(&pack);
     tokio::fs::create_dir_all(&staging).await?;
@@ -395,7 +456,7 @@ async fn import(
     }
     let generation = account.generation.clone();
     let key2 = key.clone();
-    let entry2 = entry.clone();
+    let mut entry2 = entry.clone();
     let title = item.title.clone();
     let url = item.url.clone();
     let description = item.description.clone();
@@ -404,11 +465,16 @@ async fn import(
         let mut a = load(&tx)?;
         anyhow::ensure!(a.generation == generation && a.enabled, "Fab sync stopped");
         if kept > 0 {
+            let replacing = wizard::replacement(&tx, replacement.as_deref())?;
+            let target = replacing.as_deref().unwrap_or(&pack);
+            if replacing.is_none() {
             tx.execute("INSERT INTO packs (id, name, status, source, files_total, created_at) VALUES (?1, ?2, 'ingesting', ?3, ?4, ?5)",
                 rusqlite::params![pack, title, format!("fab:{key2}"), kept as i64, db::now()])?;
             tx.execute("INSERT INTO pack_context (pack_id, store, store_url, store_text) VALUES (?1, 'Fab', ?2, ?3)", rusqlite::params![pack, url, description])?;
-            tx.execute("INSERT INTO settings (key, value) VALUES (?1, ?2)", [format!("fab_pack:{pack}"), json!({"item": key2, "build": entry2.build}).to_string()])?;
-            db::enqueue(&tx, crate::jobs::INGEST, Some(&pack), &json!({"auto_name": false}))?;
+            }
+            tx.execute("INSERT INTO settings (key, value) VALUES (?1, ?2) ON CONFLICT(key) DO UPDATE SET value=excluded.value", [format!("fab_pack:{target}"), json!({"item": key2, "build": entry2.build}).to_string()])?;
+            db::enqueue(&tx, crate::jobs::INGEST, Some(target), &json!({"auto_name": false,"from":pack,"store_replace":replacing.is_some()}))?;
+            entry2.pack = Some(target.to_owned());
         }
         a.items.insert(key2, entry2);
         save(&tx, &a)?;
@@ -419,7 +485,7 @@ async fn import(
         tokio::fs::remove_dir_all(&staging).await.ok();
         return Err(error);
     }
-    account.items.insert(key, entry);
+    account.items = read(state).await?.items;
     state.wake.notify_one();
     Ok(kept > 0)
 }

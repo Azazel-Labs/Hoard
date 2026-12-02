@@ -5394,32 +5394,72 @@ source = "Sign in with Epic"
 translation = "Epic으로 로그인"
 
 [messages.fab-paste]
-source = "Paste Epic’s JSON or authorization code here. Finishing connects this library to your account and starts downloads."
-translation = "Epic의 JSON 또는 인증 코드를 여기에 붙여넣으세요. 완료하면 이 라이브러리가 계정에 연결되고 다운로드가 시작됩니다."
+source = """
+{ fab-code-invalid }
+
+# reference fab-code-invalid
+Paste the authorizationCode or the JSON from Epic’s sign-in page."""
+translation = """
+{ fab-code-invalid }
+
+# reference fab-code-invalid
+Epic 로그인 페이지의 authorizationCode 또는 JSON을 붙여넣으세요."""
 
 [messages.fab-pause]
-source = "Pause sync"
-translation = "동기화 일시 중지"
+source = """
+{ upload-cancel }
+
+# reference upload-cancel
+Cancel"""
+translation = """
+{ upload-cancel }
+
+# reference upload-cancel
+취소"""
 
 [messages.fab-signin-failed]
 source = "Epic sign-in failed. Open the sign-in page again for a fresh code."
 translation = "Epic 로그인에 실패했습니다. 로그인 페이지를 다시 열어 새 코드를 받으세요."
 
 [messages.fab-sync]
-source = "Sync now"
-translation = "지금 동기화"
+source = """
+{ store-wizard-open }
+
+# reference store-wizard-open
+Choose items"""
+translation = """
+{ store-wizard-open }
+
+# reference store-wizard-open
+항목 선택"""
 
 [messages.fab-sync-failed]
-source = "Fab sync could not finish. It will retry; check your connection or sign in again."
-translation = "Fab 동기화를 완료하지 못했습니다. 다시 시도합니다. 연결을 확인하거나 다시 로그인하세요."
+source = """
+{ store-wizard-failed }
+
+# reference store-wizard-failed
+Import could not finish. Check the connection or sign in again."""
+translation = """
+{ store-wizard-failed }
+
+# reference store-wizard-failed
+가져오기를 완료하지 못했습니다. 연결을 확인하거나 다시 로그인하세요."""
 
 [messages.fab-title]
-source = "Fab library sync"
-translation = "Fab 라이브러리 동기화"
+source = "Fab"
+translation = "Fab"
 
 [messages.fab-what]
-source = "Automatically import your Fab Unreal library. Native conversion and hoard unreal-worker keep portable assets; Blueprints and levels are skipped."
-translation = "Fab Unreal 라이브러리를 자동으로 가져옵니다. 기본 변환과 hoard unreal-worker가 이식 가능한 에셋을 보존하며, 블루프린트와 레벨은 건너뜁니다."
+source = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
+translation = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+한 번 가져올 항목을 선택하세요. 새 항목은 기본으로 선택됩니다. 삭제하거나 로그아웃해도 이전 가져오기 기록은 유지됩니다. 자동 동기화는 하지 않습니다."""
 
 [messages.folders-browse]
 source = "Browse…"
@@ -7995,24 +8035,30 @@ source = """
 { fab-what }
 
 # reference fab-what
-Automatically import your Fab Unreal library. Native conversion and hoard unreal-worker keep portable assets; Blueprints and levels are skipped."""
+{ store-wizard-help }
+
+# reference store-wizard-help
+Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
 translation = """
 { fab-what }
 
 # reference fab-what
-Fab Unreal 라이브러리를 자동으로 가져옵니다. 기본 변환과 hoard unreal-worker가 이식 가능한 에셋을 보존하며, 블루프린트와 레벨은 건너뜁니다."""
+{ store-wizard-help }
+
+# reference store-wizard-help
+한 번 가져올 항목을 선택하세요. 새 항목은 기본으로 선택됩니다. 삭제하거나 로그아웃해도 이전 가져오기 기록은 유지됩니다. 자동 동기화는 하지 않습니다."""
 
 [messages.news-fab-sync-title]
 source = """
 { fab-title }
 
 # reference fab-title
-Fab library sync"""
+Fab"""
 translation = """
 { fab-title }
 
 # reference fab-title
-Fab 라이브러리 동기화"""
+Fab"""
 
 [messages.news-got-it]
 source = "Got it"
@@ -8112,6 +8158,30 @@ translation = "최근에 확인함"
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"
 translation = "새로운 것 알려 주지 않기"
+
+[messages.news-store-import-body]
+source = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
+translation = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+한 번 가져올 항목을 선택하세요. 새 항목은 기본으로 선택됩니다. 삭제하거나 로그아웃해도 이전 가져오기 기록은 유지됩니다. 자동 동기화는 하지 않습니다."""
+
+[messages.news-store-import-title]
+source = """
+{ store-wizard-open }
+
+# reference store-wizard-open
+Choose items"""
+translation = """
+{ store-wizard-open }
+
+# reference store-wizard-open
+항목 선택"""
 
 [messages.news-store-sync-body]
 source = "Import itch.io purchases, Poly Haven and ambientCG catalogs, BlenderKit bookmarks, and downloaded Unity packages from Settings → Adding."
@@ -12056,6 +12126,70 @@ translation = "{ $count }개는 태그 없음"
 source = "Updating…"
 translation = "업데이트 중…"
 
+[messages.store-phase-catalog]
+source = "Reading the library…"
+translation = "라이브러리 읽는 중…"
+
+[messages.store-phase-download]
+source = "Downloading…"
+translation = "다운로드 중…"
+
+[messages.store-phase-extract]
+source = "Unpacking…"
+translation = "압축 해제 중…"
+
+[messages.store-phase-inspect]
+source = "Checking portable assets…"
+translation = "이식 가능한 에셋 확인 중…"
+
+[messages.store-wizard-back]
+source = "Back"
+translation = "뒤로"
+
+[messages.store-wizard-failed]
+source = "Import could not finish. Check the connection or sign in again."
+translation = "가져오기를 완료하지 못했습니다. 연결을 확인하거나 다시 로그인하세요."
+
+[messages.store-wizard-force]
+source = "Reimport the selected previous imports: replace all their existing assets and asset edits, and restore deleted files."
+translation = "선택한 이전 항목을 다시 가져옵니다. 기존 에셋과 편집 내용을 모두 교체하고 삭제한 파일을 복원합니다."
+
+[messages.store-wizard-fresh]
+source = "New"
+translation = "새 항목"
+
+[messages.store-wizard-help]
+source = "Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."
+translation = "한 번 가져올 항목을 선택하세요. 새 항목은 기본으로 선택됩니다. 삭제하거나 로그아웃해도 이전 가져오기 기록은 유지됩니다. 자동 동기화는 하지 않습니다."
+
+[messages.store-wizard-import]
+source = "Import selected"
+translation = "선택 항목 가져오기"
+
+[messages.store-wizard-known]
+source = "Previously imported"
+translation = "이전에 가져옴"
+
+[messages.store-wizard-more]
+source = "Show more"
+translation = "더 보기"
+
+[messages.store-wizard-new]
+source = "Select new"
+translation = "새 항목 선택"
+
+[messages.store-wizard-open]
+source = "Choose items"
+translation = "항목 선택"
+
+[messages.store-wizard-progress]
+source = "{ $bytes } KiB · { $seconds } s · { $files } / { $total }"
+translation = "{ $bytes } KiB · { $seconds } s · { $files } / { $total }"
+
+[messages.store-wizard-review]
+source = "Review import"
+translation = "가져오기 검토"
+
 [messages.storefiles-built-in]
 source = "Built in"
 translation = "기본 제공"
@@ -12269,8 +12403,16 @@ source = "Import your bookmarked models and HDRIs using your BlenderKit API key.
 translation = "BlenderKit API 키로 북마크한 모델과 HDRI를 가져옵니다. 유료 에셋에는 계정의 이용 권한이 필요하며, 씬과 프로시저럴 머티리얼은 건너뜁니다."
 
 [messages.stores-catalog]
-source = "Sync this public catalog automatically. Choose asset types and a maximum resolution before starting downloads."
-translation = "이 공개 카탈로그를 자동으로 동기화합니다. 다운로드를 시작하기 전에 에셋 유형과 최대 해상도를 선택하세요."
+source = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
+translation = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+한 번 가져올 항목을 선택하세요. 새 항목은 기본으로 선택됩니다. 삭제하거나 로그아웃해도 이전 가져오기 기록은 유지됩니다. 자동 동기화는 하지 않습니다."""
 
 [messages.stores-connect-failed]
 source = "Could not connect. Check your API key and network connection."
@@ -12285,16 +12427,32 @@ source = "Import owned itch.io asset packs using your API key. Games and tools a
 translation = "API 키로 소유한 itch.io 에셋 팩을 가져옵니다. 게임과 도구는 건너뜁니다."
 
 [messages.stores-start]
-source = "Start importing"
-translation = "가져오기 시작"
+source = """
+{ settings-ai-connect }
+
+# reference settings-ai-connect
+Connect"""
+translation = """
+{ settings-ai-connect }
+
+# reference settings-ai-connect
+연결"""
 
 [messages.stores-sync-failed]
-source = "Sync could not finish. Check the connection or reconnect the store; Hoard will retry."
-translation = "동기화를 완료하지 못했습니다. 연결을 확인하거나 스토어를 다시 연결하세요. Hoard가 재시도합니다."
+source = """
+{ store-wizard-failed }
+
+# reference store-wizard-failed
+Import could not finish. Check the connection or sign in again."""
+translation = """
+{ store-wizard-failed }
+
+# reference store-wizard-failed
+가져오기를 완료하지 못했습니다. 연결을 확인하거나 다시 로그인하세요."""
 
 [messages.stores-unity]
-source = "Import downloaded .unitypackage files from Unity’s Asset Store cache. Download purchases in Unity first; Hoard checks this folder every five minutes and keeps usable assets."
-translation = "Unity Asset Store 캐시에서 다운로드한 .unitypackage 파일을 가져옵니다. 먼저 Unity에서 구매 항목을 다운로드하세요. Hoard는 5분마다 폴더를 확인하고 사용 가능한 에셋을 보관합니다."
+source = "Import .unitypackage files downloaded with Unity. Choose the Asset Store cache folder on the machine running Hoard."
+translation = "Unity에서 다운로드한 .unitypackage 파일을 가져옵니다. Hoard를 실행하는 컴퓨터의 Asset Store 캐시 폴더를 선택하세요."
 
 [messages.tag-accept]
 source = "Keep tag { $tag }"

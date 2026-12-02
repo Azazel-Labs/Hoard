@@ -5403,32 +5403,72 @@ source = "Sign in with Epic"
 translation = "Epicでサインイン"
 
 [messages.fab-paste]
-source = "Paste Epic’s JSON or authorization code here. Finishing connects this library to your account and starts downloads."
-translation = "EpicのJSONまたは認証コードをここに貼り付けます。完了すると、このライブラリがアカウントに接続され、ダウンロードが始まります。"
+source = """
+{ fab-code-invalid }
+
+# reference fab-code-invalid
+Paste the authorizationCode or the JSON from Epic’s sign-in page."""
+translation = """
+{ fab-code-invalid }
+
+# reference fab-code-invalid
+EpicのサインインページのauthorizationCodeまたはJSONを貼り付けてください。"""
 
 [messages.fab-pause]
-source = "Pause sync"
-translation = "同期を一時停止"
+source = """
+{ upload-cancel }
+
+# reference upload-cancel
+Cancel"""
+translation = """
+{ upload-cancel }
+
+# reference upload-cancel
+キャンセル"""
 
 [messages.fab-signin-failed]
 source = "Epic sign-in failed. Open the sign-in page again for a fresh code."
 translation = "Epicへのサインインに失敗しました。ページを開き直して新しいコードを取得してください。"
 
 [messages.fab-sync]
-source = "Sync now"
-translation = "今すぐ同期"
+source = """
+{ store-wizard-open }
+
+# reference store-wizard-open
+Choose items"""
+translation = """
+{ store-wizard-open }
+
+# reference store-wizard-open
+アイテムを選択"""
 
 [messages.fab-sync-failed]
-source = "Fab sync could not finish. It will retry; check your connection or sign in again."
-translation = "Fabの同期を完了できませんでした。再試行します。接続を確認するか、もう一度サインインしてください。"
+source = """
+{ store-wizard-failed }
+
+# reference store-wizard-failed
+Import could not finish. Check the connection or sign in again."""
+translation = """
+{ store-wizard-failed }
+
+# reference store-wizard-failed
+インポートを完了できませんでした。接続を確認するか、再度サインインしてください。"""
 
 [messages.fab-title]
-source = "Fab library sync"
-translation = "Fabライブラリの同期"
+source = "Fab"
+translation = "Fab"
 
 [messages.fab-what]
-source = "Automatically import your Fab Unreal library. Native conversion and hoard unreal-worker keep portable assets; Blueprints and levels are skipped."
-translation = "FabのUnrealライブラリを自動で取り込みます。内蔵変換とhoard unreal-workerで移植可能なアセットを保持し、Blueprintとレベルはスキップします。"
+source = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
+translation = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+一度だけインポートするアイテムを選びます。新規アイテムは初期選択されます。削除やサインアウト後も過去のインポートを記憶します。自動同期は行いません。"""
 
 [messages.folders-browse]
 source = "Browse…"
@@ -8015,24 +8055,30 @@ source = """
 { fab-what }
 
 # reference fab-what
-Automatically import your Fab Unreal library. Native conversion and hoard unreal-worker keep portable assets; Blueprints and levels are skipped."""
+{ store-wizard-help }
+
+# reference store-wizard-help
+Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
 translation = """
 { fab-what }
 
 # reference fab-what
-FabのUnrealライブラリを自動で取り込みます。内蔵変換とhoard unreal-workerで移植可能なアセットを保持し、Blueprintとレベルはスキップします。"""
+{ store-wizard-help }
+
+# reference store-wizard-help
+一度だけインポートするアイテムを選びます。新規アイテムは初期選択されます。削除やサインアウト後も過去のインポートを記憶します。自動同期は行いません。"""
 
 [messages.news-fab-sync-title]
 source = """
 { fab-title }
 
 # reference fab-title
-Fab library sync"""
+Fab"""
 translation = """
 { fab-title }
 
 # reference fab-title
-Fabライブラリの同期"""
+Fab"""
 
 [messages.news-got-it]
 source = "Got it"
@@ -8132,6 +8178,30 @@ translation = "最近確認したもの"
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"
 translation = "新着を知らせない"
+
+[messages.news-store-import-body]
+source = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
+translation = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+一度だけインポートするアイテムを選びます。新規アイテムは初期選択されます。削除やサインアウト後も過去のインポートを記憶します。自動同期は行いません。"""
+
+[messages.news-store-import-title]
+source = """
+{ store-wizard-open }
+
+# reference store-wizard-open
+Choose items"""
+translation = """
+{ store-wizard-open }
+
+# reference store-wizard-open
+アイテムを選択"""
 
 [messages.news-store-sync-body]
 source = "Import itch.io purchases, Poly Haven and ambientCG catalogs, BlenderKit bookmarks, and downloaded Unity packages from Settings → Adding."
@@ -12103,6 +12173,70 @@ translation = "{ $count } 件はタグなし"
 source = "Updating…"
 translation = "更新中…"
 
+[messages.store-phase-catalog]
+source = "Reading the library…"
+translation = "ライブラリを読み込み中…"
+
+[messages.store-phase-download]
+source = "Downloading…"
+translation = "ダウンロード中…"
+
+[messages.store-phase-extract]
+source = "Unpacking…"
+translation = "展開中…"
+
+[messages.store-phase-inspect]
+source = "Checking portable assets…"
+translation = "移植可能なアセットを確認中…"
+
+[messages.store-wizard-back]
+source = "Back"
+translation = "戻る"
+
+[messages.store-wizard-failed]
+source = "Import could not finish. Check the connection or sign in again."
+translation = "インポートを完了できませんでした。接続を確認するか、再度サインインしてください。"
+
+[messages.store-wizard-force]
+source = "Reimport the selected previous imports: replace all their existing assets and asset edits, and restore deleted files."
+translation = "選択したインポート済みアイテムを再インポートします。既存のアセットと編集内容をすべて置き換え、削除したファイルも復元します。"
+
+[messages.store-wizard-fresh]
+source = "New"
+translation = "新規"
+
+[messages.store-wizard-help]
+source = "Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."
+translation = "一度だけインポートするアイテムを選びます。新規アイテムは初期選択されます。削除やサインアウト後も過去のインポートを記憶します。自動同期は行いません。"
+
+[messages.store-wizard-import]
+source = "Import selected"
+translation = "選択項目をインポート"
+
+[messages.store-wizard-known]
+source = "Previously imported"
+translation = "インポート履歴あり"
+
+[messages.store-wizard-more]
+source = "Show more"
+translation = "さらに表示"
+
+[messages.store-wizard-new]
+source = "Select new"
+translation = "新規を選択"
+
+[messages.store-wizard-open]
+source = "Choose items"
+translation = "アイテムを選択"
+
+[messages.store-wizard-progress]
+source = "{ $bytes } KiB · { $seconds } s · { $files } / { $total }"
+translation = "{ $bytes } KiB · { $seconds } s · { $files } / { $total }"
+
+[messages.store-wizard-review]
+source = "Review import"
+translation = "インポート内容を確認"
+
 [messages.storefiles-built-in]
 source = "Built in"
 translation = "組み込み"
@@ -12316,8 +12450,16 @@ source = "Import your bookmarked models and HDRIs using your BlenderKit API key.
 translation = "BlenderKitのAPIキーを使ってブックマークしたモデルとHDRIをインポートします。有料アセットにはアカウントの利用権限が必要です。シーンとプロシージャルマテリアルはスキップします。"
 
 [messages.stores-catalog]
-source = "Sync this public catalog automatically. Choose asset types and a maximum resolution before starting downloads."
-translation = "この公開カタログを自動同期します。ダウンロード開始前にアセットの種類と最大解像度を選んでください。"
+source = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
+translation = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+一度だけインポートするアイテムを選びます。新規アイテムは初期選択されます。削除やサインアウト後も過去のインポートを記憶します。自動同期は行いません。"""
 
 [messages.stores-connect-failed]
 source = "Could not connect. Check your API key and network connection."
@@ -12332,16 +12474,32 @@ source = "Import owned itch.io asset packs using your API key. Games and tools a
 translation = "APIキーを使って所有するitch.ioのアセットパックをインポートします。ゲームとツールはスキップします。"
 
 [messages.stores-start]
-source = "Start importing"
-translation = "インポートを開始"
+source = """
+{ settings-ai-connect }
+
+# reference settings-ai-connect
+Connect"""
+translation = """
+{ settings-ai-connect }
+
+# reference settings-ai-connect
+接続"""
 
 [messages.stores-sync-failed]
-source = "Sync could not finish. Check the connection or reconnect the store; Hoard will retry."
-translation = "同期を完了できませんでした。接続を確認するか、ストアに再接続してください。Hoardは再試行します。"
+source = """
+{ store-wizard-failed }
+
+# reference store-wizard-failed
+Import could not finish. Check the connection or sign in again."""
+translation = """
+{ store-wizard-failed }
+
+# reference store-wizard-failed
+インポートを完了できませんでした。接続を確認するか、再度サインインしてください。"""
 
 [messages.stores-unity]
-source = "Import downloaded .unitypackage files from Unity’s Asset Store cache. Download purchases in Unity first; Hoard checks this folder every five minutes and keeps usable assets."
-translation = "Unity Asset Storeのキャッシュからダウンロード済みの.unitypackageファイルをインポートします。先にUnityで購入品をダウンロードしてください。Hoardは5分ごとにフォルダーを確認し、利用可能なアセットを取り込みます。"
+source = "Import .unitypackage files downloaded with Unity. Choose the Asset Store cache folder on the machine running Hoard."
+translation = "Unityでダウンロードした.unitypackageファイルをインポートします。Hoardを実行しているマシンのAsset Storeキャッシュフォルダーを選択してください。"
 
 [messages.tag-accept]
 source = "Keep tag { $tag }"

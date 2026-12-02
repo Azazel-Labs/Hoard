@@ -32,6 +32,11 @@ const settingsCrumb = (page: () => string) => () => [t('settings-title'), page()
 /** Newest first. Take things off the end once they're well past NEW_FOR_DAYS. */
 export const NEWS: NewThing[] = [
   ...(import.meta.env.MODE === 'demo' ? [] : [{
+    id: 'store-import', date: '2026-12-01', need: 'admin', where: { settings: 'adding' },
+    title: () => t('news-store-import-title'), body: () => t('news-store-import-body'),
+    crumb: settingsCrumb(() => t('settings-page-adding')),
+  } satisfies NewThing]),
+  ...(import.meta.env.MODE === 'demo' ? [] : [{
     id: 'store-sync', date: '2026-12-01', need: 'admin', where: { settings: 'adding' },
     title: () => t('news-store-sync-title'), body: () => t('news-store-sync-body'),
     crumb: settingsCrumb(() => t('settings-page-adding')),

@@ -207,7 +207,7 @@ const DELETE_PAUSE: std::time::Duration = std::time::Duration::from_millis(5);
 
 /// Delete a pack's assets a batch at a time (see [`DELETE_BATCH`]), leaving the pack; `archived` only while it's
 /// still in the archive, so one restored meanwhile keeps what's left. Searches see it shrink while this goes on.
-fn empty_pack(conn: &mut Connection, id: &str, archived: bool) -> Result<()> {
+pub(crate) fn empty_pack(conn: &mut Connection, id: &str, archived: bool) -> Result<()> {
     let only =
         if archived { "AND EXISTS (SELECT 1 FROM packs p WHERE p.id = ?1 AND p.archived_at IS NOT NULL)" } else { "" };
     let sql = format!(

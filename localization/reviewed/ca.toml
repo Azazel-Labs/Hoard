@@ -5545,32 +5545,72 @@ source = "Sign in with Epic"
 translation = "Inicia sessió amb Epic"
 
 [messages.fab-paste]
-source = "Paste Epic’s JSON or authorization code here. Finishing connects this library to your account and starts downloads."
-translation = "Enganxa aquí el JSON o codi d’autorització d’Epic. En acabar, aquesta biblioteca es connecta al teu compte i comencen les baixades."
+source = """
+{ fab-code-invalid }
+
+# reference fab-code-invalid
+Paste the authorizationCode or the JSON from Epic’s sign-in page."""
+translation = """
+{ fab-code-invalid }
+
+# reference fab-code-invalid
+Enganxa authorizationCode o el JSON de la pàgina d’inici de sessió d’Epic."""
 
 [messages.fab-pause]
-source = "Pause sync"
-translation = "Pausa la sincronització"
+source = """
+{ upload-cancel }
+
+# reference upload-cancel
+Cancel"""
+translation = """
+{ upload-cancel }
+
+# reference upload-cancel
+Cancel·la"""
 
 [messages.fab-signin-failed]
 source = "Epic sign-in failed. Open the sign-in page again for a fresh code."
 translation = "No s’ha pogut iniciar sessió a Epic. Torna a obrir la pàgina per obtenir un codi nou."
 
 [messages.fab-sync]
-source = "Sync now"
-translation = "Sincronitza ara"
+source = """
+{ store-wizard-open }
+
+# reference store-wizard-open
+Choose items"""
+translation = """
+{ store-wizard-open }
+
+# reference store-wizard-open
+Tria elements"""
 
 [messages.fab-sync-failed]
-source = "Fab sync could not finish. It will retry; check your connection or sign in again."
-translation = "La sincronització de Fab no ha acabat. Es tornarà a provar; comprova la connexió o torna a iniciar sessió."
+source = """
+{ store-wizard-failed }
+
+# reference store-wizard-failed
+Import could not finish. Check the connection or sign in again."""
+translation = """
+{ store-wizard-failed }
+
+# reference store-wizard-failed
+No s’ha pogut completar la importació. Comprova la connexió o torna a iniciar la sessió."""
 
 [messages.fab-title]
-source = "Fab library sync"
-translation = "Sincronització de la biblioteca de Fab"
+source = "Fab"
+translation = "Fab"
 
 [messages.fab-what]
-source = "Automatically import your Fab Unreal library. Native conversion and hoard unreal-worker keep portable assets; Blueprints and levels are skipped."
-translation = "Importa automàticament la teva biblioteca Unreal de Fab. La conversió nativa i hoard unreal-worker conserven recursos portables; els Blueprints i nivells s’ometen."
+source = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
+translation = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+Tria elements per importar una sola vegada. Els nous se seleccionen per defecte. Hoard recorda les importacions anteriors fins i tot després de suprimir-les o tancar la sessió. Res no se sincronitza automàticament."""
 
 [messages.folders-browse]
 source = "Browse…"
@@ -8209,24 +8249,30 @@ source = """
 { fab-what }
 
 # reference fab-what
-Automatically import your Fab Unreal library. Native conversion and hoard unreal-worker keep portable assets; Blueprints and levels are skipped."""
+{ store-wizard-help }
+
+# reference store-wizard-help
+Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
 translation = """
 { fab-what }
 
 # reference fab-what
-Importa automàticament la teva biblioteca Unreal de Fab. La conversió nativa i hoard unreal-worker conserven recursos portables; els Blueprints i nivells s’ometen."""
+{ store-wizard-help }
+
+# reference store-wizard-help
+Tria elements per importar una sola vegada. Els nous se seleccionen per defecte. Hoard recorda les importacions anteriors fins i tot després de suprimir-les o tancar la sessió. Res no se sincronitza automàticament."""
 
 [messages.news-fab-sync-title]
 source = """
 { fab-title }
 
 # reference fab-title
-Fab library sync"""
+Fab"""
 translation = """
 { fab-title }
 
 # reference fab-title
-Sincronització de la biblioteca de Fab"""
+Fab"""
 
 [messages.news-got-it]
 source = "Got it"
@@ -8327,6 +8373,30 @@ translation = "Vist fa poc"
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"
 translation = "Deixa d’assenyalar les novetats"
+
+[messages.news-store-import-body]
+source = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
+translation = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+Tria elements per importar una sola vegada. Els nous se seleccionen per defecte. Hoard recorda les importacions anteriors fins i tot després de suprimir-les o tancar la sessió. Res no se sincronitza automàticament."""
+
+[messages.news-store-import-title]
+source = """
+{ store-wizard-open }
+
+# reference store-wizard-open
+Choose items"""
+translation = """
+{ store-wizard-open }
+
+# reference store-wizard-open
+Tria elements"""
 
 [messages.news-store-sync-body]
 source = "Import itch.io purchases, Poly Haven and ambientCG catalogs, BlenderKit bookmarks, and downloaded Unity packages from Settings → Adding."
@@ -12357,6 +12427,70 @@ translation = "{ $count } sense etiquetes"
 source = "Updating…"
 translation = "S’està actualitzant…"
 
+[messages.store-phase-catalog]
+source = "Reading the library…"
+translation = "Llegint la biblioteca…"
+
+[messages.store-phase-download]
+source = "Downloading…"
+translation = "Baixant…"
+
+[messages.store-phase-extract]
+source = "Unpacking…"
+translation = "Descomprimint…"
+
+[messages.store-phase-inspect]
+source = "Checking portable assets…"
+translation = "Comprovant els recursos portables…"
+
+[messages.store-wizard-back]
+source = "Back"
+translation = "Enrere"
+
+[messages.store-wizard-failed]
+source = "Import could not finish. Check the connection or sign in again."
+translation = "No s’ha pogut completar la importació. Comprova la connexió o torna a iniciar la sessió."
+
+[messages.store-wizard-force]
+source = "Reimport the selected previous imports: replace all their existing assets and asset edits, and restore deleted files."
+translation = "Torna a importar els elements anteriors seleccionats: substitueix tots els seus recursos i les modificacions i restaura els fitxers suprimits."
+
+[messages.store-wizard-fresh]
+source = "New"
+translation = "Nou"
+
+[messages.store-wizard-help]
+source = "Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."
+translation = "Tria elements per importar una sola vegada. Els nous se seleccionen per defecte. Hoard recorda les importacions anteriors fins i tot després de suprimir-les o tancar la sessió. Res no se sincronitza automàticament."
+
+[messages.store-wizard-import]
+source = "Import selected"
+translation = "Importa la selecció"
+
+[messages.store-wizard-known]
+source = "Previously imported"
+translation = "Importat anteriorment"
+
+[messages.store-wizard-more]
+source = "Show more"
+translation = "Mostra’n més"
+
+[messages.store-wizard-new]
+source = "Select new"
+translation = "Selecciona els nous"
+
+[messages.store-wizard-open]
+source = "Choose items"
+translation = "Tria elements"
+
+[messages.store-wizard-progress]
+source = "{ $bytes } KiB · { $seconds } s · { $files } / { $total }"
+translation = "{ $bytes } KiB · { $seconds } s · { $files } / { $total }"
+
+[messages.store-wizard-review]
+source = "Review import"
+translation = "Revisa la importació"
+
 [messages.storefiles-built-in]
 source = "Built in"
 translation = "Integrat"
@@ -12574,8 +12708,16 @@ source = "Import your bookmarked models and HDRIs using your BlenderKit API key.
 translation = "Importa els models i HDRI desats als preferits amb la teva clau API de BlenderKit. Els recursos de pagament requereixen accés al teu compte; s’ometen les escenes i els materials procedimentals."
 
 [messages.stores-catalog]
-source = "Sync this public catalog automatically. Choose asset types and a maximum resolution before starting downloads."
-translation = "Sincronitza automàticament aquest catàleg públic. Tria els tipus de recursos i la resolució màxima abans de començar les baixades."
+source = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
+translation = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+Tria elements per importar una sola vegada. Els nous se seleccionen per defecte. Hoard recorda les importacions anteriors fins i tot després de suprimir-les o tancar la sessió. Res no se sincronitza automàticament."""
 
 [messages.stores-connect-failed]
 source = "Could not connect. Check your API key and network connection."
@@ -12590,16 +12732,32 @@ source = "Import owned itch.io asset packs using your API key. Games and tools a
 translation = "Importa els paquets de recursos que tens a itch.io amb la teva clau API. S’ometen els jocs i les eines."
 
 [messages.stores-start]
-source = "Start importing"
-translation = "Comença a importar"
+source = """
+{ settings-ai-connect }
+
+# reference settings-ai-connect
+Connect"""
+translation = """
+{ settings-ai-connect }
+
+# reference settings-ai-connect
+Connecta"""
 
 [messages.stores-sync-failed]
-source = "Sync could not finish. Check the connection or reconnect the store; Hoard will retry."
-translation = "La sincronització no s’ha pogut completar. Comprova la connexió o torna a connectar la botiga; Hoard ho tornarà a provar."
+source = """
+{ store-wizard-failed }
+
+# reference store-wizard-failed
+Import could not finish. Check the connection or sign in again."""
+translation = """
+{ store-wizard-failed }
+
+# reference store-wizard-failed
+No s’ha pogut completar la importació. Comprova la connexió o torna a iniciar la sessió."""
 
 [messages.stores-unity]
-source = "Import downloaded .unitypackage files from Unity’s Asset Store cache. Download purchases in Unity first; Hoard checks this folder every five minutes and keeps usable assets."
-translation = "Importa fitxers .unitypackage baixats de la memòria cau de l’Asset Store d’Unity. Baixa primer les compres a Unity; Hoard comprova aquesta carpeta cada cinc minuts i conserva els recursos utilitzables."
+source = "Import .unitypackage files downloaded with Unity. Choose the Asset Store cache folder on the machine running Hoard."
+translation = "Importa fitxers .unitypackage baixats amb Unity. Tria la carpeta de memòria cau d’Asset Store a l’equip que executa Hoard."
 
 [messages.tag-accept]
 source = "Keep tag { $tag }"

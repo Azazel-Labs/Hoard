@@ -5400,32 +5400,72 @@ source = "Sign in with Epic"
 translation = "使用 Epic 登录"
 
 [messages.fab-paste]
-source = "Paste Epic’s JSON or authorization code here. Finishing connects this library to your account and starts downloads."
-translation = "在此粘贴 Epic 的 JSON 或授权码。完成后会将此库连接到您的账户并开始下载。"
+source = """
+{ fab-code-invalid }
+
+# reference fab-code-invalid
+Paste the authorizationCode or the JSON from Epic’s sign-in page."""
+translation = """
+{ fab-code-invalid }
+
+# reference fab-code-invalid
+请粘贴 Epic 登录页面的 authorizationCode 或 JSON。"""
 
 [messages.fab-pause]
-source = "Pause sync"
-translation = "暂停同步"
+source = """
+{ upload-cancel }
+
+# reference upload-cancel
+Cancel"""
+translation = """
+{ upload-cancel }
+
+# reference upload-cancel
+取消"""
 
 [messages.fab-signin-failed]
 source = "Epic sign-in failed. Open the sign-in page again for a fresh code."
 translation = "Epic 登录失败。请重新打开登录页面获取新代码。"
 
 [messages.fab-sync]
-source = "Sync now"
-translation = "立即同步"
+source = """
+{ store-wizard-open }
+
+# reference store-wizard-open
+Choose items"""
+translation = """
+{ store-wizard-open }
+
+# reference store-wizard-open
+选择项目"""
 
 [messages.fab-sync-failed]
-source = "Fab sync could not finish. It will retry; check your connection or sign in again."
-translation = "Fab 同步未完成。稍后将重试；请检查连接或重新登录。"
+source = """
+{ store-wizard-failed }
+
+# reference store-wizard-failed
+Import could not finish. Check the connection or sign in again."""
+translation = """
+{ store-wizard-failed }
+
+# reference store-wizard-failed
+无法完成导入。请检查连接或重新登录。"""
 
 [messages.fab-title]
-source = "Fab library sync"
-translation = "Fab 库同步"
+source = "Fab"
+translation = "Fab"
 
 [messages.fab-what]
-source = "Automatically import your Fab Unreal library. Native conversion and hoard unreal-worker keep portable assets; Blueprints and levels are skipped."
-translation = "自动导入您的 Fab Unreal 库。内置转换和 hoard unreal-worker 保留可移植的资源，跳过蓝图和关卡。"
+source = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
+translation = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+选择要一次性导入的项目。默认选中新项目。即使删除内容或退出登录，Hoard 仍会保留导入历史。不会自动同步任何内容。"""
 
 [messages.folders-browse]
 source = "Browse…"
@@ -8015,24 +8055,30 @@ source = """
 { fab-what }
 
 # reference fab-what
-Automatically import your Fab Unreal library. Native conversion and hoard unreal-worker keep portable assets; Blueprints and levels are skipped."""
+{ store-wizard-help }
+
+# reference store-wizard-help
+Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
 translation = """
 { fab-what }
 
 # reference fab-what
-自动导入您的 Fab Unreal 库。内置转换和 hoard unreal-worker 保留可移植的资源，跳过蓝图和关卡。"""
+{ store-wizard-help }
+
+# reference store-wizard-help
+选择要一次性导入的项目。默认选中新项目。即使删除内容或退出登录，Hoard 仍会保留导入历史。不会自动同步任何内容。"""
 
 [messages.news-fab-sync-title]
 source = """
 { fab-title }
 
 # reference fab-title
-Fab library sync"""
+Fab"""
 translation = """
 { fab-title }
 
 # reference fab-title
-Fab 库同步"""
+Fab"""
 
 [messages.news-got-it]
 source = "Got it"
@@ -8132,6 +8178,30 @@ translation = "最近看过"
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"
 translation = "不再提示新功能"
+
+[messages.news-store-import-body]
+source = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
+translation = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+选择要一次性导入的项目。默认选中新项目。即使删除内容或退出登录，Hoard 仍会保留导入历史。不会自动同步任何内容。"""
+
+[messages.news-store-import-title]
+source = """
+{ store-wizard-open }
+
+# reference store-wizard-open
+Choose items"""
+translation = """
+{ store-wizard-open }
+
+# reference store-wizard-open
+选择项目"""
 
 [messages.news-store-sync-body]
 source = "Import itch.io purchases, Poly Haven and ambientCG catalogs, BlenderKit bookmarks, and downloaded Unity packages from Settings → Adding."
@@ -12103,6 +12173,70 @@ translation = "{ $count } 个没有标签"
 source = "Updating…"
 translation = "正在更新…"
 
+[messages.store-phase-catalog]
+source = "Reading the library…"
+translation = "正在读取资源库…"
+
+[messages.store-phase-download]
+source = "Downloading…"
+translation = "正在下载…"
+
+[messages.store-phase-extract]
+source = "Unpacking…"
+translation = "正在解压…"
+
+[messages.store-phase-inspect]
+source = "Checking portable assets…"
+translation = "正在检查可移植资源…"
+
+[messages.store-wizard-back]
+source = "Back"
+translation = "返回"
+
+[messages.store-wizard-failed]
+source = "Import could not finish. Check the connection or sign in again."
+translation = "无法完成导入。请检查连接或重新登录。"
+
+[messages.store-wizard-force]
+source = "Reimport the selected previous imports: replace all their existing assets and asset edits, and restore deleted files."
+translation = "重新导入所选的已导入项目：替换其中所有现有资源及修改，并恢复已删除的文件。"
+
+[messages.store-wizard-fresh]
+source = "New"
+translation = "新项目"
+
+[messages.store-wizard-help]
+source = "Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."
+translation = "选择要一次性导入的项目。默认选中新项目。即使删除内容或退出登录，Hoard 仍会保留导入历史。不会自动同步任何内容。"
+
+[messages.store-wizard-import]
+source = "Import selected"
+translation = "导入所选项目"
+
+[messages.store-wizard-known]
+source = "Previously imported"
+translation = "以前导入过"
+
+[messages.store-wizard-more]
+source = "Show more"
+translation = "显示更多"
+
+[messages.store-wizard-new]
+source = "Select new"
+translation = "选择新项目"
+
+[messages.store-wizard-open]
+source = "Choose items"
+translation = "选择项目"
+
+[messages.store-wizard-progress]
+source = "{ $bytes } KiB · { $seconds } s · { $files } / { $total }"
+translation = "{ $bytes } KiB · { $seconds } s · { $files } / { $total }"
+
+[messages.store-wizard-review]
+source = "Review import"
+translation = "检查导入内容"
+
 [messages.storefiles-built-in]
 source = "Built in"
 translation = "内置"
@@ -12316,8 +12450,16 @@ source = "Import your bookmarked models and HDRIs using your BlenderKit API key.
 translation = "使用 BlenderKit API 密钥导入已收藏的模型和 HDRI。付费资产需要你的账户拥有访问权限；场景和程序化材质会被跳过。"
 
 [messages.stores-catalog]
-source = "Sync this public catalog automatically. Choose asset types and a maximum resolution before starting downloads."
-translation = "自动同步此公开目录。开始下载前，请选择资产类型和最高分辨率。"
+source = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
+translation = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+选择要一次性导入的项目。默认选中新项目。即使删除内容或退出登录，Hoard 仍会保留导入历史。不会自动同步任何内容。"""
 
 [messages.stores-connect-failed]
 source = "Could not connect. Check your API key and network connection."
@@ -12332,16 +12474,32 @@ source = "Import owned itch.io asset packs using your API key. Games and tools a
 translation = "使用 API 密钥导入你拥有的 itch.io 资产包。游戏和工具会被跳过。"
 
 [messages.stores-start]
-source = "Start importing"
-translation = "开始导入"
+source = """
+{ settings-ai-connect }
+
+# reference settings-ai-connect
+Connect"""
+translation = """
+{ settings-ai-connect }
+
+# reference settings-ai-connect
+连接"""
 
 [messages.stores-sync-failed]
-source = "Sync could not finish. Check the connection or reconnect the store; Hoard will retry."
-translation = "同步未能完成。请检查连接或重新连接商店；Hoard 将重试。"
+source = """
+{ store-wizard-failed }
+
+# reference store-wizard-failed
+Import could not finish. Check the connection or sign in again."""
+translation = """
+{ store-wizard-failed }
+
+# reference store-wizard-failed
+无法完成导入。请检查连接或重新登录。"""
 
 [messages.stores-unity]
-source = "Import downloaded .unitypackage files from Unity’s Asset Store cache. Download purchases in Unity first; Hoard checks this folder every five minutes and keeps usable assets."
-translation = "从 Unity Asset Store 缓存导入已下载的 .unitypackage 文件。请先在 Unity 中下载购买的内容；Hoard 每五分钟检查此文件夹并保留可用资产。"
+source = "Import .unitypackage files downloaded with Unity. Choose the Asset Store cache folder on the machine running Hoard."
+translation = "导入通过 Unity 下载的 .unitypackage 文件。请选择运行 Hoard 的计算机上的 Asset Store 缓存文件夹。"
 
 [messages.tag-accept]
 source = "Keep tag { $tag }"

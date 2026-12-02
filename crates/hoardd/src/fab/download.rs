@@ -1,5 +1,6 @@
 //! Bounded manifest/chunk downloads and portable-file filtering. No archive, executable or Unreal project is run.
 use super::client::Build;
+use crate::stores::wizard;
 use anyhow::{Context, Result, bail, ensure};
 use egs_api::api::types::download_manifest::DownloadManifest;
 use sha1::{Digest as _, Sha1};
@@ -44,6 +45,7 @@ async fn bytes(url: &str, limit: usize, cancel: &CancellationToken) -> Result<Ve
         while let Some(chunk) = response.chunk().await.map_err(|_| anyhow::anyhow!("Fab download interrupted"))? {
             ensure!(result.len() + chunk.len() <= limit, "Fab download too large");
             result.extend_from_slice(&chunk);
+            wizard::bytes(chunk.len());
         }
         Ok(result)
     };
@@ -175,6 +177,7 @@ pub(super) async fn pack(
     max_bytes: u64,
     cancel: &CancellationToken,
 ) -> Result<(usize, usize)> {
+    wizard::phase("manifest");
     let mut parsed = None;
     for point in &build.distribution_points {
         ensure!(!cancel.is_cancelled(), "canceled"); // spelling: allow (Tokio API)
@@ -200,7 +203,13 @@ pub(super) async fn pack(
     let mut support = Vec::new();
     let mut documents = Vec::new();
     let mut needs_editor = false;
-    for file in &manifest.file_manifest_list {
+    for (index, file) in manifest.file_manifest_list.iter().enumerate() {
+        wizard::update(|p| {
+            p.phase = "download".into();
+            p.file = Some(file.filename.clone());
+            p.files_done = index;
+            p.files_total = manifest.file_manifest_list.len();
+        });
         ensure!(!cancel.is_cancelled(), "canceled"); // spelling: allow (Tokio API)
         let path = safe_path(&file.filename)?;
         ensure!(paths.insert(path.to_ascii_lowercase()), "duplicate manifest file path");
@@ -232,6 +241,7 @@ pub(super) async fn pack(
         drop(output);
         ensure!(format!("{:x}", checksum.finalize()).eq_ignore_ascii_case(&file.file_hash), "Fab file checksum failed");
         if crate::ingest::ext_of(&path) == "uasset" {
+            wizard::phase("inspect");
             let local = destination.clone();
             let outcome = crate::heavy::run("fab-portable", move || {
                 let package = hoard_unreal::read(&local)?;

@@ -180,14 +180,15 @@ Fab connects one Epic account to the shared library. All `/api/admin/stores/fab`
 
 | Method | Path | Purpose |
 |---|---|---|
-| GET | `/api/admin/stores/fab` | Connection name, login URL, sync progress, last run and pending worker count. Never returns tokens. |
-| POST | `/api/admin/stores/fab/connect` | Portal-only: `{code}` accepts Epic JSON, a one-use code or its localhost redirect URL. Starts automatic imports. |
-| POST | `/api/admin/stores/fab/sync` | Enable sync and request a check now. |
-| POST | `/api/admin/stores/fab/pause` | Pause downloads and automatic checks. |
+| GET | `/api/admin/stores/fab` | Connection name, login URL, import progress, per-item results, last run and pending worker count. Never returns tokens. |
+| POST | `/api/admin/stores/fab/connect` | Portal-only: `{code}` accepts Epic JSON, a one-use code or its localhost redirect URL. Saves the connection without downloading. |
+| POST | `/api/admin/stores/fab/library` | List `{id, title, imported, pack}` entries without downloading assets. Refreshes the session when possible. |
+| POST | `/api/admin/stores/fab/import` | `{items: [ids], reimport: [ids]}` submits one explicit batch. `reimport` must be a subset of `items` and explicitly permits replacement. |
+| POST | `/api/admin/stores/fab/pause` | Cancel remaining downloads. |
 | DELETE | `/api/admin/stores/fab` | Portal-only: forget the local session; imported packs remain. |
 | POST | `/api/packs/{id}/unreal/report` | Editor access: `{failed: [asset_ids]}` reports explicit worker export failures/unsupported results. Only still-pending assets in that pack are affected. Completes processing and removes unusable packages from Fab imports. |
 
-See [Store sync](STORE-SYNC.md) for login, supported assets, worker setup and sync behavior. Authentication codes belong in the request body, never a URL or a job payload.
+See [Store imports](STORE-SYNC.md) for login, supported assets, worker setup and import behavior. Authentication codes belong in the request body, never a URL or a job payload.
 
 ### Additional store connectors
 
@@ -195,10 +196,11 @@ See [Store sync](STORE-SYNC.md) for login, supported assets, worker setup and sy
 
 | Method | Path | Purpose |
 |---|---|---|
-| GET | `/api/admin/stores` | Array of connector IDs/names, connected/enabled flags, public options, progress counts, pending Unreal worker counts and last sync. Never returns keys. |
-| POST | `/api/admin/stores/{store}/connect` | `{token?, options?: {resolution: 2, models: true, materials: true, hdris: true, folder: ""}}`. Enable imports. itch.io and BlenderKit require an API key; Unity requires an existing absolute cache folder (blank selects the platform default). |
-| POST | `/api/admin/stores/{store}/sync` | Resume an existing connection and request an immediate check. |
-| POST | `/api/admin/stores/{store}/pause` | Cancel downloads and pause automatic checks, retaining the connection and imports. |
-| DELETE | `/api/admin/stores/{store}` | Forget the connection and stop downloads. Imported packs remain. |
+| GET | `/api/admin/stores` | Array of connector IDs/names, connected/enabled flags, public options, progress counts, pending Unreal worker counts and last import. Never returns keys. |
+| POST | `/api/admin/stores/{store}/connect` | `{token?, options?: {resolution: 2, models: true, materials: true, hdris: true, folder: ""}}`. Save the connection; downloads require a selection. A blank token retains an existing saved key. itch.io and BlenderKit require an API key; Unity requires an existing absolute cache folder (blank selects the platform default). |
+| POST | `/api/admin/stores/{store}/library` | List `{id, title, imported, pack}` entries for selection; provider secrets and signed URLs are omitted. |
+| POST | `/api/admin/stores/{store}/import` | `{items: [ids], reimport: [ids]}` imports only selected items. Previous imports are skipped unless explicitly listed in `reimport`. |
+| POST | `/api/admin/stores/{store}/pause` | Cancel remaining downloads, retaining the connection and import history. |
+| DELETE | `/api/admin/stores/{store}` | Forget the connection and stop downloads. Imported packs and history remain. |
 
-Mutation responses return the same array as GET. `resolution` is 1, 2, 4 or 8 (K). Category and resolution options apply to public catalogs and BlenderKit; BlenderKit supports models and HDRIs. Unity imports local downloads, not remote purchases. See [supported content and limits](STORE-SYNC.md#other-stores).
+Connection, import and cancellation responses return the same array as GET. Library responses return selectable entries. There are no recurring imports; the former `/sync` routes are removed. Status `enabled` means a manually submitted batch is pending or running. `progress` contains phase, filename, byte count, file counts, elapsed and idle seconds. `results` identifies queued, skipped and failed items. Import history is library-wide and survives deleting packs or signing out. Reimport replaces the whole pack contents, including asset edits; see the wizard’s replacement warning. `resolution` is 1, 2, 4 or 8 (K). Category and resolution options apply to public catalogs and BlenderKit; BlenderKit supports models and HDRIs. Unity imports local downloads, not remote purchases. See [supported content and limits](STORE-SYNC.md#other-stores).

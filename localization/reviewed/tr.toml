@@ -5438,32 +5438,72 @@ source = "Sign in with Epic"
 translation = "Epic ile giriş yap"
 
 [messages.fab-paste]
-source = "Paste Epic’s JSON or authorization code here. Finishing connects this library to your account and starts downloads."
-translation = "Epic JSON yanıtını veya yetkilendirme kodunu buraya yapıştırın. Tamamlamak bu kitaplığı hesabınıza bağlar ve indirmeleri başlatır."
+source = """
+{ fab-code-invalid }
+
+# reference fab-code-invalid
+Paste the authorizationCode or the JSON from Epic’s sign-in page."""
+translation = """
+{ fab-code-invalid }
+
+# reference fab-code-invalid
+Epic giriş sayfasındaki authorizationCode değerini veya JSON yanıtını yapıştırın."""
 
 [messages.fab-pause]
-source = "Pause sync"
-translation = "Eşitlemeyi duraklat"
+source = """
+{ upload-cancel }
+
+# reference upload-cancel
+Cancel"""
+translation = """
+{ upload-cancel }
+
+# reference upload-cancel
+İptal"""
 
 [messages.fab-signin-failed]
 source = "Epic sign-in failed. Open the sign-in page again for a fresh code."
 translation = "Epic girişi başarısız. Yeni bir kod için giriş sayfasını yeniden açın."
 
 [messages.fab-sync]
-source = "Sync now"
-translation = "Şimdi eşitle"
+source = """
+{ store-wizard-open }
+
+# reference store-wizard-open
+Choose items"""
+translation = """
+{ store-wizard-open }
+
+# reference store-wizard-open
+Öğeleri seç"""
 
 [messages.fab-sync-failed]
-source = "Fab sync could not finish. It will retry; check your connection or sign in again."
-translation = "Fab eşitlemesi tamamlanamadı. Yeniden denenecek; bağlantınızı kontrol edin veya tekrar giriş yapın."
+source = """
+{ store-wizard-failed }
+
+# reference store-wizard-failed
+Import could not finish. Check the connection or sign in again."""
+translation = """
+{ store-wizard-failed }
+
+# reference store-wizard-failed
+İçe aktarma tamamlanamadı. Bağlantıyı denetleyin veya yeniden oturum açın."""
 
 [messages.fab-title]
-source = "Fab library sync"
-translation = "Fab kitaplığı eşitleme"
+source = "Fab"
+translation = "Fab"
 
 [messages.fab-what]
-source = "Automatically import your Fab Unreal library. Native conversion and hoard unreal-worker keep portable assets; Blueprints and levels are skipped."
-translation = "Fab Unreal kitaplığınızı otomatik olarak içe aktarır. Yerel dönüştürme ve hoard unreal-worker taşınabilir varlıkları korur; Blueprint ve seviyeler atlanır."
+source = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
+translation = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+Tek seferlik içe aktarma için öğeleri seçin. Yeni öğeler varsayılan olarak seçilir. Hoard, silme veya oturumu kapatma sonrasında da önceki içe aktarmaları hatırlar. Hiçbir şey otomatik eşitlenmez."""
 
 [messages.folders-browse]
 source = "Browse…"
@@ -8044,24 +8084,30 @@ source = """
 { fab-what }
 
 # reference fab-what
-Automatically import your Fab Unreal library. Native conversion and hoard unreal-worker keep portable assets; Blueprints and levels are skipped."""
+{ store-wizard-help }
+
+# reference store-wizard-help
+Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
 translation = """
 { fab-what }
 
 # reference fab-what
-Fab Unreal kitaplığınızı otomatik olarak içe aktarır. Yerel dönüştürme ve hoard unreal-worker taşınabilir varlıkları korur; Blueprint ve seviyeler atlanır."""
+{ store-wizard-help }
+
+# reference store-wizard-help
+Tek seferlik içe aktarma için öğeleri seçin. Yeni öğeler varsayılan olarak seçilir. Hoard, silme veya oturumu kapatma sonrasında da önceki içe aktarmaları hatırlar. Hiçbir şey otomatik eşitlenmez."""
 
 [messages.news-fab-sync-title]
 source = """
 { fab-title }
 
 # reference fab-title
-Fab library sync"""
+Fab"""
 translation = """
 { fab-title }
 
 # reference fab-title
-Fab kitaplığı eşitleme"""
+Fab"""
 
 [messages.news-got-it]
 source = "Got it"
@@ -8162,6 +8208,30 @@ translation = "Son görülenler"
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"
 translation = "Yeni şeyleri işaretlemeyi bırak"
+
+[messages.news-store-import-body]
+source = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
+translation = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+Tek seferlik içe aktarma için öğeleri seçin. Yeni öğeler varsayılan olarak seçilir. Hoard, silme veya oturumu kapatma sonrasında da önceki içe aktarmaları hatırlar. Hiçbir şey otomatik eşitlenmez."""
+
+[messages.news-store-import-title]
+source = """
+{ store-wizard-open }
+
+# reference store-wizard-open
+Choose items"""
+translation = """
+{ store-wizard-open }
+
+# reference store-wizard-open
+Öğeleri seç"""
 
 [messages.news-store-sync-body]
 source = "Import itch.io purchases, Poly Haven and ambientCG catalogs, BlenderKit bookmarks, and downloaded Unity packages from Settings → Adding."
@@ -12155,6 +12225,70 @@ translation = "{ $count } tanesi etiketsiz"
 source = "Updating…"
 translation = "Güncelleniyor…"
 
+[messages.store-phase-catalog]
+source = "Reading the library…"
+translation = "Kitaplık okunuyor…"
+
+[messages.store-phase-download]
+source = "Downloading…"
+translation = "İndiriliyor…"
+
+[messages.store-phase-extract]
+source = "Unpacking…"
+translation = "Arşiv açılıyor…"
+
+[messages.store-phase-inspect]
+source = "Checking portable assets…"
+translation = "Taşınabilir varlıklar denetleniyor…"
+
+[messages.store-wizard-back]
+source = "Back"
+translation = "Geri"
+
+[messages.store-wizard-failed]
+source = "Import could not finish. Check the connection or sign in again."
+translation = "İçe aktarma tamamlanamadı. Bağlantıyı denetleyin veya yeniden oturum açın."
+
+[messages.store-wizard-force]
+source = "Reimport the selected previous imports: replace all their existing assets and asset edits, and restore deleted files."
+translation = "Seçilen önceki içe aktarmaları yeniden içe aktar: tüm varlıklarını ve düzenlemelerini değiştir, silinen dosyaları geri getir."
+
+[messages.store-wizard-fresh]
+source = "New"
+translation = "Yeni"
+
+[messages.store-wizard-help]
+source = "Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."
+translation = "Tek seferlik içe aktarma için öğeleri seçin. Yeni öğeler varsayılan olarak seçilir. Hoard, silme veya oturumu kapatma sonrasında da önceki içe aktarmaları hatırlar. Hiçbir şey otomatik eşitlenmez."
+
+[messages.store-wizard-import]
+source = "Import selected"
+translation = "Seçilenleri içe aktar"
+
+[messages.store-wizard-known]
+source = "Previously imported"
+translation = "Daha önce içe aktarıldı"
+
+[messages.store-wizard-more]
+source = "Show more"
+translation = "Daha fazla göster"
+
+[messages.store-wizard-new]
+source = "Select new"
+translation = "Yenileri seç"
+
+[messages.store-wizard-open]
+source = "Choose items"
+translation = "Öğeleri seç"
+
+[messages.store-wizard-progress]
+source = "{ $bytes } KiB · { $seconds } s · { $files } / { $total }"
+translation = "{ $bytes } KiB · { $seconds } s · { $files } / { $total }"
+
+[messages.store-wizard-review]
+source = "Review import"
+translation = "İçe aktarmayı gözden geçir"
+
 [messages.storefiles-built-in]
 source = "Built in"
 translation = "Yerleşik"
@@ -12368,8 +12502,16 @@ source = "Import your bookmarked models and HDRIs using your BlenderKit API key.
 translation = "Yer imlerinize eklediğiniz modelleri ve HDRI’ları BlenderKit API anahtarınızla içe aktarın. Ücretli varlıklar hesabınızda erişim gerektirir; sahneler ve prosedürel malzemeler atlanır."
 
 [messages.stores-catalog]
-source = "Sync this public catalog automatically. Choose asset types and a maximum resolution before starting downloads."
-translation = "Bu herkese açık kataloğu otomatik eşitleyin. İndirmeden önce varlık türlerini ve en yüksek çözünürlüğü seçin."
+source = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
+translation = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+Tek seferlik içe aktarma için öğeleri seçin. Yeni öğeler varsayılan olarak seçilir. Hoard, silme veya oturumu kapatma sonrasında da önceki içe aktarmaları hatırlar. Hiçbir şey otomatik eşitlenmez."""
 
 [messages.stores-connect-failed]
 source = "Could not connect. Check your API key and network connection."
@@ -12384,16 +12526,32 @@ source = "Import owned itch.io asset packs using your API key. Games and tools a
 translation = "Sahip olduğunuz itch.io varlık paketlerini API anahtarınızla içe aktarın. Oyunlar ve araçlar atlanır."
 
 [messages.stores-start]
-source = "Start importing"
-translation = "İçe aktarmayı başlat"
+source = """
+{ settings-ai-connect }
+
+# reference settings-ai-connect
+Connect"""
+translation = """
+{ settings-ai-connect }
+
+# reference settings-ai-connect
+Bağlan"""
 
 [messages.stores-sync-failed]
-source = "Sync could not finish. Check the connection or reconnect the store; Hoard will retry."
-translation = "Eşitleme tamamlanamadı. Bağlantıyı kontrol edin veya mağazayı yeniden bağlayın; Hoard tekrar deneyecek."
+source = """
+{ store-wizard-failed }
+
+# reference store-wizard-failed
+Import could not finish. Check the connection or sign in again."""
+translation = """
+{ store-wizard-failed }
+
+# reference store-wizard-failed
+İçe aktarma tamamlanamadı. Bağlantıyı denetleyin veya yeniden oturum açın."""
 
 [messages.stores-unity]
-source = "Import downloaded .unitypackage files from Unity’s Asset Store cache. Download purchases in Unity first; Hoard checks this folder every five minutes and keeps usable assets."
-translation = "Unity Asset Store önbelleğindeki indirilmiş .unitypackage dosyalarını içe aktarın. Önce satın aldıklarınızı Unity’de indirin; Hoard klasörü beş dakikada bir kontrol eder ve kullanılabilir varlıkları tutar."
+source = "Import .unitypackage files downloaded with Unity. Choose the Asset Store cache folder on the machine running Hoard."
+translation = "Unity ile indirilen .unitypackage dosyalarını içe aktarın. Hoard’ın çalıştığı makinedeki Asset Store önbellek klasörünü seçin."
 
 [messages.tag-accept]
 source = "Keep tag { $tag }"

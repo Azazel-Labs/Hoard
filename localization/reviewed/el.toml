@@ -5561,32 +5561,72 @@ source = "Sign in with Epic"
 translation = "Σύνδεση με Epic"
 
 [messages.fab-paste]
-source = "Paste Epic’s JSON or authorization code here. Finishing connects this library to your account and starts downloads."
-translation = "Επικολλήστε εδώ το JSON ή τον κωδικό εξουσιοδότησης της Epic. Η ολοκλήρωση συνδέει αυτή τη βιβλιοθήκη με τον λογαριασμό σας και ξεκινά τις λήψεις."
+source = """
+{ fab-code-invalid }
+
+# reference fab-code-invalid
+Paste the authorizationCode or the JSON from Epic’s sign-in page."""
+translation = """
+{ fab-code-invalid }
+
+# reference fab-code-invalid
+Επικολλήστε το authorizationCode ή το JSON από τη σελίδα σύνδεσης της Epic."""
 
 [messages.fab-pause]
-source = "Pause sync"
-translation = "Παύση συγχρονισμού"
+source = """
+{ upload-cancel }
+
+# reference upload-cancel
+Cancel"""
+translation = """
+{ upload-cancel }
+
+# reference upload-cancel
+Ακύρωση"""
 
 [messages.fab-signin-failed]
 source = "Epic sign-in failed. Open the sign-in page again for a fresh code."
 translation = "Η σύνδεση στην Epic απέτυχε. Ανοίξτε ξανά τη σελίδα για νέο κωδικό."
 
 [messages.fab-sync]
-source = "Sync now"
-translation = "Συγχρονισμός τώρα"
+source = """
+{ store-wizard-open }
+
+# reference store-wizard-open
+Choose items"""
+translation = """
+{ store-wizard-open }
+
+# reference store-wizard-open
+Επιλογή στοιχείων"""
 
 [messages.fab-sync-failed]
-source = "Fab sync could not finish. It will retry; check your connection or sign in again."
-translation = "Ο συγχρονισμός Fab δεν ολοκληρώθηκε. Θα επαναληφθεί· ελέγξτε τη σύνδεση ή συνδεθείτε ξανά."
+source = """
+{ store-wizard-failed }
+
+# reference store-wizard-failed
+Import could not finish. Check the connection or sign in again."""
+translation = """
+{ store-wizard-failed }
+
+# reference store-wizard-failed
+Η εισαγωγή δεν ολοκληρώθηκε. Ελέγξτε τη σύνδεση ή συνδεθείτε ξανά."""
 
 [messages.fab-title]
-source = "Fab library sync"
-translation = "Συγχρονισμός βιβλιοθήκης Fab"
+source = "Fab"
+translation = "Fab"
 
 [messages.fab-what]
-source = "Automatically import your Fab Unreal library. Native conversion and hoard unreal-worker keep portable assets; Blueprints and levels are skipped."
-translation = "Εισάγει αυτόματα τη βιβλιοθήκη Unreal του Fab. Η εγγενής μετατροπή και το hoard unreal-worker κρατούν φορητούς πόρους· παραλείπονται Blueprints και επίπεδα."
+source = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
+translation = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+Επιλέξτε στοιχεία για μία εισαγωγή. Τα νέα στοιχεία επιλέγονται αυτόματα. Το Hoard θυμάται προηγούμενες εισαγωγές ακόμη και μετά τη διαγραφή ή την αποσύνδεση. Δεν γίνεται αυτόματος συγχρονισμός."""
 
 [messages.folders-browse]
 source = "Browse…"
@@ -8250,24 +8290,30 @@ source = """
 { fab-what }
 
 # reference fab-what
-Automatically import your Fab Unreal library. Native conversion and hoard unreal-worker keep portable assets; Blueprints and levels are skipped."""
+{ store-wizard-help }
+
+# reference store-wizard-help
+Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
 translation = """
 { fab-what }
 
 # reference fab-what
-Εισάγει αυτόματα τη βιβλιοθήκη Unreal του Fab. Η εγγενής μετατροπή και το hoard unreal-worker κρατούν φορητούς πόρους· παραλείπονται Blueprints και επίπεδα."""
+{ store-wizard-help }
+
+# reference store-wizard-help
+Επιλέξτε στοιχεία για μία εισαγωγή. Τα νέα στοιχεία επιλέγονται αυτόματα. Το Hoard θυμάται προηγούμενες εισαγωγές ακόμη και μετά τη διαγραφή ή την αποσύνδεση. Δεν γίνεται αυτόματος συγχρονισμός."""
 
 [messages.news-fab-sync-title]
 source = """
 { fab-title }
 
 # reference fab-title
-Fab library sync"""
+Fab"""
 translation = """
 { fab-title }
 
 # reference fab-title
-Συγχρονισμός βιβλιοθήκης Fab"""
+Fab"""
 
 [messages.news-got-it]
 source = "Got it"
@@ -8368,6 +8414,30 @@ translation = "Πρόσφατα ειδωμένα"
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"
 translation = "Διακοπή επισήμανσης νέων πραγμάτων"
+
+[messages.news-store-import-body]
+source = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
+translation = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+Επιλέξτε στοιχεία για μία εισαγωγή. Τα νέα στοιχεία επιλέγονται αυτόματα. Το Hoard θυμάται προηγούμενες εισαγωγές ακόμη και μετά τη διαγραφή ή την αποσύνδεση. Δεν γίνεται αυτόματος συγχρονισμός."""
+
+[messages.news-store-import-title]
+source = """
+{ store-wizard-open }
+
+# reference store-wizard-open
+Choose items"""
+translation = """
+{ store-wizard-open }
+
+# reference store-wizard-open
+Επιλογή στοιχείων"""
 
 [messages.news-store-sync-body]
 source = "Import itch.io purchases, Poly Haven and ambientCG catalogs, BlenderKit bookmarks, and downloaded Unity packages from Settings → Adding."
@@ -12428,6 +12498,70 @@ translation = "{ $count } χωρίς ετικέτες"
 source = "Updating…"
 translation = "Ενημέρωση…"
 
+[messages.store-phase-catalog]
+source = "Reading the library…"
+translation = "Ανάγνωση βιβλιοθήκης…"
+
+[messages.store-phase-download]
+source = "Downloading…"
+translation = "Λήψη…"
+
+[messages.store-phase-extract]
+source = "Unpacking…"
+translation = "Αποσυμπίεση…"
+
+[messages.store-phase-inspect]
+source = "Checking portable assets…"
+translation = "Έλεγχος φορητών πόρων…"
+
+[messages.store-wizard-back]
+source = "Back"
+translation = "Πίσω"
+
+[messages.store-wizard-failed]
+source = "Import could not finish. Check the connection or sign in again."
+translation = "Η εισαγωγή δεν ολοκληρώθηκε. Ελέγξτε τη σύνδεση ή συνδεθείτε ξανά."
+
+[messages.store-wizard-force]
+source = "Reimport the selected previous imports: replace all their existing assets and asset edits, and restore deleted files."
+translation = "Επανεισαγωγή των επιλεγμένων προηγούμενων εισαγωγών: αντικατάσταση όλων των πόρων και αλλαγών τους και επαναφορά διαγραμμένων αρχείων."
+
+[messages.store-wizard-fresh]
+source = "New"
+translation = "Νέο"
+
+[messages.store-wizard-help]
+source = "Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."
+translation = "Επιλέξτε στοιχεία για μία εισαγωγή. Τα νέα στοιχεία επιλέγονται αυτόματα. Το Hoard θυμάται προηγούμενες εισαγωγές ακόμη και μετά τη διαγραφή ή την αποσύνδεση. Δεν γίνεται αυτόματος συγχρονισμός."
+
+[messages.store-wizard-import]
+source = "Import selected"
+translation = "Εισαγωγή επιλεγμένων"
+
+[messages.store-wizard-known]
+source = "Previously imported"
+translation = "Έχει εισαχθεί"
+
+[messages.store-wizard-more]
+source = "Show more"
+translation = "Περισσότερα"
+
+[messages.store-wizard-new]
+source = "Select new"
+translation = "Επιλογή νέων"
+
+[messages.store-wizard-open]
+source = "Choose items"
+translation = "Επιλογή στοιχείων"
+
+[messages.store-wizard-progress]
+source = "{ $bytes } KiB · { $seconds } s · { $files } / { $total }"
+translation = "{ $bytes } KiB · { $seconds } s · { $files } / { $total }"
+
+[messages.store-wizard-review]
+source = "Review import"
+translation = "Έλεγχος εισαγωγής"
+
 [messages.storefiles-built-in]
 source = "Built in"
 translation = "Ενσωματωμένη"
@@ -12645,8 +12779,16 @@ source = "Import your bookmarked models and HDRIs using your BlenderKit API key.
 translation = "Εισαγάγετε μοντέλα και HDRI από τους σελιδοδείκτες σας με το κλειδί API BlenderKit. Οι επί πληρωμή πόροι απαιτούν πρόσβαση στον λογαριασμό σας· σκηνές και διαδικαστικά υλικά παραλείπονται."
 
 [messages.stores-catalog]
-source = "Sync this public catalog automatically. Choose asset types and a maximum resolution before starting downloads."
-translation = "Συγχρονίστε αυτόματα αυτόν τον δημόσιο κατάλογο. Επιλέξτε τύπους πόρων και μέγιστη ανάλυση πριν ξεκινήσετε τις λήψεις."
+source = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
+translation = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+Επιλέξτε στοιχεία για μία εισαγωγή. Τα νέα στοιχεία επιλέγονται αυτόματα. Το Hoard θυμάται προηγούμενες εισαγωγές ακόμη και μετά τη διαγραφή ή την αποσύνδεση. Δεν γίνεται αυτόματος συγχρονισμός."""
 
 [messages.stores-connect-failed]
 source = "Could not connect. Check your API key and network connection."
@@ -12661,16 +12803,32 @@ source = "Import owned itch.io asset packs using your API key. Games and tools a
 translation = "Εισαγάγετε πακέτα πόρων που κατέχετε στο itch.io με το κλειδί API σας. Τα παιχνίδια και τα εργαλεία παραλείπονται."
 
 [messages.stores-start]
-source = "Start importing"
-translation = "Έναρξη εισαγωγής"
+source = """
+{ settings-ai-connect }
+
+# reference settings-ai-connect
+Connect"""
+translation = """
+{ settings-ai-connect }
+
+# reference settings-ai-connect
+Σύνδεση"""
 
 [messages.stores-sync-failed]
-source = "Sync could not finish. Check the connection or reconnect the store; Hoard will retry."
-translation = "Ο συγχρονισμός δεν ολοκληρώθηκε. Ελέγξτε τη σύνδεση ή επανασυνδέστε το κατάστημα· το Hoard θα ξαναπροσπαθήσει."
+source = """
+{ store-wizard-failed }
+
+# reference store-wizard-failed
+Import could not finish. Check the connection or sign in again."""
+translation = """
+{ store-wizard-failed }
+
+# reference store-wizard-failed
+Η εισαγωγή δεν ολοκληρώθηκε. Ελέγξτε τη σύνδεση ή συνδεθείτε ξανά."""
 
 [messages.stores-unity]
-source = "Import downloaded .unitypackage files from Unity’s Asset Store cache. Download purchases in Unity first; Hoard checks this folder every five minutes and keeps usable assets."
-translation = "Εισαγάγετε ληφθέντα αρχεία .unitypackage από την προσωρινή μνήμη του Unity Asset Store. Κατεβάστε πρώτα τις αγορές στο Unity· το Hoard ελέγχει τον φάκελο κάθε πέντε λεπτά και κρατά τους χρήσιμους πόρους."
+source = "Import .unitypackage files downloaded with Unity. Choose the Asset Store cache folder on the machine running Hoard."
+translation = "Εισαγάγετε αρχεία .unitypackage που κατεβάσατε με το Unity. Επιλέξτε τον φάκελο προσωρινής μνήμης Asset Store στον υπολογιστή που εκτελεί το Hoard."
 
 [messages.tag-accept]
 source = "Keep tag { $tag }"

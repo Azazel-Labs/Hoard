@@ -6,7 +6,7 @@ use std::path::PathBuf;
 use std::sync::{Arc, LazyLock, Mutex, PoisonError};
 use std::time::Duration;
 
-use anyhow::Result;
+use anyhow::{Context, Result};
 use futures_util::{FutureExt, StreamExt, stream};
 use hoard_core::PackStatus;
 use rusqlite::params;
@@ -155,8 +155,18 @@ async fn run(state: &AppState, job: db::JobRow) {
                 // An upload going into a pack the library had already: its files are in that upload's staging folder.
                 let from = job.payload.get("from").and_then(serde_json::Value::as_str).map(str::to_owned);
                 let pid = pack_id.clone();
-                let done =
-                    blocking(state, move |s, rt| ingest::ingest_pack(s, rt, &pid, auto_name, from.as_deref())).await;
+                let replace = job.payload.get("store_replace").and_then(serde_json::Value::as_bool).unwrap_or(false);
+                let job_id = job.id;
+                let done = blocking(state, move |s, rt| {
+                    if replace {
+                        let staging = s.cfg.staging_dir().join(from.as_deref().context("missing replacement staging")?);
+                        anyhow::ensure!(staging.is_dir(), "replacement staging is missing");
+                        let mut conn = s.pool.get()?;
+                        crate::stores::wizard::reset_pack(&mut conn, &pid, job_id)?;
+                    }
+                    ingest::ingest_pack(s, rt, &pid, auto_name, from.as_deref())
+                })
+                .await;
                 if done.is_ok() {
                     crate::context::fill_store_text(state, &pack_id).await;
                     crate::store_lookup::start(state).await;

@@ -5428,32 +5428,72 @@ source = "Sign in with Epic"
 translation = "Masuk dengan Epic"
 
 [messages.fab-paste]
-source = "Paste Epic’s JSON or authorization code here. Finishing connects this library to your account and starts downloads."
-translation = "Tempel JSON atau kode otorisasi Epic di sini. Menyelesaikan langkah ini menghubungkan pustaka ke akun Anda dan memulai unduhan."
+source = """
+{ fab-code-invalid }
+
+# reference fab-code-invalid
+Paste the authorizationCode or the JSON from Epic’s sign-in page."""
+translation = """
+{ fab-code-invalid }
+
+# reference fab-code-invalid
+Tempel authorizationCode atau JSON dari halaman masuk Epic."""
 
 [messages.fab-pause]
-source = "Pause sync"
-translation = "Jeda sinkronisasi"
+source = """
+{ upload-cancel }
+
+# reference upload-cancel
+Cancel"""
+translation = """
+{ upload-cancel }
+
+# reference upload-cancel
+Batal"""
 
 [messages.fab-signin-failed]
 source = "Epic sign-in failed. Open the sign-in page again for a fresh code."
 translation = "Gagal masuk ke Epic. Buka kembali halaman masuk untuk kode baru."
 
 [messages.fab-sync]
-source = "Sync now"
-translation = "Sinkronkan sekarang"
+source = """
+{ store-wizard-open }
+
+# reference store-wizard-open
+Choose items"""
+translation = """
+{ store-wizard-open }
+
+# reference store-wizard-open
+Pilih item"""
 
 [messages.fab-sync-failed]
-source = "Fab sync could not finish. It will retry; check your connection or sign in again."
-translation = "Sinkronisasi Fab belum selesai. Akan dicoba lagi; periksa koneksi atau masuk kembali."
+source = """
+{ store-wizard-failed }
+
+# reference store-wizard-failed
+Import could not finish. Check the connection or sign in again."""
+translation = """
+{ store-wizard-failed }
+
+# reference store-wizard-failed
+Impor tidak selesai. Periksa koneksi atau masuk lagi."""
 
 [messages.fab-title]
-source = "Fab library sync"
-translation = "Sinkronisasi pustaka Fab"
+source = "Fab"
+translation = "Fab"
 
 [messages.fab-what]
-source = "Automatically import your Fab Unreal library. Native conversion and hoard unreal-worker keep portable assets; Blueprints and levels are skipped."
-translation = "Impor pustaka Unreal Fab Anda secara otomatis. Konversi bawaan dan hoard unreal-worker menyimpan aset portabel; Blueprint dan level dilewati."
+source = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
+translation = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+Pilih item untuk impor satu kali. Item baru dipilih secara bawaan. Hoard mengingat impor sebelumnya meskipun sudah dihapus atau Anda keluar. Tidak ada sinkronisasi otomatis."""
 
 [messages.folders-browse]
 source = "Browse…"
@@ -8033,24 +8073,30 @@ source = """
 { fab-what }
 
 # reference fab-what
-Automatically import your Fab Unreal library. Native conversion and hoard unreal-worker keep portable assets; Blueprints and levels are skipped."""
+{ store-wizard-help }
+
+# reference store-wizard-help
+Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
 translation = """
 { fab-what }
 
 # reference fab-what
-Impor pustaka Unreal Fab Anda secara otomatis. Konversi bawaan dan hoard unreal-worker menyimpan aset portabel; Blueprint dan level dilewati."""
+{ store-wizard-help }
+
+# reference store-wizard-help
+Pilih item untuk impor satu kali. Item baru dipilih secara bawaan. Hoard mengingat impor sebelumnya meskipun sudah dihapus atau Anda keluar. Tidak ada sinkronisasi otomatis."""
 
 [messages.news-fab-sync-title]
 source = """
 { fab-title }
 
 # reference fab-title
-Fab library sync"""
+Fab"""
 translation = """
 { fab-title }
 
 # reference fab-title
-Sinkronisasi pustaka Fab"""
+Fab"""
 
 [messages.news-got-it]
 source = "Got it"
@@ -8150,6 +8196,30 @@ translation = "Dilihat baru-baru ini"
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"
 translation = "Berhenti menandai hal baru"
+
+[messages.news-store-import-body]
+source = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
+translation = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+Pilih item untuk impor satu kali. Item baru dipilih secara bawaan. Hoard mengingat impor sebelumnya meskipun sudah dihapus atau Anda keluar. Tidak ada sinkronisasi otomatis."""
+
+[messages.news-store-import-title]
+source = """
+{ store-wizard-open }
+
+# reference store-wizard-open
+Choose items"""
+translation = """
+{ store-wizard-open }
+
+# reference store-wizard-open
+Pilih item"""
 
 [messages.news-store-sync-body]
 source = "Import itch.io purchases, Poly Haven and ambientCG catalogs, BlenderKit bookmarks, and downloaded Unity packages from Settings → Adding."
@@ -12121,6 +12191,70 @@ translation = "{ $count } tanpa tag"
 source = "Updating…"
 translation = "Memperbarui…"
 
+[messages.store-phase-catalog]
+source = "Reading the library…"
+translation = "Membaca pustaka…"
+
+[messages.store-phase-download]
+source = "Downloading…"
+translation = "Mengunduh…"
+
+[messages.store-phase-extract]
+source = "Unpacking…"
+translation = "Mengekstrak…"
+
+[messages.store-phase-inspect]
+source = "Checking portable assets…"
+translation = "Memeriksa aset portabel…"
+
+[messages.store-wizard-back]
+source = "Back"
+translation = "Kembali"
+
+[messages.store-wizard-failed]
+source = "Import could not finish. Check the connection or sign in again."
+translation = "Impor tidak selesai. Periksa koneksi atau masuk lagi."
+
+[messages.store-wizard-force]
+source = "Reimport the selected previous imports: replace all their existing assets and asset edits, and restore deleted files."
+translation = "Impor ulang item lama yang dipilih: ganti semua aset dan suntingannya, serta pulihkan berkas yang dihapus."
+
+[messages.store-wizard-fresh]
+source = "New"
+translation = "Baru"
+
+[messages.store-wizard-help]
+source = "Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."
+translation = "Pilih item untuk impor satu kali. Item baru dipilih secara bawaan. Hoard mengingat impor sebelumnya meskipun sudah dihapus atau Anda keluar. Tidak ada sinkronisasi otomatis."
+
+[messages.store-wizard-import]
+source = "Import selected"
+translation = "Impor pilihan"
+
+[messages.store-wizard-known]
+source = "Previously imported"
+translation = "Pernah diimpor"
+
+[messages.store-wizard-more]
+source = "Show more"
+translation = "Tampilkan lagi"
+
+[messages.store-wizard-new]
+source = "Select new"
+translation = "Pilih yang baru"
+
+[messages.store-wizard-open]
+source = "Choose items"
+translation = "Pilih item"
+
+[messages.store-wizard-progress]
+source = "{ $bytes } KiB · { $seconds } s · { $files } / { $total }"
+translation = "{ $bytes } KiB · { $seconds } s · { $files } / { $total }"
+
+[messages.store-wizard-review]
+source = "Review import"
+translation = "Tinjau impor"
+
 [messages.storefiles-built-in]
 source = "Built in"
 translation = "Bawaan"
@@ -12334,8 +12468,16 @@ source = "Import your bookmarked models and HDRIs using your BlenderKit API key.
 translation = "Impor model dan HDRI yang Anda tandai menggunakan kunci API BlenderKit. Aset berbayar memerlukan akses pada akun Anda; adegan dan material prosedural dilewati."
 
 [messages.stores-catalog]
-source = "Sync this public catalog automatically. Choose asset types and a maximum resolution before starting downloads."
-translation = "Sinkronkan katalog publik ini secara otomatis. Pilih jenis aset dan resolusi maksimum sebelum memulai unduhan."
+source = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
+translation = """
+{ store-wizard-help }
+
+# reference store-wizard-help
+Pilih item untuk impor satu kali. Item baru dipilih secara bawaan. Hoard mengingat impor sebelumnya meskipun sudah dihapus atau Anda keluar. Tidak ada sinkronisasi otomatis."""
 
 [messages.stores-connect-failed]
 source = "Could not connect. Check your API key and network connection."
@@ -12350,16 +12492,32 @@ source = "Import owned itch.io asset packs using your API key. Games and tools a
 translation = "Impor paket aset itch.io yang Anda miliki menggunakan kunci API. Game dan alat dilewati."
 
 [messages.stores-start]
-source = "Start importing"
-translation = "Mulai mengimpor"
+source = """
+{ settings-ai-connect }
+
+# reference settings-ai-connect
+Connect"""
+translation = """
+{ settings-ai-connect }
+
+# reference settings-ai-connect
+Hubungkan"""
 
 [messages.stores-sync-failed]
-source = "Sync could not finish. Check the connection or reconnect the store; Hoard will retry."
-translation = "Sinkronisasi tidak selesai. Periksa koneksi atau hubungkan kembali toko; Hoard akan mencoba lagi."
+source = """
+{ store-wizard-failed }
+
+# reference store-wizard-failed
+Import could not finish. Check the connection or sign in again."""
+translation = """
+{ store-wizard-failed }
+
+# reference store-wizard-failed
+Impor tidak selesai. Periksa koneksi atau masuk lagi."""
 
 [messages.stores-unity]
-source = "Import downloaded .unitypackage files from Unity’s Asset Store cache. Download purchases in Unity first; Hoard checks this folder every five minutes and keeps usable assets."
-translation = "Impor berkas .unitypackage yang diunduh dari cache Unity Asset Store. Unduh pembelian di Unity terlebih dahulu; Hoard memeriksa folder ini setiap lima menit dan menyimpan aset yang dapat digunakan."
+source = "Import .unitypackage files downloaded with Unity. Choose the Asset Store cache folder on the machine running Hoard."
+translation = "Impor berkas .unitypackage yang diunduh dengan Unity. Pilih folder cache Asset Store pada mesin yang menjalankan Hoard."
 
 [messages.tag-accept]
 source = "Keep tag { $tag }"

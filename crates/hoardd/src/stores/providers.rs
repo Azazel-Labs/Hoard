@@ -426,7 +426,14 @@ pub(super) async fn download(
     };
     let mut left = max;
     let mut names = HashSet::new();
-    for f in files {
+    let total = files.len();
+    for (index, f) in files.into_iter().enumerate() {
+        super::wizard::update(|p| {
+            p.phase = "download".into();
+            p.file = Some(f.path.clone());
+            p.files_done = index;
+            p.files_total = total;
+        });
         ensure!(names.insert(f.path.to_ascii_lowercase()), "duplicate download path");
         let path = dir.join(&f.path);
         if let Some(parent) = path.parent() {

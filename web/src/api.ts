@@ -78,7 +78,13 @@ function post<T>(path: string, body: unknown): Promise<T> {
   return request<T>(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
 }
 
+export interface StoreEntry { id: string; title: string; imported: boolean; pack: string | null }
+export interface StoreSelection { items: string[]; reimport: string[] }
+export interface StoreProgress { phase: string; file: string | null; bytes: number; files_done: number; files_total: number; elapsed: number; idle: number }
+export interface StoreOutcome { id: string; title: string; state: 'queued' | 'skipped' | 'failed' }
 export interface FabStatus {
+  progress: StoreProgress | null; results: StoreOutcome[];
+
   connected: boolean; name: string | null; login_url: string; enabled: boolean; running: boolean;
   last_sync: string | null; current: string | null; done: number; total: number;
   imported: number; skipped: number; failed: number; problem: string | null; waiting_editor: number;
@@ -87,6 +93,7 @@ export interface FabStatus {
 export type StoreId = 'itch' | 'polyhaven' | 'ambientcg' | 'blenderkit' | 'unity'
 export interface StoreOptions { resolution: number; models: boolean; materials: boolean; hdris: boolean; folder: string }
 export interface StoreStatus {
+  progress: StoreProgress | null; results: StoreOutcome[];
   id: StoreId; name: string; connected: boolean; enabled: boolean; options: StoreOptions;
   running: boolean; current: string | null; done: number; total: number; last_sync: string | null;
   imported: number; skipped: number; failed: number; problem: string | null; waiting_editor: number;
@@ -95,12 +102,12 @@ export interface StoreStatus {
 export const api = {
   stores: () => request<StoreStatus[]>('/api/admin/stores'),
   storeConnect: (id: StoreId, token: string, options: StoreOptions) => post<StoreStatus[]>(`/api/admin/stores/${id}/connect`, { token, options }),
-  storeSync: (id: StoreId) => post<StoreStatus[]>(`/api/admin/stores/${id}/sync`, {}),
+  storeLibrary: (id: StoreId | 'fab') => post<StoreEntry[]>(`/api/admin/stores/${id}/library`, {}),
+  storeImport: (id: StoreId | 'fab', selection: StoreSelection) => post<unknown>(`/api/admin/stores/${id}/import`, selection),
   storePause: (id: StoreId) => post<StoreStatus[]>(`/api/admin/stores/${id}/pause`, {}),
   storeDisconnect: (id: StoreId) => request<StoreStatus[]>(`/api/admin/stores/${id}`, { method: 'DELETE' }),
   fab: () => request<FabStatus>('/api/admin/stores/fab'),
   fabConnect: (code: string) => post<FabStatus>('/api/admin/stores/fab/connect', { code }),
-  fabSync: () => post<FabStatus>('/api/admin/stores/fab/sync', {}),
   fabPause: () => post<FabStatus>('/api/admin/stores/fab/pause', {}),
   fabDisconnect: () => request<FabStatus>('/api/admin/stores/fab', { method: 'DELETE' }),
   /** A thumbnail this browser drew (a model in its 3D viewer, a Lottie animation); kept unless the one there came from a better source.

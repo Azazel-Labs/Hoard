@@ -2,7 +2,7 @@
 
 This reference is maintained in English. [Overview](../README.md) · [Installation](INSTALLATION.md) · [API](API.md) · [Development](DEVELOPMENT.md)
 
-For automatic Fab imports, see [Store sync](STORE-SYNC.md).
+For selecting items from Fab and other stores, see [Store imports](STORE-SYNC.md).
 
 ## Library data and server diagnostics
 

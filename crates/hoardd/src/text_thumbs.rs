@@ -266,7 +266,7 @@ pub(crate) async fn sniff_others(state: &AppState) -> anyhow::Result<()> {
         };
         let category = category.clone();
         db::call(&state.pool, move |c| {
-            let tx = c.transaction()?;
+            let tx = db::transaction(c, "text_thumbs::sniff_others")?;
             if let Some(b) = &thumb {
                 tx.prepare_cached(
                     "INSERT INTO blobs (hash, size, created_at) VALUES (?1, ?2, ?3) ON CONFLICT DO NOTHING",

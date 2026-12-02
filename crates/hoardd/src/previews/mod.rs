@@ -322,7 +322,7 @@ pub(crate) async fn put_thumb(
     let (hash, size) = (blob.hash.clone(), i64::try_from(blob.size).unwrap_or(i64::MAX));
     let (id2, src) = (id.clone(), source.to_owned());
     let replaced = db::call(&state.pool, move |c| {
-        let tx = c.transaction()?;
+        let tx = db::transaction(c, "previews::mod::put_thumb")?;
         let now = db::now();
         tx.execute(
             "INSERT INTO blobs (hash, size, created_at) VALUES (?1, ?2, ?3) ON CONFLICT (hash) DO NOTHING",

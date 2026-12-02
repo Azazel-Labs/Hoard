@@ -74,7 +74,7 @@ async fn recolor(state: &AppState) -> Result<usize> {
         let Todo { asset, blob: was, pack, .. } = t;
         let changed = db::call(&state.pool, move |c| {
             let now = db::now();
-            let tx = c.transaction()?;
+            let tx = db::transaction(c, "unreal_recolor::recolor")?;
             let still: bool = tx.prepare_cached("SELECT EXISTS (SELECT 1 FROM assets WHERE id = ?1 AND blob_hash = ?2)")?.query_row(params![asset, was],
                 |r| r.get(0),
             )?;

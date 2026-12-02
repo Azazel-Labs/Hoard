@@ -101,11 +101,18 @@ impl Changed {
 /// What one connection's transaction has changed so far.
 #[derive(Default)]
 pub(crate) struct Pending {
+    pub(super) owner: Option<Arc<super::locks::Tracked>>,
     changed: Changed,
     /// It wrote to a table a search reads (anything not [`NOT_SEARCHED`]).
     library: bool,
     /// A hook saw any row of the library's database change.
     seen: bool,
+}
+
+impl Pending {
+    pub(super) fn with_owner(owner: Arc<super::locks::Tracked>) -> Self {
+        Self { owner: Some(owner), ..Self::default() }
+    }
 }
 
 /// Have this connection note what each of its transactions changes in `pending`. SQLite's update hook sees rows of
@@ -197,7 +204,9 @@ const FACT_TRIGGERS: &str = "
 fn seen(pending: &mut Pending) {
     if !pending.seen {
         pending.seen = true;
-        super::began_writing();
+        if let Some(owner) = &pending.owner {
+            owner.changed();
+        }
     }
 }
 
@@ -270,7 +279,7 @@ fn fact_noted(pending: &mut Pending, row: Option<i64>, placed: bool, id: Option<
 
 /// The transaction was rolled back: what it changed never happened.
 pub(crate) fn rolled_back(pending: &mut Pending) {
-    *pending = Pending::default();
+    *pending = Pending { owner: pending.owner.take(), ..Default::default() };
 }
 
 /// How many recent writes to the library [`JOURNAL`] keeps what changed of.
@@ -299,7 +308,9 @@ pub(crate) fn library_writes() -> u64 {
 /// The transaction was committed (SQLite's WAL hook) to `database` (its path): what it changed is there for others to
 /// read.
 pub(crate) fn committed(pending: &mut Pending, database: &Arc<str>) {
-    let Pending { mut changed, mut library, seen } = std::mem::take(pending);
+    let owner = pending.owner.clone();
+    let Pending { mut changed, mut library, seen, .. } =
+        std::mem::replace(pending, Pending { owner, ..Default::default() });
     // Nothing a hook sees (the schema changing, say): it could have been anything.
     if !seen {
         library = true;
@@ -364,7 +375,7 @@ mod tests {
     fn notes_what_a_committed_write_changed_and_forgets_a_rolled_back_one() {
         let dir = tempfile::tempdir().unwrap();
         let pool = super::super::open(&dir.path().join("hoard.db"), &dir.path().join("backups")).unwrap();
-        let mut conn = pool.get().unwrap();
+        let conn = pool.get().unwrap();
         let path = conn.path().unwrap().to_owned();
         conn.execute_batch(
             "INSERT INTO packs (id, name, status, created_at) VALUES ('p', 'P', 'ready', 'x');
@@ -386,7 +397,11 @@ mod tests {
         // Rolled back, nothing changed.
         let before = library_writes();
         {
-            let tx = conn.transaction().unwrap();
+            let tx = crate::db::transaction(
+                &conn,
+                "db::changes::notes_what_a_committed_write_changed_and_forgets_a_rolled_back_one",
+            )
+            .unwrap();
             tx.execute("INSERT INTO asset_tags (asset_id, tag, source) VALUES ('journal-2', 'blue', 'x')", []).unwrap();
             tx.rollback().unwrap();
         }

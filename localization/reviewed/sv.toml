@@ -9871,6 +9871,14 @@ translation = "Försök igen"
 source = "Scan again"
 translation = "Sök igenom igen"
 
+[messages.server-issues-server]
+source = "Server errors"
+translation = "Serverfel"
+
+[messages.server-issues-server-blurb]
+source = "Unexpected server failures and operational warnings. Include these details when reporting a bug."
+translation = "Oväntade serverfel och driftvarningar. Ta med dessa uppgifter när du rapporterar ett fel."
+
 [messages.server-issues-store-files]
 source = "Store files that couldn’t be read"
 translation = "Butiksfiler som inte kunde läsas"

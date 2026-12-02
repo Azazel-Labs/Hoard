@@ -331,7 +331,7 @@ async fn create(
     let claim = uuid::Uuid::new_v4().to_string();
     let (id2, c2) = (id.clone(), claim.clone());
     db::call(&state.pool, move |c| {
-        let tx = c.transaction()?;
+        let tx = db::transaction(c, "uploads::mod::create")?;
         tx.execute(
             // Empty files are there already.
             "INSERT INTO packs (id, name, status, source, files_total, files_done, created_at)
@@ -474,7 +474,7 @@ async fn record(state: &AppState, id: &str, path: &str, part: Option<u64>, bytes
     let (id2, p2) = (id.to_owned(), path.to_owned());
     let received = db::call(&state.pool, move |c| {
         // Cached, as this runs for every part of every file uploaded.
-        let tx = c.transaction()?;
+        let tx = db::transaction(c, "uploads::mod::record")?;
         let before = tx
             .prepare_cached("SELECT received FROM upload_files WHERE pack_id = ?1 AND path = ?2")?
             .query_row(params![id2, p2], |r| r.get::<_, i64>(0))? as u64;
@@ -739,7 +739,7 @@ async fn complete(State(state): State<AppState>, Path(id): Path<String>) -> ApiR
             })
             .optional()?
             .unwrap_or((true, None));
-        let tx = c.transaction()?;
+        let tx = db::transaction(c, "uploads::mod::complete")?;
         if let Some(target) = target
             && hand_over(&tx, &id2, &target)?
         {
@@ -807,7 +807,7 @@ async fn abort(
 ) -> ApiResult<StatusCode> {
     let id2 = id.clone();
     let outcome = db::call(&state.pool, move |c| {
-        let tx = c.transaction()?;
+        let tx = db::transaction(c, "uploads::mod::abort")?;
         let row: Option<(String, Option<String>)> = tx
             .query_row(
                 "SELECT p.status, m.claim FROM packs p LEFT JOIN upload_meta m ON m.pack_id = p.id WHERE p.id = ?1",
@@ -964,7 +964,7 @@ mod tests {
 
     #[test]
     fn a_complete_upload_hands_its_files_to_the_pack_it_goes_into() {
-        let mut c = db::test_library();
+        let c = db::test_library();
         pack(&c, "pack", "Viking Village", "ready", "2026-01-01");
         pack(&c, "upload", "Viking Village", "uploading", "2026-03-01");
         c.execute_batch(
@@ -973,7 +973,8 @@ mod tests {
              INSERT INTO upload_files (pack_id, path, size, received) VALUES ('upload', 'a.png', 1, 1);",
         )
         .unwrap();
-        let tx = c.transaction().unwrap();
+        let tx =
+            db::transaction(&c, "uploads::mod::a_complete_upload_hands_its_files_to_the_pack_it_goes_into").unwrap();
         assert!(hand_over(&tx, "upload", "pack").unwrap());
         tx.commit().unwrap();
         let one = |sql: &str| -> String { c.query_row(sql, [], |r| r.get(0)).unwrap() };
@@ -991,7 +992,8 @@ mod tests {
         assert!(merging(&c, "upload").unwrap());
         // Gone by the time the upload's done: it stays a pack of its own.
         pack(&c, "again", "Market", "uploading", "2026-03-01");
-        let tx = c.transaction().unwrap();
+        let tx =
+            db::transaction(&c, "uploads::mod::a_complete_upload_hands_its_files_to_the_pack_it_goes_into").unwrap();
         assert!(!hand_over(&tx, "again", "deleted").unwrap());
     }
 }

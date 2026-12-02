@@ -10123,6 +10123,14 @@ translation = "Повторити"
 source = "Scan again"
 translation = "Сканувати знову"
 
+[messages.server-issues-server]
+source = "Server errors"
+translation = "Помилки сервера"
+
+[messages.server-issues-server-blurb]
+source = "Unexpected server failures and operational warnings. Include these details when reporting a bug."
+translation = "Неочікувані збої сервера та попередження про роботу системи. Додайте ці відомості до звіту про помилку."
+
 [messages.server-issues-store-files]
 source = "Store files that couldn’t be read"
 translation = "Файли магазинів, які не вдалося прочитати"

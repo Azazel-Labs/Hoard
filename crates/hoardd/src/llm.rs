@@ -666,7 +666,7 @@ fn apply_reply(
     assets: Vec<AssetReply>,
 ) -> Result<()> {
     let now = db::now();
-    let tx = c.transaction()?;
+    let tx = db::transaction(c, "llm::apply_reply")?;
     let tree = db::Tree::load(&tx)?;
     if let Some((pack_id, p)) = pack {
         let mut tags: Vec<String> = p.tags.iter().filter_map(|t| hoard_core::normalize_tag(t)).collect();

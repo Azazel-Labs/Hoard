@@ -109,7 +109,7 @@ pub(super) async fn collection_members(
     let updated = db::call(&state.pool, move |c| {
         let Some(existing) = db::get_collection(c, &key)? else { return Ok(None) };
         let now = db::now();
-        let tx = c.transaction()?;
+        let tx = db::transaction(c, "api::collections::collection_members")?;
         for asset in &body.add {
             tx.prepare_cached(
                 "INSERT OR IGNORE INTO collection_assets (collection_id, asset_id, added_at)

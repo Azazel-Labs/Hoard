@@ -480,7 +480,7 @@ async fn read_again(state: &AppState, f: Format) -> anyhow::Result<usize> {
             args.extend(patterns.into_iter().map(Sql::from));
             stmt.query_map(params_from_iter(args), |r| r.get(0))?.collect::<rusqlite::Result<_>>()?
         };
-        let tx = c.transaction()?;
+        let tx = db::transaction(c, "format_wizard::read_again")?;
         let mut n = 0;
         for id in &ids {
             if !db::job_pending(&tx, jobs::READ_FILES, Some(id), None)? {

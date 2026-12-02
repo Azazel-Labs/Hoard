@@ -10032,6 +10032,14 @@ translation = "Reîncercați"
 source = "Scan again"
 translation = "Scanați din nou"
 
+[messages.server-issues-server]
+source = "Server errors"
+translation = "Erori de server"
+
+[messages.server-issues-server-blurb]
+source = "Unexpected server failures and operational warnings. Include these details when reporting a bug."
+translation = "Defecțiuni neașteptate ale serverului și avertismente operaționale. Include aceste detalii când raportezi o eroare."
+
 [messages.server-issues-store-files]
 source = "Store files that couldn’t be read"
 translation = "Fișiere de magazin care nu au putut fi citite"

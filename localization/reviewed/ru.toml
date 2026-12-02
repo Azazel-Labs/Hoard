@@ -10097,6 +10097,14 @@ translation = "Повторить"
 source = "Scan again"
 translation = "Сканировать снова"
 
+[messages.server-issues-server]
+source = "Server errors"
+translation = "Ошибки сервера"
+
+[messages.server-issues-server-blurb]
+source = "Unexpected server failures and operational warnings. Include these details when reporting a bug."
+translation = "Непредвиденные сбои сервера и предупреждения о работе системы. Включите эти сведения в отчёт об ошибке."
+
 [messages.server-issues-store-files]
 source = "Store files that couldn’t be read"
 translation = "Файлы магазинов, которые не удалось прочитать"

@@ -4226,3 +4226,5 @@ stores-connect-failed = Conectarea nu a reușit. Verifică cheia API și conexiu
 stores-sync-failed = Sincronizarea nu s-a încheiat. Verifică conexiunea sau reconectează magazinul; Hoard va reîncerca.
 news-store-sync-title = Mai multe magazine în Hoard
 news-store-sync-body = Importă achiziții itch.io, cataloage Poly Haven și ambientCG, favorite BlenderKit și pachete Unity descărcate din Setări → Adăugare.
+server-issues-server = Erori de server
+server-issues-server-blurb = Defecțiuni neașteptate ale serverului și avertismente operaționale. Include aceste detalii când raportezi o eroare.

@@ -144,7 +144,7 @@ pub(super) async fn patch_pack(
     let facing = patch.facing.map(|f| hoard_core::Facing::new(f.turn.into(), f.tilt.into()));
     let id2 = id.clone();
     let pack = db::call(&state.pool, move |c| {
-        let tx = c.transaction()?;
+        let tx = db::transaction(c, "api::packs::patch_pack")?;
         if let Some(name) = &name {
             tx.execute("UPDATE packs SET name = ?2 WHERE id = ?1", params![id2, name])?;
         }

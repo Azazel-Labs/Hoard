@@ -3671,3 +3671,5 @@ stores-connect-failed = Không thể kết nối. Kiểm tra khóa API và kết
 stores-sync-failed = Không thể hoàn tất đồng bộ. Kiểm tra kết nối hoặc kết nối lại cửa hàng; Hoard sẽ thử lại.
 news-store-sync-title = Thêm cửa hàng trong Hoard
 news-store-sync-body = Nhập các mục đã mua trên itch.io, danh mục Poly Haven và ambientCG, dấu trang BlenderKit và gói Unity đã tải từ Cài đặt → Thêm.
+server-issues-server = Lỗi máy chủ
+server-issues-server-blurb = Các sự cố máy chủ bất ngờ và cảnh báo vận hành. Hãy kèm theo các chi tiết này khi báo lỗi.

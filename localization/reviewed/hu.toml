@@ -9705,6 +9705,14 @@ translation = "Újrapróbálás"
 source = "Scan again"
 translation = "Újravizsgálás"
 
+[messages.server-issues-server]
+source = "Server errors"
+translation = "Szerverhibák"
+
+[messages.server-issues-server-blurb]
+source = "Unexpected server failures and operational warnings. Include these details when reporting a bug."
+translation = "Váratlan szerverhibák és működési figyelmeztetések. Hibabejelentéskor add meg ezeket a részleteket."
+
 [messages.server-issues-store-files]
 source = "Store files that couldn’t be read"
 translation = "Áruházi fájlok, amelyeket nem sikerült beolvasni"

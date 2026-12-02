@@ -548,19 +548,21 @@ fn write(conn: &mut Connection, pack_id: &str, textures: &[Texture], found: &[Fo
         return Ok(());
     }
     let now = db::now();
-    let tx = conn.transaction()?;
     let before: Vec<(String, String, String)> = {
-        let mut stmt = tx.prepare("SELECT id, path, ext FROM assets WHERE pack_id = ?1 AND kind = 'sheet'")?;
+        let mut stmt = conn.prepare("SELECT id, path, ext FROM assets WHERE pack_id = ?1 AND kind = 'sheet'")?;
         stmt.query_map([pack_id], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)))?.collect::<rusqlite::Result<_>>()?
     };
-    tx.prepare_cached(
-        "UPDATE assets SET meta = json_remove(meta, '$.atlas')
+    let mut slices = db::Slices::new(conn, "atlas::detect::write");
+    slices
+        .tx()?
+        .prepare_cached(
+            "UPDATE assets SET meta = json_remove(meta, '$.atlas')
           WHERE pack_id = ?1 AND json_extract(meta, '$.atlas') IS NOT NULL",
-    )?
-    .execute([pack_id])?;
+        )?
+        .execute([pack_id])?;
     let tags_of = |id: &str| -> Result<tagger::TagSet> {
         let mut set = tagger::TagSet::default();
-        let mut stmt = tx.prepare_cached("SELECT tag, source, confidence FROM asset_tags WHERE asset_id = ?1")?;
+        let mut stmt = conn.prepare_cached("SELECT tag, source, confidence FROM asset_tags WHERE asset_id = ?1")?;
         let rows =
             stmt.query_map([id], |r| Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?, r.get::<_, f64>(2)?)))?;
         for row in rows {
@@ -572,6 +574,7 @@ fn write(conn: &mut Connection, pack_id: &str, textures: &[Texture], found: &[Fo
     let mut kept = HashSet::new();
     // Cached, as these run for each sheet and its pages.
     for f in found {
+        let tx = slices.tx()?;
         kept.insert(f.file_id.clone());
         for &p in &f.pages {
             tx.prepare_cached(
@@ -624,12 +627,13 @@ fn write(conn: &mut Connection, pack_id: &str, textures: &[Texture], found: &[Fo
             now,
             category,
         ])?;
-        db::reindex_asset(&tx, &f.file_id)?;
+        db::reindex_asset(tx, &f.file_id)?;
     }
     for (id, path, ext) in before {
         if kept.contains(&id) {
             continue;
         }
+        let tx = slices.tx()?;
         let kind = AssetKind::from_ext(&ext.to_lowercase());
         let category = tagger::categorize(kind, &tags_of(&id)?);
         tx.prepare_cached("DELETE FROM derivatives WHERE asset_id = ?1 AND kind = 'sheet'")?.execute([&id])?;
@@ -640,10 +644,10 @@ fn write(conn: &mut Connection, pack_id: &str, textures: &[Texture], found: &[Fo
               WHERE id = ?1",
         )?
         .execute(params![id, kind.as_str(), tagger::fts_words(&path), now, category])?;
-        db::reindex_asset(&tx, &id)?;
+        db::reindex_asset(tx, &id)?;
     }
-    crate::links::assign_families(&tx, pack_id)?;
-    tx.commit()?;
+    slices.commit()?;
+    crate::links::assign_families(conn, pack_id)?;
     Ok(())
 }
 

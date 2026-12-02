@@ -9897,6 +9897,14 @@ translation = "Réessayer"
 source = "Scan again"
 translation = "Analyser à nouveau"
 
+[messages.server-issues-server]
+source = "Server errors"
+translation = "Erreurs du serveur"
+
+[messages.server-issues-server-blurb]
+source = "Unexpected server failures and operational warnings. Include these details when reporting a bug."
+translation = "Défaillances inattendues du serveur et avertissements de fonctionnement. Joignez ces détails lorsque vous signalez un bug."
+
 [messages.server-issues-store-files]
 source = "Store files that couldn’t be read"
 translation = "Fichiers de boutique illisibles"

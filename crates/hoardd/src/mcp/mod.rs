@@ -382,7 +382,7 @@ async fn call_tool(
             };
             let actor = db::Actor::mcp(who);
             let asset = db::call(&state.pool, move |c| {
-                let tx = c.transaction()?;
+                let tx = db::transaction(c, "mcp::mod::call_tool")?;
                 if !db::apply(&tx, &id, &patch, &actor)? {
                     return Ok(None);
                 }

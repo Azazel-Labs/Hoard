@@ -3971,3 +3971,5 @@ stores-connect-failed = Kunne ikke koble til. Kontroller API-nøkkelen og nettve
 stores-sync-failed = Synkroniseringen kunne ikke fullføres. Kontroller forbindelsen eller koble til butikken igjen; Hoard prøver på nytt.
 news-store-sync-title = Flere butikker i Hoard
 news-store-sync-body = Importer itch.io-kjøp, Poly Haven- og ambientCG-kataloger, BlenderKit-bokmerker og nedlastede Unity-pakker fra Innstillinger → Legge til.
+server-issues-server = Serverfeil
+server-issues-server-blurb = Uventede serverfeil og driftsadvarsler. Ta med disse opplysningene når du rapporterer en feil.

@@ -457,7 +457,7 @@ async fn save(state: &AppState, computed: &[(String, Option<Features>)]) -> Resu
         })
         .collect();
     db::call(&state.pool, move |c| {
-        let tx = c.transaction()?;
+        let tx = db::transaction(c, "looks::mod::save")?;
         {
             let mut stmt = tx.prepare(
                 "INSERT OR REPLACE INTO looks (thumb_hash, version, palette, descriptor, phash, print)

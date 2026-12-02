@@ -64,7 +64,7 @@ fn write(
     folder: Option<&str>,
 ) -> Result<Applied> {
     let now = db::now();
-    let tx = c.transaction()?;
+    let tx = db::transaction(c, "sidecar::apply::write")?;
     let Some((name, description, tags, old_file_tags)) = tx
         .query_row("SELECT name, description, tags, file_tags FROM packs WHERE id = ?1", [pack_id], |r| {
             Ok((

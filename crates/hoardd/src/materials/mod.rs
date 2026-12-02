@@ -277,7 +277,7 @@ fn find_materials(state: &AppState, rt: &Handle, conn: &mut Connection, pack_id:
     let now = db::now();
     let were_maps = crate::naming::maps_of_pack(conn, pack_id)?;
     // A big pack has thousands: in slices, so nobody else waits seconds to write meanwhile.
-    let mut slices = db::Slices::new(conn);
+    let mut slices = db::Slices::new(conn, "materials::mod::find_materials");
     let mut kept = HashSet::new();
     // Its statements are cached, as they run for each material and compiling the ones on the assets table costs more
     // than running them.
@@ -351,6 +351,7 @@ fn find_materials(state: &AppState, rt: &Handle, conn: &mut Connection, pack_id:
     }
     tie_up(&mut slices, pack_id, &were_maps)?;
     slices.commit()?;
+    links::assign_families(conn, pack_id)?;
     Ok(made.len())
 }
 
@@ -409,8 +410,6 @@ fn tie_up(slices: &mut db::Slices<'_>, pack_id: &str, were_maps: &[(String, Stri
     link_models(slices.tx()?, pack_id)?;
     slices.turn()?;
     mark_owned(slices.tx()?, pack_id)?;
-    slices.turn()?;
-    links::assign_families(slices.tx()?, pack_id)?;
     Ok(())
 }
 

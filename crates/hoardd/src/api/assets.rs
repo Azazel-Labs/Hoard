@@ -198,7 +198,7 @@ pub(super) async fn patch_asset(
     let id2 = id.clone();
     let actor = db::Actor::of(&who);
     let asset = db::call(&state.pool, move |c| {
-        let tx = c.transaction()?;
+        let tx = db::transaction(c, "api::assets::patch_asset")?;
         if !db::apply(&tx, &id2, &patch, &actor)? {
             return Ok(None);
         }
@@ -226,7 +226,7 @@ pub(super) async fn revert_change(
     let actor = db::Actor::of(&who);
     let id2 = id.clone();
     let asset = db::call(&state.pool, move |c| {
-        let tx = c.transaction()?;
+        let tx = db::transaction(c, "api::assets::revert_change")?;
         if !db::revert(&tx, &id2, change, &actor)? {
             return Ok(None);
         }
@@ -276,7 +276,7 @@ pub(super) async fn bulk_assets(
         if ids.len() > BULK_MAX {
             return Ok(None);
         }
-        let tx = c.transaction()?;
+        let tx = db::transaction(c, "api::assets::bulk_assets")?;
         let mut n = 0u64;
         for id in &ids {
             n += u64::from(db::apply(&tx, id, &patch, &actor)?);

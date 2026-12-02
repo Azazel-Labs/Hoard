@@ -9881,6 +9881,14 @@ translation = "Riprova"
 source = "Scan again"
 translation = "Scansiona di nuovo"
 
+[messages.server-issues-server]
+source = "Server errors"
+translation = "Errori del server"
+
+[messages.server-issues-server-blurb]
+source = "Unexpected server failures and operational warnings. Include these details when reporting a bug."
+translation = "Errori imprevisti del server e avvisi operativi. Includi questi dettagli quando segnali un bug."
+
 [messages.server-issues-store-files]
 source = "Store files that couldn’t be read"
 translation = "File degli store illeggibili"

@@ -51,7 +51,7 @@ pub(crate) async fn trim_conversions(state: &crate::AppState) -> Result<(u64, u6
         if total <= limit {
             return Ok(Vec::new());
         }
-        let tx = c.transaction()?;
+        let tx = crate::db::transaction(c, "formats::cache::trim_conversions")?;
         let rows: Vec<(String, String, String, i64)> = tx
             .prepare(
                 "SELECT d.asset_id, d.kind, d.blob_hash, b.size FROM derivatives d JOIN blobs b ON b.hash = d.blob_hash

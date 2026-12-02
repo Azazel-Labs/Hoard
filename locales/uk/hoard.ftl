@@ -4354,3 +4354,5 @@ stores-connect-failed = Не вдалося підключитися. Перев
 stores-sync-failed = Не вдалося завершити синхронізацію. Перевірте з’єднання або підключіть магазин знову; Hoard повторить спробу.
 news-store-sync-title = Більше магазинів у Hoard
 news-store-sync-body = Імпортуйте покупки itch.io, каталоги Poly Haven і ambientCG, закладки BlenderKit та завантажені пакунки Unity в Налаштування → Додавання.
+server-issues-server = Помилки сервера
+server-issues-server-blurb = Неочікувані збої сервера та попередження про роботу системи. Додайте ці відомості до звіту про помилку.

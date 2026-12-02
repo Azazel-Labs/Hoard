@@ -3677,3 +3677,5 @@ stores-connect-failed = 無法連線。請檢查 API 金鑰和網路連線。
 stores-sync-failed = 同步未能完成。請檢查連線或重新連接商店；Hoard 將重試。
 news-store-sync-title = Hoard 支援更多商店
 news-store-sync-body = 在設定 → 新增中匯入 itch.io 購買內容、Poly Haven 和 ambientCG 目錄、BlenderKit 收藏以及已下載的 Unity 套件。
+server-issues-server = 伺服器錯誤
+server-issues-server-blurb = 非預期的伺服器故障和運作警告。回報問題時請附上這些詳細資訊。

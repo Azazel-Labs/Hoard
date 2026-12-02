@@ -9927,6 +9927,14 @@ translation = "Επανάληψη"
 source = "Scan again"
 translation = "Νέα σάρωση"
 
+[messages.server-issues-server]
+source = "Server errors"
+translation = "Σφάλματα διακομιστή"
+
+[messages.server-issues-server-blurb]
+source = "Unexpected server failures and operational warnings. Include these details when reporting a bug."
+translation = "Απροσδόκητες αστοχίες διακομιστή και προειδοποιήσεις λειτουργίας. Συμπεριλάβετε αυτές τις λεπτομέρειες όταν αναφέρετε ένα σφάλμα."
+
 [messages.server-issues-store-files]
 source = "Store files that couldn’t be read"
 translation = "Αρχεία καταστημάτων που δεν διαβάστηκαν"

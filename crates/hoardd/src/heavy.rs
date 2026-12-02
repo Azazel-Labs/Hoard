@@ -62,7 +62,10 @@ where
     })?;
     match rx.await {
         Ok(Ok(v)) => Ok(v),
-        Ok(Err(_)) => bail!("{name} work panicked"),
+        Ok(Err(_)) => {
+            tracing::error!(work = name, "background worker panicked");
+            bail!("{name} work panicked")
+        }
         Err(_) => bail!("{name} thread ended without a result"),
     }
 }

@@ -9632,6 +9632,14 @@ translation = "重試"
 source = "Scan again"
 translation = "重新掃描"
 
+[messages.server-issues-server]
+source = "Server errors"
+translation = "伺服器錯誤"
+
+[messages.server-issues-server-blurb]
+source = "Unexpected server failures and operational warnings. Include these details when reporting a bug."
+translation = "非預期的伺服器故障和運作警告。回報問題時請附上這些詳細資訊。"
+
 [messages.server-issues-store-files]
 source = "Store files that couldn’t be read"
 translation = "無法讀取的商店檔案"

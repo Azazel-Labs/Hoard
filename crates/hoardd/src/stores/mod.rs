@@ -141,7 +141,7 @@ where
     F: FnOnce(&mut Account) + Send + 'static,
 {
     db::call(&state.pool, move |c| {
-        let tx = c.transaction()?;
+        let tx = db::transaction(c, "stores::mod::change")?;
         let mut a = load(&tx, store)?;
         if a.generation == generation {
             f(&mut a);
@@ -228,7 +228,7 @@ async fn connect(
     let _control = CONTROL.lock().await;
     cancel(store);
     db::call(&state.pool, move |c| {
-        let tx = c.transaction()?;
+        let tx = db::transaction(c, "stores::mod::connect")?;
         let old = load(&tx, store)?;
         save(
             &tx,
@@ -252,7 +252,7 @@ async fn connect(
 async fn sync_now(State(state): State<AppState>, Path(store): Path<Store>) -> ApiResult<Json<Value>> {
     let _control = CONTROL.lock().await;
     db::call(&state.pool, move |c| {
-        let tx = c.transaction()?;
+        let tx = db::transaction(c, "stores::mod::sync_now")?;
         let mut a = load(&tx, store)?;
         ensure!(a.connected, tr!("stores-connect-failed"));
         a.enabled = true;
@@ -461,7 +461,7 @@ async fn import(
     let url = item.url.clone();
     let description = item.description.clone();
     let committed = db::call(&state.pool, move |c| {
-        let tx = c.transaction()?;
+        let tx = db::transaction(c, "stores::mod::import")?;
         let mut account = load(&tx, store)?;
         ensure!(account.generation == generation && account.enabled, "store sync stopped");
         if kept > 0 {

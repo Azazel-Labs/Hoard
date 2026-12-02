@@ -55,7 +55,7 @@ const KEEP_BEST_TAG: &str =
 /// packs' tags follow, and the old names become aliases so the taggers don't bring them back. Merging a single tag
 /// into a new name renames it. Returns how many assets changed.
 pub(crate) fn merge_tags(conn: &mut Connection, from: &[String], into: &str) -> Result<usize> {
-    let tx = conn.transaction()?;
+    let tx = crate::db::transaction(conn, "db::tags::merge_tags")?;
     let mut touched = std::collections::BTreeSet::new();
     for old in from.iter().filter(|t| t.as_str() != into) {
         let mut stmt = tx.prepare("SELECT asset_id FROM asset_tags WHERE tag = ?1")?;
@@ -156,7 +156,7 @@ pub(crate) fn set_tag_parents(conn: &mut Connection, tag: &str, parents: &[Strin
     if let Some(bad) = parents.iter().find(|p| p.as_str() == tag || below.contains(p)) {
         return Ok(Err(bad.clone()));
     }
-    let tx = conn.transaction()?;
+    let tx = crate::db::transaction(conn, "db::tags::set_tag_parents")?;
     tx.execute("DELETE FROM tag_parents WHERE tag = ?1", [tag])?;
     for p in parents {
         tx.execute("INSERT OR IGNORE INTO tag_parents (tag, parent) VALUES (?1, ?2)", params![tag, p])?;

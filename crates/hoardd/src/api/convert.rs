@@ -263,7 +263,7 @@ pub(super) async fn replace_asset(
                 .and_then(Value::as_array)
                 .map_or_default(|a| a.iter().filter_map(|d| d.as_str().map(str::to_owned)).collect());
         }
-        let tx = c.transaction()?;
+        let tx = db::transaction(c, "api::convert::replace_asset")?;
         let kept = crate::extract::replace_asset(&tx, &id2, &blob, &ext, &origin, keep)?;
         tx.commit()?;
         if kept { db::get_asset(c, &id2) } else { Ok(None) }
@@ -351,7 +351,7 @@ pub(super) async fn unreal_report(
     }
     let pid = id.clone();
     db::call(&state.pool, move |c| {
-        let tx = c.transaction()?;
+        let tx = db::transaction(c, "api::convert::unreal_report")?;
         for asset in report.failed {
             tx.execute("UPDATE unreal_status SET status = 'failed', reason = 'Unreal Editor could not export this asset', updated_at = ?3
                 WHERE asset_id = ?1 AND status = 'needs_editor' AND asset_id IN (SELECT id FROM assets WHERE pack_id = ?2)",

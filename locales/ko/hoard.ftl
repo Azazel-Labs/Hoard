@@ -3638,3 +3638,5 @@ stores-connect-failed = 연결할 수 없습니다. API 키와 네트워크 연�
 stores-sync-failed = 동기화를 완료하지 못했습니다. 연결을 확인하거나 스토어를 다시 연결하세요. Hoard가 재시도합니다.
 news-store-sync-title = Hoard에서 더 많은 스토어 지원
 news-store-sync-body = 설정 → 추가에서 itch.io 구매 항목, Poly Haven 및 ambientCG 카탈로그, BlenderKit 북마크, 다운로드한 Unity 패키지를 가져오세요.
+server-issues-server = 서버 오류
+server-issues-server-blurb = 예기치 않은 서버 장애와 운영 경고입니다. 버그를 신고할 때 이 세부 정보를 포함하세요.

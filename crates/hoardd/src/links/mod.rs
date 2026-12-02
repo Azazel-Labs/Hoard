@@ -194,6 +194,7 @@ impl PathIndex {
 /// Resolve the refs collected during analysis into `asset_links` rows, plus animation and name-based links.
 /// `refs` maps asset id -> refs extracted from that asset's file.
 pub(crate) fn link_pack(conn: &Connection, pack_id: &str, refs: &HashMap<String, Vec<Ref>>) -> Result<usize> {
+    anyhow::ensure!(conn.is_autocommit(), "dependency matching must run outside a write transaction");
     let assets: Vec<PackAsset> = {
         let mut stmt = conn.prepare(
             "SELECT a.id, a.path, a.kind, o.path FROM assets a LEFT JOIN asset_origin o ON o.asset_id = a.id
@@ -288,11 +289,14 @@ pub(crate) fn link_pack(conn: &Connection, pack_id: &str, refs: &HashMap<String,
         }
     }
 
-    let mut stmt =
-        conn.prepare("INSERT INTO asset_links (from_id, to_id, rel) VALUES (?1, ?2, ?3) ON CONFLICT DO NOTHING")?;
+    let mut slices = crate::db::Slices::new(conn, "links::save_dependencies");
     for (f, t, rel) in &links {
-        stmt.execute(params![assets[*f].id, assets[*t].id, rel.as_str()])?;
+        slices
+            .tx()?
+            .prepare_cached("INSERT INTO asset_links (from_id, to_id, rel) VALUES (?1, ?2, ?3) ON CONFLICT DO NOTHING")?
+            .execute(params![assets[*f].id, assets[*t].id, rel.as_str()])?;
     }
+    slices.commit()?;
     // Which models are animations, and the characters they play on.
     crate::animations::sort_pack(conn, pack_id)?;
     Ok(links.len())

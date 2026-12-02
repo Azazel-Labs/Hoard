@@ -9658,6 +9658,14 @@ translation = "Coba lagi"
 source = "Scan again"
 translation = "Pindai lagi"
 
+[messages.server-issues-server]
+source = "Server errors"
+translation = "Kesalahan server"
+
+[messages.server-issues-server-blurb]
+source = "Unexpected server failures and operational warnings. Include these details when reporting a bug."
+translation = "Kegagalan server yang tidak terduga dan peringatan operasional. Sertakan detail ini saat melaporkan bug."
+
 [messages.server-issues-store-files]
 source = "Store files that couldn’t be read"
 translation = "Berkas toko yang tidak dapat dibaca"

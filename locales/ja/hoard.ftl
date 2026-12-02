@@ -3688,3 +3688,5 @@ stores-connect-failed = 接続できませんでした。APIキーとネット�
 stores-sync-failed = 同期を完了できませんでした。接続を確認するか、ストアに再接続してください。Hoardは再試行します。
 news-store-sync-title = Hoardで使えるストアが増えました
 news-store-sync-body = 設定 → 追加から、itch.ioの購入品、Poly HavenとambientCGのカタログ、BlenderKitのブックマーク、ダウンロード済みのUnityパッケージをインポートできます。
+server-issues-server = サーバーエラー
+server-issues-server-blurb = 予期しないサーバー障害と運用上の警告です。不具合を報告する際は、これらの詳細を含めてください。

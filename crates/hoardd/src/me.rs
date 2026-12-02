@@ -97,7 +97,7 @@ async fn change_favorites(
         return Err(AppError::bad_request(tr!("error-favorites-too-many")));
     }
     let ids = db::call(&state.pool, move |c| {
-        let tx = c.transaction()?;
+        let tx = db::transaction(c, "me::change_favorites")?;
         let now = db::now();
         // Prepared once for the lot: a selection can be thousands of assets.
         let mut add = tx.prepare(
@@ -212,7 +212,7 @@ async fn change_search(
 
 /// [`change_search`]'s change, if the search is the person's; then all of theirs.
 fn change_saved(c: &Connection, user: i64, id: i64, s: &SearchChange) -> anyhow::Result<Option<Vec<Value>>> {
-    let tx = c.unchecked_transaction()?;
+    let tx = db::transaction(c, "me::change_saved")?;
     let mine = tx
         .query_row("SELECT 1 FROM saved_searches WHERE id = ?1 AND user_id = ?2", params![id, user], |_| Ok(()))
         .optional()?

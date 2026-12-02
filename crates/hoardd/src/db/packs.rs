@@ -214,7 +214,7 @@ fn empty_pack(conn: &mut Connection, id: &str, archived: bool) -> Result<()> {
         "DELETE FROM assets WHERE rowid IN (SELECT rowid FROM assets WHERE pack_id = ?1 {only} LIMIT {DELETE_BATCH})"
     );
     loop {
-        let tx = conn.transaction()?;
+        let tx = crate::db::transaction(conn, "db::packs::empty_pack")?;
         let gone = tx.execute(&sql, [id])?;
         tx.commit()?;
         if gone < DELETE_BATCH {
@@ -229,7 +229,7 @@ pub(crate) fn delete_pack(conn: &mut Connection, id: &str) -> Result<bool> {
     // Its waiting work first, so none of it starts on what's going.
     conn.execute("DELETE FROM jobs WHERE pack_id = ?1 AND status IN ('queued', 'failed')", [id])?;
     empty_pack(conn, id, false)?;
-    let tx = conn.transaction()?;
+    let tx = crate::db::transaction(conn, "db::packs::delete_pack")?;
     let removed = delete_pack_in(&tx, id)?;
     tx.commit()?;
     Ok(removed)
@@ -288,7 +288,7 @@ pub(crate) fn set_archived(
 ) -> Result<ArchiveCount> {
     let stamp = archived.then(now);
     let from = if archived { "IS NULL" } else { "IS NOT NULL" };
-    let tx = conn.transaction()?;
+    let tx = crate::db::transaction(conn, "db::packs::set_archived")?;
     let mut n = ArchiveCount::default();
     {
         let mut pack =
@@ -331,7 +331,7 @@ pub(crate) fn purge_archived(
     let mut gone = Vec::new();
     for id in &pack_ids {
         empty_pack(conn, id, true)?;
-        let tx = conn.transaction()?;
+        let tx = crate::db::transaction(conn, "db::packs::purge_archived")?;
         let archived: Option<bool> = tx
             .prepare_cached("SELECT archived_at IS NOT NULL FROM packs WHERE id = ?1")?
             .query_row([id], |r| r.get(0))
@@ -353,7 +353,7 @@ pub(crate) fn purge_archived(
         if i > 0 {
             std::thread::sleep(DELETE_PAUSE);
         }
-        let tx = conn.transaction()?;
+        let tx = crate::db::transaction(conn, "db::packs::purge_archived")?;
         // Cached, as these run for each asset and deleting from assets fires its triggers.
         for id in batch {
             let archived: bool = tx

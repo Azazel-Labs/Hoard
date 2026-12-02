@@ -533,6 +533,7 @@ struct Entry {
 /// copy of it, such as a Unity package's. Run again whenever the pack's models or rigs change; it puts back
 /// whatever an earlier run decided.
 pub(crate) fn sort_pack(conn: &Connection, pack_id: &str) -> Result<()> {
+    anyhow::ensure!(conn.is_autocommit(), "animation matching must run outside a write transaction");
     let entries: Vec<Entry> = {
         let mut stmt = conn.prepare(
             "SELECT a.id, a.path, a.ext, a.kind, r.rig FROM assets a LEFT JOIN rigs r ON r.asset_id = a.id
@@ -638,26 +639,31 @@ pub(crate) fn sort_pack(conn: &Connection, pack_id: &str) -> Result<()> {
         )?
         .query_map([pack_id], |r| Ok((r.get(0)?, r.get(1)?)))?
         .collect::<rusqlite::Result<_>>()?;
-    let mut drop = conn.prepare("DELETE FROM asset_links WHERE from_id = ?1 AND to_id = ?2 AND rel = 'animation'")?;
+    let mut slices = db::Slices::new(conn, "animations::save_classification");
     for (from, to) in &before {
         if let (Some(&f), Some(&t)) = (index.get(from.as_str()), index.get(to.as_str()))
             && !links.contains(&(f, t))
         {
-            drop.execute(params![from, to])?;
+            slices
+                .tx()?
+                .prepare_cached("DELETE FROM asset_links WHERE from_id = ?1 AND to_id = ?2 AND rel = 'animation'")?
+                .execute(params![from, to])?;
         }
     }
-    let mut add =
-        conn.prepare("INSERT INTO asset_links (from_id, to_id, rel) VALUES (?1, ?2, ?3) ON CONFLICT DO NOTHING")?;
     for (from, to) in &links {
-        add.execute(params![entries[*from].id, entries[*to].id, LinkRel::Animation.as_str()])?;
+        slices
+            .tx()?
+            .prepare_cached("INSERT INTO asset_links (from_id, to_id, rel) VALUES (?1, ?2, ?3) ON CONFLICT DO NOTHING")?
+            .execute(params![entries[*from].id, entries[*to].id, LinkRel::Animation.as_str()])?;
     }
 
     for (i, e) in entries.iter().enumerate() {
         let kind = if is_clip[i] { AssetKind::Animation } else { AssetKind::Model };
         if kind != e.kind {
-            set_kind(conn, &e.id, kind)?;
+            set_kind(slices.tx()?, &e.id, kind)?;
         }
     }
+    slices.commit()?;
     Ok(())
 }
 
@@ -697,10 +703,8 @@ pub(crate) fn rigs_from_conversions(state: &AppState, rt: &tokio::runtime::Handl
         found = true;
     }
     if found {
-        let mut conn = state.pool.get()?;
-        let tx = conn.transaction()?;
-        sort_pack(&tx, pack_id)?;
-        tx.commit()?;
+        let conn = state.pool.get()?;
+        sort_pack(&conn, pack_id)?;
     }
     Ok(())
 }

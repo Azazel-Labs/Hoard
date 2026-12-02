@@ -3703,3 +3703,5 @@ stores-connect-failed = Tidak dapat terhubung. Periksa kunci API dan koneksi jar
 stores-sync-failed = Sinkronisasi tidak selesai. Periksa koneksi atau hubungkan kembali toko; Hoard akan mencoba lagi.
 news-store-sync-title = Lebih banyak toko di Hoard
 news-store-sync-body = Impor pembelian itch.io, katalog Poly Haven dan ambientCG, markah BlenderKit, serta paket Unity yang diunduh melalui Pengaturan → Penambahan.
+server-issues-server = Kesalahan server
+server-issues-server-blurb = Kegagalan server yang tidak terduga dan peringatan operasional. Sertakan detail ini saat melaporkan bug.

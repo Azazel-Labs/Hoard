@@ -211,10 +211,10 @@ async fn run(state: &AppState, job: db::JobRow) {
         }
     };
     let work = async {
-        std::panic::AssertUnwindSafe(work)
-            .catch_unwind()
-            .await
-            .unwrap_or_else(|_| Err(anyhow::anyhow!("the {} job panicked", job.kind)))
+        std::panic::AssertUnwindSafe(work).catch_unwind().await.unwrap_or_else(|_| {
+            tracing::error!(id = job.id, kind = %job.kind, "job panicked");
+            Err(anyhow::anyhow!("the {} job panicked", job.kind))
+        })
     };
     // A background job asked to stop is let go at its next wait: what it has written stays, the rest is left undone.
     let result: Option<Result<()>> = match &stopper {
@@ -234,7 +234,7 @@ async fn run(state: &AppState, job: db::JobRow) {
         Ok(()) => (None, None, None),
         Err(e) => {
             let msg = format!("{e:#}");
-            tracing::error!(id = job.id, kind = %job.kind, error = %msg, "job failed");
+            tracing::error!(issue_scope = "library", id = job.id, kind = %job.kind, error = %msg, "job failed");
             match job.kind.as_str() {
                 // LLM endpoints flake (rate limits, cold or still-downloading local models): back off (30 s, 2 min,
                 // 4.5 min, 8 min) and retry, and if it keeps failing, the pack is still usable with rule tags, so
@@ -458,7 +458,7 @@ pub(crate) async fn read_unread_files(state: &AppState) -> Result<()> {
             args.extend(patterns.into_iter().map(Into::into));
             stmt.query_map(rusqlite::params_from_iter(args), |r| r.get(0))?.collect::<rusqlite::Result<_>>()?
         };
-        let tx = c.transaction()?;
+        let tx = db::transaction(c, "jobs::read_unread_files")?;
         let mut n = 0;
         for id in &ids {
             if !db::job_pending(&tx, READ_FILES, Some(id), None)? {
@@ -618,7 +618,7 @@ pub(crate) async fn scrub(
     };
     db::call(&state.pool, move |c| {
         let now = db::now();
-        let tx = c.transaction()?;
+        let tx = db::transaction(c, "jobs::scrub")?;
         for (h, s) in &results {
             if *s == "unreachable" || *s == "skipped" {
                 continue;

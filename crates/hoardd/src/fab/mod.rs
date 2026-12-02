@@ -96,7 +96,7 @@ where
     F: FnOnce(&mut Account) + Send + 'static,
 {
     db::call(&state.pool, move |c| {
-        let tx = c.transaction()?;
+        let tx = db::transaction(c, "fab::mod::change")?;
         let mut a = load(&tx)?;
         if a.generation == generation {
             f(&mut a);
@@ -162,7 +162,7 @@ async fn connect(
     let _control = CONTROL.lock().await;
     cancel();
     db::call(&state.pool, move |c| {
-        let tx = c.transaction()?;
+        let tx = db::transaction(c, "fab::mod::connect")?;
         let old = load(&tx)?;
         let items = if old.session.as_ref().is_some_and(|s| s.account_id == session.account_id) {
             old.items
@@ -189,7 +189,7 @@ async fn connect(
 async fn sync_now(State(state): State<AppState>) -> ApiResult<Json<Value>> {
     let _control = CONTROL.lock().await;
     db::call(&state.pool, |c| {
-        let tx = c.transaction()?;
+        let tx = db::transaction(c, "fab::mod::sync_now")?;
         let mut a = load(&tx)?;
         anyhow::ensure!(a.session.is_some(), tr!("fab-signin-failed"));
         a.enabled = true;
@@ -208,7 +208,7 @@ async fn pause(State(state): State<AppState>) -> ApiResult<Json<Value>> {
     let _control = CONTROL.lock().await;
     cancel();
     db::call(&state.pool, |c| {
-        let tx = c.transaction()?;
+        let tx = db::transaction(c, "fab::mod::pause")?;
         let mut a = load(&tx)?;
         a.enabled = false;
         save(&tx, &a)?;
@@ -400,7 +400,7 @@ async fn import(
     let url = item.url.clone();
     let description = item.description.clone();
     let committed = db::call(&state.pool, move |c| {
-        let tx = c.transaction()?;
+        let tx = db::transaction(c, "fab::mod::import")?;
         let mut a = load(&tx)?;
         anyhow::ensure!(a.generation == generation && a.enabled, "Fab sync stopped");
         if kept > 0 {
@@ -443,7 +443,7 @@ pub(crate) fn finish_pack(c: &mut Connection, pack: &str) -> Result<bool> {
     if pending {
         return Ok(false);
     }
-    let tx = c.transaction()?;
+    let tx = db::transaction(c, "fab::mod::finish_pack")?;
     tx.execute(
         "DELETE FROM assets WHERE pack_id = ?1 AND ext IN ('uasset', 'umap', 'uexp', 'ubulk', 'uptnl')",
         [pack],
@@ -511,7 +511,11 @@ mod tests {
         let mut c = library();
         c.execute("INSERT INTO settings (key, value) VALUES ('fab_pack:p', '{}')", []).unwrap();
         crate::extract::set_status(&c, "skeleton", "needs_editor", Some("AnimSequence"), "export").unwrap();
-        let tx = c.transaction().unwrap();
+        let tx = db::transaction(
+            &c,
+            "fab::mod::partial_worker_replacements_keep_sources_even_when_the_worker_requests_discard",
+        )
+        .unwrap();
         let blob = crate::blobs::StoredBlob { hash: "exported".into(), size: 1 };
         let origin = crate::extract::Origin { method: "editor", ..crate::extract::Origin::default() };
         assert!(crate::extract::replace_asset(&tx, "mesh", &blob, "fbx", &origin, false).unwrap());

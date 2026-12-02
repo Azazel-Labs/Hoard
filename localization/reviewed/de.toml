@@ -9864,6 +9864,14 @@ translation = "Erneut versuchen"
 source = "Scan again"
 translation = "Erneut scannen"
 
+[messages.server-issues-server]
+source = "Server errors"
+translation = "Serverfehler"
+
+[messages.server-issues-server-blurb]
+source = "Unexpected server failures and operational warnings. Include these details when reporting a bug."
+translation = "Unerwartete Serverfehler und Betriebswarnungen. Füge diese Angaben bei, wenn du einen Fehler meldest."
+
 [messages.server-issues-store-files]
 source = "Store files that couldn’t be read"
 translation = "Store-Dateien, die nicht gelesen werden konnten"

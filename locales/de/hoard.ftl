@@ -3964,3 +3964,5 @@ stores-connect-failed = Verbindung fehlgeschlagen. Prüfe deinen API-Schlüssel 
 stores-sync-failed = Synchronisierung nicht abgeschlossen. Prüfe die Verbindung oder verbinde den Store erneut; Hoard versucht es wieder.
 news-store-sync-title = Weitere Stores in Hoard
 news-store-sync-body = Importiere itch.io-Käufe, Poly-Haven- und ambientCG-Kataloge, BlenderKit-Lesezeichen und heruntergeladene Unity-Pakete unter Einstellungen → Hinzufügen.
+server-issues-server = Serverfehler
+server-issues-server-blurb = Unerwartete Serverfehler und Betriebswarnungen. Füge diese Angaben bei, wenn du einen Fehler meldest.

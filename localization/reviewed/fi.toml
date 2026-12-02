@@ -9917,6 +9917,14 @@ translation = "Yritä uudelleen"
 source = "Scan again"
 translation = "Tarkista uudelleen"
 
+[messages.server-issues-server]
+source = "Server errors"
+translation = "Palvelinvirheet"
+
+[messages.server-issues-server-blurb]
+source = "Unexpected server failures and operational warnings. Include these details when reporting a bug."
+translation = "Odottamattomat palvelinvirheet ja toimintaan liittyvät varoitukset. Liitä nämä tiedot virheilmoitukseen."
+
 [messages.server-issues-store-files]
 source = "Store files that couldn’t be read"
 translation = "Kauppatiedostot, joita ei voitu lukea"

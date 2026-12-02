@@ -9874,6 +9874,14 @@ translation = "Torna-ho a provar"
 source = "Scan again"
 translation = "Torna a escanejar"
 
+[messages.server-issues-server]
+source = "Server errors"
+translation = "Errors del servidor"
+
+[messages.server-issues-server-blurb]
+source = "Unexpected server failures and operational warnings. Include these details when reporting a bug."
+translation = "Fallades inesperades del servidor i avisos de funcionament. Inclou aquests detalls quan informis d’un error."
+
 [messages.server-issues-store-files]
 source = "Store files that couldn’t be read"
 translation = "Fitxers de botiga que no s'han pogut llegir"

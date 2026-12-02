@@ -307,7 +307,7 @@ pub(crate) fn ingest_pack(
             }
             let previews = upload_all(state, rt, &mut batch, watched.is_none())?;
             let now = db::now();
-            let tx = conn.transaction()?;
+            let tx = db::transaction(&conn, "ingest::mod::ingest_pack")?;
             for (item, p) in batch.into_iter().zip(previews) {
                 insert_asset(&tx, pack_id, item, p, &now, &mut refs)?;
             }
@@ -324,7 +324,7 @@ pub(crate) fn ingest_pack(
         came_to_something(&conn, pack_id, &staging, &left_out)?;
     }
 
-    let tx = conn.transaction()?;
+    let tx = db::transaction(&conn, "ingest::mod::ingest_pack")?;
     if let Some(l) = license {
         tx.execute("UPDATE packs SET license = ?2 WHERE id = ?1", params![pack_id, l])?;
     }
@@ -348,10 +348,10 @@ pub(crate) fn ingest_pack(
         remap.execute(params![pack_id, path, slot, g])?;
     }
     drop((guid, unmap, remap));
-    let n_links = links::link_pack(&tx, pack_id, &refs)?;
-    let n_families = links::assign_families(&tx, pack_id)?;
     tx.execute("UPDATE packs SET files_done = files_total WHERE id = ?1", [pack_id])?;
     tx.commit()?;
+    let n_links = links::link_pack(&conn, pack_id, &refs)?;
+    let n_families = links::assign_families(&conn, pack_id)?;
     tracing::info!(pack = pack_id, links = n_links, families = n_families, "pack ingested");
     if !replaced.is_empty() {
         tracing::info!(pack = pack_id, files = replaced.len(), "files uploaded again with changes read again");
@@ -595,7 +595,7 @@ pub(crate) fn retag_pack(state: &AppState, rt: &Handle, pack_id: &str, only: Opt
             let dirs: Vec<PathBuf> =
                 batch.iter().filter_map(|it| it.asset_id.as_ref()).map(|id| work.join(id)).collect();
             let now = db::now();
-            let tx = conn.transaction()?;
+            let tx = db::transaction(&conn, "ingest::mod::retag_pack")?;
             for (item, Previews { thumb, views, source, preview, lite }) in batch.into_iter().zip(previews) {
                 let id = item.asset_id.clone().unwrap_or_default();
                 if let Some(t) = &thumb {
@@ -658,15 +658,15 @@ pub(crate) fn retag_pack(state: &AppState, rt: &Handle, pack_id: &str, only: Opt
 
     let ids = serde_json::to_string(&todo.iter().map(|r| &r.id).collect::<Vec<_>>())?;
     issues::read_again(&conn, pack_id, &ids, &unread)?;
-    let tx = conn.transaction()?;
+    let tx = db::transaction(&conn, "ingest::mod::retag_pack")?;
     tx.execute("DELETE FROM asset_links WHERE from_id IN (SELECT value FROM json_each(?1))", [&ids])?;
-    links::link_pack(&tx, pack_id, &refs)?;
-    links::assign_families(&tx, pack_id)?;
     if let Some(l) = license {
         tx.execute("UPDATE packs SET license = ?2 WHERE id = ?1", params![pack_id, l])?;
     }
     tx.execute("UPDATE packs SET files_done = files_total WHERE id = ?1", [pack_id])?;
     tx.commit()?;
+    links::link_pack(&conn, pack_id, &refs)?;
+    links::assign_families(&conn, pack_id)?;
     fs::remove_dir_all(&work).ok();
     convert::thumbs_from_conversions(state, rt, pack_id)?;
     crate::animations::rigs_from_conversions(state, rt, pack_id)?;

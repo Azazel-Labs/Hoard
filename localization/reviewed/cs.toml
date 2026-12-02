@@ -10047,6 +10047,14 @@ translation = "Zkusit znovu"
 source = "Scan again"
 translation = "Prohledat znovu"
 
+[messages.server-issues-server]
+source = "Server errors"
+translation = "Chyby serveru"
+
+[messages.server-issues-server-blurb]
+source = "Unexpected server failures and operational warnings. Include these details when reporting a bug."
+translation = "Neočekávané chyby serveru a provozní varování. Při hlášení chyby přiložte tyto podrobnosti."
+
 [messages.server-issues-store-files]
 source = "Store files that couldn’t be read"
 translation = "Soubory obchodů, které nešlo přečíst"

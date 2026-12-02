@@ -111,7 +111,7 @@ async fn report(
         Who::User { name, .. } | Who::Token { name, .. } => name.clone(),
     };
     let (id, known, unknown) = db::call(&state.pool, move |c| {
-        let tx = c.transaction()?;
+        let tx = db::transaction(c, "projects::report")?;
         let now = db::now();
         tx.execute(
             "INSERT INTO projects (name, synced_at, synced_by) VALUES (?1, ?2, ?3)

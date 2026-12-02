@@ -4127,3 +4127,5 @@ stores-connect-failed = Повезивање није успело. Провер
 stores-sync-failed = Синхронизација није завршена. Проверите везу или поново повежите продавницу; Hoard ће покушати поново.
 news-store-sync-title = Још продавница у Hoard-у
 news-store-sync-body = Увезите itch.io куповине, Poly Haven и ambientCG каталоге, BlenderKit обележиваче и преузете Unity пакете из Подешавања → Додавање.
+server-issues-server = Грешке сервера
+server-issues-server-blurb = Неочекивани откази сервера и оперативна упозорења. Укључите ове детаље приликом пријаве грешке.

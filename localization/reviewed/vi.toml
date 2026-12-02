@@ -9626,6 +9626,14 @@ translation = "Thử lại"
 source = "Scan again"
 translation = "Quét lại"
 
+[messages.server-issues-server]
+source = "Server errors"
+translation = "Lỗi máy chủ"
+
+[messages.server-issues-server-blurb]
+source = "Unexpected server failures and operational warnings. Include these details when reporting a bug."
+translation = "Các sự cố máy chủ bất ngờ và cảnh báo vận hành. Hãy kèm theo các chi tiết này khi báo lỗi."
+
 [messages.server-issues-store-files]
 source = "Store files that couldn’t be read"
 translation = "Tệp cửa hàng không đọc được"

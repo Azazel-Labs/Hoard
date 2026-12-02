@@ -192,9 +192,7 @@ pub(crate) async fn convert_pack(state: &AppState, pack_id: &str) -> Result<()> 
             issues::note(c, issues::CONVERT, issues::At::file(&pid, path), why);
         }
         // What was converted may be a clip (`run.blend`) or a character clips play on.
-        let tx = c.transaction()?;
-        crate::animations::sort_pack(&tx, &pid)?;
-        tx.commit()?;
+        crate::animations::sort_pack(c, &pid)?;
         // A conversion rule may take what Blender made, once the pack's been read (adding it does this itself).
         let status: String = c.query_row("SELECT status FROM packs WHERE id = ?1", [&pid], |r| r.get(0))?;
         if status != hoard_core::PackStatus::Ingesting.as_str() {
@@ -300,7 +298,7 @@ async fn convert_one(state: &AppState, blender: &crate::blender::Tool, t: &Todo)
         let id = t.id.clone();
         db::call(&state.pool, move |c| {
             let now = db::now();
-            let tx = c.transaction()?;
+            let tx = db::transaction(c, "convert::convert_one")?;
             for b in std::iter::once(&glb_blob).chain(thumb_blob.as_ref()) {
                 tx.prepare_cached(
                     "INSERT INTO blobs (hash, size, created_at) VALUES (?1, ?2, ?3) ON CONFLICT DO NOTHING",

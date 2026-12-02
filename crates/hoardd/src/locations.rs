@@ -156,7 +156,7 @@ fn normalize(path: &str) -> String {
 
 /// Add a location. The first managed one becomes the catch-all, and a new catch-all takes over from the old.
 pub(crate) fn insert(conn: &Connection, new: &NewLocation) -> Result<Location> {
-    let c = conn.unchecked_transaction()?;
+    let c = db::transaction(conn, "locations::insert")?;
     let managed = new.mode == Mode::Managed;
     let has_catch_all: bool =
         c.query_row("SELECT EXISTS (SELECT 1 FROM locations WHERE mode = 'managed' AND catch_all = 1)", [], |r| {
@@ -402,7 +402,7 @@ pub(crate) async fn patch_location(
     }
     let loc = db::call(&state.pool, move |c| {
         let Some(loc) = get(c, id)? else { return Ok(None) };
-        let tx = c.unchecked_transaction()?;
+        let tx = db::transaction(c, "locations::patch_location")?;
         if let Some(name) = patch.name.as_deref().map(str::trim).filter(|n| !n.is_empty()) {
             tx.execute("UPDATE locations SET name = ?1 WHERE id = ?2", params![name, id])?;
         }

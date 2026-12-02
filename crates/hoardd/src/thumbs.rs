@@ -56,7 +56,7 @@ pub(crate) fn is_own_thumb(ext: &str, (w, h): (u32, u32), bytes: u64, thumb: usi
 
 /// Tell the database how thumbnails are made now, so it marks those written with it.
 pub(crate) fn mark_now(c: &Connection, px: u32, q: u8) -> rusqlite::Result<()> {
-    let tx = c.unchecked_transaction()?;
+    let tx = db::transaction(c, "thumbs::mark_now")?;
     tx.execute("UPDATE thumb_now SET px = ?1, q = ?2", params![px, q])?;
     tx.execute("DELETE FROM thumb_drawing", [])?;
     for (kind, rev) in DRAWN.iter().copied().chain([("*", FIRST)]) {
@@ -205,7 +205,7 @@ async fn fill(state: &AppState) -> Result<()> {
 /// Forget the AVIF copies of thumbnails made for browsers before thumbnails were WebP, returning their blobs (hash,
 /// size) to delete where nothing else uses them.
 fn take_avif(c: &Connection) -> rusqlite::Result<Vec<(String, i64)>> {
-    let tx = c.unchecked_transaction()?;
+    let tx = db::transaction(c, "thumbs::take_avif")?;
     let blobs = tx
         .prepare(
             "SELECT DISTINCT d.blob_hash, COALESCE(b.size, 0) FROM derivatives d
@@ -348,7 +348,7 @@ async fn encode_again(state: &AppState, s: &Stale, px: u32, q: u8) -> Result<i64
     let replaced = db::call(&state.pool, move |c| {
         // Run once per thumbnail redrawn, so cached: the assets table's indexes and triggers make
         // compiling these cost more than running them.
-        let tx = c.transaction()?;
+        let tx = db::transaction(c, "thumbs::encode_again")?;
         if let Some(b) = &new2 {
             tx.prepare_cached(
                 "INSERT INTO blobs (hash, size, created_at) VALUES (?1, ?2, ?3) ON CONFLICT (hash) DO NOTHING",

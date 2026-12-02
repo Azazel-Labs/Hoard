@@ -19,8 +19,11 @@ mod assets;
 mod changes;
 mod collections;
 mod edits;
+pub(crate) mod incidents;
 mod jobs;
 mod kept;
+mod locks;
+pub(crate) use locks::{Write, transaction};
 mod packs;
 mod schema;
 mod search;
@@ -71,22 +74,26 @@ pub(crate) fn open(path: &Path, backups: &Path) -> Result<Pool> {
     let written = Arc::new(AtomicU64::new(0));
     let manager = SqliteConnectionManager::file(path).with_init(move |c| {
         // First: setting `temp_store` throws away temporary triggers.
-        set_up(c)?;
+        let tracking = set_up(c)?;
         // What each transaction changes, for what's kept from the library to be put right (see `changes`).
-        let pending = Arc::new(Mutex::new(changes::Pending::default()));
+        let pending = Arc::new(Mutex::new(changes::Pending::with_owner(Arc::clone(&tracking))));
         // (Its lock is only ever free: a connection is used by one thread at a time.)
         changes::watch(c, &pending)?;
         let (rolled, committed) = (Arc::clone(&pending), pending);
         let (undone, done) = (Arc::clone(&written), Arc::clone(&written));
         let database: Arc<str> = c.path().unwrap_or_default().into();
+        let rollback_tracking = Arc::clone(&tracking);
         c.rollback_hook(Some(move || {
             changes::rolled_back(&mut rolled.lock().unwrap_or_else(std::sync::PoisonError::into_inner));
+            rollback_tracking.finish();
             turn_over(&undone);
         }))?;
         // Every write counts, on whichever connection (see `writes`), once it's there for others to read: unlike a
         // commit hook, which runs just before. Taking the place of SQLite's own hook, this checkpoints the log the
         // way that does (at 1000 pages, without waiting on readers).
         c.wal_hook(Some(move |wal: &mut rusqlite::hooks::Wal, pages| {
+            // SQLite has released the writer before this hook; checkpointing is separate work.
+            tracking.finish();
             changes::committed(&mut committed.lock().unwrap_or_else(std::sync::PoisonError::into_inner), &database);
             WRITES.fetch_add(1, Ordering::AcqRel);
             if pages >= 1000 {
@@ -104,14 +111,16 @@ pub(crate) fn open(path: &Path, backups: &Path) -> Result<Pool> {
 }
 
 /// How every connection to the library behaves.
-fn set_up(c: &mut Connection) -> rusqlite::Result<()> {
+fn set_up(c: &mut Connection) -> rusqlite::Result<Arc<locks::Tracked>> {
+    let tracking = locks::install(c)?;
     // Transactions take the write lock when they begin. A deferred one that reads and then writes can't wait for
     // another writer (SQLite would deadlock), so it fails at once with "database is locked", busy_timeout or not:
     // two tag edits at the same moment did.
     c.set_transaction_behavior(TransactionBehavior::Immediate);
     // Waiting first: switching to WAL takes a lock, and connections opened at once must wait for it rather than
     // fail with "database is locked".
-    c.busy_handler(Some(wait_turn))?;
+    let busy = Arc::clone(&tracking);
+    c.busy_handler(Some(move |tries| wait_turn(tries, &busy)))?;
     // Statements kept compiled (`prepare_cached`): adding an asset alone takes ten, and with the library's indexes
     // and triggers, compiling one can take longer than running it.
     c.set_prepared_statement_cache_capacity(48);
@@ -124,7 +133,29 @@ fn set_up(c: &mut Connection) -> rusqlite::Result<()> {
          PRAGMA foreign_keys = ON;
          PRAGMA temp_store = MEMORY;
          PRAGMA journal_size_limit = 67108864;",
-    )
+    )?;
+    // Also cover schema upgrades and test connections before the pool adds change tracking.
+    let changed = Arc::clone(&tracking);
+    c.update_hook(Some(move |_, database: &str, _: &str, _: i64| {
+        if database == "main" {
+            changed.changed();
+        }
+    }))?;
+    let rolled = Arc::clone(&tracking);
+    c.rollback_hook(Some(move || rolled.finish()))?;
+    let committed = Arc::clone(&tracking);
+    c.wal_hook(Some(move |_: &mut rusqlite::hooks::Wal, _| {
+        committed.finish();
+        Ok(())
+    }))?;
+    if c.path().is_none_or(str::is_empty) {
+        let committed = Arc::clone(&tracking);
+        c.commit_hook(Some(move || {
+            committed.finish();
+            false
+        }))?;
+    }
+    Ok(tracking)
 }
 
 /// Try optional bookkeeping without waiting for the writer. A busy database leaves it for the next request;
@@ -143,7 +174,7 @@ pub(crate) fn try_write<T>(
     }
     let begun = {
         let _restore = RestoreWaiting(SKIP_WAIT.replace(true));
-        rusqlite::Transaction::new_unchecked(c, TransactionBehavior::Immediate)
+        transaction(c, "authentication bookkeeping")
     };
     let tx = match begun {
         Ok(tx) => tx,
@@ -169,34 +200,10 @@ struct Turn {
     writes: u64,
     /// When a write last waited for another to finish: one still waiting looks again at least every [`LOOK_AGAIN`].
     waited: Option<Instant>,
-    /// The write under way, once it has changed the library.
-    holder: Option<Holder>,
-}
-
-/// A write under way: since it first changed the library, and what it's for (its request's or job's span), so a write
-/// kept waiting can say what it waits for, and one held long says so (see [`SLOW`]). (Since its first change, not its
-/// beginning: work done in a transaction before it changes anything isn't counted.)
-struct Holder {
-    since: Instant,
-    span: tracing::Span,
-}
-
-/// A write began changing the library.
-pub(crate) fn began_writing() {
-    turn().holder = Some(Holder { since: Instant::now(), span: tracing::Span::current() });
-}
-
-/// The write under way ended: one that held the database long says so, in the log of whatever it was for.
-fn let_go(holder: Option<Holder>) {
-    if let Some(h) = holder
-        && h.since.elapsed() >= SLOW
-    {
-        tracing::warn!(parent: &h.span, secs = h.since.elapsed().as_secs_f32(), "held the database for writing");
-    }
 }
 
 /// [`Turn`], and a signal for the writers waiting theirs.
-static TURN: (Mutex<Turn>, Condvar) = (Mutex::new(Turn { writes: 0, waited: None, holder: None }), Condvar::new());
+static TURN: (Mutex<Turn>, Condvar) = (Mutex::new(Turn { writes: 0, waited: None }), Condvar::new());
 
 fn turn() -> std::sync::MutexGuard<'static, Turn> {
     TURN.0.lock().unwrap_or_else(std::sync::PoisonError::into_inner)
@@ -218,7 +225,8 @@ thread_local! {
 /// under a steady run of short writes a waiter could miss every gap between them. It gives up only once no write has
 /// finished for [`WAIT_FOR_WRITE`]. (Writes on any database count, as the handler can't tell which it's waiting on:
 /// there's one in the server, and in tests, which open many, that only ever makes a write wait longer.)
-fn wait_turn(tries: i32) -> bool {
+fn wait_turn(tries: i32, tracking: &locks::Tracked) -> bool {
+    tracking.blocked();
     if SKIP_WAIT.get() {
         return false;
     }
@@ -240,7 +248,7 @@ fn wait_turn(tries: i32) -> bool {
     let waited = now - since;
     let gave_up = now - progress >= WAIT_FOR_WRITE;
     if gave_up || (waited >= SLOW && !SAID_WAITING.replace(true)) {
-        say_waiting(&turn, waited, gave_up);
+        tracking.waiting(waited, gave_up);
     }
     if gave_up {
         return false;
@@ -252,28 +260,13 @@ fn wait_turn(tries: i32) -> bool {
     true
 }
 
-/// A write kept waiting long: in its own log (the request's or job's), and in the log of the write it waits for.
-fn say_waiting(turn: &Turn, waited: Duration, gave_up: bool) {
-    let secs = waited.as_secs_f32();
-    if let Some(h) = &turn.holder {
-        let held = h.since.elapsed().as_secs_f32();
-        tracing::warn!(secs, gave_up, held_secs = held, "a write waits for the database, which another holds");
-        tracing::warn!(parent: &h.span, secs = held, waiting_secs = secs, "holding the database while a write waits");
-    } else {
-        // Held by a write that hasn't changed anything yet, or another program.
-        tracing::warn!(secs, gave_up, "a write waits for the database");
-    }
-}
-
 /// A write was undone: whoever's waiting can go. (`written` counts the writes finished on its database.)
 fn turn_over(written: &AtomicU64) {
     written.fetch_add(1, Ordering::AcqRel);
     let mut turn = turn();
     turn.writes += 1;
-    let holder = turn.holder.take();
     drop(turn);
     TURN.1.notify_all();
-    let_go(holder);
 }
 
 /// A write finished, and if another is waiting, it goes next. Woken, a waiter still has to be given a core before it
@@ -290,14 +283,12 @@ fn finished(written: &AtomicU64) {
     let this = written.fetch_add(1, Ordering::AcqRel) + 1;
     let mut turn = turn();
     turn.writes += 1;
-    let holder = turn.holder.take();
     TURN.1.notify_all();
     if turn.waited.is_some_and(|at| at.elapsed() < 2 * LOOK_AGAIN) {
         drop(TURN.1.wait_timeout_while(turn, LOOK_AGAIN, |_| written.load(Ordering::Acquire) == this));
     } else {
         drop(turn);
     }
-    let_go(holder);
 }
 
 /// How long one slice of a long run of writes holds the database (see [`Slices`]).
@@ -308,22 +299,23 @@ const SLICE: Duration = Duration::from_millis(100);
 /// nothing; the run as a whole isn't, so it must be fine for others to see it partly done.
 pub(crate) struct Slices<'c> {
     conn: &'c Connection,
-    tx: Option<rusqlite::Transaction<'c>>,
+    tx: Option<Write<'c>>,
+    operation: &'static str,
     since: Instant,
 }
 
 impl<'c> Slices<'c> {
-    pub(crate) fn new(conn: &'c Connection) -> Self {
-        Self { conn, tx: None, since: Instant::now() }
+    pub(crate) fn new(conn: &'c Connection, operation: &'static str) -> Self {
+        Self { conn, tx: None, operation, since: Instant::now() }
     }
 
     /// The transaction to write in next: a new one once the last has held the database for a slice.
-    pub(crate) fn tx(&mut self) -> Result<&rusqlite::Transaction<'c>> {
+    pub(crate) fn tx(&mut self) -> Result<&Write<'c>> {
         if self.since.elapsed() >= SLICE {
             self.turn()?;
         }
         if self.tx.is_none() {
-            self.tx = Some(rusqlite::Transaction::new_unchecked(self.conn, TransactionBehavior::Immediate)?);
+            self.tx = Some(transaction(self.conn, self.operation)?);
             self.since = Instant::now();
         }
         Ok(self.tx.as_ref().expect("just begun"))
@@ -359,7 +351,7 @@ pub(crate) fn writes() -> u64 {
 }
 
 /// Database work that takes this long gets a warning in the log naming it.
-const SLOW: Duration = Duration::from_secs(5);
+const SLOW: Duration = locks::LIMIT;
 
 /// Run blocking DB work off the async runtime, in the language of the request it's for.
 pub(crate) async fn call<T, F>(pool: &Pool, f: F) -> Result<T>
@@ -408,8 +400,20 @@ const WAITED: Duration = Duration::from_secs(2);
 
 /// Run `f`, warning in the log when it held the database for [`SLOW`] or more.
 fn timed<T, F: FnOnce(&mut Conn) -> Result<T>>(conn: &mut Conn, f: F) -> Result<T> {
+    let span = tracing::info_span!("database_work", operation = std::any::type_name::<F>());
+    let _entered = span.enter();
     let started = Instant::now();
     let out = f(conn);
+    let out = if out
+        .as_ref()
+        .err()
+        .and_then(|e| e.downcast_ref::<rusqlite::Error>())
+        .is_some_and(|e| e.sqlite_error_code() == Some(rusqlite::ErrorCode::DatabaseBusy))
+    {
+        out.with_context(|| locks::blocked_by(conn))
+    } else {
+        out
+    };
     let took = started.elapsed();
     if took >= SLOW {
         tracing::warn!(work = std::any::type_name::<F>(), secs = took.as_secs_f32(), "slow database work");
@@ -489,6 +493,7 @@ impl Drop for Walked {
 pub(crate) fn test_library() -> Connection {
     let dir = tempfile::tempdir().expect("temp dir");
     let mut conn = Connection::open_in_memory().expect("in-memory database");
+    set_up(&mut conn).expect("connection tracking");
     migrate(&mut conn, dir.path(), MIGRATIONS).expect("schema");
     conn
 }

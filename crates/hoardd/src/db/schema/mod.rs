@@ -44,8 +44,11 @@ pub(in crate::db) fn migrate(conn: &mut Connection, backups: &Path, steps: &[&st
         tracing::info!(from = version, to = target, backup = %path.display(), "upgrading the database schema");
     }
 
+    super::locks::ensure_installed(conn)?;
     let step = |conn: &mut Connection, sql: &str, to: i64| -> Result<()> {
-        let tx = conn.transaction()?;
+        let span = tracing::info_span!("schema_migration", version = to);
+        let _entered = span.enter();
+        let tx = super::transaction(conn, "database schema migration")?;
         tx.execute_batch(sql).with_context(|| format!("database migration to schema version {to}"))?;
         tx.execute_batch(&format!("PRAGMA user_version = {to}"))?;
         tx.commit()?;

@@ -132,6 +132,11 @@ struct Group {
 }
 
 const GROUPS: &[Group] = &[
+    Group {
+        kind: db::incidents::KIND,
+        text: || (tr!("server-issues-server"), tr!("server-issues-server-blurb"), None),
+        dismiss: true,
+    },
     Group { kind: "pack", text: || (tr!("server-issues-pack"), tr!("server-issues-pack-blurb"), None), dismiss: false },
     Group {
         kind: "damaged",
@@ -265,6 +270,9 @@ impl Item {
 
 /// A group's items (at most [`SHOWN`]) and how many there are in all.
 fn items(c: &Connection, kind: &str) -> Result<(Vec<Item>, i64)> {
+    if kind == db::incidents::KIND {
+        return database_items(c);
+    }
     // Each query lists what it shows; the count is the same query without the limit.
     let (sql, map): (&str, fn(&rusqlite::Row<'_>) -> rusqlite::Result<Item>) = match kind {
         "pack" => {
@@ -394,6 +402,25 @@ fn items(c: &Connection, kind: &str) -> Result<(Vec<Item>, i64)> {
     Ok((rows, total))
 }
 
+/// Server diagnostics are stored independently of the library, with no pack retry action.
+fn database_items(c: &Connection) -> Result<(Vec<Item>, i64)> {
+    let rows = db::incidents::read(c.path().unwrap_or_default())?;
+    let total = rows.len() as i64;
+    let rows = rows
+        .into_iter()
+        .take(SHOWN as usize)
+        .map(|i| Item {
+            id: format!("server:{}", i.key),
+            title: i.operation,
+            message: i.message,
+            count: i.count,
+            at: Some(i.last_at),
+            ..Item::default()
+        })
+        .collect();
+    Ok((rows, total))
+}
+
 /// A group from the `issues` table.
 fn recorded(c: &Connection, kind: &str) -> Result<(Vec<Item>, i64)> {
     let total: i64 = c.query_row("SELECT COUNT(*) FROM issues WHERE kind = ?1", [kind], |r| r.get(0))?;
@@ -475,6 +502,12 @@ pub(crate) struct Pick {
 fn ids_of(c: &Connection, pick: Pick) -> Result<Vec<String>> {
     let mut ids = pick.ids;
     if let Some(kind) = pick.kind {
+        if kind == db::incidents::KIND {
+            ids.extend(
+                db::incidents::read(c.path().unwrap_or_default())?.into_iter().map(|i| format!("server:{}", i.key)),
+            );
+            return Ok(ids);
+        }
         // Everything in the group, not only what's listed.
         let (sql, prefix): (&str, &str) = match kind.as_str() {
             "job" => {
@@ -498,8 +531,12 @@ fn ids_of(c: &Connection, pick: Pick) -> Result<Vec<String>> {
 pub(crate) async fn dismiss(State(state): State<AppState>, Json(chosen): Json<Pick>) -> ApiResult<Json<Value>> {
     let n = db::call(&state.pool, move |c| {
         let ids = ids_of(c, chosen)?;
-        let tx = c.transaction()?;
-        let mut n = 0;
+        let keys: Vec<_> = ids.iter().filter_map(|id| id.strip_prefix("server:").map(str::to_owned)).collect();
+        let mut n = if keys.is_empty() { 0 } else { db::incidents::dismiss(c.path().unwrap_or_default(), &keys)? };
+        if ids.iter().all(|id| id.starts_with("server:")) {
+            return Ok(n);
+        }
+        let tx = db::transaction(c, "issues::dismiss")?;
         for id in &ids {
             n += match id.split_once(':') {
                 Some(("issue", i)) => tx.prepare_cached("DELETE FROM issues WHERE id = ?1")?.execute([i])?,
@@ -676,6 +713,29 @@ mod tests {
         // Deleting the pack takes its issues with it.
         c.execute("DELETE FROM packs WHERE id = 'p1'", []).unwrap();
         assert_eq!(recorded(&c, MATERIALS).unwrap().1, 0);
+    }
+
+    #[test]
+    fn server_incidents_are_separate_from_actionable_library_issues() {
+        let (_dir, pool) = pool();
+        let writer = pool.get().unwrap();
+        let reader = pool.get().unwrap();
+        let tx = db::transaction(&writer, "retag::test").unwrap();
+        db::incidents::note(writer.path().unwrap(), "retag::test", "job=103 pack=fixture held=5s token=private");
+        let (rows, total) = items(&reader, db::incidents::KIND).unwrap();
+        assert_eq!(total, 1);
+        assert_eq!(rows[0].title, "retag::test");
+        assert!(rows[0].message.contains("103") && !rows[0].message.contains("private"));
+        assert!(rows[0].id.starts_with("server:"));
+        assert!(!rows[0].retry);
+        assert_eq!(recorded(&reader, FILE).unwrap().1, 0);
+        let ids = ids_of(&reader, Pick { ids: Vec::new(), kind: Some(db::incidents::KIND.into()) }).unwrap();
+        assert_eq!(ids, [rows[0].id.clone()]);
+        let keys = ids.iter().map(|i| i.strip_prefix("server:").unwrap().to_owned()).collect::<Vec<_>>();
+        assert_eq!(db::incidents::dismiss(reader.path().unwrap(), &keys).unwrap(), 1);
+        assert_eq!(items(&reader, db::incidents::KIND).unwrap().1, 0);
+        assert!(!writer.is_autocommit());
+        tx.commit().unwrap();
     }
 
     #[test]

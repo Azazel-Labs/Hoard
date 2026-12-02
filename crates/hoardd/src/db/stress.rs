@@ -14,8 +14,8 @@ const PER_BATCH: usize = 64;
 
 /// A batch of new assets, as ingest writes them: rows, tags and their search rows, in one transaction.
 fn write_batch(pool: &Pool, writer: usize, batch: usize) -> anyhow::Result<()> {
-    let mut c = pool.get()?;
-    let tx = c.transaction()?;
+    let c = pool.get()?;
+    let tx = crate::db::transaction(&c, "db::stress::write_batch")?;
     for i in 0..PER_BATCH {
         let id = format!("a{writer}-{batch}-{i}");
         tx.prepare_cached("INSERT INTO blobs (hash, size, created_at) VALUES (?1, 1, 'x')")?.execute([&id])?;
@@ -135,7 +135,7 @@ fn a_long_run_in_slices_lets_others_write_meanwhile() {
     let (outlasted, longest) = std::thread::scope(|s| {
         let long = s.spawn(|| {
             let c = pool.get().unwrap();
-            let mut slices = super::Slices::new(&c);
+            let mut slices = super::Slices::new(&c, "db::stress::a_long_run_in_slices_lets_others_write_meanwhile");
             let started = Instant::now();
             let mut i = 0;
             while !shorts_done.load(Ordering::Acquire) && started.elapsed() < most {

@@ -9677,6 +9677,14 @@ translation = "Yeniden dene"
 source = "Scan again"
 translation = "Yeniden tara"
 
+[messages.server-issues-server]
+source = "Server errors"
+translation = "Sunucu hataları"
+
+[messages.server-issues-server-blurb]
+source = "Unexpected server failures and operational warnings. Include these details when reporting a bug."
+translation = "Beklenmeyen sunucu arızaları ve işletim uyarıları. Hata bildirirken bu ayrıntıları ekleyin."
+
 [messages.server-issues-store-files]
 source = "Store files that couldn’t be read"
 translation = "Okunamayan mağaza dosyaları"

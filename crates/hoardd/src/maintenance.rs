@@ -449,7 +449,7 @@ async fn reanalyze(state: &AppState, report: &Report) -> Result<String> {
             )?
             .query_map([], |r| r.get(0))?
             .collect::<rusqlite::Result<_>>()?;
-        let tx = c.unchecked_transaction()?;
+        let tx = db::transaction(c, "maintenance::reanalyze")?;
         let mut ids = Vec::with_capacity(packs.len());
         for p in &packs {
             db::set_pack_status(&tx, p, hoard_core::PackStatus::Ingesting, None)?;

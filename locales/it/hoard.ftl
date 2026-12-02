@@ -3981,3 +3981,5 @@ stores-connect-failed = Connessione non riuscita. Controlla la chiave API e la c
 stores-sync-failed = Sincronizzazione non completata. Controlla la connessione o ricollega il negozio; Hoard riproverà.
 news-store-sync-title = Altri negozi in Hoard
 news-store-sync-body = Importa acquisti itch.io, cataloghi Poly Haven e ambientCG, preferiti BlenderKit e pacchetti Unity scaricati da Impostazioni → Aggiunta.
+server-issues-server = Errori del server
+server-issues-server-blurb = Errori imprevisti del server e avvisi operativi. Includi questi dettagli quando segnali un bug.

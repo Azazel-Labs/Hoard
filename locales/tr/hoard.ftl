@@ -3737,3 +3737,5 @@ stores-connect-failed = Bağlanılamadı. API anahtarınızı ve ağ bağlantın
 stores-sync-failed = Eşitleme tamamlanamadı. Bağlantıyı kontrol edin veya mağazayı yeniden bağlayın; Hoard tekrar deneyecek.
 news-store-sync-title = Hoard’da daha fazla mağaza
 news-store-sync-body = Ayarlar → Ekleme bölümünden itch.io satın alımlarını, Poly Haven ve ambientCG kataloglarını, BlenderKit yer imlerini ve indirilmiş Unity paketlerini içe aktarın.
+server-issues-server = Sunucu hataları
+server-issues-server-blurb = Beklenmeyen sunucu arızaları ve işletim uyarıları. Hata bildirirken bu ayrıntıları ekleyin.

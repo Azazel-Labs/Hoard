@@ -3674,3 +3674,5 @@ stores-connect-failed = เชื่อมต่อไม่ได้ ตรว�
 stores-sync-failed = ซิงค์ไม่สำเร็จ ตรวจสอบการเชื่อมต่อหรือเชื่อมต่อร้านค้าใหม่ Hoard จะลองอีกครั้ง
 news-store-sync-title = ร้านค้าเพิ่มเติมใน Hoard
 news-store-sync-body = นำเข้ารายการซื้อ itch.io แค็ตตาล็อก Poly Haven และ ambientCG บุ๊กมาร์ก BlenderKit และแพ็กเกจ Unity ที่ดาวน์โหลดไว้จากการตั้งค่า → การเพิ่ม
+server-issues-server = ข้อผิดพลาดของเซิร์ฟเวอร์
+server-issues-server-blurb = ความล้มเหลวของเซิร์ฟเวอร์ที่ไม่คาดคิดและคำเตือนการทำงาน โปรดแนบรายละเอียดเหล่านี้เมื่อรายงานบั๊ก

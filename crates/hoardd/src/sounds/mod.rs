@@ -235,7 +235,7 @@ pub(crate) async fn run_job(state: &AppState) -> Result<()> {
 async fn save(state: &AppState, computed: &[Heard]) -> Result<()> {
     let rows = computed.to_vec();
     db::call(&state.pool, move |c| {
-        let tx = c.transaction()?;
+        let tx = db::transaction(c, "sounds::mod::save")?;
         {
             let mut stmt =
                 tx.prepare("INSERT OR REPLACE INTO sounds (hash, version, descriptor, print) VALUES (?1, ?2, ?3, ?4)")?;

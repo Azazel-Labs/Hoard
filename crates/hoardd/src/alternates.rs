@@ -89,18 +89,20 @@ pub(crate) fn detect_pack(conn: &mut Connection, pack_id: &str) -> Result<usize>
         links.extend(rest.iter().map(|f| (first.id.clone(), f.id.clone())));
     }
     let shown = links.iter().map(|(from, _)| from).collect::<BTreeSet<_>>().len();
-    let tx = conn.transaction()?;
-    tx.execute(
+    let mut slices = crate::db::Slices::new(conn, "alternates::detect_pack");
+    slices.tx()?.execute(
         "DELETE FROM asset_links WHERE rel = 'format' AND from_id IN (SELECT id FROM assets WHERE pack_id = ?1)",
         [pack_id],
     )?;
     for (from, to) in &links {
-        tx.prepare_cached(
-            "INSERT INTO asset_links (from_id, to_id, rel) VALUES (?1, ?2, 'format') ON CONFLICT DO NOTHING",
-        )?
-        .execute(params![from, to])?;
+        slices
+            .tx()?
+            .prepare_cached(
+                "INSERT INTO asset_links (from_id, to_id, rel) VALUES (?1, ?2, 'format') ON CONFLICT DO NOTHING",
+            )?
+            .execute(params![from, to])?;
     }
-    tx.commit()?;
+    slices.commit()?;
     Ok(shown)
 }
 

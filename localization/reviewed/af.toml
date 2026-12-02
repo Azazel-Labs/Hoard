@@ -9864,6 +9864,14 @@ translation = "Probeer weer"
 source = "Scan again"
 translation = "Skandeer weer"
 
+[messages.server-issues-server]
+source = "Server errors"
+translation = "Bedienerfoute"
+
+[messages.server-issues-server-blurb]
+source = "Unexpected server failures and operational warnings. Include these details when reporting a bug."
+translation = "Onverwagte bedienerfoute en bedryfswaarskuwings. Sluit hierdie besonderhede in wanneer jy ’n fout rapporteer."
+
 [messages.server-issues-store-files]
 source = "Store files that couldn’t be read"
 translation = "Winkellêers wat nie gelees kon word nie"

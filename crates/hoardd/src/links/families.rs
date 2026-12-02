@@ -43,6 +43,7 @@ pub(crate) fn family_base(rel: &str, kind: AssetKind) -> Option<String> {
 
 /// Group a pack's numbered variants into families (only groups of two or more). Returns the number of families.
 pub(crate) fn assign_families(conn: &Connection, pack_id: &str) -> Result<usize> {
+    anyhow::ensure!(conn.is_autocommit(), "family matching must run outside a write transaction");
     let rows: Vec<(String, String, String)> = {
         let mut stmt = conn.prepare("SELECT id, path, kind FROM assets WHERE pack_id = ?1")?;
         stmt.query_map([pack_id], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)))?.collect::<rusqlite::Result<_>>()?
@@ -57,15 +58,21 @@ pub(crate) fn assign_families(conn: &Connection, pack_id: &str) -> Result<usize>
             groups.entry(format!("{pack_id}\0{base}")).or_default().push(id);
         }
     }
-    conn.execute("DELETE FROM asset_family WHERE asset_id IN (SELECT id FROM assets WHERE pack_id = ?1)", [pack_id])?;
+    let mut slices = crate::db::Slices::new(conn, "links::assign_families");
+    slices
+        .tx()?
+        .execute("DELETE FROM asset_family WHERE asset_id IN (SELECT id FROM assets WHERE pack_id = ?1)", [pack_id])?;
     let mut n = 0;
-    let mut stmt = conn.prepare("INSERT OR REPLACE INTO asset_family (asset_id, family_key) VALUES (?1, ?2)")?;
     for (key, ids) in groups.iter().filter(|(_, ids)| ids.len() >= 2) {
         n += 1;
         for id in ids {
-            stmt.execute(params![id, key])?;
+            slices
+                .tx()?
+                .prepare_cached("INSERT OR REPLACE INTO asset_family (asset_id, family_key) VALUES (?1, ?2)")?
+                .execute(params![id, key])?;
         }
     }
+    slices.commit()?;
     Ok(n)
 }
 

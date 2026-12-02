@@ -409,8 +409,8 @@ fn convert_pack(state: &AppState, rt: &Handle, pack_id: &str) -> Result<usize> {
             converter: format!("hoard {} rule: {how}", env!("CARGO_PKG_VERSION")),
             ..Origin::default()
         };
-        let mut conn = state.pool.get()?;
-        let tx = conn.transaction()?;
+        let conn = state.pool.get()?;
+        let tx = db::transaction(&conn, "reformat::convert_pack")?;
         // A FLAC gives back the WAV it was made from.
         let keep = rule.to != "flac";
         if crate::extract::replace_asset(&tx, &t.file.id, &blob, &rule.to, &origin, keep)? {
@@ -558,8 +558,8 @@ pub(crate) fn put_back(conn: &mut Connection, asset_id: &str) -> Result<String, 
     if taken {
         return Err(Ok(tr!("error-conversion-path-taken", path = path.as_str())));
     }
-    let mut undo = || -> Result<()> {
-        let tx = conn.transaction()?;
+    let undo = || -> Result<()> {
+        let tx = db::transaction(conn, "reformat::put_back")?;
         tx.execute(
             "UPDATE assets SET blob_hash = ?2, path = ?3, ext = ?4, kind = ?5, words = ?6, updated_at = ?7 WHERE id = ?1",
             params![

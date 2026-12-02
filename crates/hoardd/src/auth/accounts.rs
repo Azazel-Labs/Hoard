@@ -297,7 +297,7 @@ async fn patch_token(
         return Err(AppError::forbidden(tr!("error-token-role")));
     }
     let changed = db::call(&state.pool, move |c| {
-        let tx = c.transaction()?;
+        let tx = db::transaction(c, "auth::accounts::patch_token")?;
         let maker: Option<String> = tx
             .query_row(
                 "SELECT u.role FROM access_tokens t JOIN users u ON u.id = t.created_by

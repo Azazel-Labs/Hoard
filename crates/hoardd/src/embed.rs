@@ -591,7 +591,7 @@ impl Table {
             .collect();
         let model = model.to_owned();
         db::call(&state.pool, move |c| {
-            let tx = c.transaction()?;
+            let tx = db::transaction(c, "embed::save")?;
             {
                 let mut stmt = tx.prepare(&format!(
                     "INSERT OR REPLACE INTO {} ({}, model, vector) VALUES (?1, ?2, ?3)",

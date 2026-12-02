@@ -9640,6 +9640,14 @@ translation = "再試行"
 source = "Scan again"
 translation = "再スキャン"
 
+[messages.server-issues-server]
+source = "Server errors"
+translation = "サーバーエラー"
+
+[messages.server-issues-server-blurb]
+source = "Unexpected server failures and operational warnings. Include these details when reporting a bug."
+translation = "予期しないサーバー障害と運用上の警告です。不具合を報告する際は、これらの詳細を含めてください。"
+
 [messages.server-issues-store-files]
 source = "Store files that couldn’t be read"
 translation = "読み取れなかったストアファイル"

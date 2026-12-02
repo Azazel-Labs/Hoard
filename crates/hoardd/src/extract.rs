@@ -344,7 +344,7 @@ pub(crate) async fn convert_pack(state: &AppState, pack_id: &str, mut req: Reque
                 origin.converter = native_converter(file.how);
                 let ext = file.ext;
                 let replaced = db::call(&state.pool, move |c| {
-                    let tx = c.transaction()?;
+                    let tx = db::transaction(c, "extract::convert_pack")?;
                     let r = replace_asset(&tx, &id2, &blob, ext, &origin, !req.discard_originals)?;
                     tx.commit()?;
                     Ok(r)
@@ -575,7 +575,7 @@ mod tests {
     /// What a converted file came from, and what made it, outlive the original and a second conversion.
     #[test]
     fn where_a_file_came_from_outlives_the_original() {
-        let mut conn = db::test_library();
+        let conn = db::test_library();
         conn.execute_batch(
             "INSERT INTO packs (id, name, status, created_at) VALUES ('p', 'Props', 'ready', 'x');
              INSERT INTO blobs (hash, size, created_at) VALUES ('pkg', 1, 'x');
@@ -586,7 +586,7 @@ mod tests {
         let made = native_converter("PNG source, red and blue put right");
         let origin =
             Origin { class: Some("Texture2D".into()), method: "native", converter: made.clone(), ..Origin::default() };
-        let tx = conn.transaction().unwrap();
+        let tx = db::transaction(&conn, "extract::where_a_file_came_from_outlives_the_original").unwrap();
         assert!(replace_asset(&tx, "t", &StoredBlob { hash: "png".into(), size: 2 }, "png", &origin, false).unwrap());
         tx.commit().unwrap();
         let (kept, orig, by, path) = origin_row(&conn);
@@ -596,7 +596,7 @@ mod tests {
         assert_eq!(path, "T_Jar.uasset");
 
         // Converted again: the package is still what it came from, and both steps are told.
-        let tx = conn.transaction().unwrap();
+        let tx = db::transaction(&conn, "extract::where_a_file_came_from_outlives_the_original").unwrap();
         let again = Origin { method: "rule", ..Origin::default() };
         replace_asset(&tx, "t", &StoredBlob { hash: "jpg".into(), size: 3 }, "jpg", &again, true).unwrap();
         tx.commit().unwrap();

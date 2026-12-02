@@ -55,3 +55,17 @@ Why: when the Unreal converter turned out to have swapped red and blue in PNG te
 had made or which way. Where the original was discarded even its hash was gone. Which PNGs to fix had to be guessed
 from notes and from how the bytes were compressed. See "What a converted file came from" in
 [docs/roadmap.md](docs/roadmap.md) for what's still missing.
+
+## Database writes must be named and short
+
+- Use `db::transaction(connection, "module::operation")` for every write transaction. Keep the job/request span active.
+- Do file I/O, network calls, rendering, and expensive matching before acquiring the write lock.
+- Split bulk work with `db::Slices`, which yields between approximately 100 ms batches. Keep each batch restartable.
+- Holding a write for 5 seconds is an ERROR, reported by the live watchdog with its operation, job/request, connection,
+  database, and duration. Do not raise that limit or hide the error to accommodate a slow operation: shorten its writes.
+- The watchdog diagnoses long holds; it does not forcibly commit or roll back work from a different thread.
+- Generic server errors, operational warnings, and database lock incidents belong in Settings > Issues > Server errors.
+  Queue them without I/O in the log layer/watchdog; persist them in the separate diagnostics database.
+- Use `issue_scope = "library"` on failure logs already represented by actionable pack/import issues. Use
+  `server_issue = true` to promote an operational warning inside a job. Never feed diagnostics-recorder failures back
+  into that recorder (`issue_scope = "diagnostics"`).

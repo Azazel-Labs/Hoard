@@ -9870,6 +9870,14 @@ translation = "Prøv igen"
 source = "Scan again"
 translation = "Scan igen"
 
+[messages.server-issues-server]
+source = "Server errors"
+translation = "Serverfejl"
+
+[messages.server-issues-server-blurb]
+source = "Unexpected server failures and operational warnings. Include these details when reporting a bug."
+translation = "Uventede serverfejl og driftsadvarsler. Medtag disse oplysninger, når du indberetter en fejl."
+
 [messages.server-issues-store-files]
 source = "Store files that couldn’t be read"
 translation = "Butiksfiler, der ikke kunne læses"

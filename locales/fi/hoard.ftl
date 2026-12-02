@@ -4054,3 +4054,5 @@ stores-connect-failed = Yhdistäminen epäonnistui. Tarkista API-avain ja verkko
 stores-sync-failed = Synkronointia ei voitu viimeistellä. Tarkista yhteys tai yhdistä kauppa uudelleen; Hoard yrittää uudelleen.
 news-store-sync-title = Lisää kauppoja Hoardissa
 news-store-sync-body = Tuo itch.io-ostokset, Poly Haven- ja ambientCG-luettelot, BlenderKit-kirjanmerkit ja ladatut Unity-paketit kohdasta Asetukset → Lisääminen.
+server-issues-server = Palvelinvirheet
+server-issues-server-blurb = Odottamattomat palvelinvirheet ja toimintaan liittyvät varoitukset. Liitä nämä tiedot virheilmoitukseen.

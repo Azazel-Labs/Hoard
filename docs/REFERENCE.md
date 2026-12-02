@@ -4,6 +4,24 @@ This reference is maintained in English. [Overview](../README.md) · [Installati
 
 For automatic Fab imports, see [Store sync](STORE-SYNC.md).
 
+## Library data and server diagnostics
+
+File bytes are in blob storage. `hoard.db` keeps related library metadata, accounts, settings, and job state together.
+`hoard.diagnostics.db`, beside it in the data directory (`/config` in Docker), keeps **Settings > Issues > Server errors**
+independently. A library write lock cannot block saving or dismissing those diagnostics. Metadata backups cover
+`hoard.db`; include the data directory in your own backups if you also want the diagnostic history.
+
+Server ERROR logs, operational WARN logs with an error outside pack/job processing, and explicitly marked server
+warnings are captured with their request/job context. Lock incidents also identify the operation holding the writer.
+Recorded pack/job failures stay in their actionable Issues groups. Secrets are scrubbed, repeat log sites are counted,
+and the diagnostics store retains the latest 512 groups until dismissed or displaced by newer groups. Logging queues
+records in memory and a worker saves them about once a second; an abrupt process exit can lose unsaved records.
+
+SQLite WAL allows concurrent readers and one writer per database file; it does not provide row-level write locks.
+See [SQLite's WAL documentation](https://www.sqlite.org/wal.html). Splitting independent diagnostics avoids contention
+without splitting library updates that must commit together. Infrequently changed configuration can use a text file,
+but concurrent counters, histories, and dismissals benefit from database transactions rather than rewriting TOML.
+
 ## What happens to a pack
 
 1. **Unpack.** Archives are expanded server-side (zip, tar, tar.gz, and Unity's `.unitypackage`; nested ones too,

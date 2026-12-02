@@ -120,7 +120,7 @@ async fn record(state: &AppState, pack_id: &str, found: Option<StoreMatches>) ->
     let pid = pack_id.to_owned();
     db::call(&state.pool, move |c| {
         let now = db::now();
-        let tx = c.transaction()?;
+        let tx = db::transaction(c, "store_lookup::record")?;
         tx.execute("INSERT INTO pack_context (pack_id) VALUES (?1) ON CONFLICT DO NOTHING", [&pid])?;
         let mut attached = false;
         if let Some(found) = &found {

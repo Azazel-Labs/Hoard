@@ -3765,3 +3765,5 @@ stores-connect-failed = Nem sikerült csatlakozni. Ellenőrizd az API-kulcsot é
 stores-sync-failed = A szinkronizálás nem fejeződött be. Ellenőrizd a kapcsolatot, vagy csatlakoztasd újra az áruházat; a Hoard újrapróbálja.
 news-store-sync-title = További áruházak a Hoardban
 news-store-sync-body = Importálj itch.io-vásárlásokat, Poly Haven- és ambientCG-katalógusokat, BlenderKit-könyvjelzőket és letöltött Unity-csomagokat a Beállítások → Hozzáadás alatt.
+server-issues-server = Szerverhibák
+server-issues-server-blurb = Váratlan szerverhibák és működési figyelmeztetések. Hibabejelentéskor add meg ezeket a részleteket.

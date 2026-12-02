@@ -3967,3 +3967,5 @@ stores-connect-failed = Kan geen verbinding maken. Controleer je API-sleutel en 
 stores-sync-failed = Synchronisatie kon niet worden voltooid. Controleer de verbinding of verbind de winkel opnieuw; Hoard probeert het opnieuw.
 news-store-sync-title = Meer winkels in Hoard
 news-store-sync-body = Importeer itch.io-aankopen, Poly Haven- en ambientCG-catalogi, BlenderKit-bladwijzers en gedownloade Unity-pakketten via Instellingen → Toevoegen.
+server-issues-server = Serverfouten
+server-issues-server-blurb = Onverwachte serverfouten en operationele waarschuwingen. Voeg deze details toe wanneer je een bug meldt.

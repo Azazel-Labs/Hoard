@@ -9963,6 +9963,14 @@ translation = "Покушај поново"
 source = "Scan again"
 translation = "Скенирај поново"
 
+[messages.server-issues-server]
+source = "Server errors"
+translation = "Грешке сервера"
+
+[messages.server-issues-server-blurb]
+source = "Unexpected server failures and operational warnings. Include these details when reporting a bug."
+translation = "Неочекивани откази сервера и оперативна упозорења. Укључите ове детаље приликом пријаве грешке."
+
 [messages.server-issues-store-files]
 source = "Store files that couldn’t be read"
 translation = "Датотеке продавница које нису могле да се прочитају"

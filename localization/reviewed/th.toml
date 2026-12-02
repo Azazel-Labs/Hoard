@@ -9629,6 +9629,14 @@ translation = "ลองใหม่"
 source = "Scan again"
 translation = "สแกนอีกครั้ง"
 
+[messages.server-issues-server]
+source = "Server errors"
+translation = "ข้อผิดพลาดของเซิร์ฟเวอร์"
+
+[messages.server-issues-server-blurb]
+source = "Unexpected server failures and operational warnings. Include these details when reporting a bug."
+translation = "ความล้มเหลวของเซิร์ฟเวอร์ที่ไม่คาดคิดและคำเตือนการทำงาน โปรดแนบรายละเอียดเหล่านี้เมื่อรายงานบั๊ก"
+
 [messages.server-issues-store-files]
 source = "Store files that couldn’t be read"
 translation = "ไฟล์ร้านค้าที่อ่านไม่ได้"

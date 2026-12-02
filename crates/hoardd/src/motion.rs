@@ -131,7 +131,7 @@ pub(crate) async fn redraw(state: &AppState, ids: Vec<String>) -> Result<()> {
 /// Forget these animations' thumbnails, deleting their files, so the next round draws them.
 async fn forget(state: &AppState, ids: Vec<String>) -> Result<()> {
     let blobs = db::call(&state.pool, move |c| {
-        let tx = c.transaction()?;
+        let tx = db::transaction(c, "motion::forget")?;
         let mut blobs = Vec::new();
         for id in &ids {
             let mut stmt = tx.prepare(
@@ -331,7 +331,7 @@ async fn make(state: &AppState, t: &Todo, motion: bool, fps: u32) -> Result<()> 
         let id = t.id.clone();
         let replaced = db::call(&state.pool, move |c| {
             let now = db::now();
-            let tx = c.transaction()?;
+            let tx = db::transaction(c, "motion::make")?;
             for b in motion.iter().chain([&still]) {
                 tx.prepare_cached(
                     "INSERT INTO blobs (hash, size, created_at) VALUES (?1, ?2, ?3) ON CONFLICT DO NOTHING",

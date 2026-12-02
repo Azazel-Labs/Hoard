@@ -637,7 +637,11 @@ pub(crate) fn search_ranked(
              DELETE FROM temp.look_rank;",
         )?;
         // In one transaction rather than one each: thousands of rows, and each transaction costs more than its row.
-        let tx = if conn.is_autocommit() { Some(conn.unchecked_transaction()?) } else { None };
+        let tx = if conn.is_autocommit() {
+            Some(crate::db::transaction(conn, "db::search::mod::search_ranked")?)
+        } else {
+            None
+        };
         let mut insert = conn.prepare_cached("INSERT OR REPLACE INTO temp.look_rank (hash, score) VALUES (?1, ?2)")?;
         for (hash, score) in &look.scores {
             insert.execute(params![hash, f64::from(*score)])?;

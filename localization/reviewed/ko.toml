@@ -9602,6 +9602,14 @@ translation = "다시 시도"
 source = "Scan again"
 translation = "다시 검사"
 
+[messages.server-issues-server]
+source = "Server errors"
+translation = "서버 오류"
+
+[messages.server-issues-server-blurb]
+source = "Unexpected server failures and operational warnings. Include these details when reporting a bug."
+translation = "예기치 않은 서버 장애와 운영 경고입니다. 버그를 신고할 때 이 세부 정보를 포함하세요."
+
 [messages.server-issues-store-files]
 source = "Store files that couldn’t be read"
 translation = "읽지 못한 스토어 파일"

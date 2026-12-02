@@ -180,7 +180,7 @@ fn write(
     gone: &[(String, String)],
 ) -> Result<Vec<(String, i64)>> {
     let now = db::now();
-    let tx = c.transaction()?;
+    let tx = db::transaction(c, "takes::write")?;
     let mut replaced: Vec<(String, i64)> = Vec::new();
     let size_of = |tx: &rusqlite::Transaction<'_>, hash: &str| -> rusqlite::Result<i64> {
         tx.prepare_cached("SELECT COALESCE((SELECT size FROM blobs WHERE hash = ?1), 0)")?

@@ -203,6 +203,7 @@ pub async fn run(cfg: Config) -> Result<()> {
         std::fs::create_dir_all(&dir).with_context(|| format!("create {}", dir.display()))?;
     }
     let pool = db::open(&cfg.db_path(), &cfg.backups_dir())?;
+    db::incidents::activate(&*pool.get()?);
     if let Some(name) = &cfg.reset_password {
         let (name, password) = auth::reset_password(&*pool.get()?, name)?;
         #[expect(clippy::print_stdout, reason = "the new password is the command's output")]

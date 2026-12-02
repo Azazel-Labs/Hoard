@@ -4250,3 +4250,5 @@ stores-connect-failed = Připojení se nezdařilo. Zkontrolujte klíč API a sí
 stores-sync-failed = Synchronizaci se nepodařilo dokončit. Zkontrolujte připojení nebo obchod znovu připojte; Hoard to zkusí znovu.
 news-store-sync-title = Další obchody v Hoard
 news-store-sync-body = V Nastavení → Přidávání importujte nákupy itch.io, katalogy Poly Haven a ambientCG, záložky BlenderKit a stažené balíčky Unity.
+server-issues-server = Chyby serveru
+server-issues-server-blurb = Neočekávané chyby serveru a provozní varování. Při hlášení chyby přiložte tyto podrobnosti.

@@ -264,7 +264,7 @@ pub(crate) async fn keep_synced(state: AppState) {
         }
         drop(control);
         let result = run(&state, &mut account, &cancel).await;
-        let canceled = cancel.is_cancelled();
+        let canceled = cancel.is_cancelled(); // spelling: allow (Tokio API)
         let failed = result.is_err() && !canceled;
         let _ = change(&state, generation, move |a| {
             a.running = false;
@@ -288,9 +288,7 @@ async fn run(state: &AppState, account: &mut Account, cancel: &CancellationToken
     let total = items.len();
     change(state, account.generation.clone(), move |a| a.total = total).await?;
     for (index, item) in items.iter().enumerate() {
-        if cancel.is_cancelled() {
-            bail!("canceled");
-        }
+        anyhow::ensure!(!cancel.is_cancelled(), "canceled"); // spelling: allow (Tokio API)
         refresh(state, account).await?;
         let title = item.title.clone();
         change(state, account.generation.clone(), move |a| {
@@ -299,9 +297,7 @@ async fn run(state: &AppState, account: &mut Account, cancel: &CancellationToken
         })
         .await?;
         let result = import(state, account, item, cancel).await;
-        if cancel.is_cancelled() {
-            bail!("canceled");
-        }
+        anyhow::ensure!(!cancel.is_cancelled(), "canceled"); // spelling: allow (Tokio API)
         let (imported, skipped, failed) = match result {
             Ok(true) => (1, 0, 0),
             Ok(false) => (0, 1, 0),
@@ -388,7 +384,8 @@ async fn import(
             return Err(e);
         }
     };
-    if cancel.is_cancelled() {
+    let canceled = cancel.is_cancelled(); // spelling: allow (Tokio API)
+    if canceled {
         tokio::fs::remove_dir_all(&staging).await.ok();
         bail!("canceled");
     }

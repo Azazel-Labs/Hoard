@@ -147,7 +147,7 @@ pub(super) async fn library(session: &Session, cancel: &CancellationToken) -> Re
     let mut ids = HashSet::new();
     let mut items = Vec::new();
     loop {
-        ensure!(!cancel.is_cancelled(), "canceled");
+        ensure!(!cancel.is_cancelled(), "canceled"); // spelling: allow (Tokio API)
         let mut url =
             reqwest::Url::parse(&format!("https://www.fab.com/e/accounts/{}/ue/library", session.account_id))?;
         url.query_pairs_mut().append_pair("count", "100");

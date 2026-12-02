@@ -101,7 +101,9 @@ pub(crate) fn lookup(c: &Connection, hash: &str) -> rusqlite::Result<Option<Who>
         .query_row([hash], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?, r.get(5)?)))
         .optional()?;
     if let Some((id, .., true)) = &row {
-        c.execute("UPDATE oauth_grants SET last_used_at = ?2 WHERE id = ?1", params![id, db::now()])?;
+        db::try_write(c, |c| {
+            c.execute("UPDATE oauth_grants SET last_used_at = ?2 WHERE id = ?1", params![id, db::now()])
+        })?;
     }
     Ok(row.map(|(_, client, user, role, owner, _)| Who::Token {
         name: format!("{client} for {user}"),
@@ -582,6 +584,41 @@ async fn disconnect(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn access_tokens_do_not_wait_for_usage_bookkeeping() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("hoard.db");
+        let pool = db::open(&path, &dir.path().join("backups")).unwrap();
+        let c = pool.get().unwrap();
+        c.execute_batch("INSERT INTO users (id, username, password_hash, created_at, role) VALUES (1, 'a', 'x', 'x', 'view');
+            INSERT INTO oauth_clients (id, name, redirect_uris, created_at) VALUES ('client', 'Client', '[]', 'x');
+            INSERT INTO oauth_grants (client_id, user_id, access_hash, access_expires_at, refresh_hash, created_at, last_used_at)
+            VALUES ('client', 1, 'live', unixepoch('now') + 3600, 'r1', 'x', '2000-01-01'),
+                   ('client', 1, 'expired', unixepoch('now') - 3600, 'r2', 'x', '2000-01-01');").unwrap();
+        let writer = Connection::open(&path).unwrap();
+        writer.execute_batch("BEGIN IMMEDIATE").unwrap();
+        let started = Instant::now();
+        assert!(matches!(lookup(&c, "live").unwrap(), Some(Who::Token { role: Role::View, .. })));
+        assert!(lookup(&c, "expired").unwrap().is_none());
+        assert!(started.elapsed() < Duration::from_secs(1));
+        assert_eq!(
+            c.query_row("SELECT last_used_at FROM oauth_grants WHERE access_hash = 'live'", [], |r| r
+                .get::<_, String>(0))
+                .unwrap(),
+            "2000-01-01"
+        );
+        writer.execute_batch("ROLLBACK").unwrap();
+        lookup(&c, "live").unwrap();
+        assert_ne!(
+            c.query_row("SELECT last_used_at FROM oauth_grants WHERE access_hash = 'live'", [], |r| r
+                .get::<_, String>(0))
+                .unwrap(),
+            "2000-01-01"
+        );
+        c.execute("DELETE FROM oauth_grants", []).unwrap();
+        assert!(lookup(&c, "live").unwrap().is_none());
+    }
 
     #[test]
     fn redirects() {

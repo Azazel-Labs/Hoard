@@ -127,6 +127,34 @@ fn set_up(c: &mut Connection) -> rusqlite::Result<()> {
     )
 }
 
+/// Try optional bookkeeping without waiting for the writer. A busy database leaves it for the next request;
+/// real errors still propagate. Only for work that may safely be skipped, such as a valid session's last use.
+/// Uses the library connection's busy handler. Only lock acquisition skips waiting; normal writes keep waiting.
+/// The caller must not already be in a transaction.
+pub(crate) fn try_write<T>(
+    c: &Connection,
+    f: impl FnOnce(&Connection) -> rusqlite::Result<T>,
+) -> rusqlite::Result<Option<T>> {
+    struct RestoreWaiting(bool);
+    impl Drop for RestoreWaiting {
+        fn drop(&mut self) {
+            SKIP_WAIT.set(self.0);
+        }
+    }
+    let begun = {
+        let _restore = RestoreWaiting(SKIP_WAIT.replace(true));
+        rusqlite::Transaction::new_unchecked(c, TransactionBehavior::Immediate)
+    };
+    let tx = match begun {
+        Ok(tx) => tx,
+        Err(e) if e.sqlite_error_code() == Some(rusqlite::ErrorCode::DatabaseBusy) => return Ok(None),
+        Err(e) => return Err(e),
+    };
+    let out = f(&tx)?;
+    tx.commit()?;
+    Ok(Some(out))
+}
+
 /// How long a write waits with no other write finishing before giving up with "database is locked": whatever holds
 /// the database is stuck, or is another program. However long it waits while others finish, it waits on: a busy
 /// machine makes every write slower, and that's no reason to fail one.
@@ -175,6 +203,8 @@ fn turn() -> std::sync::MutexGuard<'static, Turn> {
 }
 
 thread_local! {
+    /// An optional bookkeeping write tries once; the next request can try again.
+    static SKIP_WAIT: Cell<bool> = const { Cell::new(false) };
     /// When the write this thread is trying to start began waiting.
     static WAITING_SINCE: Cell<Option<Instant>> = const { Cell::new(None) };
     /// How many writes had finished ([`Turn::writes`]) when this thread's waiting write last saw one finish, and when.
@@ -189,6 +219,9 @@ thread_local! {
 /// finished for [`WAIT_FOR_WRITE`]. (Writes on any database count, as the handler can't tell which it's waiting on:
 /// there's one in the server, and in tests, which open many, that only ever makes a write wait longer.)
 fn wait_turn(tries: i32) -> bool {
+    if SKIP_WAIT.get() {
+        return false;
+    }
     let now = Instant::now();
     let mut turn = turn();
     let first = tries == 0 || WAITING_SINCE.get().is_none();

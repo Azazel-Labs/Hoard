@@ -185,3 +185,38 @@ fn a_write_held_up_by_one_that_never_finishes_gives_up() {
     assert!(err.is_err(), "the write went ahead of one holding the database");
     assert!(at.elapsed() >= super::WAIT_FOR_WRITE, "gave up after {:?}", at.elapsed());
 }
+
+/// Optional writes skip contention, but must not turn off waiting for the next real write on the connection.
+#[test]
+fn optional_writes_restore_waiting_and_propagate_real_errors() {
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("hoard.db");
+    let pool = open(&path, &dir.path().join("backups")).unwrap();
+    let c = pool.get().unwrap();
+    let writer = rusqlite::Connection::open(&path).unwrap();
+    writer.execute_batch("BEGIN IMMEDIATE").unwrap();
+    assert_eq!(super::try_write(&c, |_| panic!("ran without the lock")).unwrap(), None::<()>);
+    std::thread::scope(|scope| {
+        scope.spawn(move || {
+            std::thread::sleep(Duration::from_millis(100));
+            writer.execute_batch("ROLLBACK").unwrap();
+        });
+        c.execute("INSERT INTO settings (key, value) VALUES ('wait-test', 'ok')", []).unwrap();
+    });
+    assert!(
+        super::try_write(&c, |c| {
+            c.execute("INSERT INTO settings (key, value) VALUES ('rolled-back', 'x')", [])?;
+            c.execute("INSERT INTO settings (key, value) VALUES ('wait-test', 'duplicate')", [])
+        })
+        .is_err()
+    );
+    assert!(c.is_autocommit());
+    assert_eq!(
+        c.query_row("SELECT COUNT(*) FROM settings WHERE key = 'rolled-back'", [], |r| r.get::<_, i64>(0)).unwrap(),
+        0
+    );
+    assert_eq!(
+        super::try_write(&c, |c| c.execute("UPDATE settings SET value = 'done' WHERE key = 'wait-test'", [])).unwrap(),
+        Some(1)
+    );
+}

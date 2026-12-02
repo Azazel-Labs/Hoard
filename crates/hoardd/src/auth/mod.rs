@@ -237,7 +237,8 @@ pub(crate) fn use_due(column: &str) -> String {
 /// signing in is turned off (a directory account once the directory is), and a token goes with the account that made
 /// it.
 ///
-/// Its reads are cached, as every signed-in request makes one.
+/// Usage timestamps and expired-row cleanup are optional: a busy writer must not block these reads. Expiry and
+/// permissions are checked before any attempted write. Its statements are cached, as every signed-in request makes one.
 fn lookup(c: &Connection, cred: &Credential, gate: Gate) -> Result<Option<Who>> {
     match cred {
         Credential::Bearer(token) => {
@@ -267,7 +268,9 @@ fn lookup(c: &Connection, cred: &Credential, gate: Gate) -> Result<Option<Who>> 
                 return Ok(None);
             }
             if due {
-                c.execute("UPDATE access_tokens SET last_used_at = ?2 WHERE id = ?1", params![id, db::now()])?;
+                db::try_write(c, |c| {
+                    c.execute("UPDATE access_tokens SET last_used_at = ?2 WHERE id = ?1", params![id, db::now()])
+                })?;
             }
             let role = Role::stored(&own).min(Role::stored(&maker));
             Ok(Some(Who::Token { name, role, owner: Some(owner) }))
@@ -288,11 +291,13 @@ fn lookup(c: &Connection, cred: &Credential, gate: Gate) -> Result<Option<Who>> 
                 || idle > SESSION_DAYS * 86_400
                 || hours.is_some_and(|h| age > i64::from(h) * 3600)
             {
-                c.execute("DELETE FROM sessions WHERE token_hash = ?1", [&hash])?;
+                db::try_write(c, |c| c.execute("DELETE FROM sessions WHERE token_hash = ?1", [&hash]))?;
                 return Ok(None);
             }
             if idle > 3600 {
-                c.execute("UPDATE sessions SET last_seen_at = ?2 WHERE token_hash = ?1", params![hash, db::now()])?;
+                db::try_write(c, |c| {
+                    c.execute("UPDATE sessions SET last_seen_at = ?2 WHERE token_hash = ?1", params![hash, db::now()])
+                })?;
             }
             Ok(Some(Who::User { id, name, role: Role::stored(&role) }))
         }
@@ -526,6 +531,99 @@ mod tests {
         assert!(matches!(who, Some(Who::Token { ref name, .. }) if name == "engine"));
         assert!(started.elapsed() < Duration::from_secs(1), "waited {:?}", started.elapsed());
         writer.execute_batch("ROLLBACK").unwrap();
+    }
+
+    /// A returning browser needs a timestamp refresh, but browsing must not need the writer's lock.
+    #[test]
+    fn returning_sessions_and_tokens_work_while_the_writer_is_busy() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("hoard.db");
+        let pool = db::open(&path, &dir.path().join("backups")).unwrap();
+        let c = pool.get().unwrap();
+        c.execute_batch(
+            "INSERT INTO users (id, username, password_hash, created_at, role)
+                         VALUES (1, 'a', 'x', 'x', 'view');",
+        )
+        .unwrap();
+        let session = digest("session");
+        let token = digest("token");
+        c.execute(
+            "INSERT INTO sessions VALUES (?1, 1, datetime('now', '-2 hours'), datetime('now', '-2 hours'))",
+            [&session],
+        )
+        .unwrap();
+        c.execute(
+            "INSERT INTO access_tokens (name, token_hash, created_by, created_at, last_used_at, role)
+                   VALUES ('engine', ?1, 1, 'x', '2000-01-01', 'admin')",
+            [&token],
+        )
+        .unwrap();
+        let old: String = c.query_row("SELECT last_seen_at FROM sessions", [], |r| r.get(0)).unwrap();
+        let writer = Connection::open(&path).unwrap();
+        writer.execute_batch("BEGIN IMMEDIATE").unwrap();
+        // Fail immediately on the old implementation instead of spending 30 seconds proving the regression.
+        c.busy_timeout(Duration::ZERO).unwrap();
+        let started = Instant::now();
+        let gate = crate::signin::AuthConfig::default().gate();
+        assert!(matches!(
+            lookup(&c, &Credential::Session("session".into()), gate).unwrap(),
+            Some(Who::User { role: Role::View, .. })
+        ));
+        assert!(matches!(
+            lookup(&c, &Credential::Bearer("token".into()), gate).unwrap(),
+            Some(Who::Token { role: Role::View, .. })
+        ));
+        assert!(started.elapsed() < Duration::from_secs(1));
+        assert_eq!(c.query_row("SELECT last_seen_at FROM sessions", [], |r| r.get::<_, String>(0)).unwrap(), old);
+        writer.execute_batch("ROLLBACK").unwrap();
+        lookup(&c, &Credential::Session("session".into()), gate).unwrap();
+        lookup(&c, &Credential::Bearer("token".into()), gate).unwrap();
+        assert_ne!(c.query_row("SELECT last_seen_at FROM sessions", [], |r| r.get::<_, String>(0)).unwrap(), old);
+        assert_ne!(
+            c.query_row("SELECT last_used_at FROM access_tokens", [], |r| r.get::<_, String>(0)).unwrap(),
+            "2000-01-01"
+        );
+        c.execute("DELETE FROM sessions", []).unwrap();
+        c.execute("DELETE FROM access_tokens", []).unwrap();
+        assert!(lookup(&c, &Credential::Session("session".into()), gate).unwrap().is_none());
+        assert!(lookup(&c, &Credential::Bearer("token".into()), gate).unwrap().is_none());
+    }
+
+    #[test]
+    fn invalid_sessions_are_denied_even_when_cleanup_cannot_write() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("hoard.db");
+        let pool = db::open(&path, &dir.path().join("backups")).unwrap();
+        let c = pool.get().unwrap();
+        c.execute_batch(
+            "INSERT INTO users (id, username, password_hash, created_at, source)
+                         VALUES (1, 'a', 'x', 'x', 'internal'), (2, 'b', 'x', 'x', 'ldap');",
+        )
+        .unwrap();
+        for (token, user, hours) in [("idle", 1, 31 * 24), ("age", 1, 2), ("disabled", 2, 2)] {
+            c.execute(
+                "INSERT INTO sessions VALUES (?1, ?2, datetime('now', ?3), datetime('now', ?3))",
+                params![digest(token), user, format!("-{hours} hours")],
+            )
+            .unwrap();
+        }
+        let writer = Connection::open(&path).unwrap();
+        writer.execute_batch("BEGIN IMMEDIATE").unwrap();
+        c.busy_timeout(Duration::ZERO).unwrap();
+        let gate_for = |token| {
+            crate::signin::AuthConfig { session_hours: (token == "age").then_some(1), ..Default::default() }.gate()
+        };
+        let started = Instant::now();
+        for token in ["idle", "age", "disabled"] {
+            assert!(lookup(&c, &Credential::Session(token.into()), gate_for(token)).unwrap().is_none());
+        }
+        assert!(started.elapsed() < Duration::from_secs(1));
+        assert_eq!(c.query_row("SELECT COUNT(*) FROM sessions", [], |r| r.get::<_, i64>(0)).unwrap(), 3);
+        writer.execute_batch("ROLLBACK").unwrap();
+        for token in ["idle", "age", "disabled"] {
+            assert!(lookup(&c, &Credential::Session(token.into()), gate_for(token)).unwrap().is_none());
+        }
+        assert_eq!(c.query_row("SELECT COUNT(*) FROM sessions", [], |r| r.get::<_, i64>(0)).unwrap(), 0);
     }
 
     #[test]

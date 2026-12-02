@@ -47,7 +47,7 @@ async fn bytes(url: &str, limit: usize, cancel: &CancellationToken) -> Result<Ve
         }
         Ok(result)
     };
-    tokio::select! { () = cancel.cancelled() => bail!("canceled"), result = download => result }
+    tokio::select! { () = cancel.cancelled() => bail!("canceled"), result = download => result } // spelling: allow (Tokio API)
 }
 
 fn u32_at(bytes: &[u8], offset: usize) -> Result<u32> {
@@ -177,9 +177,7 @@ pub(super) async fn pack(
 ) -> Result<(usize, usize)> {
     let mut parsed = None;
     for point in &build.distribution_points {
-        if cancel.is_cancelled() {
-            bail!("canceled");
-        }
+        ensure!(!cancel.is_cancelled(), "canceled"); // spelling: allow (Tokio API)
         if let Ok(data) = bytes(&point.manifest_url, MANIFEST_LIMIT, cancel).await {
             parsed = crate::heavy::run("fab-manifest", move || manifest(data)).await?.ok();
             if parsed.is_some() {
@@ -203,7 +201,7 @@ pub(super) async fn pack(
     let mut documents = Vec::new();
     let mut needs_editor = false;
     for file in &manifest.file_manifest_list {
-        ensure!(!cancel.is_cancelled(), "canceled");
+        ensure!(!cancel.is_cancelled(), "canceled"); // spelling: allow (Tokio API)
         let path = safe_path(&file.filename)?;
         ensure!(paths.insert(path.to_ascii_lowercase()), "duplicate manifest file path");
         if !candidate(&path) {
@@ -215,7 +213,7 @@ pub(super) async fn pack(
         let mut output = tokio::fs::OpenOptions::new().create_new(true).write(true).open(&destination).await?;
         let mut checksum = Sha1::new();
         for part in &file.file_chunk_parts {
-            ensure!(!cancel.is_cancelled(), "canceled");
+            ensure!(!cancel.is_cancelled(), "canceled"); // spelling: allow (Tokio API)
             ensure!(part.guid.len() == 32 && part.guid.bytes().all(|b| b.is_ascii_hexdigit()), "invalid chunk ID");
             let cached = chunks.path().join(&part.guid);
             if !downloaded.contains(&part.guid) {
@@ -330,9 +328,9 @@ async fn get_chunk(
                     return Ok(data);
                 }
             }
-            ensure!(!cancel.is_cancelled(), "canceled");
+            ensure!(!cancel.is_cancelled(), "canceled"); // spelling: allow (Tokio API)
         }
-        tokio::select! { () = cancel.cancelled() => bail!("canceled"), () = tokio::time::sleep(Duration::from_secs(2 * (attempt + 1))) => {} }
+        tokio::select! { () = cancel.cancelled() => bail!("canceled"), () = tokio::time::sleep(Duration::from_secs(2 * (attempt + 1))) => {} } // spelling: allow (Tokio API)
     }
     bail!("Fab chunk unavailable from every CDN")
 }

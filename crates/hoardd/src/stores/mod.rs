@@ -333,7 +333,7 @@ async fn worker(state: AppState, store: Store) {
         }
         drop(control);
         let result = run(&state, store, &mut a, &token).await;
-        let canceled = token.is_cancelled();
+        let canceled = token.is_cancelled(); // spelling: allow (Tokio API)
         let failed = result.is_err() && !canceled;
         let _ = change(&state, store, a.generation, move |a| {
             a.running = false;
@@ -357,11 +357,11 @@ async fn worker(state: AppState, store: Store) {
     }
 }
 async fn run(state: &AppState, store: Store, a: &mut Account, cancel: &CancellationToken) -> Result<()> {
-    let items = tokio::select! { () = cancel.cancelled() => bail!("canceled"), r = providers::library(store, &a.token, &a.options) => r? };
+    let items = tokio::select! { () = cancel.cancelled() => bail!("canceled"), r = providers::library(store, &a.token, &a.options) => r? }; // spelling: allow (Tokio API)
     let total = items.len();
     change(state, store, a.generation.clone(), move |a| a.total = total).await?;
     for (index, item) in items.into_iter().enumerate() {
-        ensure!(!cancel.is_cancelled(), "canceled");
+        ensure!(!cancel.is_cancelled(), "canceled"); // spelling: allow (Tokio API)
         let title = item.title.clone();
         change(state, store, a.generation.clone(), move |a| {
             a.current = Some(title);
@@ -369,7 +369,7 @@ async fn run(state: &AppState, store: Store, a: &mut Account, cancel: &Cancellat
         })
         .await?;
         let result = import(state, store, a, &item, cancel).await;
-        ensure!(!cancel.is_cancelled(), "canceled");
+        ensure!(!cancel.is_cancelled(), "canceled"); // spelling: allow (Tokio API)
         let (imported, skipped, failed) = match result {
             Ok(true) => (1, 0, 0),
             Ok(false) => (0, 1, 0),
@@ -395,7 +395,7 @@ async fn import(
     item: &providers::Item,
     cancel: &CancellationToken,
 ) -> Result<bool> {
-    let item = tokio::select! { () = cancel.cancelled() => bail!("canceled"), r = providers::resolve(store, &a.token, item) => r? };
+    let item = tokio::select! { () = cancel.cancelled() => bail!("canceled"), r = providers::resolve(store, &a.token, item) => r? }; // spelling: allow (Tokio API)
     let item = &item;
     let variant = if matches!(store, Store::Itch | Store::Unity) {
         String::new()
@@ -435,15 +435,17 @@ async fn import(
             // Let it settle before cancellation removes the staging directory.
             providers::download(store, &a.token, &a.options, item, &staging, max).await?;
         } else {
-            tokio::select! { () = cancel.cancelled() => bail!("canceled"), r = providers::download(store, &a.token, &a.options, item, &staging, max) => r? };
+            tokio::select! { () = cancel.cancelled() => bail!("canceled"), r = providers::download(store, &a.token, &a.options, item, &staging, max) => r? }; // spelling: allow (Tokio API)
         }
-        ensure!(!cancel.is_cancelled(), "canceled");
-        let dir = staging.clone(); let pid = pack.clone();
+        ensure!(!cancel.is_cancelled(), "canceled"); // spelling: allow (Tokio API)
+        let dir = staging.clone();
+        let pid = pack.clone();
         // Wait for blocking extraction to finish before removing its directory on cancellation.
         let kept = crate::heavy::run("store-unpack", move || crate::ingest::prepare_store(&dir, max, &pid)).await??;
-        ensure!(!cancel.is_cancelled(), "canceled");
+        ensure!(!cancel.is_cancelled(), "canceled"); // spelling: allow (Tokio API)
         Ok::<usize, anyhow::Error>(kept)
-    }.await;
+    }
+    .await;
     let kept = match result {
         Ok(n) => n,
         Err(e) => {
@@ -663,7 +665,7 @@ mod tests {
         let conn = state.pool.get().unwrap();
         assert_eq!(conn.query_row("SELECT COUNT(*) FROM packs", [], |r| r.get::<_, i64>(0)).unwrap(), 1);
         assert_eq!(std::fs::read_dir(state.cfg.staging_dir()).unwrap().count(), 1);
-        // A cancelled attempt never creates a pack, even if its original account is connected again.
+        // A canceled attempt never creates a pack, even if its original account is connected again.
         save(&conn, Store::Unity, &account).unwrap();
         token.cancel();
         assert!(import(&state, Store::Unity, &mut account, &fresh, &token).await.is_err());

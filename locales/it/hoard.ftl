@@ -4000,4 +4000,5 @@ store-phase-extract = Estrazione…
 store-wizard-failed = Impossibile completare l’importazione. Controlla la connessione o accedi di nuovo.
 news-store-import-title = { store-wizard-open }
 news-store-import-body = { store-wizard-help }
-store-wizard-progress = { $bytes } KiB · { $seconds } s · { $files } / { $total }
+store-wizard-progress = { $bytes } · { $seconds } · { upload-files-of }
+store-import-items = Elementi: { $done } / { $total }

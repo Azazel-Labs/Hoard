@@ -12630,6 +12630,10 @@ translation = "{ $count } fără etichete"
 source = "Updating…"
 translation = "Se actualizează…"
 
+[messages.store-import-items]
+source = "Items: { $done } / { $total }"
+translation = "Elemente: { $done } / { $total }"
+
 [messages.store-phase-catalog]
 source = "Reading the library…"
 translation = "Se citește biblioteca…"
@@ -12687,8 +12691,20 @@ source = "Choose items"
 translation = "Alege elemente"
 
 [messages.store-wizard-progress]
-source = "{ $bytes } KiB · { $seconds } s · { $files } / { $total }"
-translation = "{ $bytes } KiB · { $seconds } s · { $files } / { $total }"
+source = """
+{ $bytes } · { $seconds } · { upload-files-of }
+
+# reference upload-files-of
+{ $done } of { $total } files"""
+translation = """
+{ $bytes } · { $seconds } · { upload-files-of }
+
+# reference upload-files-of
+{ $total ->
+        [one] { $done } din { $total } fișier
+        [few] { $done } din { $total } fișiere
+       *[other] { $done } din { $total } de fișiere
+    }"""
 
 [messages.store-wizard-review]
 source = "Review import"

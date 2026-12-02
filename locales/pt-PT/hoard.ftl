@@ -3997,4 +3997,5 @@ store-phase-extract = A descomprimir…
 store-wizard-failed = Não foi possível concluir a importação. Verifique a ligação ou inicie sessão novamente.
 news-store-import-title = { store-wizard-open }
 news-store-import-body = { store-wizard-help }
-store-wizard-progress = { $bytes } KiB · { $seconds } s · { $files } / { $total }
+store-wizard-progress = { $bytes } · { $seconds } · { upload-files-of }
+store-import-items = Itens: { $done } / { $total }

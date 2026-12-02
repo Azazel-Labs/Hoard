@@ -112,6 +112,7 @@ where
 }
 
 fn cancel() {
+    wizard::cancel("fab");
     let mut token = CANCEL.lock().unwrap_or_else(PoisonError::into_inner);
     token.cancel();
     *token = CancellationToken::new();
@@ -212,6 +213,7 @@ async fn library(State(state): State<AppState>) -> ApiResult<Json<Value>> {
         return Err(AppError::bad_request(tr!("fab-sync-failed")));
     }
     refresh(&state, &mut a).await.map_err(|_| AppError::bad_request(tr!("fab-signin-failed")))?;
+    let _activity = crate::activity::start("store_catalog", format!("Fab · {}", tr!("store-phase-catalog")), None);
     let items = client::library(a.session.as_ref().context("Fab is disconnected")?, &CancellationToken::new())
         .await
         .map_err(|_| AppError::bad_request(tr!("fab-signin-failed")))?;
@@ -232,7 +234,7 @@ async fn library(State(state): State<AppState>) -> ApiResult<Json<Value>> {
 async fn sync_now(State(state): State<AppState>, Json(selection): Json<wizard::Selection>) -> ApiResult<Json<Value>> {
     selection.validate().map_err(|e| AppError::bad_request(e.to_string()))?;
     let _control = CONTROL.lock().await;
-    db::call(&state.pool, move |c| {
+    let (generation, total) = db::call(&state.pool, move |c| {
         let tx = db::transaction(c, "fab::select")?;
         let mut a = load(&tx)?;
         anyhow::ensure!(a.session.is_some() && !a.enabled && !a.running, "Fab is disconnected or busy");
@@ -240,12 +242,20 @@ async fn sync_now(State(state): State<AppState>, Json(selection): Json<wizard::S
         a.enabled = true;
         a.selection = selection;
         a.problem = None;
+        a.current = None;
+        a.done = 0;
+        a.total = a.selection.items.len();
+        a.imported = 0;
+        a.skipped = 0;
+        a.failed = 0;
+        a.results.clear();
         save(&tx, &a)?;
         tx.commit()?;
-        Ok(())
+        Ok((a.generation, a.total))
     })
     .await?;
     cancel();
+    wizard::queued("fab", &generation, "Fab", total);
     status(State(state)).await
 }
 
@@ -309,7 +319,7 @@ pub(crate) async fn keep_synced(state: AppState) {
             a.running = true;
             a.current = None;
             a.done = 0;
-            a.total = 0;
+            a.total = a.selection.items.len();
             a.imported = 0;
             a.skipped = 0;
             a.failed = 0;
@@ -320,24 +330,35 @@ pub(crate) async fn keep_synced(state: AppState) {
         if started.is_err() {
             continue;
         }
+        let progress = wizard::begin("fab", &account.generation, "Fab", account.selection.items.len());
         drop(control);
-        wizard::start("fab");
-        let result = wizard::STORE.scope("fab".into(), run(&state, &mut account, &cancel)).await;
+        let result = wizard::STORE.scope(std::sync::Arc::clone(&progress), run(&state, &mut account, &cancel)).await;
         let canceled = cancel.is_cancelled(); // spelling: allow (Tokio API)
         let failed = result.is_err() && !canceled;
-        let _ = change(&state, generation, move |a| {
+        let problem = if canceled { None } else { result.as_ref().err().map(wizard::problem) };
+        if !canceled {
+            wizard::report(&state, "fab", "batch", "Fab", problem.as_deref()).await;
+        }
+        if let Some(problem) = &problem {
+            tracing::warn!(issue_scope = "library", error = %problem, "store import could not finish");
+        }
+        if let Err(error) = change(&state, generation, move |a| {
             a.running = false;
             a.current = None;
             a.enabled = false;
             a.selection = wizard::Selection::default();
             if failed {
-                a.problem = Some(tr!("fab-sync-failed"));
+                a.problem = Some(format!("{} {}", tr!("fab-sync-failed"), problem.unwrap_or_default()));
             }
             if !failed && !canceled {
                 a.last_sync = Some(db::now());
             }
         })
-        .await;
+        .await
+        {
+            tracing::error!(error=%error, "couldn't finish store import status");
+        }
+        drop(progress);
     }
 }
 
@@ -355,26 +376,31 @@ async fn run(state: &AppState, account: &mut Account, cancel: &CancellationToken
         anyhow::ensure!(!cancel.is_cancelled(), "canceled"); // spelling: allow (Tokio API)
         refresh(state, account).await?;
         let title = item.map_or_else(|| id.clone(), |i| i.title.clone());
+        wizard::item(&title, index);
         change(state, account.generation.clone(), move |a| {
             a.current = Some(title.clone());
             a.done = index;
         })
         .await?;
-        wizard::phase("download");
         let result = match item {
             Some(item) => import(state, account, item, cancel, selected.force(id)).await,
             None => Err(anyhow::anyhow!("item is no longer available")),
         };
         anyhow::ensure!(!cancel.is_cancelled(), "canceled"); // spelling: allow (Tokio API)
+        let problem = result.as_ref().err().map(wizard::problem);
         let (imported, skipped, failed) = match result {
             Ok(true) => (1, 0, 0),
             Ok(false) => (0, 1, 0),
-            Err(error) => {
-                tracing::warn!(issue_scope = "library", item = %id, error = %error, "Fab item could not be imported");
+            Err(_) => {
+                tracing::warn!(issue_scope = "library", item = %id, error = %problem.as_deref().unwrap_or_default(), "Fab item could not be imported");
                 (0, 0, 1)
             }
         };
+        wizard::item_done(index + 1);
+        wizard::report(state, "fab", id, &item.map_or_else(|| id.clone(), |i| i.title.clone()), problem.as_deref())
+            .await;
         let outcome = wizard::Outcome {
+            problem,
             id: id.clone(),
             title: item.map_or_else(|| id.clone(), |i| i.title.clone()),
             state: if failed > 0 {
@@ -460,6 +486,7 @@ async fn import(
     let title = item.title.clone();
     let url = item.url.clone();
     let description = item.description.clone();
+    wizard::phase("handoff");
     let committed = db::call(&state.pool, move |c| {
         let tx = db::transaction(c, "fab::mod::import")?;
         let mut a = load(&tx)?;

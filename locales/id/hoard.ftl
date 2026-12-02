@@ -3722,4 +3722,5 @@ store-phase-extract = Mengekstrak…
 store-wizard-failed = Impor tidak selesai. Periksa koneksi atau masuk lagi.
 news-store-import-title = { store-wizard-open }
 news-store-import-body = { store-wizard-help }
-store-wizard-progress = { $bytes } KiB · { $seconds } s · { $files } / { $total }
+store-wizard-progress = { $bytes } · { $seconds } · { upload-files-of }
+store-import-items = Item: { $done } / { $total }

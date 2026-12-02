@@ -32,17 +32,23 @@ const label = computed(() => {
     : t('activity-label-running', { running: running.value.length })
 })
 
+let closed = false
+let request = 0
 let timer: ReturnType<typeof setTimeout> | undefined
 async function refresh() {
+  if (closed) return
+  const version = ++request
   clearTimeout(timer)
   try {
     const got = await api.activity()
+    if (closed || version !== request) return
     items.value = got.items
     tagging.value = got.ai_tagging ?? 0
     const live = new Set(got.items.map((i) => i.stop))
     stopping.value = new Set([...stopping.value].filter((s) => live.has(s)))
     failed.value = false
   } catch {
+    if (closed || version !== request) return
     failed.value = true
   }
   const busy = items.value.length > 0 || open.value
@@ -84,13 +90,17 @@ onMounted(() => {
   document.addEventListener('click', onDocClick)
   document.addEventListener('keydown', onKey)
   document.addEventListener('visibilitychange', onVisible)
+  window.addEventListener('hoard-activity-changed', refresh)
 })
 onBeforeUnmount(() => {
+  closed = true
+  request++
   clearTimeout(timer)
   clearTimeout(hoverTimer)
   document.removeEventListener('click', onDocClick)
   document.removeEventListener('keydown', onKey)
   document.removeEventListener('visibilitychange', onVisible)
+  window.removeEventListener('hoard-activity-changed', refresh)
 })
 
 async function stop(i: ActivityItem) {
@@ -226,7 +236,7 @@ li.queued .what { color: var(--muted); }
 .line { display: flex; align-items: baseline; gap: 0.75rem; }
 .what { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .when { color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
-.detail { margin-top: 0.2rem; color: var(--faint); }
+.detail { overflow-wrap: anywhere; margin-top: 0.2rem; color: var(--faint); }
 .stop {
   flex: none; display: grid; place-items: center; width: 1.3rem; height: 1.3rem; margin: -0.2rem -0.35rem -0.2rem 0;
   padding: 0; border: 0; border-radius: var(--r-chip); background: transparent; color: var(--faint); cursor: pointer;

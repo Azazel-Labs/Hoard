@@ -215,6 +215,7 @@ pub(super) async fn pack(
         ensure!(paths.insert(path.to_ascii_lowercase()), "duplicate manifest file path");
         if !candidate(&path) {
             skipped += 1;
+            wizard::update(|p| p.files_done = index + 1);
             continue;
         }
         let destination = staging.join(&path);
@@ -272,25 +273,31 @@ pub(super) async fn pack(
                 1 => needs_editor = true,
                 2 => {
                     support.push(destination);
+                    wizard::update(|p| p.files_done = index + 1);
                     continue;
                 }
                 3 => {
                     tokio::fs::remove_file(&destination).await?;
                     skipped += 1;
+                    wizard::update(|p| p.files_done = index + 1);
                     continue;
                 }
                 _ => {}
             }
         } else if matches!(crate::ingest::ext_of(&path).as_str(), "uexp" | "ubulk" | "uptnl") {
             support.push(destination);
+            wizard::update(|p| p.files_done = index + 1);
             continue;
         }
         if matches!(crate::ingest::ext_of(&path).as_str(), "bin" | "txt" | "md" | "pdf" | "license") {
             documents.push(destination);
+            wizard::update(|p| p.files_done = index + 1);
             continue;
         }
         kept += 1;
+        wizard::update(|p| p.files_done = index + 1);
     }
+    wizard::flush();
     if !needs_editor {
         for file in support {
             tokio::fs::remove_file(file).await?;

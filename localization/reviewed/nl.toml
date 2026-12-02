@@ -12421,6 +12421,10 @@ translation = "{ $count } zonder tags"
 source = "Updating…"
 translation = "Bijwerken…"
 
+[messages.store-import-items]
+source = "Items: { $done } / { $total }"
+translation = "Items: { $done } / { $total }"
+
 [messages.store-phase-catalog]
 source = "Reading the library…"
 translation = "Bibliotheek lezen…"
@@ -12478,8 +12482,16 @@ source = "Choose items"
 translation = "Items kiezen"
 
 [messages.store-wizard-progress]
-source = "{ $bytes } KiB · { $seconds } s · { $files } / { $total }"
-translation = "{ $bytes } KiB · { $seconds } s · { $files } / { $total }"
+source = """
+{ $bytes } · { $seconds } · { upload-files-of }
+
+# reference upload-files-of
+{ $done } of { $total } files"""
+translation = """
+{ $bytes } · { $seconds } · { upload-files-of }
+
+# reference upload-files-of
+{ $done } van { $total } bestanden"""
 
 [messages.store-wizard-review]
 source = "Review import"

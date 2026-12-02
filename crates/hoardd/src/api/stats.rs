@@ -232,7 +232,7 @@ fn library_report(c: &Connection) -> anyhow::Result<Value> {
 /// "since", "pack_id"?}]}`.
 pub(super) async fn activity(State(state): State<AppState>) -> ApiResult<Json<Value>> {
     let mut items = crate::activity::snapshot();
-    let (queued, ai_tagging) = db::call(&state.pool, |c| {
+    let (queued, ai_tagging, editor) = db::call(&state.pool, |c| {
         // In the order they'll run.
         let mut stmt = c.prepare(&format!(
             "SELECT j.id, j.kind, j.pack_id, p.name, j.created_at FROM jobs j LEFT JOIN packs p ON p.id = j.pack_id
@@ -256,7 +256,7 @@ pub(super) async fn activity(State(state): State<AppState>) -> ApiResult<Json<Va
             [jobs::LLM_TAG],
             |r| r.get(0),
         )?;
-        Ok((rows, ai_tagging))
+        Ok((rows, ai_tagging, editor_waiting(c)?))
     })
     .await?;
     for (id, kind, pack_id, pack, created) in queued {
@@ -272,5 +272,65 @@ pub(super) async fn activity(State(state): State<AppState>) -> ApiResult<Json<Va
             stop: (kind != jobs::INGEST).then(|| jobs::stop_path(id)),
         });
     }
+    items.extend(editor);
     Ok(Json(json!({ "items": items, "ai_tagging": ai_tagging })))
+}
+
+/// Remote editor exports have no local running job. They stay visibly queued until a worker reports results.
+fn editor_waiting(c: &Connection) -> anyhow::Result<Vec<crate::activity::Entry>> {
+    let mut stmt = c.prepare("SELECT p.rowid,p.id,p.name,p.created_at,COUNT(*) FROM unreal_status u JOIN assets a ON a.id=u.asset_id JOIN packs p ON p.id=a.pack_id WHERE u.status='needs_editor' AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.pack_id=p.id AND j.kind IN ('ingest','unreal_convert') AND j.status IN ('queued','running')) GROUP BY p.id ORDER BY p.created_at LIMIT 50")?;
+    let rows = stmt.query_map([], |r| {
+        Ok((
+            r.get::<_, i64>(0)?,
+            r.get::<_, String>(1)?,
+            r.get::<_, String>(2)?,
+            r.get::<_, String>(3)?,
+            r.get::<_, i64>(4)?,
+        ))
+    })?;
+    rows.map(|r| {
+        let (id, pack, name, since, count) = r?;
+        Ok(crate::activity::Entry {
+            id: (1u64 << 62) + id.unsigned_abs(),
+            kind: "unreal_waiting",
+            label: name,
+            detail: Some(format!("{count} {}", crate::i18n::tr!("packs-unreal-needs-editor", count = count))),
+            progress: None,
+            state: "queued",
+            since,
+            pack_id: Some(pack),
+            stop: None,
+        })
+    })
+    .collect()
+}
+
+#[cfg(test)]
+mod activity_tests {
+    use super::*;
+    #[test]
+    fn editor_waits_are_grouped_and_yield_to_native_work() {
+        let c = db::test_library();
+        c.execute("INSERT INTO packs(id,name,status,source,created_at) VALUES ('p','Trees','ready','test','x')", [])
+            .unwrap();
+        c.execute("INSERT INTO blobs(hash,size,created_at) VALUES ('h',1,'x')", []).unwrap();
+        for id in ["one", "two"] {
+            c.execute("INSERT INTO assets(id,pack_id,blob_hash,path,name,ext,kind,created_at,updated_at) VALUES (?1,'p','h',?1,?1,'uasset','model','x','x')", [id]).unwrap();
+            c.execute("INSERT INTO unreal_status(asset_id,status,updated_at) VALUES (?1,'needs_editor','x')", [id])
+                .unwrap();
+        }
+        let entries = editor_waiting(&c).unwrap();
+        assert_eq!(entries.len(), 1);
+        assert_eq!(entries[0].state, "queued");
+        assert!(entries[0].stop.is_none());
+        assert!(entries[0].detail.as_ref().unwrap().contains('2'));
+        let encoded = serde_json::to_value(&entries).unwrap();
+        assert!(encoded[0]["id"].is_string());
+        let job = db::enqueue(&c, jobs::UNREAL, Some("p"), &json!({})).unwrap();
+        assert!(editor_waiting(&c).unwrap().is_empty());
+        db::finish_job(&c, job, None, None).unwrap();
+        assert_eq!(editor_waiting(&c).unwrap().len(), 1);
+        c.execute("UPDATE unreal_status SET status='failed'", []).unwrap();
+        assert!(editor_waiting(&c).unwrap().is_empty());
+    }
 }

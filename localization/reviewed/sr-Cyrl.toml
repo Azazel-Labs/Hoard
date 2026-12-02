@@ -12566,6 +12566,10 @@ translation = "{ $count } без ознака"
 source = "Updating…"
 translation = "Ажурира се…"
 
+[messages.store-import-items]
+source = "Items: { $done } / { $total }"
+translation = "Ставке: { $done } / { $total }"
+
 [messages.store-phase-catalog]
 source = "Reading the library…"
 translation = "Читање библиотеке…"
@@ -12623,8 +12627,16 @@ source = "Choose items"
 translation = "Изабери ставке"
 
 [messages.store-wizard-progress]
-source = "{ $bytes } KiB · { $seconds } s · { $files } / { $total }"
-translation = "{ $bytes } KiB · { $seconds } s · { $files } / { $total }"
+source = """
+{ $bytes } · { $seconds } · { upload-files-of }
+
+# reference upload-files-of
+{ $done } of { $total } files"""
+translation = """
+{ $bytes } · { $seconds } · { upload-files-of }
+
+# reference upload-files-of
+{ $done } од { $total } датотека"""
 
 [messages.store-wizard-review]
 source = "Review import"

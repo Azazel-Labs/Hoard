@@ -4146,4 +4146,5 @@ store-phase-extract = Распакивање…
 store-wizard-failed = Увоз није довршен. Проверите везу или се поново пријавите.
 news-store-import-title = { store-wizard-open }
 news-store-import-body = { store-wizard-help }
-store-wizard-progress = { $bytes } KiB · { $seconds } s · { $files } / { $total }
+store-wizard-progress = { $bytes } · { $seconds } · { upload-files-of }
+store-import-items = Ставке: { $done } / { $total }

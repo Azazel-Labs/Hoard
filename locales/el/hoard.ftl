@@ -4075,4 +4075,5 @@ store-phase-extract = Αποσυμπίεση…
 store-wizard-failed = Η εισαγωγή δεν ολοκληρώθηκε. Ελέγξτε τη σύνδεση ή συνδεθείτε ξανά.
 news-store-import-title = { store-wizard-open }
 news-store-import-body = { store-wizard-help }
-store-wizard-progress = { $bytes } KiB · { $seconds } s · { $files } / { $total }
+store-wizard-progress = { $bytes } · { $seconds } · { upload-files-of }
+store-import-items = Στοιχεία: { $done } / { $total }

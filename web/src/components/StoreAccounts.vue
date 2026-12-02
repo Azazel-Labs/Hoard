@@ -87,7 +87,7 @@ onBeforeUnmount(() => { closed = true; clearTimeout(timer); for (const id of Obj
     <template v-else-if="s.connected">
       <p v-if="s.problem" role="alert">{{ s.problem }}</p>
       <StoreImportProgress :status="s" />
-      <p v-if="s.waiting_editor">{{ formatNumber(s.waiting_editor) }} {{ t('packs-unreal-needs-editor', { count: s.waiting_editor }) }} · <code>hoard unreal-worker --editor …</code></p>
+      <p v-if="s.waiting_editor">{{ t('app-library') }} · {{ formatNumber(s.waiting_editor) }} {{ t('packs-unreal-needs-editor', { count: s.waiting_editor }) }} · <code>hoard unreal-worker --editor …</code></p>
       <div class="store-actions">
         <button class="btn" :disabled="busy || s.enabled || s.running" @click="choosing = s.id">{{ t('fab-sync') }}</button>
         <button class="btn" :disabled="busy || s.enabled || s.running" @click="editing = s.id; choosing = null">{{ t('locations-edit') }}</button>

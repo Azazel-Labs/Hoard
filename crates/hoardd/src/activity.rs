@@ -12,6 +12,7 @@ use serde::Serialize;
 /// One thing in progress.
 #[derive(Clone, Debug, Serialize)]
 pub(crate) struct Entry {
+    #[serde(serialize_with = "id_text")]
     pub(crate) id: u64,
     /// `ingest`, `retag`, `llm_tag`, `scrub`, `convert` (Blender), `unreal_convert`, `download_as`, `zip`, `ffmpeg`.
     pub(crate) kind: &'static str,
@@ -32,6 +33,12 @@ pub(crate) struct Entry {
     /// Where to `POST` to stop it, when it can be stopped (an admin's to do).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub(crate) stop: Option<String>,
+}
+
+// Serde requires a reference; strings keep queued IDs exact in JavaScript.
+#[expect(clippy::trivially_copy_pass_by_ref, reason = "Serde requires serializers to take a reference")]
+fn id_text<S: serde::Serializer>(id: &u64, serializer: S) -> Result<S::Ok, S::Error> {
+    serializer.serialize_str(&id.to_string())
 }
 
 static NEXT: AtomicU64 = AtomicU64::new(1);
@@ -64,6 +71,14 @@ pub(crate) fn start(kind: &'static str, label: impl Into<String>, pack_id: Optio
 }
 
 impl Handle {
+    pub(crate) fn fraction(&self, p: Option<f32>) {
+        with(|m| {
+            if let Some(e) = m.get_mut(&self.0) {
+                e.progress = p.map(|p| p.clamp(0.0, 1.0));
+            }
+        });
+    }
+
     pub(crate) fn progress(&self, p: f32) {
         with(|m| {
             if let Some(e) = m.get_mut(&self.0) {
@@ -135,6 +150,15 @@ pub(crate) fn snapshot() -> Vec<Entry> {
 mod tests {
     use super::*;
 
+    #[test]
+    fn queued_ids_round_trip_without_javascript_number_rounding() {
+        let handle = start("test", "ID serialization", None);
+        let mut entry = snapshot().into_iter().find(|e| e.id == handle.0).unwrap();
+        for id in [u64::MAX - 1, u64::MAX - 2] {
+            entry.id = id;
+            assert_eq!(serde_json::to_value(&entry).unwrap()["id"], id.to_string());
+        }
+    }
     #[test]
     fn entries_live_as_long_as_their_handle() {
         let h = start("zip", "Zipping Test Pack", Some("pack-x"));

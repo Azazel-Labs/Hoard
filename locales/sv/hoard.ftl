@@ -3991,4 +3991,5 @@ store-phase-extract = Packar upp…
 store-wizard-failed = Importen kunde inte slutföras. Kontrollera anslutningen eller logga in igen.
 news-store-import-title = { store-wizard-open }
 news-store-import-body = { store-wizard-help }
-store-wizard-progress = { $bytes } KiB · { $seconds } s · { $files } / { $total }
+store-wizard-progress = { $bytes } · { $seconds } · { upload-files-of }
+store-import-items = Objekt: { $done } / { $total }

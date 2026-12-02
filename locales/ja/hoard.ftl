@@ -3707,4 +3707,5 @@ store-phase-extract = 展開中…
 store-wizard-failed = インポートを完了できませんでした。接続を確認するか、再度サインインしてください。
 news-store-import-title = { store-wizard-open }
 news-store-import-body = { store-wizard-help }
-store-wizard-progress = { $bytes } KiB · { $seconds } s · { $files } / { $total }
+store-wizard-progress = { $bytes } · { $seconds } · { upload-files-of }
+store-import-items = アイテム: { $done } / { $total }

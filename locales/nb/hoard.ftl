@@ -3990,4 +3990,5 @@ store-phase-extract = Pakker ut…
 store-wizard-failed = Importen kunne ikke fullføres. Sjekk tilkoblingen eller logg inn igjen.
 news-store-import-title = { store-wizard-open }
 news-store-import-body = { store-wizard-help }
-store-wizard-progress = { $bytes } KiB · { $seconds } s · { $files } / { $total }
+store-wizard-progress = { $bytes } · { $seconds } · { upload-files-of }
+store-import-items = Elementer: { $done } / { $total }

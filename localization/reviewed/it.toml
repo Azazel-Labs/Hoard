@@ -12435,6 +12435,10 @@ translation = "{ $count } senza tag"
 source = "Updating…"
 translation = "Aggiornamento…"
 
+[messages.store-import-items]
+source = "Items: { $done } / { $total }"
+translation = "Elementi: { $done } / { $total }"
+
 [messages.store-phase-catalog]
 source = "Reading the library…"
 translation = "Lettura della libreria…"
@@ -12492,8 +12496,16 @@ source = "Choose items"
 translation = "Scegli elementi"
 
 [messages.store-wizard-progress]
-source = "{ $bytes } KiB · { $seconds } s · { $files } / { $total }"
-translation = "{ $bytes } KiB · { $seconds } s · { $files } / { $total }"
+source = """
+{ $bytes } · { $seconds } · { upload-files-of }
+
+# reference upload-files-of
+{ $done } of { $total } files"""
+translation = """
+{ $bytes } · { $seconds } · { upload-files-of }
+
+# reference upload-files-of
+{ $done } di { $total } file"""
 
 [messages.store-wizard-review]
 source = "Review import"

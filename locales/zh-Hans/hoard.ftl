@@ -3707,4 +3707,5 @@ store-phase-extract = 正在解压…
 store-wizard-failed = 无法完成导入。请检查连接或重新登录。
 news-store-import-title = { store-wizard-open }
 news-store-import-body = { store-wizard-help }
-store-wizard-progress = { $bytes } KiB · { $seconds } s · { $files } / { $total }
+store-wizard-progress = { $bytes } · { $seconds } · { upload-files-of }
+store-import-items = 项目: { $done } / { $total }

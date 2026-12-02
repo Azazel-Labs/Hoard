@@ -3657,4 +3657,5 @@ store-phase-extract = 압축 해제 중…
 store-wizard-failed = 가져오기를 완료하지 못했습니다. 연결을 확인하거나 다시 로그인하세요.
 news-store-import-title = { store-wizard-open }
 news-store-import-body = { store-wizard-help }
-store-wizard-progress = { $bytes } KiB · { $seconds } s · { $files } / { $total }
+store-wizard-progress = { $bytes } · { $seconds } · { upload-files-of }
+store-import-items = 항목: { $done } / { $total }

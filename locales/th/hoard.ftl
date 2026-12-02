@@ -3693,4 +3693,5 @@ store-phase-extract = กำลังแตกไฟล์…
 store-wizard-failed = นำเข้าไม่สำเร็จ ตรวจสอบการเชื่อมต่อหรือเข้าสู่ระบบอีกครั้ง
 news-store-import-title = { store-wizard-open }
 news-store-import-body = { store-wizard-help }
-store-wizard-progress = { $bytes } KiB · { $seconds } s · { $files } / { $total }
+store-wizard-progress = { $bytes } · { $seconds } · { upload-files-of }
+store-import-items = รายการ: { $done } / { $total }

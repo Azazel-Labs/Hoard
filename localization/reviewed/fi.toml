@@ -12492,6 +12492,10 @@ translation = "{ $count } ilman tunnisteita"
 source = "Updating…"
 translation = "Päivitetään…"
 
+[messages.store-import-items]
+source = "Items: { $done } / { $total }"
+translation = "Kohteet: { $done } / { $total }"
+
 [messages.store-phase-catalog]
 source = "Reading the library…"
 translation = "Luetaan kirjastoa…"
@@ -12549,8 +12553,16 @@ source = "Choose items"
 translation = "Valitse kohteet"
 
 [messages.store-wizard-progress]
-source = "{ $bytes } KiB · { $seconds } s · { $files } / { $total }"
-translation = "{ $bytes } KiB · { $seconds } s · { $files } / { $total }"
+source = """
+{ $bytes } · { $seconds } · { upload-files-of }
+
+# reference upload-files-of
+{ $done } of { $total } files"""
+translation = """
+{ $bytes } · { $seconds } · { upload-files-of }
+
+# reference upload-files-of
+{ $done } / { $total } tiedostoa"""
 
 [messages.store-wizard-review]
 source = "Review import"

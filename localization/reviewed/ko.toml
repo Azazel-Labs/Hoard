@@ -12126,6 +12126,10 @@ translation = "{ $count }개는 태그 없음"
 source = "Updating…"
 translation = "업데이트 중…"
 
+[messages.store-import-items]
+source = "Items: { $done } / { $total }"
+translation = "항목: { $done } / { $total }"
+
 [messages.store-phase-catalog]
 source = "Reading the library…"
 translation = "라이브러리 읽는 중…"
@@ -12183,8 +12187,16 @@ source = "Choose items"
 translation = "항목 선택"
 
 [messages.store-wizard-progress]
-source = "{ $bytes } KiB · { $seconds } s · { $files } / { $total }"
-translation = "{ $bytes } KiB · { $seconds } s · { $files } / { $total }"
+source = """
+{ $bytes } · { $seconds } · { upload-files-of }
+
+# reference upload-files-of
+{ $done } of { $total } files"""
+translation = """
+{ $bytes } · { $seconds } · { upload-files-of }
+
+# reference upload-files-of
+파일 { $done } / { $total }개"""
 
 [messages.store-wizard-review]
 source = "Review import"

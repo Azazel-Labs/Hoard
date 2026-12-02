@@ -375,7 +375,16 @@ pub(super) async fn download(
         let before = tokio::fs::metadata(&path).await?;
         ensure!(before.len() <= max, "package exceeds size limit");
         let dest = dir.join("package.unitypackage");
-        tokio::fs::copy(&path, &dest).await?;
+        super::wizard::update(|p| {
+            p.phase = "download".into();
+            p.file = Some("package.unitypackage".into());
+            p.files_done = 0;
+            p.files_total = 1;
+        });
+        super::wizard::flush();
+        let copied = tokio::fs::copy(&path, &dest).await?;
+        super::wizard::update(|p| p.bytes += copied);
+        super::wizard::phase("checksum");
         let after = tokio::fs::metadata(&path).await?;
         ensure!(
             before.len() == after.len() && before.modified()? == after.modified()?,
@@ -384,6 +393,8 @@ pub(super) async fn download(
         let copy = dest.clone();
         let digest = crate::heavy::run("unity-hash", move || digest_file(&copy)).await??;
         ensure!(digest == item.revision, "Unity download changed during import");
+        super::wizard::update(|p| p.files_done = 1);
+        super::wizard::flush();
         return Ok(());
     }
     let files = match store {
@@ -441,6 +452,7 @@ pub(super) async fn download(
         }
         http::download(store, &f.url, token, &path, &mut left, f.size).await?;
         if let Some(expected) = f.md5 {
+            super::wizard::phase("checksum");
             let digest = crate::heavy::run("store-checksum", move || {
                 use md5::{Digest as _, Md5};
                 use std::io::Read as _;
@@ -459,6 +471,8 @@ pub(super) async fn download(
             .await??;
             ensure!(digest.eq_ignore_ascii_case(&expected), "store checksum mismatch");
         }
+        super::wizard::update(|p| p.files_done = index + 1);
+        super::wizard::flush();
     }
     Ok(())
 }

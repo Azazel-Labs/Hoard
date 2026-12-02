@@ -12165,6 +12165,10 @@ translation = "{ $count } 個沒有標籤"
 source = "Updating…"
 translation = "正在更新…"
 
+[messages.store-import-items]
+source = "Items: { $done } / { $total }"
+translation = "項目: { $done } / { $total }"
+
 [messages.store-phase-catalog]
 source = "Reading the library…"
 translation = "正在讀取資源庫…"
@@ -12222,8 +12226,16 @@ source = "Choose items"
 translation = "選擇項目"
 
 [messages.store-wizard-progress]
-source = "{ $bytes } KiB · { $seconds } s · { $files } / { $total }"
-translation = "{ $bytes } KiB · { $seconds } s · { $files } / { $total }"
+source = """
+{ $bytes } · { $seconds } · { upload-files-of }
+
+# reference upload-files-of
+{ $done } of { $total } files"""
+translation = """
+{ $bytes } · { $seconds } · { upload-files-of }
+
+# reference upload-files-of
+{ $done }／{ $total } 個檔案"""
 
 [messages.store-wizard-review]
 source = "Review import"

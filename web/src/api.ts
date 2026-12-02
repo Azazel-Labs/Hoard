@@ -80,8 +80,8 @@ function post<T>(path: string, body: unknown): Promise<T> {
 
 export interface StoreEntry { id: string; title: string; imported: boolean; pack: string | null }
 export interface StoreSelection { items: string[]; reimport: string[] }
-export interface StoreProgress { phase: string; file: string | null; bytes: number; files_done: number; files_total: number; elapsed: number; idle: number }
-export interface StoreOutcome { id: string; title: string; state: 'queued' | 'skipped' | 'failed' }
+export interface StoreProgress { stopping?: boolean; current?: string | null; items_done?: number; items_total?: number; phase: string; file: string | null; bytes: number; files_done: number; files_total: number; elapsed: number; idle: number }
+export interface StoreOutcome { id: string; title: string; state: 'queued' | 'skipped' | 'failed'; problem?: string | null }
 export interface FabStatus {
   progress: StoreProgress | null; results: StoreOutcome[];
 
@@ -103,7 +103,7 @@ export const api = {
   stores: () => request<StoreStatus[]>('/api/admin/stores'),
   storeConnect: (id: StoreId, token: string, options: StoreOptions) => post<StoreStatus[]>(`/api/admin/stores/${id}/connect`, { token, options }),
   storeLibrary: (id: StoreId | 'fab') => post<StoreEntry[]>(`/api/admin/stores/${id}/library`, {}),
-  storeImport: (id: StoreId | 'fab', selection: StoreSelection) => post<unknown>(`/api/admin/stores/${id}/import`, selection),
+  storeImport: (id: StoreId | 'fab', selection: StoreSelection) => post<unknown>(`/api/admin/stores/${id}/import`, selection).then(value => { window.dispatchEvent(new Event('hoard-activity-changed')); return value }),
   storePause: (id: StoreId) => post<StoreStatus[]>(`/api/admin/stores/${id}/pause`, {}),
   storeDisconnect: (id: StoreId) => request<StoreStatus[]>(`/api/admin/stores/${id}`, { method: 'DELETE' }),
   fab: () => request<FabStatus>('/api/admin/stores/fab'),

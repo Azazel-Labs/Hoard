@@ -565,6 +565,7 @@ async fn work_out(state: &AppState) -> Result<Kept> {
     {
         return Ok(kept);
     }
+    let _activity = crate::activity::start("near_copies", crate::i18n::tr!("copies-loading"), None);
     state.looks.ensure(state).await?;
     state.sounds.ensure(state).await?;
     let st = Arc::clone(state);

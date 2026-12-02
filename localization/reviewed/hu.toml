@@ -12253,6 +12253,10 @@ translation = "{ $count } címke nélkül"
 source = "Updating…"
 translation = "Frissítés…"
 
+[messages.store-import-items]
+source = "Items: { $done } / { $total }"
+translation = "Elemek: { $done } / { $total }"
+
 [messages.store-phase-catalog]
 source = "Reading the library…"
 translation = "Könyvtár olvasása…"
@@ -12310,8 +12314,16 @@ source = "Choose items"
 translation = "Elemek kiválasztása"
 
 [messages.store-wizard-progress]
-source = "{ $bytes } KiB · { $seconds } s · { $files } / { $total }"
-translation = "{ $bytes } KiB · { $seconds } s · { $files } / { $total }"
+source = """
+{ $bytes } · { $seconds } · { upload-files-of }
+
+# reference upload-files-of
+{ $done } of { $total } files"""
+translation = """
+{ $bytes } · { $seconds } · { upload-files-of }
+
+# reference upload-files-of
+{ $done } / { $total } fájl"""
 
 [messages.store-wizard-review]
 source = "Review import"

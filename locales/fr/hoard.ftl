@@ -4033,4 +4033,5 @@ store-phase-extract = Décompression…
 store-wizard-failed = L’importation n’a pas pu aboutir. Vérifiez la connexion ou reconnectez-vous.
 news-store-import-title = { store-wizard-open }
 news-store-import-body = { store-wizard-help }
-store-wizard-progress = { $bytes } KiB · { $seconds } s · { $files } / { $total }
+store-wizard-progress = { $bytes } · { $seconds } · { upload-files-of }
+store-import-items = Éléments: { $done } / { $total }

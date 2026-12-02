@@ -3983,4 +3983,5 @@ store-phase-extract = Wird entpackt…
 store-wizard-failed = Der Import konnte nicht abgeschlossen werden. Prüfe die Verbindung oder melde dich erneut an.
 news-store-import-title = { store-wizard-open }
 news-store-import-body = { store-wizard-help }
-store-wizard-progress = { $bytes } KiB · { $seconds } s · { $files } / { $total }
+store-wizard-progress = { $bytes } · { $seconds } · { upload-files-of }
+store-import-items = Einträge: { $done } / { $total }

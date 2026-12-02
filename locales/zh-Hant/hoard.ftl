@@ -3696,4 +3696,5 @@ store-phase-extract = 正在解壓縮…
 store-wizard-failed = 無法完成匯入。請檢查連線或重新登入。
 news-store-import-title = { store-wizard-open }
 news-store-import-body = { store-wizard-help }
-store-wizard-progress = { $bytes } KiB · { $seconds } s · { $files } / { $total }
+store-wizard-progress = { $bytes } · { $seconds } · { upload-files-of }
+store-import-items = 項目: { $done } / { $total }

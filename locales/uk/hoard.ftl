@@ -4373,4 +4373,5 @@ store-phase-extract = Розпакування…
 store-wizard-failed = Не вдалося завершити імпорт. Перевірте з’єднання або ввійдіть знову.
 news-store-import-title = { store-wizard-open }
 news-store-import-body = { store-wizard-help }
-store-wizard-progress = { $bytes } KiB · { $seconds } s · { $files } / { $total }
+store-wizard-progress = { $bytes } · { $seconds } · { upload-files-of }
+store-import-items = Елементи: { $done } / { $total }

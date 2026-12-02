@@ -105,6 +105,7 @@ struct Imported {
 static CONTROL: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
 static CANCEL: LazyLock<Mutex<BTreeMap<Store, CancellationToken>>> = LazyLock::new(|| Mutex::new(BTreeMap::new()));
 fn cancel(store: Store) {
+    wizard::cancel(store.id());
     let mut tokens = CANCEL.lock().unwrap_or_else(PoisonError::into_inner);
     if let Some(old) = tokens.insert(store, CancellationToken::new()) {
         old.cancel();
@@ -257,6 +258,8 @@ async fn library(State(state): State<AppState>, Path(store): Path<Store>) -> Api
     if !a.connected || a.enabled || a.running {
         return Err(AppError::bad_request(tr!("stores-sync-failed")));
     }
+    let _activity =
+        crate::activity::start("store_catalog", format!("{} · {}", store.name(), tr!("store-phase-catalog")), None);
     let items = providers::library(store, &a.token, &a.options)
         .await
         .map_err(|_| AppError::bad_request(tr!("stores-sync-failed")))?;
@@ -280,7 +283,7 @@ async fn sync_now(
 ) -> ApiResult<Json<Value>> {
     selection.validate().map_err(|e| AppError::bad_request(e.to_string()))?;
     let _control = CONTROL.lock().await;
-    db::call(&state.pool, move |c| {
+    let (generation, total) = db::call(&state.pool, move |c| {
         let tx = db::transaction(c, "stores::select")?;
         let mut a = load(&tx, store)?;
         ensure!(a.connected && !a.enabled && !a.running, "store is disconnected or busy");
@@ -288,12 +291,20 @@ async fn sync_now(
         a.enabled = true;
         a.selection = selection;
         a.problem = None;
+        a.current = None;
+        a.done = 0;
+        a.total = a.selection.items.len();
+        a.imported = 0;
+        a.skipped = 0;
+        a.failed = 0;
+        a.results.clear();
         save(&tx, store, &a)?;
         tx.commit()?;
-        Ok(())
+        Ok((a.generation, a.total))
     })
     .await?;
     cancel(store);
+    wizard::queued(store.id(), &generation, store.name(), total);
     status(State(state)).await
 }
 async fn pause(State(state): State<AppState>, Path(store): Path<Store>) -> ApiResult<Json<Value>> {
@@ -362,7 +373,7 @@ async fn worker(state: AppState, store: Store) {
             a.running = true;
             a.current = None;
             a.done = 0;
-            a.total = 0;
+            a.total = a.selection.items.len();
             a.imported = 0;
             a.skipped = 0;
             a.failed = 0;
@@ -374,24 +385,35 @@ async fn worker(state: AppState, store: Store) {
         {
             continue;
         }
+        let progress = wizard::begin(store.id(), &a.generation, store.name(), a.selection.items.len());
         drop(control);
-        wizard::start(store.id());
-        let result = wizard::STORE.scope(store.id().to_owned(), run(&state, store, &mut a, &token)).await;
+        let result = wizard::STORE.scope(std::sync::Arc::clone(&progress), run(&state, store, &mut a, &token)).await;
         let canceled = token.is_cancelled(); // spelling: allow (Tokio API)
         let failed = result.is_err() && !canceled;
-        let _ = change(&state, store, a.generation, move |a| {
+        let problem = if canceled { None } else { result.as_ref().err().map(wizard::problem) };
+        if !canceled {
+            wizard::report(&state, store.id(), "batch", store.name(), problem.as_deref()).await;
+        }
+        if let Some(problem) = &problem {
+            tracing::warn!(issue_scope = "library", error = %problem, "store import could not finish");
+        }
+        if let Err(error) = change(&state, store, a.generation, move |a| {
             a.running = false;
             a.current = None;
             a.enabled = false;
             a.selection = wizard::Selection::default();
             if failed {
-                a.problem = Some(tr!("stores-sync-failed"));
+                a.problem = Some(format!("{} {}", tr!("stores-sync-failed"), problem.unwrap_or_default()));
             }
             if !failed && !canceled {
                 a.last_sync = Some(db::now());
             }
         })
-        .await;
+        .await
+        {
+            tracing::error!(error=%error, "couldn't finish store import status");
+        }
+        drop(progress);
     }
 }
 async fn run(state: &AppState, store: Store, a: &mut Account, cancel: &CancellationToken) -> Result<()> {
@@ -404,26 +426,37 @@ async fn run(state: &AppState, store: Store, a: &mut Account, cancel: &Cancellat
         let item = items.get(id);
         ensure!(!cancel.is_cancelled(), "canceled"); // spelling: allow (Tokio API)
         let title = item.map_or_else(|| id.clone(), |i| i.title.clone());
+        wizard::item(&title, index);
         change(state, store, a.generation.clone(), move |a| {
             a.current = Some(title.clone());
             a.done = index;
         })
         .await?;
-        wizard::phase("download");
         let result = match item {
             Some(item) => import(state, store, a, item, cancel, selected.force(id)).await,
             None => Err(anyhow::anyhow!("item is no longer available")),
         };
         ensure!(!cancel.is_cancelled(), "canceled"); // spelling: allow (Tokio API)
+        let problem = result.as_ref().err().map(wizard::problem);
         let (imported, skipped, failed) = match result {
             Ok(true) => (1, 0, 0),
             Ok(false) => (0, 1, 0),
             Err(_) => {
-                tracing::warn!(issue_scope = "library", store = store.id(), item = %id, "Store item could not be imported");
+                tracing::warn!(issue_scope = "library", error = %problem.as_deref().unwrap_or_default(), store = store.id(), item = %id, "Store item could not be imported");
                 (0, 0, 1)
             }
         };
+        wizard::item_done(index + 1);
+        wizard::report(
+            state,
+            store.id(),
+            id,
+            &item.map_or_else(|| id.clone(), |i| i.title.clone()),
+            problem.as_deref(),
+        )
+        .await;
         let outcome = wizard::Outcome {
+            problem,
             id: id.clone(),
             title: item.map_or_else(|| id.clone(), |i| i.title.clone()),
             state: if failed > 0 {
@@ -508,6 +541,7 @@ async fn import(
     let title = item.title.clone();
     let url = item.url.clone();
     let description = item.description.clone();
+    wizard::phase("handoff");
     let committed = db::call(&state.pool, move |c| {
         let tx = db::transaction(c, "stores::mod::import")?;
         let mut account = load(&tx, store)?;

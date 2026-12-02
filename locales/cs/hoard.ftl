@@ -4269,4 +4269,5 @@ store-phase-extract = Rozbalování…
 store-wizard-failed = Import se nepodařilo dokončit. Zkontrolujte připojení nebo se znovu přihlaste.
 news-store-import-title = { store-wizard-open }
 news-store-import-body = { store-wizard-help }
-store-wizard-progress = { $bytes } KiB · { $seconds } s · { $files } / { $total }
+store-wizard-progress = { $bytes } · { $seconds } · { upload-files-of }
+store-import-items = Položky: { $done } / { $total }

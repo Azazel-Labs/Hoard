@@ -3690,4 +3690,5 @@ store-phase-extract = Đang giải nén…
 store-wizard-failed = Không thể hoàn tất nhập. Kiểm tra kết nối hoặc đăng nhập lại.
 news-store-import-title = { store-wizard-open }
 news-store-import-body = { store-wizard-help }
-store-wizard-progress = { $bytes } KiB · { $seconds } s · { $files } / { $total }
+store-wizard-progress = { $bytes } · { $seconds } · { upload-files-of }
+store-import-items = Mục: { $done } / { $total }

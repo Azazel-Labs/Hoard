@@ -52,7 +52,7 @@ onBeforeUnmount(() => { closed = true; clearTimeout(timer); code.value = '' })
       <p>{{ t('settings-chatgpt-status-as', { email: status.name ?? 'Epic' }) }}</p>
       <p v-if="status.problem" role="alert">{{ status.problem }}</p>
       <StoreImportProgress :status="status" />
-      <p v-if="status.waiting_editor">{{ formatNumber(status.waiting_editor) }} {{ t('packs-unreal-needs-editor', { count: status.waiting_editor }) }} · <code>hoard unreal-worker --editor …</code></p>
+      <p v-if="status.waiting_editor">{{ t('app-library') }} · {{ formatNumber(status.waiting_editor) }} {{ t('packs-unreal-needs-editor', { count: status.waiting_editor }) }} · <code>hoard unreal-worker --editor …</code></p>
       <div class="fab-actions">
         <button class="btn" :disabled="busy || status.enabled || status.running" @click="choosing = true">{{ t('fab-sync') }}</button>
         <button class="btn" :disabled="busy || status.enabled || status.running" @click="signingIn = true; choosing = false">{{ t('fab-login') }}</button>

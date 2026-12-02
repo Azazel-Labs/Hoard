@@ -12173,6 +12173,10 @@ translation = "{ $count } 件はタグなし"
 source = "Updating…"
 translation = "更新中…"
 
+[messages.store-import-items]
+source = "Items: { $done } / { $total }"
+translation = "アイテム: { $done } / { $total }"
+
 [messages.store-phase-catalog]
 source = "Reading the library…"
 translation = "ライブラリを読み込み中…"
@@ -12230,8 +12234,16 @@ source = "Choose items"
 translation = "アイテムを選択"
 
 [messages.store-wizard-progress]
-source = "{ $bytes } KiB · { $seconds } s · { $files } / { $total }"
-translation = "{ $bytes } KiB · { $seconds } s · { $files } / { $total }"
+source = """
+{ $bytes } · { $seconds } · { upload-files-of }
+
+# reference upload-files-of
+{ $done } of { $total } files"""
+translation = """
+{ $bytes } · { $seconds } · { upload-files-of }
+
+# reference upload-files-of
+{ $done } / { $total } 個のファイル"""
 
 [messages.store-wizard-review]
 source = "Review import"

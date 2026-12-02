@@ -12162,6 +12162,10 @@ translation = "ไม่มีแท็ก { $count } รายการ"
 source = "Updating…"
 translation = "กำลังอัปเดต…"
 
+[messages.store-import-items]
+source = "Items: { $done } / { $total }"
+translation = "รายการ: { $done } / { $total }"
+
 [messages.store-phase-catalog]
 source = "Reading the library…"
 translation = "กำลังอ่านคลัง…"
@@ -12219,8 +12223,16 @@ source = "Choose items"
 translation = "เลือกรายการ"
 
 [messages.store-wizard-progress]
-source = "{ $bytes } KiB · { $seconds } s · { $files } / { $total }"
-translation = "{ $bytes } KiB · { $seconds } s · { $files } / { $total }"
+source = """
+{ $bytes } · { $seconds } · { upload-files-of }
+
+# reference upload-files-of
+{ $done } of { $total } files"""
+translation = """
+{ $bytes } · { $seconds } · { upload-files-of }
+
+# reference upload-files-of
+{ $done } จาก { $total } ไฟล์"""
 
 [messages.store-wizard-review]
 source = "Review import"

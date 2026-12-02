@@ -3784,4 +3784,5 @@ store-phase-extract = Kicsomagolás…
 store-wizard-failed = Az importálás nem fejeződött be. Ellenőrizze a kapcsolatot, vagy jelentkezzen be újra.
 news-store-import-title = { store-wizard-open }
 news-store-import-body = { store-wizard-help }
-store-wizard-progress = { $bytes } KiB · { $seconds } s · { $files } / { $total }
+store-wizard-progress = { $bytes } · { $seconds } · { upload-files-of }
+store-import-items = Elemek: { $done } / { $total }

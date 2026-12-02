@@ -23,7 +23,9 @@ use crate::{AppState, db, jobs};
 pub(crate) const UNPACK: &str = "unpack";
 /// A file that couldn't be read or stored, so it was left out of its pack.
 pub(crate) const FILE: &str = "file";
-/// A pack's store files (a Megascans JSON) that couldn't be read.
+/// A selected store item or batch that could not be imported.
+pub(crate) const STORE_IMPORT: &str = "store_import";
+/// Store metadata in an existing pack.
 pub(crate) const STORE_FILES: &str = "store_files";
 /// A pack whose materials couldn't be worked out.
 pub(crate) const MATERIALS: &str = "materials";
@@ -132,6 +134,7 @@ struct Group {
 }
 
 const GROUPS: &[Group] = &[
+    Group { kind: STORE_IMPORT, text: || (tr!("upload-queue"), tr!("store-wizard-failed"), None), dismiss: true },
     Group {
         kind: db::incidents::KIND,
         text: || (tr!("server-issues-server"), tr!("server-issues-server-blurb"), None),

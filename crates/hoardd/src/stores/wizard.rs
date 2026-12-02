@@ -4,7 +4,7 @@ use rusqlite::{Connection, OptionalExtension};
 use serde::{Deserialize, Serialize};
 use std::{
     collections::{BTreeMap, BTreeSet},
-    sync::{LazyLock, Mutex, PoisonError},
+    sync::{Arc, LazyLock, Mutex, PoisonError, Weak},
     time::Instant,
 };
 
@@ -89,50 +89,157 @@ fn entry(c: &Connection, store: &str, id: String, title: String, receipt: Option
 #[derive(Clone, Serialize)]
 pub(crate) struct Progress {
     pub phase: String,
+    pub current: Option<String>,
+    pub items_done: usize,
+    pub items_total: usize,
     pub file: Option<String>,
     pub bytes: u64,
     pub files_done: usize,
     pub files_total: usize,
+    pub stopping: bool,
     #[serde(skip)]
     started: Instant,
     #[serde(skip)]
     activity: Instant,
+    #[serde(skip)]
+    published: Instant,
 }
-static PROGRESS: LazyLock<Mutex<BTreeMap<String, Progress>>> = LazyLock::new(|| Mutex::new(BTreeMap::new()));
-tokio::task_local! { pub(crate) static STORE: String; }
-pub(crate) fn start(store: &str) {
+pub(crate) struct Run {
+    generation: String,
+    progress: Mutex<Progress>,
+    activity: crate::activity::Handle,
+}
+// Only queued work is owned here. The running future owns its entry, so success, errors, and cancellation all
+// remove it when the actual work has settled. Old futures cannot update or remove a newer batch's progress.
+static QUEUED: LazyLock<Mutex<BTreeMap<String, Arc<Run>>>> = LazyLock::new(|| Mutex::new(BTreeMap::new()));
+static LIVE: LazyLock<Mutex<BTreeMap<String, Weak<Run>>>> = LazyLock::new(|| Mutex::new(BTreeMap::new()));
+tokio::task_local! { pub(crate) static STORE: Arc<Run>; }
+fn make(store: &str, generation: &str, name: &str, total: usize) -> Arc<Run> {
     let now = Instant::now();
-    PROGRESS.lock().unwrap_or_else(PoisonError::into_inner).insert(
-        store.into(),
-        Progress {
+    let activity =
+        crate::activity::start("store_import", format!("{name} · {}", crate::i18n::tr!("upload-queue")), None);
+    activity.stop_at(Some(format!("/api/admin/stores/{store}/pause")));
+    let run = Arc::new(Run {
+        generation: generation.into(),
+        activity,
+        progress: Mutex::new(Progress {
             phase: "catalog".into(),
+            current: None,
+            items_done: 0,
+            items_total: total,
             file: None,
             bytes: 0,
             files_done: 0,
             files_total: 0,
+            stopping: false,
             started: now,
             activity: now,
-        },
+            published: now,
+        }),
+    });
+    LIVE.lock().unwrap_or_else(PoisonError::into_inner).insert(store.into(), Arc::downgrade(&run));
+    run
+}
+pub(crate) fn queued(store: &str, generation: &str, name: &str, total: usize) {
+    let run = make(store, generation, name, total);
+    run.activity.queued(true);
+    publish(&run, &run.progress.lock().unwrap_or_else(PoisonError::into_inner));
+    QUEUED.lock().unwrap_or_else(PoisonError::into_inner).insert(store.into(), run);
+}
+pub(crate) fn begin(store: &str, generation: &str, name: &str, total: usize) -> Arc<Run> {
+    let run = QUEUED
+        .lock()
+        .unwrap_or_else(PoisonError::into_inner)
+        .remove(store)
+        .filter(|r| r.generation == generation)
+        .unwrap_or_else(|| make(store, generation, name, total));
+    run.activity.queued(false);
+    publish(&run, &run.progress.lock().unwrap_or_else(PoisonError::into_inner));
+    run
+}
+pub(crate) fn cancel(store: &str) {
+    QUEUED.lock().unwrap_or_else(PoisonError::into_inner).remove(store);
+    let run = LIVE.lock().unwrap_or_else(PoisonError::into_inner).get(store).and_then(Weak::upgrade);
+    if let Some(run) = run {
+        let mut p = run.progress.lock().unwrap_or_else(PoisonError::into_inner);
+        p.stopping = true;
+        run.activity.stop_at(None);
+        publish(&run, &p);
+    }
+}
+fn publish(run: &Run, p: &Progress) {
+    use crate::i18n::tr;
+    let phase = if p.stopping {
+        tr!("maintenance-stopping")
+    } else {
+        match p.phase.as_str() {
+            "catalog" | "manifest" => tr!("store-phase-catalog"),
+            "inspect" | "checksum" => tr!("store-phase-inspect"),
+            "extract" => tr!("store-phase-extract"),
+            "handoff" => tr!("activity-queued"),
+            _ => tr!("store-phase-download"),
+        }
+    };
+    let mut detail = vec![tr!("store-import-items", done = p.items_done, total = p.items_total), phase];
+    if let Some(item) = &p.current {
+        detail.push(item.clone());
+    }
+    if let Some(file) = &p.file {
+        detail.push(file.clone());
+    }
+    if p.bytes > 0 {
+        detail.push(crate::maintenance::human_bytes(p.bytes));
+    }
+    if p.files_total > 0 {
+        detail.push(tr!("upload-files-of", done = p.files_done, total = p.files_total));
+    }
+    run.activity.detail(detail.join(" · "));
+    // Files describe the current item's download, not completed imports. Leave unknown phases indeterminate.
+    run.activity.fraction(
+        (!p.stopping && p.phase == "download" && p.files_total > 0).then(|| p.files_done as f32 / p.files_total as f32),
     );
 }
 pub(crate) fn update(f: impl FnOnce(&mut Progress)) {
-    let _ = STORE.try_with(|store| {
-        if let Some(p) = PROGRESS.lock().unwrap_or_else(PoisonError::into_inner).get_mut(store) {
-            f(p);
-            p.activity = Instant::now();
+    let _ = STORE.try_with(|run| {
+        let mut p = run.progress.lock().unwrap_or_else(PoisonError::into_inner);
+        f(&mut p);
+        p.activity = Instant::now();
+        if p.published.elapsed() >= std::time::Duration::from_millis(250) {
+            publish(run, &p);
+            p.published = Instant::now();
         }
     });
 }
+pub(crate) fn flush() {
+    let _ = STORE.try_with(|run| publish(run, &run.progress.lock().unwrap_or_else(PoisonError::into_inner)));
+}
+pub(crate) fn item(title: &str, index: usize) {
+    update(|p| {
+        p.current = Some(title.into());
+        p.items_done = index;
+        p.file = None;
+        p.files_done = 0;
+        p.files_total = 0;
+        p.phase = "manifest".into();
+    });
+    flush();
+}
+pub(crate) fn item_done(done: usize) {
+    update(|p| p.items_done = done);
+    flush();
+}
 pub(crate) fn phase(phase: &str) {
     update(|p| p.phase = phase.into());
+    flush();
 }
 pub(crate) fn bytes(n: usize) {
     update(|p| p.bytes += n as u64);
 }
 pub(crate) fn view(store: &str) -> serde_json::Value {
-    let all = PROGRESS.lock().unwrap_or_else(PoisonError::into_inner);
-    let Some(p) = all.get(store) else { return serde_json::Value::Null };
-    let mut value = serde_json::to_value(p).unwrap_or_default();
+    let run = LIVE.lock().unwrap_or_else(PoisonError::into_inner).get(store).and_then(Weak::upgrade);
+    let Some(run) = run else { return serde_json::Value::Null };
+    let p = run.progress.lock().unwrap_or_else(PoisonError::into_inner);
+    let mut value = serde_json::to_value(&*p).unwrap_or_default();
     value["elapsed"] = p.started.elapsed().as_secs().into();
     value["idle"] = p.activity.elapsed().as_secs().into();
     value
@@ -179,12 +286,119 @@ pub(crate) struct Outcome {
     pub id: String,
     pub title: String,
     pub state: String,
+    #[serde(default)]
+    pub problem: Option<String>,
+}
+
+/// Provider errors may contain paths or addresses. Never retain signed download URLs in status or activity.
+pub(crate) fn problem(error: &anyhow::Error) -> String {
+    static URL: LazyLock<regex::Regex> = LazyLock::new(|| regex::Regex::new(r"https?://[^\s]+").expect("URL pattern"));
+    let message = crate::recent_log::scrub(&format!("{error:#}"));
+    URL.replace_all(&message, "[store address]").chars().take(1500).collect()
+}
+
+/// Persist actionable store failures independently of the last batch's status. Success clears only that item.
+pub(crate) async fn report(state: &crate::AppState, store: &str, id: &str, title: &str, problem: Option<&str>) {
+    let subject = format!("{store} / {id}");
+    let message = problem.map(|p| format!("{title}: {p}"));
+    let result = crate::db::call(&state.pool, move |c| {
+        if let Some(message) = message {
+            crate::issues::record(
+                c,
+                crate::issues::STORE_IMPORT,
+                crate::issues::At { subject: &subject, ..Default::default() },
+                &message,
+            )?;
+        } else {
+            c.execute(
+                "DELETE FROM issues WHERE kind=?1 AND subject=?2 AND pack_id IS NULL AND location_id IS NULL",
+                rusqlite::params![crate::issues::STORE_IMPORT, subject],
+            )?;
+        }
+        Ok(())
+    })
+    .await;
+    if let Err(error) = result {
+        tracing::warn!(server_issue=true, error=%error, "couldn't record store import result");
+    }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
     use serde_json::json;
+    fn activity_for(name: &str) -> Vec<crate::activity::Entry> {
+        crate::activity::snapshot().into_iter().filter(|e| e.label.starts_with(name)).collect()
+    }
+    #[tokio::test]
+    async fn queued_import_becomes_running_and_cancel_waits_for_cleanup() {
+        let name = "lifecycle-test";
+        queued(name, "one", name, 2);
+        let entry = activity_for(name).remove(0);
+        assert_eq!(entry.state, "queued");
+        let run = begin(name, "one", name, 2);
+        assert_eq!(activity_for(name)[0].id, entry.id);
+        assert_eq!(activity_for(name)[0].state, "running");
+        STORE
+            .scope(Arc::clone(&run), async {
+                item("First", 0);
+                update(|p| {
+                    p.phase = "download".into();
+                    p.file = Some("first.uasset".into());
+                    p.files_done = 1;
+                    p.files_total = 2;
+                });
+                bytes(123);
+                flush();
+                assert_eq!(activity_for(name)[0].progress, Some(0.5));
+                item("Second", 1);
+                assert_eq!(view(name)["file"], serde_json::Value::Null);
+                assert_eq!(view(name)["bytes"], 123);
+                assert_eq!(view(name)["items_done"], 1);
+                assert_eq!(activity_for(name)[0].progress, None);
+            })
+            .await;
+        cancel(name);
+        assert_eq!(view(name)["stopping"], true);
+        assert!(activity_for(name)[0].stop.is_none());
+        queued(name, "two", name, 3);
+        STORE
+            .scope(Arc::clone(&run), async {
+                bytes(999);
+            })
+            .await;
+        assert_eq!(view(name)["bytes"], 0, "old cleanup must not change the next batch");
+        drop(run);
+        assert_eq!(activity_for(name).len(), 1);
+        cancel(name);
+        assert!(activity_for(name).is_empty());
+        assert!(view(name).is_null());
+    }
+    #[tokio::test]
+    async fn failed_import_drops_activity_and_live_progress() {
+        let name = "failed-activity-test";
+        let result: Result<()> = STORE
+            .scope(begin(name, "one", name, 1), async {
+                phase("extract");
+                anyhow::bail!("bad archive")
+            })
+            .await;
+        assert!(result.is_err());
+        assert!(activity_for(name).is_empty());
+        assert!(view(name).is_null());
+    }
+    #[test]
+    fn failure_details_keep_cause_but_remove_credentials() {
+        let text = problem(&anyhow::anyhow!(
+            "download failed https://example.test/file?signature=secret-value token=private-value"
+        ));
+        assert!(text.contains("download failed"));
+        assert!(!text.contains("secret-value"));
+        assert!(!text.contains("private-value"));
+        assert!(!text.contains("example.test"));
+        let old: Outcome = serde_json::from_value(json!({"id":"a","title":"A","state":"failed"})).unwrap();
+        assert!(old.problem.is_none());
+    }
     #[test]
     fn selection_requires_explicit_items_and_force_is_a_subset() {
         assert!(Selection::default().validate().is_err());
@@ -240,9 +454,9 @@ mod tests {
     }
     #[tokio::test]
     async fn progress_is_scoped_to_its_store_and_does_not_write_to_sqlite() {
-        start("progress-test");
+        let run = begin("progress-test", "one", "Test", 2);
         STORE
-            .scope("progress-test".into(), async {
+            .scope(Arc::clone(&run), async {
                 phase("inspect");
                 bytes(123);
             })

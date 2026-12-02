@@ -3756,4 +3756,5 @@ store-phase-extract = Arşiv açılıyor…
 store-wizard-failed = İçe aktarma tamamlanamadı. Bağlantıyı denetleyin veya yeniden oturum açın.
 news-store-import-title = { store-wizard-open }
 news-store-import-body = { store-wizard-help }
-store-wizard-progress = { $bytes } KiB · { $seconds } s · { $files } / { $total }
+store-wizard-progress = { $bytes } · { $seconds } · { upload-files-of }
+store-import-items = Öğeler: { $done } / { $total }

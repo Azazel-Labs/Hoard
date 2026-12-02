@@ -456,15 +456,19 @@ ever reads uploads with their format forced (no playlists or concat scripts), lo
 limit. The packs page shows its state.
 
 **Activity.** The pulse icon in the portal's header counts what's running in the background; hover or click it for
-the list (ingests with file counts, tagging, conversions, zips being streamed, the ffmpeg download), with progress
-and the queued jobs behind them. `GET /api/activity` returns the same.
+the list: store imports, ingestion, tagging, conversions, near-copy matching, streamed zips, and tool downloads,
+with progress and queued jobs. Store imports show the current item and file, downloaded bytes, and separate item
+and file counts. Work waiting for the external Unreal worker is grouped by pack and labeled as waiting; Hoard
+does not infer whether a remote editor is running. `GET /api/activity` returns the same; activity IDs are strings.
 
 Imports, folder scans and moves between locations go first; AI tagging, similar-looks and sound fingerprints, search
 embeddings and store lookups wait behind everything else. With more than one background worker, one is always kept
 free of those, so a big pack's AI tagging never holds up the next import. An admin can stop work from the list: the ×
 takes a waiting job off the queue, or stops background work like AI tagging after what it's doing now (its pack keeps
-what it got). Imports can't be stopped there (delete the pack instead). "Stop all AI tagging" clears it all at once
-after a big import.
+what it got). Store downloads can be canceled there and stay listed as stopping until cleanup finishes. Packs
+already handed to ingestion keep processing; delete the pack to stop its ingestion. "Stop all AI tagging" clears
+it all at once after a big import. Store item failures and their reasons remain in Settings → Issues → Imports
+until dismissed or resolved by a successful retry; retrying a store item requires selecting it in the import wizard.
 
 The portal has light, dark and "match system" themes (the switch beside it), remembered per browser.
 

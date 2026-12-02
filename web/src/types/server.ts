@@ -634,7 +634,7 @@ export interface SettingsPatch {
 
 /** Background work the server is doing (see `GET /api/activity`). */
 export interface ActivityItem {
-  id: number
+  id: string | number
   kind: string
   label: string
   detail?: string

@@ -264,7 +264,7 @@ const win = useVirtualGrid({ scroller: mainEl, grid: gridEl, count: () => slots.
 watch([win.start, win.end], scrolled)
 
 const appEl = ref<HTMLElement | null>(null)
-const { isNarrow, detailDrag, fit, startResize, resizeBy, appStyle } = usePanelFit({
+const { isNarrow, detailDrag, fit, startResize, resizeBy, holdPanel, appStyle } = usePanelFit({
   app: appEl,
   side: sideEl,
   main: mainEl,
@@ -1320,7 +1320,7 @@ const commands = computed<Command[]>(() => {
           <label class="size" :title="t('app-tile-size')">
             <span class="visually-hidden">{{ t('app-tile-size') }}</span>
             <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><rect x="2" y="2" width="5" height="5" rx="1" fill="currentColor" /><rect x="9" y="2" width="5" height="5" rx="1" fill="currentColor" /><rect x="2" y="9" width="5" height="5" rx="1" fill="currentColor" /><rect x="9" y="9" width="5" height="5" rx="1" fill="currentColor" /></svg>
-            <input v-model.number="prefs.tile" type="range" min="112" max="280" step="4" />
+            <input v-model.number="prefs.tile" type="range" min="112" max="280" step="4" @pointerdown="holdPanel" />
             <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="1.5" fill="currentColor" /></svg>
           </label>
           <div class="sort">

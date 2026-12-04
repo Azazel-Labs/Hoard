@@ -5279,6 +5279,14 @@ translation = "Salinan jauh di penjelajah mesh"
 source = "Detailed models come as simpler copies the server makes on the fly, so more of a search shows sooner. Picking one loads it in full if it’s small enough; a bigger one has a button for that."
 translation = "Model yang detail datang sebagai salinan lebih sederhana yang dibuat server saat itu juga, agar lebih banyak hasil pencarian tampil lebih cepat. Model yang dipilih dimuat penuh jika cukup kecil; yang lebih besar punya tombol untuk itu."
 
+[messages.experiment-tile-spin]
+source = "Turn tiles under the pointer"
+translation = "Putar ubin di bawah penunjuk"
+
+[messages.experiment-tile-spin-what]
+source = "Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes."
+translation = "Diamkan penunjuk sebentar di ubin model atau material, lalu gerakkan melintang: model atau bolanya berputar mengikutinya."
+
 [messages.experiments-none]
 source = "Nothing to try just now."
 translation = "Belum ada yang bisa dicoba saat ini."

@@ -5248,6 +5248,14 @@ translation = "Bản sao xa trong trình khám phá lưới"
 source = "Detailed models come as simpler copies the server makes on the fly, so more of a search shows sooner. Picking one loads it in full if it’s small enough; a bigger one has a button for that."
 translation = "Mô hình chi tiết đến dưới dạng bản sao đơn giản hơn do máy chủ tạo ngay lúc đó, nên nhiều kết quả tìm kiếm hiện ra sớm hơn. Mô hình được chọn sẽ tải đầy đủ nếu đủ nhỏ; mô hình lớn hơn có nút để làm việc đó."
 
+[messages.experiment-tile-spin]
+source = "Turn tiles under the pointer"
+translation = "Xoay ô dưới con trỏ"
+
+[messages.experiment-tile-spin-what]
+source = "Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes."
+translation = "Đặt con trỏ lên ô của một mô hình hoặc chất liệu một lúc rồi kéo ngang: mô hình hoặc quả cầu sẽ xoay theo."
+
 [messages.experiments-none]
 source = "Nothing to try just now."
 translation = "Hiện chưa có gì để thử."

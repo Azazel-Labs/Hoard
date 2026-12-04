@@ -5392,6 +5392,14 @@ translation = "Cópias distantes no explorador de malhas"
 source = "Detailed models come as simpler copies the server makes on the fly, so more of a search shows sooner. Picking one loads it in full if it’s small enough; a bigger one has a button for that."
 translation = "Os modelos detalhados chegam como cópias mais simples que o servidor cria no momento, para que mais de uma pesquisa apareça mais cedo. Um modelo escolhido carrega por inteiro se for suficientemente pequeno; um maior tem um botão para isso."
 
+[messages.experiment-tile-spin]
+source = "Turn tiles under the pointer"
+translation = "Rodar os mosaicos sob o ponteiro"
+
+[messages.experiment-tile-spin-what]
+source = "Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes."
+translation = "Deixe o ponteiro um instante sobre o mosaico de um modelo ou material e depois mova-o para o lado: o modelo ou a esfera roda com ele."
+
 [messages.experiments-none]
 source = "Nothing to try just now."
 translation = "Nada para experimentar de momento."

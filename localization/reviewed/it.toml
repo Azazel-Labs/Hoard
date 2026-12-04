@@ -5400,6 +5400,14 @@ translation = "Copie lontane nell’esploratore di mesh"
 source = "Detailed models come as simpler copies the server makes on the fly, so more of a search shows sooner. Picking one loads it in full if it’s small enough; a bigger one has a button for that."
 translation = "I modelli dettagliati arrivano come copie più semplici che il server crea al volo, così una parte maggiore di una ricerca appare prima. Un modello selezionato si carica per intero se è abbastanza piccolo; uno più grande ha un pulsante apposito."
 
+[messages.experiment-tile-spin]
+source = "Turn tiles under the pointer"
+translation = "Ruotare i riquadri sotto il puntatore"
+
+[messages.experiment-tile-spin-what]
+source = "Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes."
+translation = "Lascia il puntatore per un attimo sul riquadro di un modello o materiale, poi spostalo: il modello o la sfera ruota insieme."
+
 [messages.experiments-none]
 source = "Nothing to try just now."
 translation = "Al momento non c’è niente da provare."

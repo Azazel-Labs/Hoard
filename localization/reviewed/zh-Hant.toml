@@ -5254,6 +5254,14 @@ translation = "網格瀏覽器中的遠景副本"
 source = "Detailed models come as simpler copies the server makes on the fly, so more of a search shows sooner. Picking one loads it in full if it’s small enough; a bigger one has a button for that."
 translation = "細節豐富的模型會以伺服器即時產生的簡化副本送達，讓搜尋結果更多、更快地顯示。選取的模型若夠小會完整載入；較大的模型則提供按鈕來載入。"
 
+[messages.experiment-tile-spin]
+source = "Turn tiles under the pointer"
+translation = "指標下的圖塊會轉動"
+
+[messages.experiment-tile-spin-what]
+source = "Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes."
+translation = "把指標在模型或材質的圖塊上停一下，再橫向移動：模型或球體會隨之轉動。"
+
 [messages.experiments-none]
 source = "Nothing to try just now."
 translation = "目前沒有可試用的功能。"

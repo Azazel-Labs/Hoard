@@ -5392,6 +5392,14 @@ translation = "Còpies llunyanes a l’explorador de malles"
 source = "Detailed models come as simpler copies the server makes on the fly, so more of a search shows sooner. Picking one loads it in full if it’s small enough; a bigger one has a button for that."
 translation = "Els models detallats arriben com a còpies més simples que el servidor fa al moment, perquè es vegi abans més part d’una cerca. Si en trieu un, es carrega sencer si és prou petit; un de més gran té un botó per fer-ho."
 
+[messages.experiment-tile-spin]
+source = "Turn tiles under the pointer"
+translation = "Girar les fitxes sota el punter"
+
+[messages.experiment-tile-spin-what]
+source = "Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes."
+translation = "Deixa el punter un moment sobre la fitxa d’un model o material i mou-lo d’un costat a l’altre: el model o l’esfera gira mentre avança."
+
 [messages.experiments-none]
 source = "Nothing to try just now."
 translation = "Ara mateix no hi ha res per provar."

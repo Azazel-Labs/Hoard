@@ -5464,6 +5464,14 @@ translation = "Vzdálené kopie v průzkumníku sítí"
 source = "Detailed models come as simpler copies the server makes on the fly, so more of a search shows sooner. Picking one loads it in full if it’s small enough; a bigger one has a button for that."
 translation = "Podrobné modely přicházejí jako jednodušší kopie, které server vytváří za běhu, takže se z hledání ukáže víc a dřív. Vybraný model se načte celý, pokud je dost malý; větší má na to tlačítko."
 
+[messages.experiment-tile-spin]
+source = "Turn tiles under the pointer"
+translation = "Otáčet dlaždice pod ukazatelem"
+
+[messages.experiment-tile-spin-what]
+source = "Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes."
+translation = "Nech ukazatel chvíli na dlaždici modelu nebo materiálu a pak s ním přejeď: model nebo koule se otáčí s ním."
+
 [messages.experiments-none]
 source = "Nothing to try just now."
 translation = "Teď tu není nic k vyzkoušení."

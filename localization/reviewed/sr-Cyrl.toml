@@ -5443,6 +5443,14 @@ translation = "Удаљене копије у истраживачу мрежа"
 source = "Detailed models come as simpler copies the server makes on the fly, so more of a search shows sooner. Picking one loads it in full if it’s small enough; a bigger one has a button for that."
 translation = "Детаљни модели стижу као једноставније копије које сервер прави у ходу, па се више резултата претраге појави раније. Изабрани модел се учита цео ако је довољно мали; већи има дугме за то."
 
+[messages.experiment-tile-spin]
+source = "Turn tiles under the pointer"
+translation = "Окрећи плочице испод показивача"
+
+[messages.experiment-tile-spin-what]
+source = "Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes."
+translation = "Задржи показивач тренутак на плочици модела или материјала, па га помери преко ње: модел или кугла се окреће за њим."
+
 [messages.experiments-none]
 source = "Nothing to try just now."
 translation = "Тренутно нема ничега за испробавање."

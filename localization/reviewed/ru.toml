@@ -5510,6 +5510,14 @@ translation = "Дальние копии в обозревателе мешей"
 source = "Detailed models come as simpler copies the server makes on the fly, so more of a search shows sooner. Picking one loads it in full if it’s small enough; a bigger one has a button for that."
 translation = "Детальные модели приходят как упрощённые копии, которые сервер делает на лету, поэтому больше результатов поиска появляется быстрее. Выбранная модель загружается целиком, если она достаточно мала; у большой для этого есть кнопка."
 
+[messages.experiment-tile-spin]
+source = "Turn tiles under the pointer"
+translation = "Вращать плитки под указателем"
+
+[messages.experiment-tile-spin-what]
+source = "Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes."
+translation = "Задержите указатель на плитке модели или материала, а затем проведите по ней: модель или шар поворачивается следом."
+
 [messages.experiments-none]
 source = "Nothing to try just now."
 translation = "Сейчас пробовать нечего."

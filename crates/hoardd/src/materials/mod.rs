@@ -507,7 +507,7 @@ fn sphere(
     f: &Found,
     size: u32,
 ) -> Result<Option<image::RgbaImage>> {
-    use hoard_render::sphere::{Alpha, Factors, Maps, Packed, render_sphere};
+    use hoard_render::sphere::render_sphere;
     // The first map of each role that has a thumbnail (they're ordered largest first).
     let mut by_role: HashMap<Role, image::RgbaImage> = HashMap::new();
     for (i, role, _) in &f.maps {
@@ -523,10 +523,20 @@ fn sphere(
             Err(e) => tracing::debug!(map = %textures[*i].path, error = %e, "unreadable map thumbnail"),
         }
     }
-    if by_role.is_empty() && f.look.is_none() {
-        return Ok(None);
+    Ok(sphere_maps(by_role, f.look.as_ref()).map(|maps| render_sphere(&maps, size)))
+}
+
+/// The maps a sphere is shaded with: the first image of each role, and how an engine's material says to draw them.
+/// None when there's nothing to shade it with.
+fn sphere_maps(
+    mut by_role: HashMap<Role, image::RgbaImage>,
+    look: Option<&MaterialLook>,
+) -> Option<hoard_render::sphere::Maps> {
+    use hoard_render::sphere::{Alpha, Factors, Maps, Packed};
+    if by_role.is_empty() && look.is_none() {
+        return None;
     }
-    let factors = f.look.as_ref().map_or_else(Factors::default, |l| Factors {
+    let factors = look.map_or_else(Factors::default, |l| Factors {
         base_color: l.base_color,
         metallic: l.metallic,
         roughness: l.roughness,
@@ -569,7 +579,7 @@ fn sphere(
         packed,
         factors,
     };
-    Ok(Some(render_sphere(&maps, size)))
+    Some(maps)
 }
 
 /// One material with its maps, for an asset's detail.
@@ -675,6 +685,30 @@ pub(crate) fn run_job(state: &AppState, rt: &Handle, pack_id: &str) -> Result<()
     let n = detect_pack(state, rt, &mut conn, pack_id)?;
     tracing::info!(pack = pack_id, materials = n, "materials found");
     Ok(())
+}
+
+/// A material's sphere turning once, as a WebP sheet (see [`hoard_render::sphere::render_sphere_turntable`]), from
+/// its maps' thumbnails, as its own thumbnail is drawn. `maps` are each map's role and thumbnail bytes, largest
+/// first. None when there's nothing to shade it with.
+pub(crate) fn turntable_sheet(
+    maps: &[(String, Vec<u8>)],
+    look: Option<&MaterialLook>,
+    cell: u32,
+) -> Result<Option<Vec<u8>>> {
+    let mut by_role: HashMap<Role, image::RgbaImage> = HashMap::new();
+    for (role, bytes) in maps {
+        let Some(role) = Role::parse(role) else { continue };
+        if by_role.contains_key(&role) {
+            continue;
+        }
+        if let Ok(img) = image::load_from_memory(bytes) {
+            by_role.insert(role, img.to_rgba8());
+        }
+    }
+    let Some(maps) = sphere_maps(by_role, look) else { return Ok(None) };
+    let sheet = hoard_render::sphere::render_sphere_turntable(&maps, cell);
+    // Lossy, like the sphere's thumbnail: a surface's grain doesn't keep exactly and would weigh a lot.
+    Ok(Some(crate::analyze::thumb_bytes(&sheet, false)?))
 }
 
 #[cfg(test)]

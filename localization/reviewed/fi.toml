@@ -8647,6 +8647,30 @@ translation = "Taivas, Minttu, Aprikoosi ja Sitruuna liittyvät vaaleisiin teemo
 source = "Ten light and ten dark themes"
 translation = "Kymmenen vaaleaa ja kymmenen tummaa teemaa"
 
+[messages.news-tile-spin-body]
+source = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes."""
+translation = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+Pidä osoitinta hetki mallin tai materiaalin ruudun päällä ja liikuta sitä sitten sivulle: malli tai pallo kääntyy mukana."""
+
+[messages.news-tile-spin-title]
+source = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+Turn tiles under the pointer"""
+translation = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+Käännä ruutuja osoittimen alla"""
+
 [messages.news-tiles-move-body]
 source = "Animations and animated pictures on the library tiles can play all the time, not only under the pointer."
 translation = "Kirjaston ruutujen animaatiot ja animoidut kuvat voivat toistua koko ajan, ei vain osoittimen alla."

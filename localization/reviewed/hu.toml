@@ -8487,6 +8487,30 @@ translation = "Az Égbolt, a Menta, a Sárgabarack és a Citrom a világos, az �
 source = "Ten light and ten dark themes"
 translation = "Tíz világos és tíz sötét téma"
 
+[messages.news-tile-spin-body]
+source = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes."""
+translation = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+Hagyd a mutatót egy pillanatig egy modell vagy anyag csempéjén, majd húzd át rajta: a modell vagy a gömb vele forog."""
+
+[messages.news-tile-spin-title]
+source = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+Turn tiles under the pointer"""
+translation = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+Csempék forgatása a mutató alatt"""
+
 [messages.news-tiles-move-body]
 source = "Animations and animated pictures on the library tiles can play all the time, not only under the pointer."
 translation = "A könyvtár csempéin az animációk és az animált képek folyamatosan is lejátszódhatnak, nem csak a mutató alatt."

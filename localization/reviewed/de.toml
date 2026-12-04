@@ -8620,6 +8620,30 @@ translation = "Himmel, Minze, Aprikose und Zitrone ergänzen die hellen Designs,
 source = "Ten light and ten dark themes"
 translation = "Zehn helle und zehn dunkle Designs"
 
+[messages.news-tile-spin-body]
+source = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes."""
+translation = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+Lass den Zeiger kurz auf der Kachel eines Modells oder Materials ruhen und bewege ihn dann darüber: Das Modell oder die Kugel dreht sich mit."""
+
+[messages.news-tile-spin-title]
+source = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+Turn tiles under the pointer"""
+translation = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+Kacheln unter dem Zeiger drehen"""
+
 [messages.news-tiles-move-body]
 source = "Animations and animated pictures on the library tiles can play all the time, not only under the pointer."
 translation = "Animationen und animierte Bilder auf den Kacheln der Bibliothek können durchgehend laufen, nicht nur unter dem Zeiger."

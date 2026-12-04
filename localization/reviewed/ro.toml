@@ -8750,6 +8750,30 @@ translation = "Sky, Mint, Apricot și Lemon se alătură temelor luminoase, iar 
 source = "Ten light and ten dark themes"
 translation = "Zece teme luminoase și zece întunecate"
 
+[messages.news-tile-spin-body]
+source = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes."""
+translation = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+Lasă cursorul o clipă pe dala unui model sau material, apoi mișcă-l peste ea: modelul sau sfera se rotește odată cu el."""
+
+[messages.news-tile-spin-title]
+source = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+Turn tiles under the pointer"""
+translation = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+Rotește dalele de sub cursor"""
+
 [messages.news-tiles-move-body]
 source = "Animations and animated pictures on the library tiles can play all the time, not only under the pointer."
 translation = "Animațiile și imaginile animate de pe dalele bibliotecii pot rula tot timpul, nu doar sub cursor."

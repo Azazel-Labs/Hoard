@@ -8415,6 +8415,30 @@ translation = "Sky, Mint, Apricot và Lemon gia nhập các chủ đề sáng, c
 source = "Ten light and ten dark themes"
 translation = "Mười chủ đề sáng và mười chủ đề tối"
 
+[messages.news-tile-spin-body]
+source = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes."""
+translation = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+Đặt con trỏ lên ô của một mô hình hoặc chất liệu một lúc rồi kéo ngang: mô hình hoặc quả cầu sẽ xoay theo."""
+
+[messages.news-tile-spin-title]
+source = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+Turn tiles under the pointer"""
+translation = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+Xoay ô dưới con trỏ"""
+
 [messages.news-tiles-move-body]
 source = "Animations and animated pictures on the library tiles can play all the time, not only under the pointer."
 translation = "Hoạt ảnh và ảnh động trên các ô thư viện có thể phát mọi lúc, không chỉ khi con trỏ ở trên."

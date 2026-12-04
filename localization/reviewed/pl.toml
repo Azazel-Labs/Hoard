@@ -8781,6 +8781,30 @@ translation = "Do jasnych motywów dołączają Niebo, Mięta, Morela i Cytryna,
 source = "Ten light and ten dark themes"
 translation = "Dziesięć jasnych i dziesięć ciemnych motywów"
 
+[messages.news-tile-spin-body]
+source = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes."""
+translation = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+Przytrzymaj chwilę wskaźnik na kafelku modelu lub materiału, a potem przesuń go w bok: model lub kula obraca się razem z nim."""
+
+[messages.news-tile-spin-title]
+source = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+Turn tiles under the pointer"""
+translation = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+Obracanie kafelków pod wskaźnikiem"""
+
 [messages.news-tiles-move-body]
 source = "Animations and animated pictures on the library tiles can play all the time, not only under the pointer."
 translation = "Animacje i animowane obrazki na kafelkach biblioteki mogą odtwarzać się cały czas, nie tylko pod kursorem."

@@ -8409,6 +8409,30 @@ translation = "밝은 테마에 스카이, 민트, 애프리콧, 레몬이, 어�
 source = "Ten light and ten dark themes"
 translation = "밝은 테마 10개와 어두운 테마 10개"
 
+[messages.news-tile-spin-body]
+source = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes."""
+translation = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+모델이나 재질 타일에 포인터를 잠시 올려 둔 뒤 가로로 움직이면 모델이나 구가 따라 돕니다."""
+
+[messages.news-tile-spin-title]
+source = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+Turn tiles under the pointer"""
+translation = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+포인터 아래 타일 돌리기"""
+
 [messages.news-tiles-move-body]
 source = "Animations and animated pictures on the library tiles can play all the time, not only under the pointer."
 translation = "라이브러리 타일의 애니메이션과 움직이는 그림을 포인터를 올리지 않아도 항상 재생할 수 있습니다."

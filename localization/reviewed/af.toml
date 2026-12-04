@@ -8620,6 +8620,30 @@ translation = "Lug, Kruisement, Appelkoos en Suurlemoen sluit by die ligte temas
 source = "Ten light and ten dark themes"
 translation = "Tien ligte en tien donker temas"
 
+[messages.news-tile-spin-body]
+source = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes."""
+translation = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+Laat die wyser ’n oomblik op ’n model of materiaal se teël rus en skuif dit dan oor: die model of bol draai saam."""
+
+[messages.news-tile-spin-title]
+source = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+Turn tiles under the pointer"""
+translation = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+Draai teëls onder die wyser"""
+
 [messages.news-tiles-move-body]
 source = "Animations and animated pictures on the library tiles can play all the time, not only under the pointer."
 translation = "Animasies en geanimeerde prente op die biblioteekteëls kan heeltyd speel, nie net onder die wyser nie."

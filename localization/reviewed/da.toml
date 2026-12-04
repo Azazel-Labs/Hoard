@@ -8624,6 +8624,30 @@ translation = "Himmel, Mynte, Abrikos og Citron slutter sig til de lyse temaer o
 source = "Ten light and ten dark themes"
 translation = "Ti lyse og ti mørke temaer"
 
+[messages.news-tile-spin-body]
+source = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes."""
+translation = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+Hold markøren et øjeblik på en models eller et materiales flise, og før den så hen over: modellen eller kuglen drejer med."""
+
+[messages.news-tile-spin-title]
+source = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+Turn tiles under the pointer"""
+translation = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+Drej fliser under markøren"""
+
 [messages.news-tiles-move-body]
 source = "Animations and animated pictures on the library tiles can play all the time, not only under the pointer."
 translation = "Animationer og animerede billeder på bibliotekets felter kan afspilles hele tiden, ikke kun under markøren."

@@ -8631,6 +8631,30 @@ translation = "Cielo, Menta, Albicocca e Limone si aggiungono ai temi chiari, Me
 source = "Ten light and ten dark themes"
 translation = "Dieci temi chiari e dieci scuri"
 
+[messages.news-tile-spin-body]
+source = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes."""
+translation = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+Lascia il puntatore per un attimo sul riquadro di un modello o materiale, poi spostalo: il modello o la sfera ruota insieme."""
+
+[messages.news-tile-spin-title]
+source = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+Turn tiles under the pointer"""
+translation = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+Ruotare i riquadri sotto il puntatore"""
+
 [messages.news-tiles-move-body]
 source = "Animations and animated pictures on the library tiles can play all the time, not only under the pointer."
 translation = "Le animazioni e le immagini animate nei riquadri della libreria possono essere riprodotte sempre, non solo sotto il puntatore."

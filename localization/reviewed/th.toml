@@ -8418,6 +8418,30 @@ translation = "Sky, Mint, Apricot และ Lemon มาร่วมกับธ
 source = "Ten light and ten dark themes"
 translation = "ธีมสว่างสิบแบบและธีมมืดสิบแบบ"
 
+[messages.news-tile-spin-body]
+source = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes."""
+translation = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+วางตัวชี้บนไทล์ของโมเดลหรือวัสดุสักครู่ แล้วเลื่อนผ่าน โมเดลหรือทรงกลมจะหมุนตามไป"""
+
+[messages.news-tile-spin-title]
+source = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+Turn tiles under the pointer"""
+translation = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+หมุนไทล์ใต้ตัวชี้"""
+
 [messages.news-tiles-move-body]
 source = "Animations and animated pictures on the library tiles can play all the time, not only under the pointer."
 translation = "แอนิเมชันและภาพเคลื่อนไหวบนไทล์ในคลังเล่นได้ตลอดเวลา ไม่ใช่แค่ตอนที่ตัวชี้อยู่เหนือภาพ"

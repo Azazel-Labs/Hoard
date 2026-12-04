@@ -8429,6 +8429,30 @@ translation = "ライトテーマに Sky、Mint、Apricot、Lemon、ダークテ
 source = "Ten light and ten dark themes"
 translation = "ライトテーマとダークテーマが 10 種類ずつ"
 
+[messages.news-tile-spin-body]
+source = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes."""
+translation = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+モデルやマテリアルのタイルにポインターを少し置いてから横に動かすと、モデルや球がそれに合わせて回ります。"""
+
+[messages.news-tile-spin-title]
+source = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+Turn tiles under the pointer"""
+translation = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+ポインターの下でタイルを回す"""
+
 [messages.news-tiles-move-body]
 source = "Animations and animated pictures on the library tiles can play all the time, not only under the pointer."
 translation = "ライブラリのタイルのアニメーションやアニメーション画像を、ポインターを重ねていなくても常に再生できます。"

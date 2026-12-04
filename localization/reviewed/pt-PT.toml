@@ -8627,6 +8627,30 @@ translation = "Céu, Menta, Alperce e Limão juntam-se aos temas claros e Meia-n
 source = "Ten light and ten dark themes"
 translation = "Dez temas claros e dez escuros"
 
+[messages.news-tile-spin-body]
+source = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes."""
+translation = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+Deixe o ponteiro um instante sobre o mosaico de um modelo ou material e depois mova-o para o lado: o modelo ou a esfera roda com ele."""
+
+[messages.news-tile-spin-title]
+source = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+Turn tiles under the pointer"""
+translation = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+Rodar os mosaicos sob o ponteiro"""
+
 [messages.news-tiles-move-body]
 source = "Animations and animated pictures on the library tiles can play all the time, not only under the pointer."
 translation = "As animações e imagens animadas nos mosaicos da biblioteca podem ser reproduzidas sempre, não só por baixo do ponteiro."

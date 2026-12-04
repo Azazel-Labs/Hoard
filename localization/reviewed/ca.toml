@@ -8624,6 +8624,30 @@ translation = "Cel, Menta, Albercoc i Llimona s’afegeixen als temes clars, i M
 source = "Ten light and ten dark themes"
 translation = "Deu temes clars i deu de foscos"
 
+[messages.news-tile-spin-body]
+source = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes."""
+translation = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+Deixa el punter un moment sobre la fitxa d’un model o material i mou-lo d’un costat a l’altre: el model o l’esfera gira mentre avança."""
+
+[messages.news-tile-spin-title]
+source = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+Turn tiles under the pointer"""
+translation = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+Girar les fitxes sota el punter"""
+
 [messages.news-tiles-move-body]
 source = "Animations and animated pictures on the library tiles can play all the time, not only under the pointer."
 translation = "Les animacions i les imatges animades de les miniatures de la biblioteca es poden reproduir tota l’estona, no només sota el punter."

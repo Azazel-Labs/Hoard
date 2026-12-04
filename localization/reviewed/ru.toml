@@ -8795,6 +8795,30 @@ translation = "К светлым темам добавились Sky, Mint, Apri
 source = "Ten light and ten dark themes"
 translation = "Десять светлых и десять тёмных тем"
 
+[messages.news-tile-spin-body]
+source = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes."""
+translation = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+Задержите указатель на плитке модели или материала, а затем проведите по ней: модель или шар поворачивается следом."""
+
+[messages.news-tile-spin-title]
+source = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+Turn tiles under the pointer"""
+translation = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+Вращать плитки под указателем"""
+
 [messages.news-tiles-move-body]
 source = "Animations and animated pictures on the library tiles can play all the time, not only under the pointer."
 translation = "Анимации и анимированные картинки на плитках библиотеки могут проигрываться всё время, а не только под указателем."

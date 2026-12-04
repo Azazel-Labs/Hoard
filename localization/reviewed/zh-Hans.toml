@@ -8429,6 +8429,30 @@ translation = "浅色主题新增 Sky、Mint、Apricot 和 Lemon，深色主题�
 source = "Ten light and ten dark themes"
 translation = "十款浅色和十款深色主题"
 
+[messages.news-tile-spin-body]
+source = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes."""
+translation = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+把指针在模型或材质的图块上停一下，再横向移动：模型或球体会随之转动。"""
+
+[messages.news-tile-spin-title]
+source = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+Turn tiles under the pointer"""
+translation = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+指针下的图块会转动"""
+
 [messages.news-tiles-move-body]
 source = "Animations and animated pictures on the library tiles can play all the time, not only under the pointer."
 translation = "资源库图块上的动画和动图可以始终播放，而不仅在指针悬停时。"

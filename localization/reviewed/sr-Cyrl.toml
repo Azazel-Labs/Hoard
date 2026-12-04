@@ -8686,6 +8686,30 @@ translation = "Светлим темама придружују се Sky, Mint, 
 source = "Ten light and ten dark themes"
 translation = "Десет светлих и десет тамних тема"
 
+[messages.news-tile-spin-body]
+source = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes."""
+translation = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+Задржи показивач тренутак на плочици модела или материјала, па га помери преко ње: модел или кугла се окреће за њим."""
+
+[messages.news-tile-spin-title]
+source = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+Turn tiles under the pointer"""
+translation = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+Окрећи плочице испод показивача"""
+
 [messages.news-tiles-move-body]
 source = "Animations and animated pictures on the library tiles can play all the time, not only under the pointer."
 translation = "Анимације и анимиране слике на плочицама библиотеке могу да се пуштају све време, не само испод показивача."

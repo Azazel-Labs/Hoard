@@ -8623,6 +8623,30 @@ translation = "Hemel, Munt, Abrikoos en Citroen komen bij de lichte thema’s en
 source = "Ten light and ten dark themes"
 translation = "Tien lichte en tien donkere thema’s"
 
+[messages.news-tile-spin-body]
+source = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes."""
+translation = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+Laat de aanwijzer even op de tegel van een model of materiaal rusten en beweeg hem dan opzij: het model of de bol draait mee."""
+
+[messages.news-tile-spin-title]
+source = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+Turn tiles under the pointer"""
+translation = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+Tegels onder de aanwijzer draaien"""
+
 [messages.news-tiles-move-body]
 source = "Animations and animated pictures on the library tiles can play all the time, not only under the pointer."
 translation = "Animaties en bewegende afbeeldingen op de tegels in de bibliotheek kunnen altijd afspelen, niet alleen onder de aanwijzer."

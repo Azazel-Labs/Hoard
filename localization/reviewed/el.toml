@@ -8665,6 +8665,30 @@ translation = "Τα Ουρανός, Μέντα, Βερίκοκο και Λεμό
 source = "Ten light and ten dark themes"
 translation = "Δέκα φωτεινά και δέκα σκοτεινά θέματα"
 
+[messages.news-tile-spin-body]
+source = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes."""
+translation = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+Αφήστε τον δείκτη λίγο πάνω στο πλακίδιο ενός μοντέλου ή υλικού και μετά σύρετέ τον κατά μήκος: το μοντέλο ή η σφαίρα γυρίζει μαζί του."""
+
+[messages.news-tile-spin-title]
+source = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+Turn tiles under the pointer"""
+translation = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+Περιστροφή πλακιδίων κάτω από τον δείκτη"""
+
 [messages.news-tiles-move-body]
 source = "Animations and animated pictures on the library tiles can play all the time, not only under the pointer."
 translation = "Τα animation και οι κινούμενες εικόνες στα πλακίδια της βιβλιοθήκης μπορούν να παίζουν συνέχεια, όχι μόνο κάτω από τον δείκτη."

@@ -1,5 +1,7 @@
-//! Optional, version-specific Unreal Editor installation from Epic's Linux development images.
+//! Optional Unreal Editor installation from Epic's Linux binary downloads or explicit development images.
 //! crane merges OCI layers before GNU tar selects the engine tree; no Docker daemon or socket is needed.
+mod epic;
+mod worker;
 use std::fs::{File, OpenOptions};
 use std::io::{Read, Seek, SeekFrom};
 use std::path::{Path, PathBuf};
@@ -16,7 +18,7 @@ use crate::tools::{self, Slot, Status};
 const REPO: &str = "ghcr.io/epicgames/unreal-engine";
 const TREE: &str = "home/ue4/UnrealEngine";
 const EDITOR: &str = "Engine/Binaries/Linux/UnrealEditor";
-pub(crate) const DEFAULT_IMAGE: &str = "5.8";
+pub(crate) const DEFAULT_IMAGE: &str = "latest";
 /// Hoard's GitHub OAuth app, for signing in to GitHub by its device flow (no secret: the device flow needs none).
 pub(crate) const GITHUB_CLIENT_ID: &str = "Ov23lijmQuu0zfqGeZUn";
 static SLOT: Slot<Tool> = Slot::new();
@@ -38,6 +40,9 @@ pub(crate) fn can_download() -> bool {
 /// Only Epic development images; accepting arbitrary registries would also accept arbitrary executables.
 pub(crate) fn image_ref(value: &str) -> Result<String> {
     let value = value.trim();
+    if value == "latest" {
+        return Ok(value.into());
+    }
     let version = |v: &str| {
         let parts: Vec<_> = v.split('.').collect();
         (2..=3).contains(&parts.len())
@@ -81,39 +86,101 @@ impl std::fmt::Debug for Ghcr {
     }
 }
 
-pub(crate) fn start(setting: &str, image: &str, ghcr: Option<Ghcr>, tools_dir: PathBuf, allow_download: bool) {
+fn stop_if_disabled(setting: &str, allow_download: bool) -> bool {
     if tools::is_off(setting) {
         SLOT.restart(Status::Off);
-        return;
+        return true;
     }
     if tools::is_auto(setting) && !allow_download {
         SLOT.restart(Status::Unavailable("Give the path to your installed Unreal Editor in Settings; automatic installation is available only in Docker".into()));
+        return true;
+    }
+    false
+}
+
+pub(crate) fn start(state: &crate::AppState) {
+    start_with_link(state, None);
+}
+
+fn start_with_link(state: &crate::AppState, download_link: Option<String>) {
+    let now = state.settings.get();
+    let (setting, image, ghcr) = (&now.unreal, &now.unreal_image, now.ghcr.clone());
+    if stop_if_disabled(setting, tools::editor_downloads(&state.cfg)) {
         return;
     }
+    let tools_dir = state.cfg.tools_dir();
     let generation = SLOT.restart(Status::Looking);
     let setting = setting.trim().to_owned();
     let image = image.to_owned();
+    let state = std::sync::Arc::clone(state);
     tokio::spawn(async move {
         let canceled = || !SLOT.current(generation);
         let result = if tools::is_auto(&setting) {
-            match image_ref(&image) {
-                Ok(image) => install(&tools_dir.join("unreal"), &image, ghcr.as_ref(), generation, &canceled).await,
-                Err(e) => Err(e),
+            if image.starts_with(REPO) {
+                match image_ref(&image) {
+                    Ok(image) => install(&tools_dir.join("unreal"), &image, ghcr.as_ref(), generation, &canceled).await,
+                    Err(e) => Err(e),
+                }
+            } else {
+                epic::install(&state, &tools_dir.join("unreal"), &image, generation, download_link).await
             }
         } else {
             probe(Path::new(&setting), &canceled).await
         };
         match result {
             Ok(tool) => {
-                SLOT.set(generation, Status::Ready(tool));
+                if SLOT.set(generation, Status::Ready(tool.clone())) {
+                    worker::run(&state, tool, generation).await;
+                }
             }
             Err(e) => {
                 if SLOT.set(generation, Status::Unavailable(format!("{e:#}"))) {
-                    tracing::warn!(error = %format!("{e:#}"), "Unreal Editor installation unavailable");
+                    tracing::warn!(server_issue = true, error = %format!("{e:#}"), "Unreal Editor installation unavailable");
                 }
             }
         }
     });
+}
+
+pub(crate) fn operations() -> Vec<crate::catalog::Operation> {
+    vec![
+        crate::catalog::Access::Admin
+            .post("/api/admin/unreal/download", download_from_browser)
+            .named(
+                "download_unreal_editor",
+                "Download the Linux editor using a temporary Epic ZIP link when Epic requires a browser check.",
+            )
+            .limit(16384)
+            .for_people("a person obtains the signed download link from Epic"),
+    ]
+}
+
+#[derive(Deserialize, schemars::JsonSchema)]
+struct BrowserDownload {
+    url: String,
+}
+
+async fn download_from_browser(
+    axum::extract::State(state): axum::extract::State<crate::AppState>,
+    axum::Extension(who): axum::Extension<crate::auth::Who>,
+    axum::Json(body): axum::Json<BrowserDownload>,
+) -> crate::error::ApiResult<http::StatusCode> {
+    who.person()?;
+    let link = body.url.trim();
+    epic::cdn(link).map_err(|e| crate::error::AppError::bad_request(e.to_string()))?;
+    let now = state.settings.get();
+    if !tools::is_auto(&now.unreal)
+        || !tools::editor_downloads(&state.cfg)
+        || !can_download()
+        || now.unreal_image.starts_with(REPO)
+    {
+        return Err(crate::error::AppError::bad_request(
+            "Select Automatic and a Linux editor version before using an Epic download link",
+        ));
+    }
+    // The signed URL exists only in this installation task, never in settings, logs or response bodies.
+    start_with_link(&state, Some(link.to_owned()));
+    Ok(http::StatusCode::ACCEPTED)
 }
 
 #[derive(Deserialize)]
@@ -148,7 +215,12 @@ async fn probe(path: &Path, canceled: &(dyn Fn() -> bool + Sync)) -> Result<Tool
         let mut cmd = crate::heavy::command("ldd");
         cmd.arg(path).stdin(Stdio::null());
         let output = run(&mut cmd, canceled, Duration::from_secs(60)).await.context("Cannot load Unreal Editor")?;
-        ensure!(!output.contains("not found"), "Install the editor's missing shared libraries on the server: {output}");
+        let missing: Vec<_> = output.lines().filter(|line| line.contains("not found")).map(str::trim).collect();
+        ensure!(
+            missing.is_empty(),
+            "Install the editor's missing shared libraries on the server: {}",
+            missing.join(", ")
+        );
     }
     Ok(Tool { path: path.to_owned(), version: format!("{}.{}.{}", build.major, build.minor, build.patch) })
 }
@@ -430,6 +502,7 @@ Error: GET https://ghcr.io/token?scope=repository:              UNAUTHORIZED: au
 
     #[test]
     fn image_inputs_are_epic_development_versions_or_digests() {
+        assert_eq!(image_ref("latest").unwrap(), "latest");
         assert_eq!(image_ref("5.8").unwrap(), format!("{REPO}:dev-slim-5.8"));
         assert_eq!(image_ref(" 5.8.1 ").unwrap(), format!("{REPO}:dev-slim-5.8.1"));
         for image in [format!("{REPO}:dev-5.8.0"), format!("{REPO}@sha256:{}", "a".repeat(64))] {
@@ -437,7 +510,6 @@ Error: GET https://ghcr.io/token?scope=repository:              UNAUTHORIZED: au
         }
         for image in [
             "",
-            "latest",
             "5.8/../../tmp",
             "5.8;id",
             "4.27",
@@ -477,13 +549,11 @@ Error: GET https://ghcr.io/token?scope=repository:              UNAUTHORIZED: au
         assert!(lock(&path, &|| false).await.is_ok());
     }
 
-    #[tokio::test]
-    async fn desktop_auto_never_starts_a_download() {
-        let dir = tempfile::tempdir().unwrap();
-        start("auto", "5.8", None, dir.path().into(), false);
+    #[test]
+    fn desktop_auto_never_starts_a_download() {
+        assert!(stop_if_disabled("auto", false));
         assert!(describe().contains("only in Docker"));
-        assert!(std::fs::read_dir(dir.path()).unwrap().next().is_none());
-        start("off", "5.8", None, dir.path().into(), false);
+        assert!(stop_if_disabled("off", false));
         assert_eq!(describe(), "off");
     }
 

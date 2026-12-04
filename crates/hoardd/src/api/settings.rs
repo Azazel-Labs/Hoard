@@ -384,13 +384,7 @@ pub(super) async fn put_settings(State(state): State<AppState>, Json(patch): Jso
         crate::convert::start_blender(&state, true);
     }
     if before.unreal != after.unreal || before.unreal_image != after.unreal_image || before.ghcr != after.ghcr {
-        crate::unreal_editor::start(
-            &after.unreal,
-            &after.unreal_image,
-            after.ghcr.clone(),
-            state.cfg.tools_dir(),
-            crate::tools::editor_downloads(&state.cfg),
-        );
+        crate::unreal_editor::start(&state);
     }
     if before.ffmpeg != after.ffmpeg {
         crate::ffmpeg::start(&after.ffmpeg, state.cfg.tools_dir());

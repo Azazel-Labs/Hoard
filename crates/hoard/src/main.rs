@@ -253,14 +253,14 @@ limit = 200
 // ---------------------------------------------------------------------------------------------
 // HTTP
 
-mod unreal_worker;
+pub mod unreal_worker;
 mod upload;
 
 /// The `--ca-cert` file's contents, read once at startup.
 static EXTRA_CA: std::sync::OnceLock<Vec<u8>> = std::sync::OnceLock::new();
 
 #[derive(Debug)]
-struct Client {
+pub struct Client {
     base: String,
     token: Option<String>,
     http: reqwest::Client,

@@ -108,6 +108,22 @@ fn identifier(s: &str) -> bool {
     !s.is_empty() && s.len() <= 256 && s.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-' || b == b'_')
 }
 
+/// An Epic website session can be established from this short-lived code. Never log or persist it.
+pub(super) async fn website_code(session: &Session) -> Result<String> {
+    let value = json_response(
+        http()?
+            .get("https://account-public-service-prod03.ol.epicgames.com/account/api/oauth/exchange")
+            .bearer_auth(&session.access_token),
+    )
+    .await?;
+    value
+        .get("code")
+        .and_then(Value::as_str)
+        .filter(|s| identifier(s))
+        .map(str::to_owned)
+        .context("Epic did not issue a website code")
+}
+
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub(super) struct Item {

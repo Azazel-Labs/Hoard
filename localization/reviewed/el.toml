@@ -6320,8 +6320,8 @@ source = "It starts when HTTPS is on."
 translation = "Ξεκινά όταν το HTTPS είναι ενεργό."
 
 [messages.https-is-off]
-source = "HTTPS is off: pages are served over plain http://."
-translation = "Το HTTPS είναι ανενεργό: οι σελίδες σερβίρονται μέσω απλού http://."
+source = "Hoard’s own HTTPS is off."
+translation = "Το ενσωματωμένο HTTPS του Hoard είναι ανενεργό."
 
 [messages.https-key-matches]
 source = "The key matches."
@@ -6368,8 +6368,8 @@ source = "Off"
 translation = "Ανενεργό"
 
 [messages.https-mode-off-hint]
-source = "Plain http:// only."
-translation = "Μόνο απλό http://."
+source = "Hoard serves HTTP. A proxy or tunnel can provide HTTPS."
+translation = "Το Hoard παρέχει HTTP. Ένας διακομιστής μεσολάβησης ή μια σήραγγα μπορεί να παρέχει HTTPS."
 
 [messages.https-mode-own]
 source = "Hoard’s own certificate"
@@ -6488,8 +6488,8 @@ source = "This browser doesn’t trust it for { $host } yet: the certificate doe
 translation = "Αυτό το πρόγραμμα περιήγησης δεν το εμπιστεύεται ακόμη για το { $host }: το πιστοποιητικό δεν καλύπτει αυτήν τη διεύθυνση. Θα δείτε μια προειδοποίηση την οποία μπορείτε να προσπεράσετε."
 
 [messages.https-using-it]
-source = "You’re using it now."
-translation = "Το χρησιμοποιείτε τώρα."
+source = "This browser is connected over HTTPS."
+translation = "Αυτό το πρόγραμμα περιήγησης συνδέεται μέσω HTTPS."
 
 [messages.https-where-to-get]
 source = "Where to get one"
@@ -11712,12 +11712,20 @@ source = "Unreal packages"
 translation = "Πακέτα Unreal"
 
 [messages.settings-unreal-download]
-source = "Downloads Epic’s Linux x86-64 editor, once, into Hoard’s tools folder. It takes tens of GB of disk space, and a GitHub account Epic has let in."
-translation = "Κατεβάζει μία φορά τον editor της Epic για Linux x86-64 στον φάκελο εργαλείων του Hoard. Πιάνει δεκάδες GB στον δίσκο και χρειάζεται λογαριασμό GitHub που έχει εγκρίνει η Epic."
+source = "Downloads the precompiled Linux x86-64 editor into Hoard’s tools folder. Allow tens of GB for the archive and installation."
+translation = "Κατεβάζει τον προμεταγλωττισμένο επεξεργαστή Linux x86-64 στον φάκελο εργαλείων του Hoard. Απαιτούνται δεκάδες GB για το αρχείο και την εγκατάσταση."
 
 [messages.settings-unreal-editor-what]
-source = "Installs Unreal Editor for the export worker. Run the worker separately to export assets."
-translation = "Εγκαθιστά το Unreal Editor για τη διεργασία εξαγωγής. Εκτελέστε την ξεχωριστά για εξαγωγή πόρων."
+source = """
+{ unreal-epic }
+
+# reference unreal-epic
+Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
+translation = """
+{ unreal-epic }
+
+# reference unreal-epic
+Συνδέστε το Epic στην Προσθήκη πακέτων → Fab. Η αυτόματη λειτουργία κατεβάζει τον επεξεργαστή Linux και εκτελεί εκκρεμείς εξαγωγές."""
 
 [messages.settings-unreal-github-again]
 source = "Get a new code"
@@ -14217,3 +14225,125 @@ translation = "Ελαχιστοποίηση"
 [messages.window-restore]
 source = "Restore"
 translation = "Επαναφορά"
+
+[messages.quicky-intro]
+source = "Share a single-use link. A token is created only when claimed and is removed after inactivity."
+translation = "Μοιραστείτε έναν σύνδεσμο μίας χρήσης. Το διακριτικό δημιουργείται μόνο κατά την εξαργύρωση και αφαιρείται μετά από αδράνεια."
+
+[messages.unreal-epic]
+source = "Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."
+translation = "Συνδέστε το Epic στην Προσθήκη πακέτων → Fab. Η αυτόματη λειτουργία κατεβάζει τον επεξεργαστή Linux και εκτελεί εκκρεμείς εξαγωγές."
+
+[messages.quicky-claim]
+source = "Claim token"
+translation = "Εξαργύρωση διακριτικού"
+
+[messages.news-quicky-access-title]
+source = """
+{ quicky-title }
+
+# reference quicky-title
+Quicky"""
+translation = """
+{ quicky-title }
+
+# reference quicky-title
+Quicky"""
+
+[messages.quicky-make]
+source = "Make quicky link"
+translation = "Δημιουργία συνδέσμου quicky"
+
+[messages.quicky-days]
+source = "Days without use"
+translation = "Ημέρες χωρίς χρήση"
+
+[messages.quicky-link]
+source = "Quicky"
+translation = "Quicky"
+
+[messages.https-proxy]
+source = "A proxy or tunnel provides HTTPS for this browser."
+translation = "Ένας διακομιστής μεσολάβησης ή μια σήραγγα παρέχει HTTPS σε αυτό το πρόγραμμα περιήγησης."
+
+[messages.https-server]
+source = "Hoard’s HTTPS"
+translation = "HTTPS του Hoard"
+
+[messages.quicky-expires]
+source = "Claim before { $at }"
+translation = "Εξαργύρωση πριν από { $at }"
+
+[messages.https-browser-http]
+source = "This browser is connected over HTTP."
+translation = "Αυτό το πρόγραμμα περιήγησης συνδέεται μέσω HTTP."
+
+[messages.news-quicky-access-body]
+source = """
+{ quicky-intro }
+
+# reference quicky-intro
+Share a single-use link. A token is created only when claimed and is removed after inactivity."""
+translation = """
+{ quicky-intro }
+
+# reference quicky-intro
+Μοιραστείτε έναν σύνδεσμο μίας χρήσης. Το διακριτικό δημιουργείται μόνο κατά την εξαργύρωση και αφαιρείται μετά από αδράνεια."""
+
+[messages.news-unreal-epic-install-body]
+source = """
+{ unreal-epic } { unreal-browser-help }
+
+# reference unreal-browser-help
+If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved.
+
+# reference unreal-epic
+Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
+translation = """
+{ unreal-epic } { unreal-browser-help }
+
+# reference unreal-browser-help
+Αν η Epic απαιτεί έλεγχο στο πρόγραμμα περιήγησης, αντιγράψτε τον σύνδεσμο λήψης του ZIP για Linux από τον ιστότοπό της. Ο σύνδεσμος δεν αποθηκεύεται.
+
+# reference unreal-epic
+Συνδέστε το Epic στην Προσθήκη πακέτων → Fab. Η αυτόματη λειτουργία κατεβάζει τον επεξεργαστή Linux και εκτελεί εκκρεμείς εξαγωγές."""
+
+[messages.quicky-invalid]
+source = "This link has expired, was revoked, or has already been claimed."
+translation = "Ο σύνδεσμος έχει λήξει, ανακληθεί ή ήδη εξαργυρωθεί."
+
+[messages.quicky-claim-hint]
+source = "Claim once to receive your access token. Copy it before leaving this page."
+translation = "Εξαργυρώστε μία φορά για να λάβετε το διακριτικό πρόσβασης. Αντιγράψτε το πριν φύγετε από τη σελίδα."
+
+[messages.quicky-limits]
+source = "Use 1–1440 minutes to claim and 1–365 days of inactivity."
+translation = "Χρησιμοποιήστε 1–1440 λεπτά για εξαργύρωση και 1–365 ημέρες αδράνειας."
+
+[messages.unreal-browser-link]
+source = "Epic ZIP download link"
+translation = "Σύνδεσμος λήψης ZIP της Epic"
+
+[messages.quicky-api]
+source = "API"
+translation = "API"
+
+[messages.quicky-title]
+source = "Quicky"
+translation = "Quicky"
+
+[messages.news-unreal-epic-install-title]
+source = "Unreal Editor"
+translation = "Unreal Editor"
+
+[messages.unreal-browser-help]
+source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."
+translation = "Αν η Epic απαιτεί έλεγχο στο πρόγραμμα περιήγησης, αντιγράψτε τον σύνδεσμο λήψης του ZIP για Linux από τον ιστότοπό της. Ο σύνδεσμος δεν αποθηκεύεται."
+
+[messages.quicky-minutes]
+source = "Minutes to claim"
+translation = "Λεπτά για εξαργύρωση"
+
+[messages.quicky-idle-note]
+source = "Removed after { $days } days without use."
+translation = "Αφαιρείται μετά από { $days } ημέρες χωρίς χρήση."

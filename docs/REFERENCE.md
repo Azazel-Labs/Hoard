@@ -632,7 +632,9 @@ references keep resolving to it. With `keep` the original `.uasset` stays downlo
 (`GET /api/assets/{id}/original`); with `replace`, or "Discard the original .uasset files" in the portal, it's
 deleted once its content is out. Unreal-only data (material graphs, Blueprint logic) goes with it.
 
-**Meshes and animations** need Unreal itself. Run the worker on any machine with Unreal Editor installed:
+**Meshes and animations** need Unreal itself. In Linux x86-64 Docker, connect Epic under Settings → Adding packs →
+Fab and enable Automatic under Settings → Tools → Unreal Editor. Hoard downloads the precompiled editor and runs
+exports automatically. Alternatively, run the worker on any machine with Unreal Editor installed:
 
 ```sh
 hoard --server https://hoard.example.com unreal-worker --editor "C:/Program Files/Epic Games/UE_5.4/Engine/Binaries/Win64/UnrealEditor-Cmd.exe"
@@ -1099,6 +1101,23 @@ Library and Account pages of Settings.
   signing in. Changing anything still needs an account or a token.
 - **Forgot your password?** On the server, `hoardd --reset-password <name>` prints a new one and signs that account out
   everywhere. In Docker: `docker compose exec hoard hoardd --reset-password <name>`.
+
+### Quicky access
+
+Settings → Account → **Quicky** creates a copyable, single-use claim link. Choose its name, permissions, claim
+window (15 minutes by default), and inactivity limit (7 days by default). Creating the link allocates no access
+token. Opening it does not consume it: the recipient presses **Claim token**, then copies the token shown once.
+Pending links can be revoked; claimed tokens appear in the normal access-token list and can be revoked there.
+
+For a script or assistant, take the code after `#` in the link and send JSON `{"code":"<code>"}` to
+`POST /api/auth/quicky/claim` at the same Hoard origin. No existing authentication is required: possession of the
+claim code grants the chosen access. The response contains `token`, `role`, and `idle_days`. A second claim,
+an expired link, or a revoked link is refused. The fragment keeps the code out of ordinary HTTP URL logs.
+
+A claimed quicky token expires after its configured period without authenticated use, measured from creation
+until first use and from last use thereafter. Expiry is checked before allowing each request, independently of
+the background collector, which removes expired tokens and unclaimed links in small batches every minute.
+Existing ordinary access tokens have no new expiry. Only hashes of claim codes and access tokens are stored.
 
 ### Signing in with a directory or OAuth
 

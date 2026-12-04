@@ -219,7 +219,7 @@ async fn list_tokens(State(state): State<AppState>, Extension(who): Extension<Wh
     let only = owner_filter(&who)?;
     let tokens = db::call(&state.pool, move |c| {
         let mut stmt = c.prepare(
-            "SELECT t.id, t.name, t.created_at, t.last_used_at, u.username, t.role, u.role
+            "SELECT t.id, t.name, t.created_at, t.last_used_at, u.username, t.role, u.role, t.idle_days
                FROM access_tokens t LEFT JOIN users u ON u.id = t.created_by
               WHERE ?1 IS NULL OR t.created_by = ?1 ORDER BY t.created_at DESC",
         )?;
@@ -234,6 +234,7 @@ async fn list_tokens(State(state): State<AppState>, Extension(who): Extension<Wh
                     "role": Role::stored(&r.get::<_, String>(5)?).as_str(),
                     // The most it can be given, and the most it can do whatever it was given.
                     "maker_role": Role::stored(&r.get::<_, Option<String>>(6)?.unwrap_or_default()).as_str(),
+                    "idle_days": r.get::<_, Option<i64>>(7)?,
                 }))
             })?
             .collect::<rusqlite::Result<Vec<_>>>()?;

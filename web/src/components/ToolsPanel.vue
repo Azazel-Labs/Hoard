@@ -46,7 +46,15 @@ function toolChanged(tool: ToolSetting): boolean {
   return tool.saved && (a !== modeOf(tool.default) || (a === 'path' && tool.value.trim() !== tool.default.trim()))
 }
 
-const unrealImage = ref('5.8')
+const unrealImage = ref('latest')
+const unrealLink = ref('')
+async function downloadUnreal() {
+  busy.value = true
+  try {
+    await api.downloadUnreal(unrealLink.value.trim())
+    unrealLink.value = ''
+  } catch (e) { showError((e as Error).message) } finally { busy.value = false }
+}
 /** The Connect GitHub dialog is open (for who Unreal Editor is downloaded as). */
 const connecting = ref(false)
 onTake((next) => {
@@ -119,7 +127,8 @@ const defaultText = (v: string) => (modeOf(v) === 'off' ? t('settings-default-of
     </div>
     <p class="what">{{ tool.key === 'unreal' && !s.unreal.can_download ? t('settings-editor-path', { tool: tool.title }) : tool.what }}</p>
     <p v-if="tool.key === 'blender' && !s.blender.can_download" class="hint">{{ t('settings-editor-path', { tool: tool.title }) }}</p>
-    <div v-if="tool.key === 'unreal' && s.unreal.can_download" class="github" data-testid="unreal-github-row">
+    <p v-if="tool.key === 'unreal' && s.unreal.can_download && !unrealImage.startsWith('ghcr.io/')" class="hint"><a href="#settings/adding" :title="t('unreal-epic')">{{ t('fab-login') }}</a></p>
+    <div v-if="tool.key === 'unreal' && s.unreal.can_download && unrealImage.startsWith('ghcr.io/')" class="github" data-testid="unreal-github-row">
       <span v-if="s.unreal_github?.has_token" class="avatar" aria-hidden="true">{{ (s.unreal_github.user || '?').slice(0, 1).toUpperCase() }}</span>
       <span class="who">
         <template v-if="s.unreal_github?.has_token">
@@ -140,7 +149,7 @@ const defaultText = (v: string) => (modeOf(v) === 'off' ? t('settings-default-of
     </div>
     <form v-if="tool.key === 'unreal' && s.unreal.can_download" class="path" @submit.prevent="save({ unreal_image: unrealImage.trim() })">
       <label for="unreal-image">{{ t('settings-unreal-image') }}</label>
-      <input id="unreal-image" v-model="unrealImage" class="field mono" type="text" spellcheck="false" placeholder="5.8" :disabled="busy" />
+      <input id="unreal-image" v-model="unrealImage" class="field mono" type="text" spellcheck="false" placeholder="latest" :disabled="busy" />
       <button class="btn" type="submit" :disabled="busy || !unrealImage.trim() || unrealImage.trim() === s.unreal_image.value">{{ t('settings-use') }}</button>
       <ResetButton v-if="s.unreal_image.saved" :to="s.unreal_image.default" :disabled="busy" @reset="save({ unreal_image: null })" />
     </form>
@@ -161,6 +170,14 @@ const defaultText = (v: string) => (modeOf(v) === 'off' ? t('settings-default-of
     <p v-if="chosen[tool.key] === 'auto'" class="hint">
       {{ s[tool.key].can_download ? tool.download : t('settings-tool-no-download', { tool: tool.title }) }}
     </p>
+    <details v-if="tool.key === 'unreal' && s.unreal.can_download && chosen.unreal === 'auto' && !unrealImage.startsWith('ghcr.io/')">
+      <summary>{{ t('unreal-browser-link') }}</summary>
+      <p class="hint">{{ t('unreal-browser-help') }} <a href="https://www.unrealengine.com/en-US/linux" target="_blank" rel="noopener noreferrer">Unreal Engine</a></p>
+      <form class="path" @submit.prevent="downloadUnreal">
+        <input v-model="unrealLink" class="field mono" type="url" :aria-label="t('unreal-browser-link')" placeholder="https://…" autocomplete="off" spellcheck="false" required />
+        <button class="btn" :disabled="busy || !unrealLink.trim() || s.unreal.state === 'downloading'">{{ t('asset-download') }}</button>
+      </form>
+    </details>
     <form v-if="chosen[tool.key] === 'path'" class="path" @submit.prevent="usePath(tool.key)">
       <input
         v-model="paths[tool.key]"

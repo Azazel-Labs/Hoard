@@ -66,6 +66,11 @@ with `Alt-Svc`; browsers switch after the first page load. Cloudflare's private 
 if HTTP/3 never kicks in over the tunnel, HTTP/2 is doing the work and nothing is lost. Browsers only use HTTP/3 when
 they trust the certificate, so install `hoard-ca.crt` on the device.
 
+**HTTPS through a proxy or tunnel:** Settings → Connection shows the browser's HTTP/HTTPS connection separately
+from Hoard's own HTTPS listener. An HTTPS browser connection remains HTTPS when the proxy forwards HTTP to Hoard.
+Hoard's certificate controls configure that listener, not the proxy's certificate. Turning Hoard's HTTPS off does
+not redirect a browser using a proxy or tunnel to HTTP.
+
 **Tailscale instead?** Same model and equally private (`compose.nas-storage.yml` shows the sidecar pattern).
 Tailscale usually connects your laptop *directly* to the NAS, while Cloudflare relays every byte through its edge,
 so for multi-GB source files Tailscale is often faster. Use whichever you already run.
@@ -349,58 +354,55 @@ original packages stay downloadable; choose to discard them once converted to sa
 when asked from the pack page.
 
 Meshes, animations and textures imported from uncompressed formats (which UE5 stores Oodle-compressed) wait for
-Unreal Editor. Run `hoard unreal-worker --editor <UnrealEditor-Cmd>` on a
+Unreal Editor. Enable it in Settings → Tools to let Hoard install and run it in Docker (below). Alternatively,
+run `hoard unreal-worker --editor <UnrealEditor-Cmd>` on a
 workstation with Unreal installed and network access to the server (with an access token from Settings → Account in `HOARD_TOKEN`); it
 can run as a service and polls every minute. The server does not require Unreal for its built-in readers.
 
 
-### Installing Unreal Editor in Docker
+### Installing and running Unreal Editor in Docker
 
-In **Settings → Tools → Unreal Editor**, enter a version such as `5.8` (the default) or `5.8.0`, then choose
-**Automatic**. You can also specify `ghcr.io/epicgames/unreal-engine:dev-slim-5.8`, a versioned `dev` tag, or an
-immutable `ghcr.io/epicgames/unreal-engine@sha256:<64 hex digits>` reference. The tag must exist in Epic's private
-registry; Hoard reports an unavailable image or missing access in Settings. Switching versions keeps previous installs.
+In **Settings → Adding packs → Fab**, connect your Epic account using **Sign in with Epic**. Then, in
+**Settings → Tools → Unreal Editor**, choose **Automatic**. Hoard downloads Epic's precompiled Linux x86-64
+editor and runs pending exports itself. There is no Unreal source checkout or compiler step.
 
-Automatic installation is offered only in Linux x86-64 Docker servers. A Linux/amd64 Hoard container on a Windows
-or macOS Docker host follows the same path. Native Windows, macOS and Linux desktop builds ask for an installed
-editor executable via **This program**; they never automatically download Blender or Unreal. Linux ARM containers
-cannot install the x86-64 editor natively. Epic publishes Linux development images; Windows runtime images do not
-contain an editor. See [Epic's image overview](https://dev.epicgames.com/documentation/unreal-engine/overview-of-containers-in-unreal-engine).
+The version field accepts `latest`, a minor version such as `5.8`, or an exact version such as `5.8.2`.
+`latest` chooses the highest stable version Epic actually offers; a minor version chooses its highest available
+patch. An existing saved version remains selected. Choose a compatible version for the packages being exported.
 
-Epic publishes the editor as a private image on GitHub's registry (ghcr.io), which Hoard downloads with crane (it's in
-the Docker image). GitHub only hands it to accounts Epic has let in, so before enabling it:
+Hoard reuses the Epic session saved for Fab, exchanges a short-lived code for an Unreal website session, and
+checks access to the Linux downloads. If Epic requires account checks or agreement acceptance, open
+[the Linux download page](https://www.unrealengine.com/en-US/linux) yourself, complete those steps, and retry.
+Website cookies and signed download URLs stay in memory and never appear in Settings or diagnostics.
 
-1. Link your GitHub account to your Epic Games account ([Epic's guide](https://www.unrealengine.com/en-US/ue-on-github)),
-   and accept the EpicGames organization's invitation that GitHub emails you.
-2. Under **Settings → Tools → Unreal Editor**, choose **Connect GitHub…**, then **Sign in with GitHub**. GitHub opens in
-   a new tab; enter the code Hoard shows there and allow it. Hoard asks GitHub only for `read:packages`, by GitHub's
-   device flow, so no password reaches Hoard and the server needn't be reachable from GitHub. Or choose **Use a token
-   instead** and enter your GitHub user name and a token (classic) with only `read:packages`.
+Epic may require an interactive browser check even when the Fab sign-in is valid. Hoard reports the exact failed
+step instead of asking you to reconnect a working account. In that case, complete the check on Epic's Linux download
+page and copy the ZIP download link. Under Tools → Unreal Editor → Automatic, open **Epic ZIP download link**,
+paste it, and choose **Download**. The server uses that temporary link for this installation only; it is not saved.
+Installation, validation, caching and exports work the same way. If the link expires, copy a fresh one. No browser
+cookies need to be transferred to Hoard.
 
-The token is kept with Hoard's other settings (sealed with the system keychain in the desktop app) and never sent back
-to the portal. A token from signing in lasts eight hours, and Hoard renews it before then while it runs; after six
-months switched off, connect GitHub again. Sign-in goes through Hoard's GitHub OAuth app; `HOARD_GITHUB_CLIENT_ID` / `--github-client-id` names
-another (its device flow must be turned on), and an empty one leaves only the token.
+Reserve space for both the downloaded ZIP and its extracted installation (5.8.4 uses about 40 GB and 77 GB respectively).
+Hoard retains a completed ZIP when extraction or loader checks fail, so retrying Automatic reuses it without Epic access.
+A newly pasted link replaces that pending download. Hoard validates archive paths,
+checks the archive, preserves Linux executable permissions, checks `Build.version` and loader dependencies,
+and publishes the installation only when it is complete. The archive is removed after installation. A completed
+installation under `<cache>/tools/unreal/epic-<requested-version>` works offline, even after Epic is disconnected.
+`latest` is pinned to that completed installation; choose a new exact version to install another release.
 
-Instead of step 2, you can mount a read-only token file readable by Hoard's service account and set `GHCR_USER` and
-`GHCR_TOKEN_FILE` on the container, or mount the service account's existing Docker credentials and set `DOCKER_CONFIG`
-to their directory; these are used when no sign-in is saved in Settings, and crane's normal credential lookup after
-that.
-The Docker image includes crane, GNU tar and common loader dependencies; no Docker socket or daemon is needed inside it.
+While enabled, Hoard runs its export worker automatically through a private loopback connection that exposes only
+the worker's required operations. Its credential exists only in memory; no user access token is created. The worker
+keeps ordinary-pack originals, and Fab packs retain their existing completion and cleanup policy. Turning Unreal
+off or changing the installation cancels the worker and its editor process. Pending work is retried on subsequent
+sweeps. An independent `hoard unreal-worker` remains available for a separate workstation; avoid running both
+workers against the same pending packs.
 
-The download can consume tens of GB. The merged image filesystem streams into the persistent cache; only
-`home/ue4/UnrealEngine` is extracted. Installs are locked across processes, validated with `ldd` and `Build.version`,
-then published under `<cache>/tools/unreal/<image-digest>/home/ue4/UnrealEngine`. A completed installation is reused
-offline. Tags remain pinned to their cached digest; use a new version tag or explicit digest to change the build.
-Settings shows the installed editor path. `HOARD_UNREAL_IMAGE` / `--unreal-image` changes the default version without
-turning installation on. The portal's saved version overrides that default.
+Automatic downloads are available only in Linux x86-64 Docker servers. Native desktop builds use **This program**
+to select an installed editor. Linux ARM containers cannot run the x86-64 editor natively. On Windows select
+`UnrealEditor-Cmd.exe`; on Linux select `Engine/Binaries/Linux/UnrealEditor`. The loader check cannot validate
+libraries loaded later by plugins; failures appear in the worker diagnostics.
 
-Turning the tool off or changing versions cancels its current download. Errors leave existing installations intact;
-fix the reported issue, then switch off and back to Automatic to retry. An installation with a missing completion
-marker or editor is refused: move that digest directory aside before retrying. The loader check reports missing
-libraries, but cannot check libraries that plugins load later.
-
-This setting installs the editor only. Export still requires running `hoard unreal-worker --editor <installed-path>`
-with server credentials, for example as a separate process in the same container. It does not automatically process
-pending assets. On desktop, point at `UnrealEditor-Cmd.exe` (Windows) or the native Unreal Editor executable.
-On macOS that executable is inside `UnrealEditor.app/Contents/MacOS/` under the engine's `Engine/Binaries/Mac` folder.
+For existing GHCR setups, an explicit `ghcr.io/epicgames/unreal-engine:dev-slim-<version>`, `dev-<version>`, or
+`@sha256:<digest>` still selects the registry installer and reveals **Connect GitHub**. Only this explicit route
+uses GitHub credentials. `HOARD_UNREAL_IMAGE` / `--unreal-image` sets the default version or reference; the portal's
+saved value takes precedence. An unavailable image or denied registry access never silently switches versions.

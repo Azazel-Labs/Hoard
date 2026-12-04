@@ -76,7 +76,7 @@ test.describe('account', () => {
     await context.grantPermissions(['clipboard-read', 'clipboard-write'])
     const name = `E2E token ${unique()}`
     await page.goto('/#settings/account')
-    await page.getByLabel('What will use it').fill(name)
+    await page.locator('form').filter({ has: page.getByRole('button', { name: 'Make a token' }) }).getByLabel('What will use it').fill(name)
     await page.getByRole('button', { name: 'Make a token' }).click()
 
     const made = page.locator('.made[role="status"]')
@@ -157,7 +157,7 @@ test.describe('account', () => {
     const name = `E2E token ${unique()}`
     await page.goto('/#settings/account')
     expect(await page.evaluate(() => window.isSecureContext)).toBe(false)
-    await page.getByLabel('What will use it').fill(name)
+    await page.locator('form').filter({ has: page.getByRole('button', { name: 'Make a token' }) }).getByLabel('What will use it').fill(name)
     await page.getByRole('button', { name: 'Make a token' }).click()
     const made = page.locator('.made[role="status"]')
     const token = await made.getByLabel('The new token').inputValue()
@@ -296,7 +296,10 @@ test.describe('account', () => {
           await expect(nav.getByRole('button')).toHaveText(['Appearance', 'Dragon', 'Library', 'Near copies', 'Account', 'Experimental', 'About'])
           await expect(page.getByText('can look but not change anything')).toBeVisible()
           await expect(page.getByRole('heading', { name: 'People' })).toHaveCount(0)
-          await expect(page.getByLabel('What it can do').locator('option')).toHaveText(['Can look'])
+          const tokenForm = page.locator('form').filter({ has: page.getByRole('button', { name: 'Make a token' }) })
+          await expect(tokenForm.getByLabel('What it can do').locator('option')).toHaveText(['Can look'])
+          const quicky = page.locator('section').filter({ has: page.getByRole('heading', { name: 'Quicky', exact: true }) })
+          await expect(quicky.getByLabel('What it can do').locator('option')).toHaveText(['Can look'])
 
           // Dragon is everyone's: their own hoard. The server's name, at the top of Appearance, is only an admin's to set.
           await nav.getByRole('button', { name: 'Appearance' }).click()

@@ -8,7 +8,7 @@ use axum::extract::State;
 use axum::http::{HeaderMap, StatusCode, header};
 use axum::response::{IntoResponse, Response};
 use axum::routing::get;
-use axum::{Json, Router};
+use axum::{Extension, Json, Router};
 use serde::Deserialize;
 use serde_json::{Value, json};
 
@@ -60,7 +60,7 @@ async fn ca_cert() -> Response {
         .into_response()
 }
 
-fn status(state: &AppState, headers: &HeaderMap) -> Value {
+fn status(state: &AppState, headers: &HeaderMap, transport: Option<crate::server::ConnectionTransport>) -> Value {
     let Some(h) = HTTPS.get() else { return json!({ "mode": "off", "available": false }) };
     let public_url = state.settings.get().public_url.clone();
     let host = request_host(headers);
@@ -74,6 +74,8 @@ fn status(state: &AppState, headers: &HeaderMap) -> Value {
         "http3": live.saved.http3,
         "redirect": live.saved.redirect,
         "on": live.tls.is_some(),
+        "native_tls": transport.map(|t| t.native_tls),
+        "via_proxy": transport.map(|t| t.via_proxy),
         "error": live.error,
         "http3_running": h.h3.lock().unwrap_or_else(PoisonError::into_inner).is_some(),
         "http3_error": live.h3_error,
@@ -90,8 +92,12 @@ fn status(state: &AppState, headers: &HeaderMap) -> Value {
     })
 }
 
-async fn get_status(State(state): State<AppState>, headers: HeaderMap) -> Json<Value> {
-    Json(status(&state, &headers))
+async fn get_status(
+    State(state): State<AppState>,
+    transport: Option<Extension<crate::server::ConnectionTransport>>,
+    headers: HeaderMap,
+) -> Json<Value> {
+    Json(status(&state, &headers, transport.map(|Extension(t)| t)))
 }
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
@@ -118,6 +124,7 @@ fn upload_of(cert: Option<String>, key: Option<String>) -> Option<Upload> {
 /// refused and what was running stays.
 async fn put_change(
     State(state): State<AppState>,
+    transport: Option<Extension<crate::server::ConnectionTransport>>,
     headers: HeaderMap,
     Json(change): Json<Change>,
 ) -> ApiResult<Json<Value>> {
@@ -172,7 +179,7 @@ async fn put_change(
     let live = h.live();
     tracing::info!(mode = ?live.saved.mode, http3 = live.saved.http3, redirect = live.saved.redirect, "HTTPS changed");
     drop(live);
-    Ok(Json(status(&state, &headers)))
+    Ok(Json(status(&state, &headers, transport.map(|Extension(t)| t))))
 }
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]

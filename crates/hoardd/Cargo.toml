@@ -25,6 +25,7 @@ keychain = ["dep:keyring-core", "dep:ring", "dep:windows-native-keyring-store", 
 
 [dependencies]
 hoard-core.workspace = true
+hoard = { path = "../hoard" }
 hoard-render.workspace = true
 hoard-unreal.workspace = true
 # MIT-licensed Epic manifest reader; authentication and sync are managed by Hoard.
@@ -40,7 +41,7 @@ schemars.workspace = true
 tokio.workspace = true
 tracing.workspace = true
 tracing-subscriber.workspace = true
-reqwest.workspace = true
+reqwest = { workspace = true, features = ["cookies"] }
 axum = { version = "0.8", features = ["multipart", "http2"] }
 tower-http = { version = "0.7", features = ["fs", "cors", "trace", "compression-gzip", "compression-br", "compression-zstd", "set-header"] }
 rusqlite = { version = "0.41", features = ["bundled", "hooks", "functions", "trace"] }

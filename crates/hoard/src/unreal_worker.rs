@@ -5,6 +5,7 @@
 //! For each pack with waiting packages it rebuilds a throwaway project, putting every package back at the
 //! `/Game/...` path its references expect, runs the bundled export script, uploads the FBX/PNG/WAV results as
 //! replacements, and asks the server to re-analyze the pack.
+#![expect(clippy::print_stdout, reason = "the CLI worker reports its progress; the managed worker shares that output")]
 
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::path::{Path, PathBuf};
@@ -21,7 +22,7 @@ use crate::Client;
 const EXPORT_SCRIPT: &str = include_str!("../../../tools/unreal_export.py");
 
 #[derive(Debug, Clone, clap::Args)]
-pub(crate) struct WorkerArgs {
+pub struct WorkerArgs {
     /// Unreal Editor command-line executable (`UnrealEditor-Cmd.exe`, `UnrealEditor-Cmd`).
     #[arg(long, env = "HOARD_UNREAL_EDITOR")]
     editor: PathBuf,
@@ -45,12 +46,28 @@ pub(crate) struct WorkerArgs {
     timeout: u64,
 }
 
-pub(crate) async fn run(client: &Client, args: &WorkerArgs) -> Result<()> {
+impl WorkerArgs {
+    /// One sweep, managed and canceled by the server. Keep originals; pack completion applies its own policy.
+    pub fn managed(editor: PathBuf, work_dir: PathBuf) -> Self {
+        Self {
+            editor,
+            work_dir: Some(work_dir),
+            keep_originals: true,
+            once: true,
+            poll: 60,
+            dry_run: false,
+            timeout: 3600,
+        }
+    }
+}
+
+pub async fn run(client: &Client, args: &WorkerArgs) -> Result<()> {
     if !args.dry_run && !args.editor.is_file() {
         bail!("{} isn't a file; point --editor at UnrealEditor-Cmd", args.editor.display());
     }
     // Try every pending item once per sweep, including pages behind unresolved network/upload failures.
     let mut tried: HashSet<String> = HashSet::new();
+    let mut failures = 0usize;
     loop {
         let fresh = match fresh_pending(client, &tried).await {
             Ok(fresh) => fresh,
@@ -63,6 +80,9 @@ pub(crate) async fn run(client: &Client, args: &WorkerArgs) -> Result<()> {
         };
         if fresh.is_empty() {
             if args.once {
+                if failures > 0 {
+                    bail!("{failures} pack export(s) failed; see the editor output for details");
+                }
                 println!("No unattempted packages remain in this sweep.");
                 return Ok(());
             }
@@ -79,6 +99,7 @@ pub(crate) async fn run(client: &Client, args: &WorkerArgs) -> Result<()> {
         }
         for (pack_id, items) in &by_pack {
             if let Err(e) = convert_pack(client, args, pack_id, items).await {
+                failures += 1;
                 eprintln!("pack {pack_id}: {e:#}");
             }
         }
@@ -295,8 +316,7 @@ async fn convert_pack(client: &Client, args: &WorkerArgs, pack_id: &str, items: 
     let report: Report = serde_json::from_slice(&tokio::fs::read(&report_path).await?)?;
     println!("  editor finished in {:.0}s", started.elapsed().as_secs_f32());
 
-    // Kept with each file's origin: the editor's path names its engine version (…/UE_5.4/…).
-    let converter = format!("hoard unreal-worker {}: exported by {}", env!("CARGO_PKG_VERSION"), args.editor.display());
+    let converter = converter(&args.editor);
     let mut uploaded = 0usize;
     for e in &report.exported {
         let (Some(id), Some(file)) = (by_package.get(&e.package), &e.file) else { continue };
@@ -343,6 +363,29 @@ async fn convert_pack(client: &Client, args: &WorkerArgs, pack_id: &str, items: 
     println!("  uploaded {uploaded}, failed {}", report.failed.len());
     tokio::fs::remove_dir_all(&base).await.ok();
     Ok(())
+}
+
+/// The cache may be named "latest": retain the actual engine version in permanent provenance.
+fn converter(editor: &Path) -> String {
+    let engine_version = editor
+        .ancestors()
+        .find(|p| p.file_name().is_some_and(|n| n == "Engine"))
+        .and_then(|p| std::fs::read(p.join("Build/Build.version")).ok())
+        .and_then(|bytes| serde_json::from_slice::<serde_json::Value>(&bytes).ok())
+        .and_then(|v| {
+            Some(format!(
+                "{}.{}.{}",
+                v.get("MajorVersion")?.as_u64()?,
+                v.get("MinorVersion")?.as_u64()?,
+                v.get("PatchVersion")?.as_u64()?
+            ))
+        })
+        .unwrap_or_else(|| "unknown".into());
+    format!(
+        "hoard unreal-worker {}: Unreal Engine {engine_version}; exported by {}",
+        env!("CARGO_PKG_VERSION"),
+        editor.display()
+    )
 }
 
 /// `-script="<path>"`, quoted the way Unreal's parser expects on each platform.

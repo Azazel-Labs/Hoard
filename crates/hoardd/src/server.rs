@@ -33,6 +33,14 @@ use tower::ServiceExt;
 
 use crate::config::Config;
 
+/// The actual connection to Hoard, independent of forwarded headers supplied by a proxy.
+#[derive(Clone, Copy, Debug)]
+#[cfg(any(feature = "https", test))]
+pub(crate) struct ConnectionTransport {
+    pub(crate) native_tls: bool,
+    pub(crate) via_proxy: bool,
+}
+
 /// A client that connects and says nothing is dropped after this long; a TLS handshake gets this long.
 const FIRST_BYTE: Duration = Duration::from_secs(30);
 #[cfg(feature = "https")]
@@ -122,6 +130,12 @@ where
 
 /// One request, from any of the listeners, into the app.
 pub(crate) async fn handle(app: Router, mut req: Request<Body>, remote: SocketAddr, secure: bool) -> Response<Body> {
+    #[cfg(any(feature = "https", test))]
+    {
+        let via_proxy =
+            ["x-forwarded-proto", "x-forwarded-for", "forwarded"].iter().any(|name| req.headers().contains_key(*name));
+        req.extensions_mut().insert(ConnectionTransport { native_tls: secure, via_proxy });
+    }
     if secure {
         // What a reverse proxy would say: the cookie gets `Secure`, and MCP builds `https://` addresses.
         req.headers_mut().insert("x-forwarded-proto", HeaderValue::from_static("https"));
@@ -152,4 +166,29 @@ async fn shutdown_signal() {
         () = STOP.notified() => {}
     }
     tracing::info!("shutting down");
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[tokio::test]
+    async fn native_transport_is_independent_of_forwarded_https() {
+        let app = Router::new().route(
+            "/",
+            axum::routing::get(|axum::Extension(transport): axum::Extension<ConnectionTransport>| async move {
+                axum::Json((transport.native_tls, transport.via_proxy))
+            }),
+        );
+        for (native, forwarded) in [(false, Some("https")), (true, None), (true, Some("https")), (false, None)] {
+            let mut req = Request::builder().uri("/");
+            if let Some(proto) = forwarded {
+                req = req.header("x-forwarded-proto", proto);
+            }
+            let req = req.body(Body::empty()).unwrap();
+            let response = handle(app.clone(), req, "127.0.0.1:1234".parse().unwrap(), native).await;
+            let body = axum::body::to_bytes(response.into_body(), 100).await.unwrap();
+            assert_eq!(serde_json::from_slice::<(bool, bool)>(&body).unwrap(), (native, forwarded.is_some()));
+        }
+    }
 }

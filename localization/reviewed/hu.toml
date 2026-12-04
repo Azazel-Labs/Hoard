@@ -6205,8 +6205,8 @@ source = "It starts when HTTPS is on."
 translation = "Akkor indul el, amikor a HTTPS be van kapcsolva."
 
 [messages.https-is-off]
-source = "HTTPS is off: pages are served over plain http://."
-translation = "A HTTPS ki van kapcsolva: az oldalak sima http://-n keresztül érkeznek."
+source = "Hoard’s own HTTPS is off."
+translation = "A Hoard saját HTTPS-e ki van kapcsolva."
 
 [messages.https-key-matches]
 source = "The key matches."
@@ -6253,8 +6253,8 @@ source = "Off"
 translation = "Ki"
 
 [messages.https-mode-off-hint]
-source = "Plain http:// only."
-translation = "Csak sima http://."
+source = "Hoard serves HTTP. A proxy or tunnel can provide HTTPS."
+translation = "A Hoard HTTP-t szolgál ki. Egy proxy vagy alagút biztosíthat HTTPS-t."
 
 [messages.https-mode-own]
 source = "Hoard’s own certificate"
@@ -6373,8 +6373,8 @@ source = "This browser doesn’t trust it for { $host } yet: the certificate doe
 translation = "Ez a böngésző még nem bízik meg benne ehhez a címhez: { $host }. A tanúsítvány nem terjed ki erre a címre. Egy figyelmeztetést fog látni, amelyen továbbkattinthat."
 
 [messages.https-using-it]
-source = "You’re using it now."
-translation = "Most is ezt használja."
+source = "This browser is connected over HTTPS."
+translation = "Ez a böngésző HTTPS-en kapcsolódik."
 
 [messages.https-where-to-get]
 source = "Where to get one"
@@ -11484,12 +11484,20 @@ source = "Unreal packages"
 translation = "Unreal-csomagfájlok"
 
 [messages.settings-unreal-download]
-source = "Downloads Epic’s Linux x86-64 editor, once, into Hoard’s tools folder. It takes tens of GB of disk space, and a GitHub account Epic has let in."
-translation = "Egyszer letölti az Epic Linux x86-64-es szerkesztőjét a Hoard eszközmappájába. Több tíz GB lemezterületet foglal, és olyan GitHub-fiók kell hozzá, amelyet az Epic beengedett."
+source = "Downloads the precompiled Linux x86-64 editor into Hoard’s tools folder. Allow tens of GB for the archive and installation."
+translation = "Letölti az előre lefordított Linux x86-64 szerkesztőt a Hoard eszközmappájába. Több tíz GB hely szükséges az archívumhoz és a telepítéshez."
 
 [messages.settings-unreal-editor-what]
-source = "Installs Unreal Editor for the export worker. Run the worker separately to export assets."
-translation = "Telepíti az Unreal Editort az exportáló folyamathoz. Az elemek exportálásához külön indítsa el a folyamatot."
+source = """
+{ unreal-epic }
+
+# reference unreal-epic
+Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
+translation = """
+{ unreal-epic }
+
+# reference unreal-epic
+Csatlakoztasd az Epic-fiókot a Csomagok hozzáadása → Fab alatt. Az automatikus mód letölti a Linux-szerkesztőt és futtatja a várakozó exportokat."""
 
 [messages.settings-unreal-github-again]
 source = "Get a new code"
@@ -13926,3 +13934,125 @@ translation = "Kis méret"
 [messages.window-restore]
 source = "Restore"
 translation = "Előző méret"
+
+[messages.quicky-intro]
+source = "Share a single-use link. A token is created only when claimed and is removed after inactivity."
+translation = "Ossz meg egyszer használható hivatkozást. A token csak beváltáskor jön létre, és tétlenség után törlődik."
+
+[messages.unreal-epic]
+source = "Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."
+translation = "Csatlakoztasd az Epic-fiókot a Csomagok hozzáadása → Fab alatt. Az automatikus mód letölti a Linux-szerkesztőt és futtatja a várakozó exportokat."
+
+[messages.quicky-claim]
+source = "Claim token"
+translation = "Token beváltása"
+
+[messages.news-quicky-access-title]
+source = """
+{ quicky-title }
+
+# reference quicky-title
+Quicky"""
+translation = """
+{ quicky-title }
+
+# reference quicky-title
+Quicky"""
+
+[messages.quicky-make]
+source = "Make quicky link"
+translation = "Quicky-hivatkozás készítése"
+
+[messages.quicky-days]
+source = "Days without use"
+translation = "Használat nélküli napok"
+
+[messages.quicky-link]
+source = "Quicky"
+translation = "Quicky"
+
+[messages.https-proxy]
+source = "A proxy or tunnel provides HTTPS for this browser."
+translation = "Egy proxy vagy alagút biztosítja a HTTPS-t ennek a böngészőnek."
+
+[messages.https-server]
+source = "Hoard’s HTTPS"
+translation = "A Hoard HTTPS-e"
+
+[messages.quicky-expires]
+source = "Claim before { $at }"
+translation = "Beváltás eddig: { $at }"
+
+[messages.https-browser-http]
+source = "This browser is connected over HTTP."
+translation = "Ez a böngésző HTTP-n kapcsolódik."
+
+[messages.news-quicky-access-body]
+source = """
+{ quicky-intro }
+
+# reference quicky-intro
+Share a single-use link. A token is created only when claimed and is removed after inactivity."""
+translation = """
+{ quicky-intro }
+
+# reference quicky-intro
+Ossz meg egyszer használható hivatkozást. A token csak beváltáskor jön létre, és tétlenség után törlődik."""
+
+[messages.news-unreal-epic-install-body]
+source = """
+{ unreal-epic } { unreal-browser-help }
+
+# reference unreal-browser-help
+If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved.
+
+# reference unreal-epic
+Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
+translation = """
+{ unreal-epic } { unreal-browser-help }
+
+# reference unreal-browser-help
+Ha az Epic böngészős ellenőrzést kér, másold ki a Linux ZIP-letöltési hivatkozását a webhelyéről. A hivatkozást nem mentjük.
+
+# reference unreal-epic
+Csatlakoztasd az Epic-fiókot a Csomagok hozzáadása → Fab alatt. Az automatikus mód letölti a Linux-szerkesztőt és futtatja a várakozó exportokat."""
+
+[messages.quicky-invalid]
+source = "This link has expired, was revoked, or has already been claimed."
+translation = "Ez a hivatkozás lejárt, visszavonták, vagy már beváltották."
+
+[messages.quicky-claim-hint]
+source = "Claim once to receive your access token. Copy it before leaving this page."
+translation = "Váltsd be egyszer a hozzáférési tokenért. Másold ki, mielőtt elhagyod az oldalt."
+
+[messages.quicky-limits]
+source = "Use 1–1440 minutes to claim and 1–365 days of inactivity."
+translation = "A beváltási idő 1–1440 perc, a tétlenségi idő 1–365 nap lehet."
+
+[messages.unreal-browser-link]
+source = "Epic ZIP download link"
+translation = "Epic ZIP-letöltési hivatkozás"
+
+[messages.quicky-api]
+source = "API"
+translation = "API"
+
+[messages.quicky-title]
+source = "Quicky"
+translation = "Quicky"
+
+[messages.news-unreal-epic-install-title]
+source = "Unreal Editor"
+translation = "Unreal Editor"
+
+[messages.unreal-browser-help]
+source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."
+translation = "Ha az Epic böngészős ellenőrzést kér, másold ki a Linux ZIP-letöltési hivatkozását a webhelyéről. A hivatkozást nem mentjük."
+
+[messages.quicky-minutes]
+source = "Minutes to claim"
+translation = "Beváltásra rendelkezésre álló percek"
+
+[messages.quicky-idle-note]
+source = "Removed after { $days } days without use."
+translation = "{ $days } nap használat nélkül törlődik."

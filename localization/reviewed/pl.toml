@@ -6420,8 +6420,8 @@ source = "It starts when HTTPS is on."
 translation = "Uruchomi się po włączeniu HTTPS."
 
 [messages.https-is-off]
-source = "HTTPS is off: pages are served over plain http://."
-translation = "HTTPS jest wyłączone: strony są udostępniane przez zwykłe http://."
+source = "Hoard’s own HTTPS is off."
+translation = "Własne HTTPS Hoarda jest wyłączone."
 
 [messages.https-key-matches]
 source = "The key matches."
@@ -6468,8 +6468,8 @@ source = "Off"
 translation = "Wyłączone"
 
 [messages.https-mode-off-hint]
-source = "Plain http:// only."
-translation = "Tylko zwykłe http://."
+source = "Hoard serves HTTP. A proxy or tunnel can provide HTTPS."
+translation = "Hoard obsługuje HTTP. Serwer proxy lub tunel może zapewniać HTTPS."
 
 [messages.https-mode-own]
 source = "Hoard’s own certificate"
@@ -6588,8 +6588,8 @@ source = "This browser doesn’t trust it for { $host } yet: the certificate doe
 translation = "Ta przeglądarka nie ufa mu jeszcze dla { $host }: certyfikat nie obejmuje tego adresu. Pojawi się ostrzeżenie, które można pominąć."
 
 [messages.https-using-it]
-source = "You’re using it now."
-translation = "Jest teraz używane."
+source = "This browser is connected over HTTPS."
+translation = "Ta przeglądarka jest połączona przez HTTPS."
 
 [messages.https-where-to-get]
 source = "Where to get one"
@@ -11894,12 +11894,20 @@ source = "Unreal packages"
 translation = "Pakiety Unreal"
 
 [messages.settings-unreal-download]
-source = "Downloads Epic’s Linux x86-64 editor, once, into Hoard’s tools folder. It takes tens of GB of disk space, and a GitHub account Epic has let in."
-translation = "Jednorazowo pobiera edytor Epic dla Linuksa x86-64 do folderu narzędzi Hoarda. Zajmuje dziesiątki GB na dysku i wymaga konta GitHub, które Epic dopuścił."
+source = "Downloads the precompiled Linux x86-64 editor into Hoard’s tools folder. Allow tens of GB for the archive and installation."
+translation = "Pobiera skompilowany edytor Linux x86-64 do folderu narzędzi Hoard. Zarezerwuj dziesiątki GB na archiwum i instalację."
 
 [messages.settings-unreal-editor-what]
-source = "Installs Unreal Editor for the export worker. Run the worker separately to export assets."
-translation = "Instaluje Unreal Editor dla procesu eksportowania. Uruchom go osobno, aby wyeksportować zasoby."
+source = """
+{ unreal-epic }
+
+# reference unreal-epic
+Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
+translation = """
+{ unreal-epic }
+
+# reference unreal-epic
+Połącz Epic w Dodawanie pakietów → Fab. Tryb automatyczny pobiera edytor dla Linuksa i wykonuje oczekujące eksporty."""
 
 [messages.settings-unreal-github-again]
 source = "Get a new code"
@@ -14452,3 +14460,125 @@ translation = "Minimalizuj"
 [messages.window-restore]
 source = "Restore"
 translation = "Przywróć"
+
+[messages.quicky-intro]
+source = "Share a single-use link. A token is created only when claimed and is removed after inactivity."
+translation = "Udostępnij jednorazowy link. Token powstaje dopiero po odebraniu i jest usuwany po okresie bezczynności."
+
+[messages.unreal-epic]
+source = "Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."
+translation = "Połącz Epic w Dodawanie pakietów → Fab. Tryb automatyczny pobiera edytor dla Linuksa i wykonuje oczekujące eksporty."
+
+[messages.quicky-claim]
+source = "Claim token"
+translation = "Odbierz token"
+
+[messages.news-quicky-access-title]
+source = """
+{ quicky-title }
+
+# reference quicky-title
+Quicky"""
+translation = """
+{ quicky-title }
+
+# reference quicky-title
+Quicky"""
+
+[messages.quicky-make]
+source = "Make quicky link"
+translation = "Utwórz link quicky"
+
+[messages.quicky-days]
+source = "Days without use"
+translation = "Dni bez użycia"
+
+[messages.quicky-link]
+source = "Quicky"
+translation = "Quicky"
+
+[messages.https-proxy]
+source = "A proxy or tunnel provides HTTPS for this browser."
+translation = "Serwer proxy lub tunel zapewnia HTTPS dla tej przeglądarki."
+
+[messages.https-server]
+source = "Hoard’s HTTPS"
+translation = "HTTPS Hoarda"
+
+[messages.quicky-expires]
+source = "Claim before { $at }"
+translation = "Odbierz przed { $at }"
+
+[messages.https-browser-http]
+source = "This browser is connected over HTTP."
+translation = "Ta przeglądarka jest połączona przez HTTP."
+
+[messages.news-quicky-access-body]
+source = """
+{ quicky-intro }
+
+# reference quicky-intro
+Share a single-use link. A token is created only when claimed and is removed after inactivity."""
+translation = """
+{ quicky-intro }
+
+# reference quicky-intro
+Udostępnij jednorazowy link. Token powstaje dopiero po odebraniu i jest usuwany po okresie bezczynności."""
+
+[messages.news-unreal-epic-install-body]
+source = """
+{ unreal-epic } { unreal-browser-help }
+
+# reference unreal-browser-help
+If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved.
+
+# reference unreal-epic
+Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
+translation = """
+{ unreal-epic } { unreal-browser-help }
+
+# reference unreal-browser-help
+Jeśli Epic wymaga sprawdzenia w przeglądarce, skopiuj ze strony Epic link do pobrania ZIP dla Linuksa. Link nie jest zapisywany.
+
+# reference unreal-epic
+Połącz Epic w Dodawanie pakietów → Fab. Tryb automatyczny pobiera edytor dla Linuksa i wykonuje oczekujące eksporty."""
+
+[messages.quicky-invalid]
+source = "This link has expired, was revoked, or has already been claimed."
+translation = "Ten link wygasł, został unieważniony lub już go wykorzystano."
+
+[messages.quicky-claim-hint]
+source = "Claim once to receive your access token. Copy it before leaving this page."
+translation = "Odbierz token dostępu jednorazowo. Skopiuj go przed opuszczeniem tej strony."
+
+[messages.quicky-limits]
+source = "Use 1–1440 minutes to claim and 1–365 days of inactivity."
+translation = "Ustaw 1–1440 minut na odbiór i 1–365 dni bezczynności."
+
+[messages.unreal-browser-link]
+source = "Epic ZIP download link"
+translation = "Link do pobrania ZIP z Epic"
+
+[messages.quicky-api]
+source = "API"
+translation = "API"
+
+[messages.quicky-title]
+source = "Quicky"
+translation = "Quicky"
+
+[messages.news-unreal-epic-install-title]
+source = "Unreal Editor"
+translation = "Unreal Editor"
+
+[messages.unreal-browser-help]
+source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."
+translation = "Jeśli Epic wymaga sprawdzenia w przeglądarce, skopiuj ze strony Epic link do pobrania ZIP dla Linuksa. Link nie jest zapisywany."
+
+[messages.quicky-minutes]
+source = "Minutes to claim"
+translation = "Minuty na odbiór"
+
+[messages.quicky-idle-note]
+source = "Removed after { $days } days without use."
+translation = "Usuwany po { $days } dniach bez użycia."

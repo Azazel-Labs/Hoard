@@ -1,7 +1,8 @@
 struct Globals { view_proj: mat4x4<f32>, light_dir: vec4<f32>, eye: vec4<f32> };
-// flags: x = has a texture, y = alpha cut-off (0 for none), z = blended, w = which part of a glass surface this
-// draw is (0 all of it, 1 what lets no light through, 2 what does).
-// glass: x = transmission (0 to 1), y = roughness, z = metalness (both times the metallic-roughness texture).
+// flags: x = has a texture, y = alpha cut-off (0 for none), z = blended, w = which part of a surface this draw is
+// (0 all of it; of glass, 1 what lets no light through, 2 what does; of a see-through surface, 3 what isn't solid).
+// glass: x = transmission (0 to 1), y = roughness, z = metalness (both times the metallic-roughness texture),
+// w = how strongly the normal map bends the surface (0 when it has none).
 struct Material { color: vec4<f32>, flags: vec4<f32>, glass: vec4<f32> };
 
 @group(0) @binding(0) var<uniform> g: Globals;
@@ -9,6 +10,7 @@ struct Material { color: vec4<f32>, flags: vec4<f32>, glass: vec4<f32> };
 @group(1) @binding(1) var tex: texture_2d<f32>;
 @group(1) @binding(2) var samp: sampler;
 @group(1) @binding(3) var mr_tex: texture_2d<f32>;
+@group(1) @binding(4) var normal_tex: texture_2d<f32>;
 
 struct VOut {
     @builtin(position) pos: vec4<f32>,
@@ -42,24 +44,65 @@ fn neutral(v: vec3<f32>) -> vec3<f32> {
     return mix(c, vec3<f32>(new_peak), k);
 }
 
+// The surface's normal bent by its normal map. The map's directions (right along the texture, and up it) are found
+// from how the texture's coordinates change across the pixel, as the browser's viewer does for a model that brings
+// no tangents of its own, so nothing has to be worked out per vertex. glTF's maps have green toward the top of the
+// image, which is toward smaller v.
+fn bumped(n: vec3<f32>, world: vec3<f32>, uv: vec2<f32>, scale: f32) -> vec3<f32> {
+    let dp1 = dpdx(world);
+    let dp2 = dpdy(world);
+    let duv1 = dpdx(uv);
+    let duv2 = dpdy(uv);
+    let sampled = textureSample(normal_tex, samp, uv).xyz * 2.0 - 1.0;
+    let dp2perp = cross(dp2, n);
+    let dp1perp = cross(n, dp1);
+    let t = dp2perp * duv1.x + dp1perp * duv2.x;
+    let b = dp2perp * duv1.y + dp1perp * duv2.y;
+    let longest = max(dot(t, t), dot(b, b));
+    if (longest < 1e-20) { return n; }
+    // Negative: the pixel rows run down the screen, which turns the frame the derivatives give inside out.
+    let k = -inverseSqrt(longest);
+    let tangent = vec3<f32>(sampled.x * scale, -sampled.y * scale, sampled.z);
+    let bent = normalize(t * k * tangent.x + b * k * tangent.y + n * tangent.z);
+    return select(n, bent, all(bent == bent));
+}
+
 @fragment
 fn fs(i: VOut, @builtin(front_facing) front: bool) -> @location(0) vec4<f32> {
     let sampled = textureSample(tex, samp, i.uv);
     let mr = textureSample(mr_tex, samp, i.uv);
     let base = m.color * select(vec4<f32>(1.0), sampled, m.flags.x > 0.5);
     if (m.flags.y > 0.0 && base.a < m.flags.y) { discard; }
+    // The see-through part of a surface whose solid part was drawn already.
+    if (m.flags.w == 3.0 && base.a >= 0.98) { discard; }
     // Metal lets no light through, whatever the transmission says (a lantern's brass and glass can share one
     // material and one texture).
     let t = m.glass.x * (1.0 - clamp(m.glass.z * mr.b, 0.0, 1.0));
     let glassy = t > 0.05;
     if ((m.flags.w == 1.0 && glassy) || (m.flags.w == 2.0 && !glassy)) { discard; }
     // Both sides of a face are drawn; the back lights as if it faced the camera.
-    let n = normalize(select(-i.n, i.n, front));
+    let flat = normalize(select(-i.n, i.n, front));
+    let n = select(flat, bumped(flat, i.world, i.uv, m.glass.w), m.glass.w != 0.0);
     let key = max(dot(n, g.light_dir.xyz), 0.0);
     // A soft room, bright overhead and darker toward the floor so no side goes black (the browser's environment
     // light), plus the key light.
     let room = mix(0.5, 0.95, 0.5 + 0.5 * n.y);
-    var rgb = neutral(base.rgb * (room + 0.6 * key));
+    // Every surface also reflects a little of that room, more at a glancing angle and the glossier it is, and shows
+    // the key light's highlight: what gives a dark surface (black plastic, a tyre) its shape, where light scattered
+    // off its color alone comes to nearly nothing. Dielectric reflectance (4% head on), as glTF's model has it.
+    // The light is the same relative to the camera in every view, so each view of a strip is lit alike.
+    let to_eye = normalize(g.eye.xyz - i.world);
+    let rough = clamp(m.glass.y * mr.g, 0.08, 1.0);
+    let nv = max(dot(n, to_eye), 0.0);
+    let f0 = 0.04;
+    let fresnel = f0 + (max(1.0 - rough, f0) - f0) * pow(1.0 - nv, 5.0);
+    let r = reflect(-to_eye, n);
+    let seen = mix(0.5, 0.95, 0.5 + 0.5 * r.y);
+    let mid = normalize(to_eye + g.light_dir.xyz);
+    let power = 2.0 / (rough * rough * rough * rough) - 2.0;
+    let highlight = pow(max(dot(n, mid), 0.0), max(power, 1.0)) * (power + 8.0) / 8.0 * key;
+    let sheen = fresnel * (seen + 0.6 * min(highlight, 16.0));
+    var rgb = neutral(base.rgb * (room + 0.6 * key) * (1.0 - fresnel) + vec3<f32>(sheen));
     var a = select(1.0, base.a, m.flags.z > 0.5);
     // Glass: light passes through, so the surface shows what's behind it, as much as its color lets through (dark
     // glass hides more, as the browser's viewer tints what's behind by it) and less the rougher (frosted) it is.

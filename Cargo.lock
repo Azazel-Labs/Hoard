@@ -3435,6 +3435,7 @@ dependencies = [
  "gltf",
  "image 0.25.10",
  "pollster",
+ "serde_json",
  "wgpu",
 ]
 

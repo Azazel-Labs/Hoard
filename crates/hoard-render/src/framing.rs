@@ -218,6 +218,8 @@ pub(super) fn room(frames: &[Vec<Draw>], dir: Vec3, tiles: usize) -> Option<Vec<
         metallic: 0.0,
         roughness: 0.9,
         metallic_roughness: None,
+        normal_map: None,
+        normal_scale: 1.0,
     };
     let floor_quad = {
         let c = [

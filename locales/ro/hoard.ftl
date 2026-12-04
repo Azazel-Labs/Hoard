@@ -4247,3 +4247,5 @@ news-store-import-title = { store-wizard-open }
 news-store-import-body = { store-wizard-help }
 store-wizard-progress = { $bytes } · { $seconds } · { upload-files-of }
 store-import-items = Elemente: { $done } / { $total }
+news-hoardignore-title = Lasă fișiere în afara unui pachet
+news-hoardignore-body = Pune un fișier .hoardignore în dosarul unui pachet, scris ca un .gitignore, iar Hoard lasă în afara bibliotecii fișierele pe care le enumeră. Ele rămân unde sunt.

@@ -3989,3 +3989,5 @@ news-store-import-title = { store-wizard-open }
 news-store-import-body = { store-wizard-help }
 store-wizard-progress = { $bytes } · { $seconds } · { upload-files-of }
 store-import-items = Elementer: { $done } / { $total }
+news-hoardignore-title = Udelad filer fra en pakke
+news-hoardignore-body = Læg en .hoardignore-fil i en pakkes mappe, skrevet som en .gitignore, så udelader Hoard de filer, den nævner, fra biblioteket. De bliver, hvor de er.

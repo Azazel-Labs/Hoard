@@ -4271,3 +4271,5 @@ news-store-import-title = { store-wizard-open }
 news-store-import-body = { store-wizard-help }
 store-wizard-progress = { $bytes } · { $seconds } · { upload-files-of }
 store-import-items = Položky: { $done } / { $total }
+news-hoardignore-title = Vynechte soubory z balíčku
+news-hoardignore-body = Vložte do složky balíčku soubor .hoardignore, psaný jako .gitignore, a Hoard soubory v něm uvedené do knihovny nezařadí. Zůstanou, kde jsou.

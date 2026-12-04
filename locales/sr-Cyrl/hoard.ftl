@@ -4148,3 +4148,5 @@ news-store-import-title = { store-wizard-open }
 news-store-import-body = { store-wizard-help }
 store-wizard-progress = { $bytes } · { $seconds } · { upload-files-of }
 store-import-items = Ставке: { $done } / { $total }
+news-hoardignore-title = Изоставите датотеке из пакета
+news-hoardignore-body = Ставите датотеку .hoardignore у фасциклу пакета, написану као .gitignore, и Hoard ће изоставити из библиотеке датотеке које она наводи. Оне остају где јесу.

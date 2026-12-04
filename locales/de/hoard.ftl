@@ -3985,3 +3985,5 @@ news-store-import-title = { store-wizard-open }
 news-store-import-body = { store-wizard-help }
 store-wizard-progress = { $bytes } · { $seconds } · { upload-files-of }
 store-import-items = Einträge: { $done } / { $total }
+news-hoardignore-title = Dateien aus einem Paket auslassen
+news-hoardignore-body = Lege eine .hoardignore-Datei in den Ordner eines Pakets, geschrieben wie eine .gitignore, und Hoard lässt die darin aufgeführten Dateien aus der Bibliothek weg. Sie bleiben, wo sie sind.

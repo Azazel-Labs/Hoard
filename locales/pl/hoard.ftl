@@ -4307,3 +4307,5 @@ news-store-import-title = { store-wizard-open }
 news-store-import-body = { store-wizard-help }
 store-wizard-progress = { $bytes } · { $seconds } · { upload-files-of }
 store-import-items = Elementy: { $done } / { $total }
+news-hoardignore-title = Pomijaj pliki w paczce
+news-hoardignore-body = Umieść w folderze paczki plik .hoardignore, napisany jak .gitignore, a Hoard pominie w bibliotece wymienione w nim pliki. Zostaną tam, gdzie są.

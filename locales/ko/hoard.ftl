@@ -3659,3 +3659,5 @@ news-store-import-title = { store-wizard-open }
 news-store-import-body = { store-wizard-help }
 store-wizard-progress = { $bytes } · { $seconds } · { upload-files-of }
 store-import-items = 항목: { $done } / { $total }
+news-hoardignore-title = 팩에서 파일 제외하기
+news-hoardignore-body = 팩 폴더에 .gitignore처럼 작성한 .hoardignore 파일을 두면, Hoard가 거기에 적힌 파일을 라이브러리에서 제외합니다. 파일은 그 자리에 그대로 있습니다.

@@ -3698,3 +3698,5 @@ news-store-import-title = { store-wizard-open }
 news-store-import-body = { store-wizard-help }
 store-wizard-progress = { $bytes } · { $seconds } · { upload-files-of }
 store-import-items = 項目: { $done } / { $total }
+news-hoardignore-title = 將檔案排除在素材包之外
+news-hoardignore-body = 在素材包的資料夾裡放一個寫法同 .gitignore 的 .hoardignore 檔案，Hoard 就不會把其中列出的檔案收進素材庫。檔案仍留在原處。

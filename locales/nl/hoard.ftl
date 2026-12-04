@@ -3988,3 +3988,5 @@ news-store-import-title = { store-wizard-open }
 news-store-import-body = { store-wizard-help }
 store-wizard-progress = { $bytes } · { $seconds } · { upload-files-of }
 store-import-items = Items: { $done } / { $total }
+news-hoardignore-title = Bestanden buiten een pakket laten
+news-hoardignore-body = Zet een .hoardignore-bestand in de map van een pakket, geschreven als een .gitignore, en Hoard laat de bestanden die erin staan buiten de bibliotheek. Ze blijven waar ze zijn.

@@ -3983,3 +3983,5 @@ news-store-import-title = { store-wizard-open }
 news-store-import-body = { store-wizard-help }
 store-wizard-progress = { $bytes } · { $seconds } · { upload-files-of }
 store-import-items = Items: { $done } / { $total }
+news-hoardignore-title = Laat lêers uit ’n pak weg
+news-hoardignore-body = Sit ’n .hoardignore-lêer in ’n pak se gids, geskryf soos ’n .gitignore, en Hoard laat die lêers wat dit noem uit die biblioteek weg. Hulle bly waar hulle is.

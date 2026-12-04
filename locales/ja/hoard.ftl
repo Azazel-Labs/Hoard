@@ -3709,3 +3709,5 @@ news-store-import-title = { store-wizard-open }
 news-store-import-body = { store-wizard-help }
 store-wizard-progress = { $bytes } · { $seconds } · { upload-files-of }
 store-import-items = アイテム: { $done } / { $total }
+news-hoardignore-title = パックからファイルを除外
+news-hoardignore-body = パックのフォルダーに .gitignore と同じ書き方の .hoardignore ファイルを置くと、そこに挙げたファイルを Hoard はライブラリに含めません。ファイルはその場所に残ります。

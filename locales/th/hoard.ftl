@@ -3695,3 +3695,5 @@ news-store-import-title = { store-wizard-open }
 news-store-import-body = { store-wizard-help }
 store-wizard-progress = { $bytes } · { $seconds } · { upload-files-of }
 store-import-items = รายการ: { $done } / { $total }
+news-hoardignore-title = เว้นไฟล์ออกจากแพ็ก
+news-hoardignore-body = วางไฟล์ .hoardignore ในโฟลเดอร์ของแพ็ก โดยเขียนแบบเดียวกับ .gitignore แล้ว Hoard จะไม่นำไฟล์ที่ระบุไว้เข้าคลัง ไฟล์ยังอยู่ที่เดิม

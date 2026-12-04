@@ -3994,3 +3994,5 @@ news-store-import-title = { store-wizard-open }
 news-store-import-body = { store-wizard-help }
 store-wizard-progress = { $bytes } · { $seconds } · { upload-files-of }
 store-import-items = Elements: { $done } / { $total }
+news-hoardignore-title = Deixa fitxers fora d’un paquet
+news-hoardignore-body = Posa un fitxer .hoardignore a la carpeta d’un paquet, escrit com un .gitignore, i Hoard deixa fora de la biblioteca els fitxers que hi consten. Es queden on són.

@@ -4336,3 +4336,5 @@ news-store-import-title = { store-wizard-open }
 news-store-import-body = { store-wizard-help }
 store-wizard-progress = { $bytes } · { $seconds } · { upload-files-of }
 store-import-items = Элементы: { $done } / { $total }
+news-hoardignore-title = Исключайте файлы из пака
+news-hoardignore-body = Положите в папку пака файл .hoardignore, написанный как .gitignore, и Hoard не станет добавлять в библиотеку перечисленные в нём файлы. Сами файлы остаются на месте.

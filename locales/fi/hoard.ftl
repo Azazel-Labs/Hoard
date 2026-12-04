@@ -4075,3 +4075,5 @@ news-store-import-title = { store-wizard-open }
 news-store-import-body = { store-wizard-help }
 store-wizard-progress = { $bytes } · { $seconds } · { upload-files-of }
 store-import-items = Kohteet: { $done } / { $total }
+news-hoardignore-title = Jätä tiedostoja paketin ulkopuolelle
+news-hoardignore-body = Lisää paketin kansioon .hoardignore-tiedosto, kirjoitettuna kuten .gitignore, niin Hoard jättää siinä luetellut tiedostot pois kirjastosta. Ne pysyvät paikallaan.

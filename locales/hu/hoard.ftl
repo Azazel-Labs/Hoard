@@ -3786,3 +3786,5 @@ news-store-import-title = { store-wizard-open }
 news-store-import-body = { store-wizard-help }
 store-wizard-progress = { $bytes } · { $seconds } · { upload-files-of }
 store-import-items = Elemek: { $done } / { $total }
+news-hoardignore-title = Fájlok kihagyása egy csomagból
+news-hoardignore-body = Tegyen egy .hoardignore fájlt a csomag mappájába, .gitignore módjára megírva, és a Hoard kihagyja a könyvtárból a benne felsorolt fájlokat. Azok a helyükön maradnak.

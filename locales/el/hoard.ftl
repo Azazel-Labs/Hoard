@@ -4077,3 +4077,5 @@ news-store-import-title = { store-wizard-open }
 news-store-import-body = { store-wizard-help }
 store-wizard-progress = { $bytes } · { $seconds } · { upload-files-of }
 store-import-items = Στοιχεία: { $done } / { $total }
+news-hoardignore-title = Αφήστε αρχεία έξω από ένα πακέτο
+news-hoardignore-body = Βάλτε ένα αρχείο .hoardignore στον φάκελο ενός πακέτου, γραμμένο όπως ένα .gitignore, και το Hoard αφήνει έξω από τη βιβλιοθήκη τα αρχεία που αναφέρει. Μένουν εκεί που είναι.

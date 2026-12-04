@@ -3692,3 +3692,5 @@ news-store-import-title = { store-wizard-open }
 news-store-import-body = { store-wizard-help }
 store-wizard-progress = { $bytes } · { $seconds } · { upload-files-of }
 store-import-items = Mục: { $done } / { $total }
+news-hoardignore-title = Bỏ tệp ra khỏi gói
+news-hoardignore-body = Đặt một tệp .hoardignore trong thư mục của gói, viết giống .gitignore, và Hoard sẽ không đưa các tệp được liệt kê vào thư viện. Các tệp vẫn ở nguyên chỗ cũ.

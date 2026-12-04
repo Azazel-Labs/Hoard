@@ -4744,6 +4744,10 @@ translation = "no s'ha trobat la tasca de manteniment { $id }"
 source = "max must be a power of two from 64 to 16384"
 translation = "max ha de ser una potència de dos entre 64 i 16384"
 
+[messages.error-measured-no-object]
+source = "This model has no piece named “{ $name }”. It has: { $names }"
+translation = "Aquest model no té cap peça anomenada «{ $name }». Té: { $names }"
+
 [messages.error-merge-into-tag]
 source = "into must be a tag"
 translation = "into ha de ser una etiqueta"
@@ -7642,9 +7646,13 @@ translation = "fins a { $size }"
 source = "The model from six directions over a metric grid: 3/4, front, right, back, left and top"
 translation = "El model des de sis direccions sobre una quadrícula mètrica: 3/4, davant, dreta, darrere, esquerra i a dalt"
 
-[messages.measured-estimated]
-source = "Estimated: { $how }"
-translation = "Estimat: { $how }"
+[messages.measured-estimated-solid]
+source = "Estimated: { $volume } m³ solid × { $density } kg/m³ ({ $material })"
+translation = "Estimat: { $volume } m³ massís × { $density } kg/m³ ({ $material })"
+
+[messages.measured-estimated-walls]
+source = "Estimated: { $area } m² of { $wall } mm walls × { $density } kg/m³ ({ $material }), rough"
+translation = "Estimat: { $area } m² de parets de { $wall } mm × { $density } kg/m³ ({ $material }), aproximat"
 
 [messages.measured-failed]
 source = "The measured views couldn't be drawn for this model."
@@ -7666,9 +7674,9 @@ translation = "Davant desat. Les vistes giren per coincidir."
 source = "The file's { $side } side, set by hand"
 translation = "El costat { $side } del fitxer, triat a mà"
 
-[messages.measured-guessed]
-source = "Guessed from { $how }"
-translation = "Endevinat a partir de { $how }"
+[messages.measured-guessed-word]
+source = "Guessed from the word “{ $word }” in its name, tags or materials"
+translation = "Deduït de la paraula «{ $word }» al nom, les etiquetes o els materials"
 
 [messages.measured-heading]
 source = "Measured views"
@@ -7682,9 +7690,57 @@ translation = "El davant"
 source = "This is the front"
 translation = "Aquest és el davant"
 
+[messages.measured-make-front-view]
+source = "Make the { $view } view the front"
+translation = "Fes que la vista { $view } sigui el davant"
+
 [messages.measured-material]
 source = "Material"
 translation = "Material"
+
+[messages.measured-material-ceramic]
+source = "Ceramic"
+translation = "Ceràmica"
+
+[messages.measured-material-concrete]
+source = "Concrete"
+translation = "Formigó"
+
+[messages.measured-material-fabric]
+source = "Fabric"
+translation = "Teixit"
+
+[messages.measured-material-glass]
+source = "Glass"
+translation = "Vidre"
+
+[messages.measured-material-leather]
+source = "Leather"
+translation = "Cuir"
+
+[messages.measured-material-metal]
+source = "Metal"
+translation = "Metall"
+
+[messages.measured-material-paper]
+source = "Paper"
+translation = "Paper"
+
+[messages.measured-material-plastic]
+source = "Plastic"
+translation = "Plàstic"
+
+[messages.measured-material-rubber]
+source = "Rubber"
+translation = "Cautxú"
+
+[messages.measured-material-stone]
+source = "Stone"
+translation = "Pedra"
+
+[messages.measured-material-wood]
+source = "Wood"
+translation = "Fusta"
 
 [messages.measured-piece]
 source = "Piece"
@@ -7694,6 +7750,18 @@ translation = "Peça"
 source = "Not known"
 translation = "No se sap"
 
+[messages.measured-view-back]
+source = "back"
+translation = "posterior"
+
+[messages.measured-view-left]
+source = "left"
+translation = "esquerra"
+
+[messages.measured-view-right]
+source = "right"
+translation = "dreta"
+
 [messages.measured-weight]
 source = "Weight"
 translation = "Pes"
@@ -7701,6 +7769,10 @@ translation = "Pes"
 [messages.measured-weight-after-views]
 source = "Worked out once the measured views are drawn"
 translation = "Es calcula quan es dibuixen les vistes mesurades"
+
+[messages.measured-weight-invalid]
+source = "Type a weight in kilograms, like 2.5"
+translation = "Escriu un pes en quilograms, com ara 2,5"
 
 [messages.measured-whole-file]
 source = "The whole file"

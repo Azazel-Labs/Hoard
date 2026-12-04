@@ -4811,6 +4811,10 @@ translation = "úloha údržby { $id } nebyla nalezena"
 source = "max must be a power of two from 64 to 16384"
 translation = "max musí být mocnina dvou od 64 do 16384"
 
+[messages.error-measured-no-object]
+source = "This model has no piece named “{ $name }”. It has: { $names }"
+translation = "Tento model nemá žádný díl s názvem „{ $name }“. Má: { $names }"
+
 [messages.error-merge-into-tag]
 source = "into must be a tag"
 translation = "into musí být štítek"
@@ -7745,9 +7749,13 @@ translation = "až { $size }"
 source = "The model from six directions over a metric grid: 3/4, front, right, back, left and top"
 translation = "Model ze šesti směrů nad metrickou mřížkou: 3/4, zepředu, zprava, zezadu, zleva a shora"
 
-[messages.measured-estimated]
-source = "Estimated: { $how }"
-translation = "Odhad: { $how }"
+[messages.measured-estimated-solid]
+source = "Estimated: { $volume } m³ solid × { $density } kg/m³ ({ $material })"
+translation = "Odhad: { $volume } m³ plného materiálu × { $density } kg/m³ ({ $material })"
+
+[messages.measured-estimated-walls]
+source = "Estimated: { $area } m² of { $wall } mm walls × { $density } kg/m³ ({ $material }), rough"
+translation = "Odhad: { $area } m² stěn o tloušťce { $wall } mm × { $density } kg/m³ ({ $material }), zhruba"
 
 [messages.measured-failed]
 source = "The measured views couldn't be drawn for this model."
@@ -7769,9 +7777,9 @@ translation = "Přední strana uložena. Pohledy se otočí."
 source = "The file's { $side } side, set by hand"
 translation = "Strana { $side } souboru, nastavená ručně"
 
-[messages.measured-guessed]
-source = "Guessed from { $how }"
-translation = "Odhadnuto z { $how }"
+[messages.measured-guessed-word]
+source = "Guessed from the word “{ $word }” in its name, tags or materials"
+translation = "Odhadnuto ze slova „{ $word }“ v názvu, štítcích nebo materiálech"
 
 [messages.measured-heading]
 source = "Measured views"
@@ -7785,9 +7793,57 @@ translation = "Přední strana"
 source = "This is the front"
 translation = "Tohle je přední strana"
 
+[messages.measured-make-front-view]
+source = "Make the { $view } view the front"
+translation = "Udělat z pohledu { $view } přední stranu"
+
 [messages.measured-material]
 source = "Material"
 translation = "Materiál"
+
+[messages.measured-material-ceramic]
+source = "Ceramic"
+translation = "Keramika"
+
+[messages.measured-material-concrete]
+source = "Concrete"
+translation = "Beton"
+
+[messages.measured-material-fabric]
+source = "Fabric"
+translation = "Látka"
+
+[messages.measured-material-glass]
+source = "Glass"
+translation = "Sklo"
+
+[messages.measured-material-leather]
+source = "Leather"
+translation = "Kůže"
+
+[messages.measured-material-metal]
+source = "Metal"
+translation = "Kov"
+
+[messages.measured-material-paper]
+source = "Paper"
+translation = "Papír"
+
+[messages.measured-material-plastic]
+source = "Plastic"
+translation = "Plast"
+
+[messages.measured-material-rubber]
+source = "Rubber"
+translation = "Guma"
+
+[messages.measured-material-stone]
+source = "Stone"
+translation = "Kámen"
+
+[messages.measured-material-wood]
+source = "Wood"
+translation = "Dřevo"
 
 [messages.measured-piece]
 source = "Piece"
@@ -7797,6 +7853,18 @@ translation = "Díl"
 source = "Not known"
 translation = "Neznámé"
 
+[messages.measured-view-back]
+source = "back"
+translation = "zezadu"
+
+[messages.measured-view-left]
+source = "left"
+translation = "zleva"
+
+[messages.measured-view-right]
+source = "right"
+translation = "zprava"
+
 [messages.measured-weight]
 source = "Weight"
 translation = "Hmotnost"
@@ -7804,6 +7872,10 @@ translation = "Hmotnost"
 [messages.measured-weight-after-views]
 source = "Worked out once the measured views are drawn"
 translation = "Spočítá se, až se vykreslí změřené pohledy"
+
+[messages.measured-weight-invalid]
+source = "Type a weight in kilograms, like 2.5"
+translation = "Zadej hmotnost v kilogramech, třeba 2,5"
 
 [messages.measured-whole-file]
 source = "The whole file"

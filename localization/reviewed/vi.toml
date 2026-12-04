@@ -4600,6 +4600,10 @@ translation = "không tìm thấy tác vụ bảo trì { $id }"
 source = "max must be a power of two from 64 to 16384"
 translation = "max phải là lũy thừa của hai, từ 64 đến 16384"
 
+[messages.error-measured-no-object]
+source = "This model has no piece named “{ $name }”. It has: { $names }"
+translation = "Mô hình này không có phần nào tên “{ $name }”. Nó có: { $names }"
+
 [messages.error-merge-into-tag]
 source = "into must be a tag"
 translation = "into phải là một thẻ"
@@ -7454,9 +7458,13 @@ translation = "tối đa { $size }"
 source = "The model from six directions over a metric grid: 3/4, front, right, back, left and top"
 translation = "Mô hình từ sáu hướng trên lưới mét: 3/4, trước, phải, sau, trái và trên"
 
-[messages.measured-estimated]
-source = "Estimated: { $how }"
-translation = "Ước tính: { $how }"
+[messages.measured-estimated-solid]
+source = "Estimated: { $volume } m³ solid × { $density } kg/m³ ({ $material })"
+translation = "Ước tính: { $volume } m³ đặc × { $density } kg/m³ ({ $material })"
+
+[messages.measured-estimated-walls]
+source = "Estimated: { $area } m² of { $wall } mm walls × { $density } kg/m³ ({ $material }), rough"
+translation = "Ước tính: { $area } m² vách dày { $wall } mm × { $density } kg/m³ ({ $material }), áng chừng"
 
 [messages.measured-failed]
 source = "The measured views couldn't be drawn for this model."
@@ -7478,9 +7486,9 @@ translation = "Đã lưu mặt trước. Các hình chiếu xoay theo."
 source = "The file's { $side } side, set by hand"
 translation = "Mặt { $side } của tệp, đặt thủ công"
 
-[messages.measured-guessed]
-source = "Guessed from { $how }"
-translation = "Đoán từ { $how }"
+[messages.measured-guessed-word]
+source = "Guessed from the word “{ $word }” in its name, tags or materials"
+translation = "Đoán từ chữ “{ $word }” trong tên, thẻ hoặc chất liệu"
 
 [messages.measured-heading]
 source = "Measured views"
@@ -7494,9 +7502,57 @@ translation = "Mặt trước"
 source = "This is the front"
 translation = "Đây là mặt trước"
 
+[messages.measured-make-front-view]
+source = "Make the { $view } view the front"
+translation = "Đặt hình chiếu { $view } làm mặt trước"
+
 [messages.measured-material]
 source = "Material"
 translation = "Vật liệu"
+
+[messages.measured-material-ceramic]
+source = "Ceramic"
+translation = "Gốm"
+
+[messages.measured-material-concrete]
+source = "Concrete"
+translation = "Bê tông"
+
+[messages.measured-material-fabric]
+source = "Fabric"
+translation = "Vải"
+
+[messages.measured-material-glass]
+source = "Glass"
+translation = "Kính"
+
+[messages.measured-material-leather]
+source = "Leather"
+translation = "Da"
+
+[messages.measured-material-metal]
+source = "Metal"
+translation = "Kim loại"
+
+[messages.measured-material-paper]
+source = "Paper"
+translation = "Giấy"
+
+[messages.measured-material-plastic]
+source = "Plastic"
+translation = "Nhựa"
+
+[messages.measured-material-rubber]
+source = "Rubber"
+translation = "Cao su"
+
+[messages.measured-material-stone]
+source = "Stone"
+translation = "Đá"
+
+[messages.measured-material-wood]
+source = "Wood"
+translation = "Gỗ"
 
 [messages.measured-piece]
 source = "Piece"
@@ -7506,6 +7562,18 @@ translation = "Phần"
 source = "Not known"
 translation = "Không rõ"
 
+[messages.measured-view-back]
+source = "back"
+translation = "phía sau"
+
+[messages.measured-view-left]
+source = "left"
+translation = "bên trái"
+
+[messages.measured-view-right]
+source = "right"
+translation = "bên phải"
+
 [messages.measured-weight]
 source = "Weight"
 translation = "Khối lượng"
@@ -7513,6 +7581,10 @@ translation = "Khối lượng"
 [messages.measured-weight-after-views]
 source = "Worked out once the measured views are drawn"
 translation = "Được tính khi các hình chiếu có kích thước đã vẽ xong"
+
+[messages.measured-weight-invalid]
+source = "Type a weight in kilograms, like 2.5"
+translation = "Nhập cân nặng theo kilôgam, ví dụ 2,5"
 
 [messages.measured-whole-file]
 source = "The whole file"

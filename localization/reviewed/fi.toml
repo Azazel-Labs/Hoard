@@ -4756,6 +4756,10 @@ translation = "ylläpitotehtävää { $id } ei löydy"
 source = "max must be a power of two from 64 to 16384"
 translation = "max-arvon on oltava kahden potenssi väliltä 64–16384"
 
+[messages.error-measured-no-object]
+source = "This model has no piece named “{ $name }”. It has: { $names }"
+translation = "Tässä mallissa ei ole osaa nimeltä ”{ $name }”. Siinä on: { $names }"
+
 [messages.error-merge-into-tag]
 source = "into must be a tag"
 translation = "into-kohteen on oltava tunniste"
@@ -7662,9 +7666,13 @@ translation = "enintään { $size }"
 source = "The model from six directions over a metric grid: 3/4, front, right, back, left and top"
 translation = "Malli kuudesta suunnasta metrisen ruudukon päällä: 3/4, edestä, oikealta, takaa, vasemmalta ja ylhäältä"
 
-[messages.measured-estimated]
-source = "Estimated: { $how }"
-translation = "Arvio: { $how }"
+[messages.measured-estimated-solid]
+source = "Estimated: { $volume } m³ solid × { $density } kg/m³ ({ $material })"
+translation = "Arvio: { $volume } m³ umpinaista × { $density } kg/m³ ({ $material })"
+
+[messages.measured-estimated-walls]
+source = "Estimated: { $area } m² of { $wall } mm walls × { $density } kg/m³ ({ $material }), rough"
+translation = "Arvio: { $area } m² { $wall } mm:n seiniä × { $density } kg/m³ ({ $material }), karkea"
 
 [messages.measured-failed]
 source = "The measured views couldn't be drawn for this model."
@@ -7686,9 +7694,9 @@ translation = "Etupuoli tallennettu. Näkymät kääntyvät sen mukaan."
 source = "The file's { $side } side, set by hand"
 translation = "Tiedoston { $side }-puoli, asetettu käsin"
 
-[messages.measured-guessed]
-source = "Guessed from { $how }"
-translation = "Arvattu: { $how }"
+[messages.measured-guessed-word]
+source = "Guessed from the word “{ $word }” in its name, tags or materials"
+translation = "Arvattu sanasta ”{ $word }” nimessä, tunnisteissa tai materiaaleissa"
 
 [messages.measured-heading]
 source = "Measured views"
@@ -7702,9 +7710,57 @@ translation = "Etupuoli"
 source = "This is the front"
 translation = "Tämä on etupuoli"
 
+[messages.measured-make-front-view]
+source = "Make the { $view } view the front"
+translation = "Tee näkymästä { $view } etupuoli"
+
 [messages.measured-material]
 source = "Material"
 translation = "Materiaali"
+
+[messages.measured-material-ceramic]
+source = "Ceramic"
+translation = "Keramiikka"
+
+[messages.measured-material-concrete]
+source = "Concrete"
+translation = "Betoni"
+
+[messages.measured-material-fabric]
+source = "Fabric"
+translation = "Kangas"
+
+[messages.measured-material-glass]
+source = "Glass"
+translation = "Lasi"
+
+[messages.measured-material-leather]
+source = "Leather"
+translation = "Nahka"
+
+[messages.measured-material-metal]
+source = "Metal"
+translation = "Metalli"
+
+[messages.measured-material-paper]
+source = "Paper"
+translation = "Paperi"
+
+[messages.measured-material-plastic]
+source = "Plastic"
+translation = "Muovi"
+
+[messages.measured-material-rubber]
+source = "Rubber"
+translation = "Kumi"
+
+[messages.measured-material-stone]
+source = "Stone"
+translation = "Kivi"
+
+[messages.measured-material-wood]
+source = "Wood"
+translation = "Puu"
 
 [messages.measured-piece]
 source = "Piece"
@@ -7714,6 +7770,18 @@ translation = "Osa"
 source = "Not known"
 translation = "Ei tiedossa"
 
+[messages.measured-view-back]
+source = "back"
+translation = "taka"
+
+[messages.measured-view-left]
+source = "left"
+translation = "vasen"
+
+[messages.measured-view-right]
+source = "right"
+translation = "oikea"
+
 [messages.measured-weight]
 source = "Weight"
 translation = "Paino"
@@ -7721,6 +7789,10 @@ translation = "Paino"
 [messages.measured-weight-after-views]
 source = "Worked out once the measured views are drawn"
 translation = "Lasketaan, kun mitatut näkymät on piirretty"
+
+[messages.measured-weight-invalid]
+source = "Type a weight in kilograms, like 2.5"
+translation = "Kirjoita paino kilogrammoina, esimerkiksi 2,5"
 
 [messages.measured-whole-file]
 source = "The whole file"

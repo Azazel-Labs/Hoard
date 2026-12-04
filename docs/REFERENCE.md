@@ -416,10 +416,11 @@ with `include_views` over MCP, or `GET /api/assets/{id}/measured`).
   every model in the library from its front, so one facing the wrong way stands out.
 - **Pieces of a file.** A file that holds several separate things (a kit, a dumpster and its lids) lists each by
   name and size, and any one of them can be drawn on its own.
-- **Material and weight.** Each model gets a material and a weight: a person's when set (the asset fields
-  `material` and `weight_kg`), otherwise guessed and marked as a guess with what it went on. The material comes
-  from whole words in its name, path, tags and material names; the weight from its closed volume, or for an open
-  shell its surface area times a typical wall thickness, times the material's density. Both are in the model's
+- **Material and weight.** Each model gets a material and a weight: a person's when set (the asset fields `material`
+  and `weight_kg`), otherwise guessed and marked as a guess with what it went on. The material comes from whole
+  words in its name, path, tags and material names (a typed word such as "oak" is weighed as wood); the weight from
+  its volume of solid material or its surface as walls of the material's usual thickness, whichever is lighter
+  (nothing says whether a closed model is solid or hollow), times the material's density. Both are in the model's
   `physical` facts.
 
 ## Getting assets into an engine

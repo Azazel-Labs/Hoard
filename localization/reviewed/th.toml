@@ -4603,6 +4603,10 @@ translation = "ไม่พบงานบำรุงรักษา { $id }"
 source = "max must be a power of two from 64 to 16384"
 translation = "max ต้องเป็นกำลังของสองตั้งแต่ 64 ถึง 16384"
 
+[messages.error-measured-no-object]
+source = "This model has no piece named “{ $name }”. It has: { $names }"
+translation = "โมเดลนี้ไม่มีชิ้นส่วนชื่อ “{ $name }” มีเพียง: { $names }"
+
 [messages.error-merge-into-tag]
 source = "into must be a tag"
 translation = "into ต้องเป็นแท็ก"
@@ -7454,9 +7458,13 @@ translation = "สูงสุด { $size }"
 source = "The model from six directions over a metric grid: 3/4, front, right, back, left and top"
 translation = "โมเดลจากหกทิศทางบนตารางเมตริก: 3/4 หน้า ขวา หลัง ซ้าย และบน"
 
-[messages.measured-estimated]
-source = "Estimated: { $how }"
-translation = "ประมาณ: { $how }"
+[messages.measured-estimated-solid]
+source = "Estimated: { $volume } m³ solid × { $density } kg/m³ ({ $material })"
+translation = "ประมาณ: ตัน { $volume } m³ × { $density } kg/m³ ({ $material })"
+
+[messages.measured-estimated-walls]
+source = "Estimated: { $area } m² of { $wall } mm walls × { $density } kg/m³ ({ $material }), rough"
+translation = "ประมาณ: ผนังหนา { $wall } mm { $area } m² × { $density } kg/m³ ({ $material }) คร่าว ๆ"
 
 [messages.measured-failed]
 source = "The measured views couldn't be drawn for this model."
@@ -7478,9 +7486,9 @@ translation = "บันทึกด้านหน้าแล้ว มุม�
 source = "The file's { $side } side, set by hand"
 translation = "ด้าน { $side } ของไฟล์ ตั้งค่าเอง"
 
-[messages.measured-guessed]
-source = "Guessed from { $how }"
-translation = "เดาจาก { $how }"
+[messages.measured-guessed-word]
+source = "Guessed from the word “{ $word }” in its name, tags or materials"
+translation = "คาดจากคำว่า “{ $word }” ในชื่อ แท็ก หรือวัสดุ"
 
 [messages.measured-heading]
 source = "Measured views"
@@ -7494,9 +7502,57 @@ translation = "ด้านหน้า"
 source = "This is the front"
 translation = "นี่คือด้านหน้า"
 
+[messages.measured-make-front-view]
+source = "Make the { $view } view the front"
+translation = "ให้มุมมอง{ $view }เป็นด้านหน้า"
+
 [messages.measured-material]
 source = "Material"
 translation = "วัสดุ"
+
+[messages.measured-material-ceramic]
+source = "Ceramic"
+translation = "เซรามิก"
+
+[messages.measured-material-concrete]
+source = "Concrete"
+translation = "คอนกรีต"
+
+[messages.measured-material-fabric]
+source = "Fabric"
+translation = "ผ้า"
+
+[messages.measured-material-glass]
+source = "Glass"
+translation = "แก้ว"
+
+[messages.measured-material-leather]
+source = "Leather"
+translation = "หนัง"
+
+[messages.measured-material-metal]
+source = "Metal"
+translation = "โลหะ"
+
+[messages.measured-material-paper]
+source = "Paper"
+translation = "กระดาษ"
+
+[messages.measured-material-plastic]
+source = "Plastic"
+translation = "พลาสติก"
+
+[messages.measured-material-rubber]
+source = "Rubber"
+translation = "ยาง"
+
+[messages.measured-material-stone]
+source = "Stone"
+translation = "หิน"
+
+[messages.measured-material-wood]
+source = "Wood"
+translation = "ไม้"
 
 [messages.measured-piece]
 source = "Piece"
@@ -7506,6 +7562,18 @@ translation = "ชิ้นส่วน"
 source = "Not known"
 translation = "ไม่ทราบ"
 
+[messages.measured-view-back]
+source = "back"
+translation = "หลัง"
+
+[messages.measured-view-left]
+source = "left"
+translation = "ซ้าย"
+
+[messages.measured-view-right]
+source = "right"
+translation = "ขวา"
+
 [messages.measured-weight]
 source = "Weight"
 translation = "น้ำหนัก"
@@ -7513,6 +7581,10 @@ translation = "น้ำหนัก"
 [messages.measured-weight-after-views]
 source = "Worked out once the measured views are drawn"
 translation = "คำนวณเมื่อวาดมุมมองที่วัดขนาดแล้ว"
+
+[messages.measured-weight-invalid]
+source = "Type a weight in kilograms, like 2.5"
+translation = "พิมพ์น้ำหนักเป็นกิโลกรัม เช่น 2.5"
 
 [messages.measured-whole-file]
 source = "The whole file"

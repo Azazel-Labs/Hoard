@@ -18,17 +18,37 @@ use crate::error::{ApiResult, AppError};
 use crate::i18n::tr;
 
 /// The derivative the whole file's strip is kept as: a conversion, so the conversion cache trims and remakes it like
-/// the others. One object's is kept as `as:measured.7:<name>`, and a strip turned to another front ends in `@<side>`.
-/// Its number goes up when what's drawn or measured changes (the material guess, the volume), so strips and facts
-/// made before are made again when next asked for.
-pub(crate) const KIND: &str = "as:measured.7";
+/// the others. Its number goes up when what's drawn or measured changes (the material guess, the volume), so strips
+/// and facts made before are made again when next asked for.
+pub(crate) const KIND: &str = "as:measured.1";
 
-/// The derivative kind of the strip of `object` (or the whole file) with `front` (`+x`…) turned to the front. A
-/// strip turned another way is a different picture, so a new front draws anew and the old one ages out of the
-/// cache.
-fn kind_for(object: Option<&str>, front: &str) -> String {
-    let turned = if front == "+z" { String::new() } else { format!("@{front}") };
-    object.map_or_else(|| format!("{KIND}{turned}"), |o| format!("{KIND}:{o}{turned}"))
+/// Strips and front views drawn at once; more wait their turn. Each lays a model's files out and holds the renderer
+/// while it draws, so a page of front views asked for together is drawn a few at a time.
+static SLOTS: tokio::sync::Semaphore = tokio::sync::Semaphore::const_new(2);
+
+/// How a model is drawn: the side a person set as its front, and how its pack's models are turned (see
+/// `hoard_core::Facing`). A strip or front view drawn either way is a different picture, kept under its own kind.
+#[derive(Clone, Copy)]
+struct Look {
+    front: &'static str,
+    facing: hoard_core::Facing,
+}
+
+impl Look {
+    /// The derivative kind of a picture of `base` drawn this way: `<base>~<turn>~<tilt>`, then `:<object>` for one
+    /// object's, then `@<side>` when a side other than +Z is the front.
+    fn kind(self, base: &str, object: Option<&str>) -> String {
+        let mut k = format!("{base}~{}~{}", self.facing.turn, self.facing.tilt);
+        if let Some(o) = object {
+            k.push(':');
+            k.push_str(o);
+        }
+        if self.front != "+z" {
+            k.push('@');
+            k.push_str(self.front);
+        }
+        k
+    }
 }
 
 #[derive(Debug, Default, Deserialize, schemars::JsonSchema)]
@@ -65,36 +85,115 @@ pub(super) async fn asset_measured(
 }
 
 /// The stored strip of model `id`, or of one `object` in it (drawn now if it hasn't been), as its blob hash.
+///
+/// The whole file's strip is drawn again when the asset's `measured` facts didn't come from it: reading the file
+/// again (a retag) writes its facts afresh and leaves the strip, so a strip alone isn't enough.
 pub(crate) async fn strip(state: &AppState, id: &str, object: Option<&str>) -> ApiResult<String> {
-    let front = front_of(state, id).await?;
-    let kind = kind_for(object, front);
-    let (id2, k2) = (id.to_owned(), kind.clone());
-    let hash = match db::call(&state.pool, move |c| db::derivative(c, &id2, &k2)).await? {
-        Some(hash) => hash,
-        None => draw(state, id, object, front, &kind).await?,
-    };
+    let look = look_of(state, id, "measured").await?;
+    let kind = look.kind(KIND, object);
+    let hash = kept_or(state, id, &kind, object.is_none(), || draw(state, id, object, look, &kind)).await?;
     crate::formats::touch_conversion(state, id, &kind);
     Ok(hash)
 }
 
-/// The side of model `id`'s file a person set as its front, or glTF's own.
-async fn front_of(state: &AppState, id: &str) -> ApiResult<&'static str> {
+/// The blob of model `id`'s picture kept as `kind` (see [`kept`]), or else what `draw` makes of it. Whoever asks for
+/// one being drawn waits for that drawing and is given it.
+async fn kept_or<F: Future<Output = ApiResult<String>>>(
+    state: &AppState,
+    id: &str,
+    kind: &str,
+    facts: bool,
+    draw: impl FnOnce() -> F,
+) -> ApiResult<String> {
+    if let Some(hash) = kept(state, id, kind, facts).await? {
+        return Ok(hash);
+    }
+    let _turn = InFlight::wait(id, kind).await;
+    if let Some(hash) = kept(state, id, kind, facts).await? {
+        return Ok(hash);
+    }
+    draw().await
+}
+
+/// The blob of model `id`'s picture kept as `kind`, if there is one; with `facts`, only if the asset's `measured`
+/// facts came from drawing it.
+async fn kept(state: &AppState, id: &str, kind: &str, facts: bool) -> ApiResult<Option<String>> {
+    let (id, kind) = (id.to_owned(), kind.to_owned());
+    Ok(db::call(&state.pool, move |c| {
+        let Some(hash) = db::derivative(c, &id, &kind)? else { return Ok(None) };
+        if facts {
+            let from: Option<String> = c
+                .query_row("SELECT json_extract(meta, '$.measured.drawn_as') FROM assets WHERE id = ?1", [&id], |r| {
+                    r.get(0)
+                })
+                .optional()?
+                .flatten();
+            if from.as_deref() != Some(kind.as_str()) {
+                return Ok(None);
+            }
+        }
+        Ok(Some(hash))
+    })
+    .await?)
+}
+
+/// How model `id` is drawn now (see [`Look`]); not found, naming `what` was asked for, when it isn't a model.
+async fn look_of(state: &AppState, id: &str, what: &'static str) -> ApiResult<Look> {
     let id2 = id.to_owned();
-    let front: Option<String> = db::call(&state.pool, move |c| {
-        Ok(c.query_row(
-            "SELECT value FROM asset_fields WHERE asset_id = ?1 AND key = ?2",
-            [id2.as_str(), crate::physical::FRONT_FIELD],
-            |r| r.get(0),
-        )
-        .optional()?)
+    let found = db::call(&state.pool, move |c| {
+        let row: Option<(String, String)> = c
+            .query_row("SELECT kind, pack_id FROM assets WHERE id = ?1", [&id2], |r| Ok((r.get(0)?, r.get(1)?)))
+            .optional()?;
+        let Some((_, pack)) = row.filter(|(kind, _)| kind == "model") else { return Ok(None) };
+        let front: Option<String> = c
+            .query_row(
+                "SELECT value FROM asset_fields WHERE asset_id = ?1 AND key = ?2",
+                [id2.as_str(), crate::physical::FRONT_FIELD],
+                |r| r.get(0),
+            )
+            .optional()?;
+        Ok(Some((front, db::asset_facing(c, &id2, &pack)?)))
     })
     .await?;
-    Ok(front.as_deref().and_then(crate::physical::front_side).unwrap_or("+z"))
+    let Some((front, facing)) = found else {
+        return Err(AppError::not_found(tr!("error-derivative-not-found", kind = what, id = id.to_owned())));
+    };
+    Ok(Look { front: front.as_deref().and_then(crate::physical::front_side).unwrap_or("+z"), facing })
+}
+
+/// One drawing of a picture at a time: whoever asks for one being drawn waits for it, then finds it kept.
+struct InFlight {
+    key: String,
+    held: tokio::sync::OwnedMutexGuard<()>,
+}
+
+type Drawing = std::collections::HashMap<String, std::sync::Arc<tokio::sync::Mutex<()>>>;
+static DRAWING: std::sync::LazyLock<std::sync::Mutex<Drawing>> = std::sync::LazyLock::new(Default::default);
+
+impl InFlight {
+    /// Wait until nobody else is drawing model `id`'s `kind`, and hold it.
+    async fn wait(id: &str, kind: &str) -> Self {
+        let key = format!("{id}/{kind}");
+        let lock = std::sync::Arc::clone(
+            DRAWING.lock().unwrap_or_else(std::sync::PoisonError::into_inner).entry(key.clone()).or_default(),
+        );
+        Self { key, held: lock.lock_owned().await }
+    }
+}
+
+impl Drop for InFlight {
+    fn drop(&mut self) {
+        let mut drawing = DRAWING.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+        // Only the map's and this one's: nobody else is waiting for it.
+        if std::sync::Arc::strong_count(tokio::sync::OwnedMutexGuard::mutex(&self.held)) <= 2 {
+            drawing.remove(&self.key);
+        }
+    }
 }
 
 /// The derivative a model's front view alone is kept as: the strip's front panel drawn on its own, with nothing behind
-/// the model. Ends in `@<side>` when another side was set as the front, like the strip's.
-const FRONT_KIND: &str = "as:front.6";
+/// the model.
+const FRONT_KIND: &str = "as:front.1";
 
 /// A model's flat front view alone (WebP, clear behind the model), as its measured strip shows it: the side a person set as its front, or
 /// glTF's +Z. For a grid of models seen from the front, where one turned the wrong way stands out. It changes when
@@ -104,14 +203,9 @@ pub(super) async fn asset_front(
     Path(id): Path<String>,
     headers: HeaderMap,
 ) -> ApiResult<Response> {
-    let front = front_of(&state, &id).await?;
-    let kind = if front == "+z" { FRONT_KIND.to_owned() } else { format!("{FRONT_KIND}@{front}") };
-    let (id2, k2) = (id.clone(), kind.clone());
-    let hash = if let Some(hash) = db::call(&state.pool, move |c| db::derivative(c, &id2, &k2)).await? {
-        hash
-    } else {
-        draw_front(&state, &id, front, &kind).await?
-    };
+    let look = look_of(&state, &id, "front").await?;
+    let kind = look.kind(FRONT_KIND, None);
+    let hash = kept_or(&state, &id, &kind, false, || draw_front(&state, &id, look.front, &kind)).await?;
     crate::formats::touch_conversion(&state, &id, &kind);
     let mut resp = super::files::serve_blob(&state, &hash, &headers, "image/webp", None).await?;
     resp.headers_mut().insert(header::CACHE_CONTROL, HeaderValue::from_static("private, no-cache"));
@@ -120,6 +214,7 @@ pub(super) async fn asset_front(
 
 /// Draw model `id`'s front view alone, with `front` brought round to the front, and keep it as `kind`.
 async fn draw_front(state: &AppState, id: &str, front: &str, kind: &str) -> ApiResult<String> {
+    let _slot = SLOTS.acquire().await.map_err(anyhow::Error::from)?;
     let Ready { dir, model, ext, facing, .. } = ready(state, id, "front").await?;
     let root = dir.path().to_owned();
     let turn = crate::physical::turn_for(front);
@@ -193,9 +288,14 @@ pub(super) async fn ready(state: &AppState, id: &str, what: &'static str) -> Api
     let Some(plan) = plan else { return Err(not_drawn()) };
 
     // The files laid out as in the pack, so a glTF finds its buffers and an OBJ its MTL and textures.
-    std::fs::create_dir_all(state.cfg.tmp_dir()).map_err(anyhow::Error::from)?;
-    let dir =
-        tempfile::Builder::new().prefix("measured-").tempdir_in(state.cfg.tmp_dir()).map_err(anyhow::Error::from)?;
+    let tmp = state.cfg.tmp_dir();
+    let dir = tokio::task::spawn_blocking(move || {
+        std::fs::create_dir_all(&tmp)?;
+        tempfile::Builder::new().prefix("measured-").tempdir_in(&tmp)
+    })
+    .await
+    .map_err(anyhow::Error::from)?
+    .map_err(anyhow::Error::from)?;
     let (model, ext) = if let Some(glb) = &plan.glb {
         let at = dir.path().join("model.glb");
         state.blobs.download_to(glb, &at).await?;
@@ -206,7 +306,7 @@ pub(super) async fn ready(state: &AppState, id: &str, what: &'static str) -> Api
             let Some(rel) = crate::ingest::safe_rel_path(&f.path) else { continue };
             let at = dir.path().join(rel);
             if let Some(parent) = at.parent() {
-                std::fs::create_dir_all(parent).map_err(anyhow::Error::from)?;
+                tokio::fs::create_dir_all(parent).await.map_err(anyhow::Error::from)?;
             }
             state.blobs.download_to(&f.hash, &at).await?;
             if f.id == id {
@@ -219,10 +319,12 @@ pub(super) async fn ready(state: &AppState, id: &str, what: &'static str) -> Api
 }
 
 /// Draw model `id`'s strip (or one object's) turned to `front`, keep it as `kind`, and record the whole file's facts.
-async fn draw(state: &AppState, id: &str, object: Option<&str>, front: &str, kind: &str) -> ApiResult<String> {
+async fn draw(state: &AppState, id: &str, object: Option<&str>, look: Look, kind: &str) -> ApiResult<String> {
+    let _slot = SLOTS.acquire().await.map_err(anyhow::Error::from)?;
     let Ready { dir, model, ext, facing, mut words } = ready(state, id, "measured").await?;
     let root = dir.path().to_owned();
     let wanted = object.map(str::to_owned);
+    let front = look.front;
     let turn = crate::physical::turn_for(front);
     let drawn = crate::heavy::run("measured", move || {
         // Its materials' names say what it's made of too (`MI_Oak`, `Steel_Frame`).
@@ -238,9 +340,17 @@ async fn draw(state: &AppState, id: &str, object: Option<&str>, front: &str, kin
     drop(dir);
     let drawn = match drawn {
         Ok(d) => d,
-        // An object the file doesn't have: say which it has.
-        Err(e) if object.is_some() => return Err(AppError::bad_request(format!("{e:#}"))),
-        Err(e) => return Err(e.into()),
+        Err(e) => {
+            // An object the file doesn't have: say which it has.
+            if let Some(no) = e.downcast_ref::<hoard_render::NoSuchObject>() {
+                return Err(AppError::bad_request(tr!(
+                    "error-measured-no-object",
+                    name = no.wanted.clone(),
+                    names = no.names.join(", ")
+                )));
+            }
+            return Err(e.into());
+        }
     };
     let Some((bytes, m, guess)) = drawn else {
         return Err(AppError::not_found(tr!("error-derivative-not-found", kind = "measured", id = id.to_owned())));
@@ -256,13 +366,19 @@ async fn draw(state: &AppState, id: &str, object: Option<&str>, front: &str, kin
             "grid_m": (f64::from(m.grid_m) * 1000.0).round() / 1000.0,
             "views": ["3/4", "front", "right", "back", "left", "top"],
             "front": front,
+            // Which drawing these came from, so a strip kept after its facts were written over is drawn again.
+            "drawn_as": kind,
             "area_m2": (f64::from(m.area_m2) * 1000.0).round() / 1000.0,
         });
         if let Some(v) = m.volume_m3 {
             f["volume_m3"] = serde_json::json!((f64::from(v) * 1e6).round() / 1e6);
         }
         if let Some((material, word)) = &guess {
-            f["material_guess"] = serde_json::json!({ "material": material, "how": format!("the word \"{word}\" in its name, tags or materials") });
+            f["material_guess"] = serde_json::json!({
+                "material": material,
+                "word": word,
+                "how": format!("the word \"{word}\" in its name, tags or materials"),
+            });
         }
         if !m.objects.is_empty() {
             f["objects"] =

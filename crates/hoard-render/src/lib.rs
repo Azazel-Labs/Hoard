@@ -27,7 +27,7 @@ mod load;
 pub mod measured;
 pub mod sphere;
 
-pub use measured::{Measured, Object};
+pub use measured::{Measured, NoSuchObject, Object};
 
 const RENDER_SIZE: u32 = 512;
 const SAMPLES: u32 = 4;

@@ -4856,6 +4856,10 @@ translation = "задача обслуживания { $id } не найдена
 source = "max must be a power of two from 64 to 16384"
 translation = "max должен быть степенью двойки от 64 до 16384"
 
+[messages.error-measured-no-object]
+source = "This model has no piece named “{ $name }”. It has: { $names }"
+translation = "В этой модели нет части с именем «{ $name }». В ней есть: { $names }"
+
 [messages.error-merge-into-tag]
 source = "into must be a tag"
 translation = "into должен быть тегом"
@@ -7784,9 +7788,13 @@ translation = "до { $size }"
 source = "The model from six directions over a metric grid: 3/4, front, right, back, left and top"
 translation = "Модель с шести сторон на метрической сетке: 3/4, спереди, справа, сзади, слева и сверху"
 
-[messages.measured-estimated]
-source = "Estimated: { $how }"
-translation = "Оценка: { $how }"
+[messages.measured-estimated-solid]
+source = "Estimated: { $volume } m³ solid × { $density } kg/m³ ({ $material })"
+translation = "Оценка: { $volume } м³ сплошного × { $density } кг/м³ ({ $material })"
+
+[messages.measured-estimated-walls]
+source = "Estimated: { $area } m² of { $wall } mm walls × { $density } kg/m³ ({ $material }), rough"
+translation = "Оценка: { $area } м² стенок по { $wall } мм × { $density } кг/м³ ({ $material }), грубо"
 
 [messages.measured-failed]
 source = "The measured views couldn't be drawn for this model."
@@ -7808,9 +7816,9 @@ translation = "Перед сохранён. Виды повернутся соо
 source = "The file's { $side } side, set by hand"
 translation = "Сторона { $side } файла, задана вручную"
 
-[messages.measured-guessed]
-source = "Guessed from { $how }"
-translation = "Угадано по { $how }"
+[messages.measured-guessed-word]
+source = "Guessed from the word “{ $word }” in its name, tags or materials"
+translation = "Угадано по слову «{ $word }» в названии, тегах или материалах"
 
 [messages.measured-heading]
 source = "Measured views"
@@ -7824,9 +7832,57 @@ translation = "Перед"
 source = "This is the front"
 translation = "Это перед"
 
+[messages.measured-make-front-view]
+source = "Make the { $view } view the front"
+translation = "Сделать вид «{ $view }» передом"
+
 [messages.measured-material]
 source = "Material"
 translation = "Материал"
+
+[messages.measured-material-ceramic]
+source = "Ceramic"
+translation = "Керамика"
+
+[messages.measured-material-concrete]
+source = "Concrete"
+translation = "Бетон"
+
+[messages.measured-material-fabric]
+source = "Fabric"
+translation = "Ткань"
+
+[messages.measured-material-glass]
+source = "Glass"
+translation = "Стекло"
+
+[messages.measured-material-leather]
+source = "Leather"
+translation = "Кожа"
+
+[messages.measured-material-metal]
+source = "Metal"
+translation = "Металл"
+
+[messages.measured-material-paper]
+source = "Paper"
+translation = "Бумага"
+
+[messages.measured-material-plastic]
+source = "Plastic"
+translation = "Пластик"
+
+[messages.measured-material-rubber]
+source = "Rubber"
+translation = "Резина"
+
+[messages.measured-material-stone]
+source = "Stone"
+translation = "Камень"
+
+[messages.measured-material-wood]
+source = "Wood"
+translation = "Дерево"
 
 [messages.measured-piece]
 source = "Piece"
@@ -7836,6 +7892,18 @@ translation = "Часть"
 source = "Not known"
 translation = "Неизвестно"
 
+[messages.measured-view-back]
+source = "back"
+translation = "сзади"
+
+[messages.measured-view-left]
+source = "left"
+translation = "слева"
+
+[messages.measured-view-right]
+source = "right"
+translation = "справа"
+
 [messages.measured-weight]
 source = "Weight"
 translation = "Вес"
@@ -7843,6 +7911,10 @@ translation = "Вес"
 [messages.measured-weight-after-views]
 source = "Worked out once the measured views are drawn"
 translation = "Рассчитывается после отрисовки измеренных видов"
+
+[messages.measured-weight-invalid]
+source = "Type a weight in kilograms, like 2.5"
+translation = "Введите вес в килограммах, например 2,5"
 
 [messages.measured-whole-file]
 source = "The whole file"

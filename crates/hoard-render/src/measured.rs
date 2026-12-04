@@ -57,6 +57,30 @@ pub struct Object {
     pub size: [f32; 3],
 }
 
+/// Asked for an object the file doesn't hold, by name: the names it does hold.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct NoSuchObject {
+    pub wanted: String,
+    pub names: Vec<String>,
+}
+
+impl std::fmt::Display for NoSuchObject {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "the file has no object named {:?} (it has {})", self.wanted, self.names.join(", "))
+    }
+}
+
+impl std::error::Error for NoSuchObject {}
+
+/// `name`, or `name 2`, `name 3`… when one of `objects` already has it.
+fn unique_name(name: String, objects: &[Object]) -> String {
+    let taken = |n: &str| objects.iter().any(|o| o.name.eq_ignore_ascii_case(n));
+    if !taken(&name) {
+        return name;
+    }
+    (2..=objects.len() + 1).map(|k| format!("{name} {k}")).find(|n| !taken(n)).unwrap_or(name)
+}
+
 /// One flat view: the direction the camera looks from and which way is up on screen.
 struct Side {
     name: &'static str,
@@ -113,20 +137,21 @@ impl Renderer {
         let mut objects = Vec::new();
         let mut chosen = None;
         for (at, (node, above)) in found.iter().enumerate() {
-            let name = super::bake::object_name(node, at);
             let mut draws = super::bake::bake_object(node, *above, &buffers);
             turned(&mut draws, turn);
             if let Some((lo, hi)) = extent(&draws) {
-                if object.is_some_and(|o| o.eq_ignore_ascii_case(&name)) {
+                // Two things of one name are told apart by a number, so each can be asked for.
+                let name = unique_name(super::bake::object_name(node, at), &objects);
+                if chosen.is_none() && object.is_some_and(|o| o.eq_ignore_ascii_case(&name)) {
                     chosen = Some(draws);
                 }
                 objects.push(Object { name, size: (hi - lo).to_array() });
             }
         }
         let draws = if let Some(want) = object {
-            chosen.with_context(|| {
-                let names: Vec<&str> = objects.iter().map(|o| o.name.as_str()).collect();
-                format!("the file has no object named {want:?} (it has {})", names.join(", "))
+            chosen.ok_or_else(|| NoSuchObject {
+                wanted: want.to_owned(),
+                names: objects.iter().map(|o| o.name.clone()).collect(),
             })?
         } else {
             let mut all = super::bake::bake(&doc, &buffers);
@@ -238,16 +263,20 @@ const OPEN_EDGES: f32 = 0.005;
 
 /// The volume a closed surface holds (vertices at the same place, to a hundred-thousandth of the model's size,
 /// count as one, since files split them along texture seams), by the divergence theorem: the signed volumes of the
-/// tetrahedra each triangle makes with the origin add up to what's inside. `None` when more than [`OPEN_EDGES`] of
-/// its edges belong to one triangle only (it has holes, or is a sheet with no thickness), or it holds nothing.
-/// Also the surface's area, each triangle counted once.
+/// tetrahedra each triangle makes with the middle of the model add up to what's inside. Measured from the middle,
+/// not the file's origin, so the few open edges allowed (see [`OPEN_EDGES`]) cost little however far from the origin
+/// the model stands; and each connected part is counted on its own, so parts wound opposite ways add up rather than
+/// cancel out. `None` when more than [`OPEN_EDGES`] of its edges belong to one triangle only (it has holes, or is a
+/// sheet with no thickness), or it holds nothing. Also the surface's area, each triangle counted once.
 fn solid_volume(draws: &[Draw]) -> (Option<f32>, f32) {
     use std::collections::HashMap;
     let Some((lo, hi)) = extent(draws) else { return (None, 0.0) };
     let step = ((hi - lo).max_element() * 1e-5).max(1e-9);
+    let middle = glam::DVec3::from((lo + hi) / 2.0);
     let mut ids: HashMap<(i64, i64, i64), u32> = HashMap::new();
     let mut edges: HashMap<(u32, u32), u32> = HashMap::new();
-    let mut volume = 0f64;
+    // Each triangle's signed volume and one of its corners, to sum by part once the parts are known.
+    let mut tets: Vec<(u32, f64)> = Vec::new();
     let mut area = 0f64;
     for d in draws {
         let id: Vec<u32> = d
@@ -268,15 +297,36 @@ fn solid_volume(draws: &[Draw]) -> (Option<f32>, f32) {
             for (p, q) in [(ia, ib), (ib, ic), (ic, ia)] {
                 *edges.entry((p.min(q), p.max(q))).or_insert(0) += 1;
             }
-            let [pa, pb, pc] = [a, b, c].map(|i| glam::DVec3::from(Vec3::from(d.vertices[i].pos)));
-            volume += pa.dot(pb.cross(pc)) / 6.0;
+            let [pa, pb, pc] = [a, b, c].map(|i| glam::DVec3::from(Vec3::from(d.vertices[i].pos)) - middle);
+            tets.push((ia, pa.dot(pb.cross(pc)) / 6.0));
             area += (pb - pa).cross(pc - pa).length() / 2.0;
         }
     }
     let open = edges.values().filter(|&&n| n == 1).count();
     let closed = !edges.is_empty() && (open as f32) <= edges.len() as f32 * OPEN_EDGES;
-    let volume = volume.abs() as f32;
+    // The connected parts: vertices joined by an edge are in one.
+    let mut parent: Vec<u32> = (0..ids.len() as u32).collect();
+    for &(p, q) in edges.keys() {
+        let (rp, rq) = (root(&mut parent, p), root(&mut parent, q));
+        if rp != rq {
+            parent[rp as usize] = rq;
+        }
+    }
+    let mut parts: HashMap<u32, f64> = HashMap::new();
+    for (corner, v) in tets {
+        *parts.entry(root(&mut parent, corner)).or_insert(0.0) += v;
+    }
+    let volume = parts.values().map(|v| v.abs()).sum::<f64>() as f32;
     ((closed && volume > 0.0).then_some(volume), area as f32)
+}
+
+/// The part vertex `i` is in: the root of its tree in `parent`, halving the way there as it goes.
+fn root(parent: &mut [u32], mut i: u32) -> u32 {
+    while parent[i as usize] != i {
+        parent[i as usize] = parent[parent[i as usize] as usize];
+        i = parent[i as usize];
+    }
+    i
 }
 
 /// The box around every vertex.
@@ -507,6 +557,52 @@ mod tests {
         let (g, eye) = SIDES[2].camera((lo + hi) / 2.0, radius, span / 2.0);
         let back = r.render_from(&draws, &[Some(dome)], CELL, g, eye).unwrap();
         assert!(light(&back, mid, top) > light(&back, mid, bottom) + 10.0, "back: top not brighter than bottom");
+    }
+
+    /// A closed box `size` metres each way with its low corner at `at`, its faces wound outward, or inward when
+    /// `inside_out`.
+    fn closed_box(at: Vec3, size: f32, inside_out: bool) -> Draw {
+        let corner = |i: u32| {
+            let p = at + Vec3::new((i & 1) as f32, ((i >> 1) & 1) as f32, ((i >> 2) & 1) as f32) * size;
+            Vertex { pos: p.to_array(), normal: [0.0, 1.0, 0.0], uv: [0.0, 0.0] }
+        };
+        let quads = [[0, 2, 3, 1], [4, 5, 7, 6], [0, 1, 5, 4], [2, 6, 7, 3], [0, 4, 6, 2], [1, 3, 7, 5]];
+        let mut indices = Vec::new();
+        for [a, b, c, d] in quads {
+            let tris = [[a, b, c], [a, c, d]];
+            for mut t in tris {
+                if inside_out {
+                    t.swap(1, 2);
+                }
+                indices.extend(t);
+            }
+        }
+        Draw {
+            vertices: (0..8).map(corner).collect(),
+            indices,
+            color: [1.0; 4],
+            texture: None,
+            alpha: Alpha::Opaque,
+            transmission: 0.0,
+            metallic: 0.0,
+            roughness: 1.0,
+            metallic_roughness: None,
+            normal_map: None,
+            normal_scale: 1.0,
+        }
+    }
+
+    #[test]
+    fn a_closed_surface_holds_its_volume_wherever_it_stands_and_however_its_parts_are_wound() {
+        let (v, area) = solid_volume(&[closed_box(Vec3::ZERO, 1.0, false)]);
+        assert!((v.unwrap() - 1.0).abs() < 1e-4, "{v:?}");
+        assert!((area - 6.0).abs() < 1e-4);
+        let (far, _) = solid_volume(&[closed_box(Vec3::splat(500.0), 1.0, false)]);
+        assert!((far.unwrap() - 1.0).abs() < 1e-3, "{far:?}");
+        // Two boxes, one wound inside out: two cubic metres, not none.
+        let (two, _) =
+            solid_volume(&[closed_box(Vec3::ZERO, 1.0, false), closed_box(Vec3::new(3.0, 0.0, 0.0), 1.0, true)]);
+        assert!((two.unwrap() - 2.0).abs() < 1e-3, "{two:?}");
     }
 
     #[test]

@@ -4744,6 +4744,10 @@ translation = "onderhoudstaak { $id } niet gevonden"
 source = "max must be a power of two from 64 to 16384"
 translation = "max moet een macht van twee zijn van 64 tot 16384"
 
+[messages.error-measured-no-object]
+source = "This model has no piece named “{ $name }”. It has: { $names }"
+translation = "Dit model heeft geen onderdeel met de naam ‘{ $name }’. Het heeft: { $names }"
+
 [messages.error-merge-into-tag]
 source = "into must be a tag"
 translation = "into moet een tag zijn"
@@ -7645,9 +7649,13 @@ translation = "tot { $size }"
 source = "The model from six directions over a metric grid: 3/4, front, right, back, left and top"
 translation = "Het model uit zes richtingen boven een metrisch raster: 3/4, voor, rechts, achter, links en boven"
 
-[messages.measured-estimated]
-source = "Estimated: { $how }"
-translation = "Geschat: { $how }"
+[messages.measured-estimated-solid]
+source = "Estimated: { $volume } m³ solid × { $density } kg/m³ ({ $material })"
+translation = "Geschat: { $volume } m³ massief × { $density } kg/m³ ({ $material })"
+
+[messages.measured-estimated-walls]
+source = "Estimated: { $area } m² of { $wall } mm walls × { $density } kg/m³ ({ $material }), rough"
+translation = "Geschat: { $area } m² wanden van { $wall } mm × { $density } kg/m³ ({ $material }), ruw"
 
 [messages.measured-failed]
 source = "The measured views couldn't be drawn for this model."
@@ -7669,9 +7677,9 @@ translation = "Voorkant opgeslagen. De aanzichten draaien mee."
 source = "The file's { $side } side, set by hand"
 translation = "De { $side }-kant van het bestand, met de hand ingesteld"
 
-[messages.measured-guessed]
-source = "Guessed from { $how }"
-translation = "Geraden uit { $how }"
+[messages.measured-guessed-word]
+source = "Guessed from the word “{ $word }” in its name, tags or materials"
+translation = "Geraden uit het woord ‘{ $word }’ in de naam, tags of materialen"
 
 [messages.measured-heading]
 source = "Measured views"
@@ -7685,9 +7693,57 @@ translation = "De voorkant"
 source = "This is the front"
 translation = "Dit is de voorkant"
 
+[messages.measured-make-front-view]
+source = "Make the { $view } view the front"
+translation = "Maak het { $view } aanzicht de voorkant"
+
 [messages.measured-material]
 source = "Material"
 translation = "Materiaal"
+
+[messages.measured-material-ceramic]
+source = "Ceramic"
+translation = "Keramiek"
+
+[messages.measured-material-concrete]
+source = "Concrete"
+translation = "Beton"
+
+[messages.measured-material-fabric]
+source = "Fabric"
+translation = "Stof"
+
+[messages.measured-material-glass]
+source = "Glass"
+translation = "Glas"
+
+[messages.measured-material-leather]
+source = "Leather"
+translation = "Leer"
+
+[messages.measured-material-metal]
+source = "Metal"
+translation = "Metaal"
+
+[messages.measured-material-paper]
+source = "Paper"
+translation = "Papier"
+
+[messages.measured-material-plastic]
+source = "Plastic"
+translation = "Kunststof"
+
+[messages.measured-material-rubber]
+source = "Rubber"
+translation = "Rubber"
+
+[messages.measured-material-stone]
+source = "Stone"
+translation = "Steen"
+
+[messages.measured-material-wood]
+source = "Wood"
+translation = "Hout"
 
 [messages.measured-piece]
 source = "Piece"
@@ -7697,6 +7753,18 @@ translation = "Onderdeel"
 source = "Not known"
 translation = "Onbekend"
 
+[messages.measured-view-back]
+source = "back"
+translation = "achter"
+
+[messages.measured-view-left]
+source = "left"
+translation = "linker"
+
+[messages.measured-view-right]
+source = "right"
+translation = "rechter"
+
 [messages.measured-weight]
 source = "Weight"
 translation = "Gewicht"
@@ -7704,6 +7772,10 @@ translation = "Gewicht"
 [messages.measured-weight-after-views]
 source = "Worked out once the measured views are drawn"
 translation = "Wordt berekend zodra de gemeten aanzichten getekend zijn"
+
+[messages.measured-weight-invalid]
+source = "Type a weight in kilograms, like 2.5"
+translation = "Typ een gewicht in kilogram, bijvoorbeeld 2,5"
 
 [messages.measured-whole-file]
 source = "The whole file"

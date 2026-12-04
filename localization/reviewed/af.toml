@@ -4744,6 +4744,10 @@ translation = "instandhoudingstaak { $id } nie gevind nie"
 source = "max must be a power of two from 64 to 16384"
 translation = "max moet 'n mag van twee van 64 tot 16384 wees"
 
+[messages.error-measured-no-object]
+source = "This model has no piece named “{ $name }”. It has: { $names }"
+translation = "Hierdie model het geen stuk met die naam “{ $name }” nie. Dit het: { $names }"
+
 [messages.error-merge-into-tag]
 source = "into must be a tag"
 translation = "into moet 'n etiket wees"
@@ -7642,9 +7646,13 @@ translation = "tot { $size }"
 source = "The model from six directions over a metric grid: 3/4, front, right, back, left and top"
 translation = "Die model uit ses rigtings oor 'n metriese rooster: 3/4, voor, regs, agter, links en bo"
 
-[messages.measured-estimated]
-source = "Estimated: { $how }"
-translation = "Geskat: { $how }"
+[messages.measured-estimated-solid]
+source = "Estimated: { $volume } m³ solid × { $density } kg/m³ ({ $material })"
+translation = "Geskat: { $volume } m³ solied × { $density } kg/m³ ({ $material })"
+
+[messages.measured-estimated-walls]
+source = "Estimated: { $area } m² of { $wall } mm walls × { $density } kg/m³ ({ $material }), rough"
+translation = "Geskat: { $area } m² mure van { $wall } mm × { $density } kg/m³ ({ $material }), rofweg"
 
 [messages.measured-failed]
 source = "The measured views couldn't be drawn for this model."
@@ -7666,9 +7674,9 @@ translation = "Voorkant gestoor. Die aansigte draai om te pas."
 source = "The file's { $side } side, set by hand"
 translation = "Die lêer se { $side }-kant, met die hand gestel"
 
-[messages.measured-guessed]
-source = "Guessed from { $how }"
-translation = "Geraai uit { $how }"
+[messages.measured-guessed-word]
+source = "Guessed from the word “{ $word }” in its name, tags or materials"
+translation = "Geraai uit die woord “{ $word }” in sy naam, etikette of materiale"
 
 [messages.measured-heading]
 source = "Measured views"
@@ -7682,9 +7690,57 @@ translation = "Die voorkant"
 source = "This is the front"
 translation = "Dit is die voorkant"
 
+[messages.measured-make-front-view]
+source = "Make the { $view } view the front"
+translation = "Maak die { $view } aansig die voorkant"
+
 [messages.measured-material]
 source = "Material"
 translation = "Materiaal"
+
+[messages.measured-material-ceramic]
+source = "Ceramic"
+translation = "Keramiek"
+
+[messages.measured-material-concrete]
+source = "Concrete"
+translation = "Beton"
+
+[messages.measured-material-fabric]
+source = "Fabric"
+translation = "Stof"
+
+[messages.measured-material-glass]
+source = "Glass"
+translation = "Glas"
+
+[messages.measured-material-leather]
+source = "Leather"
+translation = "Leer"
+
+[messages.measured-material-metal]
+source = "Metal"
+translation = "Metaal"
+
+[messages.measured-material-paper]
+source = "Paper"
+translation = "Papier"
+
+[messages.measured-material-plastic]
+source = "Plastic"
+translation = "Plastiek"
+
+[messages.measured-material-rubber]
+source = "Rubber"
+translation = "Rubber"
+
+[messages.measured-material-stone]
+source = "Stone"
+translation = "Klip"
+
+[messages.measured-material-wood]
+source = "Wood"
+translation = "Hout"
 
 [messages.measured-piece]
 source = "Piece"
@@ -7694,6 +7750,18 @@ translation = "Stuk"
 source = "Not known"
 translation = "Nie bekend nie"
 
+[messages.measured-view-back]
+source = "back"
+translation = "agter"
+
+[messages.measured-view-left]
+source = "left"
+translation = "linker"
+
+[messages.measured-view-right]
+source = "right"
+translation = "regter"
+
 [messages.measured-weight]
 source = "Weight"
 translation = "Gewig"
@@ -7701,6 +7769,10 @@ translation = "Gewig"
 [messages.measured-weight-after-views]
 source = "Worked out once the measured views are drawn"
 translation = "Word uitgewerk sodra die gemete aansigte geteken is"
+
+[messages.measured-weight-invalid]
+source = "Type a weight in kilograms, like 2.5"
+translation = "Tik ’n gewig in kilogram, soos 2,5"
 
 [messages.measured-whole-file]
 source = "The whole file"

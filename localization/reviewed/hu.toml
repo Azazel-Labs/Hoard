@@ -4669,6 +4669,10 @@ translation = "nem található karbantartási feladat: { $id }"
 source = "max must be a power of two from 64 to 16384"
 translation = "a max értéke 64 és 16384 közötti kettőhatvány lehet"
 
+[messages.error-measured-no-object]
+source = "This model has no piece named “{ $name }”. It has: { $names }"
+translation = "Ennek a modellnek nincs „{ $name }” nevű darabja. Ezek vannak benne: { $names }"
+
 [messages.error-merge-into-tag]
 source = "into must be a tag"
 translation = "az into értéke csak címke lehet"
@@ -7524,9 +7528,13 @@ translation = "legfeljebb { $size }"
 source = "The model from six directions over a metric grid: 3/4, front, right, back, left and top"
 translation = "A modell hat irányból, metrikus rács fölött: 3/4, elölről, jobbról, hátulról, balról és felülről"
 
-[messages.measured-estimated]
-source = "Estimated: { $how }"
-translation = "Becsült: { $how }"
+[messages.measured-estimated-solid]
+source = "Estimated: { $volume } m³ solid × { $density } kg/m³ ({ $material })"
+translation = "Becslés: { $volume } m³ tömör × { $density } kg/m³ ({ $material })"
+
+[messages.measured-estimated-walls]
+source = "Estimated: { $area } m² of { $wall } mm walls × { $density } kg/m³ ({ $material }), rough"
+translation = "Becslés: { $area } m² { $wall } mm-es fal × { $density } kg/m³ ({ $material }), durván"
 
 [messages.measured-failed]
 source = "The measured views couldn't be drawn for this model."
@@ -7548,9 +7556,9 @@ translation = "Az eleje mentve. A nézetek ehhez fordulnak."
 source = "The file's { $side } side, set by hand"
 translation = "A fájl { $side } oldala, kézzel beállítva"
 
-[messages.measured-guessed]
-source = "Guessed from { $how }"
-translation = "Becslés ebből: { $how }"
+[messages.measured-guessed-word]
+source = "Guessed from the word “{ $word }” in its name, tags or materials"
+translation = "A nevében, címkéiben vagy anyagaiban szereplő „{ $word }” szó alapján becsülve"
 
 [messages.measured-heading]
 source = "Measured views"
@@ -7564,9 +7572,57 @@ translation = "Az eleje"
 source = "This is the front"
 translation = "Ez az eleje"
 
+[messages.measured-make-front-view]
+source = "Make the { $view } view the front"
+translation = "A(z) { $view } nézet legyen az eleje"
+
 [messages.measured-material]
 source = "Material"
 translation = "Anyag"
+
+[messages.measured-material-ceramic]
+source = "Ceramic"
+translation = "Kerámia"
+
+[messages.measured-material-concrete]
+source = "Concrete"
+translation = "Beton"
+
+[messages.measured-material-fabric]
+source = "Fabric"
+translation = "Szövet"
+
+[messages.measured-material-glass]
+source = "Glass"
+translation = "Üveg"
+
+[messages.measured-material-leather]
+source = "Leather"
+translation = "Bőr"
+
+[messages.measured-material-metal]
+source = "Metal"
+translation = "Fém"
+
+[messages.measured-material-paper]
+source = "Paper"
+translation = "Papír"
+
+[messages.measured-material-plastic]
+source = "Plastic"
+translation = "Műanyag"
+
+[messages.measured-material-rubber]
+source = "Rubber"
+translation = "Gumi"
+
+[messages.measured-material-stone]
+source = "Stone"
+translation = "Kő"
+
+[messages.measured-material-wood]
+source = "Wood"
+translation = "Fa"
 
 [messages.measured-piece]
 source = "Piece"
@@ -7576,6 +7632,18 @@ translation = "Darab"
 source = "Not known"
 translation = "Nem ismert"
 
+[messages.measured-view-back]
+source = "back"
+translation = "hátsó"
+
+[messages.measured-view-left]
+source = "left"
+translation = "bal"
+
+[messages.measured-view-right]
+source = "right"
+translation = "jobb"
+
 [messages.measured-weight]
 source = "Weight"
 translation = "Tömeg"
@@ -7583,6 +7651,10 @@ translation = "Tömeg"
 [messages.measured-weight-after-views]
 source = "Worked out once the measured views are drawn"
 translation = "Akkor számolódik ki, amikor a mért nézetek elkészülnek"
+
+[messages.measured-weight-invalid]
+source = "Type a weight in kilograms, like 2.5"
+translation = "Írj be egy tömeget kilogrammban, például 2,5"
 
 [messages.measured-whole-file]
 source = "The whole file"

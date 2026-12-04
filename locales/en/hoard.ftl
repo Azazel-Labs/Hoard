@@ -10,6 +10,7 @@ error-blob-not-found = blob { $hash } not found
 error-collection-not-found = collection { $id } not found
 error-connection-not-found = connection not found
 error-derivative-not-found = { $kind } derivative of { $id } not found
+error-measured-no-object = This model has no piece named “{ $name }”. It has: { $names }
 error-file-in-pack-not-found = { $path } in pack { $id } not found
 error-site-not-a-page = only web pages open as pages
 error-site-link-expired = this page’s address has run out; open the page again from Hoard
@@ -2005,10 +2006,25 @@ measured-material = Material
 measured-weight = Weight
 measured-front = Front
 measured-unknown = Not known
-# $how says what the guess went on, such as: the word "steel" in its name, tags, materials or textures
-measured-guessed = Guessed from { $how }
-# $how says how it was worked out, such as: 0.0485 m³ of solid wood at 600 kg/m³
-measured-estimated = Estimated: { $how }
+measured-guessed-word = Guessed from the word “{ $word }” in its name, tags or materials
+measured-estimated-solid = Estimated: { $volume } m³ solid × { $density } kg/m³ ({ $material })
+measured-estimated-walls = Estimated: { $area } m² of { $wall } mm walls × { $density } kg/m³ ({ $material }), rough
+measured-weight-invalid = Type a weight in kilograms, like 2.5
+measured-make-front-view = Make the { $view } view the front
+measured-view-right = right
+measured-view-back = back
+measured-view-left = left
+measured-material-wood = Wood
+measured-material-metal = Metal
+measured-material-plastic = Plastic
+measured-material-glass = Glass
+measured-material-ceramic = Ceramic
+measured-material-stone = Stone
+measured-material-concrete = Concrete
+measured-material-fabric = Fabric
+measured-material-paper = Paper
+measured-material-rubber = Rubber
+measured-material-leather = Leather
 measured-weight-after-views = Worked out once the measured views are drawn
 # $side is the side of the file that is the front: +x, -z or -x
 measured-front-set = The file's { $side } side, set by hand

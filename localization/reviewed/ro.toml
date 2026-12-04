@@ -4825,6 +4825,10 @@ translation = "sarcina de întreținere { $id } nu a fost găsită"
 source = "max must be a power of two from 64 to 16384"
 translation = "max trebuie să fie o putere a lui doi între 64 și 16384"
 
+[messages.error-measured-no-object]
+source = "This model has no piece named “{ $name }”. It has: { $names }"
+translation = "Acest model nu are nicio piesă numită „{ $name }”. Are: { $names }"
+
 [messages.error-merge-into-tag]
 source = "into must be a tag"
 translation = "into trebuie să fie o etichetă"
@@ -7745,9 +7749,13 @@ translation = "până la { $size }"
 source = "The model from six directions over a metric grid: 3/4, front, right, back, left and top"
 translation = "Modelul din șase direcții peste o grilă metrică: 3/4, față, dreapta, spate, stânga și de sus"
 
-[messages.measured-estimated]
-source = "Estimated: { $how }"
-translation = "Estimat: { $how }"
+[messages.measured-estimated-solid]
+source = "Estimated: { $volume } m³ solid × { $density } kg/m³ ({ $material })"
+translation = "Estimat: { $volume } m³ plin × { $density } kg/m³ ({ $material })"
+
+[messages.measured-estimated-walls]
+source = "Estimated: { $area } m² of { $wall } mm walls × { $density } kg/m³ ({ $material }), rough"
+translation = "Estimat: { $area } m² de pereți de { $wall } mm × { $density } kg/m³ ({ $material }), aproximativ"
 
 [messages.measured-failed]
 source = "The measured views couldn't be drawn for this model."
@@ -7769,9 +7777,9 @@ translation = "Fața a fost salvată. Vederile se rotesc corespunzător."
 source = "The file's { $side } side, set by hand"
 translation = "Partea { $side } a fișierului, aleasă de mână"
 
-[messages.measured-guessed]
-source = "Guessed from { $how }"
-translation = "Ghicit din { $how }"
+[messages.measured-guessed-word]
+source = "Guessed from the word “{ $word }” in its name, tags or materials"
+translation = "Ghicit după cuvântul „{ $word }” din nume, etichete sau materiale"
 
 [messages.measured-heading]
 source = "Measured views"
@@ -7785,9 +7793,57 @@ translation = "Fața"
 source = "This is the front"
 translation = "Aceasta este fața"
 
+[messages.measured-make-front-view]
+source = "Make the { $view } view the front"
+translation = "Fă vederea { $view } să fie fața"
+
 [messages.measured-material]
 source = "Material"
 translation = "Material"
+
+[messages.measured-material-ceramic]
+source = "Ceramic"
+translation = "Ceramică"
+
+[messages.measured-material-concrete]
+source = "Concrete"
+translation = "Beton"
+
+[messages.measured-material-fabric]
+source = "Fabric"
+translation = "Țesătură"
+
+[messages.measured-material-glass]
+source = "Glass"
+translation = "Sticlă"
+
+[messages.measured-material-leather]
+source = "Leather"
+translation = "Piele"
+
+[messages.measured-material-metal]
+source = "Metal"
+translation = "Metal"
+
+[messages.measured-material-paper]
+source = "Paper"
+translation = "Hârtie"
+
+[messages.measured-material-plastic]
+source = "Plastic"
+translation = "Plastic"
+
+[messages.measured-material-rubber]
+source = "Rubber"
+translation = "Cauciuc"
+
+[messages.measured-material-stone]
+source = "Stone"
+translation = "Piatră"
+
+[messages.measured-material-wood]
+source = "Wood"
+translation = "Lemn"
 
 [messages.measured-piece]
 source = "Piece"
@@ -7797,6 +7853,18 @@ translation = "Piesă"
 source = "Not known"
 translation = "Necunoscut"
 
+[messages.measured-view-back]
+source = "back"
+translation = "spate"
+
+[messages.measured-view-left]
+source = "left"
+translation = "stânga"
+
+[messages.measured-view-right]
+source = "right"
+translation = "dreapta"
+
 [messages.measured-weight]
 source = "Weight"
 translation = "Greutate"
@@ -7804,6 +7872,10 @@ translation = "Greutate"
 [messages.measured-weight-after-views]
 source = "Worked out once the measured views are drawn"
 translation = "Se calculează după ce vederile măsurate sunt desenate"
+
+[messages.measured-weight-invalid]
+source = "Type a weight in kilograms, like 2.5"
+translation = "Scrie o greutate în kilograme, de exemplu 2,5"
 
 [messages.measured-whole-file]
 source = "The whole file"

@@ -4744,6 +4744,10 @@ translation = "underhållsuppgiften { $id } hittades inte"
 source = "max must be a power of two from 64 to 16384"
 translation = "max måste vara en tvåpotens från 64 till 16384"
 
+[messages.error-measured-no-object]
+source = "This model has no piece named “{ $name }”. It has: { $names }"
+translation = "Den här modellen har ingen del som heter ”{ $name }”. Den har: { $names }"
+
 [messages.error-merge-into-tag]
 source = "into must be a tag"
 translation = "into måste vara en tagg"
@@ -7642,9 +7646,13 @@ translation = "upp till { $size }"
 source = "The model from six directions over a metric grid: 3/4, front, right, back, left and top"
 translation = "Modellen från sex håll över ett metriskt rutnät: 3/4, framifrån, höger, bakifrån, vänster och ovanifrån"
 
-[messages.measured-estimated]
-source = "Estimated: { $how }"
-translation = "Uppskattat: { $how }"
+[messages.measured-estimated-solid]
+source = "Estimated: { $volume } m³ solid × { $density } kg/m³ ({ $material })"
+translation = "Uppskattat: { $volume } m³ massivt × { $density } kg/m³ ({ $material })"
+
+[messages.measured-estimated-walls]
+source = "Estimated: { $area } m² of { $wall } mm walls × { $density } kg/m³ ({ $material }), rough"
+translation = "Uppskattat: { $area } m² väggar på { $wall } mm × { $density } kg/m³ ({ $material }), ungefärligt"
 
 [messages.measured-failed]
 source = "The measured views couldn't be drawn for this model."
@@ -7666,9 +7674,9 @@ translation = "Framsidan sparad. Vyerna vrids efter den."
 source = "The file's { $side } side, set by hand"
 translation = "Filens { $side }-sida, satt för hand"
 
-[messages.measured-guessed]
-source = "Guessed from { $how }"
-translation = "Gissat utifrån { $how }"
+[messages.measured-guessed-word]
+source = "Guessed from the word “{ $word }” in its name, tags or materials"
+translation = "Gissat utifrån ordet ”{ $word }” i namnet, taggarna eller materialen"
 
 [messages.measured-heading]
 source = "Measured views"
@@ -7682,9 +7690,57 @@ translation = "Framsidan"
 source = "This is the front"
 translation = "Det här är framsidan"
 
+[messages.measured-make-front-view]
+source = "Make the { $view } view the front"
+translation = "Gör { $view } vy till framsidan"
+
 [messages.measured-material]
 source = "Material"
 translation = "Material"
+
+[messages.measured-material-ceramic]
+source = "Ceramic"
+translation = "Keramik"
+
+[messages.measured-material-concrete]
+source = "Concrete"
+translation = "Betong"
+
+[messages.measured-material-fabric]
+source = "Fabric"
+translation = "Tyg"
+
+[messages.measured-material-glass]
+source = "Glass"
+translation = "Glas"
+
+[messages.measured-material-leather]
+source = "Leather"
+translation = "Läder"
+
+[messages.measured-material-metal]
+source = "Metal"
+translation = "Metall"
+
+[messages.measured-material-paper]
+source = "Paper"
+translation = "Papper"
+
+[messages.measured-material-plastic]
+source = "Plastic"
+translation = "Plast"
+
+[messages.measured-material-rubber]
+source = "Rubber"
+translation = "Gummi"
+
+[messages.measured-material-stone]
+source = "Stone"
+translation = "Sten"
+
+[messages.measured-material-wood]
+source = "Wood"
+translation = "Trä"
 
 [messages.measured-piece]
 source = "Piece"
@@ -7694,6 +7750,18 @@ translation = "Del"
 source = "Not known"
 translation = "Okänt"
 
+[messages.measured-view-back]
+source = "back"
+translation = "bakre"
+
+[messages.measured-view-left]
+source = "left"
+translation = "vänster"
+
+[messages.measured-view-right]
+source = "right"
+translation = "höger"
+
 [messages.measured-weight]
 source = "Weight"
 translation = "Vikt"
@@ -7701,6 +7769,10 @@ translation = "Vikt"
 [messages.measured-weight-after-views]
 source = "Worked out once the measured views are drawn"
 translation = "Räknas ut när de uppmätta vyerna har ritats"
+
+[messages.measured-weight-invalid]
+source = "Type a weight in kilograms, like 2.5"
+translation = "Skriv en vikt i kilogram, till exempel 2,5"
 
 [messages.measured-whole-file]
 source = "The whole file"

@@ -4744,6 +4744,10 @@ translation = "tarefa de manutenção { $id } não encontrada"
 source = "max must be a power of two from 64 to 16384"
 translation = "max precisa ser uma potência de dois de 64 a 16384"
 
+[messages.error-measured-no-object]
+source = "This model has no piece named “{ $name }”. It has: { $names }"
+translation = "Este modelo não tem nenhuma peça chamada “{ $name }”. Ele tem: { $names }"
+
 [messages.error-merge-into-tag]
 source = "into must be a tag"
 translation = "into precisa ser uma tag"
@@ -7645,9 +7649,13 @@ translation = "até { $size }"
 source = "The model from six directions over a metric grid: 3/4, front, right, back, left and top"
 translation = "O modelo de seis direções sobre uma grade métrica: 3/4, frente, direita, trás, esquerda e de cima"
 
-[messages.measured-estimated]
-source = "Estimated: { $how }"
-translation = "Estimado: { $how }"
+[messages.measured-estimated-solid]
+source = "Estimated: { $volume } m³ solid × { $density } kg/m³ ({ $material })"
+translation = "Estimado: { $volume } m³ maciço × { $density } kg/m³ ({ $material })"
+
+[messages.measured-estimated-walls]
+source = "Estimated: { $area } m² of { $wall } mm walls × { $density } kg/m³ ({ $material }), rough"
+translation = "Estimado: { $area } m² de paredes de { $wall } mm × { $density } kg/m³ ({ $material }), aproximado"
 
 [messages.measured-failed]
 source = "The measured views couldn't be drawn for this model."
@@ -7669,9 +7677,9 @@ translation = "Frente salva. As vistas giram para acompanhar."
 source = "The file's { $side } side, set by hand"
 translation = "O lado { $side } do arquivo, definido à mão"
 
-[messages.measured-guessed]
-source = "Guessed from { $how }"
-translation = "Deduzido de { $how }"
+[messages.measured-guessed-word]
+source = "Guessed from the word “{ $word }” in its name, tags or materials"
+translation = "Deduzido da palavra “{ $word }” no nome, nas tags ou nos materiais"
 
 [messages.measured-heading]
 source = "Measured views"
@@ -7685,9 +7693,57 @@ translation = "A frente"
 source = "This is the front"
 translation = "Esta é a frente"
 
+[messages.measured-make-front-view]
+source = "Make the { $view } view the front"
+translation = "Tornar a vista { $view } a frente"
+
 [messages.measured-material]
 source = "Material"
 translation = "Material"
+
+[messages.measured-material-ceramic]
+source = "Ceramic"
+translation = "Cerâmica"
+
+[messages.measured-material-concrete]
+source = "Concrete"
+translation = "Concreto"
+
+[messages.measured-material-fabric]
+source = "Fabric"
+translation = "Tecido"
+
+[messages.measured-material-glass]
+source = "Glass"
+translation = "Vidro"
+
+[messages.measured-material-leather]
+source = "Leather"
+translation = "Couro"
+
+[messages.measured-material-metal]
+source = "Metal"
+translation = "Metal"
+
+[messages.measured-material-paper]
+source = "Paper"
+translation = "Papel"
+
+[messages.measured-material-plastic]
+source = "Plastic"
+translation = "Plástico"
+
+[messages.measured-material-rubber]
+source = "Rubber"
+translation = "Borracha"
+
+[messages.measured-material-stone]
+source = "Stone"
+translation = "Pedra"
+
+[messages.measured-material-wood]
+source = "Wood"
+translation = "Madeira"
 
 [messages.measured-piece]
 source = "Piece"
@@ -7697,6 +7753,18 @@ translation = "Peça"
 source = "Not known"
 translation = "Desconhecido"
 
+[messages.measured-view-back]
+source = "back"
+translation = "traseira"
+
+[messages.measured-view-left]
+source = "left"
+translation = "esquerda"
+
+[messages.measured-view-right]
+source = "right"
+translation = "direita"
+
 [messages.measured-weight]
 source = "Weight"
 translation = "Peso"
@@ -7704,6 +7772,10 @@ translation = "Peso"
 [messages.measured-weight-after-views]
 source = "Worked out once the measured views are drawn"
 translation = "Calculado quando as vistas medidas forem desenhadas"
+
+[messages.measured-weight-invalid]
+source = "Type a weight in kilograms, like 2.5"
+translation = "Digite um peso em quilogramas, por exemplo 2,5"
 
 [messages.measured-whole-file]
 source = "The whole file"

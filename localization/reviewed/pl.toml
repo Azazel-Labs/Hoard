@@ -4844,6 +4844,10 @@ translation = "nie znaleziono zadania konserwacji { $id }"
 source = "max must be a power of two from 64 to 16384"
 translation = "max musi być potęgą dwójki od 64 do 16384"
 
+[messages.error-measured-no-object]
+source = "This model has no piece named “{ $name }”. It has: { $names }"
+translation = "Ten model nie ma części o nazwie „{ $name }”. Ma: { $names }"
+
 [messages.error-merge-into-tag]
 source = "into must be a tag"
 translation = "into musi być tagiem"
@@ -7783,9 +7787,13 @@ translation = "do { $size }"
 source = "The model from six directions over a metric grid: 3/4, front, right, back, left and top"
 translation = "Model z sześciu kierunków na siatce metrycznej: 3/4, przód, prawo, tył, lewo i góra"
 
-[messages.measured-estimated]
-source = "Estimated: { $how }"
-translation = "Szacunek: { $how }"
+[messages.measured-estimated-solid]
+source = "Estimated: { $volume } m³ solid × { $density } kg/m³ ({ $material })"
+translation = "Szacunek: { $volume } m³ pełnego materiału × { $density } kg/m³ ({ $material })"
+
+[messages.measured-estimated-walls]
+source = "Estimated: { $area } m² of { $wall } mm walls × { $density } kg/m³ ({ $material }), rough"
+translation = "Szacunek: { $area } m² ścianek { $wall } mm × { $density } kg/m³ ({ $material }), w przybliżeniu"
 
 [messages.measured-failed]
 source = "The measured views couldn't be drawn for this model."
@@ -7807,9 +7815,9 @@ translation = "Zapisano przód. Widoki obrócą się odpowiednio."
 source = "The file's { $side } side, set by hand"
 translation = "Strona { $side } pliku, ustawiona ręcznie"
 
-[messages.measured-guessed]
-source = "Guessed from { $how }"
-translation = "Odgadnięte na podstawie { $how }"
+[messages.measured-guessed-word]
+source = "Guessed from the word “{ $word }” in its name, tags or materials"
+translation = "Zgadnięte ze słowa „{ $word }” w nazwie, tagach lub materiałach"
 
 [messages.measured-heading]
 source = "Measured views"
@@ -7823,9 +7831,57 @@ translation = "Przód"
 source = "This is the front"
 translation = "To jest przód"
 
+[messages.measured-make-front-view]
+source = "Make the { $view } view the front"
+translation = "Ustaw widok { $view } jako przód"
+
 [messages.measured-material]
 source = "Material"
 translation = "Materiał"
+
+[messages.measured-material-ceramic]
+source = "Ceramic"
+translation = "Ceramika"
+
+[messages.measured-material-concrete]
+source = "Concrete"
+translation = "Beton"
+
+[messages.measured-material-fabric]
+source = "Fabric"
+translation = "Tkanina"
+
+[messages.measured-material-glass]
+source = "Glass"
+translation = "Szkło"
+
+[messages.measured-material-leather]
+source = "Leather"
+translation = "Skóra"
+
+[messages.measured-material-metal]
+source = "Metal"
+translation = "Metal"
+
+[messages.measured-material-paper]
+source = "Paper"
+translation = "Papier"
+
+[messages.measured-material-plastic]
+source = "Plastic"
+translation = "Plastik"
+
+[messages.measured-material-rubber]
+source = "Rubber"
+translation = "Guma"
+
+[messages.measured-material-stone]
+source = "Stone"
+translation = "Kamień"
+
+[messages.measured-material-wood]
+source = "Wood"
+translation = "Drewno"
 
 [messages.measured-piece]
 source = "Piece"
@@ -7835,6 +7891,18 @@ translation = "Część"
 source = "Not known"
 translation = "Nieznane"
 
+[messages.measured-view-back]
+source = "back"
+translation = "z tyłu"
+
+[messages.measured-view-left]
+source = "left"
+translation = "z lewej"
+
+[messages.measured-view-right]
+source = "right"
+translation = "z prawej"
+
 [messages.measured-weight]
 source = "Weight"
 translation = "Waga"
@@ -7842,6 +7910,10 @@ translation = "Waga"
 [messages.measured-weight-after-views]
 source = "Worked out once the measured views are drawn"
 translation = "Obliczane po narysowaniu zmierzonych widoków"
+
+[messages.measured-weight-invalid]
+source = "Type a weight in kilograms, like 2.5"
+translation = "Wpisz wagę w kilogramach, np. 2,5"
 
 [messages.measured-whole-file]
 source = "The whole file"

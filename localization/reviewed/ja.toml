@@ -4606,6 +4606,10 @@ translation = "メンテナンスタスク { $id } が見つかりません"
 source = "max must be a power of two from 64 to 16384"
 translation = "max は 64～16384 の 2 のべき乗でなければなりません"
 
+[messages.error-measured-no-object]
+source = "This model has no piece named “{ $name }”. It has: { $names }"
+translation = "このモデルに「{ $name }」という名前のパーツはありません。含まれるもの: { $names }"
+
 [messages.error-merge-into-tag]
 source = "into must be a tag"
 translation = "into はタグでなければなりません"
@@ -7468,9 +7472,13 @@ translation = "最大 { $size }"
 source = "The model from six directions over a metric grid: 3/4, front, right, back, left and top"
 translation = "メートル単位のグリッド上で 6 方向から見たモデル: 3/4、正面、右、背面、左、上"
 
-[messages.measured-estimated]
-source = "Estimated: { $how }"
-translation = "推定: { $how }"
+[messages.measured-estimated-solid]
+source = "Estimated: { $volume } m³ solid × { $density } kg/m³ ({ $material })"
+translation = "推定: 中実 { $volume } m³ × { $density } kg/m³（{ $material }）"
+
+[messages.measured-estimated-walls]
+source = "Estimated: { $area } m² of { $wall } mm walls × { $density } kg/m³ ({ $material }), rough"
+translation = "推定: 厚さ { $wall } mm の壁 { $area } m² × { $density } kg/m³（{ $material }）、概算"
 
 [messages.measured-failed]
 source = "The measured views couldn't be drawn for this model."
@@ -7492,9 +7500,9 @@ translation = "正面を保存しました。ビューがそれに合わせて�
 source = "The file's { $side } side, set by hand"
 translation = "ファイルの { $side } 側（手動で設定）"
 
-[messages.measured-guessed]
-source = "Guessed from { $how }"
-translation = "{ $how } から推測"
+[messages.measured-guessed-word]
+source = "Guessed from the word “{ $word }” in its name, tags or materials"
+translation = "名前・タグ・マテリアルの「{ $word }」という語から推定"
 
 [messages.measured-heading]
 source = "Measured views"
@@ -7508,9 +7516,57 @@ translation = "正面"
 source = "This is the front"
 translation = "これが正面"
 
+[messages.measured-make-front-view]
+source = "Make the { $view } view the front"
+translation = "{ $view }ビューを正面にする"
+
 [messages.measured-material]
 source = "Material"
 translation = "素材"
+
+[messages.measured-material-ceramic]
+source = "Ceramic"
+translation = "陶器"
+
+[messages.measured-material-concrete]
+source = "Concrete"
+translation = "コンクリート"
+
+[messages.measured-material-fabric]
+source = "Fabric"
+translation = "布"
+
+[messages.measured-material-glass]
+source = "Glass"
+translation = "ガラス"
+
+[messages.measured-material-leather]
+source = "Leather"
+translation = "革"
+
+[messages.measured-material-metal]
+source = "Metal"
+translation = "金属"
+
+[messages.measured-material-paper]
+source = "Paper"
+translation = "紙"
+
+[messages.measured-material-plastic]
+source = "Plastic"
+translation = "プラスチック"
+
+[messages.measured-material-rubber]
+source = "Rubber"
+translation = "ゴム"
+
+[messages.measured-material-stone]
+source = "Stone"
+translation = "石"
+
+[messages.measured-material-wood]
+source = "Wood"
+translation = "木"
 
 [messages.measured-piece]
 source = "Piece"
@@ -7520,6 +7576,18 @@ translation = "パーツ"
 source = "Not known"
 translation = "不明"
 
+[messages.measured-view-back]
+source = "back"
+translation = "背面"
+
+[messages.measured-view-left]
+source = "left"
+translation = "左"
+
+[messages.measured-view-right]
+source = "right"
+translation = "右"
+
 [messages.measured-weight]
 source = "Weight"
 translation = "重さ"
@@ -7527,6 +7595,10 @@ translation = "重さ"
 [messages.measured-weight-after-views]
 source = "Worked out once the measured views are drawn"
 translation = "計測ビューを描いた後に算出します"
+
+[messages.measured-weight-invalid]
+source = "Type a weight in kilograms, like 2.5"
+translation = "重さをキログラムで入力してください（例: 2.5）"
 
 [messages.measured-whole-file]
 source = "The whole file"

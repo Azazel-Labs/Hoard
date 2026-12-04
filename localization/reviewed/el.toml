@@ -4756,6 +4756,10 @@ translation = "η εργασία συντήρησης { $id } δεν βρέθη�
 source = "max must be a power of two from 64 to 16384"
 translation = "το max πρέπει να είναι δύναμη του δύο από 64 έως 16384"
 
+[messages.error-measured-no-object]
+source = "This model has no piece named “{ $name }”. It has: { $names }"
+translation = "Αυτό το μοντέλο δεν έχει κομμάτι με όνομα «{ $name }». Έχει: { $names }"
+
 [messages.error-merge-into-tag]
 source = "into must be a tag"
 translation = "το into πρέπει να είναι ετικέτα"
@@ -7671,9 +7675,13 @@ translation = "έως { $size }"
 source = "The model from six directions over a metric grid: 3/4, front, right, back, left and top"
 translation = "Το μοντέλο από έξι κατευθύνσεις πάνω σε μετρικό κάνναβο: 3/4, μπροστά, δεξιά, πίσω, αριστερά και από πάνω"
 
-[messages.measured-estimated]
-source = "Estimated: { $how }"
-translation = "Εκτίμηση: { $how }"
+[messages.measured-estimated-solid]
+source = "Estimated: { $volume } m³ solid × { $density } kg/m³ ({ $material })"
+translation = "Εκτίμηση: { $volume } m³ συμπαγές × { $density } kg/m³ ({ $material })"
+
+[messages.measured-estimated-walls]
+source = "Estimated: { $area } m² of { $wall } mm walls × { $density } kg/m³ ({ $material }), rough"
+translation = "Εκτίμηση: { $area } m² τοιχώματα { $wall } mm × { $density } kg/m³ ({ $material }), κατά προσέγγιση"
 
 [messages.measured-failed]
 source = "The measured views couldn't be drawn for this model."
@@ -7695,9 +7703,9 @@ translation = "Η μπροστινή πλευρά αποθηκεύτηκε. Οι
 source = "The file's { $side } side, set by hand"
 translation = "Η πλευρά { $side } του αρχείου, ορισμένη με το χέρι"
 
-[messages.measured-guessed]
-source = "Guessed from { $how }"
-translation = "Εκτίμηση από { $how }"
+[messages.measured-guessed-word]
+source = "Guessed from the word “{ $word }” in its name, tags or materials"
+translation = "Εκτίμηση από τη λέξη «{ $word }» στο όνομα, τις ετικέτες ή τα υλικά"
 
 [messages.measured-heading]
 source = "Measured views"
@@ -7711,9 +7719,57 @@ translation = "Η μπροστινή πλευρά"
 source = "This is the front"
 translation = "Αυτή είναι η μπροστινή πλευρά"
 
+[messages.measured-make-front-view]
+source = "Make the { $view } view the front"
+translation = "Η όψη «{ $view }» να γίνει η μπροστινή"
+
 [messages.measured-material]
 source = "Material"
 translation = "Υλικό"
+
+[messages.measured-material-ceramic]
+source = "Ceramic"
+translation = "Κεραμικό"
+
+[messages.measured-material-concrete]
+source = "Concrete"
+translation = "Σκυρόδεμα"
+
+[messages.measured-material-fabric]
+source = "Fabric"
+translation = "Ύφασμα"
+
+[messages.measured-material-glass]
+source = "Glass"
+translation = "Γυαλί"
+
+[messages.measured-material-leather]
+source = "Leather"
+translation = "Δέρμα"
+
+[messages.measured-material-metal]
+source = "Metal"
+translation = "Μέταλλο"
+
+[messages.measured-material-paper]
+source = "Paper"
+translation = "Χαρτί"
+
+[messages.measured-material-plastic]
+source = "Plastic"
+translation = "Πλαστικό"
+
+[messages.measured-material-rubber]
+source = "Rubber"
+translation = "Λάστιχο"
+
+[messages.measured-material-stone]
+source = "Stone"
+translation = "Πέτρα"
+
+[messages.measured-material-wood]
+source = "Wood"
+translation = "Ξύλο"
 
 [messages.measured-piece]
 source = "Piece"
@@ -7723,6 +7779,18 @@ translation = "Κομμάτι"
 source = "Not known"
 translation = "Άγνωστο"
 
+[messages.measured-view-back]
+source = "back"
+translation = "πίσω"
+
+[messages.measured-view-left]
+source = "left"
+translation = "αριστερά"
+
+[messages.measured-view-right]
+source = "right"
+translation = "δεξιά"
+
 [messages.measured-weight]
 source = "Weight"
 translation = "Βάρος"
@@ -7730,6 +7798,10 @@ translation = "Βάρος"
 [messages.measured-weight-after-views]
 source = "Worked out once the measured views are drawn"
 translation = "Υπολογίζεται μόλις σχεδιαστούν οι μετρημένες όψεις"
+
+[messages.measured-weight-invalid]
+source = "Type a weight in kilograms, like 2.5"
+translation = "Γράψτε ένα βάρος σε κιλά, π.χ. 2,5"
 
 [messages.measured-whole-file]
 source = "The whole file"

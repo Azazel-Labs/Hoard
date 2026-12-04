@@ -32,9 +32,14 @@ const isCurrent = computed(() => player.id === props.asset.id)
 const loaded = ref(false)
 // A model seen from its front, when the grid shows them so (one turned the wrong way stands out). Asked for again when
 // the asset changes, since setting its front changes the picture.
+const frontFailed = ref(false)
 const frontView = computed(() =>
-  prefs.modelFronts && props.asset.kind === 'model' ? `/api/assets/${props.asset.id}/front?v=${encodeURIComponent(props.asset.updated_at)}` : null,
+  prefs.modelFronts && props.asset.kind === 'model' && !frontFailed.value
+    ? `/api/assets/${props.asset.id}/front?v=${encodeURIComponent(props.asset.updated_at)}`
+    : null,
 )
+// A model the server can't draw (no renderer, nothing to draw) shows its thumbnail, or its kind, instead.
+watch(() => [props.asset.id, props.asset.updated_at], () => (frontFailed.value = false))
 const still = computed(() => frontView.value ?? thumbUrl(props.asset))
 watch(still, () => (loaded.value = false))
 const playing = computed(() => isCurrent.value && player.playing)
@@ -93,6 +98,7 @@ function onClick(e: MouseEvent) {
           decoding="async"
           :class="{ pixelated, glyphs: asset.kind === 'font', loaded }"
           @load="loaded = true"
+          @error="frontView && (frontFailed = true)"
         />
         <KindGlyph v-else :kind="asset.kind" :size="44" />
         <span v-if="isCurrent" class="playhead" aria-hidden="true" />

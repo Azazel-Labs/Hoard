@@ -2,7 +2,7 @@
 import { computed, ref, watch } from 'vue'
 import { api, type Asset, type AssetPatch } from '../api'
 import { t } from '../i18n'
-import { showOk } from '../ui'
+import { showError, showOk } from '../ui'
 
 // A model's measured views (a 3/4 view, then flat front, right, back, left and top views over a metric grid), and what
 // it's made of, what it weighs and which side is its front: each a person's when set here, otherwise what the server
@@ -15,8 +15,28 @@ const props = defineProps<{
 }>()
 const emit = defineEmits<{ updated: [asset: Asset] }>()
 
-/** The materials the server knows the weight of (`MATERIALS` in physical.rs); any other word may be typed. */
-const MATERIALS = ['wood', 'metal', 'plastic', 'glass', 'ceramic', 'stone', 'concrete', 'fabric', 'paper', 'rubber', 'leather', 'food']
+/** The materials the server knows the weight of (`MATERIALS` in physical.rs), saved by these names and shown in the
+ *  page's language; any other word may be typed (one that names one of these, like "oak", is weighed as it). */
+const MATERIAL_NAMES: Record<string, () => string> = {
+  wood: () => t('measured-material-wood'),
+  metal: () => t('measured-material-metal'),
+  plastic: () => t('measured-material-plastic'),
+  glass: () => t('measured-material-glass'),
+  ceramic: () => t('measured-material-ceramic'),
+  stone: () => t('measured-material-stone'),
+  concrete: () => t('measured-material-concrete'),
+  fabric: () => t('measured-material-fabric'),
+  paper: () => t('measured-material-paper'),
+  rubber: () => t('measured-material-rubber'),
+  leather: () => t('measured-material-leather'),
+}
+const MATERIALS = Object.keys(MATERIAL_NAMES)
+const materialName = (m: string) => MATERIAL_NAMES[m]?.() ?? m
+/** A typed material: one of MATERIALS when it's that one's name in the page's language. */
+function materialKey(typed: string): string {
+  const lower = typed.toLocaleLowerCase()
+  return MATERIALS.find((m) => m === lower || materialName(m).toLocaleLowerCase() === lower) ?? typed
+}
 /** The sides of the file, going round to the right from glTF's front. */
 const SIDES = ['+z', '+x', '-z', '-x'] as const
 type Side = (typeof SIDES)[number]
@@ -24,7 +44,15 @@ type Side = (typeof SIDES)[number]
 interface Valued {
   value: string | number
   source: 'set' | 'guessed' | 'estimated' | 'file'
-  how?: string
+  /** A guessed material: the word it was guessed from. */
+  word?: string
+  /** An estimated weight: what it was worked out from (see `estimate` in physical.rs). */
+  basis?: 'solid' | 'walls'
+  material?: string
+  density_kg_m3?: number
+  volume_m3?: number
+  area_m2?: number
+  wall_mm?: number
 }
 interface Physical {
   front?: Valued
@@ -47,12 +75,10 @@ const front = computed<Side>(() => {
   const v = physical.value.front?.value
   return (SIDES as readonly string[]).includes(String(v)) ? (v as Side) : '+z'
 })
-// A new front is a new picture: the address changes with it. `c=2`: strips were once sent to be kept for a year, and
-// one drawn again since (a fix to the drawing) is now asked for afresh each time; the new address leaves the copies
-// browsers kept before behind.
+// A new front is a new picture: the address changes with it.
 const src = computed(
   () =>
-    `/api/assets/${props.asset.id}/measured?c=2&f=${encodeURIComponent(front.value)}`
+    `/api/assets/${props.asset.id}/measured?f=${encodeURIComponent(front.value)}`
     + (piece.value ? `&object=${encodeURIComponent(piece.value)}` : ''),
 )
 watch(src, () => {
@@ -89,16 +115,26 @@ const draft = ref('')
 function start(key: 'material' | 'weight_kg') {
   if (!props.editor) return
   editing.value = key
-  draft.value = props.asset.fields?.[key] ?? ''
+  const was = props.asset.fields?.[key] ?? ''
+  draft.value = key === 'material' ? materialName(was) : was
+}
+/** A typed weight in kilograms, as the server reads it (`parse_kg` in physical.rs): `25`, `25 kg`, `1,5`. */
+function kilograms(typed: string): number | null {
+  const n = Number(typed.trim().toLowerCase().replace(/kg$/, '').trim().replace(',', '.'))
+  return typed.trim() && Number.isFinite(n) && n >= 0 ? n : null
 }
 async function commit() {
   const key = editing.value
   if (!key) return
   editing.value = null
-  const value = draft.value.trim()
+  const typed = draft.value.trim()
+  const value = key === 'material' && typed ? materialKey(typed) : typed
   const was = props.asset.fields?.[key] ?? ''
   if (value === was) return
-  if (key === 'weight_kg' && value && !(Number(value.replace(/kg$/i, '').trim()) >= 0)) return
+  if (key === 'weight_kg' && value && kilograms(value) === null) {
+    showError(t('measured-weight-invalid'))
+    return
+  }
   if (!(await props.save({ fields: { [key]: value } }))) return
   const field = key === 'material' ? t('measured-material') : t('measured-weight')
   showOk(value ? t('asset-field-saved', { field }) : t('asset-field-cleared', { field }), {
@@ -119,15 +155,27 @@ function onKey(e: KeyboardEvent) {
 
 function shown(v: Valued | undefined, unit = ''): string {
   if (!v) return ''
-  const value = typeof v.value === 'number' ? `${v.source === 'estimated' ? '≈ ' : ''}${v.value}${unit}` : String(v.value)
-  return value
+  if (typeof v.value === 'number') return `${v.source === 'estimated' ? '≈ ' : ''}${v.value.toLocaleString()}${unit}`
+  return materialName(String(v.value))
 }
+/** Three significant figures: what a guess was worked out from, said no finer than it's worth. */
+const figure = (n: number | undefined) => Number((n ?? 0).toPrecision(3))
 function note(v: Valued | undefined): string {
   if (!v || v.source === 'set') return ''
-  if (v.source === 'guessed') return t('measured-guessed', { how: v.how ?? '' })
-  if (v.source === 'estimated') return t('measured-estimated', { how: v.how ?? '' })
+  if (v.source === 'guessed' && v.word) return t('measured-guessed-word', { word: v.word })
+  if (v.source === 'estimated') {
+    const material = materialName(v.material ?? '')
+    const density = v.density_kg_m3 ?? 0
+    if (v.basis === 'solid') return t('measured-estimated-solid', { volume: figure(v.volume_m3), density: density, material: material })
+    if (v.basis === 'walls') {
+      return t('measured-estimated-walls', { area: figure(v.area_m2), wall: v.wall_mm ?? 0, density: density, material: material })
+    }
+  }
   return ''
 }
+/** The views with a "This is the front" button under them, by quarter turns to the right from the front. */
+const VIEWS = [() => t('measured-view-right'), () => t('measured-view-back'), () => t('measured-view-left')]
+const viewLabel = (steps: number) => t('measured-make-front-view', { view: VIEWS[steps - 1]() })
 interface Piece {
   name: string
   size_m: [number, number, number]
@@ -145,7 +193,7 @@ const sizeOf = (p: Piece) => `${cm(p.size_m[0])} × ${cm(p.size_m[1])} × ${cm(p
       <dd>
         <template v-if="editing === 'material'">
           <input v-model="draft" class="field inline" list="measured-materials" :aria-label="t('measured-material')" :placeholder="shown(physical.material)" maxlength="60" autocomplete="off" @keydown="onKey" @blur="commit" />
-          <datalist id="measured-materials"><option v-for="m in MATERIALS" :key="m" :value="m" /></datalist>
+          <datalist id="measured-materials"><option v-for="m in MATERIALS" :key="m" :value="materialName(m)" /></datalist>
         </template>
         <button v-else type="button" class="show" :class="{ empty: !physical.material, guess: physical.material && physical.material.source !== 'set' }" :disabled="!editor" @click="start('material')">
           {{ shown(physical.material) || (editor ? t('asset-field-add') : t('measured-unknown')) }}
@@ -184,14 +232,14 @@ const sizeOf = (p: Piece) => `${cm(p.size_m[0])} × ${cm(p.size_m[1])} × ${cm(p
         <div v-if="editor && loaded && !failed" class="fronts" role="group" :aria-label="t('measured-front')">
           <span />
           <span class="current">{{ t('measured-is-front') }}</span>
-          <button type="button" class="linkish small" @click="makeFront(1)">{{ t('measured-make-front') }}</button>
+          <button type="button" class="linkish small" :aria-label="viewLabel(1)" @click="makeFront(1)">{{ t('measured-make-front') }}</button>
         </div>
         <div class="row second" aria-hidden="true">
           <img :src="src" alt="" @error="failed = true" />
         </div>
         <div v-if="editor && loaded && !failed" class="fronts" role="group" :aria-label="t('measured-front')">
-          <button type="button" class="linkish small" @click="makeFront(2)">{{ t('measured-make-front') }}</button>
-          <button type="button" class="linkish small" @click="makeFront(3)">{{ t('measured-make-front') }}</button>
+          <button type="button" class="linkish small" :aria-label="viewLabel(2)" @click="makeFront(2)">{{ t('measured-make-front') }}</button>
+          <button type="button" class="linkish small" :aria-label="viewLabel(3)" @click="makeFront(3)">{{ t('measured-make-front') }}</button>
           <span />
         </div>
       </div>

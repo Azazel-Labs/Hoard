@@ -4631,6 +4631,10 @@ translation = "tugas pemeliharaan { $id } tidak ditemukan"
 source = "max must be a power of two from 64 to 16384"
 translation = "max harus pangkat dua dari 64 sampai 16384"
 
+[messages.error-measured-no-object]
+source = "This model has no piece named “{ $name }”. It has: { $names }"
+translation = "Model ini tidak punya bagian bernama “{ $name }”. Isinya: { $names }"
+
 [messages.error-merge-into-tag]
 source = "into must be a tag"
 translation = "into harus berupa tag"
@@ -7486,9 +7490,13 @@ translation = "hingga { $size }"
 source = "The model from six directions over a metric grid: 3/4, front, right, back, left and top"
 translation = "Model dari enam arah di atas kisi metrik: 3/4, depan, kanan, belakang, kiri, dan atas"
 
-[messages.measured-estimated]
-source = "Estimated: { $how }"
-translation = "Perkiraan: { $how }"
+[messages.measured-estimated-solid]
+source = "Estimated: { $volume } m³ solid × { $density } kg/m³ ({ $material })"
+translation = "Perkiraan: { $volume } m³ padat × { $density } kg/m³ ({ $material })"
+
+[messages.measured-estimated-walls]
+source = "Estimated: { $area } m² of { $wall } mm walls × { $density } kg/m³ ({ $material }), rough"
+translation = "Perkiraan: { $area } m² dinding { $wall } mm × { $density } kg/m³ ({ $material }), kasar"
 
 [messages.measured-failed]
 source = "The measured views couldn't be drawn for this model."
@@ -7510,9 +7518,9 @@ translation = "Depan disimpan. Tampilan berputar menyesuaikan."
 source = "The file's { $side } side, set by hand"
 translation = "Sisi { $side } berkas, diatur manual"
 
-[messages.measured-guessed]
-source = "Guessed from { $how }"
-translation = "Ditebak dari { $how }"
+[messages.measured-guessed-word]
+source = "Guessed from the word “{ $word }” in its name, tags or materials"
+translation = "Ditebak dari kata “{ $word }” di nama, tag, atau materialnya"
 
 [messages.measured-heading]
 source = "Measured views"
@@ -7526,9 +7534,57 @@ translation = "Depan"
 source = "This is the front"
 translation = "Ini bagian depan"
 
+[messages.measured-make-front-view]
+source = "Make the { $view } view the front"
+translation = "Jadikan tampilan { $view } sebagai depan"
+
 [messages.measured-material]
 source = "Material"
 translation = "Bahan"
+
+[messages.measured-material-ceramic]
+source = "Ceramic"
+translation = "Keramik"
+
+[messages.measured-material-concrete]
+source = "Concrete"
+translation = "Beton"
+
+[messages.measured-material-fabric]
+source = "Fabric"
+translation = "Kain"
+
+[messages.measured-material-glass]
+source = "Glass"
+translation = "Kaca"
+
+[messages.measured-material-leather]
+source = "Leather"
+translation = "Kulit"
+
+[messages.measured-material-metal]
+source = "Metal"
+translation = "Logam"
+
+[messages.measured-material-paper]
+source = "Paper"
+translation = "Kertas"
+
+[messages.measured-material-plastic]
+source = "Plastic"
+translation = "Plastik"
+
+[messages.measured-material-rubber]
+source = "Rubber"
+translation = "Karet"
+
+[messages.measured-material-stone]
+source = "Stone"
+translation = "Batu"
+
+[messages.measured-material-wood]
+source = "Wood"
+translation = "Kayu"
 
 [messages.measured-piece]
 source = "Piece"
@@ -7538,6 +7594,18 @@ translation = "Bagian"
 source = "Not known"
 translation = "Tidak diketahui"
 
+[messages.measured-view-back]
+source = "back"
+translation = "belakang"
+
+[messages.measured-view-left]
+source = "left"
+translation = "kiri"
+
+[messages.measured-view-right]
+source = "right"
+translation = "kanan"
+
 [messages.measured-weight]
 source = "Weight"
 translation = "Berat"
@@ -7545,6 +7613,10 @@ translation = "Berat"
 [messages.measured-weight-after-views]
 source = "Worked out once the measured views are drawn"
 translation = "Dihitung setelah tampilan terukur digambar"
+
+[messages.measured-weight-invalid]
+source = "Type a weight in kilograms, like 2.5"
+translation = "Ketik berat dalam kilogram, misalnya 2,5"
 
 [messages.measured-whole-file]
 source = "The whole file"

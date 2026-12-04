@@ -41,7 +41,7 @@ pub(crate) const MATERIALS: &[Material] = &[
         words: &["metal", "steel", "iron", "chrome", "brass", "copper", "aluminium", "aluminum", "tin", "zinc"],
     },
     Material { name: "plastic", density: 950.0, wall: 0.002, words: &["plastic", "pvc", "vinyl", "acrylic", "nylon"] },
-    Material { name: "glass", density: 2500.0, wall: 0.002, words: &["glass", "glasses", "mirror"] },
+    Material { name: "glass", density: 2500.0, wall: 0.002, words: &["glass", "mirror", "window", "pane"] },
     Material {
         name: "ceramic",
         density: 2300.0,
@@ -73,25 +73,17 @@ pub(crate) const MATERIALS: &[Material] = &[
             "carpet",
             "rug",
             "curtain",
-            "towel",
             "blanket",
-            "duvet",
         ],
     },
     Material {
         name: "paper",
         density: 700.0,
         wall: 0.0005,
-        words: &["paper", "cardboard", "carton", "card", "newspaper", "magazine", "magazines"],
+        words: &["paper", "cardboard", "carton", "card", "newspaper"],
     },
     Material { name: "rubber", density: 1200.0, wall: 0.005, words: &["rubber", "tyre", "tire", "tires", "tyres"] },
     Material { name: "leather", density: 900.0, wall: 0.002, words: &["leather"] },
-    Material {
-        name: "food",
-        density: 900.0,
-        wall: 0.005,
-        words: &["food", "fruit", "apple", "lemon", "banana", "bread", "cheese"],
-    },
 ];
 
 /// The material of this name (any case), or none.
@@ -164,42 +156,83 @@ pub(crate) fn facts(meta: &Value, fields: &std::collections::BTreeMap<String, St
 
     let set_material = fields.get(MATERIAL_FIELD).map(|m| m.trim()).filter(|m| !m.is_empty());
     let guessed = measured.and_then(|m| m.get("material_guess"));
-    let mat_name = match (set_material, guessed) {
+    // The material whose weight is known: the one a person named, or the one a word they typed names (`oak` is
+    // wood), or else the guess.
+    let known = match (set_material, guessed) {
         (Some(m), _) => {
             out.insert("material".into(), json!({ "value": m, "source": "set" }));
-            Some(m.to_owned())
+            material(m).or_else(|| guess(&[m]).and_then(|(name, _)| material(name)))
         }
         (None, Some(g)) => {
-            out.insert("material".into(), json!({ "value": g["material"], "source": "guessed", "how": g["how"] }));
-            g["material"].as_str().map(str::to_owned)
+            let mut v = json!({ "value": g["material"], "source": "guessed", "how": g["how"] });
+            if let Some(word) = g.get("word") {
+                v["word"] = word.clone();
+            }
+            out.insert("material".into(), v);
+            g["material"].as_str().and_then(material)
         }
         (None, None) => None,
     };
 
-    let set_weight = fields.get(WEIGHT_FIELD).and_then(|w| w.trim().trim_end_matches("kg").trim().parse::<f64>().ok());
-    if let Some(kg) = set_weight {
+    if let Some(kg) = fields.get(WEIGHT_FIELD).and_then(|w| parse_kg(w)) {
         out.insert("weight_kg".into(), json!({ "value": kg, "source": "set" }));
-    } else if let (Some(m), Some(measured)) = (mat_name.as_deref().and_then(material), measured) {
-        let volume = measured.get("volume_m3").and_then(Value::as_f64);
-        let area = measured.get("area_m2").and_then(Value::as_f64);
-        let estimate = match (volume, area) {
-            (Some(v), _) => Some((v * m.density, format!("{v:.4} m³ of solid {} at {} kg/m³", m.name, m.density))),
-            (None, Some(a)) if a > 0.0 => Some((
-                a * m.wall * m.density,
-                format!(
-                    "its surface isn't closed, so {a:.2} m² of {} {} mm thick at {} kg/m³: rough",
-                    m.name,
-                    m.wall * 1000.0,
-                    m.density
-                ),
-            )),
-            _ => None,
-        };
-        if let Some((kg, how)) = estimate {
-            out.insert("weight_kg".into(), json!({ "value": round_kg(kg), "source": "estimated", "how": how }));
-        }
+    } else if let (Some(m), Some(measured)) = (known, measured)
+        && let Some(w) = estimate(m, measured)
+    {
+        out.insert("weight_kg".into(), w);
     }
     Value::Object(out)
+}
+
+/// A weight a person typed, in kilograms: `25`, `25 kg`, `25KG`, `1,5` (a decimal comma). `None` for anything else.
+pub(crate) fn parse_kg(text: &str) -> Option<f64> {
+    let t = text.trim().to_ascii_lowercase();
+    let t = t.strip_suffix("kg").unwrap_or(&t).trim().replace(',', ".");
+    t.parse::<f64>().ok().filter(|kg| kg.is_finite() && *kg >= 0.0)
+}
+
+/// A model's weight worked out from its measured facts and material `m`, with what it went on, both said in numbers
+/// (for a page to put in words in its own language) and in English (`how`, for agents). A closed surface may be solid
+/// (a brick) or hollow (a cabinet, a dumpster), and nothing says which, so it weighs the lighter of the two: its
+/// volume of solid material, or its surface as walls of the material's usual thickness. An open surface has only its
+/// walls to go on.
+fn estimate(m: &Material, measured: &Value) -> Option<Value> {
+    let volume = measured.get("volume_m3").and_then(Value::as_f64).filter(|v| *v > 0.0);
+    let area = measured.get("area_m2").and_then(Value::as_f64).filter(|a| *a > 0.0);
+    let solid = volume.map(|v| v * m.density);
+    let walls = area.map(|a| a * m.wall * m.density);
+    let wall_mm = m.wall * 1000.0;
+    let (kg, basis, how) = match (solid, walls) {
+        (Some(s), Some(w)) if w < s => (
+            w,
+            "walls",
+            format!(
+                "{:.2} m² of {} walls {wall_mm} mm thick at {} kg/m³ (lighter than solid, so taken as hollow): rough",
+                area?, m.name, m.density
+            ),
+        ),
+        (Some(s), _) => (s, "solid", format!("{:.4} m³ of solid {} at {} kg/m³", volume?, m.name, m.density)),
+        (None, Some(w)) => (
+            w,
+            "walls",
+            format!(
+                "its surface isn't closed, so {:.2} m² of {} {wall_mm} mm thick at {} kg/m³: rough",
+                area?, m.name, m.density
+            ),
+        ),
+        (None, None) => return None,
+    };
+    let mut v = json!({
+        "value": round_kg(kg), "source": "estimated", "how": how,
+        "basis": basis, "material": m.name, "density_kg_m3": m.density,
+    });
+    if basis == "solid" {
+        v["volume_m3"] = json!(volume);
+    } else {
+        v["area_m2"] = json!(area);
+        v["wall_mm"] = json!(wall_mm);
+    }
+    Some(v)
 }
 
 /// Two significant figures: an estimate claims no more.
@@ -234,7 +267,9 @@ mod tests {
         let f = facts(&meta, &none);
         assert_eq!(f["material"]["value"], "wood");
         assert_eq!(f["material"]["source"], "guessed");
+        // 0.05 m³ of solid wood (30 kg) is lighter than 4 m² of 15 mm walls (36 kg).
         assert_eq!(f["weight_kg"]["value"], 30.0);
+        assert_eq!(f["weight_kg"]["basis"], "solid");
         assert_eq!(f["weight_kg"]["source"], "estimated");
         assert_eq!(f["front"]["value"], "+z");
 
@@ -243,8 +278,10 @@ mod tests {
         set.insert("front".to_owned(), "right".to_owned());
         let f = facts(&meta, &set);
         assert_eq!(f["material"]["source"], "set");
-        // The weight follows the material a person set.
-        assert_eq!(f["weight_kg"]["value"], 390.0);
+        // The weight follows the material a person set: as metal, 4 m² of 0.5 mm walls (16 kg) is lighter than
+        // 0.05 m³ of solid steel, so it's taken as hollow.
+        assert_eq!(f["weight_kg"]["value"], 16.0);
+        assert_eq!(f["weight_kg"]["basis"], "walls");
         assert_eq!(f["front"]["value"], "+x");
         set.insert("weight_kg".to_owned(), "25 kg".to_owned());
         assert_eq!(facts(&meta, &set)["weight_kg"], json!({ "value": 25.0, "source": "set" }));
@@ -257,6 +294,32 @@ mod tests {
         // 3.9 m² × 0.5 mm × 7850 kg/m³ ≈ 15 kg.
         assert_eq!(f["weight_kg"]["value"], 15.0);
         assert!(f["weight_kg"]["how"].as_str().unwrap().contains("rough"));
+    }
+
+    #[test]
+    fn a_closed_hollow_thing_is_not_weighed_as_solid() {
+        // A closed metal box about 2 × 1.2 × 1.2 m: 2.9 m³ of solid steel would be 22 tonnes.
+        let meta =
+            json!({ "measured": { "volume_m3": 2.88, "area_m2": 12.48, "material_guess": { "material": "metal" } } });
+        let f = facts(&meta, &std::collections::BTreeMap::new());
+        assert_eq!(f["weight_kg"]["value"], 49.0);
+        assert_eq!(f["weight_kg"]["basis"], "walls");
+    }
+
+    #[test]
+    fn typed_weights_and_materials_are_read_the_way_people_write_them() {
+        assert_eq!(parse_kg("25KG"), Some(25.0));
+        assert_eq!(parse_kg(" 1,5 kg "), Some(1.5));
+        assert_eq!(parse_kg("heavy"), None);
+        assert_eq!(parse_kg("-3"), None);
+        let meta = json!({ "measured": { "volume_m3": 0.01, "area_m2": 1.0 } });
+        let mut set = std::collections::BTreeMap::new();
+        set.insert("material".to_owned(), "Oak".to_owned());
+        let f = facts(&meta, &set);
+        assert_eq!(f["material"]["value"], "Oak");
+        // Oak is wood: 0.01 m³ at 600 kg/m³.
+        assert_eq!(f["weight_kg"]["value"], 6.0);
+        assert_eq!(f["weight_kg"]["material"], "wood");
     }
 
     #[test]

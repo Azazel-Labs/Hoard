@@ -4744,6 +4744,10 @@ translation = "Wartungsaufgabe { $id } nicht gefunden"
 source = "max must be a power of two from 64 to 16384"
 translation = "max muss eine Zweierpotenz von 64 bis 16384 sein"
 
+[messages.error-measured-no-object]
+source = "This model has no piece named “{ $name }”. It has: { $names }"
+translation = "Dieses Modell hat kein Teil namens „{ $name }“. Es hat: { $names }"
+
 [messages.error-merge-into-tag]
 source = "into must be a tag"
 translation = "into muss ein Tag sein"
@@ -7642,9 +7646,13 @@ translation = "bis { $size }"
 source = "The model from six directions over a metric grid: 3/4, front, right, back, left and top"
 translation = "Das Modell aus sechs Richtungen über einem metrischen Raster: 3/4, vorne, rechts, hinten, links und oben"
 
-[messages.measured-estimated]
-source = "Estimated: { $how }"
-translation = "Geschätzt: { $how }"
+[messages.measured-estimated-solid]
+source = "Estimated: { $volume } m³ solid × { $density } kg/m³ ({ $material })"
+translation = "Geschätzt: { $volume } m³ massiv × { $density } kg/m³ ({ $material })"
+
+[messages.measured-estimated-walls]
+source = "Estimated: { $area } m² of { $wall } mm walls × { $density } kg/m³ ({ $material }), rough"
+translation = "Geschätzt: { $area } m² Wände von { $wall } mm × { $density } kg/m³ ({ $material }), grob"
 
 [messages.measured-failed]
 source = "The measured views couldn't be drawn for this model."
@@ -7666,9 +7674,9 @@ translation = "Vorderseite gespeichert. Die Ansichten drehen sich mit."
 source = "The file's { $side } side, set by hand"
 translation = "Die Seite { $side } der Datei, von Hand festgelegt"
 
-[messages.measured-guessed]
-source = "Guessed from { $how }"
-translation = "Geschätzt anhand { $how }"
+[messages.measured-guessed-word]
+source = "Guessed from the word “{ $word }” in its name, tags or materials"
+translation = "Geschätzt anhand des Worts „{ $word }“ im Namen, in den Tags oder Materialien"
 
 [messages.measured-heading]
 source = "Measured views"
@@ -7682,9 +7690,57 @@ translation = "Die Vorderseite"
 source = "This is the front"
 translation = "Das ist die Vorderseite"
 
+[messages.measured-make-front-view]
+source = "Make the { $view } view the front"
+translation = "Ansicht { $view } zur Vorderseite machen"
+
 [messages.measured-material]
 source = "Material"
 translation = "Material"
+
+[messages.measured-material-ceramic]
+source = "Ceramic"
+translation = "Keramik"
+
+[messages.measured-material-concrete]
+source = "Concrete"
+translation = "Beton"
+
+[messages.measured-material-fabric]
+source = "Fabric"
+translation = "Stoff"
+
+[messages.measured-material-glass]
+source = "Glass"
+translation = "Glas"
+
+[messages.measured-material-leather]
+source = "Leather"
+translation = "Leder"
+
+[messages.measured-material-metal]
+source = "Metal"
+translation = "Metall"
+
+[messages.measured-material-paper]
+source = "Paper"
+translation = "Papier"
+
+[messages.measured-material-plastic]
+source = "Plastic"
+translation = "Kunststoff"
+
+[messages.measured-material-rubber]
+source = "Rubber"
+translation = "Gummi"
+
+[messages.measured-material-stone]
+source = "Stone"
+translation = "Stein"
+
+[messages.measured-material-wood]
+source = "Wood"
+translation = "Holz"
 
 [messages.measured-piece]
 source = "Piece"
@@ -7694,6 +7750,18 @@ translation = "Teil"
 source = "Not known"
 translation = "Unbekannt"
 
+[messages.measured-view-back]
+source = "back"
+translation = "hinten"
+
+[messages.measured-view-left]
+source = "left"
+translation = "links"
+
+[messages.measured-view-right]
+source = "right"
+translation = "rechts"
+
 [messages.measured-weight]
 source = "Weight"
 translation = "Gewicht"
@@ -7701,6 +7769,10 @@ translation = "Gewicht"
 [messages.measured-weight-after-views]
 source = "Worked out once the measured views are drawn"
 translation = "Wird berechnet, sobald die vermessenen Ansichten gezeichnet sind"
+
+[messages.measured-weight-invalid]
+source = "Type a weight in kilograms, like 2.5"
+translation = "Gib ein Gewicht in Kilogramm ein, etwa 2,5"
 
 [messages.measured-whole-file]
 source = "The whole file"

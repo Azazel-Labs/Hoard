@@ -122,25 +122,10 @@ pub(crate) fn measured_strip(
     object: Option<&str>,
     turn: f32,
 ) -> anyhow::Result<Option<(Vec<u8>, hoard_render::Measured)>> {
-    if !super::can_render() {
+    let Some((img, measured)) = draw_any(path, ext, root, |r, model| r.render_measured_file(model, object, turn))?
+    else {
         return Ok(None);
-    }
-    let made;
-    let path = if matches!(ext, "glb" | "gltf") {
-        path.to_owned()
-    } else {
-        let (mesh, _) = crate::meshes::load(path, ext, root)?;
-        let mesh = mesh.context("the model has no surfaces to draw")?;
-        made = tempfile::Builder::new().suffix(".glb").tempfile_in(root)?;
-        std::fs::write(made.path(), mesh.to_glb()?)?;
-        made.path().to_owned()
     };
-    let model = drawable(&path)?;
-    let Some(guard) = renderer() else { return Ok(None) };
-    let (img, measured) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        guard.render_measured_file(&model.path, object, turn)
-    }))
-    .map_err(|_| anyhow::anyhow!("the renderer failed on this model"))??;
     Ok(Some((thumb_bytes(&img, true)?, measured)))
 }
 

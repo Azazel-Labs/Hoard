@@ -4744,6 +4744,10 @@ translation = "fant ikke vedlikeholdsoppgaven { $id }"
 source = "max must be a power of two from 64 to 16384"
 translation = "max må være en toerpotens fra 64 til 16384"
 
+[messages.error-measured-no-object]
+source = "This model has no piece named “{ $name }”. It has: { $names }"
+translation = "Denne modellen har ingen del som heter «{ $name }». Den har: { $names }"
+
 [messages.error-merge-into-tag]
 source = "into must be a tag"
 translation = "into må være en tagg"
@@ -7642,9 +7646,13 @@ translation = "opptil { $size }"
 source = "The model from six directions over a metric grid: 3/4, front, right, back, left and top"
 translation = "Modellen fra seks retninger over et metrisk rutenett: 3/4, forfra, høyre, bakfra, venstre og ovenfra"
 
-[messages.measured-estimated]
-source = "Estimated: { $how }"
-translation = "Anslått: { $how }"
+[messages.measured-estimated-solid]
+source = "Estimated: { $volume } m³ solid × { $density } kg/m³ ({ $material })"
+translation = "Anslått: { $volume } m³ massivt × { $density } kg/m³ ({ $material })"
+
+[messages.measured-estimated-walls]
+source = "Estimated: { $area } m² of { $wall } mm walls × { $density } kg/m³ ({ $material }), rough"
+translation = "Anslått: { $area } m² vegger på { $wall } mm × { $density } kg/m³ ({ $material }), grovt"
 
 [messages.measured-failed]
 source = "The measured views couldn't be drawn for this model."
@@ -7666,9 +7674,9 @@ translation = "Forside lagret. Visningene snur seg etter den."
 source = "The file's { $side } side, set by hand"
 translation = "Filens { $side }-side, satt for hånd"
 
-[messages.measured-guessed]
-source = "Guessed from { $how }"
-translation = "Gjettet ut fra { $how }"
+[messages.measured-guessed-word]
+source = "Guessed from the word “{ $word }” in its name, tags or materials"
+translation = "Gjettet ut fra ordet «{ $word }» i navnet, merkelappene eller materialene"
 
 [messages.measured-heading]
 source = "Measured views"
@@ -7682,9 +7690,57 @@ translation = "Forsiden"
 source = "This is the front"
 translation = "Dette er forsiden"
 
+[messages.measured-make-front-view]
+source = "Make the { $view } view the front"
+translation = "Gjør { $view } visning til forsiden"
+
 [messages.measured-material]
 source = "Material"
 translation = "Materiale"
+
+[messages.measured-material-ceramic]
+source = "Ceramic"
+translation = "Keramikk"
+
+[messages.measured-material-concrete]
+source = "Concrete"
+translation = "Betong"
+
+[messages.measured-material-fabric]
+source = "Fabric"
+translation = "Stoff"
+
+[messages.measured-material-glass]
+source = "Glass"
+translation = "Glass"
+
+[messages.measured-material-leather]
+source = "Leather"
+translation = "Lær"
+
+[messages.measured-material-metal]
+source = "Metal"
+translation = "Metall"
+
+[messages.measured-material-paper]
+source = "Paper"
+translation = "Papir"
+
+[messages.measured-material-plastic]
+source = "Plastic"
+translation = "Plast"
+
+[messages.measured-material-rubber]
+source = "Rubber"
+translation = "Gummi"
+
+[messages.measured-material-stone]
+source = "Stone"
+translation = "Stein"
+
+[messages.measured-material-wood]
+source = "Wood"
+translation = "Tre"
 
 [messages.measured-piece]
 source = "Piece"
@@ -7694,6 +7750,18 @@ translation = "Del"
 source = "Not known"
 translation = "Ukjent"
 
+[messages.measured-view-back]
+source = "back"
+translation = "bakside"
+
+[messages.measured-view-left]
+source = "left"
+translation = "venstre"
+
+[messages.measured-view-right]
+source = "right"
+translation = "høyre"
+
 [messages.measured-weight]
 source = "Weight"
 translation = "Vekt"
@@ -7701,6 +7769,10 @@ translation = "Vekt"
 [messages.measured-weight-after-views]
 source = "Worked out once the measured views are drawn"
 translation = "Regnes ut når de målte visningene er tegnet"
+
+[messages.measured-weight-invalid]
+source = "Type a weight in kilograms, like 2.5"
+translation = "Skriv inn en vekt i kilogram, for eksempel 2,5"
 
 [messages.measured-whole-file]
 source = "The whole file"

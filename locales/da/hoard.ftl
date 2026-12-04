@@ -4052,3 +4052,5 @@ news-measured-views-title = { measured-heading }
 news-measured-views-body = En models side viser den fra seks sider over et metrisk gitter med dens størrelse, et gættet materiale og en gættet vægt og en knap under hver visning, der gør den side til forsiden. Agenter får det samme billede over MCP.
 news-model-fronts-title = Se modeller forfra
 news-model-fronts-body = En knap over biblioteket viser hver model fra den side, der er sat som forside, så en, der vender forkert, springer i øjnene.
+news-hoardignore-title = Udelad filer fra en pakke
+news-hoardignore-body = Læg en .hoardignore-fil i en pakkes mappe, skrevet som en .gitignore, så udelader Hoard de filer, den nævner, fra biblioteket. De bliver, hvor de er.

@@ -8445,6 +8445,14 @@ Fab"""
 source = "Got it"
 translation = "Selvä"
 
+[messages.news-hoardignore-body]
+source = "Put a .hoardignore file in a pack’s folder, written like a .gitignore, and Hoard leaves the files it lists out of the library. They stay where they are."
+translation = "Lisää paketin kansioon .hoardignore-tiedosto, kirjoitettuna kuten .gitignore, niin Hoard jättää siinä luetellut tiedostot pois kirjastosta. Ne pysyvät paikallaan."
+
+[messages.news-hoardignore-title]
+source = "Leave files out of a pack"
+translation = "Jätä tiedostoja paketin ulkopuolelle"
+
 [messages.news-look-again]
 source = "Look again"
 translation = "Katso uudelleen"

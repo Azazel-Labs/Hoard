@@ -4310,3 +4310,5 @@ news-measured-views-title = { measured-heading }
 news-measured-views-body = Pagina unui model îl arată din șase părți peste o grilă metrică, cu dimensiunea, un material și o greutate estimate și, sub fiecare vedere, un buton care face din acea parte fața. Agenții primesc aceeași imagine prin MCP.
 news-model-fronts-title = Vezi modelele din față
 news-model-fronts-body = Un buton deasupra bibliotecii arată fiecare model din partea setată ca față, așa că cel întors greșit iese în evidență.
+news-hoardignore-title = Lasă fișiere în afara unui pachet
+news-hoardignore-body = Pune un fișier .hoardignore în dosarul unui pachet, scris ca un .gitignore, iar Hoard lasă în afara bibliotecii fișierele pe care le enumeră. Ele rămân unde sunt.

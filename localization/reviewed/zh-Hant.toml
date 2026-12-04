@@ -8220,6 +8220,14 @@ Fab"""
 source = "Got it"
 translation = "知道了"
 
+[messages.news-hoardignore-body]
+source = "Put a .hoardignore file in a pack’s folder, written like a .gitignore, and Hoard leaves the files it lists out of the library. They stay where they are."
+translation = "在素材包的資料夾裡放一個寫法同 .gitignore 的 .hoardignore 檔案，Hoard 就不會把其中列出的檔案收進素材庫。檔案仍留在原處。"
+
+[messages.news-hoardignore-title]
+source = "Leave files out of a pack"
+translation = "將檔案排除在素材包之外"
+
 [messages.news-look-again]
 source = "Look again"
 translation = "再看一次"

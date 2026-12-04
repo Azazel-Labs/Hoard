@@ -4051,3 +4051,5 @@ news-measured-views-title = { measured-heading }
 news-measured-views-body = De pagina van een model toont het van zes kanten boven een metrisch raster, met de afmetingen, een geschat materiaal en gewicht, en onder elk aanzicht een knop die die kant de voorkant maakt. Agents krijgen dezelfde afbeelding via MCP.
 news-model-fronts-title = Modellen van voren zien
 news-model-fronts-body = Een knop boven de bibliotheek toont elk model vanaf de kant die als voorkant is ingesteld, zodat een model dat de verkeerde kant op kijkt opvalt.
+news-hoardignore-title = Bestanden buiten een pakket laten
+news-hoardignore-body = Zet een .hoardignore-bestand in de map van een pakket, geschreven als een .gitignore, en Hoard laat de bestanden die erin staan buiten de bibliotheek. Ze blijven waar ze zijn.

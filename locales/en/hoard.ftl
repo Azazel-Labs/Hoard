@@ -4545,3 +4545,5 @@ news-measured-views-title = { measured-heading }
 news-measured-views-body = A model’s page shows it from six sides over a metric grid, with its size, a guessed material and weight, and a button under each view to make that side its front. Agents get the same picture over MCP.
 news-model-fronts-title = See models from the front
 news-model-fronts-body = A button above the library shows every model from the side set as its front, so one facing the wrong way stands out.
+news-hoardignore-title = Leave files out of a pack
+news-hoardignore-body = Put a .hoardignore file in a pack’s folder, written like a .gitignore, and Hoard leaves the files it lists out of the library. They stay where they are.

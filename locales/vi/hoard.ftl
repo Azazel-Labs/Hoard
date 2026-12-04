@@ -3755,3 +3755,5 @@ news-measured-views-title = { measured-heading }
 news-measured-views-body = Trang của một mô hình hiển thị nó từ sáu phía trên lưới mét, kèm kích thước, chất liệu và cân nặng ước đoán, cùng một nút dưới mỗi hình chiếu để đặt phía đó làm mặt trước. Agent nhận được cùng hình ảnh qua MCP.
 news-model-fronts-title = Xem mô hình từ phía trước
 news-model-fronts-body = Nút phía trên thư viện hiển thị mọi mô hình từ phía được đặt làm mặt trước, nên mô hình nào quay sai hướng sẽ nổi bật.
+news-hoardignore-title = Bỏ tệp ra khỏi gói
+news-hoardignore-body = Đặt một tệp .hoardignore trong thư mục của gói, viết giống .gitignore, và Hoard sẽ không đưa các tệp được liệt kê vào thư viện. Các tệp vẫn ở nguyên chỗ cũ.

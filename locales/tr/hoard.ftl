@@ -3821,3 +3821,5 @@ news-measured-views-title = { measured-heading }
 news-measured-views-body = Bir modelin sayfası onu metrik bir ızgara üzerinde altı yönden, boyutu, tahmin edilen malzemesi ve ağırlığıyla gösterir; her görünümün altındaki düğme o tarafı ön yapar. Ajanlar aynı resmi MCP üzerinden alır.
 news-model-fronts-title = Modelleri önden görün
 news-model-fronts-body = Kütüphanenin üstündeki düğme her modeli ön olarak ayarlanan tarafından gösterir; yanlış yöne bakan hemen göze çarpar.
+news-hoardignore-title = Paketteki dosyaları dışarıda bırakın
+news-hoardignore-body = Bir paketin klasörüne .gitignore gibi yazılmış bir .hoardignore dosyası koyun; Hoard, listelediği dosyaları kütüphaneye almaz. Dosyalar oldukları yerde kalır.

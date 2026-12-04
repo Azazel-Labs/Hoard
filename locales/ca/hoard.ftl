@@ -4057,3 +4057,5 @@ news-measured-views-title = { measured-heading }
 news-measured-views-body = La pàgina d’un model el mostra des de sis costats sobre una quadrícula mètrica, amb la mida, un material i un pes estimats, i un botó sota cada vista per fer d’aquell costat el davant. Els agents reben la mateixa imatge per MCP.
 news-model-fronts-title = Veure els models de davant
 news-model-fronts-body = Un botó a sobre de la biblioteca mostra cada model des del costat marcat com a davant, perquè el que mira cap a on no toca destaqui.
+news-hoardignore-title = Deixa fitxers fora d’un paquet
+news-hoardignore-body = Posa un fitxer .hoardignore a la carpeta d’un paquet, escrit com un .gitignore, i Hoard deixa fora de la biblioteca els fitxers que hi consten. Es queden on són.

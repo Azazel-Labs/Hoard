@@ -3787,3 +3787,5 @@ news-measured-views-title = { measured-heading }
 news-measured-views-body = Halaman model menampilkannya dari enam sisi di atas kisi metrik, dengan ukurannya, bahan dan berat yang ditebak, serta tombol di bawah tiap tampilan untuk menjadikan sisi itu bagian depan. Agen mendapat gambar yang sama lewat MCP.
 news-model-fronts-title = Lihat model dari depan
 news-model-fronts-body = Tombol di atas pustaka menampilkan setiap model dari sisi yang ditetapkan sebagai depannya, jadi yang menghadap salah langsung terlihat.
+news-hoardignore-title = Kecualikan file dari paket
+news-hoardignore-body = Taruh file .hoardignore di folder paket, ditulis seperti .gitignore, dan Hoard tidak memasukkan file yang tercantum di dalamnya ke pustaka. File tetap di tempatnya.

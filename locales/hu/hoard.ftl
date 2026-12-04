@@ -3849,3 +3849,5 @@ news-measured-views-title = { measured-heading }
 news-measured-views-body = A modell oldala hat oldalról mutatja egy metrikus rács fölött, a méretével, becsült anyagával és tömegével, és minden nézet alatt egy gombbal, amely azt az oldalt teszi az elejévé. Az ügynökök ugyanezt a képet kapják MCP-n.
 news-model-fronts-title = Modellek elölről
 news-model-fronts-body = A könyvtár fölötti gomb minden modellt az elejeként beállított oldaláról mutat, így feltűnik, amelyik rossz irányba néz.
+news-hoardignore-title = Fájlok kihagyása egy csomagból
+news-hoardignore-body = Tegyen egy .hoardignore fájlt a csomag mappájába, .gitignore módjára megírva, és a Hoard kihagyja a könyvtárból a benne felsorolt fájlokat. Azok a helyükön maradnak.

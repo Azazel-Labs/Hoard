@@ -4138,3 +4138,5 @@ news-measured-views-title = { measured-heading }
 news-measured-views-body = Mallin sivu näyttää sen kuudelta puolelta metrisen ruudukon päällä, kokonsa, arvatun materiaalin ja painon kera, ja jokaisen näkymän alla on painike, joka tekee siitä puolesta etupuolen. Agentit saavat saman kuvan MCP:n kautta.
 news-model-fronts-title = Mallit edestä
 news-model-fronts-body = Kirjaston yläpuolella oleva painike näyttää jokaisen mallin etupuoleksi asetetulta puolelta, joten väärin päin oleva erottuu.
+news-hoardignore-title = Jätä tiedostoja paketin ulkopuolelle
+news-hoardignore-body = Lisää paketin kansioon .hoardignore-tiedosto, kirjoitettuna kuten .gitignore, niin Hoard jättää siinä luetellut tiedostot pois kirjastosta. Ne pysyvät paikallaan.

@@ -362,10 +362,11 @@ fn catch_up(c: &Connection, pack_id: &str, dir: &Path) -> Result<bool> {
 }
 
 /// The modified time (in nanoseconds) of each folder in a pack, the pack's own as `""`. Adding, removing or renaming
-/// a file changes its folder's time; editing one where it sits doesn't.
+/// a file changes its folder's time; editing one where it sits doesn't, except a `.hoardignore`, which counts (see
+/// [`folder_time`]).
 fn dir_times(dir: &Path) -> Result<BTreeMap<String, i64>> {
     fn walk(root: &Path, dir: &Path, out: &mut BTreeMap<String, i64>) -> Result<()> {
-        out.insert(rel_of(root, dir), modified_ns(dir)?);
+        out.insert(rel_of(root, dir), folder_time(dir)?);
         for entry in std::fs::read_dir(dir)? {
             let entry = entry?;
             let path = entry.path();
@@ -397,8 +398,15 @@ fn unchanged(stored: Option<&str>, dir: &Path) -> bool {
     !times.is_empty()
         && times.iter().all(|(rel, t)| {
             let path = if rel.is_empty() { dir.to_path_buf() } else { dir.join(rel) };
-            modified_ns(&path).is_ok_and(|m| m == *t)
+            folder_time(&path).is_ok_and(|m| m == *t)
         })
+}
+
+/// A folder's modified time, or its `.hoardignore`'s if that's later: editing what a pack leaves out changes which
+/// files are its assets, as adding or removing them does.
+fn folder_time(dir: &Path) -> Result<i64> {
+    let own = modified_ns(dir)?;
+    Ok(modified_ns(&dir.join(ingest::IGNORE_FILE)).map_or(own, |t| t.max(own)))
 }
 
 /// The assets of a pack whose file was changed where it sits: a size other than the one stored, or a modified time

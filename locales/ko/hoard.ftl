@@ -3722,3 +3722,5 @@ news-measured-views-title = { measured-heading }
 news-measured-views-body = 모델 페이지에서 미터 격자 위에 여섯 방향에서 본 모습을 크기, 추정한 재질과 무게와 함께 보여 줍니다. 각 뷰 아래 버튼으로 그 면을 정면으로 정할 수 있습니다. 에이전트도 MCP로 같은 그림을 받습니다.
 news-model-fronts-title = 모델을 정면에서 보기
 news-model-fronts-body = 라이브러리 위 버튼을 누르면 모든 모델을 정면으로 정한 쪽에서 보여 주므로, 방향이 잘못된 모델이 바로 눈에 띕니다.
+news-hoardignore-title = 팩에서 파일 제외하기
+news-hoardignore-body = 팩 폴더에 .gitignore처럼 작성한 .hoardignore 파일을 두면, Hoard가 거기에 적힌 파일을 라이브러리에서 제외합니다. 파일은 그 자리에 그대로 있습니다.

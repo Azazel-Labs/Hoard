@@ -8437,6 +8437,14 @@ Fab"""
 source = "Got it"
 translation = "Compris"
 
+[messages.news-hoardignore-body]
+source = "Put a .hoardignore file in a pack’s folder, written like a .gitignore, and Hoard leaves the files it lists out of the library. They stay where they are."
+translation = "Placez un fichier .hoardignore dans le dossier d’un pack, rédigé comme un .gitignore, et Hoard laisse hors de la bibliothèque les fichiers qu’il liste. Ils restent où ils sont."
+
+[messages.news-hoardignore-title]
+source = "Leave files out of a pack"
+translation = "Laisser des fichiers hors d’un pack"
+
 [messages.news-look-again]
 source = "Look again"
 translation = "Revoir"

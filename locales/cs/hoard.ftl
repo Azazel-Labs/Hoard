@@ -4334,3 +4334,5 @@ news-measured-views-title = { measured-heading }
 news-measured-views-body = Stránka modelu ho ukazuje ze šesti stran nad metrickou mřížkou, s jeho velikostí, odhadnutým materiálem a hmotností a s tlačítkem pod každým pohledem, které z té strany udělá přední. Agenti dostanou stejný obrázek přes MCP.
 news-model-fronts-title = Modely zepředu
 news-model-fronts-body = Tlačítko nad knihovnou ukáže každý model ze strany nastavené jako přední, takže ten otočený špatně hned vynikne.
+news-hoardignore-title = Vynechte soubory z balíčku
+news-hoardignore-body = Vložte do složky balíčku soubor .hoardignore, psaný jako .gitignore, a Hoard soubory v něm uvedené do knihovny nezařadí. Zůstanou, kde jsou.

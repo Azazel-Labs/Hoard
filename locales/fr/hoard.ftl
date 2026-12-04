@@ -4098,3 +4098,5 @@ news-measured-views-title = { measured-heading }
 news-measured-views-body = La page d’un modèle le montre sous six côtés sur une grille métrique, avec sa taille, une matière et un poids estimés, et sous chaque vue un bouton qui fait de ce côté l’avant. Les agents reçoivent la même image par MCP.
 news-model-fronts-title = Voir les modèles de face
 news-model-fronts-body = Un bouton au-dessus de la bibliothèque montre chaque modèle du côté défini comme son avant, pour repérer celui qui regarde dans le mauvais sens.
+news-hoardignore-title = Laisser des fichiers hors d’un pack
+news-hoardignore-body = Placez un fichier .hoardignore dans le dossier d’un pack, rédigé comme un .gitignore, et Hoard laisse hors de la bibliothèque les fichiers qu’il liste. Ils restent où ils sont.

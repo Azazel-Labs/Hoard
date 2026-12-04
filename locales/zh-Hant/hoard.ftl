@@ -3761,3 +3761,5 @@ news-measured-views-title = { measured-heading }
 news-measured-views-body = 模型頁面在公制格線上從六個方向呈現模型，附上尺寸、推測的材質和重量；每個視圖下都有按鈕，可將那一面設為正面。代理程式也能透過 MCP 取得同一張圖。
 news-model-fronts-title = 從正面檢視模型
 news-model-fronts-body = 資料庫上方的按鈕會從設為正面的一側顯示每個模型，朝向不對的一眼就能看出。
+news-hoardignore-title = 將檔案排除在素材包之外
+news-hoardignore-body = 在素材包的資料夾裡放一個寫法同 .gitignore 的 .hoardignore 檔案，Hoard 就不會把其中列出的檔案收進素材庫。檔案仍留在原處。

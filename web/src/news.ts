@@ -31,6 +31,16 @@ const settingsCrumb = (page: () => string) => () => [t('settings-title'), page()
 
 /** Newest first. Take things off the end once they're well past NEW_FOR_DAYS. */
 export const NEWS: NewThing[] = [
+  {
+    id: 'unreal-epic-install', date: '2026-12-04', need: 'admin', where: { settings: 'tools' },
+    title: () => t('news-unreal-epic-install-title'), body: () => t('news-unreal-epic-install-body'),
+    crumb: settingsCrumb(() => t('settings-page-tools')),
+  },
+  {
+    id: 'quicky-access', date: '2026-12-04', where: { settings: 'account' },
+    title: () => t('news-quicky-access-title'), body: () => t('news-quicky-access-body'),
+    crumb: settingsCrumb(() => t('settings-page-account')),
+  },
   ...(import.meta.env.MODE === 'demo' ? [] : [{
     id: 'store-import', date: '2026-12-01', need: 'admin', where: { settings: 'adding' },
     title: () => t('news-store-import-title'), body: () => t('news-store-import-body'),

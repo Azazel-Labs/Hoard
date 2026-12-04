@@ -17,6 +17,7 @@ use rusqlite::functions::FunctionFlags;
 /// searches as it was. Any table not here counts as the library changing.
 const NOT_SEARCHED: &[&str] = &[
     "access_tokens",
+    "token_claims",
     "achievements",
     "asset_history",
     "derivatives",

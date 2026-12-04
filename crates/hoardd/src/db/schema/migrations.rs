@@ -1295,4 +1295,18 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
          AND a.ext IN ('stl', 'ply', 'vox', 'obj', 'fbx', '3ds', '3mf', 'usd', 'usda', 'usdc', 'usdz', 'gltf', 'glb',
                        'skp', 'dae', 'zae', 'off', 'vrm', 'x3d', 'x3dv', 'x3dz', 'wrl', 'wrz', 'splat', 'spz')
        GROUP BY a.pack_id;",
+    // 115: a quicky link holds a one-use claim, not an access token. Claimed tokens expire after inactivity.
+    "ALTER TABLE access_tokens ADD COLUMN idle_days INTEGER CHECK (idle_days BETWEEN 1 AND 365);
+     CREATE TABLE token_claims (
+       id INTEGER PRIMARY KEY,
+       code_hash TEXT NOT NULL UNIQUE,
+       name TEXT NOT NULL,
+       role TEXT NOT NULL CHECK (role IN ('view', 'edit', 'admin')),
+       created_by INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+       created_at TEXT NOT NULL,
+       expires_at INTEGER NOT NULL,
+       idle_days INTEGER NOT NULL CHECK (idle_days BETWEEN 1 AND 365)
+     );
+     CREATE INDEX token_claims_owner ON token_claims(created_by);
+     CREATE INDEX token_claims_expiry ON token_claims(expires_at);",
 ];

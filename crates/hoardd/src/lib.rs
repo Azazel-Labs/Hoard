@@ -270,6 +270,7 @@ pub async fn run(cfg: Config) -> Result<()> {
     });
     achievements::start(&state).await;
     tokio::spawn(signin::recheck_loop(Arc::clone(&state)));
+    tokio::spawn(auth::sweep_loop(Arc::clone(&state)));
     tokio::spawn(uploads::sweep_loop(Arc::clone(&state)));
     tokio::spawn(uploads::watch_loop());
     tokio::spawn(api::keep_reports(Arc::clone(&state)));

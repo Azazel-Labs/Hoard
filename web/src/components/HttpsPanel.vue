@@ -19,11 +19,12 @@ const checkError = ref('')
 const trusted = ref<boolean | null>(null)
 
 const secure = location.protocol === 'https:'
+const proxied = computed(() => secure && (st.value?.native_tls === false || st.value?.via_proxy === true))
 const here = location.host
 const host = location.hostname.replace(/^\[|\]$/g, '')
 const onLocalhost = ['localhost', '127.0.0.1', '::1'].includes(host)
-const httpsUrl = `https://${location.host}${location.pathname}${location.search}`
-const httpUrl = `http://${location.host}${location.pathname}${location.search}`
+const httpsUrl = `https://${location.host}${location.pathname}${location.search}${location.hash}`
+const httpUrl = `http://${location.host}${location.pathname}${location.search}${location.hash}`
 
 function adopt(s: HttpsStatus) {
   st.value = s
@@ -86,6 +87,7 @@ const canApply = computed(() => {
 async function apply() {
   if (!canApply.value || !st.value) return
   const was = st.value.on
+  const wasDirect = st.value.native_tls === true && !st.value.via_proxy
   busy.value = true
   try {
     const s = await api.saveHttps({
@@ -97,7 +99,7 @@ async function apply() {
     key.value = ''
     checked.value = null
     adopt(s)
-    if (!s.on && secure) {
+    if (!s.on && secure && wasDirect) {
       showOk(t('https-off-redirecting'))
       setTimeout(() => location.replace(httpUrl), 800)
     } else if (s.on && !was) showOk(t('https-now-on'))
@@ -178,12 +180,17 @@ const untrusted = computed(() =>
   <div v-if="st" class="https" :aria-busy="busy">
     <section>
       <div class="sh"><h3>{{ t('https-now') }}</h3></div>
+      <p class="what" :class="{ good: secure }">{{ secure ? t('https-using-it') : t('https-browser-http') }}</p>
+      <p v-if="proxied" class="what">{{ t('https-proxy') }}</p>
+    </section>
+
+    <section>
+      <div class="sh"><h3>{{ t('https-server') }}</h3></div>
       <p v-if="st.error" class="bad">{{ t('https-start-failed', { error: st.error }) }}</p>
       <template v-if="st.on">
         <p class="what">
           {{ t('https-on-port', { port: String(st.port) }) }}
-          <template v-if="secure">{{ t('https-using-it') }}</template>
-          <a v-else :href="httpsUrl" class="link">{{ t('https-open', { url: httpsUrl.replace(/\/$/, '') }) }}</a>
+          <a v-if="!secure" :href="httpsUrl" class="link">{{ t('https-open', { url: httpsUrl.replace(/\/$/, '') }) }}</a>
         </p>
         <p v-if="!secure && trusted === true" class="what good">{{ t('https-trusted') }}</p>
         <p v-else-if="!secure && trusted === false" class="what warn">
@@ -192,15 +199,11 @@ const untrusted = computed(() =>
         <p v-if="st.cert" class="what">
           {{ t('https-cert-for-before') }}<span class="mono">{{ st.cert.names.join(', ') }}</span>{{ st.mode === 'own' ? t('https-cert-for-after-own', { date: day(st.cert.not_after) }) : t('https-cert-for-after', { date: day(st.cert.not_after) }) }}
         </p>
-        <p v-if="st.covers_this_address === false && st.this_address" class="what warn">
+        <p v-if="!proxied && st.covers_this_address === false && st.this_address" class="what warn">
           {{ t('https-not-covered-before') }}<span class="mono">{{ st.this_address }}</span>{{ t('https-not-covered-after') }}
         </p>
       </template>
       <p v-else class="what">{{ t('https-is-off') }}</p>
-    </section>
-
-    <section>
-      <div class="sh"><h3>HTTPS</h3></div>
       <div class="choices" role="radiogroup" aria-label="HTTPS">
         <label v-for="m in MODES()" :key="m.value" :class="{ on: mode === m.value }">
           <input v-model="mode" type="radio" name="https-mode" :value="m.value" :disabled="busy" @change="chose" />

@@ -194,6 +194,7 @@ export interface LiveApp {
 }
 
 export interface AccessToken {
+  idle_days?: number | null
   id: number
   name: string
   created_at: string
@@ -202,6 +203,14 @@ export interface AccessToken {
   role: Role
   /** The account that made it: the most it can be given, and the most it can do whatever it was given. */
   maker_role: Role
+}
+
+export interface QuickyClaim {
+  id: number
+  name: string
+  role: Role
+  expires_at: number
+  idle_days: number
 }
 
 /** A finished (or interrupted) run of a maintenance task. */
@@ -319,6 +328,10 @@ export interface HttpsStatus {
   redirect: boolean
   /** HTTPS is being served now. */
   on: boolean
+  /** Whether this request reached Hoard over its own TLS listener, independent of forwarded headers. */
+  native_tls?: boolean | null
+  /** Forwarding headers were present before Hoard annotated the native connection. */
+  via_proxy?: boolean | null
   /** Why it isn't, though it's chosen. */
   error: string | null
   http3_running: boolean

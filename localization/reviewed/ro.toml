@@ -6390,8 +6390,8 @@ source = "It starts when HTTPS is on."
 translation = "Pornește când HTTPS este activat."
 
 [messages.https-is-off]
-source = "HTTPS is off: pages are served over plain http://."
-translation = "HTTPS este dezactivat: paginile sunt servite prin http:// simplu."
+source = "Hoard’s own HTTPS is off."
+translation = "HTTPS propriu al Hoard este dezactivat."
 
 [messages.https-key-matches]
 source = "The key matches."
@@ -6438,8 +6438,8 @@ source = "Off"
 translation = "Dezactivat"
 
 [messages.https-mode-off-hint]
-source = "Plain http:// only."
-translation = "Doar http:// simplu."
+source = "Hoard serves HTTP. A proxy or tunnel can provide HTTPS."
+translation = "Hoard servește HTTP. Un proxy sau un tunel poate furniza HTTPS."
 
 [messages.https-mode-own]
 source = "Hoard’s own certificate"
@@ -6558,8 +6558,8 @@ source = "This browser doesn’t trust it for { $host } yet: the certificate doe
 translation = "Acest browser încă nu are încredere în el pentru { $host }: certificatul nu acoperă această adresă. Veți vedea un avertisment pe care îl puteți trece."
 
 [messages.https-using-it]
-source = "You’re using it now."
-translation = "Îl folosiți acum."
+source = "This browser is connected over HTTPS."
+translation = "Acest browser este conectat prin HTTPS."
 
 [messages.https-where-to-get]
 source = "Where to get one"
@@ -11828,12 +11828,20 @@ source = "Unreal packages"
 translation = "Pachete Unreal"
 
 [messages.settings-unreal-download]
-source = "Downloads Epic’s Linux x86-64 editor, once, into Hoard’s tools folder. It takes tens of GB of disk space, and a GitHub account Epic has let in."
-translation = "Descarcă o singură dată editorul Linux x86-64 al Epic în dosarul de instrumente Hoard. Ocupă zeci de GB pe disc și necesită un cont GitHub acceptat de Epic."
+source = "Downloads the precompiled Linux x86-64 editor into Hoard’s tools folder. Allow tens of GB for the archive and installation."
+translation = "Descarcă editorul Linux x86-64 precompilat în dosarul de instrumente Hoard. Rezervă zeci de GB pentru arhivă și instalare."
 
 [messages.settings-unreal-editor-what]
-source = "Installs Unreal Editor for the export worker. Run the worker separately to export assets."
-translation = "Instalează Unreal Editor pentru procesul de export. Rulează-l separat pentru a exporta resurse."
+source = """
+{ unreal-epic }
+
+# reference unreal-epic
+Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
+translation = """
+{ unreal-epic }
+
+# reference unreal-epic
+Conectează Epic în Adăugare pachete → Fab. Modul automat descarcă editorul Linux și execută exporturile în așteptare."""
 
 [messages.settings-unreal-github-again]
 source = "Get a new code"
@@ -14383,3 +14391,125 @@ translation = "Minimizare"
 [messages.window-restore]
 source = "Restore"
 translation = "Restabilire"
+
+[messages.quicky-intro]
+source = "Share a single-use link. A token is created only when claimed and is removed after inactivity."
+translation = "Distribuie un link de unică folosință. Tokenul este creat doar la revendicare și este eliminat după inactivitate."
+
+[messages.unreal-epic]
+source = "Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."
+translation = "Conectează Epic în Adăugare pachete → Fab. Modul automat descarcă editorul Linux și execută exporturile în așteptare."
+
+[messages.quicky-claim]
+source = "Claim token"
+translation = "Revendică tokenul"
+
+[messages.news-quicky-access-title]
+source = """
+{ quicky-title }
+
+# reference quicky-title
+Quicky"""
+translation = """
+{ quicky-title }
+
+# reference quicky-title
+Quicky"""
+
+[messages.quicky-make]
+source = "Make quicky link"
+translation = "Creează link quicky"
+
+[messages.quicky-days]
+source = "Days without use"
+translation = "Zile fără utilizare"
+
+[messages.quicky-link]
+source = "Quicky"
+translation = "Quicky"
+
+[messages.https-proxy]
+source = "A proxy or tunnel provides HTTPS for this browser."
+translation = "Un proxy sau un tunel furnizează HTTPS acestui browser."
+
+[messages.https-server]
+source = "Hoard’s HTTPS"
+translation = "HTTPS al Hoard"
+
+[messages.quicky-expires]
+source = "Claim before { $at }"
+translation = "Revendică înainte de { $at }"
+
+[messages.https-browser-http]
+source = "This browser is connected over HTTP."
+translation = "Acest browser este conectat prin HTTP."
+
+[messages.news-quicky-access-body]
+source = """
+{ quicky-intro }
+
+# reference quicky-intro
+Share a single-use link. A token is created only when claimed and is removed after inactivity."""
+translation = """
+{ quicky-intro }
+
+# reference quicky-intro
+Distribuie un link de unică folosință. Tokenul este creat doar la revendicare și este eliminat după inactivitate."""
+
+[messages.news-unreal-epic-install-body]
+source = """
+{ unreal-epic } { unreal-browser-help }
+
+# reference unreal-browser-help
+If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved.
+
+# reference unreal-epic
+Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
+translation = """
+{ unreal-epic } { unreal-browser-help }
+
+# reference unreal-browser-help
+Dacă Epic solicită o verificare în browser, copiază linkul de descărcare ZIP pentru Linux de pe site-ul său. Linkul nu este salvat.
+
+# reference unreal-epic
+Conectează Epic în Adăugare pachete → Fab. Modul automat descarcă editorul Linux și execută exporturile în așteptare."""
+
+[messages.quicky-invalid]
+source = "This link has expired, was revoked, or has already been claimed."
+translation = "Linkul a expirat, a fost revocat sau a fost deja revendicat."
+
+[messages.quicky-claim-hint]
+source = "Claim once to receive your access token. Copy it before leaving this page."
+translation = "Revendică o singură dată pentru a primi tokenul de acces. Copiază-l înainte de a părăsi pagina."
+
+[messages.quicky-limits]
+source = "Use 1–1440 minutes to claim and 1–365 days of inactivity."
+translation = "Folosește 1–1440 minute pentru revendicare și 1–365 zile de inactivitate."
+
+[messages.unreal-browser-link]
+source = "Epic ZIP download link"
+translation = "Link de descărcare ZIP Epic"
+
+[messages.quicky-api]
+source = "API"
+translation = "API"
+
+[messages.quicky-title]
+source = "Quicky"
+translation = "Quicky"
+
+[messages.news-unreal-epic-install-title]
+source = "Unreal Editor"
+translation = "Unreal Editor"
+
+[messages.unreal-browser-help]
+source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."
+translation = "Dacă Epic solicită o verificare în browser, copiază linkul de descărcare ZIP pentru Linux de pe site-ul său. Linkul nu este salvat."
+
+[messages.quicky-minutes]
+source = "Minutes to claim"
+translation = "Minute pentru revendicare"
+
+[messages.quicky-idle-note]
+source = "Removed after { $days } days without use."
+translation = "Eliminat după { $days } zile fără utilizare."

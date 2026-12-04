@@ -6133,8 +6133,8 @@ source = "It starts when HTTPS is on."
 translation = "HTTPS가 켜지면 시작합니다."
 
 [messages.https-is-off]
-source = "HTTPS is off: pages are served over plain http://."
-translation = "HTTPS가 꺼져 있습니다. 페이지를 일반 http://로 제공합니다."
+source = "Hoard’s own HTTPS is off."
+translation = "Hoard 자체 HTTPS가 꺼져 있습니다."
 
 [messages.https-key-matches]
 source = "The key matches."
@@ -6181,8 +6181,8 @@ source = "Off"
 translation = "끄기"
 
 [messages.https-mode-off-hint]
-source = "Plain http:// only."
-translation = "일반 http://만 사용합니다."
+source = "Hoard serves HTTP. A proxy or tunnel can provide HTTPS."
+translation = "Hoard는 HTTP를 제공합니다. 프록시 또는 터널이 HTTPS를 제공할 수 있습니다."
 
 [messages.https-mode-own]
 source = "Hoard’s own certificate"
@@ -6301,8 +6301,8 @@ source = "This browser doesn’t trust it for { $host } yet: the certificate doe
 translation = "이 브라우저는 아직 { $host }에 대해 이 인증서를 신뢰하지 않습니다. 인증서에 이 주소가 포함되어 있지 않습니다. 경고가 표시되지만 무시하고 계속할 수 있습니다."
 
 [messages.https-using-it]
-source = "You’re using it now."
-translation = "지금 사용하고 있습니다."
+source = "This browser is connected over HTTPS."
+translation = "이 브라우저는 HTTPS로 연결되어 있습니다."
 
 [messages.https-where-to-get]
 source = "Where to get one"
@@ -11355,12 +11355,20 @@ source = "Unreal packages"
 translation = "Unreal 패키지"
 
 [messages.settings-unreal-download]
-source = "Downloads Epic’s Linux x86-64 editor, once, into Hoard’s tools folder. It takes tens of GB of disk space, and a GitHub account Epic has let in."
-translation = "Epic의 Linux x86-64 에디터를 Hoard의 도구 폴더에 한 번 다운로드합니다. 수십 GB의 디스크 공간과 Epic이 허용한 GitHub 계정이 필요합니다."
+source = "Downloads the precompiled Linux x86-64 editor into Hoard’s tools folder. Allow tens of GB for the archive and installation."
+translation = "미리 컴파일된 Linux x86-64 에디터를 Hoard 도구 폴더에 다운로드합니다. 압축 파일과 설치에 수십 GB의 공간이 필요합니다."
 
 [messages.settings-unreal-editor-what]
-source = "Installs Unreal Editor for the export worker. Run the worker separately to export assets."
-translation = "내보내기 작업자용 Unreal Editor를 설치합니다. 에셋을 내보내려면 작업자를 별도로 실행하세요."
+source = """
+{ unreal-epic }
+
+# reference unreal-epic
+Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
+translation = """
+{ unreal-epic }
+
+# reference unreal-epic
+팩 추가 → Fab에서 Epic을 연결하세요. 자동 모드는 Linux 에디터를 다운로드하고 대기 중인 내보내기를 실행합니다."""
 
 [messages.settings-unreal-github-again]
 source = "Get a new code"
@@ -13791,3 +13799,125 @@ translation = "최소화"
 [messages.window-restore]
 source = "Restore"
 translation = "이전 크기로 복원"
+
+[messages.quicky-intro]
+source = "Share a single-use link. A token is created only when claimed and is removed after inactivity."
+translation = "일회용 링크를 공유하세요. 토큰은 수령할 때만 생성되며 사용하지 않으면 삭제됩니다."
+
+[messages.unreal-epic]
+source = "Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."
+translation = "팩 추가 → Fab에서 Epic을 연결하세요. 자동 모드는 Linux 에디터를 다운로드하고 대기 중인 내보내기를 실행합니다."
+
+[messages.quicky-claim]
+source = "Claim token"
+translation = "토큰 수령"
+
+[messages.news-quicky-access-title]
+source = """
+{ quicky-title }
+
+# reference quicky-title
+Quicky"""
+translation = """
+{ quicky-title }
+
+# reference quicky-title
+Quicky"""
+
+[messages.quicky-make]
+source = "Make quicky link"
+translation = "quicky 링크 만들기"
+
+[messages.quicky-days]
+source = "Days without use"
+translation = "미사용 기간(일)"
+
+[messages.quicky-link]
+source = "Quicky"
+translation = "Quicky"
+
+[messages.https-proxy]
+source = "A proxy or tunnel provides HTTPS for this browser."
+translation = "프록시 또는 터널이 이 브라우저에 HTTPS를 제공합니다."
+
+[messages.https-server]
+source = "Hoard’s HTTPS"
+translation = "Hoard의 HTTPS"
+
+[messages.quicky-expires]
+source = "Claim before { $at }"
+translation = "{ $at } 전에 수령"
+
+[messages.https-browser-http]
+source = "This browser is connected over HTTP."
+translation = "이 브라우저는 HTTP로 연결되어 있습니다."
+
+[messages.news-quicky-access-body]
+source = """
+{ quicky-intro }
+
+# reference quicky-intro
+Share a single-use link. A token is created only when claimed and is removed after inactivity."""
+translation = """
+{ quicky-intro }
+
+# reference quicky-intro
+일회용 링크를 공유하세요. 토큰은 수령할 때만 생성되며 사용하지 않으면 삭제됩니다."""
+
+[messages.news-unreal-epic-install-body]
+source = """
+{ unreal-epic } { unreal-browser-help }
+
+# reference unreal-browser-help
+If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved.
+
+# reference unreal-epic
+Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
+translation = """
+{ unreal-epic } { unreal-browser-help }
+
+# reference unreal-browser-help
+Epic에서 브라우저 확인을 요구하면 Epic 웹사이트에서 Linux ZIP 다운로드 링크를 복사하세요. 링크는 저장되지 않습니다.
+
+# reference unreal-epic
+팩 추가 → Fab에서 Epic을 연결하세요. 자동 모드는 Linux 에디터를 다운로드하고 대기 중인 내보내기를 실행합니다."""
+
+[messages.quicky-invalid]
+source = "This link has expired, was revoked, or has already been claimed."
+translation = "링크가 만료 또는 취소되었거나 이미 사용되었습니다."
+
+[messages.quicky-claim-hint]
+source = "Claim once to receive your access token. Copy it before leaving this page."
+translation = "한 번 수령하여 액세스 토큰을 받으세요. 이 페이지를 떠나기 전에 복사하세요."
+
+[messages.quicky-limits]
+source = "Use 1–1440 minutes to claim and 1–365 days of inactivity."
+translation = "수령 기한은 1~1440분, 미사용 기간은 1~365일로 설정하세요."
+
+[messages.unreal-browser-link]
+source = "Epic ZIP download link"
+translation = "Epic ZIP 다운로드 링크"
+
+[messages.quicky-api]
+source = "API"
+translation = "API"
+
+[messages.quicky-title]
+source = "Quicky"
+translation = "Quicky"
+
+[messages.news-unreal-epic-install-title]
+source = "Unreal Editor"
+translation = "Unreal Editor"
+
+[messages.unreal-browser-help]
+source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."
+translation = "Epic에서 브라우저 확인을 요구하면 Epic 웹사이트에서 Linux ZIP 다운로드 링크를 복사하세요. 링크는 저장되지 않습니다."
+
+[messages.quicky-minutes]
+source = "Minutes to claim"
+translation = "수령 기한(분)"
+
+[messages.quicky-idle-note]
+source = "Removed after { $days } days without use."
+translation = "{ $days }일 동안 사용하지 않으면 삭제됩니다."

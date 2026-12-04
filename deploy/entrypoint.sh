@@ -17,6 +17,16 @@ if [ "$owner_uid" = 0 ]; then owner_uid=10001; owner_gid=10001; fi
 uid=${PUID:-$owner_uid}
 gid=${PGID:-$owner_gid}
 
+# Epic's Zen helpers look up the current user through passwd and crash for an unnamed numeric UID.
+# Give the selected identity an account, including custom PUID/PGID, without changing mounted-file ownership.
+if ! getent group "$gid" >/dev/null; then
+    groupadd --gid "$gid" "hoard-$gid"
+fi
+if ! getent passwd "$uid" >/dev/null; then
+    useradd --no-log-init --uid "$uid" --gid "$gid" --no-create-home \
+        --home-dir /config --shell /usr/sbin/nologin "hoard-$uid"
+fi
+
 for dir in /config /cache; do
     mkdir -p "$dir"
     # Only when the top folder is someone else's, so a restart doesn't walk the whole cache again.

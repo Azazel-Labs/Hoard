@@ -30,7 +30,10 @@ pub(crate) fn router() -> Router<AppState> {
         .route("/api/auth/login", post(login))
         .route("/api/auth/logout", post(logout))
         .route_layer(axum::middleware::from_fn(from_portal));
-    Router::new().route("/api/auth/status", get(status)).merge(posts)
+    Router::new()
+        .route("/api/auth/status", get(status))
+        .route("/api/auth/quicky/claim", post(super::quicky::claim).layer(axum::extract::DefaultBodyLimit::max(4096)))
+        .merge(posts)
 }
 
 /// Signing in, making the first account and signing out only come from the portal: another site can't make a browser

@@ -7,6 +7,7 @@ import { auth, isDesktop, may, refreshAuth, signOut } from '../auth'
 import { formatDate, language, t } from '../i18n'
 import { confirmDialog, copyText, showError, showOk } from '../ui'
 import NewPip from './NewPip.vue'
+import QuickyPanel from './QuickyPanel.vue'
 
 const accounts = ref<Account[] | null>(null)
 const tokens = ref<AccessToken[] | null>(null)
@@ -344,6 +345,7 @@ const day = (at: string | null) => (at ? formatDate(at, { dateStyle: 'medium' })
               ? t('account-token-meta-by', { made: day(tok.created_at), by: tok.created_by, used: day(tok.last_used_at) })
               : t('account-token-meta', { made: day(tok.created_at), used: day(tok.last_used_at) })
           }}</small>
+          <small v-if="tok.idle_days">{{ t('quicky-idle-note', { days: tok.idle_days }) }}</small>
           <!-- What it can do now: a token never does more than the account that made it, even one given more before
                that account was given less. Only one choice: no choosing. -->
           <span v-if="rank(least(myRole, tok.maker_role)) === 0" class="role">{{ roleLabel(least(tok.role, tok.maker_role)) }}</span>
@@ -371,6 +373,8 @@ const day = (at: string | null) => (at ? formatDate(at, { dateStyle: 'medium' })
         <button type="submit" class="btn" :disabled="!tokenName.trim() || busy">{{ t('account-make-token') }}</button>
       </form>
     </section>
+
+    <QuickyPanel :origin="origin" :roles="tokenRoles" :role="myRole" />
 
     <section v-if="guest !== null && !isDesktop()">
       <div class="sh"><h3>{{ t('account-guests') }}</h3></div>

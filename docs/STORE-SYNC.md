@@ -26,6 +26,9 @@ Only useful content becomes an import:
 - Blueprints, levels, executable plugins and unsupported Unreal types are skipped. A pack with no useful assets is skipped as well.
 - Once worker exports finish, raw Unreal packages and temporary dependency assets are removed. Successful outputs retain their original hash and converter provenance. A pack left empty is removed.
 
+On Linux x86-64 Docker servers, enable Unreal Editor under **Settings → Tools → Automatic** to download the
+precompiled editor using this Epic connection and run the worker automatically.
+
 A worker that is unavailable leaves its exports pending; it is not treated as an export failure. Run the existing worker on a machine with a compatible Unreal Editor:
 
 ```sh

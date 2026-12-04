@@ -356,6 +356,7 @@ export const api = {
   chatgptSignOut: () => request<ChatGptStatus>('/api/admin/chatgpt/sign-out', { method: 'POST' }),
   chatgptModels: () => request<{ models: ModelInfo[] }>('/api/admin/chatgpt/models'),
   https: () => request<HttpsStatus>('/api/admin/https'),
+  downloadUnreal: (url: string) => post<void>('/api/admin/unreal/download', { url }),
   /** Tried before it's switched to: a setup that doesn't work is refused, and what's running stays. */
   saveHttps: (change: HttpsChange) =>
     request<HttpsStatus>('/api/admin/https', {
@@ -394,6 +395,10 @@ export const api = {
     }),
   removeAccount: (id: number) => request<void>(`/api/admin/users/${id}`, { method: 'DELETE' }),
   tokens: () => request<{ tokens: AccessToken[] }>('/api/admin/tokens'),
+  quicky: () => request<{ claims: import('./types/server').QuickyClaim[] }>('/api/admin/quicky'),
+  makeQuicky: (name: string, role: Role, claim_minutes: number, idle_days: number) =>
+    post<import('./types/server').QuickyClaim & { code: string }>('/api/admin/quicky', { name, role, claim_minutes, idle_days }),
+  revokeQuicky: (id: number) => request<void>(`/api/admin/quicky/${id}`, { method: 'DELETE' }),
   makeToken: (name: string, role: Role) =>
     post<{ id: number; name: string; token: string }>('/api/admin/tokens', { name, role }),
   /** Let a token do more or less; the token itself stays the same. */

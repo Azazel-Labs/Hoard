@@ -252,14 +252,7 @@ async fn who(state: &AppState, token: &str) -> ApiResult<String> {
 /// a sign-in that ran out while Hoard was off has been renewed (or couldn't be).
 pub(crate) async fn keep_fresh(state: AppState) {
     renew(&state).await;
-    let now = state.settings.get();
-    crate::unreal_editor::start(
-        &now.unreal,
-        &now.unreal_image,
-        now.ghcr.clone(),
-        state.cfg.tools_dir(),
-        crate::tools::editor_downloads(&state.cfg),
-    );
+    crate::unreal_editor::start(&state);
     loop {
         tokio::time::sleep(Duration::from_mins(20)).await;
         renew(&state).await;

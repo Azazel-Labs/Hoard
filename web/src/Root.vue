@@ -4,6 +4,7 @@ import { onMounted } from 'vue'
 import App from './App.vue'
 import SignIn from './components/SignIn.vue'
 import WindowControls from './components/WindowControls.vue'
+import ClaimQuicky from './components/ClaimQuicky.vue'
 import { auth, canBrowse, isDesktop, refreshAuth } from './auth'
 import { lazy } from './lazy'
 import { t } from './i18n'
@@ -15,6 +16,7 @@ const framed = '__TAURI_INTERNALS__' in window
 
 /** An app signing in over OAuth (see `oauth.rs`): sign in if need be, then allow or cancel. */
 const connecting = location.pathname === '/oauth/authorize'
+const claiming = location.pathname === '/quicky'
 
 onMounted(refreshAuth)
 
@@ -26,7 +28,8 @@ async function signedIn() {
 
 <template>
   <WindowControls v-if="framed" />
-  <div v-if="!auth.status && auth.error" class="unreachable" role="alert">
+  <ClaimQuicky v-if="claiming" />
+  <div v-else-if="!auth.status && auth.error" class="unreachable" role="alert">
     <p>{{ t('root-unreachable', { error: auth.error }) }}</p>
     <button type="button" class="btn" @click="refreshAuth">{{ t('root-try-again') }}</button>
   </div>

@@ -6150,8 +6150,8 @@ source = "It starts when HTTPS is on."
 translation = "HTTPS 开启后它就会启动。"
 
 [messages.https-is-off]
-source = "HTTPS is off: pages are served over plain http://."
-translation = "HTTPS 已关闭：页面通过普通 http:// 提供。"
+source = "Hoard’s own HTTPS is off."
+translation = "Hoard 自身的 HTTPS 已关闭。"
 
 [messages.https-key-matches]
 source = "The key matches."
@@ -6198,8 +6198,8 @@ source = "Off"
 translation = "关闭"
 
 [messages.https-mode-off-hint]
-source = "Plain http:// only."
-translation = "仅使用普通 http://。"
+source = "Hoard serves HTTP. A proxy or tunnel can provide HTTPS."
+translation = "Hoard 提供 HTTP。代理或隧道可以提供 HTTPS。"
 
 [messages.https-mode-own]
 source = "Hoard’s own certificate"
@@ -6318,8 +6318,8 @@ source = "This browser doesn’t trust it for { $host } yet: the certificate doe
 translation = "此浏览器尚未信任它用于 { $host }：证书未涵盖此地址。你会看到一个可以点击跳过的警告。"
 
 [messages.https-using-it]
-source = "You’re using it now."
-translation = "你当前正在使用它。"
+source = "This browser is connected over HTTPS."
+translation = "此浏览器通过 HTTPS 连接。"
 
 [messages.https-where-to-get]
 source = "Where to get one"
@@ -11399,12 +11399,20 @@ source = "Unreal packages"
 translation = "Unreal 包"
 
 [messages.settings-unreal-download]
-source = "Downloads Epic’s Linux x86-64 editor, once, into Hoard’s tools folder. It takes tens of GB of disk space, and a GitHub account Epic has let in."
-translation = "将 Epic 的 Linux x86-64 编辑器一次性下载到 Hoard 的工具文件夹。它占用数十 GB 磁盘空间，并需要一个 Epic 已允许的 GitHub 账号。"
+source = "Downloads the precompiled Linux x86-64 editor into Hoard’s tools folder. Allow tens of GB for the archive and installation."
+translation = "将预编译的Linux x86-64编辑器下载到Hoard工具文件夹。请为压缩包和安装预留数十GB空间。"
 
 [messages.settings-unreal-editor-what]
-source = "Installs Unreal Editor for the export worker. Run the worker separately to export assets."
-translation = "为导出工作进程安装 Unreal Editor。请单独运行该进程以导出资源。"
+source = """
+{ unreal-epic }
+
+# reference unreal-epic
+Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
+translation = """
+{ unreal-epic }
+
+# reference unreal-epic
+在“添加资源包 → Fab”中连接Epic。自动模式会下载Linux编辑器并执行待处理的导出。"""
 
 [messages.settings-unreal-github-again]
 source = "Get a new code"
@@ -13841,3 +13849,125 @@ translation = "最小化"
 [messages.window-restore]
 source = "Restore"
 translation = "还原"
+
+[messages.quicky-intro]
+source = "Share a single-use link. A token is created only when claimed and is removed after inactivity."
+translation = "分享一次性链接。仅在领取时创建令牌，长期未使用后会自动删除。"
+
+[messages.unreal-epic]
+source = "Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."
+translation = "在“添加资源包 → Fab”中连接Epic。自动模式会下载Linux编辑器并执行待处理的导出。"
+
+[messages.quicky-claim]
+source = "Claim token"
+translation = "领取令牌"
+
+[messages.news-quicky-access-title]
+source = """
+{ quicky-title }
+
+# reference quicky-title
+Quicky"""
+translation = """
+{ quicky-title }
+
+# reference quicky-title
+Quicky"""
+
+[messages.quicky-make]
+source = "Make quicky link"
+translation = "创建quicky链接"
+
+[messages.quicky-days]
+source = "Days without use"
+translation = "未使用天数"
+
+[messages.quicky-link]
+source = "Quicky"
+translation = "Quicky"
+
+[messages.https-proxy]
+source = "A proxy or tunnel provides HTTPS for this browser."
+translation = "代理或隧道为此浏览器提供 HTTPS。"
+
+[messages.https-server]
+source = "Hoard’s HTTPS"
+translation = "Hoard 的 HTTPS"
+
+[messages.quicky-expires]
+source = "Claim before { $at }"
+translation = "请在{ $at }之前领取"
+
+[messages.https-browser-http]
+source = "This browser is connected over HTTP."
+translation = "此浏览器通过 HTTP 连接。"
+
+[messages.news-quicky-access-body]
+source = """
+{ quicky-intro }
+
+# reference quicky-intro
+Share a single-use link. A token is created only when claimed and is removed after inactivity."""
+translation = """
+{ quicky-intro }
+
+# reference quicky-intro
+分享一次性链接。仅在领取时创建令牌，长期未使用后会自动删除。"""
+
+[messages.news-unreal-epic-install-body]
+source = """
+{ unreal-epic } { unreal-browser-help }
+
+# reference unreal-browser-help
+If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved.
+
+# reference unreal-epic
+Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
+translation = """
+{ unreal-epic } { unreal-browser-help }
+
+# reference unreal-browser-help
+如果 Epic 要求浏览器验证，请从其网站复制 Linux ZIP 下载链接。此链接不会被保存。
+
+# reference unreal-epic
+在“添加资源包 → Fab”中连接Epic。自动模式会下载Linux编辑器并执行待处理的导出。"""
+
+[messages.quicky-invalid]
+source = "This link has expired, was revoked, or has already been claimed."
+translation = "此链接已过期、被撤销或已领取。"
+
+[messages.quicky-claim-hint]
+source = "Claim once to receive your access token. Copy it before leaving this page."
+translation = "领取一次以获取访问令牌。离开此页面前请复制令牌。"
+
+[messages.quicky-limits]
+source = "Use 1–1440 minutes to claim and 1–365 days of inactivity."
+translation = "领取期限为1–1440分钟，闲置期限为1–365天。"
+
+[messages.unreal-browser-link]
+source = "Epic ZIP download link"
+translation = "Epic ZIP 下载链接"
+
+[messages.quicky-api]
+source = "API"
+translation = "API"
+
+[messages.quicky-title]
+source = "Quicky"
+translation = "Quicky"
+
+[messages.news-unreal-epic-install-title]
+source = "Unreal Editor"
+translation = "Unreal Editor"
+
+[messages.unreal-browser-help]
+source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."
+translation = "如果 Epic 要求浏览器验证，请从其网站复制 Linux ZIP 下载链接。此链接不会被保存。"
+
+[messages.quicky-minutes]
+source = "Minutes to claim"
+translation = "领取期限（分钟）"
+
+[messages.quicky-idle-note]
+source = "Removed after { $days } days without use."
+translation = "连续{ $days }天未使用后删除。"

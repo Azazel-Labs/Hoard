@@ -344,6 +344,7 @@ pub(crate) trait Part {
 impl<S> Part for State<S> {}
 impl<T> Part for Path<T> {}
 impl<T> Part for Extension<T> {}
+impl<T> Part for Option<Extension<T>> {}
 impl Part for HeaderMap {}
 impl Part for Method {}
 impl Part for Version {}
@@ -616,6 +617,7 @@ mod tests {
             "/api/auth/login",
             "/api/auth/logout",
             "/api/auth/status",
+            "/api/auth/quicky/claim",
             "/api/auth/oauth/start",
             "/api/https/ca.crt",
             "/api/desktop/launch",

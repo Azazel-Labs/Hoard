@@ -6153,8 +6153,8 @@ source = "It starts when HTTPS is on."
 translation = "HTTPS がオンになると開始します。"
 
 [messages.https-is-off]
-source = "HTTPS is off: pages are served over plain http://."
-translation = "HTTPS はオフです。ページは通常の http:// で配信されます。"
+source = "Hoard’s own HTTPS is off."
+translation = "Hoard 自体の HTTPS は無効です。"
 
 [messages.https-key-matches]
 source = "The key matches."
@@ -6201,8 +6201,8 @@ source = "Off"
 translation = "オフ"
 
 [messages.https-mode-off-hint]
-source = "Plain http:// only."
-translation = "通常の http:// のみ。"
+source = "Hoard serves HTTP. A proxy or tunnel can provide HTTPS."
+translation = "Hoard は HTTP を提供します。プロキシまたはトンネルで HTTPS を提供できます。"
 
 [messages.https-mode-own]
 source = "Hoard’s own certificate"
@@ -6321,8 +6321,8 @@ source = "This browser doesn’t trust it for { $host } yet: the certificate doe
 translation = "このブラウザーはまだ { $host } についてこれを信頼していません。証明書がこのアドレスを対象にしていません。警告が表示されますが、クリックして先に進めます。"
 
 [messages.https-using-it]
-source = "You’re using it now."
-translation = "今使っています。"
+source = "This browser is connected over HTTPS."
+translation = "このブラウザーは HTTPS で接続されています。"
 
 [messages.https-where-to-get]
 source = "Where to get one"
@@ -11399,12 +11399,20 @@ source = "Unreal packages"
 translation = "Unreal パッケージ"
 
 [messages.settings-unreal-download]
-source = "Downloads Epic’s Linux x86-64 editor, once, into Hoard’s tools folder. It takes tens of GB of disk space, and a GitHub account Epic has let in."
-translation = "Epic の Linux x86-64 版エディターを Hoard のツールフォルダーに一度だけダウンロードします。数十 GB のディスク容量と、Epic に許可された GitHub アカウントが必要です。"
+source = "Downloads the precompiled Linux x86-64 editor into Hoard’s tools folder. Allow tens of GB for the archive and installation."
+translation = "コンパイル済みのLinux x86-64エディターをHoardのツールフォルダーにダウンロードします。アーカイブとインストールに数十GBの空き容量が必要です。"
 
 [messages.settings-unreal-editor-what]
-source = "Installs Unreal Editor for the export worker. Run the worker separately to export assets."
-translation = "エクスポートワーカー用に Unreal Editor をインストールします。アセットをエクスポートするにはワーカーを別途実行してください。"
+source = """
+{ unreal-epic }
+
+# reference unreal-epic
+Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
+translation = """
+{ unreal-epic }
+
+# reference unreal-epic
+「パックの追加 → Fab」でEpicに接続してください。自動モードではLinuxエディターをダウンロードし、保留中のエクスポートを実行します。"""
 
 [messages.settings-unreal-github-again]
 source = "Get a new code"
@@ -13841,3 +13849,125 @@ translation = "最小化"
 [messages.window-restore]
 source = "Restore"
 translation = "元に戻す (縮小)"
+
+[messages.quicky-intro]
+source = "Share a single-use link. A token is created only when claimed and is removed after inactivity."
+translation = "一度だけ使えるリンクを共有できます。引き換え時にのみトークンが作成され、未使用期間が続くと削除されます。"
+
+[messages.unreal-epic]
+source = "Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."
+translation = "「パックの追加 → Fab」でEpicに接続してください。自動モードではLinuxエディターをダウンロードし、保留中のエクスポートを実行します。"
+
+[messages.quicky-claim]
+source = "Claim token"
+translation = "トークンを取得"
+
+[messages.news-quicky-access-title]
+source = """
+{ quicky-title }
+
+# reference quicky-title
+Quicky"""
+translation = """
+{ quicky-title }
+
+# reference quicky-title
+Quicky"""
+
+[messages.quicky-make]
+source = "Make quicky link"
+translation = "quickyリンクを作成"
+
+[messages.quicky-days]
+source = "Days without use"
+translation = "未使用期間（日）"
+
+[messages.quicky-link]
+source = "Quicky"
+translation = "Quicky"
+
+[messages.https-proxy]
+source = "A proxy or tunnel provides HTTPS for this browser."
+translation = "プロキシまたはトンネルが、このブラウザーへの HTTPS 接続を提供しています。"
+
+[messages.https-server]
+source = "Hoard’s HTTPS"
+translation = "Hoard の HTTPS"
+
+[messages.quicky-expires]
+source = "Claim before { $at }"
+translation = "{ $at }までに引き換え"
+
+[messages.https-browser-http]
+source = "This browser is connected over HTTP."
+translation = "このブラウザーは HTTP で接続されています。"
+
+[messages.news-quicky-access-body]
+source = """
+{ quicky-intro }
+
+# reference quicky-intro
+Share a single-use link. A token is created only when claimed and is removed after inactivity."""
+translation = """
+{ quicky-intro }
+
+# reference quicky-intro
+一度だけ使えるリンクを共有できます。引き換え時にのみトークンが作成され、未使用期間が続くと削除されます。"""
+
+[messages.news-unreal-epic-install-body]
+source = """
+{ unreal-epic } { unreal-browser-help }
+
+# reference unreal-browser-help
+If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved.
+
+# reference unreal-epic
+Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
+translation = """
+{ unreal-epic } { unreal-browser-help }
+
+# reference unreal-browser-help
+Epic がブラウザーでの確認を求めた場合は、Epic のサイトから Linux 用 ZIP のダウンロードリンクをコピーしてください。リンクは保存されません。
+
+# reference unreal-epic
+「パックの追加 → Fab」でEpicに接続してください。自動モードではLinuxエディターをダウンロードし、保留中のエクスポートを実行します。"""
+
+[messages.quicky-invalid]
+source = "This link has expired, was revoked, or has already been claimed."
+translation = "このリンクは期限切れ、取り消し済み、または引き換え済みです。"
+
+[messages.quicky-claim-hint]
+source = "Claim once to receive your access token. Copy it before leaving this page."
+translation = "一度だけ引き換えてアクセストークンを取得してください。このページを離れる前にコピーしてください。"
+
+[messages.quicky-limits]
+source = "Use 1–1440 minutes to claim and 1–365 days of inactivity."
+translation = "引き換え期限は1～1440分、未使用期間は1～365日で指定してください。"
+
+[messages.unreal-browser-link]
+source = "Epic ZIP download link"
+translation = "Epic の ZIP ダウンロードリンク"
+
+[messages.quicky-api]
+source = "API"
+translation = "API"
+
+[messages.quicky-title]
+source = "Quicky"
+translation = "Quicky"
+
+[messages.news-unreal-epic-install-title]
+source = "Unreal Editor"
+translation = "Unreal Editor"
+
+[messages.unreal-browser-help]
+source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."
+translation = "Epic がブラウザーでの確認を求めた場合は、Epic のサイトから Linux 用 ZIP のダウンロードリンクをコピーしてください。リンクは保存されません。"
+
+[messages.quicky-minutes]
+source = "Minutes to claim"
+translation = "引き換え期限（分）"
+
+[messages.quicky-idle-note]
+source = "Removed after { $days } days without use."
+translation = "{ $days }日間使われないと削除されます。"

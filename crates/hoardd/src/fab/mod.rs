@@ -27,6 +27,7 @@ use crate::stores::wizard;
 
 const KEY: &str = "fab_account";
 static CONTROL: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
+static SESSION: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
 static CANCEL: LazyLock<Mutex<CancellationToken>> = LazyLock::new(|| Mutex::new(CancellationToken::new()));
 
 #[derive(Default, Serialize, Deserialize)]
@@ -203,6 +204,9 @@ async fn connect(
         Ok(())
     })
     .await?;
+    if crate::tools::is_auto(&state.settings.get().unreal) {
+        crate::unreal_editor::start(&state);
+    }
     status(State(state)).await
 }
 
@@ -428,6 +432,10 @@ async fn run(state: &AppState, account: &mut Account, cancel: &CancellationToken
 }
 
 async fn refresh(state: &AppState, account: &mut Account) -> Result<()> {
+    let _session = SESSION.lock().await;
+    let latest = read(state).await?;
+    anyhow::ensure!(latest.generation == account.generation, "Fab connection changed");
+    account.session = latest.session;
     let session = account.session.as_ref().context("Fab is disconnected")?;
     if session.expires_at > now() + 300 {
         return Ok(());
@@ -439,6 +447,14 @@ async fn refresh(state: &AppState, account: &mut Account) -> Result<()> {
     );
     account.session = Some(session.clone());
     change(state, account.generation.clone(), move |a| a.session = Some(session)).await
+}
+
+pub(crate) async fn editor_website_code(state: &AppState) -> Result<String> {
+    let mut account = read(state).await?;
+    refresh(state, &mut account)
+        .await
+        .context("Connect Epic in Settings → Adding packs → Fab to download Unreal Editor")?;
+    client::website_code(account.session.as_ref().context("Epic is disconnected")?).await
 }
 
 async fn import(

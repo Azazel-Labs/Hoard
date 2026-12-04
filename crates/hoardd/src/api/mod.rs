@@ -489,6 +489,7 @@ pub(crate) fn operations() -> Vec<Operation> {
     ];
     ops.extend(settings::operations());
     ops.extend(github::operations());
+    ops.extend(crate::unreal_editor::operations());
     ops.extend(crate::fab::operations());
     ops.extend(crate::stores::operations());
     ops.extend(crate::jobs::operations());
@@ -506,6 +507,46 @@ pub(crate) fn operations() -> Vec<Operation> {
 /// `GET /api/openapi.json`.
 async fn openapi(State(state): State<AppState>, headers: HeaderMap) -> Json<Value> {
     Json(crate::catalog::openapi(&crate::mcp::base_url(&state, &headers)))
+}
+
+/// Private loopback bridge for the managed exporter. Only its seven operations exist here, and a fresh
+/// in-memory capability is required on every request. No account or persistent access token is created.
+pub(crate) fn unreal_worker_router(state: &AppState, key: &str) -> Router {
+    const ALLOWED: &[&str] = &[
+        "search_assets",
+        "list_unreal_pending",
+        "get_asset_file",
+        "get_asset_original",
+        "replace_asset_file",
+        "finish_unreal_pack",
+        "report_unreal_exports",
+    ];
+    let mut router = Router::new();
+    for op in operations().into_iter().filter(|op| ALLOWED.contains(&op.name)) {
+        let path = op.path;
+        let route = op
+            .into_route()
+            .layer(DefaultBodyLimit::disable())
+            .layer(middleware::from_fn_with_state(Arc::clone(state), limit_upload));
+        router = router.route(path, route);
+    }
+    let bearer = format!("Bearer {key}");
+    router
+        .layer(middleware::from_fn(move |mut req: Request, next: Next| {
+            let bearer = bearer.clone();
+            async move {
+                if req.headers().get(header::AUTHORIZATION).and_then(|h| h.to_str().ok()) != Some(bearer.as_str()) {
+                    return crate::error::AppError::unauthorized().into_response();
+                }
+                req.extensions_mut().insert(crate::auth::Who::Token {
+                    name: "Unreal worker".into(),
+                    role: crate::auth::Role::Edit,
+                    owner: None,
+                });
+                next.run(req).await
+            }
+        }))
+        .with_state(Arc::clone(state))
 }
 
 pub(crate) fn router(state: &AppState) -> Router<AppState> {

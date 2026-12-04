@@ -14,6 +14,7 @@
 //! OAuth (`oauth.rs`) act with the role of the person who let them in.
 
 mod accounts;
+mod quicky;
 mod signing_in;
 
 use std::collections::HashMap;
@@ -37,8 +38,14 @@ use crate::i18n::tr;
 use crate::signin::Gate;
 use crate::{db, tools};
 
-pub(crate) use accounts::operations;
+pub(crate) use quicky::sweep_loop;
 pub(crate) use signing_in::router;
+
+pub(crate) fn operations() -> Vec<crate::catalog::Operation> {
+    let mut ops = accounts::operations();
+    ops.extend(quicky::operations());
+    ops
+}
 
 /// The session cookie over plain `http://`.
 const COOKIE: &str = "hoard_session";
@@ -223,7 +230,7 @@ static DUMMY_HASH: LazyLock<String> = LazyLock::new(|| hash_password("not a pass
 
 /// An access token's id, name and role, its maker's role, id and where they sign in, and whether its use is due to
 /// be noted.
-type TokenRow = (i64, String, String, String, i64, String, bool);
+type TokenRow = (i64, String, String, String, i64, String, bool, bool);
 
 /// Whether a use noted in `column` is old enough to note again: at most once a minute. Asked in the `SELECT`,
 /// because any `UPDATE`, even one whose `WHERE` matches nothing, waits for the write lock, so a request that only
@@ -245,15 +252,17 @@ fn lookup(c: &Connection, cred: &Credential, gate: Gate) -> Result<Option<Who>> 
             let hash = digest(token);
             let row: Option<TokenRow> = c
                 .prepare_cached(&format!(
-                    "SELECT t.id, t.name, t.role, u.role, u.id, u.source, {}
+                    "SELECT t.id, t.name, t.role, u.role, u.id, u.source, {},
+                            t.idle_days IS NOT NULL AND COALESCE(
+                              unixepoch(COALESCE(t.last_used_at, t.created_at)) + t.idle_days * 86400 <= unixepoch('now'), 1)
                        FROM access_tokens t JOIN users u ON u.id = t.created_by WHERE t.token_hash = ?1",
                     use_due("t.last_used_at")
                 ))?
                 .query_row([&hash], |r| {
-                    Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?, r.get(5)?, r.get(6)?))
+                    Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?, r.get(5)?, r.get(6)?, r.get(7)?))
                 })
                 .optional()?;
-            let Some((id, name, own, maker, owner, source, due)) = row else {
+            let Some((id, name, own, maker, owner, source, due, expired)) = row else {
                 let who = crate::oauth::lookup(c, &hash)?;
                 if let Some(Who::Token { owner: Some(owner), .. }) = &who {
                     let source: Option<String> =
@@ -264,7 +273,7 @@ fn lookup(c: &Connection, cred: &Credential, gate: Gate) -> Result<Option<Who>> 
                 }
                 return Ok(who);
             };
-            if !gate.lets_in(&source) {
+            if expired || !gate.lets_in(&source) {
                 return Ok(None);
             }
             if due {
@@ -434,6 +443,7 @@ pub(crate) fn session_cookie(headers: &HeaderMap, token: &str) -> Result<HeaderV
 
 /// End everything `user_id` is signed in with: sessions, access tokens and connected apps.
 pub(crate) fn sign_out_everywhere(c: &Connection, user_id: i64) -> rusqlite::Result<()> {
+    c.execute("DELETE FROM token_claims WHERE created_by = ?1", [user_id])?;
     c.execute("DELETE FROM sessions WHERE user_id = ?1", [user_id])?;
     c.execute("DELETE FROM access_tokens WHERE created_by = ?1", [user_id])?;
     c.execute("DELETE FROM oauth_grants WHERE user_id = ?1", [user_id])?;

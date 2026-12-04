@@ -57,6 +57,7 @@ RUN apt-get update \
  && apt-get install -y --no-install-recommends ca-certificates mesa-vulkan-drivers libvulkan1 fonts-dejavu-core timgm6mb-soundfont \
     tar libc-bin libnss3 libasound2t64 libxrandr2 libxcursor1 libxinerama1 libglib2.0-0t64 \
     libx11-6 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxext6 libxkbcommon0 libsm6 libice6 libgl1 libegl1 \
+    libdbus-1-3 libatk1.0-0t64 libatk-bridge2.0-0t64 libxcomposite1 libxdamage1 libpango-1.0-0 libcairo2 libatspi2.0-0t64 \
  && rm -rf /var/lib/apt/lists/* \
  && mkdir -p /config /library /cache
 # NVIDIA's Vulkan and EGL manifests. The NVIDIA Container Toolkit mounts the driver's libraries but copies these from

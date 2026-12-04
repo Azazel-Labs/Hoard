@@ -4116,3 +4116,7 @@ https-proxy = Välityspalvelin tai tunneli tarjoaa HTTPS-yhteyden tälle selaime
 https-server = Hoardin HTTPS
 unreal-browser-link = Epicin ZIP-latauslinkki
 unreal-browser-help = Jos Epic vaatii selaintarkistuksen, kopioi Linuxin ZIP-latauslinkki sen verkkosivulta. Linkkiä ei tallenneta.
+news-measured-views-title = { measured-heading }
+news-measured-views-body = Mallin sivu näyttää sen kuudelta puolelta metrisen ruudukon päällä, kokonsa, arvatun materiaalin ja painon kera, ja jokaisen näkymän alla on painike, joka tekee siitä puolesta etupuolen. Agentit saavat saman kuvan MCP:n kautta.
+news-model-fronts-title = Mallit edestä
+news-model-fronts-body = Kirjaston yläpuolella oleva painike näyttää jokaisen mallin etupuoleksi asetetulta puolelta, joten väärin päin oleva erottuu.

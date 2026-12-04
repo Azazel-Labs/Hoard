@@ -41,6 +41,16 @@ export const NEWS: NewThing[] = [
     title: () => t('news-quicky-access-title'), body: () => t('news-quicky-access-body'),
     crumb: settingsCrumb(() => t('settings-page-account')),
   },
+  {
+    id: 'measured-views', date: '2026-12-04', where: { library: { kind: 'model' } },
+    title: () => t('news-measured-views-title'), body: () => t('news-measured-views-body'),
+    crumb: () => [t('app-library')],
+  },
+  {
+    id: 'model-fronts', date: '2026-12-04', where: { library: { kind: 'model' } },
+    title: () => t('news-model-fronts-title'), body: () => t('news-model-fronts-body'),
+    crumb: () => [t('app-library')],
+  },
   ...(import.meta.env.MODE === 'demo' ? [] : [{
     id: 'store-import', date: '2026-12-01', need: 'admin', where: { settings: 'adding' },
     title: () => t('news-store-import-title'), body: () => t('news-store-import-body'),

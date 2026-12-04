@@ -3700,3 +3700,7 @@ https-proxy = 프록시 또는 터널이 이 브라우저에 HTTPS를 제공합�
 https-server = Hoard의 HTTPS
 unreal-browser-link = Epic ZIP 다운로드 링크
 unreal-browser-help = Epic에서 브라우저 확인을 요구하면 Epic 웹사이트에서 Linux ZIP 다운로드 링크를 복사하세요. 링크는 저장되지 않습니다.
+news-measured-views-title = { measured-heading }
+news-measured-views-body = 모델 페이지에서 미터 격자 위에 여섯 방향에서 본 모습을 크기, 추정한 재질과 무게와 함께 보여 줍니다. 각 뷰 아래 버튼으로 그 면을 정면으로 정할 수 있습니다. 에이전트도 MCP로 같은 그림을 받습니다.
+news-model-fronts-title = 모델을 정면에서 보기
+news-model-fronts-body = 라이브러리 위 버튼을 누르면 모든 모델을 정면으로 정한 쪽에서 보여 주므로, 방향이 잘못된 모델이 바로 눈에 띕니다.

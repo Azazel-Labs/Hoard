@@ -3799,3 +3799,7 @@ https-proxy = Bir vekil sunucu veya tünel bu tarayıcıya HTTPS sağlıyor.
 https-server = Hoard HTTPS’i
 unreal-browser-link = Epic ZIP indirme bağlantısı
 unreal-browser-help = Epic tarayıcı kontrolü isterse web sitesinden Linux ZIP indirme bağlantısını kopyalayın. Bağlantı kaydedilmez.
+news-measured-views-title = { measured-heading }
+news-measured-views-body = Bir modelin sayfası onu metrik bir ızgara üzerinde altı yönden, boyutu, tahmin edilen malzemesi ve ağırlığıyla gösterir; her görünümün altındaki düğme o tarafı ön yapar. Ajanlar aynı resmi MCP üzerinden alır.
+news-model-fronts-title = Modelleri önden görün
+news-model-fronts-body = Kütüphanenin üstündeki düğme her modeli ön olarak ayarlanan tarafından gösterir; yanlış yöne bakan hemen göze çarpar.

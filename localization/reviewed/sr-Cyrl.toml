@@ -8438,6 +8438,22 @@ translation = "Claude и друге ВИ апликације повезане �
 source = "AI apps can do what you can"
 translation = "ВИ апликације могу оно што и ви"
 
+[messages.news-measured-views-body]
+source = "A model’s page shows it from six sides over a metric grid, with its size, a guessed material and weight, and a button under each view to make that side its front. Agents get the same picture over MCP."
+translation = "Страница модела приказује га са шест страна изнад метричке мреже, са величином, процењеним материјалом и тежином, и дугметом испод сваког погледа које ту страну чини предњом. Агенти добијају исту слику преко MCP-а."
+
+[messages.news-measured-views-title]
+source = """
+{ measured-heading }
+
+# reference measured-heading
+Measured views"""
+translation = """
+{ measured-heading }
+
+# reference measured-heading
+Измерени погледи"""
+
 [messages.news-mesh-explorer-body]
 source = "The cube button above search results that hold 3D models opens the mesh explorer: every model the search found, laid out in rows on an endless floor to fly around."
 translation = "Дугме са коцком изнад резултата претраге са 3D моделима отвара истраживач мрежа: сви пронађени модели поређани у редове на бескрајном поду, између којих можете да летите."
@@ -8445,6 +8461,14 @@ translation = "Дугме са коцком изнад резултата пре
 [messages.news-mesh-explorer-title]
 source = "Fly among a search's models"
 translation = "Летите међу моделима из претраге"
+
+[messages.news-model-fronts-body]
+source = "A button above the library shows every model from the side set as its front, so one facing the wrong way stands out."
+translation = "Дугме изнад библиотеке приказује сваки модел са стране постављене као предња, па се онај окренут погрешно одмах види."
+
+[messages.news-model-fronts-title]
+source = "See models from the front"
+translation = "Модели спреда"
 
 [messages.news-models-read-body]
 source = "Collada, X3D, VRML, OFF and VRM models, BVH animations and Gaussian splats now get thumbnails, facts and the 3D viewer without Blender, and download as GLB."

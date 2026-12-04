@@ -8213,6 +8213,22 @@ translation = "MCP ile bağlı Claude ve diğer yapay zekâ uygulamaları artık
 source = "AI apps can do what you can"
 translation = "Yapay zekâ uygulamaları sizin yapabildiğinizi yapabilir"
 
+[messages.news-measured-views-body]
+source = "A model’s page shows it from six sides over a metric grid, with its size, a guessed material and weight, and a button under each view to make that side its front. Agents get the same picture over MCP."
+translation = "Bir modelin sayfası onu metrik bir ızgara üzerinde altı yönden, boyutu, tahmin edilen malzemesi ve ağırlığıyla gösterir; her görünümün altındaki düğme o tarafı ön yapar. Ajanlar aynı resmi MCP üzerinden alır."
+
+[messages.news-measured-views-title]
+source = """
+{ measured-heading }
+
+# reference measured-heading
+Measured views"""
+translation = """
+{ measured-heading }
+
+# reference measured-heading
+Ölçülü görünümler"""
+
 [messages.news-mesh-explorer-body]
 source = "The cube button above search results that hold 3D models opens the mesh explorer: every model the search found, laid out in rows on an endless floor to fly around."
 translation = "3B model içeren arama sonuçlarının üstündeki küp düğmesi örgü gezginini açar: aramanın bulduğu her model, aralarında uçabileceğiniz sonsuz bir zeminde sıralar hâlinde dizilir."
@@ -8220,6 +8236,14 @@ translation = "3B model içeren arama sonuçlarının üstündeki küp düğmesi
 [messages.news-mesh-explorer-title]
 source = "Fly among a search's models"
 translation = "Bir aramanın modelleri arasında uçun"
+
+[messages.news-model-fronts-body]
+source = "A button above the library shows every model from the side set as its front, so one facing the wrong way stands out."
+translation = "Kütüphanenin üstündeki düğme her modeli ön olarak ayarlanan tarafından gösterir; yanlış yöne bakan hemen göze çarpar."
+
+[messages.news-model-fronts-title]
+source = "See models from the front"
+translation = "Modelleri önden görün"
 
 [messages.news-models-read-body]
 source = "Collada, X3D, VRML, OFF and VRM models, BVH animations and Gaussian splats now get thumbnails, facts and the 3D viewer without Blender, and download as GLB."

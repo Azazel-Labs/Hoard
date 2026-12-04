@@ -8172,6 +8172,22 @@ translation = "Claude และแอป AI อื่น ๆ ที่เชื�
 source = "AI apps can do what you can"
 translation = "แอป AI ทำได้อย่างที่คุณทำได้"
 
+[messages.news-measured-views-body]
+source = "A model’s page shows it from six sides over a metric grid, with its size, a guessed material and weight, and a button under each view to make that side its front. Agents get the same picture over MCP."
+translation = "หน้าของโมเดลแสดงโมเดลจากหกด้านบนตารางเมตริก พร้อมขนาด วัสดุและน้ำหนักที่คาดคะเน และปุ่มใต้แต่ละมุมมองเพื่อตั้งด้านนั้นเป็นด้านหน้า เอเจนต์ได้รับภาพเดียวกันผ่าน MCP"
+
+[messages.news-measured-views-title]
+source = """
+{ measured-heading }
+
+# reference measured-heading
+Measured views"""
+translation = """
+{ measured-heading }
+
+# reference measured-heading
+มุมมองที่วัดขนาด"""
+
 [messages.news-mesh-explorer-body]
 source = "The cube button above search results that hold 3D models opens the mesh explorer: every model the search found, laid out in rows on an endless floor to fly around."
 translation = "ปุ่มลูกบาศก์เหนือผลการค้นหาที่มีโมเดล 3 มิติจะเปิดตัวสำรวจเมช โมเดลทุกตัวที่ค้นเจอจะเรียงเป็นแถวบนพื้นที่ไม่มีที่สิ้นสุดให้บินชมได้"
@@ -8179,6 +8195,14 @@ translation = "ปุ่มลูกบาศก์เหนือผลกา�
 [messages.news-mesh-explorer-title]
 source = "Fly among a search's models"
 translation = "บินไปมาระหว่างโมเดลจากการค้นหา"
+
+[messages.news-model-fronts-body]
+source = "A button above the library shows every model from the side set as its front, so one facing the wrong way stands out."
+translation = "ปุ่มเหนือคลังจะแสดงทุกโมเดลจากด้านที่ตั้งเป็นด้านหน้า โมเดลที่หันผิดทางจึงเห็นได้ทันที"
+
+[messages.news-model-fronts-title]
+source = "See models from the front"
+translation = "ดูโมเดลจากด้านหน้า"
 
 [messages.news-models-read-body]
 source = "Collada, X3D, VRML, OFF and VRM models, BVH animations and Gaussian splats now get thumbnails, facts and the 3D viewer without Blender, and download as GLB."

@@ -8378,6 +8378,22 @@ translation = "Claude og andre AI-apper som er koblet til via MCP, kan nå gjør
 source = "AI apps can do what you can"
 translation = "AI-apper kan gjøre det du kan"
 
+[messages.news-measured-views-body]
+source = "A model’s page shows it from six sides over a metric grid, with its size, a guessed material and weight, and a button under each view to make that side its front. Agents get the same picture over MCP."
+translation = "En modells side viser den fra seks sider over et metrisk rutenett, med størrelsen, et gjettet materiale og en gjettet vekt, og en knapp under hver visning som gjør den siden til forsiden. Agenter får det samme bildet over MCP."
+
+[messages.news-measured-views-title]
+source = """
+{ measured-heading }
+
+# reference measured-heading
+Measured views"""
+translation = """
+{ measured-heading }
+
+# reference measured-heading
+Målte visninger"""
+
 [messages.news-mesh-explorer-body]
 source = "The cube button above search results that hold 3D models opens the mesh explorer: every model the search found, laid out in rows on an endless floor to fly around."
 translation = "Terningknappen over søkeresultater med 3D-modeller åpner mesh-utforskeren: alle modellene søket fant, satt i rader på et endeløst gulv du kan fly rundt over."
@@ -8385,6 +8401,14 @@ translation = "Terningknappen over søkeresultater med 3D-modeller åpner mesh-u
 [messages.news-mesh-explorer-title]
 source = "Fly among a search's models"
 translation = "Fly blant modellene i et søk"
+
+[messages.news-model-fronts-body]
+source = "A button above the library shows every model from the side set as its front, so one facing the wrong way stands out."
+translation = "En knapp over biblioteket viser hver modell fra siden som er satt som forside, så en som vender feil vei, skiller seg ut."
+
+[messages.news-model-fronts-title]
+source = "See models from the front"
+translation = "Se modeller forfra"
 
 [messages.news-models-read-body]
 source = "Collada, X3D, VRML, OFF and VRM models, BVH animations and Gaussian splats now get thumbnails, facts and the 3D viewer without Blender, and download as GLB."

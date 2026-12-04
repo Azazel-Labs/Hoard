@@ -4033,3 +4033,7 @@ https-proxy = En proxy eller tunnel leverer HTTPS til denne nettleseren.
 https-server = Hoards HTTPS
 unreal-browser-link = Lenke til Epic ZIP-nedlasting
 unreal-browser-help = Hvis Epic krever en nettleserkontroll, kopierer du nedlastingslenken til Linux ZIP-filen fra nettstedet deres. Lenken lagres ikke.
+news-measured-views-title = { measured-heading }
+news-measured-views-body = En modells side viser den fra seks sider over et metrisk rutenett, med størrelsen, et gjettet materiale og en gjettet vekt, og en knapp under hver visning som gjør den siden til forsiden. Agenter får det samme bildet over MCP.
+news-model-fronts-title = Se modeller forfra
+news-model-fronts-body = En knapp over biblioteket viser hver modell fra siden som er satt som forside, så en som vender feil vei, skiller seg ut.

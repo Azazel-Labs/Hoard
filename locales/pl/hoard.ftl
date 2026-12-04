@@ -4348,3 +4348,7 @@ https-proxy = Serwer proxy lub tunel zapewnia HTTPS dla tej przeglądarki.
 https-server = HTTPS Hoarda
 unreal-browser-link = Link do pobrania ZIP z Epic
 unreal-browser-help = Jeśli Epic wymaga sprawdzenia w przeglądarce, skopiuj ze strony Epic link do pobrania ZIP dla Linuksa. Link nie jest zapisywany.
+news-measured-views-title = { measured-heading }
+news-measured-views-body = Strona modelu pokazuje go z sześciu stron nad metryczną siatką, z jego rozmiarem, zgadniętym materiałem i wagą oraz przyciskiem pod każdym widokiem, który robi z tej strony przód. Agenci dostają ten sam obraz przez MCP.
+news-model-fronts-title = Modele od przodu
+news-model-fronts-body = Przycisk nad biblioteką pokazuje każdy model od strony ustawionej jako przód, więc ten odwrócony źle od razu się wyróżnia.

@@ -8175,6 +8175,22 @@ translation = "透過 MCP 連線的 Claude 與其他 AI 應用程式現在可以
 source = "AI apps can do what you can"
 translation = "AI 應用程式能做你能做的事"
 
+[messages.news-measured-views-body]
+source = "A model’s page shows it from six sides over a metric grid, with its size, a guessed material and weight, and a button under each view to make that side its front. Agents get the same picture over MCP."
+translation = "模型頁面在公制格線上從六個方向呈現模型，附上尺寸、推測的材質和重量；每個視圖下都有按鈕，可將那一面設為正面。代理程式也能透過 MCP 取得同一張圖。"
+
+[messages.news-measured-views-title]
+source = """
+{ measured-heading }
+
+# reference measured-heading
+Measured views"""
+translation = """
+{ measured-heading }
+
+# reference measured-heading
+測量視圖"""
+
 [messages.news-mesh-explorer-body]
 source = "The cube button above search results that hold 3D models opens the mesh explorer: every model the search found, laid out in rows on an endless floor to fly around."
 translation = "含有 3D 模型的搜尋結果上方的立方體按鈕會開啟網格瀏覽器：搜尋到的每個模型都成排擺放在無盡的地面上，可在其間自由飛行。"
@@ -8182,6 +8198,14 @@ translation = "含有 3D 模型的搜尋結果上方的立方體按鈕會開啟�
 [messages.news-mesh-explorer-title]
 source = "Fly among a search's models"
 translation = "在搜尋到的模型間飛行"
+
+[messages.news-model-fronts-body]
+source = "A button above the library shows every model from the side set as its front, so one facing the wrong way stands out."
+translation = "資料庫上方的按鈕會從設為正面的一側顯示每個模型，朝向不對的一眼就能看出。"
+
+[messages.news-model-fronts-title]
+source = "See models from the front"
+translation = "從正面檢視模型"
 
 [messages.news-models-read-body]
 source = "Collada, X3D, VRML, OFF and VRM models, BVH animations and Gaussian splats now get thumbnails, facts and the 3D viewer without Blender, and download as GLB."

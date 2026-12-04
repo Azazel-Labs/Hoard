@@ -3750,3 +3750,7 @@ https-proxy = プロキシまたはトンネルが、このブラウザーへの
 https-server = Hoard の HTTPS
 unreal-browser-link = Epic の ZIP ダウンロードリンク
 unreal-browser-help = Epic がブラウザーでの確認を求めた場合は、Epic のサイトから Linux 用 ZIP のダウンロードリンクをコピーしてください。リンクは保存されません。
+news-measured-views-title = { measured-heading }
+news-measured-views-body = モデルのページでは、メートル単位のグリッドの上に6方向から見た姿を、サイズ、推定した素材と重さとともに表示します。各ビューの下のボタンでその面を正面にできます。エージェントもMCPで同じ画像を受け取れます。
+news-model-fronts-title = モデルを正面から見る
+news-model-fronts-body = ライブラリ上部のボタンで、すべてのモデルを正面に設定した側から表示します。向きが違うものがすぐ分かります。

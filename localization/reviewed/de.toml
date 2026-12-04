@@ -8374,6 +8374,22 @@ translation = "Claude und andere über MCP verbundene KI-Apps können jetzt alle
 source = "AI apps can do what you can"
 translation = "KI-Apps können, was du kannst"
 
+[messages.news-measured-views-body]
+source = "A model’s page shows it from six sides over a metric grid, with its size, a guessed material and weight, and a button under each view to make that side its front. Agents get the same picture over MCP."
+translation = "Die Seite eines Modells zeigt es von sechs Seiten über einem metrischen Raster, mit seiner Größe, einem geschätzten Material und Gewicht und unter jeder Ansicht einem Knopf, der diese Seite zur Vorderseite macht. Agenten bekommen dasselbe Bild über MCP."
+
+[messages.news-measured-views-title]
+source = """
+{ measured-heading }
+
+# reference measured-heading
+Measured views"""
+translation = """
+{ measured-heading }
+
+# reference measured-heading
+Vermessene Ansichten"""
+
 [messages.news-mesh-explorer-body]
 source = "The cube button above search results that hold 3D models opens the mesh explorer: every model the search found, laid out in rows on an endless floor to fly around."
 translation = "Der Würfel-Knopf über Suchergebnissen mit 3D-Modellen öffnet den Mesh-Explorer: alle gefundenen Modelle in Reihen auf einem endlosen Boden, zwischen denen man umherfliegt."
@@ -8381,6 +8397,14 @@ translation = "Der Würfel-Knopf über Suchergebnissen mit 3D-Modellen öffnet d
 [messages.news-mesh-explorer-title]
 source = "Fly among a search's models"
 translation = "Durch die Modelle einer Suche fliegen"
+
+[messages.news-model-fronts-body]
+source = "A button above the library shows every model from the side set as its front, so one facing the wrong way stands out."
+translation = "Ein Knopf über der Bibliothek zeigt jedes Modell von der Seite, die als Vorderseite festgelegt ist, sodass eines, das falsch herum steht, auffällt."
+
+[messages.news-model-fronts-title]
+source = "See models from the front"
+translation = "Modelle von vorn sehen"
 
 [messages.news-models-read-body]
 source = "Collada, X3D, VRML, OFF and VRM models, BVH animations and Gaussian splats now get thumbnails, facts and the 3D viewer without Blender, and download as GLB."

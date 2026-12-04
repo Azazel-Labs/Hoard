@@ -8163,6 +8163,22 @@ translation = "MCP로 연결된 Claude 및 다른 AI 앱이 이제 로그인한 
 source = "AI apps can do what you can"
 translation = "AI 앱이 여러분이 할 수 있는 일을 합니다"
 
+[messages.news-measured-views-body]
+source = "A model’s page shows it from six sides over a metric grid, with its size, a guessed material and weight, and a button under each view to make that side its front. Agents get the same picture over MCP."
+translation = "모델 페이지에서 미터 격자 위에 여섯 방향에서 본 모습을 크기, 추정한 재질과 무게와 함께 보여 줍니다. 각 뷰 아래 버튼으로 그 면을 정면으로 정할 수 있습니다. 에이전트도 MCP로 같은 그림을 받습니다."
+
+[messages.news-measured-views-title]
+source = """
+{ measured-heading }
+
+# reference measured-heading
+Measured views"""
+translation = """
+{ measured-heading }
+
+# reference measured-heading
+측정 뷰"""
+
 [messages.news-mesh-explorer-body]
 source = "The cube button above search results that hold 3D models opens the mesh explorer: every model the search found, laid out in rows on an endless floor to fly around."
 translation = "3D 모델이 있는 검색 결과 위의 큐브 버튼을 누르면 메시 탐색기가 열립니다. 검색에서 찾은 모든 모델이 끝없는 바닥 위에 줄지어 놓여 있어 사이를 날아다닐 수 있습니다."
@@ -8170,6 +8186,14 @@ translation = "3D 모델이 있는 검색 결과 위의 큐브 버튼을 누르�
 [messages.news-mesh-explorer-title]
 source = "Fly among a search's models"
 translation = "검색 결과의 모델 사이를 날아다니기"
+
+[messages.news-model-fronts-body]
+source = "A button above the library shows every model from the side set as its front, so one facing the wrong way stands out."
+translation = "라이브러리 위 버튼을 누르면 모든 모델을 정면으로 정한 쪽에서 보여 주므로, 방향이 잘못된 모델이 바로 눈에 띕니다."
+
+[messages.news-model-fronts-title]
+source = "See models from the front"
+translation = "모델을 정면에서 보기"
 
 [messages.news-models-read-body]
 source = "Collada, X3D, VRML, OFF and VRM models, BVH animations and Gaussian splats now get thumbnails, facts and the 3D viewer without Blender, and download as GLB."

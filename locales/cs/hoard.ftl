@@ -4312,3 +4312,7 @@ https-proxy = HTTPS pro tento prohlížeč zajišťuje proxy nebo tunel.
 https-server = HTTPS v Hoardu
 unreal-browser-link = Odkaz ke stažení ZIP od Epicu
 unreal-browser-help = Pokud Epic vyžaduje kontrolu v prohlížeči, zkopírujte z jeho webu odkaz ke stažení ZIP pro Linux. Odkaz se neukládá.
+news-measured-views-title = { measured-heading }
+news-measured-views-body = Stránka modelu ho ukazuje ze šesti stran nad metrickou mřížkou, s jeho velikostí, odhadnutým materiálem a hmotností a s tlačítkem pod každým pohledem, které z té strany udělá přední. Agenti dostanou stejný obrázek přes MCP.
+news-model-fronts-title = Modely zepředu
+news-model-fronts-body = Tlačítko nad knihovnou ukáže každý model ze strany nastavené jako přední, takže ten otočený špatně hned vynikne.

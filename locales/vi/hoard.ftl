@@ -3733,3 +3733,7 @@ https-proxy = Proxy hoặc đường hầm cung cấp HTTPS cho trình duyệt n
 https-server = HTTPS của Hoard
 unreal-browser-link = Liên kết tải ZIP của Epic
 unreal-browser-help = Nếu Epic yêu cầu kiểm tra trình duyệt, hãy sao chép liên kết tải ZIP cho Linux từ trang web của Epic. Liên kết không được lưu.
+news-measured-views-title = { measured-heading }
+news-measured-views-body = Trang của một mô hình hiển thị nó từ sáu phía trên lưới mét, kèm kích thước, chất liệu và cân nặng ước đoán, cùng một nút dưới mỗi hình chiếu để đặt phía đó làm mặt trước. Agent nhận được cùng hình ảnh qua MCP.
+news-model-fronts-title = Xem mô hình từ phía trước
+news-model-fronts-body = Nút phía trên thư viện hiển thị mọi mô hình từ phía được đặt làm mặt trước, nên mô hình nào quay sai hướng sẽ nổi bật.

@@ -4035,3 +4035,7 @@ https-proxy = Un servidor intermediari o un túnel proporciona HTTPS a aquest na
 https-server = HTTPS de Hoard
 unreal-browser-link = Enllaç de baixada del ZIP d’Epic
 unreal-browser-help = Si Epic demana una comprovació al navegador, copia l’enllaç de baixada del ZIP de Linux del seu web. L’enllaç no es desa.
+news-measured-views-title = { measured-heading }
+news-measured-views-body = La pàgina d’un model el mostra des de sis costats sobre una quadrícula mètrica, amb la mida, un material i un pes estimats, i un botó sota cada vista per fer d’aquell costat el davant. Els agents reben la mateixa imatge per MCP.
+news-model-fronts-title = Veure els models de davant
+news-model-fronts-body = Un botó a sobre de la biblioteca mostra cada model des del costat marcat com a davant, perquè el que mira cap a on no toca destaqui.

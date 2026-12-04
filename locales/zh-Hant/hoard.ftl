@@ -3739,3 +3739,7 @@ https-proxy = 代理伺服器或通道為此瀏覽器提供 HTTPS。
 https-server = Hoard 的 HTTPS
 unreal-browser-link = Epic ZIP 下載連結
 unreal-browser-help = 如果 Epic 要求瀏覽器驗證，請從其網站複製 Linux ZIP 下載連結。此連結不會被儲存。
+news-measured-views-title = { measured-heading }
+news-measured-views-body = 模型頁面在公制格線上從六個方向呈現模型，附上尺寸、推測的材質和重量；每個視圖下都有按鈕，可將那一面設為正面。代理程式也能透過 MCP 取得同一張圖。
+news-model-fronts-title = 從正面檢視模型
+news-model-fronts-body = 資料庫上方的按鈕會從設為正面的一側顯示每個模型，朝向不對的一眼就能看出。

@@ -4024,3 +4024,7 @@ https-proxy = ’n Instaanbediener of tonnel verskaf HTTPS vir hierdie blaaier.
 https-server = Hoard se HTTPS
 unreal-browser-link = Epic ZIP-aflaaiskakel
 unreal-browser-help = As Epic ’n blaaierkontrole vereis, kopieer die Linux ZIP-aflaaiskakel vanaf sy webwerf. Die skakel word nie gestoor nie.
+news-measured-views-title = { measured-heading }
+news-measured-views-body = ’n Model se bladsy wys dit van ses kante oor ’n metrieke rooster, met sy grootte, ’n geraaide materiaal en gewig, en ’n knoppie onder elke aansig om daardie kant die voorkant te maak. Agente kry dieselfde prent oor MCP.
+news-model-fronts-title = Sien modelle van voor
+news-model-fronts-body = ’n Knoppie bo die biblioteek wys elke model van die kant wat as sy voorkant gestel is, sodat een wat verkeerd kyk, uitstaan.

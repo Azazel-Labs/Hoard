@@ -8374,6 +8374,22 @@ translation = "Claude en ander KI-toepe wat oor MCP gekoppel is, kan nou alles d
 source = "AI apps can do what you can"
 translation = "KI-toepe kan doen wat jy kan"
 
+[messages.news-measured-views-body]
+source = "A model’s page shows it from six sides over a metric grid, with its size, a guessed material and weight, and a button under each view to make that side its front. Agents get the same picture over MCP."
+translation = "’n Model se bladsy wys dit van ses kante oor ’n metrieke rooster, met sy grootte, ’n geraaide materiaal en gewig, en ’n knoppie onder elke aansig om daardie kant die voorkant te maak. Agente kry dieselfde prent oor MCP."
+
+[messages.news-measured-views-title]
+source = """
+{ measured-heading }
+
+# reference measured-heading
+Measured views"""
+translation = """
+{ measured-heading }
+
+# reference measured-heading
+Gemete aansigte"""
+
 [messages.news-mesh-explorer-body]
 source = "The cube button above search results that hold 3D models opens the mesh explorer: every model the search found, laid out in rows on an endless floor to fly around."
 translation = "Die kubusknoppie bo soekresultate met 3D-modelle maak die maasverkenner oop: elke model wat die soektog gevind het, in rye op ’n eindelose vloer om tussen rond te vlieg."
@@ -8381,6 +8397,14 @@ translation = "Die kubusknoppie bo soekresultate met 3D-modelle maak die maasver
 [messages.news-mesh-explorer-title]
 source = "Fly among a search's models"
 translation = "Vlieg tussen ’n soektog se modelle"
+
+[messages.news-model-fronts-body]
+source = "A button above the library shows every model from the side set as its front, so one facing the wrong way stands out."
+translation = "’n Knoppie bo die biblioteek wys elke model van die kant wat as sy voorkant gestel is, sodat een wat verkeerd kyk, uitstaan."
+
+[messages.news-model-fronts-title]
+source = "See models from the front"
+translation = "Sien modelle van voor"
 
 [messages.news-models-read-body]
 source = "Collada, X3D, VRML, OFF and VRM models, BVH animations and Gaussian splats now get thumbnails, facts and the 3D viewer without Blender, and download as GLB."

@@ -3765,3 +3765,7 @@ https-proxy = Proksi atau terowongan menyediakan HTTPS untuk browser ini.
 https-server = HTTPS Hoard
 unreal-browser-link = Tautan unduhan ZIP Epic
 unreal-browser-help = Jika Epic meminta pemeriksaan browser, salin tautan unduhan ZIP Linux dari situsnya. Tautan tidak disimpan.
+news-measured-views-title = { measured-heading }
+news-measured-views-body = Halaman model menampilkannya dari enam sisi di atas kisi metrik, dengan ukurannya, bahan dan berat yang ditebak, serta tombol di bawah tiap tampilan untuk menjadikan sisi itu bagian depan. Agen mendapat gambar yang sama lewat MCP.
+news-model-fronts-title = Lihat model dari depan
+news-model-fronts-body = Tombol di atas pustaka menampilkan setiap model dari sisi yang ditetapkan sebagai depannya, jadi yang menghadap salah langsung terlihat.

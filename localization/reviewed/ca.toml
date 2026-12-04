@@ -8378,6 +8378,22 @@ translation = "Claude i altres aplicacions d’IA connectades per MCP ara poden 
 source = "AI apps can do what you can"
 translation = "Les aplicacions d’IA poden fer el que fas tu"
 
+[messages.news-measured-views-body]
+source = "A model’s page shows it from six sides over a metric grid, with its size, a guessed material and weight, and a button under each view to make that side its front. Agents get the same picture over MCP."
+translation = "La pàgina d’un model el mostra des de sis costats sobre una quadrícula mètrica, amb la mida, un material i un pes estimats, i un botó sota cada vista per fer d’aquell costat el davant. Els agents reben la mateixa imatge per MCP."
+
+[messages.news-measured-views-title]
+source = """
+{ measured-heading }
+
+# reference measured-heading
+Measured views"""
+translation = """
+{ measured-heading }
+
+# reference measured-heading
+Vistes mesurades"""
+
 [messages.news-mesh-explorer-body]
 source = "The cube button above search results that hold 3D models opens the mesh explorer: every model the search found, laid out in rows on an endless floor to fly around."
 translation = "El botó del cub sobre els resultats que contenen models 3D obre l’explorador de malles: tots els models que ha trobat la cerca, en files sobre un terra infinit per volar-hi entre ells."
@@ -8385,6 +8401,14 @@ translation = "El botó del cub sobre els resultats que contenen models 3D obre 
 [messages.news-mesh-explorer-title]
 source = "Fly among a search's models"
 translation = "Vola entre els models d’una cerca"
+
+[messages.news-model-fronts-body]
+source = "A button above the library shows every model from the side set as its front, so one facing the wrong way stands out."
+translation = "Un botó a sobre de la biblioteca mostra cada model des del costat marcat com a davant, perquè el que mira cap a on no toca destaqui."
+
+[messages.news-model-fronts-title]
+source = "See models from the front"
+translation = "Veure els models de davant"
 
 [messages.news-models-read-body]
 source = "Collada, X3D, VRML, OFF and VRM models, BVH animations and Gaussian splats now get thumbnails, facts and the 3D viewer without Blender, and download as GLB."

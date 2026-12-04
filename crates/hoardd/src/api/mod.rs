@@ -189,7 +189,7 @@ pub(crate) fn operations() -> Vec<Operation> {
             "get_asset_measured",
             "A model's measured view strip (WebP): a 3/4 view, then flat front, right, back, left and top views at one scale \
              over a metric grid that starts at the floor under the middle of its footprint (10 cm squares, bolder every \
-             50 cm, for things up to a few metres), labeled with the model's width, height and depth. Front is +Z, so \
+             50 cm, for things up to a few meters), labeled with the model's width, height and depth. Front is +Z, so \
              the right side is seen from +X. Drawn the first time it's asked for; its numbers are then in the asset's \
              `measured` facts.",
         ),

@@ -17,9 +17,9 @@ pub(crate) const WEIGHT_FIELD: &str = "weight_kg";
 /// only its outside, like most game props), and the words that name it.
 pub(crate) struct Material {
     pub(crate) name: &'static str,
-    /// Kilograms per cubic metre.
+    /// Kilograms per cubic meter.
     pub(crate) density: f64,
-    /// Metres: a typical wall or sheet of it, as a model draws it (often both faces of the wall, so about half).
+    /// Meters: a typical wall or sheet of it, as a model draws it (often both faces of the wall, so about half).
     pub(crate) wall: f64,
     words: &'static [&'static str],
 }
@@ -38,7 +38,7 @@ pub(crate) const MATERIALS: &[Material] = &[
         name: "metal",
         density: 7850.0,
         wall: 0.0005,
-        words: &["metal", "steel", "iron", "chrome", "brass", "copper", "aluminium", "aluminum", "tin", "zinc"],
+        words: &["metal", "steel", "iron", "chrome", "brass", "copper", "aluminium", "aluminum", "tin", "zinc"], // spelling: allow (a file named the British way)
     },
     Material { name: "plastic", density: 950.0, wall: 0.002, words: &["plastic", "pvc", "vinyl", "acrylic", "nylon"] },
     Material { name: "glass", density: 2500.0, wall: 0.002, words: &["glass", "mirror", "window", "pane"] },
@@ -82,7 +82,7 @@ pub(crate) const MATERIALS: &[Material] = &[
         wall: 0.0005,
         words: &["paper", "cardboard", "carton", "card", "newspaper"],
     },
-    Material { name: "rubber", density: 1200.0, wall: 0.005, words: &["rubber", "tyre", "tire", "tires", "tyres"] },
+    Material { name: "rubber", density: 1200.0, wall: 0.005, words: &["rubber", "tyre", "tire", "tires", "tyres"] }, // spelling: allow (a file named the British way)
     Material { name: "leather", density: 900.0, wall: 0.002, words: &["leather"] },
 ];
 

@@ -406,7 +406,7 @@ size has not been measured use the usual fitted-size estimate. Normal-size mode 
 
 A model's page shows its **measured views** under its color bar: one picture with a 3/4 view, then flat front,
 right, back, left and top views, all at one scale over a metric grid that starts at the floor under the middle of
-the model (10 cm squares, bolder every 50 cm, for anything up to a few metres; finer or coarser for smaller or
+the model (10 cm squares, bolder every 50 cm, for anything up to a few meters; finer or coarser for smaller or
 bigger things), labeled with its width, height, depth and grid. They're drawn by the server the first time they're
 asked for and kept as a conversion, so an agent can judge a model's shape and size without opening it (`get_asset`
 with `include_views` over MCP, or `GET /api/assets/{id}/measured`).

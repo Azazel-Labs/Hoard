@@ -1,8 +1,8 @@
 //! The measured view strip: one picture an agent can read a model's size and shape from without opening it. Six
 //! panels side by side: a 3/4 view, then flat (orthographic) front, right, back, left and top views, all five at one scale
 //! over one grid, so a length in one is the same length in the others. The grid starts at the model's floor under the
-//! middle of its footprint (10 cm squares, a bolder line every 50 cm, for anything up to a few metres; centimetres
-//! or metres for the very small or large), and the floor line is drawn dark in the side views. Labels name each
+//! middle of its footprint (10 cm squares, a bolder line every 50 cm, for anything up to a few meters; centimeters
+//! or meters for the very small or large), and the floor line is drawn dark in the side views. Labels name each
 //! view, the model's size and the grid.
 //!
 //! Front is +Z (glTF's forward), so the right side is seen from +X and the top has the front at the bottom.
@@ -20,7 +20,7 @@ const FILL: f32 = 0.86;
 /// The fewest grid squares across a panel: the grid is the coarsest step that still gives this many (so between 4 and
 /// 40 lines, 10 cm squares for anything from about 40 cm to 4 m across).
 const MIN_SQUARES: f32 = 4.0;
-/// Grid steps to choose from, in metres.
+/// Grid steps to choose from, in meters.
 const STEPS: [f32; 5] = [0.01, 0.1, 1.0, 10.0, 100.0];
 /// Every this many grid lines one is bolder.
 const MAJOR_EVERY: i64 = 5;
@@ -32,21 +32,21 @@ const FLOOR: Rgba<u8> = Rgba([64, 64, 70, 255]);
 const DIVIDER: Rgba<u8> = Rgba([150, 150, 156, 255]);
 const INK: Rgba<u8> = Rgba([40, 40, 46, 255]);
 
-/// What the strip measured, in the model's own metres (Y up, front +Z).
+/// What the strip measured, in the model's own meters (Y up, front +Z).
 #[derive(Debug, Clone, PartialEq)]
 pub struct Measured {
     /// Width (x), height (y) and depth (z).
     pub size: [f32; 3],
     pub min: [f32; 3],
     pub max: [f32; 3],
-    /// The grid's square, in metres (a bolder line every five).
+    /// The grid's square, in meters (a bolder line every five).
     pub grid_m: f32,
     /// The separate things the file holds (see [`Renderer::render_measured_file`]), when there's more than one.
     pub objects: Vec<Object>,
-    /// How much room the model's material takes, in cubic metres, when its surface is closed (so it has an inside
+    /// How much room the model's material takes, in cubic meters, when its surface is closed (so it has an inside
     /// to measure); `None` for a surface with holes or no thickness, whose volume means nothing.
     pub volume_m3: Option<f32>,
-    /// The area of its surface, in square metres, each face counted once.
+    /// The area of its surface, in square meters, each face counted once.
     pub area_m2: f32,
 }
 
@@ -91,8 +91,8 @@ struct Side {
 }
 
 impl Side {
-    /// The flat camera for this side: seen from far off along `from`, aimed at `middle`, `half` metres each way from
-    /// it in view, for a model `radius` metres round. The light comes from up and to the right of the camera.
+    /// The flat camera for this side: seen from far off along `from`, aimed at `middle`, `half` meters each way from
+    /// it in view, for a model `radius` meters round. The light comes from up and to the right of the camera.
     fn camera(&self, middle: Vec3, radius: f32, half: f32) -> (Globals, Vec3) {
         let right = self.up.cross(self.from).normalize();
         let eye = middle + self.from * radius * 3.0;
@@ -240,7 +240,7 @@ impl Renderer {
     }
 }
 
-/// The grid's square for a panel `span` metres across: the coarsest of [`STEPS`] that fits [`MIN_SQUARES`].
+/// The grid's square for a panel `span` meters across: the coarsest of [`STEPS`] that fits [`MIN_SQUARES`].
 fn grid_step(span: f32) -> f32 {
     STEPS.iter().rev().copied().find(|s| span / s >= MIN_SQUARES).unwrap_or(STEPS[0])
 }
@@ -339,7 +339,7 @@ fn extent(draws: &[Draw]) -> Option<(Vec3, Vec3)> {
     (lo.is_finite() && hi.is_finite()).then_some((lo, hi))
 }
 
-/// A length as a person writes it: whole centimetres under 10 m (tenths under 2 cm), metres above.
+/// A length as a person writes it: whole centimeters under 10 m (tenths under 2 cm), meters above.
 fn length(m: f32) -> String {
     if m >= 10.0 {
         let s = format!("{m:.2}");
@@ -356,19 +356,19 @@ fn length(m: f32) -> String {
 struct Plane {
     /// The panel's left edge in the strip.
     x0: u32,
-    /// The panel's middle, in metres from the grid's start, across and up.
+    /// The panel's middle, in meters from the grid's start, across and up.
     across: f32,
     up: f32,
-    /// Half the panel's side, in metres.
+    /// Half the panel's side, in meters.
     half: f32,
-    /// Pixels per metre.
+    /// Pixels per meter.
     px: f32,
 }
 
 impl Plane {
     fn grid(&self, img: &mut RgbaImage, step: f32, floor: bool) {
         let cell = CELL as f32;
-        // Metres from the grid's start to a pixel column or row, and back.
+        // Meters from the grid's start to a pixel column or row, and back.
         let col = |m: f32| ((m - (self.across - self.half)) * self.px).round() as i64;
         let row = |m: f32| ((self.up + self.half - m) * self.px).round() as i64;
         let (left, right) = (self.across - self.half, self.across + self.half);
@@ -559,7 +559,7 @@ mod tests {
         assert!(light(&back, mid, top) > light(&back, mid, bottom) + 10.0, "back: top not brighter than bottom");
     }
 
-    /// A closed box `size` metres each way with its low corner at `at`, its faces wound outward, or inward when
+    /// A closed box `size` meters each way with its low corner at `at`, its faces wound outward, or inward when
     /// `inside_out`.
     fn closed_box(at: Vec3, size: f32, inside_out: bool) -> Draw {
         let corner = |i: u32| {
@@ -599,7 +599,7 @@ mod tests {
         assert!((area - 6.0).abs() < 1e-4);
         let (far, _) = solid_volume(&[closed_box(Vec3::splat(500.0), 1.0, false)]);
         assert!((far.unwrap() - 1.0).abs() < 1e-3, "{far:?}");
-        // Two boxes, one wound inside out: two cubic metres, not none.
+        // Two boxes, one wound inside out: two cubic meters, not none.
         let (two, _) =
             solid_volume(&[closed_box(Vec3::ZERO, 1.0, false), closed_box(Vec3::new(3.0, 0.0, 0.0), 1.0, true)]);
         assert!((two.unwrap() - 2.0).abs() < 1e-3, "{two:?}");
@@ -661,7 +661,7 @@ mod tests {
     }
 
     #[test]
-    fn the_grid_is_ten_centimetres_for_furniture_and_steps_for_the_small_and_large() {
+    fn the_grid_is_ten_centimeters_for_furniture_and_steps_for_the_small_and_large() {
         assert_eq!(grid_step(0.1), 0.01, "an apple");
         assert_eq!(grid_step(0.48), 0.1, "a cup");
         assert_eq!(grid_step(2.6), 0.1, "a dumpster");

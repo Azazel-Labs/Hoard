@@ -428,7 +428,7 @@ fn material_names(path: &std::path::Path, ext: &str) -> Vec<String> {
     .unwrap_or_default()
 }
 
-/// Millimetres are as fine as a size is worth giving.
+/// Millimeters are as fine as a size is worth giving.
 fn round(v: [f32; 3]) -> [f64; 3] {
     v.map(|x| (f64::from(x) * 1000.0).round() / 1000.0)
 }

@@ -12,7 +12,7 @@ pub(super) fn tool_list(may_change: bool) -> Value {
         {
             "name": "get_asset",
             "title": "Get asset details",
-            "description": "Everything known about one asset: metadata (size, duration, poly count…), tags with their source, linked dependencies (textures, buffers, materials, animation clips), what uses it, identical copies elsewhere, near copies (the same picture, sound or model at another size, rate or format, the best of them marked), and URLs. For a model, include_views also returns its measured view strip as a picture: a 3/4 view and flat front, right, back, left and top views over a metric grid, with its size in metres in meta.measured (and, for a file holding several separate things, each one's name and size in meta.measured.objects, any of which object draws alone), so you can judge its shape and size without opening it.",
+            "description": "Everything known about one asset: metadata (size, duration, poly count…), tags with their source, linked dependencies (textures, buffers, materials, animation clips), what uses it, identical copies elsewhere, near copies (the same picture, sound or model at another size, rate or format, the best of them marked), and URLs. For a model, include_views also returns its measured view strip as a picture: a 3/4 view and flat front, right, back, left and top views over a metric grid, with its size in meters in meta.measured (and, for a file holding several separate things, each one's name and size in meta.measured.objects, any of which object draws alone), so you can judge its shape and size without opening it.",
             "inputSchema": {
                 "type": "object",
                 "properties": {

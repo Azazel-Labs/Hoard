@@ -8064,6 +8064,14 @@ Fab"""
 source = "Got it"
 translation = "확인"
 
+[messages.news-hoardignore-body]
+source = "Put a .hoardignore file in a pack’s folder, written like a .gitignore, and Hoard leaves the files it lists out of the library. They stay where they are."
+translation = "팩 폴더에 .gitignore처럼 작성한 .hoardignore 파일을 두면, Hoard가 거기에 적힌 파일을 라이브러리에서 제외합니다. 파일은 그 자리에 그대로 있습니다."
+
+[messages.news-hoardignore-title]
+source = "Leave files out of a pack"
+translation = "팩에서 파일 제외하기"
+
 [messages.news-look-again]
 source = "Look again"
 translation = "다시 보기"

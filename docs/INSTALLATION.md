@@ -68,6 +68,11 @@ it and drop a pack onto the portal. More locations come later, from **Settings â
   disk that isn't mounted, and its packs are kept. A pack whose folder is missing is kept for three days, with its
   tags and notes, in case the folder comes back. A folder renamed keeps its pack, found by the files it holds. Anything you delete for good from a watched pack stays deleted when
   the folder is rescanned, even though its files are still there.
+- **Leaving files out.** A `.hoardignore` file in a pack's folder (or any folder in it) lists files Hoard shouldn't
+  index, one pattern a line, read like a `.gitignore`: `views/` leaves out every folder named `views`, `/renders/*.png`
+  the PNGs in that one folder, `**/*.tmp` every `.tmp` file, and `!` brings one back. They stay where they are, so
+  whatever else uses them keeps working; their assets go at the next scan, and an edited `.hoardignore` is noticed
+  like a new file. It works in uploaded packs too.
 
 A location is any folder the server can see, so in Docker, mount it into the container first.
 

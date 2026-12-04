@@ -8073,6 +8073,14 @@ Fab"""
 source = "Got it"
 translation = "รับทราบ"
 
+[messages.news-hoardignore-body]
+source = "Put a .hoardignore file in a pack’s folder, written like a .gitignore, and Hoard leaves the files it lists out of the library. They stay where they are."
+translation = "วางไฟล์ .hoardignore ในโฟลเดอร์ของแพ็ก โดยเขียนแบบเดียวกับ .gitignore แล้ว Hoard จะไม่นำไฟล์ที่ระบุไว้เข้าคลัง ไฟล์ยังอยู่ที่เดิม"
+
+[messages.news-hoardignore-title]
+source = "Leave files out of a pack"
+translation = "เว้นไฟล์ออกจากแพ็ก"
+
 [messages.news-look-again]
 source = "Look again"
 translation = "ดูอีกครั้ง"

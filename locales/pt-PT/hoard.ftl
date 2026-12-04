@@ -4022,3 +4022,5 @@ https-proxy = Um proxy ou túnel fornece HTTPS a este navegador.
 https-server = HTTPS do Hoard
 unreal-browser-link = Ligação de transferência do ZIP da Epic
 unreal-browser-help = Se a Epic exigir uma verificação no navegador, copie a ligação de transferência do ZIP para Linux no respetivo site. A ligação não é guardada.
+news-hoardignore-title = Deixe ficheiros fora de um pacote
+news-hoardignore-body = Coloque um ficheiro .hoardignore na pasta de um pacote, escrito como um .gitignore, e o Hoard deixa fora da biblioteca os ficheiros que ele indica. Ficam onde estão.

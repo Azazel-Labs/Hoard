@@ -3721,3 +3721,5 @@ https-proxy = 代理伺服器或通道為此瀏覽器提供 HTTPS。
 https-server = Hoard 的 HTTPS
 unreal-browser-link = Epic ZIP 下載連結
 unreal-browser-help = 如果 Epic 要求瀏覽器驗證，請從其網站複製 Linux ZIP 下載連結。此連結不會被儲存。
+news-hoardignore-title = 將檔案排除在素材包之外
+news-hoardignore-body = 在素材包的資料夾裡放一個寫法同 .gitignore 的 .hoardignore 檔案，Hoard 就不會把其中列出的檔案收進素材庫。檔案仍留在原處。

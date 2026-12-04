@@ -3747,3 +3747,5 @@ https-proxy = Proksi atau terowongan menyediakan HTTPS untuk browser ini.
 https-server = HTTPS Hoard
 unreal-browser-link = Tautan unduhan ZIP Epic
 unreal-browser-help = Jika Epic meminta pemeriksaan browser, salin tautan unduhan ZIP Linux dari situsnya. Tautan tidak disimpan.
+news-hoardignore-title = Kecualikan file dari paket
+news-hoardignore-body = Taruh file .hoardignore di folder paket, ditulis seperti .gitignore, dan Hoard tidak memasukkan file yang tercantum di dalamnya ke pustaka. File tetap di tempatnya.

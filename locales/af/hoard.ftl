@@ -4006,3 +4006,5 @@ https-proxy = ’n Instaanbediener of tonnel verskaf HTTPS vir hierdie blaaier.
 https-server = Hoard se HTTPS
 unreal-browser-link = Epic ZIP-aflaaiskakel
 unreal-browser-help = As Epic ’n blaaierkontrole vereis, kopieer die Linux ZIP-aflaaiskakel vanaf sy webwerf. Die skakel word nie gestoor nie.
+news-hoardignore-title = Laat lêers uit ’n pak weg
+news-hoardignore-body = Sit ’n .hoardignore-lêer in ’n pak se gids, geskryf soos ’n .gitignore, en Hoard laat die lêers wat dit noem uit die biblioteek weg. Hulle bly waar hulle is.

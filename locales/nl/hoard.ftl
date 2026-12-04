@@ -4011,3 +4011,5 @@ https-proxy = Een proxy of tunnel biedt HTTPS voor deze browser.
 https-server = HTTPS van Hoard
 unreal-browser-link = Epic ZIP-downloadlink
 unreal-browser-help = Als Epic een browsercontrole vereist, kopieer dan de downloadlink voor het Linux ZIP-bestand van de website. De link wordt niet opgeslagen.
+news-hoardignore-title = Bestanden buiten een pakket laten
+news-hoardignore-body = Zet een .hoardignore-bestand in de map van een pakket, geschreven als een .gitignore, en Hoard laat de bestanden die erin staan buiten de bibliotheek. Ze blijven waar ze zijn.

@@ -3682,3 +3682,5 @@ https-proxy = 프록시 또는 터널이 이 브라우저에 HTTPS를 제공합�
 https-server = Hoard의 HTTPS
 unreal-browser-link = Epic ZIP 다운로드 링크
 unreal-browser-help = Epic에서 브라우저 확인을 요구하면 Epic 웹사이트에서 Linux ZIP 다운로드 링크를 복사하세요. 링크는 저장되지 않습니다.
+news-hoardignore-title = 팩에서 파일 제외하기
+news-hoardignore-body = 팩 폴더에 .gitignore처럼 작성한 .hoardignore 파일을 두면, Hoard가 거기에 적힌 파일을 라이브러리에서 제외합니다. 파일은 그 자리에 그대로 있습니다.

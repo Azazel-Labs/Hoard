@@ -41,6 +41,11 @@ export const NEWS: NewThing[] = [
     title: () => t('news-quicky-access-title'), body: () => t('news-quicky-access-body'),
     crumb: settingsCrumb(() => t('settings-page-account')),
   },
+  {
+    id: 'hoardignore', date: '2026-12-04', where: { packs: true },
+    title: () => t('news-hoardignore-title'), body: () => t('news-hoardignore-body'),
+    crumb: () => [t('app-packs')],
+  },
   ...(import.meta.env.MODE === 'demo' ? [] : [{
     id: 'store-import', date: '2026-12-01', need: 'admin', where: { settings: 'adding' },
     title: () => t('news-store-import-title'), body: () => t('news-store-import-body'),

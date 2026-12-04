@@ -4098,3 +4098,5 @@ https-proxy = Välityspalvelin tai tunneli tarjoaa HTTPS-yhteyden tälle selaime
 https-server = Hoardin HTTPS
 unreal-browser-link = Epicin ZIP-latauslinkki
 unreal-browser-help = Jos Epic vaatii selaintarkistuksen, kopioi Linuxin ZIP-latauslinkki sen verkkosivulta. Linkkiä ei tallenneta.
+news-hoardignore-title = Jätä tiedostoja paketin ulkopuolelle
+news-hoardignore-body = Lisää paketin kansioon .hoardignore-tiedosto, kirjoitettuna kuten .gitignore, niin Hoard jättää siinä luetellut tiedostot pois kirjastosta. Ne pysyvät paikallaan.

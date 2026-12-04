@@ -4171,3 +4171,5 @@ https-proxy = Прокси или тунел обезбеђује HTTPS за о�
 https-server = Hoard HTTPS
 unreal-browser-link = Веза за преузимање Epic ZIP-а
 unreal-browser-help = Ако Epic захтева проверу у прегледачу, копирајте везу за преузимање Linux ZIP-а са његовог сајта. Веза се не чува.
+news-hoardignore-title = Изоставите датотеке из пакета
+news-hoardignore-body = Ставите датотеку .hoardignore у фасциклу пакета, написану као .gitignore, и Hoard ће изоставити из библиотеке датотеке које она наводи. Оне остају где јесу.

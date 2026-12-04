@@ -3718,3 +3718,5 @@ https-proxy = พร็อกซีหรือทันเนลให้บร
 https-server = HTTPS ของ Hoard
 unreal-browser-link = ลิงก์ดาวน์โหลด ZIP ของ Epic
 unreal-browser-help = หาก Epic ต้องการการตรวจสอบผ่านเบราว์เซอร์ ให้คัดลอกลิงก์ดาวน์โหลด ZIP สำหรับ Linux จากเว็บไซต์ของ Epic ลิงก์จะไม่ถูกบันทึก
+news-hoardignore-title = เว้นไฟล์ออกจากแพ็ก
+news-hoardignore-body = วางไฟล์ .hoardignore ในโฟลเดอร์ของแพ็ก โดยเขียนแบบเดียวกับ .gitignore แล้ว Hoard จะไม่นำไฟล์ที่ระบุไว้เข้าคลัง ไฟล์ยังอยู่ที่เดิม

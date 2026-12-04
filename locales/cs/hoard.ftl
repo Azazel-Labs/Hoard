@@ -4294,3 +4294,5 @@ https-proxy = HTTPS pro tento prohlížeč zajišťuje proxy nebo tunel.
 https-server = HTTPS v Hoardu
 unreal-browser-link = Odkaz ke stažení ZIP od Epicu
 unreal-browser-help = Pokud Epic vyžaduje kontrolu v prohlížeči, zkopírujte z jeho webu odkaz ke stažení ZIP pro Linux. Odkaz se neukládá.
+news-hoardignore-title = Vynechte soubory z balíčku
+news-hoardignore-body = Vložte do složky balíčku soubor .hoardignore, psaný jako .gitignore, a Hoard soubory v něm uvedené do knihovny nezařadí. Zůstanou, kde jsou.

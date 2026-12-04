@@ -3809,3 +3809,5 @@ https-proxy = Egy proxy vagy alagút biztosítja a HTTPS-t ennek a böngészőne
 https-server = A Hoard HTTPS-e
 unreal-browser-link = Epic ZIP-letöltési hivatkozás
 unreal-browser-help = Ha az Epic böngészős ellenőrzést kér, másold ki a Linux ZIP-letöltési hivatkozását a webhelyéről. A hivatkozást nem mentjük.
+news-hoardignore-title = Fájlok kihagyása egy csomagból
+news-hoardignore-body = Tegyen egy .hoardignore fájlt a csomag mappájába, .gitignore módjára megírva, és a Hoard kihagyja a könyvtárból a benne felsorolt fájlokat. Azok a helyükön maradnak.

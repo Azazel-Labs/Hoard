@@ -13,7 +13,9 @@ use anyhow::{Context, Result};
 use super::{ext_of, workers};
 
 mod archives;
+mod ignore;
 use archives::{Format, Joined};
+pub(crate) use ignore::FILE as IGNORE_FILE;
 
 const MAX_ARCHIVE_DEPTH: u32 = 3;
 /// Clean a client- or archive-supplied relative path. Returns `None` for anything that could escape
@@ -133,11 +135,15 @@ fn walk_files(dir: &Path, out: &mut Vec<PathBuf>) -> Result<()> {
     Ok(())
 }
 
-/// Every file under a pack's root but junk (OS litter, VCS folders); Unity sidecars are still in.
+/// Every file under a pack's root but junk (OS litter, VCS folders) and what its `.hoardignore` files leave out;
+/// Unity sidecars are still in.
 pub(super) fn listed(root: &Path) -> Result<Vec<PathBuf>> {
     let mut files = Vec::new();
     walk_files(root, &mut files)?;
     files.retain(|f| !is_junk(&rel_of(root, f)));
+    // What the pack's own `.hoardignore` files leave out.
+    let ignore = ignore::Ignore::read(root, &files);
+    files.retain(|f| !ignore.ignores(&rel_of(root, f)));
     Ok(files)
 }
 

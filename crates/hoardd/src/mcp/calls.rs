@@ -31,6 +31,9 @@ fn asset_urls(base: &str, a: &hoard_core::Asset) -> Value {
     if a.derivatives.iter().any(|d| d == "glb") {
         urls["converted_glb"] = json!(format!("{base}/api/assets/{}/derivative/glb", a.id));
     }
+    if a.kind == hoard_core::AssetKind::Model {
+        urls["measured_views"] = json!(format!("{base}/api/assets/{}/measured", a.id));
+    }
     // The original WAV/PNG recovered from inside an Unreal package (search hits only carry the meta flag).
     if let Some(ext) = a.meta.get("source_ext").and_then(|v| v.as_str()) {
         urls[format!("recovered_{ext}")] = json!(format!("{base}/api/assets/{}/derivative/source?download=1", a.id));
@@ -59,6 +62,22 @@ pub(super) fn summarize(base: &str, a: &hoard_core::Asset) -> Value {
 pub(super) const PREVIEWS_KEY: &str = "__previews";
 /// Internal key for a contact sheet (base64 PNG) sent as an image content block.
 pub(super) const SHEET_KEY: &str = "__sheet";
+/// Internal key for a model's measured view strip, `{ "name", "hash" }`, sent as a caption and an image block.
+pub(super) const MEASURED_KEY: &str = "__measured";
+
+/// A model's measured view strip as MCP content: a caption saying how to read it, then the picture.
+pub(super) async fn measured_blocks(state: &AppState, wanted: &Value) -> Vec<Value> {
+    let (Some(name), Some(hash)) = (wanted["name"].as_str(), wanted["hash"].as_str()) else { return Vec::new() };
+    let Ok(bytes) = state.blobs.read_all(hash).await else { return Vec::new() };
+    vec![
+        json!({ "type": "text", "text": format!(
+            "Measured views of {name}: a 3/4 view, then flat front (+Z), right (+X), back, left and top views (front at the \
+             bottom), all at one scale over a grid that starts at the floor under the middle of the footprint; the \
+             grid square and the size are written on it, and are in the asset's `measured` facts."
+        ) }),
+        json!({ "type": "image", "data": base64::engine::general_purpose::STANDARD.encode(&bytes), "mimeType": "image/webp" }),
+    ]
+}
 const MAX_PREVIEWS: usize = 8;
 
 /// Inline thumbnails as MCP image content, each preceded by a caption naming the asset.

@@ -139,6 +139,11 @@ pub(crate) fn get_asset(conn: &Connection, id: &str) -> Result<Option<Asset>> {
     asset.rejected_tags = stmt.query_map([&asset.id], |r| r.get(0))?.collect::<rusqlite::Result<_>>()?;
     if asset.kind == AssetKind::Model {
         asset.facing = Some(asset_facing(conn, &asset.id, &asset.pack_id)?).filter(|f| !f.is_upright());
+        // Made as it's read, so a person's material, weight or front shows at once.
+        let physical = crate::physical::facts(&asset.meta, &asset.fields);
+        if let Some(meta) = asset.meta.as_object_mut() {
+            meta.insert("physical".into(), physical);
+        }
     }
     let mut stmt = conn.prepare(
         "SELECT a.id, a.name, a.pack_id, p.name, a.path FROM assets a JOIN packs p ON p.id = a.pack_id

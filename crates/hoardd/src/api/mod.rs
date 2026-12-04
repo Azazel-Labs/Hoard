@@ -25,6 +25,7 @@ mod collections;
 mod convert;
 mod files;
 mod github;
+pub(crate) mod measured;
 mod packs;
 mod settings;
 mod site;
@@ -183,6 +184,20 @@ pub(crate) fn operations() -> Vec<Operation> {
         Reader.get("/api/assets/{id}/derivative/{kind}", files::asset_derivative).named(
             "get_asset_derivative",
             "A file made from an asset, by its kind (a model's preview, a sound's waveform, and so on).",
+        ),
+        Reader.get("/api/assets/{id}/measured", measured::asset_measured).named(
+            "get_asset_measured",
+            "A model's measured view strip (WebP): a 3/4 view, then flat front, right, back, left and top views at one scale \
+             over a metric grid that starts at the floor under the middle of its footprint (10 cm squares, bolder every \
+             50 cm, for things up to a few metres), labeled with the model's width, height and depth. Front is +Z, so \
+             the right side is seen from +X. Drawn the first time it's asked for; its numbers are then in the asset's \
+             `measured` facts.",
+        ),
+        Reader.get("/api/assets/{id}/front", measured::asset_front).named(
+            "get_asset_front",
+            "A model's flat front view alone (WebP), as its measured view strip shows it: the side set as its front \
+             (the `front` field), or +Z. For seeing many models from the front at once, where one facing the wrong \
+             way stands out.",
         ),
         Reader.get("/api/assets/{id}/original", files::asset_original).named(
             "get_asset_original",

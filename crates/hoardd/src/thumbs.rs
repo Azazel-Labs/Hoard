@@ -29,7 +29,11 @@ use crate::{AppState, db};
 /// Which drawing of each kind's thumbnail is current, for the kinds whose drawing was fixed since thumbnails were
 /// kept with it; [`FIRST`] for the rest. One more for a kind whenever a fix changes how its thumbnails are drawn:
 /// those drawn before are drawn again in the background.
-pub(crate) const DRAWN: &[(&str, i64)] = &[];
+/// - model 2: textures are drawn where glTF's `KHR_texture_transform` puts them (repeated, offset, turned), every
+///   surface catches the room's light the same way in every view, normal maps are drawn, and a surface marked
+///   see-through (`BLEND`) is drawn solid where it is solid, the rest back to front, so a model no longer shows its
+///   own inside through it.
+pub(crate) const DRAWN: &[(&str, i64)] = &[("model", 2)];
 /// The drawing of every thumbnail made before they were kept with theirs.
 pub(crate) const FIRST: i64 = 1;
 
@@ -591,6 +595,9 @@ mod tests {
         assert_eq!(now, (128, 60));
         let star: i64 = c.query_row("SELECT rev FROM thumb_drawing WHERE kind = '*'", [], |r| r.get(0)).unwrap();
         assert_eq!(star, FIRST);
-        assert_eq!(drawn("model"), FIRST);
+        assert_eq!(drawn("audio"), FIRST);
+        let model: i64 = c.query_row("SELECT rev FROM thumb_drawing WHERE kind = 'model'", [], |r| r.get(0)).unwrap();
+        assert_eq!(model, drawn("model"));
+        assert!(drawn("model") > FIRST);
     }
 }

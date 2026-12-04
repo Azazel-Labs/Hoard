@@ -1309,4 +1309,9 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
      );
      CREATE INDEX token_claims_owner ON token_claims(created_by);
      CREATE INDEX token_claims_expiry ON token_claims(expires_at);",
+    // 116: a surface marked see-through (glTF's `BLEND`) that nothing on can be (a solid color, a texture with no
+    // clear texel) is drawn solid, by the browser's viewer and the server alike: drawn see-through it hid nothing
+    // behind it, so a box showed its own inside through its walls. A model's thumbnail a browser drew gives way to
+    // the server's drawing, and a browser draws it again when it's next shown.
+    "UPDATE assets SET thumb_source = NULL WHERE kind = 'model' AND thumb_source = 'browser';",
 ];

@@ -649,7 +649,8 @@ fn takes_drawn_by_a_browser_get_their_files_picture_back() {
            ('walk', 'p1', 'h3', 'hero@Walk.glb', 'Walk', 'glb', 'animation', '{\"take_of\":\"hero\"}', 'served', NULL, 'x', 'x');",
     )
     .unwrap();
-    migrate(&mut conn, &dir.path().join("backups"), MIGRATIONS).unwrap();
+    // Up to this step: a later one gives every model's browser drawing way (see the test after this one).
+    migrate(&mut conn, &dir.path().join("backups"), &MIGRATIONS[..=reset]).unwrap();
     let thumb = |id: &str| -> (Option<String>, Option<String>) {
         conn.query_row("SELECT thumb_hash, thumb_source FROM assets WHERE id = ?1", [id], |r| {
             Ok((r.get(0)?, r.get(1)?))
@@ -659,6 +660,30 @@ fn takes_drawn_by_a_browser_get_their_files_picture_back() {
     assert_eq!(thumb("kick"), (Some("hero-pic".into()), None));
     assert_eq!(thumb("walk"), (Some("served".into()), None));
     assert_eq!(thumb("hero"), (Some("hero-pic".into()), Some("browser".into())));
+}
+
+/// A model's thumbnail a browser drew gives way to the server's drawing (which draws a wrongly see-through surface
+/// solid); other kinds' keep theirs.
+#[test]
+fn models_drawn_by_a_browser_are_drawn_again() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut conn = baseline_db(dir.path());
+    let step = MIGRATIONS.iter().position(|m| m.contains("WHERE kind = 'model' AND thumb_source = 'browser'")).unwrap();
+    migrate(&mut conn, &dir.path().join("backups"), &MIGRATIONS[..step]).unwrap();
+    conn.execute_batch(
+        "PRAGMA foreign_keys = OFF;
+         INSERT INTO assets (id, pack_id, blob_hash, path, name, ext, kind, meta, thumb_hash, thumb_source,
+                             created_at, updated_at) VALUES
+           ('box', 'p1', 'h1', 'box.glb', 'box', 'glb', 'model', '{}', 'box-pic', 'browser', 'x', 'x'),
+           ('fx', 'p1', 'h2', 'fx.json', 'fx', 'json', 'animation', '{}', 'fx-pic', 'browser', 'x', 'x');",
+    )
+    .unwrap();
+    migrate(&mut conn, &dir.path().join("backups"), MIGRATIONS).unwrap();
+    let source = |id: &str| -> Option<String> {
+        conn.query_row("SELECT thumb_source FROM assets WHERE id = ?1", [id], |r| r.get(0)).unwrap()
+    };
+    assert_eq!(source("box"), None);
+    assert_eq!(source("fx"), Some("browser".into()));
 }
 
 #[test]

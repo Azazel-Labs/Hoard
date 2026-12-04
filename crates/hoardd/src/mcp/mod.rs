@@ -23,8 +23,8 @@ use serde_json::{Value, json};
 
 use crate::{AppState, db};
 use calls::{
-    PREVIEWS_KEY, SHEET_KEY, check_call, credits_call, preview_blocks, search_call, str_arg, str_list, summarize,
-    tagging_call,
+    MEASURED_KEY, PREVIEWS_KEY, SHEET_KEY, check_call, credits_call, measured_blocks, preview_blocks, search_call,
+    str_arg, str_list, summarize, tagging_call,
 };
 use sound_tools::sounds_call;
 use tools::{CHANGES, tool_list};
@@ -174,6 +174,7 @@ async fn handle(State(state): State<AppState>, headers: HeaderMap, body: String)
                     }
                     let previews = value.as_object_mut().and_then(|o| o.remove(PREVIEWS_KEY));
                     let sheet = value.as_object_mut().and_then(|o| o.remove(SHEET_KEY));
+                    let measured = value.as_object_mut().and_then(|o| o.remove(MEASURED_KEY));
                     let mut content = vec![
                         json!({ "type": "text", "text": serde_json::to_string_pretty(&value).unwrap_or_default() }),
                     ];
@@ -182,6 +183,9 @@ async fn handle(State(state): State<AppState>, headers: HeaderMap, body: String)
                     }
                     if let Some(Value::String(png)) = sheet {
                         content.push(json!({ "type": "image", "data": png, "mimeType": "image/png" }));
+                    }
+                    if let Some(m) = measured {
+                        content.extend(measured_blocks(&state, &m).await);
                     }
                     rpc_result(
                         &id,
@@ -249,6 +253,29 @@ impl<E: std::fmt::Display> From<E> for ToolError {
     }
 }
 
+/// A model's measured view strip added to its `get_asset` answer (drawn now if it hasn't been), with the numbers it
+/// measured in its facts; or why it couldn't be.
+async fn with_views(state: &AppState, a: &hoard_core::Asset, args: &Value, v: &mut Value) {
+    let object = str_arg(args, "object");
+    match crate::api::measured::strip(state, &a.id, object.as_deref()).await {
+        Ok(hash) => {
+            let id = a.id.clone();
+            if let Ok(Some(m)) = db::call(&state.pool, move |c| {
+                Ok(c.query_row("SELECT json_extract(meta, '$.measured') FROM assets WHERE id = ?1", [&id], |r| {
+                    r.get::<_, Option<String>>(0)
+                })?)
+            })
+            .await
+            {
+                v["meta"]["measured"] = serde_json::from_str(&m).unwrap_or(Value::Null);
+            }
+            let name = object.map_or_else(|| a.name.clone(), |o| format!("{o} in {}", a.name));
+            v[MEASURED_KEY] = json!({ "name": name, "hash": hash });
+        }
+        Err(e) => v["measured_views_error"] = json!(format!("{:#}", e.err)),
+    }
+}
+
 async fn call_tool(
     state: &AppState,
     who: &crate::auth::Who,
@@ -290,6 +317,11 @@ async fn call_tool(
             }
             if !a.palette.is_empty() {
                 v["colors"] = json!(a.palette);
+            }
+            if a.kind == hoard_core::AssetKind::Model
+                && args.get("include_views").and_then(Value::as_bool) == Some(true)
+            {
+                with_views(state, &a, &args, &mut v).await;
             }
             Ok(v)
         }

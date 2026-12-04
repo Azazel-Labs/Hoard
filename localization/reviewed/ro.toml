@@ -1112,6 +1112,10 @@ translation = "Uitați această căutare"
 source = "Forget the saved search { $name }"
 translation = "Uitați căutarea salvată { $name }"
 
+[messages.app-fronts-title]
+source = "Show models from the front, to spot ones facing the wrong way"
+translation = "Arată modelele din față, ca să le vezi pe cele întoarse greșit"
+
 [messages.app-home]
 source = "Back to the library"
 translation = "Înapoi la bibliotecă"
@@ -7736,6 +7740,74 @@ translation = "Acest material nu a putut fi afișat: { $error }"
 [messages.material-up-to]
 source = "up to { $size }"
 translation = "până la { $size }"
+
+[messages.measured-alt]
+source = "The model from six directions over a metric grid: 3/4, front, right, back, left and top"
+translation = "Modelul din șase direcții peste o grilă metrică: 3/4, față, dreapta, spate, stânga și de sus"
+
+[messages.measured-estimated]
+source = "Estimated: { $how }"
+translation = "Estimat: { $how }"
+
+[messages.measured-failed]
+source = "The measured views couldn't be drawn for this model."
+translation = "Vederile măsurate nu au putut fi desenate pentru acest model."
+
+[messages.measured-front]
+source = "Front"
+translation = "Față"
+
+[messages.measured-front-file]
+source = "As the file has it (+z)"
+translation = "Cum o are fișierul (+z)"
+
+[messages.measured-front-saved]
+source = "Front saved. The views turn to match."
+translation = "Fața a fost salvată. Vederile se rotesc corespunzător."
+
+[messages.measured-front-set]
+source = "The file's { $side } side, set by hand"
+translation = "Partea { $side } a fișierului, aleasă de mână"
+
+[messages.measured-guessed]
+source = "Guessed from { $how }"
+translation = "Ghicit din { $how }"
+
+[messages.measured-heading]
+source = "Measured views"
+translation = "Vederi măsurate"
+
+[messages.measured-is-front]
+source = "The front"
+translation = "Fața"
+
+[messages.measured-make-front]
+source = "This is the front"
+translation = "Aceasta este fața"
+
+[messages.measured-material]
+source = "Material"
+translation = "Material"
+
+[messages.measured-piece]
+source = "Piece"
+translation = "Piesă"
+
+[messages.measured-unknown]
+source = "Not known"
+translation = "Necunoscut"
+
+[messages.measured-weight]
+source = "Weight"
+translation = "Greutate"
+
+[messages.measured-weight-after-views]
+source = "Worked out once the measured views are drawn"
+translation = "Se calculează după ce vederile măsurate sunt desenate"
+
+[messages.measured-whole-file]
+source = "The whole file"
+translation = "Tot fișierul"
 
 [messages.model-animation]
 source = "Animation"

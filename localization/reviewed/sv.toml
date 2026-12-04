@@ -1088,6 +1088,10 @@ translation = "Glöm den här sökningen"
 source = "Forget the saved search { $name }"
 translation = "Glöm den sparade sökningen { $name }"
 
+[messages.app-fronts-title]
+source = "Show models from the front, to spot ones facing the wrong way"
+translation = "Visa modeller framifrån för att hitta dem som är vända åt fel håll"
+
 [messages.app-home]
 source = "Back to the library"
 translation = "Tillbaka till biblioteket"
@@ -7633,6 +7637,74 @@ translation = "Kunde inte visa materialet: { $error }"
 [messages.material-up-to]
 source = "up to { $size }"
 translation = "upp till { $size }"
+
+[messages.measured-alt]
+source = "The model from six directions over a metric grid: 3/4, front, right, back, left and top"
+translation = "Modellen från sex håll över ett metriskt rutnät: 3/4, framifrån, höger, bakifrån, vänster och ovanifrån"
+
+[messages.measured-estimated]
+source = "Estimated: { $how }"
+translation = "Uppskattat: { $how }"
+
+[messages.measured-failed]
+source = "The measured views couldn't be drawn for this model."
+translation = "De uppmätta vyerna kunde inte ritas för den här modellen."
+
+[messages.measured-front]
+source = "Front"
+translation = "Framsida"
+
+[messages.measured-front-file]
+source = "As the file has it (+z)"
+translation = "Som filen har den (+z)"
+
+[messages.measured-front-saved]
+source = "Front saved. The views turn to match."
+translation = "Framsidan sparad. Vyerna vrids efter den."
+
+[messages.measured-front-set]
+source = "The file's { $side } side, set by hand"
+translation = "Filens { $side }-sida, satt för hand"
+
+[messages.measured-guessed]
+source = "Guessed from { $how }"
+translation = "Gissat utifrån { $how }"
+
+[messages.measured-heading]
+source = "Measured views"
+translation = "Uppmätta vyer"
+
+[messages.measured-is-front]
+source = "The front"
+translation = "Framsidan"
+
+[messages.measured-make-front]
+source = "This is the front"
+translation = "Det här är framsidan"
+
+[messages.measured-material]
+source = "Material"
+translation = "Material"
+
+[messages.measured-piece]
+source = "Piece"
+translation = "Del"
+
+[messages.measured-unknown]
+source = "Not known"
+translation = "Okänt"
+
+[messages.measured-weight]
+source = "Weight"
+translation = "Vikt"
+
+[messages.measured-weight-after-views]
+source = "Worked out once the measured views are drawn"
+translation = "Räknas ut när de uppmätta vyerna har ritats"
+
+[messages.measured-whole-file]
+source = "The whole file"
+translation = "Hela filen"
 
 [messages.model-animation]
 source = "Animation"

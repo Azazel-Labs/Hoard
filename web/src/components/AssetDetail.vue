@@ -10,6 +10,7 @@ import { playableUrl } from '../player'
 import AssetLinks from './AssetLinks.vue'
 import AssetDescriptions from './AssetDescriptions.vue'
 import AssetFields from './AssetFields.vue'
+import MeasuredViews from './MeasuredViews.vue'
 import TagInput from './TagInput.vue'
 import AssetHistory from './AssetHistory.vue'
 import AssetOrigin from './AssetOrigin.vue'
@@ -651,6 +652,8 @@ onBeforeUnmount(() => unswipe())
         {{ t('asset-more-like-this') }}
       </button>
     </div>
+
+    <MeasuredViews v-if="isModel" :asset="asset" :editor="editor" :save="patch" @updated="(a) => emit('updated', a)" />
     </div>
 
     <div class="infocol">

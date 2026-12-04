@@ -1107,6 +1107,10 @@ translation = "Zapomenout toto hledání"
 source = "Forget the saved search { $name }"
 translation = "Zapomenout uložené hledání { $name }"
 
+[messages.app-fronts-title]
+source = "Show models from the front, to spot ones facing the wrong way"
+translation = "Zobrazit modely zepředu a najít ty, které jsou otočené špatně"
+
 [messages.app-home]
 source = "Back to the library"
 translation = "Zpět do knihovny"
@@ -7736,6 +7740,74 @@ translation = "Tento materiál se nepodařilo zobrazit: { $error }"
 [messages.material-up-to]
 source = "up to { $size }"
 translation = "až { $size }"
+
+[messages.measured-alt]
+source = "The model from six directions over a metric grid: 3/4, front, right, back, left and top"
+translation = "Model ze šesti směrů nad metrickou mřížkou: 3/4, zepředu, zprava, zezadu, zleva a shora"
+
+[messages.measured-estimated]
+source = "Estimated: { $how }"
+translation = "Odhad: { $how }"
+
+[messages.measured-failed]
+source = "The measured views couldn't be drawn for this model."
+translation = "Změřené pohledy tohoto modelu se nepodařilo vykreslit."
+
+[messages.measured-front]
+source = "Front"
+translation = "Přední strana"
+
+[messages.measured-front-file]
+source = "As the file has it (+z)"
+translation = "Jak je v souboru (+z)"
+
+[messages.measured-front-saved]
+source = "Front saved. The views turn to match."
+translation = "Přední strana uložena. Pohledy se otočí."
+
+[messages.measured-front-set]
+source = "The file's { $side } side, set by hand"
+translation = "Strana { $side } souboru, nastavená ručně"
+
+[messages.measured-guessed]
+source = "Guessed from { $how }"
+translation = "Odhadnuto z { $how }"
+
+[messages.measured-heading]
+source = "Measured views"
+translation = "Změřené pohledy"
+
+[messages.measured-is-front]
+source = "The front"
+translation = "Přední strana"
+
+[messages.measured-make-front]
+source = "This is the front"
+translation = "Tohle je přední strana"
+
+[messages.measured-material]
+source = "Material"
+translation = "Materiál"
+
+[messages.measured-piece]
+source = "Piece"
+translation = "Díl"
+
+[messages.measured-unknown]
+source = "Not known"
+translation = "Neznámé"
+
+[messages.measured-weight]
+source = "Weight"
+translation = "Hmotnost"
+
+[messages.measured-weight-after-views]
+source = "Worked out once the measured views are drawn"
+translation = "Spočítá se, až se vykreslí změřené pohledy"
+
+[messages.measured-whole-file]
+source = "The whole file"
+translation = "Celý soubor"
 
 [messages.model-animation]
 source = "Animation"

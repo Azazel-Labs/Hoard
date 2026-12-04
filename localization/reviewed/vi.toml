@@ -1055,6 +1055,10 @@ translation = "Quên tìm kiếm này"
 source = "Forget the saved search { $name }"
 translation = "Quên tìm kiếm đã lưu { $name }"
 
+[messages.app-fronts-title]
+source = "Show models from the front, to spot ones facing the wrong way"
+translation = "Hiện mô hình từ phía trước để tìm những cái quay sai hướng"
+
 [messages.app-home]
 source = "Back to the library"
 translation = "Quay lại thư viện"
@@ -7445,6 +7449,74 @@ translation = "Không thể hiển thị vật liệu này: { $error }"
 [messages.material-up-to]
 source = "up to { $size }"
 translation = "tối đa { $size }"
+
+[messages.measured-alt]
+source = "The model from six directions over a metric grid: 3/4, front, right, back, left and top"
+translation = "Mô hình từ sáu hướng trên lưới mét: 3/4, trước, phải, sau, trái và trên"
+
+[messages.measured-estimated]
+source = "Estimated: { $how }"
+translation = "Ước tính: { $how }"
+
+[messages.measured-failed]
+source = "The measured views couldn't be drawn for this model."
+translation = "Không thể vẽ hình chiếu có kích thước cho mô hình này."
+
+[messages.measured-front]
+source = "Front"
+translation = "Mặt trước"
+
+[messages.measured-front-file]
+source = "As the file has it (+z)"
+translation = "Như trong tệp (+z)"
+
+[messages.measured-front-saved]
+source = "Front saved. The views turn to match."
+translation = "Đã lưu mặt trước. Các hình chiếu xoay theo."
+
+[messages.measured-front-set]
+source = "The file's { $side } side, set by hand"
+translation = "Mặt { $side } của tệp, đặt thủ công"
+
+[messages.measured-guessed]
+source = "Guessed from { $how }"
+translation = "Đoán từ { $how }"
+
+[messages.measured-heading]
+source = "Measured views"
+translation = "Hình chiếu có kích thước"
+
+[messages.measured-is-front]
+source = "The front"
+translation = "Mặt trước"
+
+[messages.measured-make-front]
+source = "This is the front"
+translation = "Đây là mặt trước"
+
+[messages.measured-material]
+source = "Material"
+translation = "Vật liệu"
+
+[messages.measured-piece]
+source = "Piece"
+translation = "Phần"
+
+[messages.measured-unknown]
+source = "Not known"
+translation = "Không rõ"
+
+[messages.measured-weight]
+source = "Weight"
+translation = "Khối lượng"
+
+[messages.measured-weight-after-views]
+source = "Worked out once the measured views are drawn"
+translation = "Được tính khi các hình chiếu có kích thước đã vẽ xong"
+
+[messages.measured-whole-file]
+source = "The whole file"
+translation = "Toàn bộ tệp"
 
 [messages.model-animation]
 source = "Animation"

@@ -1096,6 +1096,10 @@ translation = "Ξεχάστε αυτή την αναζήτηση"
 source = "Forget the saved search { $name }"
 translation = "Ξεχάστε την αποθηκευμένη αναζήτηση { $name }"
 
+[messages.app-fronts-title]
+source = "Show models from the front, to spot ones facing the wrong way"
+translation = "Εμφάνιση μοντέλων από μπροστά, για να εντοπίσετε όσα κοιτούν λάθος πλευρά"
+
 [messages.app-home]
 source = "Back to the library"
 translation = "Πίσω στη βιβλιοθήκη"
@@ -7662,6 +7666,74 @@ translation = "Δεν ήταν δυνατή η εμφάνιση αυτού το�
 [messages.material-up-to]
 source = "up to { $size }"
 translation = "έως { $size }"
+
+[messages.measured-alt]
+source = "The model from six directions over a metric grid: 3/4, front, right, back, left and top"
+translation = "Το μοντέλο από έξι κατευθύνσεις πάνω σε μετρικό κάνναβο: 3/4, μπροστά, δεξιά, πίσω, αριστερά και από πάνω"
+
+[messages.measured-estimated]
+source = "Estimated: { $how }"
+translation = "Εκτίμηση: { $how }"
+
+[messages.measured-failed]
+source = "The measured views couldn't be drawn for this model."
+translation = "Δεν ήταν δυνατό να σχεδιαστούν οι μετρημένες όψεις για αυτό το μοντέλο."
+
+[messages.measured-front]
+source = "Front"
+translation = "Μπροστινή πλευρά"
+
+[messages.measured-front-file]
+source = "As the file has it (+z)"
+translation = "Όπως το έχει το αρχείο (+z)"
+
+[messages.measured-front-saved]
+source = "Front saved. The views turn to match."
+translation = "Η μπροστινή πλευρά αποθηκεύτηκε. Οι όψεις περιστρέφονται ανάλογα."
+
+[messages.measured-front-set]
+source = "The file's { $side } side, set by hand"
+translation = "Η πλευρά { $side } του αρχείου, ορισμένη με το χέρι"
+
+[messages.measured-guessed]
+source = "Guessed from { $how }"
+translation = "Εκτίμηση από { $how }"
+
+[messages.measured-heading]
+source = "Measured views"
+translation = "Μετρημένες όψεις"
+
+[messages.measured-is-front]
+source = "The front"
+translation = "Η μπροστινή πλευρά"
+
+[messages.measured-make-front]
+source = "This is the front"
+translation = "Αυτή είναι η μπροστινή πλευρά"
+
+[messages.measured-material]
+source = "Material"
+translation = "Υλικό"
+
+[messages.measured-piece]
+source = "Piece"
+translation = "Κομμάτι"
+
+[messages.measured-unknown]
+source = "Not known"
+translation = "Άγνωστο"
+
+[messages.measured-weight]
+source = "Weight"
+translation = "Βάρος"
+
+[messages.measured-weight-after-views]
+source = "Worked out once the measured views are drawn"
+translation = "Υπολογίζεται μόλις σχεδιαστούν οι μετρημένες όψεις"
+
+[messages.measured-whole-file]
+source = "The whole file"
+translation = "Όλο το αρχείο"
 
 [messages.model-animation]
 source = "Animation"

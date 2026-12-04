@@ -1088,6 +1088,10 @@ translation = "Unohda tämä haku"
 source = "Forget the saved search { $name }"
 translation = "Unohda tallennettu haku { $name }"
 
+[messages.app-fronts-title]
+source = "Show models from the front, to spot ones facing the wrong way"
+translation = "Näytä mallit edestä, niin väärin päin olevat erottuvat"
+
 [messages.app-home]
 source = "Back to the library"
 translation = "Takaisin kirjastoon"
@@ -7653,6 +7657,74 @@ translation = "Materiaalia ei voitu näyttää: { $error }"
 [messages.material-up-to]
 source = "up to { $size }"
 translation = "enintään { $size }"
+
+[messages.measured-alt]
+source = "The model from six directions over a metric grid: 3/4, front, right, back, left and top"
+translation = "Malli kuudesta suunnasta metrisen ruudukon päällä: 3/4, edestä, oikealta, takaa, vasemmalta ja ylhäältä"
+
+[messages.measured-estimated]
+source = "Estimated: { $how }"
+translation = "Arvio: { $how }"
+
+[messages.measured-failed]
+source = "The measured views couldn't be drawn for this model."
+translation = "Tämän mallin mitattuja näkymiä ei voitu piirtää."
+
+[messages.measured-front]
+source = "Front"
+translation = "Etupuoli"
+
+[messages.measured-front-file]
+source = "As the file has it (+z)"
+translation = "Kuten tiedostossa (+z)"
+
+[messages.measured-front-saved]
+source = "Front saved. The views turn to match."
+translation = "Etupuoli tallennettu. Näkymät kääntyvät sen mukaan."
+
+[messages.measured-front-set]
+source = "The file's { $side } side, set by hand"
+translation = "Tiedoston { $side }-puoli, asetettu käsin"
+
+[messages.measured-guessed]
+source = "Guessed from { $how }"
+translation = "Arvattu: { $how }"
+
+[messages.measured-heading]
+source = "Measured views"
+translation = "Mitatut näkymät"
+
+[messages.measured-is-front]
+source = "The front"
+translation = "Etupuoli"
+
+[messages.measured-make-front]
+source = "This is the front"
+translation = "Tämä on etupuoli"
+
+[messages.measured-material]
+source = "Material"
+translation = "Materiaali"
+
+[messages.measured-piece]
+source = "Piece"
+translation = "Osa"
+
+[messages.measured-unknown]
+source = "Not known"
+translation = "Ei tiedossa"
+
+[messages.measured-weight]
+source = "Weight"
+translation = "Paino"
+
+[messages.measured-weight-after-views]
+source = "Worked out once the measured views are drawn"
+translation = "Lasketaan, kun mitatut näkymät on piirretty"
+
+[messages.measured-whole-file]
+source = "The whole file"
+translation = "Koko tiedosto"
 
 [messages.model-animation]
 source = "Animation"

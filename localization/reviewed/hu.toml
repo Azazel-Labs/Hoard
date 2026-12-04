@@ -1068,6 +1068,10 @@ translation = "Keresés elfelejtése"
 source = "Forget the saved search { $name }"
 translation = "Mentett keresés elfelejtése: { $name }"
 
+[messages.app-fronts-title]
+source = "Show models from the front, to spot ones facing the wrong way"
+translation = "Modellek elölről, hogy kiderüljön, melyik néz rossz irányba"
+
 [messages.app-home]
 source = "Back to the library"
 translation = "Vissza a könyvtárhoz"
@@ -7515,6 +7519,74 @@ translation = "Nem sikerült megjeleníteni ezt az anyagot: { $error }"
 [messages.material-up-to]
 source = "up to { $size }"
 translation = "legfeljebb { $size }"
+
+[messages.measured-alt]
+source = "The model from six directions over a metric grid: 3/4, front, right, back, left and top"
+translation = "A modell hat irányból, metrikus rács fölött: 3/4, elölről, jobbról, hátulról, balról és felülről"
+
+[messages.measured-estimated]
+source = "Estimated: { $how }"
+translation = "Becsült: { $how }"
+
+[messages.measured-failed]
+source = "The measured views couldn't be drawn for this model."
+translation = "A modell mért nézeteit nem sikerült megrajzolni."
+
+[messages.measured-front]
+source = "Front"
+translation = "Eleje"
+
+[messages.measured-front-file]
+source = "As the file has it (+z)"
+translation = "Ahogy a fájlban van (+z)"
+
+[messages.measured-front-saved]
+source = "Front saved. The views turn to match."
+translation = "Az eleje mentve. A nézetek ehhez fordulnak."
+
+[messages.measured-front-set]
+source = "The file's { $side } side, set by hand"
+translation = "A fájl { $side } oldala, kézzel beállítva"
+
+[messages.measured-guessed]
+source = "Guessed from { $how }"
+translation = "Becslés ebből: { $how }"
+
+[messages.measured-heading]
+source = "Measured views"
+translation = "Mért nézetek"
+
+[messages.measured-is-front]
+source = "The front"
+translation = "Az eleje"
+
+[messages.measured-make-front]
+source = "This is the front"
+translation = "Ez az eleje"
+
+[messages.measured-material]
+source = "Material"
+translation = "Anyag"
+
+[messages.measured-piece]
+source = "Piece"
+translation = "Darab"
+
+[messages.measured-unknown]
+source = "Not known"
+translation = "Nem ismert"
+
+[messages.measured-weight]
+source = "Weight"
+translation = "Tömeg"
+
+[messages.measured-weight-after-views]
+source = "Worked out once the measured views are drawn"
+translation = "Akkor számolódik ki, amikor a mért nézetek elkészülnek"
+
+[messages.measured-whole-file]
+source = "The whole file"
+translation = "A teljes fájl"
 
 [messages.model-animation]
 source = "Animation"

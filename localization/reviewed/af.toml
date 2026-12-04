@@ -1088,6 +1088,10 @@ translation = "Vergeet hierdie soektog"
 source = "Forget the saved search { $name }"
 translation = "Vergeet die gestoorde soektog { $name }"
 
+[messages.app-fronts-title]
+source = "Show models from the front, to spot ones facing the wrong way"
+translation = "Wys modelle van voor, om dié wat verkeerd kyk raak te sien"
+
 [messages.app-home]
 source = "Back to the library"
 translation = "Terug na die biblioteek"
@@ -7633,6 +7637,74 @@ translation = "Kon nie hierdie materiaal wys nie: { $error }"
 [messages.material-up-to]
 source = "up to { $size }"
 translation = "tot { $size }"
+
+[messages.measured-alt]
+source = "The model from six directions over a metric grid: 3/4, front, right, back, left and top"
+translation = "Die model uit ses rigtings oor 'n metriese rooster: 3/4, voor, regs, agter, links en bo"
+
+[messages.measured-estimated]
+source = "Estimated: { $how }"
+translation = "Geskat: { $how }"
+
+[messages.measured-failed]
+source = "The measured views couldn't be drawn for this model."
+translation = "Die gemete aansigte kon nie vir hierdie model geteken word nie."
+
+[messages.measured-front]
+source = "Front"
+translation = "Voorkant"
+
+[messages.measured-front-file]
+source = "As the file has it (+z)"
+translation = "Soos die lêer dit het (+z)"
+
+[messages.measured-front-saved]
+source = "Front saved. The views turn to match."
+translation = "Voorkant gestoor. Die aansigte draai om te pas."
+
+[messages.measured-front-set]
+source = "The file's { $side } side, set by hand"
+translation = "Die lêer se { $side }-kant, met die hand gestel"
+
+[messages.measured-guessed]
+source = "Guessed from { $how }"
+translation = "Geraai uit { $how }"
+
+[messages.measured-heading]
+source = "Measured views"
+translation = "Gemete aansigte"
+
+[messages.measured-is-front]
+source = "The front"
+translation = "Die voorkant"
+
+[messages.measured-make-front]
+source = "This is the front"
+translation = "Dit is die voorkant"
+
+[messages.measured-material]
+source = "Material"
+translation = "Materiaal"
+
+[messages.measured-piece]
+source = "Piece"
+translation = "Stuk"
+
+[messages.measured-unknown]
+source = "Not known"
+translation = "Nie bekend nie"
+
+[messages.measured-weight]
+source = "Weight"
+translation = "Gewig"
+
+[messages.measured-weight-after-views]
+source = "Worked out once the measured views are drawn"
+translation = "Word uitgewerk sodra die gemete aansigte geteken is"
+
+[messages.measured-whole-file]
+source = "The whole file"
+translation = "Die hele lêer"
 
 [messages.model-animation]
 source = "Animation"

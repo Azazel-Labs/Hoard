@@ -1052,6 +1052,10 @@ translation = "ลืมการค้นหานี้"
 source = "Forget the saved search { $name }"
 translation = "ลืมการค้นหาที่บันทึกไว้ { $name }"
 
+[messages.app-fronts-title]
+source = "Show models from the front, to spot ones facing the wrong way"
+translation = "แสดงโมเดลจากด้านหน้า เพื่อหาอันที่หันผิดทาง"
+
 [messages.app-home]
 source = "Back to the library"
 translation = "กลับไปที่คลัง"
@@ -7445,6 +7449,74 @@ translation = "แสดงแมทีเรียลนี้ไม่ได�
 [messages.material-up-to]
 source = "up to { $size }"
 translation = "สูงสุด { $size }"
+
+[messages.measured-alt]
+source = "The model from six directions over a metric grid: 3/4, front, right, back, left and top"
+translation = "โมเดลจากหกทิศทางบนตารางเมตริก: 3/4 หน้า ขวา หลัง ซ้าย และบน"
+
+[messages.measured-estimated]
+source = "Estimated: { $how }"
+translation = "ประมาณ: { $how }"
+
+[messages.measured-failed]
+source = "The measured views couldn't be drawn for this model."
+translation = "ไม่สามารถวาดมุมมองที่วัดขนาดของโมเดลนี้ได้"
+
+[messages.measured-front]
+source = "Front"
+translation = "ด้านหน้า"
+
+[messages.measured-front-file]
+source = "As the file has it (+z)"
+translation = "ตามที่ไฟล์กำหนด (+z)"
+
+[messages.measured-front-saved]
+source = "Front saved. The views turn to match."
+translation = "บันทึกด้านหน้าแล้ว มุมมองจะหมุนตาม"
+
+[messages.measured-front-set]
+source = "The file's { $side } side, set by hand"
+translation = "ด้าน { $side } ของไฟล์ ตั้งค่าเอง"
+
+[messages.measured-guessed]
+source = "Guessed from { $how }"
+translation = "เดาจาก { $how }"
+
+[messages.measured-heading]
+source = "Measured views"
+translation = "มุมมองที่วัดขนาด"
+
+[messages.measured-is-front]
+source = "The front"
+translation = "ด้านหน้า"
+
+[messages.measured-make-front]
+source = "This is the front"
+translation = "นี่คือด้านหน้า"
+
+[messages.measured-material]
+source = "Material"
+translation = "วัสดุ"
+
+[messages.measured-piece]
+source = "Piece"
+translation = "ชิ้นส่วน"
+
+[messages.measured-unknown]
+source = "Not known"
+translation = "ไม่ทราบ"
+
+[messages.measured-weight]
+source = "Weight"
+translation = "น้ำหนัก"
+
+[messages.measured-weight-after-views]
+source = "Worked out once the measured views are drawn"
+translation = "คำนวณเมื่อวาดมุมมองที่วัดขนาดแล้ว"
+
+[messages.measured-whole-file]
+source = "The whole file"
+translation = "ทั้งไฟล์"
 
 [messages.model-animation]
 source = "Animation"

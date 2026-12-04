@@ -1088,6 +1088,10 @@ translation = "Glem dette søket"
 source = "Forget the saved search { $name }"
 translation = "Glem det lagrede søket { $name }"
 
+[messages.app-fronts-title]
+source = "Show models from the front, to spot ones facing the wrong way"
+translation = "Vis modeller forfra for å finne dem som vender feil vei"
+
 [messages.app-home]
 source = "Back to the library"
 translation = "Tilbake til biblioteket"
@@ -7633,6 +7637,74 @@ translation = "Kunne ikke vise dette materialet: { $error }"
 [messages.material-up-to]
 source = "up to { $size }"
 translation = "opptil { $size }"
+
+[messages.measured-alt]
+source = "The model from six directions over a metric grid: 3/4, front, right, back, left and top"
+translation = "Modellen fra seks retninger over et metrisk rutenett: 3/4, forfra, høyre, bakfra, venstre og ovenfra"
+
+[messages.measured-estimated]
+source = "Estimated: { $how }"
+translation = "Anslått: { $how }"
+
+[messages.measured-failed]
+source = "The measured views couldn't be drawn for this model."
+translation = "De målte visningene kunne ikke tegnes for denne modellen."
+
+[messages.measured-front]
+source = "Front"
+translation = "Forside"
+
+[messages.measured-front-file]
+source = "As the file has it (+z)"
+translation = "Slik filen har den (+z)"
+
+[messages.measured-front-saved]
+source = "Front saved. The views turn to match."
+translation = "Forside lagret. Visningene snur seg etter den."
+
+[messages.measured-front-set]
+source = "The file's { $side } side, set by hand"
+translation = "Filens { $side }-side, satt for hånd"
+
+[messages.measured-guessed]
+source = "Guessed from { $how }"
+translation = "Gjettet ut fra { $how }"
+
+[messages.measured-heading]
+source = "Measured views"
+translation = "Målte visninger"
+
+[messages.measured-is-front]
+source = "The front"
+translation = "Forsiden"
+
+[messages.measured-make-front]
+source = "This is the front"
+translation = "Dette er forsiden"
+
+[messages.measured-material]
+source = "Material"
+translation = "Materiale"
+
+[messages.measured-piece]
+source = "Piece"
+translation = "Del"
+
+[messages.measured-unknown]
+source = "Not known"
+translation = "Ukjent"
+
+[messages.measured-weight]
+source = "Weight"
+translation = "Vekt"
+
+[messages.measured-weight-after-views]
+source = "Worked out once the measured views are drawn"
+translation = "Regnes ut når de målte visningene er tegnet"
+
+[messages.measured-whole-file]
+source = "The whole file"
+translation = "Hele filen"
 
 [messages.model-animation]
 source = "Animation"

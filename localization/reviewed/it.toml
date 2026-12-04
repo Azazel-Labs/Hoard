@@ -1088,6 +1088,10 @@ translation = "Dimentica questa ricerca"
 source = "Forget the saved search { $name }"
 translation = "Dimentica la ricerca salvata { $name }"
 
+[messages.app-fronts-title]
+source = "Show models from the front, to spot ones facing the wrong way"
+translation = "Mostra i modelli di fronte, per trovare quelli girati nel verso sbagliato"
+
 [messages.app-home]
 source = "Back to the library"
 translation = "Torna alla libreria"
@@ -7644,6 +7648,74 @@ translation = "Impossibile mostrare questo materiale: { $error }"
 [messages.material-up-to]
 source = "up to { $size }"
 translation = "fino a { $size }"
+
+[messages.measured-alt]
+source = "The model from six directions over a metric grid: 3/4, front, right, back, left and top"
+translation = "Il modello da sei direzioni su una griglia metrica: 3/4, fronte, destra, retro, sinistra e dall'alto"
+
+[messages.measured-estimated]
+source = "Estimated: { $how }"
+translation = "Stimato: { $how }"
+
+[messages.measured-failed]
+source = "The measured views couldn't be drawn for this model."
+translation = "Non è stato possibile disegnare le viste misurate di questo modello."
+
+[messages.measured-front]
+source = "Front"
+translation = "Fronte"
+
+[messages.measured-front-file]
+source = "As the file has it (+z)"
+translation = "Come nel file (+z)"
+
+[messages.measured-front-saved]
+source = "Front saved. The views turn to match."
+translation = "Fronte salvato. Le viste ruotano di conseguenza."
+
+[messages.measured-front-set]
+source = "The file's { $side } side, set by hand"
+translation = "Il lato { $side } del file, scelto a mano"
+
+[messages.measured-guessed]
+source = "Guessed from { $how }"
+translation = "Dedotto da { $how }"
+
+[messages.measured-heading]
+source = "Measured views"
+translation = "Viste misurate"
+
+[messages.measured-is-front]
+source = "The front"
+translation = "Il fronte"
+
+[messages.measured-make-front]
+source = "This is the front"
+translation = "Questo è il fronte"
+
+[messages.measured-material]
+source = "Material"
+translation = "Materiale"
+
+[messages.measured-piece]
+source = "Piece"
+translation = "Pezzo"
+
+[messages.measured-unknown]
+source = "Not known"
+translation = "Sconosciuto"
+
+[messages.measured-weight]
+source = "Weight"
+translation = "Peso"
+
+[messages.measured-weight-after-views]
+source = "Worked out once the measured views are drawn"
+translation = "Si calcola quando le viste misurate sono disegnate"
+
+[messages.measured-whole-file]
+source = "The whole file"
+translation = "Tutto il file"
 
 [messages.model-animation]
 source = "Animation"

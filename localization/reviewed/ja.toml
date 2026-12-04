@@ -1052,6 +1052,10 @@ translation = "この検索を忘れる"
 source = "Forget the saved search { $name }"
 translation = "保存した検索 { $name } を忘れる"
 
+[messages.app-fronts-title]
+source = "Show models from the front, to spot ones facing the wrong way"
+translation = "モデルを正面から表示して、向きが間違っているものを見つける"
+
 [messages.app-home]
 source = "Back to the library"
 translation = "ライブラリに戻る"
@@ -7459,6 +7463,74 @@ translation = "このマテリアルを表示できませんでした: { $error 
 [messages.material-up-to]
 source = "up to { $size }"
 translation = "最大 { $size }"
+
+[messages.measured-alt]
+source = "The model from six directions over a metric grid: 3/4, front, right, back, left and top"
+translation = "メートル単位のグリッド上で 6 方向から見たモデル: 3/4、正面、右、背面、左、上"
+
+[messages.measured-estimated]
+source = "Estimated: { $how }"
+translation = "推定: { $how }"
+
+[messages.measured-failed]
+source = "The measured views couldn't be drawn for this model."
+translation = "このモデルの計測ビューを描けませんでした。"
+
+[messages.measured-front]
+source = "Front"
+translation = "正面"
+
+[messages.measured-front-file]
+source = "As the file has it (+z)"
+translation = "ファイルのまま (+z)"
+
+[messages.measured-front-saved]
+source = "Front saved. The views turn to match."
+translation = "正面を保存しました。ビューがそれに合わせて回転します。"
+
+[messages.measured-front-set]
+source = "The file's { $side } side, set by hand"
+translation = "ファイルの { $side } 側（手動で設定）"
+
+[messages.measured-guessed]
+source = "Guessed from { $how }"
+translation = "{ $how } から推測"
+
+[messages.measured-heading]
+source = "Measured views"
+translation = "計測ビュー"
+
+[messages.measured-is-front]
+source = "The front"
+translation = "正面"
+
+[messages.measured-make-front]
+source = "This is the front"
+translation = "これが正面"
+
+[messages.measured-material]
+source = "Material"
+translation = "素材"
+
+[messages.measured-piece]
+source = "Piece"
+translation = "パーツ"
+
+[messages.measured-unknown]
+source = "Not known"
+translation = "不明"
+
+[messages.measured-weight]
+source = "Weight"
+translation = "重さ"
+
+[messages.measured-weight-after-views]
+source = "Worked out once the measured views are drawn"
+translation = "計測ビューを描いた後に算出します"
+
+[messages.measured-whole-file]
+source = "The whole file"
+translation = "ファイル全体"
 
 [messages.model-animation]
 source = "Animation"

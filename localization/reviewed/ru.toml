@@ -1118,6 +1118,10 @@ translation = "Забыть этот поиск"
 source = "Forget the saved search { $name }"
 translation = "Забыть сохранённый поиск { $name }"
 
+[messages.app-fronts-title]
+source = "Show models from the front, to spot ones facing the wrong way"
+translation = "Показать модели спереди, чтобы найти повёрнутые не в ту сторону"
+
 [messages.app-home]
 source = "Back to the library"
 translation = "Назад в библиотеку"
@@ -7775,6 +7779,74 @@ translation = "Не удалось показать этот материал: {
 [messages.material-up-to]
 source = "up to { $size }"
 translation = "до { $size }"
+
+[messages.measured-alt]
+source = "The model from six directions over a metric grid: 3/4, front, right, back, left and top"
+translation = "Модель с шести сторон на метрической сетке: 3/4, спереди, справа, сзади, слева и сверху"
+
+[messages.measured-estimated]
+source = "Estimated: { $how }"
+translation = "Оценка: { $how }"
+
+[messages.measured-failed]
+source = "The measured views couldn't be drawn for this model."
+translation = "Не удалось отрисовать измеренные виды этой модели."
+
+[messages.measured-front]
+source = "Front"
+translation = "Перед"
+
+[messages.measured-front-file]
+source = "As the file has it (+z)"
+translation = "Как в файле (+z)"
+
+[messages.measured-front-saved]
+source = "Front saved. The views turn to match."
+translation = "Перед сохранён. Виды повернутся соответственно."
+
+[messages.measured-front-set]
+source = "The file's { $side } side, set by hand"
+translation = "Сторона { $side } файла, задана вручную"
+
+[messages.measured-guessed]
+source = "Guessed from { $how }"
+translation = "Угадано по { $how }"
+
+[messages.measured-heading]
+source = "Measured views"
+translation = "Измеренные виды"
+
+[messages.measured-is-front]
+source = "The front"
+translation = "Перед"
+
+[messages.measured-make-front]
+source = "This is the front"
+translation = "Это перед"
+
+[messages.measured-material]
+source = "Material"
+translation = "Материал"
+
+[messages.measured-piece]
+source = "Piece"
+translation = "Часть"
+
+[messages.measured-unknown]
+source = "Not known"
+translation = "Неизвестно"
+
+[messages.measured-weight]
+source = "Weight"
+translation = "Вес"
+
+[messages.measured-weight-after-views]
+source = "Worked out once the measured views are drawn"
+translation = "Рассчитывается после отрисовки измеренных видов"
+
+[messages.measured-whole-file]
+source = "The whole file"
+translation = "Весь файл"
 
 [messages.model-animation]
 source = "Animation"

@@ -1055,6 +1055,10 @@ translation = "忘记此搜索"
 source = "Forget the saved search { $name }"
 translation = "忘记已保存的搜索 { $name }"
 
+[messages.app-fronts-title]
+source = "Show models from the front, to spot ones facing the wrong way"
+translation = "从正面显示模型，找出朝向错误的模型"
+
 [messages.app-home]
 source = "Back to the library"
 translation = "返回资源库"
@@ -7459,6 +7463,74 @@ translation = "无法显示此材质：{ $error }"
 [messages.material-up-to]
 source = "up to { $size }"
 translation = "最大 { $size }"
+
+[messages.measured-alt]
+source = "The model from six directions over a metric grid: 3/4, front, right, back, left and top"
+translation = "在公制网格上从六个方向看模型：3/4、正面、右侧、背面、左侧和顶部"
+
+[messages.measured-estimated]
+source = "Estimated: { $how }"
+translation = "估算：{ $how }"
+
+[messages.measured-failed]
+source = "The measured views couldn't be drawn for this model."
+translation = "无法为此模型绘制测量视图。"
+
+[messages.measured-front]
+source = "Front"
+translation = "正面"
+
+[messages.measured-front-file]
+source = "As the file has it (+z)"
+translation = "按文件原样 (+z)"
+
+[messages.measured-front-saved]
+source = "Front saved. The views turn to match."
+translation = "已保存正面。视图会随之旋转。"
+
+[messages.measured-front-set]
+source = "The file's { $side } side, set by hand"
+translation = "文件的 { $side } 面，手动设置"
+
+[messages.measured-guessed]
+source = "Guessed from { $how }"
+translation = "根据 { $how } 推测"
+
+[messages.measured-heading]
+source = "Measured views"
+translation = "测量视图"
+
+[messages.measured-is-front]
+source = "The front"
+translation = "正面"
+
+[messages.measured-make-front]
+source = "This is the front"
+translation = "这是正面"
+
+[messages.measured-material]
+source = "Material"
+translation = "材质"
+
+[messages.measured-piece]
+source = "Piece"
+translation = "部件"
+
+[messages.measured-unknown]
+source = "Not known"
+translation = "未知"
+
+[messages.measured-weight]
+source = "Weight"
+translation = "重量"
+
+[messages.measured-weight-after-views]
+source = "Worked out once the measured views are drawn"
+translation = "绘制测量视图后计算"
+
+[messages.measured-whole-file]
+source = "The whole file"
+translation = "整个文件"
 
 [messages.model-animation]
 source = "Animation"

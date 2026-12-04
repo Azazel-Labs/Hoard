@@ -1092,6 +1092,10 @@ translation = "Заборави ову претрагу"
 source = "Forget the saved search { $name }"
 translation = "Заборави сачувану претрагу { $name }"
 
+[messages.app-fronts-title]
+source = "Show models from the front, to spot ones facing the wrong way"
+translation = "Прикажи моделе спреда, да уочиш оне окренуте на погрешну страну"
+
 [messages.app-home]
 source = "Back to the library"
 translation = "Назад у библиотеку"
@@ -7687,6 +7691,74 @@ translation = "Није могуће приказати овај материј�
 [messages.material-up-to]
 source = "up to { $size }"
 translation = "до { $size }"
+
+[messages.measured-alt]
+source = "The model from six directions over a metric grid: 3/4, front, right, back, left and top"
+translation = "Модел из шест праваца преко метричке мреже: 3/4, спреда, здесна, отпозади, слева и одозго"
+
+[messages.measured-estimated]
+source = "Estimated: { $how }"
+translation = "Процена: { $how }"
+
+[messages.measured-failed]
+source = "The measured views couldn't be drawn for this model."
+translation = "Измерени погледи овог модела нису могли да се нацртају."
+
+[messages.measured-front]
+source = "Front"
+translation = "Предња страна"
+
+[messages.measured-front-file]
+source = "As the file has it (+z)"
+translation = "Како је у датотеци (+z)"
+
+[messages.measured-front-saved]
+source = "Front saved. The views turn to match."
+translation = "Предња страна је сачувана. Погледи се окрећу у складу с тим."
+
+[messages.measured-front-set]
+source = "The file's { $side } side, set by hand"
+translation = "Страна { $side } датотеке, подешена ручно"
+
+[messages.measured-guessed]
+source = "Guessed from { $how }"
+translation = "Погођено на основу { $how }"
+
+[messages.measured-heading]
+source = "Measured views"
+translation = "Измерени погледи"
+
+[messages.measured-is-front]
+source = "The front"
+translation = "Предња страна"
+
+[messages.measured-make-front]
+source = "This is the front"
+translation = "Ово је предња страна"
+
+[messages.measured-material]
+source = "Material"
+translation = "Материјал"
+
+[messages.measured-piece]
+source = "Piece"
+translation = "Део"
+
+[messages.measured-unknown]
+source = "Not known"
+translation = "Непознато"
+
+[messages.measured-weight]
+source = "Weight"
+translation = "Тежина"
+
+[messages.measured-weight-after-views]
+source = "Worked out once the measured views are drawn"
+translation = "Израчунава се кад се измерени погледи нацртају"
+
+[messages.measured-whole-file]
+source = "The whole file"
+translation = "Цела датотека"
 
 [messages.model-animation]
 source = "Animation"

@@ -845,6 +845,8 @@ app-select-title = Pick several assets to tag, categorize, collect, download or 
 app-select = Select
 # A small cube button beside Select, shown when the results hold 3D models: opens them all in a 3D space to fly around.
 app-explore-title = Explore these models in 3D
+# A small button beside it, shown when the results hold 3D models: tiles show each model's flat front view.
+app-fronts-title = Show models from the front, to spot ones facing the wrong way
 app-tile-size = Tile size
 app-supporting-title = glTF buffers, material libraries, the maps of materials, materials only one model wears and the store files describing models. They come along when you download what uses them. A sprite sheet’s pages, and its sprites the pack has as separate images too, are shown with the sheet. An asset the pack has in several formats is shown once, in the format Hoard reads best.
 app-supporting-hidden =
@@ -1996,6 +1998,28 @@ asset-waveform-drawing = Drawing waveform…
 asset-waveform-skipped = No waveform for files this big
 asset-play-animation = Play as animation
 asset-show-views = Show the four-view sheet the tagger saw
+# A model's measured views: a 3/4 view and flat front, right, back, left and top views over a metric grid, and what it's
+# made of, weighs and which side is its front.
+measured-heading = Measured views
+measured-material = Material
+measured-weight = Weight
+measured-front = Front
+measured-unknown = Not known
+# $how says what the guess went on, such as: the word "steel" in its name, tags, materials or textures
+measured-guessed = Guessed from { $how }
+# $how says how it was worked out, such as: 0.0485 m³ of solid wood at 600 kg/m³
+measured-estimated = Estimated: { $how }
+measured-weight-after-views = Worked out once the measured views are drawn
+# $side is the side of the file that is the front: +x, -z or -x
+measured-front-set = The file's { $side } side, set by hand
+measured-front-file = As the file has it (+z)
+measured-front-saved = Front saved. The views turn to match.
+measured-alt = The model from six directions over a metric grid: 3/4, front, right, back, left and top
+measured-failed = The measured views couldn't be drawn for this model.
+measured-is-front = The front
+measured-make-front = This is the front
+measured-piece = Piece
+measured-whole-file = The whole file
 asset-palette = Colors in the picture
 # A color swatch; $hex is the color (#3a5f2c), $percent how much of the picture it covers.
 asset-swatch-title = { $hex }, { $percent }% of the picture. Find assets with this color

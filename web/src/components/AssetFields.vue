@@ -22,7 +22,11 @@ const draftName = ref('')
 const root = ref<HTMLElement | null>(null)
 watch(() => props.asset.id, () => (editing.value = null))
 
-const fields = computed(() => Object.entries(props.asset.fields ?? {}))
+/** A model's material, weight and front have a section of their own (MeasuredViews). */
+const OWN_SECTION = ['material', 'weight_kg', 'front']
+const fields = computed(() =>
+  Object.entries(props.asset.fields ?? {}).filter(([k]) => props.asset.kind !== 'model' || !OWN_SECTION.includes(k)),
+)
 const categories = ref<Facet[]>([])
 let categoriesAsked = false
 

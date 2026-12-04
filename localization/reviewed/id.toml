@@ -1064,6 +1064,10 @@ translation = "Lupakan pencarian ini"
 source = "Forget the saved search { $name }"
 translation = "Lupakan pencarian tersimpan { $name }"
 
+[messages.app-fronts-title]
+source = "Show models from the front, to spot ones facing the wrong way"
+translation = "Tampilkan model dari depan untuk menemukan yang menghadap ke arah yang salah"
+
 [messages.app-home]
 source = "Back to the library"
 translation = "Kembali ke pustaka"
@@ -7477,6 +7481,74 @@ translation = "Tidak dapat menampilkan material ini: { $error }"
 [messages.material-up-to]
 source = "up to { $size }"
 translation = "hingga { $size }"
+
+[messages.measured-alt]
+source = "The model from six directions over a metric grid: 3/4, front, right, back, left and top"
+translation = "Model dari enam arah di atas kisi metrik: 3/4, depan, kanan, belakang, kiri, dan atas"
+
+[messages.measured-estimated]
+source = "Estimated: { $how }"
+translation = "Perkiraan: { $how }"
+
+[messages.measured-failed]
+source = "The measured views couldn't be drawn for this model."
+translation = "Tampilan terukur model ini tidak dapat digambar."
+
+[messages.measured-front]
+source = "Front"
+translation = "Depan"
+
+[messages.measured-front-file]
+source = "As the file has it (+z)"
+translation = "Seperti di berkasnya (+z)"
+
+[messages.measured-front-saved]
+source = "Front saved. The views turn to match."
+translation = "Depan disimpan. Tampilan berputar menyesuaikan."
+
+[messages.measured-front-set]
+source = "The file's { $side } side, set by hand"
+translation = "Sisi { $side } berkas, diatur manual"
+
+[messages.measured-guessed]
+source = "Guessed from { $how }"
+translation = "Ditebak dari { $how }"
+
+[messages.measured-heading]
+source = "Measured views"
+translation = "Tampilan terukur"
+
+[messages.measured-is-front]
+source = "The front"
+translation = "Depan"
+
+[messages.measured-make-front]
+source = "This is the front"
+translation = "Ini bagian depan"
+
+[messages.measured-material]
+source = "Material"
+translation = "Bahan"
+
+[messages.measured-piece]
+source = "Piece"
+translation = "Bagian"
+
+[messages.measured-unknown]
+source = "Not known"
+translation = "Tidak diketahui"
+
+[messages.measured-weight]
+source = "Weight"
+translation = "Berat"
+
+[messages.measured-weight-after-views]
+source = "Worked out once the measured views are drawn"
+translation = "Dihitung setelah tampilan terukur digambar"
+
+[messages.measured-whole-file]
+source = "The whole file"
+translation = "Seluruh berkas"
 
 [messages.model-animation]
 source = "Animation"

@@ -1052,6 +1052,10 @@ translation = "이 검색 잊기"
 source = "Forget the saved search { $name }"
 translation = "저장된 검색 { $name } 잊기"
 
+[messages.app-fronts-title]
+source = "Show models from the front, to spot ones facing the wrong way"
+translation = "모델을 정면에서 보여 주어 방향이 잘못된 것을 찾기"
+
 [messages.app-home]
 source = "Back to the library"
 translation = "라이브러리로 돌아가기"
@@ -7439,6 +7443,74 @@ translation = "이 머티리얼을 표시하지 못했습니다: { $error }"
 [messages.material-up-to]
 source = "up to { $size }"
 translation = "최대 { $size }"
+
+[messages.measured-alt]
+source = "The model from six directions over a metric grid: 3/4, front, right, back, left and top"
+translation = "미터 격자 위에서 여섯 방향으로 본 모델: 3/4, 정면, 오른쪽, 뒤, 왼쪽, 위"
+
+[messages.measured-estimated]
+source = "Estimated: { $how }"
+translation = "추정: { $how }"
+
+[messages.measured-failed]
+source = "The measured views couldn't be drawn for this model."
+translation = "이 모델의 측정 뷰를 그릴 수 없습니다."
+
+[messages.measured-front]
+source = "Front"
+translation = "정면"
+
+[messages.measured-front-file]
+source = "As the file has it (+z)"
+translation = "파일 그대로 (+z)"
+
+[messages.measured-front-saved]
+source = "Front saved. The views turn to match."
+translation = "정면을 저장했습니다. 뷰가 맞춰 회전합니다."
+
+[messages.measured-front-set]
+source = "The file's { $side } side, set by hand"
+translation = "파일의 { $side } 면, 직접 지정함"
+
+[messages.measured-guessed]
+source = "Guessed from { $how }"
+translation = "{ $how }에서 추측"
+
+[messages.measured-heading]
+source = "Measured views"
+translation = "측정 뷰"
+
+[messages.measured-is-front]
+source = "The front"
+translation = "정면"
+
+[messages.measured-make-front]
+source = "This is the front"
+translation = "이쪽이 정면"
+
+[messages.measured-material]
+source = "Material"
+translation = "재질"
+
+[messages.measured-piece]
+source = "Piece"
+translation = "부품"
+
+[messages.measured-unknown]
+source = "Not known"
+translation = "알 수 없음"
+
+[messages.measured-weight]
+source = "Weight"
+translation = "무게"
+
+[messages.measured-weight-after-views]
+source = "Worked out once the measured views are drawn"
+translation = "측정 뷰를 그리면 계산됩니다"
+
+[messages.measured-whole-file]
+source = "The whole file"
+translation = "파일 전체"
 
 [messages.model-animation]
 source = "Animation"

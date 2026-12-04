@@ -30,7 +30,13 @@ const alikeable = computed(() => looksAlike(props.asset))
 const isCurrent = computed(() => player.id === props.asset.id)
 // Thumbnails fade in once decoded instead of popping in line by line.
 const loaded = ref(false)
-watch(() => thumbUrl(props.asset), () => (loaded.value = false))
+// A model seen from its front, when the grid shows them so (one turned the wrong way stands out). Asked for again when
+// the asset changes, since setting its front changes the picture.
+const frontView = computed(() =>
+  prefs.modelFronts && props.asset.kind === 'model' ? `/api/assets/${props.asset.id}/front?v=${encodeURIComponent(props.asset.updated_at)}` : null,
+)
+const still = computed(() => frontView.value ?? thumbUrl(props.asset))
+watch(still, () => (loaded.value = false))
 const playing = computed(() => isCurrent.value && player.playing)
 const starred = computed(() => mine.favorites.has(props.asset.id))
 // Animated pictures, and animations with a movie of them playing, move while the pointer is over them, or all the
@@ -80,8 +86,8 @@ function onClick(e: MouseEvent) {
     >
       <span class="art checker">
         <img
-          v-if="asset.has_thumb"
-          :src="moving ?? thumbUrl(asset)"
+          v-if="asset.has_thumb || frontView"
+          :src="(frontView ? null : moving) ?? still"
           alt=""
           loading="lazy"
           decoding="async"

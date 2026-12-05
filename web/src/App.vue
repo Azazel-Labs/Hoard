@@ -1559,7 +1559,7 @@ const commands = computed<Command[]>(() => {
 .app {
   display: grid;
   grid-template-columns: 15rem minmax(0, 1fr);
-  grid-template-rows: auto auto 1fr;
+  grid-template-rows: auto auto minmax(0, 1fr);
   grid-template-areas: 'top top' 'token token' 'side main';
   height: 100vh;
   height: 100dvh;

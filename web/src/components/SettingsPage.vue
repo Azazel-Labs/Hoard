@@ -329,8 +329,13 @@ onBeforeUnmount(() => {
 <style scoped src="./settingsForm.css"></style>
 
 <style scoped>
-/* A page of its own: the list of pages down the side, the open one beside it (scrolling on its own). */
-.settings-page { display: grid; grid-template-columns: 220px minmax(0, 1fr); min-height: 0; }
+/* Keep both scroll areas inside the space below the app header, even when a panel grows after loading.
+   The frame itself must never scroll: the navigation and the open page scroll independently. */
+.settings-page {
+  display: grid; grid-template-columns: 220px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr);
+  min-width: 0; min-height: 0; overflow: clip;
+}
+.snav, .pane { min-width: 0; min-height: 0; overscroll-behavior: contain; }
 .snav {
   overflow-y: auto; padding: 1.1rem 0.75rem 2rem; border-right: 1px solid var(--line);
   background: color-mix(in srgb, var(--panel) 60%, transparent);
@@ -357,7 +362,8 @@ onBeforeUnmount(() => {
 }
 .pip { flex: none; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--faint); }
 .pip[data-on='true'] { background: var(--ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 22%, transparent); }
-.pane { overflow-y: auto; scrollbar-gutter: stable; }
+/* Positioned controls belong to this scroller too, rather than extending the document behind it. */
+.pane { position: relative; overflow-y: auto; scrollbar-gutter: stable; }
 .pane[aria-busy='true'] { cursor: progress; }
 .inner { max-width: 50rem; padding: 1.6rem 2rem 5rem; }
 /* The format wizard shows a file beside its form. */

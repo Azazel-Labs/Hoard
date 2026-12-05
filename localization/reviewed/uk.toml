@@ -6266,6 +6266,10 @@ translation = "Застосувати"
 source = "Hoard tries the new setup first, and keeps what it has if that doesn’t work."
 translation = "Hoard спершу пробує нові налаштування й залишає попередні, якщо вони не спрацюють."
 
+[messages.https-browser-http]
+source = "This browser is connected over HTTP."
+translation = "Цей браузер підключено через HTTP."
+
 [messages.https-ca-android]
 source = "Settings → Security → More security settings → Encryption & credentials → Install a certificate → CA certificate, and pick the file. (The names vary a little between phones; search Settings for “certificate”.)"
 translation = "Налаштування → Безпека → Інші налаштування безпеки → Шифрування й облікові дані → Установити сертифікат → Сертифікат CA, і виберіть файл. (Назви трохи різняться залежно від телефона; пошукайте в налаштуваннях «сертифікат».)"
@@ -6536,6 +6540,10 @@ translation = 'Сертифікат (з ланцюжком) і його закр
 source = "Private key"
 translation = "Закритий ключ"
 
+[messages.https-proxy]
+source = "A proxy or tunnel provides HTTPS for this browser."
+translation = "Проксі або тунель забезпечує HTTPS для цього браузера."
+
 [messages.https-redirect]
 source = "Send browsers on other devices from http:// to https://"
 translation = "Переспрямовувати браузери на інших пристроях з http:// на https://"
@@ -6563,6 +6571,10 @@ translation = 'Збережено:{ " " }'
 [messages.https-self-signed]
 source = "It’s self-signed: browsers will warn about it."
 translation = "Він самопідписаний: браузери попереджатимуть про нього."
+
+[messages.https-server]
+source = "Hoard’s HTTPS"
+translation = "HTTPS Hoard"
 
 [messages.https-start-failed]
 source = "HTTPS is set up but couldn’t start: { $error }"
@@ -8424,36 +8436,6 @@ translation = """
 # reference explorer-title
 Оглядач мешів"""
 
-[messages.news-fab-sync-body]
-source = """
-{ fab-what }
-
-# reference fab-what
-{ store-wizard-help }
-
-# reference store-wizard-help
-Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
-translation = """
-{ fab-what }
-
-# reference fab-what
-{ store-wizard-help }
-
-# reference store-wizard-help
-Виберіть елементи для одноразового імпорту. Нові вибрано за замовчуванням. Hoard пам’ятає попередні імпорти навіть після видалення чи виходу з облікового запису. Автоматичної синхронізації немає."""
-
-[messages.news-fab-sync-title]
-source = """
-{ fab-title }
-
-# reference fab-title
-Fab"""
-translation = """
-{ fab-title }
-
-# reference fab-title
-Fab"""
-
 [messages.news-got-it]
 source = "Got it"
 translation = "Зрозуміло"
@@ -8559,6 +8541,30 @@ translation = """
 source = "Point out new things again"
 translation = "Знову позначати нове"
 
+[messages.news-quicky-access-body]
+source = """
+{ quicky-intro }
+
+# reference quicky-intro
+Share a single-use link. A token is created only when claimed and is removed after inactivity."""
+translation = """
+{ quicky-intro }
+
+# reference quicky-intro
+Поділіться одноразовим посиланням. Токен створюється лише під час отримання та видаляється після періоду неактивності."""
+
+[messages.news-quicky-access-title]
+source = """
+{ quicky-title }
+
+# reference quicky-title
+Quicky"""
+translation = """
+{ quicky-title }
+
+# reference quicky-title
+Quicky"""
+
 [messages.news-seen-lately]
 source = "Seen lately"
 translation = "Нещодавно переглянуте"
@@ -8569,33 +8575,17 @@ translation = "Не позначати нове"
 
 [messages.news-store-import-body]
 source = """
-{ store-wizard-help }
+Import Fab and itch.io purchases, Poly Haven and ambientCG catalogs, and BlenderKit bookmarks from Settings → Adding. { store-wizard-help }
 
 # reference store-wizard-help
 Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
 translation = """
-{ store-wizard-help }
+Імпортуйте покупки Fab та itch.io, каталоги Poly Haven і ambientCG та закладки BlenderKit в Налаштування → Додавання. { store-wizard-help }
 
 # reference store-wizard-help
 Виберіть елементи для одноразового імпорту. Нові вибрано за замовчуванням. Hoard пам’ятає попередні імпорти навіть після видалення чи виходу з облікового запису. Автоматичної синхронізації немає."""
 
 [messages.news-store-import-title]
-source = """
-{ store-wizard-open }
-
-# reference store-wizard-open
-Choose items"""
-translation = """
-{ store-wizard-open }
-
-# reference store-wizard-open
-Вибрати елементи"""
-
-[messages.news-store-sync-body]
-source = "Import itch.io purchases, Poly Haven and ambientCG catalogs, BlenderKit bookmarks, and downloaded Unity packages from Settings → Adding."
-translation = "Імпортуйте покупки itch.io, каталоги Poly Haven і ambientCG, закладки BlenderKit та завантажені пакунки Unity в Налаштування → Додавання."
-
-[messages.news-store-sync-title]
 source = "More stores in Hoard"
 translation = "Більше магазинів у Hoard"
 
@@ -8668,6 +8658,28 @@ translation = """
         [many] Залишилося знайти: { $count }
        *[other] Залишилося знайти: { $count }
     }"""
+
+[messages.news-unreal-epic-install-body]
+source = """
+{ unreal-epic } { unreal-browser-help }
+
+# reference unreal-browser-help
+If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved.
+
+# reference unreal-epic
+Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
+translation = """
+{ unreal-epic } { unreal-browser-help }
+
+# reference unreal-browser-help
+Якщо Epic вимагає перевірку в браузері, скопіюйте посилання на ZIP-файл для Linux із сайту Epic. Посилання не зберігається.
+
+# reference unreal-epic
+Підключіть Epic у розділі Додавання пакунків → Fab. Автоматичний режим завантажить редактор Linux і виконає експорти, що очікують."""
+
+[messages.news-unreal-epic-install-title]
+source = "Unreal Editor"
+translation = "Unreal Editor"
 
 [messages.pack-cover-next]
 source = "Next picture"
@@ -9972,6 +9984,58 @@ translation = "{ $name } ({ $files })"
 [messages.projects-use-more]
 source = "{ $count } more"
 translation = "ще { $count }"
+
+[messages.quicky-api]
+source = "API"
+translation = "API"
+
+[messages.quicky-claim]
+source = "Claim token"
+translation = "Отримати токен"
+
+[messages.quicky-claim-hint]
+source = "Claim once to receive your access token. Copy it before leaving this page."
+translation = "Отримайте токен доступу один раз. Скопіюйте його, перш ніж залишити сторінку."
+
+[messages.quicky-days]
+source = "Days without use"
+translation = "Дні без використання"
+
+[messages.quicky-expires]
+source = "Claim before { $at }"
+translation = "Отримати до { $at }"
+
+[messages.quicky-idle-note]
+source = "Removed after { $days } days without use."
+translation = "Видаляється після { $days } днів без використання."
+
+[messages.quicky-intro]
+source = "Share a single-use link. A token is created only when claimed and is removed after inactivity."
+translation = "Поділіться одноразовим посиланням. Токен створюється лише під час отримання та видаляється після періоду неактивності."
+
+[messages.quicky-invalid]
+source = "This link has expired, was revoked, or has already been claimed."
+translation = "Термін дії посилання минув, його відкликано або вже використано."
+
+[messages.quicky-limits]
+source = "Use 1–1440 minutes to claim and 1–365 days of inactivity."
+translation = "Укажіть 1–1440 хвилин для отримання та 1–365 днів неактивності."
+
+[messages.quicky-link]
+source = "Quicky"
+translation = "Quicky"
+
+[messages.quicky-make]
+source = "Make quicky link"
+translation = "Створити посилання quicky"
+
+[messages.quicky-minutes]
+source = "Minutes to claim"
+translation = "Хвилини для отримання"
+
+[messages.quicky-title]
+source = "Quicky"
+translation = "Quicky"
 
 [messages.report-close]
 source = "Close"
@@ -13104,10 +13168,6 @@ translation = """
 # reference store-wizard-failed
 Не вдалося завершити імпорт. Перевірте з’єднання або ввійдіть знову."""
 
-[messages.stores-unity]
-source = "Import .unitypackage files downloaded with Unity. Choose the Asset Store cache folder on the machine running Hoard."
-translation = "Імпортуйте файли .unitypackage, завантажені через Unity. Виберіть папку кешу Asset Store на комп’ютері, де працює Hoard."
-
 [messages.tag-accept]
 source = "Keep tag { $tag }"
 translation = "Залишити тег { $tag }"
@@ -14118,6 +14178,18 @@ translation = "Скасувати"
 source = "yesterday"
 translation = "учора"
 
+[messages.unreal-browser-help]
+source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."
+translation = "Якщо Epic вимагає перевірку в браузері, скопіюйте посилання на ZIP-файл для Linux із сайту Epic. Посилання не зберігається."
+
+[messages.unreal-browser-link]
+source = "Epic ZIP download link"
+translation = "Посилання на ZIP-файл Epic"
+
+[messages.unreal-epic]
+source = "Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."
+translation = "Підключіть Epic у розділі Додавання пакунків → Fab. Автоматичний режим завантажить редактор Linux і виконає експорти, що очікують."
+
 [messages.updates-auth]
 source = "Authorization"
 translation = "Authorization"
@@ -14523,125 +14595,3 @@ translation = "Згорнути"
 [messages.window-restore]
 source = "Restore"
 translation = "Відновити"
-
-[messages.quicky-intro]
-source = "Share a single-use link. A token is created only when claimed and is removed after inactivity."
-translation = "Поділіться одноразовим посиланням. Токен створюється лише під час отримання та видаляється після періоду неактивності."
-
-[messages.unreal-epic]
-source = "Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."
-translation = "Підключіть Epic у розділі Додавання пакунків → Fab. Автоматичний режим завантажить редактор Linux і виконає експорти, що очікують."
-
-[messages.quicky-claim]
-source = "Claim token"
-translation = "Отримати токен"
-
-[messages.news-quicky-access-title]
-source = """
-{ quicky-title }
-
-# reference quicky-title
-Quicky"""
-translation = """
-{ quicky-title }
-
-# reference quicky-title
-Quicky"""
-
-[messages.quicky-make]
-source = "Make quicky link"
-translation = "Створити посилання quicky"
-
-[messages.quicky-days]
-source = "Days without use"
-translation = "Дні без використання"
-
-[messages.quicky-link]
-source = "Quicky"
-translation = "Quicky"
-
-[messages.https-proxy]
-source = "A proxy or tunnel provides HTTPS for this browser."
-translation = "Проксі або тунель забезпечує HTTPS для цього браузера."
-
-[messages.https-server]
-source = "Hoard’s HTTPS"
-translation = "HTTPS Hoard"
-
-[messages.quicky-expires]
-source = "Claim before { $at }"
-translation = "Отримати до { $at }"
-
-[messages.https-browser-http]
-source = "This browser is connected over HTTP."
-translation = "Цей браузер підключено через HTTP."
-
-[messages.news-quicky-access-body]
-source = """
-{ quicky-intro }
-
-# reference quicky-intro
-Share a single-use link. A token is created only when claimed and is removed after inactivity."""
-translation = """
-{ quicky-intro }
-
-# reference quicky-intro
-Поділіться одноразовим посиланням. Токен створюється лише під час отримання та видаляється після періоду неактивності."""
-
-[messages.news-unreal-epic-install-body]
-source = """
-{ unreal-epic } { unreal-browser-help }
-
-# reference unreal-browser-help
-If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved.
-
-# reference unreal-epic
-Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
-translation = """
-{ unreal-epic } { unreal-browser-help }
-
-# reference unreal-browser-help
-Якщо Epic вимагає перевірку в браузері, скопіюйте посилання на ZIP-файл для Linux із сайту Epic. Посилання не зберігається.
-
-# reference unreal-epic
-Підключіть Epic у розділі Додавання пакунків → Fab. Автоматичний режим завантажить редактор Linux і виконає експорти, що очікують."""
-
-[messages.quicky-invalid]
-source = "This link has expired, was revoked, or has already been claimed."
-translation = "Термін дії посилання минув, його відкликано або вже використано."
-
-[messages.quicky-claim-hint]
-source = "Claim once to receive your access token. Copy it before leaving this page."
-translation = "Отримайте токен доступу один раз. Скопіюйте його, перш ніж залишити сторінку."
-
-[messages.quicky-limits]
-source = "Use 1–1440 minutes to claim and 1–365 days of inactivity."
-translation = "Укажіть 1–1440 хвилин для отримання та 1–365 днів неактивності."
-
-[messages.unreal-browser-link]
-source = "Epic ZIP download link"
-translation = "Посилання на ZIP-файл Epic"
-
-[messages.quicky-api]
-source = "API"
-translation = "API"
-
-[messages.quicky-title]
-source = "Quicky"
-translation = "Quicky"
-
-[messages.news-unreal-epic-install-title]
-source = "Unreal Editor"
-translation = "Unreal Editor"
-
-[messages.unreal-browser-help]
-source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."
-translation = "Якщо Epic вимагає перевірку в браузері, скопіюйте посилання на ZIP-файл для Linux із сайту Epic. Посилання не зберігається."
-
-[messages.quicky-minutes]
-source = "Minutes to claim"
-translation = "Хвилини для отримання"
-
-[messages.quicky-idle-note]
-source = "Removed after { $days } days without use."
-translation = "Видаляється після { $days } днів без використання."

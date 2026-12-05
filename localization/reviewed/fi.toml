@@ -6154,6 +6154,10 @@ translation = "Ota käyttöön"
 source = "Hoard tries the new setup first, and keeps what it has if that doesn’t work."
 translation = "Hoard kokeilee uutta määritystä ensin ja pitää nykyisen, jos se ei toimi."
 
+[messages.https-browser-http]
+source = "This browser is connected over HTTP."
+translation = "Tämä selain on yhdistetty HTTP-yhteydellä."
+
 [messages.https-ca-android]
 source = "Settings → Security → More security settings → Encryption & credentials → Install a certificate → CA certificate, and pick the file. (The names vary a little between phones; search Settings for “certificate”.)"
 translation = "Asetukset → Tietoturva → Lisää tietoturva-asetuksia → Salaus ja kirjautumistiedot → Asenna varmenne → CA-varmenne, ja valitse tiedosto. (Nimet vaihtelevat hieman puhelimittain; hae Asetuksista sanaa ”varmenne”.)"
@@ -6422,6 +6426,10 @@ translation = 'Varmenne (ketjuineen) ja sen yksityinen avain PEM-tekstinä: tied
 source = "Private key"
 translation = "Yksityinen avain"
 
+[messages.https-proxy]
+source = "A proxy or tunnel provides HTTPS for this browser."
+translation = "Välityspalvelin tai tunneli tarjoaa HTTPS-yhteyden tälle selaimelle."
+
 [messages.https-redirect]
 source = "Send browsers on other devices from http:// to https://"
 translation = "Ohjaa muiden laitteiden selaimet http://-osoitteesta https://-osoitteeseen"
@@ -6449,6 +6457,10 @@ translation = 'Tallennettu:{ " " }'
 [messages.https-self-signed]
 source = "It’s self-signed: browsers will warn about it."
 translation = "Se on itse allekirjoitettu: selaimet varoittavat siitä."
+
+[messages.https-server]
+source = "Hoard’s HTTPS"
+translation = "Hoardin HTTPS"
 
 [messages.https-start-failed]
 source = "HTTPS is set up but couldn’t start: { $error }"
@@ -8267,36 +8279,6 @@ translation = """
 # reference explorer-title
 Mesh-tutkija"""
 
-[messages.news-fab-sync-body]
-source = """
-{ fab-what }
-
-# reference fab-what
-{ store-wizard-help }
-
-# reference store-wizard-help
-Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
-translation = """
-{ fab-what }
-
-# reference fab-what
-{ store-wizard-help }
-
-# reference store-wizard-help
-Valitse kohteet kertatuontia varten. Uudet kohteet valitaan oletuksena. Hoard muistaa aiemmat tuonnit myös poistamisen tai uloskirjautumisen jälkeen. Mitään ei synkronoida automaattisesti."""
-
-[messages.news-fab-sync-title]
-source = """
-{ fab-title }
-
-# reference fab-title
-Fab"""
-translation = """
-{ fab-title }
-
-# reference fab-title
-Fab"""
-
 [messages.news-got-it]
 source = "Got it"
 translation = "Selvä"
@@ -8397,6 +8379,30 @@ translation = """
 source = "Point out new things again"
 translation = "Huomauta taas uusista asioista"
 
+[messages.news-quicky-access-body]
+source = """
+{ quicky-intro }
+
+# reference quicky-intro
+Share a single-use link. A token is created only when claimed and is removed after inactivity."""
+translation = """
+{ quicky-intro }
+
+# reference quicky-intro
+Jaa kertakäyttöinen linkki. Tunniste luodaan vasta lunastettaessa ja poistetaan käyttämättömyyden jälkeen."""
+
+[messages.news-quicky-access-title]
+source = """
+{ quicky-title }
+
+# reference quicky-title
+Quicky"""
+translation = """
+{ quicky-title }
+
+# reference quicky-title
+Quicky"""
+
 [messages.news-seen-lately]
 source = "Seen lately"
 translation = "Äskettäin nähdyt"
@@ -8407,33 +8413,17 @@ translation = "Lopeta uusista asioista huomauttaminen"
 
 [messages.news-store-import-body]
 source = """
-{ store-wizard-help }
+Import Fab and itch.io purchases, Poly Haven and ambientCG catalogs, and BlenderKit bookmarks from Settings → Adding. { store-wizard-help }
 
 # reference store-wizard-help
 Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
 translation = """
-{ store-wizard-help }
+Tuo Fab- ja itch.io-ostokset, Poly Haven- ja ambientCG-luettelot ja BlenderKit-kirjanmerkit kohdasta Asetukset → Lisääminen. { store-wizard-help }
 
 # reference store-wizard-help
 Valitse kohteet kertatuontia varten. Uudet kohteet valitaan oletuksena. Hoard muistaa aiemmat tuonnit myös poistamisen tai uloskirjautumisen jälkeen. Mitään ei synkronoida automaattisesti."""
 
 [messages.news-store-import-title]
-source = """
-{ store-wizard-open }
-
-# reference store-wizard-open
-Choose items"""
-translation = """
-{ store-wizard-open }
-
-# reference store-wizard-open
-Valitse kohteet"""
-
-[messages.news-store-sync-body]
-source = "Import itch.io purchases, Poly Haven and ambientCG catalogs, BlenderKit bookmarks, and downloaded Unity packages from Settings → Adding."
-translation = "Tuo itch.io-ostokset, Poly Haven- ja ambientCG-luettelot, BlenderKit-kirjanmerkit ja ladatut Unity-paketit kohdasta Asetukset → Lisääminen."
-
-[messages.news-store-sync-title]
 source = "More stores in Hoard"
 translation = "Lisää kauppoja Hoardissa"
 
@@ -8504,6 +8494,28 @@ translation = """
         [one] { $count } löydettävänä
        *[other] { $count } löydettävänä
     }"""
+
+[messages.news-unreal-epic-install-body]
+source = """
+{ unreal-epic } { unreal-browser-help }
+
+# reference unreal-browser-help
+If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved.
+
+# reference unreal-epic
+Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
+translation = """
+{ unreal-epic } { unreal-browser-help }
+
+# reference unreal-browser-help
+Jos Epic vaatii selaintarkistuksen, kopioi Linuxin ZIP-latauslinkki sen verkkosivulta. Linkkiä ei tallenneta.
+
+# reference unreal-epic
+Yhdistä Epic kohdassa Pakettien lisääminen → Fab. Automaattinen tila lataa Linux-editorin ja suorittaa odottavat viennit."""
+
+[messages.news-unreal-epic-install-title]
+source = "Unreal Editor"
+translation = "Unreal Editor"
 
 [messages.pack-cover-next]
 source = "Next picture"
@@ -9766,6 +9778,58 @@ translation = """
         [one] { $count } muu
        *[other] { $count } muuta
     }"""
+
+[messages.quicky-api]
+source = "API"
+translation = "API"
+
+[messages.quicky-claim]
+source = "Claim token"
+translation = "Lunasta tunniste"
+
+[messages.quicky-claim-hint]
+source = "Claim once to receive your access token. Copy it before leaving this page."
+translation = "Lunasta kerran saadaksesi pääsytunnisteen. Kopioi se ennen sivulta poistumista."
+
+[messages.quicky-days]
+source = "Days without use"
+translation = "Päiviä ilman käyttöä"
+
+[messages.quicky-expires]
+source = "Claim before { $at }"
+translation = "Lunasta ennen { $at }"
+
+[messages.quicky-idle-note]
+source = "Removed after { $days } days without use."
+translation = "Poistetaan { $days } päivän käyttämättömyyden jälkeen."
+
+[messages.quicky-intro]
+source = "Share a single-use link. A token is created only when claimed and is removed after inactivity."
+translation = "Jaa kertakäyttöinen linkki. Tunniste luodaan vasta lunastettaessa ja poistetaan käyttämättömyyden jälkeen."
+
+[messages.quicky-invalid]
+source = "This link has expired, was revoked, or has already been claimed."
+translation = "Linkki on vanhentunut, peruttu tai jo lunastettu."
+
+[messages.quicky-limits]
+source = "Use 1–1440 minutes to claim and 1–365 days of inactivity."
+translation = "Valitse lunastukseen 1–1440 minuuttia ja käyttämättömyyteen 1–365 päivää."
+
+[messages.quicky-link]
+source = "Quicky"
+translation = "Quicky"
+
+[messages.quicky-make]
+source = "Make quicky link"
+translation = "Luo quicky-linkki"
+
+[messages.quicky-minutes]
+source = "Minutes to claim"
+translation = "Minuutteja lunastukseen"
+
+[messages.quicky-title]
+source = "Quicky"
+translation = "Quicky"
 
 [messages.report-close]
 source = "Close"
@@ -12848,10 +12912,6 @@ translation = """
 # reference store-wizard-failed
 Tuontia ei voitu viimeistellä. Tarkista yhteys tai kirjaudu uudelleen."""
 
-[messages.stores-unity]
-source = "Import .unitypackage files downloaded with Unity. Choose the Asset Store cache folder on the machine running Hoard."
-translation = "Tuo Unityllä ladattuja .unitypackage-tiedostoja. Valitse Asset Storen välimuistikansio koneelta, jolla Hoard toimii."
-
 [messages.tag-accept]
 source = "Keep tag { $tag }"
 translation = "Säilytä tunniste { $tag }"
@@ -13832,6 +13892,18 @@ translation = "Kumoa"
 source = "yesterday"
 translation = "eilen"
 
+[messages.unreal-browser-help]
+source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."
+translation = "Jos Epic vaatii selaintarkistuksen, kopioi Linuxin ZIP-latauslinkki sen verkkosivulta. Linkkiä ei tallenneta."
+
+[messages.unreal-browser-link]
+source = "Epic ZIP download link"
+translation = "Epicin ZIP-latauslinkki"
+
+[messages.unreal-epic]
+source = "Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."
+translation = "Yhdistä Epic kohdassa Pakettien lisääminen → Fab. Automaattinen tila lataa Linux-editorin ja suorittaa odottavat viennit."
+
 [messages.updates-auth]
 source = "Authorization"
 translation = "Authorization"
@@ -14223,125 +14295,3 @@ translation = "Pienennä"
 [messages.window-restore]
 source = "Restore"
 translation = "Palauta"
-
-[messages.quicky-intro]
-source = "Share a single-use link. A token is created only when claimed and is removed after inactivity."
-translation = "Jaa kertakäyttöinen linkki. Tunniste luodaan vasta lunastettaessa ja poistetaan käyttämättömyyden jälkeen."
-
-[messages.unreal-epic]
-source = "Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."
-translation = "Yhdistä Epic kohdassa Pakettien lisääminen → Fab. Automaattinen tila lataa Linux-editorin ja suorittaa odottavat viennit."
-
-[messages.quicky-claim]
-source = "Claim token"
-translation = "Lunasta tunniste"
-
-[messages.news-quicky-access-title]
-source = """
-{ quicky-title }
-
-# reference quicky-title
-Quicky"""
-translation = """
-{ quicky-title }
-
-# reference quicky-title
-Quicky"""
-
-[messages.quicky-make]
-source = "Make quicky link"
-translation = "Luo quicky-linkki"
-
-[messages.quicky-days]
-source = "Days without use"
-translation = "Päiviä ilman käyttöä"
-
-[messages.quicky-link]
-source = "Quicky"
-translation = "Quicky"
-
-[messages.https-proxy]
-source = "A proxy or tunnel provides HTTPS for this browser."
-translation = "Välityspalvelin tai tunneli tarjoaa HTTPS-yhteyden tälle selaimelle."
-
-[messages.https-server]
-source = "Hoard’s HTTPS"
-translation = "Hoardin HTTPS"
-
-[messages.quicky-expires]
-source = "Claim before { $at }"
-translation = "Lunasta ennen { $at }"
-
-[messages.https-browser-http]
-source = "This browser is connected over HTTP."
-translation = "Tämä selain on yhdistetty HTTP-yhteydellä."
-
-[messages.news-quicky-access-body]
-source = """
-{ quicky-intro }
-
-# reference quicky-intro
-Share a single-use link. A token is created only when claimed and is removed after inactivity."""
-translation = """
-{ quicky-intro }
-
-# reference quicky-intro
-Jaa kertakäyttöinen linkki. Tunniste luodaan vasta lunastettaessa ja poistetaan käyttämättömyyden jälkeen."""
-
-[messages.news-unreal-epic-install-body]
-source = """
-{ unreal-epic } { unreal-browser-help }
-
-# reference unreal-browser-help
-If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved.
-
-# reference unreal-epic
-Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
-translation = """
-{ unreal-epic } { unreal-browser-help }
-
-# reference unreal-browser-help
-Jos Epic vaatii selaintarkistuksen, kopioi Linuxin ZIP-latauslinkki sen verkkosivulta. Linkkiä ei tallenneta.
-
-# reference unreal-epic
-Yhdistä Epic kohdassa Pakettien lisääminen → Fab. Automaattinen tila lataa Linux-editorin ja suorittaa odottavat viennit."""
-
-[messages.quicky-invalid]
-source = "This link has expired, was revoked, or has already been claimed."
-translation = "Linkki on vanhentunut, peruttu tai jo lunastettu."
-
-[messages.quicky-claim-hint]
-source = "Claim once to receive your access token. Copy it before leaving this page."
-translation = "Lunasta kerran saadaksesi pääsytunnisteen. Kopioi se ennen sivulta poistumista."
-
-[messages.quicky-limits]
-source = "Use 1–1440 minutes to claim and 1–365 days of inactivity."
-translation = "Valitse lunastukseen 1–1440 minuuttia ja käyttämättömyyteen 1–365 päivää."
-
-[messages.unreal-browser-link]
-source = "Epic ZIP download link"
-translation = "Epicin ZIP-latauslinkki"
-
-[messages.quicky-api]
-source = "API"
-translation = "API"
-
-[messages.quicky-title]
-source = "Quicky"
-translation = "Quicky"
-
-[messages.news-unreal-epic-install-title]
-source = "Unreal Editor"
-translation = "Unreal Editor"
-
-[messages.unreal-browser-help]
-source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."
-translation = "Jos Epic vaatii selaintarkistuksen, kopioi Linuxin ZIP-latauslinkki sen verkkosivulta. Linkkiä ei tallenneta."
-
-[messages.quicky-minutes]
-source = "Minutes to claim"
-translation = "Minuutteja lunastukseen"
-
-[messages.quicky-idle-note]
-source = "Removed after { $days } days without use."
-translation = "Poistetaan { $days } päivän käyttämättömyyden jälkeen."

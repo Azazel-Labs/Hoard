@@ -5976,6 +5976,10 @@ translation = "적용"
 source = "Hoard tries the new setup first, and keeps what it has if that doesn’t work."
 translation = "Hoard는 새 설정을 먼저 시도해 보고, 잘 안 되면 지금 설정을 유지합니다."
 
+[messages.https-browser-http]
+source = "This browser is connected over HTTP."
+translation = "이 브라우저는 HTTP로 연결되어 있습니다."
+
 [messages.https-ca-android]
 source = "Settings → Security → More security settings → Encryption & credentials → Install a certificate → CA certificate, and pick the file. (The names vary a little between phones; search Settings for “certificate”.)"
 translation = "설정 → 보안 → 기타 보안 설정 → 암호화 및 사용자 인증 정보 → 인증서 설치 → CA 인증서에서 파일을 고르세요. (메뉴 이름은 휴대폰마다 조금씩 다릅니다. 설정에서 “인증서”를 검색하세요.)"
@@ -6240,6 +6244,10 @@ translation = '인증서(체인 포함)와 개인 키를 PEM 텍스트로 넣으
 source = "Private key"
 translation = "개인 키"
 
+[messages.https-proxy]
+source = "A proxy or tunnel provides HTTPS for this browser."
+translation = "프록시 또는 터널이 이 브라우저에 HTTPS를 제공합니다."
+
 [messages.https-redirect]
 source = "Send browsers on other devices from http:// to https://"
 translation = "다른 기기의 브라우저를 http://에서 https://로 보내기"
@@ -6267,6 +6275,10 @@ translation = '저장됨:{ " " }'
 [messages.https-self-signed]
 source = "It’s self-signed: browsers will warn about it."
 translation = "자체 서명 인증서입니다. 브라우저가 경고를 표시합니다."
+
+[messages.https-server]
+source = "Hoard’s HTTPS"
+translation = "Hoard의 HTTPS"
 
 [messages.https-start-failed]
 source = "HTTPS is set up but couldn’t start: { $error }"
@@ -8030,36 +8042,6 @@ translation = """
 # reference explorer-title
 메시 탐색기"""
 
-[messages.news-fab-sync-body]
-source = """
-{ fab-what }
-
-# reference fab-what
-{ store-wizard-help }
-
-# reference store-wizard-help
-Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
-translation = """
-{ fab-what }
-
-# reference fab-what
-{ store-wizard-help }
-
-# reference store-wizard-help
-한 번 가져올 항목을 선택하세요. 새 항목은 기본으로 선택됩니다. 삭제하거나 로그아웃해도 이전 가져오기 기록은 유지됩니다. 자동 동기화는 하지 않습니다."""
-
-[messages.news-fab-sync-title]
-source = """
-{ fab-title }
-
-# reference fab-title
-Fab"""
-translation = """
-{ fab-title }
-
-# reference fab-title
-Fab"""
-
 [messages.news-got-it]
 source = "Got it"
 translation = "확인"
@@ -8159,6 +8141,30 @@ translation = """
 source = "Point out new things again"
 translation = "새로운 것 다시 알려 주기"
 
+[messages.news-quicky-access-body]
+source = """
+{ quicky-intro }
+
+# reference quicky-intro
+Share a single-use link. A token is created only when claimed and is removed after inactivity."""
+translation = """
+{ quicky-intro }
+
+# reference quicky-intro
+일회용 링크를 공유하세요. 토큰은 수령할 때만 생성되며 사용하지 않으면 삭제됩니다."""
+
+[messages.news-quicky-access-title]
+source = """
+{ quicky-title }
+
+# reference quicky-title
+Quicky"""
+translation = """
+{ quicky-title }
+
+# reference quicky-title
+Quicky"""
+
 [messages.news-seen-lately]
 source = "Seen lately"
 translation = "최근에 확인함"
@@ -8169,33 +8175,17 @@ translation = "새로운 것 알려 주지 않기"
 
 [messages.news-store-import-body]
 source = """
-{ store-wizard-help }
+Import Fab and itch.io purchases, Poly Haven and ambientCG catalogs, and BlenderKit bookmarks from Settings → Adding. { store-wizard-help }
 
 # reference store-wizard-help
 Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
 translation = """
-{ store-wizard-help }
+설정 → 추가에서 Fab 및 itch.io 구매 항목, Poly Haven 및 ambientCG 카탈로그, BlenderKit 북마크를 가져오세요. { store-wizard-help }
 
 # reference store-wizard-help
 한 번 가져올 항목을 선택하세요. 새 항목은 기본으로 선택됩니다. 삭제하거나 로그아웃해도 이전 가져오기 기록은 유지됩니다. 자동 동기화는 하지 않습니다."""
 
 [messages.news-store-import-title]
-source = """
-{ store-wizard-open }
-
-# reference store-wizard-open
-Choose items"""
-translation = """
-{ store-wizard-open }
-
-# reference store-wizard-open
-항목 선택"""
-
-[messages.news-store-sync-body]
-source = "Import itch.io purchases, Poly Haven and ambientCG catalogs, BlenderKit bookmarks, and downloaded Unity packages from Settings → Adding."
-translation = "설정 → 추가에서 itch.io 구매 항목, Poly Haven 및 ambientCG 카탈로그, BlenderKit 북마크, 다운로드한 Unity 패키지를 가져오세요."
-
-[messages.news-store-sync-title]
 source = "More stores in Hoard"
 translation = "Hoard에서 더 많은 스토어 지원"
 
@@ -8265,6 +8255,28 @@ translation = """
 { $count ->
        *[other] 확인할 항목 { $count }개
     }"""
+
+[messages.news-unreal-epic-install-body]
+source = """
+{ unreal-epic } { unreal-browser-help }
+
+# reference unreal-browser-help
+If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved.
+
+# reference unreal-epic
+Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
+translation = """
+{ unreal-epic } { unreal-browser-help }
+
+# reference unreal-browser-help
+Epic에서 브라우저 확인을 요구하면 Epic 웹사이트에서 Linux ZIP 다운로드 링크를 복사하세요. 링크는 저장되지 않습니다.
+
+# reference unreal-epic
+팩 추가 → Fab에서 Epic을 연결하세요. 자동 모드는 Linux 에디터를 다운로드하고 대기 중인 내보내기를 실행합니다."""
+
+[messages.news-unreal-epic-install-title]
+source = "Unreal Editor"
+translation = "Unreal Editor"
 
 [messages.pack-cover-next]
 source = "Next picture"
@@ -9451,6 +9463,58 @@ translation = "{ $name }({ $files })"
 [messages.projects-use-more]
 source = "{ $count } more"
 translation = "그 밖의 { $count }개"
+
+[messages.quicky-api]
+source = "API"
+translation = "API"
+
+[messages.quicky-claim]
+source = "Claim token"
+translation = "토큰 수령"
+
+[messages.quicky-claim-hint]
+source = "Claim once to receive your access token. Copy it before leaving this page."
+translation = "한 번 수령하여 액세스 토큰을 받으세요. 이 페이지를 떠나기 전에 복사하세요."
+
+[messages.quicky-days]
+source = "Days without use"
+translation = "미사용 기간(일)"
+
+[messages.quicky-expires]
+source = "Claim before { $at }"
+translation = "{ $at } 전에 수령"
+
+[messages.quicky-idle-note]
+source = "Removed after { $days } days without use."
+translation = "{ $days }일 동안 사용하지 않으면 삭제됩니다."
+
+[messages.quicky-intro]
+source = "Share a single-use link. A token is created only when claimed and is removed after inactivity."
+translation = "일회용 링크를 공유하세요. 토큰은 수령할 때만 생성되며 사용하지 않으면 삭제됩니다."
+
+[messages.quicky-invalid]
+source = "This link has expired, was revoked, or has already been claimed."
+translation = "링크가 만료 또는 취소되었거나 이미 사용되었습니다."
+
+[messages.quicky-limits]
+source = "Use 1–1440 minutes to claim and 1–365 days of inactivity."
+translation = "수령 기한은 1~1440분, 미사용 기간은 1~365일로 설정하세요."
+
+[messages.quicky-link]
+source = "Quicky"
+translation = "Quicky"
+
+[messages.quicky-make]
+source = "Make quicky link"
+translation = "quicky 링크 만들기"
+
+[messages.quicky-minutes]
+source = "Minutes to claim"
+translation = "수령 기한(분)"
+
+[messages.quicky-title]
+source = "Quicky"
+translation = "Quicky"
 
 [messages.report-close]
 source = "Close"
@@ -12478,10 +12542,6 @@ translation = """
 # reference store-wizard-failed
 가져오기를 완료하지 못했습니다. 연결을 확인하거나 다시 로그인하세요."""
 
-[messages.stores-unity]
-source = "Import .unitypackage files downloaded with Unity. Choose the Asset Store cache folder on the machine running Hoard."
-translation = "Unity에서 다운로드한 .unitypackage 파일을 가져옵니다. Hoard를 실행하는 컴퓨터의 Asset Store 캐시 폴더를 선택하세요."
-
 [messages.tag-accept]
 source = "Keep tag { $tag }"
 translation = "{ $tag } 태그 유지"
@@ -13432,6 +13492,18 @@ translation = "실행 취소"
 source = "yesterday"
 translation = "어제"
 
+[messages.unreal-browser-help]
+source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."
+translation = "Epic에서 브라우저 확인을 요구하면 Epic 웹사이트에서 Linux ZIP 다운로드 링크를 복사하세요. 링크는 저장되지 않습니다."
+
+[messages.unreal-browser-link]
+source = "Epic ZIP download link"
+translation = "Epic ZIP 다운로드 링크"
+
+[messages.unreal-epic]
+source = "Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."
+translation = "팩 추가 → Fab에서 Epic을 연결하세요. 자동 모드는 Linux 에디터를 다운로드하고 대기 중인 내보내기를 실행합니다."
+
 [messages.updates-auth]
 source = "Authorization"
 translation = "Authorization"
@@ -13807,125 +13879,3 @@ translation = "최소화"
 [messages.window-restore]
 source = "Restore"
 translation = "이전 크기로 복원"
-
-[messages.quicky-intro]
-source = "Share a single-use link. A token is created only when claimed and is removed after inactivity."
-translation = "일회용 링크를 공유하세요. 토큰은 수령할 때만 생성되며 사용하지 않으면 삭제됩니다."
-
-[messages.unreal-epic]
-source = "Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."
-translation = "팩 추가 → Fab에서 Epic을 연결하세요. 자동 모드는 Linux 에디터를 다운로드하고 대기 중인 내보내기를 실행합니다."
-
-[messages.quicky-claim]
-source = "Claim token"
-translation = "토큰 수령"
-
-[messages.news-quicky-access-title]
-source = """
-{ quicky-title }
-
-# reference quicky-title
-Quicky"""
-translation = """
-{ quicky-title }
-
-# reference quicky-title
-Quicky"""
-
-[messages.quicky-make]
-source = "Make quicky link"
-translation = "quicky 링크 만들기"
-
-[messages.quicky-days]
-source = "Days without use"
-translation = "미사용 기간(일)"
-
-[messages.quicky-link]
-source = "Quicky"
-translation = "Quicky"
-
-[messages.https-proxy]
-source = "A proxy or tunnel provides HTTPS for this browser."
-translation = "프록시 또는 터널이 이 브라우저에 HTTPS를 제공합니다."
-
-[messages.https-server]
-source = "Hoard’s HTTPS"
-translation = "Hoard의 HTTPS"
-
-[messages.quicky-expires]
-source = "Claim before { $at }"
-translation = "{ $at } 전에 수령"
-
-[messages.https-browser-http]
-source = "This browser is connected over HTTP."
-translation = "이 브라우저는 HTTP로 연결되어 있습니다."
-
-[messages.news-quicky-access-body]
-source = """
-{ quicky-intro }
-
-# reference quicky-intro
-Share a single-use link. A token is created only when claimed and is removed after inactivity."""
-translation = """
-{ quicky-intro }
-
-# reference quicky-intro
-일회용 링크를 공유하세요. 토큰은 수령할 때만 생성되며 사용하지 않으면 삭제됩니다."""
-
-[messages.news-unreal-epic-install-body]
-source = """
-{ unreal-epic } { unreal-browser-help }
-
-# reference unreal-browser-help
-If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved.
-
-# reference unreal-epic
-Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
-translation = """
-{ unreal-epic } { unreal-browser-help }
-
-# reference unreal-browser-help
-Epic에서 브라우저 확인을 요구하면 Epic 웹사이트에서 Linux ZIP 다운로드 링크를 복사하세요. 링크는 저장되지 않습니다.
-
-# reference unreal-epic
-팩 추가 → Fab에서 Epic을 연결하세요. 자동 모드는 Linux 에디터를 다운로드하고 대기 중인 내보내기를 실행합니다."""
-
-[messages.quicky-invalid]
-source = "This link has expired, was revoked, or has already been claimed."
-translation = "링크가 만료 또는 취소되었거나 이미 사용되었습니다."
-
-[messages.quicky-claim-hint]
-source = "Claim once to receive your access token. Copy it before leaving this page."
-translation = "한 번 수령하여 액세스 토큰을 받으세요. 이 페이지를 떠나기 전에 복사하세요."
-
-[messages.quicky-limits]
-source = "Use 1–1440 minutes to claim and 1–365 days of inactivity."
-translation = "수령 기한은 1~1440분, 미사용 기간은 1~365일로 설정하세요."
-
-[messages.unreal-browser-link]
-source = "Epic ZIP download link"
-translation = "Epic ZIP 다운로드 링크"
-
-[messages.quicky-api]
-source = "API"
-translation = "API"
-
-[messages.quicky-title]
-source = "Quicky"
-translation = "Quicky"
-
-[messages.news-unreal-epic-install-title]
-source = "Unreal Editor"
-translation = "Unreal Editor"
-
-[messages.unreal-browser-help]
-source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."
-translation = "Epic에서 브라우저 확인을 요구하면 Epic 웹사이트에서 Linux ZIP 다운로드 링크를 복사하세요. 링크는 저장되지 않습니다."
-
-[messages.quicky-minutes]
-source = "Minutes to claim"
-translation = "수령 기한(분)"
-
-[messages.quicky-idle-note]
-source = "Removed after { $days } days without use."
-translation = "{ $days }일 동안 사용하지 않으면 삭제됩니다."

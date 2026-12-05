@@ -6141,6 +6141,10 @@ translation = "Aplicar"
 source = "Hoard tries the new setup first, and keeps what it has if that doesn’t work."
 translation = "O Hoard experimenta primeiro a nova configuração, e mantém a atual se não funcionar."
 
+[messages.https-browser-http]
+source = "This browser is connected over HTTP."
+translation = "Este navegador está ligado por HTTP."
+
 [messages.https-ca-android]
 source = "Settings → Security → More security settings → Encryption & credentials → Install a certificate → CA certificate, and pick the file. (The names vary a little between phones; search Settings for “certificate”.)"
 translation = "Definições → Segurança → Mais definições de segurança → Encriptação e credenciais → Instalar um certificado → Certificado da AC, e escolha o ficheiro. (Os nomes variam um pouco entre telemóveis; pesquise «certificado» nas Definições.)"
@@ -6409,6 +6413,10 @@ translation = 'O certificado (com a cadeia) e a respetiva chave privada, como te
 source = "Private key"
 translation = "Chave privada"
 
+[messages.https-proxy]
+source = "A proxy or tunnel provides HTTPS for this browser."
+translation = "Um proxy ou túnel fornece HTTPS a este navegador."
+
 [messages.https-redirect]
 source = "Send browsers on other devices from http:// to https://"
 translation = "Enviar os navegadores de outros dispositivos de http:// para https://"
@@ -6436,6 +6444,10 @@ translation = 'Guardado:{ " " }'
 [messages.https-self-signed]
 source = "It’s self-signed: browsers will warn about it."
 translation = "É autoassinado: os navegadores vão avisar."
+
+[messages.https-server]
+source = "Hoard’s HTTPS"
+translation = "HTTPS do Hoard"
 
 [messages.https-start-failed]
 source = "HTTPS is set up but couldn’t start: { $error }"
@@ -8247,36 +8259,6 @@ translation = """
 # reference explorer-title
 Explorador de malhas"""
 
-[messages.news-fab-sync-body]
-source = """
-{ fab-what }
-
-# reference fab-what
-{ store-wizard-help }
-
-# reference store-wizard-help
-Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
-translation = """
-{ fab-what }
-
-# reference fab-what
-{ store-wizard-help }
-
-# reference store-wizard-help
-Escolha itens para uma importação única. Os novos são selecionados por predefinição. O Hoard recorda as importações anteriores mesmo após eliminação ou fim de sessão. Nada é sincronizado automaticamente."""
-
-[messages.news-fab-sync-title]
-source = """
-{ fab-title }
-
-# reference fab-title
-Fab"""
-translation = """
-{ fab-title }
-
-# reference fab-title
-Fab"""
-
 [messages.news-got-it]
 source = "Got it"
 translation = "Percebi"
@@ -8377,6 +8359,30 @@ translation = """
 source = "Point out new things again"
 translation = "Voltar a destacar novidades"
 
+[messages.news-quicky-access-body]
+source = """
+{ quicky-intro }
+
+# reference quicky-intro
+Share a single-use link. A token is created only when claimed and is removed after inactivity."""
+translation = """
+{ quicky-intro }
+
+# reference quicky-intro
+Partilhe uma ligação de utilização única. O token só é criado ao ser resgatado e é removido após um período de inatividade."""
+
+[messages.news-quicky-access-title]
+source = """
+{ quicky-title }
+
+# reference quicky-title
+Quicky"""
+translation = """
+{ quicky-title }
+
+# reference quicky-title
+Quicky"""
+
 [messages.news-seen-lately]
 source = "Seen lately"
 translation = "Vistas recentemente"
@@ -8387,33 +8393,17 @@ translation = "Deixar de destacar novidades"
 
 [messages.news-store-import-body]
 source = """
-{ store-wizard-help }
+Import Fab and itch.io purchases, Poly Haven and ambientCG catalogs, and BlenderKit bookmarks from Settings → Adding. { store-wizard-help }
 
 # reference store-wizard-help
 Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
 translation = """
-{ store-wizard-help }
+Importe compras do Fab e do itch.io, catálogos do Poly Haven e ambientCG e favoritos do BlenderKit em Definições → Adicionar. { store-wizard-help }
 
 # reference store-wizard-help
 Escolha itens para uma importação única. Os novos são selecionados por predefinição. O Hoard recorda as importações anteriores mesmo após eliminação ou fim de sessão. Nada é sincronizado automaticamente."""
 
 [messages.news-store-import-title]
-source = """
-{ store-wizard-open }
-
-# reference store-wizard-open
-Choose items"""
-translation = """
-{ store-wizard-open }
-
-# reference store-wizard-open
-Escolher itens"""
-
-[messages.news-store-sync-body]
-source = "Import itch.io purchases, Poly Haven and ambientCG catalogs, BlenderKit bookmarks, and downloaded Unity packages from Settings → Adding."
-translation = "Importe compras do itch.io, catálogos do Poly Haven e ambientCG, favoritos do BlenderKit e pacotes Unity transferidos em Definições → Adicionar."
-
-[messages.news-store-sync-title]
 source = "More stores in Hoard"
 translation = "Mais lojas no Hoard"
 
@@ -8484,6 +8474,28 @@ translation = """
         [one] { $count } por descobrir
        *[other] { $count } por descobrir
     }"""
+
+[messages.news-unreal-epic-install-body]
+source = """
+{ unreal-epic } { unreal-browser-help }
+
+# reference unreal-browser-help
+If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved.
+
+# reference unreal-epic
+Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
+translation = """
+{ unreal-epic } { unreal-browser-help }
+
+# reference unreal-browser-help
+Se a Epic exigir uma verificação no navegador, copie a ligação de transferência do ZIP para Linux no respetivo site. A ligação não é guardada.
+
+# reference unreal-epic
+Ligue a Epic em Adicionar pacotes → Fab. O modo automático transfere o editor Linux e executa as exportações pendentes."""
+
+[messages.news-unreal-epic-install-title]
+source = "Unreal Editor"
+translation = "Unreal Editor"
 
 [messages.pack-cover-next]
 source = "Next picture"
@@ -9726,6 +9738,58 @@ translation = "{ $name } ({ $files })"
 [messages.projects-use-more]
 source = "{ $count } more"
 translation = "mais { $count }"
+
+[messages.quicky-api]
+source = "API"
+translation = "API"
+
+[messages.quicky-claim]
+source = "Claim token"
+translation = "Resgatar token"
+
+[messages.quicky-claim-hint]
+source = "Claim once to receive your access token. Copy it before leaving this page."
+translation = "Resgate uma vez para receber o token de acesso. Copie-o antes de sair desta página."
+
+[messages.quicky-days]
+source = "Days without use"
+translation = "Dias sem utilização"
+
+[messages.quicky-expires]
+source = "Claim before { $at }"
+translation = "Resgatar antes de { $at }"
+
+[messages.quicky-idle-note]
+source = "Removed after { $days } days without use."
+translation = "Removido após { $days } dias sem utilização."
+
+[messages.quicky-intro]
+source = "Share a single-use link. A token is created only when claimed and is removed after inactivity."
+translation = "Partilhe uma ligação de utilização única. O token só é criado ao ser resgatado e é removido após um período de inatividade."
+
+[messages.quicky-invalid]
+source = "This link has expired, was revoked, or has already been claimed."
+translation = "Esta ligação expirou, foi revogada ou já foi resgatada."
+
+[messages.quicky-limits]
+source = "Use 1–1440 minutes to claim and 1–365 days of inactivity."
+translation = "Use 1–1440 minutos para resgate e 1–365 dias de inatividade."
+
+[messages.quicky-link]
+source = "Quicky"
+translation = "Quicky"
+
+[messages.quicky-make]
+source = "Make quicky link"
+translation = "Criar ligação quicky"
+
+[messages.quicky-minutes]
+source = "Minutes to claim"
+translation = "Minutos para resgate"
+
+[messages.quicky-title]
+source = "Quicky"
+translation = "Quicky"
 
 [messages.report-close]
 source = "Close"
@@ -12788,10 +12852,6 @@ translation = """
 # reference store-wizard-failed
 Não foi possível concluir a importação. Verifique a ligação ou inicie sessão novamente."""
 
-[messages.stores-unity]
-source = "Import .unitypackage files downloaded with Unity. Choose the Asset Store cache folder on the machine running Hoard."
-translation = "Importe ficheiros .unitypackage transferidos com o Unity. Escolha a pasta de cache da Asset Store na máquina que executa o Hoard."
-
 [messages.tag-accept]
 source = "Keep tag { $tag }"
 translation = "Manter a etiqueta { $tag }"
@@ -13764,6 +13824,18 @@ translation = "Anular"
 source = "yesterday"
 translation = "ontem"
 
+[messages.unreal-browser-help]
+source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."
+translation = "Se a Epic exigir uma verificação no navegador, copie a ligação de transferência do ZIP para Linux no respetivo site. A ligação não é guardada."
+
+[messages.unreal-browser-link]
+source = "Epic ZIP download link"
+translation = "Ligação de transferência do ZIP da Epic"
+
+[messages.unreal-epic]
+source = "Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."
+translation = "Ligue a Epic em Adicionar pacotes → Fab. O modo automático transfere o editor Linux e executa as exportações pendentes."
+
 [messages.updates-auth]
 source = "Authorization"
 translation = "Authorization"
@@ -14147,125 +14219,3 @@ translation = "Minimizar"
 [messages.window-restore]
 source = "Restore"
 translation = "Restaurar"
-
-[messages.quicky-intro]
-source = "Share a single-use link. A token is created only when claimed and is removed after inactivity."
-translation = "Partilhe uma ligação de utilização única. O token só é criado ao ser resgatado e é removido após um período de inatividade."
-
-[messages.unreal-epic]
-source = "Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."
-translation = "Ligue a Epic em Adicionar pacotes → Fab. O modo automático transfere o editor Linux e executa as exportações pendentes."
-
-[messages.quicky-claim]
-source = "Claim token"
-translation = "Resgatar token"
-
-[messages.news-quicky-access-title]
-source = """
-{ quicky-title }
-
-# reference quicky-title
-Quicky"""
-translation = """
-{ quicky-title }
-
-# reference quicky-title
-Quicky"""
-
-[messages.quicky-make]
-source = "Make quicky link"
-translation = "Criar ligação quicky"
-
-[messages.quicky-days]
-source = "Days without use"
-translation = "Dias sem utilização"
-
-[messages.quicky-link]
-source = "Quicky"
-translation = "Quicky"
-
-[messages.https-proxy]
-source = "A proxy or tunnel provides HTTPS for this browser."
-translation = "Um proxy ou túnel fornece HTTPS a este navegador."
-
-[messages.https-server]
-source = "Hoard’s HTTPS"
-translation = "HTTPS do Hoard"
-
-[messages.quicky-expires]
-source = "Claim before { $at }"
-translation = "Resgatar antes de { $at }"
-
-[messages.https-browser-http]
-source = "This browser is connected over HTTP."
-translation = "Este navegador está ligado por HTTP."
-
-[messages.news-quicky-access-body]
-source = """
-{ quicky-intro }
-
-# reference quicky-intro
-Share a single-use link. A token is created only when claimed and is removed after inactivity."""
-translation = """
-{ quicky-intro }
-
-# reference quicky-intro
-Partilhe uma ligação de utilização única. O token só é criado ao ser resgatado e é removido após um período de inatividade."""
-
-[messages.news-unreal-epic-install-body]
-source = """
-{ unreal-epic } { unreal-browser-help }
-
-# reference unreal-browser-help
-If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved.
-
-# reference unreal-epic
-Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
-translation = """
-{ unreal-epic } { unreal-browser-help }
-
-# reference unreal-browser-help
-Se a Epic exigir uma verificação no navegador, copie a ligação de transferência do ZIP para Linux no respetivo site. A ligação não é guardada.
-
-# reference unreal-epic
-Ligue a Epic em Adicionar pacotes → Fab. O modo automático transfere o editor Linux e executa as exportações pendentes."""
-
-[messages.quicky-invalid]
-source = "This link has expired, was revoked, or has already been claimed."
-translation = "Esta ligação expirou, foi revogada ou já foi resgatada."
-
-[messages.quicky-claim-hint]
-source = "Claim once to receive your access token. Copy it before leaving this page."
-translation = "Resgate uma vez para receber o token de acesso. Copie-o antes de sair desta página."
-
-[messages.quicky-limits]
-source = "Use 1–1440 minutes to claim and 1–365 days of inactivity."
-translation = "Use 1–1440 minutos para resgate e 1–365 dias de inatividade."
-
-[messages.unreal-browser-link]
-source = "Epic ZIP download link"
-translation = "Ligação de transferência do ZIP da Epic"
-
-[messages.quicky-api]
-source = "API"
-translation = "API"
-
-[messages.quicky-title]
-source = "Quicky"
-translation = "Quicky"
-
-[messages.news-unreal-epic-install-title]
-source = "Unreal Editor"
-translation = "Unreal Editor"
-
-[messages.unreal-browser-help]
-source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."
-translation = "Se a Epic exigir uma verificação no navegador, copie a ligação de transferência do ZIP para Linux no respetivo site. A ligação não é guardada."
-
-[messages.quicky-minutes]
-source = "Minutes to claim"
-translation = "Minutos para resgate"
-
-[messages.quicky-idle-note]
-source = "Removed after { $days } days without use."
-translation = "Removido após { $days } dias sem utilização."

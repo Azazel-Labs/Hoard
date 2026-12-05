@@ -6159,6 +6159,10 @@ translation = "Εφαρμογή"
 source = "Hoard tries the new setup first, and keeps what it has if that doesn’t work."
 translation = "Το Hoard δοκιμάζει πρώτα τη νέα ρύθμιση και κρατά την τρέχουσα αν δεν λειτουργήσει."
 
+[messages.https-browser-http]
+source = "This browser is connected over HTTP."
+translation = "Αυτό το πρόγραμμα περιήγησης συνδέεται μέσω HTTP."
+
 [messages.https-ca-android]
 source = "Settings → Security → More security settings → Encryption & credentials → Install a certificate → CA certificate, and pick the file. (The names vary a little between phones; search Settings for “certificate”.)"
 translation = "Ρυθμίσεις → Ασφάλεια → Περισσότερες ρυθμίσεις ασφάλειας → Κρυπτογράφηση και διαπιστευτήρια → Εγκατάσταση πιστοποιητικού → Πιστοποιητικό CA, και επιλέξτε το αρχείο. (Τα ονόματα διαφέρουν λίγο από τηλέφωνο σε τηλέφωνο· αναζητήστε «πιστοποιητικό» στις Ρυθμίσεις.)"
@@ -6427,6 +6431,10 @@ translation = 'Το πιστοποιητικό (με την αλυσίδα το�
 source = "Private key"
 translation = "Ιδιωτικό κλειδί"
 
+[messages.https-proxy]
+source = "A proxy or tunnel provides HTTPS for this browser."
+translation = "Ένας διακομιστής μεσολάβησης ή μια σήραγγα παρέχει HTTPS σε αυτό το πρόγραμμα περιήγησης."
+
 [messages.https-redirect]
 source = "Send browsers on other devices from http:// to https://"
 translation = "Μεταφορά των προγραμμάτων περιήγησης σε άλλες συσκευές από το http:// στο https://"
@@ -6454,6 +6462,10 @@ translation = 'Αποθηκεύτηκε:{ " " }'
 [messages.https-self-signed]
 source = "It’s self-signed: browsers will warn about it."
 translation = "Είναι αυτοϋπογεγραμμένο: τα προγράμματα περιήγησης θα εμφανίζουν προειδοποίηση."
+
+[messages.https-server]
+source = "Hoard’s HTTPS"
+translation = "HTTPS του Hoard"
 
 [messages.https-start-failed]
 source = "HTTPS is set up but couldn’t start: { $error }"
@@ -8285,36 +8297,6 @@ translation = """
 # reference explorer-title
 Εξερευνητής πλεγμάτων"""
 
-[messages.news-fab-sync-body]
-source = """
-{ fab-what }
-
-# reference fab-what
-{ store-wizard-help }
-
-# reference store-wizard-help
-Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
-translation = """
-{ fab-what }
-
-# reference fab-what
-{ store-wizard-help }
-
-# reference store-wizard-help
-Επιλέξτε στοιχεία για μία εισαγωγή. Τα νέα στοιχεία επιλέγονται αυτόματα. Το Hoard θυμάται προηγούμενες εισαγωγές ακόμη και μετά τη διαγραφή ή την αποσύνδεση. Δεν γίνεται αυτόματος συγχρονισμός."""
-
-[messages.news-fab-sync-title]
-source = """
-{ fab-title }
-
-# reference fab-title
-Fab"""
-translation = """
-{ fab-title }
-
-# reference fab-title
-Fab"""
-
 [messages.news-got-it]
 source = "Got it"
 translation = "Εντάξει"
@@ -8415,6 +8397,30 @@ translation = """
 source = "Point out new things again"
 translation = "Επισήμανση νέων πραγμάτων ξανά"
 
+[messages.news-quicky-access-body]
+source = """
+{ quicky-intro }
+
+# reference quicky-intro
+Share a single-use link. A token is created only when claimed and is removed after inactivity."""
+translation = """
+{ quicky-intro }
+
+# reference quicky-intro
+Μοιραστείτε έναν σύνδεσμο μίας χρήσης. Το διακριτικό δημιουργείται μόνο κατά την εξαργύρωση και αφαιρείται μετά από αδράνεια."""
+
+[messages.news-quicky-access-title]
+source = """
+{ quicky-title }
+
+# reference quicky-title
+Quicky"""
+translation = """
+{ quicky-title }
+
+# reference quicky-title
+Quicky"""
+
 [messages.news-seen-lately]
 source = "Seen lately"
 translation = "Πρόσφατα ειδωμένα"
@@ -8425,33 +8431,17 @@ translation = "Διακοπή επισήμανσης νέων πραγμάτων
 
 [messages.news-store-import-body]
 source = """
-{ store-wizard-help }
+Import Fab and itch.io purchases, Poly Haven and ambientCG catalogs, and BlenderKit bookmarks from Settings → Adding. { store-wizard-help }
 
 # reference store-wizard-help
 Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
 translation = """
-{ store-wizard-help }
+Εισαγάγετε αγορές Fab και itch.io, καταλόγους Poly Haven και ambientCG και σελιδοδείκτες BlenderKit από Ρυθμίσεις → Προσθήκη. { store-wizard-help }
 
 # reference store-wizard-help
 Επιλέξτε στοιχεία για μία εισαγωγή. Τα νέα στοιχεία επιλέγονται αυτόματα. Το Hoard θυμάται προηγούμενες εισαγωγές ακόμη και μετά τη διαγραφή ή την αποσύνδεση. Δεν γίνεται αυτόματος συγχρονισμός."""
 
 [messages.news-store-import-title]
-source = """
-{ store-wizard-open }
-
-# reference store-wizard-open
-Choose items"""
-translation = """
-{ store-wizard-open }
-
-# reference store-wizard-open
-Επιλογή στοιχείων"""
-
-[messages.news-store-sync-body]
-source = "Import itch.io purchases, Poly Haven and ambientCG catalogs, BlenderKit bookmarks, and downloaded Unity packages from Settings → Adding."
-translation = "Εισαγάγετε αγορές itch.io, καταλόγους Poly Haven και ambientCG, σελιδοδείκτες BlenderKit και ληφθέντα πακέτα Unity από Ρυθμίσεις → Προσθήκη."
-
-[messages.news-store-sync-title]
 source = "More stores in Hoard"
 translation = "Περισσότερα καταστήματα στο Hoard"
 
@@ -8522,6 +8512,28 @@ translation = """
         [one] { $count } για ανακάλυψη
        *[other] { $count } για ανακάλυψη
     }"""
+
+[messages.news-unreal-epic-install-body]
+source = """
+{ unreal-epic } { unreal-browser-help }
+
+# reference unreal-browser-help
+If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved.
+
+# reference unreal-epic
+Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
+translation = """
+{ unreal-epic } { unreal-browser-help }
+
+# reference unreal-browser-help
+Αν η Epic απαιτεί έλεγχο στο πρόγραμμα περιήγησης, αντιγράψτε τον σύνδεσμο λήψης του ZIP για Linux από τον ιστότοπό της. Ο σύνδεσμος δεν αποθηκεύεται.
+
+# reference unreal-epic
+Συνδέστε το Epic στην Προσθήκη πακέτων → Fab. Η αυτόματη λειτουργία κατεβάζει τον επεξεργαστή Linux και εκτελεί εκκρεμείς εξαγωγές."""
+
+[messages.news-unreal-epic-install-title]
+source = "Unreal Editor"
+translation = "Unreal Editor"
 
 [messages.pack-cover-next]
 source = "Next picture"
@@ -9776,6 +9788,58 @@ translation = "{ $name } ({ $files })"
 [messages.projects-use-more]
 source = "{ $count } more"
 translation = "{ $count } ακόμη"
+
+[messages.quicky-api]
+source = "API"
+translation = "API"
+
+[messages.quicky-claim]
+source = "Claim token"
+translation = "Εξαργύρωση διακριτικού"
+
+[messages.quicky-claim-hint]
+source = "Claim once to receive your access token. Copy it before leaving this page."
+translation = "Εξαργυρώστε μία φορά για να λάβετε το διακριτικό πρόσβασης. Αντιγράψτε το πριν φύγετε από τη σελίδα."
+
+[messages.quicky-days]
+source = "Days without use"
+translation = "Ημέρες χωρίς χρήση"
+
+[messages.quicky-expires]
+source = "Claim before { $at }"
+translation = "Εξαργύρωση πριν από { $at }"
+
+[messages.quicky-idle-note]
+source = "Removed after { $days } days without use."
+translation = "Αφαιρείται μετά από { $days } ημέρες χωρίς χρήση."
+
+[messages.quicky-intro]
+source = "Share a single-use link. A token is created only when claimed and is removed after inactivity."
+translation = "Μοιραστείτε έναν σύνδεσμο μίας χρήσης. Το διακριτικό δημιουργείται μόνο κατά την εξαργύρωση και αφαιρείται μετά από αδράνεια."
+
+[messages.quicky-invalid]
+source = "This link has expired, was revoked, or has already been claimed."
+translation = "Ο σύνδεσμος έχει λήξει, ανακληθεί ή ήδη εξαργυρωθεί."
+
+[messages.quicky-limits]
+source = "Use 1–1440 minutes to claim and 1–365 days of inactivity."
+translation = "Χρησιμοποιήστε 1–1440 λεπτά για εξαργύρωση και 1–365 ημέρες αδράνειας."
+
+[messages.quicky-link]
+source = "Quicky"
+translation = "Quicky"
+
+[messages.quicky-make]
+source = "Make quicky link"
+translation = "Δημιουργία συνδέσμου quicky"
+
+[messages.quicky-minutes]
+source = "Minutes to claim"
+translation = "Λεπτά για εξαργύρωση"
+
+[messages.quicky-title]
+source = "Quicky"
+translation = "Quicky"
 
 [messages.report-close]
 source = "Close"
@@ -12854,10 +12918,6 @@ translation = """
 # reference store-wizard-failed
 Η εισαγωγή δεν ολοκληρώθηκε. Ελέγξτε τη σύνδεση ή συνδεθείτε ξανά."""
 
-[messages.stores-unity]
-source = "Import .unitypackage files downloaded with Unity. Choose the Asset Store cache folder on the machine running Hoard."
-translation = "Εισαγάγετε αρχεία .unitypackage που κατεβάσατε με το Unity. Επιλέξτε τον φάκελο προσωρινής μνήμης Asset Store στον υπολογιστή που εκτελεί το Hoard."
-
 [messages.tag-accept]
 source = "Keep tag { $tag }"
 translation = "Διατήρηση ετικέτας { $tag }"
@@ -13834,6 +13894,18 @@ translation = "Αναίρεση"
 source = "yesterday"
 translation = "χθες"
 
+[messages.unreal-browser-help]
+source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."
+translation = "Αν η Epic απαιτεί έλεγχο στο πρόγραμμα περιήγησης, αντιγράψτε τον σύνδεσμο λήψης του ZIP για Linux από τον ιστότοπό της. Ο σύνδεσμος δεν αποθηκεύεται."
+
+[messages.unreal-browser-link]
+source = "Epic ZIP download link"
+translation = "Σύνδεσμος λήψης ZIP της Epic"
+
+[messages.unreal-epic]
+source = "Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."
+translation = "Συνδέστε το Epic στην Προσθήκη πακέτων → Fab. Η αυτόματη λειτουργία κατεβάζει τον επεξεργαστή Linux και εκτελεί εκκρεμείς εξαγωγές."
+
 [messages.updates-auth]
 source = "Authorization"
 translation = "Authorization"
@@ -14225,125 +14297,3 @@ translation = "Ελαχιστοποίηση"
 [messages.window-restore]
 source = "Restore"
 translation = "Επαναφορά"
-
-[messages.quicky-intro]
-source = "Share a single-use link. A token is created only when claimed and is removed after inactivity."
-translation = "Μοιραστείτε έναν σύνδεσμο μίας χρήσης. Το διακριτικό δημιουργείται μόνο κατά την εξαργύρωση και αφαιρείται μετά από αδράνεια."
-
-[messages.unreal-epic]
-source = "Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."
-translation = "Συνδέστε το Epic στην Προσθήκη πακέτων → Fab. Η αυτόματη λειτουργία κατεβάζει τον επεξεργαστή Linux και εκτελεί εκκρεμείς εξαγωγές."
-
-[messages.quicky-claim]
-source = "Claim token"
-translation = "Εξαργύρωση διακριτικού"
-
-[messages.news-quicky-access-title]
-source = """
-{ quicky-title }
-
-# reference quicky-title
-Quicky"""
-translation = """
-{ quicky-title }
-
-# reference quicky-title
-Quicky"""
-
-[messages.quicky-make]
-source = "Make quicky link"
-translation = "Δημιουργία συνδέσμου quicky"
-
-[messages.quicky-days]
-source = "Days without use"
-translation = "Ημέρες χωρίς χρήση"
-
-[messages.quicky-link]
-source = "Quicky"
-translation = "Quicky"
-
-[messages.https-proxy]
-source = "A proxy or tunnel provides HTTPS for this browser."
-translation = "Ένας διακομιστής μεσολάβησης ή μια σήραγγα παρέχει HTTPS σε αυτό το πρόγραμμα περιήγησης."
-
-[messages.https-server]
-source = "Hoard’s HTTPS"
-translation = "HTTPS του Hoard"
-
-[messages.quicky-expires]
-source = "Claim before { $at }"
-translation = "Εξαργύρωση πριν από { $at }"
-
-[messages.https-browser-http]
-source = "This browser is connected over HTTP."
-translation = "Αυτό το πρόγραμμα περιήγησης συνδέεται μέσω HTTP."
-
-[messages.news-quicky-access-body]
-source = """
-{ quicky-intro }
-
-# reference quicky-intro
-Share a single-use link. A token is created only when claimed and is removed after inactivity."""
-translation = """
-{ quicky-intro }
-
-# reference quicky-intro
-Μοιραστείτε έναν σύνδεσμο μίας χρήσης. Το διακριτικό δημιουργείται μόνο κατά την εξαργύρωση και αφαιρείται μετά από αδράνεια."""
-
-[messages.news-unreal-epic-install-body]
-source = """
-{ unreal-epic } { unreal-browser-help }
-
-# reference unreal-browser-help
-If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved.
-
-# reference unreal-epic
-Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
-translation = """
-{ unreal-epic } { unreal-browser-help }
-
-# reference unreal-browser-help
-Αν η Epic απαιτεί έλεγχο στο πρόγραμμα περιήγησης, αντιγράψτε τον σύνδεσμο λήψης του ZIP για Linux από τον ιστότοπό της. Ο σύνδεσμος δεν αποθηκεύεται.
-
-# reference unreal-epic
-Συνδέστε το Epic στην Προσθήκη πακέτων → Fab. Η αυτόματη λειτουργία κατεβάζει τον επεξεργαστή Linux και εκτελεί εκκρεμείς εξαγωγές."""
-
-[messages.quicky-invalid]
-source = "This link has expired, was revoked, or has already been claimed."
-translation = "Ο σύνδεσμος έχει λήξει, ανακληθεί ή ήδη εξαργυρωθεί."
-
-[messages.quicky-claim-hint]
-source = "Claim once to receive your access token. Copy it before leaving this page."
-translation = "Εξαργυρώστε μία φορά για να λάβετε το διακριτικό πρόσβασης. Αντιγράψτε το πριν φύγετε από τη σελίδα."
-
-[messages.quicky-limits]
-source = "Use 1–1440 minutes to claim and 1–365 days of inactivity."
-translation = "Χρησιμοποιήστε 1–1440 λεπτά για εξαργύρωση και 1–365 ημέρες αδράνειας."
-
-[messages.unreal-browser-link]
-source = "Epic ZIP download link"
-translation = "Σύνδεσμος λήψης ZIP της Epic"
-
-[messages.quicky-api]
-source = "API"
-translation = "API"
-
-[messages.quicky-title]
-source = "Quicky"
-translation = "Quicky"
-
-[messages.news-unreal-epic-install-title]
-source = "Unreal Editor"
-translation = "Unreal Editor"
-
-[messages.unreal-browser-help]
-source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."
-translation = "Αν η Epic απαιτεί έλεγχο στο πρόγραμμα περιήγησης, αντιγράψτε τον σύνδεσμο λήψης του ZIP για Linux από τον ιστότοπό της. Ο σύνδεσμος δεν αποθηκεύεται."
-
-[messages.quicky-minutes]
-source = "Minutes to claim"
-translation = "Λεπτά για εξαργύρωση"
-
-[messages.quicky-idle-note]
-source = "Removed after { $days } days without use."
-translation = "Αφαιρείται μετά από { $days } ημέρες χωρίς χρήση."

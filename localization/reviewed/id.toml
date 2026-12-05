@@ -6010,6 +6010,10 @@ translation = "Terapkan"
 source = "Hoard tries the new setup first, and keeps what it has if that doesn’t work."
 translation = "Hoard mencoba pengaturan baru lebih dulu, dan mempertahankan yang lama jika tidak berhasil."
 
+[messages.https-browser-http]
+source = "This browser is connected over HTTP."
+translation = "Browser ini terhubung melalui HTTP."
+
 [messages.https-ca-android]
 source = "Settings → Security → More security settings → Encryption & credentials → Install a certificate → CA certificate, and pick the file. (The names vary a little between phones; search Settings for “certificate”.)"
 translation = "Settings → Security → More security settings → Encryption & credentials → Install a certificate → CA certificate, lalu pilih berkasnya. (Namanya sedikit berbeda antar ponsel; cari “certificate” atau “sertifikat” di Settings.)"
@@ -6274,6 +6278,10 @@ translation = 'Sertifikat (beserta rantainya) dan kunci privatnya, sebagai teks 
 source = "Private key"
 translation = "Kunci privat"
 
+[messages.https-proxy]
+source = "A proxy or tunnel provides HTTPS for this browser."
+translation = "Proksi atau terowongan menyediakan HTTPS untuk browser ini."
+
 [messages.https-redirect]
 source = "Send browsers on other devices from http:// to https://"
 translation = "Alihkan browser di perangkat lain dari http:// ke https://"
@@ -6301,6 +6309,10 @@ translation = 'Tersimpan:{ " " }'
 [messages.https-self-signed]
 source = "It’s self-signed: browsers will warn about it."
 translation = "Sertifikat ini self-signed: browser akan memperingatkannya."
+
+[messages.https-server]
+source = "Hoard’s HTTPS"
+translation = "HTTPS Hoard"
 
 [messages.https-start-failed]
 source = "HTTPS is set up but couldn’t start: { $error }"
@@ -8068,36 +8080,6 @@ translation = """
 # reference explorer-title
 Penjelajah mesh"""
 
-[messages.news-fab-sync-body]
-source = """
-{ fab-what }
-
-# reference fab-what
-{ store-wizard-help }
-
-# reference store-wizard-help
-Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
-translation = """
-{ fab-what }
-
-# reference fab-what
-{ store-wizard-help }
-
-# reference store-wizard-help
-Pilih item untuk impor satu kali. Item baru dipilih secara bawaan. Hoard mengingat impor sebelumnya meskipun sudah dihapus atau Anda keluar. Tidak ada sinkronisasi otomatis."""
-
-[messages.news-fab-sync-title]
-source = """
-{ fab-title }
-
-# reference fab-title
-Fab"""
-translation = """
-{ fab-title }
-
-# reference fab-title
-Fab"""
-
 [messages.news-got-it]
 source = "Got it"
 translation = "Mengerti"
@@ -8197,6 +8179,30 @@ translation = """
 source = "Point out new things again"
 translation = "Tandai hal baru lagi"
 
+[messages.news-quicky-access-body]
+source = """
+{ quicky-intro }
+
+# reference quicky-intro
+Share a single-use link. A token is created only when claimed and is removed after inactivity."""
+translation = """
+{ quicky-intro }
+
+# reference quicky-intro
+Bagikan tautan sekali pakai. Token dibuat hanya saat diklaim dan dihapus setelah tidak aktif."""
+
+[messages.news-quicky-access-title]
+source = """
+{ quicky-title }
+
+# reference quicky-title
+Quicky"""
+translation = """
+{ quicky-title }
+
+# reference quicky-title
+Quicky"""
+
 [messages.news-seen-lately]
 source = "Seen lately"
 translation = "Dilihat baru-baru ini"
@@ -8207,33 +8213,17 @@ translation = "Berhenti menandai hal baru"
 
 [messages.news-store-import-body]
 source = """
-{ store-wizard-help }
+Import Fab and itch.io purchases, Poly Haven and ambientCG catalogs, and BlenderKit bookmarks from Settings → Adding. { store-wizard-help }
 
 # reference store-wizard-help
 Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
 translation = """
-{ store-wizard-help }
+Impor pembelian Fab dan itch.io, katalog Poly Haven dan ambientCG, serta markah BlenderKit melalui Pengaturan → Penambahan. { store-wizard-help }
 
 # reference store-wizard-help
 Pilih item untuk impor satu kali. Item baru dipilih secara bawaan. Hoard mengingat impor sebelumnya meskipun sudah dihapus atau Anda keluar. Tidak ada sinkronisasi otomatis."""
 
 [messages.news-store-import-title]
-source = """
-{ store-wizard-open }
-
-# reference store-wizard-open
-Choose items"""
-translation = """
-{ store-wizard-open }
-
-# reference store-wizard-open
-Pilih item"""
-
-[messages.news-store-sync-body]
-source = "Import itch.io purchases, Poly Haven and ambientCG catalogs, BlenderKit bookmarks, and downloaded Unity packages from Settings → Adding."
-translation = "Impor pembelian itch.io, katalog Poly Haven dan ambientCG, markah BlenderKit, serta paket Unity yang diunduh melalui Pengaturan → Penambahan."
-
-[messages.news-store-sync-title]
 source = "More stores in Hoard"
 translation = "Lebih banyak toko di Hoard"
 
@@ -8303,6 +8293,28 @@ translation = """
 { $count ->
        *[other] { $count } menunggu ditemukan
     }"""
+
+[messages.news-unreal-epic-install-body]
+source = """
+{ unreal-epic } { unreal-browser-help }
+
+# reference unreal-browser-help
+If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved.
+
+# reference unreal-epic
+Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
+translation = """
+{ unreal-epic } { unreal-browser-help }
+
+# reference unreal-browser-help
+Jika Epic meminta pemeriksaan browser, salin tautan unduhan ZIP Linux dari situsnya. Tautan tidak disimpan.
+
+# reference unreal-epic
+Hubungkan Epic di Menambahkan paket → Fab. Mode otomatis mengunduh editor Linux dan menjalankan ekspor tertunda."""
+
+[messages.news-unreal-epic-install-title]
+source = "Unreal Editor"
+translation = "Unreal Editor"
 
 [messages.pack-cover-next]
 source = "Next picture"
@@ -9507,6 +9519,58 @@ translation = "{ $name } ({ $files })"
 [messages.projects-use-more]
 source = "{ $count } more"
 translation = "{ $count } lainnya"
+
+[messages.quicky-api]
+source = "API"
+translation = "API"
+
+[messages.quicky-claim]
+source = "Claim token"
+translation = "Klaim token"
+
+[messages.quicky-claim-hint]
+source = "Claim once to receive your access token. Copy it before leaving this page."
+translation = "Klaim sekali untuk menerima token akses. Salin sebelum meninggalkan halaman ini."
+
+[messages.quicky-days]
+source = "Days without use"
+translation = "Hari tanpa penggunaan"
+
+[messages.quicky-expires]
+source = "Claim before { $at }"
+translation = "Klaim sebelum { $at }"
+
+[messages.quicky-idle-note]
+source = "Removed after { $days } days without use."
+translation = "Dihapus setelah { $days } hari tanpa penggunaan."
+
+[messages.quicky-intro]
+source = "Share a single-use link. A token is created only when claimed and is removed after inactivity."
+translation = "Bagikan tautan sekali pakai. Token dibuat hanya saat diklaim dan dihapus setelah tidak aktif."
+
+[messages.quicky-invalid]
+source = "This link has expired, was revoked, or has already been claimed."
+translation = "Tautan ini kedaluwarsa, dicabut, atau sudah diklaim."
+
+[messages.quicky-limits]
+source = "Use 1–1440 minutes to claim and 1–365 days of inactivity."
+translation = "Gunakan 1–1440 menit untuk klaim dan 1–365 hari tanpa aktivitas."
+
+[messages.quicky-link]
+source = "Quicky"
+translation = "Quicky"
+
+[messages.quicky-make]
+source = "Make quicky link"
+translation = "Buat tautan quicky"
+
+[messages.quicky-minutes]
+source = "Minutes to claim"
+translation = "Menit untuk klaim"
+
+[messages.quicky-title]
+source = "Quicky"
+translation = "Quicky"
 
 [messages.report-close]
 source = "Close"
@@ -12543,10 +12607,6 @@ translation = """
 # reference store-wizard-failed
 Impor tidak selesai. Periksa koneksi atau masuk lagi."""
 
-[messages.stores-unity]
-source = "Import .unitypackage files downloaded with Unity. Choose the Asset Store cache folder on the machine running Hoard."
-translation = "Impor berkas .unitypackage yang diunduh dengan Unity. Pilih folder cache Asset Store pada mesin yang menjalankan Hoard."
-
 [messages.tag-accept]
 source = "Keep tag { $tag }"
 translation = "Pertahankan tag { $tag }"
@@ -13497,6 +13557,18 @@ translation = "Urungkan"
 source = "yesterday"
 translation = "kemarin"
 
+[messages.unreal-browser-help]
+source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."
+translation = "Jika Epic meminta pemeriksaan browser, salin tautan unduhan ZIP Linux dari situsnya. Tautan tidak disimpan."
+
+[messages.unreal-browser-link]
+source = "Epic ZIP download link"
+translation = "Tautan unduhan ZIP Epic"
+
+[messages.unreal-epic]
+source = "Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."
+translation = "Hubungkan Epic di Menambahkan paket → Fab. Mode otomatis mengunduh editor Linux dan menjalankan ekspor tertunda."
+
 [messages.updates-auth]
 source = "Authorization"
 translation = "Authorization"
@@ -13872,125 +13944,3 @@ translation = "Minimalkan"
 [messages.window-restore]
 source = "Restore"
 translation = "Pulihkan"
-
-[messages.quicky-intro]
-source = "Share a single-use link. A token is created only when claimed and is removed after inactivity."
-translation = "Bagikan tautan sekali pakai. Token dibuat hanya saat diklaim dan dihapus setelah tidak aktif."
-
-[messages.unreal-epic]
-source = "Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."
-translation = "Hubungkan Epic di Menambahkan paket → Fab. Mode otomatis mengunduh editor Linux dan menjalankan ekspor tertunda."
-
-[messages.quicky-claim]
-source = "Claim token"
-translation = "Klaim token"
-
-[messages.news-quicky-access-title]
-source = """
-{ quicky-title }
-
-# reference quicky-title
-Quicky"""
-translation = """
-{ quicky-title }
-
-# reference quicky-title
-Quicky"""
-
-[messages.quicky-make]
-source = "Make quicky link"
-translation = "Buat tautan quicky"
-
-[messages.quicky-days]
-source = "Days without use"
-translation = "Hari tanpa penggunaan"
-
-[messages.quicky-link]
-source = "Quicky"
-translation = "Quicky"
-
-[messages.https-proxy]
-source = "A proxy or tunnel provides HTTPS for this browser."
-translation = "Proksi atau terowongan menyediakan HTTPS untuk browser ini."
-
-[messages.https-server]
-source = "Hoard’s HTTPS"
-translation = "HTTPS Hoard"
-
-[messages.quicky-expires]
-source = "Claim before { $at }"
-translation = "Klaim sebelum { $at }"
-
-[messages.https-browser-http]
-source = "This browser is connected over HTTP."
-translation = "Browser ini terhubung melalui HTTP."
-
-[messages.news-quicky-access-body]
-source = """
-{ quicky-intro }
-
-# reference quicky-intro
-Share a single-use link. A token is created only when claimed and is removed after inactivity."""
-translation = """
-{ quicky-intro }
-
-# reference quicky-intro
-Bagikan tautan sekali pakai. Token dibuat hanya saat diklaim dan dihapus setelah tidak aktif."""
-
-[messages.news-unreal-epic-install-body]
-source = """
-{ unreal-epic } { unreal-browser-help }
-
-# reference unreal-browser-help
-If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved.
-
-# reference unreal-epic
-Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
-translation = """
-{ unreal-epic } { unreal-browser-help }
-
-# reference unreal-browser-help
-Jika Epic meminta pemeriksaan browser, salin tautan unduhan ZIP Linux dari situsnya. Tautan tidak disimpan.
-
-# reference unreal-epic
-Hubungkan Epic di Menambahkan paket → Fab. Mode otomatis mengunduh editor Linux dan menjalankan ekspor tertunda."""
-
-[messages.quicky-invalid]
-source = "This link has expired, was revoked, or has already been claimed."
-translation = "Tautan ini kedaluwarsa, dicabut, atau sudah diklaim."
-
-[messages.quicky-claim-hint]
-source = "Claim once to receive your access token. Copy it before leaving this page."
-translation = "Klaim sekali untuk menerima token akses. Salin sebelum meninggalkan halaman ini."
-
-[messages.quicky-limits]
-source = "Use 1–1440 minutes to claim and 1–365 days of inactivity."
-translation = "Gunakan 1–1440 menit untuk klaim dan 1–365 hari tanpa aktivitas."
-
-[messages.unreal-browser-link]
-source = "Epic ZIP download link"
-translation = "Tautan unduhan ZIP Epic"
-
-[messages.quicky-api]
-source = "API"
-translation = "API"
-
-[messages.quicky-title]
-source = "Quicky"
-translation = "Quicky"
-
-[messages.news-unreal-epic-install-title]
-source = "Unreal Editor"
-translation = "Unreal Editor"
-
-[messages.unreal-browser-help]
-source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."
-translation = "Jika Epic meminta pemeriksaan browser, salin tautan unduhan ZIP Linux dari situsnya. Tautan tidak disimpan."
-
-[messages.quicky-minutes]
-source = "Minutes to claim"
-translation = "Menit untuk klaim"
-
-[messages.quicky-idle-note]
-source = "Removed after { $days } days without use."
-translation = "Dihapus setelah { $days } hari tanpa penggunaan."

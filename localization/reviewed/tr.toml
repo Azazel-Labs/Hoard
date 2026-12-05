@@ -6020,6 +6020,10 @@ translation = "Uygula"
 source = "Hoard tries the new setup first, and keeps what it has if that doesn’t work."
 translation = "Hoard önce yeni yapılandırmayı dener, işe yaramazsa elindekini korur."
 
+[messages.https-browser-http]
+source = "This browser is connected over HTTP."
+translation = "Bu tarayıcı HTTP üzerinden bağlı."
+
 [messages.https-ca-android]
 source = "Settings → Security → More security settings → Encryption & credentials → Install a certificate → CA certificate, and pick the file. (The names vary a little between phones; search Settings for “certificate”.)"
 translation = "Ayarlar → Güvenlik → Diğer güvenlik ayarları → Şifreleme ve kimlik bilgileri → Sertifika yükle → CA sertifikası’na gidin ve dosyayı seçin. (Adlar telefondan telefona biraz değişir; Ayarlar’da “sertifika” diye arayın.)"
@@ -6284,6 +6288,10 @@ translation = 'Sertifika (zinciriyle birlikte) ve özel anahtarı, PEM metni ola
 source = "Private key"
 translation = "Özel anahtar"
 
+[messages.https-proxy]
+source = "A proxy or tunnel provides HTTPS for this browser."
+translation = "Bir vekil sunucu veya tünel bu tarayıcıya HTTPS sağlıyor."
+
 [messages.https-redirect]
 source = "Send browsers on other devices from http:// to https://"
 translation = "Diğer cihazlardaki tarayıcıları http:// adresinden https:// adresine gönder"
@@ -6311,6 +6319,10 @@ translation = 'Kaydedildi:{ " " }'
 [messages.https-self-signed]
 source = "It’s self-signed: browsers will warn about it."
 translation = "Kendinden imzalı: tarayıcılar bu konuda uyarır."
+
+[messages.https-server]
+source = "Hoard’s HTTPS"
+translation = "Hoard HTTPS’i"
 
 [messages.https-start-failed]
 source = "HTTPS is set up but couldn’t start: { $error }"
@@ -8079,36 +8091,6 @@ translation = """
 # reference explorer-title
 Örgü gezgini"""
 
-[messages.news-fab-sync-body]
-source = """
-{ fab-what }
-
-# reference fab-what
-{ store-wizard-help }
-
-# reference store-wizard-help
-Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
-translation = """
-{ fab-what }
-
-# reference fab-what
-{ store-wizard-help }
-
-# reference store-wizard-help
-Tek seferlik içe aktarma için öğeleri seçin. Yeni öğeler varsayılan olarak seçilir. Hoard, silme veya oturumu kapatma sonrasında da önceki içe aktarmaları hatırlar. Hiçbir şey otomatik eşitlenmez."""
-
-[messages.news-fab-sync-title]
-source = """
-{ fab-title }
-
-# reference fab-title
-Fab"""
-translation = """
-{ fab-title }
-
-# reference fab-title
-Fab"""
-
 [messages.news-got-it]
 source = "Got it"
 translation = "Anladım"
@@ -8209,6 +8191,30 @@ translation = """
 source = "Point out new things again"
 translation = "Yeni şeyleri yeniden işaretle"
 
+[messages.news-quicky-access-body]
+source = """
+{ quicky-intro }
+
+# reference quicky-intro
+Share a single-use link. A token is created only when claimed and is removed after inactivity."""
+translation = """
+{ quicky-intro }
+
+# reference quicky-intro
+Tek kullanımlık bir bağlantı paylaşın. Belirteç yalnızca talep edildiğinde oluşturulur ve kullanılmadığında kaldırılır."""
+
+[messages.news-quicky-access-title]
+source = """
+{ quicky-title }
+
+# reference quicky-title
+Quicky"""
+translation = """
+{ quicky-title }
+
+# reference quicky-title
+Quicky"""
+
 [messages.news-seen-lately]
 source = "Seen lately"
 translation = "Son görülenler"
@@ -8219,33 +8225,17 @@ translation = "Yeni şeyleri işaretlemeyi bırak"
 
 [messages.news-store-import-body]
 source = """
-{ store-wizard-help }
+Import Fab and itch.io purchases, Poly Haven and ambientCG catalogs, and BlenderKit bookmarks from Settings → Adding. { store-wizard-help }
 
 # reference store-wizard-help
 Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
 translation = """
-{ store-wizard-help }
+Ayarlar → Ekleme bölümünden Fab ve itch.io satın alımlarını, Poly Haven ve ambientCG kataloglarını ve BlenderKit yer imlerini içe aktarın. { store-wizard-help }
 
 # reference store-wizard-help
 Tek seferlik içe aktarma için öğeleri seçin. Yeni öğeler varsayılan olarak seçilir. Hoard, silme veya oturumu kapatma sonrasında da önceki içe aktarmaları hatırlar. Hiçbir şey otomatik eşitlenmez."""
 
 [messages.news-store-import-title]
-source = """
-{ store-wizard-open }
-
-# reference store-wizard-open
-Choose items"""
-translation = """
-{ store-wizard-open }
-
-# reference store-wizard-open
-Öğeleri seç"""
-
-[messages.news-store-sync-body]
-source = "Import itch.io purchases, Poly Haven and ambientCG catalogs, BlenderKit bookmarks, and downloaded Unity packages from Settings → Adding."
-translation = "Ayarlar → Ekleme bölümünden itch.io satın alımlarını, Poly Haven ve ambientCG kataloglarını, BlenderKit yer imlerini ve indirilmiş Unity paketlerini içe aktarın."
-
-[messages.news-store-sync-title]
 source = "More stores in Hoard"
 translation = "Hoard’da daha fazla mağaza"
 
@@ -8316,6 +8306,28 @@ translation = """
         [one] Keşfedilecek { $count } şey
        *[other] Keşfedilecek { $count } şey
     }"""
+
+[messages.news-unreal-epic-install-body]
+source = """
+{ unreal-epic } { unreal-browser-help }
+
+# reference unreal-browser-help
+If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved.
+
+# reference unreal-epic
+Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
+translation = """
+{ unreal-epic } { unreal-browser-help }
+
+# reference unreal-browser-help
+Epic tarayıcı kontrolü isterse web sitesinden Linux ZIP indirme bağlantısını kopyalayın. Bağlantı kaydedilmez.
+
+# reference unreal-epic
+Paket ekleme → Fab altında Epic hesabını bağlayın. Otomatik mod Linux düzenleyicisini indirir ve bekleyen dışa aktarmaları çalıştırır."""
+
+[messages.news-unreal-epic-install-title]
+source = "Unreal Editor"
+translation = "Unreal Editor"
 
 [messages.pack-cover-next]
 source = "Next picture"
@@ -9526,6 +9538,58 @@ translation = "{ $name } ({ $files })"
 [messages.projects-use-more]
 source = "{ $count } more"
 translation = "{ $count } tane daha"
+
+[messages.quicky-api]
+source = "API"
+translation = "API"
+
+[messages.quicky-claim]
+source = "Claim token"
+translation = "Belirteci al"
+
+[messages.quicky-claim-hint]
+source = "Claim once to receive your access token. Copy it before leaving this page."
+translation = "Erişim belirtecinizi almak için bir kez talep edin. Sayfadan ayrılmadan önce kopyalayın."
+
+[messages.quicky-days]
+source = "Days without use"
+translation = "Kullanılmayan gün sayısı"
+
+[messages.quicky-expires]
+source = "Claim before { $at }"
+translation = "{ $at } öncesinde talep edin"
+
+[messages.quicky-idle-note]
+source = "Removed after { $days } days without use."
+translation = "{ $days } gün kullanılmazsa kaldırılır."
+
+[messages.quicky-intro]
+source = "Share a single-use link. A token is created only when claimed and is removed after inactivity."
+translation = "Tek kullanımlık bir bağlantı paylaşın. Belirteç yalnızca talep edildiğinde oluşturulur ve kullanılmadığında kaldırılır."
+
+[messages.quicky-invalid]
+source = "This link has expired, was revoked, or has already been claimed."
+translation = "Bu bağlantının süresi dolmuş, iptal edilmiş veya zaten kullanılmış."
+
+[messages.quicky-limits]
+source = "Use 1–1440 minutes to claim and 1–365 days of inactivity."
+translation = "Talep için 1–1440 dakika, kullanılmama süresi için 1–365 gün seçin."
+
+[messages.quicky-link]
+source = "Quicky"
+translation = "Quicky"
+
+[messages.quicky-make]
+source = "Make quicky link"
+translation = "Quicky bağlantısı oluştur"
+
+[messages.quicky-minutes]
+source = "Minutes to claim"
+translation = "Talep süresi (dakika)"
+
+[messages.quicky-title]
+source = "Quicky"
+translation = "Quicky"
 
 [messages.report-close]
 source = "Close"
@@ -12577,10 +12641,6 @@ translation = """
 # reference store-wizard-failed
 İçe aktarma tamamlanamadı. Bağlantıyı denetleyin veya yeniden oturum açın."""
 
-[messages.stores-unity]
-source = "Import .unitypackage files downloaded with Unity. Choose the Asset Store cache folder on the machine running Hoard."
-translation = "Unity ile indirilen .unitypackage dosyalarını içe aktarın. Hoard’ın çalıştığı makinedeki Asset Store önbellek klasörünü seçin."
-
 [messages.tag-accept]
 source = "Keep tag { $tag }"
 translation = "{ $tag } etiketini tut"
@@ -13531,6 +13591,18 @@ translation = "Geri al"
 source = "yesterday"
 translation = "dün"
 
+[messages.unreal-browser-help]
+source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."
+translation = "Epic tarayıcı kontrolü isterse web sitesinden Linux ZIP indirme bağlantısını kopyalayın. Bağlantı kaydedilmez."
+
+[messages.unreal-browser-link]
+source = "Epic ZIP download link"
+translation = "Epic ZIP indirme bağlantısı"
+
+[messages.unreal-epic]
+source = "Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."
+translation = "Paket ekleme → Fab altında Epic hesabını bağlayın. Otomatik mod Linux düzenleyicisini indirir ve bekleyen dışa aktarmaları çalıştırır."
+
 [messages.updates-auth]
 source = "Authorization"
 translation = "Authorization"
@@ -13906,125 +13978,3 @@ translation = "Simge durumuna küçült"
 [messages.window-restore]
 source = "Restore"
 translation = "Önceki boyut"
-
-[messages.quicky-intro]
-source = "Share a single-use link. A token is created only when claimed and is removed after inactivity."
-translation = "Tek kullanımlık bir bağlantı paylaşın. Belirteç yalnızca talep edildiğinde oluşturulur ve kullanılmadığında kaldırılır."
-
-[messages.unreal-epic]
-source = "Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."
-translation = "Paket ekleme → Fab altında Epic hesabını bağlayın. Otomatik mod Linux düzenleyicisini indirir ve bekleyen dışa aktarmaları çalıştırır."
-
-[messages.quicky-claim]
-source = "Claim token"
-translation = "Belirteci al"
-
-[messages.news-quicky-access-title]
-source = """
-{ quicky-title }
-
-# reference quicky-title
-Quicky"""
-translation = """
-{ quicky-title }
-
-# reference quicky-title
-Quicky"""
-
-[messages.quicky-make]
-source = "Make quicky link"
-translation = "Quicky bağlantısı oluştur"
-
-[messages.quicky-days]
-source = "Days without use"
-translation = "Kullanılmayan gün sayısı"
-
-[messages.quicky-link]
-source = "Quicky"
-translation = "Quicky"
-
-[messages.https-proxy]
-source = "A proxy or tunnel provides HTTPS for this browser."
-translation = "Bir vekil sunucu veya tünel bu tarayıcıya HTTPS sağlıyor."
-
-[messages.https-server]
-source = "Hoard’s HTTPS"
-translation = "Hoard HTTPS’i"
-
-[messages.quicky-expires]
-source = "Claim before { $at }"
-translation = "{ $at } öncesinde talep edin"
-
-[messages.https-browser-http]
-source = "This browser is connected over HTTP."
-translation = "Bu tarayıcı HTTP üzerinden bağlı."
-
-[messages.news-quicky-access-body]
-source = """
-{ quicky-intro }
-
-# reference quicky-intro
-Share a single-use link. A token is created only when claimed and is removed after inactivity."""
-translation = """
-{ quicky-intro }
-
-# reference quicky-intro
-Tek kullanımlık bir bağlantı paylaşın. Belirteç yalnızca talep edildiğinde oluşturulur ve kullanılmadığında kaldırılır."""
-
-[messages.news-unreal-epic-install-body]
-source = """
-{ unreal-epic } { unreal-browser-help }
-
-# reference unreal-browser-help
-If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved.
-
-# reference unreal-epic
-Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
-translation = """
-{ unreal-epic } { unreal-browser-help }
-
-# reference unreal-browser-help
-Epic tarayıcı kontrolü isterse web sitesinden Linux ZIP indirme bağlantısını kopyalayın. Bağlantı kaydedilmez.
-
-# reference unreal-epic
-Paket ekleme → Fab altında Epic hesabını bağlayın. Otomatik mod Linux düzenleyicisini indirir ve bekleyen dışa aktarmaları çalıştırır."""
-
-[messages.quicky-invalid]
-source = "This link has expired, was revoked, or has already been claimed."
-translation = "Bu bağlantının süresi dolmuş, iptal edilmiş veya zaten kullanılmış."
-
-[messages.quicky-claim-hint]
-source = "Claim once to receive your access token. Copy it before leaving this page."
-translation = "Erişim belirtecinizi almak için bir kez talep edin. Sayfadan ayrılmadan önce kopyalayın."
-
-[messages.quicky-limits]
-source = "Use 1–1440 minutes to claim and 1–365 days of inactivity."
-translation = "Talep için 1–1440 dakika, kullanılmama süresi için 1–365 gün seçin."
-
-[messages.unreal-browser-link]
-source = "Epic ZIP download link"
-translation = "Epic ZIP indirme bağlantısı"
-
-[messages.quicky-api]
-source = "API"
-translation = "API"
-
-[messages.quicky-title]
-source = "Quicky"
-translation = "Quicky"
-
-[messages.news-unreal-epic-install-title]
-source = "Unreal Editor"
-translation = "Unreal Editor"
-
-[messages.unreal-browser-help]
-source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."
-translation = "Epic tarayıcı kontrolü isterse web sitesinden Linux ZIP indirme bağlantısını kopyalayın. Bağlantı kaydedilmez."
-
-[messages.quicky-minutes]
-source = "Minutes to claim"
-translation = "Talep süresi (dakika)"
-
-[messages.quicky-idle-note]
-source = "Removed after { $days } days without use."
-translation = "{ $days } gün kullanılmazsa kaldırılır."

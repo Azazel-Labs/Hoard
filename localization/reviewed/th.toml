@@ -5982,6 +5982,10 @@ translation = "ใช้"
 source = "Hoard tries the new setup first, and keeps what it has if that doesn’t work."
 translation = "Hoard จะทดลองการตั้งค่าใหม่ก่อน และคงการตั้งค่าเดิมไว้หากใช้ไม่ได้"
 
+[messages.https-browser-http]
+source = "This browser is connected over HTTP."
+translation = "เบราว์เซอร์นี้เชื่อมต่อผ่าน HTTP"
+
 [messages.https-ca-android]
 source = "Settings → Security → More security settings → Encryption & credentials → Install a certificate → CA certificate, and pick the file. (The names vary a little between phones; search Settings for “certificate”.)"
 translation = "Settings → Security → More security settings → Encryption & credentials → Install a certificate → CA certificate แล้วเลือกไฟล์ (ชื่อเมนูอาจต่างกันเล็กน้อยในแต่ละรุ่น ลองค้นหาคำว่า “certificate” ใน Settings)"
@@ -6246,6 +6250,10 @@ translation = 'ใบรับรอง (พร้อมเชน) และค�
 source = "Private key"
 translation = "คีย์ส่วนตัว"
 
+[messages.https-proxy]
+source = "A proxy or tunnel provides HTTPS for this browser."
+translation = "พร็อกซีหรือทันเนลให้บริการ HTTPS แก่เบราว์เซอร์นี้"
+
 [messages.https-redirect]
 source = "Send browsers on other devices from http:// to https://"
 translation = "ส่งเบราว์เซอร์บนอุปกรณ์อื่นจาก http:// ไปยัง https://"
@@ -6273,6 +6281,10 @@ translation = 'บันทึกแล้ว:{ " " }'
 [messages.https-self-signed]
 source = "It’s self-signed: browsers will warn about it."
 translation = "เป็นใบรับรองที่ลงนามเอง: เบราว์เซอร์จะแสดงคำเตือน"
+
+[messages.https-server]
+source = "Hoard’s HTTPS"
+translation = "HTTPS ของ Hoard"
 
 [messages.https-start-failed]
 source = "HTTPS is set up but couldn’t start: { $error }"
@@ -8039,36 +8051,6 @@ translation = """
 # reference explorer-title
 ตัวสำรวจเมช"""
 
-[messages.news-fab-sync-body]
-source = """
-{ fab-what }
-
-# reference fab-what
-{ store-wizard-help }
-
-# reference store-wizard-help
-Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
-translation = """
-{ fab-what }
-
-# reference fab-what
-{ store-wizard-help }
-
-# reference store-wizard-help
-เลือกรายการเพื่อนำเข้าครั้งเดียว รายการใหม่จะถูกเลือกไว้ให้ Hoard จำประวัติการนำเข้าแม้จะลบหรือออกจากระบบแล้ว ไม่มีการซิงค์อัตโนมัติ"""
-
-[messages.news-fab-sync-title]
-source = """
-{ fab-title }
-
-# reference fab-title
-Fab"""
-translation = """
-{ fab-title }
-
-# reference fab-title
-Fab"""
-
 [messages.news-got-it]
 source = "Got it"
 translation = "รับทราบ"
@@ -8168,6 +8150,30 @@ translation = """
 source = "Point out new things again"
 translation = "กลับมาชี้สิ่งใหม่อีกครั้ง"
 
+[messages.news-quicky-access-body]
+source = """
+{ quicky-intro }
+
+# reference quicky-intro
+Share a single-use link. A token is created only when claimed and is removed after inactivity."""
+translation = """
+{ quicky-intro }
+
+# reference quicky-intro
+แชร์ลิงก์แบบใช้ครั้งเดียว โทเค็นจะถูกสร้างเมื่อรับสิทธิ์เท่านั้น และจะถูกลบเมื่อไม่มีการใช้งานตามกำหนด"""
+
+[messages.news-quicky-access-title]
+source = """
+{ quicky-title }
+
+# reference quicky-title
+Quicky"""
+translation = """
+{ quicky-title }
+
+# reference quicky-title
+Quicky"""
+
 [messages.news-seen-lately]
 source = "Seen lately"
 translation = "เห็นเมื่อเร็ว ๆ นี้"
@@ -8178,33 +8184,17 @@ translation = "หยุดชี้สิ่งใหม่"
 
 [messages.news-store-import-body]
 source = """
-{ store-wizard-help }
+Import Fab and itch.io purchases, Poly Haven and ambientCG catalogs, and BlenderKit bookmarks from Settings → Adding. { store-wizard-help }
 
 # reference store-wizard-help
 Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
 translation = """
-{ store-wizard-help }
+นำเข้ารายการซื้อ Fab และ itch.io แค็ตตาล็อก Poly Haven และ ambientCG และบุ๊กมาร์ก BlenderKitจากการตั้งค่า → การเพิ่ม { store-wizard-help }
 
 # reference store-wizard-help
 เลือกรายการเพื่อนำเข้าครั้งเดียว รายการใหม่จะถูกเลือกไว้ให้ Hoard จำประวัติการนำเข้าแม้จะลบหรือออกจากระบบแล้ว ไม่มีการซิงค์อัตโนมัติ"""
 
 [messages.news-store-import-title]
-source = """
-{ store-wizard-open }
-
-# reference store-wizard-open
-Choose items"""
-translation = """
-{ store-wizard-open }
-
-# reference store-wizard-open
-เลือกรายการ"""
-
-[messages.news-store-sync-body]
-source = "Import itch.io purchases, Poly Haven and ambientCG catalogs, BlenderKit bookmarks, and downloaded Unity packages from Settings → Adding."
-translation = "นำเข้ารายการซื้อ itch.io แค็ตตาล็อก Poly Haven และ ambientCG บุ๊กมาร์ก BlenderKit และแพ็กเกจ Unity ที่ดาวน์โหลดไว้จากการตั้งค่า → การเพิ่ม"
-
-[messages.news-store-sync-title]
 source = "More stores in Hoard"
 translation = "ร้านค้าเพิ่มเติมใน Hoard"
 
@@ -8274,6 +8264,28 @@ translation = """
 { $count ->
        *[other] รอให้ค้นพบ { $count } รายการ
     }"""
+
+[messages.news-unreal-epic-install-body]
+source = """
+{ unreal-epic } { unreal-browser-help }
+
+# reference unreal-browser-help
+If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved.
+
+# reference unreal-epic
+Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
+translation = """
+{ unreal-epic } { unreal-browser-help }
+
+# reference unreal-browser-help
+หาก Epic ต้องการการตรวจสอบผ่านเบราว์เซอร์ ให้คัดลอกลิงก์ดาวน์โหลด ZIP สำหรับ Linux จากเว็บไซต์ของ Epic ลิงก์จะไม่ถูกบันทึก
+
+# reference unreal-epic
+เชื่อมต่อ Epic ใน เพิ่มแพ็ก → Fab โหมดอัตโนมัติจะดาวน์โหลดเอดิเตอร์ Linux และส่งออกงานที่รออยู่"""
+
+[messages.news-unreal-epic-install-title]
+source = "Unreal Editor"
+translation = "Unreal Editor"
 
 [messages.pack-cover-next]
 source = "Next picture"
@@ -9478,6 +9490,58 @@ translation = "{ $name } ({ $files })"
 [messages.projects-use-more]
 source = "{ $count } more"
 translation = "อีก { $count } รายการ"
+
+[messages.quicky-api]
+source = "API"
+translation = "API"
+
+[messages.quicky-claim]
+source = "Claim token"
+translation = "รับโทเค็น"
+
+[messages.quicky-claim-hint]
+source = "Claim once to receive your access token. Copy it before leaving this page."
+translation = "รับโทเค็นเข้าถึงได้ครั้งเดียว คัดลอกก่อนออกจากหน้านี้"
+
+[messages.quicky-days]
+source = "Days without use"
+translation = "จำนวนวันที่ไม่ใช้งาน"
+
+[messages.quicky-expires]
+source = "Claim before { $at }"
+translation = "รับสิทธิ์ก่อน { $at }"
+
+[messages.quicky-idle-note]
+source = "Removed after { $days } days without use."
+translation = "ลบหลังจากไม่ใช้งาน { $days } วัน"
+
+[messages.quicky-intro]
+source = "Share a single-use link. A token is created only when claimed and is removed after inactivity."
+translation = "แชร์ลิงก์แบบใช้ครั้งเดียว โทเค็นจะถูกสร้างเมื่อรับสิทธิ์เท่านั้น และจะถูกลบเมื่อไม่มีการใช้งานตามกำหนด"
+
+[messages.quicky-invalid]
+source = "This link has expired, was revoked, or has already been claimed."
+translation = "ลิงก์นี้หมดอายุ ถูกเพิกถอน หรือถูกใช้แล้ว"
+
+[messages.quicky-limits]
+source = "Use 1–1440 minutes to claim and 1–365 days of inactivity."
+translation = "กำหนดเวลารับสิทธิ์ 1–1440 นาที และระยะไม่ใช้งาน 1–365 วัน"
+
+[messages.quicky-link]
+source = "Quicky"
+translation = "Quicky"
+
+[messages.quicky-make]
+source = "Make quicky link"
+translation = "สร้างลิงก์ quicky"
+
+[messages.quicky-minutes]
+source = "Minutes to claim"
+translation = "เวลารับสิทธิ์ (นาที)"
+
+[messages.quicky-title]
+source = "Quicky"
+translation = "Quicky"
 
 [messages.report-close]
 source = "Close"
@@ -12514,10 +12578,6 @@ translation = """
 # reference store-wizard-failed
 นำเข้าไม่สำเร็จ ตรวจสอบการเชื่อมต่อหรือเข้าสู่ระบบอีกครั้ง"""
 
-[messages.stores-unity]
-source = "Import .unitypackage files downloaded with Unity. Choose the Asset Store cache folder on the machine running Hoard."
-translation = "นำเข้าไฟล์ .unitypackage ที่ดาวน์โหลดด้วย Unity เลือกโฟลเดอร์แคช Asset Store บนเครื่องที่ใช้งาน Hoard"
-
 [messages.tag-accept]
 source = "Keep tag { $tag }"
 translation = "เก็บแท็ก { $tag } ไว้"
@@ -13468,6 +13528,18 @@ translation = "เลิกทำ"
 source = "yesterday"
 translation = "เมื่อวาน"
 
+[messages.unreal-browser-help]
+source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."
+translation = "หาก Epic ต้องการการตรวจสอบผ่านเบราว์เซอร์ ให้คัดลอกลิงก์ดาวน์โหลด ZIP สำหรับ Linux จากเว็บไซต์ของ Epic ลิงก์จะไม่ถูกบันทึก"
+
+[messages.unreal-browser-link]
+source = "Epic ZIP download link"
+translation = "ลิงก์ดาวน์โหลด ZIP ของ Epic"
+
+[messages.unreal-epic]
+source = "Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."
+translation = "เชื่อมต่อ Epic ใน เพิ่มแพ็ก → Fab โหมดอัตโนมัติจะดาวน์โหลดเอดิเตอร์ Linux และส่งออกงานที่รออยู่"
+
 [messages.updates-auth]
 source = "Authorization"
 translation = "Authorization"
@@ -13843,125 +13915,3 @@ translation = "ย่อเล็กสุด"
 [messages.window-restore]
 source = "Restore"
 translation = "คืนค่าลง"
-
-[messages.quicky-intro]
-source = "Share a single-use link. A token is created only when claimed and is removed after inactivity."
-translation = "แชร์ลิงก์แบบใช้ครั้งเดียว โทเค็นจะถูกสร้างเมื่อรับสิทธิ์เท่านั้น และจะถูกลบเมื่อไม่มีการใช้งานตามกำหนด"
-
-[messages.unreal-epic]
-source = "Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."
-translation = "เชื่อมต่อ Epic ใน เพิ่มแพ็ก → Fab โหมดอัตโนมัติจะดาวน์โหลดเอดิเตอร์ Linux และส่งออกงานที่รออยู่"
-
-[messages.quicky-claim]
-source = "Claim token"
-translation = "รับโทเค็น"
-
-[messages.news-quicky-access-title]
-source = """
-{ quicky-title }
-
-# reference quicky-title
-Quicky"""
-translation = """
-{ quicky-title }
-
-# reference quicky-title
-Quicky"""
-
-[messages.quicky-make]
-source = "Make quicky link"
-translation = "สร้างลิงก์ quicky"
-
-[messages.quicky-days]
-source = "Days without use"
-translation = "จำนวนวันที่ไม่ใช้งาน"
-
-[messages.quicky-link]
-source = "Quicky"
-translation = "Quicky"
-
-[messages.https-proxy]
-source = "A proxy or tunnel provides HTTPS for this browser."
-translation = "พร็อกซีหรือทันเนลให้บริการ HTTPS แก่เบราว์เซอร์นี้"
-
-[messages.https-server]
-source = "Hoard’s HTTPS"
-translation = "HTTPS ของ Hoard"
-
-[messages.quicky-expires]
-source = "Claim before { $at }"
-translation = "รับสิทธิ์ก่อน { $at }"
-
-[messages.https-browser-http]
-source = "This browser is connected over HTTP."
-translation = "เบราว์เซอร์นี้เชื่อมต่อผ่าน HTTP"
-
-[messages.news-quicky-access-body]
-source = """
-{ quicky-intro }
-
-# reference quicky-intro
-Share a single-use link. A token is created only when claimed and is removed after inactivity."""
-translation = """
-{ quicky-intro }
-
-# reference quicky-intro
-แชร์ลิงก์แบบใช้ครั้งเดียว โทเค็นจะถูกสร้างเมื่อรับสิทธิ์เท่านั้น และจะถูกลบเมื่อไม่มีการใช้งานตามกำหนด"""
-
-[messages.news-unreal-epic-install-body]
-source = """
-{ unreal-epic } { unreal-browser-help }
-
-# reference unreal-browser-help
-If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved.
-
-# reference unreal-epic
-Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
-translation = """
-{ unreal-epic } { unreal-browser-help }
-
-# reference unreal-browser-help
-หาก Epic ต้องการการตรวจสอบผ่านเบราว์เซอร์ ให้คัดลอกลิงก์ดาวน์โหลด ZIP สำหรับ Linux จากเว็บไซต์ของ Epic ลิงก์จะไม่ถูกบันทึก
-
-# reference unreal-epic
-เชื่อมต่อ Epic ใน เพิ่มแพ็ก → Fab โหมดอัตโนมัติจะดาวน์โหลดเอดิเตอร์ Linux และส่งออกงานที่รออยู่"""
-
-[messages.quicky-invalid]
-source = "This link has expired, was revoked, or has already been claimed."
-translation = "ลิงก์นี้หมดอายุ ถูกเพิกถอน หรือถูกใช้แล้ว"
-
-[messages.quicky-claim-hint]
-source = "Claim once to receive your access token. Copy it before leaving this page."
-translation = "รับโทเค็นเข้าถึงได้ครั้งเดียว คัดลอกก่อนออกจากหน้านี้"
-
-[messages.quicky-limits]
-source = "Use 1–1440 minutes to claim and 1–365 days of inactivity."
-translation = "กำหนดเวลารับสิทธิ์ 1–1440 นาที และระยะไม่ใช้งาน 1–365 วัน"
-
-[messages.unreal-browser-link]
-source = "Epic ZIP download link"
-translation = "ลิงก์ดาวน์โหลด ZIP ของ Epic"
-
-[messages.quicky-api]
-source = "API"
-translation = "API"
-
-[messages.quicky-title]
-source = "Quicky"
-translation = "Quicky"
-
-[messages.news-unreal-epic-install-title]
-source = "Unreal Editor"
-translation = "Unreal Editor"
-
-[messages.unreal-browser-help]
-source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."
-translation = "หาก Epic ต้องการการตรวจสอบผ่านเบราว์เซอร์ ให้คัดลอกลิงก์ดาวน์โหลด ZIP สำหรับ Linux จากเว็บไซต์ของ Epic ลิงก์จะไม่ถูกบันทึก"
-
-[messages.quicky-minutes]
-source = "Minutes to claim"
-translation = "เวลารับสิทธิ์ (นาที)"
-
-[messages.quicky-idle-note]
-source = "Removed after { $days } days without use."
-translation = "ลบหลังจากไม่ใช้งาน { $days } วัน"

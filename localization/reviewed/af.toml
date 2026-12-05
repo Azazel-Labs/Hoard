@@ -6138,6 +6138,10 @@ translation = "Pas toe"
 source = "Hoard tries the new setup first, and keeps what it has if that doesn’t work."
 translation = "Hoard probeer eers die nuwe opstelling, en hou wat dit het as dit nie werk nie."
 
+[messages.https-browser-http]
+source = "This browser is connected over HTTP."
+translation = "Hierdie blaaier is via HTTP verbind."
+
 [messages.https-ca-android]
 source = "Settings → Security → More security settings → Encryption & credentials → Install a certificate → CA certificate, and pick the file. (The names vary a little between phones; search Settings for “certificate”.)"
 translation = "Settings → Security → More security settings → Encryption & credentials → Install a certificate → CA certificate, en kies die lêer. (Die name verskil effens tussen fone; soek in Settings na “certificate”.)"
@@ -6406,6 +6410,10 @@ translation = 'Die sertifikaat (met sy ketting) en sy privaat sleutel, as PEM-te
 source = "Private key"
 translation = "Privaat sleutel"
 
+[messages.https-proxy]
+source = "A proxy or tunnel provides HTTPS for this browser."
+translation = "’n Instaanbediener of tonnel verskaf HTTPS vir hierdie blaaier."
+
 [messages.https-redirect]
 source = "Send browsers on other devices from http:// to https://"
 translation = "Stuur blaaiers op ander toestelle van http:// na https://"
@@ -6433,6 +6441,10 @@ translation = 'Gestoor:{ " " }'
 [messages.https-self-signed]
 source = "It’s self-signed: browsers will warn about it."
 translation = "Dit is selfondertekend: blaaiers sal daaroor waarsku."
+
+[messages.https-server]
+source = "Hoard’s HTTPS"
+translation = "Hoard se HTTPS"
 
 [messages.https-start-failed]
 source = "HTTPS is set up but couldn’t start: { $error }"
@@ -8240,36 +8252,6 @@ translation = """
 # reference explorer-title
 Maasverkenner"""
 
-[messages.news-fab-sync-body]
-source = """
-{ fab-what }
-
-# reference fab-what
-{ store-wizard-help }
-
-# reference store-wizard-help
-Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
-translation = """
-{ fab-what }
-
-# reference fab-what
-{ store-wizard-help }
-
-# reference store-wizard-help
-Kies items vir ’n eenmalige invoer. Nuwe items is by verstek gekies. Hoard onthou vorige invoere selfs ná verwydering of afmelding. Niks sinkroniseer outomaties nie."""
-
-[messages.news-fab-sync-title]
-source = """
-{ fab-title }
-
-# reference fab-title
-Fab"""
-translation = """
-{ fab-title }
-
-# reference fab-title
-Fab"""
-
 [messages.news-got-it]
 source = "Got it"
 translation = "Reg so"
@@ -8370,6 +8352,30 @@ translation = """
 source = "Point out new things again"
 translation = "Wys weer nuwe dinge uit"
 
+[messages.news-quicky-access-body]
+source = """
+{ quicky-intro }
+
+# reference quicky-intro
+Share a single-use link. A token is created only when claimed and is removed after inactivity."""
+translation = """
+{ quicky-intro }
+
+# reference quicky-intro
+Deel ’n eenmalige skakel. ’n Token word eers geskep wanneer dit opgeëis word en word ná onaktiwiteit verwyder."""
+
+[messages.news-quicky-access-title]
+source = """
+{ quicky-title }
+
+# reference quicky-title
+Quicky"""
+translation = """
+{ quicky-title }
+
+# reference quicky-title
+Quicky"""
+
 [messages.news-seen-lately]
 source = "Seen lately"
 translation = "Onlangs gesien"
@@ -8380,33 +8386,17 @@ translation = "Hou op om nuwe dinge uit te wys"
 
 [messages.news-store-import-body]
 source = """
-{ store-wizard-help }
+Import Fab and itch.io purchases, Poly Haven and ambientCG catalogs, and BlenderKit bookmarks from Settings → Adding. { store-wizard-help }
 
 # reference store-wizard-help
 Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
 translation = """
-{ store-wizard-help }
+Voer Fab- en itch.io-aankope, Poly Haven- en ambientCG-katalogusse en BlenderKit-boekmerke in via Instellings → Byvoeg. { store-wizard-help }
 
 # reference store-wizard-help
 Kies items vir ’n eenmalige invoer. Nuwe items is by verstek gekies. Hoard onthou vorige invoere selfs ná verwydering of afmelding. Niks sinkroniseer outomaties nie."""
 
 [messages.news-store-import-title]
-source = """
-{ store-wizard-open }
-
-# reference store-wizard-open
-Choose items"""
-translation = """
-{ store-wizard-open }
-
-# reference store-wizard-open
-Kies items"""
-
-[messages.news-store-sync-body]
-source = "Import itch.io purchases, Poly Haven and ambientCG catalogs, BlenderKit bookmarks, and downloaded Unity packages from Settings → Adding."
-translation = "Voer itch.io-aankope, Poly Haven- en ambientCG-katalogusse, BlenderKit-boekmerke en afgelaaide Unity-pakke in via Instellings → Byvoeg."
-
-[messages.news-store-sync-title]
 source = "More stores in Hoard"
 translation = "Meer winkels in Hoard"
 
@@ -8477,6 +8467,28 @@ translation = """
         [one] { $count } om te vind
        *[other] { $count } om te vind
     }"""
+
+[messages.news-unreal-epic-install-body]
+source = """
+{ unreal-epic } { unreal-browser-help }
+
+# reference unreal-browser-help
+If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved.
+
+# reference unreal-epic
+Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
+translation = """
+{ unreal-epic } { unreal-browser-help }
+
+# reference unreal-browser-help
+As Epic ’n blaaierkontrole vereis, kopieer die Linux ZIP-aflaaiskakel vanaf sy webwerf. Die skakel word nie gestoor nie.
+
+# reference unreal-epic
+Koppel Epic onder Pakke byvoeg → Fab. Outomaties laai die Linux-redigeerder af en voer hangende uitvoere uit."""
+
+[messages.news-unreal-epic-install-title]
+source = "Unreal Editor"
+translation = "Unreal Editor"
 
 [messages.pack-cover-next]
 source = "Next picture"
@@ -9713,6 +9725,58 @@ translation = "{ $name } ({ $files })"
 [messages.projects-use-more]
 source = "{ $count } more"
 translation = "nog { $count }"
+
+[messages.quicky-api]
+source = "API"
+translation = "API"
+
+[messages.quicky-claim]
+source = "Claim token"
+translation = "Eis token op"
+
+[messages.quicky-claim-hint]
+source = "Claim once to receive your access token. Copy it before leaving this page."
+translation = "Eis een keer op om jou toegangstoken te ontvang. Kopieer dit voordat jy hierdie bladsy verlaat."
+
+[messages.quicky-days]
+source = "Days without use"
+translation = "Dae sonder gebruik"
+
+[messages.quicky-expires]
+source = "Claim before { $at }"
+translation = "Eis op voor { $at }"
+
+[messages.quicky-idle-note]
+source = "Removed after { $days } days without use."
+translation = "Verwyder ná { $days } dae sonder gebruik."
+
+[messages.quicky-intro]
+source = "Share a single-use link. A token is created only when claimed and is removed after inactivity."
+translation = "Deel ’n eenmalige skakel. ’n Token word eers geskep wanneer dit opgeëis word en word ná onaktiwiteit verwyder."
+
+[messages.quicky-invalid]
+source = "This link has expired, was revoked, or has already been claimed."
+translation = "Hierdie skakel het verval, is herroep of is reeds opgeëis."
+
+[messages.quicky-limits]
+source = "Use 1–1440 minutes to claim and 1–365 days of inactivity."
+translation = "Gebruik 1–1440 minute om op te eis en 1–365 dae van onaktiwiteit."
+
+[messages.quicky-link]
+source = "Quicky"
+translation = "Quicky"
+
+[messages.quicky-make]
+source = "Make quicky link"
+translation = "Maak quicky-skakel"
+
+[messages.quicky-minutes]
+source = "Minutes to claim"
+translation = "Minute om op te eis"
+
+[messages.quicky-title]
+source = "Quicky"
+translation = "Quicky"
 
 [messages.report-close]
 source = "Close"
@@ -12772,10 +12836,6 @@ translation = """
 # reference store-wizard-failed
 Invoer kon nie voltooi nie. Kontroleer die verbinding of meld weer aan."""
 
-[messages.stores-unity]
-source = "Import .unitypackage files downloaded with Unity. Choose the Asset Store cache folder on the machine running Hoard."
-translation = "Voer .unitypackage-lêers in wat met Unity afgelaai is. Kies die Asset Store-kaslêergids op die masjien wat Hoard laat loop."
-
 [messages.tag-accept]
 source = "Keep tag { $tag }"
 translation = "Hou etiket { $tag }"
@@ -13748,6 +13808,18 @@ translation = "Ontdoen"
 source = "yesterday"
 translation = "gister"
 
+[messages.unreal-browser-help]
+source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."
+translation = "As Epic ’n blaaierkontrole vereis, kopieer die Linux ZIP-aflaaiskakel vanaf sy webwerf. Die skakel word nie gestoor nie."
+
+[messages.unreal-browser-link]
+source = "Epic ZIP download link"
+translation = "Epic ZIP-aflaaiskakel"
+
+[messages.unreal-epic]
+source = "Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."
+translation = "Koppel Epic onder Pakke byvoeg → Fab. Outomaties laai die Linux-redigeerder af en voer hangende uitvoere uit."
+
 [messages.updates-auth]
 source = "Authorization"
 translation = "Authorization"
@@ -14131,125 +14203,3 @@ translation = "Minimeer"
 [messages.window-restore]
 source = "Restore"
 translation = "Herstel"
-
-[messages.quicky-intro]
-source = "Share a single-use link. A token is created only when claimed and is removed after inactivity."
-translation = "Deel ’n eenmalige skakel. ’n Token word eers geskep wanneer dit opgeëis word en word ná onaktiwiteit verwyder."
-
-[messages.unreal-epic]
-source = "Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."
-translation = "Koppel Epic onder Pakke byvoeg → Fab. Outomaties laai die Linux-redigeerder af en voer hangende uitvoere uit."
-
-[messages.quicky-claim]
-source = "Claim token"
-translation = "Eis token op"
-
-[messages.news-quicky-access-title]
-source = """
-{ quicky-title }
-
-# reference quicky-title
-Quicky"""
-translation = """
-{ quicky-title }
-
-# reference quicky-title
-Quicky"""
-
-[messages.quicky-make]
-source = "Make quicky link"
-translation = "Maak quicky-skakel"
-
-[messages.quicky-days]
-source = "Days without use"
-translation = "Dae sonder gebruik"
-
-[messages.quicky-link]
-source = "Quicky"
-translation = "Quicky"
-
-[messages.https-proxy]
-source = "A proxy or tunnel provides HTTPS for this browser."
-translation = "’n Instaanbediener of tonnel verskaf HTTPS vir hierdie blaaier."
-
-[messages.https-server]
-source = "Hoard’s HTTPS"
-translation = "Hoard se HTTPS"
-
-[messages.quicky-expires]
-source = "Claim before { $at }"
-translation = "Eis op voor { $at }"
-
-[messages.https-browser-http]
-source = "This browser is connected over HTTP."
-translation = "Hierdie blaaier is via HTTP verbind."
-
-[messages.news-quicky-access-body]
-source = """
-{ quicky-intro }
-
-# reference quicky-intro
-Share a single-use link. A token is created only when claimed and is removed after inactivity."""
-translation = """
-{ quicky-intro }
-
-# reference quicky-intro
-Deel ’n eenmalige skakel. ’n Token word eers geskep wanneer dit opgeëis word en word ná onaktiwiteit verwyder."""
-
-[messages.news-unreal-epic-install-body]
-source = """
-{ unreal-epic } { unreal-browser-help }
-
-# reference unreal-browser-help
-If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved.
-
-# reference unreal-epic
-Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
-translation = """
-{ unreal-epic } { unreal-browser-help }
-
-# reference unreal-browser-help
-As Epic ’n blaaierkontrole vereis, kopieer die Linux ZIP-aflaaiskakel vanaf sy webwerf. Die skakel word nie gestoor nie.
-
-# reference unreal-epic
-Koppel Epic onder Pakke byvoeg → Fab. Outomaties laai die Linux-redigeerder af en voer hangende uitvoere uit."""
-
-[messages.quicky-invalid]
-source = "This link has expired, was revoked, or has already been claimed."
-translation = "Hierdie skakel het verval, is herroep of is reeds opgeëis."
-
-[messages.quicky-claim-hint]
-source = "Claim once to receive your access token. Copy it before leaving this page."
-translation = "Eis een keer op om jou toegangstoken te ontvang. Kopieer dit voordat jy hierdie bladsy verlaat."
-
-[messages.quicky-limits]
-source = "Use 1–1440 minutes to claim and 1–365 days of inactivity."
-translation = "Gebruik 1–1440 minute om op te eis en 1–365 dae van onaktiwiteit."
-
-[messages.unreal-browser-link]
-source = "Epic ZIP download link"
-translation = "Epic ZIP-aflaaiskakel"
-
-[messages.quicky-api]
-source = "API"
-translation = "API"
-
-[messages.quicky-title]
-source = "Quicky"
-translation = "Quicky"
-
-[messages.news-unreal-epic-install-title]
-source = "Unreal Editor"
-translation = "Unreal Editor"
-
-[messages.unreal-browser-help]
-source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."
-translation = "As Epic ’n blaaierkontrole vereis, kopieer die Linux ZIP-aflaaiskakel vanaf sy webwerf. Die skakel word nie gestoor nie."
-
-[messages.quicky-minutes]
-source = "Minutes to claim"
-translation = "Minute om op te eis"
-
-[messages.quicky-idle-note]
-source = "Removed after { $days } days without use."
-translation = "Verwyder ná { $days } dae sonder gebruik."

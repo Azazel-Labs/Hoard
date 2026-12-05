@@ -9,6 +9,11 @@ setting, a new place in the portal), add it to the "New in Hoard" list, `NEWS` i
 - Newest first. `id` is short, lowercase and never reused. `date` is the day it ships. `need` is the role that can use
   it, if any, and `where` is the page it lives on, which gets the gold pip.
 - Its `news-<id>-title` and `news-<id>-body` go into all 31 catalogs (`cargo xtask translations review`).
+- Keep one current announcement per feature. When a followup expands or changes an announced feature, remove
+  the superseded entries and describe the combined capability in its replacement (for example, replace Fab-only
+  importing with one announcement covering all supported stores). Use a fresh ID and ship date for a meaningful
+  followup so people who saw the earlier entry can discover it; keep the latest ID/date for wording corrections
+  or consolidation alone. Remove the superseded translation keys and review their removal in every catalog.
 - Leave out fixes, speedups, memory savings and refactors that change nothing a person does.
 - Drop entries from the end once they're well past `NEW_FOR_DAYS`.
 

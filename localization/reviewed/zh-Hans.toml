@@ -5990,6 +5990,10 @@ translation = "应用"
 source = "Hoard tries the new setup first, and keeps what it has if that doesn’t work."
 translation = "Hoard 会先试用新设置，如果不成功，则保留现有设置。"
 
+[messages.https-browser-http]
+source = "This browser is connected over HTTP."
+translation = "此浏览器通过 HTTP 连接。"
+
 [messages.https-ca-android]
 source = "Settings → Security → More security settings → Encryption & credentials → Install a certificate → CA certificate, and pick the file. (The names vary a little between phones; search Settings for “certificate”.)"
 translation = "设置 → 安全 → 更多安全设置 → 加密与凭据 → 安装证书 → CA 证书，然后选择该文件。（不同手机上的名称略有差异；可以在“设置”中搜索“证书”。）"
@@ -6257,6 +6261,10 @@ translation = '证书（含证书链）及其私钥，格式为 PEM 文本：即
 source = "Private key"
 translation = "私钥"
 
+[messages.https-proxy]
+source = "A proxy or tunnel provides HTTPS for this browser."
+translation = "代理或隧道为此浏览器提供 HTTPS。"
+
 [messages.https-redirect]
 source = "Send browsers on other devices from http:// to https://"
 translation = "将其他设备上的浏览器从 http:// 转到 https://"
@@ -6284,6 +6292,10 @@ translation = "已保存："
 [messages.https-self-signed]
 source = "It’s self-signed: browsers will warn about it."
 translation = "这是自签名证书：浏览器会对此发出警告。"
+
+[messages.https-server]
+source = "Hoard’s HTTPS"
+translation = "Hoard 的 HTTPS"
 
 [messages.https-start-failed]
 source = "HTTPS is set up but couldn’t start: { $error }"
@@ -8050,36 +8062,6 @@ translation = """
 # reference explorer-title
 网格浏览器"""
 
-[messages.news-fab-sync-body]
-source = """
-{ fab-what }
-
-# reference fab-what
-{ store-wizard-help }
-
-# reference store-wizard-help
-Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
-translation = """
-{ fab-what }
-
-# reference fab-what
-{ store-wizard-help }
-
-# reference store-wizard-help
-选择要一次性导入的项目。默认选中新项目。即使删除内容或退出登录，Hoard 仍会保留导入历史。不会自动同步任何内容。"""
-
-[messages.news-fab-sync-title]
-source = """
-{ fab-title }
-
-# reference fab-title
-Fab"""
-translation = """
-{ fab-title }
-
-# reference fab-title
-Fab"""
-
 [messages.news-got-it]
 source = "Got it"
 translation = "知道了"
@@ -8179,6 +8161,30 @@ translation = """
 source = "Point out new things again"
 translation = "重新提示新功能"
 
+[messages.news-quicky-access-body]
+source = """
+{ quicky-intro }
+
+# reference quicky-intro
+Share a single-use link. A token is created only when claimed and is removed after inactivity."""
+translation = """
+{ quicky-intro }
+
+# reference quicky-intro
+分享一次性链接。仅在领取时创建令牌，长期未使用后会自动删除。"""
+
+[messages.news-quicky-access-title]
+source = """
+{ quicky-title }
+
+# reference quicky-title
+Quicky"""
+translation = """
+{ quicky-title }
+
+# reference quicky-title
+Quicky"""
+
 [messages.news-seen-lately]
 source = "Seen lately"
 translation = "最近看过"
@@ -8189,33 +8195,17 @@ translation = "不再提示新功能"
 
 [messages.news-store-import-body]
 source = """
-{ store-wizard-help }
+Import Fab and itch.io purchases, Poly Haven and ambientCG catalogs, and BlenderKit bookmarks from Settings → Adding. { store-wizard-help }
 
 # reference store-wizard-help
 Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
 translation = """
-{ store-wizard-help }
+在设置 → 添加中导入 Fab 和 itch.io 购买内容、Poly Haven 和 ambientCG 目录以及 BlenderKit 收藏。 { store-wizard-help }
 
 # reference store-wizard-help
 选择要一次性导入的项目。默认选中新项目。即使删除内容或退出登录，Hoard 仍会保留导入历史。不会自动同步任何内容。"""
 
 [messages.news-store-import-title]
-source = """
-{ store-wizard-open }
-
-# reference store-wizard-open
-Choose items"""
-translation = """
-{ store-wizard-open }
-
-# reference store-wizard-open
-选择项目"""
-
-[messages.news-store-sync-body]
-source = "Import itch.io purchases, Poly Haven and ambientCG catalogs, BlenderKit bookmarks, and downloaded Unity packages from Settings → Adding."
-translation = "在设置 → 添加中导入 itch.io 购买内容、Poly Haven 和 ambientCG 目录、BlenderKit 收藏以及已下载的 Unity 包。"
-
-[messages.news-store-sync-title]
 source = "More stores in Hoard"
 translation = "Hoard 支持更多商店"
 
@@ -8285,6 +8275,28 @@ translation = """
 { $count ->
        *[other] 还有 { $count } 项待发现
     }"""
+
+[messages.news-unreal-epic-install-body]
+source = """
+{ unreal-epic } { unreal-browser-help }
+
+# reference unreal-browser-help
+If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved.
+
+# reference unreal-epic
+Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
+translation = """
+{ unreal-epic } { unreal-browser-help }
+
+# reference unreal-browser-help
+如果 Epic 要求浏览器验证，请从其网站复制 Linux ZIP 下载链接。此链接不会被保存。
+
+# reference unreal-epic
+在“添加资源包 → Fab”中连接Epic。自动模式会下载Linux编辑器并执行待处理的导出。"""
+
+[messages.news-unreal-epic-install-title]
+source = "Unreal Editor"
+translation = "Unreal Editor"
 
 [messages.pack-cover-next]
 source = "Next picture"
@@ -9489,6 +9501,58 @@ translation = "{ $name }（{ $files }）"
 [messages.projects-use-more]
 source = "{ $count } more"
 translation = "另外 { $count } 个"
+
+[messages.quicky-api]
+source = "API"
+translation = "API"
+
+[messages.quicky-claim]
+source = "Claim token"
+translation = "领取令牌"
+
+[messages.quicky-claim-hint]
+source = "Claim once to receive your access token. Copy it before leaving this page."
+translation = "领取一次以获取访问令牌。离开此页面前请复制令牌。"
+
+[messages.quicky-days]
+source = "Days without use"
+translation = "未使用天数"
+
+[messages.quicky-expires]
+source = "Claim before { $at }"
+translation = "请在{ $at }之前领取"
+
+[messages.quicky-idle-note]
+source = "Removed after { $days } days without use."
+translation = "连续{ $days }天未使用后删除。"
+
+[messages.quicky-intro]
+source = "Share a single-use link. A token is created only when claimed and is removed after inactivity."
+translation = "分享一次性链接。仅在领取时创建令牌，长期未使用后会自动删除。"
+
+[messages.quicky-invalid]
+source = "This link has expired, was revoked, or has already been claimed."
+translation = "此链接已过期、被撤销或已领取。"
+
+[messages.quicky-limits]
+source = "Use 1–1440 minutes to claim and 1–365 days of inactivity."
+translation = "领取期限为1–1440分钟，闲置期限为1–365天。"
+
+[messages.quicky-link]
+source = "Quicky"
+translation = "Quicky"
+
+[messages.quicky-make]
+source = "Make quicky link"
+translation = "创建quicky链接"
+
+[messages.quicky-minutes]
+source = "Minutes to claim"
+translation = "领取期限（分钟）"
+
+[messages.quicky-title]
+source = "Quicky"
+translation = "Quicky"
 
 [messages.report-close]
 source = "Close"
@@ -12525,10 +12589,6 @@ translation = """
 # reference store-wizard-failed
 无法完成导入。请检查连接或重新登录。"""
 
-[messages.stores-unity]
-source = "Import .unitypackage files downloaded with Unity. Choose the Asset Store cache folder on the machine running Hoard."
-translation = "导入通过 Unity 下载的 .unitypackage 文件。请选择运行 Hoard 的计算机上的 Asset Store 缓存文件夹。"
-
 [messages.tag-accept]
 source = "Keep tag { $tag }"
 translation = "保留标签 { $tag }"
@@ -13482,6 +13542,18 @@ translation = "撤销"
 source = "yesterday"
 translation = "昨天"
 
+[messages.unreal-browser-help]
+source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."
+translation = "如果 Epic 要求浏览器验证，请从其网站复制 Linux ZIP 下载链接。此链接不会被保存。"
+
+[messages.unreal-browser-link]
+source = "Epic ZIP download link"
+translation = "Epic ZIP 下载链接"
+
+[messages.unreal-epic]
+source = "Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."
+translation = "在“添加资源包 → Fab”中连接Epic。自动模式会下载Linux编辑器并执行待处理的导出。"
+
 [messages.updates-auth]
 source = "Authorization"
 translation = "Authorization"
@@ -13857,125 +13929,3 @@ translation = "最小化"
 [messages.window-restore]
 source = "Restore"
 translation = "还原"
-
-[messages.quicky-intro]
-source = "Share a single-use link. A token is created only when claimed and is removed after inactivity."
-translation = "分享一次性链接。仅在领取时创建令牌，长期未使用后会自动删除。"
-
-[messages.unreal-epic]
-source = "Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."
-translation = "在“添加资源包 → Fab”中连接Epic。自动模式会下载Linux编辑器并执行待处理的导出。"
-
-[messages.quicky-claim]
-source = "Claim token"
-translation = "领取令牌"
-
-[messages.news-quicky-access-title]
-source = """
-{ quicky-title }
-
-# reference quicky-title
-Quicky"""
-translation = """
-{ quicky-title }
-
-# reference quicky-title
-Quicky"""
-
-[messages.quicky-make]
-source = "Make quicky link"
-translation = "创建quicky链接"
-
-[messages.quicky-days]
-source = "Days without use"
-translation = "未使用天数"
-
-[messages.quicky-link]
-source = "Quicky"
-translation = "Quicky"
-
-[messages.https-proxy]
-source = "A proxy or tunnel provides HTTPS for this browser."
-translation = "代理或隧道为此浏览器提供 HTTPS。"
-
-[messages.https-server]
-source = "Hoard’s HTTPS"
-translation = "Hoard 的 HTTPS"
-
-[messages.quicky-expires]
-source = "Claim before { $at }"
-translation = "请在{ $at }之前领取"
-
-[messages.https-browser-http]
-source = "This browser is connected over HTTP."
-translation = "此浏览器通过 HTTP 连接。"
-
-[messages.news-quicky-access-body]
-source = """
-{ quicky-intro }
-
-# reference quicky-intro
-Share a single-use link. A token is created only when claimed and is removed after inactivity."""
-translation = """
-{ quicky-intro }
-
-# reference quicky-intro
-分享一次性链接。仅在领取时创建令牌，长期未使用后会自动删除。"""
-
-[messages.news-unreal-epic-install-body]
-source = """
-{ unreal-epic } { unreal-browser-help }
-
-# reference unreal-browser-help
-If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved.
-
-# reference unreal-epic
-Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
-translation = """
-{ unreal-epic } { unreal-browser-help }
-
-# reference unreal-browser-help
-如果 Epic 要求浏览器验证，请从其网站复制 Linux ZIP 下载链接。此链接不会被保存。
-
-# reference unreal-epic
-在“添加资源包 → Fab”中连接Epic。自动模式会下载Linux编辑器并执行待处理的导出。"""
-
-[messages.quicky-invalid]
-source = "This link has expired, was revoked, or has already been claimed."
-translation = "此链接已过期、被撤销或已领取。"
-
-[messages.quicky-claim-hint]
-source = "Claim once to receive your access token. Copy it before leaving this page."
-translation = "领取一次以获取访问令牌。离开此页面前请复制令牌。"
-
-[messages.quicky-limits]
-source = "Use 1–1440 minutes to claim and 1–365 days of inactivity."
-translation = "领取期限为1–1440分钟，闲置期限为1–365天。"
-
-[messages.unreal-browser-link]
-source = "Epic ZIP download link"
-translation = "Epic ZIP 下载链接"
-
-[messages.quicky-api]
-source = "API"
-translation = "API"
-
-[messages.quicky-title]
-source = "Quicky"
-translation = "Quicky"
-
-[messages.news-unreal-epic-install-title]
-source = "Unreal Editor"
-translation = "Unreal Editor"
-
-[messages.unreal-browser-help]
-source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."
-translation = "如果 Epic 要求浏览器验证，请从其网站复制 Linux ZIP 下载链接。此链接不会被保存。"
-
-[messages.quicky-minutes]
-source = "Minutes to claim"
-translation = "领取期限（分钟）"
-
-[messages.quicky-idle-note]
-source = "Removed after { $days } days without use."
-translation = "连续{ $days }天未使用后删除。"

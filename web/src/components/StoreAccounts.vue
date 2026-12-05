@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, reactive, ref } from 'vue'
-import { api, type StoreId, type StoreOptions, type StoreStatus } from '../api'
+import { api, STORE_IDS, type StoreId, type StoreOptions, type StoreStatus } from '../api'
 import { formatNumber, t } from '../i18n'
 import { showError } from '../ui'
 import StoreWizard from './StoreWizard.vue'
@@ -18,8 +18,9 @@ let closed = false
 let timer: ReturnType<typeof setTimeout> | undefined
 function receive(values: StoreStatus[]) {
   if (closed) return
-  stores.value = values
-  for (const s of values) drafts[s.id] ??= { ...s.options }
+  // The server may still report the legacy Unity cache importer, which needs files on the server itself.
+  stores.value = values.filter(s => STORE_IDS.includes(s.id))
+  for (const s of stores.value) drafts[s.id] ??= { ...s.options }
 }
 async function poll() {
   const version = revision
@@ -47,7 +48,6 @@ function description(id: StoreId) {
     case 'itch': return t('stores-itch')
     case 'polyhaven': case 'ambientcg': return t('stores-catalog')
     case 'blenderkit': return t('stores-blenderkit')
-    case 'unity': return t('stores-unity')
   }
 }
 const keyLinks = { itch: 'https://itch.io/user/settings/api-keys', blenderkit: 'https://www.blendkit.com/profile/' }
@@ -65,10 +65,6 @@ onBeforeUnmount(() => { closed = true; clearTimeout(timer); for (const id of Obj
         <a :href="keyLinks[s.id as keyof typeof keyLinks]" target="_blank" rel="noopener noreferrer">{{ t('settings-ai-get-key') }}</a>
         <label :for="`store-key-${s.id}`">{{ t('settings-ai-key') }}</label>
         <input :id="`store-key-${s.id}`" v-model="keys[s.id]" type="password" class="field" autocomplete="off" :spellcheck="false" maxlength="8192" :disabled="busy" />
-      </template>
-      <template v-if="s.id === 'unity'">
-        <label :for="`store-folder-${s.id}`">{{ t('locations-folder-placeholder') }}</label>
-        <input :id="`store-folder-${s.id}`" v-model="drafts[s.id]!.folder" class="field" :disabled="busy" />
       </template>
       <template v-if="isCatalog(s.id) || s.id === 'blenderkit'">
         <label :for="`store-resolution-${s.id}`">{{ t('image-resolution') }}</label>

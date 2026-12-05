@@ -29,7 +29,9 @@ export interface NewThing {
 
 const settingsCrumb = (page: () => string) => () => [t('settings-title'), page()]
 
-/** Newest first. Take things off the end once they're well past NEW_FOR_DAYS. */
+/** Newest first, one current announcement per feature. Followups replace superseded entries with a combined
+ *  description and a fresh ID/date; wording corrections or consolidation keep the latest ID/date.
+ *  Take things off the end once they're well past NEW_FOR_DAYS. */
 export const NEWS: NewThing[] = [
   {
     id: 'unreal-epic-install', date: '2026-12-04', need: 'admin', where: { settings: 'tools' },
@@ -51,21 +53,11 @@ export const NEWS: NewThing[] = [
     title: () => t('news-store-import-title'), body: () => t('news-store-import-body'),
     crumb: settingsCrumb(() => t('settings-page-adding')),
   } satisfies NewThing]),
-  ...(import.meta.env.MODE === 'demo' ? [] : [{
-    id: 'store-sync', date: '2026-12-01', need: 'admin', where: { settings: 'adding' },
-    title: () => t('news-store-sync-title'), body: () => t('news-store-sync-body'),
-    crumb: settingsCrumb(() => t('settings-page-adding')),
-  } satisfies NewThing]),
   {
     id: 'explorer-navigation', date: '2026-12-01', where: { library: { kind: 'model' } },
     title: () => t('news-explorer-navigation-title'), body: () => t('news-explorer-navigation-body'),
     crumb: () => [t('app-library')],
   },
-  ...(import.meta.env.MODE === 'demo' ? [] : [{
-    id: 'fab-sync', date: '2026-12-01', need: 'admin', where: { settings: 'adding' },
-    title: () => t('news-fab-sync-title'), body: () => t('news-fab-sync-body'),
-    crumb: settingsCrumb(() => t('settings-page-adding')),
-  } satisfies NewThing]),
   {
     id: 'explorer-far', date: '2026-11-30', where: { library: { kind: 'model' } },
     title: () => t('news-explorer-far-title'), body: () => t('news-explorer-far-body'),

@@ -5,11 +5,12 @@ test('store wizard selects new items and requires explicit replacement; progress
   const options = { resolution: 2, models: true, materials: true, hdris: true, folder: '' }
   const base = { connected: true, enabled: false, running: false, current: null, done: 0, total: 0, imported: 0, skipped: 0, failed: 0, problem: null, last_sync: null, waiting_editor: 0, progress: null, results: [] }
   const store: Record<string, unknown> = { ...base, id: 'polyhaven', name: 'Poly Haven', options }
+  const legacyUnity = { ...base, id: 'unity', name: 'Unity Asset Store', options, connected: false }
   const fab = { ...base, name: 'Example', login_url: 'https://www.epicgames.com/' }
   const sent: StoreSelection[] = []
   await page.route('**/api/admin/stores**', async route => {
     const path = new URL(route.request().url()).pathname
-    let value: unknown = [store]
+    let value: unknown = [store, legacyUnity]
     if (path.endsWith('/library')) value = [
       { id: 'old', title: 'Previously imported tree', imported: true, pack: 'existing-pack' },
       { id: 'deleted', title: 'Deleted old pack', imported: true, pack: null },
@@ -25,6 +26,8 @@ test('store wizard selects new items and requires explicit replacement; progress
   })
   await page.goto('/#settings/adding')
   const panel = page.locator('[data-store="polyhaven"]')
+  await expect(panel).toBeVisible()
+  await expect(page.locator('[data-store="unity"]')).toHaveCount(0)
   await panel.getByRole('button', { name: 'Choose items', exact: true }).click()
   const wizard = panel.locator('[data-wizard]')
   await expect(wizard.getByRole('checkbox', { name: 'New stone' })).toBeChecked()

@@ -5979,6 +5979,10 @@ translation = "Áp dụng"
 source = "Hoard tries the new setup first, and keeps what it has if that doesn’t work."
 translation = "Hoard thử thiết lập mới trước, và giữ thiết lập hiện có nếu nó không hoạt động."
 
+[messages.https-browser-http]
+source = "This browser is connected over HTTP."
+translation = "Trình duyệt này được kết nối qua HTTP."
+
 [messages.https-ca-android]
 source = "Settings → Security → More security settings → Encryption & credentials → Install a certificate → CA certificate, and pick the file. (The names vary a little between phones; search Settings for “certificate”.)"
 translation = "Cài đặt → Bảo mật → Cài đặt bảo mật khác → Mã hóa và thông tin xác thực → Cài đặt chứng chỉ → Chứng chỉ CA, rồi chọn tệp. (Tên gọi hơi khác nhau giữa các điện thoại; hãy tìm “chứng chỉ” trong Cài đặt.)"
@@ -6243,6 +6247,10 @@ translation = 'Chứng chỉ (kèm chuỗi chứng chỉ) và khóa riêng của
 source = "Private key"
 translation = "Khóa riêng"
 
+[messages.https-proxy]
+source = "A proxy or tunnel provides HTTPS for this browser."
+translation = "Proxy hoặc đường hầm cung cấp HTTPS cho trình duyệt này."
+
 [messages.https-redirect]
 source = "Send browsers on other devices from http:// to https://"
 translation = "Chuyển trình duyệt trên thiết bị khác từ http:// sang https://"
@@ -6270,6 +6278,10 @@ translation = 'Đã lưu:{ " " }'
 [messages.https-self-signed]
 source = "It’s self-signed: browsers will warn about it."
 translation = "Đây là chứng chỉ tự ký: trình duyệt sẽ cảnh báo về nó."
+
+[messages.https-server]
+source = "Hoard’s HTTPS"
+translation = "HTTPS của Hoard"
 
 [messages.https-start-failed]
 source = "HTTPS is set up but couldn’t start: { $error }"
@@ -8036,36 +8048,6 @@ translation = """
 # reference explorer-title
 Trình khám phá lưới"""
 
-[messages.news-fab-sync-body]
-source = """
-{ fab-what }
-
-# reference fab-what
-{ store-wizard-help }
-
-# reference store-wizard-help
-Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
-translation = """
-{ fab-what }
-
-# reference fab-what
-{ store-wizard-help }
-
-# reference store-wizard-help
-Chọn mục để nhập một lần. Các mục mới được chọn sẵn. Hoard ghi nhớ các lần nhập trước ngay cả sau khi xóa hoặc đăng xuất. Không có đồng bộ tự động."""
-
-[messages.news-fab-sync-title]
-source = """
-{ fab-title }
-
-# reference fab-title
-Fab"""
-translation = """
-{ fab-title }
-
-# reference fab-title
-Fab"""
-
 [messages.news-got-it]
 source = "Got it"
 translation = "Đã hiểu"
@@ -8165,6 +8147,30 @@ translation = """
 source = "Point out new things again"
 translation = "Đánh dấu lại những điều mới"
 
+[messages.news-quicky-access-body]
+source = """
+{ quicky-intro }
+
+# reference quicky-intro
+Share a single-use link. A token is created only when claimed and is removed after inactivity."""
+translation = """
+{ quicky-intro }
+
+# reference quicky-intro
+Chia sẻ liên kết dùng một lần. Token chỉ được tạo khi nhận và bị xóa sau thời gian không hoạt động."""
+
+[messages.news-quicky-access-title]
+source = """
+{ quicky-title }
+
+# reference quicky-title
+Quicky"""
+translation = """
+{ quicky-title }
+
+# reference quicky-title
+Quicky"""
+
 [messages.news-seen-lately]
 source = "Seen lately"
 translation = "Đã xem gần đây"
@@ -8175,33 +8181,17 @@ translation = "Ngừng đánh dấu những điều mới"
 
 [messages.news-store-import-body]
 source = """
-{ store-wizard-help }
+Import Fab and itch.io purchases, Poly Haven and ambientCG catalogs, and BlenderKit bookmarks from Settings → Adding. { store-wizard-help }
 
 # reference store-wizard-help
 Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
 translation = """
-{ store-wizard-help }
+Nhập các mục đã mua trên Fab và itch.io, danh mục Poly Haven và ambientCG và dấu trang BlenderKit từ Cài đặt → Thêm. { store-wizard-help }
 
 # reference store-wizard-help
 Chọn mục để nhập một lần. Các mục mới được chọn sẵn. Hoard ghi nhớ các lần nhập trước ngay cả sau khi xóa hoặc đăng xuất. Không có đồng bộ tự động."""
 
 [messages.news-store-import-title]
-source = """
-{ store-wizard-open }
-
-# reference store-wizard-open
-Choose items"""
-translation = """
-{ store-wizard-open }
-
-# reference store-wizard-open
-Chọn mục"""
-
-[messages.news-store-sync-body]
-source = "Import itch.io purchases, Poly Haven and ambientCG catalogs, BlenderKit bookmarks, and downloaded Unity packages from Settings → Adding."
-translation = "Nhập các mục đã mua trên itch.io, danh mục Poly Haven và ambientCG, dấu trang BlenderKit và gói Unity đã tải từ Cài đặt → Thêm."
-
-[messages.news-store-sync-title]
 source = "More stores in Hoard"
 translation = "Thêm cửa hàng trong Hoard"
 
@@ -8271,6 +8261,28 @@ translation = """
 { $count ->
        *[other] Còn { $count } điều để khám phá
     }"""
+
+[messages.news-unreal-epic-install-body]
+source = """
+{ unreal-epic } { unreal-browser-help }
+
+# reference unreal-browser-help
+If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved.
+
+# reference unreal-epic
+Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
+translation = """
+{ unreal-epic } { unreal-browser-help }
+
+# reference unreal-browser-help
+Nếu Epic yêu cầu kiểm tra trình duyệt, hãy sao chép liên kết tải ZIP cho Linux từ trang web của Epic. Liên kết không được lưu.
+
+# reference unreal-epic
+Kết nối Epic tại Thêm gói → Fab. Chế độ tự động tải trình biên tập Linux và chạy các tác vụ xuất đang chờ."""
+
+[messages.news-unreal-epic-install-title]
+source = "Unreal Editor"
+translation = "Unreal Editor"
 
 [messages.pack-cover-next]
 source = "Next picture"
@@ -9475,6 +9487,58 @@ translation = "{ $name } ({ $files })"
 [messages.projects-use-more]
 source = "{ $count } more"
 translation = "{ $count } tệp khác"
+
+[messages.quicky-api]
+source = "API"
+translation = "API"
+
+[messages.quicky-claim]
+source = "Claim token"
+translation = "Nhận token"
+
+[messages.quicky-claim-hint]
+source = "Claim once to receive your access token. Copy it before leaving this page."
+translation = "Nhận một lần để lấy token truy cập. Sao chép trước khi rời trang này."
+
+[messages.quicky-days]
+source = "Days without use"
+translation = "Số ngày không sử dụng"
+
+[messages.quicky-expires]
+source = "Claim before { $at }"
+translation = "Nhận trước { $at }"
+
+[messages.quicky-idle-note]
+source = "Removed after { $days } days without use."
+translation = "Bị xóa sau { $days } ngày không sử dụng."
+
+[messages.quicky-intro]
+source = "Share a single-use link. A token is created only when claimed and is removed after inactivity."
+translation = "Chia sẻ liên kết dùng một lần. Token chỉ được tạo khi nhận và bị xóa sau thời gian không hoạt động."
+
+[messages.quicky-invalid]
+source = "This link has expired, was revoked, or has already been claimed."
+translation = "Liên kết đã hết hạn, bị thu hồi hoặc đã được nhận."
+
+[messages.quicky-limits]
+source = "Use 1–1440 minutes to claim and 1–365 days of inactivity."
+translation = "Dùng 1–1440 phút để nhận và 1–365 ngày không hoạt động."
+
+[messages.quicky-link]
+source = "Quicky"
+translation = "Quicky"
+
+[messages.quicky-make]
+source = "Make quicky link"
+translation = "Tạo liên kết quicky"
+
+[messages.quicky-minutes]
+source = "Minutes to claim"
+translation = "Số phút để nhận"
+
+[messages.quicky-title]
+source = "Quicky"
+translation = "Quicky"
 
 [messages.report-close]
 source = "Close"
@@ -12511,10 +12575,6 @@ translation = """
 # reference store-wizard-failed
 Không thể hoàn tất nhập. Kiểm tra kết nối hoặc đăng nhập lại."""
 
-[messages.stores-unity]
-source = "Import .unitypackage files downloaded with Unity. Choose the Asset Store cache folder on the machine running Hoard."
-translation = "Nhập tệp .unitypackage được tải bằng Unity. Chọn thư mục bộ nhớ đệm Asset Store trên máy đang chạy Hoard."
-
 [messages.tag-accept]
 source = "Keep tag { $tag }"
 translation = "Giữ thẻ { $tag }"
@@ -13465,6 +13525,18 @@ translation = "Hoàn tác"
 source = "yesterday"
 translation = "hôm qua"
 
+[messages.unreal-browser-help]
+source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."
+translation = "Nếu Epic yêu cầu kiểm tra trình duyệt, hãy sao chép liên kết tải ZIP cho Linux từ trang web của Epic. Liên kết không được lưu."
+
+[messages.unreal-browser-link]
+source = "Epic ZIP download link"
+translation = "Liên kết tải ZIP của Epic"
+
+[messages.unreal-epic]
+source = "Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."
+translation = "Kết nối Epic tại Thêm gói → Fab. Chế độ tự động tải trình biên tập Linux và chạy các tác vụ xuất đang chờ."
+
 [messages.updates-auth]
 source = "Authorization"
 translation = "Authorization"
@@ -13840,125 +13912,3 @@ translation = "Thu nhỏ"
 [messages.window-restore]
 source = "Restore"
 translation = "Khôi phục"
-
-[messages.quicky-intro]
-source = "Share a single-use link. A token is created only when claimed and is removed after inactivity."
-translation = "Chia sẻ liên kết dùng một lần. Token chỉ được tạo khi nhận và bị xóa sau thời gian không hoạt động."
-
-[messages.unreal-epic]
-source = "Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."
-translation = "Kết nối Epic tại Thêm gói → Fab. Chế độ tự động tải trình biên tập Linux và chạy các tác vụ xuất đang chờ."
-
-[messages.quicky-claim]
-source = "Claim token"
-translation = "Nhận token"
-
-[messages.news-quicky-access-title]
-source = """
-{ quicky-title }
-
-# reference quicky-title
-Quicky"""
-translation = """
-{ quicky-title }
-
-# reference quicky-title
-Quicky"""
-
-[messages.quicky-make]
-source = "Make quicky link"
-translation = "Tạo liên kết quicky"
-
-[messages.quicky-days]
-source = "Days without use"
-translation = "Số ngày không sử dụng"
-
-[messages.quicky-link]
-source = "Quicky"
-translation = "Quicky"
-
-[messages.https-proxy]
-source = "A proxy or tunnel provides HTTPS for this browser."
-translation = "Proxy hoặc đường hầm cung cấp HTTPS cho trình duyệt này."
-
-[messages.https-server]
-source = "Hoard’s HTTPS"
-translation = "HTTPS của Hoard"
-
-[messages.quicky-expires]
-source = "Claim before { $at }"
-translation = "Nhận trước { $at }"
-
-[messages.https-browser-http]
-source = "This browser is connected over HTTP."
-translation = "Trình duyệt này được kết nối qua HTTP."
-
-[messages.news-quicky-access-body]
-source = """
-{ quicky-intro }
-
-# reference quicky-intro
-Share a single-use link. A token is created only when claimed and is removed after inactivity."""
-translation = """
-{ quicky-intro }
-
-# reference quicky-intro
-Chia sẻ liên kết dùng một lần. Token chỉ được tạo khi nhận và bị xóa sau thời gian không hoạt động."""
-
-[messages.news-unreal-epic-install-body]
-source = """
-{ unreal-epic } { unreal-browser-help }
-
-# reference unreal-browser-help
-If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved.
-
-# reference unreal-epic
-Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
-translation = """
-{ unreal-epic } { unreal-browser-help }
-
-# reference unreal-browser-help
-Nếu Epic yêu cầu kiểm tra trình duyệt, hãy sao chép liên kết tải ZIP cho Linux từ trang web của Epic. Liên kết không được lưu.
-
-# reference unreal-epic
-Kết nối Epic tại Thêm gói → Fab. Chế độ tự động tải trình biên tập Linux và chạy các tác vụ xuất đang chờ."""
-
-[messages.quicky-invalid]
-source = "This link has expired, was revoked, or has already been claimed."
-translation = "Liên kết đã hết hạn, bị thu hồi hoặc đã được nhận."
-
-[messages.quicky-claim-hint]
-source = "Claim once to receive your access token. Copy it before leaving this page."
-translation = "Nhận một lần để lấy token truy cập. Sao chép trước khi rời trang này."
-
-[messages.quicky-limits]
-source = "Use 1–1440 minutes to claim and 1–365 days of inactivity."
-translation = "Dùng 1–1440 phút để nhận và 1–365 ngày không hoạt động."
-
-[messages.unreal-browser-link]
-source = "Epic ZIP download link"
-translation = "Liên kết tải ZIP của Epic"
-
-[messages.quicky-api]
-source = "API"
-translation = "API"
-
-[messages.quicky-title]
-source = "Quicky"
-translation = "Quicky"
-
-[messages.news-unreal-epic-install-title]
-source = "Unreal Editor"
-translation = "Unreal Editor"
-
-[messages.unreal-browser-help]
-source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."
-translation = "Nếu Epic yêu cầu kiểm tra trình duyệt, hãy sao chép liên kết tải ZIP cho Linux từ trang web của Epic. Liên kết không được lưu."
-
-[messages.quicky-minutes]
-source = "Minutes to claim"
-translation = "Số phút để nhận"
-
-[messages.quicky-idle-note]
-source = "Removed after { $days } days without use."
-translation = "Bị xóa sau { $days } ngày không sử dụng."

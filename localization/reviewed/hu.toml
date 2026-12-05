@@ -6048,6 +6048,10 @@ translation = "Alkalmaz"
 source = "Hoard tries the new setup first, and keeps what it has if that doesn’t work."
 translation = "A Hoard először kipróbálja az új beállítást, és ha nem működik, megtartja a meglévőt."
 
+[messages.https-browser-http]
+source = "This browser is connected over HTTP."
+translation = "Ez a böngésző HTTP-n kapcsolódik."
+
 [messages.https-ca-android]
 source = "Settings → Security → More security settings → Encryption & credentials → Install a certificate → CA certificate, and pick the file. (The names vary a little between phones; search Settings for “certificate”.)"
 translation = "Beállítások → Biztonság → További biztonsági beállítások → Titkosítás és hitelesítési adatok → Tanúsítvány telepítése → CA-tanúsítvány, és válassza ki a fájlt. (A nevek telefononként kissé eltérnek; keressen rá a Beállításokban arra, hogy „tanúsítvány”.)"
@@ -6312,6 +6316,10 @@ translation = 'A tanúsítvány (a láncával) és a privát kulcsa PEM-szövegk
 source = "Private key"
 translation = "Privát kulcs"
 
+[messages.https-proxy]
+source = "A proxy or tunnel provides HTTPS for this browser."
+translation = "Egy proxy vagy alagút biztosítja a HTTPS-t ennek a böngészőnek."
+
 [messages.https-redirect]
 source = "Send browsers on other devices from http:// to https://"
 translation = "A más eszközökön futó böngészők átirányítása http://-ről https://-re"
@@ -6339,6 +6347,10 @@ translation = 'Mentve:{ " " }'
 [messages.https-self-signed]
 source = "It’s self-signed: browsers will warn about it."
 translation = "Önaláírt: a böngészők figyelmeztetni fognak miatta."
+
+[messages.https-server]
+source = "Hoard’s HTTPS"
+translation = "A Hoard HTTPS-e"
 
 [messages.https-start-failed]
 source = "HTTPS is set up but couldn’t start: { $error }"
@@ -8107,36 +8119,6 @@ translation = """
 # reference explorer-title
 Hálóböngésző"""
 
-[messages.news-fab-sync-body]
-source = """
-{ fab-what }
-
-# reference fab-what
-{ store-wizard-help }
-
-# reference store-wizard-help
-Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
-translation = """
-{ fab-what }
-
-# reference fab-what
-{ store-wizard-help }
-
-# reference store-wizard-help
-Válasszon elemeket egyszeri importáláshoz. Az új elemek alapból ki vannak jelölve. A Hoard törlés vagy kijelentkezés után is emlékszik a korábbi importokra. Semmi sem szinkronizálódik automatikusan."""
-
-[messages.news-fab-sync-title]
-source = """
-{ fab-title }
-
-# reference fab-title
-Fab"""
-translation = """
-{ fab-title }
-
-# reference fab-title
-Fab"""
-
 [messages.news-got-it]
 source = "Got it"
 translation = "Értem"
@@ -8237,6 +8219,30 @@ translation = """
 source = "Point out new things again"
 translation = "Újdonságok jelzésének visszakapcsolása"
 
+[messages.news-quicky-access-body]
+source = """
+{ quicky-intro }
+
+# reference quicky-intro
+Share a single-use link. A token is created only when claimed and is removed after inactivity."""
+translation = """
+{ quicky-intro }
+
+# reference quicky-intro
+Ossz meg egyszer használható hivatkozást. A token csak beváltáskor jön létre, és tétlenség után törlődik."""
+
+[messages.news-quicky-access-title]
+source = """
+{ quicky-title }
+
+# reference quicky-title
+Quicky"""
+translation = """
+{ quicky-title }
+
+# reference quicky-title
+Quicky"""
+
 [messages.news-seen-lately]
 source = "Seen lately"
 translation = "Nemrég látott"
@@ -8247,33 +8253,17 @@ translation = "Újdonságok jelzésének kikapcsolása"
 
 [messages.news-store-import-body]
 source = """
-{ store-wizard-help }
+Import Fab and itch.io purchases, Poly Haven and ambientCG catalogs, and BlenderKit bookmarks from Settings → Adding. { store-wizard-help }
 
 # reference store-wizard-help
 Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
 translation = """
-{ store-wizard-help }
+Importálj Fab- és itch.io-vásárlásokat, Poly Haven- és ambientCG-katalógusokat és BlenderKit-könyvjelzőket a Beállítások → Hozzáadás alatt. { store-wizard-help }
 
 # reference store-wizard-help
 Válasszon elemeket egyszeri importáláshoz. Az új elemek alapból ki vannak jelölve. A Hoard törlés vagy kijelentkezés után is emlékszik a korábbi importokra. Semmi sem szinkronizálódik automatikusan."""
 
 [messages.news-store-import-title]
-source = """
-{ store-wizard-open }
-
-# reference store-wizard-open
-Choose items"""
-translation = """
-{ store-wizard-open }
-
-# reference store-wizard-open
-Elemek kiválasztása"""
-
-[messages.news-store-sync-body]
-source = "Import itch.io purchases, Poly Haven and ambientCG catalogs, BlenderKit bookmarks, and downloaded Unity packages from Settings → Adding."
-translation = "Importálj itch.io-vásárlásokat, Poly Haven- és ambientCG-katalógusokat, BlenderKit-könyvjelzőket és letöltött Unity-csomagokat a Beállítások → Hozzáadás alatt."
-
-[messages.news-store-sync-title]
 source = "More stores in Hoard"
 translation = "További áruházak a Hoardban"
 
@@ -8344,6 +8334,28 @@ translation = """
         [one] { $count } felfedezésre vár
        *[other] { $count } felfedezésre vár
     }"""
+
+[messages.news-unreal-epic-install-body]
+source = """
+{ unreal-epic } { unreal-browser-help }
+
+# reference unreal-browser-help
+If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved.
+
+# reference unreal-epic
+Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
+translation = """
+{ unreal-epic } { unreal-browser-help }
+
+# reference unreal-browser-help
+Ha az Epic böngészős ellenőrzést kér, másold ki a Linux ZIP-letöltési hivatkozását a webhelyéről. A hivatkozást nem mentjük.
+
+# reference unreal-epic
+Csatlakoztasd az Epic-fiókot a Csomagok hozzáadása → Fab alatt. Az automatikus mód letölti a Linux-szerkesztőt és futtatja a várakozó exportokat."""
+
+[messages.news-unreal-epic-install-title]
+source = "Unreal Editor"
+translation = "Unreal Editor"
 
 [messages.pack-cover-next]
 source = "Next picture"
@@ -9554,6 +9566,58 @@ translation = "{ $name } ({ $files })"
 [messages.projects-use-more]
 source = "{ $count } more"
 translation = "további { $count }"
+
+[messages.quicky-api]
+source = "API"
+translation = "API"
+
+[messages.quicky-claim]
+source = "Claim token"
+translation = "Token beváltása"
+
+[messages.quicky-claim-hint]
+source = "Claim once to receive your access token. Copy it before leaving this page."
+translation = "Váltsd be egyszer a hozzáférési tokenért. Másold ki, mielőtt elhagyod az oldalt."
+
+[messages.quicky-days]
+source = "Days without use"
+translation = "Használat nélküli napok"
+
+[messages.quicky-expires]
+source = "Claim before { $at }"
+translation = "Beváltás eddig: { $at }"
+
+[messages.quicky-idle-note]
+source = "Removed after { $days } days without use."
+translation = "{ $days } nap használat nélkül törlődik."
+
+[messages.quicky-intro]
+source = "Share a single-use link. A token is created only when claimed and is removed after inactivity."
+translation = "Ossz meg egyszer használható hivatkozást. A token csak beváltáskor jön létre, és tétlenség után törlődik."
+
+[messages.quicky-invalid]
+source = "This link has expired, was revoked, or has already been claimed."
+translation = "Ez a hivatkozás lejárt, visszavonták, vagy már beváltották."
+
+[messages.quicky-limits]
+source = "Use 1–1440 minutes to claim and 1–365 days of inactivity."
+translation = "A beváltási idő 1–1440 perc, a tétlenségi idő 1–365 nap lehet."
+
+[messages.quicky-link]
+source = "Quicky"
+translation = "Quicky"
+
+[messages.quicky-make]
+source = "Make quicky link"
+translation = "Quicky-hivatkozás készítése"
+
+[messages.quicky-minutes]
+source = "Minutes to claim"
+translation = "Beváltásra rendelkezésre álló percek"
+
+[messages.quicky-title]
+source = "Quicky"
+translation = "Quicky"
 
 [messages.report-close]
 source = "Close"
@@ -12605,10 +12669,6 @@ translation = """
 # reference store-wizard-failed
 Az importálás nem fejeződött be. Ellenőrizze a kapcsolatot, vagy jelentkezzen be újra."""
 
-[messages.stores-unity]
-source = "Import .unitypackage files downloaded with Unity. Choose the Asset Store cache folder on the machine running Hoard."
-translation = "Importáljon Unityvel letöltött .unitypackage fájlokat. Válassza ki az Asset Store gyorsítótárának mappáját a Hoardot futtató gépen."
-
 [messages.tag-accept]
 source = "Keep tag { $tag }"
 translation = "A(z) { $tag } címke megtartása"
@@ -13559,6 +13619,18 @@ translation = "Visszavonás"
 source = "yesterday"
 translation = "tegnap"
 
+[messages.unreal-browser-help]
+source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."
+translation = "Ha az Epic böngészős ellenőrzést kér, másold ki a Linux ZIP-letöltési hivatkozását a webhelyéről. A hivatkozást nem mentjük."
+
+[messages.unreal-browser-link]
+source = "Epic ZIP download link"
+translation = "Epic ZIP-letöltési hivatkozás"
+
+[messages.unreal-epic]
+source = "Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."
+translation = "Csatlakoztasd az Epic-fiókot a Csomagok hozzáadása → Fab alatt. Az automatikus mód letölti a Linux-szerkesztőt és futtatja a várakozó exportokat."
+
 [messages.updates-auth]
 source = "Authorization"
 translation = "Authorization-fejléc"
@@ -13934,125 +14006,3 @@ translation = "Kis méret"
 [messages.window-restore]
 source = "Restore"
 translation = "Előző méret"
-
-[messages.quicky-intro]
-source = "Share a single-use link. A token is created only when claimed and is removed after inactivity."
-translation = "Ossz meg egyszer használható hivatkozást. A token csak beváltáskor jön létre, és tétlenség után törlődik."
-
-[messages.unreal-epic]
-source = "Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."
-translation = "Csatlakoztasd az Epic-fiókot a Csomagok hozzáadása → Fab alatt. Az automatikus mód letölti a Linux-szerkesztőt és futtatja a várakozó exportokat."
-
-[messages.quicky-claim]
-source = "Claim token"
-translation = "Token beváltása"
-
-[messages.news-quicky-access-title]
-source = """
-{ quicky-title }
-
-# reference quicky-title
-Quicky"""
-translation = """
-{ quicky-title }
-
-# reference quicky-title
-Quicky"""
-
-[messages.quicky-make]
-source = "Make quicky link"
-translation = "Quicky-hivatkozás készítése"
-
-[messages.quicky-days]
-source = "Days without use"
-translation = "Használat nélküli napok"
-
-[messages.quicky-link]
-source = "Quicky"
-translation = "Quicky"
-
-[messages.https-proxy]
-source = "A proxy or tunnel provides HTTPS for this browser."
-translation = "Egy proxy vagy alagút biztosítja a HTTPS-t ennek a böngészőnek."
-
-[messages.https-server]
-source = "Hoard’s HTTPS"
-translation = "A Hoard HTTPS-e"
-
-[messages.quicky-expires]
-source = "Claim before { $at }"
-translation = "Beváltás eddig: { $at }"
-
-[messages.https-browser-http]
-source = "This browser is connected over HTTP."
-translation = "Ez a böngésző HTTP-n kapcsolódik."
-
-[messages.news-quicky-access-body]
-source = """
-{ quicky-intro }
-
-# reference quicky-intro
-Share a single-use link. A token is created only when claimed and is removed after inactivity."""
-translation = """
-{ quicky-intro }
-
-# reference quicky-intro
-Ossz meg egyszer használható hivatkozást. A token csak beváltáskor jön létre, és tétlenség után törlődik."""
-
-[messages.news-unreal-epic-install-body]
-source = """
-{ unreal-epic } { unreal-browser-help }
-
-# reference unreal-browser-help
-If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved.
-
-# reference unreal-epic
-Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
-translation = """
-{ unreal-epic } { unreal-browser-help }
-
-# reference unreal-browser-help
-Ha az Epic böngészős ellenőrzést kér, másold ki a Linux ZIP-letöltési hivatkozását a webhelyéről. A hivatkozást nem mentjük.
-
-# reference unreal-epic
-Csatlakoztasd az Epic-fiókot a Csomagok hozzáadása → Fab alatt. Az automatikus mód letölti a Linux-szerkesztőt és futtatja a várakozó exportokat."""
-
-[messages.quicky-invalid]
-source = "This link has expired, was revoked, or has already been claimed."
-translation = "Ez a hivatkozás lejárt, visszavonták, vagy már beváltották."
-
-[messages.quicky-claim-hint]
-source = "Claim once to receive your access token. Copy it before leaving this page."
-translation = "Váltsd be egyszer a hozzáférési tokenért. Másold ki, mielőtt elhagyod az oldalt."
-
-[messages.quicky-limits]
-source = "Use 1–1440 minutes to claim and 1–365 days of inactivity."
-translation = "A beváltási idő 1–1440 perc, a tétlenségi idő 1–365 nap lehet."
-
-[messages.unreal-browser-link]
-source = "Epic ZIP download link"
-translation = "Epic ZIP-letöltési hivatkozás"
-
-[messages.quicky-api]
-source = "API"
-translation = "API"
-
-[messages.quicky-title]
-source = "Quicky"
-translation = "Quicky"
-
-[messages.news-unreal-epic-install-title]
-source = "Unreal Editor"
-translation = "Unreal Editor"
-
-[messages.unreal-browser-help]
-source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."
-translation = "Ha az Epic böngészős ellenőrzést kér, másold ki a Linux ZIP-letöltési hivatkozását a webhelyéről. A hivatkozást nem mentjük."
-
-[messages.quicky-minutes]
-source = "Minutes to claim"
-translation = "Beváltásra rendelkezésre álló percek"
-
-[messages.quicky-idle-note]
-source = "Removed after { $days } days without use."
-translation = "{ $days } nap használat nélkül törlődik."

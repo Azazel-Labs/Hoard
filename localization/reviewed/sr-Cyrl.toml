@@ -6188,6 +6188,10 @@ translation = "Примени"
 source = "Hoard tries the new setup first, and keeps what it has if that doesn’t work."
 translation = "Hoard прво испробава ново подешавање и задржава постојеће ако оно не ради."
 
+[messages.https-browser-http]
+source = "This browser is connected over HTTP."
+translation = "Овај прегледач је повезан преко HTTP-а."
+
 [messages.https-ca-android]
 source = "Settings → Security → More security settings → Encryption & credentials → Install a certificate → CA certificate, and pick the file. (The names vary a little between phones; search Settings for “certificate”.)"
 translation = "Settings → Security → More security settings → Encryption & credentials → Install a certificate → CA certificate и изаберите датотеку. (Називи се помало разликују од телефона до телефона; у Settings потражите „certificate“.)"
@@ -6457,6 +6461,10 @@ translation = 'Сертификат (с ланцем) и његов приват
 source = "Private key"
 translation = "Приватни кључ"
 
+[messages.https-proxy]
+source = "A proxy or tunnel provides HTTPS for this browser."
+translation = "Прокси или тунел обезбеђује HTTPS за овај прегледач."
+
 [messages.https-redirect]
 source = "Send browsers on other devices from http:// to https://"
 translation = "Шаљи прегледаче на другим уређајима са http:// на https://"
@@ -6484,6 +6492,10 @@ translation = 'Сачувано:{ " " }'
 [messages.https-self-signed]
 source = "It’s self-signed: browsers will warn about it."
 translation = "Самопотписан је: прегледачи ће упозоравати на њега."
+
+[messages.https-server]
+source = "Hoard’s HTTPS"
+translation = "Hoard HTTPS"
 
 [messages.https-start-failed]
 source = "HTTPS is set up but couldn’t start: { $error }"
@@ -8303,36 +8315,6 @@ translation = """
 # reference explorer-title
 Истраживач мрежа"""
 
-[messages.news-fab-sync-body]
-source = """
-{ fab-what }
-
-# reference fab-what
-{ store-wizard-help }
-
-# reference store-wizard-help
-Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
-translation = """
-{ fab-what }
-
-# reference fab-what
-{ store-wizard-help }
-
-# reference store-wizard-help
-Изаберите ставке за једнократни увоз. Нове ставке су подразумевано изабране. Hoard памти раније увозе и после брисања или одјаве. Ништа се не синхронизује аутоматски."""
-
-[messages.news-fab-sync-title]
-source = """
-{ fab-title }
-
-# reference fab-title
-Fab"""
-translation = """
-{ fab-title }
-
-# reference fab-title
-Fab"""
-
 [messages.news-got-it]
 source = "Got it"
 translation = "Важи"
@@ -8436,6 +8418,30 @@ translation = """
 source = "Point out new things again"
 translation = "Поново истичи новине"
 
+[messages.news-quicky-access-body]
+source = """
+{ quicky-intro }
+
+# reference quicky-intro
+Share a single-use link. A token is created only when claimed and is removed after inactivity."""
+translation = """
+{ quicky-intro }
+
+# reference quicky-intro
+Поделите једнократну везу. Токен се прави тек при преузимању и уклања после неактивности."""
+
+[messages.news-quicky-access-title]
+source = """
+{ quicky-title }
+
+# reference quicky-title
+Quicky"""
+translation = """
+{ quicky-title }
+
+# reference quicky-title
+Quicky"""
+
 [messages.news-seen-lately]
 source = "Seen lately"
 translation = "Недавно виђено"
@@ -8446,33 +8452,17 @@ translation = "Не истичи новине"
 
 [messages.news-store-import-body]
 source = """
-{ store-wizard-help }
+Import Fab and itch.io purchases, Poly Haven and ambientCG catalogs, and BlenderKit bookmarks from Settings → Adding. { store-wizard-help }
 
 # reference store-wizard-help
 Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
 translation = """
-{ store-wizard-help }
+Увезите Fab и itch.io куповине, Poly Haven и ambientCG каталоге и BlenderKit обележиваче из Подешавања → Додавање. { store-wizard-help }
 
 # reference store-wizard-help
 Изаберите ставке за једнократни увоз. Нове ставке су подразумевано изабране. Hoard памти раније увозе и после брисања или одјаве. Ништа се не синхронизује аутоматски."""
 
 [messages.news-store-import-title]
-source = """
-{ store-wizard-open }
-
-# reference store-wizard-open
-Choose items"""
-translation = """
-{ store-wizard-open }
-
-# reference store-wizard-open
-Изабери ставке"""
-
-[messages.news-store-sync-body]
-source = "Import itch.io purchases, Poly Haven and ambientCG catalogs, BlenderKit bookmarks, and downloaded Unity packages from Settings → Adding."
-translation = "Увезите itch.io куповине, Poly Haven и ambientCG каталоге, BlenderKit обележиваче и преузете Unity пакете из Подешавања → Додавање."
-
-[messages.news-store-sync-title]
 source = "More stores in Hoard"
 translation = "Још продавница у Hoard-у"
 
@@ -8544,6 +8534,28 @@ translation = """
         [few] За откривање: { $count }
        *[other] За откривање: { $count }
     }"""
+
+[messages.news-unreal-epic-install-body]
+source = """
+{ unreal-epic } { unreal-browser-help }
+
+# reference unreal-browser-help
+If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved.
+
+# reference unreal-epic
+Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
+translation = """
+{ unreal-epic } { unreal-browser-help }
+
+# reference unreal-browser-help
+Ако Epic захтева проверу у прегледачу, копирајте везу за преузимање Linux ZIP-а са његовог сајта. Веза се не чува.
+
+# reference unreal-epic
+Повежите Epic у Додавање пакета → Fab. Аутоматски режим преузима Linux уређивач и покреће извозе на чекању."""
+
+[messages.news-unreal-epic-install-title]
+source = "Unreal Editor"
+translation = "Unreal Editor"
 
 [messages.pack-cover-next]
 source = "Next picture"
@@ -9812,6 +9824,58 @@ translation = "{ $name } ({ $files })"
 [messages.projects-use-more]
 source = "{ $count } more"
 translation = "још { $count }"
+
+[messages.quicky-api]
+source = "API"
+translation = "API"
+
+[messages.quicky-claim]
+source = "Claim token"
+translation = "Преузми токен"
+
+[messages.quicky-claim-hint]
+source = "Claim once to receive your access token. Copy it before leaving this page."
+translation = "Преузмите приступни токен само једном. Копирајте га пре напуштања странице."
+
+[messages.quicky-days]
+source = "Days without use"
+translation = "Дани без употребе"
+
+[messages.quicky-expires]
+source = "Claim before { $at }"
+translation = "Преузми пре { $at }"
+
+[messages.quicky-idle-note]
+source = "Removed after { $days } days without use."
+translation = "Уклања се после { $days } дана без употребе."
+
+[messages.quicky-intro]
+source = "Share a single-use link. A token is created only when claimed and is removed after inactivity."
+translation = "Поделите једнократну везу. Токен се прави тек при преузимању и уклања после неактивности."
+
+[messages.quicky-invalid]
+source = "This link has expired, was revoked, or has already been claimed."
+translation = "Веза је истекла, опозвана или већ искоришћена."
+
+[messages.quicky-limits]
+source = "Use 1–1440 minutes to claim and 1–365 days of inactivity."
+translation = "Користите 1–1440 минута за преузимање и 1–365 дана неактивности."
+
+[messages.quicky-link]
+source = "Quicky"
+translation = "Quicky"
+
+[messages.quicky-make]
+source = "Make quicky link"
+translation = "Направи quicky везу"
+
+[messages.quicky-minutes]
+source = "Minutes to claim"
+translation = "Минути за преузимање"
+
+[messages.quicky-title]
+source = "Quicky"
+translation = "Quicky"
 
 [messages.report-close]
 source = "Close"
@@ -12923,10 +12987,6 @@ translation = """
 # reference store-wizard-failed
 Увоз није довршен. Проверите везу или се поново пријавите."""
 
-[messages.stores-unity]
-source = "Import .unitypackage files downloaded with Unity. Choose the Asset Store cache folder on the machine running Hoard."
-translation = "Увезите .unitypackage датотеке преузете преко Unity-ја. Изаберите фасциклу кеша Asset Store на рачунару који покреће Hoard."
-
 [messages.tag-accept]
 source = "Keep tag { $tag }"
 translation = "Задржи ознаку { $tag }"
@@ -13911,6 +13971,18 @@ translation = "Опозови"
 source = "yesterday"
 translation = "јуче"
 
+[messages.unreal-browser-help]
+source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."
+translation = "Ако Epic захтева проверу у прегледачу, копирајте везу за преузимање Linux ZIP-а са његовог сајта. Веза се не чува."
+
+[messages.unreal-browser-link]
+source = "Epic ZIP download link"
+translation = "Веза за преузимање Epic ZIP-а"
+
+[messages.unreal-epic]
+source = "Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."
+translation = "Повежите Epic у Додавање пакета → Fab. Аутоматски режим преузима Linux уређивач и покреће извозе на чекању."
+
 [messages.updates-auth]
 source = "Authorization"
 translation = "Authorization"
@@ -14296,125 +14368,3 @@ translation = "Умањи"
 [messages.window-restore]
 source = "Restore"
 translation = "Врати"
-
-[messages.quicky-intro]
-source = "Share a single-use link. A token is created only when claimed and is removed after inactivity."
-translation = "Поделите једнократну везу. Токен се прави тек при преузимању и уклања после неактивности."
-
-[messages.unreal-epic]
-source = "Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."
-translation = "Повежите Epic у Додавање пакета → Fab. Аутоматски режим преузима Linux уређивач и покреће извозе на чекању."
-
-[messages.quicky-claim]
-source = "Claim token"
-translation = "Преузми токен"
-
-[messages.news-quicky-access-title]
-source = """
-{ quicky-title }
-
-# reference quicky-title
-Quicky"""
-translation = """
-{ quicky-title }
-
-# reference quicky-title
-Quicky"""
-
-[messages.quicky-make]
-source = "Make quicky link"
-translation = "Направи quicky везу"
-
-[messages.quicky-days]
-source = "Days without use"
-translation = "Дани без употребе"
-
-[messages.quicky-link]
-source = "Quicky"
-translation = "Quicky"
-
-[messages.https-proxy]
-source = "A proxy or tunnel provides HTTPS for this browser."
-translation = "Прокси или тунел обезбеђује HTTPS за овај прегледач."
-
-[messages.https-server]
-source = "Hoard’s HTTPS"
-translation = "Hoard HTTPS"
-
-[messages.quicky-expires]
-source = "Claim before { $at }"
-translation = "Преузми пре { $at }"
-
-[messages.https-browser-http]
-source = "This browser is connected over HTTP."
-translation = "Овај прегледач је повезан преко HTTP-а."
-
-[messages.news-quicky-access-body]
-source = """
-{ quicky-intro }
-
-# reference quicky-intro
-Share a single-use link. A token is created only when claimed and is removed after inactivity."""
-translation = """
-{ quicky-intro }
-
-# reference quicky-intro
-Поделите једнократну везу. Токен се прави тек при преузимању и уклања после неактивности."""
-
-[messages.news-unreal-epic-install-body]
-source = """
-{ unreal-epic } { unreal-browser-help }
-
-# reference unreal-browser-help
-If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved.
-
-# reference unreal-epic
-Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
-translation = """
-{ unreal-epic } { unreal-browser-help }
-
-# reference unreal-browser-help
-Ако Epic захтева проверу у прегледачу, копирајте везу за преузимање Linux ZIP-а са његовог сајта. Веза се не чува.
-
-# reference unreal-epic
-Повежите Epic у Додавање пакета → Fab. Аутоматски режим преузима Linux уређивач и покреће извозе на чекању."""
-
-[messages.quicky-invalid]
-source = "This link has expired, was revoked, or has already been claimed."
-translation = "Веза је истекла, опозвана или већ искоришћена."
-
-[messages.quicky-claim-hint]
-source = "Claim once to receive your access token. Copy it before leaving this page."
-translation = "Преузмите приступни токен само једном. Копирајте га пре напуштања странице."
-
-[messages.quicky-limits]
-source = "Use 1–1440 minutes to claim and 1–365 days of inactivity."
-translation = "Користите 1–1440 минута за преузимање и 1–365 дана неактивности."
-
-[messages.unreal-browser-link]
-source = "Epic ZIP download link"
-translation = "Веза за преузимање Epic ZIP-а"
-
-[messages.quicky-api]
-source = "API"
-translation = "API"
-
-[messages.quicky-title]
-source = "Quicky"
-translation = "Quicky"
-
-[messages.news-unreal-epic-install-title]
-source = "Unreal Editor"
-translation = "Unreal Editor"
-
-[messages.unreal-browser-help]
-source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."
-translation = "Ако Epic захтева проверу у прегледачу, копирајте везу за преузимање Linux ZIP-а са његовог сајта. Веза се не чува."
-
-[messages.quicky-minutes]
-source = "Minutes to claim"
-translation = "Минути за преузимање"
-
-[messages.quicky-idle-note]
-source = "Removed after { $days } days without use."
-translation = "Уклања се после { $days } дана без употребе."

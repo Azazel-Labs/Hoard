@@ -6138,6 +6138,10 @@ translation = "Tillämpa"
 source = "Hoard tries the new setup first, and keeps what it has if that doesn’t work."
 translation = "Hoard provar den nya konfigurationen först, och behåller det som finns om den inte fungerar."
 
+[messages.https-browser-http]
+source = "This browser is connected over HTTP."
+translation = "Den här webbläsaren är ansluten via HTTP."
+
 [messages.https-ca-android]
 source = "Settings → Security → More security settings → Encryption & credentials → Install a certificate → CA certificate, and pick the file. (The names vary a little between phones; search Settings for “certificate”.)"
 translation = "Inställningar → Säkerhet → Fler säkerhetsinställningar → Kryptering och inloggningsuppgifter → Installera ett certifikat → CA-certifikat, och välj filen. (Namnen varierar lite mellan telefoner; sök efter ”certifikat” i Inställningar.)"
@@ -6406,6 +6410,10 @@ translation = 'Certifikatet (med sin kedja) och dess privata nyckel, som PEM-tex
 source = "Private key"
 translation = "Privat nyckel"
 
+[messages.https-proxy]
+source = "A proxy or tunnel provides HTTPS for this browser."
+translation = "En proxy eller tunnel tillhandahåller HTTPS för den här webbläsaren."
+
 [messages.https-redirect]
 source = "Send browsers on other devices from http:// to https://"
 translation = "Skicka webbläsare på andra enheter från http:// till https://"
@@ -6433,6 +6441,10 @@ translation = 'Sparat:{ " " }'
 [messages.https-self-signed]
 source = "It’s self-signed: browsers will warn about it."
 translation = "Det är självsignerat: webbläsare kommer att varna för det."
+
+[messages.https-server]
+source = "Hoard’s HTTPS"
+translation = "Hoards HTTPS"
 
 [messages.https-start-failed]
 source = "HTTPS is set up but couldn’t start: { $error }"
@@ -8244,36 +8256,6 @@ translation = """
 # reference explorer-title
 Mesh-utforskare"""
 
-[messages.news-fab-sync-body]
-source = """
-{ fab-what }
-
-# reference fab-what
-{ store-wizard-help }
-
-# reference store-wizard-help
-Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
-translation = """
-{ fab-what }
-
-# reference fab-what
-{ store-wizard-help }
-
-# reference store-wizard-help
-Välj objekt för en engångsimport. Nya objekt är valda som standard. Hoard minns tidigare importer även efter radering eller utloggning. Inget synkroniseras automatiskt."""
-
-[messages.news-fab-sync-title]
-source = """
-{ fab-title }
-
-# reference fab-title
-Fab"""
-translation = """
-{ fab-title }
-
-# reference fab-title
-Fab"""
-
 [messages.news-got-it]
 source = "Got it"
 translation = "Uppfattat"
@@ -8374,6 +8356,30 @@ translation = """
 source = "Point out new things again"
 translation = "Markera nya saker igen"
 
+[messages.news-quicky-access-body]
+source = """
+{ quicky-intro }
+
+# reference quicky-intro
+Share a single-use link. A token is created only when claimed and is removed after inactivity."""
+translation = """
+{ quicky-intro }
+
+# reference quicky-intro
+Dela en engångslänk. En token skapas först när den hämtas och tas bort efter inaktivitet."""
+
+[messages.news-quicky-access-title]
+source = """
+{ quicky-title }
+
+# reference quicky-title
+Quicky"""
+translation = """
+{ quicky-title }
+
+# reference quicky-title
+Quicky"""
+
 [messages.news-seen-lately]
 source = "Seen lately"
 translation = "Nyligen sett"
@@ -8384,33 +8390,17 @@ translation = "Sluta markera nya saker"
 
 [messages.news-store-import-body]
 source = """
-{ store-wizard-help }
+Import Fab and itch.io purchases, Poly Haven and ambientCG catalogs, and BlenderKit bookmarks from Settings → Adding. { store-wizard-help }
 
 # reference store-wizard-help
 Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
 translation = """
-{ store-wizard-help }
+Importera Fab- och itch.io-köp, Poly Haven- och ambientCG-kataloger och BlenderKit-bokmärken från Inställningar → Lägga till. { store-wizard-help }
 
 # reference store-wizard-help
 Välj objekt för en engångsimport. Nya objekt är valda som standard. Hoard minns tidigare importer även efter radering eller utloggning. Inget synkroniseras automatiskt."""
 
 [messages.news-store-import-title]
-source = """
-{ store-wizard-open }
-
-# reference store-wizard-open
-Choose items"""
-translation = """
-{ store-wizard-open }
-
-# reference store-wizard-open
-Välj objekt"""
-
-[messages.news-store-sync-body]
-source = "Import itch.io purchases, Poly Haven and ambientCG catalogs, BlenderKit bookmarks, and downloaded Unity packages from Settings → Adding."
-translation = "Importera itch.io-köp, Poly Haven- och ambientCG-kataloger, BlenderKit-bokmärken och nedladdade Unity-paket från Inställningar → Lägga till."
-
-[messages.news-store-sync-title]
 source = "More stores in Hoard"
 translation = "Fler butiker i Hoard"
 
@@ -8481,6 +8471,28 @@ translation = """
         [one] { $count } att upptäcka
        *[other] { $count } att upptäcka
     }"""
+
+[messages.news-unreal-epic-install-body]
+source = """
+{ unreal-epic } { unreal-browser-help }
+
+# reference unreal-browser-help
+If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved.
+
+# reference unreal-epic
+Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
+translation = """
+{ unreal-epic } { unreal-browser-help }
+
+# reference unreal-browser-help
+Om Epic kräver en webbläsarkontroll, kopiera länken för att hämta Linux ZIP-filen från deras webbplats. Länken sparas inte.
+
+# reference unreal-epic
+Anslut Epic under Lägg till paket → Fab. Automatiskt hämtar Linux-redigeraren och kör väntande exporter."""
+
+[messages.news-unreal-epic-install-title]
+source = "Unreal Editor"
+translation = "Unreal Editor"
 
 [messages.pack-cover-next]
 source = "Next picture"
@@ -9720,6 +9732,58 @@ translation = "{ $name } ({ $files })"
 [messages.projects-use-more]
 source = "{ $count } more"
 translation = "{ $count } till"
+
+[messages.quicky-api]
+source = "API"
+translation = "API"
+
+[messages.quicky-claim]
+source = "Claim token"
+translation = "Hämta token"
+
+[messages.quicky-claim-hint]
+source = "Claim once to receive your access token. Copy it before leaving this page."
+translation = "Hämta din åtkomsttoken en gång. Kopiera den innan du lämnar sidan."
+
+[messages.quicky-days]
+source = "Days without use"
+translation = "Dagar utan användning"
+
+[messages.quicky-expires]
+source = "Claim before { $at }"
+translation = "Hämta före { $at }"
+
+[messages.quicky-idle-note]
+source = "Removed after { $days } days without use."
+translation = "Tas bort efter { $days } dagar utan användning."
+
+[messages.quicky-intro]
+source = "Share a single-use link. A token is created only when claimed and is removed after inactivity."
+translation = "Dela en engångslänk. En token skapas först när den hämtas och tas bort efter inaktivitet."
+
+[messages.quicky-invalid]
+source = "This link has expired, was revoked, or has already been claimed."
+translation = "Länken har gått ut, återkallats eller redan använts."
+
+[messages.quicky-limits]
+source = "Use 1–1440 minutes to claim and 1–365 days of inactivity."
+translation = "Använd 1–1440 minuter för hämtning och 1–365 dagars inaktivitet."
+
+[messages.quicky-link]
+source = "Quicky"
+translation = "Quicky"
+
+[messages.quicky-make]
+source = "Make quicky link"
+translation = "Skapa quicky-länk"
+
+[messages.quicky-minutes]
+source = "Minutes to claim"
+translation = "Minuter för hämtning"
+
+[messages.quicky-title]
+source = "Quicky"
+translation = "Quicky"
 
 [messages.report-close]
 source = "Close"
@@ -12782,10 +12846,6 @@ translation = """
 # reference store-wizard-failed
 Importen kunde inte slutföras. Kontrollera anslutningen eller logga in igen."""
 
-[messages.stores-unity]
-source = "Import .unitypackage files downloaded with Unity. Choose the Asset Store cache folder on the machine running Hoard."
-translation = "Importera .unitypackage-filer som hämtats med Unity. Välj Asset Store-cachemappen på datorn som kör Hoard."
-
 [messages.tag-accept]
 source = "Keep tag { $tag }"
 translation = "Behåll taggen { $tag }"
@@ -13758,6 +13818,18 @@ translation = "Ångra"
 source = "yesterday"
 translation = "i går"
 
+[messages.unreal-browser-help]
+source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."
+translation = "Om Epic kräver en webbläsarkontroll, kopiera länken för att hämta Linux ZIP-filen från deras webbplats. Länken sparas inte."
+
+[messages.unreal-browser-link]
+source = "Epic ZIP download link"
+translation = "Länk för Epic ZIP-hämtning"
+
+[messages.unreal-epic]
+source = "Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."
+translation = "Anslut Epic under Lägg till paket → Fab. Automatiskt hämtar Linux-redigeraren och kör väntande exporter."
+
 [messages.updates-auth]
 source = "Authorization"
 translation = "Authorization"
@@ -14141,125 +14213,3 @@ translation = "Minimera"
 [messages.window-restore]
 source = "Restore"
 translation = "Återställ"
-
-[messages.quicky-intro]
-source = "Share a single-use link. A token is created only when claimed and is removed after inactivity."
-translation = "Dela en engångslänk. En token skapas först när den hämtas och tas bort efter inaktivitet."
-
-[messages.unreal-epic]
-source = "Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."
-translation = "Anslut Epic under Lägg till paket → Fab. Automatiskt hämtar Linux-redigeraren och kör väntande exporter."
-
-[messages.quicky-claim]
-source = "Claim token"
-translation = "Hämta token"
-
-[messages.news-quicky-access-title]
-source = """
-{ quicky-title }
-
-# reference quicky-title
-Quicky"""
-translation = """
-{ quicky-title }
-
-# reference quicky-title
-Quicky"""
-
-[messages.quicky-make]
-source = "Make quicky link"
-translation = "Skapa quicky-länk"
-
-[messages.quicky-days]
-source = "Days without use"
-translation = "Dagar utan användning"
-
-[messages.quicky-link]
-source = "Quicky"
-translation = "Quicky"
-
-[messages.https-proxy]
-source = "A proxy or tunnel provides HTTPS for this browser."
-translation = "En proxy eller tunnel tillhandahåller HTTPS för den här webbläsaren."
-
-[messages.https-server]
-source = "Hoard’s HTTPS"
-translation = "Hoards HTTPS"
-
-[messages.quicky-expires]
-source = "Claim before { $at }"
-translation = "Hämta före { $at }"
-
-[messages.https-browser-http]
-source = "This browser is connected over HTTP."
-translation = "Den här webbläsaren är ansluten via HTTP."
-
-[messages.news-quicky-access-body]
-source = """
-{ quicky-intro }
-
-# reference quicky-intro
-Share a single-use link. A token is created only when claimed and is removed after inactivity."""
-translation = """
-{ quicky-intro }
-
-# reference quicky-intro
-Dela en engångslänk. En token skapas först när den hämtas och tas bort efter inaktivitet."""
-
-[messages.news-unreal-epic-install-body]
-source = """
-{ unreal-epic } { unreal-browser-help }
-
-# reference unreal-browser-help
-If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved.
-
-# reference unreal-epic
-Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
-translation = """
-{ unreal-epic } { unreal-browser-help }
-
-# reference unreal-browser-help
-Om Epic kräver en webbläsarkontroll, kopiera länken för att hämta Linux ZIP-filen från deras webbplats. Länken sparas inte.
-
-# reference unreal-epic
-Anslut Epic under Lägg till paket → Fab. Automatiskt hämtar Linux-redigeraren och kör väntande exporter."""
-
-[messages.quicky-invalid]
-source = "This link has expired, was revoked, or has already been claimed."
-translation = "Länken har gått ut, återkallats eller redan använts."
-
-[messages.quicky-claim-hint]
-source = "Claim once to receive your access token. Copy it before leaving this page."
-translation = "Hämta din åtkomsttoken en gång. Kopiera den innan du lämnar sidan."
-
-[messages.quicky-limits]
-source = "Use 1–1440 minutes to claim and 1–365 days of inactivity."
-translation = "Använd 1–1440 minuter för hämtning och 1–365 dagars inaktivitet."
-
-[messages.unreal-browser-link]
-source = "Epic ZIP download link"
-translation = "Länk för Epic ZIP-hämtning"
-
-[messages.quicky-api]
-source = "API"
-translation = "API"
-
-[messages.quicky-title]
-source = "Quicky"
-translation = "Quicky"
-
-[messages.news-unreal-epic-install-title]
-source = "Unreal Editor"
-translation = "Unreal Editor"
-
-[messages.unreal-browser-help]
-source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."
-translation = "Om Epic kräver en webbläsarkontroll, kopiera länken för att hämta Linux ZIP-filen från deras webbplats. Länken sparas inte."
-
-[messages.quicky-minutes]
-source = "Minutes to claim"
-translation = "Minuter för hämtning"
-
-[messages.quicky-idle-note]
-source = "Removed after { $days } days without use."
-translation = "Tas bort efter { $days } dagar utan användning."

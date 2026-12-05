@@ -90,7 +90,9 @@ export interface FabStatus {
   imported: number; skipped: number; failed: number; problem: string | null; waiting_editor: number;
 }
 
-export type StoreId = 'itch' | 'polyhaven' | 'ambientcg' | 'blenderkit' | 'unity'
+/** Remote stores offered in the portal. Local Unity packages use the normal upload flow. */
+export const STORE_IDS = ['itch', 'polyhaven', 'ambientcg', 'blenderkit'] as const
+export type StoreId = typeof STORE_IDS[number]
 export interface StoreOptions { resolution: number; models: boolean; materials: boolean; hdris: boolean; folder: string }
 export interface StoreStatus {
   progress: StoreProgress | null; results: StoreOutcome[];

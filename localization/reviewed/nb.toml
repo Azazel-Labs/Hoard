@@ -6138,6 +6138,10 @@ translation = "Bruk"
 source = "Hoard tries the new setup first, and keeps what it has if that doesn’t work."
 translation = "Hoard prøver det nye oppsettet først, og beholder det den har hvis det ikke fungerer."
 
+[messages.https-browser-http]
+source = "This browser is connected over HTTP."
+translation = "Denne nettleseren er koblet til via HTTP."
+
 [messages.https-ca-android]
 source = "Settings → Security → More security settings → Encryption & credentials → Install a certificate → CA certificate, and pick the file. (The names vary a little between phones; search Settings for “certificate”.)"
 translation = "Innstillinger → Sikkerhet → Flere sikkerhetsinnstillinger → Kryptering og legitimasjon → Installer et sertifikat → CA-sertifikat, og velg filen. (Navnene varierer litt mellom telefoner; søk etter «sertifikat» i Innstillinger.)"
@@ -6406,6 +6410,10 @@ translation = 'Sertifikatet (med kjeden) og den private nøkkelen, som PEM-tekst
 source = "Private key"
 translation = "Privat nøkkel"
 
+[messages.https-proxy]
+source = "A proxy or tunnel provides HTTPS for this browser."
+translation = "En proxy eller tunnel leverer HTTPS til denne nettleseren."
+
 [messages.https-redirect]
 source = "Send browsers on other devices from http:// to https://"
 translation = "Send nettlesere på andre enheter fra http:// til https://"
@@ -6433,6 +6441,10 @@ translation = 'Lagret:{ " " }'
 [messages.https-self-signed]
 source = "It’s self-signed: browsers will warn about it."
 translation = "Det er selvsignert: nettlesere vil advare om det."
+
+[messages.https-server]
+source = "Hoard’s HTTPS"
+translation = "Hoards HTTPS"
 
 [messages.https-start-failed]
 source = "HTTPS is set up but couldn’t start: { $error }"
@@ -8244,36 +8256,6 @@ translation = """
 # reference explorer-title
 Mesh-utforsker"""
 
-[messages.news-fab-sync-body]
-source = """
-{ fab-what }
-
-# reference fab-what
-{ store-wizard-help }
-
-# reference store-wizard-help
-Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
-translation = """
-{ fab-what }
-
-# reference fab-what
-{ store-wizard-help }
-
-# reference store-wizard-help
-Velg elementer for en engangsimport. Nye elementer er valgt som standard. Hoard husker tidligere importer også etter sletting eller utlogging. Ingenting synkroniseres automatisk."""
-
-[messages.news-fab-sync-title]
-source = """
-{ fab-title }
-
-# reference fab-title
-Fab"""
-translation = """
-{ fab-title }
-
-# reference fab-title
-Fab"""
-
 [messages.news-got-it]
 source = "Got it"
 translation = "Skjønner"
@@ -8374,6 +8356,30 @@ translation = """
 source = "Point out new things again"
 translation = "Fremhev nye ting igjen"
 
+[messages.news-quicky-access-body]
+source = """
+{ quicky-intro }
+
+# reference quicky-intro
+Share a single-use link. A token is created only when claimed and is removed after inactivity."""
+translation = """
+{ quicky-intro }
+
+# reference quicky-intro
+Del en engangslenke. Et token opprettes først når det hentes, og fjernes etter inaktivitet."""
+
+[messages.news-quicky-access-title]
+source = """
+{ quicky-title }
+
+# reference quicky-title
+Quicky"""
+translation = """
+{ quicky-title }
+
+# reference quicky-title
+Quicky"""
+
 [messages.news-seen-lately]
 source = "Seen lately"
 translation = "Sett nylig"
@@ -8384,33 +8390,17 @@ translation = "Slutt å fremheve nye ting"
 
 [messages.news-store-import-body]
 source = """
-{ store-wizard-help }
+Import Fab and itch.io purchases, Poly Haven and ambientCG catalogs, and BlenderKit bookmarks from Settings → Adding. { store-wizard-help }
 
 # reference store-wizard-help
 Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
 translation = """
-{ store-wizard-help }
+Importer Fab- og itch.io-kjøp, Poly Haven- og ambientCG-kataloger og BlenderKit-bokmerker fra Innstillinger → Legge til. { store-wizard-help }
 
 # reference store-wizard-help
 Velg elementer for en engangsimport. Nye elementer er valgt som standard. Hoard husker tidligere importer også etter sletting eller utlogging. Ingenting synkroniseres automatisk."""
 
 [messages.news-store-import-title]
-source = """
-{ store-wizard-open }
-
-# reference store-wizard-open
-Choose items"""
-translation = """
-{ store-wizard-open }
-
-# reference store-wizard-open
-Velg elementer"""
-
-[messages.news-store-sync-body]
-source = "Import itch.io purchases, Poly Haven and ambientCG catalogs, BlenderKit bookmarks, and downloaded Unity packages from Settings → Adding."
-translation = "Importer itch.io-kjøp, Poly Haven- og ambientCG-kataloger, BlenderKit-bokmerker og nedlastede Unity-pakker fra Innstillinger → Legge til."
-
-[messages.news-store-sync-title]
 source = "More stores in Hoard"
 translation = "Flere butikker i Hoard"
 
@@ -8481,6 +8471,28 @@ translation = """
         [one] { $count } å finne
        *[other] { $count } å finne
     }"""
+
+[messages.news-unreal-epic-install-body]
+source = """
+{ unreal-epic } { unreal-browser-help }
+
+# reference unreal-browser-help
+If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved.
+
+# reference unreal-epic
+Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
+translation = """
+{ unreal-epic } { unreal-browser-help }
+
+# reference unreal-browser-help
+Hvis Epic krever en nettleserkontroll, kopierer du nedlastingslenken til Linux ZIP-filen fra nettstedet deres. Lenken lagres ikke.
+
+# reference unreal-epic
+Koble til Epic under Legg til pakker → Fab. Automatisk laster ned Linux-redigereren og kjører ventende eksporter."""
+
+[messages.news-unreal-epic-install-title]
+source = "Unreal Editor"
+translation = "Unreal Editor"
 
 [messages.pack-cover-next]
 source = "Next picture"
@@ -9719,6 +9731,58 @@ translation = "{ $name } ({ $files })"
 [messages.projects-use-more]
 source = "{ $count } more"
 translation = "{ $count } til"
+
+[messages.quicky-api]
+source = "API"
+translation = "API"
+
+[messages.quicky-claim]
+source = "Claim token"
+translation = "Hent token"
+
+[messages.quicky-claim-hint]
+source = "Claim once to receive your access token. Copy it before leaving this page."
+translation = "Hent tilgangstokenet én gang. Kopier det før du forlater siden."
+
+[messages.quicky-days]
+source = "Days without use"
+translation = "Dager uten bruk"
+
+[messages.quicky-expires]
+source = "Claim before { $at }"
+translation = "Hent før { $at }"
+
+[messages.quicky-idle-note]
+source = "Removed after { $days } days without use."
+translation = "Fjernes etter { $days } dager uten bruk."
+
+[messages.quicky-intro]
+source = "Share a single-use link. A token is created only when claimed and is removed after inactivity."
+translation = "Del en engangslenke. Et token opprettes først når det hentes, og fjernes etter inaktivitet."
+
+[messages.quicky-invalid]
+source = "This link has expired, was revoked, or has already been claimed."
+translation = "Lenken har utløpt, er tilbakekalt eller er allerede brukt."
+
+[messages.quicky-limits]
+source = "Use 1–1440 minutes to claim and 1–365 days of inactivity."
+translation = "Bruk 1–1440 minutter for henting og 1–365 dager med inaktivitet."
+
+[messages.quicky-link]
+source = "Quicky"
+translation = "Quicky"
+
+[messages.quicky-make]
+source = "Make quicky link"
+translation = "Lag quicky-lenke"
+
+[messages.quicky-minutes]
+source = "Minutes to claim"
+translation = "Minutter for henting"
+
+[messages.quicky-title]
+source = "Quicky"
+translation = "Quicky"
 
 [messages.report-close]
 source = "Close"
@@ -12781,10 +12845,6 @@ translation = """
 # reference store-wizard-failed
 Importen kunne ikke fullføres. Sjekk tilkoblingen eller logg inn igjen."""
 
-[messages.stores-unity]
-source = "Import .unitypackage files downloaded with Unity. Choose the Asset Store cache folder on the machine running Hoard."
-translation = "Importer .unitypackage-filer lastet ned med Unity. Velg Asset Store-bufferen på maskinen som kjører Hoard."
-
 [messages.tag-accept]
 source = "Keep tag { $tag }"
 translation = "Behold taggen { $tag }"
@@ -13757,6 +13817,18 @@ translation = "Angre"
 source = "yesterday"
 translation = "i går"
 
+[messages.unreal-browser-help]
+source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."
+translation = "Hvis Epic krever en nettleserkontroll, kopierer du nedlastingslenken til Linux ZIP-filen fra nettstedet deres. Lenken lagres ikke."
+
+[messages.unreal-browser-link]
+source = "Epic ZIP download link"
+translation = "Lenke til Epic ZIP-nedlasting"
+
+[messages.unreal-epic]
+source = "Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."
+translation = "Koble til Epic under Legg til pakker → Fab. Automatisk laster ned Linux-redigereren og kjører ventende eksporter."
+
 [messages.updates-auth]
 source = "Authorization"
 translation = "Authorization"
@@ -14140,125 +14212,3 @@ translation = "Minimer"
 [messages.window-restore]
 source = "Restore"
 translation = "Gjenopprett"
-
-[messages.quicky-intro]
-source = "Share a single-use link. A token is created only when claimed and is removed after inactivity."
-translation = "Del en engangslenke. Et token opprettes først når det hentes, og fjernes etter inaktivitet."
-
-[messages.unreal-epic]
-source = "Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."
-translation = "Koble til Epic under Legg til pakker → Fab. Automatisk laster ned Linux-redigereren og kjører ventende eksporter."
-
-[messages.quicky-claim]
-source = "Claim token"
-translation = "Hent token"
-
-[messages.news-quicky-access-title]
-source = """
-{ quicky-title }
-
-# reference quicky-title
-Quicky"""
-translation = """
-{ quicky-title }
-
-# reference quicky-title
-Quicky"""
-
-[messages.quicky-make]
-source = "Make quicky link"
-translation = "Lag quicky-lenke"
-
-[messages.quicky-days]
-source = "Days without use"
-translation = "Dager uten bruk"
-
-[messages.quicky-link]
-source = "Quicky"
-translation = "Quicky"
-
-[messages.https-proxy]
-source = "A proxy or tunnel provides HTTPS for this browser."
-translation = "En proxy eller tunnel leverer HTTPS til denne nettleseren."
-
-[messages.https-server]
-source = "Hoard’s HTTPS"
-translation = "Hoards HTTPS"
-
-[messages.quicky-expires]
-source = "Claim before { $at }"
-translation = "Hent før { $at }"
-
-[messages.https-browser-http]
-source = "This browser is connected over HTTP."
-translation = "Denne nettleseren er koblet til via HTTP."
-
-[messages.news-quicky-access-body]
-source = """
-{ quicky-intro }
-
-# reference quicky-intro
-Share a single-use link. A token is created only when claimed and is removed after inactivity."""
-translation = """
-{ quicky-intro }
-
-# reference quicky-intro
-Del en engangslenke. Et token opprettes først når det hentes, og fjernes etter inaktivitet."""
-
-[messages.news-unreal-epic-install-body]
-source = """
-{ unreal-epic } { unreal-browser-help }
-
-# reference unreal-browser-help
-If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved.
-
-# reference unreal-epic
-Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
-translation = """
-{ unreal-epic } { unreal-browser-help }
-
-# reference unreal-browser-help
-Hvis Epic krever en nettleserkontroll, kopierer du nedlastingslenken til Linux ZIP-filen fra nettstedet deres. Lenken lagres ikke.
-
-# reference unreal-epic
-Koble til Epic under Legg til pakker → Fab. Automatisk laster ned Linux-redigereren og kjører ventende eksporter."""
-
-[messages.quicky-invalid]
-source = "This link has expired, was revoked, or has already been claimed."
-translation = "Lenken har utløpt, er tilbakekalt eller er allerede brukt."
-
-[messages.quicky-claim-hint]
-source = "Claim once to receive your access token. Copy it before leaving this page."
-translation = "Hent tilgangstokenet én gang. Kopier det før du forlater siden."
-
-[messages.quicky-limits]
-source = "Use 1–1440 minutes to claim and 1–365 days of inactivity."
-translation = "Bruk 1–1440 minutter for henting og 1–365 dager med inaktivitet."
-
-[messages.unreal-browser-link]
-source = "Epic ZIP download link"
-translation = "Lenke til Epic ZIP-nedlasting"
-
-[messages.quicky-api]
-source = "API"
-translation = "API"
-
-[messages.quicky-title]
-source = "Quicky"
-translation = "Quicky"
-
-[messages.news-unreal-epic-install-title]
-source = "Unreal Editor"
-translation = "Unreal Editor"
-
-[messages.unreal-browser-help]
-source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."
-translation = "Hvis Epic krever en nettleserkontroll, kopierer du nedlastingslenken til Linux ZIP-filen fra nettstedet deres. Lenken lagres ikke."
-
-[messages.quicky-minutes]
-source = "Minutes to claim"
-translation = "Minutter for henting"
-
-[messages.quicky-idle-note]
-source = "Removed after { $days } days without use."
-translation = "Fjernes etter { $days } dager uten bruk."

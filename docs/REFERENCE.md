@@ -402,6 +402,27 @@ height. A model starts loading at about 60 pixels across and can stay loaded unt
 subject to the existing memory and geometry budgets. This gap prevents repeated loads near a boundary. Models whose
 size has not been measured use the usual fitted-size estimate. Normal-size mode retains its distance thresholds.
 
+## Measured views
+
+A model's page shows its **measured views** under its color bar: one picture with a 3/4 view, then flat front,
+right, back, left and top views, all at one scale over a metric grid that starts at the floor under the middle of
+the model (10 cm squares, bolder every 50 cm, for anything up to a few meters; finer or coarser for smaller or
+bigger things), labeled with its width, height, depth and grid. They're drawn by the server the first time they're
+asked for and kept as a conversion, so an agent can judge a model's shape and size without opening it (`get_asset`
+with `include_views` over MCP, or `GET /api/assets/{id}/measured`).
+
+- **Front.** "This is the front" under any view turns the model so that side is its front (the asset field
+  `front`: `+z`, `+x`, `-z` or `-x`). glTF's +Z is the front until one is set. The button beside Explore shows
+  every model in the library from its front, so one facing the wrong way stands out.
+- **Pieces of a file.** A file that holds several separate things (a kit, a dumpster and its lids) lists each by
+  name and size, and any one of them can be drawn on its own.
+- **Material and weight.** Each model gets a material and a weight: a person's when set (the asset fields `material`
+  and `weight_kg`), otherwise guessed and marked as a guess with what it went on. The material comes from whole
+  words in its name, path, tags and material names (a typed word such as "oak" is weighed as wood); the weight from
+  its volume of solid material or its surface as walls of the material's usual thickness, whichever is lighter
+  (nothing says whether a closed model is solid or hollow), times the material's density. Both are in the model's
+  `physical` facts.
+
 ## Getting assets into an engine
 
 **Bundles.** Every asset with links has a "Download with N linked files (.zip)" button, built on the fly, that keeps
@@ -865,13 +886,13 @@ both connect.
 
 | Tool | What it does |
 |---|---|
-| `search_assets` | full-text + kind/tag/pack filters, with thumbnail and download URLs; `include_previews` returns the first 8 thumbnails as images |
+| `search_assets` | full-text + kind/tag/pack filters, with thumbnail and download URLs (and a model's `measured_views`); `include_previews` returns the first 8 thumbnails as images |
 | `find_similar` | assets that look like a given one (colors, surface, near-copies), across every pack; same result shape as `search_assets` |
 | `find_by_color` | assets with much of a hex color in them, most of it first |
 | `search_sounds` | sounds ranked by how well what was measured of them fits a word imitating them (`imitation`: "WHOOOM", "pew") and the agent's own reading of it (`shape`: seconds, a sharp or soft attack, ringing on or cutting off, dark or bright, tonal or noisy, pitch falling or rising, loud), with how Hoard read the word; or by tempo (`bpm_min`, `bpm_max`) and key (`key`, `compatible_keys`); each sound comes with its measurements, the same in words and a link to listen |
 | `describe_sound` | what one sound sounds like, as measured, in numbers and words |
 | `sounds_like` | the sounds that sound like a given one, described the same way |
-| `get_asset` | full detail: metadata, tags with sources, links, what uses it, variants, identical copies, near copies (the best marked), the thumbnail's colors |
+| `get_asset` | full detail: metadata, tags with sources, links, what uses it, variants, identical copies, near copies (the best marked), the thumbnail's colors; for a model, `include_views` returns its [measured views](#measured-views) as a picture (`object` for one piece of the file) |
 | `get_bundle` | download URLs and save-as paths for an asset and everything it needs, plus a zip URL |
 | `list_packs`, `list_tags`, `list_collections` | browse the library, its tag vocabulary and collections (`search_assets` takes `collection` too) |
 | `get_credits` | who made the packs behind some packs, collections, assets or a search, their licenses and the credit lines they ask for (`markdown` for a ready `CREDITS.md`) |

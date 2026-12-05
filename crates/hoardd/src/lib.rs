@@ -78,6 +78,7 @@ mod music;
 mod naming;
 mod nearcopies;
 mod oauth;
+mod physical;
 mod previews;
 mod profiler;
 mod projects;

@@ -15,14 +15,66 @@ pub(crate) type Loaded = (gltf::Document, Vec<gltf::buffer::Data>, Vec<Option<im
 
 /// A .gltf or .glb file, its external buffers and images found beside it.
 pub(crate) fn file(path: &Path) -> Result<Loaded> {
-    let g = gltf::Gltf::open(path).with_context(|| format!("load {}", path.display()))?;
+    let bytes = std::fs::read(path).with_context(|| format!("load {}", path.display()))?;
+    let g = gltf::Gltf::from_slice(&webp_as_source(&bytes)).with_context(|| format!("load {}", path.display()))?;
     let base = path.parent().unwrap_or_else(|| Path::new("./"));
     read(g, Some(base)).with_context(|| format!("load {}", path.display()))
 }
 
 /// A self-contained GLB (or glTF with its data in data URIs) in memory.
 pub(crate) fn slice(bytes: &[u8]) -> Result<Loaded> {
-    read(gltf::Gltf::from_slice(bytes).context("parse glTF")?, None).context("parse glTF")
+    read(gltf::Gltf::from_slice(&webp_as_source(bytes)).context("parse glTF")?, None).context("parse glTF")
+}
+
+/// The `gltf` crate refuses a file that requires `EXT_texture_webp` (Godot and gltfpack write such files), and reads
+/// a texture whose only image is the WebP one as having none. So a texture without its own `source` takes the
+/// WebP's, and the extension is no longer marked required; [`image`] decodes the WebP. Anything else, or anything
+/// that doesn't parse, is returned as it was.
+fn webp_as_source(bytes: &[u8]) -> std::borrow::Cow<'_, [u8]> {
+    use serde_json::Value;
+    const EXT: &str = "EXT_texture_webp";
+    let glb = bytes.starts_with(b"glTF");
+    let (json, rest) = if glb {
+        let Some(len) = bytes.get(12..16).map(|b| u32::from_le_bytes([b[0], b[1], b[2], b[3]]) as usize) else {
+            return bytes.into();
+        };
+        match (bytes.get(20..20 + len), bytes.get(20 + len..)) {
+            (Some(json), Some(rest)) => (json, rest),
+            _ => return bytes.into(),
+        }
+    } else {
+        (bytes, &[][..])
+    };
+    // Cheap test before parsing: most files never mention it.
+    if !json.windows(EXT.len()).any(|w| w == EXT.as_bytes()) {
+        return bytes.into();
+    }
+    let Ok(mut doc) = serde_json::from_slice::<Value>(json) else { return bytes.into() };
+    if let Some(textures) = doc.get_mut("textures").and_then(Value::as_array_mut) {
+        for t in textures {
+            let webp = t.pointer(&format!("/extensions/{EXT}/source")).cloned();
+            if let (Some(source), None) = (webp, t.get("source")) {
+                t["source"] = source;
+            }
+        }
+    }
+    if let Some(required) = doc.get_mut("extensionsRequired").and_then(Value::as_array_mut) {
+        required.retain(|e| e != EXT);
+    }
+    let Ok(mut json) = serde_json::to_vec(&doc) else { return bytes.into() };
+    if !glb {
+        return json.into();
+    }
+    json.resize(json.len().next_multiple_of(4), b' ');
+    let mut out = Vec::with_capacity(20 + json.len() + rest.len());
+    out.extend_from_slice(b"glTF");
+    out.extend_from_slice(&bytes[4..8]);
+    out.extend_from_slice(&u32::to_le_bytes((20 + json.len() + rest.len()) as u32));
+    out.extend_from_slice(&u32::to_le_bytes(json.len() as u32));
+    out.extend_from_slice(b"JSON");
+    out.extend_from_slice(&json);
+    out.extend_from_slice(rest);
+    out.into()
 }
 
 fn read(g: gltf::Gltf, base: Option<&Path>) -> Result<Loaded> {
@@ -118,6 +170,32 @@ mod tests {
         assert_eq!(pixels(&images[0]), want, "the WebP");
         assert_eq!(pixels(&images[1]), want, "the PNG");
         assert_eq!(pixels(&images[2]), None, "what isn't a picture");
+    }
+
+    #[test]
+    fn a_texture_that_requires_webp_is_read() {
+        // Godot's way: the texture's only image is in the extension, which is marked required.
+        let webp = encoded(image::ImageFormat::WebP);
+        let plain = glb(&[(&webp, "image/webp")]);
+        let len = u32::from_le_bytes(plain[12..16].try_into().unwrap()) as usize;
+        let mut doc: serde_json::Value = serde_json::from_slice(&plain[20..20 + len]).unwrap();
+        doc["textures"] = serde_json::json!([{"extensions": {"EXT_texture_webp": {"source": 0}}}]);
+        doc["extensionsUsed"] = serde_json::json!(["EXT_texture_webp"]);
+        doc["extensionsRequired"] = serde_json::json!(["EXT_texture_webp"]);
+        let mut json = serde_json::to_vec(&doc).unwrap();
+        json.resize(json.len().next_multiple_of(4), b' ');
+        let rest = &plain[20 + len..];
+        let mut file = b"glTF".to_vec();
+        for word in [2, (20 + json.len() + rest.len()) as u32, json.len() as u32, 0x4E4F_534A] {
+            file.extend_from_slice(&u32::to_le_bytes(word));
+        }
+        file.extend_from_slice(&json);
+        file.extend_from_slice(rest);
+        assert!(gltf::Gltf::from_slice(&file).is_err(), "the crate alone refuses it");
+
+        let (doc, _, images) = slice(&file).unwrap();
+        assert_eq!(doc.textures().next().unwrap().source().index(), 0);
+        assert!(images[0].is_some());
     }
 
     #[test]

@@ -1052,6 +1052,10 @@ translation = "이 검색 잊기"
 source = "Forget the saved search { $name }"
 translation = "저장된 검색 { $name } 잊기"
 
+[messages.app-fronts-title]
+source = "Show models from the front, to spot ones facing the wrong way"
+translation = "모델을 정면에서 보여 주어 방향이 잘못된 것을 찾기"
+
 [messages.app-home]
 source = "Back to the library"
 translation = "라이브러리로 돌아가기"
@@ -4593,6 +4597,10 @@ translation = "유지 관리 작업 { $id }을(를) 찾을 수 없습니다"
 source = "max must be a power of two from 64 to 16384"
 translation = "max는 64에서 16384 사이의 2의 거듭제곱이어야 합니다"
 
+[messages.error-measured-no-object]
+source = "This model has no piece named “{ $name }”. It has: { $names }"
+translation = "이 모델에는 “{ $name }”라는 조각이 없습니다. 있는 조각: { $names }"
+
 [messages.error-merge-into-tag]
 source = "into must be a tag"
 translation = "into는 태그여야 합니다"
@@ -7452,6 +7460,142 @@ translation = "이 머티리얼을 표시하지 못했습니다: { $error }"
 source = "up to { $size }"
 translation = "최대 { $size }"
 
+[messages.measured-alt]
+source = "The model from six directions over a metric grid: 3/4, front, right, back, left and top"
+translation = "미터 격자 위에서 여섯 방향으로 본 모델: 3/4, 정면, 오른쪽, 뒤, 왼쪽, 위"
+
+[messages.measured-estimated-solid]
+source = "Estimated: { $volume } m³ solid × { $density } kg/m³ ({ $material })"
+translation = "추정: 속이 찬 { $volume } m³ × { $density } kg/m³ ({ $material })"
+
+[messages.measured-estimated-walls]
+source = "Estimated: { $area } m² of { $wall } mm walls × { $density } kg/m³ ({ $material }), rough"
+translation = "추정: 두께 { $wall } mm 벽 { $area } m² × { $density } kg/m³ ({ $material }), 대략"
+
+[messages.measured-failed]
+source = "The measured views couldn't be drawn for this model."
+translation = "이 모델의 측정 뷰를 그릴 수 없습니다."
+
+[messages.measured-front]
+source = "Front"
+translation = "정면"
+
+[messages.measured-front-file]
+source = "As the file has it (+z)"
+translation = "파일 그대로 (+z)"
+
+[messages.measured-front-saved]
+source = "Front saved. The views turn to match."
+translation = "정면을 저장했습니다. 뷰가 맞춰 회전합니다."
+
+[messages.measured-front-set]
+source = "The file's { $side } side, set by hand"
+translation = "파일의 { $side } 면, 직접 지정함"
+
+[messages.measured-guessed-word]
+source = "Guessed from the word “{ $word }” in its name, tags or materials"
+translation = "이름, 태그, 재질의 “{ $word }”라는 단어로 추정"
+
+[messages.measured-heading]
+source = "Measured views"
+translation = "측정 뷰"
+
+[messages.measured-is-front]
+source = "The front"
+translation = "정면"
+
+[messages.measured-make-front]
+source = "This is the front"
+translation = "이쪽이 정면"
+
+[messages.measured-make-front-view]
+source = "Make the { $view } view the front"
+translation = "{ $view } 뷰를 정면으로"
+
+[messages.measured-material]
+source = "Material"
+translation = "재질"
+
+[messages.measured-material-ceramic]
+source = "Ceramic"
+translation = "도자기"
+
+[messages.measured-material-concrete]
+source = "Concrete"
+translation = "콘크리트"
+
+[messages.measured-material-fabric]
+source = "Fabric"
+translation = "천"
+
+[messages.measured-material-glass]
+source = "Glass"
+translation = "유리"
+
+[messages.measured-material-leather]
+source = "Leather"
+translation = "가죽"
+
+[messages.measured-material-metal]
+source = "Metal"
+translation = "금속"
+
+[messages.measured-material-paper]
+source = "Paper"
+translation = "종이"
+
+[messages.measured-material-plastic]
+source = "Plastic"
+translation = "플라스틱"
+
+[messages.measured-material-rubber]
+source = "Rubber"
+translation = "고무"
+
+[messages.measured-material-stone]
+source = "Stone"
+translation = "돌"
+
+[messages.measured-material-wood]
+source = "Wood"
+translation = "나무"
+
+[messages.measured-piece]
+source = "Piece"
+translation = "부품"
+
+[messages.measured-unknown]
+source = "Not known"
+translation = "알 수 없음"
+
+[messages.measured-view-back]
+source = "back"
+translation = "뒤"
+
+[messages.measured-view-left]
+source = "left"
+translation = "왼쪽"
+
+[messages.measured-view-right]
+source = "right"
+translation = "오른쪽"
+
+[messages.measured-weight]
+source = "Weight"
+translation = "무게"
+
+[messages.measured-weight-after-views]
+source = "Worked out once the measured views are drawn"
+translation = "측정 뷰를 그리면 계산됩니다"
+
+[messages.measured-weight-invalid]
+source = "Type a weight in kilograms, like 2.5"
+translation = "무게를 킬로그램으로 입력하세요(예: 2.5)"
+
+[messages.measured-whole-file]
+source = "The whole file"
+translation = "파일 전체"
+
 [messages.model-animation]
 source = "Animation"
 translation = "애니메이션"
@@ -8081,6 +8225,22 @@ translation = "MCP로 연결된 Claude 및 다른 AI 앱이 이제 로그인한 
 source = "AI apps can do what you can"
 translation = "AI 앱이 여러분이 할 수 있는 일을 합니다"
 
+[messages.news-measured-views-body]
+source = "A model’s page shows it from six sides over a metric grid, with its size, a guessed material and weight, and a button under each view to make that side its front. Agents get the same picture over MCP."
+translation = "모델 페이지에서 미터 격자 위에 여섯 방향에서 본 모습을 크기, 추정한 재질과 무게와 함께 보여 줍니다. 각 뷰 아래 버튼으로 그 면을 정면으로 정할 수 있습니다. 에이전트도 MCP로 같은 그림을 받습니다."
+
+[messages.news-measured-views-title]
+source = """
+{ measured-heading }
+
+# reference measured-heading
+Measured views"""
+translation = """
+{ measured-heading }
+
+# reference measured-heading
+측정 뷰"""
+
 [messages.news-mesh-explorer-body]
 source = "The cube button above search results that hold 3D models opens the mesh explorer: every model the search found, laid out in rows on an endless floor to fly around."
 translation = "3D 모델이 있는 검색 결과 위의 큐브 버튼을 누르면 메시 탐색기가 열립니다. 검색에서 찾은 모든 모델이 끝없는 바닥 위에 줄지어 놓여 있어 사이를 날아다닐 수 있습니다."
@@ -8088,6 +8248,14 @@ translation = "3D 모델이 있는 검색 결과 위의 큐브 버튼을 누르�
 [messages.news-mesh-explorer-title]
 source = "Fly among a search's models"
 translation = "검색 결과의 모델 사이를 날아다니기"
+
+[messages.news-model-fronts-body]
+source = "A button above the library shows every model from the side set as its front, so one facing the wrong way stands out."
+translation = "라이브러리 위 버튼을 누르면 모든 모델을 정면으로 정한 쪽에서 보여 주므로, 방향이 잘못된 모델이 바로 눈에 띕니다."
+
+[messages.news-model-fronts-title]
+source = "See models from the front"
+translation = "모델을 정면에서 보기"
 
 [messages.news-models-read-body]
 source = "Collada, X3D, VRML, OFF and VRM models, BVH animations and Gaussian splats now get thumbnails, facts and the 3D viewer without Blender, and download as GLB."

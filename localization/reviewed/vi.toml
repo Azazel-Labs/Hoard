@@ -1055,6 +1055,10 @@ translation = "Quên tìm kiếm này"
 source = "Forget the saved search { $name }"
 translation = "Quên tìm kiếm đã lưu { $name }"
 
+[messages.app-fronts-title]
+source = "Show models from the front, to spot ones facing the wrong way"
+translation = "Hiện mô hình từ phía trước để tìm những cái quay sai hướng"
+
 [messages.app-home]
 source = "Back to the library"
 translation = "Quay lại thư viện"
@@ -4596,6 +4600,10 @@ translation = "không tìm thấy tác vụ bảo trì { $id }"
 source = "max must be a power of two from 64 to 16384"
 translation = "max phải là lũy thừa của hai, từ 64 đến 16384"
 
+[messages.error-measured-no-object]
+source = "This model has no piece named “{ $name }”. It has: { $names }"
+translation = "Mô hình này không có phần nào tên “{ $name }”. Nó có: { $names }"
+
 [messages.error-merge-into-tag]
 source = "into must be a tag"
 translation = "into phải là một thẻ"
@@ -7458,6 +7466,142 @@ translation = "Không thể hiển thị vật liệu này: { $error }"
 source = "up to { $size }"
 translation = "tối đa { $size }"
 
+[messages.measured-alt]
+source = "The model from six directions over a metric grid: 3/4, front, right, back, left and top"
+translation = "Mô hình từ sáu hướng trên lưới mét: 3/4, trước, phải, sau, trái và trên"
+
+[messages.measured-estimated-solid]
+source = "Estimated: { $volume } m³ solid × { $density } kg/m³ ({ $material })"
+translation = "Ước tính: { $volume } m³ đặc × { $density } kg/m³ ({ $material })"
+
+[messages.measured-estimated-walls]
+source = "Estimated: { $area } m² of { $wall } mm walls × { $density } kg/m³ ({ $material }), rough"
+translation = "Ước tính: { $area } m² vách dày { $wall } mm × { $density } kg/m³ ({ $material }), áng chừng"
+
+[messages.measured-failed]
+source = "The measured views couldn't be drawn for this model."
+translation = "Không thể vẽ hình chiếu có kích thước cho mô hình này."
+
+[messages.measured-front]
+source = "Front"
+translation = "Mặt trước"
+
+[messages.measured-front-file]
+source = "As the file has it (+z)"
+translation = "Như trong tệp (+z)"
+
+[messages.measured-front-saved]
+source = "Front saved. The views turn to match."
+translation = "Đã lưu mặt trước. Các hình chiếu xoay theo."
+
+[messages.measured-front-set]
+source = "The file's { $side } side, set by hand"
+translation = "Mặt { $side } của tệp, đặt thủ công"
+
+[messages.measured-guessed-word]
+source = "Guessed from the word “{ $word }” in its name, tags or materials"
+translation = "Đoán từ chữ “{ $word }” trong tên, thẻ hoặc chất liệu"
+
+[messages.measured-heading]
+source = "Measured views"
+translation = "Hình chiếu có kích thước"
+
+[messages.measured-is-front]
+source = "The front"
+translation = "Mặt trước"
+
+[messages.measured-make-front]
+source = "This is the front"
+translation = "Đây là mặt trước"
+
+[messages.measured-make-front-view]
+source = "Make the { $view } view the front"
+translation = "Đặt hình chiếu { $view } làm mặt trước"
+
+[messages.measured-material]
+source = "Material"
+translation = "Vật liệu"
+
+[messages.measured-material-ceramic]
+source = "Ceramic"
+translation = "Gốm"
+
+[messages.measured-material-concrete]
+source = "Concrete"
+translation = "Bê tông"
+
+[messages.measured-material-fabric]
+source = "Fabric"
+translation = "Vải"
+
+[messages.measured-material-glass]
+source = "Glass"
+translation = "Kính"
+
+[messages.measured-material-leather]
+source = "Leather"
+translation = "Da"
+
+[messages.measured-material-metal]
+source = "Metal"
+translation = "Kim loại"
+
+[messages.measured-material-paper]
+source = "Paper"
+translation = "Giấy"
+
+[messages.measured-material-plastic]
+source = "Plastic"
+translation = "Nhựa"
+
+[messages.measured-material-rubber]
+source = "Rubber"
+translation = "Cao su"
+
+[messages.measured-material-stone]
+source = "Stone"
+translation = "Đá"
+
+[messages.measured-material-wood]
+source = "Wood"
+translation = "Gỗ"
+
+[messages.measured-piece]
+source = "Piece"
+translation = "Phần"
+
+[messages.measured-unknown]
+source = "Not known"
+translation = "Không rõ"
+
+[messages.measured-view-back]
+source = "back"
+translation = "phía sau"
+
+[messages.measured-view-left]
+source = "left"
+translation = "bên trái"
+
+[messages.measured-view-right]
+source = "right"
+translation = "bên phải"
+
+[messages.measured-weight]
+source = "Weight"
+translation = "Khối lượng"
+
+[messages.measured-weight-after-views]
+source = "Worked out once the measured views are drawn"
+translation = "Được tính khi các hình chiếu có kích thước đã vẽ xong"
+
+[messages.measured-weight-invalid]
+source = "Type a weight in kilograms, like 2.5"
+translation = "Nhập cân nặng theo kilôgam, ví dụ 2,5"
+
+[messages.measured-whole-file]
+source = "The whole file"
+translation = "Toàn bộ tệp"
+
 [messages.model-animation]
 source = "Animation"
 translation = "Hoạt ảnh"
@@ -8087,6 +8231,22 @@ translation = "Claude và các ứng dụng AI khác kết nối qua MCP giờ c
 source = "AI apps can do what you can"
 translation = "Ứng dụng AI làm được những gì bạn làm được"
 
+[messages.news-measured-views-body]
+source = "A model’s page shows it from six sides over a metric grid, with its size, a guessed material and weight, and a button under each view to make that side its front. Agents get the same picture over MCP."
+translation = "Trang của một mô hình hiển thị nó từ sáu phía trên lưới mét, kèm kích thước, chất liệu và cân nặng ước đoán, cùng một nút dưới mỗi hình chiếu để đặt phía đó làm mặt trước. Agent nhận được cùng hình ảnh qua MCP."
+
+[messages.news-measured-views-title]
+source = """
+{ measured-heading }
+
+# reference measured-heading
+Measured views"""
+translation = """
+{ measured-heading }
+
+# reference measured-heading
+Hình chiếu có kích thước"""
+
 [messages.news-mesh-explorer-body]
 source = "The cube button above search results that hold 3D models opens the mesh explorer: every model the search found, laid out in rows on an endless floor to fly around."
 translation = "Nút hình khối lập phương phía trên kết quả tìm kiếm có mô hình 3D sẽ mở trình khám phá lưới: mọi mô hình tìm được xếp thành hàng trên một mặt sàn vô tận để bạn bay quanh."
@@ -8094,6 +8254,14 @@ translation = "Nút hình khối lập phương phía trên kết quả tìm ki�
 [messages.news-mesh-explorer-title]
 source = "Fly among a search's models"
 translation = "Bay giữa các mô hình của một lần tìm kiếm"
+
+[messages.news-model-fronts-body]
+source = "A button above the library shows every model from the side set as its front, so one facing the wrong way stands out."
+translation = "Nút phía trên thư viện hiển thị mọi mô hình từ phía được đặt làm mặt trước, nên mô hình nào quay sai hướng sẽ nổi bật."
+
+[messages.news-model-fronts-title]
+source = "See models from the front"
+translation = "Xem mô hình từ phía trước"
 
 [messages.news-models-read-body]
 source = "Collada, X3D, VRML, OFF and VRM models, BVH animations and Gaussian splats now get thumbnails, facts and the 3D viewer without Blender, and download as GLB."

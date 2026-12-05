@@ -1088,6 +1088,10 @@ translation = "Vergeet hierdie soektog"
 source = "Forget the saved search { $name }"
 translation = "Vergeet die gestoorde soektog { $name }"
 
+[messages.app-fronts-title]
+source = "Show models from the front, to spot ones facing the wrong way"
+translation = "Wys modelle van voor, om dié wat verkeerd kyk raak te sien"
+
 [messages.app-home]
 source = "Back to the library"
 translation = "Terug na die biblioteek"
@@ -4740,6 +4744,10 @@ translation = "instandhoudingstaak { $id } nie gevind nie"
 source = "max must be a power of two from 64 to 16384"
 translation = "max moet 'n mag van twee van 64 tot 16384 wees"
 
+[messages.error-measured-no-object]
+source = "This model has no piece named “{ $name }”. It has: { $names }"
+translation = "Hierdie model het geen stuk met die naam “{ $name }” nie. Dit het: { $names }"
+
 [messages.error-merge-into-tag]
 source = "into must be a tag"
 translation = "into moet 'n etiket wees"
@@ -7646,6 +7654,142 @@ translation = "Kon nie hierdie materiaal wys nie: { $error }"
 source = "up to { $size }"
 translation = "tot { $size }"
 
+[messages.measured-alt]
+source = "The model from six directions over a metric grid: 3/4, front, right, back, left and top"
+translation = "Die model uit ses rigtings oor 'n metriese rooster: 3/4, voor, regs, agter, links en bo"
+
+[messages.measured-estimated-solid]
+source = "Estimated: { $volume } m³ solid × { $density } kg/m³ ({ $material })"
+translation = "Geskat: { $volume } m³ solied × { $density } kg/m³ ({ $material })"
+
+[messages.measured-estimated-walls]
+source = "Estimated: { $area } m² of { $wall } mm walls × { $density } kg/m³ ({ $material }), rough"
+translation = "Geskat: { $area } m² mure van { $wall } mm × { $density } kg/m³ ({ $material }), rofweg"
+
+[messages.measured-failed]
+source = "The measured views couldn't be drawn for this model."
+translation = "Die gemete aansigte kon nie vir hierdie model geteken word nie."
+
+[messages.measured-front]
+source = "Front"
+translation = "Voorkant"
+
+[messages.measured-front-file]
+source = "As the file has it (+z)"
+translation = "Soos die lêer dit het (+z)"
+
+[messages.measured-front-saved]
+source = "Front saved. The views turn to match."
+translation = "Voorkant gestoor. Die aansigte draai om te pas."
+
+[messages.measured-front-set]
+source = "The file's { $side } side, set by hand"
+translation = "Die lêer se { $side }-kant, met die hand gestel"
+
+[messages.measured-guessed-word]
+source = "Guessed from the word “{ $word }” in its name, tags or materials"
+translation = "Geraai uit die woord “{ $word }” in sy naam, etikette of materiale"
+
+[messages.measured-heading]
+source = "Measured views"
+translation = "Gemete aansigte"
+
+[messages.measured-is-front]
+source = "The front"
+translation = "Die voorkant"
+
+[messages.measured-make-front]
+source = "This is the front"
+translation = "Dit is die voorkant"
+
+[messages.measured-make-front-view]
+source = "Make the { $view } view the front"
+translation = "Maak die { $view } aansig die voorkant"
+
+[messages.measured-material]
+source = "Material"
+translation = "Materiaal"
+
+[messages.measured-material-ceramic]
+source = "Ceramic"
+translation = "Keramiek"
+
+[messages.measured-material-concrete]
+source = "Concrete"
+translation = "Beton"
+
+[messages.measured-material-fabric]
+source = "Fabric"
+translation = "Stof"
+
+[messages.measured-material-glass]
+source = "Glass"
+translation = "Glas"
+
+[messages.measured-material-leather]
+source = "Leather"
+translation = "Leer"
+
+[messages.measured-material-metal]
+source = "Metal"
+translation = "Metaal"
+
+[messages.measured-material-paper]
+source = "Paper"
+translation = "Papier"
+
+[messages.measured-material-plastic]
+source = "Plastic"
+translation = "Plastiek"
+
+[messages.measured-material-rubber]
+source = "Rubber"
+translation = "Rubber"
+
+[messages.measured-material-stone]
+source = "Stone"
+translation = "Klip"
+
+[messages.measured-material-wood]
+source = "Wood"
+translation = "Hout"
+
+[messages.measured-piece]
+source = "Piece"
+translation = "Stuk"
+
+[messages.measured-unknown]
+source = "Not known"
+translation = "Nie bekend nie"
+
+[messages.measured-view-back]
+source = "back"
+translation = "agter"
+
+[messages.measured-view-left]
+source = "left"
+translation = "linker"
+
+[messages.measured-view-right]
+source = "right"
+translation = "regter"
+
+[messages.measured-weight]
+source = "Weight"
+translation = "Gewig"
+
+[messages.measured-weight-after-views]
+source = "Worked out once the measured views are drawn"
+translation = "Word uitgewerk sodra die gemete aansigte geteken is"
+
+[messages.measured-weight-invalid]
+source = "Type a weight in kilograms, like 2.5"
+translation = "Tik ’n gewig in kilogram, soos 2,5"
+
+[messages.measured-whole-file]
+source = "The whole file"
+translation = "Die hele lêer"
+
 [messages.model-animation]
 source = "Animation"
 translation = "Animasie"
@@ -8292,6 +8436,22 @@ translation = "Claude en ander KI-toepe wat oor MCP gekoppel is, kan nou alles d
 source = "AI apps can do what you can"
 translation = "KI-toepe kan doen wat jy kan"
 
+[messages.news-measured-views-body]
+source = "A model’s page shows it from six sides over a metric grid, with its size, a guessed material and weight, and a button under each view to make that side its front. Agents get the same picture over MCP."
+translation = "’n Model se bladsy wys dit van ses kante oor ’n metrieke rooster, met sy grootte, ’n geraaide materiaal en gewig, en ’n knoppie onder elke aansig om daardie kant die voorkant te maak. Agente kry dieselfde prent oor MCP."
+
+[messages.news-measured-views-title]
+source = """
+{ measured-heading }
+
+# reference measured-heading
+Measured views"""
+translation = """
+{ measured-heading }
+
+# reference measured-heading
+Gemete aansigte"""
+
 [messages.news-mesh-explorer-body]
 source = "The cube button above search results that hold 3D models opens the mesh explorer: every model the search found, laid out in rows on an endless floor to fly around."
 translation = "Die kubusknoppie bo soekresultate met 3D-modelle maak die maasverkenner oop: elke model wat die soektog gevind het, in rye op ’n eindelose vloer om tussen rond te vlieg."
@@ -8299,6 +8459,14 @@ translation = "Die kubusknoppie bo soekresultate met 3D-modelle maak die maasver
 [messages.news-mesh-explorer-title]
 source = "Fly among a search's models"
 translation = "Vlieg tussen ’n soektog se modelle"
+
+[messages.news-model-fronts-body]
+source = "A button above the library shows every model from the side set as its front, so one facing the wrong way stands out."
+translation = "’n Knoppie bo die biblioteek wys elke model van die kant wat as sy voorkant gestel is, sodat een wat verkeerd kyk, uitstaan."
+
+[messages.news-model-fronts-title]
+source = "See models from the front"
+translation = "Sien modelle van voor"
 
 [messages.news-models-read-body]
 source = "Collada, X3D, VRML, OFF and VRM models, BVH animations and Gaussian splats now get thumbnails, facts and the 3D viewer without Blender, and download as GLB."

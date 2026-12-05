@@ -111,6 +111,61 @@ pub(crate) fn gltf_thumb_dressed(path: &Path, color: &[u8]) -> anyhow::Result<Op
     thumb_bytes(&drawn, false).map(Some)
 }
 
+/// The measured view strip of a model file (`hoard_render::measured`), as a lossless WebP so its grid lines and
+/// labels stay sharp, and what it measured. A glTF or GLB is drawn as it is; any other model Hoard reads is drawn
+/// from a GLB made on the spot. `root` is the folder laid out like the pack, where the files it needs are. `object`
+/// draws only that one of the separate things the file holds. `None` when no renderer is running.
+pub(crate) fn measured_strip(
+    path: &Path,
+    ext: &str,
+    root: &Path,
+    object: Option<&str>,
+    turn: f32,
+) -> anyhow::Result<Option<(Vec<u8>, hoard_render::Measured)>> {
+    let Some((img, measured)) = draw_any(path, ext, root, |r, model| r.render_measured_file(model, object, turn))?
+    else {
+        return Ok(None);
+    };
+    Ok(Some((thumb_bytes(&img, true)?, measured)))
+}
+
+/// A model's flat front view alone on a clear background, as a WebP (see
+/// [`hoard_render::Renderer::render_front_file`]). `turn` brings its real front to glTF's +Z first.
+pub(crate) fn front_view(path: &Path, ext: &str, root: &Path, turn: f32) -> anyhow::Result<Option<Vec<u8>>> {
+    let Some(img) = draw_any(path, ext, root, |r, model| r.render_front_file(model, turn))? else {
+        return Ok(None);
+    };
+    Ok(Some(thumb_bytes(&img, false)?))
+}
+
+/// Draw any model Hoard reads with `draw`: a glTF or GLB as it is, anything else from a GLB made on the spot. `root`
+/// is the folder laid out like the pack. `None` when no renderer is running.
+fn draw_any<T>(
+    path: &Path,
+    ext: &str,
+    root: &Path,
+    draw: impl FnOnce(&hoard_render::Renderer, &Path) -> anyhow::Result<T>,
+) -> anyhow::Result<Option<T>> {
+    if !super::can_render() {
+        return Ok(None);
+    }
+    let made;
+    let path = if matches!(ext, "glb" | "gltf") {
+        path.to_owned()
+    } else {
+        let (mesh, _) = crate::meshes::load(path, ext, root)?;
+        let mesh = mesh.context("the model has no surfaces to draw")?;
+        made = tempfile::Builder::new().suffix(".glb").tempfile_in(root)?;
+        std::fs::write(made.path(), mesh.to_glb()?)?;
+        made.path().to_owned()
+    };
+    let model = drawable(&path)?;
+    let Some(guard) = renderer() else { return Ok(None) };
+    let drawn = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| draw(&guard, &model.path)))
+        .map_err(|_| anyhow::anyhow!("the renderer failed on this model"))??;
+    Ok(Some(drawn))
+}
+
 /// A model polysmelt reads other than glTF, OBJ and FBX (STL, Collada, VRM, BVH, splats…): its facts, skeleton and
 /// clips, and a thumbnail rendered from a GLB made on the spot when it draws anything.
 pub(super) fn analyze_mesh(path: &Path, root: &Path, ext: &str, a: &mut Analysis) -> anyhow::Result<()> {

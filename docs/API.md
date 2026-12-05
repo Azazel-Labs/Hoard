@@ -27,6 +27,8 @@ operation tools are built from, so it can't fall behind them.
 | GET | `/api/assets/{id}/lite` | a texture's light preview (at most 2048 px), made on first request if it has none |
 | GET | `/api/assets/{id}/lottie.json` | a Lottie animation to play: a `.json` as it is, a `.lottie`'s first animation with its images inlined |
 | GET | `/api/assets/{id}/frames.png` | an Aseprite file's frames on one sheet, as many columns as rows, each its `width`×`height`, to play with its `frame_ms` |
+| GET | `/api/assets/{id}/measured` | a model's measured view strip (WebP): a 3/4 view, then flat front, right, back, left and top views at one scale over a metric grid, drawn on first request; `?object=<name>` draws one of the separate things the file holds. Its size, volume, area and objects go in the asset's `measured` facts |
+| GET | `/api/assets/{id}/front` | a model's flat front view alone (WebP, nothing behind it), from the side set as its front |
 | GET | `/api/assets/{id}/original` | the file as it came in, when it was converted on ingest |
 | GET | `/api/assets/{id}/derivative/{kind}` | `glb`, `views`, or `source` (a recovered WAV/PNG) |
 | GET | `/api/assets/{id}/as/{format}` | download converted (`?max=` size, `?wait=` seconds); `/status` to follow a slow one |

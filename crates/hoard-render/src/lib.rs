@@ -24,7 +24,10 @@ use framing::{camera, centroid, clip_cameras, draw_trail, room, tiles, trail};
 mod bake;
 mod framing;
 mod load;
+pub mod measured;
 pub mod sphere;
+
+pub use measured::{Measured, NoSuchObject, Object};
 
 const RENDER_SIZE: u32 = 512;
 const SAMPLES: u32 = 4;
@@ -81,6 +84,40 @@ struct Draw {
     roughness: f32,
     /// The metallic-roughness texture (roughness in green, metalness in blue), as an image index.
     metallic_roughness: Option<usize>,
+    /// The normal map (glTF's `normalTexture`: tangent space, green up), as an image index: the creases, weave and
+    /// dents a surface's shape leaves out. It reads the color texture's coordinates.
+    normal_map: Option<usize>,
+    /// How strongly the normal map bends the surface (its `scale`).
+    normal_scale: f32,
+}
+
+/// How a surface is drawn. One marked see-through (`BLEND`) whose color is solid and whose texture, if it has one,
+/// is solid all over is drawn as solid: a see-through surface hides nothing behind it, so a box whose material was
+/// exported as `BLEND` by mistake would show its own inside through its walls. Glass (transmission) stays as it is.
+fn drawn_alpha(draw: &Draw, images: &[Option<image::RgbaImage>]) -> Alpha {
+    if draw.alpha != Alpha::Blend || draw.color[3] < 1.0 || draw.transmission > 0.0 {
+        return draw.alpha;
+    }
+    let solid = match draw.texture {
+        None => true,
+        Some(i) => images.get(i).and_then(Option::as_ref).is_some_and(|img| img.pixels().all(|p| p.0[3] == 255)),
+    };
+    if solid { Alpha::Opaque } else { Alpha::Blend }
+}
+
+/// Texels at least this opaque, on a see-through surface, are drawn as solid (see `parted` in `render_from`).
+const SOLID_ALPHA: f32 = 0.98;
+
+/// A draw's triangles, farthest from `eye` first, so the see-through ones blend over what's behind them.
+fn back_to_front(draw: &Draw, eye: Vec3) -> Vec<u32> {
+    let tris = draw.indices.as_chunks::<3>().0;
+    let far = |t: &[u32; 3]| -> f32 {
+        let c = t.iter().map(|&i| Vec3::from(draw.vertices[i as usize].pos)).sum::<Vec3>() / 3.0;
+        (c - eye).length_squared()
+    };
+    let mut order: Vec<(f32, &[u32; 3])> = tris.iter().map(|t| (far(t), t)).collect();
+    order.sort_by(|a, b| b.0.total_cmp(&a.0));
+    order.into_iter().flat_map(|(_, t)| *t).collect()
 }
 
 /// GPU buffers for one draw.
@@ -171,6 +208,16 @@ impl Renderer {
             },
             count: None,
         };
+        let texture_entry = |binding| wgpu::BindGroupLayoutEntry {
+            binding,
+            visibility: wgpu::ShaderStages::FRAGMENT,
+            ty: wgpu::BindingType::Texture {
+                sample_type: wgpu::TextureSampleType::Float { filterable: true },
+                view_dimension: wgpu::TextureViewDimension::D2,
+                multisampled: false,
+            },
+            count: None,
+        };
         let globals_layout = device.create_bind_group_layout(&wgpu::BindGroupLayoutDescriptor {
             label: Some("globals"),
             entries: &[uniform_entry(0, wgpu::ShaderStages::VERTEX_FRAGMENT)],
@@ -179,32 +226,15 @@ impl Renderer {
             label: Some("material"),
             entries: &[
                 uniform_entry(0, wgpu::ShaderStages::FRAGMENT),
-                wgpu::BindGroupLayoutEntry {
-                    binding: 1,
-                    visibility: wgpu::ShaderStages::FRAGMENT,
-                    ty: wgpu::BindingType::Texture {
-                        sample_type: wgpu::TextureSampleType::Float { filterable: true },
-                        view_dimension: wgpu::TextureViewDimension::D2,
-                        multisampled: false,
-                    },
-                    count: None,
-                },
+                texture_entry(1),
                 wgpu::BindGroupLayoutEntry {
                     binding: 2,
                     visibility: wgpu::ShaderStages::FRAGMENT,
                     ty: wgpu::BindingType::Sampler(wgpu::SamplerBindingType::Filtering),
                     count: None,
                 },
-                wgpu::BindGroupLayoutEntry {
-                    binding: 3,
-                    visibility: wgpu::ShaderStages::FRAGMENT,
-                    ty: wgpu::BindingType::Texture {
-                        sample_type: wgpu::TextureSampleType::Float { filterable: true },
-                        view_dimension: wgpu::TextureViewDimension::D2,
-                        multisampled: false,
-                    },
-                    count: None,
-                },
+                texture_entry(3),
+                texture_entry(4),
             ],
         });
         let layout = device.create_pipeline_layout(&wgpu::PipelineLayoutDescriptor {
@@ -394,6 +424,8 @@ impl Renderer {
         if draws.is_empty() {
             bail!("model has no triangle geometry");
         }
+        // How each surface is drawn: one marked see-through that nothing on can be is drawn solid.
+        let alphas: Vec<Alpha> = draws.iter().map(|d| drawn_alpha(d, images)).collect();
 
         let d = &self.device;
         let globals_buf = d.create_buffer_init(&wgpu::util::BufferInitDescriptor {
@@ -407,11 +439,12 @@ impl Renderer {
             entries: &[wgpu::BindGroupEntry { binding: 0, resource: globals_buf.as_entire_binding() }],
         });
 
-        // Upload only the images actually used: as base color, and the metallic-roughness maps of glass (linear).
+        // Upload only the images actually used: as base color, and metallic-roughness maps (linear), which set how
+        // glossy a surface's reflections are and what of glass lets light through, and normal maps (linear).
         let mut textures: Vec<Option<wgpu::TextureView>> = (0..images.len()).map(|_| None).collect();
         let mut data_textures: Vec<Option<wgpu::TextureView>> = (0..images.len()).map(|_| None).collect();
         let uses = draws.iter().flat_map(|d| {
-            [d.texture.map(|i| (i, true)), d.metallic_roughness.filter(|_| d.transmission > 0.0).map(|i| (i, false))]
+            [d.texture.map(|i| (i, true)), d.metallic_roughness.map(|i| (i, false)), d.normal_map.map(|i| (i, false))]
         });
         for (i, srgb) in uses.flatten() {
             let slot = if srgb { &mut textures } else { &mut data_textures };
@@ -435,21 +468,33 @@ impl Renderer {
 
         let gpu: Vec<Gpu> = draws
             .iter()
-            .map(|draw| {
+            .zip(&alphas)
+            .map(|(draw, &alpha)| {
                 let tex = draw.texture.and_then(|i| textures[i].as_ref());
                 let mr = draw.metallic_roughness.and_then(|i| data_textures[i].as_ref());
-                let (cutoff, blend) = match draw.alpha {
+                let bumps = draw.normal_map.and_then(|i| data_textures[i].as_ref());
+                let (cutoff, blend) = match alpha {
                     Alpha::Opaque => (0.0, 0.0),
                     Alpha::Mask(c) => (c.max(0.001), 0.0),
                     // Nearly clear texels of a blended surface draw nothing (and so hide nothing behind them).
                     Alpha::Blend => (0.02, 1.0),
                 };
-                let split = draw.transmission > 0.0 && draw.alpha != Alpha::Blend;
+                let split = draw.transmission > 0.0 && alpha != Alpha::Blend;
+                // A see-through surface that isn't glass (a picture behind a glass pane in one material, a leaf's
+                // soft edge): what of it is solid is drawn with the solid surfaces, hiding what's behind it, and only
+                // what lets some light through is blended. Blending it all, with nothing hiding anything, would draw
+                // its back over its front wherever the triangles came in that order.
+                let parted = alpha == Alpha::Blend && draw.transmission <= 0.0;
                 let bind = |cutoff: f32, blend: f32, part: f32| {
                     let mat = MaterialUniform {
                         color: draw.color,
                         flags: [f32::from(u8::from(tex.is_some())), cutoff, blend, part],
-                        glass: [draw.transmission, draw.roughness, draw.metallic, 0.0],
+                        glass: [
+                            draw.transmission,
+                            draw.roughness,
+                            draw.metallic,
+                            if bumps.is_some() { draw.normal_scale } else { 0.0 },
+                        ],
                     };
                     let mat_buf = d.create_buffer_init(&wgpu::util::BufferInitDescriptor {
                         label: Some("material"),
@@ -473,6 +518,10 @@ impl Renderer {
                                 binding: 3,
                                 resource: wgpu::BindingResource::TextureView(mr.unwrap_or(&self.white)),
                             },
+                            wgpu::BindGroupEntry {
+                                binding: 4,
+                                resource: wgpu::BindingResource::TextureView(bumps.unwrap_or(&self.white)),
+                            },
                         ],
                     })
                 };
@@ -484,13 +533,21 @@ impl Renderer {
                     }),
                     ib: d.create_buffer_init(&wgpu::util::BufferInitDescriptor {
                         label: Some("indices"),
-                        contents: bytemuck::cast_slice(&draw.indices),
+                        contents: bytemuck::cast_slice(&if alpha == Alpha::Blend || split {
+                            back_to_front(draw, eye)
+                        } else {
+                            draw.indices.clone()
+                        }),
                         usage: wgpu::BufferUsages::INDEX,
                     }),
                     count: draw.indices.len() as u32,
-                    bg: bind(cutoff, blend, if split { 1.0 } else { 0.0 }),
+                    bg: if parted {
+                        bind(SOLID_ALPHA, 0.0, 0.0)
+                    } else {
+                        bind(cutoff, blend, if split { 1.0 } else { 0.0 })
+                    },
                     // Glass is see-through whatever its alpha mode says.
-                    bg_clear: split.then(|| bind(0.02, 1.0, 2.0)),
+                    bg_clear: if parted { Some(bind(0.02, 1.0, 3.0)) } else { split.then(|| bind(0.02, 1.0, 2.0)) },
                 }
             })
             .collect();
@@ -547,9 +604,10 @@ impl Renderer {
             });
             pass.set_bind_group(0, &globals_bg, &[]);
             // Solid surfaces first, then see-through ones, farthest first.
-            let solid: Vec<usize> = (0..draws.len()).filter(|&i| draws[i].alpha != Alpha::Blend).collect();
+            let solid: Vec<usize> =
+                (0..draws.len()).filter(|&i| alphas[i] != Alpha::Blend || gpu[i].bg_clear.is_some()).collect();
             let mut clear: Vec<usize> =
-                (0..draws.len()).filter(|&i| draws[i].alpha == Alpha::Blend || gpu[i].bg_clear.is_some()).collect();
+                (0..draws.len()).filter(|&i| alphas[i] == Alpha::Blend || gpu[i].bg_clear.is_some()).collect();
             let nearness = |i: usize| -(centroid(&draws[i]) - eye).length_squared();
             clear.sort_by(|&a, &b| nearness(a).total_cmp(&nearness(b)));
             for (pipeline, list, clear) in [(&self.pipeline, &solid, false), (&self.blend_pipeline, &clear, true)] {
@@ -692,6 +750,8 @@ mod tests {
             metallic: 0.0,
             roughness: 1.0,
             metallic_roughness: None,
+            normal_map: None,
+            normal_scale: 1.0,
         }]
     }
 
@@ -764,6 +824,26 @@ mod tests {
                 assert!(h > standing * 0.7 && h <= 1.0, "{name}: {h} on screen, {standing} standing");
             }
         }
+    }
+
+    #[test]
+    fn see_through_triangles_are_drawn_farthest_first() {
+        let corner = |z: f32| Vertex { pos: [0.0, 0.0, z], normal: [0.0, 0.0, 1.0], uv: [0.0, 0.0] };
+        let draw = Draw {
+            vertices: vec![corner(1.0), corner(1.0), corner(1.0), corner(-1.0), corner(-1.0), corner(-1.0)],
+            indices: vec![0, 1, 2, 3, 4, 5],
+            color: [1.0; 4],
+            texture: None,
+            alpha: Alpha::Blend,
+            transmission: 0.0,
+            metallic: 0.0,
+            roughness: 1.0,
+            metallic_roughness: None,
+            normal_map: None,
+            normal_scale: 1.0,
+        };
+        assert_eq!(back_to_front(&draw, Vec3::new(0.0, 0.0, 5.0)), [3, 4, 5, 0, 1, 2]);
+        assert_eq!(back_to_front(&draw, Vec3::new(0.0, 0.0, -5.0)), [0, 1, 2, 3, 4, 5]);
     }
 
     #[test]

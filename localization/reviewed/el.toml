@@ -1096,6 +1096,10 @@ translation = "Ξεχάστε αυτή την αναζήτηση"
 source = "Forget the saved search { $name }"
 translation = "Ξεχάστε την αποθηκευμένη αναζήτηση { $name }"
 
+[messages.app-fronts-title]
+source = "Show models from the front, to spot ones facing the wrong way"
+translation = "Εμφάνιση μοντέλων από μπροστά, για να εντοπίσετε όσα κοιτούν λάθος πλευρά"
+
 [messages.app-home]
 source = "Back to the library"
 translation = "Πίσω στη βιβλιοθήκη"
@@ -4752,6 +4756,10 @@ translation = "η εργασία συντήρησης { $id } δεν βρέθη�
 source = "max must be a power of two from 64 to 16384"
 translation = "το max πρέπει να είναι δύναμη του δύο από 64 έως 16384"
 
+[messages.error-measured-no-object]
+source = "This model has no piece named “{ $name }”. It has: { $names }"
+translation = "Αυτό το μοντέλο δεν έχει κομμάτι με όνομα «{ $name }». Έχει: { $names }"
+
 [messages.error-merge-into-tag]
 source = "into must be a tag"
 translation = "το into πρέπει να είναι ετικέτα"
@@ -7675,6 +7683,142 @@ translation = "Δεν ήταν δυνατή η εμφάνιση αυτού το�
 source = "up to { $size }"
 translation = "έως { $size }"
 
+[messages.measured-alt]
+source = "The model from six directions over a metric grid: 3/4, front, right, back, left and top"
+translation = "Το μοντέλο από έξι κατευθύνσεις πάνω σε μετρικό κάνναβο: 3/4, μπροστά, δεξιά, πίσω, αριστερά και από πάνω"
+
+[messages.measured-estimated-solid]
+source = "Estimated: { $volume } m³ solid × { $density } kg/m³ ({ $material })"
+translation = "Εκτίμηση: { $volume } m³ συμπαγές × { $density } kg/m³ ({ $material })"
+
+[messages.measured-estimated-walls]
+source = "Estimated: { $area } m² of { $wall } mm walls × { $density } kg/m³ ({ $material }), rough"
+translation = "Εκτίμηση: { $area } m² τοιχώματα { $wall } mm × { $density } kg/m³ ({ $material }), κατά προσέγγιση"
+
+[messages.measured-failed]
+source = "The measured views couldn't be drawn for this model."
+translation = "Δεν ήταν δυνατό να σχεδιαστούν οι μετρημένες όψεις για αυτό το μοντέλο."
+
+[messages.measured-front]
+source = "Front"
+translation = "Μπροστινή πλευρά"
+
+[messages.measured-front-file]
+source = "As the file has it (+z)"
+translation = "Όπως το έχει το αρχείο (+z)"
+
+[messages.measured-front-saved]
+source = "Front saved. The views turn to match."
+translation = "Η μπροστινή πλευρά αποθηκεύτηκε. Οι όψεις περιστρέφονται ανάλογα."
+
+[messages.measured-front-set]
+source = "The file's { $side } side, set by hand"
+translation = "Η πλευρά { $side } του αρχείου, ορισμένη με το χέρι"
+
+[messages.measured-guessed-word]
+source = "Guessed from the word “{ $word }” in its name, tags or materials"
+translation = "Εκτίμηση από τη λέξη «{ $word }» στο όνομα, τις ετικέτες ή τα υλικά"
+
+[messages.measured-heading]
+source = "Measured views"
+translation = "Μετρημένες όψεις"
+
+[messages.measured-is-front]
+source = "The front"
+translation = "Η μπροστινή πλευρά"
+
+[messages.measured-make-front]
+source = "This is the front"
+translation = "Αυτή είναι η μπροστινή πλευρά"
+
+[messages.measured-make-front-view]
+source = "Make the { $view } view the front"
+translation = "Η όψη «{ $view }» να γίνει η μπροστινή"
+
+[messages.measured-material]
+source = "Material"
+translation = "Υλικό"
+
+[messages.measured-material-ceramic]
+source = "Ceramic"
+translation = "Κεραμικό"
+
+[messages.measured-material-concrete]
+source = "Concrete"
+translation = "Σκυρόδεμα"
+
+[messages.measured-material-fabric]
+source = "Fabric"
+translation = "Ύφασμα"
+
+[messages.measured-material-glass]
+source = "Glass"
+translation = "Γυαλί"
+
+[messages.measured-material-leather]
+source = "Leather"
+translation = "Δέρμα"
+
+[messages.measured-material-metal]
+source = "Metal"
+translation = "Μέταλλο"
+
+[messages.measured-material-paper]
+source = "Paper"
+translation = "Χαρτί"
+
+[messages.measured-material-plastic]
+source = "Plastic"
+translation = "Πλαστικό"
+
+[messages.measured-material-rubber]
+source = "Rubber"
+translation = "Λάστιχο"
+
+[messages.measured-material-stone]
+source = "Stone"
+translation = "Πέτρα"
+
+[messages.measured-material-wood]
+source = "Wood"
+translation = "Ξύλο"
+
+[messages.measured-piece]
+source = "Piece"
+translation = "Κομμάτι"
+
+[messages.measured-unknown]
+source = "Not known"
+translation = "Άγνωστο"
+
+[messages.measured-view-back]
+source = "back"
+translation = "πίσω"
+
+[messages.measured-view-left]
+source = "left"
+translation = "αριστερά"
+
+[messages.measured-view-right]
+source = "right"
+translation = "δεξιά"
+
+[messages.measured-weight]
+source = "Weight"
+translation = "Βάρος"
+
+[messages.measured-weight-after-views]
+source = "Worked out once the measured views are drawn"
+translation = "Υπολογίζεται μόλις σχεδιαστούν οι μετρημένες όψεις"
+
+[messages.measured-weight-invalid]
+source = "Type a weight in kilograms, like 2.5"
+translation = "Γράψτε ένα βάρος σε κιλά, π.χ. 2,5"
+
+[messages.measured-whole-file]
+source = "The whole file"
+translation = "Όλο το αρχείο"
+
 [messages.model-animation]
 source = "Animation"
 translation = "Animation"
@@ -8337,6 +8481,22 @@ translation = "Το Claude και άλλες εφαρμογές AI συνδεδ�
 source = "AI apps can do what you can"
 translation = "Οι εφαρμογές AI κάνουν ό,τι κάνετε κι εσείς"
 
+[messages.news-measured-views-body]
+source = "A model’s page shows it from six sides over a metric grid, with its size, a guessed material and weight, and a button under each view to make that side its front. Agents get the same picture over MCP."
+translation = "Η σελίδα ενός μοντέλου το δείχνει από έξι πλευρές πάνω σε μετρικό πλέγμα, με το μέγεθός του, ένα εκτιμώμενο υλικό και βάρος και ένα κουμπί κάτω από κάθε όψη που κάνει εκείνη την πλευρά μπροστινή. Οι πράκτορες παίρνουν την ίδια εικόνα μέσω MCP."
+
+[messages.news-measured-views-title]
+source = """
+{ measured-heading }
+
+# reference measured-heading
+Measured views"""
+translation = """
+{ measured-heading }
+
+# reference measured-heading
+Μετρημένες όψεις"""
+
 [messages.news-mesh-explorer-body]
 source = "The cube button above search results that hold 3D models opens the mesh explorer: every model the search found, laid out in rows on an endless floor to fly around."
 translation = "Το κουμπί με τον κύβο πάνω από αποτελέσματα με μοντέλα 3D ανοίγει τον εξερευνητή πλεγμάτων: όλα τα μοντέλα που βρήκε η αναζήτηση, σε σειρές πάνω σε ένα ατελείωτο δάπεδο για να πετάτε ανάμεσά τους."
@@ -8344,6 +8504,14 @@ translation = "Το κουμπί με τον κύβο πάνω από αποτε
 [messages.news-mesh-explorer-title]
 source = "Fly among a search's models"
 translation = "Πετάξτε ανάμεσα στα μοντέλα μιας αναζήτησης"
+
+[messages.news-model-fronts-body]
+source = "A button above the library shows every model from the side set as its front, so one facing the wrong way stands out."
+translation = "Ένα κουμπί πάνω από τη βιβλιοθήκη δείχνει κάθε μοντέλο από την πλευρά που ορίστηκε ως μπροστινή, ώστε να ξεχωρίζει όποιο κοιτάζει λάθος."
+
+[messages.news-model-fronts-title]
+source = "See models from the front"
+translation = "Δείτε τα μοντέλα από μπροστά"
 
 [messages.news-models-read-body]
 source = "Collada, X3D, VRML, OFF and VRM models, BVH animations and Gaussian splats now get thumbnails, facts and the 3D viewer without Blender, and download as GLB."

@@ -44,6 +44,16 @@ export const NEWS: NewThing[] = [
     crumb: settingsCrumb(() => t('settings-page-account')),
   },
   {
+    id: 'measured-views', date: '2026-12-04', where: { library: { kind: 'model' } },
+    title: () => t('news-measured-views-title'), body: () => t('news-measured-views-body'),
+    crumb: () => [t('app-library')],
+  },
+  {
+    id: 'model-fronts', date: '2026-12-04', where: { library: { kind: 'model' } },
+    title: () => t('news-model-fronts-title'), body: () => t('news-model-fronts-body'),
+    crumb: () => [t('app-library')],
+  },
+  {
     id: 'hoardignore', date: '2026-12-04', where: { packs: true },
     title: () => t('news-hoardignore-title'), body: () => t('news-hoardignore-body'),
     crumb: () => [t('app-packs')],

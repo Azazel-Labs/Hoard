@@ -1088,6 +1088,10 @@ translation = "Esquecer esta pesquisa"
 source = "Forget the saved search { $name }"
 translation = "Esquecer a pesquisa guardada { $name }"
 
+[messages.app-fronts-title]
+source = "Show models from the front, to spot ones facing the wrong way"
+translation = "Mostrar os modelos de frente para encontrar os que estão virados para o lado errado"
+
 [messages.app-home]
 source = "Back to the library"
 translation = "Voltar à biblioteca"
@@ -4740,6 +4744,10 @@ translation = "tarefa de manutenção { $id } não encontrada"
 source = "max must be a power of two from 64 to 16384"
 translation = "max tem de ser uma potência de dois entre 64 e 16384"
 
+[messages.error-measured-no-object]
+source = "This model has no piece named “{ $name }”. It has: { $names }"
+translation = "Este modelo não tem nenhuma peça chamada «{ $name }». Tem: { $names }"
+
 [messages.error-merge-into-tag]
 source = "into must be a tag"
 translation = "into tem de ser uma etiqueta"
@@ -7649,6 +7657,142 @@ translation = "Não foi possível mostrar este material: { $error }"
 source = "up to { $size }"
 translation = "até { $size }"
 
+[messages.measured-alt]
+source = "The model from six directions over a metric grid: 3/4, front, right, back, left and top"
+translation = "O modelo de seis direções sobre uma grelha métrica: 3/4, frente, direita, trás, esquerda e de cima"
+
+[messages.measured-estimated-solid]
+source = "Estimated: { $volume } m³ solid × { $density } kg/m³ ({ $material })"
+translation = "Estimado: { $volume } m³ maciço × { $density } kg/m³ ({ $material })"
+
+[messages.measured-estimated-walls]
+source = "Estimated: { $area } m² of { $wall } mm walls × { $density } kg/m³ ({ $material }), rough"
+translation = "Estimado: { $area } m² de paredes de { $wall } mm × { $density } kg/m³ ({ $material }), aproximado"
+
+[messages.measured-failed]
+source = "The measured views couldn't be drawn for this model."
+translation = "Não foi possível desenhar as vistas medidas deste modelo."
+
+[messages.measured-front]
+source = "Front"
+translation = "Frente"
+
+[messages.measured-front-file]
+source = "As the file has it (+z)"
+translation = "Como está no ficheiro (+z)"
+
+[messages.measured-front-saved]
+source = "Front saved. The views turn to match."
+translation = "Frente guardada. As vistas rodam para acompanhar."
+
+[messages.measured-front-set]
+source = "The file's { $side } side, set by hand"
+translation = "O lado { $side } do ficheiro, definido à mão"
+
+[messages.measured-guessed-word]
+source = "Guessed from the word “{ $word }” in its name, tags or materials"
+translation = "Deduzido da palavra «{ $word }» no nome, nas etiquetas ou nos materiais"
+
+[messages.measured-heading]
+source = "Measured views"
+translation = "Vistas medidas"
+
+[messages.measured-is-front]
+source = "The front"
+translation = "A frente"
+
+[messages.measured-make-front]
+source = "This is the front"
+translation = "Esta é a frente"
+
+[messages.measured-make-front-view]
+source = "Make the { $view } view the front"
+translation = "Tornar a vista { $view } a frente"
+
+[messages.measured-material]
+source = "Material"
+translation = "Material"
+
+[messages.measured-material-ceramic]
+source = "Ceramic"
+translation = "Cerâmica"
+
+[messages.measured-material-concrete]
+source = "Concrete"
+translation = "Betão"
+
+[messages.measured-material-fabric]
+source = "Fabric"
+translation = "Tecido"
+
+[messages.measured-material-glass]
+source = "Glass"
+translation = "Vidro"
+
+[messages.measured-material-leather]
+source = "Leather"
+translation = "Couro"
+
+[messages.measured-material-metal]
+source = "Metal"
+translation = "Metal"
+
+[messages.measured-material-paper]
+source = "Paper"
+translation = "Papel"
+
+[messages.measured-material-plastic]
+source = "Plastic"
+translation = "Plástico"
+
+[messages.measured-material-rubber]
+source = "Rubber"
+translation = "Borracha"
+
+[messages.measured-material-stone]
+source = "Stone"
+translation = "Pedra"
+
+[messages.measured-material-wood]
+source = "Wood"
+translation = "Madeira"
+
+[messages.measured-piece]
+source = "Piece"
+translation = "Peça"
+
+[messages.measured-unknown]
+source = "Not known"
+translation = "Desconhecido"
+
+[messages.measured-view-back]
+source = "back"
+translation = "traseira"
+
+[messages.measured-view-left]
+source = "left"
+translation = "esquerda"
+
+[messages.measured-view-right]
+source = "right"
+translation = "direita"
+
+[messages.measured-weight]
+source = "Weight"
+translation = "Peso"
+
+[messages.measured-weight-after-views]
+source = "Worked out once the measured views are drawn"
+translation = "Calculado quando as vistas medidas forem desenhadas"
+
+[messages.measured-weight-invalid]
+source = "Type a weight in kilograms, like 2.5"
+translation = "Escreva um peso em quilogramas, por exemplo 2,5"
+
+[messages.measured-whole-file]
+source = "The whole file"
+translation = "O ficheiro inteiro"
+
 [messages.model-animation]
 source = "Animation"
 translation = "Animação"
@@ -8299,6 +8443,22 @@ translation = "O Claude e outras aplicações de IA ligadas por MCP podem agora 
 source = "AI apps can do what you can"
 translation = "As aplicações de IA podem fazer o que você faz"
 
+[messages.news-measured-views-body]
+source = "A model’s page shows it from six sides over a metric grid, with its size, a guessed material and weight, and a button under each view to make that side its front. Agents get the same picture over MCP."
+translation = "A página de um modelo mostra-o de seis lados sobre uma grelha métrica, com o tamanho, um material e um peso estimados e, sob cada vista, um botão que torna esse lado a frente. Os agentes recebem a mesma imagem por MCP."
+
+[messages.news-measured-views-title]
+source = """
+{ measured-heading }
+
+# reference measured-heading
+Measured views"""
+translation = """
+{ measured-heading }
+
+# reference measured-heading
+Vistas medidas"""
+
 [messages.news-mesh-explorer-body]
 source = "The cube button above search results that hold 3D models opens the mesh explorer: every model the search found, laid out in rows on an endless floor to fly around."
 translation = "O botão do cubo acima dos resultados que têm modelos 3D abre o explorador de malhas: todos os modelos que a pesquisa encontrou, em filas sobre um chão sem fim para voar entre eles."
@@ -8306,6 +8466,14 @@ translation = "O botão do cubo acima dos resultados que têm modelos 3D abre o 
 [messages.news-mesh-explorer-title]
 source = "Fly among a search's models"
 translation = "Voe entre os modelos de uma pesquisa"
+
+[messages.news-model-fronts-body]
+source = "A button above the library shows every model from the side set as its front, so one facing the wrong way stands out."
+translation = "Um botão acima da biblioteca mostra cada modelo pelo lado definido como frente, para que o que está virado ao contrário se destaque."
+
+[messages.news-model-fronts-title]
+source = "See models from the front"
+translation = "Ver os modelos de frente"
 
 [messages.news-models-read-body]
 source = "Collada, X3D, VRML, OFF and VRM models, BVH animations and Gaussian splats now get thumbnails, facts and the 3D viewer without Blender, and download as GLB."

@@ -1119,6 +1119,10 @@ translation = "Забути цей пошук"
 source = "Forget the saved search { $name }"
 translation = "Забути збережений пошук { $name }"
 
+[messages.app-fronts-title]
+source = "Show models from the front, to spot ones facing the wrong way"
+translation = "Показати моделі спереду, щоб знайти повернуті не в той бік"
+
 [messages.app-home]
 source = "Back to the library"
 translation = "Назад до бібліотеки"
@@ -4859,6 +4863,10 @@ translation = "завдання обслуговування { $id } не зна
 source = "max must be a power of two from 64 to 16384"
 translation = "max має бути степенем двійки від 64 до 16384"
 
+[messages.error-measured-no-object]
+source = "This model has no piece named “{ $name }”. It has: { $names }"
+translation = "У цій моделі немає частини з назвою «{ $name }». У ній є: { $names }"
+
 [messages.error-merge-into-tag]
 source = "into must be a tag"
 translation = "into має бути тегом"
@@ -7797,6 +7805,142 @@ translation = "Не вдалося показати цей матеріал: { $
 source = "up to { $size }"
 translation = "до { $size }"
 
+[messages.measured-alt]
+source = "The model from six directions over a metric grid: 3/4, front, right, back, left and top"
+translation = "Модель з шести напрямків над метричною сіткою: 3/4, спереду, справа, ззаду, зліва й згори"
+
+[messages.measured-estimated-solid]
+source = "Estimated: { $volume } m³ solid × { $density } kg/m³ ({ $material })"
+translation = "Оцінка: { $volume } м³ суцільного × { $density } кг/м³ ({ $material })"
+
+[messages.measured-estimated-walls]
+source = "Estimated: { $area } m² of { $wall } mm walls × { $density } kg/m³ ({ $material }), rough"
+translation = "Оцінка: { $area } м² стінок по { $wall } мм × { $density } кг/м³ ({ $material }), приблизно"
+
+[messages.measured-failed]
+source = "The measured views couldn't be drawn for this model."
+translation = "Не вдалося намалювати виміряні види цієї моделі."
+
+[messages.measured-front]
+source = "Front"
+translation = "Перед"
+
+[messages.measured-front-file]
+source = "As the file has it (+z)"
+translation = "Як у файлі (+z)"
+
+[messages.measured-front-saved]
+source = "Front saved. The views turn to match."
+translation = "Перед збережено. Види повернуться відповідно."
+
+[messages.measured-front-set]
+source = "The file's { $side } side, set by hand"
+translation = "Сторона { $side } файлу, задана вручну"
+
+[messages.measured-guessed-word]
+source = "Guessed from the word “{ $word }” in its name, tags or materials"
+translation = "Вгадано за словом «{ $word }» у назві, тегах чи матеріалах"
+
+[messages.measured-heading]
+source = "Measured views"
+translation = "Виміряні види"
+
+[messages.measured-is-front]
+source = "The front"
+translation = "Перед"
+
+[messages.measured-make-front]
+source = "This is the front"
+translation = "Це перед"
+
+[messages.measured-make-front-view]
+source = "Make the { $view } view the front"
+translation = "Зробити вид «{ $view }» передом"
+
+[messages.measured-material]
+source = "Material"
+translation = "Матеріал"
+
+[messages.measured-material-ceramic]
+source = "Ceramic"
+translation = "Кераміка"
+
+[messages.measured-material-concrete]
+source = "Concrete"
+translation = "Бетон"
+
+[messages.measured-material-fabric]
+source = "Fabric"
+translation = "Тканина"
+
+[messages.measured-material-glass]
+source = "Glass"
+translation = "Скло"
+
+[messages.measured-material-leather]
+source = "Leather"
+translation = "Шкіра"
+
+[messages.measured-material-metal]
+source = "Metal"
+translation = "Метал"
+
+[messages.measured-material-paper]
+source = "Paper"
+translation = "Папір"
+
+[messages.measured-material-plastic]
+source = "Plastic"
+translation = "Пластик"
+
+[messages.measured-material-rubber]
+source = "Rubber"
+translation = "Гума"
+
+[messages.measured-material-stone]
+source = "Stone"
+translation = "Камінь"
+
+[messages.measured-material-wood]
+source = "Wood"
+translation = "Дерево"
+
+[messages.measured-piece]
+source = "Piece"
+translation = "Частина"
+
+[messages.measured-unknown]
+source = "Not known"
+translation = "Невідомо"
+
+[messages.measured-view-back]
+source = "back"
+translation = "ззаду"
+
+[messages.measured-view-left]
+source = "left"
+translation = "зліва"
+
+[messages.measured-view-right]
+source = "right"
+translation = "справа"
+
+[messages.measured-weight]
+source = "Weight"
+translation = "Вага"
+
+[messages.measured-weight-after-views]
+source = "Worked out once the measured views are drawn"
+translation = "Обчислюється, щойно виміряні види намальовано"
+
+[messages.measured-weight-invalid]
+source = "Type a weight in kilograms, like 2.5"
+translation = "Введіть вагу в кілограмах, наприклад 2,5"
+
+[messages.measured-whole-file]
+source = "The whole file"
+translation = "Увесь файл"
+
 [messages.model-animation]
 source = "Animation"
 translation = "Анімація"
@@ -8478,6 +8622,22 @@ translation = "Claude та інші застосунки ШІ, під’єдна
 source = "AI apps can do what you can"
 translation = "Застосунки ШІ можуть те саме, що й ви"
 
+[messages.news-measured-views-body]
+source = "A model’s page shows it from six sides over a metric grid, with its size, a guessed material and weight, and a button under each view to make that side its front. Agents get the same picture over MCP."
+translation = "Сторінка моделі показує її з шести боків над метричною сіткою, з розміром, імовірним матеріалом і вагою, а під кожним видом є кнопка, що робить цей бік переднім. Агенти отримують ту саму картинку через MCP."
+
+[messages.news-measured-views-title]
+source = """
+{ measured-heading }
+
+# reference measured-heading
+Measured views"""
+translation = """
+{ measured-heading }
+
+# reference measured-heading
+Виміряні види"""
+
 [messages.news-mesh-explorer-body]
 source = "The cube button above search results that hold 3D models opens the mesh explorer: every model the search found, laid out in rows on an endless floor to fly around."
 translation = "Кнопка з кубом над результатами пошуку з 3D-моделями відкриває оглядач мешів: усі знайдені моделі стоять рядами на безкінечній підлозі, і між ними можна літати."
@@ -8485,6 +8645,14 @@ translation = "Кнопка з кубом над результатами пош
 [messages.news-mesh-explorer-title]
 source = "Fly among a search's models"
 translation = "Літайте серед моделей із пошуку"
+
+[messages.news-model-fronts-body]
+source = "A button above the library shows every model from the side set as its front, so one facing the wrong way stands out."
+translation = "Кнопка над бібліотекою показує кожну модель з боку, заданого як перед, тож повернута не туди одразу помітна."
+
+[messages.news-model-fronts-title]
+source = "See models from the front"
+translation = "Моделі спереду"
 
 [messages.news-models-read-body]
 source = "Collada, X3D, VRML, OFF and VRM models, BVH animations and Gaussian splats now get thumbnails, facts and the 3D viewer without Blender, and download as GLB."

@@ -1304,6 +1304,20 @@ const commands = computed<Command[]>(() => {
             </svg>
           </button>
           <button
+            v-if="hasModels && (!filters.kind || filters.kind === 'model')"
+            type="button"
+            class="btn ghost explore-btn"
+            :aria-pressed="prefs.modelFronts"
+            :title="t('app-fronts-title')"
+            :aria-label="t('app-fronts-title')"
+            @click="prefs.modelFronts = !prefs.modelFronts"
+          >
+            <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round">
+              <path d="M5.5 2.5h8v8" opacity="0.5" />
+              <rect x="2.5" y="5.5" width="8" height="8" rx="0.8" :fill="prefs.modelFronts ? 'currentColor' : 'none'" />
+            </svg>
+          </button>
+          <button
             v-if="items.length"
             type="button"
             class="btn ghost select-btn"
@@ -1678,6 +1692,7 @@ const commands = computed<Command[]>(() => {
 .sort-way { padding: 0.4em; color: var(--muted); }
 .explore-btn { padding: 0.4em; color: var(--muted); }
 .explore-btn:hover { color: var(--text); }
+.explore-btn[aria-pressed='true'] { color: var(--accent); }
 .filters-toggle { display: none; }
 .badge {
   min-width: 1.2rem; padding: 0 0.3rem; border-radius: 999px; background: var(--text); color: var(--bg);

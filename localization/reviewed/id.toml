@@ -1064,6 +1064,10 @@ translation = "Lupakan pencarian ini"
 source = "Forget the saved search { $name }"
 translation = "Lupakan pencarian tersimpan { $name }"
 
+[messages.app-fronts-title]
+source = "Show models from the front, to spot ones facing the wrong way"
+translation = "Tampilkan model dari depan untuk menemukan yang menghadap ke arah yang salah"
+
 [messages.app-home]
 source = "Back to the library"
 translation = "Kembali ke pustaka"
@@ -4627,6 +4631,10 @@ translation = "tugas pemeliharaan { $id } tidak ditemukan"
 source = "max must be a power of two from 64 to 16384"
 translation = "max harus pangkat dua dari 64 sampai 16384"
 
+[messages.error-measured-no-object]
+source = "This model has no piece named “{ $name }”. It has: { $names }"
+translation = "Model ini tidak punya bagian bernama “{ $name }”. Isinya: { $names }"
+
 [messages.error-merge-into-tag]
 source = "into must be a tag"
 translation = "into harus berupa tag"
@@ -7490,6 +7498,142 @@ translation = "Tidak dapat menampilkan material ini: { $error }"
 source = "up to { $size }"
 translation = "hingga { $size }"
 
+[messages.measured-alt]
+source = "The model from six directions over a metric grid: 3/4, front, right, back, left and top"
+translation = "Model dari enam arah di atas kisi metrik: 3/4, depan, kanan, belakang, kiri, dan atas"
+
+[messages.measured-estimated-solid]
+source = "Estimated: { $volume } m³ solid × { $density } kg/m³ ({ $material })"
+translation = "Perkiraan: { $volume } m³ padat × { $density } kg/m³ ({ $material })"
+
+[messages.measured-estimated-walls]
+source = "Estimated: { $area } m² of { $wall } mm walls × { $density } kg/m³ ({ $material }), rough"
+translation = "Perkiraan: { $area } m² dinding { $wall } mm × { $density } kg/m³ ({ $material }), kasar"
+
+[messages.measured-failed]
+source = "The measured views couldn't be drawn for this model."
+translation = "Tampilan terukur model ini tidak dapat digambar."
+
+[messages.measured-front]
+source = "Front"
+translation = "Depan"
+
+[messages.measured-front-file]
+source = "As the file has it (+z)"
+translation = "Seperti di berkasnya (+z)"
+
+[messages.measured-front-saved]
+source = "Front saved. The views turn to match."
+translation = "Depan disimpan. Tampilan berputar menyesuaikan."
+
+[messages.measured-front-set]
+source = "The file's { $side } side, set by hand"
+translation = "Sisi { $side } berkas, diatur manual"
+
+[messages.measured-guessed-word]
+source = "Guessed from the word “{ $word }” in its name, tags or materials"
+translation = "Ditebak dari kata “{ $word }” di nama, tag, atau materialnya"
+
+[messages.measured-heading]
+source = "Measured views"
+translation = "Tampilan terukur"
+
+[messages.measured-is-front]
+source = "The front"
+translation = "Depan"
+
+[messages.measured-make-front]
+source = "This is the front"
+translation = "Ini bagian depan"
+
+[messages.measured-make-front-view]
+source = "Make the { $view } view the front"
+translation = "Jadikan tampilan { $view } sebagai depan"
+
+[messages.measured-material]
+source = "Material"
+translation = "Bahan"
+
+[messages.measured-material-ceramic]
+source = "Ceramic"
+translation = "Keramik"
+
+[messages.measured-material-concrete]
+source = "Concrete"
+translation = "Beton"
+
+[messages.measured-material-fabric]
+source = "Fabric"
+translation = "Kain"
+
+[messages.measured-material-glass]
+source = "Glass"
+translation = "Kaca"
+
+[messages.measured-material-leather]
+source = "Leather"
+translation = "Kulit"
+
+[messages.measured-material-metal]
+source = "Metal"
+translation = "Logam"
+
+[messages.measured-material-paper]
+source = "Paper"
+translation = "Kertas"
+
+[messages.measured-material-plastic]
+source = "Plastic"
+translation = "Plastik"
+
+[messages.measured-material-rubber]
+source = "Rubber"
+translation = "Karet"
+
+[messages.measured-material-stone]
+source = "Stone"
+translation = "Batu"
+
+[messages.measured-material-wood]
+source = "Wood"
+translation = "Kayu"
+
+[messages.measured-piece]
+source = "Piece"
+translation = "Bagian"
+
+[messages.measured-unknown]
+source = "Not known"
+translation = "Tidak diketahui"
+
+[messages.measured-view-back]
+source = "back"
+translation = "belakang"
+
+[messages.measured-view-left]
+source = "left"
+translation = "kiri"
+
+[messages.measured-view-right]
+source = "right"
+translation = "kanan"
+
+[messages.measured-weight]
+source = "Weight"
+translation = "Berat"
+
+[messages.measured-weight-after-views]
+source = "Worked out once the measured views are drawn"
+translation = "Dihitung setelah tampilan terukur digambar"
+
+[messages.measured-weight-invalid]
+source = "Type a weight in kilograms, like 2.5"
+translation = "Ketik berat dalam kilogram, misalnya 2,5"
+
+[messages.measured-whole-file]
+source = "The whole file"
+translation = "Seluruh berkas"
+
 [messages.model-animation]
 source = "Animation"
 translation = "Animasi"
@@ -8119,6 +8263,22 @@ translation = "Claude dan aplikasi AI lain yang terhubung lewat MCP kini bisa me
 source = "AI apps can do what you can"
 translation = "Aplikasi AI bisa melakukan apa yang Anda bisa"
 
+[messages.news-measured-views-body]
+source = "A model’s page shows it from six sides over a metric grid, with its size, a guessed material and weight, and a button under each view to make that side its front. Agents get the same picture over MCP."
+translation = "Halaman model menampilkannya dari enam sisi di atas kisi metrik, dengan ukurannya, bahan dan berat yang ditebak, serta tombol di bawah tiap tampilan untuk menjadikan sisi itu bagian depan. Agen mendapat gambar yang sama lewat MCP."
+
+[messages.news-measured-views-title]
+source = """
+{ measured-heading }
+
+# reference measured-heading
+Measured views"""
+translation = """
+{ measured-heading }
+
+# reference measured-heading
+Tampilan terukur"""
+
 [messages.news-mesh-explorer-body]
 source = "The cube button above search results that hold 3D models opens the mesh explorer: every model the search found, laid out in rows on an endless floor to fly around."
 translation = "Tombol kubus di atas hasil pencarian yang berisi model 3D membuka penjelajah mesh: semua model yang ditemukan, dijajarkan dalam baris di lantai tanpa ujung untuk dijelajahi sambil terbang."
@@ -8126,6 +8286,14 @@ translation = "Tombol kubus di atas hasil pencarian yang berisi model 3D membuka
 [messages.news-mesh-explorer-title]
 source = "Fly among a search's models"
 translation = "Terbang di antara model hasil pencarian"
+
+[messages.news-model-fronts-body]
+source = "A button above the library shows every model from the side set as its front, so one facing the wrong way stands out."
+translation = "Tombol di atas pustaka menampilkan setiap model dari sisi yang ditetapkan sebagai depannya, jadi yang menghadap salah langsung terlihat."
+
+[messages.news-model-fronts-title]
+source = "See models from the front"
+translation = "Lihat model dari depan"
 
 [messages.news-models-read-body]
 source = "Collada, X3D, VRML, OFF and VRM models, BVH animations and Gaussian splats now get thumbnails, facts and the 3D viewer without Blender, and download as GLB."

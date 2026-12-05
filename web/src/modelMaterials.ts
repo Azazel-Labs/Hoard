@@ -60,6 +60,17 @@ export function sanitize(m: AnyMaterial, geometry: THREE.BufferGeometry | undefi
     m.opacity = 1
     m.transparent = false
   }
+  // A material marked see-through that nothing on can be (solid color, a texture with no clear texel, no vertex
+  // alpha) is an exporter's slip: drawn see-through, it hides nothing behind it, so a box shows its own inside through
+  // its walls. Glass (transmission) is see-through on purpose and stays.
+  const physical = m as AnyMaterial & { transmission?: number }
+  if (
+    m.transparent && m.opacity >= 1 && !m.alphaMap && !(physical.transmission && physical.transmission > 0)
+    && geometry?.attributes.color?.itemSize !== 4 && (!m.map || solidImage(m.map.image))
+  ) {
+    m.transparent = false
+    m.depthWrite = true
+  }
   // Vertex colors that are all black (an empty color layer) multiply the whole model to black.
   const color = geometry?.attributes.color
   if (m.vertexColors && color) {
@@ -72,6 +83,38 @@ export function sanitize(m: AnyMaterial, geometry: THREE.BufferGeometry | undefi
     const t = m[slot]
     if (t) t.colorSpace = THREE.SRGBColorSpace
   }
+}
+
+const solid = new WeakMap<object, boolean>()
+/** Whether every texel of a texture's picture is fully opaque, looked at no bigger than 256 px across (a clear texel
+ *  that small still lowers its neighbors' alpha there). Unknown pictures count as not solid. */
+function solidImage(image: unknown): boolean {
+  if (!image || typeof image !== 'object') return false
+  const known = solid.get(image)
+  if (known !== undefined) return known
+  let answer = false
+  try {
+    const src = image as CanvasImageSource & { width: number; height: number }
+    const k = Math.min(1, 256 / Math.max(src.width, src.height, 1))
+    const w = Math.max(1, Math.round(src.width * k))
+    const h = Math.max(1, Math.round(src.height * k))
+    const ctx = new OffscreenCanvas(w, h).getContext('2d', { willReadFrequently: true })
+    if (ctx) {
+      ctx.drawImage(src, 0, 0, w, h)
+      const px = ctx.getImageData(0, 0, w, h).data
+      answer = true
+      for (let i = 3; i < px.length; i += 4) {
+        if (px[i] !== 255) {
+          answer = false
+          break
+        }
+      }
+    }
+  } catch {
+    answer = false
+  }
+  solid.set(image, answer)
+  return answer
 }
 
 /** What a texture's name says it is ("Rock_Albedo", "rock_n", "Rock-Normal"); `skip` for maps a viewer can't use

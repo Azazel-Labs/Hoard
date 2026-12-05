@@ -1056,6 +1056,10 @@ translation = "Bu aramayı unut"
 source = "Forget the saved search { $name }"
 translation = "{ $name } kayıtlı aramasını unut"
 
+[messages.app-fronts-title]
+source = "Show models from the front, to spot ones facing the wrong way"
+translation = "Yanlış yöne bakanları görmek için modelleri önden göster"
+
 [messages.app-home]
 source = "Back to the library"
 translation = "Kütüphaneye dön"
@@ -4637,6 +4641,10 @@ translation = "bakım görevi bulunamadı: { $id }"
 source = "max must be a power of two from 64 to 16384"
 translation = "max, 64 ile 16384 arasında ikinin bir kuvveti olmalı"
 
+[messages.error-measured-no-object]
+source = "This model has no piece named “{ $name }”. It has: { $names }"
+translation = "Bu modelde “{ $name }” adlı bir parça yok. Şunlar var: { $names }"
+
 [messages.error-merge-into-tag]
 source = "into must be a tag"
 translation = "into bir etiket olmalı"
@@ -7500,6 +7508,142 @@ translation = "Bu malzeme gösterilemedi: { $error }"
 source = "up to { $size }"
 translation = "en fazla { $size }"
 
+[messages.measured-alt]
+source = "The model from six directions over a metric grid: 3/4, front, right, back, left and top"
+translation = "Metrik ızgara üzerinde altı yönden model: 3/4, ön, sağ, arka, sol ve üst"
+
+[messages.measured-estimated-solid]
+source = "Estimated: { $volume } m³ solid × { $density } kg/m³ ({ $material })"
+translation = "Tahmin: { $volume } m³ dolu × { $density } kg/m³ ({ $material })"
+
+[messages.measured-estimated-walls]
+source = "Estimated: { $area } m² of { $wall } mm walls × { $density } kg/m³ ({ $material }), rough"
+translation = "Tahmin: { $wall } mm’lik { $area } m² duvar × { $density } kg/m³ ({ $material }), kaba"
+
+[messages.measured-failed]
+source = "The measured views couldn't be drawn for this model."
+translation = "Bu modelin ölçülü görünümleri çizilemedi."
+
+[messages.measured-front]
+source = "Front"
+translation = "Ön"
+
+[messages.measured-front-file]
+source = "As the file has it (+z)"
+translation = "Dosyadaki gibi (+z)"
+
+[messages.measured-front-saved]
+source = "Front saved. The views turn to match."
+translation = "Ön kaydedildi. Görünümler buna göre döner."
+
+[messages.measured-front-set]
+source = "The file's { $side } side, set by hand"
+translation = "Dosyanın { $side } tarafı, elle ayarlandı"
+
+[messages.measured-guessed-word]
+source = "Guessed from the word “{ $word }” in its name, tags or materials"
+translation = "Adındaki, etiketlerindeki ya da malzemelerindeki “{ $word }” sözcüğünden tahmin edildi"
+
+[messages.measured-heading]
+source = "Measured views"
+translation = "Ölçülü görünümler"
+
+[messages.measured-is-front]
+source = "The front"
+translation = "Ön"
+
+[messages.measured-make-front]
+source = "This is the front"
+translation = "Ön burası"
+
+[messages.measured-make-front-view]
+source = "Make the { $view } view the front"
+translation = "{ $view } görünümü ön yap"
+
+[messages.measured-material]
+source = "Material"
+translation = "Malzeme"
+
+[messages.measured-material-ceramic]
+source = "Ceramic"
+translation = "Seramik"
+
+[messages.measured-material-concrete]
+source = "Concrete"
+translation = "Beton"
+
+[messages.measured-material-fabric]
+source = "Fabric"
+translation = "Kumaş"
+
+[messages.measured-material-glass]
+source = "Glass"
+translation = "Cam"
+
+[messages.measured-material-leather]
+source = "Leather"
+translation = "Deri"
+
+[messages.measured-material-metal]
+source = "Metal"
+translation = "Metal"
+
+[messages.measured-material-paper]
+source = "Paper"
+translation = "Kâğıt"
+
+[messages.measured-material-plastic]
+source = "Plastic"
+translation = "Plastik"
+
+[messages.measured-material-rubber]
+source = "Rubber"
+translation = "Kauçuk"
+
+[messages.measured-material-stone]
+source = "Stone"
+translation = "Taş"
+
+[messages.measured-material-wood]
+source = "Wood"
+translation = "Ahşap"
+
+[messages.measured-piece]
+source = "Piece"
+translation = "Parça"
+
+[messages.measured-unknown]
+source = "Not known"
+translation = "Bilinmiyor"
+
+[messages.measured-view-back]
+source = "back"
+translation = "Arka"
+
+[messages.measured-view-left]
+source = "left"
+translation = "Sol"
+
+[messages.measured-view-right]
+source = "right"
+translation = "Sağ"
+
+[messages.measured-weight]
+source = "Weight"
+translation = "Ağırlık"
+
+[messages.measured-weight-after-views]
+source = "Worked out once the measured views are drawn"
+translation = "Ölçülü görünümler çizildiğinde hesaplanır"
+
+[messages.measured-weight-invalid]
+source = "Type a weight in kilograms, like 2.5"
+translation = "Kilogram cinsinden bir ağırlık yazın, örneğin 2,5"
+
+[messages.measured-whole-file]
+source = "The whole file"
+translation = "Dosyanın tamamı"
+
 [messages.model-animation]
 source = "Animation"
 translation = "Animasyon"
@@ -8131,6 +8275,22 @@ translation = "MCP ile bağlı Claude ve diğer yapay zekâ uygulamaları artık
 source = "AI apps can do what you can"
 translation = "Yapay zekâ uygulamaları sizin yapabildiğinizi yapabilir"
 
+[messages.news-measured-views-body]
+source = "A model’s page shows it from six sides over a metric grid, with its size, a guessed material and weight, and a button under each view to make that side its front. Agents get the same picture over MCP."
+translation = "Bir modelin sayfası onu metrik bir ızgara üzerinde altı yönden, boyutu, tahmin edilen malzemesi ve ağırlığıyla gösterir; her görünümün altındaki düğme o tarafı ön yapar. Ajanlar aynı resmi MCP üzerinden alır."
+
+[messages.news-measured-views-title]
+source = """
+{ measured-heading }
+
+# reference measured-heading
+Measured views"""
+translation = """
+{ measured-heading }
+
+# reference measured-heading
+Ölçülü görünümler"""
+
 [messages.news-mesh-explorer-body]
 source = "The cube button above search results that hold 3D models opens the mesh explorer: every model the search found, laid out in rows on an endless floor to fly around."
 translation = "3B model içeren arama sonuçlarının üstündeki küp düğmesi örgü gezginini açar: aramanın bulduğu her model, aralarında uçabileceğiniz sonsuz bir zeminde sıralar hâlinde dizilir."
@@ -8138,6 +8298,14 @@ translation = "3B model içeren arama sonuçlarının üstündeki küp düğmesi
 [messages.news-mesh-explorer-title]
 source = "Fly among a search's models"
 translation = "Bir aramanın modelleri arasında uçun"
+
+[messages.news-model-fronts-body]
+source = "A button above the library shows every model from the side set as its front, so one facing the wrong way stands out."
+translation = "Kütüphanenin üstündeki düğme her modeli ön olarak ayarlanan tarafından gösterir; yanlış yöne bakan hemen göze çarpar."
+
+[messages.news-model-fronts-title]
+source = "See models from the front"
+translation = "Modelleri önden görün"
 
 [messages.news-models-read-body]
 source = "Collada, X3D, VRML, OFF and VRM models, BVH animations and Gaussian splats now get thumbnails, facts and the 3D viewer without Blender, and download as GLB."

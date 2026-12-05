@@ -1107,6 +1107,10 @@ translation = "Zapomenout toto hledání"
 source = "Forget the saved search { $name }"
 translation = "Zapomenout uložené hledání { $name }"
 
+[messages.app-fronts-title]
+source = "Show models from the front, to spot ones facing the wrong way"
+translation = "Zobrazit modely zepředu a najít ty, které jsou otočené špatně"
+
 [messages.app-home]
 source = "Back to the library"
 translation = "Zpět do knihovny"
@@ -4807,6 +4811,10 @@ translation = "úloha údržby { $id } nebyla nalezena"
 source = "max must be a power of two from 64 to 16384"
 translation = "max musí být mocnina dvou od 64 do 16384"
 
+[messages.error-measured-no-object]
+source = "This model has no piece named “{ $name }”. It has: { $names }"
+translation = "Tento model nemá žádný díl s názvem „{ $name }“. Má: { $names }"
+
 [messages.error-merge-into-tag]
 source = "into must be a tag"
 translation = "into musí být štítek"
@@ -7749,6 +7757,142 @@ translation = "Tento materiál se nepodařilo zobrazit: { $error }"
 source = "up to { $size }"
 translation = "až { $size }"
 
+[messages.measured-alt]
+source = "The model from six directions over a metric grid: 3/4, front, right, back, left and top"
+translation = "Model ze šesti směrů nad metrickou mřížkou: 3/4, zepředu, zprava, zezadu, zleva a shora"
+
+[messages.measured-estimated-solid]
+source = "Estimated: { $volume } m³ solid × { $density } kg/m³ ({ $material })"
+translation = "Odhad: { $volume } m³ plného materiálu × { $density } kg/m³ ({ $material })"
+
+[messages.measured-estimated-walls]
+source = "Estimated: { $area } m² of { $wall } mm walls × { $density } kg/m³ ({ $material }), rough"
+translation = "Odhad: { $area } m² stěn o tloušťce { $wall } mm × { $density } kg/m³ ({ $material }), zhruba"
+
+[messages.measured-failed]
+source = "The measured views couldn't be drawn for this model."
+translation = "Změřené pohledy tohoto modelu se nepodařilo vykreslit."
+
+[messages.measured-front]
+source = "Front"
+translation = "Přední strana"
+
+[messages.measured-front-file]
+source = "As the file has it (+z)"
+translation = "Jak je v souboru (+z)"
+
+[messages.measured-front-saved]
+source = "Front saved. The views turn to match."
+translation = "Přední strana uložena. Pohledy se otočí."
+
+[messages.measured-front-set]
+source = "The file's { $side } side, set by hand"
+translation = "Strana { $side } souboru, nastavená ručně"
+
+[messages.measured-guessed-word]
+source = "Guessed from the word “{ $word }” in its name, tags or materials"
+translation = "Odhadnuto ze slova „{ $word }“ v názvu, štítcích nebo materiálech"
+
+[messages.measured-heading]
+source = "Measured views"
+translation = "Změřené pohledy"
+
+[messages.measured-is-front]
+source = "The front"
+translation = "Přední strana"
+
+[messages.measured-make-front]
+source = "This is the front"
+translation = "Tohle je přední strana"
+
+[messages.measured-make-front-view]
+source = "Make the { $view } view the front"
+translation = "Udělat z pohledu { $view } přední stranu"
+
+[messages.measured-material]
+source = "Material"
+translation = "Materiál"
+
+[messages.measured-material-ceramic]
+source = "Ceramic"
+translation = "Keramika"
+
+[messages.measured-material-concrete]
+source = "Concrete"
+translation = "Beton"
+
+[messages.measured-material-fabric]
+source = "Fabric"
+translation = "Látka"
+
+[messages.measured-material-glass]
+source = "Glass"
+translation = "Sklo"
+
+[messages.measured-material-leather]
+source = "Leather"
+translation = "Kůže"
+
+[messages.measured-material-metal]
+source = "Metal"
+translation = "Kov"
+
+[messages.measured-material-paper]
+source = "Paper"
+translation = "Papír"
+
+[messages.measured-material-plastic]
+source = "Plastic"
+translation = "Plast"
+
+[messages.measured-material-rubber]
+source = "Rubber"
+translation = "Guma"
+
+[messages.measured-material-stone]
+source = "Stone"
+translation = "Kámen"
+
+[messages.measured-material-wood]
+source = "Wood"
+translation = "Dřevo"
+
+[messages.measured-piece]
+source = "Piece"
+translation = "Díl"
+
+[messages.measured-unknown]
+source = "Not known"
+translation = "Neznámé"
+
+[messages.measured-view-back]
+source = "back"
+translation = "zezadu"
+
+[messages.measured-view-left]
+source = "left"
+translation = "zleva"
+
+[messages.measured-view-right]
+source = "right"
+translation = "zprava"
+
+[messages.measured-weight]
+source = "Weight"
+translation = "Hmotnost"
+
+[messages.measured-weight-after-views]
+source = "Worked out once the measured views are drawn"
+translation = "Spočítá se, až se vykreslí změřené pohledy"
+
+[messages.measured-weight-invalid]
+source = "Type a weight in kilograms, like 2.5"
+translation = "Zadej hmotnost v kilogramech, třeba 2,5"
+
+[messages.measured-whole-file]
+source = "The whole file"
+translation = "Celý soubor"
+
 [messages.model-animation]
 source = "Animation"
 translation = "Animace"
@@ -8425,6 +8569,22 @@ translation = "Claude a další aplikace AI připojené přes MCP teď zvládnou
 source = "AI apps can do what you can"
 translation = "Aplikace AI zvládnou, co vy"
 
+[messages.news-measured-views-body]
+source = "A model’s page shows it from six sides over a metric grid, with its size, a guessed material and weight, and a button under each view to make that side its front. Agents get the same picture over MCP."
+translation = "Stránka modelu ho ukazuje ze šesti stran nad metrickou mřížkou, s jeho velikostí, odhadnutým materiálem a hmotností a s tlačítkem pod každým pohledem, které z té strany udělá přední. Agenti dostanou stejný obrázek přes MCP."
+
+[messages.news-measured-views-title]
+source = """
+{ measured-heading }
+
+# reference measured-heading
+Measured views"""
+translation = """
+{ measured-heading }
+
+# reference measured-heading
+Změřené pohledy"""
+
 [messages.news-mesh-explorer-body]
 source = "The cube button above search results that hold 3D models opens the mesh explorer: every model the search found, laid out in rows on an endless floor to fly around."
 translation = "Tlačítko s kostkou nad výsledky hledání s 3D modely otevře průzkumník sítí: všechny nalezené modely v řadách na nekonečné podlaze, mezi kterými můžete létat."
@@ -8432,6 +8592,14 @@ translation = "Tlačítko s kostkou nad výsledky hledání s 3D modely otevře 
 [messages.news-mesh-explorer-title]
 source = "Fly among a search's models"
 translation = "Proleťte se modely z hledání"
+
+[messages.news-model-fronts-body]
+source = "A button above the library shows every model from the side set as its front, so one facing the wrong way stands out."
+translation = "Tlačítko nad knihovnou ukáže každý model ze strany nastavené jako přední, takže ten otočený špatně hned vynikne."
+
+[messages.news-model-fronts-title]
+source = "See models from the front"
+translation = "Modely zepředu"
 
 [messages.news-models-read-body]
 source = "Collada, X3D, VRML, OFF and VRM models, BVH animations and Gaussian splats now get thumbnails, facts and the 3D viewer without Blender, and download as GLB."

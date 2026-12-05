@@ -1055,6 +1055,10 @@ translation = "忘記這個搜尋"
 source = "Forget the saved search { $name }"
 translation = "忘記已儲存的搜尋 { $name }"
 
+[messages.app-fronts-title]
+source = "Show models from the front, to spot ones facing the wrong way"
+translation = "從正面顯示模型，找出朝向錯誤的模型"
+
 [messages.app-home]
 source = "Back to the library"
 translation = "返回素材庫"
@@ -4602,6 +4606,10 @@ translation = "找不到維護作業 { $id }"
 source = "max must be a power of two from 64 to 16384"
 translation = "max 必須是 64 到 16384 之間的 2 的次方"
 
+[messages.error-measured-no-object]
+source = "This model has no piece named “{ $name }”. It has: { $names }"
+translation = "此模型沒有名為「{ $name }」的部件。它有：{ $names }"
+
 [messages.error-merge-into-tag]
 source = "into must be a tag"
 translation = "into 必須是標籤"
@@ -7464,6 +7472,142 @@ translation = "無法顯示這個材質：{ $error }"
 source = "up to { $size }"
 translation = "最大 { $size }"
 
+[messages.measured-alt]
+source = "The model from six directions over a metric grid: 3/4, front, right, back, left and top"
+translation = "在公制網格上從六個方向看模型：3/4、正面、右側、背面、左側和頂部"
+
+[messages.measured-estimated-solid]
+source = "Estimated: { $volume } m³ solid × { $density } kg/m³ ({ $material })"
+translation = "估算：實心 { $volume } m³ × { $density } kg/m³（{ $material }）"
+
+[messages.measured-estimated-walls]
+source = "Estimated: { $area } m² of { $wall } mm walls × { $density } kg/m³ ({ $material }), rough"
+translation = "估算：{ $wall } mm 厚的壁 { $area } m² × { $density } kg/m³（{ $material }），粗略"
+
+[messages.measured-failed]
+source = "The measured views couldn't be drawn for this model."
+translation = "無法為此模型繪製測量視圖。"
+
+[messages.measured-front]
+source = "Front"
+translation = "正面"
+
+[messages.measured-front-file]
+source = "As the file has it (+z)"
+translation = "依檔案原樣 (+z)"
+
+[messages.measured-front-saved]
+source = "Front saved. The views turn to match."
+translation = "已儲存正面。視圖會隨之旋轉。"
+
+[messages.measured-front-set]
+source = "The file's { $side } side, set by hand"
+translation = "檔案的 { $side } 面，手動設定"
+
+[messages.measured-guessed-word]
+source = "Guessed from the word “{ $word }” in its name, tags or materials"
+translation = "根據名稱、標籤或材質中的「{ $word }」一詞推測"
+
+[messages.measured-heading]
+source = "Measured views"
+translation = "測量視圖"
+
+[messages.measured-is-front]
+source = "The front"
+translation = "正面"
+
+[messages.measured-make-front]
+source = "This is the front"
+translation = "這是正面"
+
+[messages.measured-make-front-view]
+source = "Make the { $view } view the front"
+translation = "將{ $view }視圖設為正面"
+
+[messages.measured-material]
+source = "Material"
+translation = "材質"
+
+[messages.measured-material-ceramic]
+source = "Ceramic"
+translation = "陶瓷"
+
+[messages.measured-material-concrete]
+source = "Concrete"
+translation = "混凝土"
+
+[messages.measured-material-fabric]
+source = "Fabric"
+translation = "織物"
+
+[messages.measured-material-glass]
+source = "Glass"
+translation = "玻璃"
+
+[messages.measured-material-leather]
+source = "Leather"
+translation = "皮革"
+
+[messages.measured-material-metal]
+source = "Metal"
+translation = "金屬"
+
+[messages.measured-material-paper]
+source = "Paper"
+translation = "紙"
+
+[messages.measured-material-plastic]
+source = "Plastic"
+translation = "塑膠"
+
+[messages.measured-material-rubber]
+source = "Rubber"
+translation = "橡膠"
+
+[messages.measured-material-stone]
+source = "Stone"
+translation = "石材"
+
+[messages.measured-material-wood]
+source = "Wood"
+translation = "木材"
+
+[messages.measured-piece]
+source = "Piece"
+translation = "部件"
+
+[messages.measured-unknown]
+source = "Not known"
+translation = "未知"
+
+[messages.measured-view-back]
+source = "back"
+translation = "後"
+
+[messages.measured-view-left]
+source = "left"
+translation = "左"
+
+[messages.measured-view-right]
+source = "right"
+translation = "右"
+
+[messages.measured-weight]
+source = "Weight"
+translation = "重量"
+
+[messages.measured-weight-after-views]
+source = "Worked out once the measured views are drawn"
+translation = "繪製測量視圖後計算"
+
+[messages.measured-weight-invalid]
+source = "Type a weight in kilograms, like 2.5"
+translation = "請輸入以公斤為單位的重量，例如 2.5"
+
+[messages.measured-whole-file]
+source = "The whole file"
+translation = "整個檔案"
+
 [messages.model-animation]
 source = "Animation"
 translation = "動畫"
@@ -8093,6 +8237,22 @@ translation = "透過 MCP 連線的 Claude 與其他 AI 應用程式現在可以
 source = "AI apps can do what you can"
 translation = "AI 應用程式能做你能做的事"
 
+[messages.news-measured-views-body]
+source = "A model’s page shows it from six sides over a metric grid, with its size, a guessed material and weight, and a button under each view to make that side its front. Agents get the same picture over MCP."
+translation = "模型頁面在公制格線上從六個方向呈現模型，附上尺寸、推測的材質和重量；每個視圖下都有按鈕，可將那一面設為正面。代理程式也能透過 MCP 取得同一張圖。"
+
+[messages.news-measured-views-title]
+source = """
+{ measured-heading }
+
+# reference measured-heading
+Measured views"""
+translation = """
+{ measured-heading }
+
+# reference measured-heading
+測量視圖"""
+
 [messages.news-mesh-explorer-body]
 source = "The cube button above search results that hold 3D models opens the mesh explorer: every model the search found, laid out in rows on an endless floor to fly around."
 translation = "含有 3D 模型的搜尋結果上方的立方體按鈕會開啟網格瀏覽器：搜尋到的每個模型都成排擺放在無盡的地面上，可在其間自由飛行。"
@@ -8100,6 +8260,14 @@ translation = "含有 3D 模型的搜尋結果上方的立方體按鈕會開啟�
 [messages.news-mesh-explorer-title]
 source = "Fly among a search's models"
 translation = "在搜尋到的模型間飛行"
+
+[messages.news-model-fronts-body]
+source = "A button above the library shows every model from the side set as its front, so one facing the wrong way stands out."
+translation = "資料庫上方的按鈕會從設為正面的一側顯示每個模型，朝向不對的一眼就能看出。"
+
+[messages.news-model-fronts-title]
+source = "See models from the front"
+translation = "從正面檢視模型"
 
 [messages.news-models-read-body]
 source = "Collada, X3D, VRML, OFF and VRM models, BVH animations and Gaussian splats now get thumbnails, facts and the 3D viewer without Blender, and download as GLB."

@@ -5392,6 +5392,14 @@ translation = "Ver kopieë in die maasverkenner"
 source = "Detailed models come as simpler copies the server makes on the fly, so more of a search shows sooner. Picking one loads it in full if it’s small enough; a bigger one has a button for that."
 translation = "Gedetailleerde modelle kom as eenvoudiger kopieë wat die bediener dadelik maak, sodat meer van ’n soektog gouer wys. As jy een kies, laai dit volledig as dit klein genoeg is; ’n groter een het ’n knoppie daarvoor."
 
+[messages.experiment-tile-spin]
+source = "Turn tiles under the pointer"
+translation = "Draai teëls onder die wyser"
+
+[messages.experiment-tile-spin-what]
+source = "Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes."
+translation = "Laat die wyser ’n oomblik op ’n model of materiaal se teël rus en skuif dit dan oor: die model of bol draai saam."
+
 [messages.experiments-none]
 source = "Nothing to try just now."
 translation = "Niks om nou te probeer nie."
@@ -8611,6 +8619,30 @@ translation = "Lug, Kruisement, Appelkoos en Suurlemoen sluit by die ligte temas
 [messages.news-themes-title]
 source = "Ten light and ten dark themes"
 translation = "Tien ligte en tien donker temas"
+
+[messages.news-tile-spin-body]
+source = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes."""
+translation = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+Laat die wyser ’n oomblik op ’n model of materiaal se teël rus en skuif dit dan oor: die model of bol draai saam."""
+
+[messages.news-tile-spin-title]
+source = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+Turn tiles under the pointer"""
+translation = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+Draai teëls onder die wyser"""
 
 [messages.news-tiles-move-body]
 source = "Animations and animated pictures on the library tiles can play all the time, not only under the pointer."

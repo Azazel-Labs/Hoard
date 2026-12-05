@@ -5392,6 +5392,14 @@ translation = "Fjärrkopior i mesh-utforskaren"
 source = "Detailed models come as simpler copies the server makes on the fly, so more of a search shows sooner. Picking one loads it in full if it’s small enough; a bigger one has a button for that."
 translation = "Detaljerade modeller kommer som enklare kopior som servern gör i farten, så mer av en sökning visas snabbare. Väljer du en läses den in helt om den är liten nog; en större har en knapp för det."
 
+[messages.experiment-tile-spin]
+source = "Turn tiles under the pointer"
+translation = "Vrid rutor under pekaren"
+
+[messages.experiment-tile-spin-what]
+source = "Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes."
+translation = "Låt pekaren vila ett ögonblick på en modells eller ett materials ruta och dra den sedan i sidled: modellen eller klotet vrider sig med."
+
 [messages.experiments-none]
 source = "Nothing to try just now."
 translation = "Inget att prova just nu."
@@ -8615,6 +8623,30 @@ translation = "Sky, Mint, Apricot och Lemon ansluter till de ljusa temana och Mi
 [messages.news-themes-title]
 source = "Ten light and ten dark themes"
 translation = "Tio ljusa och tio mörka teman"
+
+[messages.news-tile-spin-body]
+source = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes."""
+translation = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+Låt pekaren vila ett ögonblick på en modells eller ett materials ruta och dra den sedan i sidled: modellen eller klotet vrider sig med."""
+
+[messages.news-tile-spin-title]
+source = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+Turn tiles under the pointer"""
+translation = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+Vrid rutor under pekaren"""
 
 [messages.news-tiles-move-body]
 source = "Animations and animated pictures on the library tiles can play all the time, not only under the pointer."

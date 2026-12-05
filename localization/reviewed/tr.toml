@@ -5289,6 +5289,14 @@ translation = "Örgü gezgininde uzak kopyalar"
 source = "Detailed models come as simpler copies the server makes on the fly, so more of a search shows sooner. Picking one loads it in full if it’s small enough; a bigger one has a button for that."
 translation = "Ayrıntılı modeller, sunucunun anında yaptığı daha basit kopyalar olarak gelir; böylece bir aramanın daha fazlası daha erken görünür. Seçtiğiniz model yeterince küçükse tamamen yüklenir; daha büyüğünde bunun için bir düğme vardır."
 
+[messages.experiment-tile-spin]
+source = "Turn tiles under the pointer"
+translation = "İmlecin altındaki kutucukları döndür"
+
+[messages.experiment-tile-spin-what]
+source = "Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes."
+translation = "İmleci bir modelin ya da malzemenin kutucuğunda bir an beklet, sonra yana kaydır: model ya da küre onunla birlikte döner."
+
 [messages.experiments-none]
 source = "Nothing to try just now."
 translation = "Şu an denenecek bir şey yok."
@@ -8450,6 +8458,30 @@ translation = "Açık temalara Sky, Mint, Apricot ve Lemon, koyu temalara Midnig
 [messages.news-themes-title]
 source = "Ten light and ten dark themes"
 translation = "On açık ve on koyu tema"
+
+[messages.news-tile-spin-body]
+source = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes."""
+translation = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+İmleci bir modelin ya da malzemenin kutucuğunda bir an beklet, sonra yana kaydır: model ya da küre onunla birlikte döner."""
+
+[messages.news-tile-spin-title]
+source = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+Turn tiles under the pointer"""
+translation = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+İmlecin altındaki kutucukları döndür"""
 
 [messages.news-tiles-move-body]
 source = "Animations and animated pictures on the library tiles can play all the time, not only under the pointer."

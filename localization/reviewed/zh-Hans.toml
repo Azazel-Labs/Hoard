@@ -5251,6 +5251,14 @@ translation = "网格浏览器中的远景副本"
 source = "Detailed models come as simpler copies the server makes on the fly, so more of a search shows sooner. Picking one loads it in full if it’s small enough; a bigger one has a button for that."
 translation = "细节丰富的模型会以服务器即时生成的简化副本送达，让搜索结果更多、更快地显示。选中的模型如果足够小会完整加载；较大的模型则提供按钮来加载。"
 
+[messages.experiment-tile-spin]
+source = "Turn tiles under the pointer"
+translation = "指针下的图块会转动"
+
+[messages.experiment-tile-spin-what]
+source = "Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes."
+translation = "把指针在模型或材质的图块上停一下，再横向移动：模型或球体会随之转动。"
+
 [messages.experiments-none]
 source = "Nothing to try just now."
 translation = "目前没有可试用的功能。"
@@ -8420,6 +8428,30 @@ translation = "浅色主题新增 Sky、Mint、Apricot 和 Lemon，深色主题�
 [messages.news-themes-title]
 source = "Ten light and ten dark themes"
 translation = "十款浅色和十款深色主题"
+
+[messages.news-tile-spin-body]
+source = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes."""
+translation = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+把指针在模型或材质的图块上停一下，再横向移动：模型或球体会随之转动。"""
+
+[messages.news-tile-spin-title]
+source = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+Turn tiles under the pointer"""
+translation = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+指针下的图块会转动"""
 
 [messages.news-tiles-move-body]
 source = "Animations and animated pictures on the library tiles can play all the time, not only under the pointer."

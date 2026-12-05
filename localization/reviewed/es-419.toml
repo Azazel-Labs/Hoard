@@ -5392,6 +5392,14 @@ translation = "Copias lejanas en el explorador de mallas"
 source = "Detailed models come as simpler copies the server makes on the fly, so more of a search shows sooner. Picking one loads it in full if it’s small enough; a bigger one has a button for that."
 translation = "Los modelos detallados llegan como copias más simples que el servidor hace al momento, para que se vea antes más de una búsqueda. Si eliges uno, se carga completo si es lo bastante pequeño; uno más grande tiene un botón para eso."
 
+[messages.experiment-tile-spin]
+source = "Turn tiles under the pointer"
+translation = "Girar las fichas bajo el puntero"
+
+[messages.experiment-tile-spin-what]
+source = "Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes."
+translation = "Deja el puntero un momento sobre la ficha de un modelo o material y luego muévelo de lado a lado: el modelo o la esfera gira a medida que avanza."
+
 [messages.experiments-none]
 source = "Nothing to try just now."
 translation = "Por ahora no hay nada que probar."
@@ -8618,6 +8626,30 @@ translation = "Cielo, Menta, Durazno y Limón se suman a los temas claros, y Med
 [messages.news-themes-title]
 source = "Ten light and ten dark themes"
 translation = "Diez temas claros y diez oscuros"
+
+[messages.news-tile-spin-body]
+source = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes."""
+translation = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+Deja el puntero un momento sobre la ficha de un modelo o material y luego muévelo de lado a lado: el modelo o la esfera gira a medida que avanza."""
+
+[messages.news-tile-spin-title]
+source = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+Turn tiles under the pointer"""
+translation = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+Girar las fichas bajo el puntero"""
 
 [messages.news-tiles-move-body]
 source = "Animations and animated pictures on the library tiles can play all the time, not only under the pointer."

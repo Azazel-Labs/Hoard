@@ -23,6 +23,15 @@ pub(super) fn camera(draws: &[&Draw], dir: Vec3) -> Option<(Globals, Vec3)> {
     Some(shot.view(shot.dist))
 }
 
+/// One camera for each of `dirs`, all aimed at the middle of the model and standing as far back as the farthest any
+/// of them needs: a turntable's frames, where the model turns in place and stays one size.
+pub(super) fn turntable(draws: &[&Draw], dirs: &[Vec3]) -> Option<Vec<(Globals, Vec3)>> {
+    let (center, _) = bounds(draws)?;
+    let shots = dirs.iter().map(|d| Shot::of(draws, *d, Some(center))).collect::<Option<Vec<_>>>()?;
+    let dist = shots.iter().map(|s| s.dist).fold(0.0, f32::max);
+    Some(shots.iter().map(|s| s.view(dist)).collect())
+}
+
 /// The camera's field of view, top to bottom.
 const FOV_DEG: f32 = 35.0;
 

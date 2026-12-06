@@ -216,17 +216,27 @@ pub(super) async fn search_call(state: &AppState, name: &str, args: &Value, base
         tags: str_list(args, "tags").iter().filter_map(|t| hoard_core::normalize_tag(t)).collect(),
         pack: str_arg(args, "pack_id"),
         collection: str_arg(args, "collection"),
+        observed: str_arg(args, "observed"),
         limit: Some(args.get("limit").and_then(Value::as_u64).unwrap_or(20).clamp(1, 100) as u32),
         similar,
         color,
         ..Default::default()
     };
     let page = crate::looks::search(state, q, false).await?;
-    let mut out = json!({
-        "total": page.total,
-        "returned": page.items.len(),
-        "assets": page.items.iter().map(|a| summarize(base, a)).collect::<Vec<_>>(),
-    });
+    let ids: Vec<String> = page.items.iter().map(|a| a.id.clone()).collect();
+    let learned = db::call(&state.pool, move |c| Ok(crate::observations::keys_of(c, &ids)?)).await?;
+    let assets: Vec<Value> = page
+        .items
+        .iter()
+        .map(|a| {
+            let mut v = summarize(base, a);
+            if let Some(keys) = learned.get(&a.id) {
+                v["learned"] = json!(keys);
+            }
+            v
+        })
+        .collect();
+    let mut out = json!({ "total": page.total, "returned": page.items.len(), "assets": assets });
     if args.get("include_previews").and_then(Value::as_bool) == Some(true) {
         let ids: Vec<Value> = page
             .items

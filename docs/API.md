@@ -21,6 +21,11 @@ operation tools are built from, so it can't fall behind them.
 | GET | `/api/assets/{id}` | one asset, with tags, metadata and dependencies |
 | GET | `/api/duplicates?offset=&limit=` | the library's sets of near copies, the best of each first, the most space taken by the rest first, and how much they take in all |
 | PATCH 🔒 | `/api/assets/{id}` | rename, recategorize, describe, tag; `apply_to_family` for a whole variant family |
+| GET | `/api/assets/{id}/observations` | what agents and people learned using it, the latest first, and a summary per key and scope (latest value, how many agreed or said otherwise); `?scope=` for what holds everywhere and there, `?key=`, `?all=true` for retracted ones too |
+| POST 🔒 | `/api/assets/{id}/observations` | add one: `{key, value, scope?, note?, evidence?}`; never written over |
+| POST 🔒 | `/api/assets/{id}/observations/{obs}/retract` | take one back (kept, marked retracted) |
+| POST 🔒 | `/api/assets/{id}/observations/{obs}/promote` | make one the asset's own field (its key, or `{field}`) |
+| GET | `/api/observations/keys` | the keys in use, most-used first (`?prefix=`, `?scope=`) |
 | GET | `/api/assets/{id}/file` | the file (`?download=1` to save it) |
 | GET | `/api/assets/{id}/thumb` | thumbnail (`?v=` its `thumb_rev`, for a URL that's cached for good) |
 | PUT 🔒 | `/api/assets/{id}/thumb` | a model's thumbnail drawn by a browser (PNG/JPEG/WebP body, `?source=browser` or `browser-partial`); kept only if it's no worse than the one there |

@@ -41,6 +41,9 @@ pub struct SearchQuery {
     /// Only assets this project's last `hoard sync` reported having (id or name).
     #[serde(default)]
     pub project: Option<String>,
+    /// Only assets something was learned about under this observation key (see `list_observation_keys`).
+    #[serde(default)]
+    pub observed: Option<String>,
     /// Search the archive instead of the library: assets archived one by one, or with `pack`, everything archived
     /// from that pack.
     #[serde(default)]

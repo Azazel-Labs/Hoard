@@ -2248,6 +2248,10 @@ asset-near-copies-note = The same thing at another size, rate or format. The bes
 asset-near-copies-best = The same thing at another size, rate or format. This one is the best copy.
 asset-near-best = best
 asset-unreal-converted = Converted from Unreal
+# A model that is one piece of a file of many (a kit), cut out of it: the file's name goes between before and after, a link to it.
+asset-piece-heading = One piece of a file
+asset-piece-before = Hoard cut it out of
+asset-piece-after = on { $date }. The file stays as it is, with its other pieces.
 asset-rule-converted = Converted by a rule
 # Followed by the original file's name: "A conversion rule made this GLB on 3 May 2026 from tree.obj".
 asset-rule-was = A conversion rule made this { $format } on { $date } from
@@ -4722,3 +4726,5 @@ news-placement-title = What a model stands on, and what stands on it
 news-placement-body = Hoard works out a model’s footprint and the flat places that could hold smaller things (their height, usable size and the room above) for agents laying out scenes, over MCP with get_placement and on a model’s page under Placement. Agents correct it, and write down how much room a model needs, as observations.
 news-download-fold-title = The download buttons come last and fold away
 news-download-fold-body = In an asset’s details, the download buttons now sit at the end of the list, after everything else, and fold down to their heading. This browser remembers whether you left them folded.
+news-pieces-title = Each piece of a kit is a model of its own
+news-pieces-body = A model file of separate named pieces, such as a kit of props, now shows each piece as a model of its own: found, drawn, measured and downloaded alone, and cut again whenever the file changes.

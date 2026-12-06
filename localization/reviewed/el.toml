@@ -3074,6 +3074,18 @@ translation = "Δείτε τι άλλο υπάρχει στο { $folder }"
 source = "Pause"
 translation = "Παύση"
 
+[messages.asset-piece-after]
+source = "on { $date }. The file stays as it is, with its other pieces."
+translation = "στις { $date }. Το αρχείο μένει ως έχει, με τα υπόλοιπα κομμάτια του."
+
+[messages.asset-piece-before]
+source = "Hoard cut it out of"
+translation = "Το Hoard το έκοψε από το"
+
+[messages.asset-piece-heading]
+source = "One piece of a file"
+translation = "Ένα κομμάτι αρχείου"
+
 [messages.asset-play]
 source = "Play"
 translation = "Αναπαραγωγή"
@@ -8744,6 +8756,14 @@ translation = "Ένα πακέτο που έρχεται με προεπισκο
 [messages.news-pack-covers-title]
 source = "Packs show their own pictures"
 translation = "Τα πακέτα δείχνουν τις δικές τους εικόνες"
+
+[messages.news-pieces-body]
+source = "A model file of separate named pieces, such as a kit of props, now shows each piece as a model of its own: found, drawn, measured and downloaded alone, and cut again whenever the file changes."
+translation = "Ένα αρχείο μοντέλου με ξεχωριστά κομμάτια με ονόματα, όπως ένα κιτ αντικειμένων, δείχνει τώρα κάθε κομμάτι ως δικό του μοντέλο: βρίσκεται, σχεδιάζεται, μετριέται και κατεβαίνει μόνο του, και κόβεται ξανά όποτε αλλάζει το αρχείο."
+
+[messages.news-pieces-title]
+source = "Each piece of a kit is a model of its own"
+translation = "Κάθε κομμάτι ενός κιτ είναι δικό του μοντέλο"
 
 [messages.news-pip]
 source = """

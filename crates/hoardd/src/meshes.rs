@@ -425,6 +425,15 @@ pub(crate) fn clip_glb(path: &Path, ext: &str, root: &Path) -> Result<Vec<u8>> {
     crate::webglb::repack(&doc.to_glb()?)
 }
 
+/// A model as one GLB with plain buffers (compression decoded, embedded images read in), as it is otherwise: for
+/// cutting pieces out of ([`crate::pieces::split`]).
+pub(crate) fn decoded_glb(path: &Path, ext: &str, root: &Path) -> Result<Vec<u8>> {
+    let pack = Pack { guess: false, ..Pack::new(root) };
+    let mut doc = open(path, ext, &pack, Keep::ALL)?;
+    doc.decode()?;
+    Ok(doc.to_glb()?)
+}
+
 /// Each take of a model (each clip that isn't a pose) as a GLB of its own, with its name: the nodes and that one clip,
 /// as [`clip_glb`] keeps them all.
 pub(crate) fn take_glbs(path: &Path, ext: &str, root: &Path) -> Result<Vec<(String, Vec<u8>)>> {

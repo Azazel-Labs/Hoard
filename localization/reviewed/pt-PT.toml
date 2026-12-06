@@ -3062,6 +3062,18 @@ translation = "Ver o que mais existe em { $folder }"
 source = "Pause"
 translation = "Pausar"
 
+[messages.asset-piece-after]
+source = "on { $date }. The file stays as it is, with its other pieces."
+translation = "em { $date }. O ficheiro fica como está, com as outras peças."
+
+[messages.asset-piece-before]
+source = "Hoard cut it out of"
+translation = "O Hoard recortou-a de"
+
+[messages.asset-piece-heading]
+source = "One piece of a file"
+translation = "Uma peça de um ficheiro"
+
 [messages.asset-play]
 source = "Play"
 translation = "Reproduzir"
@@ -8706,6 +8718,14 @@ translation = "Um pacote que inclui pré-visualizações ou capturas de ecrã us
 [messages.news-pack-covers-title]
 source = "Packs show their own pictures"
 translation = "Os pacotes mostram as suas próprias imagens"
+
+[messages.news-pieces-body]
+source = "A model file of separate named pieces, such as a kit of props, now shows each piece as a model of its own: found, drawn, measured and downloaded alone, and cut again whenever the file changes."
+translation = "Um ficheiro de modelo com peças separadas e com nome, como um kit de adereços, mostra agora cada peça como um modelo próprio: encontrada, desenhada, medida e transferida sozinha, e recortada de novo sempre que o ficheiro muda."
+
+[messages.news-pieces-title]
+source = "Each piece of a kit is a model of its own"
+translation = "Cada peça de um kit é um modelo próprio"
 
 [messages.news-pip]
 source = """

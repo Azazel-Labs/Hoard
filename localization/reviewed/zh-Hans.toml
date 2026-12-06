@@ -2949,6 +2949,18 @@ translation = "查看 { $folder } 中的其他内容"
 source = "Pause"
 translation = "暂停"
 
+[messages.asset-piece-after]
+source = "on { $date }. The file stays as it is, with its other pieces."
+translation = "（{ $date }）。该文件及其其他部件保持不变。"
+
+[messages.asset-piece-before]
+source = "Hoard cut it out of"
+translation = "Hoard 从此文件中切出："
+
+[messages.asset-piece-heading]
+source = "One piece of a file"
+translation = "文件中的一个部件"
+
 [messages.asset-play]
 source = "Play"
 translation = "播放"
@@ -8506,6 +8518,14 @@ translation = "附带预览图或截图的资源包会将其用作封面：在�
 [messages.news-pack-covers-title]
 source = "Packs show their own pictures"
 translation = "资源包显示自己的图片"
+
+[messages.news-pieces-body]
+source = "A model file of separate named pieces, such as a kit of props, now shows each piece as a model of its own: found, drawn, measured and downloaded alone, and cut again whenever the file changes."
+translation = "由多个已命名的独立部件组成的模型文件（例如一套道具）现在会把每个部件显示为独立的模型：可单独查找、绘制、测量和下载，文件一有改动就会重新切出。"
+
+[messages.news-pieces-title]
+source = "Each piece of a kit is a model of its own"
+translation = "套件中的每个部件都是独立的模型"
 
 [messages.news-pip]
 source = """

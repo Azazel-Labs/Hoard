@@ -3066,6 +3066,18 @@ translation = "Katso, mitä muuta kansiossa { $folder } on"
 source = "Pause"
 translation = "Tauko"
 
+[messages.asset-piece-after]
+source = "on { $date }. The file stays as it is, with its other pieces."
+translation = "{ $date }. Tiedosto pysyy ennallaan muine osineen."
+
+[messages.asset-piece-before]
+source = "Hoard cut it out of"
+translation = "Hoard leikkasi sen tiedostosta"
+
+[messages.asset-piece-heading]
+source = "One piece of a file"
+translation = "Yksi tiedoston osa"
+
 [messages.asset-play]
 source = "Play"
 translation = "Toista"
@@ -8726,6 +8738,14 @@ translation = "Paketti, jonka mukana tulee esikatselukuvia tai kuvakaappauksia, 
 [messages.news-pack-covers-title]
 source = "Packs show their own pictures"
 translation = "Paketit näyttävät omat kuvansa"
+
+[messages.news-pieces-body]
+source = "A model file of separate named pieces, such as a kit of props, now shows each piece as a model of its own: found, drawn, measured and downloaded alone, and cut again whenever the file changes."
+translation = "Mallitiedosto, jossa on erillisiä nimettyjä osia, kuten rekvisiittasarja, näyttää nyt jokaisen osan omana mallinaan: sen voi löytää, piirtää, mitata ja ladata erikseen, ja se leikataan uudelleen aina, kun tiedosto muuttuu."
+
+[messages.news-pieces-title]
+source = "Each piece of a kit is a model of its own"
+translation = "Sarjan jokainen osa on oma mallinsa"
 
 [messages.news-pip]
 source = """

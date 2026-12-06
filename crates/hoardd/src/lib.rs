@@ -80,6 +80,7 @@ mod nearcopies;
 mod oauth;
 mod observations;
 mod physical;
+mod pieces;
 mod previews;
 mod profiler;
 mod projects;
@@ -291,7 +292,10 @@ pub async fn run(cfg: Config) -> Result<()> {
     motion::kick(&state);
     thumbs::kick(&state);
     let st = Arc::clone(&state);
-    tokio::spawn(async move { takes::backfill(&st).await });
+    tokio::spawn(async move {
+        takes::backfill(&st).await;
+        pieces::backfill(&st).await;
+    });
     tokio::spawn(unreal_recolor::run(Arc::clone(&state)));
     let st = Arc::clone(&state);
     tokio::spawn(async move { looks::schedule(&st).await });

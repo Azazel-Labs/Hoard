@@ -1863,6 +1863,9 @@ asset-near-copies-note = Başka bir boyutta, örnekleme hızında veya biçimde 
 asset-near-copies-best = Başka bir boyutta, örnekleme hızında veya biçimde aynı şey. En iyi kopya bu.
 asset-near-best = en iyi
 asset-unreal-converted = Unreal’dan dönüştürüldü
+asset-piece-heading = Bir dosyanın bir parçası
+asset-piece-before = Hoard bunu şu dosyadan kesip çıkardı:
+asset-piece-after = ({ $date }). Dosya, diğer parçalarıyla birlikte olduğu gibi kalır.
 asset-rule-converted = Bir kuralla dönüştürüldü
 # Followed by the original file's name: "A conversion rule made this GLB on 3 May 2026 from tree.obj".
 asset-rule-was = Bir dönüştürme kuralı bu { $format } dosyasını { $date } tarihinde şu dosyadan oluşturdu:
@@ -3972,3 +3975,5 @@ news-placement-title = Bir model neyin üstünde durur, üstünde ne durur
 news-placement-body = Hoard, sahne kuran ajanlar için bir modelin taban alanını ve daha küçük şeylerin konabileceği düz yerleri (yüksekliklerini, kullanılabilir boyutlarını ve üstlerindeki boşluğu) hesaplar: MCP üzerinden get_placement ile ve modelin sayfasında Yerleşim altında. Ajanlar bunu düzeltir ve bir modelin ne kadar yer gerektirdiğini gözlem olarak yazar.
 news-download-fold-title = İndirme düğmeleri en sonda ve katlanabiliyor
 news-download-fold-body = Bir varlığın ayrıntılarında indirme düğmeleri artık her şeyden sonra, listenin sonunda yer alıyor ve başlıklarına kadar katlanabiliyor. Bu tarayıcı onları katlı bırakıp bırakmadığınızı hatırlar.
+news-pieces-title = Bir setin her parçası kendi başına bir model
+news-pieces-body = Ad verilmiş ayrı parçalardan oluşan bir model dosyası, örneğin bir dekor seti, artık her parçayı kendi başına bir model olarak gösteriyor: tek başına bulunur, çizilir, ölçülür ve indirilir; dosya her değiştiğinde yeniden kesilir.

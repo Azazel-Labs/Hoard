@@ -1823,6 +1823,9 @@ asset-near-copies-note = 只是尺寸、取樣率或格式不同的同一內容�
 asset-near-copies-best = 只是尺寸、取樣率或格式不同的同一內容。這個就是最佳副本。
 asset-near-best = 最佳
 asset-unreal-converted = 從 Unreal 轉換
+asset-piece-heading = 檔案中的一個部件
+asset-piece-before = Hoard 從此檔案中切出：
+asset-piece-after = （{ $date }）。該檔案及其其他部件保持不變。
 asset-rule-converted = 由規則轉換
 # Followed by the original file's name: "A conversion rule made this GLB on 3 May 2026 from tree.obj".
 asset-rule-was = 轉換規則於 { $date } 產生了此 { $format }，來源：
@@ -3896,3 +3899,5 @@ news-placement-title = 模型放在什麼上，什麼能放在它上面
 news-placement-body = Hoard 為布置場景的代理算出模型的佔地，以及能放較小物件的平面（高度、可用尺寸和上方空間），可透過 MCP 的 get_placement 取得，也顯示在模型頁面的「擺放」下。代理會以觀察紀錄的形式修正，並記下模型需要多少空間。
 news-download-fold-title = 下載按鈕移到最後，並可摺疊
 news-download-fold-body = 在資源詳細資料中，下載按鈕現在位於清單末尾、所有其他內容之後，並可摺疊到只剩標題。此瀏覽器會記住你是否讓它保持摺疊。
+news-pieces-title = 套件中的每個部件都是獨立的模型
+news-pieces-body = 由多個已命名的獨立部件組成的模型檔案（例如一套道具）現在會把每個部件顯示為獨立的模型：可單獨尋找、繪製、測量和下載，檔案一有變動就會重新切出。

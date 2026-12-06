@@ -3062,6 +3062,18 @@ translation = "Mostra què més hi ha a { $folder }"
 source = "Pause"
 translation = "Pausa"
 
+[messages.asset-piece-after]
+source = "on { $date }. The file stays as it is, with its other pieces."
+translation = "el { $date }. El fitxer queda tal com és, amb les altres peces."
+
+[messages.asset-piece-before]
+source = "Hoard cut it out of"
+translation = "Hoard l’ha retallada de"
+
+[messages.asset-piece-heading]
+source = "One piece of a file"
+translation = "Una peça d’un fitxer"
+
 [messages.asset-play]
 source = "Play"
 translation = "Reprodueix"
@@ -8703,6 +8715,14 @@ translation = "Un paquet que inclou previsualitzacions o captures de pantalla le
 [messages.news-pack-covers-title]
 source = "Packs show their own pictures"
 translation = "Els paquets mostren les seves pròpies imatges"
+
+[messages.news-pieces-body]
+source = "A model file of separate named pieces, such as a kit of props, now shows each piece as a model of its own: found, drawn, measured and downloaded alone, and cut again whenever the file changes."
+translation = "Un fitxer de model de peces separades i amb nom, com un kit d’atrezzo, ara mostra cada peça com un model propi: es troba, es dibuixa, es mesura i es baixa per separat, i es torna a retallar sempre que el fitxer canvia."
+
+[messages.news-pieces-title]
+source = "Each piece of a kit is a model of its own"
+translation = "Cada peça d’un kit és un model propi"
 
 [messages.news-pip]
 source = """

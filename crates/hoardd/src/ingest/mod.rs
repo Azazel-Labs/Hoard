@@ -531,9 +531,10 @@ pub(crate) fn retag_pack(state: &AppState, rt: &Handle, pack_id: &str, only: Opt
     let rows: Vec<Row> = {
         let mut stmt = conn.prepare(&format!(
             "SELECT id, path, blob_hash, human_edited, kind FROM assets a WHERE pack_id = ?1 AND NOT {} AND NOT {}
-                 ORDER BY path",
+                 AND NOT {} ORDER BY path",
             crate::materials::IS_MATERIAL,
-            crate::takes::IS_TAKE
+            crate::takes::IS_TAKE,
+            crate::pieces::IS_PIECE
         ))?;
         stmt.query_map([pack_id], |r| {
             Ok(Row { id: r.get(0)?, rel: r.get(1)?, hash: r.get(2)?, human: r.get::<_, i64>(3)? != 0, kind: r.get(4)? })
@@ -680,6 +681,7 @@ pub(crate) fn retag_pack(state: &AppState, rt: &Handle, pack_id: &str, only: Opt
 /// With a pack read (again): its files of many takes made into an animation each, and its animations drawn.
 fn animations_in(state: &AppState, rt: &Handle, pack_id: &str) {
     rt.block_on(crate::takes::make_logged(state, pack_id));
+    rt.block_on(crate::pieces::make_logged(state, pack_id));
     let _in_runtime = rt.enter();
     crate::motion::pack_in(state);
 }

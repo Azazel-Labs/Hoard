@@ -1817,6 +1817,9 @@ asset-near-copies-note = Cùng một thứ ở kích thước, tần số lấy 
 asset-near-copies-best = Cùng một thứ ở kích thước, tần số lấy mẫu hoặc định dạng khác. Đây là bản tốt nhất.
 asset-near-best = tốt nhất
 asset-unreal-converted = Đã chuyển đổi từ Unreal
+asset-piece-heading = Một phần của một tệp
+asset-piece-before = Hoard đã cắt nó ra từ
+asset-piece-after = vào { $date }. Tệp vẫn giữ nguyên, cùng các phần khác.
 asset-rule-converted = Đã chuyển đổi bởi quy tắc
 # Followed by the original file's name: "A conversion rule made this GLB on 3 May 2026 from tree.obj".
 asset-rule-was = Một quy tắc chuyển đổi đã tạo tệp { $format } này vào { $date } từ
@@ -3890,3 +3893,5 @@ news-placement-title = Mô hình đứng trên gì, và gì đứng trên nó
 news-placement-body = Hoard tính diện tích chân đế của mô hình và các chỗ phẳng có thể đặt đồ nhỏ hơn (độ cao, kích thước dùng được và khoảng trống phía trên) cho các tác tử dựng cảnh, qua MCP với get_placement và trên trang của mô hình ở mục Sắp đặt. Các tác tử sửa lại và ghi lại mô hình cần bao nhiêu chỗ trống, dưới dạng quan sát.
 news-download-fold-title = Các nút tải xuống nằm cuối cùng và có thể thu gọn
 news-download-fold-body = Trong chi tiết của một tài nguyên, các nút tải xuống giờ nằm ở cuối danh sách, sau mọi thứ khác, và thu gọn lại chỉ còn tiêu đề. Trình duyệt này nhớ bạn có để chúng thu gọn hay không.
+news-pieces-title = Mỗi mảnh của một bộ là một mô hình riêng
+news-pieces-body = Tệp mô hình gồm các mảnh riêng có tên, như một bộ đạo cụ, giờ hiển thị mỗi mảnh là một mô hình riêng: được tìm, vẽ, đo và tải xuống riêng, và được cắt lại mỗi khi tệp thay đổi.

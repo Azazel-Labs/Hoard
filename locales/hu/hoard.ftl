@@ -1892,6 +1892,9 @@ asset-near-copies-note = Ugyanaz más méretben, mintavételezési frekvenciáva
 asset-near-copies-best = Ugyanaz más méretben, mintavételezési frekvenciával vagy formátumban. Ez a legjobb másolat.
 asset-near-best = legjobb
 asset-unreal-converted = Unrealből átalakítva
+asset-piece-heading = Egy fájl egyik darabja
+asset-piece-before = A Hoard kivágta ebből:
+asset-piece-after = ({ $date }). A fájl változatlan marad, a többi darabjával együtt.
 asset-rule-converted = Szabály alakította át
 # Followed by the original file's name: "A conversion rule made this GLB on 3 May 2026 from tree.obj".
 asset-rule-was = Egy átalakítási szabály készítette ezt a { $format } fájlt ({ $date }) ebből:
@@ -3997,3 +4000,5 @@ news-placement-title = Min áll egy modell, és mi áll rajta
 news-placement-body = A Hoard kiszámítja egy modell alapterületét és azokat a sík felületeket, amelyekre kisebb tárgyak tehetők (magasságukat, hasznos méretüket és a fölöttük lévő helyet) a jeleneteket összeállító ügynököknek: MCP-n a get_placement eszközzel, és a modell oldalán az Elhelyezés részben. Az ügynökök javítják, és megfigyelésként feljegyzik, mennyi hely kell egy modellnek.
 news-download-fold-title = A letöltőgombok a végére kerültek, és összecsukhatók
 news-download-fold-body = Egy elem részleteiben a letöltőgombok mostantól a lista végén vannak, minden más után, és a címsorukig összecsukhatók. Ez a böngésző megjegyzi, hogy összecsukva hagytad-e őket.
+news-pieces-title = Egy készlet minden darabja önálló modell
+news-pieces-body = A különálló, elnevezett darabokból álló modellfájl, például egy kelléskészlet, most minden darabot önálló modellként mutat: külön megtalálható, megrajzolható, lemérhető és letölthető, és újra kivágódik, valahányszor a fájl megváltozik.

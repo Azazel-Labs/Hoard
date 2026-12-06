@@ -9,7 +9,7 @@ import { sourceExt, sourceUrl } from '../player'
 import { confirmDialog, showOk } from '../ui'
 
 const props = defineProps<{ asset: Asset }>()
-const emit = defineEmits<{ updated: [Asset]; error: [message: string] }>()
+const emit = defineEmits<{ updated: [Asset]; error: [message: string]; open: [id: string] }>()
 
 const origin = computed(() => props.asset.origin ?? null)
 const ueStatus = computed(() => props.asset.unreal ?? null)
@@ -28,6 +28,10 @@ const originTail = computed(() => {
   if (o.engine) return t('asset-origin-engine', { engine: o.engine })
   return t('asset-origin-end')
 })
+/** One piece of a file of many, cut out of it (see pieces.rs): the file it's from, to open. */
+const pieceOf = computed(() =>
+  origin.value?.method === 'piece' && typeof props.asset.meta.piece_of === 'string' ? props.asset.meta.piece_of : null,
+)
 /** A conversion rule made it (Settings → Adding packs), rather than Unreal's packages. */
 const byRule = computed(() => origin.value?.method === 'rule')
 const puttingBack = ref(false)
@@ -66,8 +70,13 @@ const shown = computed(() => !!(origin.value || ueStatus.value || recovered.valu
 
 <template>
   <section v-if="shown" class="unreal">
-    <h3>{{ byRule ? t('asset-rule-converted') : origin ? t('asset-unreal-converted') : t('asset-unreal-package') }}</h3>
-    <div v-if="origin && byRule" data-testid="rule-origin">
+    <h3>{{ pieceOf ? t('asset-piece-heading') : byRule ? t('asset-rule-converted') : origin ? t('asset-unreal-converted') : t('asset-unreal-package') }}</h3>
+    <p v-if="origin && pieceOf" class="origin-note" data-testid="piece-origin">
+      {{ t('asset-piece-before') }}
+      <button type="button" class="linkish mono" @click="emit('open', pieceOf)">{{ originFile }}</button>
+      {{ t('asset-piece-after', { date: formatDate(origin.converted_at) }) }}
+    </p>
+    <div v-else-if="origin && byRule" data-testid="rule-origin">
       <p class="origin-note">
         {{ t('asset-rule-was', { date: formatDate(origin.converted_at), format: asset.ext.toUpperCase() }) }}
         <span class="mono">{{ originFile }}</span>

@@ -2964,6 +2964,18 @@ translation = "Lihat apa lagi yang ada di { $folder }"
 source = "Pause"
 translation = "Jeda"
 
+[messages.asset-piece-after]
+source = "on { $date }. The file stays as it is, with its other pieces."
+translation = "pada { $date }. Berkas itu tetap seperti semula, beserta bagian lainnya."
+
+[messages.asset-piece-before]
+source = "Hoard cut it out of"
+translation = "Hoard memotongnya dari"
+
+[messages.asset-piece-heading]
+source = "One piece of a file"
+translation = "Satu bagian dari sebuah berkas"
+
 [messages.asset-play]
 source = "Play"
 translation = "Putar"
@@ -8524,6 +8536,14 @@ translation = "Paket yang disertai pratinjau atau tangkapan layar memakainya seb
 [messages.news-pack-covers-title]
 source = "Packs show their own pictures"
 translation = "Paket menampilkan gambarnya sendiri"
+
+[messages.news-pieces-body]
+source = "A model file of separate named pieces, such as a kit of props, now shows each piece as a model of its own: found, drawn, measured and downloaded alone, and cut again whenever the file changes."
+translation = "File model berisi bagian-bagian terpisah yang bernama, seperti kit properti, kini menampilkan setiap bagian sebagai model tersendiri: ditemukan, digambar, diukur, dan diunduh sendiri, serta dipotong ulang setiap kali file berubah."
+
+[messages.news-pieces-title]
+source = "Each piece of a kit is a model of its own"
+translation = "Setiap bagian kit menjadi model tersendiri"
 
 [messages.news-pip]
 source = """

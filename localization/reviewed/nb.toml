@@ -3062,6 +3062,18 @@ translation = "Se hva mer som ligger i { $folder }"
 source = "Pause"
 translation = "Pause"
 
+[messages.asset-piece-after]
+source = "on { $date }. The file stays as it is, with its other pieces."
+translation = "{ $date }. Filen blir som den er, med de andre delene."
+
+[messages.asset-piece-before]
+source = "Hoard cut it out of"
+translation = "Hoard skar den ut av"
+
+[messages.asset-piece-heading]
+source = "One piece of a file"
+translation = "Én del av en fil"
+
 [messages.asset-play]
 source = "Play"
 translation = "Spill av"
@@ -8703,6 +8715,14 @@ translation = "En pakke med forhåndsvisninger eller skjermbilder bruker dem som
 [messages.news-pack-covers-title]
 source = "Packs show their own pictures"
 translation = "Pakker viser sine egne bilder"
+
+[messages.news-pieces-body]
+source = "A model file of separate named pieces, such as a kit of props, now shows each piece as a model of its own: found, drawn, measured and downloaded alone, and cut again whenever the file changes."
+translation = "En modellfil med separate, navngitte deler, som et sett med rekvisitter, viser nå hver del som en egen modell: funnet, tegnet, målt og lastet ned alene, og skåret ut på nytt hver gang filen endres."
+
+[messages.news-pieces-title]
+source = "Each piece of a kit is a model of its own"
+translation = "Hver del av et sett er en egen modell"
 
 [messages.news-pip]
 source = """

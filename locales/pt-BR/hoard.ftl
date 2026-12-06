@@ -2002,6 +2002,9 @@ asset-near-copies-note = A mesma coisa em outro tamanho, taxa de amostragem ou f
 asset-near-copies-best = A mesma coisa em outro tamanho, taxa de amostragem ou formato. Esta é a melhor cópia.
 asset-near-best = melhor
 asset-unreal-converted = Convertido do Unreal
+asset-piece-heading = Uma peça de um arquivo
+asset-piece-before = O Hoard a recortou de
+asset-piece-after = em { $date }. O arquivo continua como está, com as outras peças.
 asset-rule-converted = Convertido por uma regra
 # Followed by the original file's name: "A conversion rule made this GLB on 3 May 2026 from tree.obj".
 asset-rule-was = Uma regra de conversão criou este { $format } em { $date } a partir de
@@ -4217,3 +4220,5 @@ news-placement-title = Onde um modelo se apoia, e o que se apoia nele
 news-placement-body = O Hoard calcula a área de apoio de um modelo e os lugares planos que poderiam apoiar coisas menores (altura, tamanho útil e o espaço em cima) para agentes que montam cenas, via MCP com get_placement e na página do modelo em Posicionamento. Os agentes corrigem isso e anotam quanto espaço um modelo precisa, como observações.
 news-download-fold-title = Os botões de download ficam por último e podem ser recolhidos
 news-download-fold-body = Nos detalhes de um recurso, os botões de download agora ficam no fim da lista, depois de todo o resto, e se recolhem até o título. Este navegador lembra se você os deixou recolhidos.
+news-pieces-title = Cada peça de um kit é um modelo próprio
+news-pieces-body = Um arquivo de modelo com peças separadas e nomeadas, como um kit de objetos de cena, agora mostra cada peça como um modelo próprio: encontrada, desenhada, medida e baixada sozinha, e recortada de novo sempre que o arquivo muda.

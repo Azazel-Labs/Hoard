@@ -1849,6 +1849,9 @@ asset-near-copies-note = Hal yang sama dalam ukuran, laju sampel, atau format la
 asset-near-copies-best = Hal yang sama dalam ukuran, laju sampel, atau format lain. Ini salinan terbaik.
 asset-near-best = terbaik
 asset-unreal-converted = Dikonversi dari Unreal
+asset-piece-heading = Satu bagian dari sebuah berkas
+asset-piece-before = Hoard memotongnya dari
+asset-piece-after = pada { $date }. Berkas itu tetap seperti semula, beserta bagian lainnya.
 asset-rule-converted = Dikonversi oleh aturan
 # Followed by the original file's name: "A conversion rule made this GLB on 3 May 2026 from tree.obj".
 asset-rule-was = Aturan konversi membuat { $format } ini pada { $date } dari
@@ -3934,3 +3937,5 @@ news-placement-title = Di mana model berdiri, dan apa yang berdiri di atasnya
 news-placement-body = Hoard menghitung tapak sebuah model dan tempat datar yang bisa menampung barang lebih kecil (tingginya, ukuran yang bisa dipakai, dan ruang di atasnya) untuk agen yang menata adegan, lewat MCP dengan get_placement dan di halaman model pada bagian Penempatan. Agen mengoreksinya, dan mencatat berapa banyak ruang yang dibutuhkan model, sebagai observasi.
 news-download-fold-title = Tombol unduh kini di akhir dan bisa dilipat
 news-download-fold-body = Di detail aset, tombol unduh kini ada di akhir daftar, setelah semua yang lain, dan bisa dilipat hingga tinggal judulnya. Browser ini mengingat apakah kamu membiarkannya terlipat.
+news-pieces-title = Setiap bagian kit menjadi model tersendiri
+news-pieces-body = File model berisi bagian-bagian terpisah yang bernama, seperti kit properti, kini menampilkan setiap bagian sebagai model tersendiri: ditemukan, digambar, diukur, dan diunduh sendiri, serta dipotong ulang setiap kali file berubah.

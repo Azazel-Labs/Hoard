@@ -201,7 +201,8 @@ pub(crate) async fn convert_pack(state: &AppState, pack_id: &str) -> Result<()> 
         Ok(())
     })
     .await?;
-    // A .blend of many clips has its takes once it's a GLB.
+    // A .blend of many pieces has them once it's a GLB, and of many clips its takes.
+    crate::pieces::make_logged(state, pack_id).await;
     if crate::takes::make(state, pack_id).await.unwrap_or_else(|e| {
         tracing::warn!(pack = pack_id, error = %format!("{e:#}"), "couldn't make the pack's takes");
         false

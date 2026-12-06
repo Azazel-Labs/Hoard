@@ -2946,6 +2946,18 @@ translation = "{ $folder }에 있는 다른 항목 보기"
 source = "Pause"
 translation = "일시 정지"
 
+[messages.asset-piece-after]
+source = "on { $date }. The file stays as it is, with its other pieces."
+translation = "({ $date }). 파일은 다른 부품과 함께 그대로 남습니다."
+
+[messages.asset-piece-before]
+source = "Hoard cut it out of"
+translation = "Hoard가 다음 파일에서 잘라냈습니다:"
+
+[messages.asset-piece-heading]
+source = "One piece of a file"
+translation = "파일의 한 부품"
+
 [messages.asset-play]
 source = "Play"
 translation = "재생"
@@ -8486,6 +8498,14 @@ translation = "미리보기나 스크린샷이 들어 있는 팩은 이를 표�
 [messages.news-pack-covers-title]
 source = "Packs show their own pictures"
 translation = "팩이 자체 이미지를 보여 줍니다"
+
+[messages.news-pieces-body]
+source = "A model file of separate named pieces, such as a kit of props, now shows each piece as a model of its own: found, drawn, measured and downloaded alone, and cut again whenever the file changes."
+translation = "소품 키트처럼 이름이 붙은 별도 조각으로 이루어진 모델 파일은 이제 각 조각을 독립된 모델로 보여 줍니다. 조각마다 따로 찾고, 그리고, 측정하고, 내려받을 수 있으며 파일이 바뀔 때마다 다시 잘라 냅니다."
+
+[messages.news-pieces-title]
+source = "Each piece of a kit is a model of its own"
+translation = "키트의 각 조각이 독립된 모델이 됩니다"
 
 [messages.news-pip]
 source = """

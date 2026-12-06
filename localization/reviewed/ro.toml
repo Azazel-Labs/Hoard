@@ -3123,6 +3123,18 @@ translation = "Vezi ce mai e în { $folder }"
 source = "Pause"
 translation = "Pauză"
 
+[messages.asset-piece-after]
+source = "on { $date }. The file stays as it is, with its other pieces."
+translation = "pe { $date }. Fișierul rămâne așa cum e, cu celelalte piese."
+
+[messages.asset-piece-before]
+source = "Hoard cut it out of"
+translation = "Hoard a decupat-o din"
+
+[messages.asset-piece-heading]
+source = "One piece of a file"
+translation = "O piesă dintr-un fișier"
+
 [messages.asset-play]
 source = "Play"
 translation = "Redare"
@@ -8830,6 +8842,14 @@ translation = "Un pachet care vine cu previzualizări sau capturi de ecran le fo
 [messages.news-pack-covers-title]
 source = "Packs show their own pictures"
 translation = "Pachetele își arată propriile imagini"
+
+[messages.news-pieces-body]
+source = "A model file of separate named pieces, such as a kit of props, now shows each piece as a model of its own: found, drawn, measured and downloaded alone, and cut again whenever the file changes."
+translation = "Un fișier de model alcătuit din piese separate, cu nume, cum ar fi un kit de recuzită, arată acum fiecare piesă ca model separat: găsită, desenată, măsurată și descărcată singură și decupată din nou ori de câte ori se schimbă fișierul."
+
+[messages.news-pieces-title]
+source = "Each piece of a kit is a model of its own"
+translation = "Fiecare piesă a unui kit este un model separat"
 
 [messages.news-pip]
 source = """

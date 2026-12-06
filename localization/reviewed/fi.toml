@@ -692,6 +692,10 @@ translation = "Lisää tiedostoja"
 source = "Add"
 translation = "Lisää"
 
+[messages.app-add-more]
+source = "More ways to add"
+translation = "Muita tapoja lisätä"
+
 [messages.app-alt-leave-out]
 source = "Alt-click to leave it out"
 translation = "Alt-napsautus jättää sen pois"
@@ -1203,6 +1207,10 @@ translation = "Kirjasto"
 [messages.app-loading-more]
 source = "Loading more"
 translation = "Ladataan lisää"
+
+[messages.app-more]
+source = "More"
+translation = "Lisää"
 
 [messages.app-music]
 source = "Music"

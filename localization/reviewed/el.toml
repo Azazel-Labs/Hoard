@@ -692,6 +692,10 @@ translation = "Προσθήκη αρχείων"
 source = "Add"
 translation = "Προσθήκη"
 
+[messages.app-add-more]
+source = "More ways to add"
+translation = "Περισσότεροι τρόποι προσθήκης"
+
 [messages.app-alt-leave-out]
 source = "Alt-click to leave it out"
 translation = "Alt-κλικ για παράλειψη"
@@ -1211,6 +1215,10 @@ translation = "Βιβλιοθήκη"
 [messages.app-loading-more]
 source = "Loading more"
 translation = "Φόρτωση περισσότερων"
+
+[messages.app-more]
+source = "More"
+translation = "Περισσότερα"
 
 [messages.app-music]
 source = "Music"

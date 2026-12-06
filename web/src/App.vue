@@ -955,6 +955,27 @@ function teachFile(a: Asset) {
 }
 const openNews = () => (newsTray.value = true)
 const closeNews = () => (newsTray.value = false)
+/** Close the top bar's menus (Add's, and the phone's ⋯), except one holding `keep`. */
+function closeTopMenus(keep?: Node) {
+  for (const d of document.querySelectorAll<HTMLDetailsElement>('.top details.menu[open]')) {
+    if (!keep || !d.contains(keep)) d.removeAttribute('open')
+  }
+}
+const onTopMenuClick = (e: MouseEvent) => closeTopMenus(e.target as Node)
+function onTopMenuKey(e: KeyboardEvent) {
+  const open = document.querySelector<HTMLDetailsElement>('.top details.menu[open]')
+  if (e.key !== 'Escape' || !open) return
+  closeTopMenus()
+  open.querySelector('summary')?.focus()
+}
+onMounted(() => {
+  document.addEventListener('click', onTopMenuClick)
+  document.addEventListener('keydown', onTopMenuKey)
+})
+onBeforeUnmount(() => {
+  document.removeEventListener('click', onTopMenuClick)
+  document.removeEventListener('keydown', onTopMenuKey)
+})
 /** How long the pip of something gone to from the tray glints before going: long enough to see where it was. */
 const SHOWN_FOR = 1800
 /** Take someone to something new (from the tray or the palette): to its page, scrolled to its pip. Going there is
@@ -1187,7 +1208,7 @@ const commands = computed<Command[]>(() => {
           <span class="dot" aria-hidden="true" /><span class="wide-only">{{ t('app-update') }} </span>{{ stats.update.version }}
         </a>
         <button
-          v-if="!news.off && unseen.length"
+          v-if="!isNarrow && !news.off && unseen.length"
           type="button"
           class="btn ghost news-btn"
           :title="t('news-button-title', { count: unseen.length })"
@@ -1198,10 +1219,10 @@ const commands = computed<Command[]>(() => {
           <span class="wide-only">{{ t('news-button', { count: unseen.length }) }}</span><span class="narrow-only">{{ formatNumber(unseen.length) }}</span>
         </button>
         <ActivityIndicator v-if="shows('header-activity')" />
-        <ThemeSwitch v-if="shows('header-theme')" />
-        <button v-if="auth.status && !auth.status.signed_in" type="button" class="btn ghost" @click="askToSignIn">{{ t('app-sign-in') }}</button>
+        <ThemeSwitch v-if="!isNarrow && shows('header-theme')" />
+        <button v-if="!isNarrow && auth.status && !auth.status.signed_in" type="button" class="btn ghost" @click="askToSignIn">{{ t('app-sign-in') }}</button>
         <button
-          v-if="archivedCount || view === 'archive'"
+          v-if="!isNarrow && (archivedCount || view === 'archive')"
           type="button"
           class="btn ghost archive-btn"
           :aria-pressed="view === 'archive'"
@@ -1216,7 +1237,7 @@ const commands = computed<Command[]>(() => {
           <span v-if="archivedCount" class="acount">{{ archivedCount > 999 ? '999+' : archivedCount }}</span>
         </button>
         <button
-          v-if="member"
+          v-if="!isNarrow && member"
           type="button"
           class="btn ghost settings-btn"
           :title="t('app-settings')"
@@ -1233,12 +1254,43 @@ const commands = computed<Command[]>(() => {
         <button v-if="shows('header-palette')" type="button" class="btn ghost cmdk" :title="t('app-palette-title', { keys: `${mod}K` })" @click="paletteOpen = true">
           <kbd>{{ mod.replace('+', '') }}</kbd><kbd>K</kbd>
         </button>
-        <template v-if="editor">
-          <button type="button" class="btn import-folder" @click="folderInput?.click()">{{ t('app-import-folder') }}</button>
+        <!-- On a phone, everything above but the activity waits in one menu, so the top bar is a single row. -->
+        <details v-if="isNarrow" class="menu top-more">
+          <summary class="btn ghost" :aria-label="t('app-more')" :title="t('app-more')">
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="currentColor">
+              <circle cx="3" cy="8" r="1.4" /><circle cx="8" cy="8" r="1.4" /><circle cx="13" cy="8" r="1.4" />
+            </svg>
+            <span v-if="!news.off && unseen.length" class="more-pip" aria-hidden="true" />
+          </summary>
+          <div class="menu-items" @click="closeTopMenus()">
+            <button v-if="!news.off && unseen.length" type="button" class="news-item" @click="openNews">
+              <span class="spark" aria-hidden="true">✦</span>{{ t('news-button', { count: unseen.length }) }}
+            </button>
+            <button v-if="member" type="button" @click="openSettings()">{{ t('app-settings') }}</button>
+            <button v-if="archivedCount || view === 'archive'" type="button" @click="setView(view === 'archive' ? 'library' : 'archive')">
+              {{ t('app-archive') }}<span v-if="archivedCount" class="mono count">{{ formatNumber(archivedCount) }}</span>
+            </button>
+            <button v-if="auth.status && !auth.status.signed_in" type="button" @click="askToSignIn">{{ t('app-sign-in') }}</button>
+            <button v-if="editor" type="button" @click="folderInput?.click()">{{ t('app-import-folder') }}</button>
+            <div v-if="shows('header-theme')" class="menu-theme" @click.stop>
+              <span>{{ t('app-theme') }}</span><ThemeSwitch />
+            </div>
+          </div>
+        </details>
+        <div v-if="editor" class="add">
           <button type="button" class="btn primary" @click="fileInput?.click()">
             <span class="wide-only">{{ t('app-add-files') }}</span><span class="narrow-only" aria-hidden="true">{{ t('app-add-files-short') }}</span>
           </button>
-        </template>
+          <details v-if="!isNarrow" class="menu">
+            <summary class="btn primary" :aria-label="t('app-add-more')" :title="t('app-add-more')">
+              <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4" /></svg>
+            </summary>
+            <div class="menu-items end" @click="closeTopMenus()">
+              <button type="button" @click="fileInput?.click()">{{ t('app-add-files') }}</button>
+              <button type="button" @click="folderInput?.click()">{{ t('app-import-folder') }}</button>
+            </div>
+          </details>
+        </div>
         <input ref="fileInput" type="file" multiple hidden @change="onPick" />
         <input ref="folderInput" type="file" webkitdirectory multiple hidden @change="onPick" />
       </div>
@@ -1655,6 +1707,34 @@ const commands = computed<Command[]>(() => {
 .news-btn .spark { color: #f2c55c; }
 .update .dot { flex: none; width: 0.5em; height: 0.5em; border-radius: 50%; background: currentColor; }
 .narrow-only { display: none; }
+/* Add files, with importing a folder beside it under the arrow. */
+.add { display: flex; }
+.add > .btn { border-start-end-radius: 0; border-end-end-radius: 0; }
+.add .menu summary { height: 100%; padding-inline: 0.45em; border-start-start-radius: 0; border-end-start-radius: 0; border-left: 1px solid color-mix(in srgb, var(--bg) 35%, transparent); }
+.add:not(:has(.menu)) > .btn { border-radius: var(--r-chip); }
+.top .menu { position: relative; }
+.top .menu summary { list-style: none; cursor: pointer; }
+.top .menu summary::-webkit-details-marker { display: none; }
+.top .menu-items {
+  position: absolute; top: calc(100% + 4px); right: 0; z-index: 20; min-width: 13rem; padding: 0.3rem;
+  display: flex; flex-direction: column; background: var(--raised); border: 1px solid var(--line);
+  border-radius: var(--r-tile); box-shadow: var(--elev-3); transform-origin: top right;
+}
+.top .menu[open] .menu-items { animation: menu-in var(--dur-3) var(--ease-pop); }
+@keyframes menu-in { from { opacity: 0; scale: 0.95; translate: 0 -4px; } }
+.top .menu-items > button {
+  display: flex; align-items: center; gap: 0.5em; border: 0; background: none; text-align: left; color: inherit;
+  padding: 0.55rem 0.65rem; border-radius: var(--r-chip); cursor: pointer; font-size: var(--step--1);
+  transition: background-color var(--dur-1);
+}
+.top .menu-items > button:hover { background: var(--panel); }
+.top .menu-items .count { margin-left: auto; color: var(--faint); }
+.top .menu-items .news-item { font-weight: 600; color: color-mix(in srgb, #f2c55c 65%, var(--text)); }
+.top .menu-items .news-item .spark { color: #f2c55c; }
+.menu-theme { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.35rem 0.65rem; font-size: var(--step--1); border-top: 1px solid var(--line); margin-top: 0.25rem; }
+.top-more summary { position: relative; padding-inline: 0.55em; color: var(--muted); }
+/* Something new is waiting in the menu: the gold of the pips it leads to. */
+.more-pip { position: absolute; top: 0.3em; right: 0.3em; width: 7px; height: 7px; border-radius: 50%; background: #f2c55c; box-shadow: 0 0 0 2px var(--panel); }
 
 .tokenbar { grid-area: token; display: flex; gap: 0.75rem; align-items: center; padding: 0.6rem 1rem; background: var(--raised); font-size: var(--step--1); }
 .tokenbar .field { max-width: 320px; }
@@ -1770,7 +1850,7 @@ const commands = computed<Command[]>(() => {
   .brand span { display: inline; }
   .views { margin-left: auto; }
   .actions { margin-left: 0; }
-  .import-folder, .cmdk { display: none; }
+  .cmdk { display: none; }
   .side {
     position: fixed; inset: 0 auto 0 0; z-index: 12; width: min(320px, 86vw);
     background: var(--panel); transform: translateX(-102%); transition: transform 0.18s ease-out;
@@ -1781,7 +1861,9 @@ const commands = computed<Command[]>(() => {
   .filters-toggle { display: inline-flex; }
   .main { padding: 0 0.75rem 6rem; }
   .bar { margin-inline: -0.75rem; padding-inline: 0.75rem; }
-  .bar { flex-wrap: wrap; gap: 0.5rem; }
+  .bar { flex-wrap: wrap; gap: 0.4rem; }
+  /* The bar's buttons stay one row on a phone: Select keeps its icon, sorting its menu. */
+  .select-btn span { display: none; }
   .active { order: 3; flex-basis: 100%; }
   .sort { margin-left: auto; }
   .grid { grid-template-columns: repeat(auto-fill, minmax(min(var(--tile), 42vw), 1fr)); gap: 0.9rem 0.7rem; }

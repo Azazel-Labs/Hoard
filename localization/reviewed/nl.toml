@@ -692,6 +692,10 @@ translation = "Bestanden toevoegen"
 source = "Add"
 translation = "Toevoegen"
 
+[messages.app-add-more]
+source = "More ways to add"
+translation = "Meer manieren om toe te voegen"
+
 [messages.app-alt-leave-out]
 source = "Alt-click to leave it out"
 translation = "Alt-klik om het weg te laten"
@@ -1203,6 +1207,10 @@ translation = "Bibliotheek"
 [messages.app-loading-more]
 source = "Loading more"
 translation = "Meer laden"
+
+[messages.app-more]
+source = "More"
+translation = "Meer"
 
 [messages.app-music]
 source = "Music"

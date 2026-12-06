@@ -780,6 +780,10 @@ app-import-folder = Import folder
 app-add-files = Add files
 # The add files button on narrow screens.
 app-add-files-short = Add
+# The arrow beside Add files, opening the other ways to add (importing a folder).
+app-add-more = More ways to add
+# A phone's top bar menu, holding what's new, Settings, the archive and signing in.
+app-more = More
 # Asked when a dropped folder holds several packs. The folder's name goes between app-split-before and app-split-after.
 app-split-label = How to import this folder
 app-split-before = { "" }

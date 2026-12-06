@@ -692,6 +692,10 @@ translation = "Dosya ekle"
 source = "Add"
 translation = "Ekle"
 
+[messages.app-add-more]
+source = "More ways to add"
+translation = "Diğer ekleme yolları"
+
 [messages.app-alt-leave-out]
 source = "Alt-click to leave it out"
 translation = "Hariç tutmak için Alt-tıklayın"
@@ -1171,6 +1175,10 @@ translation = "Kütüphane"
 [messages.app-loading-more]
 source = "Loading more"
 translation = "Daha fazlası yükleniyor"
+
+[messages.app-more]
+source = "More"
+translation = "Daha fazla"
 
 [messages.app-music]
 source = "Music"

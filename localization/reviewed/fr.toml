@@ -692,6 +692,10 @@ translation = "Ajouter des fichiers"
 source = "Add"
 translation = "Ajouter"
 
+[messages.app-add-more]
+source = "More ways to add"
+translation = "Autres façons d'ajouter"
+
 [messages.app-alt-leave-out]
 source = "Alt-click to leave it out"
 translation = "Alt-clic pour l’exclure"
@@ -1211,6 +1215,10 @@ translation = "Bibliothèque"
 [messages.app-loading-more]
 source = "Loading more"
 translation = "Chargement de la suite"
+
+[messages.app-more]
+source = "More"
+translation = "Plus"
 
 [messages.app-music]
 source = "Music"

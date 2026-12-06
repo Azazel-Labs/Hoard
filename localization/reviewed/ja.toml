@@ -692,6 +692,10 @@ translation = "ファイルを追加"
 source = "Add"
 translation = "追加"
 
+[messages.app-add-more]
+source = "More ways to add"
+translation = "その他の追加方法"
+
 [messages.app-alt-leave-out]
 source = "Alt-click to leave it out"
 translation = "Alt+クリックで除外"
@@ -1167,6 +1171,10 @@ translation = "ライブラリ"
 [messages.app-loading-more]
 source = "Loading more"
 translation = "さらに読み込み中"
+
+[messages.app-more]
+source = "More"
+translation = "その他"
 
 [messages.app-music]
 source = "Music"

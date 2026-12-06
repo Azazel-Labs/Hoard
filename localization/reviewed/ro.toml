@@ -692,6 +692,10 @@ translation = "Adăugați fișiere"
 source = "Add"
 translation = "Adăugați"
 
+[messages.app-add-more]
+source = "More ways to add"
+translation = "Alte moduri de adăugare"
+
 [messages.app-alt-leave-out]
 source = "Alt-click to leave it out"
 translation = "Alt-clic pentru a-l omite"
@@ -1227,6 +1231,10 @@ translation = "Bibliotecă"
 [messages.app-loading-more]
 source = "Loading more"
 translation = "Se încarcă mai multe"
+
+[messages.app-more]
+source = "More"
+translation = "Mai multe"
 
 [messages.app-music]
 source = "Music"

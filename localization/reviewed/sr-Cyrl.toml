@@ -692,6 +692,10 @@ translation = "Додај датотеке"
 source = "Add"
 translation = "Додај"
 
+[messages.app-add-more]
+source = "More ways to add"
+translation = "Други начини додавања"
+
 [messages.app-alt-leave-out]
 source = "Alt-click to leave it out"
 translation = "Alt-клик да изоставите"
@@ -1207,6 +1211,10 @@ translation = "Библиотека"
 [messages.app-loading-more]
 source = "Loading more"
 translation = "Учитавање још"
+
+[messages.app-more]
+source = "More"
+translation = "Још"
 
 [messages.app-music]
 source = "Music"

@@ -692,6 +692,10 @@ translation = "Afegeix fitxers"
 source = "Add"
 translation = "Afegeix"
 
+[messages.app-add-more]
+source = "More ways to add"
+translation = "Més maneres d'afegir"
+
 [messages.app-alt-leave-out]
 source = "Alt-click to leave it out"
 translation = "Alt+clic per excloure-ho"
@@ -1203,6 +1207,10 @@ translation = "Biblioteca"
 [messages.app-loading-more]
 source = "Loading more"
 translation = "S'està carregant més"
+
+[messages.app-more]
+source = "More"
+translation = "Més"
 
 [messages.app-music]
 source = "Music"

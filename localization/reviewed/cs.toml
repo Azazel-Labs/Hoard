@@ -692,6 +692,10 @@ translation = "Přidat soubory"
 source = "Add"
 translation = "Přidat"
 
+[messages.app-add-more]
+source = "More ways to add"
+translation = "Další způsoby přidání"
+
 [messages.app-alt-leave-out]
 source = "Alt-click to leave it out"
 translation = "Alt+kliknutím vynecháte"
@@ -1222,6 +1226,10 @@ translation = "Knihovna"
 [messages.app-loading-more]
 source = "Loading more"
 translation = "Načítám další"
+
+[messages.app-more]
+source = "More"
+translation = "Další"
 
 [messages.app-music]
 source = "Music"

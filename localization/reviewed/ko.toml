@@ -692,6 +692,10 @@ translation = "파일 추가"
 source = "Add"
 translation = "추가"
 
+[messages.app-add-more]
+source = "More ways to add"
+translation = "다른 추가 방법"
+
 [messages.app-alt-leave-out]
 source = "Alt-click to leave it out"
 translation = "Alt-클릭하면 제외"
@@ -1167,6 +1171,10 @@ translation = "라이브러리"
 [messages.app-loading-more]
 source = "Loading more"
 translation = "더 불러오는 중"
+
+[messages.app-more]
+source = "More"
+translation = "더 보기"
 
 [messages.app-music]
 source = "Music"

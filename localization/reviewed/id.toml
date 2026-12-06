@@ -692,6 +692,10 @@ translation = "Tambah berkas"
 source = "Add"
 translation = "Tambah"
 
+[messages.app-add-more]
+source = "More ways to add"
+translation = "Cara lain untuk menambahkan"
+
 [messages.app-alt-leave-out]
 source = "Alt-click to leave it out"
 translation = "Alt-klik untuk mengabaikannya"
@@ -1179,6 +1183,10 @@ translation = "Pustaka"
 [messages.app-loading-more]
 source = "Loading more"
 translation = "Memuat lebih banyak"
+
+[messages.app-more]
+source = "More"
+translation = "Lainnya"
 
 [messages.app-music]
 source = "Music"

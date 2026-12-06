@@ -692,6 +692,10 @@ translation = "添加文件"
 source = "Add"
 translation = "添加"
 
+[messages.app-add-more]
+source = "More ways to add"
+translation = "更多添加方式"
+
 [messages.app-alt-leave-out]
 source = "Alt-click to leave it out"
 translation = "Alt+点击可排除"
@@ -1170,6 +1174,10 @@ translation = "资源库"
 [messages.app-loading-more]
 source = "Loading more"
 translation = "正在加载更多"
+
+[messages.app-more]
+source = "More"
+translation = "更多"
 
 [messages.app-music]
 source = "Music"

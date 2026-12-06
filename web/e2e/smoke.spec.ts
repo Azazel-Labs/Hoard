@@ -102,6 +102,10 @@ test.describe('dark mode', () => {
   })
 
   test('the theme buttons switch between light, dark and the system', async ({ page }) => {
+    // Left out of the top bar until it's asked for.
+    await page.goto('/#settings/appearance')
+    await expect(page.getByRole('group', { name: 'Theme' })).toHaveCount(0)
+    await page.getByRole('checkbox', { name: 'Light and dark switch' }).check()
     await page.goto('/#packs')
     const theme = page.getByRole('group', { name: 'Theme' })
     const html = page.locator('html')

@@ -3,8 +3,8 @@
 // opens the full-screen viewer. The scene itself is ModelStage, shared with that viewer; it brings three.js, so it
 // loads the first time a model is shown, behind the same "Loading" as the model. For a signed-in account, once the
 // model and its textures are up, its picture becomes the asset's thumbnail when that improves on the one it has.
-import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import type { Asset, ThumbUpload } from '../api'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { thumbUrl, type Asset, type ThumbUpload } from '../api'
 import { drawThumb, wantsBrowserThumb } from '../browserThumbs'
 import { t } from '../i18n'
 import type { ModelStage, StageInfo } from '../modelStage'
@@ -22,6 +22,8 @@ const activeClip = ref('')
 /** For an animation: the character it plays on, when the person picked one of several. */
 const on = ref('')
 let stage: ModelStage | null = null
+/** The thumbnail, shown while the model loads (and if it can't), so the panel never opens on an empty box. */
+const poster = computed(() => (props.asset.has_thumb ? thumbUrl(props.asset) : ''))
 
 async function setup() {
   teardown()
@@ -94,8 +96,9 @@ onBeforeUnmount(teardown)
 <template>
   <div class="mv">
     <div ref="host" class="canvas checker" @dblclick="emit('expand')" />
-    <p v-if="status === 'loading'" class="overlay">{{ t('model-loading') }}</p>
-    <p v-else-if="status === 'error'" class="overlay err">{{ t('model-preview-failed', { error }) }}</p>
+    <Transition name="poster"><img v-if="poster && status !== 'ready'" :key="poster" class="poster" :src="poster" alt="" /></Transition>
+    <p v-if="status === 'loading'" class="overlay" :class="{ corner: poster }">{{ t('model-loading') }}</p>
+    <p v-else-if="status === 'error'" class="overlay err" :class="{ corner: poster }">{{ t('model-preview-failed', { error }) }}</p>
     <button type="button" class="expand" :title="t('model-full-screen')" :aria-label="t('model-open-full-screen')" @click="emit('expand')">
       <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
     </button>
@@ -145,6 +148,18 @@ onBeforeUnmount(teardown)
 .canvas :deep(canvas) { display: block; width: 100%; height: 100%; }
 .overlay { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: var(--muted); font-size: var(--step--1); padding: 1rem; text-align: center; pointer-events: none; }
 .err { color: var(--danger); }
+/* The asset's thumbnail holds the place until the live view has something to show, then fades into it. */
+.poster {
+  position: absolute; inset: 1px; width: calc(100% - 2px); height: calc(100% - 2px); object-fit: contain; padding: 6%;
+  border-radius: var(--r-tile); pointer-events: none;
+}
+.poster-leave-active { transition: opacity var(--dur-3) var(--ease-out); }
+.poster-leave-to { opacity: 0; }
+/* With a picture showing, "Loading" steps down to a quiet note in the corner. */
+.overlay.corner {
+  inset: 0.5rem auto auto 0.5rem; display: block; padding: 0.15rem 0.5rem; border-radius: var(--r-chip);
+  background: color-mix(in srgb, var(--panel) 85%, transparent); font-size: 0.72rem;
+}
 .expand {
   position: absolute; top: 0.5rem; right: 0.5rem; display: grid; place-items: center; width: 1.9rem; height: 1.9rem;
   border: 1px solid var(--line); border-radius: var(--r-chip); background: var(--panel); color: var(--muted); cursor: pointer;

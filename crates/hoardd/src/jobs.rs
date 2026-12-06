@@ -48,7 +48,8 @@ pub(crate) const MEASURE: &str = "measure_models";
 pub(crate) const URGENT: &[&str] = &[INGEST, SCAN, RELOCATE];
 /// Work nobody is waiting on, run after everything else: the AI's tags, search, "more like this", store pages, models'
 /// sizes. It never has every worker at once, and stops partway when asked (see [`stop`]).
-pub(crate) const BACKGROUND: &[&str] = &[LLM_TAG, LOOKS, SOUNDS, EMBED, HEAR, STORE_LOOKUP, MEASURE];
+pub(crate) const BACKGROUND: &[&str] =
+    &[LLM_TAG, LOOKS, SOUNDS, EMBED, HEAR, STORE_LOOKUP, MEASURE, crate::api::placement::JOB];
 
 /// The running background jobs, by id, with what stops each.
 static STOPPERS: LazyLock<Mutex<HashMap<i64, Arc<tokio::sync::Notify>>>> = LazyLock::new(Default::default);
@@ -123,6 +124,7 @@ pub(crate) fn job_label(kind: &str, pack: Option<&str>) -> String {
         READ_FILES => tr!("server-job-read-files", pack = pack),
         STORE_LOOKUP => tr!("server-job-store-lookup"),
         MEASURE => tr!("server-job-measure", pack = pack),
+        crate::api::placement::JOB => tr!("server-job-placement"),
         other => format!("{other} {pack}"),
     }
 }
@@ -217,6 +219,7 @@ async fn run(state: &AppState, job: db::JobRow) {
             READ_FILES => read_files(state, &pack_id).await,
             STORE_LOOKUP => crate::store_lookup::run(state, &activity).await,
             MEASURE => measure_models(state, &pack_id, &job.payload).await,
+            crate::api::placement::JOB => crate::api::placement::run_job(state, job.pack_id.as_deref()).await,
             other => Err(anyhow::anyhow!("unknown job kind {other}")),
         }
     };
@@ -307,6 +310,7 @@ fn static_kind(kind: &str) -> &'static str {
         READ_FILES,
         STORE_LOOKUP,
         MEASURE,
+        crate::api::placement::JOB,
     ]
     .into_iter()
     .find(|k| *k == kind)

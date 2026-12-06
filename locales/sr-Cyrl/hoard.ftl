@@ -435,6 +435,7 @@ server-job-hear = Учење како звуци звуче
 server-job-materials = Тражење материјала: { $pack }
 server-job-read-files = Читање датотека: { $pack }
 server-job-measure = Мерење модела: { $pack }
+server-job-placement = Израчунава се како модели стоје
 server-job-store-lookup = Тражење странице у продавници
 server-maintenance-backup = Направи резервну копију базе
 server-maintenance-backup-blurb = Доследна копија базе података (пакети, ознаке, белешке, колекције и Подешавања) у фасцикли backups поред ње. Датотеке библиотеке нису у њој: оне се никад не мењају кад се сачувају, па их свака синхронизација датотека чува.
@@ -4311,3 +4312,59 @@ news-model-fronts-title = Модели спреда
 news-model-fronts-body = Дугме изнад библиотеке приказује сваки модел са стране постављене као предња, па се онај окренут погрешно одмах види.
 news-hoardignore-title = Изоставите датотеке из пакета
 news-hoardignore-body = Ставите датотеку .hoardignore у фасциклу пакета, написану као .gitignore, и Hoard ће изоставити из библиотеке датотеке које она наводи. Оне остају где јесу.
+observations-heading = Сазнато током коришћења
+observations-what = Шта су агенти и људи сазнали користећи овај ресурс, сачувано за следећег. Колико је нешто сигурно зависи од тога колико њих је рекло исто.
+observations-everywhere = свуда
+observations-agree =
+    { $count ->
+        [one] { $count } је ово рекао
+       *[other] { $count } је ово рекло
+    }
+observations-disagree =
+    { $count ->
+        [one] { $count } је рекао друго
+       *[other] { $count } је рекло друго
+    }
+observations-others = речено је и: { $values }
+observations-all =
+    { $count ->
+        [one] { $count } запажање
+       *[other] Сва запажања: { $count }
+    }
+observations-retract = Повуци
+observations-retract-title = Повуци: остаје на списку, означено као повучено, и не рачуна се у оно што се зна
+observations-retracted = повучено
+observations-promote = Претвори у поље
+observations-promote-title = Постави сопствено поље ресурса „{ $key }” на ово
+observations-promoted = { $key } је сада { $value }
+observations-load-failed = Није могуће учитати сазнато: { $error }
+observations-failed = Није могуће изменити: { $error }
+observations-evidence = Доказ:
+error-observation-key = Запажању је потребан кључ, нпр. „pivot” или „clearance_m”.
+error-observation-value = Запажању је потребна вредност од највише { $most } знакова као JSON.
+error-observation-not-found = Овај ресурс нема запажање { $id }.
+news-observations-title = Агенти памте шта науче
+news-observations-body = Кад агент користећи ресурс нешто сазна (где му је тачка ослонца, колико му простора треба, да мора да стоји уз зид), може то да запише преко MCP-а, а следећи агент то види уз ресурс. Страница сваког ресурса их приказује под „Сазнато током коришћења”.
+placement-heading = Постављање
+placement-what = На чему стоји и шта се може ставити на њега, изведено из облика за агенте који слажу сцене. Они то исправљају и записују колико му простора треба, као запажања.
+placement-working = Израчунава се…
+placement-failed = Није могуће израчунати како стоји: { $error }
+placement-footprint = Отисак
+placement-contact = места додира са подом: { $count }
+placement-pivot = његово исходиште је { $height } изнад најниже тачке
+placement-clearance = Потребан простор
+placement-side-front = напред
+placement-side-back = позади
+placement-side-left = лево
+placement-side-right = десно
+placement-side-top = изнад
+placement-surfaces = Површине које могу да држе ствари
+placement-surface-size = { $width } × { $depth }
+placement-surface-height = на висини { $height }
+placement-clear-above = { $height } слободно изнад
+placement-open-above = слободно изнад
+placement-not-usable = не може ништа да држи
+placement-corrected = исправљено
+placement-none = Нема равног места окренутог нагоре.
+news-placement-title = На чему модел стоји и шта стоји на њему
+news-placement-body = Hoard израчунава отисак модела и равна места која могу да држе мање ствари (њихову висину, употребљиву величину и простор изнад) за агенте који слажу сцене, преко MCP-а алатом get_placement и на страници модела под Постављање. Агенти то исправљају и записују колико простора моделу треба, као запажања.

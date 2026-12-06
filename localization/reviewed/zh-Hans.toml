@@ -4933,6 +4933,18 @@ translation = "无法连接到提供方的用户信息地址"
 source = "Say which claim holds the person's name"
 translation = "请指明哪个 claim 保存用户的名称"
 
+[messages.error-observation-key]
+source = "An observation needs a key, such as “pivot” or “clearance_m”."
+translation = "观察需要一个键，例如“pivot”或“clearance_m”。"
+
+[messages.error-observation-not-found]
+source = "There’s no observation { $id } on this asset."
+translation = "此资源没有观察 { $id }。"
+
+[messages.error-observation-value]
+source = "An observation needs a value, at most { $most } characters as JSON."
+translation = "观察需要一个值，JSON 形式最多 { $most } 个字符。"
+
 [messages.error-only-images-resize]
 source = "only images can be resized"
 translation = "只有图片可以调整大小"
@@ -8459,6 +8471,14 @@ translation = "动画运动轨迹"
 source = "Nothing new to find right now."
 translation = "暂时没有新功能可看。"
 
+[messages.news-observations-body]
+source = "When an agent finds something out using an asset (where its pivot is, how much room it needs, that it must stand against a wall), it can write it down over MCP, and the next agent sees it with the asset. Each asset’s page lists them under “Learned while using it”."
+translation = "智能体在使用资源时发现了什么（枢轴在哪、需要多少空间、必须靠墙放），都可以通过 MCP 记下来，下一个智能体会随资源一起看到。每个资源的页面在“使用中了解到的”中列出它们。"
+
+[messages.news-observations-title]
+source = "Agents remember what they learn"
+translation = "智能体会记住学到的东西"
+
 [messages.news-pack-cards-body]
 source = "The packs page shows each pack as a card with a big cover and a bar of what it holds, kind by kind. A pack shows its status only while it isn’t ready, and the filters fit on one row, behind Filters on a phone."
 translation = "资源包页面将每个资源包显示为一张卡片，带有大封面和按类型显示内容的条形图。资源包只在尚未就绪时显示状态，筛选器排成一行（手机上收在“筛选”按钮后）。"
@@ -8486,6 +8506,14 @@ translation = """
         [1] Hoard 新功能
        *[other] 这里有 { $count } 项新功能
     }"""
+
+[messages.news-placement-body]
+source = "Hoard works out a model’s footprint and the flat places that could hold smaller things (their height, usable size and the room above) for agents laying out scenes, over MCP with get_placement and on a model’s page under Placement. Agents correct it, and write down how much room a model needs, as observations."
+translation = "Hoard 为布置场景的智能体算出模型的占地，以及能放较小物件的平面（高度、可用尺寸和上方空间），可通过 MCP 的 get_placement 获取，也显示在模型页面的“摆放”下。智能体会以观察记录的形式修正，并记下模型需要多少空间。"
+
+[messages.news-placement-title]
+source = "What a model stands on, and what stands on it"
+translation = "模型放在什么上，什么能放在它上面"
 
 [messages.news-point-out]
 source = "Point out new things again"
@@ -8675,6 +8703,82 @@ translation = """
 [messages.news-unreal-epic-install-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
+
+[messages.observations-agree]
+source = """
+{ $count ->
+        [one] { $count } said this
+       *[other] { $count } said this
+    }"""
+translation = "{ $count } 条相同"
+
+[messages.observations-all]
+source = """
+{ $count ->
+        [one] { $count } observation
+       *[other] All { $count } observations
+    }"""
+translation = "全部 { $count } 条"
+
+[messages.observations-disagree]
+source = """
+{ $count ->
+        [one] { $count } said otherwise
+       *[other] { $count } said otherwise
+    }"""
+translation = "{ $count } 条不同"
+
+[messages.observations-everywhere]
+source = "everywhere"
+translation = "所有地方"
+
+[messages.observations-evidence]
+source = "Evidence:"
+translation = "依据："
+
+[messages.observations-failed]
+source = "Couldn’t change it: { $error }"
+translation = "无法更改：{ $error }"
+
+[messages.observations-heading]
+source = "Learned while using it"
+translation = "使用中了解到的"
+
+[messages.observations-load-failed]
+source = "Couldn’t load what was learned: { $error }"
+translation = "无法加载了解到的内容：{ $error }"
+
+[messages.observations-others]
+source = "also said: { $values }"
+translation = "也有人说：{ $values }"
+
+[messages.observations-promote]
+source = "Make it a field"
+translation = "设为字段"
+
+[messages.observations-promote-title]
+source = "Set the asset’s own “{ $key }” field to this"
+translation = "将资源的“{ $key }”字段设为此值"
+
+[messages.observations-promoted]
+source = "{ $key } is now { $value }"
+translation = "{ $key } 现在是 { $value }"
+
+[messages.observations-retract]
+source = "Retract"
+translation = "撤回"
+
+[messages.observations-retract-title]
+source = "Take it back: it stays listed, marked retracted, and is left out of what’s known"
+translation = "撤回：仍保留在列表中并标记为已撤回，不再计入已知信息"
+
+[messages.observations-retracted]
+source = "retracted"
+translation = "已撤回"
+
+[messages.observations-what]
+source = "What agents and people found out using this asset, kept for the next one. How sure each is comes from how many said the same."
+translation = "智能体和人在使用此资源时发现的情况，留给下一位。每条有多可靠，看有多少人说了同样的话。"
 
 [messages.pack-cover-next]
 source = "Next picture"
@@ -9670,6 +9774,90 @@ translation = "外观 颜色 appearance color"
 source = "Command palette"
 translation = "命令面板"
 
+[messages.placement-clear-above]
+source = "{ $height } clear above"
+translation = "上方净空 { $height }"
+
+[messages.placement-clearance]
+source = "Room needed"
+translation = "所需空间"
+
+[messages.placement-contact]
+source = "places touching the floor: { $count }"
+translation = "接触地面处：{ $count }"
+
+[messages.placement-corrected]
+source = "corrected"
+translation = "已修正"
+
+[messages.placement-failed]
+source = "Couldn’t work out where it stands: { $error }"
+translation = "无法算出它怎么放：{ $error }"
+
+[messages.placement-footprint]
+source = "Footprint"
+translation = "占地"
+
+[messages.placement-heading]
+source = "Placement"
+translation = "摆放"
+
+[messages.placement-none]
+source = "No flat place facing up."
+translation = "没有朝上的平面。"
+
+[messages.placement-not-usable]
+source = "can’t hold anything"
+translation = "放不了东西"
+
+[messages.placement-open-above]
+source = "open above"
+translation = "上方敞开"
+
+[messages.placement-pivot]
+source = "its origin is { $height } above its lowest point"
+translation = "原点比最低点高 { $height }"
+
+[messages.placement-side-back]
+source = "back"
+translation = "后"
+
+[messages.placement-side-front]
+source = "front"
+translation = "前"
+
+[messages.placement-side-left]
+source = "left"
+translation = "左"
+
+[messages.placement-side-right]
+source = "right"
+translation = "右"
+
+[messages.placement-side-top]
+source = "above"
+translation = "上方"
+
+[messages.placement-surface-height]
+source = "{ $height } up"
+translation = "高 { $height }"
+
+[messages.placement-surface-size]
+source = "{ $width } × { $depth }"
+translation = "{ $width } × { $depth }"
+
+[messages.placement-surfaces]
+source = "Surfaces that could hold things"
+translation = "可以放东西的面"
+
+[messages.placement-what]
+source = "Where it stands and what can stand on it, worked out from its shape for agents laying out scenes. They correct it, and write down how much room it needs, as observations."
+translation = "它怎么放、上面能放什么，由形状算出，供布置场景的智能体使用。它们会以观察记录的形式修正，并记下它周围需要多少空间。"
+
+[messages.placement-working]
+source = "Working it out…"
+translation = "正在计算…"
+
 [messages.profiler]
 source = "Profiler"
 translation = "性能分析器"
@@ -10239,6 +10427,10 @@ translation = "正在查找 { $pack } 中的材质"
 [messages.server-job-measure]
 source = "Measuring the models in { $pack }"
 translation = "正在测量 { $pack } 的模型"
+
+[messages.server-job-placement]
+source = "Working out where models stand"
+translation = "正在计算模型的摆放方式"
 
 [messages.server-job-read-files]
 source = "Reading the files of { $pack }"

@@ -4930,6 +4930,18 @@ translation = "không thể kết nối tới địa chỉ thông tin người d
 source = "Say which claim holds the person's name"
 translation = "Hãy cho biết claim nào chứa tên của người dùng"
 
+[messages.error-observation-key]
+source = "An observation needs a key, such as “pivot” or “clearance_m”."
+translation = "Quan sát cần có khóa, chẳng hạn “pivot” hoặc “clearance_m”."
+
+[messages.error-observation-not-found]
+source = "There’s no observation { $id } on this asset."
+translation = "Tài nguyên này không có quan sát { $id }."
+
+[messages.error-observation-value]
+source = "An observation needs a value, at most { $most } characters as JSON."
+translation = "Quan sát cần có giá trị, tối đa { $most } ký tự dạng JSON."
+
 [messages.error-only-images-resize]
 source = "only images can be resized"
 translation = "chỉ có thể đổi kích thước hình ảnh"
@@ -8445,6 +8457,14 @@ translation = "Vệt chuyển động trên hoạt ảnh"
 source = "Nothing new to find right now."
 translation = "Hiện chưa có gì mới để khám phá."
 
+[messages.news-observations-body]
+source = "When an agent finds something out using an asset (where its pivot is, how much room it needs, that it must stand against a wall), it can write it down over MCP, and the next agent sees it with the asset. Each asset’s page lists them under “Learned while using it”."
+translation = "Khi tác tử tìm ra điều gì đó lúc dùng một tài nguyên (điểm xoay ở đâu, cần bao nhiêu chỗ, phải đặt sát tường), nó có thể ghi lại qua MCP, và tác tử tiếp theo sẽ thấy cùng với tài nguyên. Trang của mỗi tài nguyên liệt kê chúng trong “Điều học được khi dùng”."
+
+[messages.news-observations-title]
+source = "Agents remember what they learn"
+translation = "Tác tử nhớ những gì đã học"
+
 [messages.news-pack-cards-body]
 source = "The packs page shows each pack as a card with a big cover and a bar of what it holds, kind by kind. A pack shows its status only while it isn’t ready, and the filters fit on one row, behind Filters on a phone."
 translation = "Trang gói hiển thị mỗi gói thành một thẻ có ảnh bìa lớn và thanh cho biết bên trong có gì, theo từng loại. Gói chỉ hiện trạng thái khi chưa sẵn sàng, và bộ lọc nằm gọn trên một hàng, sau nút Bộ lọc trên điện thoại."
@@ -8472,6 +8492,14 @@ translation = """
         [1] Mới trong Hoard
        *[other] { $count } điều mới ở đây
     }"""
+
+[messages.news-placement-body]
+source = "Hoard works out a model’s footprint and the flat places that could hold smaller things (their height, usable size and the room above) for agents laying out scenes, over MCP with get_placement and on a model’s page under Placement. Agents correct it, and write down how much room a model needs, as observations."
+translation = "Hoard tính diện tích chân đế của mô hình và các chỗ phẳng có thể đặt đồ nhỏ hơn (độ cao, kích thước dùng được và khoảng trống phía trên) cho các tác tử dựng cảnh, qua MCP với get_placement và trên trang của mô hình ở mục Sắp đặt. Các tác tử sửa lại và ghi lại mô hình cần bao nhiêu chỗ trống, dưới dạng quan sát."
+
+[messages.news-placement-title]
+source = "What a model stands on, and what stands on it"
+translation = "Mô hình đứng trên gì, và gì đứng trên nó"
 
 [messages.news-point-out]
 source = "Point out new things again"
@@ -8661,6 +8689,82 @@ Kết nối Epic tại Thêm gói → Fab. Chế độ tự động tải trình
 [messages.news-unreal-epic-install-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
+
+[messages.observations-agree]
+source = """
+{ $count ->
+        [one] { $count } said this
+       *[other] { $count } said this
+    }"""
+translation = "{ $count } nói giống"
+
+[messages.observations-all]
+source = """
+{ $count ->
+        [one] { $count } observation
+       *[other] All { $count } observations
+    }"""
+translation = "Tất cả { $count } quan sát"
+
+[messages.observations-disagree]
+source = """
+{ $count ->
+        [one] { $count } said otherwise
+       *[other] { $count } said otherwise
+    }"""
+translation = "{ $count } nói khác"
+
+[messages.observations-everywhere]
+source = "everywhere"
+translation = "mọi nơi"
+
+[messages.observations-evidence]
+source = "Evidence:"
+translation = "Bằng chứng:"
+
+[messages.observations-failed]
+source = "Couldn’t change it: { $error }"
+translation = "Không đổi được: { $error }"
+
+[messages.observations-heading]
+source = "Learned while using it"
+translation = "Điều học được khi dùng"
+
+[messages.observations-load-failed]
+source = "Couldn’t load what was learned: { $error }"
+translation = "Không tải được điều đã học: { $error }"
+
+[messages.observations-others]
+source = "also said: { $values }"
+translation = "cũng được nói: { $values }"
+
+[messages.observations-promote]
+source = "Make it a field"
+translation = "Đặt thành trường"
+
+[messages.observations-promote-title]
+source = "Set the asset’s own “{ $key }” field to this"
+translation = "Đặt trường “{ $key }” của tài nguyên thành giá trị này"
+
+[messages.observations-promoted]
+source = "{ $key } is now { $value }"
+translation = "{ $key } giờ là { $value }"
+
+[messages.observations-retract]
+source = "Retract"
+translation = "Rút lại"
+
+[messages.observations-retract-title]
+source = "Take it back: it stays listed, marked retracted, and is left out of what’s known"
+translation = "Rút lại: vẫn nằm trong danh sách, được đánh dấu đã rút lại, và không còn tính vào điều đã biết"
+
+[messages.observations-retracted]
+source = "retracted"
+translation = "đã rút lại"
+
+[messages.observations-what]
+source = "What agents and people found out using this asset, kept for the next one. How sure each is comes from how many said the same."
+translation = "Những gì tác tử và con người tìm ra khi dùng tài nguyên này, giữ lại cho người sau. Mức chắc chắn của mỗi điều tùy vào số người nói giống nhau."
 
 [messages.pack-cover-next]
 source = "Next picture"
@@ -9656,6 +9760,90 @@ translation = "giao diện màu appearance color"
 source = "Command palette"
 translation = "Bảng lệnh"
 
+[messages.placement-clear-above]
+source = "{ $height } clear above"
+translation = "trống { $height } phía trên"
+
+[messages.placement-clearance]
+source = "Room needed"
+translation = "Khoảng trống cần"
+
+[messages.placement-contact]
+source = "places touching the floor: { $count }"
+translation = "chỗ chạm sàn: { $count }"
+
+[messages.placement-corrected]
+source = "corrected"
+translation = "đã sửa"
+
+[messages.placement-failed]
+source = "Couldn’t work out where it stands: { $error }"
+translation = "Không tính được cách nó đứng: { $error }"
+
+[messages.placement-footprint]
+source = "Footprint"
+translation = "Diện tích chân đế"
+
+[messages.placement-heading]
+source = "Placement"
+translation = "Sắp đặt"
+
+[messages.placement-none]
+source = "No flat place facing up."
+translation = "Không có chỗ phẳng nào hướng lên."
+
+[messages.placement-not-usable]
+source = "can’t hold anything"
+translation = "không đặt được gì"
+
+[messages.placement-open-above]
+source = "open above"
+translation = "phía trên thông thoáng"
+
+[messages.placement-pivot]
+source = "its origin is { $height } above its lowest point"
+translation = "gốc toạ độ cao hơn điểm thấp nhất { $height }"
+
+[messages.placement-side-back]
+source = "back"
+translation = "sau"
+
+[messages.placement-side-front]
+source = "front"
+translation = "trước"
+
+[messages.placement-side-left]
+source = "left"
+translation = "trái"
+
+[messages.placement-side-right]
+source = "right"
+translation = "phải"
+
+[messages.placement-side-top]
+source = "above"
+translation = "phía trên"
+
+[messages.placement-surface-height]
+source = "{ $height } up"
+translation = "cao { $height }"
+
+[messages.placement-surface-size]
+source = "{ $width } × { $depth }"
+translation = "{ $width } × { $depth }"
+
+[messages.placement-surfaces]
+source = "Surfaces that could hold things"
+translation = "Bề mặt có thể đặt đồ"
+
+[messages.placement-what]
+source = "Where it stands and what can stand on it, worked out from its shape for agents laying out scenes. They correct it, and write down how much room it needs, as observations."
+translation = "Nó đứng thế nào và có thể đặt gì lên trên, được tính từ hình dạng cho các tác tử dựng cảnh. Họ sửa lại và ghi lại nó cần bao nhiêu chỗ trống, dưới dạng quan sát."
+
+[messages.placement-working]
+source = "Working it out…"
+translation = "Đang tính…"
+
 [messages.profiler]
 source = "Profiler"
 translation = "Trình phân tích hiệu năng"
@@ -10225,6 +10413,10 @@ translation = "Đang tìm vật liệu trong { $pack }"
 [messages.server-job-measure]
 source = "Measuring the models in { $pack }"
 translation = "Đang đo các mô hình của { $pack }"
+
+[messages.server-job-placement]
+source = "Working out where models stand"
+translation = "Đang tính vị trí đặt của các mô hình"
 
 [messages.server-job-read-files]
 source = "Reading the files of { $pack }"

@@ -218,17 +218,41 @@ pub(super) async fn search_call(state: &AppState, name: &str, args: &Value, base
         collection: str_arg(args, "collection"),
         unit: str_arg(args, "unit"),
         roles: str_list(args, "roles").iter().map(|r| r.trim().to_lowercase()).filter(|r| !r.is_empty()).collect(),
+        observed: str_arg(args, "observed"),
         limit: Some(args.get("limit").and_then(Value::as_u64).unwrap_or(20).clamp(1, 100) as u32),
         similar,
         color,
         ..Default::default()
     };
-    let page = crate::looks::search(state, q, false).await?;
-    let mut out = json!({
-        "total": page.total,
-        "returned": page.items.len(),
-        "assets": page.items.iter().map(|a| summarize(base, a)).collect::<Vec<_>>(),
-    });
+    let q = with_surface(q, args.get("surface"));
+    let by_surface = crate::api::placement::surface_search(&q);
+    let page = crate::looks::search(state, q.clone(), false).await?;
+    let ids: Vec<String> = page.items.iter().map(|a| a.id.clone()).collect();
+    let (learned, surfaces, worked_out) = db::call(&state.pool, move |c| {
+        let surfaces = crate::api::placement::matching_surfaces(c, &ids, &q)?;
+        let worked_out = by_surface.then(|| crate::api::placement::worked_out(c)).transpose()?;
+        Ok((crate::observations::keys_of(c, &ids)?, surfaces, worked_out))
+    })
+    .await?;
+    let assets: Vec<Value> = page
+        .items
+        .iter()
+        .map(|a| {
+            let mut v = summarize(base, a);
+            if let Some(keys) = learned.get(&a.id) {
+                v["learned"] = json!(keys);
+            }
+            if let Some(s) = surfaces.get(&a.id) {
+                v["surfaces"] = json!(s);
+            }
+            v
+        })
+        .collect();
+    let mut out = json!({ "total": page.total, "returned": page.items.len(), "assets": assets });
+    // A search by surface only finds models whose placement is worked out: say how many are.
+    if let Some((placed, models)) = worked_out {
+        out["placement_worked_out"] = json!({ "models": placed, "of": models });
+    }
     if args.get("include_previews").and_then(Value::as_bool) == Some(true) {
         let ids: Vec<Value> = page
             .items
@@ -240,4 +264,17 @@ pub(super) async fn search_call(state: &AppState, name: &str, args: &Value, base
         out[PREVIEWS_KEY] = Value::Array(ids);
     }
     Ok(out)
+}
+
+/// `q` with `search_assets`' `surface` limits, `{min_width_m, min_depth_m, height_min_m, height_max_m, min_clear_m}`.
+fn with_surface(mut q: SearchQuery, surface: Option<&Value>) -> SearchQuery {
+    let Some(s) = surface else { return q };
+    #[expect(clippy::cast_possible_truncation, reason = "meters, far inside f32")]
+    let num = |k: &str| s.get(k).and_then(Value::as_f64).filter(|v| v.is_finite()).map(|v| v as f32);
+    q.surface_min_width_m = num("min_width_m");
+    q.surface_min_depth_m = num("min_depth_m");
+    q.surface_height_min_m = num("height_min_m");
+    q.surface_height_max_m = num("height_max_m");
+    q.surface_min_clear_m = num("min_clear_m");
+    q
 }

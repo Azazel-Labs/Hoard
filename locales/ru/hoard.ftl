@@ -437,6 +437,7 @@ server-job-hear = Распознавание того, как звучат зв�
 server-job-materials = Поиск материалов: { $pack }
 server-job-read-files = Чтение файлов: { $pack }
 server-job-measure = Измерение моделей: { $pack }
+server-job-placement = Вычисляется, как стоят модели
 server-job-store-lookup = Поиск страницы в магазине
 server-maintenance-backup = Создать резервную копию базы данных
 server-maintenance-backup-blurb = Целостная копия базы данных (паки, теги, заметки, коллекции и настройки) в папке backups рядом с ней. Файлов библиотеки в ней нет: после сохранения они никогда не меняются, так что их резервирует любая синхронизация файлов.
@@ -4504,3 +4505,59 @@ news-model-fronts-title = Модели спереди
 news-model-fronts-body = Кнопка над библиотекой показывает каждую модель со стороны, заданной как перед, так что повёрнутая не туда сразу видна.
 news-hoardignore-title = Исключайте файлы из пака
 news-hoardignore-body = Положите в папку пака файл .hoardignore, написанный как .gitignore, и Hoard не станет добавлять в библиотеку перечисленные в нём файлы. Сами файлы остаются на месте.
+observations-heading = Выяснено при использовании
+observations-what = Что агенты и люди выяснили, используя этот ресурс, сохранено для следующих. Насколько это надёжно, видно по тому, сколько сказали то же самое.
+observations-everywhere = везде
+observations-agree =
+    { $count ->
+        [one] { $count } сказал так
+       *[other] { $count } сказали так
+    }
+observations-disagree =
+    { $count ->
+        [one] { $count } сказал иначе
+       *[other] { $count } сказали иначе
+    }
+observations-others = также говорили: { $values }
+observations-all =
+    { $count ->
+        [one] { $count } наблюдение
+       *[other] Всего наблюдений: { $count }
+    }
+observations-retract = Отозвать
+observations-retract-title = Отозвать: запись останется в списке с пометкой «отозвано» и не будет учитываться в том, что известно
+observations-retracted = отозвано
+observations-promote = Сделать полем
+observations-promote-title = Записать это в собственное поле ресурса «{ $key }»
+observations-promoted = { $key } теперь { $value }
+observations-load-failed = Не удалось загрузить выясненное: { $error }
+observations-failed = Не удалось изменить: { $error }
+observations-evidence = Подтверждение:
+error-observation-key = У наблюдения должен быть ключ, например «pivot» или «clearance_m».
+error-observation-value = У наблюдения должно быть значение — не более { $most } символов в JSON.
+error-observation-not-found = У этого ресурса нет наблюдения { $id }.
+news-observations-title = Агенты помнят, что узнали
+news-observations-body = Когда агент, используя ресурс, что-то выясняет (где у него опорная точка, сколько нужно места, что его надо ставить к стене), он может записать это через MCP, и следующий агент увидит это вместе с ресурсом. На странице каждого ресурса они показаны в разделе «Выяснено при использовании».
+placement-heading = Размещение
+placement-what = На чём стоит и что можно на него поставить — выведено из формы для агентов, которые собирают сцены. Они исправляют это и записывают, сколько места ему нужно, в виде наблюдений.
+placement-working = Вычисляется…
+placement-failed = Не удалось определить, как он стоит: { $error }
+placement-footprint = Площадь опоры
+placement-contact = точек касания пола: { $count }
+placement-pivot = его начало координат на { $height } выше самой нижней точки
+placement-clearance = Нужное место
+placement-side-front = спереди
+placement-side-back = сзади
+placement-side-left = слева
+placement-side-right = справа
+placement-side-top = сверху
+placement-surfaces = Поверхности, на которые можно что-то поставить
+placement-surface-size = { $width } × { $depth }
+placement-surface-height = на высоте { $height }
+placement-clear-above = { $height } свободно сверху
+placement-open-above = сверху свободно
+placement-not-usable = ничего не удержит
+placement-corrected = исправлено
+placement-none = Нет ровного места, обращённого вверх.
+news-placement-title = На чём стоит модель и что стоит на ней
+news-placement-body = Hoard вычисляет площадь опоры модели и ровные места, куда можно поставить вещи поменьше (их высоту, полезный размер и место над ними), для агентов, которые собирают сцены: через MCP инструментом get_placement и на странице модели в разделе «Размещение». Агенты исправляют это и записывают, сколько места нужно модели, в виде наблюдений.

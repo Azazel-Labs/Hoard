@@ -480,6 +480,7 @@ server-job-hear = Learning what sounds sound like
 server-job-materials = Finding materials in { $pack }
 server-job-read-files = Reading the files of { $pack }
 server-job-measure = Measuring the models in { $pack }
+server-job-placement = Working out where models stand
 server-job-store-lookup = Looking up a store page
 # Settings → Maintenance: each task's name and what it does.
 server-maintenance-backup = Back up the database
@@ -4661,3 +4662,59 @@ news-model-fronts-title = See models from the front
 news-model-fronts-body = A button above the library shows every model from the side set as its front, so one facing the wrong way stands out.
 news-hoardignore-title = Leave files out of a pack
 news-hoardignore-body = Put a .hoardignore file in a pack’s folder, written like a .gitignore, and Hoard leaves the files it lists out of the library. They stay where they are.
+observations-heading = Learned while using it
+observations-what = What agents and people found out using this asset, kept for the next one. How sure each is comes from how many said the same.
+observations-everywhere = everywhere
+observations-agree =
+    { $count ->
+        [one] { $count } said this
+       *[other] { $count } said this
+    }
+observations-disagree =
+    { $count ->
+        [one] { $count } said otherwise
+       *[other] { $count } said otherwise
+    }
+observations-others = also said: { $values }
+observations-all =
+    { $count ->
+        [one] { $count } observation
+       *[other] All { $count } observations
+    }
+observations-retract = Retract
+observations-retract-title = Take it back: it stays listed, marked retracted, and is left out of what’s known
+observations-retracted = retracted
+observations-promote = Make it a field
+observations-promote-title = Set the asset’s own “{ $key }” field to this
+observations-promoted = { $key } is now { $value }
+observations-load-failed = Couldn’t load what was learned: { $error }
+observations-failed = Couldn’t change it: { $error }
+observations-evidence = Evidence:
+error-observation-key = An observation needs a key, such as “pivot” or “clearance_m”.
+error-observation-value = An observation needs a value, at most { $most } characters as JSON.
+error-observation-not-found = There’s no observation { $id } on this asset.
+news-observations-title = Agents remember what they learn
+news-observations-body = When an agent finds something out using an asset (where its pivot is, how much room it needs, that it must stand against a wall), it can write it down over MCP, and the next agent sees it with the asset. Each asset’s page lists them under “Learned while using it”.
+placement-heading = Placement
+placement-what = Where it stands and what can stand on it, worked out from its shape for agents laying out scenes. They correct it, and write down how much room it needs, as observations.
+placement-working = Working it out…
+placement-failed = Couldn’t work out where it stands: { $error }
+placement-footprint = Footprint
+placement-contact = places touching the floor: { $count }
+placement-pivot = its origin is { $height } above its lowest point
+placement-clearance = Room needed
+placement-side-front = front
+placement-side-back = back
+placement-side-left = left
+placement-side-right = right
+placement-side-top = above
+placement-surfaces = Surfaces that could hold things
+placement-surface-size = { $width } × { $depth }
+placement-surface-height = { $height } up
+placement-clear-above = { $height } clear above
+placement-open-above = open above
+placement-not-usable = can’t hold anything
+placement-corrected = corrected
+placement-none = No flat place facing up.
+news-placement-title = What a model stands on, and what stands on it
+news-placement-body = Hoard works out a model’s footprint and the flat places that could hold smaller things (their height, usable size and the room above) for agents laying out scenes, over MCP with get_placement and on a model’s page under Placement. Agents correct it, and write down how much room a model needs, as observations.

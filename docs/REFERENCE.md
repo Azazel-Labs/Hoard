@@ -423,6 +423,75 @@ with `include_views` over MCP, or `GET /api/assets/{id}/measured`).
   (nothing says whether a closed model is solid or hollow), times the material's density. Both are in the model's
   `physical` facts.
 
+
+## What agents learned
+
+An agent that finds something out while using an asset (where a model's pivot is, how much room it needs, that it
+must stand against a wall, that its collision box is too big for a doorway) can write it down with `add_observation`
+over MCP, so the next agent doesn't have to find it out again. Each observation has a **key**, named like a tag
+(`pivot`, `clearance_m`, `placement.needs_wall`; spaces and dashes become `_`, and `list_observation_keys` shows the
+ones in use), a **value** (a number, text, true or false, or an object), an optional **scope** (a project's name or an
+engine, for what only holds there; none for what holds everywhere), a note, the evidence, and who wrote it and how.
+
+- **Nothing is written over.** Observations only add up. How sure one is comes from how many gave the same value and
+  how many gave another: `get_asset` sums them up per key and scope, and search results list the keys known in
+  `learned`. With `scope`, an agent sees what holds everywhere and in its own project, not other projects'.
+- **Nobody has to review them.** They're there for the next agent as soon as they're written. On the asset's page,
+  under "Learned while using it", someone who edits can retract a wrong one (it stays listed, marked) or make one
+  the asset's own field: `front`, `material` and `weight_kg` then change how Hoard draws and weighs it.
+- The most kept of one key in one scope on one asset is 200; past that the oldest go.
+
+## Placement
+
+For an agent laying out a scene, Hoard works out where a model stands and what can stand on it: `get_placement`
+over MCP (or `include_placement` with `get_asset`), `GET /api/assets/{id}/placement`, and "Placement" on a model's
+page. It's worked out from the model's triangles on the CPU the first time it's asked for (no GPU needed), kept, and
+worked out again when the model's file, its front or its pack's facing changes.
+
+- **Footprint.** Its width and depth on the floor, and where it touches the floor (`contact`: a table's four legs
+  are four small rectangles), with `pivot_above_floor_m`, how far the file's origin is above its lowest point.
+- **Support surfaces.** Flat places facing up (within 15°) with at least 2 cm of room above, more than 2 cm off the
+  floor and at least 5 cm across: a tabletop, each shelf of a bookcase, a seat. Each gives `height_m` above the
+  model's lowest point, the biggest rectangle that fits on it (`width_m` by `depth_m`, the longer side running
+  `along` x or z), its whole `area_m2`, `clear_m` (the least room above the rectangle; none when nothing is above it)
+  and an `id` such as `x0y75z0`, its middle in the file in centimeters (`m` for minus). Nothing is said about what a
+  surface is for.
+- **Two frames.** Sizes, heights and `center_m` are in the measured views' frame (Y up, the pack's facing applied,
+  turned so the front is +Z). `center_file_m` is the same point in the file's own coordinates, as an engine
+  importing the file places it. A surface's `id` comes from the file's, so setting a front keeps it.
+- **Meters.** Thresholds assume the file is in meters, as glTF says; a model exported 100 times too big is measured
+  as it is.
+- **Room around it is never guessed.** `clearance` lists only what was written down.
+
+Agents correct it, and add what can't be measured, with [observations](#what-agents-learned) under these keys:
+
+| Key | Value | Meaning |
+|---|---|---|
+| `hoard.placement.clearance_m.front` (`.back`, `.left`, `.right`, `.top`) | meters | the room it needs on that side (in the measured views' frame) |
+| `hoard.placement.surface.<id>` | `false`, or any of `height_m`, `width_m`, `depth_m`, `clear_m` | that surface can't hold anything, or is another size |
+| `hoard.placement.surface.added` | `height_m`, `width_m`, `depth_m`, and optionally `clear_m`, `x_m`, `z_m` | a surface Hoard missed |
+
+As with any observation, the latest value given applies at once, marked `contested` when others said otherwise, with
+how many agreed; the computed value is kept beside it under `computed`. With `scope`, a project's corrections apply
+over those that hold everywhere. An asset field of the same name, typed in or made from an observation, is a
+person's and wins (`source: "set"`). A correction naming a surface that's no longer there (the model changed) is
+listed under `unmatched`; one of the wrong shape under `invalid`. Other keys, such as `placement.needs_wall` or
+`clearance_m`, stay free notes and are never read as corrections.
+
+### Finding by surface
+
+`search_assets` over MCP takes `surface`, `{min_width_m, min_depth_m, height_min_m, height_max_m, min_clear_m}`, and
+`GET /api/assets` the same as `surface_min_width_m` and so on: only models with one surface that meets all of them at
+once (a counter between 0.8 and 1 m up with 0.3 by 0.2 m free), the longer and shorter side whichever way round
+they're asked. Each result lists the surfaces that fit, under `surfaces`. A surface open above meets any
+`min_clear_m`. Corrections that hold everywhere count (a surface said to hold nothing isn't found, a resized or added
+one is found at its new size); a project's own are left to `get_placement`.
+
+Only models whose placement is worked out are found, so a search by surface also says how many are,
+`placement_worked_out: {models, of}`. Nothing is worked out ahead unless asked: someone who edits can run
+`work_out_placement` (over MCP with `run_operation`; `POST /api/placement/work-out`) for a pack, or with no pack for the whole library. It runs in
+the background like other slow work, can be stopped from the activity list, and skips models already worked out.
+
 ## Getting assets into an engine
 
 **Bundles.** Every asset with links has a "Download with N linked files (.zip)" button, built on the fly, that keeps
@@ -904,18 +973,20 @@ both connect.
 
 | Tool | What it does |
 |---|---|
-| `search_assets` | full-text + kind/tag/pack filters, with thumbnail and download URLs (and a model's `measured_views`); `include_previews` returns the first 8 thumbnails as images |
+| `search_assets` | full-text + kind/tag/pack filters (`observed` for assets with an observation under a key, `surface` for models with a [support surface](#finding-by-surface) of a size and height), with thumbnail and download URLs (and a model's `measured_views`, and the observation keys known in `learned`); `include_previews` returns the first 8 thumbnails as images |
 | `find_similar` | assets that look like a given one (colors, surface, near-copies), across every pack; same result shape as `search_assets` |
 | `find_by_color` | assets with much of a hex color in them, most of it first |
 | `search_sounds` | sounds ranked by how well what was measured of them fits a word imitating them (`imitation`: "WHOOOM", "pew") and the agent's own reading of it (`shape`: seconds, a sharp or soft attack, ringing on or cutting off, dark or bright, tonal or noisy, pitch falling or rising, loud), with how Hoard read the word; or by tempo (`bpm_min`, `bpm_max`) and key (`key`, `compatible_keys`); each sound comes with its measurements, the same in words and a link to listen |
 | `describe_sound` | what one sound sounds like, as measured, in numbers and words |
 | `sounds_like` | the sounds that sound like a given one, described the same way |
-| `get_asset` | full detail: metadata, tags with sources, links, what uses it, variants, identical copies, near copies (the best marked), the thumbnail's colors; for a model, `include_views` returns its [measured views](#measured-views) as a picture (`object` for one piece of the file) |
+| `get_asset` | full detail: metadata, tags with sources, links, what uses it, variants, identical copies, near copies (the best marked), the thumbnail's colors, a summary of [what agents learned](#what-agents-learned) using it (`scope` for one project's); for a model, `include_views` returns its [measured views](#measured-views) as a picture (`object` for one piece of the file) and `include_placement` its [placement](#placement) |
 | `get_bundle` | download URLs and save-as paths for an asset and everything it needs, plus a zip URL |
 | `list_packs`, `list_tags`, `list_collections` | browse the library, its tag vocabulary and collections (`search_assets` takes `collection` too) |
 | `get_credits` | who made the packs behind some packs, collections, assets or a search, their licenses and the credit lines they ask for (`markdown` for a ready `CREDITS.md`) |
 | `check_files` | given the BLAKE3 hashes of the files a project ships: which came from Hoard, their credits, and which need a look (unknown or limiting license, AI-made images); see [Ship check](#ship-check) |
 | `tag_asset`, `update_asset` | edits, recorded in the asset's history as made over MCP |
+| `add_observation`, `list_observations`, `list_observation_keys` | write down and read back what was learned using an asset; see [What agents learned](#what-agents-learned) |
+| `get_placement` | where a model stands and what can stand on it: footprint, floor contact and support surfaces, corrected by observations; see [Placement](#placement) |
 | `next_to_tag` | the next files nothing has described yet (up to 16, one pack at a time), with facts, the pack's store page and README, and a numbered contact sheet image |
 | `save_tags` | names, categories, descriptions and tags for a batch (and the pack), recorded as AI-made exactly like Hoard's own AI tagger: a person's edits always win |
 | `find_operations` | every other operation of the [HTTP API](API.md#api-overview) this sign-in may call, found by a few words ("tag parents", "rename pack") or listed by group |

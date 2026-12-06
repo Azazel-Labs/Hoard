@@ -1314,7 +1314,52 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
     // behind it, so a box showed its own inside through its walls. A model's thumbnail a browser drew gives way to
     // the server's drawing, and a browser draws it again when it's next shown.
     "UPDATE assets SET thumb_source = NULL WHERE kind = 'model' AND thumb_source = 'browser';",
-    // 117: units, a named thing (a character, a soda can) and the assets that make it up, each in one role. An asset
+    // 117: what agents and people learned about an asset while using it (see `observations.rs`): a list that only
+    // grows, each with its key, value, the scope it holds in (`''` for everywhere), and who wrote it and how. A
+    // retracted one is kept, marked.
+    "CREATE TABLE asset_observations (
+       id           INTEGER PRIMARY KEY,
+       asset_id     TEXT NOT NULL REFERENCES assets(id) ON DELETE CASCADE,
+       key          TEXT NOT NULL,
+       value        TEXT NOT NULL,
+       scope        TEXT NOT NULL DEFAULT '',
+       note         TEXT,
+       evidence     TEXT,
+       who          TEXT,
+       source       TEXT NOT NULL,
+       at           TEXT NOT NULL,
+       retracted_at TEXT,
+       retracted_by TEXT
+     );
+     CREATE INDEX asset_observations_asset ON asset_observations(asset_id, key, scope);
+     CREATE INDEX asset_observations_key ON asset_observations(key, scope) WHERE retracted_at IS NULL;",
+    // 118: where a model stands and what can stand on it (see `api/placement.rs`), as worked out: `computed_as` is
+    // the way it was (the version, the pack's facing and the model's front), `source_hash` the files it was read
+    // from, so it's worked out again when either changes. Kept apart from `meta`, which a retag rewrites whole.
+    "CREATE TABLE asset_placement (
+       asset_id     TEXT PRIMARY KEY REFERENCES assets(id) ON DELETE CASCADE,
+       computed_as  TEXT NOT NULL,
+       source_hash  TEXT NOT NULL,
+       json         TEXT NOT NULL,
+       computed_at  TEXT NOT NULL
+     );",
+    // 119: the support surfaces of each model whose placement is worked out, as a search by surface reads them:
+    // corrections that hold everywhere applied, surfaces said to hold nothing left out (see `api/placement.rs`).
+    "CREATE TABLE asset_surfaces (
+       asset_id    TEXT NOT NULL REFERENCES assets(id) ON DELETE CASCADE,
+       n           INTEGER NOT NULL,
+       surface_id  TEXT NOT NULL,
+       height_m    REAL NOT NULL,
+       width_m     REAL NOT NULL,
+       depth_m     REAL NOT NULL,
+       area_m2     REAL NOT NULL,
+       clear_m     REAL,
+       source      TEXT NOT NULL,
+       PRIMARY KEY (asset_id, n)
+     );
+     CREATE INDEX asset_surfaces_width ON asset_surfaces(width_m, depth_m);
+     CREATE INDEX asset_surfaces_height ON asset_surfaces(height_m);",
+    // 120: units, a named thing (a character, a soda can) and the assets that make it up, each in one role. An asset
     // can be in many units. A member whose asset is deleted (its pack read again, say) leaves a tombstone saying what
     // it was, by its file's bytes and path, so it can be found again; one a person takes out by hand leaves none.
     "CREATE TABLE units (

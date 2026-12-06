@@ -5147,6 +5147,18 @@ translation = "nepodařilo se spojit s adresou informací o uživateli u poskyto
 source = "Say which claim holds the person's name"
 translation = "Uveďte, který claim obsahuje jméno člověka"
 
+[messages.error-observation-key]
+source = "An observation needs a key, such as “pivot” or “clearance_m”."
+translation = "Zjištění potřebuje klíč, například „pivot“ nebo „clearance_m“."
+
+[messages.error-observation-not-found]
+source = "There’s no observation { $id } on this asset."
+translation = "Tento asset nemá zjištění { $id }."
+
+[messages.error-observation-value]
+source = "An observation needs a value, at most { $most } characters as JSON."
+translation = "Zjištění potřebuje hodnotu, nejvýše { $most } znaků jako JSON."
+
 [messages.error-only-images-resize]
 source = "only images can be resized"
 translation = "měnit velikost lze jen u obrázků"
@@ -8789,6 +8801,14 @@ translation = "Stopy pohybu u animací"
 source = "Nothing new to find right now."
 translation = "Teď tu není nic nového k objevení."
 
+[messages.news-observations-body]
+source = "When an agent finds something out using an asset (where its pivot is, how much room it needs, that it must stand against a wall), it can write it down over MCP, and the next agent sees it with the asset. Each asset’s page lists them under “Learned while using it”."
+translation = "Když agent při používání assetu něco zjistí (kde má pivot, kolik potřebuje místa, že musí stát u zdi), může to zapsat přes MCP a další agent to u assetu uvidí. Stránka každého assetu je uvádí v části „Zjištěno při používání“."
+
+[messages.news-observations-title]
+source = "Agents remember what they learn"
+translation = "Agenti si pamatují, co zjistí"
+
 [messages.news-pack-cards-body]
 source = "The packs page shows each pack as a card with a big cover and a bar of what it holds, kind by kind. A pack shows its status only while it isn’t ready, and the filters fit on one row, behind Filters on a phone."
 translation = "Stránka balíčků ukazuje každý balíček jako kartu s velkým obalem a pruhem toho, co obsahuje, druh po druhu. Balíček ukazuje svůj stav jen dokud není připravený a filtry se vejdou na jeden řádek, na telefonu za tlačítkem Filtry."
@@ -8818,6 +8838,14 @@ translation = """
         [many] { $count } novinky tady
        *[other] { $count } novinek tady
     }"""
+
+[messages.news-placement-body]
+source = "Hoard works out a model’s footprint and the flat places that could hold smaller things (their height, usable size and the room above) for agents laying out scenes, over MCP with get_placement and on a model’s page under Placement. Agents correct it, and write down how much room a model needs, as observations."
+translation = "Hoard zjistí půdorys modelu a rovná místa, na která se vejdou menší věci (jejich výšku, použitelnou velikost a místo nad nimi), pro agenty, kteří skládají scény: přes MCP pomocí get_placement a na stránce modelu v části Umístění. Agenti to opravují a zapisují, kolik místa model potřebuje, jako zjištění."
+
+[messages.news-placement-title]
+source = "What a model stands on, and what stands on it"
+translation = "Na čem model stojí a co stojí na něm"
 
 [messages.news-point-out]
 source = "Point out new things again"
@@ -9010,6 +9038,94 @@ Připojte Epic v Přidávání balíčků → Fab. Automatický režim stáhne e
 [messages.news-unreal-epic-install-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
+
+[messages.observations-agree]
+source = """
+{ $count ->
+        [one] { $count } said this
+       *[other] { $count } said this
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } to uvedl
+       *[other] { $count } to uvedli
+    }"""
+
+[messages.observations-all]
+source = """
+{ $count ->
+        [one] { $count } observation
+       *[other] All { $count } observations
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } zjištění
+       *[other] Všech { $count } zjištění
+    }"""
+
+[messages.observations-disagree]
+source = """
+{ $count ->
+        [one] { $count } said otherwise
+       *[other] { $count } said otherwise
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } uvedl něco jiného
+       *[other] { $count } uvedli něco jiného
+    }"""
+
+[messages.observations-everywhere]
+source = "everywhere"
+translation = "všude"
+
+[messages.observations-evidence]
+source = "Evidence:"
+translation = "Doklad:"
+
+[messages.observations-failed]
+source = "Couldn’t change it: { $error }"
+translation = "Nepodařilo se to změnit: { $error }"
+
+[messages.observations-heading]
+source = "Learned while using it"
+translation = "Zjištěno při používání"
+
+[messages.observations-load-failed]
+source = "Couldn’t load what was learned: { $error }"
+translation = "Nepodařilo se načíst, co bylo zjištěno: { $error }"
+
+[messages.observations-others]
+source = "also said: { $values }"
+translation = "také uvedeno: { $values }"
+
+[messages.observations-promote]
+source = "Make it a field"
+translation = "Udělat z toho pole"
+
+[messages.observations-promote-title]
+source = "Set the asset’s own “{ $key }” field to this"
+translation = "Nastavit vlastní pole assetu „{ $key }“ na tuto hodnotu"
+
+[messages.observations-promoted]
+source = "{ $key } is now { $value }"
+translation = "{ $key } je teď { $value }"
+
+[messages.observations-retract]
+source = "Retract"
+translation = "Odvolat"
+
+[messages.observations-retract-title]
+source = "Take it back: it stays listed, marked retracted, and is left out of what’s known"
+translation = "Vzít zpět: zůstane v seznamu označené jako odvolané a do toho, co se ví, se nepočítá"
+
+[messages.observations-retracted]
+source = "retracted"
+translation = "odvoláno"
+
+[messages.observations-what]
+source = "What agents and people found out using this asset, kept for the next one. How sure each is comes from how many said the same."
+translation = "Co agenti a lidé zjistili při používání tohoto assetu, uchované pro další. Jak jisté to je, určuje, kolik jich řeklo totéž."
 
 [messages.pack-cover-next]
 source = "Next picture"
@@ -10067,6 +10183,90 @@ translation = "vzhled barva appearance color"
 source = "Command palette"
 translation = "Paleta příkazů"
 
+[messages.placement-clear-above]
+source = "{ $height } clear above"
+translation = "{ $height } volno nad"
+
+[messages.placement-clearance]
+source = "Room needed"
+translation = "Potřebné místo"
+
+[messages.placement-contact]
+source = "places touching the floor: { $count }"
+translation = "míst dotyku s podlahou: { $count }"
+
+[messages.placement-corrected]
+source = "corrected"
+translation = "opraveno"
+
+[messages.placement-failed]
+source = "Couldn’t work out where it stands: { $error }"
+translation = "Nepodařilo se zjistit, jak stojí: { $error }"
+
+[messages.placement-footprint]
+source = "Footprint"
+translation = "Půdorys"
+
+[messages.placement-heading]
+source = "Placement"
+translation = "Umístění"
+
+[messages.placement-none]
+source = "No flat place facing up."
+translation = "Žádné rovné místo směřující nahoru."
+
+[messages.placement-not-usable]
+source = "can’t hold anything"
+translation = "nic neunese"
+
+[messages.placement-open-above]
+source = "open above"
+translation = "volno nahoře"
+
+[messages.placement-pivot]
+source = "its origin is { $height } above its lowest point"
+translation = "jeho počátek je { $height } nad nejnižším bodem"
+
+[messages.placement-side-back]
+source = "back"
+translation = "vzadu"
+
+[messages.placement-side-front]
+source = "front"
+translation = "vpředu"
+
+[messages.placement-side-left]
+source = "left"
+translation = "vlevo"
+
+[messages.placement-side-right]
+source = "right"
+translation = "vpravo"
+
+[messages.placement-side-top]
+source = "above"
+translation = "nahoře"
+
+[messages.placement-surface-height]
+source = "{ $height } up"
+translation = "ve výšce { $height }"
+
+[messages.placement-surface-size]
+source = "{ $width } × { $depth }"
+translation = "{ $width } × { $depth }"
+
+[messages.placement-surfaces]
+source = "Surfaces that could hold things"
+translation = "Plochy, na které se dá něco položit"
+
+[messages.placement-what]
+source = "Where it stands and what can stand on it, worked out from its shape for agents laying out scenes. They correct it, and write down how much room it needs, as observations."
+translation = "Na čem stojí a co se na něj dá postavit, zjištěno z jeho tvaru pro agenty, kteří skládají scény. Opravují to a zapisují, kolik místa potřebuje, jako zjištění."
+
+[messages.placement-working]
+source = "Working it out…"
+translation = "Zjišťuje se…"
+
 [messages.profiler]
 source = "Profiler"
 translation = "Profiler"
@@ -10657,6 +10857,10 @@ translation = "Hledání materiálů: { $pack }"
 [messages.server-job-measure]
 source = "Measuring the models in { $pack }"
 translation = "Měření modelů: { $pack }"
+
+[messages.server-job-placement]
+source = "Working out where models stand"
+translation = "Zjišťuje se, jak modely stojí"
 
 [messages.server-job-read-files]
 source = "Reading the files of { $pack }"

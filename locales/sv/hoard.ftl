@@ -425,6 +425,7 @@ server-job-hear = Lär sig hur ljud låter
 server-job-materials = Letar efter material i { $pack }
 server-job-read-files = Läser filerna i { $pack }
 server-job-measure = Mäter modellerna i { $pack }
+server-job-placement = Räknar ut var modellerna står
 server-job-store-lookup = Slår upp en butikssida
 server-maintenance-backup = Säkerhetskopiera databasen
 server-maintenance-backup-blurb = En konsekvent kopia av databasen (paket, taggar, anteckningar, samlingar och inställningar) i mappen backups bredvid den. Bibliotekets filer ingår inte: de ändras aldrig när de väl har lagrats, så vilken filsynkronisering som helst säkerhetskopierar dem.
@@ -4151,3 +4152,59 @@ news-model-fronts-title = Se modeller framifrån
 news-model-fronts-body = En knapp ovanför biblioteket visar varje modell från sidan som är satt som framsida, så en som vänder åt fel håll sticker ut.
 news-hoardignore-title = Utelämna filer ur ett paket
 news-hoardignore-body = Lägg en .hoardignore-fil i ett pakets mapp, skriven som en .gitignore, så utelämnar Hoard filerna den listar ur biblioteket. De ligger kvar där de är.
+observations-heading = Lärt vid användning
+observations-what = Vad agenter och människor har kommit fram till när de använt den här tillgången, sparat till nästa. Hur säkert något är avgörs av hur många som sa samma sak.
+observations-everywhere = överallt
+observations-agree =
+    { $count ->
+        [one] { $count } sa detta
+       *[other] { $count } sa detta
+    }
+observations-disagree =
+    { $count ->
+        [one] { $count } sa något annat
+       *[other] { $count } sa något annat
+    }
+observations-others = också sagt: { $values }
+observations-all =
+    { $count ->
+        [one] { $count } observation
+       *[other] Alla { $count } observationer
+    }
+observations-retract = Dra tillbaka
+observations-retract-title = Ta tillbaka det: det står kvar, markerat som tillbakadraget, och räknas inte till det kända
+observations-retracted = tillbakadraget
+observations-promote = Gör det till ett fält
+observations-promote-title = Sätt tillgångens eget fält ”{ $key }” till detta
+observations-promoted = { $key } är nu { $value }
+observations-load-failed = Kunde inte läsa in det som lärts: { $error }
+observations-failed = Kunde inte ändra det: { $error }
+observations-evidence = Belägg:
+error-observation-key = En observation behöver en nyckel, till exempel ”pivot” eller ”clearance_m”.
+error-observation-value = En observation behöver ett värde på högst { $most } tecken som JSON.
+error-observation-not-found = Tillgången har ingen observation { $id }.
+news-observations-title = Agenter minns vad de lär sig
+news-observations-body = När en agent kommer fram till något när den använder en tillgång (var pivotpunkten är, hur mycket plats den behöver, att den måste stå mot en vägg) kan den skriva ner det via MCP, och nästa agent ser det tillsammans med tillgången. Varje tillgångs sida visar dem under ”Lärt vid användning”.
+placement-heading = Placering
+placement-what = Var den står och vad som kan stå på den, uträknat från formen för agenter som bygger scener. De rättar det och skriver ner hur mycket plats den behöver, som observationer.
+placement-working = Räknar ut…
+placement-failed = Kunde inte räkna ut var den står: { $error }
+placement-footprint = Fotavtryck
+placement-contact = ställen som rör golvet: { $count }
+placement-pivot = origo ligger { $height } över den lägsta punkten
+placement-clearance = Plats som behövs
+placement-side-front = fram
+placement-side-back = bak
+placement-side-left = vänster
+placement-side-right = höger
+placement-side-top = ovanför
+placement-surfaces = Ytor som kan bära saker
+placement-surface-size = { $width } × { $depth }
+placement-surface-height = { $height } upp
+placement-clear-above = { $height } fritt ovanför
+placement-open-above = öppen ovanför
+placement-not-usable = kan inte bära något
+placement-corrected = rättad
+placement-none = Inget plant ställe som vänder uppåt.
+news-placement-title = Vad en modell står på, och vad som står på den
+news-placement-body = Hoard räknar ut en modells fotavtryck och de plana ställen som kan bära mindre saker (höjd, användbar storlek och platsen ovanför) för agenter som bygger scener, över MCP med get_placement och på modellens sida under Placering. Agenter rättar det och skriver ner hur mycket plats en modell behöver, som observationer.

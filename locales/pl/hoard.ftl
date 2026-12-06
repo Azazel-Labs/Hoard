@@ -437,6 +437,7 @@ server-job-hear = Rozpoznawanie, jak brzmią dźwięki
 server-job-materials = Wyszukiwanie materiałów: { $pack }
 server-job-read-files = Odczytywanie plików: { $pack }
 server-job-measure = Mierzenie modeli: { $pack }
+server-job-placement = Ustalanie, jak stoją modele
 server-job-store-lookup = Wyszukiwanie strony w sklepie
 server-maintenance-backup = Kopia zapasowa bazy danych
 server-maintenance-backup-blurb = Spójna kopia bazy danych (paczki, tagi, notatki, kolekcje i Ustawienia) w folderze kopii zapasowych obok niej. Nie zawiera plików biblioteki: raz zapisane nigdy się nie zmieniają, więc kopię zrobi każda synchronizacja plików.
@@ -4475,3 +4476,59 @@ news-model-fronts-title = Modele od przodu
 news-model-fronts-body = Przycisk nad biblioteką pokazuje każdy model od strony ustawionej jako przód, więc ten odwrócony źle od razu się wyróżnia.
 news-hoardignore-title = Pomijaj pliki w paczce
 news-hoardignore-body = Umieść w folderze paczki plik .hoardignore, napisany jak .gitignore, a Hoard pominie w bibliotece wymienione w nim pliki. Zostaną tam, gdzie są.
+observations-heading = Ustalone podczas używania
+observations-what = To, co agenci i ludzie ustalili, używając tego zasobu, zachowane dla następnych. Pewność każdej informacji wynika z tego, ilu powiedziało to samo.
+observations-everywhere = wszędzie
+observations-agree =
+    { $count ->
+        [one] { $count } tak powiedział
+       *[other] { $count } tak powiedziało
+    }
+observations-disagree =
+    { $count ->
+        [one] { $count } powiedział inaczej
+       *[other] { $count } powiedziało inaczej
+    }
+observations-others = mówiono też: { $values }
+observations-all =
+    { $count ->
+        [one] { $count } obserwacja
+       *[other] Wszystkie obserwacje: { $count }
+    }
+observations-retract = Wycofaj
+observations-retract-title = Wycofaj: zostaje na liście oznaczone jako wycofane i nie liczy się do tego, co wiadomo
+observations-retracted = wycofane
+observations-promote = Zrób z tego pole
+observations-promote-title = Ustaw własne pole zasobu „{ $key }” na tę wartość
+observations-promoted = { $key } to teraz { $value }
+observations-load-failed = Nie udało się wczytać ustaleń: { $error }
+observations-failed = Nie udało się zmienić: { $error }
+observations-evidence = Dowód:
+error-observation-key = Obserwacja wymaga klucza, np. „pivot” lub „clearance_m”.
+error-observation-value = Obserwacja wymaga wartości, najwyżej { $most } znaków jako JSON.
+error-observation-not-found = Ten zasób nie ma obserwacji { $id }.
+news-observations-title = Agenci pamiętają, czego się nauczyli
+news-observations-body = Gdy agent podczas używania zasobu coś ustali (gdzie jest jego punkt obrotu, ile potrzebuje miejsca, że musi stać przy ścianie), może to zapisać przez MCP, a następny agent zobaczy to przy zasobie. Strona każdego zasobu pokazuje je w części „Ustalone podczas używania”.
+placement-heading = Ustawienie
+placement-what = Na czym stoi i co można na nim postawić, wyliczone z kształtu dla agentów układających sceny. Poprawiają to i zapisują, ile miejsca potrzebuje, jako obserwacje.
+placement-working = Trwa wyliczanie…
+placement-failed = Nie udało się wyliczyć, jak stoi: { $error }
+placement-footprint = Obrys podstawy
+placement-contact = punkty styku z podłogą: { $count }
+placement-pivot = jego początek jest { $height } nad najniższym punktem
+placement-clearance = Potrzebne miejsce
+placement-side-front = z przodu
+placement-side-back = z tyłu
+placement-side-left = z lewej
+placement-side-right = z prawej
+placement-side-top = nad
+placement-surfaces = Powierzchnie, na których można coś postawić
+placement-surface-size = { $width } × { $depth }
+placement-surface-height = na wysokości { $height }
+placement-clear-above = { $height } wolnego miejsca nad
+placement-open-above = otwarta od góry
+placement-not-usable = nic nie utrzyma
+placement-corrected = poprawiona
+placement-none = Brak płaskiego miejsca skierowanego w górę.
+news-placement-title = Na czym stoi model i co na nim stoi
+news-placement-body = Hoard wylicza obrys podstawy modelu i płaskie miejsca, na których zmieszczą się mniejsze rzeczy (ich wysokość, użyteczny rozmiar i miejsce nad nimi), dla agentów układających sceny: przez MCP narzędziem get_placement i na stronie modelu w sekcji Ustawienie. Agenci to poprawiają i zapisują, ile miejsca potrzebuje model, jako obserwacje.

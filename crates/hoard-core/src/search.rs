@@ -47,6 +47,9 @@ pub struct SearchQuery {
     /// Only assets this project's last `hoard sync` reported having (id or name).
     #[serde(default)]
     pub project: Option<String>,
+    /// Only assets something was learned about under this observation key (see `list_observation_keys`).
+    #[serde(default)]
+    pub observed: Option<String>,
     /// Search the archive instead of the library: assets archived one by one, or with `pack`, everything archived
     /// from that pack.
     #[serde(default)]
@@ -74,6 +77,22 @@ pub struct SearchQuery {
     /// With `key`: the keys that mix with it too (its relative major or minor, and the keys a fifth either side).
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub compatible_keys: bool,
+    /// Only models with a support surface (see `get_placement`) whose usable rectangle is at least this wide (its
+    /// longer side), in meters. All the `surface_` limits given hold for one surface.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub surface_min_width_m: Option<f32>,
+    /// …and at least this deep (its shorter side).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub surface_min_depth_m: Option<f32>,
+    /// …at least this high above the model's lowest point.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub surface_height_min_m: Option<f32>,
+    /// …at most this high.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub surface_height_max_m: Option<f32>,
+    /// …with at least this much room above it (or nothing above it).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub surface_min_clear_m: Option<f32>,
     /// Only what a person has said is right (`true`), or only what they haven't yet (`false`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub reviewed: Option<bool>,

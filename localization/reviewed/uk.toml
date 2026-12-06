@@ -5199,6 +5199,18 @@ translation = "не вдалося зв’язатися з адресою ві�
 source = "Say which claim holds the person's name"
 translation = "Вкажіть, яке твердження (claim) містить ім’я людини"
 
+[messages.error-observation-key]
+source = "An observation needs a key, such as “pivot” or “clearance_m”."
+translation = "Спостереження потребує ключа, наприклад «pivot» або «clearance_m»."
+
+[messages.error-observation-not-found]
+source = "There’s no observation { $id } on this asset."
+translation = "Цей ресурс не має спостереження { $id }."
+
+[messages.error-observation-value]
+source = "An observation needs a value, at most { $most } characters as JSON."
+translation = "Спостереження потребує значення — не більше { $most } символів у JSON."
+
 [messages.error-only-images-resize]
 source = "only images can be resized"
 translation = "змінювати розмір можна лише в зображень"
@@ -8842,6 +8854,14 @@ translation = "Траєкторії руху в анімаціях"
 source = "Nothing new to find right now."
 translation = "Поки нічого нового."
 
+[messages.news-observations-body]
+source = "When an agent finds something out using an asset (where its pivot is, how much room it needs, that it must stand against a wall), it can write it down over MCP, and the next agent sees it with the asset. Each asset’s page lists them under “Learned while using it”."
+translation = "Коли агент, використовуючи ресурс, щось з’ясовує (де його опорна точка, скільки потрібно місця, що його слід ставити до стіни), він може записати це через MCP, і наступний агент побачить це разом із ресурсом. Сторінка кожного ресурсу показує їх у розділі «З’ясовано під час використання»."
+
+[messages.news-observations-title]
+source = "Agents remember what they learn"
+translation = "Агенти пам’ятають, що дізналися"
+
 [messages.news-pack-cards-body]
 source = "The packs page shows each pack as a card with a big cover and a bar of what it holds, kind by kind. A pack shows its status only while it isn’t ready, and the filters fit on one row, behind Filters on a phone."
 translation = "Сторінка пакетів показує кожен пакет карткою з великою обкладинкою та смугою вмісту за видами. Пакет показує стан, лише поки він не готовий, а фільтри вміщаються в один рядок, на телефоні — за кнопкою «Фільтри»."
@@ -8872,6 +8892,14 @@ translation = """
         [many] Тут { $count } новинок
        *[other] Тут { $count } новинки
     }"""
+
+[messages.news-placement-body]
+source = "Hoard works out a model’s footprint and the flat places that could hold smaller things (their height, usable size and the room above) for agents laying out scenes, over MCP with get_placement and on a model’s page under Placement. Agents correct it, and write down how much room a model needs, as observations."
+translation = "Hoard обчислює площу опори моделі та рівні місця, куди можна поставити менші речі (їхню висоту, корисний розмір і місце над ними), для агентів, які складають сцени: через MCP інструментом get_placement і на сторінці моделі в розділі «Розміщення». Агенти це виправляють і записують, скільки місця потрібно моделі, як спостереження."
+
+[messages.news-placement-title]
+source = "What a model stands on, and what stands on it"
+translation = "На чому стоїть модель і що стоїть на ній"
 
 [messages.news-point-out]
 source = "Point out new things again"
@@ -9064,6 +9092,94 @@ translation = """
 [messages.news-unreal-epic-install-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
+
+[messages.observations-agree]
+source = """
+{ $count ->
+        [one] { $count } said this
+       *[other] { $count } said this
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } сказав так
+       *[other] { $count } сказали так
+    }"""
+
+[messages.observations-all]
+source = """
+{ $count ->
+        [one] { $count } observation
+       *[other] All { $count } observations
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } спостереження
+       *[other] Усього спостережень: { $count }
+    }"""
+
+[messages.observations-disagree]
+source = """
+{ $count ->
+        [one] { $count } said otherwise
+       *[other] { $count } said otherwise
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } сказав інакше
+       *[other] { $count } сказали інакше
+    }"""
+
+[messages.observations-everywhere]
+source = "everywhere"
+translation = "усюди"
+
+[messages.observations-evidence]
+source = "Evidence:"
+translation = "Підтвердження:"
+
+[messages.observations-failed]
+source = "Couldn’t change it: { $error }"
+translation = "Не вдалося змінити: { $error }"
+
+[messages.observations-heading]
+source = "Learned while using it"
+translation = "З’ясовано під час використання"
+
+[messages.observations-load-failed]
+source = "Couldn’t load what was learned: { $error }"
+translation = "Не вдалося завантажити з’ясоване: { $error }"
+
+[messages.observations-others]
+source = "also said: { $values }"
+translation = "також казали: { $values }"
+
+[messages.observations-promote]
+source = "Make it a field"
+translation = "Зробити полем"
+
+[messages.observations-promote-title]
+source = "Set the asset’s own “{ $key }” field to this"
+translation = "Записати це у власне поле ресурсу «{ $key }»"
+
+[messages.observations-promoted]
+source = "{ $key } is now { $value }"
+translation = "{ $key } тепер { $value }"
+
+[messages.observations-retract]
+source = "Retract"
+translation = "Відкликати"
+
+[messages.observations-retract-title]
+source = "Take it back: it stays listed, marked retracted, and is left out of what’s known"
+translation = "Відкликати: запис залишиться в списку з позначкою «відкликано» й не враховуватиметься серед відомого"
+
+[messages.observations-retracted]
+source = "retracted"
+translation = "відкликано"
+
+[messages.observations-what]
+source = "What agents and people found out using this asset, kept for the next one. How sure each is comes from how many said the same."
+translation = "Що агенти й люди з’ясували, використовуючи цей ресурс, збережено для наступних. Наскільки це надійно, видно з того, скільки сказали те саме."
 
 [messages.pack-cover-next]
 source = "Next picture"
@@ -10147,6 +10263,90 @@ translation = "вигляд колір appearance color"
 source = "Command palette"
 translation = "Палітра команд"
 
+[messages.placement-clear-above]
+source = "{ $height } clear above"
+translation = "{ $height } вільно згори"
+
+[messages.placement-clearance]
+source = "Room needed"
+translation = "Потрібне місце"
+
+[messages.placement-contact]
+source = "places touching the floor: { $count }"
+translation = "точок дотику до підлоги: { $count }"
+
+[messages.placement-corrected]
+source = "corrected"
+translation = "виправлено"
+
+[messages.placement-failed]
+source = "Couldn’t work out where it stands: { $error }"
+translation = "Не вдалося визначити, як він стоїть: { $error }"
+
+[messages.placement-footprint]
+source = "Footprint"
+translation = "Площа опори"
+
+[messages.placement-heading]
+source = "Placement"
+translation = "Розміщення"
+
+[messages.placement-none]
+source = "No flat place facing up."
+translation = "Немає рівного місця, оберненого догори."
+
+[messages.placement-not-usable]
+source = "can’t hold anything"
+translation = "нічого не втримає"
+
+[messages.placement-open-above]
+source = "open above"
+translation = "згори вільно"
+
+[messages.placement-pivot]
+source = "its origin is { $height } above its lowest point"
+translation = "його початок координат на { $height } вище найнижчої точки"
+
+[messages.placement-side-back]
+source = "back"
+translation = "ззаду"
+
+[messages.placement-side-front]
+source = "front"
+translation = "спереду"
+
+[messages.placement-side-left]
+source = "left"
+translation = "ліворуч"
+
+[messages.placement-side-right]
+source = "right"
+translation = "праворуч"
+
+[messages.placement-side-top]
+source = "above"
+translation = "згори"
+
+[messages.placement-surface-height]
+source = "{ $height } up"
+translation = "на висоті { $height }"
+
+[messages.placement-surface-size]
+source = "{ $width } × { $depth }"
+translation = "{ $width } × { $depth }"
+
+[messages.placement-surfaces]
+source = "Surfaces that could hold things"
+translation = "Поверхні, на які можна щось поставити"
+
+[messages.placement-what]
+source = "Where it stands and what can stand on it, worked out from its shape for agents laying out scenes. They correct it, and write down how much room it needs, as observations."
+translation = "На чому стоїть і що можна на нього поставити — виведено з форми для агентів, які складають сцени. Вони це виправляють і записують, скільки місця йому потрібно, як спостереження."
+
+[messages.placement-working]
+source = "Working it out…"
+translation = "Обчислюється…"
+
 [messages.profiler]
 source = "Profiler"
 translation = "Профілювальник"
@@ -10734,6 +10934,10 @@ translation = "Пошук матеріалів: { $pack }"
 [messages.server-job-measure]
 source = "Measuring the models in { $pack }"
 translation = "Вимірювання моделей: { $pack }"
+
+[messages.server-job-placement]
+source = "Working out where models stand"
+translation = "Обчислюється, як стоять моделі"
 
 [messages.server-job-read-files]
 source = "Reading the files of { $pack }"

@@ -425,6 +425,7 @@ server-job-hear = Mempelajari bunyi suara
 server-job-materials = Mencari material di { $pack }
 server-job-read-files = Membaca berkas { $pack }
 server-job-measure = Mengukur model di { $pack }
+server-job-placement = Menghitung letak model
 server-job-store-lookup = Mencari halaman toko
 server-maintenance-backup = Cadangkan basis data
 server-maintenance-backup-blurb = Salinan basis data yang konsisten (paket, tag, catatan, koleksi, dan Pengaturan) di folder backups di sebelahnya. Berkas pustaka tidak termasuk: berkas itu tidak pernah berubah setelah disimpan, jadi sinkronisasi berkas apa pun dapat mencadangkannya.
@@ -3874,3 +3875,59 @@ news-model-fronts-title = Lihat model dari depan
 news-model-fronts-body = Tombol di atas pustaka menampilkan setiap model dari sisi yang ditetapkan sebagai depannya, jadi yang menghadap salah langsung terlihat.
 news-hoardignore-title = Kecualikan file dari paket
 news-hoardignore-body = Taruh file .hoardignore di folder paket, ditulis seperti .gitignore, dan Hoard tidak memasukkan file yang tercantum di dalamnya ke pustaka. File tetap di tempatnya.
+observations-heading = Dipelajari saat dipakai
+observations-what = Apa yang ditemukan agen dan orang saat memakai aset ini, disimpan untuk yang berikutnya. Seberapa yakin tiap temuan dilihat dari berapa banyak yang mengatakan hal sama.
+observations-everywhere = di mana saja
+observations-agree =
+    { $count ->
+        [one] { $count } mengatakan ini
+       *[other] { $count } mengatakan ini
+    }
+observations-disagree =
+    { $count ->
+        [one] { $count } mengatakan lain
+       *[other] { $count } mengatakan lain
+    }
+observations-others = juga dikatakan: { $values }
+observations-all =
+    { $count ->
+        [one] { $count } observasi
+       *[other] Semua { $count } observasi
+    }
+observations-retract = Tarik kembali
+observations-retract-title = Tarik kembali: tetap tercantum, ditandai ditarik, dan tidak dihitung sebagai yang diketahui
+observations-retracted = ditarik
+observations-promote = Jadikan kolom
+observations-promote-title = Isi kolom “{ $key }” milik aset dengan ini
+observations-promoted = { $key } sekarang { $value }
+observations-load-failed = Tidak dapat memuat yang dipelajari: { $error }
+observations-failed = Tidak dapat mengubahnya: { $error }
+observations-evidence = Bukti:
+error-observation-key = Observasi memerlukan kunci, seperti “pivot” atau “clearance_m”.
+error-observation-value = Observasi memerlukan nilai, paling banyak { $most } karakter sebagai JSON.
+error-observation-not-found = Tidak ada observasi { $id } pada aset ini.
+news-observations-title = Agen mengingat apa yang mereka pelajari
+news-observations-body = Saat agen menemukan sesuatu ketika memakai aset (di mana pivot-nya, berapa ruang yang diperlukan, bahwa ia harus menempel di dinding), ia dapat mencatatnya lewat MCP, dan agen berikutnya melihatnya bersama aset itu. Halaman tiap aset mencantumkannya di “Dipelajari saat dipakai”.
+placement-heading = Penempatan
+placement-what = Di mana ia berdiri dan apa yang bisa diletakkan di atasnya, dihitung dari bentuknya untuk agen yang menata adegan. Mereka mengoreksinya, dan mencatat berapa banyak ruang yang dibutuhkannya, sebagai observasi.
+placement-working = Sedang dihitung…
+placement-failed = Tidak bisa menghitung cara ia berdiri: { $error }
+placement-footprint = Tapak
+placement-contact = titik yang menyentuh lantai: { $count }
+placement-pivot = titik asalnya { $height } di atas titik terendahnya
+placement-clearance = Ruang yang dibutuhkan
+placement-side-front = depan
+placement-side-back = belakang
+placement-side-left = kiri
+placement-side-right = kanan
+placement-side-top = atas
+placement-surfaces = Permukaan yang bisa menampung barang
+placement-surface-size = { $width } × { $depth }
+placement-surface-height = setinggi { $height }
+placement-clear-above = { $height } lega di atas
+placement-open-above = terbuka di atas
+placement-not-usable = tidak bisa menampung apa pun
+placement-corrected = dikoreksi
+placement-none = Tidak ada tempat datar yang menghadap ke atas.
+news-placement-title = Di mana model berdiri, dan apa yang berdiri di atasnya
+news-placement-body = Hoard menghitung tapak sebuah model dan tempat datar yang bisa menampung barang lebih kecil (tingginya, ukuran yang bisa dipakai, dan ruang di atasnya) untuk agen yang menata adegan, lewat MCP dengan get_placement dan di halaman model pada bagian Penempatan. Agen mengoreksinya, dan mencatat berapa banyak ruang yang dibutuhkan model, sebagai observasi.

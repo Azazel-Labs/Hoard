@@ -425,6 +425,7 @@ server-job-hear = Aprenent com sonen els sons
 server-job-materials = Cercant materials a { $pack }
 server-job-read-files = Llegint els fitxers de { $pack }
 server-job-measure = Mesurant els models de { $pack }
+server-job-placement = S’està calculant on s’aguanten els models
 server-job-store-lookup = Consultant una pàgina de botiga
 server-maintenance-backup = Fes una còpia de seguretat de la base de dades
 server-maintenance-backup-blurb = Una còpia coherent de la base de dades (paquets, etiquetes, notes, col·leccions i Configuració) a la carpeta de còpies de seguretat que hi ha al costat. Els fitxers de la biblioteca no hi són: no canvien mai un cop desats, així que qualsevol sincronització de fitxers en fa còpia.
@@ -4152,3 +4153,59 @@ news-model-fronts-title = Veure els models de davant
 news-model-fronts-body = Un botó a sobre de la biblioteca mostra cada model des del costat marcat com a davant, perquè el que mira cap a on no toca destaqui.
 news-hoardignore-title = Deixa fitxers fora d’un paquet
 news-hoardignore-body = Posa un fitxer .hoardignore a la carpeta d’un paquet, escrit com un .gitignore, i Hoard deixa fora de la biblioteca els fitxers que hi consten. Es queden on són.
+observations-heading = Après en fer-lo servir
+observations-what = El que agents i persones han descobert fent servir aquest recurs, guardat per al següent. La seguretat de cadascun ve de quants han dit el mateix.
+observations-everywhere = a tot arreu
+observations-agree =
+    { $count ->
+        [one] { $count } ho ha dit
+       *[other] { $count } ho han dit
+    }
+observations-disagree =
+    { $count ->
+        [one] { $count } ha dit una altra cosa
+       *[other] { $count } han dit una altra cosa
+    }
+observations-others = també s’ha dit: { $values }
+observations-all =
+    { $count ->
+        [one] { $count } observació
+       *[other] Totes les { $count } observacions
+    }
+observations-retract = Retira
+observations-retract-title = Fes-ho enrere: continua a la llista, marcat com a retirat, i queda fora del que se sap
+observations-retracted = retirat
+observations-promote = Fes-ne un camp
+observations-promote-title = Posa això al camp “{ $key }” propi del recurs
+observations-promoted = { $key } ara és { $value }
+observations-load-failed = No s’ha pogut carregar el que s’ha après: { $error }
+observations-failed = No s’ha pogut canviar: { $error }
+observations-evidence = Prova:
+error-observation-key = Una observació necessita una clau, com ara “pivot” o “clearance_m”.
+error-observation-value = Una observació necessita un valor d’un màxim de { $most } caràcters en JSON.
+error-observation-not-found = No hi ha cap observació { $id } en aquest recurs.
+news-observations-title = Els agents recorden el que aprenen
+news-observations-body = Quan un agent descobreix alguna cosa fent servir un recurs (on és el pivot, quant d’espai necessita, que ha d’anar contra una paret), ho pot anotar per MCP, i el següent agent ho veu amb el recurs. La pàgina de cada recurs ho mostra a “Après en fer-lo servir”.
+placement-heading = Col·locació
+placement-what = On s’aguanta i què s’hi pot posar a sobre, calculat a partir de la seva forma per als agents que munten escenes. Ells ho corregeixen, i anoten quant espai necessita, com a observacions.
+placement-working = S’està calculant…
+placement-failed = No s’ha pogut calcular on s’aguanta: { $error }
+placement-footprint = Empremta
+placement-contact = punts de contacte amb el terra: { $count }
+placement-pivot = el seu origen és { $height } per sobre del seu punt més baix
+placement-clearance = Espai necessari
+placement-side-front = davant
+placement-side-back = darrere
+placement-side-left = esquerra
+placement-side-right = dreta
+placement-side-top = a sobre
+placement-surfaces = Superfícies que poden aguantar coses
+placement-surface-size = { $width } × { $depth }
+placement-surface-height = a { $height } d’alçada
+placement-clear-above = { $height } lliures a sobre
+placement-open-above = oberta a sobre
+placement-not-usable = no pot aguantar res
+placement-corrected = corregida
+placement-none = Cap lloc pla mirant amunt.
+news-placement-title = On s’aguanta un model, i què s’hi aguanta
+news-placement-body = Hoard calcula l’empremta d’un model i els llocs plans que podrien aguantar coses més petites (la seva alçada, la mida útil i l’espai a sobre) per als agents que munten escenes, per MCP amb get_placement i a la pàgina del model sota Col·locació. Els agents ho corregeixen, i anoten quant espai necessita un model, com a observacions.

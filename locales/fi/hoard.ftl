@@ -433,6 +433,7 @@ server-job-hear = Opetellaan, miltä äänet kuulostavat
 server-job-materials = Etsitään materiaaleja: { $pack }
 server-job-read-files = Luetaan tiedostoja: { $pack }
 server-job-measure = Mitataan malleja: { $pack }
+server-job-placement = Selvitetään, miten mallit seisovat
 server-job-store-lookup = Haetaan kauppasivua
 server-maintenance-backup = Varmuuskopioi tietokanta
 server-maintenance-backup-blurb = Eheä kopio tietokannasta (paketit, tunnisteet, muistiinpanot, kokoelmat ja asetukset) sen vieressä olevaan backups-kansioon. Kirjaston tiedostot eivät ole siinä: ne eivät muutu tallentamisen jälkeen, joten mikä tahansa tiedostojen synkronointi varmuuskopioi ne.
@@ -4233,3 +4234,59 @@ news-model-fronts-title = Mallit edestä
 news-model-fronts-body = Kirjaston yläpuolella oleva painike näyttää jokaisen mallin etupuoleksi asetetulta puolelta, joten väärin päin oleva erottuu.
 news-hoardignore-title = Jätä tiedostoja paketin ulkopuolelle
 news-hoardignore-body = Lisää paketin kansioon .hoardignore-tiedosto, kirjoitettuna kuten .gitignore, niin Hoard jättää siinä luetellut tiedostot pois kirjastosta. Ne pysyvät paikallaan.
+observations-heading = Opittu käytössä
+observations-what = Mitä agentit ja ihmiset ovat saaneet selville tätä assetia käyttäessään, talletettuna seuraavalle. Kunkin varmuus perustuu siihen, kuinka moni sanoi saman.
+observations-everywhere = kaikkialla
+observations-agree =
+    { $count ->
+        [one] { $count } sanoi näin
+       *[other] { $count } sanoi näin
+    }
+observations-disagree =
+    { $count ->
+        [one] { $count } sanoi muuta
+       *[other] { $count } sanoi muuta
+    }
+observations-others = sanottu myös: { $values }
+observations-all =
+    { $count ->
+        [one] { $count } havainto
+       *[other] Kaikki { $count } havaintoa
+    }
+observations-retract = Peru
+observations-retract-title = Peru se: se jää listaan perutuksi merkittynä eikä kuulu tunnettuun
+observations-retracted = peruttu
+observations-promote = Tee siitä kenttä
+observations-promote-title = Aseta assetin oma kenttä ”{ $key }” tähän
+observations-promoted = { $key } on nyt { $value }
+observations-load-failed = Opitun lataus epäonnistui: { $error }
+observations-failed = Muutos epäonnistui: { $error }
+observations-evidence = Näyttö:
+error-observation-key = Havainto tarvitsee avaimen, esimerkiksi ”pivot” tai ”clearance_m”.
+error-observation-value = Havainto tarvitsee arvon, enintään { $most } merkkiä JSONina.
+error-observation-not-found = Tällä assetilla ei ole havaintoa { $id }.
+news-observations-title = Agentit muistavat oppimansa
+news-observations-body = Kun agentti saa assetia käyttäessään jotain selville (missä sen pivot on, kuinka paljon tilaa se vie, että sen on oltava seinää vasten), se voi kirjata sen MCP:n kautta, ja seuraava agentti näkee sen assetin kanssa. Kunkin assetin sivu näyttää ne kohdassa ”Opittu käytössä”.
+placement-heading = Sijoittelu
+placement-what = Mihin se asettuu ja mitä sen päälle voi laittaa, laskettu sen muodosta kohtauksia rakentaville agenteille. He korjaavat sitä ja kirjaavat, paljonko tilaa se tarvitsee, havaintoina.
+placement-working = Lasketaan…
+placement-failed = Ei voitu laskea, miten se asettuu: { $error }
+placement-footprint = Pohjan ala
+placement-contact = lattiakosketuksia: { $count }
+placement-pivot = sen origo on { $height } alimman kohdan yläpuolella
+placement-clearance = Tarvittava tila
+placement-side-front = edessä
+placement-side-back = takana
+placement-side-left = vasemmalla
+placement-side-right = oikealla
+placement-side-top = yläpuolella
+placement-surfaces = Pinnat, joille voi laskea tavaraa
+placement-surface-size = { $width } × { $depth }
+placement-surface-height = { $height } korkeudella
+placement-clear-above = { $height } vapaata yläpuolella
+placement-open-above = avoin yläpuolelta
+placement-not-usable = ei kanna mitään
+placement-corrected = korjattu
+placement-none = Ei tasaista ylöspäin osoittavaa kohtaa.
+news-placement-title = Mihin malli asettuu ja mitä sen päälle mahtuu
+news-placement-body = Hoard laskee mallin pohjan alan ja tasaiset kohdat, joille pienempiä esineitä voi laskea (niiden korkeuden, käyttökelpoisen koon ja tilan yläpuolella), kohtauksia rakentaville agenteille: MCP:n kautta get_placement-työkalulla ja mallin sivulla kohdassa Sijoittelu. Agentit korjaavat sitä ja kirjaavat, paljonko tilaa malli tarvitsee, havaintoina.

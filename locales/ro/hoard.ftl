@@ -435,6 +435,7 @@ server-job-hear = Se învață cum sună sunetele
 server-job-materials = Se caută materialele din { $pack }
 server-job-read-files = Se citesc fișierele din { $pack }
 server-job-measure = Se măsoară modelele din { $pack }
+server-job-placement = Se calculează cum stau modelele
 server-job-store-lookup = Se caută o pagină de magazin
 server-maintenance-backup = Copie de rezervă a bazei de date
 server-maintenance-backup-blurb = O copie consecventă a bazei de date (pachete, etichete, note, colecții și Setări) în dosarul de copii de rezervă de lângă ea. Fișierele bibliotecii nu sunt incluse: ele nu se mai schimbă după ce sunt stocate, așa că orice sincronizare de fișiere le salvează.
@@ -4410,3 +4411,59 @@ news-model-fronts-title = Vezi modelele din față
 news-model-fronts-body = Un buton deasupra bibliotecii arată fiecare model din partea setată ca față, așa că cel întors greșit iese în evidență.
 news-hoardignore-title = Lasă fișiere în afara unui pachet
 news-hoardignore-body = Pune un fișier .hoardignore în dosarul unui pachet, scris ca un .gitignore, iar Hoard lasă în afara bibliotecii fișierele pe care le enumeră. Ele rămân unde sunt.
+observations-heading = Aflat în timpul folosirii
+observations-what = Ce au aflat agenții și oamenii folosind această resursă, păstrat pentru următorul. Cât de sigur e fiecare lucru reiese din câți au spus același lucru.
+observations-everywhere = peste tot
+observations-agree =
+    { $count ->
+        [one] { $count } a spus asta
+       *[other] { $count } au spus asta
+    }
+observations-disagree =
+    { $count ->
+        [one] { $count } a spus altceva
+       *[other] { $count } au spus altceva
+    }
+observations-others = s-a mai spus: { $values }
+observations-all =
+    { $count ->
+        [one] { $count } observație
+       *[other] Toate cele { $count } observații
+    }
+observations-retract = Retrage
+observations-retract-title = Retrage-o: rămâne în listă, marcată ca retrasă, și nu mai intră în ce se știe
+observations-retracted = retrasă
+observations-promote = Fă din asta un câmp
+observations-promote-title = Setează câmpul „{ $key }” al resursei la această valoare
+observations-promoted = { $key } este acum { $value }
+observations-load-failed = Nu s-a putut încărca ce s-a aflat: { $error }
+observations-failed = Nu s-a putut modifica: { $error }
+observations-evidence = Dovadă:
+error-observation-key = O observație are nevoie de o cheie, cum ar fi „pivot” sau „clearance_m”.
+error-observation-value = O observație are nevoie de o valoare de cel mult { $most } caractere ca JSON.
+error-observation-not-found = Această resursă nu are observația { $id }.
+news-observations-title = Agenții țin minte ce învață
+news-observations-body = Când un agent află ceva folosind o resursă (unde e pivotul, cât spațiu îi trebuie, că trebuie să stea lângă un perete), îl poate nota prin MCP, iar următorul agent îl vede împreună cu resursa. Pagina fiecărei resurse le arată la „Aflat în timpul folosirii”.
+placement-heading = Amplasare
+placement-what = Pe ce stă și ce se poate pune pe el, dedus din forma sa pentru agenții care compun scene. Ei îl corectează și notează cât spațiu îi trebuie, ca observații.
+placement-working = Se calculează…
+placement-failed = Nu s-a putut calcula cum stă: { $error }
+placement-footprint = Amprentă la sol
+placement-contact = puncte de contact cu podeaua: { $count }
+placement-pivot = originea sa este la { $height } deasupra celui mai jos punct
+placement-clearance = Spațiu necesar
+placement-side-front = față
+placement-side-back = spate
+placement-side-left = stânga
+placement-side-right = dreapta
+placement-side-top = deasupra
+placement-surfaces = Suprafețe care pot ține lucruri
+placement-surface-size = { $width } × { $depth }
+placement-surface-height = la { $height } înălțime
+placement-clear-above = { $height } liber deasupra
+placement-open-above = liberă deasupra
+placement-not-usable = nu poate ține nimic
+placement-corrected = corectată
+placement-none = Niciun loc plat orientat în sus.
+news-placement-title = Pe ce stă un model și ce stă pe el
+news-placement-body = Hoard calculează amprenta la sol a unui model și locurile plate care ar putea ține lucruri mai mici (înălțimea, dimensiunea utilă și spațiul de deasupra) pentru agenții care compun scene, prin MCP cu get_placement și pe pagina modelului la Amplasare. Agenții îl corectează și notează cât spațiu îi trebuie unui model, ca observații.

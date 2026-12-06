@@ -5124,6 +5124,18 @@ translation = "адреса добављача за податке о корис
 source = "Say which claim holds the person's name"
 translation = "Наведите који claim садржи име особе"
 
+[messages.error-observation-key]
+source = "An observation needs a key, such as “pivot” or “clearance_m”."
+translation = "Запажању је потребан кључ, нпр. „pivot” или „clearance_m”."
+
+[messages.error-observation-not-found]
+source = "There’s no observation { $id } on this asset."
+translation = "Овај ресурс нема запажање { $id }."
+
+[messages.error-observation-value]
+source = "An observation needs a value, at most { $most } characters as JSON."
+translation = "Запажању је потребна вредност од највише { $most } знакова као JSON."
+
 [messages.error-only-images-resize]
 source = "only images can be resized"
 translation = "величина може да се мења само сликама"
@@ -8718,6 +8730,14 @@ translation = "Трагови кретања на анимацијама"
 source = "Nothing new to find right now."
 translation = "Тренутно нема ничег новог."
 
+[messages.news-observations-body]
+source = "When an agent finds something out using an asset (where its pivot is, how much room it needs, that it must stand against a wall), it can write it down over MCP, and the next agent sees it with the asset. Each asset’s page lists them under “Learned while using it”."
+translation = "Кад агент користећи ресурс нешто сазна (где му је тачка ослонца, колико му простора треба, да мора да стоји уз зид), може то да запише преко MCP-а, а следећи агент то види уз ресурс. Страница сваког ресурса их приказује под „Сазнато током коришћења”."
+
+[messages.news-observations-title]
+source = "Agents remember what they learn"
+translation = "Агенти памте шта науче"
+
 [messages.news-pack-cards-body]
 source = "The packs page shows each pack as a card with a big cover and a bar of what it holds, kind by kind. A pack shows its status only while it isn’t ready, and the filters fit on one row, behind Filters on a phone."
 translation = "Страница пакета приказује сваки пакет као картицу са великом насловницом и траком онога што садржи, врсту по врсту. Пакет приказује стање само док није спреман, а филтери стају у један ред, на телефону иза дугмета Филтери."
@@ -8747,6 +8767,14 @@ translation = """
         [few] { $count } новине овде
        *[other] { $count } новина овде
     }"""
+
+[messages.news-placement-body]
+source = "Hoard works out a model’s footprint and the flat places that could hold smaller things (their height, usable size and the room above) for agents laying out scenes, over MCP with get_placement and on a model’s page under Placement. Agents correct it, and write down how much room a model needs, as observations."
+translation = "Hoard израчунава отисак модела и равна места која могу да држе мање ствари (њихову висину, употребљиву величину и простор изнад) за агенте који слажу сцене, преко MCP-а алатом get_placement и на страници модела под Постављање. Агенти то исправљају и записују колико простора моделу треба, као запажања."
+
+[messages.news-placement-title]
+source = "What a model stands on, and what stands on it"
+translation = "На чему модел стоји и шта стоји на њему"
 
 [messages.news-point-out]
 source = "Point out new things again"
@@ -8938,6 +8966,94 @@ translation = """
 [messages.news-unreal-epic-install-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
+
+[messages.observations-agree]
+source = """
+{ $count ->
+        [one] { $count } said this
+       *[other] { $count } said this
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } је ово рекао
+       *[other] { $count } је ово рекло
+    }"""
+
+[messages.observations-all]
+source = """
+{ $count ->
+        [one] { $count } observation
+       *[other] All { $count } observations
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } запажање
+       *[other] Сва запажања: { $count }
+    }"""
+
+[messages.observations-disagree]
+source = """
+{ $count ->
+        [one] { $count } said otherwise
+       *[other] { $count } said otherwise
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } је рекао друго
+       *[other] { $count } је рекло друго
+    }"""
+
+[messages.observations-everywhere]
+source = "everywhere"
+translation = "свуда"
+
+[messages.observations-evidence]
+source = "Evidence:"
+translation = "Доказ:"
+
+[messages.observations-failed]
+source = "Couldn’t change it: { $error }"
+translation = "Није могуће изменити: { $error }"
+
+[messages.observations-heading]
+source = "Learned while using it"
+translation = "Сазнато током коришћења"
+
+[messages.observations-load-failed]
+source = "Couldn’t load what was learned: { $error }"
+translation = "Није могуће учитати сазнато: { $error }"
+
+[messages.observations-others]
+source = "also said: { $values }"
+translation = "речено је и: { $values }"
+
+[messages.observations-promote]
+source = "Make it a field"
+translation = "Претвори у поље"
+
+[messages.observations-promote-title]
+source = "Set the asset’s own “{ $key }” field to this"
+translation = "Постави сопствено поље ресурса „{ $key }” на ово"
+
+[messages.observations-promoted]
+source = "{ $key } is now { $value }"
+translation = "{ $key } је сада { $value }"
+
+[messages.observations-retract]
+source = "Retract"
+translation = "Повуци"
+
+[messages.observations-retract-title]
+source = "Take it back: it stays listed, marked retracted, and is left out of what’s known"
+translation = "Повуци: остаје на списку, означено као повучено, и не рачуна се у оно што се зна"
+
+[messages.observations-retracted]
+source = "retracted"
+translation = "повучено"
+
+[messages.observations-what]
+source = "What agents and people found out using this asset, kept for the next one. How sure each is comes from how many said the same."
+translation = "Шта су агенти и људи сазнали користећи овај ресурс, сачувано за следећег. Колико је нешто сигурно зависи од тога колико њих је рекло исто."
 
 [messages.pack-cover-next]
 source = "Next picture"
@@ -9988,6 +10104,90 @@ translation = "изглед боја appearance color"
 source = "Command palette"
 translation = "Палета команди"
 
+[messages.placement-clear-above]
+source = "{ $height } clear above"
+translation = "{ $height } слободно изнад"
+
+[messages.placement-clearance]
+source = "Room needed"
+translation = "Потребан простор"
+
+[messages.placement-contact]
+source = "places touching the floor: { $count }"
+translation = "места додира са подом: { $count }"
+
+[messages.placement-corrected]
+source = "corrected"
+translation = "исправљено"
+
+[messages.placement-failed]
+source = "Couldn’t work out where it stands: { $error }"
+translation = "Није могуће израчунати како стоји: { $error }"
+
+[messages.placement-footprint]
+source = "Footprint"
+translation = "Отисак"
+
+[messages.placement-heading]
+source = "Placement"
+translation = "Постављање"
+
+[messages.placement-none]
+source = "No flat place facing up."
+translation = "Нема равног места окренутог нагоре."
+
+[messages.placement-not-usable]
+source = "can’t hold anything"
+translation = "не може ништа да држи"
+
+[messages.placement-open-above]
+source = "open above"
+translation = "слободно изнад"
+
+[messages.placement-pivot]
+source = "its origin is { $height } above its lowest point"
+translation = "његово исходиште је { $height } изнад најниже тачке"
+
+[messages.placement-side-back]
+source = "back"
+translation = "позади"
+
+[messages.placement-side-front]
+source = "front"
+translation = "напред"
+
+[messages.placement-side-left]
+source = "left"
+translation = "лево"
+
+[messages.placement-side-right]
+source = "right"
+translation = "десно"
+
+[messages.placement-side-top]
+source = "above"
+translation = "изнад"
+
+[messages.placement-surface-height]
+source = "{ $height } up"
+translation = "на висини { $height }"
+
+[messages.placement-surface-size]
+source = "{ $width } × { $depth }"
+translation = "{ $width } × { $depth }"
+
+[messages.placement-surfaces]
+source = "Surfaces that could hold things"
+translation = "Површине које могу да држе ствари"
+
+[messages.placement-what]
+source = "Where it stands and what can stand on it, worked out from its shape for agents laying out scenes. They correct it, and write down how much room it needs, as observations."
+translation = "На чему стоји и шта се може ставити на њега, изведено из облика за агенте који слажу сцене. Они то исправљају и записују колико му простора треба, као запажања."
+
+[messages.placement-working]
+source = "Working it out…"
+translation = "Израчунава се…"
+
 [messages.profiler]
 source = "Profiler"
 translation = "Профилер"
@@ -10571,6 +10771,10 @@ translation = "Тражење материјала: { $pack }"
 [messages.server-job-measure]
 source = "Measuring the models in { $pack }"
 translation = "Мерење модела: { $pack }"
+
+[messages.server-job-placement]
+source = "Working out where models stand"
+translation = "Израчунава се како модели стоје"
 
 [messages.server-job-read-files]
 source = "Reading the files of { $pack }"

@@ -653,6 +653,60 @@ export interface Change {
   at: string
 }
 
+/** Something an agent or person learned about an asset while using it (see `observations.rs`). */
+export interface Observation {
+  id: number
+  key: string
+  value: unknown
+  /** A project or engine it holds in; `''` for everywhere. */
+  scope: string
+  note: string | null
+  evidence: string | null
+  who: string | null
+  source: string
+  at: string
+  retracted_at?: string
+  retracted_by?: string
+}
+
+/** What's known of one key in one scope: the latest value, and how many said it and otherwise. */
+export interface ObservationSummary {
+  key: string
+  scope: string
+  value: unknown
+  at: string
+  agree: number
+  disagree: number
+  others?: { value: unknown; count: number }[]
+}
+
+/** A flat place facing up on a model, that could hold smaller things (see `api/placement.rs`). */
+export interface PlacementSurface {
+  id: string
+  height_m: number
+  width_m: number
+  depth_m: number
+  along?: 'x' | 'z'
+  area_m2?: number
+  /** The room above it; null when nothing is. */
+  clear_m: number | null
+  /** `computed`, or `observed` / `set` when corrected (or added). */
+  source: 'computed' | 'observed' | 'set'
+  /** False when someone said it can't hold anything. */
+  usable?: boolean
+}
+
+/** Where a model stands and what can stand on it. */
+export interface Placement {
+  version: string
+  size_m: [number, number, number]
+  pivot_above_floor_m: number
+  footprint: { width_m: number; depth_m: number; contact: { center_m: [number, number]; size_m: [number, number] }[] }
+  surfaces: PlacementSurface[]
+  /** The room it needs on each side, as written down (never guessed). */
+  clearance: Record<string, { value_m: number; source: 'observed' | 'set' }>
+}
+
 /** A sprite sheet as Hoard keeps it (see crates/hoardd/src/spritesheet/). */
 export interface SheetData {
   hoard_sheet: number

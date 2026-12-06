@@ -429,6 +429,7 @@ server-job-hear = Εκμάθηση του πώς ακούγονται οι ήχ�
 server-job-materials = Εύρεση υλικών: { $pack }
 server-job-read-files = Ανάγνωση αρχείων: { $pack }
 server-job-measure = Μέτρηση μοντέλων: { $pack }
+server-job-placement = Υπολογίζεται πού στέκονται τα μοντέλα
 server-job-store-lookup = Αναζήτηση σελίδας καταστήματος
 server-maintenance-backup = Αντίγραφο ασφαλείας της βάσης δεδομένων
 server-maintenance-backup-blurb = Ένα συνεπές αντίγραφο της βάσης δεδομένων (πακέτα, ετικέτες, σημειώσεις, συλλογές και Ρυθμίσεις) στον φάκελο backups δίπλα της. Τα αρχεία της βιβλιοθήκης δεν περιλαμβάνονται: δεν αλλάζουν ποτέ μετά την αποθήκευση, οπότε οποιοσδήποτε συγχρονισμός αρχείων τα αντιγράφει.
@@ -4235,3 +4236,59 @@ news-model-fronts-title = Δείτε τα μοντέλα από μπροστά
 news-model-fronts-body = Ένα κουμπί πάνω από τη βιβλιοθήκη δείχνει κάθε μοντέλο από την πλευρά που ορίστηκε ως μπροστινή, ώστε να ξεχωρίζει όποιο κοιτάζει λάθος.
 news-hoardignore-title = Αφήστε αρχεία έξω από ένα πακέτο
 news-hoardignore-body = Βάλτε ένα αρχείο .hoardignore στον φάκελο ενός πακέτου, γραμμένο όπως ένα .gitignore, και το Hoard αφήνει έξω από τη βιβλιοθήκη τα αρχεία που αναφέρει. Μένουν εκεί που είναι.
+observations-heading = Μαθήματα από τη χρήση
+observations-what = Ό,τι ανακάλυψαν πράκτορες και άνθρωποι χρησιμοποιώντας αυτό το στοιχείο, κρατημένο για τον επόμενο. Η βεβαιότητα του καθενός προκύπτει από το πόσοι είπαν το ίδιο.
+observations-everywhere = παντού
+observations-agree =
+    { $count ->
+        [one] { $count } το είπε
+       *[other] { $count } το είπαν
+    }
+observations-disagree =
+    { $count ->
+        [one] { $count } είπε κάτι άλλο
+       *[other] { $count } είπαν κάτι άλλο
+    }
+observations-others = ειπώθηκε επίσης: { $values }
+observations-all =
+    { $count ->
+        [one] { $count } παρατήρηση
+       *[other] Όλες οι { $count } παρατηρήσεις
+    }
+observations-retract = Ανάκληση
+observations-retract-title = Πάρτε το πίσω: μένει στη λίστα, σημειωμένο ως ανακληθέν, και δεν μετρά σε όσα είναι γνωστά
+observations-retracted = ανακλήθηκε
+observations-promote = Κάν’ το πεδίο
+observations-promote-title = Ορισμός του πεδίου «{ $key }» του στοιχείου σε αυτό
+observations-promoted = Το { $key } είναι τώρα { $value }
+observations-load-failed = Δεν φορτώθηκαν όσα μάθαμε: { $error }
+observations-failed = Δεν ήταν δυνατή η αλλαγή: { $error }
+observations-evidence = Τεκμήριο:
+error-observation-key = Μια παρατήρηση χρειάζεται κλειδί, όπως «pivot» ή «clearance_m».
+error-observation-value = Μια παρατήρηση χρειάζεται τιμή, έως { $most } χαρακτήρες ως JSON.
+error-observation-not-found = Δεν υπάρχει παρατήρηση { $id } σε αυτό το στοιχείο.
+news-observations-title = Οι πράκτορες θυμούνται ό,τι μαθαίνουν
+news-observations-body = Όταν ένας πράκτορας ανακαλύπτει κάτι χρησιμοποιώντας ένα στοιχείο (πού είναι ο άξονάς του, πόσο χώρο χρειάζεται, ότι πρέπει να ακουμπά σε τοίχο), μπορεί να το καταγράψει μέσω MCP, και ο επόμενος πράκτορας το βλέπει μαζί με το στοιχείο. Η σελίδα κάθε στοιχείου τα δείχνει στο «Μαθήματα από τη χρήση».
+placement-heading = Τοποθέτηση
+placement-what = Πού στέκεται και τι μπορεί να σταθεί πάνω του, υπολογισμένο από το σχήμα του για πράκτορες που στήνουν σκηνές. Το διορθώνουν και σημειώνουν πόσο χώρο χρειάζεται, ως παρατηρήσεις.
+placement-working = Υπολογίζεται…
+placement-failed = Δεν ήταν δυνατό να υπολογιστεί πού στέκεται: { $error }
+placement-footprint = Αποτύπωμα
+placement-contact = σημεία επαφής με το δάπεδο: { $count }
+placement-pivot = η αρχή του είναι { $height } πάνω από το χαμηλότερο σημείο του
+placement-clearance = Χώρος που χρειάζεται
+placement-side-front = μπροστά
+placement-side-back = πίσω
+placement-side-left = αριστερά
+placement-side-right = δεξιά
+placement-side-top = από πάνω
+placement-surfaces = Επιφάνειες που μπορούν να κρατήσουν αντικείμενα
+placement-surface-size = { $width } × { $depth }
+placement-surface-height = σε ύψος { $height }
+placement-clear-above = { $height } ελεύθερα από πάνω
+placement-open-above = ανοιχτή από πάνω
+placement-not-usable = δεν μπορεί να κρατήσει τίποτα
+placement-corrected = διορθωμένη
+placement-none = Καμία επίπεδη θέση στραμμένη προς τα πάνω.
+news-placement-title = Πού στέκεται ένα μοντέλο, και τι στέκεται πάνω του
+news-placement-body = Το Hoard υπολογίζει το αποτύπωμα ενός μοντέλου και τα επίπεδα σημεία που μπορούν να κρατήσουν μικρότερα αντικείμενα (το ύψος τους, το ωφέλιμο μέγεθος και τον χώρο από πάνω) για πράκτορες που στήνουν σκηνές, μέσω MCP με το get_placement και στη σελίδα του μοντέλου στην Τοποθέτηση. Οι πράκτορες το διορθώνουν και σημειώνουν πόσο χώρο χρειάζεται ένα μοντέλο, ως παρατηρήσεις.

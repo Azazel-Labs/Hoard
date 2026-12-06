@@ -425,6 +425,7 @@ server-job-hear = Lærer hvordan lyder høres ut
 server-job-materials = Finner materialer i { $pack }
 server-job-read-files = Leser filene i { $pack }
 server-job-measure = Måler modellene i { $pack }
+server-job-placement = Finner ut hvor modellene står
 server-job-store-lookup = Slår opp en butikkside
 server-maintenance-backup = Sikkerhetskopier databasen
 server-maintenance-backup-blurb = En konsistent kopi av databasen (pakker, tagger, notater, samlinger og innstillinger) i backups-mappen ved siden av den. Bibliotekets filer er ikke med: de endres aldri når de først er lagret, så enhver filsynkronisering sikkerhetskopierer dem.
@@ -4150,3 +4151,59 @@ news-model-fronts-title = Se modeller forfra
 news-model-fronts-body = En knapp over biblioteket viser hver modell fra siden som er satt som forside, så en som vender feil vei, skiller seg ut.
 news-hoardignore-title = Utelat filer fra en pakke
 news-hoardignore-body = Legg en .hoardignore-fil i mappen til en pakke, skrevet som en .gitignore, så utelater Hoard filene den lister opp fra biblioteket. De blir der de er.
+observations-heading = Lært under bruk
+observations-what = Det agenter og mennesker har funnet ut ved å bruke denne ressursen, tatt vare på til neste. Hvor sikkert hvert punkt er, avhenger av hvor mange som sa det samme.
+observations-everywhere = overalt
+observations-agree =
+    { $count ->
+        [one] { $count } sa dette
+       *[other] { $count } sa dette
+    }
+observations-disagree =
+    { $count ->
+        [one] { $count } sa noe annet
+       *[other] { $count } sa noe annet
+    }
+observations-others = også sagt: { $values }
+observations-all =
+    { $count ->
+        [one] { $count } observasjon
+       *[other] Alle { $count } observasjoner
+    }
+observations-retract = Trekk tilbake
+observations-retract-title = Ta det tilbake: det blir stående, merket som trukket tilbake, og regnes ikke med i det kjente
+observations-retracted = trukket tilbake
+observations-promote = Gjør det til et felt
+observations-promote-title = Sett ressursens eget felt «{ $key }» til dette
+observations-promoted = { $key } er nå { $value }
+observations-load-failed = Kunne ikke laste det som er lært: { $error }
+observations-failed = Kunne ikke endre det: { $error }
+observations-evidence = Belegg:
+error-observation-key = En observasjon trenger en nøkkel, som «pivot» eller «clearance_m».
+error-observation-value = En observasjon trenger en verdi på høyst { $most } tegn som JSON.
+error-observation-not-found = Det finnes ingen observasjon { $id } på denne ressursen.
+news-observations-title = Agenter husker det de lærer
+news-observations-body = Når en agent finner ut noe ved å bruke en ressurs (hvor pivoten er, hvor mye plass den trenger, at den må stå inntil en vegg), kan den skrive det ned via MCP, og neste agent ser det sammen med ressursen. Hver ressurs’ side viser dem under «Lært under bruk».
+placement-heading = Plassering
+placement-what = Hvor den står og hva som kan stå på den, regnet ut fra formen for agenter som setter opp scener. De retter det, og skriver ned hvor mye plass den trenger, som observasjoner.
+placement-working = Regner ut…
+placement-failed = Kunne ikke regne ut hvor den står: { $error }
+placement-footprint = Fotavtrykk
+placement-contact = steder som berører gulvet: { $count }
+placement-pivot = origo er { $height } over det laveste punktet
+placement-clearance = Plass som trengs
+placement-side-front = foran
+placement-side-back = bak
+placement-side-left = venstre
+placement-side-right = høyre
+placement-side-top = over
+placement-surfaces = Flater som kan bære ting
+placement-surface-size = { $width } × { $depth }
+placement-surface-height = { $height } oppe
+placement-clear-above = { $height } fritt over
+placement-open-above = åpen over
+placement-not-usable = kan ikke bære noe
+placement-corrected = rettet
+placement-none = Ingen flate steder som vender opp.
+news-placement-title = Hva en modell står på, og hva som står på den
+news-placement-body = Hoard regner ut en modells fotavtrykk og de flate stedene som kan bære mindre ting (høyde, brukbar størrelse og plassen over) for agenter som setter opp scener, over MCP med get_placement og på modellens side under Plassering. Agenter retter det, og skriver ned hvor mye plass en modell trenger, som observasjoner.

@@ -41,6 +41,9 @@ pub(super) struct AssetsParams {
     /// Only what this project (id or name) has.
     #[serde(default)]
     project: Option<String>,
+    /// Only assets something was learned about under this observation key.
+    #[serde(default)]
+    observed: Option<String>,
     /// Search the archive instead of the library.
     #[serde(default)]
     archived: Option<bool>,
@@ -56,6 +59,18 @@ pub(super) struct AssetsParams {
     /// Only the favorites of whoever asks.
     #[serde(default)]
     favorites: Option<bool>,
+    /// Only models with a support surface at least this wide and deep, between these heights, with this much room
+    /// above it (meters; all for one surface; see `get_placement`).
+    #[serde(default)]
+    surface_min_width_m: Option<f32>,
+    #[serde(default)]
+    surface_min_depth_m: Option<f32>,
+    #[serde(default)]
+    surface_height_min_m: Option<f32>,
+    #[serde(default)]
+    surface_height_max_m: Option<f32>,
+    #[serde(default)]
+    surface_min_clear_m: Option<f32>,
     /// Music at this tempo or faster, or slower (BPM).
     #[serde(default)]
     bpm_min: Option<f32>,
@@ -94,10 +109,16 @@ impl From<AssetsParams> for SearchQuery {
                 .roles
                 .map_or_default(|r| r.split(',').map(|r| r.trim().to_lowercase()).filter(|r| !r.is_empty()).collect()),
             project: p.project,
+            observed: p.observed,
             archived: p.archived.unwrap_or(false),
             similar: p.similar,
             color: p.color,
             imitation: p.imitation,
+            surface_min_width_m: p.surface_min_width_m,
+            surface_min_depth_m: p.surface_min_depth_m,
+            surface_height_min_m: p.surface_height_min_m,
+            surface_height_max_m: p.surface_height_max_m,
+            surface_min_clear_m: p.surface_min_clear_m,
             bpm_min: p.bpm_min,
             bpm_max: p.bpm_max,
             key: p.key,

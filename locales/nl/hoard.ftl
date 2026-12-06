@@ -425,6 +425,7 @@ server-job-hear = Leren hoe geluiden klinken
 server-job-materials = Materialen zoeken in { $pack }
 server-job-read-files = De bestanden van { $pack } lezen
 server-job-measure = De modellen in { $pack } opmeten
+server-job-placement = Bepalen waar modellen staan
 server-job-store-lookup = Een storepagina opzoeken
 server-maintenance-backup = Back-up van de database maken
 server-maintenance-backup-blurb = Een consistente kopie van de database (pakketten, tags, notities, collecties en Instellingen) in de map backups ernaast. De bestanden van de bibliotheek zitten er niet in: die veranderen nooit meer nadat ze zijn opgeslagen, dus elke bestandssynchronisatie maakt er een back-up van.
@@ -4146,3 +4147,59 @@ news-model-fronts-title = Modellen van voren zien
 news-model-fronts-body = Een knop boven de bibliotheek toont elk model vanaf de kant die als voorkant is ingesteld, zodat een model dat de verkeerde kant op kijkt opvalt.
 news-hoardignore-title = Bestanden buiten een pakket laten
 news-hoardignore-body = Zet een .hoardignore-bestand in de map van een pakket, geschreven als een .gitignore, en Hoard laat de bestanden die erin staan buiten de bibliotheek. Ze blijven waar ze zijn.
+observations-heading = Geleerd bij gebruik
+observations-what = Wat agents en mensen ontdekten tijdens het gebruik van deze asset, bewaard voor de volgende. Hoe zeker iets is, volgt uit hoeveel er hetzelfde zeiden.
+observations-everywhere = overal
+observations-agree =
+    { $count ->
+        [one] { $count } zei dit
+       *[other] { $count } zeiden dit
+    }
+observations-disagree =
+    { $count ->
+        [one] { $count } zei iets anders
+       *[other] { $count } zeiden iets anders
+    }
+observations-others = ook gezegd: { $values }
+observations-all =
+    { $count ->
+        [one] { $count } observatie
+       *[other] Alle { $count } observaties
+    }
+observations-retract = Intrekken
+observations-retract-title = Terugnemen: het blijft in de lijst, gemarkeerd als ingetrokken, en telt niet meer mee in wat bekend is
+observations-retracted = ingetrokken
+observations-promote = Maak er een veld van
+observations-promote-title = Zet het eigen veld ‘{ $key }’ van de asset hierop
+observations-promoted = { $key } is nu { $value }
+observations-load-failed = Kon het geleerde niet laden: { $error }
+observations-failed = Kon het niet wijzigen: { $error }
+observations-evidence = Bewijs:
+error-observation-key = Een observatie heeft een sleutel nodig, zoals ‘pivot’ of ‘clearance_m’.
+error-observation-value = Een observatie heeft een waarde nodig van hoogstens { $most } tekens als JSON.
+error-observation-not-found = Deze asset heeft geen observatie { $id }.
+news-observations-title = Agents onthouden wat ze leren
+news-observations-body = Als een agent iets ontdekt bij het gebruik van een asset (waar het draaipunt zit, hoeveel ruimte het nodig heeft, dat het tegen een muur moet staan), kan hij het via MCP vastleggen, en de volgende agent ziet het bij de asset. De pagina van elke asset toont ze onder ‘Geleerd bij gebruik’.
+placement-heading = Plaatsing
+placement-what = Waar het op staat en wat erop kan staan, uit de vorm afgeleid voor agents die scènes inrichten. Zij verbeteren het, en noteren hoeveel ruimte het nodig heeft, als observaties.
+placement-working = Bezig met uitrekenen…
+placement-failed = Kon niet uitrekenen waar het op staat: { $error }
+placement-footprint = Voetafdruk
+placement-contact = plekken die de vloer raken: { $count }
+placement-pivot = de oorsprong ligt { $height } boven het laagste punt
+placement-clearance = Benodigde ruimte
+placement-side-front = voor
+placement-side-back = achter
+placement-side-left = links
+placement-side-right = rechts
+placement-side-top = boven
+placement-surfaces = Vlakken waar iets op kan
+placement-surface-size = { $width } × { $depth }
+placement-surface-height = op { $height } hoogte
+placement-clear-above = { $height } vrij erboven
+placement-open-above = vrij erboven
+placement-not-usable = kan niets dragen
+placement-corrected = verbeterd
+placement-none = Geen vlakke plek die naar boven wijst.
+news-placement-title = Waar een model op staat, en wat erop staat
+news-placement-body = Hoard rekent de voetafdruk van een model uit en de vlakke plekken waar kleinere dingen op kunnen (hun hoogte, bruikbare maat en de ruimte erboven) voor agents die scènes inrichten, via MCP met get_placement en op de pagina van het model onder Plaatsing. Agents verbeteren het, en noteren hoeveel ruimte een model nodig heeft, als observaties.

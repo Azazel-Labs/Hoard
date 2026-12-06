@@ -435,6 +435,7 @@ server-job-hear = Učení, jak zní zvuky
 server-job-materials = Hledání materiálů: { $pack }
 server-job-read-files = Čtení souborů: { $pack }
 server-job-measure = Měření modelů: { $pack }
+server-job-placement = Zjišťuje se, jak modely stojí
 server-job-store-lookup = Vyhledávání stránky v obchodě
 server-maintenance-backup = Zálohovat databázi
 server-maintenance-backup-blurb = Konzistentní kopie databáze (balíčky, štítky, poznámky, kolekce a Nastavení) ve složce backups vedle ní. Soubory knihovny v ní nejsou: po uložení se nikdy nemění, takže je zálohuje jakákoli synchronizace souborů.
@@ -4438,3 +4439,59 @@ news-model-fronts-title = Modely zepředu
 news-model-fronts-body = Tlačítko nad knihovnou ukáže každý model ze strany nastavené jako přední, takže ten otočený špatně hned vynikne.
 news-hoardignore-title = Vynechte soubory z balíčku
 news-hoardignore-body = Vložte do složky balíčku soubor .hoardignore, psaný jako .gitignore, a Hoard soubory v něm uvedené do knihovny nezařadí. Zůstanou, kde jsou.
+observations-heading = Zjištěno při používání
+observations-what = Co agenti a lidé zjistili při používání tohoto assetu, uchované pro další. Jak jisté to je, určuje, kolik jich řeklo totéž.
+observations-everywhere = všude
+observations-agree =
+    { $count ->
+        [one] { $count } to uvedl
+       *[other] { $count } to uvedli
+    }
+observations-disagree =
+    { $count ->
+        [one] { $count } uvedl něco jiného
+       *[other] { $count } uvedli něco jiného
+    }
+observations-others = také uvedeno: { $values }
+observations-all =
+    { $count ->
+        [one] { $count } zjištění
+       *[other] Všech { $count } zjištění
+    }
+observations-retract = Odvolat
+observations-retract-title = Vzít zpět: zůstane v seznamu označené jako odvolané a do toho, co se ví, se nepočítá
+observations-retracted = odvoláno
+observations-promote = Udělat z toho pole
+observations-promote-title = Nastavit vlastní pole assetu „{ $key }“ na tuto hodnotu
+observations-promoted = { $key } je teď { $value }
+observations-load-failed = Nepodařilo se načíst, co bylo zjištěno: { $error }
+observations-failed = Nepodařilo se to změnit: { $error }
+observations-evidence = Doklad:
+error-observation-key = Zjištění potřebuje klíč, například „pivot“ nebo „clearance_m“.
+error-observation-value = Zjištění potřebuje hodnotu, nejvýše { $most } znaků jako JSON.
+error-observation-not-found = Tento asset nemá zjištění { $id }.
+news-observations-title = Agenti si pamatují, co zjistí
+news-observations-body = Když agent při používání assetu něco zjistí (kde má pivot, kolik potřebuje místa, že musí stát u zdi), může to zapsat přes MCP a další agent to u assetu uvidí. Stránka každého assetu je uvádí v části „Zjištěno při používání“.
+placement-heading = Umístění
+placement-what = Na čem stojí a co se na něj dá postavit, zjištěno z jeho tvaru pro agenty, kteří skládají scény. Opravují to a zapisují, kolik místa potřebuje, jako zjištění.
+placement-working = Zjišťuje se…
+placement-failed = Nepodařilo se zjistit, jak stojí: { $error }
+placement-footprint = Půdorys
+placement-contact = míst dotyku s podlahou: { $count }
+placement-pivot = jeho počátek je { $height } nad nejnižším bodem
+placement-clearance = Potřebné místo
+placement-side-front = vpředu
+placement-side-back = vzadu
+placement-side-left = vlevo
+placement-side-right = vpravo
+placement-side-top = nahoře
+placement-surfaces = Plochy, na které se dá něco položit
+placement-surface-size = { $width } × { $depth }
+placement-surface-height = ve výšce { $height }
+placement-clear-above = { $height } volno nad
+placement-open-above = volno nahoře
+placement-not-usable = nic neunese
+placement-corrected = opraveno
+placement-none = Žádné rovné místo směřující nahoru.
+news-placement-title = Na čem model stojí a co stojí na něm
+news-placement-body = Hoard zjistí půdorys modelu a rovná místa, na která se vejdou menší věci (jejich výšku, použitelnou velikost a místo nad nimi), pro agenty, kteří skládají scény: přes MCP pomocí get_placement a na stránce modelu v části Umístění. Agenti to opravují a zapisují, kolik místa model potřebuje, jako zjištění.

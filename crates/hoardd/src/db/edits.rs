@@ -96,6 +96,10 @@ pub(crate) fn apply(tx: &Connection, id: &str, patch: &AssetPatch, actor: &Actor
             log.set_field(id, &key, Some(clip(value, TEXT_MAX)).filter(|v| !v.is_empty()).as_deref())?;
         }
     }
+    // A field correcting its placement changes what a search by surface finds.
+    if patch.fields.keys().any(|k| k.trim().starts_with(crate::api::placement::PREFIX)) {
+        crate::api::placement::refresh_rows(tx, id)?;
+    }
 
     // Shared across the family: the category, description, license, source and tags.
     let text = |v: &Option<String>, max| v.as_deref().map(|s| clip(s, max));

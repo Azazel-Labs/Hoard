@@ -27,6 +27,7 @@ mod files;
 mod github;
 pub(crate) mod measured;
 mod packs;
+pub(crate) mod placement;
 mod settings;
 mod site;
 mod stats;
@@ -542,6 +543,8 @@ pub(crate) fn operations() -> Vec<Operation> {
     ops.extend(crate::format_wizard::operations());
     ops.extend(crate::uploads::operations());
     ops.extend(crate::projects::operations());
+    ops.extend(crate::observations::operations());
+    ops.extend(placement::operations());
     ops.extend(crate::https::operations());
     ops.extend(crate::signin::operations());
     ops.extend(crate::auth::operations());

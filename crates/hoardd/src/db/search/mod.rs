@@ -344,6 +344,7 @@ fn build_filter(q: &SearchQuery, include_kind: bool, look: Option<&LookRank>, tr
         f.params.push(SqlValue::Integer(i64::from(stars.min(5))));
     }
     music_filter(q, &mut f);
+    crate::api::placement::surface_filter(q, &mut f.clauses, &mut f.params);
     f.clauses.push(
         match (q.archived, q.pack.as_deref().is_some_and(|p| !p.is_empty())) {
             (false, _) => LIVE,
@@ -370,6 +371,12 @@ fn build_filter(q: &SearchQuery, include_kind: bool, look: Option<&LookRank>, tr
         );
         f.params.push(SqlValue::Text(p.to_owned()));
         f.params.push(SqlValue::Text(p.to_owned()));
+    }
+    if let Some(key) = q.observed.as_deref().and_then(crate::observations::normalize_key) {
+        f.clauses.push(
+            "a.id IN (SELECT asset_id FROM asset_observations WHERE key = ? AND retracted_at IS NULL)".to_owned(),
+        );
+        f.params.push(SqlValue::Text(key));
     }
     if let Some(c) = q.collection.as_deref().filter(|c| !c.is_empty()) {
         f.clauses.push(

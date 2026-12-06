@@ -5076,6 +5076,18 @@ translation = "no s'ha pogut connectar amb l'adreça d'informació d'usuari del 
 source = "Say which claim holds the person's name"
 translation = "Indiqueu quina claim conté el nom de la persona"
 
+[messages.error-observation-key]
+source = "An observation needs a key, such as “pivot” or “clearance_m”."
+translation = "Una observació necessita una clau, com ara “pivot” o “clearance_m”."
+
+[messages.error-observation-not-found]
+source = "There’s no observation { $id } on this asset."
+translation = "No hi ha cap observació { $id } en aquest recurs."
+
+[messages.error-observation-value]
+source = "An observation needs a value, at most { $most } characters as JSON."
+translation = "Una observació necessita un valor d’un màxim de { $most } caràcters en JSON."
+
 [messages.error-only-images-resize]
 source = "only images can be resized"
 translation = "només es poden redimensionar imatges"
@@ -8656,6 +8668,14 @@ translation = "Trajectòries a les animacions"
 source = "Nothing new to find right now."
 translation = "Ara mateix no hi ha res de nou per descobrir."
 
+[messages.news-observations-body]
+source = "When an agent finds something out using an asset (where its pivot is, how much room it needs, that it must stand against a wall), it can write it down over MCP, and the next agent sees it with the asset. Each asset’s page lists them under “Learned while using it”."
+translation = "Quan un agent descobreix alguna cosa fent servir un recurs (on és el pivot, quant d’espai necessita, que ha d’anar contra una paret), ho pot anotar per MCP, i el següent agent ho veu amb el recurs. La pàgina de cada recurs ho mostra a “Après en fer-lo servir”."
+
+[messages.news-observations-title]
+source = "Agents remember what they learn"
+translation = "Els agents recorden el que aprenen"
+
 [messages.news-pack-cards-body]
 source = "The packs page shows each pack as a card with a big cover and a bar of what it holds, kind by kind. A pack shows its status only while it isn’t ready, and the filters fit on one row, behind Filters on a phone."
 translation = "La pàgina de paquets mostra cada paquet com una targeta amb una portada gran i una barra del que conté, tipus per tipus. Un paquet només mostra el seu estat mentre no està llest, i els filtres caben en una fila, darrere de Filtres en un telèfon."
@@ -8683,6 +8703,14 @@ translation = """
         [one] Nou al Hoard
        *[other] { $count } novetats aquí
     }"""
+
+[messages.news-placement-body]
+source = "Hoard works out a model’s footprint and the flat places that could hold smaller things (their height, usable size and the room above) for agents laying out scenes, over MCP with get_placement and on a model’s page under Placement. Agents correct it, and write down how much room a model needs, as observations."
+translation = "Hoard calcula l’empremta d’un model i els llocs plans que podrien aguantar coses més petites (la seva alçada, la mida útil i l’espai a sobre) per als agents que munten escenes, per MCP amb get_placement i a la pàgina del model sota Col·locació. Els agents ho corregeixen, i anoten quant espai necessita un model, com a observacions."
+
+[messages.news-placement-title]
+source = "What a model stands on, and what stands on it"
+translation = "On s’aguanta un model, i què s’hi aguanta"
 
 [messages.news-point-out]
 source = "Point out new things again"
@@ -8873,6 +8901,94 @@ Connecta Epic a Afegir paquets → Fab. El mode automàtic baixa l’editor de L
 [messages.news-unreal-epic-install-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
+
+[messages.observations-agree]
+source = """
+{ $count ->
+        [one] { $count } said this
+       *[other] { $count } said this
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } ho ha dit
+       *[other] { $count } ho han dit
+    }"""
+
+[messages.observations-all]
+source = """
+{ $count ->
+        [one] { $count } observation
+       *[other] All { $count } observations
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } observació
+       *[other] Totes les { $count } observacions
+    }"""
+
+[messages.observations-disagree]
+source = """
+{ $count ->
+        [one] { $count } said otherwise
+       *[other] { $count } said otherwise
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } ha dit una altra cosa
+       *[other] { $count } han dit una altra cosa
+    }"""
+
+[messages.observations-everywhere]
+source = "everywhere"
+translation = "a tot arreu"
+
+[messages.observations-evidence]
+source = "Evidence:"
+translation = "Prova:"
+
+[messages.observations-failed]
+source = "Couldn’t change it: { $error }"
+translation = "No s’ha pogut canviar: { $error }"
+
+[messages.observations-heading]
+source = "Learned while using it"
+translation = "Après en fer-lo servir"
+
+[messages.observations-load-failed]
+source = "Couldn’t load what was learned: { $error }"
+translation = "No s’ha pogut carregar el que s’ha après: { $error }"
+
+[messages.observations-others]
+source = "also said: { $values }"
+translation = "també s’ha dit: { $values }"
+
+[messages.observations-promote]
+source = "Make it a field"
+translation = "Fes-ne un camp"
+
+[messages.observations-promote-title]
+source = "Set the asset’s own “{ $key }” field to this"
+translation = "Posa això al camp “{ $key }” propi del recurs"
+
+[messages.observations-promoted]
+source = "{ $key } is now { $value }"
+translation = "{ $key } ara és { $value }"
+
+[messages.observations-retract]
+source = "Retract"
+translation = "Retira"
+
+[messages.observations-retract-title]
+source = "Take it back: it stays listed, marked retracted, and is left out of what’s known"
+translation = "Fes-ho enrere: continua a la llista, marcat com a retirat, i queda fora del que se sap"
+
+[messages.observations-retracted]
+source = "retracted"
+translation = "retirat"
+
+[messages.observations-what]
+source = "What agents and people found out using this asset, kept for the next one. How sure each is comes from how many said the same."
+translation = "El que agents i persones han descobert fent servir aquest recurs, guardat per al següent. La seguretat de cadascun ve de quants han dit el mateix."
 
 [messages.pack-cover-next]
 source = "Next picture"
@@ -9904,6 +10020,90 @@ translation = "aparença color appearance"
 source = "Command palette"
 translation = "Paleta d'ordres"
 
+[messages.placement-clear-above]
+source = "{ $height } clear above"
+translation = "{ $height } lliures a sobre"
+
+[messages.placement-clearance]
+source = "Room needed"
+translation = "Espai necessari"
+
+[messages.placement-contact]
+source = "places touching the floor: { $count }"
+translation = "punts de contacte amb el terra: { $count }"
+
+[messages.placement-corrected]
+source = "corrected"
+translation = "corregida"
+
+[messages.placement-failed]
+source = "Couldn’t work out where it stands: { $error }"
+translation = "No s’ha pogut calcular on s’aguanta: { $error }"
+
+[messages.placement-footprint]
+source = "Footprint"
+translation = "Empremta"
+
+[messages.placement-heading]
+source = "Placement"
+translation = "Col·locació"
+
+[messages.placement-none]
+source = "No flat place facing up."
+translation = "Cap lloc pla mirant amunt."
+
+[messages.placement-not-usable]
+source = "can’t hold anything"
+translation = "no pot aguantar res"
+
+[messages.placement-open-above]
+source = "open above"
+translation = "oberta a sobre"
+
+[messages.placement-pivot]
+source = "its origin is { $height } above its lowest point"
+translation = "el seu origen és { $height } per sobre del seu punt més baix"
+
+[messages.placement-side-back]
+source = "back"
+translation = "darrere"
+
+[messages.placement-side-front]
+source = "front"
+translation = "davant"
+
+[messages.placement-side-left]
+source = "left"
+translation = "esquerra"
+
+[messages.placement-side-right]
+source = "right"
+translation = "dreta"
+
+[messages.placement-side-top]
+source = "above"
+translation = "a sobre"
+
+[messages.placement-surface-height]
+source = "{ $height } up"
+translation = "a { $height } d’alçada"
+
+[messages.placement-surface-size]
+source = "{ $width } × { $depth }"
+translation = "{ $width } × { $depth }"
+
+[messages.placement-surfaces]
+source = "Surfaces that could hold things"
+translation = "Superfícies que poden aguantar coses"
+
+[messages.placement-what]
+source = "Where it stands and what can stand on it, worked out from its shape for agents laying out scenes. They correct it, and write down how much room it needs, as observations."
+translation = "On s’aguanta i què s’hi pot posar a sobre, calculat a partir de la seva forma per als agents que munten escenes. Ells ho corregeixen, i anoten quant espai necessita, com a observacions."
+
+[messages.placement-working]
+source = "Working it out…"
+translation = "S’està calculant…"
+
 [messages.profiler]
 source = "Profiler"
 translation = "Perfilador"
@@ -10479,6 +10679,10 @@ translation = "Cercant materials a { $pack }"
 [messages.server-job-measure]
 source = "Measuring the models in { $pack }"
 translation = "Mesurant els models de { $pack }"
+
+[messages.server-job-placement]
+source = "Working out where models stand"
+translation = "S’està calculant on s’aguanten els models"
 
 [messages.server-job-read-files]
 source = "Reading the files of { $pack }"

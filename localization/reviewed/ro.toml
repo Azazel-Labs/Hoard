@@ -5159,6 +5159,18 @@ translation = "adresa de informații despre utilizator a furnizorului nu a putut
 source = "Say which claim holds the person's name"
 translation = "Spuneți ce claim conține numele persoanei"
 
+[messages.error-observation-key]
+source = "An observation needs a key, such as “pivot” or “clearance_m”."
+translation = "O observație are nevoie de o cheie, cum ar fi „pivot” sau „clearance_m”."
+
+[messages.error-observation-not-found]
+source = "There’s no observation { $id } on this asset."
+translation = "Această resursă nu are observația { $id }."
+
+[messages.error-observation-value]
+source = "An observation needs a value, at most { $most } characters as JSON."
+translation = "O observație are nevoie de o valoare de cel mult { $most } caractere ca JSON."
+
 [messages.error-only-images-resize]
 source = "only images can be resized"
 translation = "doar imaginile pot fi redimensionate"
@@ -8783,6 +8795,14 @@ translation = "Urme de mișcare pe animații"
 source = "Nothing new to find right now."
 translation = "Nimic nou de descoperit deocamdată."
 
+[messages.news-observations-body]
+source = "When an agent finds something out using an asset (where its pivot is, how much room it needs, that it must stand against a wall), it can write it down over MCP, and the next agent sees it with the asset. Each asset’s page lists them under “Learned while using it”."
+translation = "Când un agent află ceva folosind o resursă (unde e pivotul, cât spațiu îi trebuie, că trebuie să stea lângă un perete), îl poate nota prin MCP, iar următorul agent îl vede împreună cu resursa. Pagina fiecărei resurse le arată la „Aflat în timpul folosirii”."
+
+[messages.news-observations-title]
+source = "Agents remember what they learn"
+translation = "Agenții țin minte ce învață"
+
 [messages.news-pack-cards-body]
 source = "The packs page shows each pack as a card with a big cover and a bar of what it holds, kind by kind. A pack shows its status only while it isn’t ready, and the filters fit on one row, behind Filters on a phone."
 translation = "Pagina de pachete arată fiecare pachet ca o fișă cu o copertă mare și o bară cu ce conține, tip cu tip. Un pachet își arată starea doar cât timp nu e gata, iar filtrele încap pe un rând, în spatele butonului Filtre pe telefon."
@@ -8811,6 +8831,14 @@ translation = """
         [few] { $count } noutăți aici
        *[other] { $count } de noutăți aici
     }"""
+
+[messages.news-placement-body]
+source = "Hoard works out a model’s footprint and the flat places that could hold smaller things (their height, usable size and the room above) for agents laying out scenes, over MCP with get_placement and on a model’s page under Placement. Agents correct it, and write down how much room a model needs, as observations."
+translation = "Hoard calculează amprenta la sol a unui model și locurile plate care ar putea ține lucruri mai mici (înălțimea, dimensiunea utilă și spațiul de deasupra) pentru agenții care compun scene, prin MCP cu get_placement și pe pagina modelului la Amplasare. Agenții îl corectează și notează cât spațiu îi trebuie unui model, ca observații."
+
+[messages.news-placement-title]
+source = "What a model stands on, and what stands on it"
+translation = "Pe ce stă un model și ce stă pe el"
 
 [messages.news-point-out]
 source = "Point out new things again"
@@ -9002,6 +9030,94 @@ Conectează Epic în Adăugare pachete → Fab. Modul automat descarcă editorul
 [messages.news-unreal-epic-install-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
+
+[messages.observations-agree]
+source = """
+{ $count ->
+        [one] { $count } said this
+       *[other] { $count } said this
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } a spus asta
+       *[other] { $count } au spus asta
+    }"""
+
+[messages.observations-all]
+source = """
+{ $count ->
+        [one] { $count } observation
+       *[other] All { $count } observations
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } observație
+       *[other] Toate cele { $count } observații
+    }"""
+
+[messages.observations-disagree]
+source = """
+{ $count ->
+        [one] { $count } said otherwise
+       *[other] { $count } said otherwise
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } a spus altceva
+       *[other] { $count } au spus altceva
+    }"""
+
+[messages.observations-everywhere]
+source = "everywhere"
+translation = "peste tot"
+
+[messages.observations-evidence]
+source = "Evidence:"
+translation = "Dovadă:"
+
+[messages.observations-failed]
+source = "Couldn’t change it: { $error }"
+translation = "Nu s-a putut modifica: { $error }"
+
+[messages.observations-heading]
+source = "Learned while using it"
+translation = "Aflat în timpul folosirii"
+
+[messages.observations-load-failed]
+source = "Couldn’t load what was learned: { $error }"
+translation = "Nu s-a putut încărca ce s-a aflat: { $error }"
+
+[messages.observations-others]
+source = "also said: { $values }"
+translation = "s-a mai spus: { $values }"
+
+[messages.observations-promote]
+source = "Make it a field"
+translation = "Fă din asta un câmp"
+
+[messages.observations-promote-title]
+source = "Set the asset’s own “{ $key }” field to this"
+translation = "Setează câmpul „{ $key }” al resursei la această valoare"
+
+[messages.observations-promoted]
+source = "{ $key } is now { $value }"
+translation = "{ $key } este acum { $value }"
+
+[messages.observations-retract]
+source = "Retract"
+translation = "Retrage"
+
+[messages.observations-retract-title]
+source = "Take it back: it stays listed, marked retracted, and is left out of what’s known"
+translation = "Retrage-o: rămâne în listă, marcată ca retrasă, și nu mai intră în ce se știe"
+
+[messages.observations-retracted]
+source = "retracted"
+translation = "retrasă"
+
+[messages.observations-what]
+source = "What agents and people found out using this asset, kept for the next one. How sure each is comes from how many said the same."
+translation = "Ce au aflat agenții și oamenii folosind această resursă, păstrat pentru următorul. Cât de sigur e fiecare lucru reiese din câți au spus același lucru."
 
 [messages.pack-cover-next]
 source = "Next picture"
@@ -10057,6 +10173,90 @@ translation = "aspect culoare appearance color"
 source = "Command palette"
 translation = "Paleta de comenzi"
 
+[messages.placement-clear-above]
+source = "{ $height } clear above"
+translation = "{ $height } liber deasupra"
+
+[messages.placement-clearance]
+source = "Room needed"
+translation = "Spațiu necesar"
+
+[messages.placement-contact]
+source = "places touching the floor: { $count }"
+translation = "puncte de contact cu podeaua: { $count }"
+
+[messages.placement-corrected]
+source = "corrected"
+translation = "corectată"
+
+[messages.placement-failed]
+source = "Couldn’t work out where it stands: { $error }"
+translation = "Nu s-a putut calcula cum stă: { $error }"
+
+[messages.placement-footprint]
+source = "Footprint"
+translation = "Amprentă la sol"
+
+[messages.placement-heading]
+source = "Placement"
+translation = "Amplasare"
+
+[messages.placement-none]
+source = "No flat place facing up."
+translation = "Niciun loc plat orientat în sus."
+
+[messages.placement-not-usable]
+source = "can’t hold anything"
+translation = "nu poate ține nimic"
+
+[messages.placement-open-above]
+source = "open above"
+translation = "liberă deasupra"
+
+[messages.placement-pivot]
+source = "its origin is { $height } above its lowest point"
+translation = "originea sa este la { $height } deasupra celui mai jos punct"
+
+[messages.placement-side-back]
+source = "back"
+translation = "spate"
+
+[messages.placement-side-front]
+source = "front"
+translation = "față"
+
+[messages.placement-side-left]
+source = "left"
+translation = "stânga"
+
+[messages.placement-side-right]
+source = "right"
+translation = "dreapta"
+
+[messages.placement-side-top]
+source = "above"
+translation = "deasupra"
+
+[messages.placement-surface-height]
+source = "{ $height } up"
+translation = "la { $height } înălțime"
+
+[messages.placement-surface-size]
+source = "{ $width } × { $depth }"
+translation = "{ $width } × { $depth }"
+
+[messages.placement-surfaces]
+source = "Surfaces that could hold things"
+translation = "Suprafețe care pot ține lucruri"
+
+[messages.placement-what]
+source = "Where it stands and what can stand on it, worked out from its shape for agents laying out scenes. They correct it, and write down how much room it needs, as observations."
+translation = "Pe ce stă și ce se poate pune pe el, dedus din forma sa pentru agenții care compun scene. Ei îl corectează și notează cât spațiu îi trebuie, ca observații."
+
+[messages.placement-working]
+source = "Working it out…"
+translation = "Se calculează…"
+
 [messages.profiler]
 source = "Profiler"
 translation = "Profiler"
@@ -10640,6 +10840,10 @@ translation = "Se caută materialele din { $pack }"
 [messages.server-job-measure]
 source = "Measuring the models in { $pack }"
 translation = "Se măsoară modelele din { $pack }"
+
+[messages.server-job-placement]
+source = "Working out where models stand"
+translation = "Se calculează cum stau modelele"
 
 [messages.server-job-read-files]
 source = "Reading the files of { $pack }"

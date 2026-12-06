@@ -31,7 +31,7 @@ pub(super) static SLOTS: tokio::sync::Semaphore = tokio::sync::Semaphore::const_
 #[derive(Clone, Copy)]
 pub(super) struct Look {
     pub(super) front: &'static str,
-    facing: hoard_core::Facing,
+    pub(super) facing: hoard_core::Facing,
 }
 
 impl Look {
@@ -162,7 +162,7 @@ pub(super) async fn look_of(state: &AppState, id: &str, what: &'static str) -> A
 }
 
 /// One drawing of a picture at a time: whoever asks for one being drawn waits for it, then finds it kept.
-struct InFlight {
+pub(super) struct InFlight {
     key: String,
     held: tokio::sync::OwnedMutexGuard<()>,
 }
@@ -172,7 +172,7 @@ static DRAWING: std::sync::LazyLock<std::sync::Mutex<Drawing>> = std::sync::Lazy
 
 impl InFlight {
     /// Wait until nobody else is drawing model `id`'s `kind`, and hold it.
-    async fn wait(id: &str, kind: &str) -> Self {
+    pub(super) async fn wait(id: &str, kind: &str) -> Self {
         let key = format!("{id}/{kind}");
         let lock = std::sync::Arc::clone(
             DRAWING.lock().unwrap_or_else(std::sync::PoisonError::into_inner).entry(key.clone()).or_default(),

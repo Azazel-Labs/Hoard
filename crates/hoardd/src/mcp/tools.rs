@@ -4,7 +4,7 @@
 use serde_json::{Value, json};
 
 /// The tools that change the library, which accounts that can only look don't get.
-pub(super) const CHANGES: [&str; 4] = ["tag_asset", "update_asset", "save_tags", "run_operation"];
+pub(super) const CHANGES: [&str; 5] = ["tag_asset", "update_asset", "save_tags", "run_operation", "add_observation"];
 
 pub(super) fn tool_list(may_change: bool) -> Value {
     let (read, write) = (read_hints(), write_hints());
@@ -12,13 +12,15 @@ pub(super) fn tool_list(may_change: bool) -> Value {
         {
             "name": "get_asset",
             "title": "Get asset details",
-            "description": "Everything known about one asset: metadata (size, duration, poly count…), tags with their source, linked dependencies (textures, buffers, materials, animation clips), what uses it, identical copies elsewhere, near copies (the same picture, sound or model at another size, rate or format, the best of them marked), and URLs. For a model, include_views also returns its measured view strip as a picture: a 3/4 view and flat front, right, back, left and top views over a metric grid, with its size in meters in meta.measured (and, for a file holding several separate things, each one's name and size in meta.measured.objects, any of which object draws alone), so you can judge its shape and size without opening it.",
+            "description": "Everything known about one asset: metadata (size, duration, poly count…), tags with their source, linked dependencies (textures, buffers, materials, animation clips), what uses it, identical copies elsewhere, near copies (the same picture, sound or model at another size, rate or format, the best of them marked), and URLs. For a model, include_views also returns its measured view strip as a picture: a 3/4 view and flat front, right, back, left and top views over a metric grid, with its size in meters in meta.measured (and, for a file holding several separate things, each one's name and size in meta.measured.objects, any of which object draws alone), so you can judge its shape and size without opening it. `observations` sums up what agents and people learned using it before (see add_observation): per key and scope, the latest value and how many agreed or said otherwise. Read it before working it out again.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
                     "id": { "type": "string" },
                     "include_views": { "type": "boolean", "default": false, "description": "For a model: also return its measured view strip as an image (drawn the first time, about half a second)." },
-                    "object": { "type": "string", "description": "With include_views, draw only this one of the separate things the file holds (a kit, or a piece with its lid), by a name from meta.measured.objects." }
+                    "object": { "type": "string", "description": "With include_views, draw only this one of the separate things the file holds (a kit, or a piece with its lid), by a name from meta.measured.objects." },
+                    "scope": { "type": "string", "description": "Your project or engine (e.g. 'godot'): observations then sum up what holds everywhere and there, leaving out other projects'." },
+                    "include_placement": { "type": "boolean", "default": false, "description": "For a model: also return its placement, as get_placement gives it." }
                 },
                 "required": ["id"]
             },
@@ -131,7 +133,7 @@ pub(super) fn tool_list(may_change: bool) -> Value {
     ]);
     let mut all = search_tools();
     if let Some(list) = all.as_array_mut() {
-        for more in [tools, tagging_tools()] {
+        for more in [tools, tagging_tools(), observation_tools()] {
             if let Value::Array(more) = more {
                 list.extend(more);
             }
@@ -144,13 +146,81 @@ pub(super) fn tool_list(may_change: bool) -> Value {
     all
 }
 
+/// Writing down and reading back what was learned using an asset (see `observations.rs`).
+fn observation_tools() -> Value {
+    let (read, write) = (read_hints(), write_hints());
+    json!([
+        {
+            "name": "list_observation_keys",
+            "title": "List what's been learned about assets",
+            "description": "The keys observations were written under (see add_observation), most-used first, with how many assets have each. Look here before naming a new one, so the next agent finds what you write.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "prefix": { "type": "string", "default": "" },
+                    "scope": { "type": "string", "description": "Count only what holds everywhere and in this project or engine." },
+                    "limit": { "type": "integer", "minimum": 1, "maximum": 500, "default": 100 }
+                }
+            },
+            "annotations": read
+        },
+        {
+            "name": "list_observations",
+            "title": "List what was learned about an asset",
+            "description": "Every observation of an asset, the latest first, with its note, evidence and who wrote it, and the summary get_asset gives.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "id": { "type": "string" },
+                    "key": { "type": "string", "description": "Only this key." },
+                    "scope": { "type": "string", "description": "Only what holds everywhere and in this project or engine." }
+                },
+                "required": ["id"]
+            },
+            "annotations": read
+        },
+        {
+            "name": "get_placement",
+            "title": "Where a model stands and what can stand on it",
+            "description": "For laying out a scene: a model's footprint and where it touches the floor (contact), and its support surfaces, the flat places facing up that could hold smaller things, each with height_m (above the model's lowest point), the biggest rectangle that fits (width_m by depth_m, the longer side running `along` x or z), clear_m (the room above it; null when open) and an `id`. Worked out from its triangles the first time it's asked for; sizes are in meters in the measured views' frame (front +Z), and center_file_m gives each surface's middle in the file's own coordinates, as an engine places it. The room it needs around it (`clearance`) is never guessed: it comes from what was written down. When something's wrong or missing, write it down with add_observation so the next agent gets it: key `hoard.placement.clearance_m.front` (or .back, .left, .right, .top) with meters; `hoard.placement.surface.<id>` with false (can't hold anything) or {width_m, depth_m, height_m, clear_m}; `hoard.placement.surface.added` with {height_m, width_m, depth_m} for one Hoard missed. Corrections show with their source and how many agreed; the computed value is kept beside them.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "id": { "type": "string" },
+                    "scope": { "type": "string", "description": "Your project or engine: apply corrections that hold everywhere and there, not other projects'." }
+                },
+                "required": ["id"]
+            },
+            "annotations": read
+        },
+        {
+            "name": "add_observation",
+            "title": "Write down what you learned about an asset",
+            "description": "When using an asset taught you something the next agent would otherwise have to find out again (where its pivot is, how much room it needs, that it must stand against a wall, that its collision is wrong, that it worked), write it down here. It's added to what's known, never written over it; how sure it is comes from how many say the same. Reuse a key from list_observation_keys where one fits. Give `scope` (your project or engine) when it only holds there; leave it out when it's true of the asset anywhere.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "id": { "type": "string" },
+                    "key": { "type": "string", "description": "What it's about, like a tag: 'pivot', 'clearance_m', 'needs_wall', 'placement.failed'." },
+                    "value": { "description": "What you found: a number, text, true/false, or an object." },
+                    "scope": { "type": "string", "description": "Where it holds, when not everywhere: a project's name or an engine." },
+                    "note": { "type": "string", "description": "What it means, or how you found it." },
+                    "evidence": { "type": "string", "description": "What shows it: the error, the measurement, what was tried." }
+                },
+                "required": ["id", "key", "value"]
+            },
+            "annotations": write
+        }
+    ])
+}
+
 fn search_tools() -> Value {
     let read = read_hints();
     json!([
         {
             "name": "search_assets",
             "title": "Search assets",
-            "description": "Full-text search over asset names, paths, categories, descriptions and tags, with filters. When image search is on (Settings), pictures that show the words match too, so 'mossy rock' finds mossy rocks whatever they're called. Returns up to `limit` matches with thumbnails and download URLs.",
+            "description": "Full-text search over asset names, paths, categories, descriptions and tags, with filters. When image search is on (Settings), pictures that show the words match too, so 'mossy rock' finds mossy rocks whatever they're called. Returns up to `limit` matches with thumbnails and download URLs; `learned` lists the observation keys known for one (get_asset has what they say).",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -161,6 +231,18 @@ fn search_tools() -> Value {
                     "collection": { "type": "string", "description": "Only assets in this collection (id or name)." },
                     "unit": { "type": "string", "description": "Only the members of this unit (id or name): a named thing, like a character or a prop, and the assets that make it up." },
                     "roles": { "type": "array", "items": { "type": "string", "enum": ["main", "look", "rig", "animation", "part", "skin", "variant", "sound", "extra"] }, "description": "With `unit`, only its members in these roles; alone, what's in these roles in any unit (['main'] finds every unit's main asset)." },
+                    "observed": { "type": "string", "description": "Only assets something was learned about under this observation key (see list_observation_keys)." },
+                    "surface": {
+                        "type": "object",
+                        "description": "Only models with a flat place facing up that meets all of these at once, e.g. {height_min_m: 0.6, height_max_m: 0.9, min_width_m: 0.3, min_depth_m: 0.2} for a counter a lamp fits on; each result lists its surfaces that do. Only models whose placement is worked out (get_placement, or work_out_placement for a pack) are found, so the result says how many are, under `placement_worked_out`. Corrections that hold everywhere count; a surface said to hold nothing is left out.",
+                        "properties": {
+                            "min_width_m": { "type": "number", "minimum": 0, "description": "The usable rectangle's longer side, in meters." },
+                            "min_depth_m": { "type": "number", "minimum": 0, "description": "Its shorter side." },
+                            "height_min_m": { "type": "number", "description": "Lowest height above the floor." },
+                            "height_max_m": { "type": "number", "description": "Highest height above the floor." },
+                            "min_clear_m": { "type": "number", "minimum": 0, "description": "Room above it, up to whatever is over it (surfaces open above always pass)." }
+                        }
+                    },
                     "limit": { "type": "integer", "minimum": 1, "maximum": 100, "default": 20 },
                     "include_previews": { "type": "boolean", "default": false, "description": "Also return the first 8 thumbnails as images, so you can see what you found." }
                 }

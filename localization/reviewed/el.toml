@@ -5088,6 +5088,18 @@ translation = "δεν ήταν δυνατή η πρόσβαση στη διεύ�
 source = "Say which claim holds the person's name"
 translation = "Πείτε ποιο claim περιέχει το όνομα του χρήστη"
 
+[messages.error-observation-key]
+source = "An observation needs a key, such as “pivot” or “clearance_m”."
+translation = "Μια παρατήρηση χρειάζεται κλειδί, όπως «pivot» ή «clearance_m»."
+
+[messages.error-observation-not-found]
+source = "There’s no observation { $id } on this asset."
+translation = "Δεν υπάρχει παρατήρηση { $id } σε αυτό το στοιχείο."
+
+[messages.error-observation-value]
+source = "An observation needs a value, at most { $most } characters as JSON."
+translation = "Μια παρατήρηση χρειάζεται τιμή, έως { $most } χαρακτήρες ως JSON."
+
 [messages.error-only-images-resize]
 source = "only images can be resized"
 translation = "μόνο οι εικόνες μπορούν να αλλάξουν μέγεθος"
@@ -8697,6 +8709,14 @@ translation = "Ίχνη κίνησης στα animation"
 source = "Nothing new to find right now."
 translation = "Δεν υπάρχει κάτι νέο για ανακάλυψη αυτή τη στιγμή."
 
+[messages.news-observations-body]
+source = "When an agent finds something out using an asset (where its pivot is, how much room it needs, that it must stand against a wall), it can write it down over MCP, and the next agent sees it with the asset. Each asset’s page lists them under “Learned while using it”."
+translation = "Όταν ένας πράκτορας ανακαλύπτει κάτι χρησιμοποιώντας ένα στοιχείο (πού είναι ο άξονάς του, πόσο χώρο χρειάζεται, ότι πρέπει να ακουμπά σε τοίχο), μπορεί να το καταγράψει μέσω MCP, και ο επόμενος πράκτορας το βλέπει μαζί με το στοιχείο. Η σελίδα κάθε στοιχείου τα δείχνει στο «Μαθήματα από τη χρήση»."
+
+[messages.news-observations-title]
+source = "Agents remember what they learn"
+translation = "Οι πράκτορες θυμούνται ό,τι μαθαίνουν"
+
 [messages.news-pack-cards-body]
 source = "The packs page shows each pack as a card with a big cover and a bar of what it holds, kind by kind. A pack shows its status only while it isn’t ready, and the filters fit on one row, behind Filters on a phone."
 translation = "Η σελίδα πακέτων δείχνει κάθε πακέτο ως κάρτα με μεγάλο εξώφυλλο και μια μπάρα με όσα περιέχει, είδος προς είδος. Ένα πακέτο δείχνει την κατάστασή του μόνο όσο δεν είναι έτοιμο, και τα φίλτρα χωρούν σε μία σειρά, πίσω από τα Φίλτρα στο κινητό."
@@ -8724,6 +8744,14 @@ translation = """
         [one] Νέο στο Hoard
        *[other] { $count } νέα πράγματα εδώ
     }"""
+
+[messages.news-placement-body]
+source = "Hoard works out a model’s footprint and the flat places that could hold smaller things (their height, usable size and the room above) for agents laying out scenes, over MCP with get_placement and on a model’s page under Placement. Agents correct it, and write down how much room a model needs, as observations."
+translation = "Το Hoard υπολογίζει το αποτύπωμα ενός μοντέλου και τα επίπεδα σημεία που μπορούν να κρατήσουν μικρότερα αντικείμενα (το ύψος τους, το ωφέλιμο μέγεθος και τον χώρο από πάνω) για πράκτορες που στήνουν σκηνές, μέσω MCP με το get_placement και στη σελίδα του μοντέλου στην Τοποθέτηση. Οι πράκτορες το διορθώνουν και σημειώνουν πόσο χώρο χρειάζεται ένα μοντέλο, ως παρατηρήσεις."
+
+[messages.news-placement-title]
+source = "What a model stands on, and what stands on it"
+translation = "Πού στέκεται ένα μοντέλο, και τι στέκεται πάνω του"
 
 [messages.news-point-out]
 source = "Point out new things again"
@@ -8914,6 +8942,94 @@ translation = """
 [messages.news-unreal-epic-install-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
+
+[messages.observations-agree]
+source = """
+{ $count ->
+        [one] { $count } said this
+       *[other] { $count } said this
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } το είπε
+       *[other] { $count } το είπαν
+    }"""
+
+[messages.observations-all]
+source = """
+{ $count ->
+        [one] { $count } observation
+       *[other] All { $count } observations
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } παρατήρηση
+       *[other] Όλες οι { $count } παρατηρήσεις
+    }"""
+
+[messages.observations-disagree]
+source = """
+{ $count ->
+        [one] { $count } said otherwise
+       *[other] { $count } said otherwise
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } είπε κάτι άλλο
+       *[other] { $count } είπαν κάτι άλλο
+    }"""
+
+[messages.observations-everywhere]
+source = "everywhere"
+translation = "παντού"
+
+[messages.observations-evidence]
+source = "Evidence:"
+translation = "Τεκμήριο:"
+
+[messages.observations-failed]
+source = "Couldn’t change it: { $error }"
+translation = "Δεν ήταν δυνατή η αλλαγή: { $error }"
+
+[messages.observations-heading]
+source = "Learned while using it"
+translation = "Μαθήματα από τη χρήση"
+
+[messages.observations-load-failed]
+source = "Couldn’t load what was learned: { $error }"
+translation = "Δεν φορτώθηκαν όσα μάθαμε: { $error }"
+
+[messages.observations-others]
+source = "also said: { $values }"
+translation = "ειπώθηκε επίσης: { $values }"
+
+[messages.observations-promote]
+source = "Make it a field"
+translation = "Κάν’ το πεδίο"
+
+[messages.observations-promote-title]
+source = "Set the asset’s own “{ $key }” field to this"
+translation = "Ορισμός του πεδίου «{ $key }» του στοιχείου σε αυτό"
+
+[messages.observations-promoted]
+source = "{ $key } is now { $value }"
+translation = "Το { $key } είναι τώρα { $value }"
+
+[messages.observations-retract]
+source = "Retract"
+translation = "Ανάκληση"
+
+[messages.observations-retract-title]
+source = "Take it back: it stays listed, marked retracted, and is left out of what’s known"
+translation = "Πάρτε το πίσω: μένει στη λίστα, σημειωμένο ως ανακληθέν, και δεν μετρά σε όσα είναι γνωστά"
+
+[messages.observations-retracted]
+source = "retracted"
+translation = "ανακλήθηκε"
+
+[messages.observations-what]
+source = "What agents and people found out using this asset, kept for the next one. How sure each is comes from how many said the same."
+translation = "Ό,τι ανακάλυψαν πράκτορες και άνθρωποι χρησιμοποιώντας αυτό το στοιχείο, κρατημένο για τον επόμενο. Η βεβαιότητα του καθενός προκύπτει από το πόσοι είπαν το ίδιο."
 
 [messages.pack-cover-next]
 source = "Next picture"
@@ -9957,6 +10073,90 @@ translation = "εμφάνιση χρώμα appearance color"
 source = "Command palette"
 translation = "Παλέτα εντολών"
 
+[messages.placement-clear-above]
+source = "{ $height } clear above"
+translation = "{ $height } ελεύθερα από πάνω"
+
+[messages.placement-clearance]
+source = "Room needed"
+translation = "Χώρος που χρειάζεται"
+
+[messages.placement-contact]
+source = "places touching the floor: { $count }"
+translation = "σημεία επαφής με το δάπεδο: { $count }"
+
+[messages.placement-corrected]
+source = "corrected"
+translation = "διορθωμένη"
+
+[messages.placement-failed]
+source = "Couldn’t work out where it stands: { $error }"
+translation = "Δεν ήταν δυνατό να υπολογιστεί πού στέκεται: { $error }"
+
+[messages.placement-footprint]
+source = "Footprint"
+translation = "Αποτύπωμα"
+
+[messages.placement-heading]
+source = "Placement"
+translation = "Τοποθέτηση"
+
+[messages.placement-none]
+source = "No flat place facing up."
+translation = "Καμία επίπεδη θέση στραμμένη προς τα πάνω."
+
+[messages.placement-not-usable]
+source = "can’t hold anything"
+translation = "δεν μπορεί να κρατήσει τίποτα"
+
+[messages.placement-open-above]
+source = "open above"
+translation = "ανοιχτή από πάνω"
+
+[messages.placement-pivot]
+source = "its origin is { $height } above its lowest point"
+translation = "η αρχή του είναι { $height } πάνω από το χαμηλότερο σημείο του"
+
+[messages.placement-side-back]
+source = "back"
+translation = "πίσω"
+
+[messages.placement-side-front]
+source = "front"
+translation = "μπροστά"
+
+[messages.placement-side-left]
+source = "left"
+translation = "αριστερά"
+
+[messages.placement-side-right]
+source = "right"
+translation = "δεξιά"
+
+[messages.placement-side-top]
+source = "above"
+translation = "από πάνω"
+
+[messages.placement-surface-height]
+source = "{ $height } up"
+translation = "σε ύψος { $height }"
+
+[messages.placement-surface-size]
+source = "{ $width } × { $depth }"
+translation = "{ $width } × { $depth }"
+
+[messages.placement-surfaces]
+source = "Surfaces that could hold things"
+translation = "Επιφάνειες που μπορούν να κρατήσουν αντικείμενα"
+
+[messages.placement-what]
+source = "Where it stands and what can stand on it, worked out from its shape for agents laying out scenes. They correct it, and write down how much room it needs, as observations."
+translation = "Πού στέκεται και τι μπορεί να σταθεί πάνω του, υπολογισμένο από το σχήμα του για πράκτορες που στήνουν σκηνές. Το διορθώνουν και σημειώνουν πόσο χώρο χρειάζεται, ως παρατηρήσεις."
+
+[messages.placement-working]
+source = "Working it out…"
+translation = "Υπολογίζεται…"
+
 [messages.profiler]
 source = "Profiler"
 translation = "Αναλυτής επιδόσεων"
@@ -10532,6 +10732,10 @@ translation = "Εύρεση υλικών: { $pack }"
 [messages.server-job-measure]
 source = "Measuring the models in { $pack }"
 translation = "Μέτρηση μοντέλων: { $pack }"
+
+[messages.server-job-placement]
+source = "Working out where models stand"
+translation = "Υπολογίζεται πού στέκονται τα μοντέλα"
 
 [messages.server-job-read-files]
 source = "Reading the files of { $pack }"

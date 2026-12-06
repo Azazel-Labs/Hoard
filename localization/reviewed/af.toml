@@ -5076,6 +5076,18 @@ translation = "kon nie die verskaffer se gebruikersinligting-adres bereik nie"
 source = "Say which claim holds the person's name"
 translation = "Sê watter claim die persoon se naam bevat"
 
+[messages.error-observation-key]
+source = "An observation needs a key, such as “pivot” or “clearance_m”."
+translation = "’n Waarneming het ’n sleutel nodig, soos “pivot” of “clearance_m”."
+
+[messages.error-observation-not-found]
+source = "There’s no observation { $id } on this asset."
+translation = "Daar is geen waarneming { $id } op hierdie bate nie."
+
+[messages.error-observation-value]
+source = "An observation needs a value, at most { $most } characters as JSON."
+translation = "’n Waarneming het ’n waarde nodig, hoogstens { $most } karakters as JSON."
+
 [messages.error-only-images-resize]
 source = "only images can be resized"
 translation = "net prente kan van grootte verander word"
@@ -8652,6 +8664,14 @@ translation = "Bewegingspore op animasies"
 source = "Nothing new to find right now."
 translation = "Niks nuuts om nou te vind nie."
 
+[messages.news-observations-body]
+source = "When an agent finds something out using an asset (where its pivot is, how much room it needs, that it must stand against a wall), it can write it down over MCP, and the next agent sees it with the asset. Each asset’s page lists them under “Learned while using it”."
+translation = "Wanneer ’n agent iets uitvind terwyl hy ’n bate gebruik (waar sy spilpunt is, hoeveel ruimte dit nodig het, dat dit teen ’n muur moet staan), kan hy dit oor MCP neerskryf, en die volgende agent sien dit by die bate. Elke bate se bladsy lys dit onder “Geleer terwyl dit gebruik is”."
+
+[messages.news-observations-title]
+source = "Agents remember what they learn"
+translation = "Agente onthou wat hulle leer"
+
 [messages.news-pack-cards-body]
 source = "The packs page shows each pack as a card with a big cover and a bar of what it holds, kind by kind. A pack shows its status only while it isn’t ready, and the filters fit on one row, behind Filters on a phone."
 translation = "Die pakkebladsy wys elke pak as ’n kaart met ’n groot voorblad en ’n balk van wat dit bevat, soort vir soort. ’n Pak wys sy status net terwyl dit nie gereed is nie, en die filters pas op een ry, agter Filters op ’n foon."
@@ -8679,6 +8699,14 @@ translation = """
         [one] Nuut in Hoard
        *[other] { $count } nuwe dinge hier
     }"""
+
+[messages.news-placement-body]
+source = "Hoard works out a model’s footprint and the flat places that could hold smaller things (their height, usable size and the room above) for agents laying out scenes, over MCP with get_placement and on a model’s page under Placement. Agents correct it, and write down how much room a model needs, as observations."
+translation = "Hoard werk ’n model se voetspoor uit en die plat plekke wat kleiner goed kan hou (hul hoogte, bruikbare grootte en die ruimte bo) vir agente wat tonele uitlê, oor MCP met get_placement en op ’n model se blad onder Plasing. Agente korrigeer dit, en skryf neer hoeveel ruimte ’n model nodig het, as waarnemings."
+
+[messages.news-placement-title]
+source = "What a model stands on, and what stands on it"
+translation = "Waarop ’n model staan, en wat daarop staan"
 
 [messages.news-point-out]
 source = "Point out new things again"
@@ -8869,6 +8897,94 @@ Koppel Epic onder Pakke byvoeg → Fab. Outomaties laai die Linux-redigeerder af
 [messages.news-unreal-epic-install-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
+
+[messages.observations-agree]
+source = """
+{ $count ->
+        [one] { $count } said this
+       *[other] { $count } said this
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } het dit gesê
+       *[other] { $count } het dit gesê
+    }"""
+
+[messages.observations-all]
+source = """
+{ $count ->
+        [one] { $count } observation
+       *[other] All { $count } observations
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } waarneming
+       *[other] Al { $count } waarnemings
+    }"""
+
+[messages.observations-disagree]
+source = """
+{ $count ->
+        [one] { $count } said otherwise
+       *[other] { $count } said otherwise
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } het anders gesê
+       *[other] { $count } het anders gesê
+    }"""
+
+[messages.observations-everywhere]
+source = "everywhere"
+translation = "oral"
+
+[messages.observations-evidence]
+source = "Evidence:"
+translation = "Bewys:"
+
+[messages.observations-failed]
+source = "Couldn’t change it: { $error }"
+translation = "Kon dit nie verander nie: { $error }"
+
+[messages.observations-heading]
+source = "Learned while using it"
+translation = "Geleer terwyl dit gebruik is"
+
+[messages.observations-load-failed]
+source = "Couldn’t load what was learned: { $error }"
+translation = "Kon nie laai wat geleer is nie: { $error }"
+
+[messages.observations-others]
+source = "also said: { $values }"
+translation = "ook gesê: { $values }"
+
+[messages.observations-promote]
+source = "Make it a field"
+translation = "Maak dit ’n veld"
+
+[messages.observations-promote-title]
+source = "Set the asset’s own “{ $key }” field to this"
+translation = "Stel die bate se eie “{ $key }”-veld hierop"
+
+[messages.observations-promoted]
+source = "{ $key } is now { $value }"
+translation = "{ $key } is nou { $value }"
+
+[messages.observations-retract]
+source = "Retract"
+translation = "Trek terug"
+
+[messages.observations-retract-title]
+source = "Take it back: it stays listed, marked retracted, and is left out of what’s known"
+translation = "Neem dit terug: dit bly gelys, gemerk as teruggetrek, en word uitgelaat uit wat bekend is"
+
+[messages.observations-retracted]
+source = "retracted"
+translation = "teruggetrek"
+
+[messages.observations-what]
+source = "What agents and people found out using this asset, kept for the next one. How sure each is comes from how many said the same."
+translation = "Wat agente en mense uitgevind het terwyl hulle hierdie bate gebruik het, gehou vir die volgende een. Hoe seker elkeen is, kom van hoeveel dieselfde gesê het."
 
 [messages.pack-cover-next]
 source = "Next picture"
@@ -9894,6 +10010,90 @@ translation = "voorkoms kleur appearance color"
 source = "Command palette"
 translation = "Opdragpalet"
 
+[messages.placement-clear-above]
+source = "{ $height } clear above"
+translation = "{ $height } vry bo"
+
+[messages.placement-clearance]
+source = "Room needed"
+translation = "Ruimte nodig"
+
+[messages.placement-contact]
+source = "places touching the floor: { $count }"
+translation = "plekke wat die vloer raak: { $count }"
+
+[messages.placement-corrected]
+source = "corrected"
+translation = "reggestel"
+
+[messages.placement-failed]
+source = "Couldn’t work out where it stands: { $error }"
+translation = "Kon nie uitwerk waar dit staan nie: { $error }"
+
+[messages.placement-footprint]
+source = "Footprint"
+translation = "Voetspoor"
+
+[messages.placement-heading]
+source = "Placement"
+translation = "Plasing"
+
+[messages.placement-none]
+source = "No flat place facing up."
+translation = "Geen plat plek wat na bo wys nie."
+
+[messages.placement-not-usable]
+source = "can’t hold anything"
+translation = "kan niks hou nie"
+
+[messages.placement-open-above]
+source = "open above"
+translation = "oop bo"
+
+[messages.placement-pivot]
+source = "its origin is { $height } above its lowest point"
+translation = "sy oorsprong is { $height } bo sy laagste punt"
+
+[messages.placement-side-back]
+source = "back"
+translation = "agter"
+
+[messages.placement-side-front]
+source = "front"
+translation = "voor"
+
+[messages.placement-side-left]
+source = "left"
+translation = "links"
+
+[messages.placement-side-right]
+source = "right"
+translation = "regs"
+
+[messages.placement-side-top]
+source = "above"
+translation = "bo"
+
+[messages.placement-surface-height]
+source = "{ $height } up"
+translation = "{ $height } hoog"
+
+[messages.placement-surface-size]
+source = "{ $width } × { $depth }"
+translation = "{ $width } × { $depth }"
+
+[messages.placement-surfaces]
+source = "Surfaces that could hold things"
+translation = "Oppervlakke wat goed kan hou"
+
+[messages.placement-what]
+source = "Where it stands and what can stand on it, worked out from its shape for agents laying out scenes. They correct it, and write down how much room it needs, as observations."
+translation = "Waar dit staan en wat daarop kan staan, uit sy vorm uitgewerk vir agente wat tonele uitlê. Hulle korrigeer dit, en skryf neer hoeveel ruimte dit nodig het, as waarnemings."
+
+[messages.placement-working]
+source = "Working it out…"
+translation = "Besig om dit uit te werk…"
+
 [messages.profiler]
 source = "Profiler"
 translation = "Profileerder"
@@ -10469,6 +10669,10 @@ translation = "Soek materiale in { $pack }"
 [messages.server-job-measure]
 source = "Measuring the models in { $pack }"
 translation = "Meet die modelle in { $pack }"
+
+[messages.server-job-placement]
+source = "Working out where models stand"
+translation = "Besig om uit te werk waar modelle staan"
 
 [messages.server-job-read-files]
 source = "Reading the files of { $pack }"

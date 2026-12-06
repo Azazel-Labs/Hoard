@@ -425,6 +425,7 @@ server-job-hear = Lærer, hvordan lyde lyder
 server-job-materials = Finder materialer i { $pack }
 server-job-read-files = Læser filerne i { $pack }
 server-job-measure = Måler modellerne i { $pack }
+server-job-placement = Finder ud af, hvor modellerne står
 server-job-store-lookup = Slår en butiksside op
 server-maintenance-backup = Sikkerhedskopiér databasen
 server-maintenance-backup-blurb = En konsistent kopi af databasen (pakker, tags, noter, samlinger og Indstillinger) i backup-mappen ved siden af den. Bibliotekets filer er ikke med: de ændres aldrig, når de først er gemt, så enhver filsynkronisering sikkerhedskopierer dem.
@@ -4147,3 +4148,59 @@ news-model-fronts-title = Se modeller forfra
 news-model-fronts-body = En knap over biblioteket viser hver model fra den side, der er sat som forside, så en, der vender forkert, springer i øjnene.
 news-hoardignore-title = Udelad filer fra en pakke
 news-hoardignore-body = Læg en .hoardignore-fil i en pakkes mappe, skrevet som en .gitignore, så udelader Hoard de filer, den nævner, fra biblioteket. De bliver, hvor de er.
+observations-heading = Lært under brug
+observations-what = Hvad agenter og mennesker har fundet ud af ved at bruge dette asset, gemt til den næste. Hvor sikkert hvert punkt er, afhænger af hvor mange der sagde det samme.
+observations-everywhere = overalt
+observations-agree =
+    { $count ->
+        [one] { $count } sagde dette
+       *[other] { $count } sagde dette
+    }
+observations-disagree =
+    { $count ->
+        [one] { $count } sagde noget andet
+       *[other] { $count } sagde noget andet
+    }
+observations-others = også sagt: { $values }
+observations-all =
+    { $count ->
+        [one] { $count } observation
+       *[other] Alle { $count } observationer
+    }
+observations-retract = Træk tilbage
+observations-retract-title = Tag det tilbage: det bliver stående, markeret som trukket tilbage, og regnes ikke med i det kendte
+observations-retracted = trukket tilbage
+observations-promote = Gør det til et felt
+observations-promote-title = Sæt assettets eget felt “{ $key }” til dette
+observations-promoted = { $key } er nu { $value }
+observations-load-failed = Kunne ikke hente det lærte: { $error }
+observations-failed = Kunne ikke ændre det: { $error }
+observations-evidence = Belæg:
+error-observation-key = En observation skal have en nøgle, fx “pivot” eller “clearance_m”.
+error-observation-value = En observation skal have en værdi på højst { $most } tegn som JSON.
+error-observation-not-found = Der er ingen observation { $id } på dette asset.
+news-observations-title = Agenter husker, hvad de lærer
+news-observations-body = Når en agent finder ud af noget ved at bruge et asset (hvor dets pivot er, hvor meget plads det kræver, at det skal stå op ad en væg), kan den skrive det ned via MCP, og den næste agent ser det sammen med assettet. Hvert assets side viser dem under “Lært under brug”.
+placement-heading = Placering
+placement-what = Hvor den står, og hvad der kan stå på den, regnet ud fra dens form til agenter, der sætter scener op. De retter det og skriver ned, hvor meget plads den skal have, som observationer.
+placement-working = Regner det ud…
+placement-failed = Kunne ikke regne ud, hvor den står: { $error }
+placement-footprint = Fodaftryk
+placement-contact = steder der rører gulvet: { $count }
+placement-pivot = dens origo er { $height } over dens laveste punkt
+placement-clearance = Plads der skal til
+placement-side-front = foran
+placement-side-back = bagved
+placement-side-left = venstre
+placement-side-right = højre
+placement-side-top = over
+placement-surfaces = Flader der kan bære ting
+placement-surface-size = { $width } × { $depth }
+placement-surface-height = { $height } oppe
+placement-clear-above = { $height } fri over
+placement-open-above = åben over
+placement-not-usable = kan ikke bære noget
+placement-corrected = rettet
+placement-none = Intet fladt sted, der vender opad.
+news-placement-title = Hvad en model står på, og hvad der står på den
+news-placement-body = Hoard regner en models fodaftryk ud og de flade steder, der kan bære mindre ting (deres højde, brugbare størrelse og pladsen over), til agenter, der sætter scener op, over MCP med get_placement og på modellens side under Placering. Agenter retter det og skriver ned, hvor meget plads en model skal have, som observationer.

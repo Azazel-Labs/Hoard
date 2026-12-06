@@ -425,6 +425,7 @@ server-job-hear = A aprender como soam os sons
 server-job-materials = A procurar materiais em { $pack }
 server-job-read-files = A ler os ficheiros de { $pack }
 server-job-measure = A medir os modelos de { $pack }
+server-job-placement = A calcular onde os modelos assentam
 server-job-store-lookup = A consultar uma página de loja
 server-maintenance-backup = Fazer cópia de segurança da base de dados
 server-maintenance-backup-blurb = Uma cópia consistente da base de dados (pacotes, etiquetas, notas, coleções e Definições) na pasta de cópias de segurança ao lado dela. Os ficheiros da biblioteca não estão incluídos: nunca mudam depois de guardados, por isso qualquer sincronização de ficheiros faz cópia deles.
@@ -4157,3 +4158,59 @@ news-model-fronts-title = Ver os modelos de frente
 news-model-fronts-body = Um botão acima da biblioteca mostra cada modelo pelo lado definido como frente, para que o que está virado ao contrário se destaque.
 news-hoardignore-title = Deixe ficheiros fora de um pacote
 news-hoardignore-body = Coloque um ficheiro .hoardignore na pasta de um pacote, escrito como um .gitignore, e o Hoard deixa fora da biblioteca os ficheiros que ele indica. Ficam onde estão.
+observations-heading = Aprendido ao usar
+observations-what = O que agentes e pessoas descobriram ao usar este recurso, guardado para o próximo. O grau de certeza de cada coisa vem de quantos disseram o mesmo.
+observations-everywhere = em todo o lado
+observations-agree =
+    { $count ->
+        [one] { $count } disse isto
+       *[other] { $count } disseram isto
+    }
+observations-disagree =
+    { $count ->
+        [one] { $count } disse outra coisa
+       *[other] { $count } disseram outra coisa
+    }
+observations-others = também foi dito: { $values }
+observations-all =
+    { $count ->
+        [one] { $count } observação
+       *[other] Todas as { $count } observações
+    }
+observations-retract = Retirar
+observations-retract-title = Voltar atrás: continua na lista, marcado como retirado, e fica fora do que se sabe
+observations-retracted = retirado
+observations-promote = Tornar num campo
+observations-promote-title = Definir o campo «{ $key }» do recurso como isto
+observations-promoted = { $key } é agora { $value }
+observations-load-failed = Não foi possível carregar o que foi aprendido: { $error }
+observations-failed = Não foi possível alterar: { $error }
+observations-evidence = Prova:
+error-observation-key = Uma observação precisa de uma chave, como «pivot» ou «clearance_m».
+error-observation-value = Uma observação precisa de um valor com no máximo { $most } caracteres em JSON.
+error-observation-not-found = Não existe a observação { $id } neste recurso.
+news-observations-title = Os agentes lembram-se do que aprendem
+news-observations-body = Quando um agente descobre algo ao usar um recurso (onde está o pivô, quanto espaço precisa, que tem de ficar encostado a uma parede), pode registá-lo através de MCP, e o próximo agente vê-o junto do recurso. A página de cada recurso mostra-os em «Aprendido ao usar».
+placement-heading = Posicionamento
+placement-what = Onde assenta e o que se pode pousar em cima, calculado a partir da forma para agentes que montam cenas. Eles corrigem-no e registam quanto espaço precisa, como observações.
+placement-working = A calcular…
+placement-failed = Não foi possível calcular onde assenta: { $error }
+placement-footprint = Área de apoio
+placement-contact = pontos de contacto com o chão: { $count }
+placement-pivot = a origem está { $height } acima do ponto mais baixo
+placement-clearance = Espaço necessário
+placement-side-front = frente
+placement-side-back = trás
+placement-side-left = esquerda
+placement-side-right = direita
+placement-side-top = em cima
+placement-surfaces = Superfícies onde se podem pousar coisas
+placement-surface-size = { $width } × { $depth }
+placement-surface-height = a { $height } de altura
+placement-clear-above = { $height } livres em cima
+placement-open-above = aberta em cima
+placement-not-usable = não aguenta nada
+placement-corrected = corrigida
+placement-none = Nenhum local plano virado para cima.
+news-placement-title = Onde assenta um modelo, e o que assenta nele
+news-placement-body = O Hoard calcula a área de apoio de um modelo e os locais planos onde se podem pousar coisas mais pequenas (altura, tamanho útil e o espaço em cima) para agentes que montam cenas, por MCP com get_placement e na página do modelo em Posicionamento. Os agentes corrigem-no e registam quanto espaço um modelo precisa, como observações.

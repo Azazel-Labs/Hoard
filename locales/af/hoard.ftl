@@ -425,6 +425,7 @@ server-job-hear = Leer hoe klanke klink
 server-job-materials = Soek materiale in { $pack }
 server-job-read-files = Lees die lêers van { $pack }
 server-job-measure = Meet die modelle in { $pack }
+server-job-placement = Besig om uit te werk waar modelle staan
 server-job-store-lookup = Soek 'n winkelbladsy op
 server-maintenance-backup = Rugsteun die databasis
 server-maintenance-backup-blurb = 'n Konsekwente kopie van die databasis (pakke, etikette, notas, versamelings en Instellings) in die rugsteunvouer langsaan. Die biblioteek se lêers is nie daarin nie: hulle verander nooit nadat hulle gestoor is nie, dus rugsteun enige lêersinkronisering hulle.
@@ -4141,3 +4142,59 @@ news-model-fronts-title = Sien modelle van voor
 news-model-fronts-body = ’n Knoppie bo die biblioteek wys elke model van die kant wat as sy voorkant gestel is, sodat een wat verkeerd kyk, uitstaan.
 news-hoardignore-title = Laat lêers uit ’n pak weg
 news-hoardignore-body = Sit ’n .hoardignore-lêer in ’n pak se gids, geskryf soos ’n .gitignore, en Hoard laat die lêers wat dit noem uit die biblioteek weg. Hulle bly waar hulle is.
+observations-heading = Geleer terwyl dit gebruik is
+observations-what = Wat agente en mense uitgevind het terwyl hulle hierdie bate gebruik het, gehou vir die volgende een. Hoe seker elkeen is, kom van hoeveel dieselfde gesê het.
+observations-everywhere = oral
+observations-agree =
+    { $count ->
+        [one] { $count } het dit gesê
+       *[other] { $count } het dit gesê
+    }
+observations-disagree =
+    { $count ->
+        [one] { $count } het anders gesê
+       *[other] { $count } het anders gesê
+    }
+observations-others = ook gesê: { $values }
+observations-all =
+    { $count ->
+        [one] { $count } waarneming
+       *[other] Al { $count } waarnemings
+    }
+observations-retract = Trek terug
+observations-retract-title = Neem dit terug: dit bly gelys, gemerk as teruggetrek, en word uitgelaat uit wat bekend is
+observations-retracted = teruggetrek
+observations-promote = Maak dit ’n veld
+observations-promote-title = Stel die bate se eie “{ $key }”-veld hierop
+observations-promoted = { $key } is nou { $value }
+observations-load-failed = Kon nie laai wat geleer is nie: { $error }
+observations-failed = Kon dit nie verander nie: { $error }
+observations-evidence = Bewys:
+error-observation-key = ’n Waarneming het ’n sleutel nodig, soos “pivot” of “clearance_m”.
+error-observation-value = ’n Waarneming het ’n waarde nodig, hoogstens { $most } karakters as JSON.
+error-observation-not-found = Daar is geen waarneming { $id } op hierdie bate nie.
+news-observations-title = Agente onthou wat hulle leer
+news-observations-body = Wanneer ’n agent iets uitvind terwyl hy ’n bate gebruik (waar sy spilpunt is, hoeveel ruimte dit nodig het, dat dit teen ’n muur moet staan), kan hy dit oor MCP neerskryf, en die volgende agent sien dit by die bate. Elke bate se bladsy lys dit onder “Geleer terwyl dit gebruik is”.
+placement-heading = Plasing
+placement-what = Waar dit staan en wat daarop kan staan, uit sy vorm uitgewerk vir agente wat tonele uitlê. Hulle korrigeer dit, en skryf neer hoeveel ruimte dit nodig het, as waarnemings.
+placement-working = Besig om dit uit te werk…
+placement-failed = Kon nie uitwerk waar dit staan nie: { $error }
+placement-footprint = Voetspoor
+placement-contact = plekke wat die vloer raak: { $count }
+placement-pivot = sy oorsprong is { $height } bo sy laagste punt
+placement-clearance = Ruimte nodig
+placement-side-front = voor
+placement-side-back = agter
+placement-side-left = links
+placement-side-right = regs
+placement-side-top = bo
+placement-surfaces = Oppervlakke wat goed kan hou
+placement-surface-size = { $width } × { $depth }
+placement-surface-height = { $height } hoog
+placement-clear-above = { $height } vry bo
+placement-open-above = oop bo
+placement-not-usable = kan niks hou nie
+placement-corrected = reggestel
+placement-none = Geen plat plek wat na bo wys nie.
+news-placement-title = Waarop ’n model staan, en wat daarop staan
+news-placement-body = Hoard werk ’n model se voetspoor uit en die plat plekke wat kleiner goed kan hou (hul hoogte, bruikbare grootte en die ruimte bo) vir agente wat tonele uitlê, oor MCP met get_placement en op ’n model se blad onder Plasing. Agente korrigeer dit, en skryf neer hoeveel ruimte ’n model nodig het, as waarnemings.

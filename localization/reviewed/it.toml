@@ -5080,6 +5080,18 @@ translation = "impossibile raggiungere l'indirizzo delle informazioni utente del
 source = "Say which claim holds the person's name"
 translation = "Indica quale claim contiene il nome della persona"
 
+[messages.error-observation-key]
+source = "An observation needs a key, such as “pivot” or “clearance_m”."
+translation = "Un’osservazione richiede una chiave, come “pivot” o “clearance_m”."
+
+[messages.error-observation-not-found]
+source = "There’s no observation { $id } on this asset."
+translation = "Questa risorsa non ha l’osservazione { $id }."
+
+[messages.error-observation-value]
+source = "An observation needs a value, at most { $most } characters as JSON."
+translation = "Un’osservazione richiede un valore di al massimo { $most } caratteri in JSON."
+
 [messages.error-only-images-resize]
 source = "only images can be resized"
 translation = "solo le immagini possono essere ridimensionate"
@@ -8663,6 +8675,14 @@ translation = "Scie di movimento sulle animazioni"
 source = "Nothing new to find right now."
 translation = "Nessuna novità da scoprire per ora."
 
+[messages.news-observations-body]
+source = "When an agent finds something out using an asset (where its pivot is, how much room it needs, that it must stand against a wall), it can write it down over MCP, and the next agent sees it with the asset. Each asset’s page lists them under “Learned while using it”."
+translation = "Quando un agente scopre qualcosa usando una risorsa (dov’è il suo pivot, quanto spazio le serve, che deve stare contro un muro), può annotarlo via MCP, e l’agente successivo lo vede con la risorsa. La pagina di ogni risorsa li elenca in “Imparato usandolo”."
+
+[messages.news-observations-title]
+source = "Agents remember what they learn"
+translation = "Gli agenti ricordano ciò che imparano"
+
 [messages.news-pack-cards-body]
 source = "The packs page shows each pack as a card with a big cover and a bar of what it holds, kind by kind. A pack shows its status only while it isn’t ready, and the filters fit on one row, behind Filters on a phone."
 translation = "La pagina dei pacchetti mostra ogni pacchetto come una scheda con una copertina grande e una barra di ciò che contiene, tipo per tipo. Un pacchetto mostra il suo stato solo finché non è pronto, e i filtri stanno su una riga, dietro Filtri sul telefono."
@@ -8690,6 +8710,14 @@ translation = """
         [one] Novità in Hoard
        *[other] { $count } novità qui
     }"""
+
+[messages.news-placement-body]
+source = "Hoard works out a model’s footprint and the flat places that could hold smaller things (their height, usable size and the room above) for agents laying out scenes, over MCP with get_placement and on a model’s page under Placement. Agents correct it, and write down how much room a model needs, as observations."
+translation = "Hoard ricava l’ingombro a terra di un modello e i punti piani che potrebbero reggere oggetti più piccoli (altezza, dimensione utile e spazio sopra) per gli agenti che compongono scene, via MCP con get_placement e nella pagina del modello sotto Posizionamento. Gli agenti lo correggono, e annotano quanto spazio serve a un modello, come osservazioni."
+
+[messages.news-placement-title]
+source = "What a model stands on, and what stands on it"
+translation = "Su cosa poggia un modello, e cosa ci poggia sopra"
 
 [messages.news-point-out]
 source = "Point out new things again"
@@ -8880,6 +8908,94 @@ Collega Epic in Aggiunta pacchetti → Fab. La modalità automatica scarica l’
 [messages.news-unreal-epic-install-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
+
+[messages.observations-agree]
+source = """
+{ $count ->
+        [one] { $count } said this
+       *[other] { $count } said this
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } l’ha detto
+       *[other] { $count } l’hanno detto
+    }"""
+
+[messages.observations-all]
+source = """
+{ $count ->
+        [one] { $count } observation
+       *[other] All { $count } observations
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } osservazione
+       *[other] Tutte le { $count } osservazioni
+    }"""
+
+[messages.observations-disagree]
+source = """
+{ $count ->
+        [one] { $count } said otherwise
+       *[other] { $count } said otherwise
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } ha detto altro
+       *[other] { $count } hanno detto altro
+    }"""
+
+[messages.observations-everywhere]
+source = "everywhere"
+translation = "ovunque"
+
+[messages.observations-evidence]
+source = "Evidence:"
+translation = "Prova:"
+
+[messages.observations-failed]
+source = "Couldn’t change it: { $error }"
+translation = "Impossibile modificarlo: { $error }"
+
+[messages.observations-heading]
+source = "Learned while using it"
+translation = "Imparato usandolo"
+
+[messages.observations-load-failed]
+source = "Couldn’t load what was learned: { $error }"
+translation = "Impossibile caricare ciò che è stato imparato: { $error }"
+
+[messages.observations-others]
+source = "also said: { $values }"
+translation = "detto anche: { $values }"
+
+[messages.observations-promote]
+source = "Make it a field"
+translation = "Rendilo un campo"
+
+[messages.observations-promote-title]
+source = "Set the asset’s own “{ $key }” field to this"
+translation = "Imposta il campo “{ $key }” della risorsa su questo"
+
+[messages.observations-promoted]
+source = "{ $key } is now { $value }"
+translation = "{ $key } ora è { $value }"
+
+[messages.observations-retract]
+source = "Retract"
+translation = "Ritira"
+
+[messages.observations-retract-title]
+source = "Take it back: it stays listed, marked retracted, and is left out of what’s known"
+translation = "Ritiralo: resta in elenco, segnato come ritirato, e non conta più in ciò che si sa"
+
+[messages.observations-retracted]
+source = "retracted"
+translation = "ritirato"
+
+[messages.observations-what]
+source = "What agents and people found out using this asset, kept for the next one. How sure each is comes from how many said the same."
+translation = "Ciò che agenti e persone hanno scoperto usando questa risorsa, conservato per il prossimo. Quanto è sicuro ciascun dato dipende da quanti hanno detto la stessa cosa."
 
 [messages.pack-cover-next]
 source = "Next picture"
@@ -9911,6 +10027,90 @@ translation = "aspetto colore appearance color"
 source = "Command palette"
 translation = "Tavolozza dei comandi"
 
+[messages.placement-clear-above]
+source = "{ $height } clear above"
+translation = "{ $height } liberi sopra"
+
+[messages.placement-clearance]
+source = "Room needed"
+translation = "Spazio necessario"
+
+[messages.placement-contact]
+source = "places touching the floor: { $count }"
+translation = "punti di contatto con il pavimento: { $count }"
+
+[messages.placement-corrected]
+source = "corrected"
+translation = "corretta"
+
+[messages.placement-failed]
+source = "Couldn’t work out where it stands: { $error }"
+translation = "Impossibile capire su cosa poggia: { $error }"
+
+[messages.placement-footprint]
+source = "Footprint"
+translation = "Ingombro a terra"
+
+[messages.placement-heading]
+source = "Placement"
+translation = "Posizionamento"
+
+[messages.placement-none]
+source = "No flat place facing up."
+translation = "Nessun punto piano rivolto verso l’alto."
+
+[messages.placement-not-usable]
+source = "can’t hold anything"
+translation = "non può reggere nulla"
+
+[messages.placement-open-above]
+source = "open above"
+translation = "libera sopra"
+
+[messages.placement-pivot]
+source = "its origin is { $height } above its lowest point"
+translation = "la sua origine è { $height } sopra il suo punto più basso"
+
+[messages.placement-side-back]
+source = "back"
+translation = "dietro"
+
+[messages.placement-side-front]
+source = "front"
+translation = "davanti"
+
+[messages.placement-side-left]
+source = "left"
+translation = "sinistra"
+
+[messages.placement-side-right]
+source = "right"
+translation = "destra"
+
+[messages.placement-side-top]
+source = "above"
+translation = "sopra"
+
+[messages.placement-surface-height]
+source = "{ $height } up"
+translation = "a { $height } d’altezza"
+
+[messages.placement-surface-size]
+source = "{ $width } × { $depth }"
+translation = "{ $width } × { $depth }"
+
+[messages.placement-surfaces]
+source = "Surfaces that could hold things"
+translation = "Superfici che possono reggere oggetti"
+
+[messages.placement-what]
+source = "Where it stands and what can stand on it, worked out from its shape for agents laying out scenes. They correct it, and write down how much room it needs, as observations."
+translation = "Su cosa poggia e cosa ci si può appoggiare sopra, ricavato dalla sua forma per gli agenti che compongono scene. Loro lo correggono, e annotano quanto spazio gli serve, come osservazioni."
+
+[messages.placement-working]
+source = "Working it out…"
+translation = "Calcolo in corso…"
+
 [messages.profiler]
 source = "Profiler"
 translation = "Profiler"
@@ -10486,6 +10686,10 @@ translation = "Ricerca dei materiali in { $pack }"
 [messages.server-job-measure]
 source = "Measuring the models in { $pack }"
 translation = "Misurazione dei modelli di { $pack }"
+
+[messages.server-job-placement]
+source = "Working out where models stand"
+translation = "Calcolo di come poggiano i modelli"
 
 [messages.server-job-read-files]
 source = "Reading the files of { $pack }"

@@ -425,6 +425,7 @@ server-job-hear = A hangok hangzásának megtanulása
 server-job-materials = Anyagok keresése: { $pack }
 server-job-read-files = Fájlok beolvasása: { $pack }
 server-job-measure = Modellek lemérése: { $pack }
+server-job-placement = A modellek elhelyezésének kiszámítása
 server-job-store-lookup = Áruházi oldal keresése
 server-maintenance-backup = Adatbázis biztonsági mentése
 server-maintenance-backup-blurb = Konzisztens másolat az adatbázisról (csomagok, címkék, jegyzetek, gyűjtemények és beállítások) a mellette lévő backups mappában. A könyvtár fájljai nincsenek benne: tárolás után sosem változnak, így bármilyen fájlszinkronizálás menti őket.
@@ -3937,3 +3938,59 @@ news-model-fronts-title = Modellek elölről
 news-model-fronts-body = A könyvtár fölötti gomb minden modellt az elejeként beállított oldaláról mutat, így feltűnik, amelyik rossz irányba néz.
 news-hoardignore-title = Fájlok kihagyása egy csomagból
 news-hoardignore-body = Tegyen egy .hoardignore fájlt a csomag mappájába, .gitignore módjára megírva, és a Hoard kihagyja a könyvtárból a benne felsorolt fájlokat. Azok a helyükön maradnak.
+observations-heading = Használat közben tanultak
+observations-what = Amit ügynökök és emberek ennek az eszköznek a használata közben kiderítettek, megőrizve a következőnek. Hogy mennyire biztos egy-egy, abból derül ki, hányan mondták ugyanazt.
+observations-everywhere = mindenhol
+observations-agree =
+    { $count ->
+        [one] { $count } ezt mondta
+       *[other] { $count } ezt mondta
+    }
+observations-disagree =
+    { $count ->
+        [one] { $count } mást mondott
+       *[other] { $count } mást mondott
+    }
+observations-others = még mondták: { $values }
+observations-all =
+    { $count ->
+        [one] { $count } megfigyelés
+       *[other] Mind a(z) { $count } megfigyelés
+    }
+observations-retract = Visszavonás
+observations-retract-title = Visszavonás: a listában marad visszavontként jelölve, és nem számít bele az ismertekbe
+observations-retracted = visszavonva
+observations-promote = Legyen belőle mező
+observations-promote-title = Az eszköz saját „{ $key }” mezőjének beállítása erre
+observations-promoted = { $key } mostantól { $value }
+observations-load-failed = Nem sikerült betölteni a tanultakat: { $error }
+observations-failed = Nem sikerült módosítani: { $error }
+observations-evidence = Bizonyíték:
+error-observation-key = A megfigyeléshez kulcs kell, például „pivot” vagy „clearance_m”.
+error-observation-value = A megfigyeléshez érték kell, JSON-ként legfeljebb { $most } karakter.
+error-observation-not-found = Ennek az eszköznek nincs { $id } megfigyelése.
+news-observations-title = Az ügynökök megjegyzik, amit tanulnak
+news-observations-body = Ha egy ügynök egy eszköz használata közben kideríti, hol a forgáspontja, mennyi hely kell neki, vagy hogy falnak kell állnia, MCP-n keresztül feljegyezheti, és a következő ügynök látja az eszköznél. Minden eszköz oldala a „Használat közben tanultak” részben mutatja őket.
+placement-heading = Elhelyezés
+placement-what = Hogyan áll és mi tehető rá, az alakjából kiszámítva a jeleneteket összeállító ügynököknek. Ők javítják, és megfigyelésként feljegyzik, mennyi hely kell neki.
+placement-working = Számítás…
+placement-failed = Nem sikerült kiszámítani, hogyan áll: { $error }
+placement-footprint = Alapterület
+placement-contact = padlóérintkezések: { $count }
+placement-pivot = az origója { $height } magasan van a legalsó pontja fölött
+placement-clearance = Szükséges hely
+placement-side-front = elöl
+placement-side-back = hátul
+placement-side-left = balra
+placement-side-right = jobbra
+placement-side-top = felül
+placement-surfaces = Felületek, amelyekre tárgy tehető
+placement-surface-size = { $width } × { $depth }
+placement-surface-height = { $height } magasan
+placement-clear-above = { $height } szabad fölötte
+placement-open-above = fölötte szabad
+placement-not-usable = semmit sem bír el
+placement-corrected = javítva
+placement-none = Nincs felfelé néző sík felület.
+news-placement-title = Min áll egy modell, és mi áll rajta
+news-placement-body = A Hoard kiszámítja egy modell alapterületét és azokat a sík felületeket, amelyekre kisebb tárgyak tehetők (magasságukat, hasznos méretüket és a fölöttük lévő helyet) a jeleneteket összeállító ügynököknek: MCP-n a get_placement eszközzel, és a modell oldalán az Elhelyezés részben. Az ügynökök javítják, és megfigyelésként feljegyzik, mennyi hely kell egy modellnek.

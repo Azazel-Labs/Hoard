@@ -48,6 +48,11 @@ error-selection-size = adjon meg 1 és { $max } közötti számú asset-azonosí
 error-collection-needs-name = a gyűjteménynek nevet kell adni
 error-collection-exists = már van ilyen nevű gyűjtemény: { $name }
 error-collection-empty = a gyűjtemény üres: { $name }
+error-unit-not-found = nem található entitás: { $id }
+error-unit-gone = ez az entitás már nem létezik
+error-unit-needs-name = az entitásnak nevet kell adni
+error-unit-exists = már van ilyen nevű entitás: { $name }
+error-unit-main-taken = { $name } entitásnak már van fő assetje ({ $asset }): előbb adjon annak más szerepet
 error-conversion-failed = az átalakítás sikertelen ({ $format }): { $reason }
 error-max-size = a max értéke 64 és 16384 közötti kettőhatvány lehet
 error-replace-ext = az ext értéke rövid fájlkiterjesztés legyen
@@ -565,6 +570,16 @@ app-collection-added = { $count } asset hozzáadva ehhez a gyűjteményhez: { $n
 app-collection-add-failed = Nem sikerült hozzáadni a gyűjteményhez: { $error }
 app-collection-removed = { $count } eltávolítva ebből a gyűjteményből: { $name }
 app-collection-remove-failed = Nem sikerült eltávolítani a gyűjteményből: { $error }
+app-unit-added =
+    { $count ->
+       *[other] { $count } asset
+    } hozzáadva ehhez az entitáshoz: { $name }
+app-unit-removed = { $count } eltávolítva ebből az entitásból: { $name }
+app-unit-made =
+    { $name } entitás létrehozva { $count ->
+       *[other] { $count } assetből
+    }
+app-unit-show = Megjelenítés
 app-ns-subject = Tárgy
 app-ns-style = Stílus
 app-ns-theme = Téma
@@ -653,6 +668,7 @@ app-archived-one = Archiválva: { $name }
 app-open-failed = Nem sikerült megnyitni az assetet: { $error }
 app-unnamed-pack = csomag
 app-unnamed-collection = gyűjtemény
+app-unnamed-unit = entitás
 app-unnamed-asset = asset
 app-home-version = Hoard { $version } – vissza a könyvtárhoz
 app-home = Vissza a könyvtárhoz
@@ -714,6 +730,8 @@ app-projects = Projektek
 app-project-synced = Szinkronizálva: { $when }
 app-project-synced-by = Szinkronizálta: { $who }, { $when }
 app-collections = Gyűjtemények
+app-units = Entitások
+app-units-title = Karakterek és kellékek, mindegyik az őt alkotó assetekkel
 app-no-filters = Ehhez a kereséshez nincsenek szűrők.
 app-kind = Típus
 app-facets-more = még { $count }
@@ -799,6 +817,9 @@ app-bulk-tag-add = Hozzáadás
 app-bulk-tag-remove-title = A címke eltávolítása minden kijelölt assetről
 app-bulk-tag-remove = Eltávolítás
 app-remove-from-collection = Eltávolítás innen: { $name }
+app-make-unit = Entitás létrehozása a kijelölésből
+app-make-unit-title = Az entitás az elsőként kiválasztott modellről kapja a nevét, és ez lesz a fő assetje; a többi a fajtája szerint kerül bele
+app-remove-from-unit = Eltávolítás innen: { $name }
 app-unfavorite = Eltávolítás a kedvencekből
 app-favorite = Kedvencekhez
 app-select-all = Mind kijelölése ({ $count })
@@ -865,6 +886,7 @@ palette-news-keywords = új újdonság újdonságok változások funkciók kiad�
 palette-group-kinds = Típusok
 palette-group-packs = Csomagok
 palette-group-collections = Gyűjtemények
+palette-group-units = Entitások
 palette-group-projects = Projektek
 palette-group-saved = Mentett keresések
 palette-group-assets = Assetek
@@ -1027,6 +1049,44 @@ collections-find-label = Gyűjtemény keresése vagy létrehozása
 collections-find-placeholder = Keressen, vagy adja meg egy új gyűjtemény nevét
 collections-create = Létrehozás
 collections-empty = Még nincsenek gyűjtemények. Írjon be egy nevet az elsőhöz.
+units-add = Hozzáadás entitáshoz
+units-menu = Entitások
+units-role-label = Szerep
+units-skin-label = Melyik skin vagy változat
+units-skin-placeholder = Címke (piros, téli…)
+units-find-label = Entitás keresése vagy elnevezése
+units-find-placeholder = Keressen, vagy adja meg egy új entitás nevét
+units-create = Létrehozás
+units-empty = Még nincsenek entitások. Írjon be egy nevet az elsőhöz.
+unit-role-main = Fő
+unit-role-look = Megjelenés
+unit-role-rig = Rig
+unit-role-animation = Animáció
+unit-role-part = Alkatrész
+unit-role-skin = Skin
+unit-role-variant = Változat
+unit-role-sound = Hang
+unit-role-extra = Extra
+unit-load-failed = Nem sikerült betölteni az entitást: { $error }
+unit-change-failed = Nem sikerült módosítani az entitást: { $error }
+unit-member-removed = { $asset } eltávolítva ebből: { $name }
+unit-member-remove = { $asset } eltávolítása ebből: { $name }
+unit-member-archived = Az archívumban: kimarad a keresésekből, amíg vissza nem állítja
+unit-rename-label = Entitás neve
+unit-rename = Átnevezés
+unit-delete = Entitás törlése
+unit-delete-title = Törli ezt az entitást: { $name }?
+unit-delete-body =
+    { $count ->
+        [one] Az assetje a könyvtárban marad.
+       *[other] Az assetjei ({ $count }) a könyvtárban maradnak.
+    }
+unit-deleted = Entitás törölve: { $name }
+unit-count =
+    { $count ->
+       *[other] { $count } asset
+    }
+unit-empty = Ebben az entitásban még nincs semmi. Asseteket a részleteiknél adhat hozzá, mindegyiket a saját szerepével.
 
 ## Mappaválasztó
 
@@ -1653,6 +1713,10 @@ history-tag-added = Címke hozzáadva: { $tag }
 history-tag-removed = Címke eltávolítva: { $tag }
 history-tag-kept = Javasolt címke megtartva: { $tag }
 history-tag-changed = Címke módosítva: { $tag }
+history-unit-joined = Hozzáadva ehhez: { $unit }, szerep: { $role }
+history-unit-left = Eltávolítva innen: { $unit } (szerep volt: { $role })
+history-unit-role = { $unit }: { $from } → { $to }
+history-unit-gone = egy törölt entitás
 history-reviewed = Átnézettnek jelölve
 history-unreviewed = Nem átnézettnek jelölve
 # One change to a field. $field is its name (Name, Category, Rating…), $from and $to what it was and became.
@@ -1800,6 +1864,11 @@ asset-collections = Gyűjtemények
 asset-collection-remove = Eltávolítás innen: { $name }
 asset-collection-add-another = Hozzáadás máshoz
 asset-collection-add = Hozzáadás gyűjteményhez
+asset-units = Entitások
+asset-unit-add = Hozzáadás entitáshoz
+asset-unit-add-another = Hozzáadás máshoz
+asset-unit-make = Entitás létrehozása ebből
+asset-unit-remove = Eltávolítás innen: { $name }
 asset-used-in = Használat helye
 asset-used-in-title = A projekt tartalmának megjelenítése: { $name }
 asset-used-in-synced = szinkronizálva: { $when }

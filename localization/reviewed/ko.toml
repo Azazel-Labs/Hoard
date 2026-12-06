@@ -1172,6 +1172,14 @@ translation = "라이브러리"
 source = "Loading more"
 translation = "더 불러오는 중"
 
+[messages.app-make-unit]
+source = "Make a unit from selection"
+translation = "선택 항목으로 유닛 만들기"
+
+[messages.app-make-unit-title]
+source = "A unit named after the first model picked, which is its main asset; the rest go in by kind"
+translation = "처음 고른 모델의 이름을 딴 유닛으로, 그 모델이 메인 에셋이 되고 나머지는 종류에 따라 들어갑니다"
+
 [messages.app-more]
 source = "More"
 translation = "더 보기"
@@ -1401,6 +1409,10 @@ translation = """
 
 [messages.app-remove-from-collection]
 source = "Remove from { $name }"
+translation = "{ $name }에서 제거"
+
+[messages.app-remove-from-unit]
+source = "Take out of { $name }"
 translation = "{ $name }에서 제거"
 
 [messages.app-rename-search]
@@ -1737,6 +1749,44 @@ translation = "실행 취소"
 source = "Unfavorite"
 translation = "즐겨찾기 해제"
 
+[messages.app-unit-added]
+source = """
+Added { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    } to { $name }"""
+translation = """
+에셋 { $count ->
+       *[other] { $count }개를
+    } { $name }에 추가했습니다"""
+
+[messages.app-unit-made]
+source = """
+Made the unit { $name } of { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    }"""
+translation = """
+에셋 { $count ->
+       *[other] { $count }개로
+    } 유닛 { $name }을(를) 만들었습니다"""
+
+[messages.app-unit-removed]
+source = "Took { $count } out of { $name }"
+translation = "{ $name }에서 { $count }개를 제거했습니다"
+
+[messages.app-unit-show]
+source = "Show"
+translation = "보기"
+
+[messages.app-units]
+source = "Units"
+translation = "유닛"
+
+[messages.app-units-title]
+source = "Characters and props, each with the assets that make it up"
+translation = "캐릭터와 소품, 각각을 이루는 에셋과 함께"
+
 [messages.app-unnamed-asset]
 source = "asset"
 translation = "에셋"
@@ -1748,6 +1798,10 @@ translation = "컬렉션"
 [messages.app-unnamed-pack]
 source = "pack"
 translation = "팩"
+
+[messages.app-unnamed-unit]
+source = "unit"
+translation = "유닛"
 
 [messages.app-unreachable]
 source = "Couldn't reach the server: { $error }"
@@ -3234,6 +3288,26 @@ translation = "패키지로 보관됨: { $reason }."
 [messages.asset-undo]
 source = "Undo"
 translation = "실행 취소"
+
+[messages.asset-unit-add]
+source = "Add to unit"
+translation = "유닛에 추가"
+
+[messages.asset-unit-add-another]
+source = "Add to another"
+translation = "다른 유닛에 추가"
+
+[messages.asset-unit-make]
+source = "Make a unit from this"
+translation = "이것으로 유닛 만들기"
+
+[messages.asset-unit-remove]
+source = "Take it out of { $name }"
+translation = "{ $name }에서 제거"
+
+[messages.asset-units]
+source = "Units"
+translation = "유닛"
 
 [messages.asset-unreal-converted]
 source = "Converted from Unreal"
@@ -5165,6 +5239,26 @@ translation = "잘못된 시도가 너무 많습니다. { $seconds }초 후에 �
 source = "{ $tool }: choose off, automatic, or give a path"
 translation = "{ $tool }: 끄기, 자동 중에서 고르거나 경로를 입력하세요"
 
+[messages.error-unit-exists]
+source = "there's already a unit called { $name }"
+translation = "이름이 { $name }인 유닛이 이미 있습니다"
+
+[messages.error-unit-gone]
+source = "that unit no longer exists"
+translation = "그 유닛은 더 이상 존재하지 않습니다"
+
+[messages.error-unit-main-taken]
+source = "{ $name } already has a main asset ({ $asset }): give that one another role first"
+translation = "{ $name }에는 이미 메인 에셋({ $asset })이 있습니다. 먼저 그 에셋에 다른 역할을 지정하세요"
+
+[messages.error-unit-needs-name]
+source = "a unit needs a name"
+translation = "유닛에는 이름이 필요합니다"
+
+[messages.error-unit-not-found]
+source = "unit { $id } not found"
+translation = "유닛 { $id }을(를) 찾을 수 없습니다"
+
 [messages.error-unknown-kind]
 source = "unknown asset kind { $kind }"
 translation = "알 수 없는 에셋 종류 { $kind }"
@@ -5907,6 +6001,22 @@ translation = "제안된 { $tag } 태그 유지"
 [messages.history-tag-removed]
 source = "Took off { $tag }"
 translation = "{ $tag } 태그 뗌"
+
+[messages.history-unit-gone]
+source = "a deleted unit"
+translation = "삭제된 유닛"
+
+[messages.history-unit-joined]
+source = "Added to { $unit } as { $role }"
+translation = "{ $unit }에 { $role }(으)로 추가됨"
+
+[messages.history-unit-left]
+source = "Taken out of { $unit } (was { $role })"
+translation = "{ $unit }에서 제거됨(이전: { $role })"
+
+[messages.history-unit-role]
+source = "In { $unit }: { $from } → { $to }"
+translation = "{ $unit }: { $from } → { $to }"
 
 [messages.history-unreviewed]
 source = "Marked not reviewed"
@@ -9329,6 +9439,10 @@ translation = "저장된 검색"
 [messages.palette-group-theme]
 source = "Theme"
 translation = "테마"
+
+[messages.palette-group-units]
+source = "Units"
+translation = "유닛"
 
 [messages.palette-hide-supporting]
 source = "Hide supporting files"
@@ -13739,6 +13853,144 @@ translation = "실행 취소"
 [messages.ui-yesterday]
 source = "yesterday"
 translation = "어제"
+
+[messages.unit-change-failed]
+source = "Couldn't change the unit: { $error }"
+translation = "유닛을 변경하지 못했습니다: { $error }"
+
+[messages.unit-count]
+source = """
+{ $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    }"""
+translation = """
+{ $count ->
+       *[other] 에셋 { $count }개
+    }"""
+
+[messages.unit-delete]
+source = "Delete unit"
+translation = "유닛 삭제"
+
+[messages.unit-delete-body]
+source = """
+{ $count ->
+        [one] Its asset stays in the library.
+       *[other] Its { $count } assets stay in the library.
+    }"""
+translation = """
+{ $count ->
+       *[other] 에셋 { $count }개는 라이브러리에 남습니다.
+    }"""
+
+[messages.unit-delete-title]
+source = "Delete the unit { $name }?"
+translation = "유닛 { $name }을(를) 삭제할까요?"
+
+[messages.unit-deleted]
+source = "Deleted the unit { $name }"
+translation = "유닛 { $name }을(를) 삭제했습니다"
+
+[messages.unit-empty]
+source = "Nothing in this unit yet. Add assets to it from their details, each with its role."
+translation = "이 유닛에는 아직 아무것도 없습니다. 에셋 세부 정보에서 역할을 정해 하나씩 추가하세요."
+
+[messages.unit-load-failed]
+source = "Couldn't load the unit: { $error }"
+translation = "유닛을 불러오지 못했습니다: { $error }"
+
+[messages.unit-member-archived]
+source = "In the archive: left out of searches until it's restored"
+translation = "보관함에 있음: 복원할 때까지 검색에서 빠집니다"
+
+[messages.unit-member-remove]
+source = "Take { $asset } out of { $name }"
+translation = "{ $name }에서 { $asset } 제거"
+
+[messages.unit-member-removed]
+source = "Took { $asset } out of { $name }"
+translation = "{ $name }에서 { $asset }을(를) 제거했습니다"
+
+[messages.unit-rename]
+source = "Rename"
+translation = "이름 바꾸기"
+
+[messages.unit-rename-label]
+source = "Unit name"
+translation = "유닛 이름"
+
+[messages.unit-role-animation]
+source = "Animation"
+translation = "애니메이션"
+
+[messages.unit-role-extra]
+source = "Extra"
+translation = "기타"
+
+[messages.unit-role-look]
+source = "Look"
+translation = "외형"
+
+[messages.unit-role-main]
+source = "Main"
+translation = "메인"
+
+[messages.unit-role-part]
+source = "Part"
+translation = "부품"
+
+[messages.unit-role-rig]
+source = "Rig"
+translation = "리그"
+
+[messages.unit-role-skin]
+source = "Skin"
+translation = "스킨"
+
+[messages.unit-role-sound]
+source = "Sound"
+translation = "사운드"
+
+[messages.unit-role-variant]
+source = "Variant"
+translation = "변형"
+
+[messages.units-add]
+source = "Add to unit"
+translation = "유닛에 추가"
+
+[messages.units-create]
+source = "Create"
+translation = "만들기"
+
+[messages.units-empty]
+source = "No units yet. Type a name to start one."
+translation = "아직 유닛이 없습니다. 이름을 입력해서 만드세요."
+
+[messages.units-find-label]
+source = "Find or name a unit"
+translation = "유닛 찾기 또는 이름 짓기"
+
+[messages.units-find-placeholder]
+source = "Find or name a new unit"
+translation = "유닛을 찾거나 새 이름 입력"
+
+[messages.units-menu]
+source = "Units"
+translation = "유닛"
+
+[messages.units-role-label]
+source = "As"
+translation = "역할"
+
+[messages.units-skin-label]
+source = "Which skin or variant"
+translation = "어떤 스킨 또는 변형"
+
+[messages.units-skin-placeholder]
+source = "Label (red, winter…)"
+translation = "라벨(빨강, 겨울…)"
 
 [messages.unreal-browser-help]
 source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."

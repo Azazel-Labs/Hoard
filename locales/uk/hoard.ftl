@@ -48,6 +48,11 @@ error-selection-size = вкажіть від 1 до { $max } ідентифік�
 error-collection-needs-name = колекції потрібна назва
 error-collection-exists = колекція з назвою { $name } уже є
 error-collection-empty = колекція { $name } порожня
+error-unit-not-found = сутність { $id } не знайдено
+error-unit-gone = цієї сутності більше немає
+error-unit-needs-name = сутності потрібна назва
+error-unit-exists = сутність із назвою { $name } уже є
+error-unit-main-taken = { $name } уже має головний ресурс ({ $asset }): спершу призначте йому іншу роль
 error-conversion-failed = не вдалося перетворити на { $format }: { $reason }
 error-max-size = max має бути степенем двійки від 64 до 16384
 error-replace-ext = ext має бути коротким розширенням файлу
@@ -589,6 +594,22 @@ app-collection-added =
 app-collection-add-failed = Не вдалося додати до колекції: { $error }
 app-collection-removed = Вилучено з { $name }: { $count }
 app-collection-remove-failed = Не вдалося вилучити з колекції: { $error }
+app-unit-added =
+    { $count ->
+        [one] Додано { $count } ресурс до { $name }
+        [few] Додано { $count } ресурси до { $name }
+        [many] Додано { $count } ресурсів до { $name }
+       *[other] Додано { $count } ресурсу до { $name }
+    }
+app-unit-removed = Вилучено з { $name }: { $count }
+app-unit-made =
+    { $count ->
+        [one] Створено сутність { $name } з { $count } ресурсу
+        [few] Створено сутність { $name } з { $count } ресурсів
+        [many] Створено сутність { $name } з { $count } ресурсів
+       *[other] Створено сутність { $name } з { $count } ресурсу
+    }
+app-unit-show = Показати
 app-ns-subject = Предмет
 app-ns-style = Стиль
 app-ns-theme = Тематика
@@ -710,6 +731,7 @@ app-archived-one = { $name } перенесено в архів
 app-open-failed = Не вдалося відкрити цей ресурс: { $error }
 app-unnamed-pack = пакет
 app-unnamed-collection = колекція
+app-unnamed-unit = сутність
 app-unnamed-asset = ресурс
 app-home-version = Hoard { $version } — назад до бібліотеки
 app-home = Назад до бібліотеки
@@ -779,6 +801,8 @@ app-projects = Проєкти
 app-project-synced = Синхронізовано { $when }
 app-project-synced-by = Синхронізовано { $when }, автор: { $who }
 app-collections = Колекції
+app-units = Сутності
+app-units-title = Персонажі та предмети, кожен із ресурсами, з яких він складається
 app-no-filters = Для цього пошуку немає фільтрів.
 app-kind = Тип
 app-facets-more = ще { $count }
@@ -878,6 +902,9 @@ app-bulk-tag-add = Додати
 app-bulk-tag-remove-title = Зняти цей тег з кожного вибраного ресурсу
 app-bulk-tag-remove = Зняти
 app-remove-from-collection = Вилучити з { $name }
+app-make-unit = Створити сутність із вибраного
+app-make-unit-title = Сутність отримує назву першої вибраної моделі, яка стає її головним ресурсом; решта додаються за типом
+app-remove-from-unit = Вилучити з { $name }
 app-unfavorite = Прибрати з обраного
 app-favorite = В обране
 app-select-all = Вибрати всі ({ $count })
@@ -960,6 +987,7 @@ palette-news-keywords = нове новинки зміни функції мож
 palette-group-kinds = Типи
 palette-group-packs = Пакети
 palette-group-collections = Колекції
+palette-group-units = Сутності
 palette-group-projects = Проєкти
 palette-group-saved = Збережені пошуки
 palette-group-assets = Ресурси
@@ -1140,6 +1168,49 @@ collections-find-label = Знайти або створити колекцію
 collections-find-placeholder = Знайдіть колекцію або назвіть нову
 collections-create = Створити
 collections-empty = Колекцій ще немає. Введіть назву, щоб створити першу.
+units-add = Додати до сутності
+units-menu = Сутності
+units-role-label = Як
+units-skin-label = Який скін чи варіант
+units-skin-placeholder = Мітка (червоний, зимовий…)
+units-find-label = Знайти або назвати сутність
+units-find-placeholder = Знайдіть сутність або назвіть нову
+units-create = Створити
+units-empty = Сутностей ще немає. Введіть назву, щоб створити першу.
+unit-role-main = Головний
+unit-role-look = Вигляд
+unit-role-rig = Риг
+unit-role-animation = Анімація
+unit-role-part = Частина
+unit-role-skin = Скін
+unit-role-variant = Варіант
+unit-role-sound = Звук
+unit-role-extra = Додаткове
+unit-load-failed = Не вдалося завантажити сутність: { $error }
+unit-change-failed = Не вдалося змінити сутність: { $error }
+unit-member-removed = { $asset } вилучено з { $name }
+unit-member-remove = Вилучити { $asset } з { $name }
+unit-member-archived = В архіві: не потрапляє в пошук, доки його не відновлять
+unit-rename-label = Назва сутності
+unit-rename = Перейменувати
+unit-delete = Видалити сутність
+unit-delete-title = Видалити сутність { $name }?
+unit-delete-body =
+    { $count ->
+        [one] Її ресурс залишиться в бібліотеці.
+        [few] Її { $count } ресурси залишаться в бібліотеці.
+        [many] Її { $count } ресурсів залишаться в бібліотеці.
+       *[other] Її { $count } ресурсу залишаться в бібліотеці.
+    }
+unit-deleted = Сутність { $name } видалено
+unit-count =
+    { $count ->
+        [one] { $count } ресурс
+        [few] { $count } ресурси
+        [many] { $count } ресурсів
+       *[other] { $count } ресурсу
+    }
+unit-empty = У цій сутності ще нічого немає. Додавайте ресурси з їхніх відомостей, кожному — свою роль.
 
 ## FolderPicker.vue
 
@@ -1954,6 +2025,10 @@ history-tag-added = Додано тег { $tag }
 history-tag-removed = Знято тег { $tag }
 history-tag-kept = Залишено запропонований тег { $tag }
 history-tag-changed = Змінено тег { $tag }
+history-unit-joined = Додано до { $unit } як { $role }
+history-unit-left = Вилучено з { $unit } (було: { $role })
+history-unit-role = У { $unit }: { $from } → { $to }
+history-unit-gone = видалена сутність
 history-reviewed = Позначено як перевірене
 history-unreviewed = Позначено як неперевірене
 # One change to a field. $field is its name (Name, Category, Rating…), $from and $to what it was and became.
@@ -2121,6 +2196,11 @@ asset-collections = Колекції
 asset-collection-remove = Вилучити з { $name }
 asset-collection-add-another = Додати до іншої
 asset-collection-add = Додати до колекції
+asset-units = Сутності
+asset-unit-add = Додати до сутності
+asset-unit-add-another = Додати до іншої
+asset-unit-make = Створити сутність із цього ресурсу
+asset-unit-remove = Вилучити з { $name }
 asset-used-in = Використовується в
 asset-used-in-title = Показати, що є в { $name }
 asset-used-in-synced = синхронізовано { $when }

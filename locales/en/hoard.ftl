@@ -53,6 +53,12 @@ error-selection-size = give between 1 and { $max } asset ids
 error-collection-needs-name = a collection needs a name
 error-collection-exists = there's already a collection called { $name }
 error-collection-empty = collection { $name } is empty
+error-unit-not-found = unit { $id } not found
+error-unit-gone = that unit no longer exists
+error-unit-needs-name = a unit needs a name
+error-unit-exists = there's already a unit called { $name }
+# $name is the unit's name, $asset the name of the asset that's its main one now.
+error-unit-main-taken = { $name } already has a main asset ({ $asset }): give that one another role first
 # $format is a file format (png, glb…); $reason is why, often in English from the tool that converts.
 error-conversion-failed = couldn't convert to { $format }: { $reason }
 error-max-size = max must be a power of two from 64 to 16384
@@ -646,6 +652,19 @@ app-collection-added =
 app-collection-add-failed = Couldn't add to the collection: { $error }
 app-collection-removed = Removed { $count } from { $name }
 app-collection-remove-failed = Couldn't remove from the collection: { $error }
+app-unit-added =
+    Added { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    } to { $name }
+app-unit-removed = Took { $count } out of { $name }
+app-unit-made =
+    Made the unit { $name } of { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    }
+# Button on the toast after adding to a unit: shows the unit.
+app-unit-show = Show
 # Headings of the tag groups in Filters, one per kind of tag.
 app-ns-subject = Subject
 app-ns-style = Style
@@ -749,6 +768,7 @@ app-open-failed = Couldn't open that asset: { $error }
 # Names a filter shows when the address doesn't say which pack, collection or asset it is.
 app-unnamed-pack = pack
 app-unnamed-collection = collection
+app-unnamed-unit = unit
 app-unnamed-asset = asset
 # Tooltip on the logo; $version is the server's version.
 app-home-version = Hoard { $version } — back to the library
@@ -822,6 +842,9 @@ app-projects = Projects
 app-project-synced = Synced { $when }
 app-project-synced-by = Synced { $when } by { $who }
 app-collections = Collections
+# A unit is one named thing (a character, a prop) and the assets that make it up.
+app-units = Units
+app-units-title = Characters and props, each with the assets that make it up
 app-no-filters = No filters for this search.
 app-kind = Kind
 # Shows the rest of a long tag group.
@@ -936,6 +959,9 @@ app-bulk-tag-add = Add
 app-bulk-tag-remove-title = Take this tag off every selected asset
 app-bulk-tag-remove = Remove
 app-remove-from-collection = Remove from { $name }
+app-make-unit = Make a unit from selection
+app-make-unit-title = A unit named after the first model picked, which is its main asset; the rest go in by kind
+app-remove-from-unit = Take out of { $name }
 app-unfavorite = Unfavorite
 app-favorite = Favorite
 app-select-all = Select all { $count }
@@ -1005,6 +1031,7 @@ palette-news-keywords = new news changes features release seen
 palette-group-kinds = Kinds
 palette-group-packs = Packs
 palette-group-collections = Collections
+palette-group-units = Units
 palette-group-projects = Projects
 palette-group-saved = Saved searches
 palette-group-assets = Assets
@@ -1183,6 +1210,48 @@ collections-find-label = Find or create a collection
 collections-find-placeholder = Find or name a new collection
 collections-create = Create
 collections-empty = No collections yet. Type a name to start one.
+units-add = Add to unit
+units-menu = Units
+# Before the menu of roles: the role an asset goes into a unit as.
+units-role-label = As
+units-skin-label = Which skin or variant
+units-skin-placeholder = Label (red, winter…)
+units-find-label = Find or name a unit
+units-find-placeholder = Find or name a new unit
+units-create = Create
+units-empty = No units yet. Type a name to start one.
+# What an asset is to a unit (a character, a prop) it's in.
+unit-role-main = Main
+unit-role-look = Look
+unit-role-rig = Rig
+unit-role-animation = Animation
+unit-role-part = Part
+unit-role-skin = Skin
+unit-role-variant = Variant
+unit-role-sound = Sound
+unit-role-extra = Extra
+unit-load-failed = Couldn't load the unit: { $error }
+unit-change-failed = Couldn't change the unit: { $error }
+# $asset is an asset's name, $name the unit's.
+unit-member-removed = Took { $asset } out of { $name }
+unit-member-remove = Take { $asset } out of { $name }
+unit-member-archived = In the archive: left out of searches until it's restored
+unit-rename-label = Unit name
+unit-rename = Rename
+unit-delete = Delete unit
+unit-delete-title = Delete the unit { $name }?
+unit-delete-body =
+    { $count ->
+        [one] Its asset stays in the library.
+       *[other] Its { $count } assets stay in the library.
+    }
+unit-deleted = Deleted the unit { $name }
+unit-count =
+    { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    }
+unit-empty = Nothing in this unit yet. Add assets to it from their details, each with its role.
 
 ## FolderPicker.vue
 
@@ -1981,6 +2050,11 @@ history-tag-added = Tagged { $tag }
 history-tag-removed = Took off { $tag }
 history-tag-kept = Kept the suggested tag { $tag }
 history-tag-changed = Changed the tag { $tag }
+# $unit is a unit's name, $role (and $from, $to) an asset's role in it, such as "Skin (red)".
+history-unit-joined = Added to { $unit } as { $role }
+history-unit-left = Taken out of { $unit } (was { $role })
+history-unit-role = In { $unit }: { $from } → { $to }
+history-unit-gone = a deleted unit
 history-reviewed = Marked reviewed
 history-unreviewed = Marked not reviewed
 # One change to a field. $field is its name (Name, Category, Rating…), $from and $to what it was and became.
@@ -2138,6 +2212,12 @@ asset-collections = Collections
 asset-collection-remove = Remove from { $name }
 asset-collection-add-another = Add to another
 asset-collection-add = Add to collection
+asset-units = Units
+asset-unit-add = Add to unit
+asset-unit-add-another = Add to another
+asset-unit-make = Make a unit from this
+# $name is a unit's name.
+asset-unit-remove = Take it out of { $name }
 asset-used-in = Used in
 # $name is a project's name.
 asset-used-in-title = Show what { $name } has

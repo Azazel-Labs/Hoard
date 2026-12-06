@@ -1175,6 +1175,14 @@ translation = "Thư viện"
 source = "Loading more"
 translation = "Đang tải thêm"
 
+[messages.app-make-unit]
+source = "Make a unit from selection"
+translation = "Tạo thực thể từ lựa chọn"
+
+[messages.app-make-unit-title]
+source = "A unit named after the first model picked, which is its main asset; the rest go in by kind"
+translation = "Thực thể được đặt tên theo mô hình chọn đầu tiên, cũng là tài nguyên chính của nó; phần còn lại được xếp theo loại"
+
 [messages.app-more]
 source = "More"
 translation = "Thêm"
@@ -1404,6 +1412,10 @@ translation = """
 
 [messages.app-remove-from-collection]
 source = "Remove from { $name }"
+translation = "Gỡ khỏi { $name }"
+
+[messages.app-remove-from-unit]
+source = "Take out of { $name }"
 translation = "Gỡ khỏi { $name }"
 
 [messages.app-rename-search]
@@ -1740,6 +1752,44 @@ translation = "Hoàn tác"
 source = "Unfavorite"
 translation = "Bỏ yêu thích"
 
+[messages.app-unit-added]
+source = """
+Added { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    } to { $name }"""
+translation = """
+Đã thêm { $count ->
+       *[other] { $count } tài nguyên
+    } vào { $name }"""
+
+[messages.app-unit-made]
+source = """
+Made the unit { $name } of { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    }"""
+translation = """
+Đã tạo thực thể { $name } từ { $count ->
+       *[other] { $count } tài nguyên
+    }"""
+
+[messages.app-unit-removed]
+source = "Took { $count } out of { $name }"
+translation = "Đã gỡ { $count } khỏi { $name }"
+
+[messages.app-unit-show]
+source = "Show"
+translation = "Hiện"
+
+[messages.app-units]
+source = "Units"
+translation = "Thực thể"
+
+[messages.app-units-title]
+source = "Characters and props, each with the assets that make it up"
+translation = "Nhân vật và đạo cụ, mỗi thứ kèm các tài nguyên tạo nên nó"
+
 [messages.app-unnamed-asset]
 source = "asset"
 translation = "tài nguyên"
@@ -1751,6 +1801,10 @@ translation = "bộ sưu tập"
 [messages.app-unnamed-pack]
 source = "pack"
 translation = "gói"
+
+[messages.app-unnamed-unit]
+source = "unit"
+translation = "thực thể"
 
 [messages.app-unreachable]
 source = "Couldn't reach the server: { $error }"
@@ -3237,6 +3291,26 @@ translation = "Giữ nguyên dạng package: { $reason }."
 [messages.asset-undo]
 source = "Undo"
 translation = "Hoàn tác"
+
+[messages.asset-unit-add]
+source = "Add to unit"
+translation = "Thêm vào thực thể"
+
+[messages.asset-unit-add-another]
+source = "Add to another"
+translation = "Thêm vào thực thể khác"
+
+[messages.asset-unit-make]
+source = "Make a unit from this"
+translation = "Tạo thực thể từ tài nguyên này"
+
+[messages.asset-unit-remove]
+source = "Take it out of { $name }"
+translation = "Gỡ nó khỏi { $name }"
+
+[messages.asset-units]
+source = "Units"
+translation = "Thực thể"
 
 [messages.asset-unreal-converted]
 source = "Converted from Unreal"
@@ -5168,6 +5242,26 @@ translation = "Thử sai quá nhiều lần: hãy chờ { $seconds } giây"
 source = "{ $tool }: choose off, automatic, or give a path"
 translation = "{ $tool }: hãy chọn tắt, tự động, hoặc đưa đường dẫn"
 
+[messages.error-unit-exists]
+source = "there's already a unit called { $name }"
+translation = "đã có thực thể tên là { $name }"
+
+[messages.error-unit-gone]
+source = "that unit no longer exists"
+translation = "thực thể đó không còn tồn tại"
+
+[messages.error-unit-main-taken]
+source = "{ $name } already has a main asset ({ $asset }): give that one another role first"
+translation = "{ $name } đã có tài nguyên chính ({ $asset }): hãy đổi vai trò của tài nguyên đó trước"
+
+[messages.error-unit-needs-name]
+source = "a unit needs a name"
+translation = "thực thể cần có tên"
+
+[messages.error-unit-not-found]
+source = "unit { $id } not found"
+translation = "không tìm thấy thực thể { $id }"
+
 [messages.error-unknown-kind]
 source = "unknown asset kind { $kind }"
 translation = "loại tài nguyên không xác định { $kind }"
@@ -5910,6 +6004,22 @@ translation = "Đã giữ thẻ được gợi ý { $tag }"
 [messages.history-tag-removed]
 source = "Took off { $tag }"
 translation = "Đã bỏ thẻ { $tag }"
+
+[messages.history-unit-gone]
+source = "a deleted unit"
+translation = "một thực thể đã bị xóa"
+
+[messages.history-unit-joined]
+source = "Added to { $unit } as { $role }"
+translation = "Đã thêm vào { $unit } với vai trò { $role }"
+
+[messages.history-unit-left]
+source = "Taken out of { $unit } (was { $role })"
+translation = "Đã gỡ khỏi { $unit } (trước là { $role })"
+
+[messages.history-unit-role]
+source = "In { $unit }: { $from } → { $to }"
+translation = "Trong { $unit }: { $from } → { $to }"
 
 [messages.history-unreviewed]
 source = "Marked not reviewed"
@@ -9353,6 +9463,10 @@ translation = "Tìm kiếm đã lưu"
 [messages.palette-group-theme]
 source = "Theme"
 translation = "Chủ đề"
+
+[messages.palette-group-units]
+source = "Units"
+translation = "Thực thể"
 
 [messages.palette-hide-supporting]
 source = "Hide supporting files"
@@ -13772,6 +13886,144 @@ translation = "Hoàn tác"
 [messages.ui-yesterday]
 source = "yesterday"
 translation = "hôm qua"
+
+[messages.unit-change-failed]
+source = "Couldn't change the unit: { $error }"
+translation = "Không thể thay đổi thực thể: { $error }"
+
+[messages.unit-count]
+source = """
+{ $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    }"""
+translation = """
+{ $count ->
+       *[other] { $count } tài nguyên
+    }"""
+
+[messages.unit-delete]
+source = "Delete unit"
+translation = "Xóa thực thể"
+
+[messages.unit-delete-body]
+source = """
+{ $count ->
+        [one] Its asset stays in the library.
+       *[other] Its { $count } assets stay in the library.
+    }"""
+translation = """
+{ $count ->
+       *[other] { $count } tài nguyên của nó vẫn ở lại trong thư viện.
+    }"""
+
+[messages.unit-delete-title]
+source = "Delete the unit { $name }?"
+translation = "Xóa thực thể { $name }?"
+
+[messages.unit-deleted]
+source = "Deleted the unit { $name }"
+translation = "Đã xóa thực thể { $name }"
+
+[messages.unit-empty]
+source = "Nothing in this unit yet. Add assets to it from their details, each with its role."
+translation = "Thực thể này chưa có gì. Hãy thêm tài nguyên từ phần chi tiết của chúng, mỗi tài nguyên với vai trò riêng."
+
+[messages.unit-load-failed]
+source = "Couldn't load the unit: { $error }"
+translation = "Không thể tải thực thể: { $error }"
+
+[messages.unit-member-archived]
+source = "In the archive: left out of searches until it's restored"
+translation = "Trong kho lưu trữ: không xuất hiện trong tìm kiếm cho đến khi được khôi phục"
+
+[messages.unit-member-remove]
+source = "Take { $asset } out of { $name }"
+translation = "Gỡ { $asset } khỏi { $name }"
+
+[messages.unit-member-removed]
+source = "Took { $asset } out of { $name }"
+translation = "Đã gỡ { $asset } khỏi { $name }"
+
+[messages.unit-rename]
+source = "Rename"
+translation = "Đổi tên"
+
+[messages.unit-rename-label]
+source = "Unit name"
+translation = "Tên thực thể"
+
+[messages.unit-role-animation]
+source = "Animation"
+translation = "Hoạt ảnh"
+
+[messages.unit-role-extra]
+source = "Extra"
+translation = "Phụ"
+
+[messages.unit-role-look]
+source = "Look"
+translation = "Diện mạo"
+
+[messages.unit-role-main]
+source = "Main"
+translation = "Chính"
+
+[messages.unit-role-part]
+source = "Part"
+translation = "Bộ phận"
+
+[messages.unit-role-rig]
+source = "Rig"
+translation = "Rig"
+
+[messages.unit-role-skin]
+source = "Skin"
+translation = "Skin"
+
+[messages.unit-role-sound]
+source = "Sound"
+translation = "Âm thanh"
+
+[messages.unit-role-variant]
+source = "Variant"
+translation = "Biến thể"
+
+[messages.units-add]
+source = "Add to unit"
+translation = "Thêm vào thực thể"
+
+[messages.units-create]
+source = "Create"
+translation = "Tạo"
+
+[messages.units-empty]
+source = "No units yet. Type a name to start one."
+translation = "Chưa có thực thể nào. Nhập tên để tạo một thực thể."
+
+[messages.units-find-label]
+source = "Find or name a unit"
+translation = "Tìm hoặc đặt tên thực thể"
+
+[messages.units-find-placeholder]
+source = "Find or name a new unit"
+translation = "Tìm hoặc đặt tên thực thể mới"
+
+[messages.units-menu]
+source = "Units"
+translation = "Thực thể"
+
+[messages.units-role-label]
+source = "As"
+translation = "Vai trò"
+
+[messages.units-skin-label]
+source = "Which skin or variant"
+translation = "Skin hoặc biến thể nào"
+
+[messages.units-skin-placeholder]
+source = "Label (red, winter…)"
+translation = "Nhãn (đỏ, mùa đông…)"
 
 [messages.unreal-browser-help]
 source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."

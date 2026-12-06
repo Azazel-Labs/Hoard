@@ -48,6 +48,11 @@ error-selection-size = 에셋 ID를 1개에서 { $max }개 사이로 지정하�
 error-collection-needs-name = 컬렉션에는 이름이 필요합니다
 error-collection-exists = 이름이 { $name }인 컬렉션이 이미 있습니다
 error-collection-empty = 컬렉션 { $name }이(가) 비어 있습니다
+error-unit-not-found = 유닛 { $id }을(를) 찾을 수 없습니다
+error-unit-gone = 그 유닛은 더 이상 존재하지 않습니다
+error-unit-needs-name = 유닛에는 이름이 필요합니다
+error-unit-exists = 이름이 { $name }인 유닛이 이미 있습니다
+error-unit-main-taken = { $name }에는 이미 메인 에셋({ $asset })이 있습니다. 먼저 그 에셋에 다른 역할을 지정하세요
 error-conversion-failed = { $format }(으)로 변환할 수 없습니다: { $reason }
 error-max-size = max는 64에서 16384 사이의 2의 거듭제곱이어야 합니다
 error-replace-ext = ext는 짧은 파일 확장자여야 합니다
@@ -565,6 +570,16 @@ app-collection-added = 에셋 { $count }개를 { $name }에 추가했습니다
 app-collection-add-failed = 컬렉션에 추가하지 못했습니다: { $error }
 app-collection-removed = { $name }에서 { $count }개를 제거했습니다
 app-collection-remove-failed = 컬렉션에서 제거하지 못했습니다: { $error }
+app-unit-added =
+    에셋 { $count ->
+       *[other] { $count }개를
+    } { $name }에 추가했습니다
+app-unit-removed = { $name }에서 { $count }개를 제거했습니다
+app-unit-made =
+    에셋 { $count ->
+       *[other] { $count }개로
+    } 유닛 { $name }을(를) 만들었습니다
+app-unit-show = 보기
 app-ns-subject = 주제
 app-ns-style = 스타일
 app-ns-theme = 테마
@@ -617,6 +632,7 @@ app-archived-one = { $name }을(를) 보관했습니다
 app-open-failed = 에셋을 열지 못했습니다: { $error }
 app-unnamed-pack = 팩
 app-unnamed-collection = 컬렉션
+app-unnamed-unit = 유닛
 app-unnamed-asset = 에셋
 app-home-version = Hoard { $version } — 라이브러리로 돌아가기
 app-home = 라이브러리로 돌아가기
@@ -677,6 +693,8 @@ app-projects = 프로젝트
 app-project-synced = { $when } 동기화됨
 app-project-synced-by = { $when } { $who }이(가) 동기화함
 app-collections = 컬렉션
+app-units = 유닛
+app-units-title = 캐릭터와 소품, 각각을 이루는 에셋과 함께
 app-no-filters = 이 검색에는 필터가 없습니다.
 app-kind = 종류
 app-facets-more = { $count }개 더 보기
@@ -761,6 +779,9 @@ app-bulk-tag-add = 추가
 app-bulk-tag-remove-title = 선택한 모든 에셋에서 이 태그 떼기
 app-bulk-tag-remove = 제거
 app-remove-from-collection = { $name }에서 제거
+app-make-unit = 선택 항목으로 유닛 만들기
+app-make-unit-title = 처음 고른 모델의 이름을 딴 유닛으로, 그 모델이 메인 에셋이 되고 나머지는 종류에 따라 들어갑니다
+app-remove-from-unit = { $name }에서 제거
 app-unfavorite = 즐겨찾기 해제
 app-favorite = 즐겨찾기
 app-select-all = { $count }개 모두 선택
@@ -822,6 +843,7 @@ palette-news-keywords = 새로운 새 소식 변경 기능 릴리스 확인 new 
 palette-group-kinds = 종류
 palette-group-packs = 팩
 palette-group-collections = 컬렉션
+palette-group-units = 유닛
 palette-group-projects = 프로젝트
 palette-group-saved = 저장된 검색
 palette-group-assets = 에셋
@@ -980,6 +1002,43 @@ collections-find-label = 컬렉션 찾기 또는 만들기
 collections-find-placeholder = 컬렉션을 찾거나 새 이름 입력
 collections-create = 만들기
 collections-empty = 아직 컬렉션이 없습니다. 이름을 입력해서 만드세요.
+units-add = 유닛에 추가
+units-menu = 유닛
+units-role-label = 역할
+units-skin-label = 어떤 스킨 또는 변형
+units-skin-placeholder = 라벨(빨강, 겨울…)
+units-find-label = 유닛 찾기 또는 이름 짓기
+units-find-placeholder = 유닛을 찾거나 새 이름 입력
+units-create = 만들기
+units-empty = 아직 유닛이 없습니다. 이름을 입력해서 만드세요.
+unit-role-main = 메인
+unit-role-look = 외형
+unit-role-rig = 리그
+unit-role-animation = 애니메이션
+unit-role-part = 부품
+unit-role-skin = 스킨
+unit-role-variant = 변형
+unit-role-sound = 사운드
+unit-role-extra = 기타
+unit-load-failed = 유닛을 불러오지 못했습니다: { $error }
+unit-change-failed = 유닛을 변경하지 못했습니다: { $error }
+unit-member-removed = { $name }에서 { $asset }을(를) 제거했습니다
+unit-member-remove = { $name }에서 { $asset } 제거
+unit-member-archived = 보관함에 있음: 복원할 때까지 검색에서 빠집니다
+unit-rename-label = 유닛 이름
+unit-rename = 이름 바꾸기
+unit-delete = 유닛 삭제
+unit-delete-title = 유닛 { $name }을(를) 삭제할까요?
+unit-delete-body =
+    { $count ->
+       *[other] 에셋 { $count }개는 라이브러리에 남습니다.
+    }
+unit-deleted = 유닛 { $name }을(를) 삭제했습니다
+unit-count =
+    { $count ->
+       *[other] 에셋 { $count }개
+    }
+unit-empty = 이 유닛에는 아직 아무것도 없습니다. 에셋 세부 정보에서 역할을 정해 하나씩 추가하세요.
 
 ## FolderPicker.vue
 
@@ -1572,6 +1631,10 @@ history-tag-added = { $tag } 태그 붙임
 history-tag-removed = { $tag } 태그 뗌
 history-tag-kept = 제안된 { $tag } 태그 유지
 history-tag-changed = { $tag } 태그 변경
+history-unit-joined = { $unit }에 { $role }(으)로 추가됨
+history-unit-left = { $unit }에서 제거됨(이전: { $role })
+history-unit-role = { $unit }: { $from } → { $to }
+history-unit-gone = 삭제된 유닛
 history-reviewed = 검토함으로 표시
 history-unreviewed = 검토 안 함으로 표시
 # One change to a field. $field is its name (Name, Category, Rating…), $from and $to what it was and became.
@@ -1706,6 +1769,11 @@ asset-collections = 컬렉션
 asset-collection-remove = { $name }에서 제거
 asset-collection-add-another = 다른 컬렉션에 추가
 asset-collection-add = 컬렉션에 추가
+asset-units = 유닛
+asset-unit-add = 유닛에 추가
+asset-unit-add-another = 다른 유닛에 추가
+asset-unit-make = 이것으로 유닛 만들기
+asset-unit-remove = { $name }에서 제거
 asset-used-in = 사용 중인 곳
 asset-used-in-title = { $name }에 있는 것 보기
 asset-used-in-synced = { $when } 동기화됨

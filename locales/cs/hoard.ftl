@@ -48,6 +48,11 @@ error-selection-size = zadejte 1 až { $max } ID assetů
 error-collection-needs-name = kolekce potřebuje název
 error-collection-exists = kolekce s názvem { $name } už existuje
 error-collection-empty = kolekce { $name } je prázdná
+error-unit-not-found = jednotka { $id } nebyla nalezena
+error-unit-gone = tato jednotka už neexistuje
+error-unit-needs-name = jednotka potřebuje název
+error-unit-exists = jednotka s názvem { $name } už existuje
+error-unit-main-taken = { $name } už má hlavní asset ({ $asset }): nejdřív mu přiřaďte jinou roli
 error-conversion-failed = převod do { $format } se nezdařil: { $reason }
 error-max-size = max musí být mocnina dvou od 64 do 16384
 error-replace-ext = ext musí být krátká přípona souboru
@@ -585,6 +590,22 @@ app-collection-added =
 app-collection-add-failed = Nepodařilo se přidat do kolekce: { $error }
 app-collection-removed = Odebráno z { $name }: { $count }
 app-collection-remove-failed = Nepodařilo se odebrat z kolekce: { $error }
+app-unit-added =
+    { $count ->
+        [one] Přidán { $count } asset
+        [few] Přidány { $count } assety
+        [many] Přidáno { $count } assetu
+       *[other] Přidáno { $count } assetů
+    } do { $name }
+app-unit-removed = Odebráno z { $name }: { $count }
+app-unit-made =
+    Vytvořena jednotka { $name } z { $count ->
+        [one] { $count } assetu
+        [few] { $count } assetů
+        [many] { $count } assetu
+       *[other] { $count } assetů
+    }
+app-unit-show = Zobrazit
 app-ns-subject = Námět
 app-ns-style = Styl
 app-ns-theme = Téma
@@ -698,6 +719,7 @@ app-archived-one = Archivováno: { $name }
 app-open-failed = Tento asset se nepodařilo otevřít: { $error }
 app-unnamed-pack = balíček
 app-unnamed-collection = kolekce
+app-unnamed-unit = jednotka
 app-unnamed-asset = asset
 app-home-version = Hoard { $version } — zpět do knihovny
 app-home = Zpět do knihovny
@@ -765,6 +787,8 @@ app-projects = Projekty
 app-project-synced = Synchronizováno { $when }
 app-project-synced-by = Synchronizováno { $when }, { $who }
 app-collections = Kolekce
+app-units = Jednotky
+app-units-title = Postavy a rekvizity, každá s assety, ze kterých se skládá
 app-no-filters = Pro toto hledání nejsou žádné filtry.
 app-kind = Druh
 app-facets-more = Další ({ $count })
@@ -861,6 +885,9 @@ app-bulk-tag-add = Přidat
 app-bulk-tag-remove-title = Odebrat tento štítek všem vybraným assetům
 app-bulk-tag-remove = Odebrat
 app-remove-from-collection = Odebrat z { $name }
+app-make-unit = Vytvořit jednotku z výběru
+app-make-unit-title = Jednotka pojmenovaná podle prvního vybraného modelu, který je jejím hlavním assetem; ostatní se zařadí podle druhu
+app-remove-from-unit = Odebrat z { $name }
 app-unfavorite = Odebrat z oblíbených
 app-favorite = Přidat do oblíbených
 app-select-all = Vybrat vše ({ $count })
@@ -937,6 +964,7 @@ palette-news-keywords = nové novinky změny funkce vydání zobrazené new news
 palette-group-kinds = Druhy
 palette-group-packs = Balíčky
 palette-group-collections = Kolekce
+palette-group-units = Jednotky
 palette-group-projects = Projekty
 palette-group-saved = Uložená hledání
 palette-group-assets = Assety
@@ -1099,6 +1127,49 @@ collections-find-label = Najít nebo vytvořit kolekci
 collections-find-placeholder = Najděte nebo pojmenujte novou kolekci
 collections-create = Vytvořit
 collections-empty = Zatím žádné kolekce. Začněte novou zadáním názvu.
+units-add = Přidat do jednotky
+units-menu = Jednotky
+units-role-label = Jako
+units-skin-label = Který skin nebo varianta
+units-skin-placeholder = Označení (červený, zimní…)
+units-find-label = Najít nebo pojmenovat jednotku
+units-find-placeholder = Najděte nebo pojmenujte novou jednotku
+units-create = Vytvořit
+units-empty = Zatím žádné jednotky. Začněte novou zadáním názvu.
+unit-role-main = Hlavní
+unit-role-look = Vzhled
+unit-role-rig = Rig
+unit-role-animation = Animace
+unit-role-part = Část
+unit-role-skin = Skin
+unit-role-variant = Varianta
+unit-role-sound = Zvuk
+unit-role-extra = Doplněk
+unit-load-failed = Jednotku se nepodařilo načíst: { $error }
+unit-change-failed = Jednotku se nepodařilo změnit: { $error }
+unit-member-removed = Z { $name } odebráno: { $asset }
+unit-member-remove = Odebrat { $asset } z { $name }
+unit-member-archived = V archivu: mimo hledání, dokud ho neobnovíte
+unit-rename-label = Název jednotky
+unit-rename = Přejmenovat
+unit-delete = Smazat jednotku
+unit-delete-title = Smazat jednotku { $name }?
+unit-delete-body =
+    { $count ->
+        [one] Její asset zůstane v knihovně.
+        [few] Její { $count } assety zůstanou v knihovně.
+        [many] Jejích { $count } assetu zůstane v knihovně.
+       *[other] Jejích { $count } assetů zůstane v knihovně.
+    }
+unit-deleted = Jednotka { $name } byla smazána
+unit-count =
+    { $count ->
+        [one] { $count } asset
+        [few] { $count } assety
+        [many] { $count } assetu
+       *[other] { $count } assetů
+    }
+unit-empty = V této jednotce zatím nic není. Přidejte do ní assety z jejich podrobností, každý s jeho rolí.
 
 ## FolderPicker.vue
 
@@ -1884,6 +1955,10 @@ history-tag-added = Přidán štítek { $tag }
 history-tag-removed = Odebrán štítek { $tag }
 history-tag-kept = Ponechán navržený štítek { $tag }
 history-tag-changed = Změněn štítek { $tag }
+history-unit-joined = Jednotka { $unit }: přidáno jako { $role }
+history-unit-left = Jednotka { $unit }: odebráno (bylo { $role })
+history-unit-role = Jednotka { $unit }: { $from } → { $to }
+history-unit-gone = (smazaná)
 history-reviewed = Označeno jako zkontrolované
 history-unreviewed = Označeno jako nezkontrolované
 # One change to a field. $field is its name (Name, Category, Rating…), $from and $to what it was and became.
@@ -2035,6 +2110,11 @@ asset-collections = Kolekce
 asset-collection-remove = Odebrat z { $name }
 asset-collection-add-another = Přidat do další
 asset-collection-add = Přidat do kolekce
+asset-units = Jednotky
+asset-unit-add = Přidat do jednotky
+asset-unit-add-another = Přidat do další
+asset-unit-make = Vytvořit z něj jednotku
+asset-unit-remove = Odebrat z { $name }
 asset-used-in = Používá se v
 asset-used-in-title = Zobrazit, co má { $name }
 asset-used-in-synced = synchronizováno { $when }

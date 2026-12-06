@@ -48,6 +48,11 @@ error-selection-size = アセット ID を 1～{ $max } 個指定してくださ
 error-collection-needs-name = コレクションには名前が必要です
 error-collection-exists = 「{ $name }」という名前のコレクションはすでにあります
 error-collection-empty = コレクション { $name } は空です
+error-unit-not-found = ユニット { $id } が見つかりません
+error-unit-gone = そのユニットはもう存在しません
+error-unit-needs-name = ユニットには名前が必要です
+error-unit-exists = 「{ $name }」という名前のユニットはすでにあります
+error-unit-main-taken = { $name } にはすでにメインのアセット（{ $asset }）があります。先にそのアセットに別の役割を付けてください
 error-conversion-failed = { $format } に変換できませんでした: { $reason }
 error-max-size = max は 64～16384 の 2 のべき乗でなければなりません
 error-replace-ext = ext は短いファイル拡張子でなければなりません
@@ -565,6 +570,16 @@ app-collection-added = { $count } 件のアセットを { $name } に追加し�
 app-collection-add-failed = コレクションに追加できませんでした: { $error }
 app-collection-removed = { $name } から { $count } 件を外しました
 app-collection-remove-failed = コレクションから外せませんでした: { $error }
+app-unit-added =
+    { $count ->
+       *[other] { $count } 件のアセット
+    }を { $name } に追加しました
+app-unit-removed = { $name } から { $count } 件を外しました
+app-unit-made =
+    { $count ->
+       *[other] { $count } 件のアセット
+    }からユニット { $name } を作成しました
+app-unit-show = 表示
 app-ns-subject = 対象
 app-ns-style = スタイル
 app-ns-theme = テーマ
@@ -617,6 +632,7 @@ app-archived-one = { $name } をアーカイブしました
 app-open-failed = そのアセットを開けませんでした: { $error }
 app-unnamed-pack = パック
 app-unnamed-collection = コレクション
+app-unnamed-unit = ユニット
 app-unnamed-asset = アセット
 app-home-version = Hoard { $version } — ライブラリに戻る
 app-home = ライブラリに戻る
@@ -677,6 +693,8 @@ app-projects = プロジェクト
 app-project-synced = { $when }に同期
 app-project-synced-by = { $when }に { $who } が同期
 app-collections = コレクション
+app-units = ユニット
+app-units-title = キャラクターや小道具と、それを構成するアセット
 app-no-filters = この検索に使えるフィルターはありません。
 app-kind = 種類
 app-facets-more = ほか { $count } 件
@@ -761,6 +779,9 @@ app-bulk-tag-add = 追加
 app-bulk-tag-remove-title = 選択したすべてのアセットからこのタグを外す
 app-bulk-tag-remove = 外す
 app-remove-from-collection = { $name } から外す
+app-make-unit = 選択からユニットを作成
+app-make-unit-title = 最初に選んだモデルの名前が付き、そのモデルがメインのアセットになります。残りは種類ごとに入ります
+app-remove-from-unit = { $name } から外す
 app-unfavorite = お気に入りから外す
 app-favorite = お気に入り
 app-select-all = { $count } 件をすべて選択
@@ -822,6 +843,7 @@ palette-news-keywords = 新着 新機能 お知らせ 変更 リリース 確認
 palette-group-kinds = 種類
 palette-group-packs = パック
 palette-group-collections = コレクション
+palette-group-units = ユニット
 palette-group-projects = プロジェクト
 palette-group-saved = 保存した検索
 palette-group-assets = アセット
@@ -980,6 +1002,43 @@ collections-find-label = コレクションを探すか作成
 collections-find-placeholder = コレクションを探すか、新しい名前を入力
 collections-create = 作成
 collections-empty = コレクションはまだありません。名前を入力して作成してください。
+units-add = ユニットに追加
+units-menu = ユニット
+units-role-label = 役割
+units-skin-label = どのスキンまたはバリエーションか
+units-skin-placeholder = ラベル（赤、冬…）
+units-find-label = ユニットを探すか名前を付ける
+units-find-placeholder = ユニットを探すか、新しい名前を入力
+units-create = 作成
+units-empty = ユニットはまだありません。名前を入力して作成してください。
+unit-role-main = メイン
+unit-role-look = 見た目
+unit-role-rig = リグ
+unit-role-animation = アニメーション
+unit-role-part = パーツ
+unit-role-skin = スキン
+unit-role-variant = バリエーション
+unit-role-sound = サウンド
+unit-role-extra = その他
+unit-load-failed = ユニットを読み込めませんでした: { $error }
+unit-change-failed = ユニットを変更できませんでした: { $error }
+unit-member-removed = { $name } から { $asset } を外しました
+unit-member-remove = { $name } から { $asset } を外す
+unit-member-archived = アーカイブ内: 復元するまで検索に表示されません
+unit-rename-label = ユニット名
+unit-rename = 名前を変更
+unit-delete = ユニットを削除
+unit-delete-title = ユニット { $name } を削除しますか？
+unit-delete-body =
+    { $count ->
+       *[other] { $count } 件のアセットはライブラリに残ります。
+    }
+unit-deleted = ユニット { $name } を削除しました
+unit-count =
+    { $count ->
+       *[other] { $count } 件のアセット
+    }
+unit-empty = このユニットにはまだ何もありません。アセットの詳細から、それぞれ役割を選んで追加してください。
 
 ## FolderPicker.vue
 
@@ -1593,6 +1652,10 @@ history-tag-added = タグ { $tag } を付けました
 history-tag-removed = タグ { $tag } を外しました
 history-tag-kept = 提案されたタグ { $tag } を残しました
 history-tag-changed = タグ { $tag } を変更しました
+history-unit-joined = { $unit } に { $role } として追加しました
+history-unit-left = { $unit } から外しました（{ $role } でした）
+history-unit-role = { $unit } 内: { $from } → { $to }
+history-unit-gone = 削除されたユニット
 history-reviewed = 確認済みにしました
 history-unreviewed = 未確認にしました
 # One change to a field. $field is its name (Name, Category, Rating…), $from and $to what it was and became.
@@ -1727,6 +1790,11 @@ asset-collections = コレクション
 asset-collection-remove = { $name } から外す
 asset-collection-add-another = 別のコレクションに追加
 asset-collection-add = コレクションに追加
+asset-units = ユニット
+asset-unit-add = ユニットに追加
+asset-unit-add-another = 別のユニットに追加
+asset-unit-make = これからユニットを作成
+asset-unit-remove = { $name } から外す
 asset-used-in = 使用先
 asset-used-in-title = { $name } の内容を表示
 asset-used-in-synced = { $when }に同期

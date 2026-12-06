@@ -48,6 +48,11 @@ error-selection-size = gee tussen 1 en { $max } bate-ID's
 error-collection-needs-name = 'n versameling het 'n naam nodig
 error-collection-exists = daar is reeds 'n versameling met die naam { $name }
 error-collection-empty = versameling { $name } is leeg
+error-unit-not-found = eenheid { $id } nie gevind nie
+error-unit-gone = daardie eenheid bestaan nie meer nie
+error-unit-needs-name = 'n eenheid het 'n naam nodig
+error-unit-exists = daar is reeds 'n eenheid met die naam { $name }
+error-unit-main-taken = { $name } het reeds 'n hoofbate ({ $asset }): gee daardie een eers 'n ander rol
 error-conversion-failed = kon nie na { $format } omskakel nie: { $reason }
 error-max-size = max moet 'n mag van twee van 64 tot 16384 wees
 error-replace-ext = ext moet 'n kort lêeruitbreiding wees
@@ -569,6 +574,18 @@ app-collection-added =
 app-collection-add-failed = Kon nie by die versameling voeg nie: { $error }
 app-collection-removed = { $count } uit { $name } verwyder
 app-collection-remove-failed = Kon nie uit die versameling verwyder nie: { $error }
+app-unit-added =
+    { $count ->
+        [one] { $count } bate
+       *[other] { $count } bates
+    } by { $name } gevoeg
+app-unit-removed = { $count } uit { $name } gehaal
+app-unit-made =
+    Eenheid { $name } geskep uit { $count ->
+        [one] { $count } bate
+       *[other] { $count } bates
+    }
+app-unit-show = Wys
 app-ns-subject = Onderwerp
 app-ns-style = Styl
 app-ns-theme = Tema
@@ -669,6 +686,7 @@ app-archived-one = { $name } geargiveer
 app-open-failed = Kon nie daardie bate oopmaak nie: { $error }
 app-unnamed-pack = pak
 app-unnamed-collection = versameling
+app-unnamed-unit = eenheid
 app-unnamed-asset = bate
 app-home-version = Hoard { $version } — terug na die biblioteek
 app-home = Terug na die biblioteek
@@ -730,6 +748,8 @@ app-projects = Projekte
 app-project-synced = { $when } gesinkroniseer
 app-project-synced-by = { $when } deur { $who } gesinkroniseer
 app-collections = Versamelings
+app-units = Eenhede
+app-units-title = Karakters en rekwisiete, elk met die bates waaruit dit bestaan
 app-no-filters = Geen filters vir hierdie soektog nie.
 app-kind = Soort
 app-facets-more = Nog { $count }
@@ -823,6 +843,9 @@ app-bulk-tag-add = Voeg by
 app-bulk-tag-remove-title = Haal hierdie etiket van elke gekose bate af
 app-bulk-tag-remove = Verwyder
 app-remove-from-collection = Verwyder uit { $name }
+app-make-unit = Skep 'n eenheid uit die keuse
+app-make-unit-title = 'n Eenheid vernoem na die eerste gekose model, wat sy hoofbate is; die res gaan in volgens soort
+app-remove-from-unit = Haal uit { $name }
 app-unfavorite = Haal uit gunstelinge
 app-favorite = Gunsteling
 app-select-all = Kies al { $count }
@@ -889,6 +912,7 @@ palette-news-keywords = nuut nuus veranderinge funksies vrystelling gesien new n
 palette-group-kinds = Soorte
 palette-group-packs = Pakke
 palette-group-collections = Versamelings
+palette-group-units = Eenhede
 palette-group-projects = Projekte
 palette-group-saved = Gestoorde soektogte
 palette-group-assets = Bates
@@ -1051,6 +1075,45 @@ collections-find-label = Vind of skep 'n versameling
 collections-find-placeholder = Vind of benoem 'n nuwe versameling
 collections-create = Skep
 collections-empty = Nog geen versamelings nie. Tik 'n naam om een te begin.
+units-add = Voeg by eenheid
+units-menu = Eenhede
+units-role-label = As
+units-skin-label = Watter skin of variant
+units-skin-placeholder = Etiket (rooi, winter…)
+units-find-label = Vind of benoem 'n eenheid
+units-find-placeholder = Vind of benoem 'n nuwe eenheid
+units-create = Skep
+units-empty = Nog geen eenhede nie. Tik 'n naam om een te begin.
+unit-role-main = Hoof
+unit-role-look = Voorkoms
+unit-role-rig = Rig
+unit-role-animation = Animasie
+unit-role-part = Deel
+unit-role-skin = Skin
+unit-role-variant = Variant
+unit-role-sound = Klank
+unit-role-extra = Ekstra
+unit-load-failed = Kon nie die eenheid laai nie: { $error }
+unit-change-failed = Kon nie die eenheid verander nie: { $error }
+unit-member-removed = { $asset } uit { $name } gehaal
+unit-member-remove = Haal { $asset } uit { $name }
+unit-member-archived = In die argief: uit soektogte totdat dit herstel word
+unit-rename-label = Eenheid se naam
+unit-rename = Hernoem
+unit-delete = Vee eenheid uit
+unit-delete-title = Vee die eenheid { $name } uit?
+unit-delete-body =
+    { $count ->
+        [one] Sy bate bly in die biblioteek.
+       *[other] Sy { $count } bates bly in die biblioteek.
+    }
+unit-deleted = Eenheid { $name } uitgevee
+unit-count =
+    { $count ->
+        [one] { $count } bate
+       *[other] { $count } bates
+    }
+unit-empty = Nog niks in hierdie eenheid nie. Voeg bates daarby vanuit hul besonderhede, elk met sy rol.
 
 ## FolderPicker.vue
 
@@ -1754,6 +1817,10 @@ history-tag-added = Etiket { $tag } bygevoeg
 history-tag-removed = Etiket { $tag } verwyder
 history-tag-kept = Voorgestelde etiket { $tag } behou
 history-tag-changed = Etiket { $tag } verander
+history-unit-joined = By { $unit } gevoeg as { $role }
+history-unit-left = Uit { $unit } gehaal (was { $role })
+history-unit-role = In { $unit }: { $from } → { $to }
+history-unit-gone = 'n uitgevee eenheid
 history-reviewed = As nagegaan gemerk
 history-unreviewed = As nie nagegaan gemerk nie
 # One change to a field. $field is its name (Name, Category, Rating…), $from and $to what it was and became.
@@ -1901,6 +1968,11 @@ asset-collections = Versamelings
 asset-collection-remove = Verwyder uit { $name }
 asset-collection-add-another = Voeg by nog een
 asset-collection-add = Voeg by versameling
+asset-units = Eenhede
+asset-unit-add = Voeg by eenheid
+asset-unit-add-another = Voeg by nog een
+asset-unit-make = Skep 'n eenheid hiervan
+asset-unit-remove = Haal dit uit { $name }
 asset-used-in = Gebruik in
 asset-used-in-title = Wys wat { $name } het
 asset-used-in-synced = { $when } gesinkroniseer

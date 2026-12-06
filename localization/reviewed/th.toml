@@ -1172,6 +1172,14 @@ translation = "คลัง"
 source = "Loading more"
 translation = "กำลังโหลดเพิ่ม"
 
+[messages.app-make-unit]
+source = "Make a unit from selection"
+translation = "สร้างเอนทิตีจากรายการที่เลือก"
+
+[messages.app-make-unit-title]
+source = "A unit named after the first model picked, which is its main asset; the rest go in by kind"
+translation = "เอนทิตีจะใช้ชื่อตามโมเดลแรกที่เลือก ซึ่งเป็นแอสเซ็ตหลักของมัน ส่วนที่เหลือจะเข้าไปตามประเภท"
+
 [messages.app-more]
 source = "More"
 translation = "เพิ่มเติม"
@@ -1401,6 +1409,10 @@ translation = """
 
 [messages.app-remove-from-collection]
 source = "Remove from { $name }"
+translation = "นำออกจาก { $name }"
+
+[messages.app-remove-from-unit]
+source = "Take out of { $name }"
 translation = "นำออกจาก { $name }"
 
 [messages.app-rename-search]
@@ -1737,6 +1749,44 @@ translation = "เลิกทำ"
 source = "Unfavorite"
 translation = "นำออกจากรายการโปรด"
 
+[messages.app-unit-added]
+source = """
+Added { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    } to { $name }"""
+translation = """
+เพิ่ม { $count ->
+       *[other] { $count } แอสเซ็ต
+    } ลงใน { $name } แล้ว"""
+
+[messages.app-unit-made]
+source = """
+Made the unit { $name } of { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    }"""
+translation = """
+สร้างเอนทิตี { $name } จาก { $count ->
+       *[other] { $count } แอสเซ็ต
+    } แล้ว"""
+
+[messages.app-unit-removed]
+source = "Took { $count } out of { $name }"
+translation = "นำ { $count } รายการออกจาก { $name } แล้ว"
+
+[messages.app-unit-show]
+source = "Show"
+translation = "แสดง"
+
+[messages.app-units]
+source = "Units"
+translation = "เอนทิตี"
+
+[messages.app-units-title]
+source = "Characters and props, each with the assets that make it up"
+translation = "ตัวละครและพร็อพ แต่ละรายการพร้อมแอสเซ็ตที่ประกอบขึ้นเป็นตัวมัน"
+
 [messages.app-unnamed-asset]
 source = "asset"
 translation = "แอสเซ็ต"
@@ -1748,6 +1798,10 @@ translation = "คอลเลกชัน"
 [messages.app-unnamed-pack]
 source = "pack"
 translation = "แพ็ก"
+
+[messages.app-unnamed-unit]
+source = "unit"
+translation = "เอนทิตี"
 
 [messages.app-unreachable]
 source = "Couldn't reach the server: { $error }"
@@ -3240,6 +3294,26 @@ translation = "เก็บไว้เป็นแพ็กเกจ: { $reason
 [messages.asset-undo]
 source = "Undo"
 translation = "เลิกทำ"
+
+[messages.asset-unit-add]
+source = "Add to unit"
+translation = "เพิ่มลงในเอนทิตี"
+
+[messages.asset-unit-add-another]
+source = "Add to another"
+translation = "เพิ่มลงในเอนทิตีอื่น"
+
+[messages.asset-unit-make]
+source = "Make a unit from this"
+translation = "สร้างเอนทิตีจากแอสเซ็ตนี้"
+
+[messages.asset-unit-remove]
+source = "Take it out of { $name }"
+translation = "นำออกจาก { $name }"
+
+[messages.asset-units]
+source = "Units"
+translation = "เอนทิตี"
 
 [messages.asset-unreal-converted]
 source = "Converted from Unreal"
@@ -5171,6 +5245,26 @@ translation = "ลองผิดหลายครั้งเกินไป: 
 source = "{ $tool }: choose off, automatic, or give a path"
 translation = "{ $tool }: เลือก ปิด, อัตโนมัติ หรือระบุพาธ"
 
+[messages.error-unit-exists]
+source = "there's already a unit called { $name }"
+translation = "มีเอนทิตีชื่อ { $name } อยู่แล้ว"
+
+[messages.error-unit-gone]
+source = "that unit no longer exists"
+translation = "เอนทิตีนั้นไม่มีอยู่แล้ว"
+
+[messages.error-unit-main-taken]
+source = "{ $name } already has a main asset ({ $asset }): give that one another role first"
+translation = "{ $name } มีแอสเซ็ตหลักอยู่แล้ว ({ $asset }): กำหนดบทบาทอื่นให้แอสเซ็ตนั้นก่อน"
+
+[messages.error-unit-needs-name]
+source = "a unit needs a name"
+translation = "เอนทิตีต้องมีชื่อ"
+
+[messages.error-unit-not-found]
+source = "unit { $id } not found"
+translation = "ไม่พบเอนทิตี { $id }"
+
 [messages.error-unknown-kind]
 source = "unknown asset kind { $kind }"
 translation = "ไม่รู้จักประเภทแอสเซ็ต { $kind }"
@@ -5913,6 +6007,22 @@ translation = "เก็บแท็กที่แนะนำ { $tag } ไว�
 [messages.history-tag-removed]
 source = "Took off { $tag }"
 translation = "นำแท็ก { $tag } ออก"
+
+[messages.history-unit-gone]
+source = "a deleted unit"
+translation = "เอนทิตีที่ถูกลบไปแล้ว"
+
+[messages.history-unit-joined]
+source = "Added to { $unit } as { $role }"
+translation = "เพิ่มลงใน { $unit } เป็น { $role }"
+
+[messages.history-unit-left]
+source = "Taken out of { $unit } (was { $role })"
+translation = "นำออกจาก { $unit } (เดิมเป็น { $role })"
+
+[messages.history-unit-role]
+source = "In { $unit }: { $from } → { $to }"
+translation = "ใน { $unit }: { $from } → { $to }"
 
 [messages.history-unreviewed]
 source = "Marked not reviewed"
@@ -9356,6 +9466,10 @@ translation = "การค้นหาที่บันทึกไว้"
 [messages.palette-group-theme]
 source = "Theme"
 translation = "ธีม"
+
+[messages.palette-group-units]
+source = "Units"
+translation = "เอนทิตี"
 
 [messages.palette-hide-supporting]
 source = "Hide supporting files"
@@ -13775,6 +13889,144 @@ translation = "เลิกทำ"
 [messages.ui-yesterday]
 source = "yesterday"
 translation = "เมื่อวาน"
+
+[messages.unit-change-failed]
+source = "Couldn't change the unit: { $error }"
+translation = "เปลี่ยนเอนทิตีไม่ได้: { $error }"
+
+[messages.unit-count]
+source = """
+{ $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    }"""
+translation = """
+{ $count ->
+       *[other] { $count } แอสเซ็ต
+    }"""
+
+[messages.unit-delete]
+source = "Delete unit"
+translation = "ลบเอนทิตี"
+
+[messages.unit-delete-body]
+source = """
+{ $count ->
+        [one] Its asset stays in the library.
+       *[other] Its { $count } assets stay in the library.
+    }"""
+translation = """
+{ $count ->
+       *[other] แอสเซ็ต { $count } รายการของเอนทิตีนี้จะยังอยู่ในคลัง
+    }"""
+
+[messages.unit-delete-title]
+source = "Delete the unit { $name }?"
+translation = "ลบเอนทิตี { $name } หรือไม่?"
+
+[messages.unit-deleted]
+source = "Deleted the unit { $name }"
+translation = "ลบเอนทิตี { $name } แล้ว"
+
+[messages.unit-empty]
+source = "Nothing in this unit yet. Add assets to it from their details, each with its role."
+translation = "ยังไม่มีอะไรในเอนทิตีนี้ เพิ่มแอสเซ็ตได้จากรายละเอียดของแอสเซ็ตนั้น พร้อมกำหนดบทบาทของแต่ละรายการ"
+
+[messages.unit-load-failed]
+source = "Couldn't load the unit: { $error }"
+translation = "โหลดเอนทิตีไม่ได้: { $error }"
+
+[messages.unit-member-archived]
+source = "In the archive: left out of searches until it's restored"
+translation = "อยู่ในที่เก็บถาวร: จะไม่ปรากฏในการค้นหาจนกว่าจะกู้คืน"
+
+[messages.unit-member-remove]
+source = "Take { $asset } out of { $name }"
+translation = "นำ { $asset } ออกจาก { $name }"
+
+[messages.unit-member-removed]
+source = "Took { $asset } out of { $name }"
+translation = "นำ { $asset } ออกจาก { $name } แล้ว"
+
+[messages.unit-rename]
+source = "Rename"
+translation = "เปลี่ยนชื่อ"
+
+[messages.unit-rename-label]
+source = "Unit name"
+translation = "ชื่อเอนทิตี"
+
+[messages.unit-role-animation]
+source = "Animation"
+translation = "แอนิเมชัน"
+
+[messages.unit-role-extra]
+source = "Extra"
+translation = "เพิ่มเติม"
+
+[messages.unit-role-look]
+source = "Look"
+translation = "ลุค"
+
+[messages.unit-role-main]
+source = "Main"
+translation = "หลัก"
+
+[messages.unit-role-part]
+source = "Part"
+translation = "ชิ้นส่วน"
+
+[messages.unit-role-rig]
+source = "Rig"
+translation = "ริก"
+
+[messages.unit-role-skin]
+source = "Skin"
+translation = "สกิน"
+
+[messages.unit-role-sound]
+source = "Sound"
+translation = "เสียง"
+
+[messages.unit-role-variant]
+source = "Variant"
+translation = "รูปแบบย่อย"
+
+[messages.units-add]
+source = "Add to unit"
+translation = "เพิ่มลงในเอนทิตี"
+
+[messages.units-create]
+source = "Create"
+translation = "สร้าง"
+
+[messages.units-empty]
+source = "No units yet. Type a name to start one."
+translation = "ยังไม่มีเอนทิตี พิมพ์ชื่อเพื่อเริ่มสร้าง"
+
+[messages.units-find-label]
+source = "Find or name a unit"
+translation = "ค้นหาหรือตั้งชื่อเอนทิตี"
+
+[messages.units-find-placeholder]
+source = "Find or name a new unit"
+translation = "ค้นหาหรือตั้งชื่อเอนทิตีใหม่"
+
+[messages.units-menu]
+source = "Units"
+translation = "เอนทิตี"
+
+[messages.units-role-label]
+source = "As"
+translation = "เป็น"
+
+[messages.units-skin-label]
+source = "Which skin or variant"
+translation = "สกินหรือรูปแบบย่อยใด"
+
+[messages.units-skin-placeholder]
+source = "Label (red, winter…)"
+translation = "ป้ายกำกับ (แดง, ฤดูหนาว…)"
 
 [messages.unreal-browser-help]
 source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."

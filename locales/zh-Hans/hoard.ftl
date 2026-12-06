@@ -48,6 +48,11 @@ error-selection-size = 请提供 1 到 { $max } 个资源 ID
 error-collection-needs-name = 合集需要一个名称
 error-collection-exists = 已有名为 { $name } 的合集
 error-collection-empty = 合集 { $name } 是空的
+error-unit-not-found = 未找到实体 { $id }
+error-unit-gone = 该实体已不存在
+error-unit-needs-name = 实体需要一个名称
+error-unit-exists = 已有名为 { $name } 的实体
+error-unit-main-taken = { $name } 已有主要资源（{ $asset }）：请先为该资源换一个用途
 error-conversion-failed = 无法转换为 { $format }：{ $reason }
 error-max-size = max 必须是 64 到 16384 之间的 2 的幂
 error-replace-ext = ext 必须是简短的文件扩展名
@@ -565,6 +570,16 @@ app-collection-added = 已将 { $count } 个资源添加到 { $name }
 app-collection-add-failed = 无法添加到合集：{ $error }
 app-collection-removed = 已从 { $name } 中移除 { $count } 个
 app-collection-remove-failed = 无法从合集中移除：{ $error }
+app-unit-added =
+    已将 { $count ->
+       *[other] { $count } 个资源
+    } 添加到 { $name }
+app-unit-removed = 已从 { $name } 中移除 { $count } 个
+app-unit-made =
+    已用 { $count ->
+       *[other] { $count } 个资源
+    } 创建实体 { $name }
+app-unit-show = 显示
 app-ns-subject = 主体
 app-ns-style = 风格
 app-ns-theme = 主题
@@ -620,6 +635,7 @@ app-archived-one = 已归档 { $name }
 app-open-failed = 无法打开该资源：{ $error }
 app-unnamed-pack = 资源包
 app-unnamed-collection = 合集
+app-unnamed-unit = 实体
 app-unnamed-asset = 资源
 app-home-version = Hoard { $version } — 返回资源库
 app-home = 返回资源库
@@ -680,6 +696,8 @@ app-projects = 项目
 app-project-synced = { $when }同步
 app-project-synced-by = { $who } 于{ $when }同步
 app-collections = 合集
+app-units = 实体
+app-units-title = 角色和道具，各自带有组成它的资源
 app-no-filters = 此搜索没有可用的筛选条件。
 app-kind = 类型
 app-facets-more = 还有 { $count } 个
@@ -764,6 +782,9 @@ app-bulk-tag-add = 添加
 app-bulk-tag-remove-title = 从每个所选资源上移除此标签
 app-bulk-tag-remove = 移除
 app-remove-from-collection = 从 { $name } 中移除
+app-make-unit = 用所选项创建实体
+app-make-unit-title = 实体以第一个选中的模型命名，该模型即为其主要资源；其余资源按类型加入
+app-remove-from-unit = 从 { $name } 中移除
 app-unfavorite = 取消收藏
 app-favorite = 收藏
 app-select-all = 全选 { $count } 个
@@ -825,6 +846,7 @@ palette-news-keywords = 新 新功能 更新 变化 功能 版本 已看 new new
 palette-group-kinds = 类型
 palette-group-packs = 资源包
 palette-group-collections = 合集
+palette-group-units = 实体
 palette-group-projects = 项目
 palette-group-saved = 已保存的搜索
 palette-group-assets = 资源
@@ -983,6 +1005,43 @@ collections-find-label = 查找或创建合集
 collections-find-placeholder = 查找合集或为新合集命名
 collections-create = 创建
 collections-empty = 还没有合集。输入名称即可新建。
+units-add = 添加到实体
+units-menu = 实体
+units-role-label = 用途
+units-skin-label = 哪个皮肤或变体
+units-skin-placeholder = 标签（红色、冬季…）
+units-find-label = 查找或命名实体
+units-find-placeholder = 查找实体或为新实体命名
+units-create = 创建
+units-empty = 还没有实体。输入名称即可新建。
+unit-role-main = 主要
+unit-role-look = 外观
+unit-role-rig = 绑定
+unit-role-animation = 动画
+unit-role-part = 部件
+unit-role-skin = 皮肤
+unit-role-variant = 变体
+unit-role-sound = 声音
+unit-role-extra = 附加
+unit-load-failed = 无法加载实体：{ $error }
+unit-change-failed = 无法更改实体：{ $error }
+unit-member-removed = 已将 { $asset } 从 { $name } 中移除
+unit-member-remove = 将 { $asset } 从 { $name } 中移除
+unit-member-archived = 已归档：恢复之前不会出现在搜索中
+unit-rename-label = 实体名称
+unit-rename = 重命名
+unit-delete = 删除实体
+unit-delete-title = 删除实体 { $name }？
+unit-delete-body =
+    { $count ->
+       *[other] 其中的 { $count } 个资源仍会保留在资源库中。
+    }
+unit-deleted = 已删除实体 { $name }
+unit-count =
+    { $count ->
+       *[other] { $count } 个资源
+    }
+unit-empty = 此实体中还没有内容。可在资源详情中将资源加入，并为每个资源指定用途。
 
 ## FolderPicker.vue
 
@@ -1596,6 +1655,10 @@ history-tag-added = 添加了标签 { $tag }
 history-tag-removed = 移除了标签 { $tag }
 history-tag-kept = 保留了建议的标签 { $tag }
 history-tag-changed = 更改了标签 { $tag }
+history-unit-joined = 已作为 { $role } 添加到 { $unit }
+history-unit-left = 已从 { $unit } 中移除（原为 { $role }）
+history-unit-role = 在 { $unit } 中：{ $from } → { $to }
+history-unit-gone = 已删除的实体
 history-reviewed = 标记为已审核
 history-unreviewed = 标记为未审核
 # One change to a field. $field is its name (Name, Category, Rating…), $from and $to what it was and became.
@@ -1730,6 +1793,11 @@ asset-collections = 合集
 asset-collection-remove = 从 { $name } 中移除
 asset-collection-add-another = 添加到其他合集
 asset-collection-add = 添加到合集
+asset-units = 实体
+asset-unit-add = 添加到实体
+asset-unit-add-another = 添加到其他实体
+asset-unit-make = 用此资源创建实体
+asset-unit-remove = 从 { $name } 中移除
 asset-used-in = 使用于
 asset-used-in-title = 显示 { $name } 包含的内容
 asset-used-in-synced = { $when }同步

@@ -48,6 +48,11 @@ error-selection-size = наведите између 1 и { $max } ID-ова р�
 error-collection-needs-name = колекција мора имати назив
 error-collection-exists = већ постоји колекција под називом { $name }
 error-collection-empty = колекција { $name } је празна
+error-unit-not-found = ентитет { $id } није пронађен
+error-unit-gone = тај ентитет више не постоји
+error-unit-needs-name = ентитет мора имати назив
+error-unit-exists = већ постоји ентитет под називом { $name }
+error-unit-main-taken = { $name } већ има главни ресурс ({ $asset }): прво му доделите другу улогу
 error-conversion-failed = претварање у { $format } није успело: { $reason }
 error-max-size = max мора бити степен двојке од 64 до 16384
 error-replace-ext = ext мора бити кратка екстензија датотеке
@@ -580,6 +585,20 @@ app-collection-added =
 app-collection-add-failed = Није могуће додати у колекцију: { $error }
 app-collection-removed = Уклоњено из { $name }: { $count }
 app-collection-remove-failed = Није могуће уклонити из колекције: { $error }
+app-unit-added =
+    Додато у { $name }: { $count ->
+        [one] { $count } ресурс
+        [few] { $count } ресурса
+       *[other] { $count } ресурса
+    }
+app-unit-removed = Уклоњено из { $name }: { $count }
+app-unit-made =
+    Направљен ентитет { $name } од { $count ->
+        [one] { $count } ресурса
+        [few] { $count } ресурса
+       *[other] { $count } ресурса
+    }
+app-unit-show = Прикажи
 app-ns-subject = Предмет
 app-ns-style = Стил
 app-ns-theme = Тема
@@ -688,6 +707,7 @@ app-archived-one = Архивирано: { $name }
 app-open-failed = Није могуће отворити тај ресурс: { $error }
 app-unnamed-pack = пакет
 app-unnamed-collection = колекција
+app-unnamed-unit = ентитет
 app-unnamed-asset = ресурс
 app-home-version = Hoard { $version } — назад у библиотеку
 app-home = Назад у библиотеку
@@ -756,6 +776,8 @@ app-projects = Пројекти
 app-project-synced = Синхронизовано { $when }
 app-project-synced-by = Синхронизовано { $when }, корисник { $who }
 app-collections = Колекције
+app-units = Ентитети
+app-units-title = Ликови и реквизити, сваки са ресурсима од којих се састоји
 app-no-filters = Нема филтера за ову претрагу.
 app-kind = Врста
 app-facets-more = још { $count }
@@ -852,6 +874,9 @@ app-bulk-tag-add = Додај
 app-bulk-tag-remove-title = Уклони ову ознаку са сваког изабраног ресурса
 app-bulk-tag-remove = Уклони
 app-remove-from-collection = Уклони из { $name }
+app-make-unit = Направи ентитет од избора
+app-make-unit-title = Ентитет добија назив по првом изабраном моделу, који постаје његов главни ресурс; остали се додају по врсти
+app-remove-from-unit = Уклони из { $name }
 app-unfavorite = Уклони из омиљених
 app-favorite = Додај у омиљене
 app-select-all = Изабери све ({ $count })
@@ -923,6 +948,7 @@ palette-news-keywords = ново новине новости измене мог
 palette-group-kinds = Врсте
 palette-group-packs = Пакети
 palette-group-collections = Колекције
+palette-group-units = Ентитети
 palette-group-projects = Пројекти
 palette-group-saved = Сачуване претраге
 palette-group-assets = Ресурси
@@ -1090,6 +1116,47 @@ collections-find-label = Пронађи или направи колекцију
 collections-find-placeholder = Пронађите или дајте назив новој колекцији
 collections-create = Направи
 collections-empty = Још нема колекција. Унесите назив да бисте започели једну.
+units-add = Додај у ентитет
+units-menu = Ентитети
+units-role-label = Као
+units-skin-label = Који скин или варијанта
+units-skin-placeholder = Ознака (црвени, зимски…)
+units-find-label = Пронађи или именуј ентитет
+units-find-placeholder = Пронађите или дајте назив новом ентитету
+units-create = Направи
+units-empty = Још нема ентитета. Унесите назив да бисте започели један.
+unit-role-main = Главни
+unit-role-look = Изглед
+unit-role-rig = Риг
+unit-role-animation = Анимација
+unit-role-part = Део
+unit-role-skin = Скин
+unit-role-variant = Варијанта
+unit-role-sound = Звук
+unit-role-extra = Додатно
+unit-load-failed = Није могуће учитати ентитет: { $error }
+unit-change-failed = Није могуће променити ентитет: { $error }
+unit-member-removed = { $asset } је уклоњен из { $name }
+unit-member-remove = Уклони { $asset } из { $name }
+unit-member-archived = У архиви: изостављен из претрага док се не врати
+unit-rename-label = Назив ентитета
+unit-rename = Преименуј
+unit-delete = Обриши ентитет
+unit-delete-title = Обрисати ентитет { $name }?
+unit-delete-body =
+    { $count ->
+        [one] Његов ресурс остаје у библиотеци.
+        [few] Његова { $count } ресурса остају у библиотеци.
+       *[other] Његових { $count } ресурса остаје у библиотеци.
+    }
+unit-deleted = Ентитет { $name } је обрисан
+unit-count =
+    { $count ->
+        [one] { $count } ресурс
+        [few] { $count } ресурса
+       *[other] { $count } ресурса
+    }
+unit-empty = У овом ентитету још нема ничега. Додајте ресурсе из њихових детаља, сваки са својом улогом.
 
 ## FolderPicker.vue
 
@@ -1831,6 +1898,10 @@ history-tag-added = Додата ознака { $tag }
 history-tag-removed = Уклоњена ознака { $tag }
 history-tag-kept = Задржана предложена ознака { $tag }
 history-tag-changed = Промењена ознака { $tag }
+history-unit-joined = Додато у { $unit } као { $role }
+history-unit-left = Уклоњено из { $unit } (било: { $role })
+history-unit-role = У { $unit }: { $from } → { $to }
+history-unit-gone = обрисан ентитет
 history-reviewed = Означено као прегледано
 history-unreviewed = Означено као непрегледано
 # One change to a field. $field is its name (Name, Category, Rating…), $from and $to what it was and became.
@@ -1983,6 +2054,11 @@ asset-collections = Колекције
 asset-collection-remove = Уклони из { $name }
 asset-collection-add-another = Додај у другу
 asset-collection-add = Додај у колекцију
+asset-units = Ентитети
+asset-unit-add = Додај у ентитет
+asset-unit-add-another = Додај у други
+asset-unit-make = Направи ентитет од овога
+asset-unit-remove = Уклони из { $name }
 asset-used-in = Користи се у
 asset-used-in-title = Прикажи шта има { $name }
 asset-used-in-synced = синхронизовано { $when }

@@ -48,6 +48,11 @@ error-selection-size = indique entre 1 e { $max } IDs de recursos
 error-collection-needs-name = uma coleção precisa de um nome
 error-collection-exists = já existe uma coleção chamada { $name }
 error-collection-empty = a coleção { $name } está vazia
+error-unit-not-found = entidade { $id } não encontrada
+error-unit-gone = essa entidade já não existe
+error-unit-needs-name = uma entidade precisa de um nome
+error-unit-exists = já existe uma entidade chamada { $name }
+error-unit-main-taken = { $name } já tem um recurso principal ({ $asset }): atribua primeiro outro papel a esse recurso
 error-conversion-failed = não foi possível converter para { $format }: { $reason }
 error-max-size = max tem de ser uma potência de dois entre 64 e 16384
 error-replace-ext = ext tem de ser uma extensão de ficheiro curta
@@ -569,6 +574,18 @@ app-collection-added =
 app-collection-add-failed = Não foi possível adicionar à coleção: { $error }
 app-collection-removed = { $count } removidos de { $name }
 app-collection-remove-failed = Não foi possível remover da coleção: { $error }
+app-unit-added =
+    { $count ->
+        [one] { $count } recurso adicionado
+       *[other] { $count } recursos adicionados
+    } a { $name }
+app-unit-removed = { $count } removidos de { $name }
+app-unit-made =
+    Entidade { $name } criada com { $count ->
+        [one] { $count } recurso
+       *[other] { $count } recursos
+    }
+app-unit-show = Mostrar
 app-ns-subject = Assunto
 app-ns-style = Estilo
 app-ns-theme = Tema
@@ -669,6 +686,7 @@ app-archived-one = { $name } arquivado
 app-open-failed = Não foi possível abrir esse recurso: { $error }
 app-unnamed-pack = pacote
 app-unnamed-collection = coleção
+app-unnamed-unit = entidade
 app-unnamed-asset = recurso
 app-home-version = Hoard { $version } — voltar à biblioteca
 app-home = Voltar à biblioteca
@@ -730,6 +748,8 @@ app-projects = Projetos
 app-project-synced = Sincronizado { $when }
 app-project-synced-by = Sincronizado { $when } por { $who }
 app-collections = Coleções
+app-units = Entidades
+app-units-title = Personagens e adereços, cada um com os recursos que o compõem
 app-no-filters = Não há filtros para esta pesquisa.
 app-kind = Tipo
 app-facets-more = mais { $count }
@@ -823,6 +843,9 @@ app-bulk-tag-add = Adicionar
 app-bulk-tag-remove-title = Retirar esta etiqueta de todos os recursos selecionados
 app-bulk-tag-remove = Remover
 app-remove-from-collection = Remover de { $name }
+app-make-unit = Criar entidade a partir da seleção
+app-make-unit-title = Uma entidade com o nome do primeiro modelo escolhido, que é o seu recurso principal; os restantes entram por tipo
+app-remove-from-unit = Remover de { $name }
 app-unfavorite = Retirar dos favoritos
 app-favorite = Adicionar aos favoritos
 app-select-all = Selecionar todos os { $count }
@@ -889,6 +912,7 @@ palette-news-keywords = novidades novo novos alterações funcionalidades versã
 palette-group-kinds = Tipos
 palette-group-packs = Pacotes
 palette-group-collections = Coleções
+palette-group-units = Entidades
 palette-group-projects = Projetos
 palette-group-saved = Pesquisas guardadas
 palette-group-assets = Recursos
@@ -1051,6 +1075,45 @@ collections-find-label = Procurar ou criar uma coleção
 collections-find-placeholder = Procure ou dê nome a uma nova coleção
 collections-create = Criar
 collections-empty = Ainda não há coleções. Escreva um nome para criar uma.
+units-add = Adicionar à entidade
+units-menu = Entidades
+units-role-label = Como
+units-skin-label = Que skin ou variante
+units-skin-placeholder = Etiqueta (vermelho, inverno…)
+units-find-label = Procurar ou dar nome a uma entidade
+units-find-placeholder = Procure ou dê nome a uma nova entidade
+units-create = Criar
+units-empty = Ainda não há entidades. Escreva um nome para criar uma.
+unit-role-main = Principal
+unit-role-look = Aspeto
+unit-role-rig = Rig
+unit-role-animation = Animação
+unit-role-part = Parte
+unit-role-skin = Skin
+unit-role-variant = Variante
+unit-role-sound = Som
+unit-role-extra = Extra
+unit-load-failed = Não foi possível carregar a entidade: { $error }
+unit-change-failed = Não foi possível alterar a entidade: { $error }
+unit-member-removed = { $asset } removido de { $name }
+unit-member-remove = Remover { $asset } de { $name }
+unit-member-archived = No Arquivo: fora das pesquisas até ser restaurado
+unit-rename-label = Nome da entidade
+unit-rename = Mudar o nome
+unit-delete = Eliminar entidade
+unit-delete-title = Eliminar a entidade { $name }?
+unit-delete-body =
+    { $count ->
+        [one] O recurso dela fica na biblioteca.
+       *[other] Os { $count } recursos dela ficam na biblioteca.
+    }
+unit-deleted = Entidade { $name } eliminada
+unit-count =
+    { $count ->
+        [one] { $count } recurso
+       *[other] { $count } recursos
+    }
+unit-empty = Ainda não há nada nesta entidade. Adicione recursos a partir dos detalhes deles, cada um com o seu papel.
 
 ## FolderPicker.vue
 
@@ -1760,6 +1823,10 @@ history-tag-added = Etiqueta { $tag } adicionada
 history-tag-removed = Etiqueta { $tag } removida
 history-tag-kept = Etiqueta sugerida { $tag } mantida
 history-tag-changed = Etiqueta { $tag } alterada
+history-unit-joined = Adicionado a { $unit } como { $role }
+history-unit-left = Removido de { $unit } (era { $role })
+history-unit-role = Em { $unit }: { $from } → { $to }
+history-unit-gone = uma entidade eliminada
 history-reviewed = Marcado como revisto
 history-unreviewed = Marcado como não revisto
 # One change to a field. $field is its name (Name, Category, Rating…), $from and $to what it was and became.
@@ -1907,6 +1974,11 @@ asset-collections = Coleções
 asset-collection-remove = Remover de { $name }
 asset-collection-add-another = Adicionar a outra
 asset-collection-add = Adicionar à coleção
+asset-units = Entidades
+asset-unit-add = Adicionar à entidade
+asset-unit-add-another = Adicionar a outra
+asset-unit-make = Criar uma entidade a partir deste
+asset-unit-remove = Remover de { $name }
 asset-used-in = Usado em
 asset-used-in-title = Mostrar o que { $name } tem
 asset-used-in-synced = sincronizado { $when }

@@ -1,5 +1,5 @@
 import { computed, onBeforeUnmount, ref } from 'vue'
-import { api, type Collection, type Pack, type Stats } from './api'
+import { api, type Collection, type Pack, type Stats, type Unit } from './api'
 import { t } from './i18n'
 import { loadProjects } from './projects'
 import { showError } from './ui'
@@ -21,6 +21,7 @@ export function usePackWatch(searchAgain: () => void) {
   const packs = ref<Pack[]>([])
   const stats = ref<Stats | null>(null)
   const collections = ref<Collection[]>([])
+  const units = ref<Unit[]>([])
   const busyPacks = computed(() => packs.value.filter(busy))
   let poll: ReturnType<typeof setTimeout> | undefined
   let caughtUp = 0
@@ -34,6 +35,7 @@ export function usePackWatch(searchAgain: () => void) {
       packs.value = p
       stats.value = s
       collections.value = c
+      void refreshUnits()
       caughtUp = Date.now()
       // A pack just finished: its assets are now searchable.
       if (wasBusy && !p.some(busy)) {
@@ -72,5 +74,10 @@ export function usePackWatch(searchAgain: () => void) {
   }
   onBeforeUnmount(() => clearTimeout(poll))
 
-  return { packs, stats, collections, busyPacks, refreshPacks, startPolling }
+  /** The units, for the sidebar and pickers. Not worth an error of their own: the next refresh tries again. */
+  async function refreshUnits() {
+    units.value = await api.units().catch(() => units.value)
+  }
+
+  return { packs, stats, collections, units, busyPacks, refreshPacks, refreshUnits, startPolling }
 }

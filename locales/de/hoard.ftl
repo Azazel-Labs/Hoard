@@ -48,6 +48,11 @@ error-selection-size = geben Sie zwischen 1 und { $max } Asset-IDs an
 error-collection-needs-name = eine Sammlung braucht einen Namen
 error-collection-exists = es gibt bereits eine Sammlung namens { $name }
 error-collection-empty = Sammlung { $name } ist leer
+error-unit-not-found = Einheit { $id } nicht gefunden
+error-unit-gone = diese Einheit existiert nicht mehr
+error-unit-needs-name = eine Einheit braucht einen Namen
+error-unit-exists = es gibt bereits eine Einheit namens { $name }
+error-unit-main-taken = { $name } hat bereits ein Haupt-Asset ({ $asset }): geben Sie diesem zuerst eine andere Rolle
 error-conversion-failed = Umwandlung in { $format } nicht möglich: { $reason }
 error-max-size = max muss eine Zweierpotenz von 64 bis 16384 sein
 error-replace-ext = ext muss eine kurze Dateiendung sein
@@ -573,6 +578,18 @@ app-collection-added =
 app-collection-add-failed = Hinzufügen zur Sammlung fehlgeschlagen: { $error }
 app-collection-removed = { $count } aus { $name } entfernt
 app-collection-remove-failed = Entfernen aus der Sammlung fehlgeschlagen: { $error }
+app-unit-added =
+    { $count ->
+        [one] { $count } Asset
+       *[other] { $count } Assets
+    } zu { $name } hinzugefügt
+app-unit-removed = { $count } aus { $name } entfernt
+app-unit-made =
+    Einheit { $name } aus { $count ->
+        [one] { $count } Asset
+       *[other] { $count } Assets
+    } erstellt
+app-unit-show = Anzeigen
 app-ns-subject = Motiv
 app-ns-style = Stil
 app-ns-theme = Thema
@@ -673,6 +690,7 @@ app-archived-one = { $name } archiviert
 app-open-failed = Dieses Asset konnte nicht geöffnet werden: { $error }
 app-unnamed-pack = Paket
 app-unnamed-collection = Sammlung
+app-unnamed-unit = Einheit
 app-unnamed-asset = Asset
 app-home-version = Hoard { $version } – zurück zur Bibliothek
 app-home = Zurück zur Bibliothek
@@ -734,6 +752,8 @@ app-projects = Projekte
 app-project-synced = Synchronisiert { $when }
 app-project-synced-by = Synchronisiert { $when } von { $who }
 app-collections = Sammlungen
+app-units = Einheiten
+app-units-title = Figuren und Requisiten, jeweils mit den Assets, aus denen sie bestehen
 app-no-filters = Keine Filter für diese Suche.
 app-kind = Art
 app-facets-more = { $count } weitere
@@ -827,6 +847,9 @@ app-bulk-tag-add = Hinzufügen
 app-bulk-tag-remove-title = Dieses Tag von jedem ausgewählten Asset entfernen
 app-bulk-tag-remove = Entfernen
 app-remove-from-collection = Aus { $name } entfernen
+app-make-unit = Einheit aus Auswahl erstellen
+app-make-unit-title = Eine Einheit, benannt nach dem zuerst gewählten Modell, das ihr Haupt-Asset ist; die übrigen werden nach Art zugeordnet
+app-remove-from-unit = Aus { $name } entfernen
 app-unfavorite = Kein Favorit mehr
 app-favorite = Favorit
 app-select-all = Alle { $count } auswählen
@@ -893,6 +916,7 @@ palette-news-keywords = neu neuigkeiten neuheiten änderungen funktionen version
 palette-group-kinds = Arten
 palette-group-packs = Pakete
 palette-group-collections = Sammlungen
+palette-group-units = Einheiten
 palette-group-projects = Projekte
 palette-group-saved = Gespeicherte Suchen
 palette-group-assets = Assets
@@ -1055,6 +1079,45 @@ collections-find-label = Sammlung suchen oder erstellen
 collections-find-placeholder = Sammlung suchen oder neue benennen
 collections-create = Erstellen
 collections-empty = Noch keine Sammlungen. Geben Sie einen Namen ein, um eine anzulegen.
+units-add = Zu Einheit hinzufügen
+units-menu = Einheiten
+units-role-label = Als
+units-skin-label = Welcher Skin oder welche Variante
+units-skin-placeholder = Bezeichnung (rot, Winter…)
+units-find-label = Einheit suchen oder benennen
+units-find-placeholder = Einheit suchen oder neue benennen
+units-create = Erstellen
+units-empty = Noch keine Einheiten. Geben Sie einen Namen ein, um eine anzulegen.
+unit-role-main = Haupt-Asset
+unit-role-look = Aussehen
+unit-role-rig = Rig
+unit-role-animation = Animation
+unit-role-part = Teil
+unit-role-skin = Skin
+unit-role-variant = Variante
+unit-role-sound = Sound
+unit-role-extra = Extra
+unit-load-failed = Die Einheit konnte nicht geladen werden: { $error }
+unit-change-failed = Die Einheit konnte nicht geändert werden: { $error }
+unit-member-removed = { $asset } aus { $name } entfernt
+unit-member-remove = { $asset } aus { $name } entfernen
+unit-member-archived = Im Archiv: bis zur Wiederherstellung nicht in der Suche
+unit-rename-label = Name der Einheit
+unit-rename = Umbenennen
+unit-delete = Einheit löschen
+unit-delete-title = Einheit { $name } löschen?
+unit-delete-body =
+    { $count ->
+        [one] Ihr Asset bleibt in der Bibliothek.
+       *[other] Ihre { $count } Assets bleiben in der Bibliothek.
+    }
+unit-deleted = Einheit { $name } gelöscht
+unit-count =
+    { $count ->
+        [one] { $count } Asset
+       *[other] { $count } Assets
+    }
+unit-empty = Noch nichts in dieser Einheit. Fügen Sie Assets über ihre Details hinzu, jeweils mit ihrer Rolle.
 
 ## FolderPicker.vue
 
@@ -1754,6 +1817,10 @@ history-tag-added = Tag { $tag } hinzugefügt
 history-tag-removed = Tag { $tag } entfernt
 history-tag-kept = Vorgeschlagenes Tag { $tag } übernommen
 history-tag-changed = Tag { $tag } geändert
+history-unit-joined = Zu { $unit } als { $role } hinzugefügt
+history-unit-left = Aus { $unit } entfernt (war { $role })
+history-unit-role = In { $unit }: { $from } → { $to }
+history-unit-gone = einer gelöschten Einheit
 history-reviewed = Als geprüft markiert
 history-unreviewed = Als ungeprüft markiert
 # One change to a field. $field is its name (Name, Category, Rating…), $from and $to what it was and became.
@@ -1901,6 +1968,11 @@ asset-collections = Sammlungen
 asset-collection-remove = Aus { $name } entfernen
 asset-collection-add-another = Zu weiterer hinzufügen
 asset-collection-add = Zu Sammlung hinzufügen
+asset-units = Einheiten
+asset-unit-add = Zu Einheit hinzufügen
+asset-unit-add-another = Zu weiterer hinzufügen
+asset-unit-make = Einheit daraus erstellen
+asset-unit-remove = Aus { $name } entfernen
 asset-used-in = Verwendet in
 asset-used-in-title = Zeigen, was { $name } hat
 asset-used-in-synced = synchronisiert { $when }

@@ -1188,6 +1188,14 @@ translation = "Könyvtár"
 source = "Loading more"
 translation = "További találatok betöltése"
 
+[messages.app-make-unit]
+source = "Make a unit from selection"
+translation = "Entitás létrehozása a kijelölésből"
+
+[messages.app-make-unit-title]
+source = "A unit named after the first model picked, which is its main asset; the rest go in by kind"
+translation = "Az entitás az elsőként kiválasztott modellről kapja a nevét, és ez lesz a fő assetje; a többi a fajtája szerint kerül bele"
+
 [messages.app-more]
 source = "More"
 translation = "Továbbiak"
@@ -1418,6 +1426,10 @@ translation = """
 
 [messages.app-remove-from-collection]
 source = "Remove from { $name }"
+translation = "Eltávolítás innen: { $name }"
+
+[messages.app-remove-from-unit]
+source = "Take out of { $name }"
 translation = "Eltávolítás innen: { $name }"
 
 [messages.app-rename-search]
@@ -1776,6 +1788,44 @@ translation = "Visszavonás"
 source = "Unfavorite"
 translation = "Eltávolítás a kedvencekből"
 
+[messages.app-unit-added]
+source = """
+Added { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    } to { $name }"""
+translation = """
+{ $count ->
+       *[other] { $count } asset
+    } hozzáadva ehhez az entitáshoz: { $name }"""
+
+[messages.app-unit-made]
+source = """
+Made the unit { $name } of { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    }"""
+translation = """
+{ $name } entitás létrehozva { $count ->
+       *[other] { $count } assetből
+    }"""
+
+[messages.app-unit-removed]
+source = "Took { $count } out of { $name }"
+translation = "{ $count } eltávolítva ebből az entitásból: { $name }"
+
+[messages.app-unit-show]
+source = "Show"
+translation = "Megjelenítés"
+
+[messages.app-units]
+source = "Units"
+translation = "Entitások"
+
+[messages.app-units-title]
+source = "Characters and props, each with the assets that make it up"
+translation = "Karakterek és kellékek, mindegyik az őt alkotó assetekkel"
+
 [messages.app-unnamed-asset]
 source = "asset"
 translation = "asset"
@@ -1787,6 +1837,10 @@ translation = "gyűjtemény"
 [messages.app-unnamed-pack]
 source = "pack"
 translation = "csomag"
+
+[messages.app-unnamed-unit]
+source = "unit"
+translation = "entitás"
 
 [messages.app-unreachable]
 source = "Couldn't reach the server: { $error }"
@@ -3302,6 +3356,26 @@ translation = "Csomagfájlként megtartva: { $reason }."
 [messages.asset-undo]
 source = "Undo"
 translation = "Visszavonás"
+
+[messages.asset-unit-add]
+source = "Add to unit"
+translation = "Hozzáadás entitáshoz"
+
+[messages.asset-unit-add-another]
+source = "Add to another"
+translation = "Hozzáadás máshoz"
+
+[messages.asset-unit-make]
+source = "Make a unit from this"
+translation = "Entitás létrehozása ebből"
+
+[messages.asset-unit-remove]
+source = "Take it out of { $name }"
+translation = "Eltávolítás innen: { $name }"
+
+[messages.asset-units]
+source = "Units"
+translation = "Entitások"
 
 [messages.asset-unreal-converted]
 source = "Converted from Unreal"
@@ -5237,6 +5311,26 @@ translation = "Túl sok sikertelen próbálkozás: várjon { $seconds } másodpe
 source = "{ $tool }: choose off, automatic, or give a path"
 translation = "{ $tool }: válassza a Ki vagy az Automatikus lehetőséget, vagy adjon meg elérési utat"
 
+[messages.error-unit-exists]
+source = "there's already a unit called { $name }"
+translation = "már van ilyen nevű entitás: { $name }"
+
+[messages.error-unit-gone]
+source = "that unit no longer exists"
+translation = "ez az entitás már nem létezik"
+
+[messages.error-unit-main-taken]
+source = "{ $name } already has a main asset ({ $asset }): give that one another role first"
+translation = "{ $name } entitásnak már van fő assetje ({ $asset }): előbb adjon annak más szerepet"
+
+[messages.error-unit-needs-name]
+source = "a unit needs a name"
+translation = "az entitásnak nevet kell adni"
+
+[messages.error-unit-not-found]
+source = "unit { $id } not found"
+translation = "nem található entitás: { $id }"
+
 [messages.error-unknown-kind]
 source = "unknown asset kind { $kind }"
 translation = "ismeretlen assettípus: { $kind }"
@@ -5979,6 +6073,22 @@ translation = "Javasolt címke megtartva: { $tag }"
 [messages.history-tag-removed]
 source = "Took off { $tag }"
 translation = "Címke eltávolítva: { $tag }"
+
+[messages.history-unit-gone]
+source = "a deleted unit"
+translation = "egy törölt entitás"
+
+[messages.history-unit-joined]
+source = "Added to { $unit } as { $role }"
+translation = "Hozzáadva ehhez: { $unit }, szerep: { $role }"
+
+[messages.history-unit-left]
+source = "Taken out of { $unit } (was { $role })"
+translation = "Eltávolítva innen: { $unit } (szerep volt: { $role })"
+
+[messages.history-unit-role]
+source = "In { $unit }: { $from } → { $to }"
+translation = "{ $unit }: { $from } → { $to }"
 
 [messages.history-unreviewed]
 source = "Marked not reviewed"
@@ -9426,6 +9536,10 @@ translation = "Mentett keresések"
 [messages.palette-group-theme]
 source = "Theme"
 translation = "Téma"
+
+[messages.palette-group-units]
+source = "Units"
+translation = "Entitások"
 
 [messages.palette-hide-supporting]
 source = "Hide supporting files"
@@ -13866,6 +13980,145 @@ translation = "Visszavonás"
 [messages.ui-yesterday]
 source = "yesterday"
 translation = "tegnap"
+
+[messages.unit-change-failed]
+source = "Couldn't change the unit: { $error }"
+translation = "Nem sikerült módosítani az entitást: { $error }"
+
+[messages.unit-count]
+source = """
+{ $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    }"""
+translation = """
+{ $count ->
+       *[other] { $count } asset
+    }"""
+
+[messages.unit-delete]
+source = "Delete unit"
+translation = "Entitás törlése"
+
+[messages.unit-delete-body]
+source = """
+{ $count ->
+        [one] Its asset stays in the library.
+       *[other] Its { $count } assets stay in the library.
+    }"""
+translation = """
+{ $count ->
+        [one] Az assetje a könyvtárban marad.
+       *[other] Az assetjei ({ $count }) a könyvtárban maradnak.
+    }"""
+
+[messages.unit-delete-title]
+source = "Delete the unit { $name }?"
+translation = "Törli ezt az entitást: { $name }?"
+
+[messages.unit-deleted]
+source = "Deleted the unit { $name }"
+translation = "Entitás törölve: { $name }"
+
+[messages.unit-empty]
+source = "Nothing in this unit yet. Add assets to it from their details, each with its role."
+translation = "Ebben az entitásban még nincs semmi. Asseteket a részleteiknél adhat hozzá, mindegyiket a saját szerepével."
+
+[messages.unit-load-failed]
+source = "Couldn't load the unit: { $error }"
+translation = "Nem sikerült betölteni az entitást: { $error }"
+
+[messages.unit-member-archived]
+source = "In the archive: left out of searches until it's restored"
+translation = "Az archívumban: kimarad a keresésekből, amíg vissza nem állítja"
+
+[messages.unit-member-remove]
+source = "Take { $asset } out of { $name }"
+translation = "{ $asset } eltávolítása ebből: { $name }"
+
+[messages.unit-member-removed]
+source = "Took { $asset } out of { $name }"
+translation = "{ $asset } eltávolítva ebből: { $name }"
+
+[messages.unit-rename]
+source = "Rename"
+translation = "Átnevezés"
+
+[messages.unit-rename-label]
+source = "Unit name"
+translation = "Entitás neve"
+
+[messages.unit-role-animation]
+source = "Animation"
+translation = "Animáció"
+
+[messages.unit-role-extra]
+source = "Extra"
+translation = "Extra"
+
+[messages.unit-role-look]
+source = "Look"
+translation = "Megjelenés"
+
+[messages.unit-role-main]
+source = "Main"
+translation = "Fő"
+
+[messages.unit-role-part]
+source = "Part"
+translation = "Alkatrész"
+
+[messages.unit-role-rig]
+source = "Rig"
+translation = "Rig"
+
+[messages.unit-role-skin]
+source = "Skin"
+translation = "Skin"
+
+[messages.unit-role-sound]
+source = "Sound"
+translation = "Hang"
+
+[messages.unit-role-variant]
+source = "Variant"
+translation = "Változat"
+
+[messages.units-add]
+source = "Add to unit"
+translation = "Hozzáadás entitáshoz"
+
+[messages.units-create]
+source = "Create"
+translation = "Létrehozás"
+
+[messages.units-empty]
+source = "No units yet. Type a name to start one."
+translation = "Még nincsenek entitások. Írjon be egy nevet az elsőhöz."
+
+[messages.units-find-label]
+source = "Find or name a unit"
+translation = "Entitás keresése vagy elnevezése"
+
+[messages.units-find-placeholder]
+source = "Find or name a new unit"
+translation = "Keressen, vagy adja meg egy új entitás nevét"
+
+[messages.units-menu]
+source = "Units"
+translation = "Entitások"
+
+[messages.units-role-label]
+source = "As"
+translation = "Szerep"
+
+[messages.units-skin-label]
+source = "Which skin or variant"
+translation = "Melyik skin vagy változat"
+
+[messages.units-skin-placeholder]
+source = "Label (red, winter…)"
+translation = "Címke (piros, téli…)"
 
 [messages.unreal-browser-help]
 source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."

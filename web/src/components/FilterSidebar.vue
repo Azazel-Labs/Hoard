@@ -3,7 +3,7 @@
 // kinds, tags and, searching sounds, music. Choosing a place to browse (a saved search, project, collection or your
 // favorites) is App's to do, since it also changes the view; the rest just sets the filters.
 import { computed, ref } from 'vue'
-import { api, type AssetKind, type Collection, type Facet, type Project, type SavedSearch } from '../api'
+import { api, type AssetKind, type Collection, type Facet, type Project, type SavedSearch, type Unit } from '../api'
 import { KIND_LABEL } from '../kinds'
 import { auth, mayEdit } from '../auth'
 import { filters, savedNow } from '../filters'
@@ -14,12 +14,13 @@ import { loadProjects, projects } from '../projects'
 import { confirmDialog, daysAgo, showError } from '../ui'
 import MusicFilters from './MusicFilters.vue'
 
-const props = defineProps<{ collections: Collection[]; kindFacets: Facet[]; tagFacets: Facet[]; total: number; loading: boolean }>()
+const props = defineProps<{ collections: Collection[]; units: Unit[]; kindFacets: Facet[]; tagFacets: Facet[]; total: number; loading: boolean }>()
 const emit = defineEmits<{
   close: []
   favorites: []
   project: [name: string]
   collection: [c: Collection]
+  unit: [u: Unit]
   search: [s: SavedSearch]
   kind: [kind: string]
   /** `leave`: alt-clicked, to leave it out rather than narrow to it. */
@@ -218,6 +219,18 @@ const facetLabel = (ns: string, value: string) => (ns && ns !== 'tech' ? value.s
             <svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M3 2.5h10v11.5l-5-3-5 3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" /></svg>
             <span class="cname">{{ c.name }}</span>
             <span class="n mono">{{ c.asset_count }}</span>
+          </button>
+        </li>
+      </ul>
+    </section>
+    <section v-if="units.length" class="collections units">
+      <h3 :title="t('app-units-title')">{{ t('app-units') }}</h3>
+      <ul class="kinds">
+        <li v-for="u in units" :key="u.id">
+          <button type="button" :aria-pressed="filters.unit?.id === u.id" :title="u.kind ?? undefined" @click="emit('unit', u)">
+            <svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><circle cx="8" cy="5" r="2.5" /><path d="M3.5 14c0-2.8 2-4.5 4.5-4.5s4.5 1.7 4.5 4.5" /></svg>
+            <span class="cname">{{ u.name }}</span>
+            <span class="n mono">{{ u.member_count }}</span>
           </button>
         </li>
       </ul>

@@ -1175,6 +1175,14 @@ translation = "素材庫"
 source = "Loading more"
 translation = "正在載入更多"
 
+[messages.app-make-unit]
+source = "Make a unit from selection"
+translation = "用選取項目建立實體"
+
+[messages.app-make-unit-title]
+source = "A unit named after the first model picked, which is its main asset; the rest go in by kind"
+translation = "以第一個選取的模型命名的實體，該模型即為其主要素材；其餘素材依類型加入"
+
 [messages.app-more]
 source = "More"
 translation = "更多"
@@ -1404,6 +1412,10 @@ translation = """
 
 [messages.app-remove-from-collection]
 source = "Remove from { $name }"
+translation = "從 { $name } 移除"
+
+[messages.app-remove-from-unit]
+source = "Take out of { $name }"
 translation = "從 { $name } 移除"
 
 [messages.app-rename-search]
@@ -1740,6 +1752,44 @@ translation = "復原"
 source = "Unfavorite"
 translation = "取消最愛"
 
+[messages.app-unit-added]
+source = """
+Added { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    } to { $name }"""
+translation = """
+已將 { $count ->
+       *[other] { $count } 個素材
+    } 加入 { $name }"""
+
+[messages.app-unit-made]
+source = """
+Made the unit { $name } of { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    }"""
+translation = """
+已用 { $count ->
+       *[other] { $count } 個素材
+    } 建立實體 { $name }"""
+
+[messages.app-unit-removed]
+source = "Took { $count } out of { $name }"
+translation = "已從 { $name } 移除 { $count } 個"
+
+[messages.app-unit-show]
+source = "Show"
+translation = "顯示"
+
+[messages.app-units]
+source = "Units"
+translation = "實體"
+
+[messages.app-units-title]
+source = "Characters and props, each with the assets that make it up"
+translation = "角色和道具，各自附帶組成它的素材"
+
 [messages.app-unnamed-asset]
 source = "asset"
 translation = "素材"
@@ -1751,6 +1801,10 @@ translation = "收藏集"
 [messages.app-unnamed-pack]
 source = "pack"
 translation = "素材包"
+
+[messages.app-unnamed-unit]
+source = "unit"
+translation = "實體"
 
 [messages.app-unreachable]
 source = "Couldn't reach the server: { $error }"
@@ -3243,6 +3297,26 @@ translation = "保留為套件：{ $reason }。"
 [messages.asset-undo]
 source = "Undo"
 translation = "復原"
+
+[messages.asset-unit-add]
+source = "Add to unit"
+translation = "加入實體"
+
+[messages.asset-unit-add-another]
+source = "Add to another"
+translation = "加入其他實體"
+
+[messages.asset-unit-make]
+source = "Make a unit from this"
+translation = "用這個素材建立實體"
+
+[messages.asset-unit-remove]
+source = "Take it out of { $name }"
+translation = "從 { $name } 移除"
+
+[messages.asset-units]
+source = "Units"
+translation = "實體"
 
 [messages.asset-unreal-converted]
 source = "Converted from Unreal"
@@ -5174,6 +5248,26 @@ translation = "錯誤嘗試太多次：請等待 { $seconds } 秒"
 source = "{ $tool }: choose off, automatic, or give a path"
 translation = "{ $tool }：請選擇關閉、自動，或提供路徑"
 
+[messages.error-unit-exists]
+source = "there's already a unit called { $name }"
+translation = "已經有名為 { $name } 的實體"
+
+[messages.error-unit-gone]
+source = "that unit no longer exists"
+translation = "該實體已不存在"
+
+[messages.error-unit-main-taken]
+source = "{ $name } already has a main asset ({ $asset }): give that one another role first"
+translation = "{ $name } 已經有主要素材（{ $asset }）：請先為該素材改用其他用途"
+
+[messages.error-unit-needs-name]
+source = "a unit needs a name"
+translation = "實體需要名稱"
+
+[messages.error-unit-not-found]
+source = "unit { $id } not found"
+translation = "找不到實體 { $id }"
+
 [messages.error-unknown-kind]
 source = "unknown asset kind { $kind }"
 translation = "未知的素材類型 { $kind }"
@@ -5916,6 +6010,22 @@ translation = "保留了建議的標籤 { $tag }"
 [messages.history-tag-removed]
 source = "Took off { $tag }"
 translation = "移除了標籤 { $tag }"
+
+[messages.history-unit-gone]
+source = "a deleted unit"
+translation = "已刪除的實體"
+
+[messages.history-unit-joined]
+source = "Added to { $unit } as { $role }"
+translation = "已作為 { $role } 加入 { $unit }"
+
+[messages.history-unit-left]
+source = "Taken out of { $unit } (was { $role })"
+translation = "已從 { $unit } 移除（原為 { $role }）"
+
+[messages.history-unit-role]
+source = "In { $unit }: { $from } → { $to }"
+translation = "在 { $unit } 中：{ $from } → { $to }"
 
 [messages.history-unreviewed]
 source = "Marked not reviewed"
@@ -9359,6 +9469,10 @@ translation = "已儲存的搜尋"
 [messages.palette-group-theme]
 source = "Theme"
 translation = "主題"
+
+[messages.palette-group-units]
+source = "Units"
+translation = "實體"
 
 [messages.palette-hide-supporting]
 source = "Hide supporting files"
@@ -13778,6 +13892,144 @@ translation = "復原"
 [messages.ui-yesterday]
 source = "yesterday"
 translation = "昨天"
+
+[messages.unit-change-failed]
+source = "Couldn't change the unit: { $error }"
+translation = "無法變更實體：{ $error }"
+
+[messages.unit-count]
+source = """
+{ $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    }"""
+translation = """
+{ $count ->
+       *[other] { $count } 個素材
+    }"""
+
+[messages.unit-delete]
+source = "Delete unit"
+translation = "刪除實體"
+
+[messages.unit-delete-body]
+source = """
+{ $count ->
+        [one] Its asset stays in the library.
+       *[other] Its { $count } assets stay in the library.
+    }"""
+translation = """
+{ $count ->
+       *[other] 其中的 { $count } 個素材仍會保留在素材庫中。
+    }"""
+
+[messages.unit-delete-title]
+source = "Delete the unit { $name }?"
+translation = "要刪除實體 { $name } 嗎？"
+
+[messages.unit-deleted]
+source = "Deleted the unit { $name }"
+translation = "已刪除實體 { $name }"
+
+[messages.unit-empty]
+source = "Nothing in this unit yet. Add assets to it from their details, each with its role."
+translation = "這個實體還沒有內容。請從素材的詳細資訊加入素材，並為每個素材指定用途。"
+
+[messages.unit-load-failed]
+source = "Couldn't load the unit: { $error }"
+translation = "無法載入實體：{ $error }"
+
+[messages.unit-member-archived]
+source = "In the archive: left out of searches until it's restored"
+translation = "在封存區中：還原之前不會出現在搜尋結果中"
+
+[messages.unit-member-remove]
+source = "Take { $asset } out of { $name }"
+translation = "將 { $asset } 從 { $name } 移除"
+
+[messages.unit-member-removed]
+source = "Took { $asset } out of { $name }"
+translation = "已將 { $asset } 從 { $name } 移除"
+
+[messages.unit-rename]
+source = "Rename"
+translation = "重新命名"
+
+[messages.unit-rename-label]
+source = "Unit name"
+translation = "實體名稱"
+
+[messages.unit-role-animation]
+source = "Animation"
+translation = "動畫"
+
+[messages.unit-role-extra]
+source = "Extra"
+translation = "附加"
+
+[messages.unit-role-look]
+source = "Look"
+translation = "外觀"
+
+[messages.unit-role-main]
+source = "Main"
+translation = "主要"
+
+[messages.unit-role-part]
+source = "Part"
+translation = "部件"
+
+[messages.unit-role-rig]
+source = "Rig"
+translation = "綁定"
+
+[messages.unit-role-skin]
+source = "Skin"
+translation = "造型"
+
+[messages.unit-role-sound]
+source = "Sound"
+translation = "音效"
+
+[messages.unit-role-variant]
+source = "Variant"
+translation = "變體"
+
+[messages.units-add]
+source = "Add to unit"
+translation = "加入實體"
+
+[messages.units-create]
+source = "Create"
+translation = "建立"
+
+[messages.units-empty]
+source = "No units yet. Type a name to start one."
+translation = "還沒有實體。輸入名稱即可建立一個。"
+
+[messages.units-find-label]
+source = "Find or name a unit"
+translation = "尋找或命名實體"
+
+[messages.units-find-placeholder]
+source = "Find or name a new unit"
+translation = "尋找或為新實體命名"
+
+[messages.units-menu]
+source = "Units"
+translation = "實體"
+
+[messages.units-role-label]
+source = "As"
+translation = "用途"
+
+[messages.units-skin-label]
+source = "Which skin or variant"
+translation = "哪個造型或變體"
+
+[messages.units-skin-placeholder]
+source = "Label (red, winter…)"
+translation = "標籤（紅色、冬季…）"
 
 [messages.unreal-browser-help]
 source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."

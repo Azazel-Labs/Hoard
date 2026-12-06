@@ -48,6 +48,11 @@ error-selection-size = indica entre 1 y { $max } ids de recursos
 error-collection-needs-name = una colección necesita un nombre
 error-collection-exists = ya hay una colección llamada { $name }
 error-collection-empty = la colección { $name } está vacía
+error-unit-not-found = no se ha encontrado la unidad { $id }
+error-unit-gone = esa unidad ya no existe
+error-unit-needs-name = una unidad necesita un nombre
+error-unit-exists = ya hay una unidad llamada { $name }
+error-unit-main-taken = { $name } ya tiene un recurso principal ({ $asset }): primero dale otro rol a ese
 error-conversion-failed = no se ha podido convertir a { $format }: { $reason }
 error-max-size = max debe ser una potencia de dos entre 64 y 16384
 error-replace-ext = ext debe ser una extensión de archivo corta
@@ -581,6 +586,18 @@ app-collection-added =
 app-collection-add-failed = No se ha podido añadir a la colección: { $error }
 app-collection-removed = Se han quitado { $count } de { $name }
 app-collection-remove-failed = No se ha podido quitar de la colección: { $error }
+app-unit-added =
+    { $count ->
+        [one] Se ha añadido { $count } recurso
+       *[other] Se han añadido { $count } recursos
+    } a { $name }
+app-unit-removed = Se han quitado { $count } de { $name }
+app-unit-made =
+    Se ha creado la unidad { $name } con { $count ->
+        [one] { $count } recurso
+       *[other] { $count } recursos
+    }
+app-unit-show = Mostrar
 app-ns-subject = Tema principal
 app-ns-style = Estilo
 app-ns-theme = Ambientación
@@ -681,6 +698,7 @@ app-archived-one = Se ha archivado { $name }
 app-open-failed = No se ha podido abrir ese recurso: { $error }
 app-unnamed-pack = paquete
 app-unnamed-collection = colección
+app-unnamed-unit = unidad
 app-unnamed-asset = recurso
 app-home-version = Hoard { $version }: volver a la biblioteca
 app-home = Volver a la biblioteca
@@ -742,6 +760,8 @@ app-projects = Proyectos
 app-project-synced = Sincronizado { $when }
 app-project-synced-by = Sincronizado { $when } por { $who }
 app-collections = Colecciones
+app-units = Unidades
+app-units-title = Personajes y objetos, cada uno con los recursos que lo forman
 app-no-filters = No hay filtros para esta búsqueda.
 app-kind = Tipo
 app-facets-more = { $count } más
@@ -839,6 +859,9 @@ app-bulk-tag-add = Añadir
 app-bulk-tag-remove-title = Quitar esta etiqueta de todos los recursos seleccionados
 app-bulk-tag-remove = Quitar
 app-remove-from-collection = Quitar de { $name }
+app-make-unit = Crear una unidad con la selección
+app-make-unit-title = Una unidad con el nombre del primer modelo elegido, que es su recurso principal; el resto entra según su tipo
+app-remove-from-unit = Quitar de { $name }
 app-unfavorite = Quitar de favoritos
 app-favorite = Añadir a favoritos
 app-select-all = Seleccionar todo ({ $count })
@@ -905,6 +928,7 @@ palette-news-keywords = nuevo novedades cambios funciones versión visto new new
 palette-group-kinds = Tipos
 palette-group-packs = Paquetes
 palette-group-collections = Colecciones
+palette-group-units = Unidades
 palette-group-projects = Proyectos
 palette-group-saved = Búsquedas guardadas
 palette-group-assets = Recursos
@@ -1067,6 +1091,45 @@ collections-find-label = Buscar o crear una colección
 collections-find-placeholder = Busca o pon nombre a una colección nueva
 collections-create = Crear
 collections-empty = Todavía no hay colecciones. Escribe un nombre para empezar una.
+units-add = Añadir a una unidad
+units-menu = Unidades
+units-role-label = Como
+units-skin-label = Qué skin o variante
+units-skin-placeholder = Etiqueta (rojo, invierno…)
+units-find-label = Buscar o nombrar una unidad
+units-find-placeholder = Busca o pon nombre a una unidad nueva
+units-create = Crear
+units-empty = Todavía no hay unidades. Escribe un nombre para empezar una.
+unit-role-main = Principal
+unit-role-look = Aspecto
+unit-role-rig = Rig
+unit-role-animation = Animación
+unit-role-part = Pieza
+unit-role-skin = Skin
+unit-role-variant = Variante
+unit-role-sound = Sonido
+unit-role-extra = Extra
+unit-load-failed = No se ha podido cargar la unidad: { $error }
+unit-change-failed = No se ha podido cambiar la unidad: { $error }
+unit-member-removed = Se ha quitado { $asset } de { $name }
+unit-member-remove = Quitar { $asset } de { $name }
+unit-member-archived = En el Archivo: fuera de las búsquedas hasta que se restaure
+unit-rename-label = Nombre de la unidad
+unit-rename = Cambiar nombre
+unit-delete = Eliminar unidad
+unit-delete-title = ¿Eliminar la unidad { $name }?
+unit-delete-body =
+    { $count ->
+        [one] Su recurso se queda en la biblioteca.
+       *[other] Sus { $count } recursos se quedan en la biblioteca.
+    }
+unit-deleted = Se ha eliminado la unidad { $name }
+unit-count =
+    { $count ->
+        [one] { $count } recurso
+       *[other] { $count } recursos
+    }
+unit-empty = Esta unidad aún está vacía. Añádele recursos desde sus detalles, cada uno con su rol.
 
 ## FolderPicker.vue
 
@@ -1797,6 +1860,10 @@ history-tag-added = Etiqueta { $tag } añadida
 history-tag-removed = Etiqueta { $tag } quitada
 history-tag-kept = Etiqueta sugerida { $tag } conservada
 history-tag-changed = Etiqueta { $tag } cambiada
+history-unit-joined = Añadido a { $unit } como { $role }
+history-unit-left = Quitado de { $unit } (era { $role })
+history-unit-role = En { $unit }: { $from } → { $to }
+history-unit-gone = una unidad eliminada
 history-reviewed = Marcado como revisado
 history-unreviewed = Marcado como no revisado
 # One change to a field. $field is its name (Name, Category, Rating…), $from and $to what it was and became.
@@ -1944,6 +2011,11 @@ asset-collections = Colecciones
 asset-collection-remove = Quitar de { $name }
 asset-collection-add-another = Añadir a otra
 asset-collection-add = Añadir a una colección
+asset-units = Unidades
+asset-unit-add = Añadir a una unidad
+asset-unit-add-another = Añadir a otra
+asset-unit-make = Crear una unidad con esto
+asset-unit-remove = Quitarlo de { $name }
 asset-used-in = Se usa en
 asset-used-in-title = Mostrar lo que tiene { $name }
 asset-used-in-synced = sincronizado { $when }

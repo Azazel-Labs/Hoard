@@ -48,6 +48,11 @@ error-selection-size = należy podać od 1 do { $max } identyfikatorów zasobów
 error-collection-needs-name = kolekcja musi mieć nazwę
 error-collection-exists = kolekcja o nazwie { $name } już istnieje
 error-collection-empty = kolekcja { $name } jest pusta
+error-unit-not-found = nie znaleziono obiektu { $id }
+error-unit-gone = ten obiekt już nie istnieje
+error-unit-needs-name = obiekt musi mieć nazwę
+error-unit-exists = obiekt o nazwie { $name } już istnieje
+error-unit-main-taken = { $name } ma już główny zasób ({ $asset }): najpierw trzeba nadać temu zasobowi inną rolę
 error-conversion-failed = nie udało się przekonwertować do { $format }: { $reason }
 error-max-size = max musi być potęgą dwójki od 64 do 16384
 error-replace-ext = ext musi być krótkim rozszerzeniem pliku
@@ -583,6 +588,22 @@ app-collection-added =
 app-collection-add-failed = Nie udało się dodać do kolekcji: { $error }
 app-collection-removed = Usunięto z { $name }: { $count }
 app-collection-remove-failed = Nie udało się usunąć z kolekcji: { $error }
+app-unit-added =
+    Dodano { $count ->
+        [one] { $count } zasób
+        [few] { $count } zasoby
+        [many] { $count } zasobów
+       *[other] { $count } zasobu
+    } do { $name }
+app-unit-removed = Usunięto z { $name }: { $count }
+app-unit-made =
+    Utworzono obiekt { $name } z { $count ->
+        [one] { $count } zasobu
+        [few] { $count } zasobów
+        [many] { $count } zasobów
+       *[other] { $count } zasobu
+    }
+app-unit-show = Pokaż
 app-ns-subject = Temat
 app-ns-style = Styl
 app-ns-theme = Motyw
@@ -703,6 +724,7 @@ app-archived-one = Zarchiwizowano { $name }
 app-open-failed = Nie udało się otworzyć tego zasobu: { $error }
 app-unnamed-pack = paczka
 app-unnamed-collection = kolekcja
+app-unnamed-unit = obiekt
 app-unnamed-asset = zasób
 app-home-version = Hoard { $version } — wróć do biblioteki
 app-home = Wróć do biblioteki
@@ -772,6 +794,8 @@ app-projects = Projekty
 app-project-synced = Synchronizacja: { $when }
 app-project-synced-by = Synchronizacja: { $when }, { $who }
 app-collections = Kolekcje
+app-units = Obiekty
+app-units-title = Postacie i rekwizyty, każdy z zasobami, z których się składa
 app-no-filters = Brak filtrów dla tego wyszukiwania.
 app-kind = Rodzaj
 app-facets-more = jeszcze { $count }
@@ -871,6 +895,9 @@ app-bulk-tag-add = Dodaj
 app-bulk-tag-remove-title = Usuń ten tag z każdego zaznaczonego zasobu
 app-bulk-tag-remove = Usuń
 app-remove-from-collection = Usuń z { $name }
+app-make-unit = Utwórz obiekt z zaznaczenia
+app-make-unit-title = Obiekt nazwany od pierwszego wybranego modelu, który staje się jego głównym zasobem; reszta trafia do niego według rodzaju
+app-remove-from-unit = Usuń z { $name }
 app-unfavorite = Usuń z ulubionych
 app-favorite = Dodaj do ulubionych
 app-select-all = Zaznacz wszystkie ({ $count })
@@ -953,6 +980,7 @@ palette-news-keywords = nowe nowości zmiany funkcje wydanie obejrzane new news 
 palette-group-kinds = Rodzaje
 palette-group-packs = Paczki
 palette-group-collections = Kolekcje
+palette-group-units = Obiekty
 palette-group-projects = Projekty
 palette-group-saved = Zapisane wyszukiwania
 palette-group-assets = Zasoby
@@ -1115,6 +1143,49 @@ collections-find-label = Znajdź lub utwórz kolekcję
 collections-find-placeholder = Znajdź kolekcję lub nazwij nową
 collections-create = Utwórz
 collections-empty = Nie ma jeszcze kolekcji. Wpisanie nazwy tworzy nową.
+units-add = Dodaj do obiektu
+units-menu = Obiekty
+units-role-label = Jako
+units-skin-label = Która skórka lub wariant
+units-skin-placeholder = Etykieta (czerwona, zimowa…)
+units-find-label = Znajdź lub nazwij obiekt
+units-find-placeholder = Znajdź obiekt lub nazwij nowy
+units-create = Utwórz
+units-empty = Nie ma jeszcze obiektów. Wpisanie nazwy tworzy nowy.
+unit-role-main = Główny
+unit-role-look = Wygląd
+unit-role-rig = Rig
+unit-role-animation = Animacja
+unit-role-part = Część
+unit-role-skin = Skórka
+unit-role-variant = Wariant
+unit-role-sound = Dźwięk
+unit-role-extra = Dodatek
+unit-load-failed = Nie udało się załadować obiektu: { $error }
+unit-change-failed = Nie udało się zmienić obiektu: { $error }
+unit-member-removed = Usunięto { $asset } z { $name }
+unit-member-remove = Usuń { $asset } z { $name }
+unit-member-archived = W archiwum: nie pojawia się w wyszukiwaniu, dopóki nie zostanie przywrócony
+unit-rename-label = Nazwa obiektu
+unit-rename = Zmień nazwę
+unit-delete = Usuń obiekt
+unit-delete-title = Usunąć obiekt { $name }?
+unit-delete-body =
+    { $count ->
+        [one] Jego zasób zostaje w bibliotece.
+        [few] Jego { $count } zasoby zostają w bibliotece.
+        [many] Jego { $count } zasobów zostaje w bibliotece.
+       *[other] Jego { $count } zasobu zostaje w bibliotece.
+    }
+unit-deleted = Usunięto obiekt { $name }
+unit-count =
+    { $count ->
+        [one] { $count } zasób
+        [few] { $count } zasoby
+        [many] { $count } zasobów
+       *[other] { $count } zasobu
+    }
+unit-empty = W tym obiekcie nie ma jeszcze nic. Zasoby dodaje się z ich szczegółów, każdy z jego rolą.
 
 ## FolderPicker.vue
 
@@ -1913,6 +1984,10 @@ history-tag-added = Dodano tag { $tag }
 history-tag-removed = Usunięto tag { $tag }
 history-tag-kept = Zachowano sugerowany tag { $tag }
 history-tag-changed = Zmieniono tag { $tag }
+history-unit-joined = Dodano do { $unit } jako { $role }
+history-unit-left = Usunięto z { $unit } (wcześniej: { $role })
+history-unit-role = W { $unit }: { $from } → { $to }
+history-unit-gone = usunięty obiekt
 history-reviewed = Oznaczono jako sprawdzone
 history-unreviewed = Oznaczono jako niesprawdzone
 # One change to a field. $field is its name (Name, Category, Rating…), $from and $to what it was and became.
@@ -2068,6 +2143,11 @@ asset-collections = Kolekcje
 asset-collection-remove = Usuń z { $name }
 asset-collection-add-another = Dodaj do innej
 asset-collection-add = Dodaj do kolekcji
+asset-units = Obiekty
+asset-unit-add = Dodaj do obiektu
+asset-unit-add-another = Dodaj do innego
+asset-unit-make = Utwórz z tego obiekt
+asset-unit-remove = Usuń z { $name }
 asset-used-in = Używany w
 asset-used-in-title = Pokaż, co ma { $name }
 asset-used-in-synced = synchronizacja: { $when }

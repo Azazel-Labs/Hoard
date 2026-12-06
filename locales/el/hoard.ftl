@@ -48,6 +48,11 @@ error-selection-size = δώστε από 1 έως { $max } αναγνωριστ�
 error-collection-needs-name = μια συλλογή χρειάζεται όνομα
 error-collection-exists = υπάρχει ήδη συλλογή με όνομα { $name }
 error-collection-empty = η συλλογή { $name } είναι κενή
+error-unit-not-found = η οντότητα { $id } δεν βρέθηκε
+error-unit-gone = αυτή η οντότητα δεν υπάρχει πια
+error-unit-needs-name = μια οντότητα χρειάζεται όνομα
+error-unit-exists = υπάρχει ήδη οντότητα με όνομα { $name }
+error-unit-main-taken = η οντότητα { $name } έχει ήδη κύριο στοιχείο ({ $asset }): δώστε πρώτα άλλον ρόλο σε εκείνο
 error-conversion-failed = δεν ήταν δυνατή η μετατροπή σε { $format }: { $reason }
 error-max-size = το max πρέπει να είναι δύναμη του δύο από 64 έως 16384
 error-replace-ext = το ext πρέπει να είναι σύντομη επέκταση αρχείου
@@ -581,6 +586,18 @@ app-collection-removed =
        *[other] Αφαιρέθηκαν { $count } από τη συλλογή { $name }
     }
 app-collection-remove-failed = Δεν ήταν δυνατή η αφαίρεση από τη συλλογή: { $error }
+app-unit-added =
+    { $count ->
+        [one] Προστέθηκε { $count } στοιχείο στην οντότητα { $name }
+       *[other] Προστέθηκαν { $count } στοιχεία στην οντότητα { $name }
+    }
+app-unit-removed = Αφαιρέθηκαν από την οντότητα { $name }: { $count }
+app-unit-made =
+    Δημιουργήθηκε η οντότητα { $name } από { $count ->
+        [one] { $count } στοιχείο
+       *[other] { $count } στοιχεία
+    }
+app-unit-show = Εμφάνιση
 app-ns-subject = Αντικείμενο
 app-ns-style = Στιλ
 app-ns-theme = Θεματολογία
@@ -681,6 +698,7 @@ app-archived-one = Αρχειοθετήθηκε: { $name }
 app-open-failed = Δεν ήταν δυνατό το άνοιγμα αυτού του στοιχείου: { $error }
 app-unnamed-pack = πακέτο
 app-unnamed-collection = συλλογή
+app-unnamed-unit = οντότητα
 app-unnamed-asset = στοιχείο
 app-home-version = Hoard { $version } — πίσω στη βιβλιοθήκη
 app-home = Πίσω στη βιβλιοθήκη
@@ -746,6 +764,8 @@ app-projects = Έργα
 app-project-synced = Συγχρονίστηκε { $when }
 app-project-synced-by = Συγχρονίστηκε { $when } από { $who }
 app-collections = Συλλογές
+app-units = Οντότητες
+app-units-title = Χαρακτήρες και αντικείμενα, το καθένα με τα στοιχεία που το αποτελούν
 app-no-filters = Δεν υπάρχουν φίλτρα για αυτή την αναζήτηση.
 app-kind = Τύπος
 app-facets-more = { $count } ακόμη
@@ -839,6 +859,9 @@ app-bulk-tag-add = Προσθήκη
 app-bulk-tag-remove-title = Αφαίρεση αυτής της ετικέτας από κάθε επιλεγμένο στοιχείο
 app-bulk-tag-remove = Αφαίρεση
 app-remove-from-collection = Αφαίρεση από τη συλλογή { $name }
+app-make-unit = Δημιουργία οντότητας από την επιλογή
+app-make-unit-title = Μια οντότητα με το όνομα του πρώτου μοντέλου που επιλέχθηκε, το οποίο είναι το κύριο στοιχείο της· τα υπόλοιπα μπαίνουν ανάλογα με το είδος τους
+app-remove-from-unit = Αφαίρεση από την οντότητα { $name }
 app-unfavorite = Αφαίρεση από αγαπημένα
 app-favorite = Αγαπημένο
 app-select-all = Επιλογή και των { $count }
@@ -905,6 +928,7 @@ palette-news-keywords = νέο νέα νεότερα αλλαγές λειτου
 palette-group-kinds = Τύποι
 palette-group-packs = Πακέτα
 palette-group-collections = Συλλογές
+palette-group-units = Οντότητες
 palette-group-projects = Έργα
 palette-group-saved = Αποθηκευμένες αναζητήσεις
 palette-group-assets = Στοιχεία
@@ -1071,6 +1095,45 @@ collections-find-label = Βρείτε ή δημιουργήστε μια συλ�
 collections-find-placeholder = Βρείτε ή ονομάστε μια νέα συλλογή
 collections-create = Δημιουργία
 collections-empty = Δεν υπάρχουν ακόμη συλλογές. Πληκτρολογήστε ένα όνομα για να ξεκινήσετε μία.
+units-add = Προσθήκη σε οντότητα
+units-menu = Οντότητες
+units-role-label = Ως
+units-skin-label = Ποιο skin ή ποια παραλλαγή
+units-skin-placeholder = Ετικέτα (κόκκινο, χειμερινό…)
+units-find-label = Βρείτε ή ονομάστε μια οντότητα
+units-find-placeholder = Βρείτε ή ονομάστε μια νέα οντότητα
+units-create = Δημιουργία
+units-empty = Δεν υπάρχουν ακόμη οντότητες. Πληκτρολογήστε ένα όνομα για να ξεκινήσετε μία.
+unit-role-main = Κύριο
+unit-role-look = Όψη
+unit-role-rig = Rig
+unit-role-animation = Animation
+unit-role-part = Τμήμα
+unit-role-skin = Skin
+unit-role-variant = Παραλλαγή
+unit-role-sound = Ήχος
+unit-role-extra = Επιπλέον
+unit-load-failed = Δεν ήταν δυνατή η φόρτωση της οντότητας: { $error }
+unit-change-failed = Δεν ήταν δυνατή η αλλαγή της οντότητας: { $error }
+unit-member-removed = Το { $asset } αφαιρέθηκε από την οντότητα { $name }
+unit-member-remove = Αφαίρεση του { $asset } από την οντότητα { $name }
+unit-member-archived = Στην αρχειοθήκη: εκτός αναζήτησης μέχρι να γίνει επαναφορά
+unit-rename-label = Όνομα οντότητας
+unit-rename = Μετονομασία
+unit-delete = Διαγραφή οντότητας
+unit-delete-title = Διαγραφή της οντότητας { $name };
+unit-delete-body =
+    { $count ->
+        [one] Το στοιχείο της παραμένει στη βιβλιοθήκη.
+       *[other] Τα { $count } στοιχεία της παραμένουν στη βιβλιοθήκη.
+    }
+unit-deleted = Διαγράφηκε η οντότητα { $name }
+unit-count =
+    { $count ->
+        [one] { $count } στοιχείο
+       *[other] { $count } στοιχεία
+    }
+unit-empty = Δεν υπάρχει τίποτα ακόμη σε αυτή την οντότητα. Προσθέστε στοιχεία από τις λεπτομέρειές τους, το καθένα με τον ρόλο του.
 
 ## FolderPicker.vue
 
@@ -1804,6 +1867,10 @@ history-tag-added = Προστέθηκε η ετικέτα { $tag }
 history-tag-removed = Αφαιρέθηκε η ετικέτα { $tag }
 history-tag-kept = Διατηρήθηκε η προτεινόμενη ετικέτα { $tag }
 history-tag-changed = Άλλαξε η ετικέτα { $tag }
+history-unit-joined = Προστέθηκε στην οντότητα { $unit } ως { $role }
+history-unit-left = Αφαιρέθηκε από την οντότητα { $unit } (ήταν { $role })
+history-unit-role = Στην οντότητα { $unit }: { $from } → { $to }
+history-unit-gone = (διαγραμμένη)
 history-reviewed = Επισημάνθηκε ως ελεγμένο
 history-unreviewed = Επισημάνθηκε ως μη ελεγμένο
 # One change to a field. $field is its name (Name, Category, Rating…), $from and $to what it was and became.
@@ -1951,6 +2018,11 @@ asset-collections = Συλλογές
 asset-collection-remove = Αφαίρεση από τη συλλογή { $name }
 asset-collection-add-another = Προσθήκη σε άλλη
 asset-collection-add = Προσθήκη σε συλλογή
+asset-units = Οντότητες
+asset-unit-add = Προσθήκη σε οντότητα
+asset-unit-add-another = Προσθήκη σε άλλη
+asset-unit-make = Δημιουργία οντότητας από αυτό
+asset-unit-remove = Αφαίρεση από την οντότητα { $name }
 asset-used-in = Χρησιμοποιείται σε
 asset-used-in-title = Εμφάνιση του τι έχει το { $name }
 asset-used-in-synced = συγχρονίστηκε { $when }

@@ -1208,6 +1208,14 @@ translation = "Kirjasto"
 source = "Loading more"
 translation = "Ladataan lisää"
 
+[messages.app-make-unit]
+source = "Make a unit from selection"
+translation = "Luo kokonaisuus valinnasta"
+
+[messages.app-make-unit-title]
+source = "A unit named after the first model picked, which is its main asset; the rest go in by kind"
+translation = "Kokonaisuus, joka nimetään ensimmäisen valitun mallin mukaan ja jonka pääresurssi se on; muut lisätään lajinsa mukaan"
+
 [messages.app-more]
 source = "More"
 translation = "Lisää"
@@ -1439,6 +1447,10 @@ translation = """
 [messages.app-remove-from-collection]
 source = "Remove from { $name }"
 translation = "Poista kokoelmasta { $name }"
+
+[messages.app-remove-from-unit]
+source = "Take out of { $name }"
+translation = "Poista kokonaisuudesta { $name }"
 
 [messages.app-rename-search]
 source = "Rename"
@@ -1804,6 +1816,46 @@ translation = "Kumoa"
 source = "Unfavorite"
 translation = "Poista suosikeista"
 
+[messages.app-unit-added]
+source = """
+Added { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    } to { $name }"""
+translation = """
+{ $count ->
+        [one] Lisättiin { $count } resurssi kokonaisuuteen { $name }
+       *[other] Lisättiin { $count } resurssia kokonaisuuteen { $name }
+    }"""
+
+[messages.app-unit-made]
+source = """
+Made the unit { $name } of { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    }"""
+translation = """
+Luotiin kokonaisuus { $name }, jossa { $count ->
+        [one] { $count } resurssi
+       *[other] { $count } resurssia
+    }"""
+
+[messages.app-unit-removed]
+source = "Took { $count } out of { $name }"
+translation = "Poistettiin kokonaisuudesta { $name }: { $count }"
+
+[messages.app-unit-show]
+source = "Show"
+translation = "Näytä"
+
+[messages.app-units]
+source = "Units"
+translation = "Kokonaisuudet"
+
+[messages.app-units-title]
+source = "Characters and props, each with the assets that make it up"
+translation = "Hahmot ja esineet, kukin niistä koostuvine resursseineen"
+
 [messages.app-unnamed-asset]
 source = "asset"
 translation = "resurssi"
@@ -1815,6 +1867,10 @@ translation = "kokoelma"
 [messages.app-unnamed-pack]
 source = "pack"
 translation = "paketti"
+
+[messages.app-unnamed-unit]
+source = "unit"
+translation = "kokonaisuus"
 
 [messages.app-unreachable]
 source = "Couldn't reach the server: { $error }"
@@ -3377,6 +3433,26 @@ translation = "Säilytetty pakettina: { $reason }."
 [messages.asset-undo]
 source = "Undo"
 translation = "Kumoa"
+
+[messages.asset-unit-add]
+source = "Add to unit"
+translation = "Lisää kokonaisuuteen"
+
+[messages.asset-unit-add-another]
+source = "Add to another"
+translation = "Lisää toiseen"
+
+[messages.asset-unit-make]
+source = "Make a unit from this"
+translation = "Luo tästä kokonaisuus"
+
+[messages.asset-unit-remove]
+source = "Take it out of { $name }"
+translation = "Poista se kokonaisuudesta { $name }"
+
+[messages.asset-units]
+source = "Units"
+translation = "Kokonaisuudet"
 
 [messages.asset-unreal-converted]
 source = "Converted from Unreal"
@@ -5324,6 +5400,26 @@ translation = "Liian monta väärää yritystä: odota { $seconds } s"
 source = "{ $tool }: choose off, automatic, or give a path"
 translation = "{ $tool }: valitse pois, automaattinen tai anna polku"
 
+[messages.error-unit-exists]
+source = "there's already a unit called { $name }"
+translation = "kokonaisuus nimeltä { $name } on jo olemassa"
+
+[messages.error-unit-gone]
+source = "that unit no longer exists"
+translation = "sitä kokonaisuutta ei enää ole"
+
+[messages.error-unit-main-taken]
+source = "{ $name } already has a main asset ({ $asset }): give that one another role first"
+translation = "kokonaisuudella { $name } on jo pääresurssi ({ $asset }): anna sille ensin toinen rooli"
+
+[messages.error-unit-needs-name]
+source = "a unit needs a name"
+translation = "kokonaisuus tarvitsee nimen"
+
+[messages.error-unit-not-found]
+source = "unit { $id } not found"
+translation = "kokonaisuutta { $id } ei löydy"
+
 [messages.error-unknown-kind]
 source = "unknown asset kind { $kind }"
 translation = "tuntematon resurssityyppi { $kind }"
@@ -6085,6 +6181,22 @@ translation = "Säilytetty ehdotettu tunniste { $tag }"
 [messages.history-tag-removed]
 source = "Took off { $tag }"
 translation = "Poistettu tunniste { $tag }"
+
+[messages.history-unit-gone]
+source = "a deleted unit"
+translation = "(poistettu)"
+
+[messages.history-unit-joined]
+source = "Added to { $unit } as { $role }"
+translation = "Lisätty kokonaisuuteen { $unit } roolissa { $role }"
+
+[messages.history-unit-left]
+source = "Taken out of { $unit } (was { $role })"
+translation = "Poistettu kokonaisuudesta { $unit } (rooli oli { $role })"
+
+[messages.history-unit-role]
+source = "In { $unit }: { $from } → { $to }"
+translation = "Kokonaisuudessa { $unit }: { $from } → { $to }"
 
 [messages.history-unreviewed]
 source = "Marked not reviewed"
@@ -9630,6 +9742,10 @@ translation = "Tallennetut haut"
 [messages.palette-group-theme]
 source = "Theme"
 translation = "Teema"
+
+[messages.palette-group-units]
+source = "Units"
+translation = "Kokonaisuudet"
 
 [messages.palette-hide-supporting]
 source = "Hide supporting files"
@@ -14143,6 +14259,146 @@ translation = "Kumoa"
 [messages.ui-yesterday]
 source = "yesterday"
 translation = "eilen"
+
+[messages.unit-change-failed]
+source = "Couldn't change the unit: { $error }"
+translation = "Kokonaisuuden muuttaminen epäonnistui: { $error }"
+
+[messages.unit-count]
+source = """
+{ $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } resurssi
+       *[other] { $count } resurssia
+    }"""
+
+[messages.unit-delete]
+source = "Delete unit"
+translation = "Poista kokonaisuus"
+
+[messages.unit-delete-body]
+source = """
+{ $count ->
+        [one] Its asset stays in the library.
+       *[other] Its { $count } assets stay in the library.
+    }"""
+translation = """
+{ $count ->
+        [one] Sen resurssi jää kirjastoon.
+       *[other] Sen { $count } resurssia jää kirjastoon.
+    }"""
+
+[messages.unit-delete-title]
+source = "Delete the unit { $name }?"
+translation = "Poistetaanko kokonaisuus { $name }?"
+
+[messages.unit-deleted]
+source = "Deleted the unit { $name }"
+translation = "Kokonaisuus { $name } poistettiin"
+
+[messages.unit-empty]
+source = "Nothing in this unit yet. Add assets to it from their details, each with its role."
+translation = "Tässä kokonaisuudessa ei ole vielä mitään. Lisää siihen resursseja niiden tiedoista, kullekin oma roolinsa."
+
+[messages.unit-load-failed]
+source = "Couldn't load the unit: { $error }"
+translation = "Kokonaisuuden lataus epäonnistui: { $error }"
+
+[messages.unit-member-archived]
+source = "In the archive: left out of searches until it's restored"
+translation = "Arkistossa: ei näy hauissa ennen kuin se palautetaan"
+
+[messages.unit-member-remove]
+source = "Take { $asset } out of { $name }"
+translation = "Poista { $asset } kokonaisuudesta { $name }"
+
+[messages.unit-member-removed]
+source = "Took { $asset } out of { $name }"
+translation = "{ $asset } poistettiin kokonaisuudesta { $name }"
+
+[messages.unit-rename]
+source = "Rename"
+translation = "Nimeä uudelleen"
+
+[messages.unit-rename-label]
+source = "Unit name"
+translation = "Kokonaisuuden nimi"
+
+[messages.unit-role-animation]
+source = "Animation"
+translation = "Animaatio"
+
+[messages.unit-role-extra]
+source = "Extra"
+translation = "Lisä"
+
+[messages.unit-role-look]
+source = "Look"
+translation = "Ulkoasu"
+
+[messages.unit-role-main]
+source = "Main"
+translation = "Pääresurssi"
+
+[messages.unit-role-part]
+source = "Part"
+translation = "Osa"
+
+[messages.unit-role-rig]
+source = "Rig"
+translation = "Rig"
+
+[messages.unit-role-skin]
+source = "Skin"
+translation = "Skini"
+
+[messages.unit-role-sound]
+source = "Sound"
+translation = "Ääni"
+
+[messages.unit-role-variant]
+source = "Variant"
+translation = "Muunnelma"
+
+[messages.units-add]
+source = "Add to unit"
+translation = "Lisää kokonaisuuteen"
+
+[messages.units-create]
+source = "Create"
+translation = "Luo"
+
+[messages.units-empty]
+source = "No units yet. Type a name to start one."
+translation = "Ei vielä kokonaisuuksia. Kirjoita nimi aloittaaksesi uuden."
+
+[messages.units-find-label]
+source = "Find or name a unit"
+translation = "Etsi tai nimeä kokonaisuus"
+
+[messages.units-find-placeholder]
+source = "Find or name a new unit"
+translation = "Etsi tai nimeä uusi kokonaisuus"
+
+[messages.units-menu]
+source = "Units"
+translation = "Kokonaisuudet"
+
+[messages.units-role-label]
+source = "As"
+translation = "Roolina"
+
+[messages.units-skin-label]
+source = "Which skin or variant"
+translation = "Mikä skini tai muunnelma"
+
+[messages.units-skin-placeholder]
+source = "Label (red, winter…)"
+translation = "Nimike (punainen, talvi…)"
 
 [messages.unreal-browser-help]
 source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."

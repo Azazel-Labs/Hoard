@@ -1343,4 +1343,20 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
        json         TEXT NOT NULL,
        computed_at  TEXT NOT NULL
      );",
+    // 119: the support surfaces of each model whose placement is worked out, as a search by surface reads them:
+    // corrections that hold everywhere applied, surfaces said to hold nothing left out (see `api/placement.rs`).
+    "CREATE TABLE asset_surfaces (
+       asset_id    TEXT NOT NULL REFERENCES assets(id) ON DELETE CASCADE,
+       n           INTEGER NOT NULL,
+       surface_id  TEXT NOT NULL,
+       height_m    REAL NOT NULL,
+       width_m     REAL NOT NULL,
+       depth_m     REAL NOT NULL,
+       area_m2     REAL NOT NULL,
+       clear_m     REAL,
+       source      TEXT NOT NULL,
+       PRIMARY KEY (asset_id, n)
+     );
+     CREATE INDEX asset_surfaces_width ON asset_surfaces(width_m, depth_m);
+     CREATE INDEX asset_surfaces_height ON asset_surfaces(height_m);",
 ];

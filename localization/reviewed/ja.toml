@@ -10314,6 +10314,10 @@ translation = "{ $pack } のマテリアルを検出中"
 source = "Measuring the models in { $pack }"
 translation = "{ $pack } のモデルを計測中"
 
+[messages.server-job-placement]
+source = "Working out where models stand"
+translation = "モデルの置き方を計算しています"
+
 [messages.server-job-read-files]
 source = "Reading the files of { $pack }"
 translation = "{ $pack } のファイルを読み取り中"

@@ -10306,6 +10306,10 @@ translation = "正在尋找 { $pack } 中的材質"
 source = "Measuring the models in { $pack }"
 translation = "正在測量 { $pack } 的模型"
 
+[messages.server-job-placement]
+source = "Working out where models stand"
+translation = "正在計算模型的擺放方式"
+
 [messages.server-job-read-files]
 source = "Reading the files of { $pack }"
 translation = "正在讀取 { $pack } 的檔案"

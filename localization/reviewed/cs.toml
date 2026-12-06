@@ -10738,6 +10738,10 @@ translation = "Hledání materiálů: { $pack }"
 source = "Measuring the models in { $pack }"
 translation = "Měření modelů: { $pack }"
 
+[messages.server-job-placement]
+source = "Working out where models stand"
+translation = "Zjišťuje se, jak modely stojí"
+
 [messages.server-job-read-files]
 source = "Reading the files of { $pack }"
 translation = "Čtení souborů: { $pack }"

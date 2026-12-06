@@ -10593,6 +10593,10 @@ translation = "Buscando materiales en { $pack }"
 source = "Measuring the models in { $pack }"
 translation = "Midiendo los modelos de { $pack }"
 
+[messages.server-job-placement]
+source = "Working out where models stand"
+translation = "Calculando dónde se apoyan los modelos"
+
 [messages.server-job-read-files]
 source = "Reading the files of { $pack }"
 translation = "Leyendo los archivos de { $pack }"

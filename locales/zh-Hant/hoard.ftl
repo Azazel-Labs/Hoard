@@ -420,6 +420,7 @@ server-job-hear = 正在學習音效聽起來像什麼
 server-job-materials = 正在尋找 { $pack } 中的材質
 server-job-read-files = 正在讀取 { $pack } 的檔案
 server-job-measure = 正在測量 { $pack } 的模型
+server-job-placement = 正在計算模型的擺放方式
 server-job-store-lookup = 正在查詢商店頁面
 server-maintenance-backup = 備份資料庫
 server-maintenance-backup-blurb = 將資料庫（素材包、標籤、筆記、收藏集與設定）的一致副本存放在資料庫旁的 backups 資料夾中。素材庫的檔案不在其中：這些檔案儲存後就不會再變更，因此任何檔案同步工具都能備份它們。

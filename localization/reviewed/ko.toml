@@ -10276,6 +10276,10 @@ translation = "{ $pack }에서 머티리얼 찾는 중"
 source = "Measuring the models in { $pack }"
 translation = "{ $pack }의 모델 측정 중"
 
+[messages.server-job-placement]
+source = "Working out where models stand"
+translation = "모델이 놓이는 방식을 계산하는 중"
+
 [messages.server-job-read-files]
 source = "Reading the files of { $pack }"
 translation = "{ $pack }의 파일 읽는 중"

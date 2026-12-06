@@ -420,6 +420,7 @@ server-job-hear = Lærer hvordan lyder høres ut
 server-job-materials = Finner materialer i { $pack }
 server-job-read-files = Leser filene i { $pack }
 server-job-measure = Måler modellene i { $pack }
+server-job-placement = Finner ut hvor modellene står
 server-job-store-lookup = Slår opp en butikkside
 server-maintenance-backup = Sikkerhetskopier databasen
 server-maintenance-backup-blurb = En konsistent kopi av databasen (pakker, tagger, notater, samlinger og innstillinger) i backups-mappen ved siden av den. Bibliotekets filer er ikke med: de endres aldri når de først er lagret, så enhver filsynkronisering sikkerhetskopierer dem.

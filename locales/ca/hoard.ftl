@@ -420,6 +420,7 @@ server-job-hear = Aprenent com sonen els sons
 server-job-materials = Cercant materials a { $pack }
 server-job-read-files = Llegint els fitxers de { $pack }
 server-job-measure = Mesurant els models de { $pack }
+server-job-placement = S’està calculant on s’aguanten els models
 server-job-store-lookup = Consultant una pàgina de botiga
 server-maintenance-backup = Fes una còpia de seguretat de la base de dades
 server-maintenance-backup-blurb = Una còpia coherent de la base de dades (paquets, etiquetes, notes, col·leccions i Configuració) a la carpeta de còpies de seguretat que hi ha al costat. Els fitxers de la biblioteca no hi són: no canvien mai un cop desats, així que qualsevol sincronització de fitxers en fa còpia.

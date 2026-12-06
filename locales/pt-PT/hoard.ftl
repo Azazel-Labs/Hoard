@@ -420,6 +420,7 @@ server-job-hear = A aprender como soam os sons
 server-job-materials = A procurar materiais em { $pack }
 server-job-read-files = A ler os ficheiros de { $pack }
 server-job-measure = A medir os modelos de { $pack }
+server-job-placement = A calcular onde os modelos assentam
 server-job-store-lookup = A consultar uma página de loja
 server-maintenance-backup = Fazer cópia de segurança da base de dados
 server-maintenance-backup-blurb = Uma cópia consistente da base de dados (pacotes, etiquetas, notas, coleções e Definições) na pasta de cópias de segurança ao lado dela. Os ficheiros da biblioteca não estão incluídos: nunca mudam depois de guardados, por isso qualquer sincronização de ficheiros faz cópia deles.

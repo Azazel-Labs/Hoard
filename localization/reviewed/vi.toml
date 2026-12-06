@@ -10300,6 +10300,10 @@ translation = "Đang tìm vật liệu trong { $pack }"
 source = "Measuring the models in { $pack }"
 translation = "Đang đo các mô hình của { $pack }"
 
+[messages.server-job-placement]
+source = "Working out where models stand"
+translation = "Đang tính vị trí đặt của các mô hình"
+
 [messages.server-job-read-files]
 source = "Reading the files of { $pack }"
 translation = "Đang đọc các tệp của { $pack }"

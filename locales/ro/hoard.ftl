@@ -430,6 +430,7 @@ server-job-hear = Se învață cum sună sunetele
 server-job-materials = Se caută materialele din { $pack }
 server-job-read-files = Se citesc fișierele din { $pack }
 server-job-measure = Se măsoară modelele din { $pack }
+server-job-placement = Se calculează cum stau modelele
 server-job-store-lookup = Se caută o pagină de magazin
 server-maintenance-backup = Copie de rezervă a bazei de date
 server-maintenance-backup-blurb = O copie consecventă a bazei de date (pachete, etichete, note, colecții și Setări) în dosarul de copii de rezervă de lângă ea. Fișierele bibliotecii nu sunt incluse: ele nu se mai schimbă după ce sunt stocate, așa că orice sincronizare de fișiere le salvează.

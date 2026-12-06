@@ -424,6 +424,7 @@ server-job-hear = Klang der Sounds wird gelernt
 server-job-materials = Materialien in { $pack } werden gesucht
 server-job-read-files = Die Dateien von { $pack } werden gelesen
 server-job-measure = Die Modelle in { $pack } werden vermessen
+server-job-placement = Es wird ermittelt, wo die Modelle stehen
 server-job-store-lookup = Eine Store-Seite wird nachgeschlagen
 server-maintenance-backup = Datenbank sichern
 server-maintenance-backup-blurb = Eine konsistente Kopie der Datenbank (Pakete, Tags, Notizen, Sammlungen und Einstellungen) im Ordner „backups“ daneben. Die Dateien der Bibliothek sind nicht enthalten: Sie ändern sich nach dem Speichern nie mehr, daher sichert jede Dateisynchronisierung sie.

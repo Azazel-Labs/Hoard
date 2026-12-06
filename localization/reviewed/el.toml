@@ -10617,6 +10617,10 @@ translation = "Εύρεση υλικών: { $pack }"
 source = "Measuring the models in { $pack }"
 translation = "Μέτρηση μοντέλων: { $pack }"
 
+[messages.server-job-placement]
+source = "Working out where models stand"
+translation = "Υπολογίζεται πού στέκονται τα μοντέλα"
+
 [messages.server-job-read-files]
 source = "Reading the files of { $pack }"
 translation = "Ανάγνωση αρχείων: { $pack }"

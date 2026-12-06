@@ -344,6 +344,7 @@ fn build_filter(q: &SearchQuery, include_kind: bool, look: Option<&LookRank>, tr
         f.params.push(SqlValue::Integer(i64::from(stars.min(5))));
     }
     music_filter(q, &mut f);
+    crate::api::placement::surface_filter(q, &mut f.clauses, &mut f.params);
     f.clauses.push(
         match (q.archived, q.pack.as_deref().is_some_and(|p| !p.is_empty())) {
             (false, _) => LIVE,

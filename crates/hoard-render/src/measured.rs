@@ -246,7 +246,7 @@ fn grid_step(span: f32) -> f32 {
 }
 
 /// The draws turned `degrees` about the up axis (counterclockwise seen from above), normals with them.
-fn turned(draws: &mut [Draw], degrees: f32) {
+pub(super) fn turned(draws: &mut [Draw], degrees: f32) {
     if degrees.rem_euclid(360.0).abs() < 1e-3 {
         return;
     }

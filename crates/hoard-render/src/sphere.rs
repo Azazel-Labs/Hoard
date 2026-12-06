@@ -109,8 +109,27 @@ const SUPERSAMPLE: u32 = 2;
 
 /// Render the swatch as a `size` x `size` image with a transparent background.
 pub fn render_sphere(maps: &Maps, size: u32) -> RgbaImage {
+    render_turned(maps, size, 0.0)
+}
+
+/// The swatch turning once about its up axis, as [`crate::turntable`] draws a model: [`crate::turntable::FRAMES`]
+/// frames of `cell` pixels, [`crate::turntable::ACROSS`] to a row, each the sphere turned a further step to the left
+/// (its right side coming round to the front) under the same light, so the light stays put as the surface goes by.
+pub fn render_sphere_turntable(maps: &Maps, cell: u32) -> RgbaImage {
+    use crate::turntable::{ACROSS, FRAMES};
+    let mut sheet = RgbaImage::new(cell * ACROSS, cell * FRAMES.div_ceil(ACROSS));
+    for i in 0..FRAMES {
+        let frame = render_turned(maps, cell, i as f32 / FRAMES as f32);
+        image::imageops::overlay(&mut sheet, &frame, i64::from(i % ACROSS * cell), i64::from(i / ACROSS * cell));
+    }
+    sheet
+}
+
+/// [`render_sphere`] with the sphere turned `turn` of the way round (0 to 1) about its up axis, right side forward.
+fn render_turned(maps: &Maps, size: u32, turn: f32) -> RgbaImage {
     let lut = srgb_lut();
-    let shader = Shader::new(maps, &lut);
+    let mut shader = Shader::new(maps, &lut);
+    shader.turn = turn;
     let big = size * SUPERSAMPLE;
     let mut out = RgbaImage::new(size, size);
     for oy in 0..size {
@@ -183,11 +202,13 @@ struct Shader<'a> {
     maps: &'a Maps,
     lut: &'a [f32; 256],
     light: Vec3,
+    /// How far round the sphere is turned (0 to 1), which slides the texture across it.
+    turn: f32,
 }
 
 impl<'a> Shader<'a> {
     fn new(maps: &'a Maps, lut: &'a [f32; 256]) -> Self {
-        Self { maps, lut, light: Vec3::new(-0.55, 0.65, 0.75).normalize() }
+        Self { maps, lut, light: Vec3::new(-0.55, 0.65, 0.75).normalize(), turn: 0.0 }
     }
 
     fn tex(img: Option<&'a RgbaImage>) -> Option<Tex<'a>> {
@@ -207,7 +228,7 @@ impl<'a> Shader<'a> {
         }
         let n = Vec3::new(x, y, (1.0 - r2).sqrt());
         let fac = &self.maps.factors;
-        let u = (n.x.atan2(n.z) / (2.0 * PI) + 0.5) * TILE_U * fac.uv_scale[0] + fac.uv_offset[0];
+        let u = (n.x.atan2(n.z) / (2.0 * PI) + 0.5 + self.turn) * TILE_U * fac.uv_scale[0] + fac.uv_offset[0];
         // Offsets are given with v up; the sphere's v runs down from the top.
         let v = n.y.clamp(-1.0, 1.0).acos() / PI * fac.uv_scale[1] - fac.uv_offset[1];
         // Along increasing u, and toward the top of the texture (the north pole).

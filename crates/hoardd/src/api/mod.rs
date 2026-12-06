@@ -31,6 +31,7 @@ pub(crate) mod placement;
 mod settings;
 mod site;
 mod stats;
+mod turntable;
 
 pub(crate) use files::serve_blob;
 pub(crate) use github::keep_fresh as keep_github_fresh;
@@ -199,6 +200,10 @@ pub(crate) fn operations() -> Vec<Operation> {
             "A model's flat front view alone (WebP), as its measured view strip shows it: the side set as its front \
              (the `front` field), or +Z. For seeing many models from the front at once, where one facing the wrong \
              way stands out.",
+        ),
+        Reader.get("/api/assets/{id}/turntable", turntable::asset_turntable).named(
+            "get_asset_turntable",
+            "A model turning once about its up axis (WebP): 24 square frames, 6 to a row, from its thumbnail's view              (front-right, a little above) round to the left, 15 degrees apart, at one distance so it keeps its size.              Turned so the side set as its front (the `front` field) is the front. Drawn the first time it's asked              for; for spinning a model's picture without a 3D viewer. A material made from maps turns its sphere              the same way, under a light that stays put.",
         ),
         Reader.get("/api/assets/{id}/original", files::asset_original).named(
             "get_asset_original",

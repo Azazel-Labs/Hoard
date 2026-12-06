@@ -29,6 +29,7 @@ mod load;
 pub mod measured;
 pub mod placement;
 pub mod sphere;
+pub mod turntable;
 
 pub use measured::{Measured, NoSuchObject, Object};
 

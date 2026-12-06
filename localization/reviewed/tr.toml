@@ -3207,6 +3207,14 @@ translation = "Benzerlerinde şunlar var:"
 source = "Turned down:"
 translation = "Reddedilenler:"
 
+[messages.asset-take-of]
+source = "One of { $count } clips from { $file }"
+translation = "{ $file } dosyasındaki { $count } klipten biri"
+
+[messages.asset-take-show-all]
+source = "Show all"
+translation = "Tümünü göster"
+
 [messages.asset-teach]
 source = "Teach Hoard this file"
 translation = "Bu dosyayı Hoard’a öğret"
@@ -8451,6 +8459,14 @@ translation = "Bir etiket altındaki her şeyi bulur"
 source = "Take me there"
 translation = "Beni oraya götür"
 
+[messages.news-take-stacks-body]
+source = "When one file holds many animation clips, browsing shows them as one tile with how many there are. Search for a clip by name, or pick Show all in its details."
+translation = "Bir dosyada çok sayıda animasyon klibi olduğunda, göz atarken bunlar sayılarıyla birlikte tek bir döşeme olarak gösterilir. Bir klibi adıyla arayın ya da ayrıntılarında Tümünü göster'i seçin."
+
+[messages.news-take-stacks-title]
+source = "A file’s clips on one tile"
+translation = "Bir dosyanın klipleri tek döşemede"
+
 [messages.news-text-size-body]
 source = "Make the writing bigger or smaller and the page roomier or more compact, and pick what the tiles and the top bar show."
 translation = "Yazıyı büyütün ya da küçültün, sayfayı daha ferah ya da daha sıkı yapın ve kutucuklarla üst çubuğun ne göstereceğini seçin."
@@ -8466,6 +8482,14 @@ translation = "Açık temalara Sky, Mint, Apricot ve Lemon, koyu temalara Midnig
 [messages.news-themes-title]
 source = "Ten light and ten dark themes"
 translation = "On açık ve on koyu tema"
+
+[messages.news-tidier-body]
+source = "The top bar, the foot of an asset’s details and the bar for picked assets each fit on one row, with the rest under ⋯. Previews open on the asset’s thumbnail instead of an empty box."
+translation = "Üst çubuk, bir varlığın ayrıntılarının alt kısmı ve seçili varlıkların çubuğu her biri tek satıra sığıyor; geri kalanı ⋯ altında. Önizlemeler boş bir kutu yerine varlığın küçük resmiyle açılıyor."
+
+[messages.news-tidier-title]
+source = "A tidier screen"
+translation = "Daha derli toplu bir ekran"
 
 [messages.news-tiles-move-body]
 source = "Animations and animated pictures on the library tiles can play all the time, not only under the pointer."
@@ -13726,6 +13750,10 @@ translation = "Oynat: { $name }"
 [messages.tile-select]
 source = "Select { $name }"
 translation = "Seç: { $name }"
+
+[messages.tile-takes]
+source = "{ $count } clips"
+translation = "{ $count } klip"
 
 [messages.tile-triangles]
 source = "{ $count } tris"

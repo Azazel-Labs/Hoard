@@ -1029,6 +1029,7 @@ activity-percent = { $pct } %
 ## AssetTile.vue
 
 tile-triangles = { $count } triangles
+tile-takes = { $count } clips
 tile-label = { $name }, { $category }
 tile-label-detail = { $name }, { $category }, { $detail }
 tile-play = Reprodueix { $name }
@@ -1949,6 +1950,8 @@ asset-file = Fitxer
 asset-bytes = Bytes
 asset-source = Origen
 asset-path = Camí
+asset-take-of = Un de { $count } clips de { $file }
+asset-take-show-all = Mostra'ls tots
 asset-path-open-folder = Mostra què més hi ha a { $folder }
 asset-download-maps =
     { $count ->
@@ -4054,6 +4057,10 @@ unreal-browser-link = Enllaç de baixada del ZIP d’Epic
 unreal-browser-help = Si Epic demana una comprovació al navegador, copia l’enllaç de baixada del ZIP de Linux del seu web. L’enllaç no es desa.
 news-measured-views-title = { measured-heading }
 news-measured-views-body = La pàgina d’un model el mostra des de sis costats sobre una quadrícula mètrica, amb la mida, un material i un pes estimats, i un botó sota cada vista per fer d’aquell costat el davant. Els agents reben la mateixa imatge per MCP.
+news-tidier-title = Una pantalla més endreçada
+news-tidier-body = La barra superior, el peu dels detalls d'un recurs i la barra dels recursos triats caben cadascuna en una fila, amb la resta sota ⋯. Les previsualitzacions s'obren amb la miniatura del recurs en lloc d'una caixa buida.
+news-take-stacks-title = Els clips d'un fitxer en una sola fitxa
+news-take-stacks-body = Quan un fitxer conté molts clips d'animació, en navegar es mostren com una sola fitxa amb quants n'hi ha. Cerca un clip pel nom, o tria Mostra'ls tots als seus detalls.
 news-model-fronts-title = Veure els models de davant
 news-model-fronts-body = Un botó a sobre de la biblioteca mostra cada model des del costat marcat com a davant, perquè el que mira cap a on no toca destaqui.
 news-hoardignore-title = Deixa fitxers fora d’un paquet

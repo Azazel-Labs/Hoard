@@ -3302,6 +3302,14 @@ translation = "Vergelijkbare hebben:"
 source = "Turned down:"
 translation = "Afgewezen:"
 
+[messages.asset-take-of]
+source = "One of { $count } clips from { $file }"
+translation = "Een van { $count } clips uit { $file }"
+
+[messages.asset-take-show-all]
+source = "Show all"
+translation = "Alles tonen"
+
 [messages.asset-teach]
 source = "Teach Hoard this file"
 translation = "Hoard dit bestand leren"
@@ -8615,6 +8623,14 @@ translation = "Een tag vindt alles eronder"
 source = "Take me there"
 translation = "Breng me erheen"
 
+[messages.news-take-stacks-body]
+source = "When one file holds many animation clips, browsing shows them as one tile with how many there are. Search for a clip by name, or pick Show all in its details."
+translation = "Als één bestand veel animatieclips bevat, toont bladeren ze als één tegel met hun aantal. Zoek een clip op naam, of kies Alles tonen in de details."
+
+[messages.news-take-stacks-title]
+source = "A file’s clips on one tile"
+translation = "De clips van een bestand op één tegel"
+
 [messages.news-text-size-body]
 source = "Make the writing bigger or smaller and the page roomier or more compact, and pick what the tiles and the top bar show."
 translation = "Maak de tekst groter of kleiner en de pagina ruimer of compacter, en kies wat de tegels en de bovenbalk laten zien."
@@ -8630,6 +8646,14 @@ translation = "Hemel, Munt, Abrikoos en Citroen komen bij de lichte thema’s en
 [messages.news-themes-title]
 source = "Ten light and ten dark themes"
 translation = "Tien lichte en tien donkere thema’s"
+
+[messages.news-tidier-body]
+source = "The top bar, the foot of an asset’s details and the bar for picked assets each fit on one row, with the rest under ⋯. Previews open on the asset’s thumbnail instead of an empty box."
+translation = "De bovenbalk, de onderkant van de details van een asset en de balk voor gekozen assets passen elk op één rij, met de rest onder ⋯. Voorbeelden openen met de miniatuur van het asset in plaats van een leeg vak."
+
+[messages.news-tidier-title]
+source = "A tidier screen"
+translation = "Een opgeruimder scherm"
 
 [messages.news-tiles-move-body]
 source = "Animations and animated pictures on the library tiles can play all the time, not only under the pointer."
@@ -13944,6 +13968,10 @@ translation = "{ $name } afspelen"
 [messages.tile-select]
 source = "Select { $name }"
 translation = "{ $name } selecteren"
+
+[messages.tile-takes]
+source = "{ $count } clips"
+translation = "{ $count } clips"
 
 [messages.tile-triangles]
 source = "{ $count } tris"

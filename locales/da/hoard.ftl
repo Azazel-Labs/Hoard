@@ -1029,6 +1029,7 @@ activity-percent = { $pct } %
 ## AssetTile.vue
 
 tile-triangles = { $count } trekanter
+tile-takes = { $count } klip
 tile-label = { $name }, { $category }
 tile-label-detail = { $name }, { $category }, { $detail }
 tile-play = Afspil { $name }
@@ -1945,6 +1946,8 @@ asset-file = Fil
 asset-bytes = Bytes
 asset-source = Kilde
 asset-path = Sti
+asset-take-of = Et af { $count } klip fra { $file }
+asset-take-show-all = Vis alle
 asset-path-open-folder = Se, hvad der ellers er i { $folder }
 asset-download-maps =
     { $count ->
@@ -4049,6 +4052,10 @@ unreal-browser-link = Link til Epic ZIP-download
 unreal-browser-help = Hvis Epic kræver en browserkontrol, skal du kopiere linket til Linux ZIP-filen fra deres websted. Linket gemmes ikke.
 news-measured-views-title = { measured-heading }
 news-measured-views-body = En models side viser den fra seks sider over et metrisk gitter med dens størrelse, et gættet materiale og en gættet vægt og en knap under hver visning, der gør den side til forsiden. Agenter får det samme billede over MCP.
+news-tidier-title = En mere ryddelig skærm
+news-tidier-body = Topbjælken, bunden af et assets detaljer og bjælken for valgte assets fylder hver kun én række, med resten under ⋯. Forhåndsvisninger åbner med assettets miniature i stedet for en tom boks.
+news-take-stacks-title = En fils klip på én flise
+news-take-stacks-body = Når én fil rummer mange animationsklip, viser gennemsyn dem som én flise med antallet. Søg efter et klip ved navn, eller vælg Vis alle i dets detaljer.
 news-model-fronts-title = Se modeller forfra
 news-model-fronts-body = En knap over biblioteket viser hver model fra den side, der er sat som forside, så en, der vender forkert, springer i øjnene.
 news-hoardignore-title = Udelad filer fra en pakke

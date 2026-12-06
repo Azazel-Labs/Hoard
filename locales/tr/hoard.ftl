@@ -993,6 +993,7 @@ activity-percent = %{ $pct }
 ## AssetTile.vue
 
 tile-triangles = { $count } üçgen
+tile-takes = { $count } klip
 tile-label = { $name }, { $category }
 tile-label-detail = { $name }, { $category }, { $detail }
 tile-play = Oynat: { $name }
@@ -1810,6 +1811,8 @@ asset-file = Dosya
 asset-bytes = Bayt
 asset-source = Kaynak
 asset-path = Yol
+asset-take-of = { $file } dosyasındaki { $count } klipten biri
+asset-take-show-all = Tümünü göster
 asset-path-open-folder = { $folder } içinde başka neler olduğunu gör
 asset-download-maps =
     { $count ->
@@ -3818,6 +3821,10 @@ unreal-browser-link = Epic ZIP indirme bağlantısı
 unreal-browser-help = Epic tarayıcı kontrolü isterse web sitesinden Linux ZIP indirme bağlantısını kopyalayın. Bağlantı kaydedilmez.
 news-measured-views-title = { measured-heading }
 news-measured-views-body = Bir modelin sayfası onu metrik bir ızgara üzerinde altı yönden, boyutu, tahmin edilen malzemesi ve ağırlığıyla gösterir; her görünümün altındaki düğme o tarafı ön yapar. Ajanlar aynı resmi MCP üzerinden alır.
+news-tidier-title = Daha derli toplu bir ekran
+news-tidier-body = Üst çubuk, bir varlığın ayrıntılarının alt kısmı ve seçili varlıkların çubuğu her biri tek satıra sığıyor; geri kalanı ⋯ altında. Önizlemeler boş bir kutu yerine varlığın küçük resmiyle açılıyor.
+news-take-stacks-title = Bir dosyanın klipleri tek döşemede
+news-take-stacks-body = Bir dosyada çok sayıda animasyon klibi olduğunda, göz atarken bunlar sayılarıyla birlikte tek bir döşeme olarak gösterilir. Bir klibi adıyla arayın ya da ayrıntılarında Tümünü göster'i seçin.
 news-model-fronts-title = Modelleri önden görün
 news-model-fronts-body = Kütüphanenin üstündeki düğme her modeli ön olarak ayarlanan tarafından gösterir; yanlış yöne bakan hemen göze çarpar.
 news-hoardignore-title = Paketteki dosyaları dışarıda bırakın

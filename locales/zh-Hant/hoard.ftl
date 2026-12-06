@@ -961,6 +961,7 @@ activity-percent = { $pct }%
 ## 素材圖塊
 
 tile-triangles = { $count } 個三角形
+tile-takes = { $count } 個片段
 tile-label = { $name }，{ $category }
 tile-label-detail = { $name }，{ $category }，{ $detail }
 tile-play = 播放 { $name }
@@ -1774,6 +1775,8 @@ asset-file = 檔案
 asset-bytes = 位元組
 asset-source = 來源
 asset-path = 路徑
+asset-take-of = { $file } 的 { $count } 個片段之一
+asset-take-show-all = 全部顯示
 asset-path-open-folder = 查看 { $folder } 中的其他內容
 asset-download-maps = 下載全部 { $count } 張貼圖
 asset-download-linked = 連同 { $count } 個連結的檔案一起下載
@@ -3758,6 +3761,10 @@ unreal-browser-link = Epic ZIP 下載連結
 unreal-browser-help = 如果 Epic 要求瀏覽器驗證，請從其網站複製 Linux ZIP 下載連結。此連結不會被儲存。
 news-measured-views-title = { measured-heading }
 news-measured-views-body = 模型頁面在公制格線上從六個方向呈現模型，附上尺寸、推測的材質和重量；每個視圖下都有按鈕，可將那一面設為正面。代理程式也能透過 MCP 取得同一張圖。
+news-tidier-title = 更整潔的畫面
+news-tidier-body = 頂端列、素材詳細資料底部與已選取的素材列都各佔一行，其餘內容在 ⋯ 中。預覽會先顯示素材的縮圖，而不是空白框。
+news-take-stacks-title = 一個檔案的片段合為一個圖塊
+news-take-stacks-body = 當一個檔案包含許多動畫片段時，瀏覽時會顯示為一個圖塊並標出數量。可依名稱搜尋片段，或在詳細資料中選擇「全部顯示」。
 news-model-fronts-title = 從正面檢視模型
 news-model-fronts-body = 資料庫上方的按鈕會從設為正面的一側顯示每個模型，朝向不對的一眼就能看出。
 news-hoardignore-title = 將檔案排除在素材包之外

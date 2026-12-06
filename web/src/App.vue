@@ -186,6 +186,11 @@ function leavePack(name: string) {
   filters.q = leaveOut(filters.q, name, true)
   view.value = 'library'
 }
+/** Every take of a file: searching its name finds them, each on its own. */
+function showTakes(file: string) {
+  filters.q = file
+  view.value = 'library'
+}
 function setKind(kind: string) {
   filters.kind = filters.kind === kind ? '' : kind
 }
@@ -1526,6 +1531,7 @@ const commands = computed<Command[]>(() => {
         @color="findColor"
         @teach="teachFile(selected!)"
         @folder="(path) => openFolderOf(selected!, path)"
+        @clips="showTakes"
       />
       <PackPanel
         v-else-if="packShown && browsedPack"

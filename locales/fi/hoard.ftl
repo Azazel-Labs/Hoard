@@ -1053,6 +1053,7 @@ tile-triangles =
         [one] { $count } kolmio
        *[other] { $count } kolmiota
     }
+tile-takes = { $count } leikettä
 tile-label = { $name }, { $category }
 tile-label-detail = { $name }, { $category }, { $detail }
 tile-play = Toista { $name }
@@ -1997,6 +1998,8 @@ asset-file = Tiedosto
 asset-bytes = Tavut
 asset-source = Lähde
 asset-path = Polku
+asset-take-of = Yksi { $count } leikkeestä tiedostosta { $file }
+asset-take-show-all = Näytä kaikki
 asset-path-open-folder = Katso, mitä muuta kansiossa { $folder } on
 asset-download-maps =
     { $count ->
@@ -4135,6 +4138,10 @@ unreal-browser-link = Epicin ZIP-latauslinkki
 unreal-browser-help = Jos Epic vaatii selaintarkistuksen, kopioi Linuxin ZIP-latauslinkki sen verkkosivulta. Linkkiä ei tallenneta.
 news-measured-views-title = { measured-heading }
 news-measured-views-body = Mallin sivu näyttää sen kuudelta puolelta metrisen ruudukon päällä, kokonsa, arvatun materiaalin ja painon kera, ja jokaisen näkymän alla on painike, joka tekee siitä puolesta etupuolen. Agentit saavat saman kuvan MCP:n kautta.
+news-tidier-title = Siistimpi näkymä
+news-tidier-body = Yläpalkki, resurssin tietojen alaosa ja valittujen resurssien palkki mahtuvat kukin yhdelle riville, ja loput ovat ⋯-valikossa. Esikatselut avautuvat resurssin pikkukuvalla tyhjän laatikon sijaan.
+news-take-stacks-title = Tiedoston leikkeet yhdessä ruudussa
+news-take-stacks-body = Kun yhdessä tiedostossa on monta animaatioleikettä, selaus näyttää ne yhtenä ruutuna, jossa näkyy niiden määrä. Etsi leike nimellä tai valitse sen tiedoista Näytä kaikki.
 news-model-fronts-title = Mallit edestä
 news-model-fronts-body = Kirjaston yläpuolella oleva painike näyttää jokaisen mallin etupuoleksi asetetulta puolelta, joten väärin päin oleva erottuu.
 news-hoardignore-title = Jätä tiedostoja paketin ulkopuolelle

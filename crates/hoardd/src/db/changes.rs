@@ -170,7 +170,8 @@ pub(crate) fn watch(c: &mut Connection, pending: &Arc<Mutex<Pending>>) -> rusqli
 /// can't tell apart from what it doesn't keep (a thumbnail made, a rating). Whether an asset supports another depends
 /// on the asset its meta says it's owned by being there (a material's model), and on there being a take of it (an
 /// animation's): adding or removing either, or a take changing what it's of, changes what's kept of that one too.
-/// (Ids go as text, as the library compares them with its ids.) An archived pack's assets are all out of the library:
+/// Which of a file's takes is its first (see `search::LATER_TAKE`) depends on the others: one added, removed, moved
+/// or archived changes what's kept of each of them. (Ids go as text, as the library compares them with its ids.) An archived pack's assets are all out of the library:
 /// one archived, brought back, or added or removed archived changes what's kept of every one of them.
 const FACT_TRIGGERS: &str = "
     CREATE TEMP TRIGGER IF NOT EXISTS noted_assets_added AFTER INSERT ON main.assets
@@ -189,6 +190,21 @@ const FACT_TRIGGERS: &str = "
         OR json_extract(old.meta, '$.owned_by') IS NOT json_extract(new.meta, '$.owned_by')
       BEGIN SELECT hoard_fact(new.rowid, 0, CAST(json_extract(old.meta, '$.take_of') AS TEXT)),
                    hoard_fact(NULL, 0, CAST(json_extract(new.meta, '$.take_of') AS TEXT)); END;
+    CREATE TEMP TRIGGER IF NOT EXISTS noted_takes_added AFTER INSERT ON main.assets
+      WHEN json_extract(new.meta, '$.take_of') IS NOT NULL
+      BEGIN SELECT hoard_fact(t.rowid, 0, NULL) FROM main.assets t
+              WHERE json_extract(t.meta, '$.take_of') = json_extract(new.meta, '$.take_of'); END;
+    CREATE TEMP TRIGGER IF NOT EXISTS noted_takes_removed AFTER DELETE ON main.assets
+      WHEN json_extract(old.meta, '$.take_of') IS NOT NULL
+      BEGIN SELECT hoard_fact(t.rowid, 0, NULL) FROM main.assets t
+              WHERE json_extract(t.meta, '$.take_of') = json_extract(old.meta, '$.take_of'); END;
+    CREATE TEMP TRIGGER IF NOT EXISTS noted_takes_changed AFTER UPDATE OF path, archived_at, meta ON main.assets
+      WHEN (json_extract(old.meta, '$.take_of') IS NOT NULL OR json_extract(new.meta, '$.take_of') IS NOT NULL)
+        AND (old.path IS NOT new.path OR old.archived_at IS NOT new.archived_at
+             OR json_extract(old.meta, '$.take_of') IS NOT json_extract(new.meta, '$.take_of'))
+      BEGIN SELECT hoard_fact(t.rowid, 0, NULL) FROM main.assets t
+              WHERE json_extract(t.meta, '$.take_of') IN (json_extract(old.meta, '$.take_of'),
+                                                          json_extract(new.meta, '$.take_of')); END;
     CREATE TEMP TRIGGER IF NOT EXISTS noted_packs_added AFTER INSERT ON main.packs
       WHEN new.archived_at IS NOT NULL
       BEGIN SELECT hoard_noted('packs', NULL); END;

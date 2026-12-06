@@ -1077,6 +1077,7 @@ activity-percent = { $pct } %
 ## AssetTile.vue
 
 tile-triangles = { $count } troj.
+tile-takes = Klipů: { $count }
 tile-label = { $name }, { $category }
 tile-label-detail = { $name }, { $category }, { $detail }
 tile-play = Přehrát { $name }
@@ -2078,6 +2079,8 @@ asset-file = Soubor
 asset-bytes = Bajty
 asset-source = Zdroj
 asset-path = Cesta
+asset-take-of = Jeden z klipů ({ $count }) ze souboru { $file }
+asset-take-show-all = Zobrazit vše
 asset-path-open-folder = Co dalšího je ve složce { $folder }
 asset-download-maps =
     { $count ->
@@ -4331,6 +4334,10 @@ unreal-browser-link = Odkaz ke stažení ZIP od Epicu
 unreal-browser-help = Pokud Epic vyžaduje kontrolu v prohlížeči, zkopírujte z jeho webu odkaz ke stažení ZIP pro Linux. Odkaz se neukládá.
 news-measured-views-title = { measured-heading }
 news-measured-views-body = Stránka modelu ho ukazuje ze šesti stran nad metrickou mřížkou, s jeho velikostí, odhadnutým materiálem a hmotností a s tlačítkem pod každým pohledem, které z té strany udělá přední. Agenti dostanou stejný obrázek přes MCP.
+news-tidier-title = Přehlednější obrazovka
+news-tidier-body = Horní lišta, spodek detailů assetu i lišta vybraných assetů se vejdou každá na jeden řádek a zbytek je pod ⋯. Náhledy se otevírají s miniaturou assetu místo prázdného rámečku.
+news-take-stacks-title = Klipy jednoho souboru na jedné dlaždici
+news-take-stacks-body = Když jeden soubor obsahuje mnoho animačních klipů, procházení je ukáže jako jednu dlaždici s jejich počtem. Klip najdete hledáním jeho názvu nebo volbou Zobrazit vše v jeho detailech.
 news-model-fronts-title = Modely zepředu
 news-model-fronts-body = Tlačítko nad knihovnou ukáže každý model ze strany nastavené jako přední, takže ten otočený špatně hned vynikne.
 news-hoardignore-title = Vynechte soubory z balíčku

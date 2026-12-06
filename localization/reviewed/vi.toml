@@ -3170,6 +3170,14 @@ translation = "Những mục giống có:"
 source = "Turned down:"
 translation = "Đã từ chối:"
 
+[messages.asset-take-of]
+source = "One of { $count } clips from { $file }"
+translation = "Một trong { $count } đoạn từ { $file }"
+
+[messages.asset-take-show-all]
+source = "Show all"
+translation = "Hiện tất cả"
+
 [messages.asset-teach]
 source = "Teach Hoard this file"
 translation = "Dạy Hoard đọc tệp này"
@@ -8407,6 +8415,14 @@ translation = "Một thẻ tìm ra mọi thứ nằm dưới nó"
 source = "Take me there"
 translation = "Đưa tôi đến đó"
 
+[messages.news-take-stacks-body]
+source = "When one file holds many animation clips, browsing shows them as one tile with how many there are. Search for a clip by name, or pick Show all in its details."
+translation = "Khi một tệp có nhiều đoạn hoạt ảnh, lúc duyệt chúng hiện thành một ô kèm số lượng. Tìm một đoạn theo tên, hoặc chọn Hiện tất cả trong phần chi tiết của nó."
+
+[messages.news-take-stacks-title]
+source = "A file’s clips on one tile"
+translation = "Các đoạn của một tệp trên một ô"
+
 [messages.news-text-size-body]
 source = "Make the writing bigger or smaller and the page roomier or more compact, and pick what the tiles and the top bar show."
 translation = "Làm chữ to hơn hoặc nhỏ hơn, trang thoáng hơn hoặc gọn hơn, và chọn những gì các ô và thanh trên cùng hiển thị."
@@ -8422,6 +8438,14 @@ translation = "Sky, Mint, Apricot và Lemon gia nhập các chủ đề sáng, c
 [messages.news-themes-title]
 source = "Ten light and ten dark themes"
 translation = "Mười chủ đề sáng và mười chủ đề tối"
+
+[messages.news-tidier-body]
+source = "The top bar, the foot of an asset’s details and the bar for picked assets each fit on one row, with the rest under ⋯. Previews open on the asset’s thumbnail instead of an empty box."
+translation = "Thanh trên cùng, chân phần chi tiết của tài nguyên và thanh tài nguyên đã chọn đều vừa trên một hàng, phần còn lại nằm trong ⋯. Bản xem trước mở ra với hình thu nhỏ của tài nguyên thay vì một ô trống."
+
+[messages.news-tidier-title]
+source = "A tidier screen"
+translation = "Màn hình gọn gàng hơn"
 
 [messages.news-tiles-move-body]
 source = "Animations and animated pictures on the library tiles can play all the time, not only under the pointer."
@@ -13660,6 +13684,10 @@ translation = "Phát { $name }"
 [messages.tile-select]
 source = "Select { $name }"
 translation = "Chọn { $name }"
+
+[messages.tile-takes]
+source = "{ $count } clips"
+translation = "{ $count } đoạn"
 
 [messages.tile-triangles]
 source = "{ $count } tris"

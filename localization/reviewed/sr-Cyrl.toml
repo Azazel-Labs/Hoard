@@ -3337,6 +3337,14 @@ translation = "Слични имају:"
 source = "Turned down:"
 translation = "Одбијене:"
 
+[messages.asset-take-of]
+source = "One of { $count } clips from { $file }"
+translation = "Један од клипова из { $file } (укупно { $count })"
+
+[messages.asset-take-show-all]
+source = "Show all"
+translation = "Прикажи све"
+
 [messages.asset-teach]
 source = "Teach Hoard this file"
 translation = "Научи Hoard ову датотеку"
@@ -8678,6 +8686,14 @@ translation = "Ознака проналази све испод себе"
 source = "Take me there"
 translation = "Води ме тамо"
 
+[messages.news-take-stacks-body]
+source = "When one file holds many animation clips, browsing shows them as one tile with how many there are. Search for a clip by name, or pick Show all in its details."
+translation = "Када једна датотека садржи много анимационих клипова, прегледање их приказује као једну плочицу са њиховим бројем. Потражите клип по имену или изаберите Прикажи све у његовим детаљима."
+
+[messages.news-take-stacks-title]
+source = "A file’s clips on one tile"
+translation = "Клипови једне датотеке на једној плочици"
+
 [messages.news-text-size-body]
 source = "Make the writing bigger or smaller and the page roomier or more compact, and pick what the tiles and the top bar show."
 translation = "Повећајте или смањите слова, учините страницу пространијом или збијенијом и изаберите шта приказују плочице и горња трака."
@@ -8693,6 +8709,14 @@ translation = "Светлим темама придружују се Sky, Mint, 
 [messages.news-themes-title]
 source = "Ten light and ten dark themes"
 translation = "Десет светлих и десет тамних тема"
+
+[messages.news-tidier-body]
+source = "The top bar, the foot of an asset’s details and the bar for picked assets each fit on one row, with the rest under ⋯. Previews open on the asset’s thumbnail instead of an empty box."
+translation = "Горња трака, дно детаља ресурса и трака изабраних ресурса стају свака у један ред, а остало је под ⋯. Прегледи се отварају са сличицом ресурса уместо празног оквира."
+
+[messages.news-tidier-title]
+source = "A tidier screen"
+translation = "Уреднији екран"
 
 [messages.news-tiles-move-body]
 source = "Animations and animated pictures on the library tiles can play all the time, not only under the pointer."
@@ -14096,6 +14120,10 @@ translation = "Пусти { $name }"
 [messages.tile-select]
 source = "Select { $name }"
 translation = "Изабери { $name }"
+
+[messages.tile-takes]
+source = "{ $count } clips"
+translation = "Клипова: { $count }"
 
 [messages.tile-triangles]
 source = "{ $count } tris"

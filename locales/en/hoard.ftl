@@ -1153,6 +1153,8 @@ activity-percent = { $pct }%
 
 # A model's triangle count, under its tile.
 tile-triangles = { $count } tris
+# A tile standing for every clip of a file that holds many (always two or more), under its name.
+tile-takes = { $count } clips
 # Screen-reader name of a tile: the asset's name, its category (or kind) and, in the next one, its size or length.
 tile-label = { $name }, { $category }
 tile-label-detail = { $name }, { $category }, { $detail }
@@ -2183,6 +2185,9 @@ asset-file = File
 asset-bytes = Bytes
 asset-source = Source
 asset-path = Path
+# Under the name of one clip of a file that holds many; then a button that searches for all of them.
+asset-take-of = One of { $count } clips from { $file }
+asset-take-show-all = Show all
 # The tooltip of a folder in the asset's path, which opens that folder of its pack.
 asset-path-open-folder = See what else is in { $folder }
 asset-download-maps =
@@ -4546,6 +4551,10 @@ unreal-browser-link = Epic ZIP download link
 unreal-browser-help = If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved.
 news-measured-views-title = { measured-heading }
 news-measured-views-body = A model’s page shows it from six sides over a metric grid, with its size, a guessed material and weight, and a button under each view to make that side its front. Agents get the same picture over MCP.
+news-tidier-title = A tidier screen
+news-tidier-body = The top bar, the foot of an asset’s details and the bar for picked assets each fit on one row, with the rest under ⋯. Previews open on the asset’s thumbnail instead of an empty box.
+news-take-stacks-title = A file’s clips on one tile
+news-take-stacks-body = When one file holds many animation clips, browsing shows them as one tile with how many there are. Search for a clip by name, or pick Show all in its details.
 news-model-fronts-title = See models from the front
 news-model-fronts-body = A button above the library shows every model from the side set as its front, so one facing the wrong way stands out.
 news-hoardignore-title = Leave files out of a pack

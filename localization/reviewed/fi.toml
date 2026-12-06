@@ -3306,6 +3306,14 @@ translation = "Samankaltaisilla on:"
 source = "Turned down:"
 translation = "Hylätyt:"
 
+[messages.asset-take-of]
+source = "One of { $count } clips from { $file }"
+translation = "Yksi { $count } leikkeestä tiedostosta { $file }"
+
+[messages.asset-take-show-all]
+source = "Show all"
+translation = "Näytä kaikki"
+
 [messages.asset-teach]
 source = "Teach Hoard this file"
 translation = "Opeta Hoardille tämä tiedosto"
@@ -8639,6 +8647,14 @@ translation = "Tunniste löytää kaiken alaisensa"
 source = "Take me there"
 translation = "Vie minut sinne"
 
+[messages.news-take-stacks-body]
+source = "When one file holds many animation clips, browsing shows them as one tile with how many there are. Search for a clip by name, or pick Show all in its details."
+translation = "Kun yhdessä tiedostossa on monta animaatioleikettä, selaus näyttää ne yhtenä ruutuna, jossa näkyy niiden määrä. Etsi leike nimellä tai valitse sen tiedoista Näytä kaikki."
+
+[messages.news-take-stacks-title]
+source = "A file’s clips on one tile"
+translation = "Tiedoston leikkeet yhdessä ruudussa"
+
 [messages.news-text-size-body]
 source = "Make the writing bigger or smaller and the page roomier or more compact, and pick what the tiles and the top bar show."
 translation = "Suurenna tai pienennä tekstiä, tee sivusta väljempi tai tiiviimpi ja valitse, mitä ruudut ja yläpalkki näyttävät."
@@ -8654,6 +8670,14 @@ translation = "Taivas, Minttu, Aprikoosi ja Sitruuna liittyvät vaaleisiin teemo
 [messages.news-themes-title]
 source = "Ten light and ten dark themes"
 translation = "Kymmenen vaaleaa ja kymmenen tummaa teemaa"
+
+[messages.news-tidier-body]
+source = "The top bar, the foot of an asset’s details and the bar for picked assets each fit on one row, with the rest under ⋯. Previews open on the asset’s thumbnail instead of an empty box."
+translation = "Yläpalkki, resurssin tietojen alaosa ja valittujen resurssien palkki mahtuvat kukin yhdelle riville, ja loput ovat ⋯-valikossa. Esikatselut avautuvat resurssin pikkukuvalla tyhjän laatikon sijaan."
+
+[messages.news-tidier-title]
+source = "A tidier screen"
+translation = "Siistimpi näkymä"
 
 [messages.news-tiles-move-body]
 source = "Animations and animated pictures on the library tiles can play all the time, not only under the pointer."
@@ -14019,6 +14043,10 @@ translation = "Toista { $name }"
 [messages.tile-select]
 source = "Select { $name }"
 translation = "Valitse { $name }"
+
+[messages.tile-takes]
+source = "{ $count } clips"
+translation = "{ $count } leikettä"
 
 [messages.tile-triangles]
 source = "{ $count } tris"

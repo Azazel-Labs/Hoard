@@ -3302,6 +3302,14 @@ translation = "Quelli simili hanno:"
 source = "Turned down:"
 translation = "Rifiutati:"
 
+[messages.asset-take-of]
+source = "One of { $count } clips from { $file }"
+translation = "Una di { $count } clip da { $file }"
+
+[messages.asset-take-show-all]
+source = "Show all"
+translation = "Mostra tutte"
+
 [messages.asset-teach]
 source = "Teach Hoard this file"
 translation = "Insegna questo file a Hoard"
@@ -8623,6 +8631,14 @@ translation = "Un tag trova tutto ciò che sta sotto"
 source = "Take me there"
 translation = "Portami lì"
 
+[messages.news-take-stacks-body]
+source = "When one file holds many animation clips, browsing shows them as one tile with how many there are. Search for a clip by name, or pick Show all in its details."
+translation = "Quando un file contiene molte clip di animazione, la navigazione le mostra come un solo riquadro con il loro numero. Cerca una clip per nome o scegli Mostra tutte nei suoi dettagli."
+
+[messages.news-take-stacks-title]
+source = "A file’s clips on one tile"
+translation = "Le clip di un file su un solo riquadro"
+
 [messages.news-text-size-body]
 source = "Make the writing bigger or smaller and the page roomier or more compact, and pick what the tiles and the top bar show."
 translation = "Ingrandisci o rimpicciolisci il testo, rendi la pagina più ariosa o più compatta e scegli cosa mostrano i riquadri e la barra superiore."
@@ -8638,6 +8654,14 @@ translation = "Cielo, Menta, Albicocca e Limone si aggiungono ai temi chiari, Me
 [messages.news-themes-title]
 source = "Ten light and ten dark themes"
 translation = "Dieci temi chiari e dieci scuri"
+
+[messages.news-tidier-body]
+source = "The top bar, the foot of an asset’s details and the bar for picked assets each fit on one row, with the rest under ⋯. Previews open on the asset’s thumbnail instead of an empty box."
+translation = "La barra in alto, il fondo dei dettagli di un asset e la barra degli asset scelti stanno ciascuna su una riga, con il resto sotto ⋯. Le anteprime si aprono sulla miniatura dell’asset invece che su un riquadro vuoto."
+
+[messages.news-tidier-title]
+source = "A tidier screen"
+translation = "Una schermata più ordinata"
 
 [messages.news-tiles-move-body]
 source = "Animations and animated pictures on the library tiles can play all the time, not only under the pointer."
@@ -13958,6 +13982,10 @@ translation = "Riproduci { $name }"
 [messages.tile-select]
 source = "Select { $name }"
 translation = "Seleziona { $name }"
+
+[messages.tile-takes]
+source = "{ $count } clips"
+translation = "{ $count } clip"
 
 [messages.tile-triangles]
 source = "{ $count } tris"

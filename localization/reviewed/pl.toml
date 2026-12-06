@@ -3384,6 +3384,14 @@ translation = "Podobne mają:"
 source = "Turned down:"
 translation = "Odrzucone:"
 
+[messages.asset-take-of]
+source = "One of { $count } clips from { $file }"
+translation = "Jeden z klipów ({ $count }) z pliku { $file }"
+
+[messages.asset-take-show-all]
+source = "Show all"
+translation = "Pokaż wszystkie"
+
 [messages.asset-teach]
 source = "Teach Hoard this file"
 translation = "Naucz Hoard tego pliku"
@@ -8773,6 +8781,14 @@ translation = "Tag znajduje wszystko, co pod nim"
 source = "Take me there"
 translation = "Przejdź tam"
 
+[messages.news-take-stacks-body]
+source = "When one file holds many animation clips, browsing shows them as one tile with how many there are. Search for a clip by name, or pick Show all in its details."
+translation = "Gdy jeden plik zawiera wiele klipów animacji, przeglądanie pokazuje je jako jeden kafelek z ich liczbą. Wyszukaj klip po nazwie albo wybierz Pokaż wszystkie w jego szczegółach."
+
+[messages.news-take-stacks-title]
+source = "A file’s clips on one tile"
+translation = "Klipy jednego pliku na jednym kafelku"
+
 [messages.news-text-size-body]
 source = "Make the writing bigger or smaller and the page roomier or more compact, and pick what the tiles and the top bar show."
 translation = "Powiększ lub pomniejsz tekst, zrób stronę przestronniejszą lub bardziej zwartą i wybierz, co pokazują kafelki i górny pasek."
@@ -8788,6 +8804,14 @@ translation = "Do jasnych motywów dołączają Niebo, Mięta, Morela i Cytryna,
 [messages.news-themes-title]
 source = "Ten light and ten dark themes"
 translation = "Dziesięć jasnych i dziesięć ciemnych motywów"
+
+[messages.news-tidier-body]
+source = "The top bar, the foot of an asset’s details and the bar for picked assets each fit on one row, with the rest under ⋯. Previews open on the asset’s thumbnail instead of an empty box."
+translation = "Górny pasek, dół szczegółów zasobu i pasek wybranych zasobów mieszczą się każdy w jednym wierszu, a reszta jest pod ⋯. Podglądy otwierają się z miniaturą zasobu zamiast pustego pola."
+
+[messages.news-tidier-title]
+source = "A tidier screen"
+translation = "Bardziej uporządkowany ekran"
 
 [messages.news-tiles-move-body]
 source = "Animations and animated pictures on the library tiles can play all the time, not only under the pointer."
@@ -14244,6 +14268,10 @@ translation = "Odtwórz { $name }"
 [messages.tile-select]
 source = "Select { $name }"
 translation = "Zaznacz { $name }"
+
+[messages.tile-takes]
+source = "{ $count } clips"
+translation = "Klipy: { $count }"
 
 [messages.tile-triangles]
 source = "{ $count } tris"

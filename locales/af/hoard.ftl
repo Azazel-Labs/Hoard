@@ -1029,6 +1029,7 @@ activity-percent = { $pct }%
 ## AssetTile.vue
 
 tile-triangles = { $count } driehoeke
+tile-takes = { $count } grepe
 tile-label = { $name }, { $category }
 tile-label-detail = { $name }, { $category }, { $detail }
 tile-play = Speel { $name }
@@ -1943,6 +1944,8 @@ asset-file = Lêer
 asset-bytes = Grepe
 asset-source = Bron
 asset-path = Pad
+asset-take-of = Een van { $count } grepe uit { $file }
+asset-take-show-all = Wys almal
 asset-path-open-folder = Sien wat nog in { $folder } is
 asset-download-maps =
     { $count ->
@@ -4043,6 +4046,10 @@ unreal-browser-link = Epic ZIP-aflaaiskakel
 unreal-browser-help = As Epic ’n blaaierkontrole vereis, kopieer die Linux ZIP-aflaaiskakel vanaf sy webwerf. Die skakel word nie gestoor nie.
 news-measured-views-title = { measured-heading }
 news-measured-views-body = ’n Model se bladsy wys dit van ses kante oor ’n metrieke rooster, met sy grootte, ’n geraaide materiaal en gewig, en ’n knoppie onder elke aansig om daardie kant die voorkant te maak. Agente kry dieselfde prent oor MCP.
+news-tidier-title = ’n Netter skerm
+news-tidier-body = Die boonste balk, die onderkant van ’n bate se besonderhede en die balk vir gekose bates pas elk op een ry, met die res onder ⋯. Voorskoue begin met die bate se duimnael in plaas van ’n leë blok.
+news-take-stacks-title = ’n Lêer se grepe op een teël
+news-take-stacks-body = As een lêer baie animasiegrepe bevat, wys blaai hulle as een teël met hoeveel daar is. Soek ’n greep op sy naam, of kies Wys almal in sy besonderhede.
 news-model-fronts-title = Sien modelle van voor
 news-model-fronts-body = ’n Knoppie bo die biblioteek wys elke model van die kant wat as sy voorkant gestel is, sodat een wat verkeerd kyk, uitstaan.
 news-hoardignore-title = Laat lêers uit ’n pak weg

@@ -51,6 +51,8 @@ export interface Asset {
   has_motion?: boolean
   /** An animation's length in seconds: its longest clip that isn't a pose. */
   clip_secs?: number
+  /** For one take of a file of many, how many takes the file has, it among them (see `takes.ts`). */
+  takes?: number
   meta: Record<string, unknown>
   tags: Tag[]
   created_at: string

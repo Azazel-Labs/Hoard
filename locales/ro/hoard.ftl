@@ -1079,6 +1079,7 @@ activity-percent = { $pct }%
 ## AssetTile.vue
 
 tile-triangles = { $count } tri
+tile-takes = Clipuri: { $count }
 tile-label = { $name }, { $category }
 tile-label-detail = { $name }, { $category }, { $detail }
 tile-play = Redați { $name }
@@ -2090,6 +2091,8 @@ asset-file = Fișier
 asset-bytes = Octeți
 asset-source = Sursă
 asset-path = Cale
+asset-take-of = Unul dintre clipurile ({ $count }) din { $file }
+asset-take-show-all = Arată toate
 asset-path-open-folder = Vezi ce mai e în { $folder }
 asset-download-maps =
     { $count ->
@@ -4307,6 +4310,10 @@ unreal-browser-link = Link de descărcare ZIP Epic
 unreal-browser-help = Dacă Epic solicită o verificare în browser, copiază linkul de descărcare ZIP pentru Linux de pe site-ul său. Linkul nu este salvat.
 news-measured-views-title = { measured-heading }
 news-measured-views-body = Pagina unui model îl arată din șase părți peste o grilă metrică, cu dimensiunea, un material și o greutate estimate și, sub fiecare vedere, un buton care face din acea parte fața. Agenții primesc aceeași imagine prin MCP.
+news-tidier-title = Un ecran mai ordonat
+news-tidier-body = Bara de sus, partea de jos a detaliilor unei resurse și bara resurselor alese încap fiecare pe un rând, restul fiind sub ⋯. Previzualizările se deschid cu miniatura resursei în loc de o casetă goală.
+news-take-stacks-title = Clipurile unui fișier pe o singură placă
+news-take-stacks-body = Când un fișier conține multe clipuri de animație, navigarea le arată ca o singură placă, cu numărul lor. Căutați un clip după nume sau alegeți Arată toate în detaliile lui.
 news-model-fronts-title = Vezi modelele din față
 news-model-fronts-body = Un buton deasupra bibliotecii arată fiecare model din partea setată ca față, așa că cel întors greșit iese în evidență.
 news-hoardignore-title = Lasă fișiere în afara unui pachet

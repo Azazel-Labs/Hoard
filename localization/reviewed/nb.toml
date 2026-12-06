@@ -3302,6 +3302,14 @@ translation = "Lignende har:"
 source = "Turned down:"
 translation = "Avvist:"
 
+[messages.asset-take-of]
+source = "One of { $count } clips from { $file }"
+translation = "Ett av { $count } klipp fra { $file }"
+
+[messages.asset-take-show-all]
+source = "Show all"
+translation = "Vis alle"
+
 [messages.asset-teach]
 source = "Teach Hoard this file"
 translation = "Lær Hoard denne filen"
@@ -8616,6 +8624,14 @@ translation = "En etikett finner alt under seg"
 source = "Take me there"
 translation = "Ta meg dit"
 
+[messages.news-take-stacks-body]
+source = "When one file holds many animation clips, browsing shows them as one tile with how many there are. Search for a clip by name, or pick Show all in its details."
+translation = "Når én fil har mange animasjonsklipp, viser blaingen dem som én flis med antallet. Søk etter et klipp med navnet, eller velg Vis alle i detaljene."
+
+[messages.news-take-stacks-title]
+source = "A file’s clips on one tile"
+translation = "En fils klipp på én flis"
+
 [messages.news-text-size-body]
 source = "Make the writing bigger or smaller and the page roomier or more compact, and pick what the tiles and the top bar show."
 translation = "Gjør skriften større eller mindre og siden luftigere eller mer kompakt, og velg hva flisene og topplinjen viser."
@@ -8631,6 +8647,14 @@ translation = "Himmel, Mynte, Aprikos og Sitron slutter seg til de lyse temaene 
 [messages.news-themes-title]
 source = "Ten light and ten dark themes"
 translation = "Ti lyse og ti mørke temaer"
+
+[messages.news-tidier-body]
+source = "The top bar, the foot of an asset’s details and the bar for picked assets each fit on one row, with the rest under ⋯. Previews open on the asset’s thumbnail instead of an empty box."
+translation = "Topplinjen, bunnen av en ressurs’ detaljer og linjen for valgte ressurser får plass på én rad hver, med resten under ⋯. Forhåndsvisninger åpner med ressursens miniatyrbilde i stedet for en tom boks."
+
+[messages.news-tidier-title]
+source = "A tidier screen"
+translation = "En ryddigere skjerm"
 
 [messages.news-tiles-move-body]
 source = "Animations and animated pictures on the library tiles can play all the time, not only under the pointer."
@@ -13948,6 +13972,10 @@ translation = "Spill av { $name }"
 [messages.tile-select]
 source = "Select { $name }"
 translation = "Velg { $name }"
+
+[messages.tile-takes]
+source = "{ $count } clips"
+translation = "{ $count } klipp"
 
 [messages.tile-triangles]
 source = "{ $count } tris"

@@ -334,7 +334,7 @@ fn build_filter(q: &SearchQuery, include_kind: bool, look: Option<&LookRank>, tr
         f.params.extend(std::iter::once(tag).chain(under).map(|t| SqlValue::Text(t.clone())));
     }
     if q.hide_supporting {
-        f.clauses.push(format!("NOT {SUPPORTING}"));
+        f.clauses.push(format!("NOT {}", hidden_sql(q)));
     }
     if let Some(reviewed) = q.reviewed {
         f.clauses.push(if reviewed { "a.reviewed_at IS NOT NULL" } else { "a.reviewed_at IS NULL" }.to_owned());
@@ -420,7 +420,7 @@ fn count(
         }
         None => "''",
     };
-    let supporting = if q.hide_supporting { SUPPORTING } else { "0" };
+    let supporting = if q.hide_supporting { hidden_sql(q) } else { "0".to_owned() };
     params.extend(w.params.iter().cloned());
     // Tallied here as they come rather than grouped in SQL, which put every asset found in order first: most of the
     // time counting a quarter of a million took. Those in the total are what the search finds, whose tags the sidebar
@@ -506,7 +506,7 @@ fn rank_and_count(
     tree: &Tree,
 ) -> Result<(Vec<i64>, Counts)> {
     let w = wide_filter(q, None, tree);
-    let supporting = if q.hide_supporting { SUPPORTING } else { "0" };
+    let supporting = if q.hide_supporting { hidden_sql(q) } else { "0".to_owned() };
     let mut stmt = conn.prepare(&format!(
         "SELECT a.rowid, a.kind, {supporting} FROM assets a {blobs} {} {} ORDER BY {order}",
         w.join,
@@ -556,6 +556,18 @@ pub(crate) const LIVE: &str =
 pub(crate) const SUPPORTING: &str = "(a.supports
      OR (a.ext = 'material' AND EXISTS (SELECT 1 FROM assets o WHERE o.id = json_extract(a.meta, '$.owned_by')))
      OR (a.kind = 'animation' AND EXISTS (SELECT 1 FROM assets t WHERE json_extract(t.meta, '$.take_of') = +a.id)))";
+
+/// A take that isn't the first of its file's (by path): browsing with supporting files hidden shows a file's takes as
+/// that first one, which says how many there are, rather than a tile for each (a rover's nine clips, each the whole
+/// rover). Searching words still finds each, named for its clip.
+pub(crate) const LATER_TAKE: &str = "(json_extract(a.meta, '$.take_of') IS NOT NULL AND EXISTS (SELECT 1 FROM assets t
+     WHERE json_extract(t.meta, '$.take_of') = json_extract(a.meta, '$.take_of') AND t.path < a.path
+       AND t.archived_at IS NULL))";
+
+/// What hiding supporting files leaves out of this search: [`SUPPORTING`], and browsing (no words), [`LATER_TAKE`].
+fn hidden_sql(q: &SearchQuery) -> String {
+    if fts_query_of(q).is_some() { SUPPORTING.to_owned() } else { format!("({SUPPORTING} OR {LATER_TAKE})") }
+}
 
 impl Filter {
     fn where_sql(&self) -> String {

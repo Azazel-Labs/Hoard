@@ -3314,6 +3314,14 @@ translation = "Παρόμοια έχουν:"
 source = "Turned down:"
 translation = "Απορρίφθηκαν:"
 
+[messages.asset-take-of]
+source = "One of { $count } clips from { $file }"
+translation = "Ένα από { $count } κλιπ από το { $file }"
+
+[messages.asset-take-show-all]
+source = "Show all"
+translation = "Εμφάνιση όλων"
+
 [messages.asset-teach]
 source = "Teach Hoard this file"
 translation = "Μάθετε στο Hoard αυτό το αρχείο"
@@ -8657,6 +8665,14 @@ translation = "Μια ετικέτα βρίσκει ό,τι είναι κάτω 
 source = "Take me there"
 translation = "Μετάβαση εκεί"
 
+[messages.news-take-stacks-body]
+source = "When one file holds many animation clips, browsing shows them as one tile with how many there are. Search for a clip by name, or pick Show all in its details."
+translation = "Όταν ένα αρχείο έχει πολλά κλιπ animation, η περιήγηση τα δείχνει ως ένα πλακίδιο με το πλήθος τους. Αναζητήστε ένα κλιπ με το όνομά του ή επιλέξτε «Εμφάνιση όλων» στις λεπτομέρειές του."
+
+[messages.news-take-stacks-title]
+source = "A file’s clips on one tile"
+translation = "Τα κλιπ ενός αρχείου σε ένα πλακίδιο"
+
 [messages.news-text-size-body]
 source = "Make the writing bigger or smaller and the page roomier or more compact, and pick what the tiles and the top bar show."
 translation = "Κάντε τα γράμματα μεγαλύτερα ή μικρότερα και τη σελίδα πιο ευρύχωρη ή πιο συμπαγή, και επιλέξτε τι δείχνουν τα πλακίδια και η επάνω γραμμή."
@@ -8672,6 +8688,14 @@ translation = "Τα Ουρανός, Μέντα, Βερίκοκο και Λεμό
 [messages.news-themes-title]
 source = "Ten light and ten dark themes"
 translation = "Δέκα φωτεινά και δέκα σκοτεινά θέματα"
+
+[messages.news-tidier-body]
+source = "The top bar, the foot of an asset’s details and the bar for picked assets each fit on one row, with the rest under ⋯. Previews open on the asset’s thumbnail instead of an empty box."
+translation = "Η πάνω γραμμή, το κάτω μέρος των λεπτομερειών ενός στοιχείου και η γραμμή των επιλεγμένων στοιχείων χωρούν η καθεμία σε μία σειρά, με τα υπόλοιπα κάτω από το ⋯. Οι προεπισκοπήσεις ανοίγουν με τη μικρογραφία του στοιχείου αντί για ένα άδειο πλαίσιο."
+
+[messages.news-tidier-title]
+source = "A tidier screen"
+translation = "Πιο τακτοποιημένη οθόνη"
 
 [messages.news-tiles-move-body]
 source = "Animations and animated pictures on the library tiles can play all the time, not only under the pointer."
@@ -14025,6 +14049,10 @@ translation = "Αναπαραγωγή: { $name }"
 [messages.tile-select]
 source = "Select { $name }"
 translation = "Επιλογή: { $name }"
+
+[messages.tile-takes]
+source = "{ $count } clips"
+translation = "{ $count } κλιπ"
 
 [messages.tile-triangles]
 source = "{ $count } tris"

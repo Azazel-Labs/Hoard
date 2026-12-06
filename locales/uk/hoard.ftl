@@ -1118,6 +1118,7 @@ tile-triangles =
         [many] { $count } трикутників
        *[other] { $count } трикутника
     }
+tile-takes = Кліпів: { $count }
 tile-label = { $name }, { $category }
 tile-label-detail = { $name }, { $category }, { $detail }
 tile-play = Відтворити { $name }
@@ -2165,6 +2166,8 @@ asset-file = Файл
 asset-bytes = Байти
 asset-source = Джерело
 asset-path = Шлях
+asset-take-of = Один із кліпів файлу { $file } (усього { $count })
+asset-take-show-all = Показати всі
 asset-path-open-folder = Що ще лежить у { $folder }
 asset-download-maps =
     { $count ->
@@ -4435,6 +4438,10 @@ unreal-browser-link = Посилання на ZIP-файл Epic
 unreal-browser-help = Якщо Epic вимагає перевірку в браузері, скопіюйте посилання на ZIP-файл для Linux із сайту Epic. Посилання не зберігається.
 news-measured-views-title = { measured-heading }
 news-measured-views-body = Сторінка моделі показує її з шести боків над метричною сіткою, з розміром, імовірним матеріалом і вагою, а під кожним видом є кнопка, що робить цей бік переднім. Агенти отримують ту саму картинку через MCP.
+news-tidier-title = Охайніший екран
+news-tidier-body = Верхня панель, низ відомостей про ресурс і панель вибраних ресурсів уміщуються кожна в один рядок, а решта — під ⋯. Попередні перегляди відкриваються з мініатюрою ресурсу, а не з порожньою рамкою.
+news-take-stacks-title = Кліпи одного файлу на одній плитці
+news-take-stacks-body = Якщо в одному файлі багато кліпів анімації, під час перегляду вони показані однією плиткою з їхньою кількістю. Знайдіть кліп за назвою або виберіть «Показати всі» в його відомостях.
 news-model-fronts-title = Моделі спереду
 news-model-fronts-body = Кнопка над бібліотекою показує кожну модель з боку, заданого як перед, тож повернута не туди одразу помітна.
 news-hoardignore-title = Виключайте файли з пакета

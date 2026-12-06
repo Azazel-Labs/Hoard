@@ -3173,6 +3173,14 @@ translation = "รายการที่คล้ายกันมี:"
 source = "Turned down:"
 translation = "ที่ปฏิเสธไว้:"
 
+[messages.asset-take-of]
+source = "One of { $count } clips from { $file }"
+translation = "หนึ่งใน { $count } คลิปจาก { $file }"
+
+[messages.asset-take-show-all]
+source = "Show all"
+translation = "แสดงทั้งหมด"
+
 [messages.asset-teach]
 source = "Teach Hoard this file"
 translation = "สอนให้ Hoard รู้จักไฟล์นี้"
@@ -8410,6 +8418,14 @@ translation = "แท็กเดียวค้นเจอทุกอย่�
 source = "Take me there"
 translation = "พาไปที่นั่น"
 
+[messages.news-take-stacks-body]
+source = "When one file holds many animation clips, browsing shows them as one tile with how many there are. Search for a clip by name, or pick Show all in its details."
+translation = "เมื่อไฟล์หนึ่งมีคลิปแอนิเมชันจำนวนมาก การเรียกดูจะแสดงเป็นไทล์เดียวพร้อมจำนวนคลิป ค้นหาคลิปด้วยชื่อ หรือเลือก แสดงทั้งหมด ในรายละเอียดของคลิป"
+
+[messages.news-take-stacks-title]
+source = "A file’s clips on one tile"
+translation = "คลิปของไฟล์เดียวในไทล์เดียว"
+
 [messages.news-text-size-body]
 source = "Make the writing bigger or smaller and the page roomier or more compact, and pick what the tiles and the top bar show."
 translation = "ปรับตัวหนังสือให้ใหญ่ขึ้นหรือเล็กลง ปรับหน้าให้โปร่งขึ้นหรือกะทัดรัดขึ้น และเลือกสิ่งที่ไทล์และแถบด้านบนแสดง"
@@ -8425,6 +8441,14 @@ translation = "Sky, Mint, Apricot และ Lemon มาร่วมกับธ
 [messages.news-themes-title]
 source = "Ten light and ten dark themes"
 translation = "ธีมสว่างสิบแบบและธีมมืดสิบแบบ"
+
+[messages.news-tidier-body]
+source = "The top bar, the foot of an asset’s details and the bar for picked assets each fit on one row, with the rest under ⋯. Previews open on the asset’s thumbnail instead of an empty box."
+translation = "แถบด้านบน ส่วนท้ายของรายละเอียดแอสเซ็ต และแถบแอสเซ็ตที่เลือก แต่ละอย่างอยู่ในแถวเดียว ส่วนที่เหลืออยู่ใต้ ⋯ ตัวอย่างจะเปิดด้วยภาพย่อของแอสเซ็ตแทนกล่องว่าง"
+
+[messages.news-tidier-title]
+source = "A tidier screen"
+translation = "หน้าจอที่เป็นระเบียบขึ้น"
 
 [messages.news-tiles-move-body]
 source = "Animations and animated pictures on the library tiles can play all the time, not only under the pointer."
@@ -13663,6 +13687,10 @@ translation = "เล่น { $name }"
 [messages.tile-select]
 source = "Select { $name }"
 translation = "เลือก { $name }"
+
+[messages.tile-takes]
+source = "{ $count } clips"
+translation = "{ $count } คลิป"
 
 [messages.tile-triangles]
 source = "{ $count } tris"

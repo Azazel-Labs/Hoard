@@ -961,6 +961,7 @@ activity-percent = { $pct }%
 ## Ô tài nguyên
 
 tile-triangles = { $count } tam giác
+tile-takes = { $count } đoạn
 tile-label = { $name }, { $category }
 tile-label-detail = { $name }, { $category }, { $detail }
 tile-play = Phát { $name }
@@ -1768,6 +1769,8 @@ asset-file = Tệp
 asset-bytes = Byte
 asset-source = Nguồn
 asset-path = Đường dẫn
+asset-take-of = Một trong { $count } đoạn từ { $file }
+asset-take-show-all = Hiện tất cả
 asset-path-open-folder = Xem còn gì khác trong { $folder }
 asset-download-maps = Tải xuống cả { $count } map
 asset-download-linked = Tải xuống cùng { $count } tệp liên kết
@@ -3752,6 +3755,10 @@ unreal-browser-link = Liên kết tải ZIP của Epic
 unreal-browser-help = Nếu Epic yêu cầu kiểm tra trình duyệt, hãy sao chép liên kết tải ZIP cho Linux từ trang web của Epic. Liên kết không được lưu.
 news-measured-views-title = { measured-heading }
 news-measured-views-body = Trang của một mô hình hiển thị nó từ sáu phía trên lưới mét, kèm kích thước, chất liệu và cân nặng ước đoán, cùng một nút dưới mỗi hình chiếu để đặt phía đó làm mặt trước. Agent nhận được cùng hình ảnh qua MCP.
+news-tidier-title = Màn hình gọn gàng hơn
+news-tidier-body = Thanh trên cùng, chân phần chi tiết của tài nguyên và thanh tài nguyên đã chọn đều vừa trên một hàng, phần còn lại nằm trong ⋯. Bản xem trước mở ra với hình thu nhỏ của tài nguyên thay vì một ô trống.
+news-take-stacks-title = Các đoạn của một tệp trên một ô
+news-take-stacks-body = Khi một tệp có nhiều đoạn hoạt ảnh, lúc duyệt chúng hiện thành một ô kèm số lượng. Tìm một đoạn theo tên, hoặc chọn Hiện tất cả trong phần chi tiết của nó.
 news-model-fronts-title = Xem mô hình từ phía trước
 news-model-fronts-body = Nút phía trên thư viện hiển thị mọi mô hình từ phía được đặt làm mặt trước, nên mô hình nào quay sai hướng sẽ nổi bật.
 news-hoardignore-title = Bỏ tệp ra khỏi gói

@@ -34,6 +34,16 @@ const settingsCrumb = (page: () => string) => () => [t('settings-title'), page()
  *  Take things off the end once they're well past NEW_FOR_DAYS. */
 export const NEWS: NewThing[] = [
   {
+    id: 'take-stacks', date: '2026-12-06', where: { library: { kind: 'animation' } },
+    title: () => t('news-take-stacks-title'), body: () => t('news-take-stacks-body'),
+    crumb: () => [t('app-library')],
+  },
+  {
+    id: 'tidier-screen', date: '2026-12-06', where: { library: {} },
+    title: () => t('news-tidier-title'), body: () => t('news-tidier-body'),
+    crumb: () => [t('app-library')],
+  },
+  {
     id: 'measured-views', date: '2026-12-05', where: { library: { kind: 'model' } },
     title: () => t('news-measured-views-title'), body: () => t('news-measured-views-body'),
     crumb: () => [t('app-library')],

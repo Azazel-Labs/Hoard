@@ -1037,6 +1037,7 @@ activity-percent = { $pct }%
 ## AssetTile.vue
 
 tile-triangles = { $count } tri
+tile-takes = { $count } clip
 tile-label = { $name }, { $category }
 tile-label-detail = { $name }, { $category }, { $detail }
 tile-play = Riproduci { $name }
@@ -1957,6 +1958,8 @@ asset-file = File
 asset-bytes = Byte
 asset-source = Origine
 asset-path = Percorso
+asset-take-of = Una di { $count } clip da { $file }
+asset-take-show-all = Mostra tutte
 asset-path-open-folder = Vedi cos’altro c’è in { $folder }
 asset-download-maps =
     { $count ->
@@ -4062,6 +4065,10 @@ unreal-browser-link = Link di download ZIP di Epic
 unreal-browser-help = Se Epic richiede una verifica nel browser, copia il link di download dello ZIP per Linux dal suo sito. Il link non viene salvato.
 news-measured-views-title = { measured-heading }
 news-measured-views-body = La pagina di un modello lo mostra da sei lati su una griglia metrica, con le sue dimensioni, un materiale e un peso stimati e, sotto ogni vista, un pulsante che fa di quel lato il fronte. Gli agenti ricevono la stessa immagine via MCP.
+news-tidier-title = Una schermata più ordinata
+news-tidier-body = La barra in alto, il fondo dei dettagli di un asset e la barra degli asset scelti stanno ciascuna su una riga, con il resto sotto ⋯. Le anteprime si aprono sulla miniatura dell’asset invece che su un riquadro vuoto.
+news-take-stacks-title = Le clip di un file su un solo riquadro
+news-take-stacks-body = Quando un file contiene molte clip di animazione, la navigazione le mostra come un solo riquadro con il loro numero. Cerca una clip per nome o scegli Mostra tutte nei suoi dettagli.
 news-model-fronts-title = Vedere i modelli di fronte
 news-model-fronts-body = Un pulsante sopra la libreria mostra ogni modello dal lato impostato come fronte, così quello girato male salta all’occhio.
 news-hoardignore-title = Lascia dei file fuori da un pacchetto

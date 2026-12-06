@@ -1029,6 +1029,7 @@ activity-percent = { $pct }%
 ## AssetTile.vue
 
 tile-triangles = { $count } driehoeken
+tile-takes = { $count } clips
 tile-label = { $name }, { $category }
 tile-label-detail = { $name }, { $category }, { $detail }
 tile-play = { $name } afspelen
@@ -1943,6 +1944,8 @@ asset-file = Bestand
 asset-bytes = Bytes
 asset-source = Bron
 asset-path = Pad
+asset-take-of = Een van { $count } clips uit { $file }
+asset-take-show-all = Alles tonen
 asset-path-open-folder = Bekijken wat er nog meer in { $folder } staat
 asset-download-maps =
     { $count ->
@@ -4048,6 +4051,10 @@ unreal-browser-link = Epic ZIP-downloadlink
 unreal-browser-help = Als Epic een browsercontrole vereist, kopieer dan de downloadlink voor het Linux ZIP-bestand van de website. De link wordt niet opgeslagen.
 news-measured-views-title = { measured-heading }
 news-measured-views-body = De pagina van een model toont het van zes kanten boven een metrisch raster, met de afmetingen, een geschat materiaal en gewicht, en onder elk aanzicht een knop die die kant de voorkant maakt. Agents krijgen dezelfde afbeelding via MCP.
+news-tidier-title = Een opgeruimder scherm
+news-tidier-body = De bovenbalk, de onderkant van de details van een asset en de balk voor gekozen assets passen elk op één rij, met de rest onder ⋯. Voorbeelden openen met de miniatuur van het asset in plaats van een leeg vak.
+news-take-stacks-title = De clips van een bestand op één tegel
+news-take-stacks-body = Als één bestand veel animatieclips bevat, toont bladeren ze als één tegel met hun aantal. Zoek een clip op naam, of kies Alles tonen in de details.
 news-model-fronts-title = Modellen van voren zien
 news-model-fronts-body = Een knop boven de bibliotheek toont elk model vanaf de kant die als voorkant is ingesteld, zodat een model dat de verkeerde kant op kijkt opvalt.
 news-hoardignore-title = Bestanden buiten een pakket laten

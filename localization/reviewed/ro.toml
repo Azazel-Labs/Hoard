@@ -3367,6 +3367,14 @@ translation = "Cele asemănătoare au:"
 source = "Turned down:"
 translation = "Respinse:"
 
+[messages.asset-take-of]
+source = "One of { $count } clips from { $file }"
+translation = "Unul dintre clipurile ({ $count }) din { $file }"
+
+[messages.asset-take-show-all]
+source = "Show all"
+translation = "Arată toate"
+
 [messages.asset-teach]
 source = "Teach Hoard this file"
 translation = "Învățați Hoard acest fișier"
@@ -8742,6 +8750,14 @@ translation = "O etichetă găsește tot ce e sub ea"
 source = "Take me there"
 translation = "Du-mă acolo"
 
+[messages.news-take-stacks-body]
+source = "When one file holds many animation clips, browsing shows them as one tile with how many there are. Search for a clip by name, or pick Show all in its details."
+translation = "Când un fișier conține multe clipuri de animație, navigarea le arată ca o singură placă, cu numărul lor. Căutați un clip după nume sau alegeți Arată toate în detaliile lui."
+
+[messages.news-take-stacks-title]
+source = "A file’s clips on one tile"
+translation = "Clipurile unui fișier pe o singură placă"
+
 [messages.news-text-size-body]
 source = "Make the writing bigger or smaller and the page roomier or more compact, and pick what the tiles and the top bar show."
 translation = "Măriți sau micșorați textul, faceți pagina mai aerisită sau mai compactă și alegeți ce arată dalele și bara de sus."
@@ -8757,6 +8773,14 @@ translation = "Sky, Mint, Apricot și Lemon se alătură temelor luminoase, iar 
 [messages.news-themes-title]
 source = "Ten light and ten dark themes"
 translation = "Zece teme luminoase și zece întunecate"
+
+[messages.news-tidier-body]
+source = "The top bar, the foot of an asset’s details and the bar for picked assets each fit on one row, with the rest under ⋯. Previews open on the asset’s thumbnail instead of an empty box."
+translation = "Bara de sus, partea de jos a detaliilor unei resurse și bara resurselor alese încap fiecare pe un rând, restul fiind sub ⋯. Previzualizările se deschid cu miniatura resursei în loc de o casetă goală."
+
+[messages.news-tidier-title]
+source = "A tidier screen"
+translation = "Un ecran mai ordonat"
 
 [messages.news-tiles-move-body]
 source = "Animations and animated pictures on the library tiles can play all the time, not only under the pointer."
@@ -14184,6 +14208,10 @@ translation = "Redați { $name }"
 [messages.tile-select]
 source = "Select { $name }"
 translation = "Selectați { $name }"
+
+[messages.tile-takes]
+source = "{ $count } clips"
+translation = "Clipuri: { $count }"
 
 [messages.tile-triangles]
 source = "{ $count } tris"

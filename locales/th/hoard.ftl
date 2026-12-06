@@ -958,6 +958,7 @@ activity-percent = { $pct }%
 ## AssetTile.vue
 
 tile-triangles = { $count } สามเหลี่ยม
+tile-takes = { $count } คลิป
 tile-label = { $name }, { $category }
 tile-label-detail = { $name }, { $category }, { $detail }
 tile-play = เล่น { $name }
@@ -1768,6 +1769,8 @@ asset-file = ไฟล์
 asset-bytes = ไบต์
 asset-source = แหล่งที่มา
 asset-path = พาธ
+asset-take-of = หนึ่งใน { $count } คลิปจาก { $file }
+asset-take-show-all = แสดงทั้งหมด
 asset-path-open-folder = ดูว่ามีอะไรอีกใน { $folder }
 asset-download-maps = ดาวน์โหลดแมปทั้งหมด { $count } แมป
 asset-download-linked = ดาวน์โหลดพร้อมไฟล์ที่ลิงก์ { $count } ไฟล์
@@ -3755,6 +3758,10 @@ unreal-browser-link = ลิงก์ดาวน์โหลด ZIP ของ E
 unreal-browser-help = หาก Epic ต้องการการตรวจสอบผ่านเบราว์เซอร์ ให้คัดลอกลิงก์ดาวน์โหลด ZIP สำหรับ Linux จากเว็บไซต์ของ Epic ลิงก์จะไม่ถูกบันทึก
 news-measured-views-title = { measured-heading }
 news-measured-views-body = หน้าของโมเดลแสดงโมเดลจากหกด้านบนตารางเมตริก พร้อมขนาด วัสดุและน้ำหนักที่คาดคะเน และปุ่มใต้แต่ละมุมมองเพื่อตั้งด้านนั้นเป็นด้านหน้า เอเจนต์ได้รับภาพเดียวกันผ่าน MCP
+news-tidier-title = หน้าจอที่เป็นระเบียบขึ้น
+news-tidier-body = แถบด้านบน ส่วนท้ายของรายละเอียดแอสเซ็ต และแถบแอสเซ็ตที่เลือก แต่ละอย่างอยู่ในแถวเดียว ส่วนที่เหลืออยู่ใต้ ⋯ ตัวอย่างจะเปิดด้วยภาพย่อของแอสเซ็ตแทนกล่องว่าง
+news-take-stacks-title = คลิปของไฟล์เดียวในไทล์เดียว
+news-take-stacks-body = เมื่อไฟล์หนึ่งมีคลิปแอนิเมชันจำนวนมาก การเรียกดูจะแสดงเป็นไทล์เดียวพร้อมจำนวนคลิป ค้นหาคลิปด้วยชื่อ หรือเลือก แสดงทั้งหมด ในรายละเอียดของคลิป
 news-model-fronts-title = ดูโมเดลจากด้านหน้า
 news-model-fronts-body = ปุ่มเหนือคลังจะแสดงทุกโมเดลจากด้านที่ตั้งเป็นด้านหน้า โมเดลที่หันผิดทางจึงเห็นได้ทันที
 news-hoardignore-title = เว้นไฟล์ออกจากแพ็ก

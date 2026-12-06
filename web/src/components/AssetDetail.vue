@@ -20,6 +20,7 @@ import KindGlyph from './KindGlyph.vue'
 import TagChip from './TagChip.vue'
 import { copyText, daysAgo, showOk, swipeToClose } from '../ui'
 import { prefs } from '../prefs'
+import { takeFile } from '../takes'
 import { may, mayEdit } from '../auth'
 import { canStar, mine, toggleFavorite } from '../mine'
 import { MAX_STORE_FILE, TEXT_EXTS } from '../storeFormats'
@@ -81,6 +82,8 @@ const emit = defineEmits<{
   teach: []
   /** Browse this folder of its pack (`a/b`), as it was on disk. */
   folder: [string]
+  /** Show every take of the file this one is from (its name). */
+  clips: [string]
 }>()
 /** The folders the file sits in, from the pack's top, each with the path that opens it; then the file's name. */
 const pathParts = computed(() => {
@@ -134,6 +137,8 @@ const material = computed(() => props.asset.material ?? null)
 const partOf = computed(() => props.asset.materials ?? [])
 const mapsBytes = computed(() => material.value?.maps.reduce((n, m) => n + m.size, 0) ?? 0)
 const anims = computed(() => animsOf(props.asset))
+/** The file this is one take of, when the file has several. */
+const takenFrom = computed(() => takeFile(props.asset))
 /** For an animation: the character it plays on (its skeleton's, else one its pack ships it for, else the first that
  *  fits), which its zip can take along with what that needs. */
 const character = computed(() => {
@@ -589,6 +594,10 @@ onBeforeUnmount(() => unswipe())
         @blur="endRename(true)"
         v-text="asset.name"
       />
+      <p v-if="takenFrom" class="takes">
+        {{ t('asset-take-of', { count: asset.takes!, file: takenFrom }) }}
+        <button type="button" class="linkish" @click="emit('clips', takenFrom)">{{ t('asset-take-show-all') }}</button>
+      </p>
     </header>
 
     <!-- Two columns on the full page (the preview stays in view while the details scroll); in the side panel these
@@ -945,6 +954,7 @@ onBeforeUnmount(() => unswipe())
   border-radius: 4px; outline: 1px solid transparent; outline-offset: 3px; cursor: text;
   transition: outline-color var(--dur-1), background-color var(--dur-1);
 }
+.takes { margin: 0.15rem 0 0; color: var(--muted); font-size: var(--step--1); }
 .name:hover { outline-color: var(--line); }
 .name:focus-visible { outline: 2px solid var(--accent); }
 .name.editing {

@@ -3201,6 +3201,14 @@ translation = "Yang mirip punya:"
 source = "Turned down:"
 translation = "Ditolak:"
 
+[messages.asset-take-of]
+source = "One of { $count } clips from { $file }"
+translation = "Satu dari { $count } klip dari { $file }"
+
+[messages.asset-take-show-all]
+source = "Show all"
+translation = "Tampilkan semua"
+
 [messages.asset-teach]
 source = "Teach Hoard this file"
 translation = "Ajari Hoard berkas ini"
@@ -8439,6 +8447,14 @@ translation = "Tag menemukan semua yang ada di bawahnya"
 source = "Take me there"
 translation = "Bawa saya ke sana"
 
+[messages.news-take-stacks-body]
+source = "When one file holds many animation clips, browsing shows them as one tile with how many there are. Search for a clip by name, or pick Show all in its details."
+translation = "Jika satu berkas berisi banyak klip animasi, penjelajahan menampilkannya sebagai satu ubin beserta jumlahnya. Cari klip dengan namanya, atau pilih Tampilkan semua di detailnya."
+
+[messages.news-take-stacks-title]
+source = "A file’s clips on one tile"
+translation = "Klip satu berkas dalam satu ubin"
+
 [messages.news-text-size-body]
 source = "Make the writing bigger or smaller and the page roomier or more compact, and pick what the tiles and the top bar show."
 translation = "Perbesar atau perkecil tulisan, buat halaman lebih lega atau lebih ringkas, dan pilih apa yang ditampilkan ubin dan bilah atas."
@@ -8454,6 +8470,14 @@ translation = "Langit, Mint, Aprikot, dan Lemon bergabung dengan tema terang, se
 [messages.news-themes-title]
 source = "Ten light and ten dark themes"
 translation = "Sepuluh tema terang dan sepuluh tema gelap"
+
+[messages.news-tidier-body]
+source = "The top bar, the foot of an asset’s details and the bar for picked assets each fit on one row, with the rest under ⋯. Previews open on the asset’s thumbnail instead of an empty box."
+translation = "Bilah atas, bagian bawah detail aset, dan bilah aset terpilih masing-masing muat dalam satu baris, sisanya ada di ⋯. Pratinjau terbuka dengan gambar mini aset, bukan kotak kosong."
+
+[messages.news-tidier-title]
+source = "A tidier screen"
+translation = "Layar yang lebih rapi"
 
 [messages.news-tiles-move-body]
 source = "Animations and animated pictures on the library tiles can play all the time, not only under the pointer."
@@ -13692,6 +13716,10 @@ translation = "Putar { $name }"
 [messages.tile-select]
 source = "Select { $name }"
 translation = "Pilih { $name }"
+
+[messages.tile-takes]
+source = "{ $count } clips"
+translation = "{ $count } klip"
 
 [messages.tile-triangles]
 source = "{ $count } tris"

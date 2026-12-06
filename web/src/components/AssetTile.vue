@@ -11,11 +11,16 @@ import { materialSummary } from '../materials'
 import { animatedSrc, PLAY_ON_TILE } from '../sprites'
 import { t } from '../i18n'
 import { prefs, shows } from '../prefs'
+import { standsForTakes, takeFile } from '../takes'
 
 const props = defineProps<{ asset: Asset; selected: boolean; checked: boolean; selecting: boolean }>()
 const emit = defineEmits<{ open: [MouseEvent | KeyboardEvent]; check: [MouseEvent]; similar: [] }>()
 
+/** A take standing for its file's others: named for the file, with how many there are. */
+const stack = computed(() => standsForTakes(props.asset))
+const shownName = computed(() => (stack.value ? takeFile(props.asset)! : props.asset.name))
 const detail = computed(() => {
+  if (stack.value) return t('tile-takes', { count: props.asset.takes! })
   const m = props.asset.meta
   if (typeof m.width === 'number' && typeof m.height === 'number') return `${m.width}×${m.height}`
   if (typeof m.duration_secs === 'number') return formatDuration(m.duration_secs)
@@ -74,7 +79,7 @@ function onClick(e: MouseEvent) {
 <template>
   <div
     class="tile"
-    :class="{ selected, checked, selecting, playing }"
+    :class="{ selected, checked, selecting, playing, stack }"
     :style="{ '--kind': `var(--k-${asset.kind})`, '--progress': isCurrent ? player.progress : 0 }"
     @pointerenter="hoverPlay(true, $event)"
     @pointerleave="hoverPlay(false, $event)"
@@ -84,8 +89,8 @@ function onClick(e: MouseEvent) {
       class="hit"
       :data-id="asset.id"
       :aria-pressed="selected"
-      :title="shows('tile-names') ? undefined : asset.name"
-      :aria-label="detail ? t('tile-label-detail', { name: asset.name, category: asset.category ?? asset.kind, detail }) : t('tile-label', { name: asset.name, category: asset.category ?? asset.kind })"
+      :title="shows('tile-names') ? undefined : shownName"
+      :aria-label="detail ? t('tile-label-detail', { name: shownName, category: asset.category ?? asset.kind, detail }) : t('tile-label', { name: shownName, category: asset.category ?? asset.kind })"
       @click="onClick"
       @contextmenu="onLongPress"
     >
@@ -104,7 +109,7 @@ function onClick(e: MouseEvent) {
         <span v-if="isCurrent" class="playhead" aria-hidden="true" />
         <span v-if="shows('tile-badges')" class="ext mono">.{{ asset.ext || '?' }}</span>
       </span>
-      <span v-if="shows('tile-names')" class="name">{{ asset.name }}</span>
+      <span v-if="shows('tile-names')" class="name">{{ shownName }}</span>
       <span v-if="shows('tile-details')" class="sub">
         <span>{{ asset.category ?? asset.kind }}</span>
         <span v-if="detail" class="mono">{{ detail }}</span>
@@ -192,7 +197,7 @@ function onClick(e: MouseEvent) {
   position: relative; display: grid; place-items: center;
   aspect-ratio: 1; width: 100%; border-radius: var(--r-tile); overflow: hidden;
   border: 1px solid var(--line);
-  box-shadow: inset 0 3px 0 var(--kind), var(--ring), var(--lift);
+  box-shadow: inset 0 3px 0 var(--kind), var(--ring), var(--lift), var(--stack, 0 0 #0000);
   transition:
     border-color var(--dur-1), box-shadow var(--dur-2) var(--ease-out),
     translate var(--dur-2) var(--ease-out), scale var(--dur-2) var(--ease-pop);
@@ -222,6 +227,10 @@ img.pixelated { image-rendering: pixelated; }
   position: absolute; left: 0.4rem; bottom: 0.4rem;
   padding: 0 0.35rem; border-radius: 3px;
   background: var(--kind); color: var(--bg); font-weight: 650; font-size: 0.72rem; line-height: 1.5;
+}
+/* A take standing for its file's others sits on a small pile of them. */
+.stack .art {
+  --stack: 3px 3px 0 -1px var(--bg), 3px 3px 0 0 var(--line), 6px 6px 0 -1px var(--bg), 6px 6px 0 0 var(--line);
 }
 .name {
   margin-top: 0.35rem; font-size: var(--step--1); font-weight: 550;

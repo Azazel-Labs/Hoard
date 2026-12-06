@@ -958,6 +958,7 @@ activity-percent = { $pct }%
 ## AssetTile.vue
 
 tile-triangles = { $count } 三角形
+tile-takes = { $count } クリップ
 tile-label = { $name }、{ $category }
 tile-label-detail = { $name }、{ $category }、{ $detail }
 tile-play = { $name } を再生
@@ -1768,6 +1769,8 @@ asset-file = ファイル
 asset-bytes = バイト数
 asset-source = ソース
 asset-path = パス
+asset-take-of = { $file } の { $count } クリップのうちの 1 つ
+asset-take-show-all = すべて表示
 asset-path-open-folder = { $folder } にあるほかのものを見る
 asset-download-maps = { $count } 個のマップをすべてダウンロード
 asset-download-linked = リンクされた { $count } 個のファイルと一緒にダウンロード
@@ -3769,6 +3772,10 @@ unreal-browser-link = Epic の ZIP ダウンロードリンク
 unreal-browser-help = Epic がブラウザーでの確認を求めた場合は、Epic のサイトから Linux 用 ZIP のダウンロードリンクをコピーしてください。リンクは保存されません。
 news-measured-views-title = { measured-heading }
 news-measured-views-body = モデルのページでは、メートル単位のグリッドの上に6方向から見た姿を、サイズ、推定した素材と重さとともに表示します。各ビューの下のボタンでその面を正面にできます。エージェントもMCPで同じ画像を受け取れます。
+news-tidier-title = すっきりした画面
+news-tidier-body = 上部バー、アセット詳細の下部、選択したアセットのバーがそれぞれ 1 行に収まり、残りは ⋯ の中にあります。プレビューは空の枠ではなく、アセットのサムネイルから開きます。
+news-take-stacks-title = 1 つのファイルのクリップを 1 枚のタイルに
+news-take-stacks-body = 1 つのファイルに多くのアニメーションクリップがある場合、一覧ではその数を示す 1 枚のタイルとして表示されます。クリップは名前で検索するか、詳細の「すべて表示」を選んでください。
 news-model-fronts-title = モデルを正面から見る
 news-model-fronts-body = ライブラリ上部のボタンで、すべてのモデルを正面に設定した側から表示します。向きが違うものがすぐ分かります。
 news-hoardignore-title = パックからファイルを除外

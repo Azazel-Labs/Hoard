@@ -970,6 +970,7 @@ activity-percent = { $pct }%
 ## AssetTile.vue
 
 tile-triangles = { $count } segitiga
+tile-takes = { $count } klip
 tile-label = { $name }, { $category }
 tile-label-detail = { $name }, { $category }, { $detail }
 tile-play = Putar { $name }
@@ -1800,6 +1801,8 @@ asset-file = Berkas
 asset-bytes = Byte
 asset-source = Sumber
 asset-path = Path
+asset-take-of = Satu dari { $count } klip dari { $file }
+asset-take-show-all = Tampilkan semua
 asset-path-open-folder = Lihat apa lagi yang ada di { $folder }
 asset-download-maps = Unduh semua { $count } map
 asset-download-linked = Unduh bersama { $count } berkas tertaut
@@ -3784,6 +3787,10 @@ unreal-browser-link = Tautan unduhan ZIP Epic
 unreal-browser-help = Jika Epic meminta pemeriksaan browser, salin tautan unduhan ZIP Linux dari situsnya. Tautan tidak disimpan.
 news-measured-views-title = { measured-heading }
 news-measured-views-body = Halaman model menampilkannya dari enam sisi di atas kisi metrik, dengan ukurannya, bahan dan berat yang ditebak, serta tombol di bawah tiap tampilan untuk menjadikan sisi itu bagian depan. Agen mendapat gambar yang sama lewat MCP.
+news-tidier-title = Layar yang lebih rapi
+news-tidier-body = Bilah atas, bagian bawah detail aset, dan bilah aset terpilih masing-masing muat dalam satu baris, sisanya ada di ⋯. Pratinjau terbuka dengan gambar mini aset, bukan kotak kosong.
+news-take-stacks-title = Klip satu berkas dalam satu ubin
+news-take-stacks-body = Jika satu berkas berisi banyak klip animasi, penjelajahan menampilkannya sebagai satu ubin beserta jumlahnya. Cari klip dengan namanya, atau pilih Tampilkan semua di detailnya.
 news-model-fronts-title = Lihat model dari depan
 news-model-fronts-body = Tombol di atas pustaka menampilkan setiap model dari sisi yang ditetapkan sebagai depannya, jadi yang menghadap salah langsung terlihat.
 news-hoardignore-title = Kecualikan file dari paket

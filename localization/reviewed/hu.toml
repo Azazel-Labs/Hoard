@@ -3235,6 +3235,14 @@ translation = "A hasonlókon ezek vannak:"
 source = "Turned down:"
 translation = "Elutasítva:"
 
+[messages.asset-take-of]
+source = "One of { $count } clips from { $file }"
+translation = "{ $count } klip egyike innen: { $file }"
+
+[messages.asset-take-show-all]
+source = "Show all"
+translation = "Összes mutatása"
+
 [messages.asset-teach]
 source = "Teach Hoard this file"
 translation = "A fájl megtanítása a Hoardnak"
@@ -8479,6 +8487,14 @@ translation = "Egy címke mindent megtalál, ami alatta van"
 source = "Take me there"
 translation = "Ugrás oda"
 
+[messages.news-take-stacks-body]
+source = "When one file holds many animation clips, browsing shows them as one tile with how many there are. Search for a clip by name, or pick Show all in its details."
+translation = "Ha egy fájl sok animációs klipet tartalmaz, böngészéskor egy csempeként jelennek meg a számukkal. Keress rá egy klipre a neve alapján, vagy válaszd a részleteinél az Összes mutatása lehetőséget."
+
+[messages.news-take-stacks-title]
+source = "A file’s clips on one tile"
+translation = "Egy fájl klipjei egy csempén"
+
 [messages.news-text-size-body]
 source = "Make the writing bigger or smaller and the page roomier or more compact, and pick what the tiles and the top bar show."
 translation = "Legyen nagyobb vagy kisebb a szöveg, tágasabb vagy tömörebb az oldal, és válassza ki, mit mutassanak a csempék és a felső sáv."
@@ -8494,6 +8510,14 @@ translation = "Az Égbolt, a Menta, a Sárgabarack és a Citrom a világos, az �
 [messages.news-themes-title]
 source = "Ten light and ten dark themes"
 translation = "Tíz világos és tíz sötét téma"
+
+[messages.news-tidier-body]
+source = "The top bar, the foot of an asset’s details and the bar for picked assets each fit on one row, with the rest under ⋯. Previews open on the asset’s thumbnail instead of an empty box."
+translation = "A felső sáv, egy asset részleteinek alja és a kijelölt assetek sávja egyaránt elfér egy sorban, a többi a ⋯ alatt van. Az előnézetek az asset bélyegképével nyílnak meg üres keret helyett."
+
+[messages.news-tidier-title]
+source = "A tidier screen"
+translation = "Rendezettebb képernyő"
 
 [messages.news-tiles-move-body]
 source = "Animations and animated pictures on the library tiles can play all the time, not only under the pointer."
@@ -13754,6 +13778,10 @@ translation = "Lejátszás: { $name }"
 [messages.tile-select]
 source = "Select { $name }"
 translation = "Kijelölés: { $name }"
+
+[messages.tile-takes]
+source = "{ $count } clips"
+translation = "{ $count } klip"
 
 [messages.tile-triangles]
 source = "{ $count } tris"

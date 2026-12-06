@@ -1099,6 +1099,7 @@ activity-percent = { $pct }%
 ## AssetTile.vue
 
 tile-triangles = { $count } треуг.
+tile-takes = Клипов: { $count }
 tile-label = { $name }, { $category }
 tile-label-detail = { $name }, { $category }, { $detail }
 tile-play = Проиграть { $name }
@@ -2127,6 +2128,8 @@ asset-file = Файл
 asset-bytes = Байты
 asset-source = Источник
 asset-path = Путь
+asset-take-of = Один из клипов файла { $file } (всего { $count })
+asset-take-show-all = Показать все
 asset-path-open-folder = Что ещё лежит в { $folder }
 asset-download-maps =
     { $count ->
@@ -4396,6 +4399,10 @@ unreal-browser-link = Ссылка на ZIP-файл Epic
 unreal-browser-help = Если Epic требует проверку в браузере, скопируйте ссылку на ZIP-файл для Linux с сайта Epic. Ссылка не сохраняется.
 news-measured-views-title = { measured-heading }
 news-measured-views-body = Страница модели показывает её с шести сторон над метрической сеткой, с размером, предполагаемым материалом и весом, а под каждым видом есть кнопка, которая делает эту сторону передней. Агенты получают ту же картинку по MCP.
+news-tidier-title = Более аккуратный экран
+news-tidier-body = Верхняя панель, низ сведений об ассете и панель выбранных ассетов помещаются каждая в одну строку, а остальное — под ⋯. Превью открываются с миниатюрой ассета, а не с пустой рамкой.
+news-take-stacks-title = Клипы одного файла на одной плитке
+news-take-stacks-body = Если в одном файле много клипов анимации, при просмотре они показаны одной плиткой с их числом. Найдите клип по имени или выберите «Показать все» в его сведениях.
 news-model-fronts-title = Модели спереди
 news-model-fronts-body = Кнопка над библиотекой показывает каждую модель со стороны, заданной как перед, так что повёрнутая не туда сразу видна.
 news-hoardignore-title = Исключайте файлы из пака

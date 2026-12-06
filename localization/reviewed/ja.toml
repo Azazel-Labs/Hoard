@@ -3173,6 +3173,14 @@ translation = "似たアセットのタグ:"
 source = "Turned down:"
 translation = "却下済み:"
 
+[messages.asset-take-of]
+source = "One of { $count } clips from { $file }"
+translation = "{ $file } の { $count } クリップのうちの 1 つ"
+
+[messages.asset-take-show-all]
+source = "Show all"
+translation = "すべて表示"
+
 [messages.asset-teach]
 source = "Teach Hoard this file"
 translation = "このファイルを Hoard に教える"
@@ -8421,6 +8429,14 @@ translation = "タグでその下にあるものもすべて見つかる"
 source = "Take me there"
 translation = "見に行く"
 
+[messages.news-take-stacks-body]
+source = "When one file holds many animation clips, browsing shows them as one tile with how many there are. Search for a clip by name, or pick Show all in its details."
+translation = "1 つのファイルに多くのアニメーションクリップがある場合、一覧ではその数を示す 1 枚のタイルとして表示されます。クリップは名前で検索するか、詳細の「すべて表示」を選んでください。"
+
+[messages.news-take-stacks-title]
+source = "A file’s clips on one tile"
+translation = "1 つのファイルのクリップを 1 枚のタイルに"
+
 [messages.news-text-size-body]
 source = "Make the writing bigger or smaller and the page roomier or more compact, and pick what the tiles and the top bar show."
 translation = "文字を大きくも小さくも、ページをゆったりともコンパクトにもできます。タイルと上部バーに表示するものも選べます。"
@@ -8436,6 +8452,14 @@ translation = "ライトテーマに Sky、Mint、Apricot、Lemon、ダークテ
 [messages.news-themes-title]
 source = "Ten light and ten dark themes"
 translation = "ライトテーマとダークテーマが 10 種類ずつ"
+
+[messages.news-tidier-body]
+source = "The top bar, the foot of an asset’s details and the bar for picked assets each fit on one row, with the rest under ⋯. Previews open on the asset’s thumbnail instead of an empty box."
+translation = "上部バー、アセット詳細の下部、選択したアセットのバーがそれぞれ 1 行に収まり、残りは ⋯ の中にあります。プレビューは空の枠ではなく、アセットのサムネイルから開きます。"
+
+[messages.news-tidier-title]
+source = "A tidier screen"
+translation = "すっきりした画面"
 
 [messages.news-tiles-move-body]
 source = "Animations and animated pictures on the library tiles can play all the time, not only under the pointer."
@@ -13674,6 +13698,10 @@ translation = "{ $name } を再生"
 [messages.tile-select]
 source = "Select { $name }"
 translation = "{ $name } を選択"
+
+[messages.tile-takes]
+source = "{ $count } clips"
+translation = "{ $count } クリップ"
 
 [messages.tile-triangles]
 source = "{ $count } tris"

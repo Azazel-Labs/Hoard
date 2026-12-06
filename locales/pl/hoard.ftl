@@ -1093,6 +1093,7 @@ activity-percent = { $pct }%
 ## AssetTile.vue
 
 tile-triangles = { $count } trójk.
+tile-takes = Klipy: { $count }
 tile-label = { $name }, { $category }
 tile-label-detail = { $name }, { $category }, { $detail }
 tile-play = Odtwórz { $name }
@@ -2112,6 +2113,8 @@ asset-file = Plik
 asset-bytes = Bajty
 asset-source = Źródło
 asset-path = Ścieżka
+asset-take-of = Jeden z klipów ({ $count }) z pliku { $file }
+asset-take-show-all = Pokaż wszystkie
 asset-path-open-folder = Zobacz, co jeszcze jest w { $folder }
 asset-download-maps =
     { $count ->
@@ -4367,6 +4370,10 @@ unreal-browser-link = Link do pobrania ZIP z Epic
 unreal-browser-help = Jeśli Epic wymaga sprawdzenia w przeglądarce, skopiuj ze strony Epic link do pobrania ZIP dla Linuksa. Link nie jest zapisywany.
 news-measured-views-title = { measured-heading }
 news-measured-views-body = Strona modelu pokazuje go z sześciu stron nad metryczną siatką, z jego rozmiarem, zgadniętym materiałem i wagą oraz przyciskiem pod każdym widokiem, który robi z tej strony przód. Agenci dostają ten sam obraz przez MCP.
+news-tidier-title = Bardziej uporządkowany ekran
+news-tidier-body = Górny pasek, dół szczegółów zasobu i pasek wybranych zasobów mieszczą się każdy w jednym wierszu, a reszta jest pod ⋯. Podglądy otwierają się z miniaturą zasobu zamiast pustego pola.
+news-take-stacks-title = Klipy jednego pliku na jednym kafelku
+news-take-stacks-body = Gdy jeden plik zawiera wiele klipów animacji, przeglądanie pokazuje je jako jeden kafelek z ich liczbą. Wyszukaj klip po nazwie albo wybierz Pokaż wszystkie w jego szczegółach.
 news-model-fronts-title = Modele od przodu
 news-model-fronts-body = Przycisk nad biblioteką pokazuje każdy model od strony ustawionej jako przód, więc ten odwrócony źle od razu się wyróżnia.
 news-hoardignore-title = Pomijaj pliki w paczce

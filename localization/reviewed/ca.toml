@@ -3302,6 +3302,14 @@ translation = "Els semblants tenen:"
 source = "Turned down:"
 translation = "Rebutjades:"
 
+[messages.asset-take-of]
+source = "One of { $count } clips from { $file }"
+translation = "Un de { $count } clips de { $file }"
+
+[messages.asset-take-show-all]
+source = "Show all"
+translation = "Mostra'ls tots"
+
 [messages.asset-teach]
 source = "Teach Hoard this file"
 translation = "Ensenya aquest fitxer a Hoard"
@@ -8616,6 +8624,14 @@ translation = "Una etiqueta troba tot el que té a sota"
 source = "Take me there"
 translation = "Porta-m’hi"
 
+[messages.news-take-stacks-body]
+source = "When one file holds many animation clips, browsing shows them as one tile with how many there are. Search for a clip by name, or pick Show all in its details."
+translation = "Quan un fitxer conté molts clips d'animació, en navegar es mostren com una sola fitxa amb quants n'hi ha. Cerca un clip pel nom, o tria Mostra'ls tots als seus detalls."
+
+[messages.news-take-stacks-title]
+source = "A file’s clips on one tile"
+translation = "Els clips d'un fitxer en una sola fitxa"
+
 [messages.news-text-size-body]
 source = "Make the writing bigger or smaller and the page roomier or more compact, and pick what the tiles and the top bar show."
 translation = "Fes la lletra més gran o més petita i la pàgina més espaiosa o més compacta, i tria què mostren les miniatures i la barra superior."
@@ -8631,6 +8647,14 @@ translation = "Cel, Menta, Albercoc i Llimona s’afegeixen als temes clars, i M
 [messages.news-themes-title]
 source = "Ten light and ten dark themes"
 translation = "Deu temes clars i deu de foscos"
+
+[messages.news-tidier-body]
+source = "The top bar, the foot of an asset’s details and the bar for picked assets each fit on one row, with the rest under ⋯. Previews open on the asset’s thumbnail instead of an empty box."
+translation = "La barra superior, el peu dels detalls d'un recurs i la barra dels recursos triats caben cadascuna en una fila, amb la resta sota ⋯. Les previsualitzacions s'obren amb la miniatura del recurs en lloc d'una caixa buida."
+
+[messages.news-tidier-title]
+source = "A tidier screen"
+translation = "Una pantalla més endreçada"
 
 [messages.news-tiles-move-body]
 source = "Animations and animated pictures on the library tiles can play all the time, not only under the pointer."
@@ -13950,6 +13974,10 @@ translation = "Reprodueix { $name }"
 [messages.tile-select]
 source = "Select { $name }"
 translation = "Selecciona { $name }"
+
+[messages.tile-takes]
+source = "{ $count } clips"
+translation = "{ $count } clips"
 
 [messages.tile-triangles]
 source = "{ $count } tris"

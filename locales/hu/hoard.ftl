@@ -1005,6 +1005,7 @@ activity-percent = { $pct }%
 ## Assetcsempe
 
 tile-triangles = { $count } háromszög
+tile-takes = { $count } klip
 tile-label = { $name }, { $category }
 tile-label-detail = { $name }, { $category }, { $detail }
 tile-play = Lejátszás: { $name }
@@ -1842,6 +1843,8 @@ asset-file = Fájl
 asset-bytes = Bájt
 asset-source = Forrás
 asset-path = Elérési út
+asset-take-of = { $count } klip egyike innen: { $file }
+asset-take-show-all = Összes mutatása
 asset-path-open-folder = Mi van még ebben: { $folder }
 asset-download-maps = Összes térkép letöltése ({ $count })
 asset-download-linked = Letöltés { $count } kapcsolt fájllal
@@ -3846,6 +3849,10 @@ unreal-browser-link = Epic ZIP-letöltési hivatkozás
 unreal-browser-help = Ha az Epic böngészős ellenőrzést kér, másold ki a Linux ZIP-letöltési hivatkozását a webhelyéről. A hivatkozást nem mentjük.
 news-measured-views-title = { measured-heading }
 news-measured-views-body = A modell oldala hat oldalról mutatja egy metrikus rács fölött, a méretével, becsült anyagával és tömegével, és minden nézet alatt egy gombbal, amely azt az oldalt teszi az elejévé. Az ügynökök ugyanezt a képet kapják MCP-n.
+news-tidier-title = Rendezettebb képernyő
+news-tidier-body = A felső sáv, egy asset részleteinek alja és a kijelölt assetek sávja egyaránt elfér egy sorban, a többi a ⋯ alatt van. Az előnézetek az asset bélyegképével nyílnak meg üres keret helyett.
+news-take-stacks-title = Egy fájl klipjei egy csempén
+news-take-stacks-body = Ha egy fájl sok animációs klipet tartalmaz, böngészéskor egy csempeként jelennek meg a számukkal. Keress rá egy klipre a neve alapján, vagy válaszd a részleteinél az Összes mutatása lehetőséget.
 news-model-fronts-title = Modellek elölről
 news-model-fronts-body = A könyvtár fölötti gomb minden modellt az elejeként beállított oldaláról mutat, így feltűnik, amelyik rossz irányba néz.
 news-hoardignore-title = Fájlok kihagyása egy csomagból

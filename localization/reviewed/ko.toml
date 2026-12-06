@@ -3167,6 +3167,14 @@ translation = "비슷한 에셋의 태그:"
 source = "Turned down:"
 translation = "제외한 태그:"
 
+[messages.asset-take-of]
+source = "One of { $count } clips from { $file }"
+translation = "{ $file }의 클립 { $count }개 중 하나"
+
+[messages.asset-take-show-all]
+source = "Show all"
+translation = "모두 보기"
+
 [messages.asset-teach]
 source = "Teach Hoard this file"
 translation = "이 파일을 Hoard에 가르치기"
@@ -8401,6 +8409,14 @@ translation = "태그 하나로 그 아래 모든 것을 찾기"
 source = "Take me there"
 translation = "바로 가기"
 
+[messages.news-take-stacks-body]
+source = "When one file holds many animation clips, browsing shows them as one tile with how many there are. Search for a clip by name, or pick Show all in its details."
+translation = "한 파일에 애니메이션 클립이 많으면 둘러볼 때 개수와 함께 타일 하나로 보여 줍니다. 클립 이름으로 검색하거나 세부 정보에서 모두 보기를 선택하세요."
+
+[messages.news-take-stacks-title]
+source = "A file’s clips on one tile"
+translation = "한 파일의 클립을 타일 하나로"
+
 [messages.news-text-size-body]
 source = "Make the writing bigger or smaller and the page roomier or more compact, and pick what the tiles and the top bar show."
 translation = "글자를 크거나 작게, 페이지를 여유 있거나 촘촘하게 만들고, 타일과 상단 막대에 보여 줄 것을 고를 수 있습니다."
@@ -8416,6 +8432,14 @@ translation = "밝은 테마에 스카이, 민트, 애프리콧, 레몬이, 어�
 [messages.news-themes-title]
 source = "Ten light and ten dark themes"
 translation = "밝은 테마 10개와 어두운 테마 10개"
+
+[messages.news-tidier-body]
+source = "The top bar, the foot of an asset’s details and the bar for picked assets each fit on one row, with the rest under ⋯. Previews open on the asset’s thumbnail instead of an empty box."
+translation = "상단 바, 에셋 세부 정보 하단, 선택한 에셋 바가 각각 한 줄에 들어가고 나머지는 ⋯ 안에 있습니다. 미리 보기는 빈 상자 대신 에셋의 썸네일로 열립니다."
+
+[messages.news-tidier-title]
+source = "A tidier screen"
+translation = "더 깔끔해진 화면"
 
 [messages.news-tiles-move-body]
 source = "Animations and animated pictures on the library tiles can play all the time, not only under the pointer."
@@ -13627,6 +13651,10 @@ translation = "{ $name } 재생"
 [messages.tile-select]
 source = "Select { $name }"
 translation = "{ $name } 선택"
+
+[messages.tile-takes]
+source = "{ $count } clips"
+translation = "클립 { $count }개"
 
 [messages.tile-triangles]
 source = "{ $count } tris"

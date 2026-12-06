@@ -160,14 +160,19 @@ test('each take in a file of many is an animation of its own', async ({ api }) =
     expect([walk?.kind, walk?.name, sprint?.kind, sprint?.name]).toEqual(['animation', 'Walk', 'animation', 'Sprint'])
     expect(file).toBeTruthy()
     const hero = all.find((a) => a.path.startsWith('hero.'))!
-    // The grid shows the takes, not the file they're in.
+    // Browsing shows the takes as the first of them, which says how many there are, not the file they're in.
     const shown = await api.get('/api/assets', { params: { pack: pack.id, limit: 500, facets: false, hide_supporting: true } })
-    const paths = ((await shown.json()) as { items: { path: string }[] }).items.map((a) => a.path)
-    expect(paths).toEqual(expect.arrayContaining(['Clips/moves@Walk.glb', 'Clips/moves@Sprint.glb', hero.path]))
+    const items = ((await shown.json()) as { items: { path: string; takes?: number }[] }).items
+    const paths = items.map((a) => a.path)
+    expect(paths).toEqual(expect.arrayContaining(['Clips/moves@Sprint.glb', hero.path]))
+    expect(paths).not.toContain('Clips/moves@Walk.glb')
     expect(paths).not.toContain(file!.path)
-    // Searching for one finds it.
-    const found = await api.get('/api/assets', { params: { pack: pack.id, q: 'sprint', limit: 10, facets: false, hide_supporting: true } })
-    expect(((await found.json()) as { items: { id: string }[] }).items.map((a) => a.id)).toEqual([sprint!.id])
+    expect(items.find((a) => a.path === 'Clips/moves@Sprint.glb')?.takes).toBe(2)
+    // Searching for each finds it.
+    for (const [q, take] of [['sprint', sprint], ['walk', walk]] as const) {
+      const found = await api.get('/api/assets', { params: { pack: pack.id, q, limit: 10, facets: false, hide_supporting: true } })
+      expect(((await found.json()) as { items: { id: string }[] }).items.map((a) => a.id)).toEqual([take!.id])
+    }
     // Each holds its one clip, and plays on the pack's character; the character has them as its clips already.
     type Detail = { fits?: { id: string }[] }
     const fits = async (id: string) => ((await (await api.get(`/api/assets/${id}`)).json()) as Detail).fits ?? []
@@ -197,8 +202,14 @@ test('a take plays on the character it was split from', async ({ page, api }) =>
     const hero = all.find((a) => a.path.startsWith('hero.'))!
     expect(kick?.kind).toBe('animation')
     await openPack(page, pack.id, name)
-    await tile(page, kick.name).click()
+    // Its takes are one tile, named for the file, standing on the first of them.
+    const stack = page.locator('.grid .tile.stack button.hit')
+    await expect(stack).toHaveCount(1)
+    await expect(stack).toHaveAttribute('aria-label', /, 2 clips$/)
+    await stack.click()
     const panel = page.getByRole('complementary', { name: 'Asset details' })
+    await expect(panel.getByRole('heading', { name: kick.name })).toBeVisible()
+    await expect(panel.getByText('One of 2 clips from hero')).toBeVisible()
     const playsOn = panel.getByRole('combobox', { name: 'Plays on' })
     await expect(playsOn).toBeVisible({ timeout: 30_000 })
     await expect(playsOn.locator('option:checked')).toHaveText(hero.name)

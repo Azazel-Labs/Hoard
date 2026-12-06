@@ -3170,6 +3170,14 @@ translation = "相似的有："
 source = "Turned down:"
 translation = "已拒绝："
 
+[messages.asset-take-of]
+source = "One of { $count } clips from { $file }"
+translation = "{ $file } 的 { $count } 个片段之一"
+
+[messages.asset-take-show-all]
+source = "Show all"
+translation = "全部显示"
+
 [messages.asset-teach]
 source = "Teach Hoard this file"
 translation = "让 Hoard 学会读取此文件"
@@ -8421,6 +8429,14 @@ translation = "一个标签能找到其下的一切"
 source = "Take me there"
 translation = "带我去看"
 
+[messages.news-take-stacks-body]
+source = "When one file holds many animation clips, browsing shows them as one tile with how many there are. Search for a clip by name, or pick Show all in its details."
+translation = "当一个文件包含很多动画片段时，浏览时会显示为一个图块并标出数量。可按名称搜索片段，或在详情中选择“全部显示”。"
+
+[messages.news-take-stacks-title]
+source = "A file’s clips on one tile"
+translation = "一个文件的片段合为一个图块"
+
 [messages.news-text-size-body]
 source = "Make the writing bigger or smaller and the page roomier or more compact, and pick what the tiles and the top bar show."
 translation = "把文字调大或调小、页面调得宽松或紧凑，并选择图块和顶栏显示的内容。"
@@ -8436,6 +8452,14 @@ translation = "浅色主题新增 Sky、Mint、Apricot 和 Lemon，深色主题�
 [messages.news-themes-title]
 source = "Ten light and ten dark themes"
 translation = "十款浅色和十款深色主题"
+
+[messages.news-tidier-body]
+source = "The top bar, the foot of an asset’s details and the bar for picked assets each fit on one row, with the rest under ⋯. Previews open on the asset’s thumbnail instead of an empty box."
+translation = "顶部栏、资源详情底部和已选资源栏都各占一行，其余内容在 ⋯ 中。预览先显示资源的缩略图，而不是空白框。"
+
+[messages.news-tidier-title]
+source = "A tidier screen"
+translation = "更整洁的界面"
 
 [messages.news-tiles-move-body]
 source = "Animations and animated pictures on the library tiles can play all the time, not only under the pointer."
@@ -13674,6 +13698,10 @@ translation = "播放 { $name }"
 [messages.tile-select]
 source = "Select { $name }"
 translation = "选择 { $name }"
+
+[messages.tile-takes]
+source = "{ $count } clips"
+translation = "{ $count } 个片段"
 
 [messages.tile-triangles]
 source = "{ $count } tris"

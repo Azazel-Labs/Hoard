@@ -3358,6 +3358,14 @@ translation = "Podobné mají:"
 source = "Turned down:"
 translation = "Zamítnuté:"
 
+[messages.asset-take-of]
+source = "One of { $count } clips from { $file }"
+translation = "Jeden z klipů ({ $count }) ze souboru { $file }"
+
+[messages.asset-take-show-all]
+source = "Show all"
+translation = "Zobrazit vše"
+
 [messages.asset-teach]
 source = "Teach Hoard this file"
 translation = "Naučit Hoard tento soubor"
@@ -8747,6 +8755,14 @@ translation = "Štítek najde vše pod sebou"
 source = "Take me there"
 translation = "Přejít tam"
 
+[messages.news-take-stacks-body]
+source = "When one file holds many animation clips, browsing shows them as one tile with how many there are. Search for a clip by name, or pick Show all in its details."
+translation = "Když jeden soubor obsahuje mnoho animačních klipů, procházení je ukáže jako jednu dlaždici s jejich počtem. Klip najdete hledáním jeho názvu nebo volbou Zobrazit vše v jeho detailech."
+
+[messages.news-take-stacks-title]
+source = "A file’s clips on one tile"
+translation = "Klipy jednoho souboru na jedné dlaždici"
+
 [messages.news-text-size-body]
 source = "Make the writing bigger or smaller and the page roomier or more compact, and pick what the tiles and the top bar show."
 translation = "Zvětšete nebo zmenšete písmo, udělejte stránku vzdušnější nebo kompaktnější a vyberte, co ukazují dlaždice a horní lišta."
@@ -8762,6 +8778,14 @@ translation = "Ke světlým motivům přibyly Obloha, Máta, Meruňka a Citron, 
 [messages.news-themes-title]
 source = "Ten light and ten dark themes"
 translation = "Deset světlých a deset tmavých motivů"
+
+[messages.news-tidier-body]
+source = "The top bar, the foot of an asset’s details and the bar for picked assets each fit on one row, with the rest under ⋯. Previews open on the asset’s thumbnail instead of an empty box."
+translation = "Horní lišta, spodek detailů assetu i lišta vybraných assetů se vejdou každá na jeden řádek a zbytek je pod ⋯. Náhledy se otevírají s miniaturou assetu místo prázdného rámečku."
+
+[messages.news-tidier-title]
+source = "A tidier screen"
+translation = "Přehlednější obrazovka"
 
 [messages.news-tiles-move-body]
 source = "Animations and animated pictures on the library tiles can play all the time, not only under the pointer."
@@ -14204,6 +14228,10 @@ translation = "Přehrát { $name }"
 [messages.tile-select]
 source = "Select { $name }"
 translation = "Vybrat { $name }"
+
+[messages.tile-takes]
+source = "{ $count } clips"
+translation = "Klipů: { $count }"
 
 [messages.tile-triangles]
 source = "{ $count } tris"

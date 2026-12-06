@@ -961,6 +961,7 @@ activity-percent = { $pct }%
 ## AssetTile.vue
 
 tile-triangles = { $count } 个三角面
+tile-takes = { $count } 个片段
 tile-label = { $name }，{ $category }
 tile-label-detail = { $name }，{ $category }，{ $detail }
 tile-play = 播放 { $name }
@@ -1768,6 +1769,8 @@ asset-file = 文件
 asset-bytes = 字节
 asset-source = 来源
 asset-path = 路径
+asset-take-of = { $file } 的 { $count } 个片段之一
+asset-take-show-all = 全部显示
 asset-path-open-folder = 查看 { $folder } 中的其他内容
 asset-download-maps = 下载全部 { $count } 张贴图
 asset-download-linked = 连同 { $count } 个链接文件一起下载
@@ -3769,6 +3772,10 @@ unreal-browser-link = Epic ZIP 下载链接
 unreal-browser-help = 如果 Epic 要求浏览器验证，请从其网站复制 Linux ZIP 下载链接。此链接不会被保存。
 news-measured-views-title = { measured-heading }
 news-measured-views-body = 模型页面在公制网格上从六个方向展示模型，附带尺寸、推测的材质和重量；每个视图下都有按钮，可把那一面设为正面。智能体也能通过 MCP 获得同一张图。
+news-tidier-title = 更整洁的界面
+news-tidier-body = 顶部栏、资源详情底部和已选资源栏都各占一行，其余内容在 ⋯ 中。预览先显示资源的缩略图，而不是空白框。
+news-take-stacks-title = 一个文件的片段合为一个图块
+news-take-stacks-body = 当一个文件包含很多动画片段时，浏览时会显示为一个图块并标出数量。可按名称搜索片段，或在详情中选择“全部显示”。
 news-model-fronts-title = 从正面查看模型
 news-model-fronts-body = 资料库上方的按钮会从设为正面的一侧显示每个模型，朝向不对的一眼就能看出。
 news-hoardignore-title = 将文件排除在资源包之外

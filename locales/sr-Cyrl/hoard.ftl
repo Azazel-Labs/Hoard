@@ -1068,6 +1068,7 @@ tile-triangles =
         [few] { $count } троугла
        *[other] { $count } троуглова
     }
+tile-takes = Клипова: { $count }
 tile-label = { $name }, { $category }
 tile-label-detail = { $name }, { $category }, { $detail }
 tile-play = Пусти { $name }
@@ -2026,6 +2027,8 @@ asset-file = Датотека
 asset-bytes = Бајтови
 asset-source = Извор
 asset-path = Путања
+asset-take-of = Један од клипова из { $file } (укупно { $count })
+asset-take-show-all = Прикажи све
 asset-path-open-folder = Погледај шта још има у { $folder }
 asset-download-maps =
     { $count ->
@@ -4208,6 +4211,10 @@ unreal-browser-link = Веза за преузимање Epic ZIP-а
 unreal-browser-help = Ако Epic захтева проверу у прегледачу, копирајте везу за преузимање Linux ZIP-а са његовог сајта. Веза се не чува.
 news-measured-views-title = { measured-heading }
 news-measured-views-body = Страница модела приказује га са шест страна изнад метричке мреже, са величином, процењеним материјалом и тежином, и дугметом испод сваког погледа које ту страну чини предњом. Агенти добијају исту слику преко MCP-а.
+news-tidier-title = Уреднији екран
+news-tidier-body = Горња трака, дно детаља ресурса и трака изабраних ресурса стају свака у један ред, а остало је под ⋯. Прегледи се отварају са сличицом ресурса уместо празног оквира.
+news-take-stacks-title = Клипови једне датотеке на једној плочици
+news-take-stacks-body = Када једна датотека садржи много анимационих клипова, прегледање их приказује као једну плочицу са њиховим бројем. Потражите клип по имену или изаберите Прикажи све у његовим детаљима.
 news-model-fronts-title = Модели спреда
 news-model-fronts-body = Дугме изнад библиотеке приказује сваки модел са стране постављене као предња, па се онај окренут погрешно одмах види.
 news-hoardignore-title = Изоставите датотеке из пакета

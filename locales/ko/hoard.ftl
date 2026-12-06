@@ -958,6 +958,7 @@ activity-percent = { $pct }%
 ## AssetTile.vue
 
 tile-triangles = 삼각형 { $count }개
+tile-takes = 클립 { $count }개
 tile-label = { $name }, { $category }
 tile-label-detail = { $name }, { $category }, { $detail }
 tile-play = { $name } 재생
@@ -1744,6 +1745,8 @@ asset-file = 파일
 asset-bytes = 바이트
 asset-source = 소스
 asset-path = 경로
+asset-take-of = { $file }의 클립 { $count }개 중 하나
+asset-take-show-all = 모두 보기
 asset-path-open-folder = { $folder }에 있는 다른 항목 보기
 asset-download-maps = 맵 { $count }개 모두 다운로드
 asset-download-linked = 연결된 파일 { $count }개와 함께 다운로드
@@ -3719,6 +3722,10 @@ unreal-browser-link = Epic ZIP 다운로드 링크
 unreal-browser-help = Epic에서 브라우저 확인을 요구하면 Epic 웹사이트에서 Linux ZIP 다운로드 링크를 복사하세요. 링크는 저장되지 않습니다.
 news-measured-views-title = { measured-heading }
 news-measured-views-body = 모델 페이지에서 미터 격자 위에 여섯 방향에서 본 모습을 크기, 추정한 재질과 무게와 함께 보여 줍니다. 각 뷰 아래 버튼으로 그 면을 정면으로 정할 수 있습니다. 에이전트도 MCP로 같은 그림을 받습니다.
+news-tidier-title = 더 깔끔해진 화면
+news-tidier-body = 상단 바, 에셋 세부 정보 하단, 선택한 에셋 바가 각각 한 줄에 들어가고 나머지는 ⋯ 안에 있습니다. 미리 보기는 빈 상자 대신 에셋의 썸네일로 열립니다.
+news-take-stacks-title = 한 파일의 클립을 타일 하나로
+news-take-stacks-body = 한 파일에 애니메이션 클립이 많으면 둘러볼 때 개수와 함께 타일 하나로 보여 줍니다. 클립 이름으로 검색하거나 세부 정보에서 모두 보기를 선택하세요.
 news-model-fronts-title = 모델을 정면에서 보기
 news-model-fronts-body = 라이브러리 위 버튼을 누르면 모든 모델을 정면으로 정한 쪽에서 보여 주므로, 방향이 잘못된 모델이 바로 눈에 띕니다.
 news-hoardignore-title = 팩에서 파일 제외하기

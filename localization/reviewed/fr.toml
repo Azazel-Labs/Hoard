@@ -5536,6 +5536,14 @@ translation = "Copies lointaines dans l’explorateur de maillages"
 source = "Detailed models come as simpler copies the server makes on the fly, so more of a search shows sooner. Picking one loads it in full if it’s small enough; a bigger one has a button for that."
 translation = "Les modèles détaillés arrivent sous forme de copies plus simples que le serveur crée à la volée, pour qu’une plus grande partie d’une recherche s’affiche plus tôt. Un modèle sélectionné se charge en entier s’il est assez petit ; un plus gros a un bouton pour cela."
 
+[messages.experiment-tile-spin]
+source = "Turn tiles under the pointer"
+translation = "Faire tourner les vignettes sous le pointeur"
+
+[messages.experiment-tile-spin-what]
+source = "Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes."
+translation = "Laissez le pointeur un instant sur la vignette d’un modèle ou d’une matière, puis déplacez-le : le modèle ou la sphère tourne avec lui."
+
 [messages.experiments-none]
 source = "Nothing to try just now."
 translation = "Rien à essayer pour l’instant."
@@ -8810,6 +8818,30 @@ translation = "La barre du haut, le bas des détails d’une ressource et la bar
 [messages.news-tidier-title]
 source = "A tidier screen"
 translation = "Un écran mieux rangé"
+
+[messages.news-tile-spin-body]
+source = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes."""
+translation = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+Laissez le pointeur un instant sur la vignette d’un modèle ou d’une matière, puis déplacez-le : le modèle ou la sphère tourne avec lui."""
+
+[messages.news-tile-spin-title]
+source = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+Turn tiles under the pointer"""
+translation = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+Faire tourner les vignettes sous le pointeur"""
 
 [messages.news-tiles-move-body]
 source = "Animations and animated pictures on the library tiles can play all the time, not only under the pointer."

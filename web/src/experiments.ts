@@ -11,6 +11,7 @@ export interface Experiment {
 }
 
 export const EXPERIMENTS: Experiment[] = [
+  { id: 'tile-spin', get label() { return t('experiment-tile-spin') }, get what() { return t('experiment-tile-spin-what') } },
   { id: 'far-copies', get label() { return t('experiment-far-copies') }, get what() { return t('experiment-far-copies-what') } },
 ]
 

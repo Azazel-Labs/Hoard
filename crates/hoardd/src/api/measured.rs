@@ -24,20 +24,20 @@ pub(crate) const KIND: &str = "as:measured.1";
 
 /// Strips and front views drawn at once; more wait their turn. Each lays a model's files out and holds the renderer
 /// while it draws, so a page of front views asked for together is drawn a few at a time.
-static SLOTS: tokio::sync::Semaphore = tokio::sync::Semaphore::const_new(2);
+pub(super) static SLOTS: tokio::sync::Semaphore = tokio::sync::Semaphore::const_new(2);
 
 /// How a model is drawn: the side a person set as its front, and how its pack's models are turned (see
 /// `hoard_core::Facing`). A strip or front view drawn either way is a different picture, kept under its own kind.
 #[derive(Clone, Copy)]
-struct Look {
-    front: &'static str,
+pub(super) struct Look {
+    pub(super) front: &'static str,
     facing: hoard_core::Facing,
 }
 
 impl Look {
     /// The derivative kind of a picture of `base` drawn this way: `<base>~<turn>~<tilt>`, then `:<object>` for one
     /// object's, then `@<side>` when a side other than +Z is the front.
-    fn kind(self, base: &str, object: Option<&str>) -> String {
+    pub(super) fn kind(self, base: &str, object: Option<&str>) -> String {
         let mut k = format!("{base}~{}~{}", self.facing.turn, self.facing.tilt);
         if let Some(o) = object {
             k.push(':');
@@ -98,7 +98,7 @@ pub(crate) async fn strip(state: &AppState, id: &str, object: Option<&str>) -> A
 
 /// The blob of model `id`'s picture kept as `kind` (see [`kept`]), or else what `draw` makes of it. Whoever asks for
 /// one being drawn waits for that drawing and is given it.
-async fn kept_or<F: Future<Output = ApiResult<String>>>(
+pub(super) async fn kept_or<F: Future<Output = ApiResult<String>>>(
     state: &AppState,
     id: &str,
     kind: &str,
@@ -138,7 +138,7 @@ async fn kept(state: &AppState, id: &str, kind: &str, facts: bool) -> ApiResult<
 }
 
 /// How model `id` is drawn now (see [`Look`]); not found, naming `what` was asked for, when it isn't a model.
-async fn look_of(state: &AppState, id: &str, what: &'static str) -> ApiResult<Look> {
+pub(super) async fn look_of(state: &AppState, id: &str, what: &'static str) -> ApiResult<Look> {
     let id2 = id.to_owned();
     let found = db::call(&state.pool, move |c| {
         let row: Option<(String, String)> = c
@@ -226,11 +226,22 @@ async fn draw_front(state: &AppState, id: &str, front: &str, kind: &str) -> ApiR
     let Some(bytes) = drawn else {
         return Err(AppError::not_found(tr!("error-derivative-not-found", kind = "front", id = id.to_owned())));
     };
+    keep(state, id, kind, bytes, "api::measured::draw_front").await
+}
+
+/// Keep a picture drawn of asset `id` as its conversion `kind`, writing it as `op`; answers with its blob's hash.
+pub(super) async fn keep(
+    state: &AppState,
+    id: &str,
+    kind: &str,
+    bytes: Vec<u8>,
+    op: &'static str,
+) -> ApiResult<String> {
     let blob = state.blobs.put_cache_bytes(bytes).await?;
     let (id2, hash, kind) = (id.to_owned(), blob.hash.clone(), kind.to_owned());
     db::call(&state.pool, move |c| {
         let now = db::now();
-        let tx = db::transaction(c, "api::measured::draw_front")?;
+        let tx = db::transaction(c, op)?;
         tx.execute(
             "INSERT INTO blobs (hash, size, created_at) VALUES (?1, ?2, ?3) ON CONFLICT DO NOTHING",
             params![blob.hash, blob.size as i64, now],

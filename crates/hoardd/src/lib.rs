@@ -195,6 +195,13 @@ fn log_build(cfg: &Config) {
     );
 }
 
+/// Make, in the background, what a library from before them is missing of the files Hoard splits: each take of a file
+/// of many as an animation, and each piece of a file of many as a model.
+async fn split_files_backfill(state: AppState) {
+    takes::backfill(&state).await;
+    pieces::backfill(&state).await;
+}
+
 /// Serves the library `cfg` describes until the process is told to stop (Ctrl+C, or SIGTERM on Unix).
 ///
 /// `--reset-password` and `--https-off` do their one thing and return instead.
@@ -291,11 +298,7 @@ pub async fn run(cfg: Config) -> Result<()> {
     stores::keep_synced(&state);
     motion::kick(&state);
     thumbs::kick(&state);
-    let st = Arc::clone(&state);
-    tokio::spawn(async move {
-        takes::backfill(&st).await;
-        pieces::backfill(&st).await;
-    });
+    tokio::spawn(split_files_backfill(Arc::clone(&state)));
     tokio::spawn(unreal_recolor::run(Arc::clone(&state)));
     let st = Arc::clone(&state);
     tokio::spawn(async move { looks::schedule(&st).await });

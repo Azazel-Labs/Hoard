@@ -562,6 +562,20 @@ pub(crate) async fn make(state: &AppState, pack_id: &str) -> Result<bool> {
         }
         .await;
         tokio::fs::remove_dir_all(&work).await.ok();
+        // The file read is the one the library has now, which may have changed since this pass found it (a watched
+        // file saved again while it ran): its pieces would be marked as cut from contents they weren't. The pass that
+        // the change starts cuts them from the new contents; this one leaves them be.
+        let (id, blob) = (f.id.clone(), f.blob.clone());
+        let same: bool = db::call(&state.pool, move |c| {
+            Ok(c.query_row("SELECT blob_hash = ?2 FROM assets WHERE id = ?1", params![id, blob], |r| r.get(0))
+                .optional()?
+                .unwrap_or(false))
+        })
+        .await?;
+        if !same {
+            keep.extend(mine.into_iter().cloned());
+            continue;
+        }
         let split = match split {
             Ok(s) => s,
             Err(e) => {

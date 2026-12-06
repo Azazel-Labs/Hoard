@@ -727,7 +727,7 @@ mod tests {
         let observed = [
             said("hoard.placement.clearance_m.front", "", json!({ "front": 0.6 }), 1, 0),
             said("hoard.placement.clearance_m.sideways", "", json!(0.6), 1, 0),
-            said("hoard.placement.surface.x0y75z0", "", json!({ "colour": "red" }), 1, 0),
+            said("hoard.placement.surface.x0y75z0", "", json!({ "color": "red" }), 1, 0),
             // Not read at all: placement's keys start `hoard.placement.`.
             said("clearance_m", "", json!(0.6), 1, 0),
             said("placement.clearance_m", "", json!(0.6), 1, 0),

@@ -3238,6 +3238,10 @@ experiments-none = Nothing to try just now.
 # A far copy: a simpler version of a model, with fewer triangles, that the server makes on the fly.
 experiment-far-copies = Far copies in the mesh explorer
 experiment-far-copies-what = Detailed models come as simpler copies the server makes on the fly, so more of a search shows sooner. Picking one loads it in full if it’s small enough; a bigger one has a button for that.
+experiment-tile-spin = Turn tiles under the pointer
+experiment-tile-spin-what = Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes.
+news-tile-spin-title = { experiment-tile-spin }
+news-tile-spin-body = { experiment-tile-spin-what }
 settings-page-about = About
 settings-page-about-blurb = What Hoard is, which version this is, and the work of others it’s made with.
 # Shown on a reset button and in the note after a reset: what a setting goes back to.

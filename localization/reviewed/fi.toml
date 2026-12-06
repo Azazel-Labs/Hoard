@@ -5456,6 +5456,14 @@ translation = "Kaukokopiot mesh-tutkijassa"
 source = "Detailed models come as simpler copies the server makes on the fly, so more of a search shows sooner. Picking one loads it in full if it’s small enough; a bigger one has a button for that."
 translation = "Yksityiskohtaiset mallit tulevat yksinkertaisempina kopioina, jotka palvelin tekee lennossa, joten hausta näkyy enemmän nopeammin. Valittu malli latautuu kokonaan, jos se on tarpeeksi pieni; isommassa on sitä varten painike."
 
+[messages.experiment-tile-spin]
+source = "Turn tiles under the pointer"
+translation = "Käännä ruutuja osoittimen alla"
+
+[messages.experiment-tile-spin-what]
+source = "Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes."
+translation = "Pidä osoitinta hetki mallin tai materiaalin ruudun päällä ja liikuta sitä sitten sivulle: malli tai pallo kääntyy mukana."
+
 [messages.experiments-none]
 source = "Nothing to try just now."
 translation = "Juuri nyt ei ole mitään kokeiltavaa."
@@ -8726,6 +8734,30 @@ translation = "Yläpalkki, resurssin tietojen alaosa ja valittujen resurssien pa
 [messages.news-tidier-title]
 source = "A tidier screen"
 translation = "Siistimpi näkymä"
+
+[messages.news-tile-spin-body]
+source = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes."""
+translation = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+Pidä osoitinta hetki mallin tai materiaalin ruudun päällä ja liikuta sitä sitten sivulle: malli tai pallo kääntyy mukana."""
+
+[messages.news-tile-spin-title]
+source = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+Turn tiles under the pointer"""
+translation = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+Käännä ruutuja osoittimen alla"""
 
 [messages.news-tiles-move-body]
 source = "Animations and animated pictures on the library tiles can play all the time, not only under the pointer."

@@ -5546,6 +5546,14 @@ translation = "Dalekie kopie w eksploratorze siatek"
 source = "Detailed models come as simpler copies the server makes on the fly, so more of a search shows sooner. Picking one loads it in full if it’s small enough; a bigger one has a button for that."
 translation = "Szczegółowe modele przychodzą jako prostsze kopie, które serwer tworzy na bieżąco, dzięki czemu więcej wyników wyszukiwania pojawia się szybciej. Wybrany model wczytuje się w całości, jeśli jest dość mały; większy ma do tego przycisk."
 
+[messages.experiment-tile-spin]
+source = "Turn tiles under the pointer"
+translation = "Obracanie kafelków pod wskaźnikiem"
+
+[messages.experiment-tile-spin-what]
+source = "Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes."
+translation = "Przytrzymaj chwilę wskaźnik na kafelku modelu lub materiału, a potem przesuń go w bok: model lub kula obraca się razem z nim."
+
 [messages.experiments-none]
 source = "Nothing to try just now."
 translation = "W tej chwili nie ma nic do wypróbowania."
@@ -8860,6 +8868,30 @@ translation = "Górny pasek, dół szczegółów zasobu i pasek wybranych zasob�
 [messages.news-tidier-title]
 source = "A tidier screen"
 translation = "Bardziej uporządkowany ekran"
+
+[messages.news-tile-spin-body]
+source = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes."""
+translation = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+Przytrzymaj chwilę wskaźnik na kafelku modelu lub materiału, a potem przesuń go w bok: model lub kula obraca się razem z nim."""
+
+[messages.news-tile-spin-title]
+source = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+Turn tiles under the pointer"""
+translation = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+Obracanie kafelków pod wskaźnikiem"""
 
 [messages.news-tiles-move-body]
 source = "Animations and animated pictures on the library tiles can play all the time, not only under the pointer."

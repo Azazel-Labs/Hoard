@@ -28,6 +28,7 @@ mod framing;
 mod load;
 pub mod measured;
 pub mod sphere;
+pub mod turntable;
 
 pub use measured::{Measured, NoSuchObject, Object};
 

@@ -1227,6 +1227,14 @@ translation = "Knihovna"
 source = "Loading more"
 translation = "Načítám další"
 
+[messages.app-make-unit]
+source = "Make a unit from selection"
+translation = "Vytvořit jednotku z výběru"
+
+[messages.app-make-unit-title]
+source = "A unit named after the first model picked, which is its main asset; the rest go in by kind"
+translation = "Jednotka pojmenovaná podle prvního vybraného modelu, který je jejím hlavním assetem; ostatní se zařadí podle druhu"
+
 [messages.app-more]
 source = "More"
 translation = "Další"
@@ -1458,6 +1466,10 @@ translation = """
 
 [messages.app-remove-from-collection]
 source = "Remove from { $name }"
+translation = "Odebrat z { $name }"
+
+[messages.app-remove-from-unit]
+source = "Take out of { $name }"
 translation = "Odebrat z { $name }"
 
 [messages.app-rename-search]
@@ -1834,6 +1846,50 @@ translation = "Zpět"
 source = "Unfavorite"
 translation = "Odebrat z oblíbených"
 
+[messages.app-unit-added]
+source = """
+Added { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    } to { $name }"""
+translation = """
+{ $count ->
+        [one] Přidán { $count } asset
+        [few] Přidány { $count } assety
+        [many] Přidáno { $count } assetu
+       *[other] Přidáno { $count } assetů
+    } do { $name }"""
+
+[messages.app-unit-made]
+source = """
+Made the unit { $name } of { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    }"""
+translation = """
+Vytvořena jednotka { $name } z { $count ->
+        [one] { $count } assetu
+        [few] { $count } assetů
+        [many] { $count } assetu
+       *[other] { $count } assetů
+    }"""
+
+[messages.app-unit-removed]
+source = "Took { $count } out of { $name }"
+translation = "Odebráno z { $name }: { $count }"
+
+[messages.app-unit-show]
+source = "Show"
+translation = "Zobrazit"
+
+[messages.app-units]
+source = "Units"
+translation = "Jednotky"
+
+[messages.app-units-title]
+source = "Characters and props, each with the assets that make it up"
+translation = "Postavy a rekvizity, každá s assety, ze kterých se skládá"
+
 [messages.app-unnamed-asset]
 source = "asset"
 translation = "asset"
@@ -1845,6 +1901,10 @@ translation = "kolekce"
 [messages.app-unnamed-pack]
 source = "pack"
 translation = "balíček"
+
+[messages.app-unnamed-unit]
+source = "unit"
+translation = "jednotka"
 
 [messages.app-unreachable]
 source = "Couldn't reach the server: { $error }"
@@ -3430,6 +3490,26 @@ translation = "Ponecháno jako soubor Unrealu: { $reason }."
 [messages.asset-undo]
 source = "Undo"
 translation = "Zpět"
+
+[messages.asset-unit-add]
+source = "Add to unit"
+translation = "Přidat do jednotky"
+
+[messages.asset-unit-add-another]
+source = "Add to another"
+translation = "Přidat do další"
+
+[messages.asset-unit-make]
+source = "Make a unit from this"
+translation = "Vytvořit z něj jednotku"
+
+[messages.asset-unit-remove]
+source = "Take it out of { $name }"
+translation = "Odebrat z { $name }"
+
+[messages.asset-units]
+source = "Units"
+translation = "Jednotky"
 
 [messages.asset-unreal-converted]
 source = "Converted from Unreal"
@@ -5391,6 +5471,26 @@ translation = "Příliš mnoho špatných pokusů: počkejte { $seconds } s"
 source = "{ $tool }: choose off, automatic, or give a path"
 translation = "{ $tool }: zvolte vypnuto, automaticky, nebo zadejte cestu"
 
+[messages.error-unit-exists]
+source = "there's already a unit called { $name }"
+translation = "jednotka s názvem { $name } už existuje"
+
+[messages.error-unit-gone]
+source = "that unit no longer exists"
+translation = "tato jednotka už neexistuje"
+
+[messages.error-unit-main-taken]
+source = "{ $name } already has a main asset ({ $asset }): give that one another role first"
+translation = "{ $name } už má hlavní asset ({ $asset }): nejdřív mu přiřaďte jinou roli"
+
+[messages.error-unit-needs-name]
+source = "a unit needs a name"
+translation = "jednotka potřebuje název"
+
+[messages.error-unit-not-found]
+source = "unit { $id } not found"
+translation = "jednotka { $id } nebyla nalezena"
+
 [messages.error-unknown-kind]
 source = "unknown asset kind { $kind }"
 translation = "neznámý druh assetu { $kind }"
@@ -6169,6 +6269,22 @@ translation = "Ponechán navržený štítek { $tag }"
 [messages.history-tag-removed]
 source = "Took off { $tag }"
 translation = "Odebrán štítek { $tag }"
+
+[messages.history-unit-gone]
+source = "a deleted unit"
+translation = "(smazaná)"
+
+[messages.history-unit-joined]
+source = "Added to { $unit } as { $role }"
+translation = "Jednotka { $unit }: přidáno jako { $role }"
+
+[messages.history-unit-left]
+source = "Taken out of { $unit } (was { $role })"
+translation = "Jednotka { $unit }: odebráno (bylo { $role })"
+
+[messages.history-unit-role]
+source = "In { $unit }: { $from } → { $to }"
+translation = "Jednotka { $unit }: { $from } → { $to }"
 
 [messages.history-unreviewed]
 source = "Marked not reviewed"
@@ -9902,6 +10018,10 @@ translation = "Uložená hledání"
 [messages.palette-group-theme]
 source = "Theme"
 translation = "Motiv"
+
+[messages.palette-group-units]
+source = "Units"
+translation = "Jednotky"
 
 [messages.palette-hide-supporting]
 source = "Hide supporting files"
@@ -14562,6 +14682,150 @@ translation = "Zpět"
 [messages.ui-yesterday]
 source = "yesterday"
 translation = "včera"
+
+[messages.unit-change-failed]
+source = "Couldn't change the unit: { $error }"
+translation = "Jednotku se nepodařilo změnit: { $error }"
+
+[messages.unit-count]
+source = """
+{ $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } asset
+        [few] { $count } assety
+        [many] { $count } assetu
+       *[other] { $count } assetů
+    }"""
+
+[messages.unit-delete]
+source = "Delete unit"
+translation = "Smazat jednotku"
+
+[messages.unit-delete-body]
+source = """
+{ $count ->
+        [one] Its asset stays in the library.
+       *[other] Its { $count } assets stay in the library.
+    }"""
+translation = """
+{ $count ->
+        [one] Její asset zůstane v knihovně.
+        [few] Její { $count } assety zůstanou v knihovně.
+        [many] Jejích { $count } assetu zůstane v knihovně.
+       *[other] Jejích { $count } assetů zůstane v knihovně.
+    }"""
+
+[messages.unit-delete-title]
+source = "Delete the unit { $name }?"
+translation = "Smazat jednotku { $name }?"
+
+[messages.unit-deleted]
+source = "Deleted the unit { $name }"
+translation = "Jednotka { $name } byla smazána"
+
+[messages.unit-empty]
+source = "Nothing in this unit yet. Add assets to it from their details, each with its role."
+translation = "V této jednotce zatím nic není. Přidejte do ní assety z jejich podrobností, každý s jeho rolí."
+
+[messages.unit-load-failed]
+source = "Couldn't load the unit: { $error }"
+translation = "Jednotku se nepodařilo načíst: { $error }"
+
+[messages.unit-member-archived]
+source = "In the archive: left out of searches until it's restored"
+translation = "V archivu: mimo hledání, dokud ho neobnovíte"
+
+[messages.unit-member-remove]
+source = "Take { $asset } out of { $name }"
+translation = "Odebrat { $asset } z { $name }"
+
+[messages.unit-member-removed]
+source = "Took { $asset } out of { $name }"
+translation = "Z { $name } odebráno: { $asset }"
+
+[messages.unit-rename]
+source = "Rename"
+translation = "Přejmenovat"
+
+[messages.unit-rename-label]
+source = "Unit name"
+translation = "Název jednotky"
+
+[messages.unit-role-animation]
+source = "Animation"
+translation = "Animace"
+
+[messages.unit-role-extra]
+source = "Extra"
+translation = "Doplněk"
+
+[messages.unit-role-look]
+source = "Look"
+translation = "Vzhled"
+
+[messages.unit-role-main]
+source = "Main"
+translation = "Hlavní"
+
+[messages.unit-role-part]
+source = "Part"
+translation = "Část"
+
+[messages.unit-role-rig]
+source = "Rig"
+translation = "Rig"
+
+[messages.unit-role-skin]
+source = "Skin"
+translation = "Skin"
+
+[messages.unit-role-sound]
+source = "Sound"
+translation = "Zvuk"
+
+[messages.unit-role-variant]
+source = "Variant"
+translation = "Varianta"
+
+[messages.units-add]
+source = "Add to unit"
+translation = "Přidat do jednotky"
+
+[messages.units-create]
+source = "Create"
+translation = "Vytvořit"
+
+[messages.units-empty]
+source = "No units yet. Type a name to start one."
+translation = "Zatím žádné jednotky. Začněte novou zadáním názvu."
+
+[messages.units-find-label]
+source = "Find or name a unit"
+translation = "Najít nebo pojmenovat jednotku"
+
+[messages.units-find-placeholder]
+source = "Find or name a new unit"
+translation = "Najděte nebo pojmenujte novou jednotku"
+
+[messages.units-menu]
+source = "Units"
+translation = "Jednotky"
+
+[messages.units-role-label]
+source = "As"
+translation = "Jako"
+
+[messages.units-skin-label]
+source = "Which skin or variant"
+translation = "Který skin nebo varianta"
+
+[messages.units-skin-placeholder]
+source = "Label (red, winter…)"
+translation = "Označení (červený, zimní…)"
 
 [messages.unreal-browser-help]
 source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."

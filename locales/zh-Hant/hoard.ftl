@@ -48,6 +48,11 @@ error-selection-size = 請提供 1 到 { $max } 個素材 ID
 error-collection-needs-name = 收藏集需要名稱
 error-collection-exists = 已經有名為 { $name } 的收藏集
 error-collection-empty = 收藏集 { $name } 是空的
+error-unit-not-found = 找不到實體 { $id }
+error-unit-gone = 該實體已不存在
+error-unit-needs-name = 實體需要名稱
+error-unit-exists = 已經有名為 { $name } 的實體
+error-unit-main-taken = { $name } 已經有主要素材（{ $asset }）：請先為該素材改用其他用途
 error-conversion-failed = 無法轉換為 { $format }：{ $reason }
 error-max-size = max 必須是 64 到 16384 之間的 2 的次方
 error-replace-ext = ext 必須是簡短的副檔名
@@ -566,6 +571,16 @@ app-collection-added = 已將 { $count } 個素材加入 { $name }
 app-collection-add-failed = 無法加入收藏集：{ $error }
 app-collection-removed = 已從 { $name } 移除 { $count } 個
 app-collection-remove-failed = 無法從收藏集移除：{ $error }
+app-unit-added =
+    已將 { $count ->
+       *[other] { $count } 個素材
+    } 加入 { $name }
+app-unit-removed = 已從 { $name } 移除 { $count } 個
+app-unit-made =
+    已用 { $count ->
+       *[other] { $count } 個素材
+    } 建立實體 { $name }
+app-unit-show = 顯示
 app-ns-subject = 主題
 app-ns-style = 風格
 app-ns-theme = 題材
@@ -621,6 +636,7 @@ app-archived-one = 已封存 { $name }
 app-open-failed = 無法開啟該素材：{ $error }
 app-unnamed-pack = 素材包
 app-unnamed-collection = 收藏集
+app-unnamed-unit = 實體
 app-unnamed-asset = 素材
 app-home-version = Hoard { $version } — 返回素材庫
 app-home = 返回素材庫
@@ -681,6 +697,8 @@ app-projects = 專案
 app-project-synced = { $when }同步
 app-project-synced-by = { $who } { $when }同步
 app-collections = 收藏集
+app-units = 實體
+app-units-title = 角色和道具，各自附帶組成它的素材
 app-no-filters = 這個搜尋沒有篩選條件。
 app-kind = 類型
 app-facets-more = 還有 { $count } 個
@@ -765,6 +783,9 @@ app-bulk-tag-add = 加上
 app-bulk-tag-remove-title = 從每個選取的素材移除這個標籤
 app-bulk-tag-remove = 移除
 app-remove-from-collection = 從 { $name } 移除
+app-make-unit = 用選取項目建立實體
+app-make-unit-title = 以第一個選取的模型命名的實體，該模型即為其主要素材；其餘素材依類型加入
+app-remove-from-unit = 從 { $name } 移除
 app-unfavorite = 取消最愛
 app-favorite = 加入最愛
 app-select-all = 全選 { $count } 個
@@ -826,6 +847,7 @@ palette-news-keywords = 新 新功能 更新 變更 功能 版本 已看 new new
 palette-group-kinds = 類型
 palette-group-packs = 素材包
 palette-group-collections = 收藏集
+palette-group-units = 實體
 palette-group-projects = 專案
 palette-group-saved = 已儲存的搜尋
 palette-group-assets = 素材
@@ -984,6 +1006,43 @@ collections-find-label = 尋找或建立收藏集
 collections-find-placeholder = 尋找或為新收藏集命名
 collections-create = 建立
 collections-empty = 還沒有收藏集。輸入名稱即可建立一個。
+units-add = 加入實體
+units-menu = 實體
+units-role-label = 用途
+units-skin-label = 哪個造型或變體
+units-skin-placeholder = 標籤（紅色、冬季…）
+units-find-label = 尋找或命名實體
+units-find-placeholder = 尋找或為新實體命名
+units-create = 建立
+units-empty = 還沒有實體。輸入名稱即可建立一個。
+unit-role-main = 主要
+unit-role-look = 外觀
+unit-role-rig = 綁定
+unit-role-animation = 動畫
+unit-role-part = 部件
+unit-role-skin = 造型
+unit-role-variant = 變體
+unit-role-sound = 音效
+unit-role-extra = 附加
+unit-load-failed = 無法載入實體：{ $error }
+unit-change-failed = 無法變更實體：{ $error }
+unit-member-removed = 已將 { $asset } 從 { $name } 移除
+unit-member-remove = 將 { $asset } 從 { $name } 移除
+unit-member-archived = 在封存區中：還原之前不會出現在搜尋結果中
+unit-rename-label = 實體名稱
+unit-rename = 重新命名
+unit-delete = 刪除實體
+unit-delete-title = 要刪除實體 { $name } 嗎？
+unit-delete-body =
+    { $count ->
+       *[other] 其中的 { $count } 個素材仍會保留在素材庫中。
+    }
+unit-deleted = 已刪除實體 { $name }
+unit-count =
+    { $count ->
+       *[other] { $count } 個素材
+    }
+unit-empty = 這個實體還沒有內容。請從素材的詳細資訊加入素材，並為每個素材指定用途。
 
 ## 資料夾選擇器
 
@@ -1600,6 +1659,10 @@ history-tag-added = 加上了標籤 { $tag }
 history-tag-removed = 移除了標籤 { $tag }
 history-tag-kept = 保留了建議的標籤 { $tag }
 history-tag-changed = 變更了標籤 { $tag }
+history-unit-joined = 已作為 { $role } 加入 { $unit }
+history-unit-left = 已從 { $unit } 移除（原為 { $role }）
+history-unit-role = 在 { $unit } 中：{ $from } → { $to }
+history-unit-gone = 已刪除的實體
 history-reviewed = 標記為已審核
 history-unreviewed = 標記為未審核
 # One change to a field. $field is its name (Name, Category, Rating…), $from and $to what it was and became.
@@ -1734,6 +1797,11 @@ asset-collections = 收藏集
 asset-collection-remove = 從 { $name } 移除
 asset-collection-add-another = 加入其他收藏集
 asset-collection-add = 加入收藏集
+asset-units = 實體
+asset-unit-add = 加入實體
+asset-unit-add-another = 加入其他實體
+asset-unit-make = 用這個素材建立實體
+asset-unit-remove = 從 { $name } 移除
 asset-used-in = 使用於
 asset-used-in-title = 顯示 { $name } 包含的項目
 asset-used-in-synced = { $when }同步

@@ -1175,6 +1175,14 @@ translation = "资源库"
 source = "Loading more"
 translation = "正在加载更多"
 
+[messages.app-make-unit]
+source = "Make a unit from selection"
+translation = "用所选项创建实体"
+
+[messages.app-make-unit-title]
+source = "A unit named after the first model picked, which is its main asset; the rest go in by kind"
+translation = "实体以第一个选中的模型命名，该模型即为其主要资源；其余资源按类型加入"
+
 [messages.app-more]
 source = "More"
 translation = "更多"
@@ -1404,6 +1412,10 @@ translation = """
 
 [messages.app-remove-from-collection]
 source = "Remove from { $name }"
+translation = "从 { $name } 中移除"
+
+[messages.app-remove-from-unit]
+source = "Take out of { $name }"
 translation = "从 { $name } 中移除"
 
 [messages.app-rename-search]
@@ -1740,6 +1752,44 @@ translation = "撤销"
 source = "Unfavorite"
 translation = "取消收藏"
 
+[messages.app-unit-added]
+source = """
+Added { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    } to { $name }"""
+translation = """
+已将 { $count ->
+       *[other] { $count } 个资源
+    } 添加到 { $name }"""
+
+[messages.app-unit-made]
+source = """
+Made the unit { $name } of { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    }"""
+translation = """
+已用 { $count ->
+       *[other] { $count } 个资源
+    } 创建实体 { $name }"""
+
+[messages.app-unit-removed]
+source = "Took { $count } out of { $name }"
+translation = "已从 { $name } 中移除 { $count } 个"
+
+[messages.app-unit-show]
+source = "Show"
+translation = "显示"
+
+[messages.app-units]
+source = "Units"
+translation = "实体"
+
+[messages.app-units-title]
+source = "Characters and props, each with the assets that make it up"
+translation = "角色和道具，各自带有组成它的资源"
+
 [messages.app-unnamed-asset]
 source = "asset"
 translation = "资源"
@@ -1751,6 +1801,10 @@ translation = "合集"
 [messages.app-unnamed-pack]
 source = "pack"
 translation = "资源包"
+
+[messages.app-unnamed-unit]
+source = "unit"
+translation = "实体"
 
 [messages.app-unreachable]
 source = "Couldn't reach the server: { $error }"
@@ -3237,6 +3291,26 @@ translation = "保留为包：{ $reason }。"
 [messages.asset-undo]
 source = "Undo"
 translation = "撤销"
+
+[messages.asset-unit-add]
+source = "Add to unit"
+translation = "添加到实体"
+
+[messages.asset-unit-add-another]
+source = "Add to another"
+translation = "添加到其他实体"
+
+[messages.asset-unit-make]
+source = "Make a unit from this"
+translation = "用此资源创建实体"
+
+[messages.asset-unit-remove]
+source = "Take it out of { $name }"
+translation = "从 { $name } 中移除"
+
+[messages.asset-units]
+source = "Units"
+translation = "实体"
 
 [messages.asset-unreal-converted]
 source = "Converted from Unreal"
@@ -5183,6 +5257,26 @@ translation = "错误尝试次数过多：请等待 { $seconds } 秒"
 source = "{ $tool }: choose off, automatic, or give a path"
 translation = "{ $tool }：请选择关闭、自动，或提供路径"
 
+[messages.error-unit-exists]
+source = "there's already a unit called { $name }"
+translation = "已有名为 { $name } 的实体"
+
+[messages.error-unit-gone]
+source = "that unit no longer exists"
+translation = "该实体已不存在"
+
+[messages.error-unit-main-taken]
+source = "{ $name } already has a main asset ({ $asset }): give that one another role first"
+translation = "{ $name } 已有主要资源（{ $asset }）：请先为该资源换一个用途"
+
+[messages.error-unit-needs-name]
+source = "a unit needs a name"
+translation = "实体需要一个名称"
+
+[messages.error-unit-not-found]
+source = "unit { $id } not found"
+translation = "未找到实体 { $id }"
+
 [messages.error-unknown-kind]
 source = "unknown asset kind { $kind }"
 translation = "未知的资源类型 { $kind }"
@@ -5941,6 +6035,22 @@ translation = "保留了建议的标签 { $tag }"
 [messages.history-tag-removed]
 source = "Took off { $tag }"
 translation = "移除了标签 { $tag }"
+
+[messages.history-unit-gone]
+source = "a deleted unit"
+translation = "已删除的实体"
+
+[messages.history-unit-joined]
+source = "Added to { $unit } as { $role }"
+translation = "已作为 { $role } 添加到 { $unit }"
+
+[messages.history-unit-left]
+source = "Taken out of { $unit } (was { $role })"
+translation = "已从 { $unit } 中移除（原为 { $role }）"
+
+[messages.history-unit-role]
+source = "In { $unit }: { $from } → { $to }"
+translation = "在 { $unit } 中：{ $from } → { $to }"
 
 [messages.history-unreviewed]
 source = "Marked not reviewed"
@@ -9503,6 +9613,10 @@ translation = "已保存的搜索"
 [messages.palette-group-theme]
 source = "Theme"
 translation = "主题"
+
+[messages.palette-group-units]
+source = "Units"
+translation = "实体"
 
 [messages.palette-hide-supporting]
 source = "Hide supporting files"
@@ -14013,6 +14127,144 @@ translation = "撤销"
 [messages.ui-yesterday]
 source = "yesterday"
 translation = "昨天"
+
+[messages.unit-change-failed]
+source = "Couldn't change the unit: { $error }"
+translation = "无法更改实体：{ $error }"
+
+[messages.unit-count]
+source = """
+{ $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    }"""
+translation = """
+{ $count ->
+       *[other] { $count } 个资源
+    }"""
+
+[messages.unit-delete]
+source = "Delete unit"
+translation = "删除实体"
+
+[messages.unit-delete-body]
+source = """
+{ $count ->
+        [one] Its asset stays in the library.
+       *[other] Its { $count } assets stay in the library.
+    }"""
+translation = """
+{ $count ->
+       *[other] 其中的 { $count } 个资源仍会保留在资源库中。
+    }"""
+
+[messages.unit-delete-title]
+source = "Delete the unit { $name }?"
+translation = "删除实体 { $name }？"
+
+[messages.unit-deleted]
+source = "Deleted the unit { $name }"
+translation = "已删除实体 { $name }"
+
+[messages.unit-empty]
+source = "Nothing in this unit yet. Add assets to it from their details, each with its role."
+translation = "此实体中还没有内容。可在资源详情中将资源加入，并为每个资源指定用途。"
+
+[messages.unit-load-failed]
+source = "Couldn't load the unit: { $error }"
+translation = "无法加载实体：{ $error }"
+
+[messages.unit-member-archived]
+source = "In the archive: left out of searches until it's restored"
+translation = "已归档：恢复之前不会出现在搜索中"
+
+[messages.unit-member-remove]
+source = "Take { $asset } out of { $name }"
+translation = "将 { $asset } 从 { $name } 中移除"
+
+[messages.unit-member-removed]
+source = "Took { $asset } out of { $name }"
+translation = "已将 { $asset } 从 { $name } 中移除"
+
+[messages.unit-rename]
+source = "Rename"
+translation = "重命名"
+
+[messages.unit-rename-label]
+source = "Unit name"
+translation = "实体名称"
+
+[messages.unit-role-animation]
+source = "Animation"
+translation = "动画"
+
+[messages.unit-role-extra]
+source = "Extra"
+translation = "附加"
+
+[messages.unit-role-look]
+source = "Look"
+translation = "外观"
+
+[messages.unit-role-main]
+source = "Main"
+translation = "主要"
+
+[messages.unit-role-part]
+source = "Part"
+translation = "部件"
+
+[messages.unit-role-rig]
+source = "Rig"
+translation = "绑定"
+
+[messages.unit-role-skin]
+source = "Skin"
+translation = "皮肤"
+
+[messages.unit-role-sound]
+source = "Sound"
+translation = "声音"
+
+[messages.unit-role-variant]
+source = "Variant"
+translation = "变体"
+
+[messages.units-add]
+source = "Add to unit"
+translation = "添加到实体"
+
+[messages.units-create]
+source = "Create"
+translation = "创建"
+
+[messages.units-empty]
+source = "No units yet. Type a name to start one."
+translation = "还没有实体。输入名称即可新建。"
+
+[messages.units-find-label]
+source = "Find or name a unit"
+translation = "查找或命名实体"
+
+[messages.units-find-placeholder]
+source = "Find or name a new unit"
+translation = "查找实体或为新实体命名"
+
+[messages.units-menu]
+source = "Units"
+translation = "实体"
+
+[messages.units-role-label]
+source = "As"
+translation = "用途"
+
+[messages.units-skin-label]
+source = "Which skin or variant"
+translation = "哪个皮肤或变体"
+
+[messages.units-skin-placeholder]
+source = "Label (red, winter…)"
+translation = "标签（红色、冬季…）"
 
 [messages.unreal-browser-help]
 source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."

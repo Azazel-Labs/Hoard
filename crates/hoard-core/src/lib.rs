@@ -9,6 +9,7 @@ mod manifest;
 mod pack;
 mod search;
 mod tags;
+mod units;
 mod unreal;
 
 pub use asset::*;
@@ -18,6 +19,7 @@ pub use manifest::*;
 pub use pack::*;
 pub use search::*;
 pub use tags::*;
+pub use units::*;
 pub use unreal::*;
 
 use serde::{Deserialize, Serialize};

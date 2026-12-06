@@ -276,6 +276,29 @@ async fn with_views(state: &AppState, a: &hoard_core::Asset, args: &Value, v: &m
     }
 }
 
+/// What `get_asset` says of an asset from its record alone: the summary, then where its tags came from, its links,
+/// its variants and copies, its colors and the units it's in.
+fn details(base: &str, a: &hoard_core::Asset) -> Value {
+    let mut v = summarize(base, a);
+    v["tag_sources"] = json!(a.tags.iter().map(|t| json!({ "tag": t.tag, "source": t.source })).collect::<Vec<_>>());
+    v["hash_blake3"] = json!(a.hash);
+    v["links"] = json!(a.links);
+    v["linked_from"] = json!(a.linked_from);
+    if let Some(f) = &a.family {
+        v["variants"] = json!(f.members);
+    }
+    if !a.duplicates.is_empty() {
+        v["identical_copies"] = json!(a.duplicates);
+    }
+    if !a.palette.is_empty() {
+        v["colors"] = json!(a.palette);
+    }
+    if !a.units.is_empty() {
+        v["units"] = json!(a.units);
+    }
+    v
+}
+
 /// What was learned using asset `id` (in `scope` and everywhere), summed up per key and scope; None when nothing was.
 async fn learned(state: &AppState, id: &str, scope: Option<String>) -> Result<Option<Value>, ToolError> {
     let id = id.to_owned();
@@ -389,25 +412,11 @@ async fn call_tool(
             let id = str_arg(&args, "id").ok_or_else(|| ToolError::Failed("`id` is required".into()))?;
             let asset = db::call(&state.pool, move |c| db::get_asset(c, &id)).await?;
             let a = asset.ok_or_else(|| ToolError::Failed("no asset with that id".into()))?;
-            let mut v = summarize(&base, &a);
-            v["tag_sources"] =
-                json!(a.tags.iter().map(|t| json!({ "tag": t.tag, "source": t.source })).collect::<Vec<_>>());
-            v["hash_blake3"] = json!(a.hash);
-            v["links"] = json!(a.links);
-            v["linked_from"] = json!(a.linked_from);
-            if let Some(f) = &a.family {
-                v["variants"] = json!(f.members);
-            }
-            if !a.duplicates.is_empty() {
-                v["identical_copies"] = json!(a.duplicates);
-            }
+            let mut v = details(&base, &a);
             // A help, not the point: an asset still comes back if they can't be looked for.
             let near = crate::nearcopies::for_asset(state, a.id.clone()).await.unwrap_or_default();
             if !near.is_empty() {
                 v["near_copies"] = json!(near);
-            }
-            if !a.palette.is_empty() {
-                v["colors"] = json!(a.palette);
             }
             // What was learned using it, so it isn't worked out again.
             if let Some(known) = learned(state, &a.id, str_arg(&args, "scope")).await? {

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import {
-  api, downloadCredits, selectionZipUrl, type Asset, type AssetKind, type BulkEdit, type Collection, type SearchParams,
+  api, downloadCredits, selectionZipUrl, type Asset, type AssetKind, type BulkEdit, type Collection, type SearchParams, type UnitRole,
 } from './api'
 import { useDropImport } from './dropImport'
 import { KIND_LABEL, KIND_NAME } from './kinds'
@@ -28,6 +28,8 @@ import PackPanel from './components/PackPanel.vue'
 import MicButton from './components/MicButton.vue'
 import FolderBar from './components/FolderBar.vue'
 import TagHeader from './components/TagHeader.vue'
+import UnitHeader from './components/UnitHeader.vue'
+import { likelyRole } from './units'
 import NothingHere from './components/NothingHere.vue'
 import ThemeSwitch from './components/ThemeSwitch.vue'
 import UiLayer from './components/UiLayer.vue'
@@ -71,7 +73,7 @@ const view = ref<View>(initial.view)
 /** The open page of Settings. */
 const settingsSection = ref(initial.section || 'appearance')
 
-const { packs, stats, collections, busyPacks, refreshPacks, startPolling } = usePackWatch(() => runSearch({ keep: true }))
+const { packs, stats, collections, units, busyPacks, refreshPacks, refreshUnits, startPolling } = usePackWatch(() => runSearch({ keep: true }))
 const {
   slots, items, total, supportingHidden, takesHidden, folders, kindFacets, tagFacets, loading, fetchingPages, rising, runSearch, resultAt, scrolled,
 } = useSearchResults({
@@ -201,7 +203,7 @@ function setView(v: View) {
 }
 function browsePack(p: Named) {
   Object.assign(filters, {
-    pack: { id: p.id, name: p.name }, folder: prefs.packFolders ? '' : null, collection: null, favorites: false, project: '',
+    pack: { id: p.id, name: p.name }, folder: prefs.packFolders ? '' : null, collection: null, unit: null, favorites: false, project: '',
     kind: '', tags: [], q: '', similar: null, color: '', imitation: '', ...NO_MUSIC,
   })
   // A pack picked is the pack to see: the asset open makes way for what the pack is.
@@ -219,7 +221,7 @@ function leaveDetailFor(packId: string) {
 /** A folder of a pack, as it was on disk: what's in it, and the folders in that. */
 function openFolder(pack: Named, folder: string) {
   Object.assign(filters, {
-    pack: { id: pack.id, name: pack.name }, folder, collection: null, favorites: false, project: '', kind: '', tags: [], q: '',
+    pack: { id: pack.id, name: pack.name }, folder, collection: null, unit: null, favorites: false, project: '', kind: '', tags: [], q: '',
     similar: null, color: '', imitation: '', ...NO_MUSIC,
   })
   prefs.packFolders = true
@@ -234,7 +236,7 @@ function openFolderOf(a: Asset, path: string) {
 function browseCollection(c: Collection | Named) {
   const same = filters.collection?.id === c.id
   Object.assign(filters, {
-    collection: same ? null : { id: c.id, name: c.name }, pack: null, kind: '', tags: [], q: '', similar: null, color: '', imitation: '', ...NO_MUSIC,
+    collection: same ? null : { id: c.id, name: c.name }, unit: null, pack: null, kind: '', tags: [], q: '', similar: null, color: '', imitation: '', ...NO_MUSIC,
     favorites: false, project: '',
   })
   setView('library')
@@ -242,13 +244,13 @@ function browseCollection(c: Collection | Named) {
 }
 function browseProject(name: string) {
   const same = filters.project === name
-  Object.assign(filters, { project: same ? '' : name, favorites: false, collection: null, pack: null, kind: '', tags: [], q: '', similar: null, color: '', imitation: '', ...NO_MUSIC })
+  Object.assign(filters, { project: same ? '' : name, favorites: false, collection: null, unit: null, pack: null, kind: '', tags: [], q: '', similar: null, color: '', imitation: '', ...NO_MUSIC })
   setView('library')
   showFilters.value = false
 }
 function browseFavorites() {
   const same = filters.favorites
-  Object.assign(filters, { favorites: !same, project: '', collection: null, pack: null, kind: '', tags: [], q: '', similar: null, color: '', imitation: '', ...NO_MUSIC })
+  Object.assign(filters, { favorites: !same, project: '', collection: null, unit: null, pack: null, kind: '', tags: [], q: '', similar: null, color: '', imitation: '', ...NO_MUSIC })
   setView('library')
   showFilters.value = false
 }
@@ -291,14 +293,14 @@ function goHome() {
 /** "More like this": everything that looks like an asset, across every pack, most alike first. */
 function findSimilar(a: Asset) {
   Object.assign(filters, {
-    similar: { id: a.id, name: a.name }, color: '', imitation: '', ...NO_MUSIC, q: '', kind: '', tags: [], pack: null, collection: null, favorites: false, project: '', sort: '',
+    similar: { id: a.id, name: a.name }, color: '', imitation: '', ...NO_MUSIC, q: '', kind: '', tags: [], pack: null, collection: null, unit: null, favorites: false, project: '', sort: '',
   })
   setView('library')
   mainEl.value?.scrollTo({ top: 0 })
 }
 /** A color from an asset's palette: everything with much of it, across the library. */
 function findColor(hex: string) {
-  Object.assign(filters, { color: hex, similar: null, q: '', kind: '', tags: [], pack: null, collection: null, favorites: false, project: '', sort: '' })
+  Object.assign(filters, { color: hex, similar: null, q: '', kind: '', tags: [], pack: null, collection: null, unit: null, favorites: false, project: '', sort: '' })
   setView('library')
   mainEl.value?.scrollTo({ top: 0 })
 }
@@ -342,6 +344,80 @@ async function removeFromCollection(ids: string[], id: string, quiet = false) {
   } catch (e) {
     showError(t('app-collection-remove-failed', { error: (e as Error).message }))
   }
+}
+
+// ------------------------------------------------------------------ units
+
+/** Changes when a unit's members may have, so the unit being browsed reads them again. */
+const unitVersion = ref(0)
+function browseUnit(u: Named) {
+  const same = filters.unit?.id === u.id
+  Object.assign(filters, {
+    unit: same ? null : { id: u.id, name: u.name }, collection: null, pack: null, kind: '', tags: [], q: '', similar: null, color: '', imitation: '', ...NO_MUSIC,
+    favorites: false, project: '',
+  })
+  setView('library')
+  showFilters.value = false
+}
+/** After a unit's members changed: the units, the unit browsed and its results, and the asset open. */
+async function unitsChanged(ids: string[]) {
+  await refreshUnits()
+  unitVersion.value++
+  if (filters.unit) runSearch({ keep: true })
+  if (selected.value && ids.includes(selected.value.id)) openAsset(selected.value.id)
+}
+/** Put assets in a unit, each as `role` (making the unit first when given a new name). */
+async function joinUnit(ids: string[], target: { id?: string; create?: string }, role: UnitRole, label: string | null) {
+  if (!ids.length) return
+  try {
+    const id = target.id ?? (await api.createUnit({ name: target.create! })).id
+    const u = await api.unitMembers(id, { add: ids.map((asset) => ({ asset, role, label })) })
+    showOk(t('app-unit-added', { count: ids.length, name: u.name }), { label: t('app-unit-show'), run: () => browseUnit(u) })
+    await unitsChanged(ids)
+  } catch (e) {
+    showError(t('unit-change-failed', { error: (e as Error).message }))
+  }
+}
+async function leaveUnit(ids: string[], id: string) {
+  try {
+    const u = await api.unitMembers(id, { remove: ids })
+    showOk(t('app-unit-removed', { count: ids.length, name: u.name }))
+    if (filters.unit?.id === id) checked.value = []
+    await unitsChanged(ids)
+  } catch (e) {
+    showError(t('unit-change-failed', { error: (e as Error).message }))
+  }
+}
+/** A name no unit has yet: `name`, or else `name 2`, `name 3`… */
+function freeUnitName(name: string): string {
+  const taken = new Set(units.value.map((u) => u.name.toLowerCase()))
+  let n = 1
+  let free = name
+  while (taken.has(free.toLowerCase())) free = `${name} ${++n}`
+  return free
+}
+/** Make a unit of these assets, named after its main member: the first model, or else the first; the rest go in by
+ *  what kind of file they are, to change in the unit's own page or each asset's. */
+async function makeUnit(assets: Asset[]) {
+  if (!assets.length) return
+  const main = assets.find((a) => a.kind === 'model') ?? assets[0]
+  try {
+    const u = await api.createUnit({ name: freeUnitName(main.name), asset: main.id })
+    const rest = assets.filter((a) => a.id !== main.id)
+    if (rest.length) await api.unitMembers(u.id, { add: rest.map((a) => ({ asset: a.id, role: likelyRole(a.kind) })) })
+    showOk(t('app-unit-made', { name: u.name, count: assets.length }), { label: t('app-unit-show'), run: () => browseUnit(u) })
+    await unitsChanged(assets.map((a) => a.id))
+  } catch (e) {
+    showError(t('unit-change-failed', { error: (e as Error).message }))
+  }
+}
+function unitRenamed(u: Named) {
+  if (filters.unit?.id === u.id) filters.unit = { id: u.id, name: u.name }
+  void refreshUnits()
+}
+function unitGone() {
+  filters.unit = null
+  void refreshUnits()
 }
 
 // ------------------------------------------------------------------ selection (multi-select)
@@ -1086,10 +1162,12 @@ const commands = computed<Command[]>(() => {
   }
   const packsGroup = t('palette-group-packs')
   const collectionsGroup = t('palette-group-collections')
+  const unitsGroup = t('palette-group-units')
   const projectsGroup = t('palette-group-projects')
   const savedGroup = t('palette-group-saved')
   for (const p of packs.value) out.push({ id: `pack:${p.id}`, group: packsGroup, label: p.name, run: () => browsePack(p) })
   for (const c of collections.value) out.push({ id: `col:${c.id}`, group: collectionsGroup, label: c.name, run: () => browseCollection(c) })
+  for (const u of units.value) out.push({ id: `unit:${u.id}`, group: unitsGroup, label: u.name, run: () => browseUnit(u) })
   for (const p of projects.value) out.push({ id: `project:${p.id}`, group: projectsGroup, label: p.name, hint: formatNumber(p.assets), run: () => browseProject(p.name) })
   for (const sv of mine.searches) out.push({ id: `saved:${sv.id}`, group: savedGroup, label: sv.name, run: () => applySearch(sv) })
   // What's new: first while there's something to find, otherwise at the end, still there to look back at.
@@ -1318,6 +1396,7 @@ const commands = computed<Command[]>(() => {
       <FilterSidebar
         ref="sideBar"
         :collections="collections"
+        :units="units"
         :kind-facets="kindFacets"
         :tag-facets="tagFacets"
         :total="total"
@@ -1326,6 +1405,7 @@ const commands = computed<Command[]>(() => {
         @favorites="browseFavorites"
         @project="browseProject"
         @collection="browseCollection"
+        @unit="browseUnit"
         @search="applySearch"
         @kind="setKind"
         @tag="toggleTag"
@@ -1448,6 +1528,15 @@ const commands = computed<Command[]>(() => {
           @show="(tag) => (filters.tags = [tag])"
           @changed="runSearch({ keep: true })"
         />
+        <UnitHeader
+          v-if="filters.unit"
+          :id="filters.unit.id"
+          :version="unitVersion"
+          @open="openAsset"
+          @changed="unitsChanged([])"
+          @renamed="unitRenamed"
+          @gone="unitGone"
+        />
         <FolderBar :folders="folders" />
 
         <NothingHere
@@ -1516,6 +1605,7 @@ const commands = computed<Command[]>(() => {
         :asset="selected"
         :position="position"
         :collections="collections"
+        :units="units"
         :page="prefs.detailPage"
         :full="selected.id === fullId"
         @layout="prefs.detailPage = !prefs.detailPage"
@@ -1523,6 +1613,11 @@ const commands = computed<Command[]>(() => {
         @collect="(id, create) => addToCollection([selected!.id], create ? { create } : { id })"
         @uncollect="(id) => removeFromCollection([selected!.id], id)"
         @browse-collection="browseCollection"
+        @join-unit="(id, role, label) => joinUnit([selected!.id], { id }, role, label)"
+        @create-unit="(name, role, label) => joinUnit([selected!.id], { create: name }, role, label)"
+        @leave-unit="(id) => leaveUnit([selected!.id], id)"
+        @browse-unit="browseUnit"
+        @make-unit="makeUnit([selected!])"
         @browse-project="browseProject"
         @browse-pack="browsePack"
         @leave-pack="leavePack"
@@ -1573,6 +1668,8 @@ const commands = computed<Command[]>(() => {
         @credits="creditsForChecked"
         @collect="(target) => addToCollection(checked, target)"
         @uncollect="(id) => removeFromCollection(checked, id)"
+        @make-unit="makeUnit(bagAssets)"
+        @ununit="(id) => leaveUnit(checked, id)"
         @favorite="(on) => setFavorite(checked, on)"
         @all="checked = items.map((a) => a.id)"
         @archive="archiveChecked"
@@ -1587,7 +1684,7 @@ const commands = computed<Command[]>(() => {
       class="settings-pane"
       :stats="stats"
       @unauthorized="askToSignIn"
-      @tag="(t) => { Object.assign(filters, { tags: [], kind: '', pack: null, collection: null, favorites: false, project: '', q: '' }); toggleTag(t) }"
+      @tag="(t) => { Object.assign(filters, { tags: [], kind: '', pack: null, collection: null, unit: null, favorites: false, project: '', q: '' }); toggleTag(t) }"
       @pack="browsePack"
       @open="openAsset"
       @archive="setView('archive')"

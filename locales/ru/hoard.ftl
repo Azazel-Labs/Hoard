@@ -48,6 +48,11 @@ error-selection-size = укажите от 1 до { $max } id ассетов
 error-collection-needs-name = у коллекции должно быть название
 error-collection-exists = коллекция «{ $name }» уже есть
 error-collection-empty = коллекция «{ $name }» пуста
+error-unit-not-found = сущность { $id } не найдена
+error-unit-gone = этой сущности больше нет
+error-unit-needs-name = у сущности должно быть название
+error-unit-exists = сущность «{ $name }» уже есть
+error-unit-main-taken = у «{ $name }» уже есть главный ассет ({ $asset }): сначала назначьте ему другую роль
 error-conversion-failed = не удалось преобразовать в { $format }: { $reason }
 error-max-size = max должен быть степенью двойки от 64 до 16384
 error-replace-ext = ext должен быть коротким расширением файла
@@ -590,6 +595,22 @@ app-collection-added =
 app-collection-add-failed = Не удалось добавить в коллекцию: { $error }
 app-collection-removed = Убрано из «{ $name }»: { $count }
 app-collection-remove-failed = Не удалось убрать из коллекции: { $error }
+app-unit-added =
+    { $count ->
+        [one] В «{ $name }» добавлен { $count } ассет
+        [few] В «{ $name }» добавлено { $count } ассета
+        [many] В «{ $name }» добавлено { $count } ассетов
+       *[other] В «{ $name }» добавлено { $count } ассета
+    }
+app-unit-removed = Убрано из «{ $name }»: { $count }
+app-unit-made =
+    { $count ->
+        [one] Создана сущность «{ $name }» из { $count } ассета
+        [few] Создана сущность «{ $name }» из { $count } ассетов
+        [many] Создана сущность «{ $name }» из { $count } ассетов
+       *[other] Создана сущность «{ $name }» из { $count } ассета
+    }
+app-unit-show = Показать
 app-ns-subject = Объект
 app-ns-style = Стиль
 app-ns-theme = Тематика
@@ -710,6 +731,7 @@ app-archived-one = { $name } отправлен в архив
 app-open-failed = Не удалось открыть этот ассет: { $error }
 app-unnamed-pack = пак
 app-unnamed-collection = коллекция
+app-unnamed-unit = сущность
 app-unnamed-asset = ассет
 app-home-version = Hoard { $version } — назад в библиотеку
 app-home = Назад в библиотеку
@@ -779,6 +801,8 @@ app-projects = Проекты
 app-project-synced = Синхронизирован { $when }
 app-project-synced-by = Синхронизирован { $when }, пользователь { $who }
 app-collections = Коллекции
+app-units = Сущности
+app-units-title = Персонажи и предметы, у каждого — ассеты, из которых он состоит
 app-no-filters = Для этого поиска нет фильтров.
 app-kind = Вид
 app-facets-more = ещё { $count }
@@ -878,6 +902,9 @@ app-bulk-tag-add = Добавить
 app-bulk-tag-remove-title = Снять этот тег с каждого выбранного ассета
 app-bulk-tag-remove = Снять
 app-remove-from-collection = Убрать из «{ $name }»
+app-make-unit = Создать сущность из выбранного
+app-make-unit-title = Сущность получает название первой выбранной модели, которая становится её главным ассетом; остальные добавляются по виду
+app-remove-from-unit = Убрать из «{ $name }»
 app-unfavorite = Убрать из избранного
 app-favorite = В избранное
 app-select-all = Выбрать все ({ $count })
@@ -960,6 +987,7 @@ palette-news-keywords = новое новинки изменения функц�
 palette-group-kinds = Виды
 palette-group-packs = Паки
 palette-group-collections = Коллекции
+palette-group-units = Сущности
 palette-group-projects = Проекты
 palette-group-saved = Сохранённые поиски
 palette-group-assets = Ассеты
@@ -1122,6 +1150,49 @@ collections-find-label = Найти или создать коллекцию
 collections-find-placeholder = Найдите или назовите новую коллекцию
 collections-create = Создать
 collections-empty = Коллекций пока нет. Введите название, чтобы создать первую.
+units-add = Добавить в сущность
+units-menu = Сущности
+units-role-label = Как
+units-skin-label = Какой скин или вариант
+units-skin-placeholder = Метка (красный, зимний…)
+units-find-label = Найти или назвать сущность
+units-find-placeholder = Найдите или назовите новую сущность
+units-create = Создать
+units-empty = Сущностей пока нет. Введите название, чтобы создать первую.
+unit-role-main = Главный
+unit-role-look = Облик
+unit-role-rig = Риг
+unit-role-animation = Анимация
+unit-role-part = Часть
+unit-role-skin = Скин
+unit-role-variant = Вариант
+unit-role-sound = Звук
+unit-role-extra = Дополнительно
+unit-load-failed = Не удалось загрузить сущность: { $error }
+unit-change-failed = Не удалось изменить сущность: { $error }
+unit-member-removed = { $asset } убран из «{ $name }»
+unit-member-remove = Убрать { $asset } из «{ $name }»
+unit-member-archived = В архиве: не попадает в поиск, пока его не восстановят
+unit-rename-label = Название сущности
+unit-rename = Переименовать
+unit-delete = Удалить сущность
+unit-delete-title = Удалить сущность «{ $name }»?
+unit-delete-body =
+    { $count ->
+        [one] Её ассет останется в библиотеке.
+        [few] Её { $count } ассета останутся в библиотеке.
+        [many] Её { $count } ассетов останутся в библиотеке.
+       *[other] Её { $count } ассета останутся в библиотеке.
+    }
+unit-deleted = Сущность «{ $name }» удалена
+unit-count =
+    { $count ->
+        [one] { $count } ассет
+        [few] { $count } ассета
+        [many] { $count } ассетов
+       *[other] { $count } ассета
+    }
+unit-empty = В этой сущности пока ничего нет. Добавляйте ассеты из их сведений, каждому — свою роль.
 
 ## FolderPicker.vue
 
@@ -1923,6 +1994,10 @@ history-tag-added = Добавлен тег { $tag }
 history-tag-removed = Снят тег { $tag }
 history-tag-kept = Оставлен предложенный тег { $tag }
 history-tag-changed = Изменён тег { $tag }
+history-unit-joined = Добавлен в «{ $unit }» как { $role }
+history-unit-left = Убран из «{ $unit }» (был: { $role })
+history-unit-role = В «{ $unit }»: { $from } → { $to }
+history-unit-gone = удалённая сущность
 history-reviewed = Отмечено как проверенное
 history-unreviewed = Отмечено как непроверенное
 # One change to a field. $field is its name (Name, Category, Rating…), $from and $to what it was and became.
@@ -2084,6 +2159,11 @@ asset-collections = Коллекции
 asset-collection-remove = Убрать из «{ $name }»
 asset-collection-add-another = Добавить в другую
 asset-collection-add = Добавить в коллекцию
+asset-units = Сущности
+asset-unit-add = Добавить в сущность
+asset-unit-add-another = Добавить в другую
+asset-unit-make = Создать сущность из этого ассета
+asset-unit-remove = Убрать из «{ $name }»
 asset-used-in = Используется в
 asset-used-in-title = Показать, что есть в { $name }
 asset-used-in-synced = синхронизирован { $when }

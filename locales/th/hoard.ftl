@@ -48,6 +48,11 @@ error-selection-size = ระบุ ID แอสเซ็ตตั้งแต�
 error-collection-needs-name = คอลเลกชันต้องมีชื่อ
 error-collection-exists = มีคอลเลกชันชื่อ { $name } อยู่แล้ว
 error-collection-empty = คอลเลกชัน { $name } ว่างเปล่า
+error-unit-not-found = ไม่พบเอนทิตี { $id }
+error-unit-gone = เอนทิตีนั้นไม่มีอยู่แล้ว
+error-unit-needs-name = เอนทิตีต้องมีชื่อ
+error-unit-exists = มีเอนทิตีชื่อ { $name } อยู่แล้ว
+error-unit-main-taken = { $name } มีแอสเซ็ตหลักอยู่แล้ว ({ $asset }): กำหนดบทบาทอื่นให้แอสเซ็ตนั้นก่อน
 error-conversion-failed = แปลงเป็น { $format } ไม่ได้: { $reason }
 error-max-size = max ต้องเป็นกำลังของสองตั้งแต่ 64 ถึง 16384
 error-replace-ext = ext ต้องเป็นนามสกุลไฟล์แบบสั้น
@@ -566,6 +571,16 @@ app-collection-added = เพิ่ม { $count } แอสเซ็ตลงใ
 app-collection-add-failed = เพิ่มลงในคอลเลกชันไม่ได้: { $error }
 app-collection-removed = นำ { $count } รายการออกจาก { $name } แล้ว
 app-collection-remove-failed = นำออกจากคอลเลกชันไม่ได้: { $error }
+app-unit-added =
+    เพิ่ม { $count ->
+       *[other] { $count } แอสเซ็ต
+    } ลงใน { $name } แล้ว
+app-unit-removed = นำ { $count } รายการออกจาก { $name } แล้ว
+app-unit-made =
+    สร้างเอนทิตี { $name } จาก { $count ->
+       *[other] { $count } แอสเซ็ต
+    } แล้ว
+app-unit-show = แสดง
 app-ns-subject = หัวเรื่อง
 app-ns-style = สไตล์
 app-ns-theme = ธีม
@@ -618,6 +633,7 @@ app-archived-one = เก็บถาวร { $name } แล้ว
 app-open-failed = เปิดแอสเซ็ตนั้นไม่ได้: { $error }
 app-unnamed-pack = แพ็ก
 app-unnamed-collection = คอลเลกชัน
+app-unnamed-unit = เอนทิตี
 app-unnamed-asset = แอสเซ็ต
 app-home-version = Hoard { $version } — กลับไปที่คลัง
 app-home = กลับไปที่คลัง
@@ -678,6 +694,8 @@ app-projects = โปรเจกต์
 app-project-synced = ซิงก์เมื่อ { $when }
 app-project-synced-by = ซิงก์เมื่อ { $when } โดย { $who }
 app-collections = คอลเลกชัน
+app-units = เอนทิตี
+app-units-title = ตัวละครและพร็อพ แต่ละรายการพร้อมแอสเซ็ตที่ประกอบขึ้นเป็นตัวมัน
 app-no-filters = ไม่มีตัวกรองสำหรับการค้นหานี้
 app-kind = ประเภท
 app-facets-more = อีก { $count } รายการ
@@ -762,6 +780,9 @@ app-bulk-tag-add = เพิ่ม
 app-bulk-tag-remove-title = นำแท็กนี้ออกจากทุกแอสเซ็ตที่เลือก
 app-bulk-tag-remove = นำออก
 app-remove-from-collection = นำออกจาก { $name }
+app-make-unit = สร้างเอนทิตีจากรายการที่เลือก
+app-make-unit-title = เอนทิตีจะใช้ชื่อตามโมเดลแรกที่เลือก ซึ่งเป็นแอสเซ็ตหลักของมัน ส่วนที่เหลือจะเข้าไปตามประเภท
+app-remove-from-unit = นำออกจาก { $name }
 app-unfavorite = นำออกจากรายการโปรด
 app-favorite = เพิ่มในรายการโปรด
 app-select-all = เลือกทั้งหมด { $count } รายการ
@@ -823,6 +844,7 @@ palette-news-keywords = ใหม่ ข่าว การเปลี่ยน
 palette-group-kinds = ประเภท
 palette-group-packs = แพ็ก
 palette-group-collections = คอลเลกชัน
+palette-group-units = เอนทิตี
 palette-group-projects = โปรเจกต์
 palette-group-saved = การค้นหาที่บันทึกไว้
 palette-group-assets = แอสเซ็ต
@@ -981,6 +1003,43 @@ collections-find-label = ค้นหาหรือสร้างคอลเ�
 collections-find-placeholder = ค้นหาหรือตั้งชื่อคอลเลกชันใหม่
 collections-create = สร้าง
 collections-empty = ยังไม่มีคอลเลกชัน พิมพ์ชื่อเพื่อเริ่มสร้าง
+units-add = เพิ่มลงในเอนทิตี
+units-menu = เอนทิตี
+units-role-label = เป็น
+units-skin-label = สกินหรือรูปแบบย่อยใด
+units-skin-placeholder = ป้ายกำกับ (แดง, ฤดูหนาว…)
+units-find-label = ค้นหาหรือตั้งชื่อเอนทิตี
+units-find-placeholder = ค้นหาหรือตั้งชื่อเอนทิตีใหม่
+units-create = สร้าง
+units-empty = ยังไม่มีเอนทิตี พิมพ์ชื่อเพื่อเริ่มสร้าง
+unit-role-main = หลัก
+unit-role-look = ลุค
+unit-role-rig = ริก
+unit-role-animation = แอนิเมชัน
+unit-role-part = ชิ้นส่วน
+unit-role-skin = สกิน
+unit-role-variant = รูปแบบย่อย
+unit-role-sound = เสียง
+unit-role-extra = เพิ่มเติม
+unit-load-failed = โหลดเอนทิตีไม่ได้: { $error }
+unit-change-failed = เปลี่ยนเอนทิตีไม่ได้: { $error }
+unit-member-removed = นำ { $asset } ออกจาก { $name } แล้ว
+unit-member-remove = นำ { $asset } ออกจาก { $name }
+unit-member-archived = อยู่ในที่เก็บถาวร: จะไม่ปรากฏในการค้นหาจนกว่าจะกู้คืน
+unit-rename-label = ชื่อเอนทิตี
+unit-rename = เปลี่ยนชื่อ
+unit-delete = ลบเอนทิตี
+unit-delete-title = ลบเอนทิตี { $name } หรือไม่?
+unit-delete-body =
+    { $count ->
+       *[other] แอสเซ็ต { $count } รายการของเอนทิตีนี้จะยังอยู่ในคลัง
+    }
+unit-deleted = ลบเอนทิตี { $name } แล้ว
+unit-count =
+    { $count ->
+       *[other] { $count } แอสเซ็ต
+    }
+unit-empty = ยังไม่มีอะไรในเอนทิตีนี้ เพิ่มแอสเซ็ตได้จากรายละเอียดของแอสเซ็ตนั้น พร้อมกำหนดบทบาทของแต่ละรายการ
 
 ## FolderPicker.vue
 
@@ -1594,6 +1653,10 @@ history-tag-added = เพิ่มแท็ก { $tag }
 history-tag-removed = นำแท็ก { $tag } ออก
 history-tag-kept = เก็บแท็กที่แนะนำ { $tag } ไว้
 history-tag-changed = เปลี่ยนแท็ก { $tag }
+history-unit-joined = เพิ่มลงใน { $unit } เป็น { $role }
+history-unit-left = นำออกจาก { $unit } (เดิมเป็น { $role })
+history-unit-role = ใน { $unit }: { $from } → { $to }
+history-unit-gone = เอนทิตีที่ถูกลบไปแล้ว
 history-reviewed = ทำเครื่องหมายว่าตรวจแล้ว
 history-unreviewed = ทำเครื่องหมายว่ายังไม่ตรวจ
 # One change to a field. $field is its name (Name, Category, Rating…), $from and $to what it was and became.
@@ -1728,6 +1791,11 @@ asset-collections = คอลเลกชัน
 asset-collection-remove = นำออกจาก { $name }
 asset-collection-add-another = เพิ่มลงในคอลเลกชันอื่น
 asset-collection-add = เพิ่มลงในคอลเลกชัน
+asset-units = เอนทิตี
+asset-unit-add = เพิ่มลงในเอนทิตี
+asset-unit-add-another = เพิ่มลงในเอนทิตีอื่น
+asset-unit-make = สร้างเอนทิตีจากแอสเซ็ตนี้
+asset-unit-remove = นำออกจาก { $name }
 asset-used-in = ใช้อยู่ใน
 asset-used-in-title = แสดงสิ่งที่ { $name } มี
 asset-used-in-synced = ซิงก์เมื่อ { $when }

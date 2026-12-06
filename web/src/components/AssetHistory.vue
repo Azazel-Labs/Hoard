@@ -5,8 +5,14 @@ import { computed, ref, watch } from 'vue'
 import { api, type Asset, type Change } from '../api'
 import { formatDate, t } from '../i18n'
 import { showError, showOk } from '../ui'
+import { roleText } from '../units'
 
-const props = defineProps<{ asset: Asset; editor: boolean }>()
+const props = defineProps<{
+  asset: Asset
+  editor: boolean
+  /** Unit names by id, for changes to its units (a unit since deleted has none). */
+  unitNames?: Record<string, string>
+}>()
 const emit = defineEmits<{ updated: [Asset] }>()
 
 const open = ref(false)
@@ -88,6 +94,13 @@ function describe(c: Change): string {
     return t('history-tag-changed', { tag })
   }
   if (c.field === 'reviewed') return c.new ? t('history-reviewed') : t('history-unreviewed')
+  if (c.field.startsWith('unit:')) {
+    const id = c.field.slice(5)
+    const unit = props.unitNames?.[id] ?? props.asset.units?.find((u) => u.id === id)?.name ?? t('history-unit-gone')
+    if (!c.old) return t('history-unit-joined', { unit, role: roleText(c.new ?? '') })
+    if (!c.new) return t('history-unit-left', { unit, role: roleText(c.old) })
+    return t('history-unit-role', { unit, from: roleText(c.old), to: roleText(c.new) })
+  }
   const field = c.field.startsWith('field:') ? c.field.slice(6) : (FIELDS[c.field]?.() ?? c.field)
   const show = (v: string | null) => (c.field === 'rating' ? stars(v) : short(v ?? ''))
   if (!c.old) return t('history-set', { field, to: show(c.new) })

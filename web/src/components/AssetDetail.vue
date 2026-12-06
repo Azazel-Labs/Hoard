@@ -1,11 +1,14 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import {
-  api, bundleUrl, fileUrl, liteUrl, thumbUrl, type Asset, type Collection, type CollectionRef, type ProjectUse,
+  api, bundleUrl, fileUrl, liteUrl, thumbUrl, type Asset, type Collection, type CollectionRef, type ProjectUse, type Unit,
+  type UnitRef, type UnitRole,
 } from '../api'
 import { humanBytes } from '../format'
 import { looksAlike } from '../kinds'
 import CollectionPicker from './CollectionPicker.vue'
+import UnitPicker from './UnitPicker.vue'
+import { likelyRole, roleName } from '../units'
 import { playableUrl } from '../player'
 import AssetLinks from './AssetLinks.vue'
 import AssetDescriptions from './AssetDescriptions.vue'
@@ -55,6 +58,7 @@ const props = defineProps<{
   /** Where this asset sits in the current results, for previous/next. */
   position: { index: number; total: number; hasPrev: boolean; hasNext: boolean } | null
   collections: Collection[]
+  units: Unit[]
   /** Shown over the whole results area: the preview large on the left, the details beside it. */
   page?: boolean
   /** False while `asset` is still the search hit it was opened from, before its full record (links, copies,
@@ -69,6 +73,13 @@ const emit = defineEmits<{
   collect: [id: string, create?: string]
   uncollect: [id: string]
   browseCollection: [CollectionRef]
+  /** Put it in a unit with a role (changing its role there if it's in already), or make the unit first. */
+  joinUnit: [id: string, role: UnitRole, label: string | null]
+  createUnit: [name: string, role: UnitRole, label: string | null]
+  leaveUnit: [id: string]
+  browseUnit: [UnitRef]
+  /** Make a unit of it, as its main member. */
+  makeUnit: []
   /** Show what this project (its name) has. */
   browseProject: [string]
   browsePack: [{ id: string; name: string }]
@@ -103,6 +114,8 @@ const teachable = computed(
 )
 const alikeable = computed(() => looksAlike(props.asset))
 const inCollections = computed(() => props.asset.collections ?? [])
+const inUnits = computed(() => props.asset.units ?? [])
+const unitNames = computed(() => Object.fromEntries(props.units.map((u) => [u.id, u.name])))
 
 /** The projects whose last hoard sync had this asset. */
 const usedIn = ref<ProjectUse[]>([])
@@ -789,6 +802,27 @@ onBeforeUnmount(() => unswipe())
       </div>
     </section>
 
+    <section v-if="editor || inUnits.length" class="cols units">
+      <h3>{{ t('asset-units') }}</h3>
+      <div class="tags">
+        <span v-for="u in inUnits" :key="u.id" class="chip src-human colchip">
+          <button type="button" class="linkish" @click="$emit('browseUnit', u)">{{ u.name }}</button>
+          <span class="role">{{ u.label ? `${roleName(u.role)} · ${u.label}` : roleName(u.role) }}</span>
+          <button v-if="editor" class="x" type="button" :aria-label="t('asset-unit-remove', { name: u.name })" @click="$emit('leaveUnit', u.id)">×</button>
+        </span>
+        <UnitPicker
+          v-if="editor"
+          :units="units"
+          :current="inUnits"
+          :role="likelyRole(asset.kind)"
+          :label="inUnits.length ? t('asset-unit-add-another') : t('asset-unit-add')"
+          @add="(id, role, label) => $emit('joinUnit', id, role, label)"
+          @create="(name, role, label) => $emit('createUnit', name, role, label)"
+        />
+        <button v-if="editor" type="button" class="btn" @click="$emit('makeUnit')">{{ t('asset-unit-make') }}</button>
+      </div>
+    </section>
+
     <template v-if="settled">
     <section v-if="usedIn.length" class="used">
       <h3>{{ t('asset-used-in') }}</h3>
@@ -840,7 +874,7 @@ onBeforeUnmount(() => unswipe())
     </section>
 
     <AssetObservations :asset="asset" :editor="editor" @updated="(a) => emit('updated', a)" />
-    <AssetHistory :asset="asset" :editor="editor" @updated="(a) => emit('updated', a)" />
+    <AssetHistory :asset="asset" :editor="editor" :unit-names="unitNames" @updated="(a) => emit('updated', a)" />
 
     <!-- One row: the download, an arrow for other formats and sizes (left open once opened), and the odds and ends
          under ⋯. -->
@@ -1074,6 +1108,8 @@ footer {
 .colchip { gap: 0.35em; }
 .colchip .x { border: 0; background: none; cursor: pointer; color: var(--faint); padding: 0; font: inherit; }
 .colchip .x:hover { color: var(--text); }
+.units .role { color: var(--muted); font-size: 0.85em; }
+.units .btn { padding: 0.2em 0.6em; }
 .cols :deep(.picker .btn) { padding: 0.2em 0.6em; }
 </style>
 <style scoped src="./detailSection.css"></style>

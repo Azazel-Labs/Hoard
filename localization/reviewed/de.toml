@@ -1208,6 +1208,14 @@ translation = "Bibliothek"
 source = "Loading more"
 translation = "Weitere werden geladen"
 
+[messages.app-make-unit]
+source = "Make a unit from selection"
+translation = "Einheit aus Auswahl erstellen"
+
+[messages.app-make-unit-title]
+source = "A unit named after the first model picked, which is its main asset; the rest go in by kind"
+translation = "Eine Einheit, benannt nach dem zuerst gewählten Modell, das ihr Haupt-Asset ist; die übrigen werden nach Art zugeordnet"
+
 [messages.app-more]
 source = "More"
 translation = "Mehr"
@@ -1438,6 +1446,10 @@ translation = """
 
 [messages.app-remove-from-collection]
 source = "Remove from { $name }"
+translation = "Aus { $name } entfernen"
+
+[messages.app-remove-from-unit]
+source = "Take out of { $name }"
 translation = "Aus { $name } entfernen"
 
 [messages.app-rename-search]
@@ -1800,6 +1812,46 @@ translation = "Rückgängig"
 source = "Unfavorite"
 translation = "Kein Favorit mehr"
 
+[messages.app-unit-added]
+source = """
+Added { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    } to { $name }"""
+translation = """
+{ $count ->
+        [one] { $count } Asset
+       *[other] { $count } Assets
+    } zu { $name } hinzugefügt"""
+
+[messages.app-unit-made]
+source = """
+Made the unit { $name } of { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    }"""
+translation = """
+Einheit { $name } aus { $count ->
+        [one] { $count } Asset
+       *[other] { $count } Assets
+    } erstellt"""
+
+[messages.app-unit-removed]
+source = "Took { $count } out of { $name }"
+translation = "{ $count } aus { $name } entfernt"
+
+[messages.app-unit-show]
+source = "Show"
+translation = "Anzeigen"
+
+[messages.app-units]
+source = "Units"
+translation = "Einheiten"
+
+[messages.app-units-title]
+source = "Characters and props, each with the assets that make it up"
+translation = "Figuren und Requisiten, jeweils mit den Assets, aus denen sie bestehen"
+
 [messages.app-unnamed-asset]
 source = "asset"
 translation = "Asset"
@@ -1811,6 +1863,10 @@ translation = "Sammlung"
 [messages.app-unnamed-pack]
 source = "pack"
 translation = "Paket"
+
+[messages.app-unnamed-unit]
+source = "unit"
+translation = "Einheit"
 
 [messages.app-unreachable]
 source = "Couldn't reach the server: { $error }"
@@ -3373,6 +3429,26 @@ translation = "Als Package behalten: { $reason }."
 [messages.asset-undo]
 source = "Undo"
 translation = "Rückgängig"
+
+[messages.asset-unit-add]
+source = "Add to unit"
+translation = "Zu Einheit hinzufügen"
+
+[messages.asset-unit-add-another]
+source = "Add to another"
+translation = "Zu weiterer hinzufügen"
+
+[messages.asset-unit-make]
+source = "Make a unit from this"
+translation = "Einheit daraus erstellen"
+
+[messages.asset-unit-remove]
+source = "Take it out of { $name }"
+translation = "Aus { $name } entfernen"
+
+[messages.asset-units]
+source = "Units"
+translation = "Einheiten"
 
 [messages.asset-unreal-converted]
 source = "Converted from Unreal"
@@ -5324,6 +5400,26 @@ translation = "Zu viele Fehlversuche: Warten Sie { $seconds } Sekunden"
 source = "{ $tool }: choose off, automatic, or give a path"
 translation = "{ $tool }: Wählen Sie „Aus“ oder „Automatisch“, oder geben Sie einen Pfad an"
 
+[messages.error-unit-exists]
+source = "there's already a unit called { $name }"
+translation = "es gibt bereits eine Einheit namens { $name }"
+
+[messages.error-unit-gone]
+source = "that unit no longer exists"
+translation = "diese Einheit existiert nicht mehr"
+
+[messages.error-unit-main-taken]
+source = "{ $name } already has a main asset ({ $asset }): give that one another role first"
+translation = "{ $name } hat bereits ein Haupt-Asset ({ $asset }): geben Sie diesem zuerst eine andere Rolle"
+
+[messages.error-unit-needs-name]
+source = "a unit needs a name"
+translation = "eine Einheit braucht einen Namen"
+
+[messages.error-unit-not-found]
+source = "unit { $id } not found"
+translation = "Einheit { $id } nicht gefunden"
+
 [messages.error-unknown-kind]
 source = "unknown asset kind { $kind }"
 translation = "unbekannte Asset-Art { $kind }"
@@ -6093,6 +6189,22 @@ translation = "Vorgeschlagenes Tag { $tag } übernommen"
 [messages.history-tag-removed]
 source = "Took off { $tag }"
 translation = "Tag { $tag } entfernt"
+
+[messages.history-unit-gone]
+source = "a deleted unit"
+translation = "einer gelöschten Einheit"
+
+[messages.history-unit-joined]
+source = "Added to { $unit } as { $role }"
+translation = "Zu { $unit } als { $role } hinzugefügt"
+
+[messages.history-unit-left]
+source = "Taken out of { $unit } (was { $role })"
+translation = "Aus { $unit } entfernt (war { $role })"
+
+[messages.history-unit-role]
+source = "In { $unit }: { $from } → { $to }"
+translation = "In { $unit }: { $from } → { $to }"
 
 [messages.history-unreviewed]
 source = "Marked not reviewed"
@@ -9733,6 +9845,10 @@ translation = "Gespeicherte Suchen"
 [messages.palette-group-theme]
 source = "Theme"
 translation = "Design"
+
+[messages.palette-group-units]
+source = "Units"
+translation = "Einheiten"
 
 [messages.palette-hide-supporting]
 source = "Hide supporting files"
@@ -14297,6 +14413,146 @@ translation = "Rückgängig"
 [messages.ui-yesterday]
 source = "yesterday"
 translation = "gestern"
+
+[messages.unit-change-failed]
+source = "Couldn't change the unit: { $error }"
+translation = "Die Einheit konnte nicht geändert werden: { $error }"
+
+[messages.unit-count]
+source = """
+{ $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } Asset
+       *[other] { $count } Assets
+    }"""
+
+[messages.unit-delete]
+source = "Delete unit"
+translation = "Einheit löschen"
+
+[messages.unit-delete-body]
+source = """
+{ $count ->
+        [one] Its asset stays in the library.
+       *[other] Its { $count } assets stay in the library.
+    }"""
+translation = """
+{ $count ->
+        [one] Ihr Asset bleibt in der Bibliothek.
+       *[other] Ihre { $count } Assets bleiben in der Bibliothek.
+    }"""
+
+[messages.unit-delete-title]
+source = "Delete the unit { $name }?"
+translation = "Einheit { $name } löschen?"
+
+[messages.unit-deleted]
+source = "Deleted the unit { $name }"
+translation = "Einheit { $name } gelöscht"
+
+[messages.unit-empty]
+source = "Nothing in this unit yet. Add assets to it from their details, each with its role."
+translation = "Noch nichts in dieser Einheit. Fügen Sie Assets über ihre Details hinzu, jeweils mit ihrer Rolle."
+
+[messages.unit-load-failed]
+source = "Couldn't load the unit: { $error }"
+translation = "Die Einheit konnte nicht geladen werden: { $error }"
+
+[messages.unit-member-archived]
+source = "In the archive: left out of searches until it's restored"
+translation = "Im Archiv: bis zur Wiederherstellung nicht in der Suche"
+
+[messages.unit-member-remove]
+source = "Take { $asset } out of { $name }"
+translation = "{ $asset } aus { $name } entfernen"
+
+[messages.unit-member-removed]
+source = "Took { $asset } out of { $name }"
+translation = "{ $asset } aus { $name } entfernt"
+
+[messages.unit-rename]
+source = "Rename"
+translation = "Umbenennen"
+
+[messages.unit-rename-label]
+source = "Unit name"
+translation = "Name der Einheit"
+
+[messages.unit-role-animation]
+source = "Animation"
+translation = "Animation"
+
+[messages.unit-role-extra]
+source = "Extra"
+translation = "Extra"
+
+[messages.unit-role-look]
+source = "Look"
+translation = "Aussehen"
+
+[messages.unit-role-main]
+source = "Main"
+translation = "Haupt-Asset"
+
+[messages.unit-role-part]
+source = "Part"
+translation = "Teil"
+
+[messages.unit-role-rig]
+source = "Rig"
+translation = "Rig"
+
+[messages.unit-role-skin]
+source = "Skin"
+translation = "Skin"
+
+[messages.unit-role-sound]
+source = "Sound"
+translation = "Sound"
+
+[messages.unit-role-variant]
+source = "Variant"
+translation = "Variante"
+
+[messages.units-add]
+source = "Add to unit"
+translation = "Zu Einheit hinzufügen"
+
+[messages.units-create]
+source = "Create"
+translation = "Erstellen"
+
+[messages.units-empty]
+source = "No units yet. Type a name to start one."
+translation = "Noch keine Einheiten. Geben Sie einen Namen ein, um eine anzulegen."
+
+[messages.units-find-label]
+source = "Find or name a unit"
+translation = "Einheit suchen oder benennen"
+
+[messages.units-find-placeholder]
+source = "Find or name a new unit"
+translation = "Einheit suchen oder neue benennen"
+
+[messages.units-menu]
+source = "Units"
+translation = "Einheiten"
+
+[messages.units-role-label]
+source = "As"
+translation = "Als"
+
+[messages.units-skin-label]
+source = "Which skin or variant"
+translation = "Welcher Skin oder welche Variante"
+
+[messages.units-skin-placeholder]
+source = "Label (red, winter…)"
+translation = "Bezeichnung (rot, Winter…)"
 
 [messages.unreal-browser-help]
 source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."

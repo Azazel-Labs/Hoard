@@ -1208,6 +1208,14 @@ translation = "Biblioteca"
 source = "Loading more"
 translation = "A carregar mais"
 
+[messages.app-make-unit]
+source = "Make a unit from selection"
+translation = "Criar entidade a partir da seleção"
+
+[messages.app-make-unit-title]
+source = "A unit named after the first model picked, which is its main asset; the rest go in by kind"
+translation = "Uma entidade com o nome do primeiro modelo escolhido, que é o seu recurso principal; os restantes entram por tipo"
+
 [messages.app-more]
 source = "More"
 translation = "Mais"
@@ -1438,6 +1446,10 @@ translation = """
 
 [messages.app-remove-from-collection]
 source = "Remove from { $name }"
+translation = "Remover de { $name }"
+
+[messages.app-remove-from-unit]
+source = "Take out of { $name }"
 translation = "Remover de { $name }"
 
 [messages.app-rename-search]
@@ -1800,6 +1812,46 @@ translation = "Anular"
 source = "Unfavorite"
 translation = "Retirar dos favoritos"
 
+[messages.app-unit-added]
+source = """
+Added { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    } to { $name }"""
+translation = """
+{ $count ->
+        [one] { $count } recurso adicionado
+       *[other] { $count } recursos adicionados
+    } a { $name }"""
+
+[messages.app-unit-made]
+source = """
+Made the unit { $name } of { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    }"""
+translation = """
+Entidade { $name } criada com { $count ->
+        [one] { $count } recurso
+       *[other] { $count } recursos
+    }"""
+
+[messages.app-unit-removed]
+source = "Took { $count } out of { $name }"
+translation = "{ $count } removidos de { $name }"
+
+[messages.app-unit-show]
+source = "Show"
+translation = "Mostrar"
+
+[messages.app-units]
+source = "Units"
+translation = "Entidades"
+
+[messages.app-units-title]
+source = "Characters and props, each with the assets that make it up"
+translation = "Personagens e adereços, cada um com os recursos que o compõem"
+
 [messages.app-unnamed-asset]
 source = "asset"
 translation = "recurso"
@@ -1811,6 +1863,10 @@ translation = "coleção"
 [messages.app-unnamed-pack]
 source = "pack"
 translation = "pacote"
+
+[messages.app-unnamed-unit]
+source = "unit"
+translation = "entidade"
 
 [messages.app-unreachable]
 source = "Couldn't reach the server: { $error }"
@@ -3373,6 +3429,26 @@ translation = "Mantido como package: { $reason }."
 [messages.asset-undo]
 source = "Undo"
 translation = "Anular"
+
+[messages.asset-unit-add]
+source = "Add to unit"
+translation = "Adicionar à entidade"
+
+[messages.asset-unit-add-another]
+source = "Add to another"
+translation = "Adicionar a outra"
+
+[messages.asset-unit-make]
+source = "Make a unit from this"
+translation = "Criar uma entidade a partir deste"
+
+[messages.asset-unit-remove]
+source = "Take it out of { $name }"
+translation = "Remover de { $name }"
+
+[messages.asset-units]
+source = "Units"
+translation = "Entidades"
 
 [messages.asset-unreal-converted]
 source = "Converted from Unreal"
@@ -5324,6 +5400,26 @@ translation = "Demasiadas tentativas erradas: aguarde { $seconds } segundos"
 source = "{ $tool }: choose off, automatic, or give a path"
 translation = "{ $tool }: escolha desligado, automático, ou indique um caminho"
 
+[messages.error-unit-exists]
+source = "there's already a unit called { $name }"
+translation = "já existe uma entidade chamada { $name }"
+
+[messages.error-unit-gone]
+source = "that unit no longer exists"
+translation = "essa entidade já não existe"
+
+[messages.error-unit-main-taken]
+source = "{ $name } already has a main asset ({ $asset }): give that one another role first"
+translation = "{ $name } já tem um recurso principal ({ $asset }): atribua primeiro outro papel a esse recurso"
+
+[messages.error-unit-needs-name]
+source = "a unit needs a name"
+translation = "uma entidade precisa de um nome"
+
+[messages.error-unit-not-found]
+source = "unit { $id } not found"
+translation = "entidade { $id } não encontrada"
+
 [messages.error-unknown-kind]
 source = "unknown asset kind { $kind }"
 translation = "tipo de recurso desconhecido { $kind }"
@@ -6092,6 +6188,22 @@ translation = "Etiqueta sugerida { $tag } mantida"
 [messages.history-tag-removed]
 source = "Took off { $tag }"
 translation = "Etiqueta { $tag } removida"
+
+[messages.history-unit-gone]
+source = "a deleted unit"
+translation = "uma entidade eliminada"
+
+[messages.history-unit-joined]
+source = "Added to { $unit } as { $role }"
+translation = "Adicionado a { $unit } como { $role }"
+
+[messages.history-unit-left]
+source = "Taken out of { $unit } (was { $role })"
+translation = "Removido de { $unit } (era { $role })"
+
+[messages.history-unit-role]
+source = "In { $unit }: { $from } → { $to }"
+translation = "Em { $unit }: { $from } → { $to }"
 
 [messages.history-unreviewed]
 source = "Marked not reviewed"
@@ -9746,6 +9858,10 @@ translation = "Pesquisas guardadas"
 [messages.palette-group-theme]
 source = "Theme"
 translation = "Tema"
+
+[messages.palette-group-units]
+source = "Units"
+translation = "Entidades"
 
 [messages.palette-hide-supporting]
 source = "Hide supporting files"
@@ -14311,6 +14427,146 @@ translation = "Anular"
 [messages.ui-yesterday]
 source = "yesterday"
 translation = "ontem"
+
+[messages.unit-change-failed]
+source = "Couldn't change the unit: { $error }"
+translation = "Não foi possível alterar a entidade: { $error }"
+
+[messages.unit-count]
+source = """
+{ $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } recurso
+       *[other] { $count } recursos
+    }"""
+
+[messages.unit-delete]
+source = "Delete unit"
+translation = "Eliminar entidade"
+
+[messages.unit-delete-body]
+source = """
+{ $count ->
+        [one] Its asset stays in the library.
+       *[other] Its { $count } assets stay in the library.
+    }"""
+translation = """
+{ $count ->
+        [one] O recurso dela fica na biblioteca.
+       *[other] Os { $count } recursos dela ficam na biblioteca.
+    }"""
+
+[messages.unit-delete-title]
+source = "Delete the unit { $name }?"
+translation = "Eliminar a entidade { $name }?"
+
+[messages.unit-deleted]
+source = "Deleted the unit { $name }"
+translation = "Entidade { $name } eliminada"
+
+[messages.unit-empty]
+source = "Nothing in this unit yet. Add assets to it from their details, each with its role."
+translation = "Ainda não há nada nesta entidade. Adicione recursos a partir dos detalhes deles, cada um com o seu papel."
+
+[messages.unit-load-failed]
+source = "Couldn't load the unit: { $error }"
+translation = "Não foi possível carregar a entidade: { $error }"
+
+[messages.unit-member-archived]
+source = "In the archive: left out of searches until it's restored"
+translation = "No Arquivo: fora das pesquisas até ser restaurado"
+
+[messages.unit-member-remove]
+source = "Take { $asset } out of { $name }"
+translation = "Remover { $asset } de { $name }"
+
+[messages.unit-member-removed]
+source = "Took { $asset } out of { $name }"
+translation = "{ $asset } removido de { $name }"
+
+[messages.unit-rename]
+source = "Rename"
+translation = "Mudar o nome"
+
+[messages.unit-rename-label]
+source = "Unit name"
+translation = "Nome da entidade"
+
+[messages.unit-role-animation]
+source = "Animation"
+translation = "Animação"
+
+[messages.unit-role-extra]
+source = "Extra"
+translation = "Extra"
+
+[messages.unit-role-look]
+source = "Look"
+translation = "Aspeto"
+
+[messages.unit-role-main]
+source = "Main"
+translation = "Principal"
+
+[messages.unit-role-part]
+source = "Part"
+translation = "Parte"
+
+[messages.unit-role-rig]
+source = "Rig"
+translation = "Rig"
+
+[messages.unit-role-skin]
+source = "Skin"
+translation = "Skin"
+
+[messages.unit-role-sound]
+source = "Sound"
+translation = "Som"
+
+[messages.unit-role-variant]
+source = "Variant"
+translation = "Variante"
+
+[messages.units-add]
+source = "Add to unit"
+translation = "Adicionar à entidade"
+
+[messages.units-create]
+source = "Create"
+translation = "Criar"
+
+[messages.units-empty]
+source = "No units yet. Type a name to start one."
+translation = "Ainda não há entidades. Escreva um nome para criar uma."
+
+[messages.units-find-label]
+source = "Find or name a unit"
+translation = "Procurar ou dar nome a uma entidade"
+
+[messages.units-find-placeholder]
+source = "Find or name a new unit"
+translation = "Procure ou dê nome a uma nova entidade"
+
+[messages.units-menu]
+source = "Units"
+translation = "Entidades"
+
+[messages.units-role-label]
+source = "As"
+translation = "Como"
+
+[messages.units-skin-label]
+source = "Which skin or variant"
+translation = "Que skin ou variante"
+
+[messages.units-skin-placeholder]
+source = "Label (red, winter…)"
+translation = "Etiqueta (vermelho, inverno…)"
 
 [messages.unreal-browser-help]
 source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."

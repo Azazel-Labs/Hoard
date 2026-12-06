@@ -229,6 +229,8 @@ fn search_tools() -> Value {
                     "tags": { "type": "array", "items": { "type": "string" }, "description": "All must match, e.g. ['sfx', 'material:stone']." },
                     "pack_id": { "type": "string" },
                     "collection": { "type": "string", "description": "Only assets in this collection (id or name)." },
+                    "unit": { "type": "string", "description": "Only the members of this unit (id or name): a named thing, like a character or a prop, and the assets that make it up." },
+                    "roles": { "type": "array", "items": { "type": "string", "enum": ["main", "look", "rig", "animation", "part", "skin", "variant", "sound", "extra"] }, "description": "With `unit`, only its members in these roles; alone, what's in these roles in any unit (['main'] finds every unit's main asset)." },
                     "observed": { "type": "string", "description": "Only assets something was learned about under this observation key (see list_observation_keys)." },
                     "surface": {
                         "type": "object",
@@ -310,6 +312,7 @@ fn search_tools() -> Value {
                     "compatible_keys": { "type": "boolean", "default": false, "description": "With `key`: also the keys that mix with it (its relative major or minor, and a fifth either side)." },
                     "pack_id": { "type": "string" },
                     "collection": { "type": "string", "description": "Only sounds in this collection (id or name)." },
+                    "unit": { "type": "string", "description": "Only sounds that are members of this unit (id or name)." },
                     "limit": { "type": "integer", "minimum": 1, "maximum": 100, "default": 20 }
                 }
             },

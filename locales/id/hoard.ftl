@@ -48,6 +48,11 @@ error-selection-size = berikan antara 1 dan { $max } ID aset
 error-collection-needs-name = koleksi perlu nama
 error-collection-exists = sudah ada koleksi bernama { $name }
 error-collection-empty = koleksi { $name } kosong
+error-unit-not-found = entitas { $id } tidak ditemukan
+error-unit-gone = entitas itu sudah tidak ada
+error-unit-needs-name = entitas perlu nama
+error-unit-exists = sudah ada entitas bernama { $name }
+error-unit-main-taken = { $name } sudah punya aset utama ({ $asset }): beri aset itu peran lain dulu
 error-conversion-failed = tidak dapat mengonversi ke { $format }: { $reason }
 error-max-size = max harus pangkat dua dari 64 sampai 16384
 error-replace-ext = ext harus ekstensi berkas yang pendek
@@ -566,6 +571,16 @@ app-collection-added = { $count } aset ditambahkan ke { $name }
 app-collection-add-failed = Tidak dapat menambahkan ke koleksi: { $error }
 app-collection-removed = { $count } dikeluarkan dari { $name }
 app-collection-remove-failed = Tidak dapat mengeluarkan dari koleksi: { $error }
+app-unit-added =
+    { $count ->
+       *[other] { $count } aset
+    } ditambahkan ke { $name }
+app-unit-removed = { $count } dikeluarkan dari { $name }
+app-unit-made =
+    Entitas { $name } dibuat dari { $count ->
+       *[other] { $count } aset
+    }
+app-unit-show = Tampilkan
 app-ns-subject = Subjek
 app-ns-style = Gaya
 app-ns-theme = Tema
@@ -630,6 +645,7 @@ app-archived-one = { $name } diarsipkan
 app-open-failed = Tidak dapat membuka aset itu: { $error }
 app-unnamed-pack = paket
 app-unnamed-collection = koleksi
+app-unnamed-unit = entitas
 app-unnamed-asset = aset
 app-home-version = Hoard { $version } — kembali ke pustaka
 app-home = Kembali ke pustaka
@@ -690,6 +706,8 @@ app-projects = Proyek
 app-project-synced = Disinkronkan { $when }
 app-project-synced-by = Disinkronkan { $when } oleh { $who }
 app-collections = Koleksi
+app-units = Entitas
+app-units-title = Karakter dan properti, masing-masing dengan aset yang menyusunnya
 app-no-filters = Tidak ada filter untuk pencarian ini.
 app-kind = Jenis
 app-facets-more = { $count } lagi
@@ -774,6 +792,9 @@ app-bulk-tag-add = Tambah
 app-bulk-tag-remove-title = Lepas tag ini dari setiap aset terpilih
 app-bulk-tag-remove = Lepas
 app-remove-from-collection = Keluarkan dari { $name }
+app-make-unit = Buat entitas dari pilihan
+app-make-unit-title = Entitas dinamai menurut model pertama yang dipilih, yang menjadi aset utamanya; sisanya masuk menurut jenisnya
+app-remove-from-unit = Keluarkan dari { $name }
 app-unfavorite = Hapus dari favorit
 app-favorite = Favoritkan
 app-select-all = Pilih semua { $count }
@@ -835,6 +856,7 @@ palette-news-keywords = baru berita perubahan fitur rilis dilihat new news chang
 palette-group-kinds = Jenis
 palette-group-packs = Paket
 palette-group-collections = Koleksi
+palette-group-units = Entitas
 palette-group-projects = Proyek
 palette-group-saved = Pencarian tersimpan
 palette-group-assets = Aset
@@ -993,6 +1015,43 @@ collections-find-label = Cari atau buat koleksi
 collections-find-placeholder = Cari atau beri nama koleksi baru
 collections-create = Buat
 collections-empty = Belum ada koleksi. Ketik nama untuk memulai.
+units-add = Tambahkan ke entitas
+units-menu = Entitas
+units-role-label = Sebagai
+units-skin-label = Skin atau varian yang mana
+units-skin-placeholder = Label (merah, musim dingin…)
+units-find-label = Cari atau beri nama entitas
+units-find-placeholder = Cari atau beri nama entitas baru
+units-create = Buat
+units-empty = Belum ada entitas. Ketik nama untuk memulai.
+unit-role-main = Utama
+unit-role-look = Tampilan
+unit-role-rig = Rig
+unit-role-animation = Animasi
+unit-role-part = Bagian
+unit-role-skin = Skin
+unit-role-variant = Varian
+unit-role-sound = Suara
+unit-role-extra = Ekstra
+unit-load-failed = Tidak dapat memuat entitas: { $error }
+unit-change-failed = Tidak dapat mengubah entitas: { $error }
+unit-member-removed = { $asset } dikeluarkan dari { $name }
+unit-member-remove = Keluarkan { $asset } dari { $name }
+unit-member-archived = Di arsip: tidak muncul di pencarian sampai dipulihkan
+unit-rename-label = Nama entitas
+unit-rename = Ganti nama
+unit-delete = Hapus entitas
+unit-delete-title = Hapus entitas { $name }?
+unit-delete-body =
+    { $count ->
+       *[other] { $count } asetnya tetap ada di pustaka.
+    }
+unit-deleted = Entitas { $name } dihapus
+unit-count =
+    { $count ->
+       *[other] { $count } aset
+    }
+unit-empty = Belum ada apa pun di entitas ini. Tambahkan aset dari detailnya, masing-masing dengan perannya.
 
 ## FolderPicker.vue
 
@@ -1614,6 +1673,10 @@ history-tag-added = Tag { $tag } ditambahkan
 history-tag-removed = Tag { $tag } dilepas
 history-tag-kept = Tag usulan { $tag } dipertahankan
 history-tag-changed = Tag { $tag } diubah
+history-unit-joined = Ditambahkan ke { $unit } sebagai { $role }
+history-unit-left = Dikeluarkan dari { $unit } (sebelumnya { $role })
+history-unit-role = Di { $unit }: { $from } → { $to }
+history-unit-gone = entitas yang sudah dihapus
 history-reviewed = Ditandai sudah ditinjau
 history-unreviewed = Ditandai belum ditinjau
 # One change to a field. $field is its name (Name, Category, Rating…), $from and $to what it was and became.
@@ -1760,6 +1823,11 @@ asset-collections = Koleksi
 asset-collection-remove = Keluarkan dari { $name }
 asset-collection-add-another = Tambahkan ke koleksi lain
 asset-collection-add = Tambahkan ke koleksi
+asset-units = Entitas
+asset-unit-add = Tambahkan ke entitas
+asset-unit-add-another = Tambahkan ke entitas lain
+asset-unit-make = Buat entitas dari ini
+asset-unit-remove = Keluarkan dari { $name }
 asset-used-in = Dipakai di
 asset-used-in-title = Tampilkan isi { $name }
 asset-used-in-synced = disinkronkan { $when }

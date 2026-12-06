@@ -1239,6 +1239,14 @@ translation = "Бібліотека"
 source = "Loading more"
 translation = "Завантаження…"
 
+[messages.app-make-unit]
+source = "Make a unit from selection"
+translation = "Створити сутність із вибраного"
+
+[messages.app-make-unit-title]
+source = "A unit named after the first model picked, which is its main asset; the rest go in by kind"
+translation = "Сутність отримує назву першої вибраної моделі, яка стає її головним ресурсом; решта додаються за типом"
+
 [messages.app-more]
 source = "More"
 translation = "Більше"
@@ -1471,6 +1479,10 @@ translation = """
 
 [messages.app-remove-from-collection]
 source = "Remove from { $name }"
+translation = "Вилучити з { $name }"
+
+[messages.app-remove-from-unit]
+source = "Take out of { $name }"
 translation = "Вилучити з { $name }"
 
 [messages.app-rename-search]
@@ -1851,6 +1863,50 @@ translation = "Скасувати"
 source = "Unfavorite"
 translation = "Прибрати з обраного"
 
+[messages.app-unit-added]
+source = """
+Added { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    } to { $name }"""
+translation = """
+{ $count ->
+        [one] Додано { $count } ресурс до { $name }
+        [few] Додано { $count } ресурси до { $name }
+        [many] Додано { $count } ресурсів до { $name }
+       *[other] Додано { $count } ресурсу до { $name }
+    }"""
+
+[messages.app-unit-made]
+source = """
+Made the unit { $name } of { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    }"""
+translation = """
+{ $count ->
+        [one] Створено сутність { $name } з { $count } ресурсу
+        [few] Створено сутність { $name } з { $count } ресурсів
+        [many] Створено сутність { $name } з { $count } ресурсів
+       *[other] Створено сутність { $name } з { $count } ресурсу
+    }"""
+
+[messages.app-unit-removed]
+source = "Took { $count } out of { $name }"
+translation = "Вилучено з { $name }: { $count }"
+
+[messages.app-unit-show]
+source = "Show"
+translation = "Показати"
+
+[messages.app-units]
+source = "Units"
+translation = "Сутності"
+
+[messages.app-units-title]
+source = "Characters and props, each with the assets that make it up"
+translation = "Персонажі та предмети, кожен із ресурсами, з яких він складається"
+
 [messages.app-unnamed-asset]
 source = "asset"
 translation = "ресурс"
@@ -1862,6 +1918,10 @@ translation = "колекція"
 [messages.app-unnamed-pack]
 source = "pack"
 translation = "пакет"
+
+[messages.app-unnamed-unit]
+source = "unit"
+translation = "сутність"
 
 [messages.app-unreachable]
 source = "Couldn't reach the server: { $error }"
@@ -3476,6 +3536,26 @@ translation = "Залишено як пакунок: { $reason }."
 [messages.asset-undo]
 source = "Undo"
 translation = "Скасувати"
+
+[messages.asset-unit-add]
+source = "Add to unit"
+translation = "Додати до сутності"
+
+[messages.asset-unit-add-another]
+source = "Add to another"
+translation = "Додати до іншої"
+
+[messages.asset-unit-make]
+source = "Make a unit from this"
+translation = "Створити сутність із цього ресурсу"
+
+[messages.asset-unit-remove]
+source = "Take it out of { $name }"
+translation = "Вилучити з { $name }"
+
+[messages.asset-units]
+source = "Units"
+translation = "Сутності"
 
 [messages.asset-unreal-converted]
 source = "Converted from Unreal"
@@ -5443,6 +5523,26 @@ translation = "Забагато невдалих спроб: зачекайте 
 source = "{ $tool }: choose off, automatic, or give a path"
 translation = "{ $tool }: виберіть «вимкнено», «автоматично» або вкажіть шлях"
 
+[messages.error-unit-exists]
+source = "there's already a unit called { $name }"
+translation = "сутність із назвою { $name } уже є"
+
+[messages.error-unit-gone]
+source = "that unit no longer exists"
+translation = "цієї сутності більше немає"
+
+[messages.error-unit-main-taken]
+source = "{ $name } already has a main asset ({ $asset }): give that one another role first"
+translation = "{ $name } уже має головний ресурс ({ $asset }): спершу призначте йому іншу роль"
+
+[messages.error-unit-needs-name]
+source = "a unit needs a name"
+translation = "сутності потрібна назва"
+
+[messages.error-unit-not-found]
+source = "unit { $id } not found"
+translation = "сутність { $id } не знайдено"
+
 [messages.error-unknown-kind]
 source = "unknown asset kind { $kind }"
 translation = "невідомий тип ресурсу { $kind }"
@@ -6217,6 +6317,22 @@ translation = "Залишено запропонований тег { $tag }"
 [messages.history-tag-removed]
 source = "Took off { $tag }"
 translation = "Знято тег { $tag }"
+
+[messages.history-unit-gone]
+source = "a deleted unit"
+translation = "видалена сутність"
+
+[messages.history-unit-joined]
+source = "Added to { $unit } as { $role }"
+translation = "Додано до { $unit } як { $role }"
+
+[messages.history-unit-left]
+source = "Taken out of { $unit } (was { $role })"
+translation = "Вилучено з { $unit } (було: { $role })"
+
+[messages.history-unit-role]
+source = "In { $unit }: { $from } → { $to }"
+translation = "У { $unit }: { $from } → { $to }"
 
 [messages.history-unreviewed]
 source = "Marked not reviewed"
@@ -9976,6 +10092,10 @@ translation = "Збережені пошуки"
 [messages.palette-group-theme]
 source = "Theme"
 translation = "Тема"
+
+[messages.palette-group-units]
+source = "Units"
+translation = "Сутності"
 
 [messages.palette-hide-supporting]
 source = "Hide supporting files"
@@ -14667,6 +14787,150 @@ translation = "Скасувати"
 [messages.ui-yesterday]
 source = "yesterday"
 translation = "учора"
+
+[messages.unit-change-failed]
+source = "Couldn't change the unit: { $error }"
+translation = "Не вдалося змінити сутність: { $error }"
+
+[messages.unit-count]
+source = """
+{ $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } ресурс
+        [few] { $count } ресурси
+        [many] { $count } ресурсів
+       *[other] { $count } ресурсу
+    }"""
+
+[messages.unit-delete]
+source = "Delete unit"
+translation = "Видалити сутність"
+
+[messages.unit-delete-body]
+source = """
+{ $count ->
+        [one] Its asset stays in the library.
+       *[other] Its { $count } assets stay in the library.
+    }"""
+translation = """
+{ $count ->
+        [one] Її ресурс залишиться в бібліотеці.
+        [few] Її { $count } ресурси залишаться в бібліотеці.
+        [many] Її { $count } ресурсів залишаться в бібліотеці.
+       *[other] Її { $count } ресурсу залишаться в бібліотеці.
+    }"""
+
+[messages.unit-delete-title]
+source = "Delete the unit { $name }?"
+translation = "Видалити сутність { $name }?"
+
+[messages.unit-deleted]
+source = "Deleted the unit { $name }"
+translation = "Сутність { $name } видалено"
+
+[messages.unit-empty]
+source = "Nothing in this unit yet. Add assets to it from their details, each with its role."
+translation = "У цій сутності ще нічого немає. Додавайте ресурси з їхніх відомостей, кожному — свою роль."
+
+[messages.unit-load-failed]
+source = "Couldn't load the unit: { $error }"
+translation = "Не вдалося завантажити сутність: { $error }"
+
+[messages.unit-member-archived]
+source = "In the archive: left out of searches until it's restored"
+translation = "В архіві: не потрапляє в пошук, доки його не відновлять"
+
+[messages.unit-member-remove]
+source = "Take { $asset } out of { $name }"
+translation = "Вилучити { $asset } з { $name }"
+
+[messages.unit-member-removed]
+source = "Took { $asset } out of { $name }"
+translation = "{ $asset } вилучено з { $name }"
+
+[messages.unit-rename]
+source = "Rename"
+translation = "Перейменувати"
+
+[messages.unit-rename-label]
+source = "Unit name"
+translation = "Назва сутності"
+
+[messages.unit-role-animation]
+source = "Animation"
+translation = "Анімація"
+
+[messages.unit-role-extra]
+source = "Extra"
+translation = "Додаткове"
+
+[messages.unit-role-look]
+source = "Look"
+translation = "Вигляд"
+
+[messages.unit-role-main]
+source = "Main"
+translation = "Головний"
+
+[messages.unit-role-part]
+source = "Part"
+translation = "Частина"
+
+[messages.unit-role-rig]
+source = "Rig"
+translation = "Риг"
+
+[messages.unit-role-skin]
+source = "Skin"
+translation = "Скін"
+
+[messages.unit-role-sound]
+source = "Sound"
+translation = "Звук"
+
+[messages.unit-role-variant]
+source = "Variant"
+translation = "Варіант"
+
+[messages.units-add]
+source = "Add to unit"
+translation = "Додати до сутності"
+
+[messages.units-create]
+source = "Create"
+translation = "Створити"
+
+[messages.units-empty]
+source = "No units yet. Type a name to start one."
+translation = "Сутностей ще немає. Введіть назву, щоб створити першу."
+
+[messages.units-find-label]
+source = "Find or name a unit"
+translation = "Знайти або назвати сутність"
+
+[messages.units-find-placeholder]
+source = "Find or name a new unit"
+translation = "Знайдіть сутність або назвіть нову"
+
+[messages.units-menu]
+source = "Units"
+translation = "Сутності"
+
+[messages.units-role-label]
+source = "As"
+translation = "Як"
+
+[messages.units-skin-label]
+source = "Which skin or variant"
+translation = "Який скін чи варіант"
+
+[messages.units-skin-placeholder]
+source = "Label (red, winter…)"
+translation = "Мітка (червоний, зимовий…)"
 
 [messages.unreal-browser-help]
 source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."

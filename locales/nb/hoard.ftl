@@ -48,6 +48,11 @@ error-selection-size = oppgi mellom 1 og { $max } ressurs-ID-er
 error-collection-needs-name = en samling må ha et navn
 error-collection-exists = det finnes allerede en samling som heter { $name }
 error-collection-empty = samlingen { $name } er tom
+error-unit-not-found = fant ikke entiteten { $id }
+error-unit-gone = den entiteten finnes ikke lenger
+error-unit-needs-name = en entitet må ha et navn
+error-unit-exists = det finnes allerede en entitet som heter { $name }
+error-unit-main-taken = { $name } har allerede en hovedressurs ({ $asset }): gi den ressursen en annen rolle først
 error-conversion-failed = kunne ikke konvertere til { $format }: { $reason }
 error-max-size = max må være en toerpotens fra 64 til 16384
 error-replace-ext = ext må være en kort filendelse
@@ -570,6 +575,18 @@ app-collection-added =
 app-collection-add-failed = Kunne ikke legge til i samlingen: { $error }
 app-collection-removed = Fjernet { $count } fra { $name }
 app-collection-remove-failed = Kunne ikke fjerne fra samlingen: { $error }
+app-unit-added =
+    La til { $count ->
+        [one] { $count } ressurs
+       *[other] { $count } ressurser
+    } i { $name }
+app-unit-removed = Fjernet { $count } fra { $name }
+app-unit-made =
+    Laget entiteten { $name } av { $count ->
+        [one] { $count } ressurs
+       *[other] { $count } ressurser
+    }
+app-unit-show = Vis
 app-ns-subject = Motiv
 app-ns-style = Stil
 app-ns-theme = Tema
@@ -670,6 +687,7 @@ app-archived-one = Arkiverte { $name }
 app-open-failed = Kunne ikke åpne den ressursen: { $error }
 app-unnamed-pack = pakke
 app-unnamed-collection = samling
+app-unnamed-unit = entitet
 app-unnamed-asset = ressurs
 app-home-version = Hoard { $version } – tilbake til biblioteket
 app-home = Tilbake til biblioteket
@@ -731,6 +749,8 @@ app-projects = Prosjekter
 app-project-synced = Synkronisert { $when }
 app-project-synced-by = Synkronisert { $when } av { $who }
 app-collections = Samlinger
+app-units = Entiteter
+app-units-title = Figurer og rekvisitter, hver med ressursene den består av
 app-no-filters = Ingen filtre for dette søket.
 app-kind = Type
 app-facets-more = { $count } til
@@ -824,6 +844,9 @@ app-bulk-tag-add = Legg til
 app-bulk-tag-remove-title = Fjern denne taggen fra alle valgte ressurser
 app-bulk-tag-remove = Fjern
 app-remove-from-collection = Fjern fra { $name }
+app-make-unit = Lag en entitet av utvalget
+app-make-unit-title = En entitet oppkalt etter den første modellen du valgte, som blir hovedressursen; resten legges inn etter type
+app-remove-from-unit = Fjern fra { $name }
 app-unfavorite = Fjern favoritt
 app-favorite = Favoritt
 app-select-all = Velg alle { $count }
@@ -890,6 +913,7 @@ palette-news-keywords = nytt nyheter endringer funksjoner utgivelse sett new new
 palette-group-kinds = Typer
 palette-group-packs = Pakker
 palette-group-collections = Samlinger
+palette-group-units = Entiteter
 palette-group-projects = Prosjekter
 palette-group-saved = Lagrede søk
 palette-group-assets = Ressurser
@@ -1052,6 +1076,45 @@ collections-find-label = Finn eller opprett en samling
 collections-find-placeholder = Finn eller gi navn til en ny samling
 collections-create = Opprett
 collections-empty = Ingen samlinger ennå. Skriv et navn for å starte en.
+units-add = Legg til i entitet
+units-menu = Entiteter
+units-role-label = Som
+units-skin-label = Hvilken skin eller variant
+units-skin-placeholder = Etikett (rød, vinter …)
+units-find-label = Finn eller gi navn til en entitet
+units-find-placeholder = Finn eller gi navn til en ny entitet
+units-create = Opprett
+units-empty = Ingen entiteter ennå. Skriv et navn for å starte en.
+unit-role-main = Hoved
+unit-role-look = Utseende
+unit-role-rig = Rigg
+unit-role-animation = Animasjon
+unit-role-part = Del
+unit-role-skin = Skin
+unit-role-variant = Variant
+unit-role-sound = Lyd
+unit-role-extra = Ekstra
+unit-load-failed = Kunne ikke laste entiteten: { $error }
+unit-change-failed = Kunne ikke endre entiteten: { $error }
+unit-member-removed = Fjernet { $asset } fra { $name }
+unit-member-remove = Fjern { $asset } fra { $name }
+unit-member-archived = I arkivet: utenfor søk til den gjenopprettes
+unit-rename-label = Navn på entiteten
+unit-rename = Gi nytt navn
+unit-delete = Slett entiteten
+unit-delete-title = Slette entiteten { $name }?
+unit-delete-body =
+    { $count ->
+        [one] Ressursen blir værende i biblioteket.
+       *[other] De { $count } ressursene blir værende i biblioteket.
+    }
+unit-deleted = Slettet entiteten { $name }
+unit-count =
+    { $count ->
+        [one] { $count } ressurs
+       *[other] { $count } ressurser
+    }
+unit-empty = Ingenting i denne entiteten ennå. Legg til ressurser fra detaljene deres, hver med sin rolle.
 
 ## FolderPicker.vue
 
@@ -1757,6 +1820,10 @@ history-tag-added = La til taggen { $tag }
 history-tag-removed = Fjernet taggen { $tag }
 history-tag-kept = Beholdt den foreslåtte taggen { $tag }
 history-tag-changed = Endret taggen { $tag }
+history-unit-joined = Lagt til i { $unit } som { $role }
+history-unit-left = Fjernet fra { $unit } (var { $role })
+history-unit-role = I { $unit }: { $from } → { $to }
+history-unit-gone = en slettet entitet
 history-reviewed = Markert som gjennomgått
 history-unreviewed = Markert som ikke gjennomgått
 # One change to a field. $field is its name (Name, Category, Rating…), $from and $to what it was and became.
@@ -1904,6 +1971,11 @@ asset-collections = Samlinger
 asset-collection-remove = Fjern fra { $name }
 asset-collection-add-another = Legg til i en annen
 asset-collection-add = Legg til i samling
+asset-units = Entiteter
+asset-unit-add = Legg til i entitet
+asset-unit-add-another = Legg til i en annen
+asset-unit-make = Lag en entitet av denne
+asset-unit-remove = Fjern fra { $name }
 asset-used-in = Brukes i
 asset-used-in-title = Vis hva { $name } har
 asset-used-in-synced = synkronisert { $when }

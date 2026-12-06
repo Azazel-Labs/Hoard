@@ -1208,6 +1208,14 @@ translation = "Bibliotek"
 source = "Loading more"
 translation = "Laster flere"
 
+[messages.app-make-unit]
+source = "Make a unit from selection"
+translation = "Lag en entitet av utvalget"
+
+[messages.app-make-unit-title]
+source = "A unit named after the first model picked, which is its main asset; the rest go in by kind"
+translation = "En entitet oppkalt etter den første modellen du valgte, som blir hovedressursen; resten legges inn etter type"
+
 [messages.app-more]
 source = "More"
 translation = "Mer"
@@ -1438,6 +1446,10 @@ translation = """
 
 [messages.app-remove-from-collection]
 source = "Remove from { $name }"
+translation = "Fjern fra { $name }"
+
+[messages.app-remove-from-unit]
+source = "Take out of { $name }"
 translation = "Fjern fra { $name }"
 
 [messages.app-rename-search]
@@ -1800,6 +1812,46 @@ translation = "Angre"
 source = "Unfavorite"
 translation = "Fjern favoritt"
 
+[messages.app-unit-added]
+source = """
+Added { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    } to { $name }"""
+translation = """
+La til { $count ->
+        [one] { $count } ressurs
+       *[other] { $count } ressurser
+    } i { $name }"""
+
+[messages.app-unit-made]
+source = """
+Made the unit { $name } of { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    }"""
+translation = """
+Laget entiteten { $name } av { $count ->
+        [one] { $count } ressurs
+       *[other] { $count } ressurser
+    }"""
+
+[messages.app-unit-removed]
+source = "Took { $count } out of { $name }"
+translation = "Fjernet { $count } fra { $name }"
+
+[messages.app-unit-show]
+source = "Show"
+translation = "Vis"
+
+[messages.app-units]
+source = "Units"
+translation = "Entiteter"
+
+[messages.app-units-title]
+source = "Characters and props, each with the assets that make it up"
+translation = "Figurer og rekvisitter, hver med ressursene den består av"
+
 [messages.app-unnamed-asset]
 source = "asset"
 translation = "ressurs"
@@ -1811,6 +1863,10 @@ translation = "samling"
 [messages.app-unnamed-pack]
 source = "pack"
 translation = "pakke"
+
+[messages.app-unnamed-unit]
+source = "unit"
+translation = "entitet"
 
 [messages.app-unreachable]
 source = "Couldn't reach the server: { $error }"
@@ -3373,6 +3429,26 @@ translation = "Beholdt som pakkefil: { $reason }."
 [messages.asset-undo]
 source = "Undo"
 translation = "Angre"
+
+[messages.asset-unit-add]
+source = "Add to unit"
+translation = "Legg til i entitet"
+
+[messages.asset-unit-add-another]
+source = "Add to another"
+translation = "Legg til i en annen"
+
+[messages.asset-unit-make]
+source = "Make a unit from this"
+translation = "Lag en entitet av denne"
+
+[messages.asset-unit-remove]
+source = "Take it out of { $name }"
+translation = "Fjern fra { $name }"
+
+[messages.asset-units]
+source = "Units"
+translation = "Entiteter"
 
 [messages.asset-unreal-converted]
 source = "Converted from Unreal"
@@ -5324,6 +5400,26 @@ translation = "For mange feil forsøk: vent { $seconds } sekunder"
 source = "{ $tool }: choose off, automatic, or give a path"
 translation = "{ $tool }: velg av, automatisk eller oppgi en bane"
 
+[messages.error-unit-exists]
+source = "there's already a unit called { $name }"
+translation = "det finnes allerede en entitet som heter { $name }"
+
+[messages.error-unit-gone]
+source = "that unit no longer exists"
+translation = "den entiteten finnes ikke lenger"
+
+[messages.error-unit-main-taken]
+source = "{ $name } already has a main asset ({ $asset }): give that one another role first"
+translation = "{ $name } har allerede en hovedressurs ({ $asset }): gi den ressursen en annen rolle først"
+
+[messages.error-unit-needs-name]
+source = "a unit needs a name"
+translation = "en entitet må ha et navn"
+
+[messages.error-unit-not-found]
+source = "unit { $id } not found"
+translation = "fant ikke entiteten { $id }"
+
 [messages.error-unknown-kind]
 source = "unknown asset kind { $kind }"
 translation = "ukjent ressurstype { $kind }"
@@ -6089,6 +6185,22 @@ translation = "Beholdt den foreslåtte taggen { $tag }"
 [messages.history-tag-removed]
 source = "Took off { $tag }"
 translation = "Fjernet taggen { $tag }"
+
+[messages.history-unit-gone]
+source = "a deleted unit"
+translation = "en slettet entitet"
+
+[messages.history-unit-joined]
+source = "Added to { $unit } as { $role }"
+translation = "Lagt til i { $unit } som { $role }"
+
+[messages.history-unit-left]
+source = "Taken out of { $unit } (was { $role })"
+translation = "Fjernet fra { $unit } (var { $role })"
+
+[messages.history-unit-role]
+source = "In { $unit }: { $from } → { $to }"
+translation = "I { $unit }: { $from } → { $to }"
 
 [messages.history-unreviewed]
 source = "Marked not reviewed"
@@ -9739,6 +9851,10 @@ translation = "Lagrede søk"
 [messages.palette-group-theme]
 source = "Theme"
 translation = "Tema"
+
+[messages.palette-group-units]
+source = "Units"
+translation = "Entiteter"
 
 [messages.palette-hide-supporting]
 source = "Hide supporting files"
@@ -14304,6 +14420,146 @@ translation = "Angre"
 [messages.ui-yesterday]
 source = "yesterday"
 translation = "i går"
+
+[messages.unit-change-failed]
+source = "Couldn't change the unit: { $error }"
+translation = "Kunne ikke endre entiteten: { $error }"
+
+[messages.unit-count]
+source = """
+{ $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } ressurs
+       *[other] { $count } ressurser
+    }"""
+
+[messages.unit-delete]
+source = "Delete unit"
+translation = "Slett entiteten"
+
+[messages.unit-delete-body]
+source = """
+{ $count ->
+        [one] Its asset stays in the library.
+       *[other] Its { $count } assets stay in the library.
+    }"""
+translation = """
+{ $count ->
+        [one] Ressursen blir værende i biblioteket.
+       *[other] De { $count } ressursene blir værende i biblioteket.
+    }"""
+
+[messages.unit-delete-title]
+source = "Delete the unit { $name }?"
+translation = "Slette entiteten { $name }?"
+
+[messages.unit-deleted]
+source = "Deleted the unit { $name }"
+translation = "Slettet entiteten { $name }"
+
+[messages.unit-empty]
+source = "Nothing in this unit yet. Add assets to it from their details, each with its role."
+translation = "Ingenting i denne entiteten ennå. Legg til ressurser fra detaljene deres, hver med sin rolle."
+
+[messages.unit-load-failed]
+source = "Couldn't load the unit: { $error }"
+translation = "Kunne ikke laste entiteten: { $error }"
+
+[messages.unit-member-archived]
+source = "In the archive: left out of searches until it's restored"
+translation = "I arkivet: utenfor søk til den gjenopprettes"
+
+[messages.unit-member-remove]
+source = "Take { $asset } out of { $name }"
+translation = "Fjern { $asset } fra { $name }"
+
+[messages.unit-member-removed]
+source = "Took { $asset } out of { $name }"
+translation = "Fjernet { $asset } fra { $name }"
+
+[messages.unit-rename]
+source = "Rename"
+translation = "Gi nytt navn"
+
+[messages.unit-rename-label]
+source = "Unit name"
+translation = "Navn på entiteten"
+
+[messages.unit-role-animation]
+source = "Animation"
+translation = "Animasjon"
+
+[messages.unit-role-extra]
+source = "Extra"
+translation = "Ekstra"
+
+[messages.unit-role-look]
+source = "Look"
+translation = "Utseende"
+
+[messages.unit-role-main]
+source = "Main"
+translation = "Hoved"
+
+[messages.unit-role-part]
+source = "Part"
+translation = "Del"
+
+[messages.unit-role-rig]
+source = "Rig"
+translation = "Rigg"
+
+[messages.unit-role-skin]
+source = "Skin"
+translation = "Skin"
+
+[messages.unit-role-sound]
+source = "Sound"
+translation = "Lyd"
+
+[messages.unit-role-variant]
+source = "Variant"
+translation = "Variant"
+
+[messages.units-add]
+source = "Add to unit"
+translation = "Legg til i entitet"
+
+[messages.units-create]
+source = "Create"
+translation = "Opprett"
+
+[messages.units-empty]
+source = "No units yet. Type a name to start one."
+translation = "Ingen entiteter ennå. Skriv et navn for å starte en."
+
+[messages.units-find-label]
+source = "Find or name a unit"
+translation = "Finn eller gi navn til en entitet"
+
+[messages.units-find-placeholder]
+source = "Find or name a new unit"
+translation = "Finn eller gi navn til en ny entitet"
+
+[messages.units-menu]
+source = "Units"
+translation = "Entiteter"
+
+[messages.units-role-label]
+source = "As"
+translation = "Som"
+
+[messages.units-skin-label]
+source = "Which skin or variant"
+translation = "Hvilken skin eller variant"
+
+[messages.units-skin-placeholder]
+source = "Label (red, winter…)"
+translation = "Etikett (rød, vinter …)"
 
 [messages.unreal-browser-help]
 source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."

@@ -1172,6 +1172,14 @@ translation = "ライブラリ"
 source = "Loading more"
 translation = "さらに読み込み中"
 
+[messages.app-make-unit]
+source = "Make a unit from selection"
+translation = "選択からユニットを作成"
+
+[messages.app-make-unit-title]
+source = "A unit named after the first model picked, which is its main asset; the rest go in by kind"
+translation = "最初に選んだモデルの名前が付き、そのモデルがメインのアセットになります。残りは種類ごとに入ります"
+
 [messages.app-more]
 source = "More"
 translation = "その他"
@@ -1401,6 +1409,10 @@ translation = """
 
 [messages.app-remove-from-collection]
 source = "Remove from { $name }"
+translation = "{ $name } から外す"
+
+[messages.app-remove-from-unit]
+source = "Take out of { $name }"
 translation = "{ $name } から外す"
 
 [messages.app-rename-search]
@@ -1737,6 +1749,44 @@ translation = "元に戻す"
 source = "Unfavorite"
 translation = "お気に入りから外す"
 
+[messages.app-unit-added]
+source = """
+Added { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    } to { $name }"""
+translation = """
+{ $count ->
+       *[other] { $count } 件のアセット
+    }を { $name } に追加しました"""
+
+[messages.app-unit-made]
+source = """
+Made the unit { $name } of { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    }"""
+translation = """
+{ $count ->
+       *[other] { $count } 件のアセット
+    }からユニット { $name } を作成しました"""
+
+[messages.app-unit-removed]
+source = "Took { $count } out of { $name }"
+translation = "{ $name } から { $count } 件を外しました"
+
+[messages.app-unit-show]
+source = "Show"
+translation = "表示"
+
+[messages.app-units]
+source = "Units"
+translation = "ユニット"
+
+[messages.app-units-title]
+source = "Characters and props, each with the assets that make it up"
+translation = "キャラクターや小道具と、それを構成するアセット"
+
 [messages.app-unnamed-asset]
 source = "asset"
 translation = "アセット"
@@ -1748,6 +1798,10 @@ translation = "コレクション"
 [messages.app-unnamed-pack]
 source = "pack"
 translation = "パック"
+
+[messages.app-unnamed-unit]
+source = "unit"
+translation = "ユニット"
 
 [messages.app-unreachable]
 source = "Couldn't reach the server: { $error }"
@@ -3240,6 +3294,26 @@ translation = "パッケージのまま保持: { $reason }。"
 [messages.asset-undo]
 source = "Undo"
 translation = "元に戻す"
+
+[messages.asset-unit-add]
+source = "Add to unit"
+translation = "ユニットに追加"
+
+[messages.asset-unit-add-another]
+source = "Add to another"
+translation = "別のユニットに追加"
+
+[messages.asset-unit-make]
+source = "Make a unit from this"
+translation = "これからユニットを作成"
+
+[messages.asset-unit-remove]
+source = "Take it out of { $name }"
+translation = "{ $name } から外す"
+
+[messages.asset-units]
+source = "Units"
+translation = "ユニット"
 
 [messages.asset-unreal-converted]
 source = "Converted from Unreal"
@@ -5186,6 +5260,26 @@ translation = "間違った試行が多すぎます。{ $seconds } 秒待って�
 source = "{ $tool }: choose off, automatic, or give a path"
 translation = "{ $tool }: オフ、自動、またはパスの指定から選んでください"
 
+[messages.error-unit-exists]
+source = "there's already a unit called { $name }"
+translation = "「{ $name }」という名前のユニットはすでにあります"
+
+[messages.error-unit-gone]
+source = "that unit no longer exists"
+translation = "そのユニットはもう存在しません"
+
+[messages.error-unit-main-taken]
+source = "{ $name } already has a main asset ({ $asset }): give that one another role first"
+translation = "{ $name } にはすでにメインのアセット（{ $asset }）があります。先にそのアセットに別の役割を付けてください"
+
+[messages.error-unit-needs-name]
+source = "a unit needs a name"
+translation = "ユニットには名前が必要です"
+
+[messages.error-unit-not-found]
+source = "unit { $id } not found"
+translation = "ユニット { $id } が見つかりません"
+
 [messages.error-unknown-kind]
 source = "unknown asset kind { $kind }"
 translation = "不明なアセットの種類 { $kind }"
@@ -5944,6 +6038,22 @@ translation = "提案されたタグ { $tag } を残しました"
 [messages.history-tag-removed]
 source = "Took off { $tag }"
 translation = "タグ { $tag } を外しました"
+
+[messages.history-unit-gone]
+source = "a deleted unit"
+translation = "削除されたユニット"
+
+[messages.history-unit-joined]
+source = "Added to { $unit } as { $role }"
+translation = "{ $unit } に { $role } として追加しました"
+
+[messages.history-unit-left]
+source = "Taken out of { $unit } (was { $role })"
+translation = "{ $unit } から外しました（{ $role } でした）"
+
+[messages.history-unit-role]
+source = "In { $unit }: { $from } → { $to }"
+translation = "{ $unit } 内: { $from } → { $to }"
 
 [messages.history-unreviewed]
 source = "Marked not reviewed"
@@ -9503,6 +9613,10 @@ translation = "保存した検索"
 [messages.palette-group-theme]
 source = "Theme"
 translation = "テーマ"
+
+[messages.palette-group-units]
+source = "Units"
+translation = "ユニット"
 
 [messages.palette-hide-supporting]
 source = "Hide supporting files"
@@ -14013,6 +14127,144 @@ translation = "元に戻す"
 [messages.ui-yesterday]
 source = "yesterday"
 translation = "昨日"
+
+[messages.unit-change-failed]
+source = "Couldn't change the unit: { $error }"
+translation = "ユニットを変更できませんでした: { $error }"
+
+[messages.unit-count]
+source = """
+{ $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    }"""
+translation = """
+{ $count ->
+       *[other] { $count } 件のアセット
+    }"""
+
+[messages.unit-delete]
+source = "Delete unit"
+translation = "ユニットを削除"
+
+[messages.unit-delete-body]
+source = """
+{ $count ->
+        [one] Its asset stays in the library.
+       *[other] Its { $count } assets stay in the library.
+    }"""
+translation = """
+{ $count ->
+       *[other] { $count } 件のアセットはライブラリに残ります。
+    }"""
+
+[messages.unit-delete-title]
+source = "Delete the unit { $name }?"
+translation = "ユニット { $name } を削除しますか？"
+
+[messages.unit-deleted]
+source = "Deleted the unit { $name }"
+translation = "ユニット { $name } を削除しました"
+
+[messages.unit-empty]
+source = "Nothing in this unit yet. Add assets to it from their details, each with its role."
+translation = "このユニットにはまだ何もありません。アセットの詳細から、それぞれ役割を選んで追加してください。"
+
+[messages.unit-load-failed]
+source = "Couldn't load the unit: { $error }"
+translation = "ユニットを読み込めませんでした: { $error }"
+
+[messages.unit-member-archived]
+source = "In the archive: left out of searches until it's restored"
+translation = "アーカイブ内: 復元するまで検索に表示されません"
+
+[messages.unit-member-remove]
+source = "Take { $asset } out of { $name }"
+translation = "{ $name } から { $asset } を外す"
+
+[messages.unit-member-removed]
+source = "Took { $asset } out of { $name }"
+translation = "{ $name } から { $asset } を外しました"
+
+[messages.unit-rename]
+source = "Rename"
+translation = "名前を変更"
+
+[messages.unit-rename-label]
+source = "Unit name"
+translation = "ユニット名"
+
+[messages.unit-role-animation]
+source = "Animation"
+translation = "アニメーション"
+
+[messages.unit-role-extra]
+source = "Extra"
+translation = "その他"
+
+[messages.unit-role-look]
+source = "Look"
+translation = "見た目"
+
+[messages.unit-role-main]
+source = "Main"
+translation = "メイン"
+
+[messages.unit-role-part]
+source = "Part"
+translation = "パーツ"
+
+[messages.unit-role-rig]
+source = "Rig"
+translation = "リグ"
+
+[messages.unit-role-skin]
+source = "Skin"
+translation = "スキン"
+
+[messages.unit-role-sound]
+source = "Sound"
+translation = "サウンド"
+
+[messages.unit-role-variant]
+source = "Variant"
+translation = "バリエーション"
+
+[messages.units-add]
+source = "Add to unit"
+translation = "ユニットに追加"
+
+[messages.units-create]
+source = "Create"
+translation = "作成"
+
+[messages.units-empty]
+source = "No units yet. Type a name to start one."
+translation = "ユニットはまだありません。名前を入力して作成してください。"
+
+[messages.units-find-label]
+source = "Find or name a unit"
+translation = "ユニットを探すか名前を付ける"
+
+[messages.units-find-placeholder]
+source = "Find or name a new unit"
+translation = "ユニットを探すか、新しい名前を入力"
+
+[messages.units-menu]
+source = "Units"
+translation = "ユニット"
+
+[messages.units-role-label]
+source = "As"
+translation = "役割"
+
+[messages.units-skin-label]
+source = "Which skin or variant"
+translation = "どのスキンまたはバリエーションか"
+
+[messages.units-skin-placeholder]
+source = "Label (red, winter…)"
+translation = "ラベル（赤、冬…）"
 
 [messages.unreal-browser-help]
 source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."

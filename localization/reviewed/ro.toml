@@ -1232,6 +1232,14 @@ translation = "Bibliotecă"
 source = "Loading more"
 translation = "Se încarcă mai multe"
 
+[messages.app-make-unit]
+source = "Make a unit from selection"
+translation = "Creați o entitate din selecție"
+
+[messages.app-make-unit-title]
+source = "A unit named after the first model picked, which is its main asset; the rest go in by kind"
+translation = "O entitate numită după primul model ales, care devine resursa ei principală; restul intră după tip"
+
 [messages.app-more]
 source = "More"
 translation = "Mai multe"
@@ -1464,6 +1472,10 @@ translation = """
 [messages.app-remove-from-collection]
 source = "Remove from { $name }"
 translation = "Eliminați din { $name }"
+
+[messages.app-remove-from-unit]
+source = "Take out of { $name }"
+translation = "Scoateți din { $name }"
 
 [messages.app-rename-search]
 source = "Rename"
@@ -1836,6 +1848,48 @@ translation = "Anulați"
 source = "Unfavorite"
 translation = "Scoateți din favorite"
 
+[messages.app-unit-added]
+source = """
+Added { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    } to { $name }"""
+translation = """
+{ $count ->
+        [one] S-a adăugat { $count } resursă în { $name }
+        [few] S-au adăugat { $count } resurse în { $name }
+       *[other] S-au adăugat { $count } de resurse în { $name }
+    }"""
+
+[messages.app-unit-made]
+source = """
+Made the unit { $name } of { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    }"""
+translation = """
+{ $count ->
+        [one] S-a creat entitatea { $name } din { $count } resursă
+        [few] S-a creat entitatea { $name } din { $count } resurse
+       *[other] S-a creat entitatea { $name } din { $count } de resurse
+    }"""
+
+[messages.app-unit-removed]
+source = "Took { $count } out of { $name }"
+translation = "Scoase din { $name }: { $count }"
+
+[messages.app-unit-show]
+source = "Show"
+translation = "Afișați"
+
+[messages.app-units]
+source = "Units"
+translation = "Entități"
+
+[messages.app-units-title]
+source = "Characters and props, each with the assets that make it up"
+translation = "Personaje și recuzită, fiecare cu resursele care îl alcătuiesc"
+
 [messages.app-unnamed-asset]
 source = "asset"
 translation = "resursă"
@@ -1847,6 +1901,10 @@ translation = "colecție"
 [messages.app-unnamed-pack]
 source = "pack"
 translation = "pachet"
+
+[messages.app-unnamed-unit]
+source = "unit"
+translation = "entitate"
 
 [messages.app-unreachable]
 source = "Couldn't reach the server: { $error }"
@@ -3439,6 +3497,26 @@ translation = "Păstrat ca pachet: { $reason }."
 [messages.asset-undo]
 source = "Undo"
 translation = "Anulați"
+
+[messages.asset-unit-add]
+source = "Add to unit"
+translation = "Adăugați în entitate"
+
+[messages.asset-unit-add-another]
+source = "Add to another"
+translation = "Adăugați în alta"
+
+[messages.asset-unit-make]
+source = "Make a unit from this"
+translation = "Creați o entitate din aceasta"
+
+[messages.asset-unit-remove]
+source = "Take it out of { $name }"
+translation = "Scoateți-o din { $name }"
+
+[messages.asset-units]
+source = "Units"
+translation = "Entități"
 
 [messages.asset-unreal-converted]
 source = "Converted from Unreal"
@@ -5405,6 +5483,26 @@ translation = "Prea multe încercări greșite: așteptați { $seconds } secunde
 source = "{ $tool }: choose off, automatic, or give a path"
 translation = "{ $tool }: alegeți oprit, automat sau dați o cale"
 
+[messages.error-unit-exists]
+source = "there's already a unit called { $name }"
+translation = "există deja o entitate numită { $name }"
+
+[messages.error-unit-gone]
+source = "that unit no longer exists"
+translation = "entitatea respectivă nu mai există"
+
+[messages.error-unit-main-taken]
+source = "{ $name } already has a main asset ({ $asset }): give that one another role first"
+translation = "{ $name } are deja o resursă principală ({ $asset }): dați-i mai întâi alt rol"
+
+[messages.error-unit-needs-name]
+source = "a unit needs a name"
+translation = "o entitate are nevoie de un nume"
+
+[messages.error-unit-not-found]
+source = "unit { $id } not found"
+translation = "entitatea { $id } nu a fost găsită"
+
 [messages.error-unknown-kind]
 source = "unknown asset kind { $kind }"
 translation = "tip de resursă necunoscut { $kind }"
@@ -6179,6 +6277,22 @@ translation = "Etichetă sugerată păstrată: { $tag }"
 [messages.history-tag-removed]
 source = "Took off { $tag }"
 translation = "Etichetă eliminată: { $tag }"
+
+[messages.history-unit-gone]
+source = "a deleted unit"
+translation = "o entitate ștearsă"
+
+[messages.history-unit-joined]
+source = "Added to { $unit } as { $role }"
+translation = "Adăugată în { $unit } ca { $role }"
+
+[messages.history-unit-left]
+source = "Taken out of { $unit } (was { $role })"
+translation = "Scoasă din { $unit } (era { $role })"
+
+[messages.history-unit-role]
+source = "In { $unit }: { $from } → { $to }"
+translation = "În { $unit }: { $from } → { $to }"
 
 [messages.history-unreviewed]
 source = "Marked not reviewed"
@@ -9894,6 +10008,10 @@ translation = "Căutări salvate"
 [messages.palette-group-theme]
 source = "Theme"
 translation = "Temă"
+
+[messages.palette-group-units]
+source = "Units"
+translation = "Entități"
 
 [messages.palette-hide-supporting]
 source = "Hide supporting files"
@@ -14542,6 +14660,148 @@ translation = "Anulați"
 [messages.ui-yesterday]
 source = "yesterday"
 translation = "ieri"
+
+[messages.unit-change-failed]
+source = "Couldn't change the unit: { $error }"
+translation = "Entitatea nu a putut fi modificată: { $error }"
+
+[messages.unit-count]
+source = """
+{ $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } resursă
+        [few] { $count } resurse
+       *[other] { $count } de resurse
+    }"""
+
+[messages.unit-delete]
+source = "Delete unit"
+translation = "Ștergeți entitatea"
+
+[messages.unit-delete-body]
+source = """
+{ $count ->
+        [one] Its asset stays in the library.
+       *[other] Its { $count } assets stay in the library.
+    }"""
+translation = """
+{ $count ->
+        [one] Resursa ei rămâne în bibliotecă.
+        [few] Cele { $count } resurse ale ei rămân în bibliotecă.
+       *[other] Cele { $count } de resurse ale ei rămân în bibliotecă.
+    }"""
+
+[messages.unit-delete-title]
+source = "Delete the unit { $name }?"
+translation = "Ștergeți entitatea { $name }?"
+
+[messages.unit-deleted]
+source = "Deleted the unit { $name }"
+translation = "Entitatea { $name } a fost ștearsă"
+
+[messages.unit-empty]
+source = "Nothing in this unit yet. Add assets to it from their details, each with its role."
+translation = "Încă nimic în această entitate. Adăugați resurse din detaliile lor, fiecare cu rolul ei."
+
+[messages.unit-load-failed]
+source = "Couldn't load the unit: { $error }"
+translation = "Entitatea nu a putut fi încărcată: { $error }"
+
+[messages.unit-member-archived]
+source = "In the archive: left out of searches until it's restored"
+translation = "În arhivă: exclusă din căutări până la restaurare"
+
+[messages.unit-member-remove]
+source = "Take { $asset } out of { $name }"
+translation = "Scoateți { $asset } din { $name }"
+
+[messages.unit-member-removed]
+source = "Took { $asset } out of { $name }"
+translation = "{ $asset } a fost scoasă din { $name }"
+
+[messages.unit-rename]
+source = "Rename"
+translation = "Redenumiți"
+
+[messages.unit-rename-label]
+source = "Unit name"
+translation = "Numele entității"
+
+[messages.unit-role-animation]
+source = "Animation"
+translation = "Animație"
+
+[messages.unit-role-extra]
+source = "Extra"
+translation = "Extra"
+
+[messages.unit-role-look]
+source = "Look"
+translation = "Aspect"
+
+[messages.unit-role-main]
+source = "Main"
+translation = "Principală"
+
+[messages.unit-role-part]
+source = "Part"
+translation = "Piesă"
+
+[messages.unit-role-rig]
+source = "Rig"
+translation = "Rig"
+
+[messages.unit-role-skin]
+source = "Skin"
+translation = "Skin"
+
+[messages.unit-role-sound]
+source = "Sound"
+translation = "Sunet"
+
+[messages.unit-role-variant]
+source = "Variant"
+translation = "Variantă"
+
+[messages.units-add]
+source = "Add to unit"
+translation = "Adăugați în entitate"
+
+[messages.units-create]
+source = "Create"
+translation = "Creați"
+
+[messages.units-empty]
+source = "No units yet. Type a name to start one."
+translation = "Încă nicio entitate. Tastați un nume pentru a crea una."
+
+[messages.units-find-label]
+source = "Find or name a unit"
+translation = "Găsiți sau denumiți o entitate"
+
+[messages.units-find-placeholder]
+source = "Find or name a new unit"
+translation = "Găsiți sau denumiți o entitate nouă"
+
+[messages.units-menu]
+source = "Units"
+translation = "Entități"
+
+[messages.units-role-label]
+source = "As"
+translation = "Ca"
+
+[messages.units-skin-label]
+source = "Which skin or variant"
+translation = "Ce skin sau variantă"
+
+[messages.units-skin-placeholder]
+source = "Label (red, winter…)"
+translation = "Etichetă (roșu, iarnă…)"
 
 [messages.unreal-browser-help]
 source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."

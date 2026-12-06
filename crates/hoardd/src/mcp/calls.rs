@@ -216,6 +216,8 @@ pub(super) async fn search_call(state: &AppState, name: &str, args: &Value, base
         tags: str_list(args, "tags").iter().filter_map(|t| hoard_core::normalize_tag(t)).collect(),
         pack: str_arg(args, "pack_id"),
         collection: str_arg(args, "collection"),
+        unit: str_arg(args, "unit"),
+        roles: str_list(args, "roles").iter().map(|r| r.trim().to_lowercase()).filter(|r| !r.is_empty()).collect(),
         observed: str_arg(args, "observed"),
         limit: Some(args.get("limit").and_then(Value::as_u64).unwrap_or(20).clamp(1, 100) as u32),
         similar,

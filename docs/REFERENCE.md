@@ -774,6 +774,24 @@ collection = "Forest level"
 dest = "levels/forest"
 ```
 
+## Units
+
+A unit is one thing, like a character called Bob or a soda can, and the assets that make it up, from any packs. Each
+member has one role: `main` (the thing itself; a unit has one at most), `look`, `rig`, `animation`, `part`, `skin`,
+`variant`, `sound` or `extra`. A skin or variant carries a label (`red`, `winter`), so each skin's textures go
+together. An asset can be in many units: one walk cycle can belong to several characters.
+
+Make one from an asset's details ("Make a unit from this", which becomes its main member) or from selected tiles
+("Make a unit from selection"), and put an asset in one from the Units section of its details, picking its role.
+Units are listed in the filter sidebar below Collections; choosing one shows its members by role above the results
+and narrows the results to them. Searches take `unit` and `roles` too: `roles=main` alone finds every unit's main
+asset.
+
+Every change to a unit's members is written in each asset's history, and can be undone there. When a member's file is
+deleted (with its pack, say), the unit keeps a note of what it was, by its bytes and path, for 90 days; taking a member
+out by hand leaves none. An archived member stays in its units but is left out of searches until it's restored.
+Collections, links, families, fits and `hoard.toml` work as they did.
+
 ## Favorites and saved searches
 
 Everyone signed in has their own: star a tile (or press F on it, or star its details), and Favorites, under

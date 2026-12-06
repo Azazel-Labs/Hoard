@@ -48,6 +48,11 @@ error-selection-size = indiqueu entre 1 i { $max } identificadors de recurs
 error-collection-needs-name = una col·lecció necessita un nom
 error-collection-exists = ja hi ha una col·lecció anomenada { $name }
 error-collection-empty = la col·lecció { $name } és buida
+error-unit-not-found = no s'ha trobat la unitat { $id }
+error-unit-gone = aquesta unitat ja no existeix
+error-unit-needs-name = una unitat necessita un nom
+error-unit-exists = ja hi ha una unitat anomenada { $name }
+error-unit-main-taken = { $name } ja té un recurs principal ({ $asset }): primer doneu un altre rol a aquest
 error-conversion-failed = no s'ha pogut convertir a { $format }: { $reason }
 error-max-size = max ha de ser una potència de dos entre 64 i 16384
 error-replace-ext = ext ha de ser una extensió de fitxer curta
@@ -570,6 +575,18 @@ app-collection-added =
 app-collection-add-failed = No s'ha pogut afegir a la col·lecció: { $error }
 app-collection-removed = S'han tret { $count } de { $name }
 app-collection-remove-failed = No s'ha pogut treure de la col·lecció: { $error }
+app-unit-added =
+    { $count ->
+        [one] S'ha afegit { $count } recurs a { $name }
+       *[other] S'han afegit { $count } recursos a { $name }
+    }
+app-unit-removed = S'han tret { $count } de { $name }
+app-unit-made =
+    S'ha creat la unitat { $name } amb { $count ->
+        [one] { $count } recurs
+       *[other] { $count } recursos
+    }
+app-unit-show = Mostra
 app-ns-subject = Tema
 app-ns-style = Estil
 app-ns-theme = Ambientació
@@ -670,6 +687,7 @@ app-archived-one = S'ha arxivat { $name }
 app-open-failed = No s'ha pogut obrir aquest recurs: { $error }
 app-unnamed-pack = paquet
 app-unnamed-collection = col·lecció
+app-unnamed-unit = unitat
 app-unnamed-asset = recurs
 app-home-version = Hoard { $version } — torna a la biblioteca
 app-home = Torna a la biblioteca
@@ -731,6 +749,8 @@ app-projects = Projectes
 app-project-synced = Sincronitzat { $when }
 app-project-synced-by = Sincronitzat { $when } per { $who }
 app-collections = Col·leccions
+app-units = Unitats
+app-units-title = Personatges i objectes, cadascun amb els recursos que el formen
 app-no-filters = No hi ha filtres per a aquesta cerca.
 app-kind = Tipus
 app-facets-more = { $count } més
@@ -824,6 +844,9 @@ app-bulk-tag-add = Afegeix
 app-bulk-tag-remove-title = Treu aquesta etiqueta de tots els recursos seleccionats
 app-bulk-tag-remove = Treu
 app-remove-from-collection = Treu de { $name }
+app-make-unit = Crea una unitat amb la selecció
+app-make-unit-title = Una unitat amb el nom del primer model triat, que n'és el recurs principal; la resta hi entra segons el tipus
+app-remove-from-unit = Treu de { $name }
 app-unfavorite = Treu de preferits
 app-favorite = Afegeix a preferits
 app-select-all = Selecciona'ls tots ({ $count })
@@ -890,6 +913,7 @@ palette-news-keywords = nou novetats canvis funcions versió vist new news
 palette-group-kinds = Tipus
 palette-group-packs = Paquets
 palette-group-collections = Col·leccions
+palette-group-units = Unitats
 palette-group-projects = Projectes
 palette-group-saved = Cerques desades
 palette-group-assets = Recursos
@@ -1052,6 +1076,45 @@ collections-find-label = Cerqueu o creeu una col·lecció
 collections-find-placeholder = Cerqueu o anomeneu una col·lecció nova
 collections-create = Crea
 collections-empty = Encara no hi ha col·leccions. Escriviu un nom per començar-ne una.
+units-add = Afegeix a una unitat
+units-menu = Unitats
+units-role-label = Com a
+units-skin-label = Quina skin o variant
+units-skin-placeholder = Etiqueta (vermell, hivern…)
+units-find-label = Cerqueu o anomeneu una unitat
+units-find-placeholder = Cerqueu o anomeneu una unitat nova
+units-create = Crea
+units-empty = Encara no hi ha unitats. Escriviu un nom per començar-ne una.
+unit-role-main = Principal
+unit-role-look = Aspecte
+unit-role-rig = Rig
+unit-role-animation = Animació
+unit-role-part = Peça
+unit-role-skin = Skin
+unit-role-variant = Variant
+unit-role-sound = So
+unit-role-extra = Extra
+unit-load-failed = No s'ha pogut carregar la unitat: { $error }
+unit-change-failed = No s'ha pogut canviar la unitat: { $error }
+unit-member-removed = S'ha tret { $asset } de { $name }
+unit-member-remove = Treu { $asset } de { $name }
+unit-member-archived = A l'arxiu: queda fora de la cerca fins que es restauri
+unit-rename-label = Nom de la unitat
+unit-rename = Canvia el nom
+unit-delete = Suprimeix la unitat
+unit-delete-title = Voleu suprimir la unitat { $name }?
+unit-delete-body =
+    { $count ->
+        [one] El seu recurs es queda a la biblioteca.
+       *[other] Els seus { $count } recursos es queden a la biblioteca.
+    }
+unit-deleted = S'ha suprimit la unitat { $name }
+unit-count =
+    { $count ->
+        [one] { $count } recurs
+       *[other] { $count } recursos
+    }
+unit-empty = Aquesta unitat encara és buida. Afegiu-hi recursos des dels seus detalls, cadascun amb el seu rol.
 
 ## FolderPicker.vue
 
@@ -1761,6 +1824,10 @@ history-tag-added = Etiqueta { $tag } afegida
 history-tag-removed = Etiqueta { $tag } treta
 history-tag-kept = Etiqueta suggerida { $tag } conservada
 history-tag-changed = Etiqueta { $tag } canviada
+history-unit-joined = Afegit a { $unit } com a { $role }
+history-unit-left = Tret de { $unit } (era { $role })
+history-unit-role = A { $unit }: { $from } → { $to }
+history-unit-gone = una unitat suprimida
 history-reviewed = Marcat com a revisat
 history-unreviewed = Marcat com a no revisat
 # One change to a field. $field is its name (Name, Category, Rating…), $from and $to what it was and became.
@@ -1908,6 +1975,11 @@ asset-collections = Col·leccions
 asset-collection-remove = Treu de { $name }
 asset-collection-add-another = Afegeix a una altra
 asset-collection-add = Afegeix a una col·lecció
+asset-units = Unitats
+asset-unit-add = Afegeix a una unitat
+asset-unit-add-another = Afegeix a una altra
+asset-unit-make = Crea una unitat a partir d'aquest
+asset-unit-remove = Treu-lo de { $name }
 asset-used-in = Utilitzat a
 asset-used-in-title = Mostra què té { $name }
 asset-used-in-synced = sincronitzat { $when }

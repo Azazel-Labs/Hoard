@@ -1232,6 +1232,14 @@ translation = "Biblioteka"
 source = "Loading more"
 translation = "Ładowanie kolejnych"
 
+[messages.app-make-unit]
+source = "Make a unit from selection"
+translation = "Utwórz obiekt z zaznaczenia"
+
+[messages.app-make-unit-title]
+source = "A unit named after the first model picked, which is its main asset; the rest go in by kind"
+translation = "Obiekt nazwany od pierwszego wybranego modelu, który staje się jego głównym zasobem; reszta trafia do niego według rodzaju"
+
 [messages.app-more]
 source = "More"
 translation = "Więcej"
@@ -1464,6 +1472,10 @@ translation = """
 
 [messages.app-remove-from-collection]
 source = "Remove from { $name }"
+translation = "Usuń z { $name }"
+
+[messages.app-remove-from-unit]
+source = "Take out of { $name }"
 translation = "Usuń z { $name }"
 
 [messages.app-rename-search]
@@ -1844,6 +1856,50 @@ translation = "Cofnij"
 source = "Unfavorite"
 translation = "Usuń z ulubionych"
 
+[messages.app-unit-added]
+source = """
+Added { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    } to { $name }"""
+translation = """
+Dodano { $count ->
+        [one] { $count } zasób
+        [few] { $count } zasoby
+        [many] { $count } zasobów
+       *[other] { $count } zasobu
+    } do { $name }"""
+
+[messages.app-unit-made]
+source = """
+Made the unit { $name } of { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    }"""
+translation = """
+Utworzono obiekt { $name } z { $count ->
+        [one] { $count } zasobu
+        [few] { $count } zasobów
+        [many] { $count } zasobów
+       *[other] { $count } zasobu
+    }"""
+
+[messages.app-unit-removed]
+source = "Took { $count } out of { $name }"
+translation = "Usunięto z { $name }: { $count }"
+
+[messages.app-unit-show]
+source = "Show"
+translation = "Pokaż"
+
+[messages.app-units]
+source = "Units"
+translation = "Obiekty"
+
+[messages.app-units-title]
+source = "Characters and props, each with the assets that make it up"
+translation = "Postacie i rekwizyty, każdy z zasobami, z których się składa"
+
 [messages.app-unnamed-asset]
 source = "asset"
 translation = "zasób"
@@ -1855,6 +1911,10 @@ translation = "kolekcja"
 [messages.app-unnamed-pack]
 source = "pack"
 translation = "paczka"
+
+[messages.app-unnamed-unit]
+source = "unit"
+translation = "obiekt"
 
 [messages.app-unreachable]
 source = "Couldn't reach the server: { $error }"
@@ -3457,6 +3517,26 @@ translation = "Zachowano jako pakiet: { $reason }."
 [messages.asset-undo]
 source = "Undo"
 translation = "Cofnij"
+
+[messages.asset-unit-add]
+source = "Add to unit"
+translation = "Dodaj do obiektu"
+
+[messages.asset-unit-add-another]
+source = "Add to another"
+translation = "Dodaj do innego"
+
+[messages.asset-unit-make]
+source = "Make a unit from this"
+translation = "Utwórz z tego obiekt"
+
+[messages.asset-unit-remove]
+source = "Take it out of { $name }"
+translation = "Usuń z { $name }"
+
+[messages.asset-units]
+source = "Units"
+translation = "Obiekty"
 
 [messages.asset-unreal-converted]
 source = "Converted from Unreal"
@@ -5424,6 +5504,26 @@ translation = "Zbyt wiele błędnych prób: należy odczekać { $seconds } s"
 source = "{ $tool }: choose off, automatic, or give a path"
 translation = "{ $tool }: należy wybrać „wyłączone”, „automatycznie” lub podać ścieżkę"
 
+[messages.error-unit-exists]
+source = "there's already a unit called { $name }"
+translation = "obiekt o nazwie { $name } już istnieje"
+
+[messages.error-unit-gone]
+source = "that unit no longer exists"
+translation = "ten obiekt już nie istnieje"
+
+[messages.error-unit-main-taken]
+source = "{ $name } already has a main asset ({ $asset }): give that one another role first"
+translation = "{ $name } ma już główny zasób ({ $asset }): najpierw trzeba nadać temu zasobowi inną rolę"
+
+[messages.error-unit-needs-name]
+source = "a unit needs a name"
+translation = "obiekt musi mieć nazwę"
+
+[messages.error-unit-not-found]
+source = "unit { $id } not found"
+translation = "nie znaleziono obiektu { $id }"
+
 [messages.error-unknown-kind]
 source = "unknown asset kind { $kind }"
 translation = "nieznany rodzaj zasobu { $kind }"
@@ -6208,6 +6308,22 @@ translation = "Zachowano sugerowany tag { $tag }"
 [messages.history-tag-removed]
 source = "Took off { $tag }"
 translation = "Usunięto tag { $tag }"
+
+[messages.history-unit-gone]
+source = "a deleted unit"
+translation = "usunięty obiekt"
+
+[messages.history-unit-joined]
+source = "Added to { $unit } as { $role }"
+translation = "Dodano do { $unit } jako { $role }"
+
+[messages.history-unit-left]
+source = "Taken out of { $unit } (was { $role })"
+translation = "Usunięto z { $unit } (wcześniej: { $role })"
+
+[messages.history-unit-role]
+source = "In { $unit }: { $from } → { $to }"
+translation = "W { $unit }: { $from } → { $to }"
 
 [messages.history-unreviewed]
 source = "Marked not reviewed"
@@ -9933,6 +10049,10 @@ translation = "Zapisane wyszukiwania"
 [messages.palette-group-theme]
 source = "Theme"
 translation = "Motyw"
+
+[messages.palette-group-units]
+source = "Units"
+translation = "Obiekty"
 
 [messages.palette-hide-supporting]
 source = "Hide supporting files"
@@ -14604,6 +14724,150 @@ translation = "Cofnij"
 [messages.ui-yesterday]
 source = "yesterday"
 translation = "wczoraj"
+
+[messages.unit-change-failed]
+source = "Couldn't change the unit: { $error }"
+translation = "Nie udało się zmienić obiektu: { $error }"
+
+[messages.unit-count]
+source = """
+{ $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } zasób
+        [few] { $count } zasoby
+        [many] { $count } zasobów
+       *[other] { $count } zasobu
+    }"""
+
+[messages.unit-delete]
+source = "Delete unit"
+translation = "Usuń obiekt"
+
+[messages.unit-delete-body]
+source = """
+{ $count ->
+        [one] Its asset stays in the library.
+       *[other] Its { $count } assets stay in the library.
+    }"""
+translation = """
+{ $count ->
+        [one] Jego zasób zostaje w bibliotece.
+        [few] Jego { $count } zasoby zostają w bibliotece.
+        [many] Jego { $count } zasobów zostaje w bibliotece.
+       *[other] Jego { $count } zasobu zostaje w bibliotece.
+    }"""
+
+[messages.unit-delete-title]
+source = "Delete the unit { $name }?"
+translation = "Usunąć obiekt { $name }?"
+
+[messages.unit-deleted]
+source = "Deleted the unit { $name }"
+translation = "Usunięto obiekt { $name }"
+
+[messages.unit-empty]
+source = "Nothing in this unit yet. Add assets to it from their details, each with its role."
+translation = "W tym obiekcie nie ma jeszcze nic. Zasoby dodaje się z ich szczegółów, każdy z jego rolą."
+
+[messages.unit-load-failed]
+source = "Couldn't load the unit: { $error }"
+translation = "Nie udało się załadować obiektu: { $error }"
+
+[messages.unit-member-archived]
+source = "In the archive: left out of searches until it's restored"
+translation = "W archiwum: nie pojawia się w wyszukiwaniu, dopóki nie zostanie przywrócony"
+
+[messages.unit-member-remove]
+source = "Take { $asset } out of { $name }"
+translation = "Usuń { $asset } z { $name }"
+
+[messages.unit-member-removed]
+source = "Took { $asset } out of { $name }"
+translation = "Usunięto { $asset } z { $name }"
+
+[messages.unit-rename]
+source = "Rename"
+translation = "Zmień nazwę"
+
+[messages.unit-rename-label]
+source = "Unit name"
+translation = "Nazwa obiektu"
+
+[messages.unit-role-animation]
+source = "Animation"
+translation = "Animacja"
+
+[messages.unit-role-extra]
+source = "Extra"
+translation = "Dodatek"
+
+[messages.unit-role-look]
+source = "Look"
+translation = "Wygląd"
+
+[messages.unit-role-main]
+source = "Main"
+translation = "Główny"
+
+[messages.unit-role-part]
+source = "Part"
+translation = "Część"
+
+[messages.unit-role-rig]
+source = "Rig"
+translation = "Rig"
+
+[messages.unit-role-skin]
+source = "Skin"
+translation = "Skórka"
+
+[messages.unit-role-sound]
+source = "Sound"
+translation = "Dźwięk"
+
+[messages.unit-role-variant]
+source = "Variant"
+translation = "Wariant"
+
+[messages.units-add]
+source = "Add to unit"
+translation = "Dodaj do obiektu"
+
+[messages.units-create]
+source = "Create"
+translation = "Utwórz"
+
+[messages.units-empty]
+source = "No units yet. Type a name to start one."
+translation = "Nie ma jeszcze obiektów. Wpisanie nazwy tworzy nowy."
+
+[messages.units-find-label]
+source = "Find or name a unit"
+translation = "Znajdź lub nazwij obiekt"
+
+[messages.units-find-placeholder]
+source = "Find or name a new unit"
+translation = "Znajdź obiekt lub nazwij nowy"
+
+[messages.units-menu]
+source = "Units"
+translation = "Obiekty"
+
+[messages.units-role-label]
+source = "As"
+translation = "Jako"
+
+[messages.units-skin-label]
+source = "Which skin or variant"
+translation = "Która skórka lub wariant"
+
+[messages.units-skin-placeholder]
+source = "Label (red, winter…)"
+translation = "Etykieta (czerwona, zimowa…)"
 
 [messages.unreal-browser-help]
 source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."

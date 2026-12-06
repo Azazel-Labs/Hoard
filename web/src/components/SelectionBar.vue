@@ -40,6 +40,10 @@ const emit = defineEmits<{
   credits: []
   collect: [target: { id?: string; create?: string }]
   uncollect: [id: string]
+  /** Make a unit of what's picked. */
+  makeUnit: []
+  /** Take what's picked out of this unit. */
+  ununit: [id: string]
   favorite: [on: boolean]
   all: []
   /** Pick everything the search finds. */
@@ -178,6 +182,10 @@ async function bulkAccept() {
             <button type="button" :disabled="bulkBusy || !checked.length" :title="t('app-bulk-accept-title')" @click="pick(bulkAccept)">{{ t('app-bulk-accept') }}</button>
             <button v-if="filters.collection && checked.length" type="button" @click="pick(() => emit('uncollect', filters.collection!.id))">
               {{ t('app-remove-from-collection', { name: filters.collection.name }) }}
+            </button>
+            <button v-if="checked.length" type="button" :title="t('app-make-unit-title')" @click="pick(() => emit('makeUnit'))">{{ t('app-make-unit') }}</button>
+            <button v-if="filters.unit && checked.length" type="button" @click="pick(() => emit('ununit', filters.unit!.id))">
+              {{ t('app-remove-from-unit', { name: filters.unit.name }) }}
             </button>
           </template>
           <button v-if="member && checked.length" type="button" @click="pick(() => emit('favorite', !allStarred))">

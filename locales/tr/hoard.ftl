@@ -48,6 +48,11 @@ error-selection-size = 1 ile { $max } arasında varlık kimliği verin
 error-collection-needs-name = bir koleksiyonun adı olmalı
 error-collection-exists = { $name } adlı bir koleksiyon zaten var
 error-collection-empty = { $name } adlı koleksiyon boş
+error-unit-not-found = nesne bulunamadı: { $id }
+error-unit-gone = o nesne artık yok
+error-unit-needs-name = bir nesnenin adı olmalı
+error-unit-exists = { $name } adlı bir nesne zaten var
+error-unit-main-taken = { $name } nesnesinin zaten bir ana varlığı var ({ $asset }): önce ona başka bir rol verin
 error-conversion-failed = { $format } biçimine dönüştürülemedi: { $reason }
 error-max-size = max, 64 ile 16384 arasında ikinin bir kuvveti olmalı
 error-replace-ext = ext kısa bir dosya uzantısı olmalı
@@ -566,6 +571,18 @@ app-collection-added = { $count } varlık şuraya eklendi: { $name }
 app-collection-add-failed = Koleksiyona eklenemedi: { $error }
 app-collection-removed = { $count } öğe şuradan kaldırıldı: { $name }
 app-collection-remove-failed = Koleksiyondan kaldırılamadı: { $error }
+app-unit-added =
+    { $count ->
+        [one] { $count } varlık
+       *[other] { $count } varlık
+    } şuraya eklendi: { $name }
+app-unit-removed = { $count } öğe şuradan çıkarıldı: { $name }
+app-unit-made =
+    { $name } nesnesi { $count ->
+        [one] { $count } varlıktan
+       *[other] { $count } varlıktan
+    } oluşturuldu
+app-unit-show = Göster
 app-ns-subject = Konu
 app-ns-style = Tarz
 app-ns-theme = Tema
@@ -642,6 +659,7 @@ app-archived-one = Arşivlendi: { $name }
 app-open-failed = Bu varlık açılamadı: { $error }
 app-unnamed-pack = paket
 app-unnamed-collection = koleksiyon
+app-unnamed-unit = nesne
 app-unnamed-asset = varlık
 app-home-version = Hoard { $version } — kütüphaneye dön
 app-home = Kütüphaneye dön
@@ -703,6 +721,8 @@ app-projects = Projeler
 app-project-synced = Son eşitleme: { $when }
 app-project-synced-by = Son eşitleme: { $when }, eşitleyen: { $who }
 app-collections = Koleksiyonlar
+app-units = Nesneler
+app-units-title = Karakterler ve sahne eşyaları, her biri kendisini oluşturan varlıklarla
 app-no-filters = Bu arama için filtre yok.
 app-kind = Tür
 app-facets-more = { $count } tane daha
@@ -788,6 +808,9 @@ app-bulk-tag-add = Ekle
 app-bulk-tag-remove-title = Bu etiketi seçili her varlıktan kaldır
 app-bulk-tag-remove = Kaldır
 app-remove-from-collection = { $name } koleksiyonundan çıkar
+app-make-unit = Seçimden nesne oluştur
+app-make-unit-title = Adını seçilen ilk modelden alan bir nesne; o model ana varlığı olur, kalanlar türlerine göre eklenir
+app-remove-from-unit = { $name } nesnesinden çıkar
 app-unfavorite = Favorilerden çıkar
 app-favorite = Favorilere ekle
 app-select-all = Tümünü seç ({ $count })
@@ -854,6 +877,7 @@ palette-news-keywords = yeni yenilikler değişiklikler özellikler sürüm gör
 palette-group-kinds = Türler
 palette-group-packs = Paketler
 palette-group-collections = Koleksiyonlar
+palette-group-units = Nesneler
 palette-group-projects = Projeler
 palette-group-saved = Kayıtlı aramalar
 palette-group-assets = Varlıklar
@@ -1016,6 +1040,45 @@ collections-find-label = Bir koleksiyon bul ya da oluştur
 collections-find-placeholder = Bir koleksiyon bulun ya da yenisine ad verin
 collections-create = Oluştur
 collections-empty = Henüz koleksiyon yok. Başlatmak için bir ad yazın.
+units-add = Nesneye ekle
+units-menu = Nesneler
+units-role-label = Rolü
+units-skin-label = Hangi kaplama ya da varyant
+units-skin-placeholder = Etiket (kırmızı, kış…)
+units-find-label = Bir nesne bul ya da adlandır
+units-find-placeholder = Bir nesne bulun ya da yenisine ad verin
+units-create = Oluştur
+units-empty = Henüz nesne yok. Başlatmak için bir ad yazın.
+unit-role-main = Ana
+unit-role-look = Görünüm
+unit-role-rig = Rig
+unit-role-animation = Animasyon
+unit-role-part = Parça
+unit-role-skin = Kaplama
+unit-role-variant = Varyant
+unit-role-sound = Ses
+unit-role-extra = Ek
+unit-load-failed = Nesne yüklenemedi: { $error }
+unit-change-failed = Nesne değiştirilemedi: { $error }
+unit-member-removed = { $asset } şuradan çıkarıldı: { $name }
+unit-member-remove = { $asset } varlığını { $name } nesnesinden çıkar
+unit-member-archived = Arşivde: geri yüklenene kadar aramalarda görünmez
+unit-rename-label = Nesne adı
+unit-rename = Yeniden adlandır
+unit-delete = Nesneyi sil
+unit-delete-title = { $name } nesnesi silinsin mi?
+unit-delete-body =
+    { $count ->
+        [one] Varlığı kütüphanede kalır.
+       *[other] { $count } varlığı kütüphanede kalır.
+    }
+unit-deleted = { $name } nesnesi silindi
+unit-count =
+    { $count ->
+        [one] { $count } varlık
+       *[other] { $count } varlık
+    }
+unit-empty = Bu nesnede henüz bir şey yok. Varlıkları ayrıntılar bölümünden, her birini kendi rolüyle ekleyin.
 
 ## FolderPicker.vue
 
@@ -1634,6 +1697,10 @@ history-tag-added = { $tag } etiketi eklendi
 history-tag-removed = { $tag } etiketi kaldırıldı
 history-tag-kept = Önerilen { $tag } etiketi korundu
 history-tag-changed = { $tag } etiketi değiştirildi
+history-unit-joined = { $unit } nesnesine { $role } olarak eklendi
+history-unit-left = { $unit } nesnesinden çıkarıldı (rolü: { $role })
+history-unit-role = { $unit } içinde: { $from } → { $to }
+history-unit-gone = silinmiş bir nesne
 history-reviewed = İncelendi olarak işaretlendi
 history-unreviewed = İncelenmedi olarak işaretlendi
 # One change to a field. $field is its name (Name, Category, Rating…), $from and $to what it was and became.
@@ -1769,6 +1836,11 @@ asset-collections = Koleksiyonlar
 asset-collection-remove = { $name } koleksiyonundan çıkar
 asset-collection-add-another = Başka birine ekle
 asset-collection-add = Koleksiyona ekle
+asset-units = Nesneler
+asset-unit-add = Nesneye ekle
+asset-unit-add-another = Başka birine ekle
+asset-unit-make = Bundan nesne oluştur
+asset-unit-remove = { $name } nesnesinden çıkar
 asset-used-in = Kullanıldığı yerler
 asset-used-in-title = { $name } projesinde neler olduğunu göster
 asset-used-in-synced = eşitleme: { $when }

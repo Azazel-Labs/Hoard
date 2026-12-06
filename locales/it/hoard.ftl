@@ -48,6 +48,11 @@ error-selection-size = indica da 1 a { $max } ID di asset
 error-collection-needs-name = una raccolta ha bisogno di un nome
 error-collection-exists = esiste già una raccolta chiamata { $name }
 error-collection-empty = la raccolta { $name } è vuota
+error-unit-not-found = entità { $id } non trovata
+error-unit-gone = questa entità non esiste più
+error-unit-needs-name = un'entità ha bisogno di un nome
+error-unit-exists = esiste già un'entità chiamata { $name }
+error-unit-main-taken = { $name } ha già un asset principale ({ $asset }): prima assegna a quello un altro ruolo
 error-conversion-failed = impossibile convertire in { $format }: { $reason }
 error-max-size = max deve essere una potenza di due da 64 a 16384
 error-replace-ext = ext deve essere una breve estensione di file
@@ -578,6 +583,18 @@ app-collection-added =
 app-collection-add-failed = Impossibile aggiungere alla raccolta: { $error }
 app-collection-removed = { $count } rimossi da { $name }
 app-collection-remove-failed = Impossibile rimuovere dalla raccolta: { $error }
+app-unit-added =
+    { $count ->
+        [one] { $count } asset aggiunto
+       *[other] { $count } asset aggiunti
+    } a { $name }
+app-unit-removed = { $count } rimossi da { $name }
+app-unit-made =
+    Creata l'entità { $name } da { $count ->
+        [one] { $count } asset
+       *[other] { $count } asset
+    }
+app-unit-show = Mostra
 app-ns-subject = Soggetto
 app-ns-style = Stile
 app-ns-theme = Tema
@@ -678,6 +695,7 @@ app-archived-one = { $name } archiviato
 app-open-failed = Impossibile aprire quell'asset: { $error }
 app-unnamed-pack = pacchetto
 app-unnamed-collection = raccolta
+app-unnamed-unit = entità
 app-unnamed-asset = asset
 app-home-version = Hoard { $version } — torna alla libreria
 app-home = Torna alla libreria
@@ -739,6 +757,8 @@ app-projects = Progetti
 app-project-synced = Sincronizzato { $when }
 app-project-synced-by = Sincronizzato { $when } da { $who }
 app-collections = Raccolte
+app-units = Entità
+app-units-title = Personaggi e oggetti di scena, ciascuno con gli asset che lo compongono
 app-no-filters = Nessun filtro per questa ricerca.
 app-kind = Tipo
 app-facets-more = Altri { $count }
@@ -832,6 +852,9 @@ app-bulk-tag-add = Aggiungi
 app-bulk-tag-remove-title = Togli questo tag da ogni asset selezionato
 app-bulk-tag-remove = Rimuovi
 app-remove-from-collection = Rimuovi da { $name }
+app-make-unit = Crea un'entità dalla selezione
+app-make-unit-title = Un'entità che prende il nome dal primo modello scelto, che ne è l'asset principale; gli altri entrano in base al tipo
+app-remove-from-unit = Rimuovi da { $name }
 app-unfavorite = Togli dai preferiti
 app-favorite = Aggiungi ai preferiti
 app-select-all = Seleziona tutti e { $count }
@@ -898,6 +921,7 @@ palette-news-keywords = novità nuovo nuove notizie modifiche funzionalità vers
 palette-group-kinds = Tipi
 palette-group-packs = Pacchetti
 palette-group-collections = Raccolte
+palette-group-units = Entità
 palette-group-projects = Progetti
 palette-group-saved = Ricerche salvate
 palette-group-assets = Asset
@@ -1060,6 +1084,45 @@ collections-find-label = Trova o crea una raccolta
 collections-find-placeholder = Trova o dai un nome a una nuova raccolta
 collections-create = Crea
 collections-empty = Ancora nessuna raccolta. Scrivi un nome per crearne una.
+units-add = Aggiungi all'entità
+units-menu = Entità
+units-role-label = Come
+units-skin-label = Quale skin o variante
+units-skin-placeholder = Etichetta (rosso, inverno…)
+units-find-label = Trova o dai un nome a un'entità
+units-find-placeholder = Trova o dai un nome a una nuova entità
+units-create = Crea
+units-empty = Ancora nessuna entità. Scrivi un nome per crearne una.
+unit-role-main = Principale
+unit-role-look = Aspetto
+unit-role-rig = Rig
+unit-role-animation = Animazione
+unit-role-part = Parte
+unit-role-skin = Skin
+unit-role-variant = Variante
+unit-role-sound = Suono
+unit-role-extra = Extra
+unit-load-failed = Impossibile caricare l'entità: { $error }
+unit-change-failed = Impossibile modificare l'entità: { $error }
+unit-member-removed = { $asset } rimosso da { $name }
+unit-member-remove = Rimuovi { $asset } da { $name }
+unit-member-archived = Nell'archivio: escluso dalle ricerche finché non viene ripristinato
+unit-rename-label = Nome dell'entità
+unit-rename = Rinomina
+unit-delete = Elimina entità
+unit-delete-title = Eliminare l'entità { $name }?
+unit-delete-body =
+    { $count ->
+        [one] Il suo asset resta nella libreria.
+       *[other] I suoi { $count } asset restano nella libreria.
+    }
+unit-deleted = Entità { $name } eliminata
+unit-count =
+    { $count ->
+        [one] { $count } asset
+       *[other] { $count } asset
+    }
+unit-empty = Ancora niente in questa entità. Aggiungi gli asset dai loro dettagli, ciascuno con il suo ruolo.
 
 ## FolderPicker.vue
 
@@ -1769,6 +1832,10 @@ history-tag-added = Tag { $tag } aggiunto
 history-tag-removed = Tag { $tag } rimosso
 history-tag-kept = Tag suggerito { $tag } mantenuto
 history-tag-changed = Tag { $tag } modificato
+history-unit-joined = Aggiunto a { $unit } come { $role }
+history-unit-left = Rimosso da { $unit } (era { $role })
+history-unit-role = In { $unit }: { $from } → { $to }
+history-unit-gone = un'entità eliminata
 history-reviewed = Segnato come rivisto
 history-unreviewed = Segnato come non rivisto
 # One change to a field. $field is its name (Name, Category, Rating…), $from and $to what it was and became.
@@ -1916,6 +1983,11 @@ asset-collections = Raccolte
 asset-collection-remove = Rimuovi da { $name }
 asset-collection-add-another = Aggiungi a un'altra
 asset-collection-add = Aggiungi alla raccolta
+asset-units = Entità
+asset-unit-add = Aggiungi all'entità
+asset-unit-add-another = Aggiungi a un'altra
+asset-unit-make = Crea un'entità da questo
+asset-unit-remove = Rimuovi da { $name }
 asset-used-in = Usato in
 asset-used-in-title = Mostra cosa contiene { $name }
 asset-used-in-synced = sincronizzato { $when }

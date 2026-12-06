@@ -1208,6 +1208,14 @@ translation = "Biblioteek"
 source = "Loading more"
 translation = "Laai meer"
 
+[messages.app-make-unit]
+source = "Make a unit from selection"
+translation = "Skep 'n eenheid uit die keuse"
+
+[messages.app-make-unit-title]
+source = "A unit named after the first model picked, which is its main asset; the rest go in by kind"
+translation = "'n Eenheid vernoem na die eerste gekose model, wat sy hoofbate is; die res gaan in volgens soort"
+
 [messages.app-more]
 source = "More"
 translation = "Meer"
@@ -1439,6 +1447,10 @@ translation = """
 [messages.app-remove-from-collection]
 source = "Remove from { $name }"
 translation = "Verwyder uit { $name }"
+
+[messages.app-remove-from-unit]
+source = "Take out of { $name }"
+translation = "Haal uit { $name }"
 
 [messages.app-rename-search]
 source = "Rename"
@@ -1800,6 +1812,46 @@ translation = "Ontdoen"
 source = "Unfavorite"
 translation = "Haal uit gunstelinge"
 
+[messages.app-unit-added]
+source = """
+Added { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    } to { $name }"""
+translation = """
+{ $count ->
+        [one] { $count } bate
+       *[other] { $count } bates
+    } by { $name } gevoeg"""
+
+[messages.app-unit-made]
+source = """
+Made the unit { $name } of { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    }"""
+translation = """
+Eenheid { $name } geskep uit { $count ->
+        [one] { $count } bate
+       *[other] { $count } bates
+    }"""
+
+[messages.app-unit-removed]
+source = "Took { $count } out of { $name }"
+translation = "{ $count } uit { $name } gehaal"
+
+[messages.app-unit-show]
+source = "Show"
+translation = "Wys"
+
+[messages.app-units]
+source = "Units"
+translation = "Eenhede"
+
+[messages.app-units-title]
+source = "Characters and props, each with the assets that make it up"
+translation = "Karakters en rekwisiete, elk met die bates waaruit dit bestaan"
+
 [messages.app-unnamed-asset]
 source = "asset"
 translation = "bate"
@@ -1811,6 +1863,10 @@ translation = "versameling"
 [messages.app-unnamed-pack]
 source = "pack"
 translation = "pak"
+
+[messages.app-unnamed-unit]
+source = "unit"
+translation = "eenheid"
 
 [messages.app-unreachable]
 source = "Couldn't reach the server: { $error }"
@@ -3373,6 +3429,26 @@ translation = "As 'n pakket gehou: { $reason }."
 [messages.asset-undo]
 source = "Undo"
 translation = "Ontdoen"
+
+[messages.asset-unit-add]
+source = "Add to unit"
+translation = "Voeg by eenheid"
+
+[messages.asset-unit-add-another]
+source = "Add to another"
+translation = "Voeg by nog een"
+
+[messages.asset-unit-make]
+source = "Make a unit from this"
+translation = "Skep 'n eenheid hiervan"
+
+[messages.asset-unit-remove]
+source = "Take it out of { $name }"
+translation = "Haal dit uit { $name }"
+
+[messages.asset-units]
+source = "Units"
+translation = "Eenhede"
 
 [messages.asset-unreal-converted]
 source = "Converted from Unreal"
@@ -5324,6 +5400,26 @@ translation = "Te veel verkeerde pogings: wag { $seconds } sekondes"
 source = "{ $tool }: choose off, automatic, or give a path"
 translation = "{ $tool }: kies af, outomaties, of gee 'n pad"
 
+[messages.error-unit-exists]
+source = "there's already a unit called { $name }"
+translation = "daar is reeds 'n eenheid met die naam { $name }"
+
+[messages.error-unit-gone]
+source = "that unit no longer exists"
+translation = "daardie eenheid bestaan nie meer nie"
+
+[messages.error-unit-main-taken]
+source = "{ $name } already has a main asset ({ $asset }): give that one another role first"
+translation = "{ $name } het reeds 'n hoofbate ({ $asset }): gee daardie een eers 'n ander rol"
+
+[messages.error-unit-needs-name]
+source = "a unit needs a name"
+translation = "'n eenheid het 'n naam nodig"
+
+[messages.error-unit-not-found]
+source = "unit { $id } not found"
+translation = "eenheid { $id } nie gevind nie"
+
 [messages.error-unknown-kind]
 source = "unknown asset kind { $kind }"
 translation = "onbekende soort bate { $kind }"
@@ -6089,6 +6185,22 @@ translation = "Voorgestelde etiket { $tag } behou"
 [messages.history-tag-removed]
 source = "Took off { $tag }"
 translation = "Etiket { $tag } verwyder"
+
+[messages.history-unit-gone]
+source = "a deleted unit"
+translation = "'n uitgevee eenheid"
+
+[messages.history-unit-joined]
+source = "Added to { $unit } as { $role }"
+translation = "By { $unit } gevoeg as { $role }"
+
+[messages.history-unit-left]
+source = "Taken out of { $unit } (was { $role })"
+translation = "Uit { $unit } gehaal (was { $role })"
+
+[messages.history-unit-role]
+source = "In { $unit }: { $from } → { $to }"
+translation = "In { $unit }: { $from } → { $to }"
 
 [messages.history-unreviewed]
 source = "Marked not reviewed"
@@ -9733,6 +9845,10 @@ translation = "Gestoorde soektogte"
 [messages.palette-group-theme]
 source = "Theme"
 translation = "Tema"
+
+[messages.palette-group-units]
+source = "Units"
+translation = "Eenhede"
 
 [messages.palette-hide-supporting]
 source = "Hide supporting files"
@@ -14295,6 +14411,146 @@ translation = "Ontdoen"
 [messages.ui-yesterday]
 source = "yesterday"
 translation = "gister"
+
+[messages.unit-change-failed]
+source = "Couldn't change the unit: { $error }"
+translation = "Kon nie die eenheid verander nie: { $error }"
+
+[messages.unit-count]
+source = """
+{ $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } bate
+       *[other] { $count } bates
+    }"""
+
+[messages.unit-delete]
+source = "Delete unit"
+translation = "Vee eenheid uit"
+
+[messages.unit-delete-body]
+source = """
+{ $count ->
+        [one] Its asset stays in the library.
+       *[other] Its { $count } assets stay in the library.
+    }"""
+translation = """
+{ $count ->
+        [one] Sy bate bly in die biblioteek.
+       *[other] Sy { $count } bates bly in die biblioteek.
+    }"""
+
+[messages.unit-delete-title]
+source = "Delete the unit { $name }?"
+translation = "Vee die eenheid { $name } uit?"
+
+[messages.unit-deleted]
+source = "Deleted the unit { $name }"
+translation = "Eenheid { $name } uitgevee"
+
+[messages.unit-empty]
+source = "Nothing in this unit yet. Add assets to it from their details, each with its role."
+translation = "Nog niks in hierdie eenheid nie. Voeg bates daarby vanuit hul besonderhede, elk met sy rol."
+
+[messages.unit-load-failed]
+source = "Couldn't load the unit: { $error }"
+translation = "Kon nie die eenheid laai nie: { $error }"
+
+[messages.unit-member-archived]
+source = "In the archive: left out of searches until it's restored"
+translation = "In die argief: uit soektogte totdat dit herstel word"
+
+[messages.unit-member-remove]
+source = "Take { $asset } out of { $name }"
+translation = "Haal { $asset } uit { $name }"
+
+[messages.unit-member-removed]
+source = "Took { $asset } out of { $name }"
+translation = "{ $asset } uit { $name } gehaal"
+
+[messages.unit-rename]
+source = "Rename"
+translation = "Hernoem"
+
+[messages.unit-rename-label]
+source = "Unit name"
+translation = "Eenheid se naam"
+
+[messages.unit-role-animation]
+source = "Animation"
+translation = "Animasie"
+
+[messages.unit-role-extra]
+source = "Extra"
+translation = "Ekstra"
+
+[messages.unit-role-look]
+source = "Look"
+translation = "Voorkoms"
+
+[messages.unit-role-main]
+source = "Main"
+translation = "Hoof"
+
+[messages.unit-role-part]
+source = "Part"
+translation = "Deel"
+
+[messages.unit-role-rig]
+source = "Rig"
+translation = "Rig"
+
+[messages.unit-role-skin]
+source = "Skin"
+translation = "Skin"
+
+[messages.unit-role-sound]
+source = "Sound"
+translation = "Klank"
+
+[messages.unit-role-variant]
+source = "Variant"
+translation = "Variant"
+
+[messages.units-add]
+source = "Add to unit"
+translation = "Voeg by eenheid"
+
+[messages.units-create]
+source = "Create"
+translation = "Skep"
+
+[messages.units-empty]
+source = "No units yet. Type a name to start one."
+translation = "Nog geen eenhede nie. Tik 'n naam om een te begin."
+
+[messages.units-find-label]
+source = "Find or name a unit"
+translation = "Vind of benoem 'n eenheid"
+
+[messages.units-find-placeholder]
+source = "Find or name a new unit"
+translation = "Vind of benoem 'n nuwe eenheid"
+
+[messages.units-menu]
+source = "Units"
+translation = "Eenhede"
+
+[messages.units-role-label]
+source = "As"
+translation = "As"
+
+[messages.units-skin-label]
+source = "Which skin or variant"
+translation = "Watter skin of variant"
+
+[messages.units-skin-placeholder]
+source = "Label (red, winter…)"
+translation = "Etiket (rooi, winter…)"
 
 [messages.unreal-browser-help]
 source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."

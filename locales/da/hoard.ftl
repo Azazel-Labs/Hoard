@@ -48,6 +48,11 @@ error-selection-size = angiv mellem 1 og { $max } asset-id'er
 error-collection-needs-name = en samling skal have et navn
 error-collection-exists = der findes allerede en samling ved navn { $name }
 error-collection-empty = samlingen { $name } er tom
+error-unit-not-found = enheden { $id } blev ikke fundet
+error-unit-gone = den enhed findes ikke længere
+error-unit-needs-name = en enhed skal have et navn
+error-unit-exists = der findes allerede en enhed ved navn { $name }
+error-unit-main-taken = { $name } har allerede et primært asset ({ $asset }): giv det en anden rolle først
 error-conversion-failed = kunne ikke konvertere til { $format }: { $reason }
 error-max-size = max skal være en potens af to fra 64 til 16384
 error-replace-ext = ext skal være et kort filtypenavn
@@ -570,6 +575,18 @@ app-collection-added =
 app-collection-add-failed = Kunne ikke føje til samlingen: { $error }
 app-collection-removed = Fjernede { $count } fra { $name }
 app-collection-remove-failed = Kunne ikke fjerne fra samlingen: { $error }
+app-unit-added =
+    Føjede { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    } til { $name }
+app-unit-removed = Tog { $count } ud af { $name }
+app-unit-made =
+    Oprettede enheden { $name } af { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    }
+app-unit-show = Vis
 app-ns-subject = Emne
 app-ns-style = Stil
 app-ns-theme = Tema
@@ -670,6 +687,7 @@ app-archived-one = Arkiverede { $name }
 app-open-failed = Kunne ikke åbne det asset: { $error }
 app-unnamed-pack = pakke
 app-unnamed-collection = samling
+app-unnamed-unit = enhed
 app-unnamed-asset = asset
 app-home-version = Hoard { $version } — tilbage til biblioteket
 app-home = Tilbage til biblioteket
@@ -731,6 +749,8 @@ app-projects = Projekter
 app-project-synced = Synkroniseret { $when }
 app-project-synced-by = Synkroniseret { $when } af { $who }
 app-collections = Samlinger
+app-units = Enheder
+app-units-title = Figurer og rekvisitter, hver med de assets, den består af
 app-no-filters = Ingen filtre til denne søgning.
 app-kind = Type
 app-facets-more = { $count } mere
@@ -824,6 +844,9 @@ app-bulk-tag-add = Tilføj
 app-bulk-tag-remove-title = Fjern dette tag fra alle valgte assets
 app-bulk-tag-remove = Fjern
 app-remove-from-collection = Fjern fra { $name }
+app-make-unit = Opret en enhed ud fra markeringen
+app-make-unit-title = En enhed opkaldt efter den første valgte model, som er dens primære asset; resten placeres efter type
+app-remove-from-unit = Tag ud af { $name }
 app-unfavorite = Fjern favorit
 app-favorite = Favorit
 app-select-all = Vælg alle { $count }
@@ -890,6 +913,7 @@ palette-news-keywords = ny nyt nyheder ændringer funktioner udgivelse set new n
 palette-group-kinds = Typer
 palette-group-packs = Pakker
 palette-group-collections = Samlinger
+palette-group-units = Enheder
 palette-group-projects = Projekter
 palette-group-saved = Gemte søgninger
 palette-group-assets = Assets
@@ -1052,6 +1076,45 @@ collections-find-label = Find eller opret en samling
 collections-find-placeholder = Find eller navngiv en ny samling
 collections-create = Opret
 collections-empty = Ingen samlinger endnu. Skriv et navn for at starte en.
+units-add = Føj til enhed
+units-menu = Enheder
+units-role-label = Som
+units-skin-label = Hvilket skin eller hvilken variant
+units-skin-placeholder = Betegnelse (rød, vinter…)
+units-find-label = Find eller navngiv en enhed
+units-find-placeholder = Find eller navngiv en ny enhed
+units-create = Opret
+units-empty = Ingen enheder endnu. Skriv et navn for at starte en.
+unit-role-main = Primær
+unit-role-look = Udseende
+unit-role-rig = Rig
+unit-role-animation = Animation
+unit-role-part = Del
+unit-role-skin = Skin
+unit-role-variant = Variant
+unit-role-sound = Lyd
+unit-role-extra = Ekstra
+unit-load-failed = Kunne ikke indlæse enheden: { $error }
+unit-change-failed = Kunne ikke ændre enheden: { $error }
+unit-member-removed = Tog { $asset } ud af { $name }
+unit-member-remove = Tag { $asset } ud af { $name }
+unit-member-archived = I arkivet: ude af søgningen, indtil det gendannes
+unit-rename-label = Enhedens navn
+unit-rename = Omdøb
+unit-delete = Slet enhed
+unit-delete-title = Slet enheden { $name }?
+unit-delete-body =
+    { $count ->
+        [one] Dens asset bliver i biblioteket.
+       *[other] Dens { $count } assets bliver i biblioteket.
+    }
+unit-deleted = Slettede enheden { $name }
+unit-count =
+    { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    }
+unit-empty = Intet i denne enhed endnu. Føj assets til den fra deres detaljer, hver med sin rolle.
 
 ## FolderPicker.vue
 
@@ -1757,6 +1820,10 @@ history-tag-added = Tagget { $tag }
 history-tag-removed = Fjernede { $tag }
 history-tag-kept = Beholdt det foreslåede tag { $tag }
 history-tag-changed = Ændrede tagget { $tag }
+history-unit-joined = Føjet til { $unit } som { $role }
+history-unit-left = Taget ud af { $unit } (var { $role })
+history-unit-role = I { $unit }: { $from } → { $to }
+history-unit-gone = en slettet enhed
 history-reviewed = Markeret som gennemgået
 history-unreviewed = Markeret som ikke gennemgået
 # One change to a field. $field is its name (Name, Category, Rating…), $from and $to what it was and became.
@@ -1904,6 +1971,11 @@ asset-collections = Samlinger
 asset-collection-remove = Fjern fra { $name }
 asset-collection-add-another = Føj til en anden
 asset-collection-add = Føj til samling
+asset-units = Enheder
+asset-unit-add = Føj til enhed
+asset-unit-add-another = Føj til en anden
+asset-unit-make = Opret en enhed ud fra dette
+asset-unit-remove = Tag det ud af { $name }
 asset-used-in = Bruges i
 asset-used-in-title = Vis, hvad { $name } har
 asset-used-in-synced = synkroniseret { $when }

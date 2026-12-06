@@ -48,6 +48,11 @@ error-selection-size = geef tussen 1 en { $max } asset-ID's op
 error-collection-needs-name = een collectie heeft een naam nodig
 error-collection-exists = er is al een collectie met de naam { $name }
 error-collection-empty = collectie { $name } is leeg
+error-unit-not-found = entiteit { $id } niet gevonden
+error-unit-gone = die entiteit bestaat niet meer
+error-unit-needs-name = een entiteit heeft een naam nodig
+error-unit-exists = er is al een entiteit met de naam { $name }
+error-unit-main-taken = { $name } heeft al een hoofdasset ({ $asset }): geef dat asset eerst een andere rol
 error-conversion-failed = kon niet converteren naar { $format }: { $reason }
 error-max-size = max moet een macht van twee zijn van 64 tot 16384
 error-replace-ext = ext moet een korte bestandsextensie zijn
@@ -570,6 +575,18 @@ app-collection-added =
 app-collection-add-failed = Kon niet aan de collectie toevoegen: { $error }
 app-collection-removed = { $count } verwijderd uit { $name }
 app-collection-remove-failed = Kon niet uit de collectie verwijderen: { $error }
+app-unit-added =
+    { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    } toegevoegd aan { $name }
+app-unit-removed = { $count } verwijderd uit { $name }
+app-unit-made =
+    Entiteit { $name } gemaakt van { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    }
+app-unit-show = Tonen
 app-ns-subject = Onderwerp
 app-ns-style = Stijl
 app-ns-theme = Thema
@@ -670,6 +687,7 @@ app-archived-one = { $name } gearchiveerd
 app-open-failed = Kon die asset niet openen: { $error }
 app-unnamed-pack = pakket
 app-unnamed-collection = collectie
+app-unnamed-unit = entiteit
 app-unnamed-asset = asset
 app-home-version = Hoard { $version } — terug naar de bibliotheek
 app-home = Terug naar de bibliotheek
@@ -731,6 +749,8 @@ app-projects = Projecten
 app-project-synced = Gesynchroniseerd { $when }
 app-project-synced-by = Gesynchroniseerd { $when } door { $who }
 app-collections = Collecties
+app-units = Entiteiten
+app-units-title = Personages en props, elk met de assets waaruit het bestaat
 app-no-filters = Geen filters voor deze zoekopdracht.
 app-kind = Soort
 app-facets-more = Nog { $count }
@@ -824,6 +844,9 @@ app-bulk-tag-add = Toevoegen
 app-bulk-tag-remove-title = Deze tag verwijderen van elke geselecteerde asset
 app-bulk-tag-remove = Verwijderen
 app-remove-from-collection = Verwijderen uit { $name }
+app-make-unit = Entiteit maken van selectie
+app-make-unit-title = Een entiteit genoemd naar het eerst gekozen model, dat het hoofdasset wordt; de rest gaat erin per soort
+app-remove-from-unit = Verwijderen uit { $name }
 app-unfavorite = Uit favorieten
 app-favorite = Favoriet
 app-select-all = Alle { $count } selecteren
@@ -890,6 +913,7 @@ palette-news-keywords = nieuw nieuws wijzigingen functies versie gezien new news
 palette-group-kinds = Soorten
 palette-group-packs = Pakketten
 palette-group-collections = Collecties
+palette-group-units = Entiteiten
 palette-group-projects = Projecten
 palette-group-saved = Opgeslagen zoekopdrachten
 palette-group-assets = Assets
@@ -1052,6 +1076,45 @@ collections-find-label = Een collectie zoeken of aanmaken
 collections-find-placeholder = Zoek of geef een nieuwe collectie een naam
 collections-create = Aanmaken
 collections-empty = Nog geen collecties. Typ een naam om er een te beginnen.
+units-add = Aan entiteit toevoegen
+units-menu = Entiteiten
+units-role-label = Als
+units-skin-label = Welke skin of variant
+units-skin-placeholder = Label (rood, winter…)
+units-find-label = Een entiteit zoeken of een naam geven
+units-find-placeholder = Zoek of geef een nieuwe entiteit een naam
+units-create = Aanmaken
+units-empty = Nog geen entiteiten. Typ een naam om er een te beginnen.
+unit-role-main = Hoofd
+unit-role-look = Uiterlijk
+unit-role-rig = Rig
+unit-role-animation = Animatie
+unit-role-part = Onderdeel
+unit-role-skin = Skin
+unit-role-variant = Variant
+unit-role-sound = Geluid
+unit-role-extra = Extra
+unit-load-failed = Kon de entiteit niet laden: { $error }
+unit-change-failed = Kon de entiteit niet wijzigen: { $error }
+unit-member-removed = { $asset } verwijderd uit { $name }
+unit-member-remove = { $asset } verwijderen uit { $name }
+unit-member-archived = In het archief: niet in zoekresultaten tot het wordt teruggezet
+unit-rename-label = Naam van de entiteit
+unit-rename = Naam wijzigen
+unit-delete = Entiteit verwijderen
+unit-delete-title = De entiteit { $name } verwijderen?
+unit-delete-body =
+    { $count ->
+        [one] Het asset blijft in de bibliotheek.
+       *[other] De { $count } assets blijven in de bibliotheek.
+    }
+unit-deleted = De entiteit { $name } is verwijderd
+unit-count =
+    { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    }
+unit-empty = Nog niets in deze entiteit. Voeg assets toe vanuit hun details, elk met een eigen rol.
 
 ## FolderPicker.vue
 
@@ -1755,6 +1818,10 @@ history-tag-added = Tag { $tag } toegevoegd
 history-tag-removed = Tag { $tag } verwijderd
 history-tag-kept = Voorgestelde tag { $tag } behouden
 history-tag-changed = Tag { $tag } gewijzigd
+history-unit-joined = Toegevoegd aan { $unit } als { $role }
+history-unit-left = Verwijderd uit { $unit } (was { $role })
+history-unit-role = In { $unit }: { $from } → { $to }
+history-unit-gone = een verwijderde entiteit
 history-reviewed = Gemarkeerd als beoordeeld
 history-unreviewed = Gemarkeerd als niet beoordeeld
 # One change to a field. $field is its name (Name, Category, Rating…), $from and $to what it was and became.
@@ -1902,6 +1969,11 @@ asset-collections = Collecties
 asset-collection-remove = Verwijderen uit { $name }
 asset-collection-add-another = Aan een andere toevoegen
 asset-collection-add = Aan collectie toevoegen
+asset-units = Entiteiten
+asset-unit-add = Aan entiteit toevoegen
+asset-unit-add-another = Aan een andere toevoegen
+asset-unit-make = Hiervan een entiteit maken
+asset-unit-remove = Verwijderen uit { $name }
 asset-used-in = Gebruikt in
 asset-used-in-title = Tonen wat { $name } heeft
 asset-used-in-synced = gesynchroniseerd { $when }

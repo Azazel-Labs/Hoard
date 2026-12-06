@@ -1359,4 +1359,49 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
      );
      CREATE INDEX asset_surfaces_width ON asset_surfaces(width_m, depth_m);
      CREATE INDEX asset_surfaces_height ON asset_surfaces(height_m);",
+    // 120: units, a named thing (a character, a soda can) and the assets that make it up, each in one role. An asset
+    // can be in many units. A member whose asset is deleted (its pack read again, say) leaves a tombstone saying what
+    // it was, by its file's bytes and path, so it can be found again; one a person takes out by hand leaves none.
+    "CREATE TABLE units (
+       id          TEXT PRIMARY KEY,
+       name        TEXT NOT NULL UNIQUE COLLATE NOCASE,
+       kind        TEXT,
+       description TEXT,
+       cover_id    TEXT REFERENCES assets(id) ON DELETE SET NULL,
+       created_at  TEXT NOT NULL,
+       updated_at  TEXT NOT NULL
+     );
+     CREATE INDEX units_cover ON units(cover_id) WHERE cover_id IS NOT NULL;
+     CREATE TABLE unit_members (
+       unit_id   TEXT NOT NULL REFERENCES units(id) ON DELETE CASCADE,
+       asset_id  TEXT NOT NULL REFERENCES assets(id) ON DELETE CASCADE,
+       role      TEXT NOT NULL
+                 CHECK (role IN ('main', 'look', 'rig', 'animation', 'part', 'skin', 'variant', 'sound', 'extra')),
+       label     TEXT,
+       who       TEXT,
+       source    TEXT NOT NULL,
+       suggested INTEGER NOT NULL DEFAULT 0,
+       added_at  TEXT NOT NULL,
+       PRIMARY KEY (unit_id, asset_id)
+     ) WITHOUT ROWID;
+     CREATE INDEX unit_members_asset ON unit_members(asset_id);
+     CREATE UNIQUE INDEX unit_members_main ON unit_members(unit_id) WHERE role = 'main';
+     CREATE TABLE unit_tombstones (
+       unit_id   TEXT NOT NULL REFERENCES units(id) ON DELETE CASCADE,
+       blob_hash TEXT NOT NULL,
+       pack_id   TEXT NOT NULL,
+       path      TEXT NOT NULL,
+       role      TEXT NOT NULL,
+       label     TEXT,
+       gone_at   TEXT NOT NULL,
+       PRIMARY KEY (unit_id, blob_hash, path)
+     ) WITHOUT ROWID;
+     CREATE INDEX unit_tombstones_gone ON unit_tombstones(gone_at);
+     CREATE TRIGGER unit_members_tombstone BEFORE DELETE ON assets
+       WHEN EXISTS (SELECT 1 FROM unit_members WHERE asset_id = old.id) BEGIN
+       INSERT OR REPLACE INTO unit_tombstones (unit_id, blob_hash, pack_id, path, role, label, gone_at)
+         SELECT m.unit_id, old.blob_hash, old.pack_id, old.path, m.role, m.label,
+                strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+           FROM unit_members m WHERE m.asset_id = old.id;
+     END;",
 ];

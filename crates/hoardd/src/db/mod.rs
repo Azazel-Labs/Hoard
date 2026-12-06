@@ -30,6 +30,7 @@ mod search;
 #[cfg(test)]
 mod stress;
 mod tags;
+mod units;
 mod upkeep;
 
 pub(crate) use assets::*;
@@ -42,6 +43,7 @@ pub(crate) use packs::*;
 use schema::{MIGRATIONS, migrate};
 pub(crate) use search::*;
 pub(crate) use tags::*;
+pub(crate) use units::*;
 pub(crate) use upkeep::tidy;
 
 pub(crate) type Pool = r2d2::Pool<SqliteConnectionManager>;

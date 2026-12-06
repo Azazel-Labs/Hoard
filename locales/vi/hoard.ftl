@@ -48,6 +48,11 @@ error-selection-size = hãy đưa từ 1 đến { $max } id tài nguyên
 error-collection-needs-name = bộ sưu tập cần có tên
 error-collection-exists = đã có bộ sưu tập tên là { $name }
 error-collection-empty = bộ sưu tập { $name } đang trống
+error-unit-not-found = không tìm thấy thực thể { $id }
+error-unit-gone = thực thể đó không còn tồn tại
+error-unit-needs-name = thực thể cần có tên
+error-unit-exists = đã có thực thể tên là { $name }
+error-unit-main-taken = { $name } đã có tài nguyên chính ({ $asset }): hãy đổi vai trò của tài nguyên đó trước
 error-conversion-failed = không thể chuyển đổi sang { $format }: { $reason }
 error-max-size = max phải là lũy thừa của hai, từ 64 đến 16384
 error-replace-ext = ext phải là một phần mở rộng tệp ngắn
@@ -569,6 +574,16 @@ app-collection-added =
 app-collection-add-failed = Không thể thêm vào bộ sưu tập: { $error }
 app-collection-removed = Đã gỡ { $count } khỏi { $name }
 app-collection-remove-failed = Không thể gỡ khỏi bộ sưu tập: { $error }
+app-unit-added =
+    Đã thêm { $count ->
+       *[other] { $count } tài nguyên
+    } vào { $name }
+app-unit-removed = Đã gỡ { $count } khỏi { $name }
+app-unit-made =
+    Đã tạo thực thể { $name } từ { $count ->
+       *[other] { $count } tài nguyên
+    }
+app-unit-show = Hiện
 app-ns-subject = Chủ đề
 app-ns-style = Phong cách
 app-ns-theme = Bối cảnh
@@ -621,6 +636,7 @@ app-archived-one = Đã lưu trữ { $name }
 app-open-failed = Không thể mở tài nguyên đó: { $error }
 app-unnamed-pack = gói
 app-unnamed-collection = bộ sưu tập
+app-unnamed-unit = thực thể
 app-unnamed-asset = tài nguyên
 app-home-version = Hoard { $version } — quay lại thư viện
 app-home = Quay lại thư viện
@@ -681,6 +697,8 @@ app-projects = Dự án
 app-project-synced = Đã đồng bộ { $when }
 app-project-synced-by = { $who } đã đồng bộ { $when }
 app-collections = Bộ sưu tập
+app-units = Thực thể
+app-units-title = Nhân vật và đạo cụ, mỗi thứ kèm các tài nguyên tạo nên nó
 app-no-filters = Không có bộ lọc nào cho tìm kiếm này.
 app-kind = Loại
 app-facets-more = Thêm { $count }
@@ -765,6 +783,9 @@ app-bulk-tag-add = Thêm
 app-bulk-tag-remove-title = Bỏ thẻ này khỏi mọi tài nguyên đã chọn
 app-bulk-tag-remove = Bỏ
 app-remove-from-collection = Gỡ khỏi { $name }
+app-make-unit = Tạo thực thể từ lựa chọn
+app-make-unit-title = Thực thể được đặt tên theo mô hình chọn đầu tiên, cũng là tài nguyên chính của nó; phần còn lại được xếp theo loại
+app-remove-from-unit = Gỡ khỏi { $name }
 app-unfavorite = Bỏ yêu thích
 app-favorite = Yêu thích
 app-select-all = Chọn tất cả { $count }
@@ -826,6 +847,7 @@ palette-news-keywords = mới tin tức thay đổi tính năng phiên bản đ�
 palette-group-kinds = Loại
 palette-group-packs = Gói
 palette-group-collections = Bộ sưu tập
+palette-group-units = Thực thể
 palette-group-projects = Dự án
 palette-group-saved = Tìm kiếm đã lưu
 palette-group-assets = Tài nguyên
@@ -984,6 +1006,43 @@ collections-find-label = Tìm hoặc tạo bộ sưu tập
 collections-find-placeholder = Tìm hoặc đặt tên bộ sưu tập mới
 collections-create = Tạo
 collections-empty = Chưa có bộ sưu tập nào. Nhập tên để tạo một bộ.
+units-add = Thêm vào thực thể
+units-menu = Thực thể
+units-role-label = Vai trò
+units-skin-label = Skin hoặc biến thể nào
+units-skin-placeholder = Nhãn (đỏ, mùa đông…)
+units-find-label = Tìm hoặc đặt tên thực thể
+units-find-placeholder = Tìm hoặc đặt tên thực thể mới
+units-create = Tạo
+units-empty = Chưa có thực thể nào. Nhập tên để tạo một thực thể.
+unit-role-main = Chính
+unit-role-look = Diện mạo
+unit-role-rig = Rig
+unit-role-animation = Hoạt ảnh
+unit-role-part = Bộ phận
+unit-role-skin = Skin
+unit-role-variant = Biến thể
+unit-role-sound = Âm thanh
+unit-role-extra = Phụ
+unit-load-failed = Không thể tải thực thể: { $error }
+unit-change-failed = Không thể thay đổi thực thể: { $error }
+unit-member-removed = Đã gỡ { $asset } khỏi { $name }
+unit-member-remove = Gỡ { $asset } khỏi { $name }
+unit-member-archived = Trong kho lưu trữ: không xuất hiện trong tìm kiếm cho đến khi được khôi phục
+unit-rename-label = Tên thực thể
+unit-rename = Đổi tên
+unit-delete = Xóa thực thể
+unit-delete-title = Xóa thực thể { $name }?
+unit-delete-body =
+    { $count ->
+       *[other] { $count } tài nguyên của nó vẫn ở lại trong thư viện.
+    }
+unit-deleted = Đã xóa thực thể { $name }
+unit-count =
+    { $count ->
+       *[other] { $count } tài nguyên
+    }
+unit-empty = Thực thể này chưa có gì. Hãy thêm tài nguyên từ phần chi tiết của chúng, mỗi tài nguyên với vai trò riêng.
 
 ## Chọn thư mục
 
@@ -1597,6 +1656,10 @@ history-tag-added = Đã thêm thẻ { $tag }
 history-tag-removed = Đã bỏ thẻ { $tag }
 history-tag-kept = Đã giữ thẻ được gợi ý { $tag }
 history-tag-changed = Đã đổi thẻ { $tag }
+history-unit-joined = Đã thêm vào { $unit } với vai trò { $role }
+history-unit-left = Đã gỡ khỏi { $unit } (trước là { $role })
+history-unit-role = Trong { $unit }: { $from } → { $to }
+history-unit-gone = một thực thể đã bị xóa
 history-reviewed = Đã đánh dấu là đã xem xét
 history-unreviewed = Đã đánh dấu là chưa xem xét
 # One change to a field. $field is its name (Name, Category, Rating…), $from and $to what it was and became.
@@ -1731,6 +1794,11 @@ asset-collections = Bộ sưu tập
 asset-collection-remove = Gỡ khỏi { $name }
 asset-collection-add-another = Thêm vào bộ khác
 asset-collection-add = Thêm vào bộ sưu tập
+asset-units = Thực thể
+asset-unit-add = Thêm vào thực thể
+asset-unit-add-another = Thêm vào thực thể khác
+asset-unit-make = Tạo thực thể từ tài nguyên này
+asset-unit-remove = Gỡ nó khỏi { $name }
 asset-used-in = Được dùng trong
 asset-used-in-title = Hiện những gì { $name } có
 asset-used-in-synced = đồng bộ { $when }

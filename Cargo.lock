@@ -3445,6 +3445,7 @@ name = "hoard-unreal"
 version = "2.1.7"
 dependencies = [
  "anyhow",
+ "flate2",
  "hoard-core",
  "image 0.25.10",
  "lz4_flex",

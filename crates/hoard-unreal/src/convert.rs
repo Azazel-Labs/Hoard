@@ -145,7 +145,7 @@ fn source_payload(data: &[u8], pkg: &Package, p: &Properties) -> Result<Vec<u8>>
         let trailer = trailer(data, pkg);
         ebd.load(data, &trailer)
     } else {
-        Ok(bulk::read_byte_bulk_data(&mut r, data, pkg)?.to_vec())
+        Ok(bulk::read_byte_bulk_data(&mut r, data, pkg)?.into_owned())
     }
 }
 
@@ -581,6 +581,21 @@ mod tests {
         let (file, _) = converted(convert(&bytes, &pkg));
         let img = image::load_from_memory(&file.bytes).unwrap().to_luma16();
         assert_eq!(img.as_raw(), &[0, 1000, 40_000, 65_535]);
+    }
+
+    /// UE4 compresses raw source pixels with zlib, a chunk at a time, in line or at the end of the file.
+    #[test]
+    fn ue4_texture_zlib_bulk() {
+        let bgra: Vec<u8> = (0..16u8).flat_map(|i| [10, 20, i * 10, 255]).collect();
+        let packed = crate::testpkg::zlib_chunks(&bgra, 24);
+        let mut bulk = 2u32.to_le_bytes().to_vec(); // zlib, inline
+        bulk.extend_from_slice(&(bgra.len() as i32).to_le_bytes());
+        bulk.extend_from_slice(&(packed.len() as i32).to_le_bytes());
+        bulk.extend_from_slice(&(-1i64).to_le_bytes());
+        bulk.extend_from_slice(&packed);
+        let (file, _) = converted(convert_bytes(&texture_package(0, 4, 4, "TSF_BGRA8", None, &bulk).build()));
+        assert_eq!(file.ext, "png");
+        assert_eq!(pixels(&file.bytes).to_rgba8().get_pixel(3, 2).0, [110, 20, 10, 255]);
     }
 
     fn pixels(png: &[u8]) -> image::DynamicImage {

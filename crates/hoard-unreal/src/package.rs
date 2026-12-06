@@ -29,6 +29,9 @@ use hoard_core::AssetKind;
 pub(crate) const PACKAGE_TAG: u32 = 0x9E2A_83C1;
 /// Package flag: editor-only data stripped (a cooked package).
 const PKG_FILTER_EDITOR_ONLY: u32 = 0x8000_0000;
+/// Object flags an asset has: others can refer to it, and it's kept though nothing does.
+const RF_PUBLIC: u32 = 0x1;
+const RF_STANDALONE: u32 = 0x2;
 /// Package flag: properties serialized without tags (cooked); export entries then lack script offsets.
 const PKG_UNVERSIONED_PROPERTIES: u32 = 0x0000_2000;
 /// Don't read headers bigger than this; real ones are kilobytes to a few megabytes.
@@ -127,6 +130,8 @@ pub struct Export {
     pub outer_index: i32,
     pub name: String,
     pub is_asset: bool,
+    /// `EObjectFlags`, as saved.
+    pub flags: u32,
     pub serial_offset: i64,
     pub serial_size: i64,
 }
@@ -147,9 +152,9 @@ impl Package {
         swap_red_blue(&mut img);
         Some(img)
     }
-    /// The main asset export (flagged as the asset, or the first top-level object).
+    /// The main asset export (see [`main_of`]).
     pub fn main_export(&self) -> Option<&Export> {
-        self.exports.iter().find(|e| e.is_asset).or_else(|| self.exports.iter().find(|e| e.outer_index == 0))
+        main_of(&self.exports, &self.imports)
     }
     /// Path of an object by package index: `/Game/Pack/T_Rock.T_Rock` for imports, `.Name` for exports.
     pub fn object_path(&self, index: i32) -> Option<String> {
@@ -177,6 +182,30 @@ impl Package {
             std::cmp::Ordering::Equal => None,
         }
     }
+}
+
+/// Name of an export's class: an import (`StaticMesh`), or another export (a Blueprint's own class).
+fn class_of<'a>(e: &Export, exports: &'a [Export], imports: &'a [Import]) -> Option<&'a str> {
+    match e.class_index {
+        i if i < 0 => imports.get(usize::try_from(-i64::from(i) - 1).ok()?).map(|imp| imp.object_name.as_str()),
+        i if i > 0 => exports.get(usize::try_from(i - 1).ok()?).map(|ex| ex.name.as_str()),
+        _ => None,
+    }
+}
+
+/// The export a package is about: the one flagged as the asset. Packages from before that flag (UE 4.11 and older) are
+/// told by what makes an object an asset: top-level, public and standalone. The package's `MetaData` can be all of
+/// those and come first, and is never the asset while there's anything else.
+fn main_of<'a>(exports: &'a [Export], imports: &[Import]) -> Option<&'a Export> {
+    const ASSET: u32 = RF_PUBLIC | RF_STANDALONE;
+    let top = || exports.iter().filter(|e| e.outer_index == 0);
+    let objects = || top().filter(|e| !matches!(class_of(e, exports, imports), Some("MetaData" | "PackageMetaData")));
+    exports
+        .iter()
+        .find(|e| e.is_asset)
+        .or_else(|| objects().find(|e| e.flags & ASSET == ASSET))
+        .or_else(|| objects().next())
+        .or_else(|| top().next())
 }
 
 /// A source file found embedded in a package.
@@ -452,7 +481,7 @@ pub fn parse(data: &[u8]) -> Result<Package> {
         }
         let outer_index = r.i32()?;
         let name = fname(&mut r, &names)?;
-        r.u32()?; // object flags
+        let object_flags = r.u32()?;
         let (serial_size, serial_offset) = if ue4v >= ue4::BIT64_EXPORTMAP_SERIALSIZES {
             (r.i64()?, r.i64()?)
         } else {
@@ -479,17 +508,18 @@ pub fn parse(data: &[u8]) -> Result<Package> {
         if flags & PKG_UNVERSIONED_PROPERTIES == 0 && ue5v >= ue5::SCRIPT_SERIALIZATION_OFFSET {
             r.skip(16)?;
         }
-        exports.push(Export { class_index, outer_index, name, is_asset, serial_offset, serial_size });
+        exports.push(Export {
+            class_index,
+            outer_index,
+            name,
+            is_asset,
+            flags: object_flags,
+            serial_offset,
+            serial_size,
+        });
     }
-    let class_of = |e: &Export| -> Option<String> {
-        match e.class_index {
-            i if i < 0 => imports.get(usize::try_from(-i - 1).ok()?).map(|imp| imp.object_name.clone()),
-            i if i > 0 => exports.get(usize::try_from(i - 1).ok()?).map(|ex| ex.name.clone()),
-            _ => None,
-        }
-    };
-    if let Some(main) = exports.iter().find(|e| e.is_asset).or_else(|| exports.iter().find(|e| e.outer_index == 0)) {
-        pkg.class = class_of(main);
+    if let Some(main) = main_of(&exports, &imports) {
+        pkg.class = class_of(main, &exports, &imports).map(str::to_owned);
         pkg.asset_name = Some(main.name.clone());
     }
 
@@ -783,6 +813,37 @@ pub(crate) mod tests {
         let src = carve_source(&bytes, "SoundWave", pkg.header_size as usize).unwrap();
         assert_eq!((src.ext, src.bytes.as_slice()), ("wav", wav.as_slice()));
         assert_eq!(kind_of("SoundWave"), AssetKind::Audio);
+    }
+
+    /// Packages from before exports were flagged as the asset: the `MetaData` beside it can come first.
+    #[test]
+    fn without_an_asset_flag_the_metadata_is_not_the_asset() {
+        let import = |object: &str| Import { class_name: "Class".into(), outer_index: -1, object_name: object.into() };
+        let imports = [import("MetaData"), import("Texture2D"), import("BlueprintGeneratedClass"), import("Blueprint")];
+        let export = |class_index, name: &str, flags| Export {
+            class_index,
+            outer_index: 0,
+            name: name.into(),
+            is_asset: false,
+            flags,
+            serial_offset: 0,
+            serial_size: 0,
+        };
+        let main = |exports: &[Export]| main_of(exports, &imports).map(|e| e.name.clone());
+        let meta = export(-1, "PackageMetaData", RF_PUBLIC | RF_STANDALONE);
+        let texture = export(-2, "T_Rock", RF_PUBLIC | RF_STANDALONE);
+        assert_eq!(main(&[meta.clone(), texture.clone()]).as_deref(), Some("T_Rock"));
+        // Whatever its flags say.
+        assert_eq!(main(&[meta.clone(), Export { flags: 0, ..texture.clone() }]).as_deref(), Some("T_Rock"));
+        // A Blueprint's class and its defaults are top-level too, but only the Blueprint stands alone.
+        let class = export(-3, "BP_Door_C", RF_PUBLIC);
+        let defaults = export(2, "Default__BP_Door_C", RF_PUBLIC);
+        let blueprint = export(-4, "BP_Door", RF_PUBLIC | RF_STANDALONE);
+        assert_eq!(main(&[meta.clone(), class, defaults, blueprint]).as_deref(), Some("BP_Door"));
+        // Newer packages say which it is.
+        let flagged = Export { is_asset: true, flags: 0, ..texture.clone() };
+        assert_eq!(main(&[export(-4, "Other", 3), flagged]).as_deref(), Some("T_Rock"));
+        assert_eq!(main(&[meta]).as_deref(), Some("PackageMetaData"));
     }
 
     #[test]

@@ -7760,9 +7760,17 @@ translation = "Metal"
 source = "Paper"
 translation = "Kâğıt"
 
+[messages.measured-material-plant]
+source = "Plants"
+translation = "Bitki"
+
 [messages.measured-material-plastic]
 source = "Plastic"
 translation = "Plastik"
+
+[messages.measured-material-produce]
+source = "Fruit and vegetables"
+translation = "Meyve ve sebze"
 
 [messages.measured-material-rubber]
 source = "Rubber"

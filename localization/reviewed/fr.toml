@@ -7921,9 +7921,17 @@ translation = "Métal"
 source = "Paper"
 translation = "Papier"
 
+[messages.measured-material-plant]
+source = "Plants"
+translation = "Plantes"
+
 [messages.measured-material-plastic]
 source = "Plastic"
 translation = "Plastique"
+
+[messages.measured-material-produce]
+source = "Fruit and vegetables"
+translation = "Fruits et légumes"
 
 [messages.measured-material-rubber]
 source = "Rubber"

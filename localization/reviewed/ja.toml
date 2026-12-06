@@ -7730,9 +7730,17 @@ translation = "金属"
 source = "Paper"
 translation = "紙"
 
+[messages.measured-material-plant]
+source = "Plants"
+translation = "植物"
+
 [messages.measured-material-plastic]
 source = "Plastic"
 translation = "プラスチック"
+
+[messages.measured-material-produce]
+source = "Fruit and vegetables"
+translation = "果物・野菜"
 
 [messages.measured-material-rubber]
 source = "Rubber"

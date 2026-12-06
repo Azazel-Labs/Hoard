@@ -38,6 +38,12 @@ pub struct SearchQuery {
     /// Only assets in this collection (id or name).
     #[serde(default)]
     pub collection: Option<String>,
+    /// Only assets in this unit (id or name).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub unit: Option<String>,
+    /// With `unit`: only its members in these roles (`main`, `skin`…).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub roles: Vec<String>,
     /// Only assets this project's last `hoard sync` reported having (id or name).
     #[serde(default)]
     pub project: Option<String>,

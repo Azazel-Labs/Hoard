@@ -197,6 +197,7 @@ pub(super) async fn sounds_call(state: &AppState, name: &str, args: &Value, base
                 tags: str_list(args, "tags").iter().filter_map(|t| hoard_core::normalize_tag(t)).collect(),
                 pack: str_arg(args, "pack_id"),
                 collection: str_arg(args, "collection"),
+                unit: str_arg(args, "unit"),
                 bpm_min: args.get("bpm_min").and_then(Value::as_f64).map(|b| b as f32),
                 bpm_max: args.get("bpm_max").and_then(Value::as_f64).map(|b| b as f32),
                 key: str_arg(args, "key"),

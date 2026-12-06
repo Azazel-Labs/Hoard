@@ -318,6 +318,9 @@ async fn call_tool(
             if !a.palette.is_empty() {
                 v["colors"] = json!(a.palette);
             }
+            if !a.units.is_empty() {
+                v["units"] = json!(a.units);
+            }
             if a.kind == hoard_core::AssetKind::Model
                 && args.get("include_views").and_then(Value::as_bool) == Some(true)
             {

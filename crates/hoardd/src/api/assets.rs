@@ -31,6 +31,13 @@ pub(super) struct AssetsParams {
     hide_supporting: Option<bool>,
     #[serde(default)]
     collection: Option<String>,
+    /// Only the members of this unit (id or name).
+    #[serde(default)]
+    unit: Option<String>,
+    /// Comma-separated roles (`main,skin`): with `unit`, only its members in these; alone, what's in these roles in
+    /// any unit.
+    #[serde(default)]
+    roles: Option<String>,
     /// Only what this project (id or name) has.
     #[serde(default)]
     project: Option<String>,
@@ -82,6 +89,10 @@ impl From<AssetsParams> for SearchQuery {
             offset: p.offset,
             hide_supporting: p.hide_supporting.unwrap_or(false),
             collection: p.collection,
+            unit: p.unit,
+            roles: p
+                .roles
+                .map_or_default(|r| r.split(',').map(|r| r.trim().to_lowercase()).filter(|r| !r.is_empty()).collect()),
             project: p.project,
             archived: p.archived.unwrap_or(false),
             similar: p.similar,

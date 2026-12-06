@@ -17,7 +17,7 @@ operation tools are built from, so it can't fall behind them.
 
 | Method | Path | |
 |---|---|---|
-| GET | `/api/assets` | search: `q`, `kind`, `tags=a,b`, `pack`, `collection`, `ext`, `similar=<asset id>`, `color=<hex>`, `imitation=<word>` (sounds shaped like it), `favorites=true` (whoever's asking), `project` (name or id), `sort`, `limit`, `offset`, `hide_supporting`; results plus kind/tag facets |
+| GET | `/api/assets` | search: `q`, `kind`, `tags=a,b`, `pack`, `collection`, `unit` (id or name), `roles=main,skin` (with `unit`, its members in those roles; alone, those roles in any unit), `ext`, `similar=<asset id>`, `color=<hex>`, `imitation=<word>` (sounds shaped like it), `favorites=true` (whoever's asking), `project` (name or id), `sort`, `limit`, `offset`, `hide_supporting`; results plus kind/tag facets |
 | GET | `/api/assets/{id}` | one asset, with tags, metadata and dependencies |
 | GET | `/api/duplicates?offset=&limit=` | the library's sets of near copies, the best of each first, the most space taken by the rest first, and how much they take in all |
 | PATCH 🔒 | `/api/assets/{id}` | rename, recategorize, describe, tag; `apply_to_family` for a whole variant family |
@@ -90,6 +90,19 @@ operation tools are built from, so it can't fall behind them.
 | POST 🔒 | `/api/collections/{id}/assets` | `add` / `remove` assets |
 | GET | `/api/collections/{id}/bundle.zip` | all of it as a zip (`?sources=1`) |
 | GET | `/api/collections/{id}/credits` | credits for its packs (`?format=md`) |
+
+**Units** (a named thing, such as a character or a prop, and the assets that make it up)
+
+| Method | Path | |
+|---|---|---|
+| GET, POST 🔒 | `/api/units` | list (`?asset=<id>`: the units it's in), or create (`name`, `kind`, `description`, `cover_id`; `asset` starts it as its main member) |
+| GET, PATCH 🔒, DELETE 🔒 | `/api/units/{id}` | one unit, by id or name, with its `members` in role order |
+| POST 🔒 | `/api/units/{id}/assets` | `add: [{asset, role, label}]` (or change an asset's role), `remove: [asset ids]` |
+
+Each member has one role: `main` (one a unit at most), `look`, `rig`, `animation`, `part`, `skin`, `variant`, `sound`
+or `extra`; a `label` (lowercase) says which skin or variant. An asset can be in many units, and its detail lists them
+under `units`. Joining, leaving and changing role are written in the asset's history as `unit:<id>` and can be
+reverted.
 
 **Projects** (what each `hoard sync` last had)
 

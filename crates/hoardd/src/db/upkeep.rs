@@ -44,7 +44,8 @@ pub(crate) struct Tidied {
     pub(crate) freed: u64,
 }
 
-/// Deletes finished jobs older than a month, then gives back to the disk the room deleted rows left (deleting a
+/// Deletes finished jobs older than a month and units' tombstones older than three months (see
+/// [`KEEP_TOMBSTONES`](super::units::KEEP_TOMBSTONES)), then gives back to the disk the room deleted rows left (deleting a
 /// big pack can leave a hundred megabytes), each a step at a time with a pause between, and lets the write-ahead log
 /// be folded into the database without waiting for anyone reading.
 ///
@@ -65,6 +66,21 @@ pub(crate) fn tidy(c: &Connection) -> Result<Tidied> {
             [&before],
         )?;
         jobs += gone;
+        if gone < JOBS_STEP {
+            break;
+        }
+        std::thread::sleep(PAUSE);
+    }
+    let stones = time::OffsetDateTime::now_utc() - super::units::KEEP_TOMBSTONES;
+    let stones = stones.format(&time::format_description::well_known::Rfc3339).unwrap_or_default();
+    loop {
+        let gone = c.execute(
+            &format!(
+                "DELETE FROM unit_tombstones WHERE (unit_id, blob_hash, path) IN
+                   (SELECT unit_id, blob_hash, path FROM unit_tombstones WHERE gone_at < ?1 LIMIT {JOBS_STEP})"
+            ),
+            [&stones],
+        )?;
         if gone < JOBS_STEP {
             break;
         }
@@ -169,6 +185,28 @@ mod tests {
             .map(Result::unwrap)
             .collect();
         assert_eq!(left, ["failed 2020-01-01T00:00:00Z", "queued 2020-01-01T00:00:00Z", "done 2999-01-01T00:00:00Z"]);
+    }
+
+    #[test]
+    fn a_tidy_forgets_units_tombstones_three_months_on() {
+        let (_dir, pool) = library();
+        let c = pool.get().unwrap();
+        c.execute_batch(
+            "INSERT INTO units (id, name, created_at, updated_at) VALUES ('u1', 'Bob', 'x', 'x');
+             INSERT INTO unit_tombstones (unit_id, blob_hash, pack_id, path, role, gone_at) VALUES
+               ('u1', 'h1', 'p1', 'old.png', 'skin', '2020-01-01T00:00:00Z'),
+               ('u1', 'h2', 'p1', 'new.png', 'skin', '2999-01-01T00:00:00Z');",
+        )
+        .unwrap();
+        tidy(&c).unwrap();
+        let left: Vec<String> = c
+            .prepare("SELECT path FROM unit_tombstones")
+            .unwrap()
+            .query_map([], |r| r.get(0))
+            .unwrap()
+            .map(Result::unwrap)
+            .collect();
+        assert_eq!(left, ["new.png"]);
     }
 
     #[test]

@@ -63,6 +63,7 @@ pub(super) fn asset_from_row(r: &Row<'_>) -> rusqlite::Result<Asset> {
         plays_on: None,
         plays_its_skeleton: false,
         collections: Vec::new(),
+        units: Vec::new(),
         origin: None,
         unreal: None,
         formats: Vec::new(),
@@ -170,6 +171,7 @@ pub(crate) fn get_asset(conn: &Connection, id: &str) -> Result<Option<Asset>> {
     asset.collections = stmt
         .query_map([&asset.id], |r| Ok(hoard_core::CollectionRef { id: r.get(0)?, name: r.get(1)? }))?
         .collect::<rusqlite::Result<_>>()?;
+    asset.units = super::unit_refs(conn, &asset.id)?;
     asset.origin = crate::extract::origin_of(conn, &asset.id)?;
     crate::materials::attach(conn, &mut asset)?;
     asset.unreal = crate::extract::status_of(conn, &asset.id)?;

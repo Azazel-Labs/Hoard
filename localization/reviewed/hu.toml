@@ -2361,6 +2361,10 @@ translation = "Részletek"
 source = "Download"
 translation = "Letöltés"
 
+[messages.asset-download-heading]
+source = "Download"
+translation = "Letöltés"
+
 [messages.asset-download-linked]
 source = """
 { $count ->
@@ -8396,6 +8400,14 @@ translation = """
 [messages.news-close]
 source = "Close"
 translation = "Bezárás"
+
+[messages.news-download-fold-body]
+source = "In an asset’s details, the download buttons now sit at the end of the list, after everything else, and fold down to their heading. This browser remembers whether you left them folded."
+translation = "Egy elem részleteiben a letöltőgombok mostantól a lista végén vannak, minden más után, és a címsorukig összecsukhatók. Ez a böngésző megjegyzi, hogy összecsukva hagytad-e őket."
+
+[messages.news-download-fold-title]
+source = "The download buttons come last and fold away"
+translation = "A letöltőgombok a végére kerültek, és összecsukhatók"
 
 [messages.news-experiments-body]
 source = "Settings › Experimental lists features still being worked on, each off until you turn it on in your browser. First up: far copies in the mesh explorer."

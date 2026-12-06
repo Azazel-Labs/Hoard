@@ -876,9 +876,12 @@ onBeforeUnmount(() => unswipe())
     <AssetObservations :asset="asset" :editor="editor" @updated="(a) => emit('updated', a)" />
     <AssetHistory :asset="asset" :editor="editor" :unit-names="unitNames" @updated="(a) => emit('updated', a)" />
 
-    <!-- One row: the download, an arrow for other formats and sizes (left open once opened), and the odds and ends
-         under ⋯. -->
+    <!-- Last in the list, reached by scrolling, and folded away if it was last folded. One row: the download, an arrow
+         for other formats and sizes (left open once opened), and the odds and ends under ⋯. -->
     <footer>
+      <details :open="!prefs.downloadFolded" @toggle="(e) => (prefs.downloadFolded = !(e.target as HTMLDetailsElement).open)">
+      <summary><h3>{{ t('asset-download-heading') }}</h3></summary>
+      <div class="dlbody">
       <div class="get">
         <div class="getrow">
           <a v-if="isMaterial && needs.length" class="btn primary whole" :href="bundleUrl(asset)">
@@ -930,6 +933,8 @@ onBeforeUnmount(() => unswipe())
         <input v-model="withCharacter" type="checkbox" /> {{ t('asset-include-character', { name: character.name }) }}
       </label>
       <DownloadAs ref="downloadAs" :asset="asset" :open="prefs.downloadAs" />
+      </div>
+      </details>
     </footer>
     </template>
     <span class="visually-hidden" role="status">{{ copied ? copiedNote(copied) : '' }}</span>
@@ -975,12 +980,12 @@ onBeforeUnmount(() => unswipe())
 .page .stagecol :is(.preview, :deep(.canvas), :deep(.peek)) { max-height: calc(100dvh - 14rem); }
 .page .stagecol .preview:not(.audio) { min-height: min(24rem, calc(100dvh - 14rem)); }
 .page .stagecol :deep(.peek) { max-height: calc(100dvh - 14rem); }
-.page footer { bottom: 0; margin: auto 0 0; padding-inline: 0; padding-bottom: 1rem; }
+.page footer { margin: auto 0 0; padding-inline: 0; padding-bottom: 1rem; }
 @media (max-width: 900px) {
   .detail.page { display: flex; flex-direction: column; padding: 1.1rem 1.2rem 1.4rem; }
   .page .stagecol, .page .infocol { display: contents; }
   .page .name { font-size: 1.3rem; }
-  .page footer { bottom: -1.4rem; margin: auto -1.2rem -1.4rem; padding: 0.85rem 1.2rem 0.7rem; }
+  .page footer { margin: auto -1.2rem 0; padding: 0.85rem 1.2rem 0; }
   .layout { display: none; }
 }
 /* Where it lives and the stepping buttons share a row, so the name below gets the panel's whole width. */
@@ -1045,11 +1050,15 @@ onBeforeUnmount(() => unswipe())
 .path { word-break: break-all; }
 .path .sep { color: var(--faint); padding: 0 0.1em; }
 .btn .bytes { font-weight: 400; opacity: 0.75; font-variant-numeric: tabular-nums; }
-/* The download actions stay in reach while the panel scrolls. */
-footer {
-  position: sticky; bottom: -1.4rem; z-index: 1; display: flex; flex-direction: column; gap: 0.6rem;
-  margin: auto -1.2rem -1.4rem; padding: 0.85rem 1.2rem 0.7rem; background: var(--panel); border-top: 1px solid var(--line);
-}
+/* The download actions end the list, under a line of their own, and fold away like History. */
+footer { margin: auto -1.2rem 0; padding: 0.85rem 1.2rem 0; border-top: 1px solid var(--line); }
+footer summary { display: flex; align-items: center; gap: 0.4rem; cursor: pointer; list-style: none; }
+footer summary::-webkit-details-marker { display: none; }
+footer summary::before { content: '›'; color: var(--faint); transition: transform 0.15s; }
+footer details[open] > summary::before { transform: rotate(90deg); }
+footer summary h3 { margin: 0; font-size: var(--step--1); font-weight: 650; color: var(--muted); }
+footer details[open] > summary { margin-bottom: 0.6rem; }
+.dlbody { display: flex; flex-direction: column; gap: 0.6rem; }
 /* The download first and widest, the file alone beside it, converting under them, and the odds and ends last. */
 .get { display: flex; flex-direction: column; gap: 0.4rem; }
 .get .btn { justify-content: space-between; gap: 0.8rem; }

@@ -2418,6 +2418,10 @@ translation = "Detalles"
 source = "Download"
 translation = "Descargar"
 
+[messages.asset-download-heading]
+source = "Download"
+translation = "Descarga"
+
 [messages.asset-download-linked]
 source = """
 { $count ->
@@ -8555,6 +8559,14 @@ translation = """
 [messages.news-close]
 source = "Close"
 translation = "Cerrar"
+
+[messages.news-download-fold-body]
+source = "In an asset’s details, the download buttons now sit at the end of the list, after everything else, and fold down to their heading. This browser remembers whether you left them folded."
+translation = "En los detalles de un recurso, los botones de descarga ahora están al final de la lista, después de todo lo demás, y se pliegan hasta su título. Este navegador recuerda si los dejaste plegados."
+
+[messages.news-download-fold-title]
+source = "The download buttons come last and fold away"
+translation = "Los botones de descarga van al final y se pueden plegar"
 
 [messages.news-experiments-body]
 source = "Settings › Experimental lists features still being worked on, each off until you turn it on in your browser. First up: far copies in the mesh explorer."

@@ -139,6 +139,32 @@ test.describe('Asset details', () => {
     await other.close()
   })
 
+  test('the download section ends the list, folds under its heading, and stays folded after a reload', async ({ page, seed }) => {
+    await page.setViewportSize({ width: 1400, height: 700 })
+    await openPack(page, seed.packs[MODELS], MODELS, '&sort=name')
+    await tile(page, 'Crate').first().click()
+    const panel = page.getByRole('complementary', { name: 'Asset details' })
+    await expect(panel.getByRole('heading', { level: 2 })).toHaveText('Crate')
+    const download = panel.getByRole('link', { name: /^Download/ }).first()
+    const heading = panel.locator('footer summary')
+
+    // Scrolled to the top, the download is below the fold, not pinned over the details.
+    await panel.evaluate((el) => (el.scrollTop = 0))
+    await expect(download).not.toBeInViewport()
+    await heading.scrollIntoViewIfNeeded()
+    await expect(download).toBeInViewport()
+
+    await heading.click()
+    await expect(download).toBeHidden()
+    await page.reload()
+    await expect(panel.getByRole('heading', { level: 2 })).toHaveText('Crate')
+    await expect(panel.locator('footer summary')).toBeAttached()
+    await expect(download).toBeHidden()
+
+    await panel.locator('footer summary').click()
+    await expect(download).toBeVisible()
+  })
+
   test('the panel is as wide as you drag it, remembered after a reload; double-click goes back to the width that fits', async ({ page, seed }) => {
     await page.setViewportSize({ width: 1600, height: 800 })
     await openPack(page, seed.packs[MODELS], MODELS, '&sort=name')

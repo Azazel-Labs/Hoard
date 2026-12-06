@@ -1680,6 +1680,18 @@ source = """
     }"""
 translation = "Đã thêm { $count } thẻ vào { $assets } tài nguyên"
 
+[messages.app-takes-stacked]
+source = """
+{ $count } more { $count ->
+        [one] clip
+       *[other] clips
+    } stacked on their files"""
+translation = "Các clip khác xếp chồng trên tệp của chúng: { $count }"
+
+[messages.app-takes-title]
+source = "A file holding many animation clips shows as one tile, which says how many there are. Show lists every clip on its own; searching for a clip’s name finds it either way."
+translation = "Một tệp chứa nhiều clip hoạt ảnh hiển thị thành một ô cho biết có bao nhiêu clip. Hiện sẽ liệt kê riêng từng clip; tìm theo tên clip thì kiểu nào cũng thấy."
+
 [messages.app-tempo]
 source = "BPM"
 translation = "BPM"
@@ -7535,8 +7547,8 @@ source = "The front"
 translation = "Mặt trước"
 
 [messages.measured-make-front]
-source = "This is the front"
-translation = "Đây là mặt trước"
+source = "Make this the front"
+translation = "Đặt mặt này làm mặt trước"
 
 [messages.measured-make-front-view]
 source = "Make the { $view } view the front"
@@ -8315,6 +8327,14 @@ translation = "Vệt chuyển động trên hoạt ảnh"
 source = "Nothing new to find right now."
 translation = "Hiện chưa có gì mới để khám phá."
 
+[messages.news-pack-cards-body]
+source = "The packs page shows each pack as a card with a big cover and a bar of what it holds, kind by kind. A pack shows its status only while it isn’t ready, and the filters fit on one row, behind Filters on a phone."
+translation = "Trang gói hiển thị mỗi gói thành một thẻ có ảnh bìa lớn và thanh cho biết bên trong có gì, theo từng loại. Gói chỉ hiện trạng thái khi chưa sẵn sàng, và bộ lọc nằm gọn trên một hàng, sau nút Bộ lọc trên điện thoại."
+
+[messages.news-pack-cards-title]
+source = "Packs as cards"
+translation = "Gói dạng thẻ"
+
 [messages.news-pack-covers-body]
 source = "A pack that comes with previews or screenshots uses them as its cover, stepping through them while the pointer is over it on the packs list, and on its panel."
 translation = "Gói đi kèm ảnh xem trước hoặc ảnh chụp màn hình sẽ dùng chúng làm ảnh bìa, lần lượt chuyển qua từng ảnh khi con trỏ nằm trên gói trong danh sách gói, và cả trong bảng của gói."
@@ -8362,6 +8382,14 @@ translation = """
 
 # reference quicky-title
 Quicky"""
+
+[messages.news-quiet-tags-body]
+source = "The sidebar leaves out a tag every result already has, like sfx while you look at sounds; one you picked stays. Above the grid, clips stacked on their file’s tile are counted apart from supporting files."
+translation = "Thanh bên bỏ qua thẻ mà mọi kết quả đều đã có, như sfx khi bạn xem âm thanh; thẻ bạn đã chọn vẫn giữ lại. Phía trên lưới, các clip xếp chồng trên ô của tệp được đếm riêng với tệp hỗ trợ."
+
+[messages.news-quiet-tags-title]
+source = "Only tags that narrow things down"
+translation = "Chỉ những thẻ giúp thu hẹp"
 
 [messages.news-seen-lately]
 source = "Seen lately"
@@ -8544,10 +8572,6 @@ translation = "{ $count } tài nguyên"
 source = "{ $count } files failed their last integrity check."
 translation = "{ $count } tệp không qua được lần kiểm tra toàn vẹn gần nhất."
 
-[messages.packs-browse]
-source = "Browse"
-translation = "Duyệt"
-
 [messages.packs-browse-named]
 source = "Browse { $name }"
 translation = "Duyệt { $name }"
@@ -8604,6 +8628,14 @@ translation = "Không thể tải thông tin cửa hàng của gói: { $error }"
 source = "Couldn't save store details: { $error }"
 translation = "Không thể lưu thông tin cửa hàng: { $error }"
 
+[messages.packs-count]
+source = """
+{ $count ->
+        [one] { $count } pack
+       *[other] { $count } packs
+    }"""
+translation = "{ $count } gói"
+
 [messages.packs-credits]
 source = "Download credits"
 translation = "Tải xuống phần ghi công"
@@ -8647,6 +8679,10 @@ translation = '{ "" }'
 [messages.packs-from-before]
 source = "From"
 translation = "Từ"
+
+[messages.packs-kind-any]
+source = "Any kind"
+translation = "Mọi loại"
 
 [messages.packs-license]
 source = "License: { $license }"

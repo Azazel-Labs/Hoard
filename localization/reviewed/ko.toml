@@ -1677,6 +1677,18 @@ source = """
     }"""
 translation = "에셋 { $assets }개에 태그 { $count }개를 추가했습니다"
 
+[messages.app-takes-stacked]
+source = """
+{ $count } more { $count ->
+        [one] clip
+       *[other] clips
+    } stacked on their files"""
+translation = "파일에 묶인 다른 클립: { $count }"
+
+[messages.app-takes-title]
+source = "A file holding many animation clips shows as one tile, which says how many there are. Show lists every clip on its own; searching for a clip’s name finds it either way."
+translation = "애니메이션 클립이 많은 파일은 개수를 알려 주는 타일 하나로 보입니다. 보기를 누르면 클립마다 따로 나열하며, 클립 이름으로 검색하면 어느 쪽이든 찾을 수 있습니다."
+
 [messages.app-tempo]
 source = "BPM"
 translation = "BPM"
@@ -7529,8 +7541,8 @@ source = "The front"
 translation = "정면"
 
 [messages.measured-make-front]
-source = "This is the front"
-translation = "이쪽이 정면"
+source = "Make this the front"
+translation = "이쪽을 정면으로"
 
 [messages.measured-make-front-view]
 source = "Make the { $view } view the front"
@@ -8309,6 +8321,14 @@ translation = "애니메이션의 움직임 궤적"
 source = "Nothing new to find right now."
 translation = "지금은 새로운 항목이 없습니다."
 
+[messages.news-pack-cards-body]
+source = "The packs page shows each pack as a card with a big cover and a bar of what it holds, kind by kind. A pack shows its status only while it isn’t ready, and the filters fit on one row, behind Filters on a phone."
+translation = "팩 페이지는 각 팩을 큰 표지와 종류별 구성 막대가 있는 카드로 보여 줍니다. 팩 상태는 준비되지 않았을 때만 표시되고, 필터는 한 줄에 들어갑니다(휴대폰에서는 필터 버튼 안)."
+
+[messages.news-pack-cards-title]
+source = "Packs as cards"
+translation = "카드로 보는 팩"
+
 [messages.news-pack-covers-body]
 source = "A pack that comes with previews or screenshots uses them as its cover, stepping through them while the pointer is over it on the packs list, and on its panel."
 translation = "미리보기나 스크린샷이 들어 있는 팩은 이를 표지로 쓰며, 팩 목록에서 포인터를 올려 두는 동안과 팩 패널에서 차례로 넘겨 보여 줍니다."
@@ -8356,6 +8376,14 @@ translation = """
 
 # reference quicky-title
 Quicky"""
+
+[messages.news-quiet-tags-body]
+source = "The sidebar leaves out a tag every result already has, like sfx while you look at sounds; one you picked stays. Above the grid, clips stacked on their file’s tile are counted apart from supporting files."
+translation = "사이드바는 모든 결과에 이미 있는 태그(사운드를 볼 때의 sfx 등)를 빼고 보여 줍니다. 직접 고른 태그는 남습니다. 그리드 위에서는 파일 타일에 묶인 클립을 보조 파일과 따로 셉니다."
+
+[messages.news-quiet-tags-title]
+source = "Only tags that narrow things down"
+translation = "범위를 좁혀 주는 태그만"
 
 [messages.news-seen-lately]
 source = "Seen lately"
@@ -8538,10 +8566,6 @@ translation = "에셋 { $count }개"
 source = "{ $count } files failed their last integrity check."
 translation = "파일 { $count }개가 마지막 무결성 검사에서 실패했습니다."
 
-[messages.packs-browse]
-source = "Browse"
-translation = "둘러보기"
-
 [messages.packs-browse-named]
 source = "Browse { $name }"
 translation = "{ $name } 둘러보기"
@@ -8598,6 +8622,14 @@ translation = "팩의 스토어 정보를 불러오지 못했습니다: { $error
 source = "Couldn't save store details: { $error }"
 translation = "스토어 정보를 저장하지 못했습니다: { $error }"
 
+[messages.packs-count]
+source = """
+{ $count ->
+        [one] { $count } pack
+       *[other] { $count } packs
+    }"""
+translation = "팩 { $count }개"
+
 [messages.packs-credits]
 source = "Download credits"
 translation = "크레디트 다운로드"
@@ -8641,6 +8673,10 @@ translation = '{ "" }'
 [messages.packs-from-before]
 source = "From"
 translation = "출처:"
+
+[messages.packs-kind-any]
+source = "Any kind"
+translation = "모든 종류"
 
 [messages.packs-license]
 source = "License: { $license }"

@@ -450,7 +450,7 @@ pub(super) fn search_facts(
     };
     // Browsing, a file's later takes go with its first.
     let hidden = if s.find.is_none() { SUPPORTS | LATER } else { SUPPORTS };
-    let (mut found, mut supporting_hidden) = (Vec::new(), 0);
+    let (mut found, mut supporting_hidden, mut takes_hidden) = (Vec::new(), 0, 0);
     let mut kinds = vec![0_i64; facts.kinds.len()];
     for row in candidates {
         let at = row as usize;
@@ -464,9 +464,13 @@ pub(super) fn search_facts(
             continue;
         }
         let of_kind = kind.as_ref().is_none_or(|ks| ks.contains(&k));
-        // Kinds count every kind; the rest only the kind asked for. Supporting files count only as hidden ones.
+        // Kinds count every kind; the rest only the kind asked for. What's hidden counts only as hidden.
         if s.hide_supporting && flags & hidden != 0 {
-            supporting_hidden += i64::from(of_kind);
+            if flags & SUPPORTS != 0 {
+                supporting_hidden += i64::from(of_kind);
+            } else {
+                takes_hidden += i64::from(of_kind);
+            }
             continue;
         }
         if of_kind {
@@ -476,5 +480,8 @@ pub(super) fn search_facts(
     }
     let kinds = facts.kinds.iter().cloned().zip(kinds).filter(|(_, n)| *n > 0).collect();
     let total = found.len() as i64;
-    Ok((found, Counts { total, supporting_hidden, kinds: kind_facets(kinds), folders: Vec::new(), tags: None }))
+    Ok((
+        found,
+        Counts { total, supporting_hidden, takes_hidden, kinds: kind_facets(kinds), folders: Vec::new(), tags: None },
+    ))
 }

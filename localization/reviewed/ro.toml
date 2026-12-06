@@ -1776,6 +1776,18 @@ translation = """
             }
     }"""
 
+[messages.app-takes-stacked]
+source = """
+{ $count } more { $count ->
+        [one] clip
+       *[other] clips
+    } stacked on their files"""
+translation = "Alte clipuri strânse pe fișierele lor: { $count }"
+
+[messages.app-takes-title]
+source = "A file holding many animation clips shows as one tile, which says how many there are. Show lists every clip on its own; searching for a clip’s name finds it either way."
+translation = "Un fișier cu multe clipuri de animație apare ca o singură piesă care spune câte sunt. Afișează listează fiecare clip separat; căutarea numelui unui clip îl găsește oricum."
+
 [messages.app-tempo]
 source = "BPM"
 translation = "BPM"
@@ -7826,8 +7838,8 @@ source = "The front"
 translation = "Fața"
 
 [messages.measured-make-front]
-source = "This is the front"
-translation = "Aceasta este fața"
+source = "Make this the front"
+translation = "Fă din aceasta fața"
 
 [messages.measured-make-front-view]
 source = "Make the { $view } view the front"
@@ -8649,6 +8661,14 @@ translation = "Urme de mișcare pe animații"
 source = "Nothing new to find right now."
 translation = "Nimic nou de descoperit deocamdată."
 
+[messages.news-pack-cards-body]
+source = "The packs page shows each pack as a card with a big cover and a bar of what it holds, kind by kind. A pack shows its status only while it isn’t ready, and the filters fit on one row, behind Filters on a phone."
+translation = "Pagina de pachete arată fiecare pachet ca o fișă cu o copertă mare și o bară cu ce conține, tip cu tip. Un pachet își arată starea doar cât timp nu e gata, iar filtrele încap pe un rând, în spatele butonului Filtre pe telefon."
+
+[messages.news-pack-cards-title]
+source = "Packs as cards"
+translation = "Pachete ca fișe"
+
 [messages.news-pack-covers-body]
 source = "A pack that comes with previews or screenshots uses them as its cover, stepping through them while the pointer is over it on the packs list, and on its panel."
 translation = "Un pachet care vine cu previzualizări sau capturi de ecran le folosește drept copertă și trece de la una la alta cât timp cursorul e deasupra lui în lista de pachete, precum și în panoul său."
@@ -8697,6 +8717,14 @@ translation = """
 
 # reference quicky-title
 Quicky"""
+
+[messages.news-quiet-tags-body]
+source = "The sidebar leaves out a tag every result already has, like sfx while you look at sounds; one you picked stays. Above the grid, clips stacked on their file’s tile are counted apart from supporting files."
+translation = "Bara laterală omite o etichetă pe care o au deja toate rezultatele, cum ar fi sfx când te uiți la sunete; cea aleasă de tine rămâne. Deasupra grilei, clipurile strânse pe piesa fișierului lor sunt numărate separat de fișierele auxiliare."
+
+[messages.news-quiet-tags-title]
+source = "Only tags that narrow things down"
+translation = "Doar etichetele care restrâng"
 
 [messages.news-seen-lately]
 source = "Seen lately"
@@ -8896,10 +8924,6 @@ translation = """
        *[other] { $count } de fișiere nu au trecut ultima verificare a integrității.
     }"""
 
-[messages.packs-browse]
-source = "Browse"
-translation = "Răsfoiți"
-
 [messages.packs-browse-named]
 source = "Browse { $name }"
 translation = "Răsfoiți { $name }"
@@ -8956,6 +8980,19 @@ translation = "Detaliile de magazin ale pachetului nu au putut fi încărcate: {
 source = "Couldn't save store details: { $error }"
 translation = "Detaliile de magazin nu au putut fi salvate: { $error }"
 
+[messages.packs-count]
+source = """
+{ $count ->
+        [one] { $count } pack
+       *[other] { $count } packs
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } pachet
+        [few] { $count } pachete
+       *[other] { $count } de pachete
+    }"""
+
 [messages.packs-credits]
 source = "Download credits"
 translation = "Descărcați creditele"
@@ -8999,6 +9036,10 @@ translation = '{ "" }'
 [messages.packs-from-before]
 source = "From"
 translation = "De pe"
+
+[messages.packs-kind-any]
+source = "Any kind"
+translation = "Orice tip"
 
 [messages.packs-license]
 source = "License: { $license }"

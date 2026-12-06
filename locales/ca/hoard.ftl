@@ -763,6 +763,8 @@ app-supporting-hidden =
         [one] { $count } fitxer auxiliar amagat
        *[other] { $count } fitxers auxiliars amagats
     }
+app-takes-stacked = Més clips apilats als seus fitxers: { $count }
+app-takes-title = Un fitxer amb molts clips d'animació es mostra com una sola fitxa que diu quants n'hi ha. Mostra'ls llista cada clip per separat; si cerques el nom d'un clip, el trobes igualment.
 app-supporting-show = Mostra
 app-supporting-shown = S'inclouen els fitxers auxiliars
 app-supporting-hide = Amaga
@@ -1400,7 +1402,6 @@ packs-assets =
        *[other] { $count } recursos
     }
 packs-updated = Última actualització: { $date }
-packs-browse = Explora
 packs-collection-download = Baixa (.zip)
 packs-collection-credits = Crèdits
 packs-collection-credits-title = Qui ha fet els paquets d'on provenen aquests recursos, les seves llicències i les línies de crèdit que demanen
@@ -1419,6 +1420,12 @@ packs-sort-count = Nombre de recursos
 packs-sort-smallest = Primer els més petits
 packs-sort-fewest = Primer els que tenen menys recursos
 packs-with-kind = Paquets amb
+packs-kind-any = Qualsevol tipus
+packs-count =
+    { $count ->
+        [one] { $count } paquet
+       *[other] { $count } paquets
+    }
 packs-state = Estat
 packs-state-any = Qualsevol estat
 packs-state-working = En curs
@@ -1821,7 +1828,7 @@ measured-front-saved = Davant desat. Les vistes giren per coincidir.
 measured-alt = El model des de sis direccions sobre una quadrícula mètrica: 3/4, davant, dreta, darrere, esquerra i a dalt
 measured-failed = No s'han pogut dibuixar les vistes mesurades d'aquest model.
 measured-is-front = El davant
-measured-make-front = Aquest és el davant
+measured-make-front = Fes que sigui el davant
 measured-piece = Peça
 measured-whole-file = Tot el fitxer
 asset-palette = Colors de la imatge
@@ -4057,6 +4064,10 @@ unreal-browser-link = Enllaç de baixada del ZIP d’Epic
 unreal-browser-help = Si Epic demana una comprovació al navegador, copia l’enllaç de baixada del ZIP de Linux del seu web. L’enllaç no es desa.
 news-measured-views-title = { measured-heading }
 news-measured-views-body = La pàgina d’un model el mostra des de sis costats sobre una quadrícula mètrica, amb la mida, un material i un pes estimats, i un botó sota cada vista per fer d’aquell costat el davant. Els agents reben la mateixa imatge per MCP.
+news-pack-cards-title = Paquets com a targetes
+news-pack-cards-body = La pàgina de paquets mostra cada paquet com una targeta amb una portada gran i una barra del que conté, tipus per tipus. Un paquet només mostra el seu estat mentre no està llest, i els filtres caben en una fila, darrere de Filtres en un telèfon.
+news-quiet-tags-title = Només les etiquetes que acoten
+news-quiet-tags-body = La barra lateral omet una etiqueta que ja tenen tots els resultats, com sfx mentre mires sons; la que hagis triat es queda. Sobre la graella, els clips apilats a la fitxa del seu fitxer es compten a part dels fitxers de suport.
 news-tidier-title = Una pantalla més endreçada
 news-tidier-body = La barra superior, el peu dels detalls d'un recurs i la barra dels recursos triats caben cadascuna en una fila, amb la resta sota ⋯. Les previsualitzacions s'obren amb la miniatura del recurs en lloc d'una caixa buida.
 news-take-stacks-title = Els clips d'un fitxer en una sola fitxa

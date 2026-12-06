@@ -18,6 +18,9 @@ interface Data {
   index: DemoIndex
   supporting: Set<string>
   byId: Map<string, DemoAsset>
+  /** A file's clips after its first by path, which browsing stacks on the first's tile (`LATER_TAKE` in the server's
+   *  search). Recordings list them among the supporting files; they're told apart here. */
+  laterTakes: Set<string>
 }
 
 let loading: Promise<Data> | null = null
@@ -34,7 +37,19 @@ function data(): Promise<Data> {
       // The one without a query wins: it's the plainest answer.
       if (!byPath.has(path) || key === path) byPath.set(path, key)
     }
-    return { manifest, byPath, index, supporting: new Set(index.supporting), byId: new Map(index.assets.map((a) => [a.id, a])) }
+    // A search lists a take with how many its file has, at `<file>@<take>.glb`: its file is the path before the `@`.
+    const fileOf = (a: DemoAsset) => (a.takes ?? 0) >= 2 && a.path.includes('@') ? `${a.pack_id}/${a.path.slice(0, a.path.lastIndexOf('@'))}` : null
+    const firstTake = new Map<string, DemoAsset>()
+    for (const a of index.assets) {
+      const file = fileOf(a)
+      if (!file) continue
+      const first = firstTake.get(file)
+      if (!first || a.path < first.path) firstTake.set(file, a)
+    }
+    const laterTakes = new Set(index.assets.filter((a) => fileOf(a) && firstTake.get(fileOf(a)!) !== a).map((a) => a.id))
+    return {
+      manifest, byPath, index, supporting: new Set(index.supporting), byId: new Map(index.assets.map((a) => [a.id, a])), laterTakes,
+    }
   })().catch((e) => {
     loading = null
     throw e
@@ -220,7 +235,7 @@ function facet(counts: Map<string, number>): { value: string; count: number }[] 
 }
 
 function search(d: Data, p: URLSearchParams) {
-  const empty = { items: [], total: 0, kinds: [], tags: [], supporting_hidden: 0 }
+  const empty = { items: [], total: 0, kinds: [], tags: [], supporting_hidden: 0, takes_hidden: 0 }
   // Nothing in the demo is archived, in a collection or project, a favorite, or a sound made into the microphone.
   for (const k of ['collection', 'project', 'archived', 'favorites', 'imitation']) if (p.get(k) && p.get(k) !== 'false') return empty
   const limit = Math.min(Number(p.get('limit') ?? 60) || 60, 500)
@@ -252,6 +267,7 @@ function search(d: Data, p: URLSearchParams) {
   const folders = new Map<string, number>()
   const found: DemoAsset[] = []
   let hidden = 0
+  let takesHidden = 0
   for (const a of pool) {
     if (pack && a.pack_id !== pack) continue
     if (tags.some((t) => !a.tags.some((x) => x.tag === t || x.tag.startsWith(`${t}/`)))) continue
@@ -278,14 +294,18 @@ function search(d: Data, p: URLSearchParams) {
       score.set(a.id, s)
     }
     const ofKind = !asked.length || asked.includes(a.kind)
-    const supports = hide && d.supporting.has(a.id)
+    // Browsing stacks a file's clips on its first; words find each.
+    const later = d.laterTakes.has(a.id)
+    const stacked = hide && later && !groups.length
+    const supports = stacked || (hide && !later && d.supporting.has(a.id))
     const slash = browsing ? rest.indexOf('/') : -1
     if (slash >= 0) {
       if (ofKind && !supports) folders.set(rest.slice(0, slash), (folders.get(rest.slice(0, slash)) ?? 0) + 1)
       continue
     }
     if (supports) {
-      if (ofKind) hidden++
+      if (ofKind && stacked) takesHidden++
+      else if (ofKind) hidden++
       continue
     }
     kinds.set(a.kind, (kinds.get(a.kind) ?? 0) + 1)
@@ -313,6 +333,7 @@ function search(d: Data, p: URLSearchParams) {
     kinds: facet(kinds),
     tags: facet(tagCounts).slice(0, 60),
     supporting_hidden: hidden,
+    takes_hidden: takesHidden,
     ...(browsing && { folders: [...folders].map(([value, count]) => ({ value, count })).sort((a, b) => collator.compare(a.value, b.value)) }),
   }
 }

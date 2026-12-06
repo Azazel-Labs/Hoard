@@ -33,6 +33,8 @@ function demoNote(): Plugin {
         background: #1d2230ee; color: #e8eaf0; box-shadow: 0 4px 18px #0005; }
       .demo-note a { color: #ffd479; }
       .demo-note button { border: 0; background: none; color: inherit; font: inherit; font-size: 1rem; line-height: 1; cursor: pointer; padding: 0 0.3rem; }
+      /* On a phone an asset's details and the selection bar take the foot of the screen, with their buttons in it. */
+      @media (max-width: 900px) { body:has(.detail, .selbar) .demo-note { display: none; } }
     </style>
     <div id="app"></div>`
   return {

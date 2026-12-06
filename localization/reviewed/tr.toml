@@ -1704,6 +1704,18 @@ translation = """
             }
     }"""
 
+[messages.app-takes-stacked]
+source = """
+{ $count } more { $count ->
+        [one] clip
+       *[other] clips
+    } stacked on their files"""
+translation = "Dosyalarında üst üste duran diğer klipler: { $count }"
+
+[messages.app-takes-title]
+source = "A file holding many animation clips shows as one tile, which says how many there are. Show lists every clip on its own; searching for a clip’s name finds it either way."
+translation = "Çok sayıda animasyon klibi içeren bir dosya, kaç klip olduğunu söyleyen tek bir kutucuk olarak görünür. Göster her klibi ayrı listeler; bir klibin adını aramak onu her durumda bulur."
+
 [messages.app-tempo]
 source = "BPM"
 translation = "BPM"
@@ -7577,8 +7589,8 @@ source = "The front"
 translation = "Ön"
 
 [messages.measured-make-front]
-source = "This is the front"
-translation = "Ön burası"
+source = "Make this the front"
+translation = "Burayı ön yap"
 
 [messages.measured-make-front-view]
 source = "Make the { $view } view the front"
@@ -8359,6 +8371,14 @@ translation = "Animasyonlarda hareket izleri"
 source = "Nothing new to find right now."
 translation = "Şu an keşfedilecek yeni bir şey yok."
 
+[messages.news-pack-cards-body]
+source = "The packs page shows each pack as a card with a big cover and a bar of what it holds, kind by kind. A pack shows its status only while it isn’t ready, and the filters fit on one row, behind Filters on a phone."
+translation = "Paketler sayfası her paketi büyük bir kapak ve içeriğini tür tür gösteren bir çubukla kart olarak gösterir. Bir paket durumunu yalnızca hazır değilken gösterir ve filtreler tek satıra sığar; telefonda Filtreler düğmesinin arkasındadır."
+
+[messages.news-pack-cards-title]
+source = "Packs as cards"
+translation = "Kart olarak paketler"
+
 [messages.news-pack-covers-body]
 source = "A pack that comes with previews or screenshots uses them as its cover, stepping through them while the pointer is over it on the packs list, and on its panel."
 translation = "Önizleme veya ekran görüntüsüyle gelen bir paket bunları kapak olarak kullanır; paket listesinde işaretçi üzerindeyken ve kendi panelinde birinden diğerine geçer."
@@ -8406,6 +8426,14 @@ translation = """
 
 # reference quicky-title
 Quicky"""
+
+[messages.news-quiet-tags-body]
+source = "The sidebar leaves out a tag every result already has, like sfx while you look at sounds; one you picked stays. Above the grid, clips stacked on their file’s tile are counted apart from supporting files."
+translation = "Kenar çubuğu, sonuçların hepsinde zaten olan bir etiketi (sesler arasında gezerken sfx gibi) göstermez; seçtiğiniz etiket kalır. Izgaranın üstünde, dosyalarının kutucuğunda üst üste duran klipler yardımcı dosyalardan ayrı sayılır."
+
+[messages.news-quiet-tags-title]
+source = "Only tags that narrow things down"
+translation = "Yalnızca daraltan etiketler"
 
 [messages.news-seen-lately]
 source = "Seen lately"
@@ -8589,10 +8617,6 @@ translation = "{ $count } varlık"
 source = "{ $count } files failed their last integrity check."
 translation = "{ $count } dosya son bütünlük denetiminden geçemedi."
 
-[messages.packs-browse]
-source = "Browse"
-translation = "Göz at"
-
 [messages.packs-browse-named]
 source = "Browse { $name }"
 translation = "Göz at: { $name }"
@@ -8649,6 +8673,14 @@ translation = "Paketin mağaza ayrıntıları yüklenemedi: { $error }"
 source = "Couldn't save store details: { $error }"
 translation = "Mağaza ayrıntıları kaydedilemedi: { $error }"
 
+[messages.packs-count]
+source = """
+{ $count ->
+        [one] { $count } pack
+       *[other] { $count } packs
+    }"""
+translation = "{ $count } paket"
+
 [messages.packs-credits]
 source = "Download credits"
 translation = "Emeği geçenleri indir"
@@ -8692,6 +8724,10 @@ translation = '{ "" }'
 [messages.packs-from-before]
 source = "From"
 translation = "Kaynak:"
+
+[messages.packs-kind-any]
+source = "Any kind"
+translation = "Her tür"
 
 [messages.packs-license]
 source = "License: { $license }"

@@ -682,7 +682,7 @@ onBeforeUnmount(() => unswipe())
       </button>
     </div>
 
-    <MeasuredViews v-if="isModel" :asset="asset" :editor="editor" :save="patch" @updated="(a) => emit('updated', a)" />
+    <MeasuredViews v-if="isModel && asset.kind !== 'animation'":asset="asset" :editor="editor" :save="patch" @updated="(a) => emit('updated', a)" />
     </div>
 
     <div class="infocol">

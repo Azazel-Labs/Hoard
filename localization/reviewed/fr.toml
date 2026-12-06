@@ -1752,6 +1752,18 @@ translation = """
             }
     }"""
 
+[messages.app-takes-stacked]
+source = """
+{ $count } more { $count ->
+        [one] clip
+       *[other] clips
+    } stacked on their files"""
+translation = "Autres clips empilés sur leur fichier : { $count }"
+
+[messages.app-takes-title]
+source = "A file holding many animation clips shows as one tile, which says how many there are. Show lists every clip on its own; searching for a clip’s name finds it either way."
+translation = "Un fichier contenant de nombreux clips d’animation s’affiche sous une seule tuile qui indique leur nombre. Afficher liste chaque clip à part ; chercher le nom d’un clip le trouve de toute façon."
+
 [messages.app-tempo]
 source = "BPM"
 translation = "BPM"
@@ -7738,8 +7750,8 @@ source = "The front"
 translation = "L’avant"
 
 [messages.measured-make-front]
-source = "This is the front"
-translation = "C’est l’avant"
+source = "Make this the front"
+translation = "En faire l’avant"
 
 [messages.measured-make-front-view]
 source = "Make the { $view } view the front"
@@ -8539,6 +8551,14 @@ translation = "Trajectoires sur les animations"
 source = "Nothing new to find right now."
 translation = "Rien de nouveau à découvrir pour l’instant."
 
+[messages.news-pack-cards-body]
+source = "The packs page shows each pack as a card with a big cover and a bar of what it holds, kind by kind. A pack shows its status only while it isn’t ready, and the filters fit on one row, behind Filters on a phone."
+translation = "La page des packs montre chaque pack sous forme de carte avec une grande couverture et une barre de ce qu’il contient, type par type. Un pack n’affiche son état que tant qu’il n’est pas prêt, et les filtres tiennent sur une ligne, derrière Filtres sur un téléphone."
+
+[messages.news-pack-cards-title]
+source = "Packs as cards"
+translation = "Les packs en cartes"
+
 [messages.news-pack-covers-body]
 source = "A pack that comes with previews or screenshots uses them as its cover, stepping through them while the pointer is over it on the packs list, and on its panel."
 translation = "Un pack livré avec des aperçus ou des captures d’écran s’en sert comme couverture et les fait défiler quand le pointeur le survole dans la liste des packs, ainsi que dans son panneau."
@@ -8586,6 +8606,14 @@ translation = """
 
 # reference quicky-title
 Quicky"""
+
+[messages.news-quiet-tags-body]
+source = "The sidebar leaves out a tag every result already has, like sfx while you look at sounds; one you picked stays. Above the grid, clips stacked on their file’s tile are counted apart from supporting files."
+translation = "La barre latérale omet une étiquette que tous les résultats ont déjà, comme sfx quand vous parcourez des sons ; celle que vous avez choisie reste. Au-dessus de la grille, les clips empilés sur la tuile de leur fichier sont comptés à part des fichiers annexes."
+
+[messages.news-quiet-tags-title]
+source = "Only tags that narrow things down"
+translation = "Seulement les étiquettes qui affinent"
 
 [messages.news-seen-lately]
 source = "Seen lately"
@@ -8777,10 +8805,6 @@ translation = """
 source = "{ $count } files failed their last integrity check."
 translation = "{ $count } fichiers ont échoué à leur dernière vérification d’intégrité."
 
-[messages.packs-browse]
-source = "Browse"
-translation = "Parcourir"
-
 [messages.packs-browse-named]
 source = "Browse { $name }"
 translation = "Parcourir { $name }"
@@ -8837,6 +8861,18 @@ translation = "Impossible de charger les informations de boutique du pack : { $
 source = "Couldn't save store details: { $error }"
 translation = "Impossible d’enregistrer les informations de boutique : { $error }"
 
+[messages.packs-count]
+source = """
+{ $count ->
+        [one] { $count } pack
+       *[other] { $count } packs
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } pack
+       *[other] { $count } packs
+    }"""
+
 [messages.packs-credits]
 source = "Download credits"
 translation = "Télécharger les crédits"
@@ -8880,6 +8916,10 @@ translation = '{ "" }'
 [messages.packs-from-before]
 source = "From"
 translation = "Source :"
+
+[messages.packs-kind-any]
+source = "Any kind"
+translation = "Tous les types"
 
 [messages.packs-license]
 source = "License: { $license }"

@@ -1677,6 +1677,18 @@ source = """
     }"""
 translation = "{ $assets } 件のアセットに { $count } 個のタグを追加しました"
 
+[messages.app-takes-stacked]
+source = """
+{ $count } more { $count ->
+        [one] clip
+       *[other] clips
+    } stacked on their files"""
+translation = "ファイルにまとめたほかのクリップ: { $count }"
+
+[messages.app-takes-title]
+source = "A file holding many animation clips shows as one tile, which says how many there are. Show lists every clip on its own; searching for a clip’s name finds it either way."
+translation = "アニメーションクリップが多いファイルは、その数を示す 1 枚のタイルとして表示されます。「表示」で各クリップを個別に一覧できます。クリップ名で検索すればどちらでも見つかります。"
+
 [messages.app-tempo]
 source = "BPM"
 translation = "BPM"
@@ -7549,8 +7561,8 @@ source = "The front"
 translation = "正面"
 
 [messages.measured-make-front]
-source = "This is the front"
-translation = "これが正面"
+source = "Make this the front"
+translation = "ここを正面にする"
 
 [messages.measured-make-front-view]
 source = "Make the { $view } view the front"
@@ -8329,6 +8341,14 @@ translation = "アニメーションの軌跡"
 source = "Nothing new to find right now."
 translation = "今のところ新着はありません。"
 
+[messages.news-pack-cards-body]
+source = "The packs page shows each pack as a card with a big cover and a bar of what it holds, kind by kind. A pack shows its status only while it isn’t ready, and the filters fit on one row, behind Filters on a phone."
+translation = "パックのページでは、各パックを大きなカバーと中身を種類ごとに示すバー付きのカードで表示します。状態は準備ができていない間だけ表示され、フィルターは 1 行に収まります（スマートフォンでは「フィルター」の中）。"
+
+[messages.news-pack-cards-title]
+source = "Packs as cards"
+translation = "パックをカードで"
+
 [messages.news-pack-covers-body]
 source = "A pack that comes with previews or screenshots uses them as its cover, stepping through them while the pointer is over it on the packs list, and on its panel."
 translation = "プレビューやスクリーンショットが付いたパックは、それを表紙として使い、パック一覧でポインターを重ねている間とパックのパネルで順に切り替えて表示します。"
@@ -8376,6 +8396,14 @@ translation = """
 
 # reference quicky-title
 Quicky"""
+
+[messages.news-quiet-tags-body]
+source = "The sidebar leaves out a tag every result already has, like sfx while you look at sounds; one you picked stays. Above the grid, clips stacked on their file’s tile are counted apart from supporting files."
+translation = "サイドバーは、すべての結果がすでに持っているタグ（サウンドを見ているときの sfx など）を省きます。選んだタグは残ります。グリッドの上では、ファイルのタイルにまとめたクリップをサポートファイルとは別に数えます。"
+
+[messages.news-quiet-tags-title]
+source = "Only tags that narrow things down"
+translation = "絞り込めるタグだけ"
 
 [messages.news-seen-lately]
 source = "Seen lately"
@@ -8558,10 +8586,6 @@ translation = "{ $count } 件のアセット"
 source = "{ $count } files failed their last integrity check."
 translation = "{ $count } 個のファイルが前回の整合性チェックに失敗しました。"
 
-[messages.packs-browse]
-source = "Browse"
-translation = "閲覧"
-
 [messages.packs-browse-named]
 source = "Browse { $name }"
 translation = "{ $name } を閲覧"
@@ -8618,6 +8642,14 @@ translation = "パックのストア情報を読み込めませんでした: { $
 source = "Couldn't save store details: { $error }"
 translation = "ストア情報を保存できませんでした: { $error }"
 
+[messages.packs-count]
+source = """
+{ $count ->
+        [one] { $count } pack
+       *[other] { $count } packs
+    }"""
+translation = "{ $count } 個のパック"
+
 [messages.packs-credits]
 source = "Download credits"
 translation = "クレジットをダウンロード"
@@ -8661,6 +8693,10 @@ translation = '{ "" }'
 [messages.packs-from-before]
 source = "From"
 translation = "入手元:"
+
+[messages.packs-kind-any]
+source = "Any kind"
+translation = "すべての種類"
 
 [messages.packs-license]
 source = "License: { $license }"

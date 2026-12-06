@@ -763,6 +763,8 @@ app-supporting-hidden =
         [one] { $count } ficheiro de apoio oculto
        *[other] { $count } ficheiros de apoio ocultos
     }
+app-takes-stacked = Mais clipes empilhados nos seus ficheiros: { $count }
+app-takes-title = Um ficheiro com muitos clipes de animação aparece como um só mosaico que diz quantos são. Mostrar lista cada clipe em separado; pesquisar o nome de um clipe encontra-o de qualquer forma.
 app-supporting-show = Mostrar
 app-supporting-shown = A incluir ficheiros de apoio
 app-supporting-hide = Ocultar
@@ -1400,7 +1402,6 @@ packs-assets =
        *[other] { $count } recursos
     }
 packs-updated = Atualizado a { $date }
-packs-browse = Explorar
 packs-collection-download = Transferir (.zip)
 packs-collection-credits = Créditos
 packs-collection-credits-title = Quem fez os pacotes de onde vêm estes recursos, as licenças e as linhas de crédito que pedem
@@ -1419,6 +1420,12 @@ packs-sort-count = Número de recursos
 packs-sort-smallest = Menores primeiro
 packs-sort-fewest = Menos recursos primeiro
 packs-with-kind = Pacotes com
+packs-kind-any = Qualquer tipo
+packs-count =
+    { $count ->
+        [one] { $count } pacote
+       *[other] { $count } pacotes
+    }
 packs-state = Estado
 packs-state-any = Qualquer estado
 packs-state-working = Em curso
@@ -1821,7 +1828,7 @@ measured-front-saved = Frente guardada. As vistas rodam para acompanhar.
 measured-alt = O modelo de seis direções sobre uma grelha métrica: 3/4, frente, direita, trás, esquerda e de cima
 measured-failed = Não foi possível desenhar as vistas medidas deste modelo.
 measured-is-front = A frente
-measured-make-front = Esta é a frente
+measured-make-front = Tornar esta a frente
 measured-piece = Peça
 measured-whole-file = O ficheiro inteiro
 asset-palette = Cores na imagem
@@ -4062,6 +4069,10 @@ unreal-browser-link = Ligação de transferência do ZIP da Epic
 unreal-browser-help = Se a Epic exigir uma verificação no navegador, copie a ligação de transferência do ZIP para Linux no respetivo site. A ligação não é guardada.
 news-measured-views-title = { measured-heading }
 news-measured-views-body = A página de um modelo mostra-o de seis lados sobre uma grelha métrica, com o tamanho, um material e um peso estimados e, sob cada vista, um botão que torna esse lado a frente. Os agentes recebem a mesma imagem por MCP.
+news-pack-cards-title = Pacotes como cartões
+news-pack-cards-body = A página de pacotes mostra cada pacote como um cartão com uma capa grande e uma barra do que contém, tipo a tipo. Um pacote só mostra o seu estado enquanto não está pronto, e os filtros cabem numa linha, atrás de Filtros no telemóvel.
+news-quiet-tags-title = Só etiquetas que filtram de facto
+news-quiet-tags-body = A barra lateral omite uma etiqueta que todos os resultados já têm, como sfx enquanto vê sons; a que escolheu fica. Acima da grelha, os clipes empilhados no mosaico do seu ficheiro são contados à parte dos ficheiros de apoio.
 news-tidier-title = Um ecrã mais arrumado
 news-tidier-body = A barra superior, o fundo dos detalhes de um recurso e a barra dos recursos escolhidos cabem cada um numa linha, com o resto em ⋯. As pré-visualizações abrem com a miniatura do recurso em vez de uma caixa vazia.
 news-take-stacks-title = Os clipes de um ficheiro num só mosaico

@@ -248,7 +248,7 @@ const sizeOf = (p: Piece) => `${cm(p.size_m[0])} × ${cm(p.size_m[1])} × ${cm(p
 </template>
 
 <style scoped>
-.measured dl { align-items: center; row-gap: 0.15rem; }
+.measured dl { align-items: first baseline; row-gap: 0.15rem; }
 .measured dd { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.5rem; min-width: 0; }
 .show {
   min-width: 0; padding: 0.2rem 0.4rem; margin-left: -0.4rem; border: 0; border-radius: 4px; background: none;

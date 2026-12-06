@@ -1791,6 +1791,18 @@ translation = """
             }
     }"""
 
+[messages.app-takes-stacked]
+source = """
+{ $count } more { $count ->
+        [one] clip
+       *[other] clips
+    } stacked on their files"""
+translation = "Ще кліпи, зібрані на плитках своїх файлів: { $count }"
+
+[messages.app-takes-title]
+source = "A file holding many animation clips shows as one tile, which says how many there are. Show lists every clip on its own; searching for a clip’s name finds it either way."
+translation = "Файл із багатьма анімаційними кліпами показано однією плиткою з їхньою кількістю. «Показати» виводить кожен кліп окремо; пошук за назвою кліпу знаходить його в будь-якому разі."
+
 [messages.app-tempo]
 source = "BPM"
 translation = "BPM"
@@ -7874,8 +7886,8 @@ source = "The front"
 translation = "Перед"
 
 [messages.measured-make-front]
-source = "This is the front"
-translation = "Це перед"
+source = "Make this the front"
+translation = "Зробити передом"
 
 [messages.measured-make-front-view]
 source = "Make the { $view } view the front"
@@ -8706,6 +8718,14 @@ translation = "Траєкторії руху в анімаціях"
 source = "Nothing new to find right now."
 translation = "Поки нічого нового."
 
+[messages.news-pack-cards-body]
+source = "The packs page shows each pack as a card with a big cover and a bar of what it holds, kind by kind. A pack shows its status only while it isn’t ready, and the filters fit on one row, behind Filters on a phone."
+translation = "Сторінка пакетів показує кожен пакет карткою з великою обкладинкою та смугою вмісту за видами. Пакет показує стан, лише поки він не готовий, а фільтри вміщаються в один рядок, на телефоні — за кнопкою «Фільтри»."
+
+[messages.news-pack-cards-title]
+source = "Packs as cards"
+translation = "Пакети картками"
+
 [messages.news-pack-covers-body]
 source = "A pack that comes with previews or screenshots uses them as its cover, stepping through them while the pointer is over it on the packs list, and on its panel."
 translation = "Пакет із прев’ю чи знімками екрана використовує їх як обкладинку й гортає їх, поки вказівник над ним у списку пакетів, а також на своїй панелі."
@@ -8756,6 +8776,14 @@ translation = """
 
 # reference quicky-title
 Quicky"""
+
+[messages.news-quiet-tags-body]
+source = "The sidebar leaves out a tag every result already has, like sfx while you look at sounds; one you picked stays. Above the grid, clips stacked on their file’s tile are counted apart from supporting files."
+translation = "Бічна панель не показує тег, який уже мають усі результати, як-от sfx під час перегляду звуків; вибраний вами тег лишається. Над сіткою кліпи, зібрані на плитці свого файлу, рахуються окремо від допоміжних файлів."
+
+[messages.news-quiet-tags-title]
+source = "Only tags that narrow things down"
+translation = "Лише теги, що звужують пошук"
 
 [messages.news-seen-lately]
 source = "Seen lately"
@@ -8959,10 +8987,6 @@ translation = """
        *[other] { $count } файлу не пройшли останню перевірку цілісності.
     }"""
 
-[messages.packs-browse]
-source = "Browse"
-translation = "Переглянути"
-
 [messages.packs-browse-named]
 source = "Browse { $name }"
 translation = "Переглянути { $name }"
@@ -9019,6 +9043,20 @@ translation = "Не вдалося завантажити відомості п�
 source = "Couldn't save store details: { $error }"
 translation = "Не вдалося зберегти відомості з магазину: { $error }"
 
+[messages.packs-count]
+source = """
+{ $count ->
+        [one] { $count } pack
+       *[other] { $count } packs
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } пакет
+        [few] { $count } пакети
+        [many] { $count } пакетів
+       *[other] { $count } пакета
+    }"""
+
 [messages.packs-credits]
 source = "Download credits"
 translation = "Завантажити список авторів"
@@ -9062,6 +9100,10 @@ translation = '{ "" }'
 [messages.packs-from-before]
 source = "From"
 translation = "З"
+
+[messages.packs-kind-any]
+source = "Any kind"
+translation = "Будь-який вид"
 
 [messages.packs-license]
 source = "License: { $license }"

@@ -859,6 +859,14 @@ app-supporting-hidden =
         [one] file
        *[other] files
     } hidden
+# Above the grid while browsing: a file holding many animation clips shows as one tile, and this says how many more
+# clips are stacked on such tiles. It may be followed by the supporting-files count and the Show button.
+app-takes-stacked =
+    { $count } more { $count ->
+        [one] clip
+       *[other] clips
+    } stacked on their files
+app-takes-title = A file holding many animation clips shows as one tile, which says how many there are. Show lists every clip on its own; searching for a clip’s name finds it either way.
 app-supporting-show = Show
 app-supporting-shown = Including supporting files
 app-supporting-hide = Hide
@@ -1567,7 +1575,6 @@ packs-assets =
        *[other] { $count } assets
     }
 packs-updated = Updated { $date }
-packs-browse = Browse
 packs-collection-download = Download (.zip)
 packs-collection-credits = Credits
 packs-collection-credits-title = Who made the packs these assets come from, their licenses and the credit lines they ask for
@@ -1590,6 +1597,13 @@ packs-sort-smallest = Smallest first
 packs-sort-fewest = Fewest assets first
 # Label for a row of asset kind chips that filter the packs.
 packs-with-kind = Packs with
+packs-kind-any = Any kind
+# Above the pack cards, before how many assets they hold and their size.
+packs-count =
+    { $count ->
+        [one] { $count } pack
+       *[other] { $count } packs
+    }
 packs-state = Status
 packs-state-any = Any status
 packs-state-working = Working on
@@ -2041,7 +2055,7 @@ measured-front-saved = Front saved. The views turn to match.
 measured-alt = The model from six directions over a metric grid: 3/4, front, right, back, left and top
 measured-failed = The measured views couldn't be drawn for this model.
 measured-is-front = The front
-measured-make-front = This is the front
+measured-make-front = Make this the front
 measured-piece = Piece
 measured-whole-file = The whole file
 asset-palette = Colors in the picture
@@ -4551,6 +4565,10 @@ unreal-browser-link = Epic ZIP download link
 unreal-browser-help = If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved.
 news-measured-views-title = { measured-heading }
 news-measured-views-body = A model’s page shows it from six sides over a metric grid, with its size, a guessed material and weight, and a button under each view to make that side its front. Agents get the same picture over MCP.
+news-pack-cards-title = Packs as cards
+news-pack-cards-body = The packs page shows each pack as a card with a big cover and a bar of what it holds, kind by kind. A pack shows its status only while it isn’t ready, and the filters fit on one row, behind Filters on a phone.
+news-quiet-tags-title = Only tags that narrow things down
+news-quiet-tags-body = The sidebar leaves out a tag every result already has, like sfx while you look at sounds; one you picked stays. Above the grid, clips stacked on their file’s tile are counted apart from supporting files.
 news-tidier-title = A tidier screen
 news-tidier-body = The top bar, the foot of an asset’s details and the bar for picked assets each fit on one row, with the rest under ⋯. Previews open on the asset’s thumbnail instead of an empty box.
 news-take-stacks-title = A file’s clips on one tile

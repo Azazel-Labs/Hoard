@@ -763,6 +763,8 @@ app-supporting-hidden =
         [one] bestand
        *[other] bestanden
     } verborgen
+app-takes-stacked = Meer clips gestapeld op hun bestand: { $count }
+app-takes-title = Een bestand met veel animatieclips verschijnt als één tegel die zegt hoeveel het er zijn. Tonen zet elke clip apart in de lijst; zoeken op de naam van een clip vindt hem hoe dan ook.
 app-supporting-show = Tonen
 app-supporting-shown = Inclusief ondersteunende bestanden
 app-supporting-hide = Verbergen
@@ -1400,7 +1402,6 @@ packs-assets =
        *[other] { $count } assets
     }
 packs-updated = Bijgewerkt op { $date }
-packs-browse = Bekijken
 packs-collection-download = Downloaden (.zip)
 packs-collection-credits = Vermeldingen
 packs-collection-credits-title = Wie de pakketten heeft gemaakt waar deze assets uit komen, hun licenties en de vermeldingen die ze vragen
@@ -1419,6 +1420,12 @@ packs-sort-count = Aantal assets
 packs-sort-smallest = Kleinste eerst
 packs-sort-fewest = Minste assets eerst
 packs-with-kind = Pakketten met
+packs-kind-any = Elk soort
+packs-count =
+    { $count ->
+        [one] { $count } pakket
+       *[other] { $count } pakketten
+    }
 packs-state = Status
 packs-state-any = Elke status
 packs-state-working = Bezig
@@ -1815,7 +1822,7 @@ measured-front-saved = Voorkant opgeslagen. De aanzichten draaien mee.
 measured-alt = Het model uit zes richtingen boven een metrisch raster: 3/4, voor, rechts, achter, links en boven
 measured-failed = De gemeten aanzichten konden voor dit model niet getekend worden.
 measured-is-front = De voorkant
-measured-make-front = Dit is de voorkant
+measured-make-front = Maak dit de voorkant
 measured-piece = Onderdeel
 measured-whole-file = Het hele bestand
 asset-palette = Kleuren in de afbeelding
@@ -4051,6 +4058,10 @@ unreal-browser-link = Epic ZIP-downloadlink
 unreal-browser-help = Als Epic een browsercontrole vereist, kopieer dan de downloadlink voor het Linux ZIP-bestand van de website. De link wordt niet opgeslagen.
 news-measured-views-title = { measured-heading }
 news-measured-views-body = De pagina van een model toont het van zes kanten boven een metrisch raster, met de afmetingen, een geschat materiaal en gewicht, en onder elk aanzicht een knop die die kant de voorkant maakt. Agents krijgen dezelfde afbeelding via MCP.
+news-pack-cards-title = Pakketten als kaarten
+news-pack-cards-body = De pakkettenpagina toont elk pakket als een kaart met een grote omslag en een balk van wat erin zit, soort voor soort. Een pakket toont zijn status alleen zolang het niet klaar is, en de filters passen op één rij, achter Filters op een telefoon.
+news-quiet-tags-title = Alleen tags die iets inperken
+news-quiet-tags-body = De zijbalk laat een tag weg die elk resultaat al heeft, zoals sfx terwijl je naar geluiden kijkt; een tag die je koos blijft staan. Boven het raster worden clips die op de tegel van hun bestand gestapeld zijn apart van ondersteunende bestanden geteld.
 news-tidier-title = Een opgeruimder scherm
 news-tidier-body = De bovenbalk, de onderkant van de details van een asset en de balk voor gekozen assets passen elk op één rij, met de rest onder ⋯. Voorbeelden openen met de miniatuur van het asset in plaats van een leeg vak.
 news-take-stacks-title = De clips van een bestand op één tegel

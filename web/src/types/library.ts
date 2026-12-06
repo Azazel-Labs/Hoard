@@ -441,6 +441,8 @@ export interface SearchResult {
   tags: Facet[]
   /** Matches left out because `hide_supporting` was on (glTF buffers, .mtl files). */
   supporting_hidden: number
+  /** Browsing with `hide_supporting`, a file's clips beyond the one whose tile stands for them all. */
+  takes_hidden?: number
   /** Browsing a folder of a pack: the folders in it, each with how many matches are under it. */
   folders?: Facet[]
 }

@@ -50,6 +50,8 @@ export function useSearchResults(opts: {
   const items = computed(() => slots.value.filter((a): a is Asset => !!a))
   const total = ref(0)
   const supportingHidden = ref(0)
+  /** Browsing, the clips stacked on their file's tile beyond the one that stands for them. */
+  const takesHidden = ref(0)
   /** The folders in the one being browsed, with how many matches each holds. */
   const folders = ref<Facet[]>([])
   const kindFacets = ref<Facet[]>([])
@@ -101,6 +103,7 @@ export function useSearchResults(opts: {
       pagesIn.add(0)
       total.value = res.total
       supportingHidden.value = res.supporting_hidden ?? 0
+      takesHidden.value = res.takes_hidden ?? 0
       folders.value = res.folders ?? []
       kindFacets.value = res.kinds
       // Counting the tags goes through everything found once more: they follow the tiles instead of holding them up.
@@ -189,7 +192,7 @@ export function useSearchResults(opts: {
   })
 
   return {
-    slots, items, total, supportingHidden, folders, kindFacets, tagFacets, loading, fetchingPages, rising,
+    slots, items, total, supportingHidden, takesHidden, folders, kindFacets, tagFacets, loading, fetchingPages, rising,
     runSearch, resultAt, scrolled,
   }
 }

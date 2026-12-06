@@ -1740,6 +1740,18 @@ translation = """
             }
     }"""
 
+[messages.app-takes-stacked]
+source = """
+{ $count } more { $count ->
+        [one] clip
+       *[other] clips
+    } stacked on their files"""
+translation = "Fler klipp staplade på sina filer: { $count }"
+
+[messages.app-takes-title]
+source = "A file holding many animation clips shows as one tile, which says how many there are. Show lists every clip on its own; searching for a clip’s name finds it either way."
+translation = "En fil med många animationsklipp visas som en ruta som säger hur många det är. Visa listar varje klipp för sig; söker du på ett klipps namn hittar du det ändå."
+
 [messages.app-tempo]
 source = "BPM"
 translation = "BPM"
@@ -7723,8 +7735,8 @@ source = "The front"
 translation = "Framsidan"
 
 [messages.measured-make-front]
-source = "This is the front"
-translation = "Det här är framsidan"
+source = "Make this the front"
+translation = "Gör detta till framsidan"
 
 [messages.measured-make-front-view]
 source = "Make the { $view } view the front"
@@ -8524,6 +8536,14 @@ translation = "Rörelsespår på animationer"
 source = "Nothing new to find right now."
 translation = "Inget nytt att upptäcka just nu."
 
+[messages.news-pack-cards-body]
+source = "The packs page shows each pack as a card with a big cover and a bar of what it holds, kind by kind. A pack shows its status only while it isn’t ready, and the filters fit on one row, behind Filters on a phone."
+translation = "Paketsidan visar varje paket som ett kort med ett stort omslag och en stapel över vad det innehåller, sort för sort. Ett paket visar sin status bara medan det inte är klart, och filtren ryms på en rad, bakom Filter på en telefon."
+
+[messages.news-pack-cards-title]
+source = "Packs as cards"
+translation = "Paket som kort"
+
 [messages.news-pack-covers-body]
 source = "A pack that comes with previews or screenshots uses them as its cover, stepping through them while the pointer is over it on the packs list, and on its panel."
 translation = "Ett paket med förhandsvisningar eller skärmbilder använder dem som omslag och bläddrar mellan dem medan pekaren är över det i paketlistan, och i dess panel."
@@ -8571,6 +8591,14 @@ translation = """
 
 # reference quicky-title
 Quicky"""
+
+[messages.news-quiet-tags-body]
+source = "The sidebar leaves out a tag every result already has, like sfx while you look at sounds; one you picked stays. Above the grid, clips stacked on their file’s tile are counted apart from supporting files."
+translation = "Sidofältet utelämnar en tagg som alla resultat redan har, som sfx när du tittar på ljud; en du har valt stannar kvar. Ovanför rutnätet räknas klipp som staplats på sin fils ruta för sig, skilt från stödfiler."
+
+[messages.news-quiet-tags-title]
+source = "Only tags that narrow things down"
+translation = "Bara taggar som smalnar av"
 
 [messages.news-seen-lately]
 source = "Seen lately"
@@ -8758,10 +8786,6 @@ translation = """
 source = "{ $count } files failed their last integrity check."
 translation = "{ $count } filer klarade inte sin senaste integritetskontroll."
 
-[messages.packs-browse]
-source = "Browse"
-translation = "Bläddra"
-
 [messages.packs-browse-named]
 source = "Browse { $name }"
 translation = "Bläddra i { $name }"
@@ -8818,6 +8842,18 @@ translation = "Kunde inte läsa in paketets butiksuppgifter: { $error }"
 source = "Couldn't save store details: { $error }"
 translation = "Kunde inte spara butiksuppgifterna: { $error }"
 
+[messages.packs-count]
+source = """
+{ $count ->
+        [one] { $count } pack
+       *[other] { $count } packs
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } paket
+       *[other] { $count } paket
+    }"""
+
 [messages.packs-credits]
 source = "Download credits"
 translation = "Ladda ner krediteringar"
@@ -8861,6 +8897,10 @@ translation = '{ "" }'
 [messages.packs-from-before]
 source = "From"
 translation = "Från"
+
+[messages.packs-kind-any]
+source = "Any kind"
+translation = "Alla slag"
 
 [messages.packs-license]
 source = "License: { $license }"

@@ -14,7 +14,7 @@ import { loadProjects, projects } from '../projects'
 import { confirmDialog, daysAgo, showError } from '../ui'
 import MusicFilters from './MusicFilters.vue'
 
-const props = defineProps<{ collections: Collection[]; kindFacets: Facet[]; tagFacets: Facet[]; loading: boolean }>()
+const props = defineProps<{ collections: Collection[]; kindFacets: Facet[]; tagFacets: Facet[]; total: number; loading: boolean }>()
 const emit = defineEmits<{
   close: []
   favorites: []
@@ -99,6 +99,8 @@ const NS_ORDER = ['', 'ue', 'ucs', 'style', 'theme', 'material', 'map', 'mood', 
 const tagGroups = computed(() => {
   const groups = new Map<string, Facet[]>()
   for (const f of props.tagFacets) {
+    // A tag every result has narrows nothing (sfx on every sound): left out, unless it's one picked.
+    if (props.total > 1 && f.count >= props.total && !filters.tags.includes(f.value)) continue
     const i = f.value.indexOf(':')
     const ns = i > 0 ? f.value.slice(0, i) : TECH.has(f.value) ? 'tech' : ''
     if (ns === 'kind' || ns === 'set') continue

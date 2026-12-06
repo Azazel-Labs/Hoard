@@ -809,6 +809,8 @@ app-supporting-hidden =
         [many] Ukryto { $count } plików pomocniczych
        *[other] Ukryto { $count } pliku pomocniczego
     }
+app-takes-stacked = Kolejne klipy zebrane na swoich plikach: { $count }
+app-takes-title = Plik z wieloma klipami animacji widać jako jeden kafelek z ich liczbą. Pokaż wypisuje każdy klip osobno; wyszukanie nazwy klipu i tak go znajdzie.
 app-supporting-show = Pokaż
 app-supporting-shown = Z plikami pomocniczymi
 app-supporting-hide = Ukryj
@@ -1520,7 +1522,6 @@ packs-assets =
        *[other] { $count } zasobu
     }
 packs-updated = Zaktualizowano { $date }
-packs-browse = Przeglądaj
 packs-collection-download = Pobierz (.zip)
 packs-collection-credits = Autorzy
 packs-collection-credits-title = Kto stworzył paczki, z których pochodzą te zasoby, ich licencje i wymagane przez nie podziękowania
@@ -1539,6 +1540,14 @@ packs-sort-count = Liczba zasobów
 packs-sort-smallest = Najpierw najmniejsze
 packs-sort-fewest = Najpierw z najmniejszą liczbą zasobów
 packs-with-kind = Paczki z
+packs-kind-any = Dowolny rodzaj
+packs-count =
+    { $count ->
+        [one] { $count } paczka
+        [few] { $count } paczki
+        [many] { $count } paczek
+       *[other] { $count } paczki
+    }
 packs-state = Stan
 packs-state-any = Dowolny stan
 packs-state-working = W toku
@@ -1972,7 +1981,7 @@ measured-front-saved = Zapisano przód. Widoki obrócą się odpowiednio.
 measured-alt = Model z sześciu kierunków na siatce metrycznej: 3/4, przód, prawo, tył, lewo i góra
 measured-failed = Nie udało się narysować zmierzonych widoków tego modelu.
 measured-is-front = Przód
-measured-make-front = To jest przód
+measured-make-front = Ustaw jako przód
 measured-piece = Część
 measured-whole-file = Cały plik
 asset-palette = Kolory na obrazie
@@ -4370,6 +4379,10 @@ unreal-browser-link = Link do pobrania ZIP z Epic
 unreal-browser-help = Jeśli Epic wymaga sprawdzenia w przeglądarce, skopiuj ze strony Epic link do pobrania ZIP dla Linuksa. Link nie jest zapisywany.
 news-measured-views-title = { measured-heading }
 news-measured-views-body = Strona modelu pokazuje go z sześciu stron nad metryczną siatką, z jego rozmiarem, zgadniętym materiałem i wagą oraz przyciskiem pod każdym widokiem, który robi z tej strony przód. Agenci dostają ten sam obraz przez MCP.
+news-pack-cards-title = Paczki jako karty
+news-pack-cards-body = Strona paczek pokazuje każdą paczkę jako kartę z dużą okładką i paskiem tego, co zawiera, rodzaj po rodzaju. Paczka pokazuje swój stan tylko, dopóki nie jest gotowa, a filtry mieszczą się w jednym wierszu, na telefonie pod przyciskiem Filtry.
+news-quiet-tags-title = Tylko tagi, które coś zawężają
+news-quiet-tags-body = Pasek boczny pomija tag, który mają już wszystkie wyniki, na przykład sfx przy przeglądaniu dźwięków; wybrany przez ciebie zostaje. Nad siatką klipy zebrane na kafelku swojego pliku liczone są osobno od plików pomocniczych.
 news-tidier-title = Bardziej uporządkowany ekran
 news-tidier-body = Górny pasek, dół szczegółów zasobu i pasek wybranych zasobów mieszczą się każdy w jednym wierszu, a reszta jest pod ⋯. Podglądy otwierają się z miniaturą zasobu zamiast pustego pola.
 news-take-stacks-title = Klipy jednego pliku na jednym kafelku

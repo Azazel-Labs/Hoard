@@ -1760,6 +1760,18 @@ translation = """
             }
     }"""
 
+[messages.app-takes-stacked]
+source = """
+{ $count } more { $count ->
+        [one] clip
+       *[other] clips
+    } stacked on their files"""
+translation = "Још клипова сложених на својим датотекама: { $count }"
+
+[messages.app-takes-title]
+source = "A file holding many animation clips shows as one tile, which says how many there are. Show lists every clip on its own; searching for a clip’s name finds it either way."
+translation = "Датотека са много анимационих клипова приказује се као једна плочица која каже колико их има. Прикажи наводи сваки клип засебно; претрага по имену клипа га свакако проналази."
+
 [messages.app-tempo]
 source = "BPM"
 translation = "BPM"
@@ -7777,8 +7789,8 @@ source = "The front"
 translation = "Предња страна"
 
 [messages.measured-make-front]
-source = "This is the front"
-translation = "Ово је предња страна"
+source = "Make this the front"
+translation = "Нека ово буде предња страна"
 
 [messages.measured-make-front-view]
 source = "Make the { $view } view the front"
@@ -8584,6 +8596,14 @@ translation = "Трагови кретања на анимацијама"
 source = "Nothing new to find right now."
 translation = "Тренутно нема ничег новог."
 
+[messages.news-pack-cards-body]
+source = "The packs page shows each pack as a card with a big cover and a bar of what it holds, kind by kind. A pack shows its status only while it isn’t ready, and the filters fit on one row, behind Filters on a phone."
+translation = "Страница пакета приказује сваки пакет као картицу са великом насловницом и траком онога што садржи, врсту по врсту. Пакет приказује стање само док није спреман, а филтери стају у један ред, на телефону иза дугмета Филтери."
+
+[messages.news-pack-cards-title]
+source = "Packs as cards"
+translation = "Пакети као картице"
+
 [messages.news-pack-covers-body]
 source = "A pack that comes with previews or screenshots uses them as its cover, stepping through them while the pointer is over it on the packs list, and on its panel."
 translation = "Пакет који долази са прегледима или снимцима екрана користи их као насловну слику и мења их док је показивач изнад њега на листи пакета, као и на свом панелу."
@@ -8633,6 +8653,14 @@ translation = """
 
 # reference quicky-title
 Quicky"""
+
+[messages.news-quiet-tags-body]
+source = "The sidebar leaves out a tag every result already has, like sfx while you look at sounds; one you picked stays. Above the grid, clips stacked on their file’s tile are counted apart from supporting files."
+translation = "Бочна трака изоставља ознаку коју већ имају сви резултати, као sfx док гледате звукове; она коју сте изабрали остаје. Изнад мреже, клипови сложени на плочици своје датотеке броје се одвојено од помоћних датотека."
+
+[messages.news-quiet-tags-title]
+source = "Only tags that narrow things down"
+translation = "Само ознаке које сужавају"
 
 [messages.news-seen-lately]
 source = "Seen lately"
@@ -8827,10 +8855,6 @@ translation = """
        *[other] { $count } датотека није прошло последњу проверу интегритета.
     }"""
 
-[messages.packs-browse]
-source = "Browse"
-translation = "Прегледај"
-
 [messages.packs-browse-named]
 source = "Browse { $name }"
 translation = "Прегледај { $name }"
@@ -8887,6 +8911,19 @@ translation = "Није могуће учитати податке о пакет
 source = "Couldn't save store details: { $error }"
 translation = "Није могуће сачувати податке из продавнице: { $error }"
 
+[messages.packs-count]
+source = """
+{ $count ->
+        [one] { $count } pack
+       *[other] { $count } packs
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } пакет
+        [few] { $count } пакета
+       *[other] { $count } пакета
+    }"""
+
 [messages.packs-credits]
 source = "Download credits"
 translation = "Преузми заслуге"
@@ -8930,6 +8967,10 @@ translation = '{ "" }'
 [messages.packs-from-before]
 source = "From"
 translation = "Извор:"
+
+[messages.packs-kind-any]
+source = "Any kind"
+translation = "Било која врста"
 
 [messages.packs-license]
 source = "License: { $license }"

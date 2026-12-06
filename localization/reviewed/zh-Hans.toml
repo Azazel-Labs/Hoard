@@ -1680,6 +1680,18 @@ source = """
     }"""
 translation = "已为 { $assets } 个资源添加 { $count } 个标签"
 
+[messages.app-takes-stacked]
+source = """
+{ $count } more { $count ->
+        [one] clip
+       *[other] clips
+    } stacked on their files"""
+translation = "叠放在所属文件上的其他片段：{ $count }"
+
+[messages.app-takes-title]
+source = "A file holding many animation clips shows as one tile, which says how many there are. Show lists every clip on its own; searching for a clip’s name finds it either way."
+translation = "包含许多动画片段的文件显示为一个图块，并注明片段数量。点“显示”会逐个列出每个片段；按片段名称搜索则无论哪种方式都能找到。"
+
 [messages.app-tempo]
 source = "BPM"
 translation = "BPM"
@@ -7549,8 +7561,8 @@ source = "The front"
 translation = "正面"
 
 [messages.measured-make-front]
-source = "This is the front"
-translation = "这是正面"
+source = "Make this the front"
+translation = "设为正面"
 
 [messages.measured-make-front-view]
 source = "Make the { $view } view the front"
@@ -8329,6 +8341,14 @@ translation = "动画运动轨迹"
 source = "Nothing new to find right now."
 translation = "暂时没有新功能可看。"
 
+[messages.news-pack-cards-body]
+source = "The packs page shows each pack as a card with a big cover and a bar of what it holds, kind by kind. A pack shows its status only while it isn’t ready, and the filters fit on one row, behind Filters on a phone."
+translation = "资源包页面将每个资源包显示为一张卡片，带有大封面和按类型显示内容的条形图。资源包只在尚未就绪时显示状态，筛选器排成一行（手机上收在“筛选”按钮后）。"
+
+[messages.news-pack-cards-title]
+source = "Packs as cards"
+translation = "以卡片显示资源包"
+
 [messages.news-pack-covers-body]
 source = "A pack that comes with previews or screenshots uses them as its cover, stepping through them while the pointer is over it on the packs list, and on its panel."
 translation = "附带预览图或截图的资源包会将其用作封面：在资源包列表中指针悬停时，以及在资源包面板中，会逐张切换显示。"
@@ -8376,6 +8396,14 @@ translation = """
 
 # reference quicky-title
 Quicky"""
+
+[messages.news-quiet-tags-body]
+source = "The sidebar leaves out a tag every result already has, like sfx while you look at sounds; one you picked stays. Above the grid, clips stacked on their file’s tile are counted apart from supporting files."
+translation = "侧边栏会省略所有结果都已带有的标签，例如浏览声音时的 sfx；你选中的标签会保留。网格上方，叠放在所属文件图块上的片段与辅助文件分开计数。"
+
+[messages.news-quiet-tags-title]
+source = "Only tags that narrow things down"
+translation = "只留下能缩小范围的标签"
 
 [messages.news-seen-lately]
 source = "Seen lately"
@@ -8558,10 +8586,6 @@ translation = "{ $count } 个资源"
 source = "{ $count } files failed their last integrity check."
 translation = "{ $count } 个文件未通过上次完整性检查。"
 
-[messages.packs-browse]
-source = "Browse"
-translation = "浏览"
-
 [messages.packs-browse-named]
 source = "Browse { $name }"
 translation = "浏览 { $name }"
@@ -8618,6 +8642,14 @@ translation = "无法加载资源包的商店详情：{ $error }"
 source = "Couldn't save store details: { $error }"
 translation = "无法保存商店详情：{ $error }"
 
+[messages.packs-count]
+source = """
+{ $count ->
+        [one] { $count } pack
+       *[other] { $count } packs
+    }"""
+translation = "{ $count } 个资源包"
+
 [messages.packs-credits]
 source = "Download credits"
 translation = "下载致谢名单"
@@ -8661,6 +8693,10 @@ translation = '{ "" }'
 [messages.packs-from-before]
 source = "From"
 translation = "来自"
+
+[messages.packs-kind-any]
+source = "Any kind"
+translation = "任意类型"
 
 [messages.packs-license]
 source = "License: { $license }"

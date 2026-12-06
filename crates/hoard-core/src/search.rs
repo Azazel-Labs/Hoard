@@ -94,6 +94,10 @@ pub struct SearchResult {
     /// Matches left out by `hide_supporting`.
     #[serde(default)]
     pub supporting_hidden: u64,
+    /// Browsing with supporting files hidden, the clips of a file shown as one tile, beyond the one that stands for
+    /// them.
+    #[serde(default)]
+    pub takes_hidden: u64,
     /// Browsing a folder of a pack (`folder`, without a text query): the folders in it, each with how many matches
     /// are somewhere under it, by name.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]

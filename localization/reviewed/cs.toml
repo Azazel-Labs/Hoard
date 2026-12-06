@@ -1774,6 +1774,18 @@ translation = """
             }
     }"""
 
+[messages.app-takes-stacked]
+source = """
+{ $count } more { $count ->
+        [one] clip
+       *[other] clips
+    } stacked on their files"""
+translation = "Další klipy složené na svých souborech: { $count }"
+
+[messages.app-takes-title]
+source = "A file holding many animation clips shows as one tile, which says how many there are. Show lists every clip on its own; searching for a clip’s name finds it either way."
+translation = "Soubor s mnoha animačními klipy se zobrazí jako jedna dlaždice s jejich počtem. Zobrazit vypíše každý klip zvlášť; hledání názvu klipu ho najde tak jako tak."
+
 [messages.app-tempo]
 source = "BPM"
 translation = "BPM"
@@ -7826,8 +7838,8 @@ source = "The front"
 translation = "Přední strana"
 
 [messages.measured-make-front]
-source = "This is the front"
-translation = "Tohle je přední strana"
+source = "Make this the front"
+translation = "Nastavit jako přední stranu"
 
 [messages.measured-make-front-view]
 source = "Make the { $view } view the front"
@@ -8653,6 +8665,14 @@ translation = "Stopy pohybu u animací"
 source = "Nothing new to find right now."
 translation = "Teď tu není nic nového k objevení."
 
+[messages.news-pack-cards-body]
+source = "The packs page shows each pack as a card with a big cover and a bar of what it holds, kind by kind. A pack shows its status only while it isn’t ready, and the filters fit on one row, behind Filters on a phone."
+translation = "Stránka balíčků ukazuje každý balíček jako kartu s velkým obalem a pruhem toho, co obsahuje, druh po druhu. Balíček ukazuje svůj stav jen dokud není připravený a filtry se vejdou na jeden řádek, na telefonu za tlačítkem Filtry."
+
+[messages.news-pack-cards-title]
+source = "Packs as cards"
+translation = "Balíčky jako karty"
+
 [messages.news-pack-covers-body]
 source = "A pack that comes with previews or screenshots uses them as its cover, stepping through them while the pointer is over it on the packs list, and on its panel."
 translation = "Balíček, který obsahuje náhledy nebo snímky obrazovky, je použije jako obálku a střídá je, když nad ním v seznamu balíčků držíte ukazatel, i na svém panelu."
@@ -8702,6 +8722,14 @@ translation = """
 
 # reference quicky-title
 Quicky"""
+
+[messages.news-quiet-tags-body]
+source = "The sidebar leaves out a tag every result already has, like sfx while you look at sounds; one you picked stays. Above the grid, clips stacked on their file’s tile are counted apart from supporting files."
+translation = "Postranní panel vynechá štítek, který mají všechny výsledky, třeba sfx při procházení zvuků; vámi vybraný štítek zůstane. Nad mřížkou se klipy složené na dlaždici svého souboru počítají zvlášť od pomocných souborů."
+
+[messages.news-quiet-tags-title]
+source = "Only tags that narrow things down"
+translation = "Jen štítky, které něco zúží"
 
 [messages.news-seen-lately]
 source = "Seen lately"
@@ -8902,10 +8930,6 @@ translation = """
        *[other] { $count } souborů neprošlo poslední kontrolou integrity.
     }"""
 
-[messages.packs-browse]
-source = "Browse"
-translation = "Procházet"
-
 [messages.packs-browse-named]
 source = "Browse { $name }"
 translation = "Procházet { $name }"
@@ -8962,6 +8986,19 @@ translation = "Údaje z obchodu pro balíček se nepodařilo načíst: { $error 
 source = "Couldn't save store details: { $error }"
 translation = "Údaje z obchodu se nepodařilo uložit: { $error }"
 
+[messages.packs-count]
+source = """
+{ $count ->
+        [one] { $count } pack
+       *[other] { $count } packs
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } balíček
+        [few] { $count } balíčky
+       *[other] { $count } balíčků
+    }"""
+
 [messages.packs-credits]
 source = "Download credits"
 translation = "Stáhnout poděkování"
@@ -9005,6 +9042,10 @@ translation = '{ "" }'
 [messages.packs-from-before]
 source = "From"
 translation = "Z"
+
+[messages.packs-kind-any]
+source = "Any kind"
+translation = "Jakýkoli druh"
 
 [messages.packs-license]
 source = "License: { $license }"

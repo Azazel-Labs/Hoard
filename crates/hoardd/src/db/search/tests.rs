@@ -67,18 +67,20 @@ fn browsing_shows_a_files_takes_as_its_first_and_words_find_each() {
         let found = search(&conn, q, true).unwrap();
         let mut ids = found.items.iter().map(|a| (a.id.clone(), a.takes)).collect::<Vec<_>>();
         ids.sort();
-        (ids, found.total, found.supporting_hidden)
+        (ids, found.total, found.supporting_hidden, found.takes_hidden)
     };
-    let first_of_three = |first: &str| (vec![(first.to_owned(), Some(3)), ("rover".to_owned(), None)], 2, 2);
+    // The later takes are counted as clips, not as supporting files.
+    let first_of_three = |first: &str| (vec![(first.to_owned(), Some(3)), ("rover".to_owned(), None)], 2, 0, 2);
     // Newest first is searched in the facts kept in memory; by name, in SQL.
     assert_eq!(shown(&browse), first_of_three("drive"));
     assert_eq!(shown(&SearchQuery { sort: Some("name".into()), ..browse.clone() }), first_of_three("drive"));
     // Words find each take; showing supporting files shows them all.
-    assert_eq!(shown(&SearchQuery { q: Some("walk".into()), ..browse.clone() }).0, [("walk".to_owned(), Some(3))]);
+    let walk = shown(&SearchQuery { q: Some("walk".into()), ..browse.clone() });
+    assert_eq!((walk.0, walk.3), (vec![("walk".to_owned(), Some(3))], 0));
     assert_eq!(shown(&SearchQuery { hide_supporting: false, ..browse.clone() }).1, 4);
     // Another connection takes the first away: the next one stands for them, the kept facts put right.
     pool.get().unwrap().execute("UPDATE assets SET archived_at = 'x' WHERE id = 'drive'", []).unwrap();
-    assert_eq!(shown(&browse), (vec![("idle".to_owned(), Some(2)), ("rover".to_owned(), None)], 2, 1));
+    assert_eq!(shown(&browse), (vec![("idle".to_owned(), Some(2)), ("rover".to_owned(), None)], 2, 0, 1));
 }
 
 #[test]

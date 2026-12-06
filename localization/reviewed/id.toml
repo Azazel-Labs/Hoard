@@ -1689,6 +1689,18 @@ source = """
     }"""
 translation = "{ $count } tag ditambahkan ke { $assets } aset"
 
+[messages.app-takes-stacked]
+source = """
+{ $count } more { $count ->
+        [one] clip
+       *[other] clips
+    } stacked on their files"""
+translation = "Klip lain yang ditumpuk pada berkasnya: { $count }"
+
+[messages.app-takes-title]
+source = "A file holding many animation clips shows as one tile, which says how many there are. Show lists every clip on its own; searching for a clip’s name finds it either way."
+translation = "Berkas berisi banyak klip animasi ditampilkan sebagai satu ubin yang menyebut jumlahnya. Tampilkan mendaftar setiap klip sendiri-sendiri; mencari nama klip tetap menemukannya."
+
 [messages.app-tempo]
 source = "BPM"
 translation = "BPM"
@@ -7567,8 +7579,8 @@ source = "The front"
 translation = "Depan"
 
 [messages.measured-make-front]
-source = "This is the front"
-translation = "Ini bagian depan"
+source = "Make this the front"
+translation = "Jadikan ini bagian depan"
 
 [messages.measured-make-front-view]
 source = "Make the { $view } view the front"
@@ -8347,6 +8359,14 @@ translation = "Jejak gerak pada animasi"
 source = "Nothing new to find right now."
 translation = "Tidak ada hal baru untuk saat ini."
 
+[messages.news-pack-cards-body]
+source = "The packs page shows each pack as a card with a big cover and a bar of what it holds, kind by kind. A pack shows its status only while it isn’t ready, and the filters fit on one row, behind Filters on a phone."
+translation = "Halaman paket menampilkan setiap paket sebagai kartu dengan sampul besar dan bilah isi paket, jenis demi jenis. Paket hanya menampilkan statusnya selama belum siap, dan filter muat dalam satu baris, di balik Filter di ponsel."
+
+[messages.news-pack-cards-title]
+source = "Packs as cards"
+translation = "Paket sebagai kartu"
+
 [messages.news-pack-covers-body]
 source = "A pack that comes with previews or screenshots uses them as its cover, stepping through them while the pointer is over it on the packs list, and on its panel."
 translation = "Paket yang disertai pratinjau atau tangkapan layar memakainya sebagai sampul dan berganti dari satu ke yang berikutnya saat penunjuk berada di atasnya di daftar paket, juga di panelnya."
@@ -8394,6 +8414,14 @@ translation = """
 
 # reference quicky-title
 Quicky"""
+
+[messages.news-quiet-tags-body]
+source = "The sidebar leaves out a tag every result already has, like sfx while you look at sounds; one you picked stays. Above the grid, clips stacked on their file’s tile are counted apart from supporting files."
+translation = "Bilah sisi menghilangkan tag yang sudah dimiliki semua hasil, seperti sfx saat melihat suara; tag yang Anda pilih tetap ada. Di atas kisi, klip yang ditumpuk pada ubin berkasnya dihitung terpisah dari berkas pendukung."
+
+[messages.news-quiet-tags-title]
+source = "Only tags that narrow things down"
+translation = "Hanya tag yang mempersempit"
 
 [messages.news-seen-lately]
 source = "Seen lately"
@@ -8576,10 +8604,6 @@ translation = "{ $count } aset"
 source = "{ $count } files failed their last integrity check."
 translation = "{ $count } berkas gagal dalam pemeriksaan integritas terakhirnya."
 
-[messages.packs-browse]
-source = "Browse"
-translation = "Telusuri"
-
 [messages.packs-browse-named]
 source = "Browse { $name }"
 translation = "Telusuri { $name }"
@@ -8636,6 +8660,14 @@ translation = "Tidak dapat memuat detail toko paket: { $error }"
 source = "Couldn't save store details: { $error }"
 translation = "Tidak dapat menyimpan detail toko: { $error }"
 
+[messages.packs-count]
+source = """
+{ $count ->
+        [one] { $count } pack
+       *[other] { $count } packs
+    }"""
+translation = "{ $count } paket"
+
 [messages.packs-credits]
 source = "Download credits"
 translation = "Unduh kredit"
@@ -8679,6 +8711,10 @@ translation = '{ "" }'
 [messages.packs-from-before]
 source = "From"
 translation = "Dari"
+
+[messages.packs-kind-any]
+source = "Any kind"
+translation = "Jenis apa saja"
 
 [messages.packs-license]
 source = "License: { $license }"

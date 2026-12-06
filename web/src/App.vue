@@ -73,7 +73,7 @@ const settingsSection = ref(initial.section || 'appearance')
 
 const { packs, stats, collections, busyPacks, refreshPacks, startPolling } = usePackWatch(() => runSearch({ keep: true }))
 const {
-  slots, items, total, supportingHidden, folders, kindFacets, tagFacets, loading, fetchingPages, rising, runSearch, resultAt, scrolled,
+  slots, items, total, supportingHidden, takesHidden, folders, kindFacets, tagFacets, loading, fetchingPages, rising, runSearch, resultAt, scrolled,
 } = useSearchResults({
   inView: () => ({ start: win.start.value, end: win.end.value }),
   // Everything a different search finds isn't what was picked.
@@ -1320,6 +1320,7 @@ const commands = computed<Command[]>(() => {
         :collections="collections"
         :kind-facets="kindFacets"
         :tag-facets="tagFacets"
+        :total="total"
         :loading="loading"
         @close="showFilters = false"
         @favorites="browseFavorites"
@@ -1423,9 +1424,13 @@ const commands = computed<Command[]>(() => {
           </div>
         </div>
 
-        <p v-if="supportingHidden > 0 || prefs.showSupporting" class="supporting">
+        <p v-if="supportingHidden > 0 || takesHidden > 0 || prefs.showSupporting" class="supporting">
           <template v-if="!prefs.showSupporting">
-            <span :title="t('app-supporting-title')">
+            <span v-if="takesHidden > 0" :title="t('app-takes-title')">
+              {{ t('app-takes-stacked', { count: takesHidden }) }}
+            </span>
+            <span v-if="takesHidden > 0 && supportingHidden > 0" aria-hidden="true">·</span>
+            <span v-if="supportingHidden > 0" :title="t('app-supporting-title')">
               {{ t('app-supporting-hidden', { count: supportingHidden }) }}
             </span>
             <button type="button" class="linkbtn" @click="prefs.showSupporting = true">{{ t('app-supporting-show') }}</button>

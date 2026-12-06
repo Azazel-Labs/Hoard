@@ -1744,6 +1744,18 @@ translation = """
             }
     }"""
 
+[messages.app-takes-stacked]
+source = """
+{ $count } more { $count ->
+        [one] clip
+       *[other] clips
+    } stacked on their files"""
+translation = "Lisää leikkeitä pinottuna tiedostoihinsa: { $count }"
+
+[messages.app-takes-title]
+source = "A file holding many animation clips shows as one tile, which says how many there are. Show lists every clip on its own; searching for a clip’s name finds it either way."
+translation = "Tiedosto, jossa on monta animaatioleikettä, näkyy yhtenä ruutuna, joka kertoo niiden määrän. Näytä listaa jokaisen leikkeen erikseen; leikkeen nimellä haku löytää sen joka tapauksessa."
+
 [messages.app-tempo]
 source = "BPM"
 translation = "BPM"
@@ -7743,8 +7755,8 @@ source = "The front"
 translation = "Etupuoli"
 
 [messages.measured-make-front]
-source = "This is the front"
-translation = "Tämä on etupuoli"
+source = "Make this the front"
+translation = "Tee tästä etupuoli"
 
 [messages.measured-make-front-view]
 source = "Make the { $view } view the front"
@@ -8547,6 +8559,14 @@ translation = "Liikeradat animaatioissa"
 source = "Nothing new to find right now."
 translation = "Juuri nyt ei ole mitään uutta löydettävää."
 
+[messages.news-pack-cards-body]
+source = "The packs page shows each pack as a card with a big cover and a bar of what it holds, kind by kind. A pack shows its status only while it isn’t ready, and the filters fit on one row, behind Filters on a phone."
+translation = "Pakettisivu näyttää jokaisen paketin korttina, jossa on iso kansikuva ja palkki sen sisällöstä laji kerrallaan. Paketti näyttää tilansa vain, kun se ei ole valmis, ja suodattimet mahtuvat yhdelle riville, puhelimessa Suodattimet-painikkeen taakse."
+
+[messages.news-pack-cards-title]
+source = "Packs as cards"
+translation = "Paketit kortteina"
+
 [messages.news-pack-covers-body]
 source = "A pack that comes with previews or screenshots uses them as its cover, stepping through them while the pointer is over it on the packs list, and on its panel."
 translation = "Paketti, jonka mukana tulee esikatselukuvia tai kuvakaappauksia, käyttää niitä kansikuvanaan ja vaihtaa niitä, kun osoitin on sen päällä pakettiluettelossa, sekä omassa paneelissaan."
@@ -8594,6 +8614,14 @@ translation = """
 
 # reference quicky-title
 Quicky"""
+
+[messages.news-quiet-tags-body]
+source = "The sidebar leaves out a tag every result already has, like sfx while you look at sounds; one you picked stays. Above the grid, clips stacked on their file’s tile are counted apart from supporting files."
+translation = "Sivupalkki jättää pois tunnisteen, joka on jo kaikilla tuloksilla, kuten sfx ääniä selatessa; valitsemasi tunniste pysyy. Ruudukon yläpuolella tiedoston ruutuun pinotut leikkeet lasketaan erikseen tukitiedostoista."
+
+[messages.news-quiet-tags-title]
+source = "Only tags that narrow things down"
+translation = "Vain tunnisteet, jotka rajaavat"
 
 [messages.news-seen-lately]
 source = "Seen lately"
@@ -8789,10 +8817,6 @@ translation = """
        *[other] { $count } tiedostoa ei läpäissyt viimeisintä eheystarkistusta.
     }"""
 
-[messages.packs-browse]
-source = "Browse"
-translation = "Selaa"
-
 [messages.packs-browse-named]
 source = "Browse { $name }"
 translation = "Selaa: { $name }"
@@ -8849,6 +8873,18 @@ translation = "Paketin kauppatietojen lataus epäonnistui: { $error }"
 source = "Couldn't save store details: { $error }"
 translation = "Kauppatietojen tallennus epäonnistui: { $error }"
 
+[messages.packs-count]
+source = """
+{ $count ->
+        [one] { $count } pack
+       *[other] { $count } packs
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } paketti
+       *[other] { $count } pakettia
+    }"""
+
 [messages.packs-credits]
 source = "Download credits"
 translation = "Lataa tekijätiedot"
@@ -8892,6 +8928,10 @@ translation = '{ "" }'
 [messages.packs-from-before]
 source = "From"
 translation = "Lähde:"
+
+[messages.packs-kind-any]
+source = "Any kind"
+translation = "Mikä tahansa laji"
 
 [messages.packs-license]
 source = "License: { $license }"

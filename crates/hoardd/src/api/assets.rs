@@ -117,6 +117,7 @@ pub(super) async fn search_assets(
         kinds: page.kinds,
         tags: page.tags,
         supporting_hidden: page.supporting_hidden,
+        takes_hidden: page.takes_hidden,
         folders: page.folders,
     }))
 }

@@ -802,6 +802,8 @@ app-supporting-hidden =
         [few] { $count } fișiere auxiliare ascunse
        *[other] { $count } de fișiere auxiliare ascunse
     }
+app-takes-stacked = Alte clipuri strânse pe fișierele lor: { $count }
+app-takes-title = Un fișier cu multe clipuri de animație apare ca o singură piesă care spune câte sunt. Afișează listează fiecare clip separat; căutarea numelui unui clip îl găsește oricum.
 app-supporting-show = Afișați
 app-supporting-shown = Inclusiv fișierele auxiliare
 app-supporting-hide = Ascundeți
@@ -1506,7 +1508,6 @@ packs-assets =
        *[other] { $count } de resurse
     }
 packs-updated = Actualizat { $date }
-packs-browse = Răsfoiți
 packs-collection-download = Descărcați (.zip)
 packs-collection-credits = Credite
 packs-collection-credits-title = Cine a creat pachetele din care provin aceste resurse, licențele lor și mențiunile pe care le cer
@@ -1525,6 +1526,13 @@ packs-sort-count = Număr de resurse
 packs-sort-smallest = Cele mai mici primele
 packs-sort-fewest = Cele mai puține resurse primele
 packs-with-kind = Pachete cu
+packs-kind-any = Orice tip
+packs-count =
+    { $count ->
+        [one] { $count } pachet
+        [few] { $count } pachete
+       *[other] { $count } de pachete
+    }
 packs-state = Stare
 packs-state-any = Orice stare
 packs-state-working = În lucru
@@ -1946,7 +1954,7 @@ measured-front-saved = Fața a fost salvată. Vederile se rotesc corespunzător.
 measured-alt = Modelul din șase direcții peste o grilă metrică: 3/4, față, dreapta, spate, stânga și de sus
 measured-failed = Vederile măsurate nu au putut fi desenate pentru acest model.
 measured-is-front = Fața
-measured-make-front = Aceasta este fața
+measured-make-front = Fă din aceasta fața
 measured-piece = Piesă
 measured-whole-file = Tot fișierul
 asset-palette = Culorile din imagine
@@ -4310,6 +4318,10 @@ unreal-browser-link = Link de descărcare ZIP Epic
 unreal-browser-help = Dacă Epic solicită o verificare în browser, copiază linkul de descărcare ZIP pentru Linux de pe site-ul său. Linkul nu este salvat.
 news-measured-views-title = { measured-heading }
 news-measured-views-body = Pagina unui model îl arată din șase părți peste o grilă metrică, cu dimensiunea, un material și o greutate estimate și, sub fiecare vedere, un buton care face din acea parte fața. Agenții primesc aceeași imagine prin MCP.
+news-pack-cards-title = Pachete ca fișe
+news-pack-cards-body = Pagina de pachete arată fiecare pachet ca o fișă cu o copertă mare și o bară cu ce conține, tip cu tip. Un pachet își arată starea doar cât timp nu e gata, iar filtrele încap pe un rând, în spatele butonului Filtre pe telefon.
+news-quiet-tags-title = Doar etichetele care restrâng
+news-quiet-tags-body = Bara laterală omite o etichetă pe care o au deja toate rezultatele, cum ar fi sfx când te uiți la sunete; cea aleasă de tine rămâne. Deasupra grilei, clipurile strânse pe piesa fișierului lor sunt numărate separat de fișierele auxiliare.
 news-tidier-title = Un ecran mai ordonat
 news-tidier-body = Bara de sus, partea de jos a detaliilor unei resurse și bara resurselor alese încap fiecare pe un rând, restul fiind sub ⋯. Previzualizările se deschid cu miniatura resursei în loc de o casetă goală.
 news-take-stacks-title = Clipurile unui fișier pe o singură placă

@@ -763,6 +763,8 @@ app-supporting-hidden =
         [one] støttefil
        *[other] støttefiler
     } skjult
+app-takes-stacked = Flere klipp stablet på filene sine: { $count }
+app-takes-title = En fil med mange animasjonsklipp vises som én flis som sier hvor mange det er. Vis lister hvert klipp for seg; søker du på et klipps navn, finner du det uansett.
 app-supporting-show = Vis
 app-supporting-shown = Inkluderer støttefiler
 app-supporting-hide = Skjul
@@ -1400,7 +1402,6 @@ packs-assets =
        *[other] { $count } ressurser
     }
 packs-updated = Oppdatert { $date }
-packs-browse = Bla gjennom
 packs-collection-download = Last ned (.zip)
 packs-collection-credits = Kreditering
 packs-collection-credits-title = Hvem som laget pakkene disse ressursene kommer fra, lisensene og krediteringslinjene de ber om
@@ -1419,6 +1420,12 @@ packs-sort-count = Antall ressurser
 packs-sort-smallest = Minste først
 packs-sort-fewest = Færrest ressurser først
 packs-with-kind = Pakker med
+packs-kind-any = Alle typer
+packs-count =
+    { $count ->
+        [one] { $count } pakke
+       *[other] { $count } pakker
+    }
 packs-state = Status
 packs-state-any = Alle statuser
 packs-state-working = Under arbeid
@@ -1817,7 +1824,7 @@ measured-front-saved = Forside lagret. Visningene snur seg etter den.
 measured-alt = Modellen fra seks retninger over et metrisk rutenett: 3/4, forfra, høyre, bakfra, venstre og ovenfra
 measured-failed = De målte visningene kunne ikke tegnes for denne modellen.
 measured-is-front = Forsiden
-measured-make-front = Dette er forsiden
+measured-make-front = Gjør dette til forsiden
 measured-piece = Del
 measured-whole-file = Hele filen
 asset-palette = Farger i bildet
@@ -4055,6 +4062,10 @@ unreal-browser-link = Lenke til Epic ZIP-nedlasting
 unreal-browser-help = Hvis Epic krever en nettleserkontroll, kopierer du nedlastingslenken til Linux ZIP-filen fra nettstedet deres. Lenken lagres ikke.
 news-measured-views-title = { measured-heading }
 news-measured-views-body = En modells side viser den fra seks sider over et metrisk rutenett, med størrelsen, et gjettet materiale og en gjettet vekt, og en knapp under hver visning som gjør den siden til forsiden. Agenter får det samme bildet over MCP.
+news-pack-cards-title = Pakker som kort
+news-pack-cards-body = Pakkesiden viser hver pakke som et kort med et stort omslag og en stolpe over hva den inneholder, type for type. En pakke viser statusen sin bare mens den ikke er klar, og filtrene får plass på én rad, bak Filtre på en telefon.
+news-quiet-tags-title = Bare etiketter som snevrer inn
+news-quiet-tags-body = Sidepanelet utelater en etikett som alle resultatene allerede har, som sfx når du ser på lyder; en du har valgt, blir værende. Over rutenettet telles klipp stablet på filens flis for seg, atskilt fra støttefiler.
 news-tidier-title = En ryddigere skjerm
 news-tidier-body = Topplinjen, bunnen av en ressurs’ detaljer og linjen for valgte ressurser får plass på én rad hver, med resten under ⋯. Forhåndsvisninger åpner med ressursens miniatyrbilde i stedet for en tom boks.
 news-take-stacks-title = En fils klipp på én flis

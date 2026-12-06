@@ -1752,6 +1752,18 @@ translation = """
             }
     }"""
 
+[messages.app-takes-stacked]
+source = """
+{ $count } more { $count ->
+        [one] clip
+       *[other] clips
+    } stacked on their files"""
+translation = "Ακόμη κλιπ στοιβαγμένα στα αρχεία τους: { $count }"
+
+[messages.app-takes-title]
+source = "A file holding many animation clips shows as one tile, which says how many there are. Show lists every clip on its own; searching for a clip’s name finds it either way."
+translation = "Ένα αρχείο με πολλά κλιπ animation εμφανίζεται ως ένα πλακίδιο που λέει πόσα είναι. Η Εμφάνιση παραθέτει κάθε κλιπ χωριστά· η αναζήτηση του ονόματος ενός κλιπ το βρίσκει έτσι κι αλλιώς."
+
 [messages.app-tempo]
 source = "BPM"
 translation = "BPM"
@@ -7752,8 +7764,8 @@ source = "The front"
 translation = "Η μπροστινή πλευρά"
 
 [messages.measured-make-front]
-source = "This is the front"
-translation = "Αυτή είναι η μπροστινή πλευρά"
+source = "Make this the front"
+translation = "Ορισμός ως μπροστινή πλευρά"
 
 [messages.measured-make-front-view]
 source = "Make the { $view } view the front"
@@ -8565,6 +8577,14 @@ translation = "Ίχνη κίνησης στα animation"
 source = "Nothing new to find right now."
 translation = "Δεν υπάρχει κάτι νέο για ανακάλυψη αυτή τη στιγμή."
 
+[messages.news-pack-cards-body]
+source = "The packs page shows each pack as a card with a big cover and a bar of what it holds, kind by kind. A pack shows its status only while it isn’t ready, and the filters fit on one row, behind Filters on a phone."
+translation = "Η σελίδα πακέτων δείχνει κάθε πακέτο ως κάρτα με μεγάλο εξώφυλλο και μια μπάρα με όσα περιέχει, είδος προς είδος. Ένα πακέτο δείχνει την κατάστασή του μόνο όσο δεν είναι έτοιμο, και τα φίλτρα χωρούν σε μία σειρά, πίσω από τα Φίλτρα στο κινητό."
+
+[messages.news-pack-cards-title]
+source = "Packs as cards"
+translation = "Πακέτα ως κάρτες"
+
 [messages.news-pack-covers-body]
 source = "A pack that comes with previews or screenshots uses them as its cover, stepping through them while the pointer is over it on the packs list, and on its panel."
 translation = "Ένα πακέτο που έρχεται με προεπισκοπήσεις ή στιγμιότυπα οθόνης τα χρησιμοποιεί ως εξώφυλλο και τα εναλλάσσει όσο ο δείκτης είναι πάνω του στη λίστα πακέτων, καθώς και στο πλαίσιό του."
@@ -8612,6 +8632,14 @@ translation = """
 
 # reference quicky-title
 Quicky"""
+
+[messages.news-quiet-tags-body]
+source = "The sidebar leaves out a tag every result already has, like sfx while you look at sounds; one you picked stays. Above the grid, clips stacked on their file’s tile are counted apart from supporting files."
+translation = "Η πλευρική στήλη παραλείπει μια ετικέτα που έχουν ήδη όλα τα αποτελέσματα, όπως το sfx όταν βλέπετε ήχους· όποια έχετε επιλέξει μένει. Πάνω από το πλέγμα, τα κλιπ που στοιβάζονται στο πλακίδιο του αρχείου τους μετρώνται χωριστά από τα βοηθητικά αρχεία."
+
+[messages.news-quiet-tags-title]
+source = "Only tags that narrow things down"
+translation = "Μόνο ετικέτες που περιορίζουν"
 
 [messages.news-seen-lately]
 source = "Seen lately"
@@ -8807,10 +8835,6 @@ translation = """
        *[other] { $count } αρχεία απέτυχαν στον τελευταίο έλεγχο ακεραιότητας.
     }"""
 
-[messages.packs-browse]
-source = "Browse"
-translation = "Περιήγηση"
-
 [messages.packs-browse-named]
 source = "Browse { $name }"
 translation = "Περιήγηση: { $name }"
@@ -8867,6 +8891,18 @@ translation = "Δεν ήταν δυνατή η φόρτωση των στοιχ�
 source = "Couldn't save store details: { $error }"
 translation = "Δεν ήταν δυνατή η αποθήκευση των στοιχείων καταστήματος: { $error }"
 
+[messages.packs-count]
+source = """
+{ $count ->
+        [one] { $count } pack
+       *[other] { $count } packs
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } πακέτο
+       *[other] { $count } πακέτα
+    }"""
+
 [messages.packs-credits]
 source = "Download credits"
 translation = "Λήψη credits"
@@ -8910,6 +8946,10 @@ translation = '{ "" }'
 [messages.packs-from-before]
 source = "From"
 translation = "Από"
+
+[messages.packs-kind-any]
+source = "Any kind"
+translation = "Οποιοδήποτε είδος"
 
 [messages.packs-license]
 source = "License: { $license }"

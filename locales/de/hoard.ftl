@@ -767,6 +767,8 @@ app-supporting-hidden =
         [one] Begleitdatei
        *[other] Begleitdateien
     } ausgeblendet
+app-takes-stacked = Weitere Clips auf ihren Dateien gestapelt: { $count }
+app-takes-title = Eine Datei mit vielen Animationsclips erscheint als eine Kachel, die ihre Anzahl nennt. Anzeigen listet jeden Clip einzeln; die Suche nach dem Namen eines Clips findet ihn so oder so.
 app-supporting-show = Anzeigen
 app-supporting-shown = Mit Begleitdateien
 app-supporting-hide = Ausblenden
@@ -1400,7 +1402,6 @@ packs-assets =
        *[other] { $count } Assets
     }
 packs-updated = Aktualisiert { $date }
-packs-browse = Durchsuchen
 packs-collection-download = Herunterladen (.zip)
 packs-collection-credits = Credits
 packs-collection-credits-title = Wer die Pakete gemacht hat, aus denen diese Assets stammen, ihre Lizenzen und die gewünschten Nennungen
@@ -1419,6 +1420,12 @@ packs-sort-count = Anzahl Assets
 packs-sort-smallest = Kleinste zuerst
 packs-sort-fewest = Wenigste Assets zuerst
 packs-with-kind = Pakete mit
+packs-kind-any = Jede Art
+packs-count =
+    { $count ->
+        [one] { $count } Paket
+       *[other] { $count } Pakete
+    }
 packs-state = Status
 packs-state-any = Jeder Status
 packs-state-working = In Arbeit
@@ -1815,7 +1822,7 @@ measured-front-saved = Vorderseite gespeichert. Die Ansichten drehen sich mit.
 measured-alt = Das Modell aus sechs Richtungen über einem metrischen Raster: 3/4, vorne, rechts, hinten, links und oben
 measured-failed = Die vermessenen Ansichten konnten für dieses Modell nicht gezeichnet werden.
 measured-is-front = Die Vorderseite
-measured-make-front = Das ist die Vorderseite
+measured-make-front = Zur Vorderseite machen
 measured-piece = Teil
 measured-whole-file = Die ganze Datei
 asset-palette = Farben im Bild
@@ -4048,6 +4055,10 @@ unreal-browser-link = Download-Link für die Epic-ZIP-Datei
 unreal-browser-help = Wenn Epic eine Browserprüfung verlangt, kopiere den Download-Link für die Linux-ZIP-Datei von der Website. Der Link wird nicht gespeichert.
 news-measured-views-title = { measured-heading }
 news-measured-views-body = Die Seite eines Modells zeigt es von sechs Seiten über einem metrischen Raster, mit seiner Größe, einem geschätzten Material und Gewicht und unter jeder Ansicht einem Knopf, der diese Seite zur Vorderseite macht. Agenten bekommen dasselbe Bild über MCP.
+news-pack-cards-title = Pakete als Karten
+news-pack-cards-body = Die Paketseite zeigt jedes Paket als Karte mit großem Cover und einem Balken, der zeigt, was es enthält, Art für Art. Ein Paket zeigt seinen Status nur, solange es nicht fertig ist, und die Filter passen in eine Zeile, auf dem Handy hinter „Filter“.
+news-quiet-tags-title = Nur Tags, die etwas eingrenzen
+news-quiet-tags-body = Die Seitenleiste lässt ein Tag weg, das jedes Ergebnis schon hat, etwa sfx beim Durchsehen von Sounds; ein gewähltes bleibt. Über dem Raster werden Clips, die auf der Kachel ihrer Datei gestapelt sind, getrennt von Begleitdateien gezählt.
 news-tidier-title = Ein aufgeräumterer Bildschirm
 news-tidier-body = Die obere Leiste, der Fuß der Details eines Assets und die Leiste für ausgewählte Assets passen jeweils in eine Zeile, der Rest steckt unter ⋯. Vorschauen öffnen mit dem Vorschaubild des Assets statt mit einem leeren Kasten.
 news-take-stacks-title = Die Clips einer Datei auf einer Kachel

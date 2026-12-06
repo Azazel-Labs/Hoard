@@ -5440,6 +5440,14 @@ translation = "Verre kopieën in de mesh-verkenner"
 source = "Detailed models come as simpler copies the server makes on the fly, so more of a search shows sooner. Picking one loads it in full if it’s small enough; a bigger one has a button for that."
 translation = "Gedetailleerde modellen komen als eenvoudigere kopieën die de server ter plekke maakt, zodat meer van een zoekopdracht eerder verschijnt. Een gekozen model laadt volledig als het klein genoeg is; een groter model heeft daar een knop voor."
 
+[messages.experiment-tile-spin]
+source = "Turn tiles under the pointer"
+translation = "Tegels onder de aanwijzer draaien"
+
+[messages.experiment-tile-spin-what]
+source = "Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes."
+translation = "Laat de aanwijzer even op de tegel van een model of materiaal rusten en beweeg hem dan opzij: het model of de bol draait mee."
+
 [messages.experiments-none]
 source = "Nothing to try just now."
 translation = "Er is nu niets om te proberen."
@@ -8710,6 +8718,30 @@ translation = "De bovenbalk, de onderkant van de details van een asset en de bal
 [messages.news-tidier-title]
 source = "A tidier screen"
 translation = "Een opgeruimder scherm"
+
+[messages.news-tile-spin-body]
+source = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes."""
+translation = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+Laat de aanwijzer even op de tegel van een model of materiaal rusten en beweeg hem dan opzij: het model of de bol draait mee."""
+
+[messages.news-tile-spin-title]
+source = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+Turn tiles under the pointer"""
+translation = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+Tegels onder de aanwijzer draaien"""
 
 [messages.news-tiles-move-body]
 source = "Animations and animated pictures on the library tiles can play all the time, not only under the pointer."

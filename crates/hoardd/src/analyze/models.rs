@@ -129,6 +129,21 @@ pub(crate) fn measured_strip(
     Ok(Some((thumb_bytes(&img, true)?, measured)))
 }
 
+/// A model drawn turning once about its up axis (see [`hoard_render::turntable`]), as a WebP sheet of frames `cell`
+/// pixels across. `turn` brings its real front to glTF's +Z first, as for the measured strip.
+pub(crate) fn turntable_sheet(
+    path: &Path,
+    ext: &str,
+    root: &Path,
+    cell: u32,
+    turn: f32,
+) -> anyhow::Result<Option<Vec<u8>>> {
+    let Some(sheet) = draw_any(path, ext, root, |r, model| r.render_turntable_file(model, cell, turn))? else {
+        return Ok(None);
+    };
+    Ok(Some(thumb_bytes(&sheet, true)?))
+}
+
 /// A model's flat front view alone on a clear background, as a WebP (see
 /// [`hoard_render::Renderer::render_front_file`]). `turn` brings its real front to glTF's +Z first.
 pub(crate) fn front_view(path: &Path, ext: &str, root: &Path, turn: f32) -> anyhow::Result<Option<Vec<u8>>> {

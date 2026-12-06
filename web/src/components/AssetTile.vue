@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { canStar, mine, toggleFavorite } from '../mine'
-import { computed, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { motionUrl, thumbUrl, type Asset } from '../api'
 import { formatDuration } from '../format'
 import { looksAlike } from '../kinds'
+import { trying } from '../experiments'
 import { canPreview, player, toggle } from '../player'
 import KindGlyph from './KindGlyph.vue'
 import { noteTileClick } from '../viewers'
@@ -61,6 +62,69 @@ function hoverPlay(on: boolean, e: PointerEvent) {
   hovering.value = on
 }
 
+// While the tile-spin experiment is on (Settings → Experimental), a model's tile turns it as the pointer moves across it (a material's, its sphere): a
+// tile's width of travel is one turn, starting from the view its thumbnail has, the model turning the way the pointer goes. No button is held, so a click still opens it. Its
+// frames (see `/api/assets/{id}/turntable`: 24 of them, 6 to a row) are asked for once the pointer moves a little,
+// so passing over tiles fetches nothing. It waits for the pointer to rest on the tile for a moment first, so sweeping
+// across the grid doesn't set every tile it crosses jittering; the turn counts from where the pointer is then.
+const TURN_FRAMES = 24
+const TURN_ACROSS = 6
+const TURN_ROWS = TURN_FRAMES / TURN_ACROSS
+const TURN_AFTER_MS = 500
+const spinnable = computed(
+  () =>
+    trying('tile-spin') && (props.asset.kind === 'model' || props.asset.kind === 'material') && props.asset.has_thumb && !props.asset.has_motion,
+)
+const turnSheet = ref<string | null>(null)
+const turnFrame = ref(0)
+let turnFrom: { x: number; width: number } | null = null
+let turnAsked = false
+let turnWait: ReturnType<typeof setTimeout> | undefined
+let turnLastX = 0
+function turnStart(e: PointerEvent) {
+  if (!spinnable.value || e.pointerType !== 'mouse') return
+  const art = (e.currentTarget as HTMLElement).querySelector('.art')
+  turnLastX = e.clientX
+  clearTimeout(turnWait)
+  turnWait = setTimeout(() => {
+    turnFrom = { x: turnLastX, width: art?.getBoundingClientRect().width || 1 }
+  }, TURN_AFTER_MS)
+}
+function turnMove(e: PointerEvent) {
+  turnLastX = e.clientX
+  if (!turnFrom) return
+  const dx = e.clientX - turnFrom.x
+  if (!turnAsked) {
+    if (Math.abs(dx) < 6) return
+    turnAsked = true
+    const url = `/api/assets/${props.asset.id}/turntable?v=${encodeURIComponent(props.asset.updated_at)}`
+    const img = new Image()
+    img.onload = () => {
+      if (turnFrom) turnSheet.value = url
+    }
+    img.src = url
+  }
+  // Each frame is the camera a step further round to the model's right: moving left turns its front that way.
+  const step = Math.round((-dx / turnFrom.width) * TURN_FRAMES)
+  turnFrame.value = ((step % TURN_FRAMES) + TURN_FRAMES) % TURN_FRAMES
+}
+function turnEnd() {
+  clearTimeout(turnWait)
+  turnFrom = null
+  turnAsked = false
+  turnSheet.value = null
+  turnFrame.value = 0
+}
+onBeforeUnmount(turnEnd)
+const turnStyle = computed(() => {
+  const col = turnFrame.value % TURN_ACROSS
+  const row = Math.floor(turnFrame.value / TURN_ACROSS)
+  return {
+    backgroundImage: `url("${turnSheet.value}")`,
+    backgroundPosition: `${(col * 100) / (TURN_ACROSS - 1)}% ${(row * 100) / (TURN_ROWS - 1)}%`,
+  }
+})
+
 // Touch screens have no Ctrl-click: a long press (which fires contextmenu) selects instead.
 function onLongPress(e: MouseEvent) {
   if (!matchMedia('(hover: none)').matches) return
@@ -81,8 +145,9 @@ function onClick(e: MouseEvent) {
     class="tile"
     :class="{ selected, checked, selecting, playing, stack }"
     :style="{ '--kind': `var(--k-${asset.kind})`, '--progress': isCurrent ? player.progress : 0 }"
-    @pointerenter="hoverPlay(true, $event)"
-    @pointerleave="hoverPlay(false, $event)"
+    @pointerenter="hoverPlay(true, $event); turnStart($event)"
+    @pointermove="turnMove"
+    @pointerleave="hoverPlay(false, $event); turnEnd()"
   >
     <button
       type="button"
@@ -101,11 +166,12 @@ function onClick(e: MouseEvent) {
           alt=""
           loading="lazy"
           decoding="async"
-          :class="{ pixelated, glyphs: asset.kind === 'font', loaded }"
+          :class="{ pixelated, glyphs: asset.kind === 'font', loaded, turning: turnSheet }"
           @load="loaded = true"
           @error="frontView && (frontFailed = true)"
         />
         <KindGlyph v-else :kind="asset.kind" :size="44" />
+        <span v-if="turnSheet" class="turn" :style="turnStyle" aria-hidden="true" />
         <span v-if="isCurrent" class="playhead" aria-hidden="true" />
         <span v-if="shows('tile-badges')" class="ext mono">.{{ asset.ext || '?' }}</span>
       </span>
@@ -204,6 +270,9 @@ function onClick(e: MouseEvent) {
 }
 /* Hover lifts the tile off the shelf; pressing pushes it back down. */
 .tile:hover .art { border-color: var(--muted); translate: 0 -3px; --lift: var(--elev-2); }
+/* A model turning under the pointer: one frame of its turntable sheet at a time, over its hidden thumbnail. */
+.turn { position: absolute; inset: 0; background-repeat: no-repeat; background-size: 600% 400%; pointer-events: none; }
+img.turning { visibility: hidden; }
 .hit:active .art { translate: 0 0; scale: 0.97; --lift: 0 0 #0000; transition-duration: 70ms; }
 .selected .art { border-color: var(--kind); outline: 2px solid var(--kind); outline-offset: 1px; }
 .checked .art { border-color: var(--text); --ring: inset 0 0 0 2px var(--text); scale: 0.94; }

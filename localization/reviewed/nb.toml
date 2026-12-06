@@ -5440,6 +5440,14 @@ translation = "Fjernkopier i mesh-utforskeren"
 source = "Detailed models come as simpler copies the server makes on the fly, so more of a search shows sooner. Picking one loads it in full if it’s small enough; a bigger one has a button for that."
 translation = "Detaljerte modeller kommer som enklere kopier serveren lager i farten, så mer av et søk vises raskere. Velger du en, lastes den helt hvis den er liten nok; en større har en knapp for det."
 
+[messages.experiment-tile-spin]
+source = "Turn tiles under the pointer"
+translation = "Snu fliser under pekeren"
+
+[messages.experiment-tile-spin-what]
+source = "Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes."
+translation = "Hold pekeren et øyeblikk på en modells eller et materiales flis, og flytt den så bortover: modellen eller kula snur seg med."
+
 [messages.experiments-none]
 source = "Nothing to try just now."
 translation = "Ingenting å prøve akkurat nå."
@@ -8711,6 +8719,30 @@ translation = "Topplinjen, bunnen av en ressurs’ detaljer og linjen for valgte
 [messages.news-tidier-title]
 source = "A tidier screen"
 translation = "En ryddigere skjerm"
+
+[messages.news-tile-spin-body]
+source = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes."""
+translation = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+Hold pekeren et øyeblikk på en modells eller et materiales flis, og flytt den så bortover: modellen eller kula snur seg med."""
+
+[messages.news-tile-spin-title]
+source = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+Turn tiles under the pointer"""
+translation = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+Snu fliser under pekeren"""
 
 [messages.news-tiles-move-body]
 source = "Animations and animated pictures on the library tiles can play all the time, not only under the pointer."

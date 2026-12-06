@@ -5444,6 +5444,14 @@ translation = "Fernkopien im Mesh-Explorer"
 source = "Detailed models come as simpler copies the server makes on the fly, so more of a search shows sooner. Picking one loads it in full if it’s small enough; a bigger one has a button for that."
 translation = "Detailreiche Modelle kommen als einfachere Kopien, die der Server im Moment erstellt, damit mehr von einer Suche schneller erscheint. Ein ausgewähltes lädt vollständig, wenn es klein genug ist; ein größeres hat dafür eine Schaltfläche."
 
+[messages.experiment-tile-spin]
+source = "Turn tiles under the pointer"
+translation = "Kacheln unter dem Zeiger drehen"
+
+[messages.experiment-tile-spin-what]
+source = "Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes."
+translation = "Lass den Zeiger kurz auf der Kachel eines Modells oder Materials ruhen und bewege ihn dann darüber: Das Modell oder die Kugel dreht sich mit."
+
 [messages.experiments-none]
 source = "Nothing to try just now."
 translation = "Gerade gibt es nichts auszuprobieren."
@@ -8707,6 +8715,30 @@ translation = "Die obere Leiste, der Fuß der Details eines Assets und die Leist
 [messages.news-tidier-title]
 source = "A tidier screen"
 translation = "Ein aufgeräumterer Bildschirm"
+
+[messages.news-tile-spin-body]
+source = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes."""
+translation = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+Lass den Zeiger kurz auf der Kachel eines Modells oder Materials ruhen und bewege ihn dann darüber: Das Modell oder die Kugel dreht sich mit."""
+
+[messages.news-tile-spin-title]
+source = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+Turn tiles under the pointer"""
+translation = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+Kacheln unter dem Zeiger drehen"""
 
 [messages.news-tiles-move-body]
 source = "Animations and animated pictures on the library tiles can play all the time, not only under the pointer."

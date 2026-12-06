@@ -7935,21 +7935,17 @@ translation = "Δέρμα"
 source = "Metal"
 translation = "Μέταλλο"
 
+[messages.measured-material-organic]
+source = "Organic matter"
+translation = "Οργανική ύλη"
+
 [messages.measured-material-paper]
 source = "Paper"
 translation = "Χαρτί"
 
-[messages.measured-material-plant]
-source = "Plants"
-translation = "Φυτά"
-
 [messages.measured-material-plastic]
 source = "Plastic"
 translation = "Πλαστικό"
-
-[messages.measured-material-produce]
-source = "Fruit and vegetables"
-translation = "Φρούτα και λαχανικά"
 
 [messages.measured-material-rubber]
 source = "Rubber"

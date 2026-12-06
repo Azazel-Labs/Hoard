@@ -7730,21 +7730,17 @@ translation = "革"
 source = "Metal"
 translation = "金属"
 
+[messages.measured-material-organic]
+source = "Organic matter"
+translation = "有機物"
+
 [messages.measured-material-paper]
 source = "Paper"
 translation = "紙"
 
-[messages.measured-material-plant]
-source = "Plants"
-translation = "植物"
-
 [messages.measured-material-plastic]
 source = "Plastic"
 translation = "プラスチック"
-
-[messages.measured-material-produce]
-source = "Fruit and vegetables"
-translation = "果物・野菜"
 
 [messages.measured-material-rubber]
 source = "Rubber"

@@ -20,7 +20,7 @@ use crate::i18n::tr;
 /// The derivative the whole file's strip is kept as: a conversion, so the conversion cache trims and remakes it like
 /// the others. Its number goes up when what's drawn or measured changes (the material guess, the volume), so strips
 /// and facts made before are made again when next asked for.
-pub(crate) const KIND: &str = "as:measured.2";
+pub(crate) const KIND: &str = "as:measured.3";
 
 /// Strips and front views drawn at once; more wait their turn. Each lays a model's files out and holds the renderer
 /// while it draws, so a page of front views asked for together is drawn a few at a time.

@@ -7926,21 +7926,17 @@ translation = "Nahka"
 source = "Metal"
 translation = "Metalli"
 
+[messages.measured-material-organic]
+source = "Organic matter"
+translation = "Orgaaninen aines"
+
 [messages.measured-material-paper]
 source = "Paper"
 translation = "Paperi"
 
-[messages.measured-material-plant]
-source = "Plants"
-translation = "Kasvit"
-
 [messages.measured-material-plastic]
 source = "Plastic"
 translation = "Muovi"
-
-[messages.measured-material-produce]
-source = "Fruit and vegetables"
-translation = "Hedelmät ja vihannekset"
 
 [messages.measured-material-rubber]
 source = "Rubber"

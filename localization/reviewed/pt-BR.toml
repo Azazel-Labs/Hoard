@@ -7909,21 +7909,17 @@ translation = "Couro"
 source = "Metal"
 translation = "Metal"
 
+[messages.measured-material-organic]
+source = "Organic matter"
+translation = "Matéria orgânica"
+
 [messages.measured-material-paper]
 source = "Paper"
 translation = "Papel"
 
-[messages.measured-material-plant]
-source = "Plants"
-translation = "Plantas"
-
 [messages.measured-material-plastic]
 source = "Plastic"
 translation = "Plástico"
-
-[messages.measured-material-produce]
-source = "Fruit and vegetables"
-translation = "Frutas e legumes"
 
 [messages.measured-material-rubber]
 source = "Rubber"

@@ -7909,21 +7909,17 @@ translation = "Leer"
 source = "Metal"
 translation = "Metaal"
 
+[messages.measured-material-organic]
+source = "Organic matter"
+translation = "Organisch materiaal"
+
 [messages.measured-material-paper]
 source = "Paper"
 translation = "Papier"
 
-[messages.measured-material-plant]
-source = "Plants"
-translation = "Planten"
-
 [messages.measured-material-plastic]
 source = "Plastic"
 translation = "Kunststof"
-
-[messages.measured-material-produce]
-source = "Fruit and vegetables"
-translation = "Groente en fruit"
 
 [messages.measured-material-rubber]
 source = "Rubber"

@@ -8051,21 +8051,17 @@ translation = "Skóra"
 source = "Metal"
 translation = "Metal"
 
+[messages.measured-material-organic]
+source = "Organic matter"
+translation = "Materia organiczna"
+
 [messages.measured-material-paper]
 source = "Paper"
 translation = "Papier"
 
-[messages.measured-material-plant]
-source = "Plants"
-translation = "Rośliny"
-
 [messages.measured-material-plastic]
 source = "Plastic"
 translation = "Plastik"
-
-[messages.measured-material-produce]
-source = "Fruit and vegetables"
-translation = "Owoce i warzywa"
 
 [messages.measured-material-rubber]
 source = "Rubber"

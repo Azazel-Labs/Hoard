@@ -7917,21 +7917,17 @@ translation = "Pelle"
 source = "Metal"
 translation = "Metallo"
 
+[messages.measured-material-organic]
+source = "Organic matter"
+translation = "Materia organica"
+
 [messages.measured-material-paper]
 source = "Paper"
 translation = "Carta"
 
-[messages.measured-material-plant]
-source = "Plants"
-translation = "Piante"
-
 [messages.measured-material-plastic]
 source = "Plastic"
 translation = "Plastica"
-
-[messages.measured-material-produce]
-source = "Fruit and vegetables"
-translation = "Frutta e verdura"
 
 [messages.measured-material-rubber]
 source = "Rubber"

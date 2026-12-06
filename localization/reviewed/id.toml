@@ -7748,21 +7748,17 @@ translation = "Kulit"
 source = "Metal"
 translation = "Logam"
 
+[messages.measured-material-organic]
+source = "Organic matter"
+translation = "Bahan organik"
+
 [messages.measured-material-paper]
 source = "Paper"
 translation = "Kertas"
 
-[messages.measured-material-plant]
-source = "Plants"
-translation = "Tanaman"
-
 [messages.measured-material-plastic]
 source = "Plastic"
 translation = "Plastik"
-
-[messages.measured-material-produce]
-source = "Fruit and vegetables"
-translation = "Buah dan sayur"
 
 [messages.measured-material-rubber]
 source = "Rubber"

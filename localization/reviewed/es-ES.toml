@@ -7926,21 +7926,17 @@ translation = "Cuero"
 source = "Metal"
 translation = "Metal"
 
+[messages.measured-material-organic]
+source = "Organic matter"
+translation = "Materia orgánica"
+
 [messages.measured-material-paper]
 source = "Paper"
 translation = "Papel"
 
-[messages.measured-material-plant]
-source = "Plants"
-translation = "Plantas"
-
 [messages.measured-material-plastic]
 source = "Plastic"
 translation = "Plástico"
-
-[messages.measured-material-produce]
-source = "Fruit and vegetables"
-translation = "Frutas y verduras"
 
 [messages.measured-material-rubber]
 source = "Rubber"

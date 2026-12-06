@@ -2334,6 +2334,10 @@ translation = "Detail"
 source = "Download"
 translation = "Unduh"
 
+[messages.asset-download-heading]
+source = "Download"
+translation = "Unduhan"
+
 [messages.asset-download-linked]
 source = """
 { $count ->
@@ -8357,6 +8361,14 @@ translation = """
 [messages.news-close]
 source = "Close"
 translation = "Tutup"
+
+[messages.news-download-fold-body]
+source = "In an asset’s details, the download buttons now sit at the end of the list, after everything else, and fold down to their heading. This browser remembers whether you left them folded."
+translation = "Di detail aset, tombol unduh kini ada di akhir daftar, setelah semua yang lain, dan bisa dilipat hingga tinggal judulnya. Browser ini mengingat apakah kamu membiarkannya terlipat."
+
+[messages.news-download-fold-title]
+source = "The download buttons come last and fold away"
+translation = "Tombol unduh kini di akhir dan bisa dilipat"
 
 [messages.news-experiments-body]
 source = "Settings › Experimental lists features still being worked on, each off until you turn it on in your browser. First up: far copies in the mesh explorer."

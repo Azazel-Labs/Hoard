@@ -2410,6 +2410,10 @@ translation = "Details"
 source = "Download"
 translation = "Herunterladen"
 
+[messages.asset-download-heading]
+source = "Download"
+translation = "Download"
+
 [messages.asset-download-linked]
 source = """
 { $count ->
@@ -8531,6 +8535,14 @@ translation = """
 [messages.news-close]
 source = "Close"
 translation = "Schließen"
+
+[messages.news-download-fold-body]
+source = "In an asset’s details, the download buttons now sit at the end of the list, after everything else, and fold down to their heading. This browser remembers whether you left them folded."
+translation = "In den Details eines Assets stehen die Download-Schaltflächen jetzt am Ende der Liste, nach allem anderen, und lassen sich bis auf ihre Überschrift einklappen. Dieser Browser merkt sich, ob du sie eingeklappt gelassen hast."
+
+[messages.news-download-fold-title]
+source = "The download buttons come last and fold away"
+translation = "Die Download-Schaltflächen stehen am Ende und lassen sich einklappen"
 
 [messages.news-experiments-body]
 source = "Settings › Experimental lists features still being worked on, each off until you turn it on in your browser. First up: far copies in the mesh explorer."

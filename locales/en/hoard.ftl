@@ -1868,6 +1868,8 @@ asset-as-converting = Converting…
 asset-as-converting-percent = Converting… { $percent }%
 asset-as-queued = Queued…
 asset-download = Download
+# Heading of the foldable section at the end of an asset’s details that holds its download buttons.
+asset-download-heading = Download
 asset-as-label = Download as
 # The arrow beside the detail's Download button, showing or hiding "Download as" (other formats and sizes).
 asset-as-toggle = More ways to download
@@ -4718,3 +4720,5 @@ placement-corrected = corrected
 placement-none = No flat place facing up.
 news-placement-title = What a model stands on, and what stands on it
 news-placement-body = Hoard works out a model’s footprint and the flat places that could hold smaller things (their height, usable size and the room above) for agents laying out scenes, over MCP with get_placement and on a model’s page under Placement. Agents correct it, and write down how much room a model needs, as observations.
+news-download-fold-title = The download buttons come last and fold away
+news-download-fold-body = In an asset’s details, the download buttons now sit at the end of the list, after everything else, and fold down to their heading. This browser remembers whether you left them folded.

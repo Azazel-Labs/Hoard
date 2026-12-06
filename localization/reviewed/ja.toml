@@ -2322,6 +2322,10 @@ translation = "詳細"
 source = "Download"
 translation = "ダウンロード"
 
+[messages.asset-download-heading]
+source = "Download"
+translation = "ダウンロード"
+
 [messages.asset-download-linked]
 source = """
 { $count ->
@@ -8339,6 +8343,14 @@ translation = """
 [messages.news-close]
 source = "Close"
 translation = "閉じる"
+
+[messages.news-download-fold-body]
+source = "In an asset’s details, the download buttons now sit at the end of the list, after everything else, and fold down to their heading. This browser remembers whether you left them folded."
+translation = "アセットの詳細で、ダウンロードボタンはほかのすべての後、リストの最後に並ぶようになり、見出しまで折りたためます。折りたたんだままにしたかどうかは、このブラウザーが覚えています。"
+
+[messages.news-download-fold-title]
+source = "The download buttons come last and fold away"
+translation = "ダウンロードボタンは最後に、折りたためるように"
 
 [messages.news-experiments-body]
 source = "Settings › Experimental lists features still being worked on, each off until you turn it on in your browser. First up: far copies in the mesh explorer."

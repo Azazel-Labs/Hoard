@@ -34,6 +34,11 @@ const settingsCrumb = (page: () => string) => () => [t('settings-title'), page()
  *  Take things off the end once they're well past NEW_FOR_DAYS. */
 export const NEWS: NewThing[] = [
   {
+    id: 'download-fold', date: '2026-12-06', where: { library: {} },
+    title: () => t('news-download-fold-title'), body: () => t('news-download-fold-body'),
+    crumb: () => [t('app-library')],
+  },
+  {
     id: 'placement', date: '2026-12-06', where: { library: { kind: 'model' } },
     title: () => t('news-placement-title'), body: () => t('news-placement-body'),
     crumb: () => [t('app-library')],

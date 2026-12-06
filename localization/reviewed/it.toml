@@ -692,6 +692,10 @@ translation = "Aggiungi file"
 source = "Add"
 translation = "Aggiungi"
 
+[messages.app-add-more]
+source = "More ways to add"
+translation = "Altri modi per aggiungere"
+
 [messages.app-alt-leave-out]
 source = "Alt-click to leave it out"
 translation = "Alt-clic per escluderlo"
@@ -1203,6 +1207,10 @@ translation = "Libreria"
 [messages.app-loading-more]
 source = "Loading more"
 translation = "Caricamento di altri risultati"
+
+[messages.app-more]
+source = "More"
+translation = "Altro"
 
 [messages.app-music]
 source = "Music"
@@ -1732,6 +1740,18 @@ translation = """
             }
     }"""
 
+[messages.app-takes-stacked]
+source = """
+{ $count } more { $count ->
+        [one] clip
+       *[other] clips
+    } stacked on their files"""
+translation = "Altre clip impilate sui loro file: { $count }"
+
+[messages.app-takes-title]
+source = "A file holding many animation clips shows as one tile, which says how many there are. Show lists every clip on its own; searching for a clip’s name finds it either way."
+translation = "Un file con molte clip di animazione appare come un solo riquadro che dice quante sono. Mostra elenca ogni clip a sé; cercare il nome di una clip la trova comunque."
+
 [messages.app-tempo]
 source = "BPM"
 translation = "BPM"
@@ -2146,6 +2166,10 @@ translation = "Annulla"
 source = "{ $uses } { $body }"
 translation = "{ $uses } { $body }"
 
+[messages.asset-actions]
+source = "More actions"
+translation = "Altre azioni"
+
 [messages.asset-animations]
 source = "Animations"
 translation = "Animazioni"
@@ -2197,6 +2221,10 @@ translation = "In coda…"
 [messages.asset-as-size]
 source = "Size"
 translation = "Dimensione"
+
+[messages.asset-as-toggle]
+source = "More ways to download"
+translation = "Altri modi per scaricare"
 
 [messages.asset-as-up-to]
 source = "Up to { $size } px"
@@ -3285,6 +3313,14 @@ translation = "Quelli simili hanno:"
 [messages.asset-tags-rejected]
 source = "Turned down:"
 translation = "Rifiutati:"
+
+[messages.asset-take-of]
+source = "One of { $count } clips from { $file }"
+translation = "Una di { $count } clip da { $file }"
+
+[messages.asset-take-show-all]
+source = "Show all"
+translation = "Mostra tutte"
 
 [messages.asset-teach]
 source = "Teach Hoard this file"
@@ -7718,8 +7754,8 @@ source = "The front"
 translation = "Il fronte"
 
 [messages.measured-make-front]
-source = "This is the front"
-translation = "Questo è il fronte"
+source = "Make this the front"
+translation = "Rendi questo il davanti"
 
 [messages.measured-make-front-view]
 source = "Make the { $view } view the front"
@@ -8515,6 +8551,14 @@ translation = "Scie di movimento sulle animazioni"
 source = "Nothing new to find right now."
 translation = "Nessuna novità da scoprire per ora."
 
+[messages.news-pack-cards-body]
+source = "The packs page shows each pack as a card with a big cover and a bar of what it holds, kind by kind. A pack shows its status only while it isn’t ready, and the filters fit on one row, behind Filters on a phone."
+translation = "La pagina dei pacchetti mostra ogni pacchetto come una scheda con una copertina grande e una barra di ciò che contiene, tipo per tipo. Un pacchetto mostra il suo stato solo finché non è pronto, e i filtri stanno su una riga, dietro Filtri sul telefono."
+
+[messages.news-pack-cards-title]
+source = "Packs as cards"
+translation = "Pacchetti come schede"
+
 [messages.news-pack-covers-body]
 source = "A pack that comes with previews or screenshots uses them as its cover, stepping through them while the pointer is over it on the packs list, and on its panel."
 translation = "Un pacchetto con anteprime o screenshot le usa come copertina e le fa scorrere mentre il puntatore è sopra di esso nell’elenco dei pacchetti, e anche nel suo pannello."
@@ -8562,6 +8606,14 @@ translation = """
 
 # reference quicky-title
 Quicky"""
+
+[messages.news-quiet-tags-body]
+source = "The sidebar leaves out a tag every result already has, like sfx while you look at sounds; one you picked stays. Above the grid, clips stacked on their file’s tile are counted apart from supporting files."
+translation = "La barra laterale omette un tag che tutti i risultati hanno già, come sfx mentre guardi i suoni; quello che hai scelto resta. Sopra la griglia, le clip impilate sul riquadro del loro file sono contate a parte dai file di supporto."
+
+[messages.news-quiet-tags-title]
+source = "Only tags that narrow things down"
+translation = "Solo i tag che restringono"
 
 [messages.news-seen-lately]
 source = "Seen lately"
@@ -8615,6 +8667,14 @@ translation = "Un tag trova tutto ciò che sta sotto"
 source = "Take me there"
 translation = "Portami lì"
 
+[messages.news-take-stacks-body]
+source = "When one file holds many animation clips, browsing shows them as one tile with how many there are. Search for a clip by name, or pick Show all in its details."
+translation = "Quando un file contiene molte clip di animazione, la navigazione le mostra come un solo riquadro con il loro numero. Cerca una clip per nome o scegli Mostra tutte nei suoi dettagli."
+
+[messages.news-take-stacks-title]
+source = "A file’s clips on one tile"
+translation = "Le clip di un file su un solo riquadro"
+
 [messages.news-text-size-body]
 source = "Make the writing bigger or smaller and the page roomier or more compact, and pick what the tiles and the top bar show."
 translation = "Ingrandisci o rimpicciolisci il testo, rendi la pagina più ariosa o più compatta e scegli cosa mostrano i riquadri e la barra superiore."
@@ -8630,6 +8690,14 @@ translation = "Cielo, Menta, Albicocca e Limone si aggiungono ai temi chiari, Me
 [messages.news-themes-title]
 source = "Ten light and ten dark themes"
 translation = "Dieci temi chiari e dieci scuri"
+
+[messages.news-tidier-body]
+source = "The top bar, the foot of an asset’s details and the bar for picked assets each fit on one row, with the rest under ⋯. Previews open on the asset’s thumbnail instead of an empty box."
+translation = "La barra in alto, il fondo dei dettagli di un asset e la barra degli asset scelti stanno ciascuna su una riga, con il resto sotto ⋯. Le anteprime si aprono sulla miniatura dell’asset invece che su un riquadro vuoto."
+
+[messages.news-tidier-title]
+source = "A tidier screen"
+translation = "Una schermata più ordinata"
 
 [messages.news-tile-spin-body]
 source = """
@@ -8757,10 +8825,6 @@ translation = """
 source = "{ $count } files failed their last integrity check."
 translation = "{ $count } file non hanno superato l'ultimo controllo di integrità."
 
-[messages.packs-browse]
-source = "Browse"
-translation = "Sfoglia"
-
 [messages.packs-browse-named]
 source = "Browse { $name }"
 translation = "Sfoglia { $name }"
@@ -8817,6 +8881,18 @@ translation = "Impossibile caricare i dettagli dello store del pacchetto: { $err
 source = "Couldn't save store details: { $error }"
 translation = "Impossibile salvare i dettagli dello store: { $error }"
 
+[messages.packs-count]
+source = """
+{ $count ->
+        [one] { $count } pack
+       *[other] { $count } packs
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } pacchetto
+       *[other] { $count } pacchetti
+    }"""
+
 [messages.packs-credits]
 source = "Download credits"
 translation = "Scarica i crediti"
@@ -8860,6 +8936,10 @@ translation = '{ "" }'
 [messages.packs-from-before]
 source = "From"
 translation = "Da"
+
+[messages.packs-kind-any]
+source = "Any kind"
+translation = "Qualsiasi tipo"
 
 [messages.packs-license]
 source = "License: { $license }"
@@ -13974,6 +14054,10 @@ translation = "Riproduci { $name }"
 [messages.tile-select]
 source = "Select { $name }"
 translation = "Seleziona { $name }"
+
+[messages.tile-takes]
+source = "{ $count } clips"
+translation = "{ $count } clip"
 
 [messages.tile-triangles]
 source = "{ $count } tris"

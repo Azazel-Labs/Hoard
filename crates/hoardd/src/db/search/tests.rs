@@ -34,6 +34,56 @@ fn counts_are_kept_until_the_library_changes() {
 }
 
 #[test]
+fn browsing_shows_a_files_takes_as_its_first_and_words_find_each() {
+    let dir = tempfile::tempdir().unwrap();
+    let pool = open(&dir.path().join("hoard.db"), &dir.path().join("backups")).unwrap();
+    let conn = pool.get().unwrap();
+    let add = |c: &Connection, id: &str, path: &str, name: &str, kind: &str, take_of: Option<&str>| {
+        let meta = take_of.map_or_else(|| "{}".to_owned(), |f| format!("{{\"take_of\": \"{f}\"}}"));
+        c.execute(
+            "INSERT INTO assets (id, pack_id, blob_hash, path, name, ext, kind, meta, created_at, updated_at)
+             VALUES (?1, 'p1', 'h', ?2, ?3, 'glb', ?4, ?5, 'x', 'x')",
+            params![id, path, name, kind, meta],
+        )
+        .unwrap();
+        c.execute_batch(&format!(
+            "INSERT INTO assets_fts (rowid, asset_id, name, words, tags) SELECT rowid, id, name, '', '' FROM assets
+               WHERE id = '{id}';
+             UPDATE assets SET fts_row = rowid WHERE id = '{id}';"
+        ))
+        .unwrap();
+    };
+    conn.execute_batch(
+        "INSERT INTO blobs (hash, size, created_at) VALUES ('h', 1, 'x');
+         INSERT INTO packs (id, name, status, created_at) VALUES ('p1', 'Kit', 'ready', 'x');",
+    )
+    .unwrap();
+    add(&conn, "rover", "rover.glb", "Rover", "model", None);
+    add(&conn, "walk", "rover@walk.glb", "Walk", "animation", Some("rover"));
+    add(&conn, "drive", "rover@drive.glb", "Drive", "animation", Some("rover"));
+    add(&conn, "idle", "rover@idle.glb", "Idle", "animation", Some("rover"));
+    let browse = SearchQuery { hide_supporting: true, ..Default::default() };
+    let shown = |q: &SearchQuery| {
+        let found = search(&conn, q, true).unwrap();
+        let mut ids = found.items.iter().map(|a| (a.id.clone(), a.takes)).collect::<Vec<_>>();
+        ids.sort();
+        (ids, found.total, found.supporting_hidden, found.takes_hidden)
+    };
+    // The later takes are counted as clips, not as supporting files.
+    let first_of_three = |first: &str| (vec![(first.to_owned(), Some(3)), ("rover".to_owned(), None)], 2, 0, 2);
+    // Newest first is searched in the facts kept in memory; by name, in SQL.
+    assert_eq!(shown(&browse), first_of_three("drive"));
+    assert_eq!(shown(&SearchQuery { sort: Some("name".into()), ..browse.clone() }), first_of_three("drive"));
+    // Words find each take; showing supporting files shows them all.
+    let walk = shown(&SearchQuery { q: Some("walk".into()), ..browse.clone() });
+    assert_eq!((walk.0, walk.3), (vec![("walk".to_owned(), Some(3))], 0));
+    assert_eq!(shown(&SearchQuery { hide_supporting: false, ..browse.clone() }).1, 4);
+    // Another connection takes the first away: the next one stands for them, the kept facts put right.
+    pool.get().unwrap().execute("UPDATE assets SET archived_at = 'x' WHERE id = 'drive'", []).unwrap();
+    assert_eq!(shown(&browse), (vec![("idle".to_owned(), Some(2)), ("rover".to_owned(), None)], 2, 0, 1));
+}
+
+#[test]
 fn several_kinds_a_comma_apart_find_each_of_them() {
     let dir = tempfile::tempdir().unwrap();
     let pool = open(&dir.path().join("hoard.db"), &dir.path().join("backups")).unwrap();

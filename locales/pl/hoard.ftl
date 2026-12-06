@@ -727,6 +727,8 @@ app-palette-title = Paleta poleceń ({ $keys })
 app-import-folder = Importuj folder
 app-add-files = Dodaj pliki
 app-add-files-short = Dodaj
+app-add-more = Więcej sposobów dodawania
+app-more = Więcej
 app-split-label = Jak zaimportować ten folder
 app-split-before = { "" }
 app-split-after =
@@ -807,6 +809,8 @@ app-supporting-hidden =
         [many] Ukryto { $count } plików pomocniczych
        *[other] Ukryto { $count } pliku pomocniczego
     }
+app-takes-stacked = Kolejne klipy zebrane na swoich plikach: { $count }
+app-takes-title = Plik z wieloma klipami animacji widać jako jeden kafelek z ich liczbą. Pokaż wypisuje każdy klip osobno; wyszukanie nazwy klipu i tak go znajdzie.
 app-supporting-show = Pokaż
 app-supporting-shown = Z plikami pomocniczymi
 app-supporting-hide = Ukryj
@@ -1091,6 +1095,7 @@ activity-percent = { $pct }%
 ## AssetTile.vue
 
 tile-triangles = { $count } trójk.
+tile-takes = Klipy: { $count }
 tile-label = { $name }, { $category }
 tile-label-detail = { $name }, { $category }, { $detail }
 tile-play = Odtwórz { $name }
@@ -1517,7 +1522,6 @@ packs-assets =
        *[other] { $count } zasobu
     }
 packs-updated = Zaktualizowano { $date }
-packs-browse = Przeglądaj
 packs-collection-download = Pobierz (.zip)
 packs-collection-credits = Autorzy
 packs-collection-credits-title = Kto stworzył paczki, z których pochodzą te zasoby, ich licencje i wymagane przez nie podziękowania
@@ -1536,6 +1540,14 @@ packs-sort-count = Liczba zasobów
 packs-sort-smallest = Najpierw najmniejsze
 packs-sort-fewest = Najpierw z najmniejszą liczbą zasobów
 packs-with-kind = Paczki z
+packs-kind-any = Dowolny rodzaj
+packs-count =
+    { $count ->
+        [one] { $count } paczka
+        [few] { $count } paczki
+        [many] { $count } paczek
+       *[other] { $count } paczki
+    }
 packs-state = Stan
 packs-state-any = Dowolny stan
 packs-state-working = W toku
@@ -1732,6 +1744,7 @@ asset-as-converting-percent = Konwertowanie… { $percent }%
 asset-as-queued = W kolejce…
 asset-download = Pobierz
 asset-as-label = Pobierz jako
+asset-as-toggle = Więcej sposobów pobierania
 asset-as-original = { $format } (format oryginalny)
 asset-as-pack-files = Pliki z paczki
 asset-as-size = Rozmiar
@@ -1968,7 +1981,7 @@ measured-front-saved = Zapisano przód. Widoki obrócą się odpowiednio.
 measured-alt = Model z sześciu kierunków na siatce metrycznej: 3/4, przód, prawo, tył, lewo i góra
 measured-failed = Nie udało się narysować zmierzonych widoków tego modelu.
 measured-is-front = Przód
-measured-make-front = To jest przód
+measured-make-front = Ustaw jako przód
 measured-piece = Część
 measured-whole-file = Cały plik
 asset-palette = Kolory na obrazie
@@ -2109,6 +2122,8 @@ asset-file = Plik
 asset-bytes = Bajty
 asset-source = Źródło
 asset-path = Ścieżka
+asset-take-of = Jeden z klipów ({ $count }) z pliku { $file }
+asset-take-show-all = Pokaż wszystkie
 asset-path-open-folder = Zobacz, co jeszcze jest w { $folder }
 asset-download-maps =
     { $count ->
@@ -2130,6 +2145,7 @@ asset-include-animations = Dołącz animacje do pliku .zip
 asset-include-character = Dołącz postać { $name }
 asset-copy-toml = Kopiuj wpis hoard.toml
 asset-copy-id = Kopiuj ID
+asset-actions = Więcej działań
 asset-teach = Naucz Hoard tego pliku
 asset-teach-title = Opisz ten plik sklepu, aby Hoard go odczytywał (Ustawienia → Pliki sklepów)
 asset-archive = Zarchiwizuj
@@ -4367,6 +4383,14 @@ unreal-browser-link = Link do pobrania ZIP z Epic
 unreal-browser-help = Jeśli Epic wymaga sprawdzenia w przeglądarce, skopiuj ze strony Epic link do pobrania ZIP dla Linuksa. Link nie jest zapisywany.
 news-measured-views-title = { measured-heading }
 news-measured-views-body = Strona modelu pokazuje go z sześciu stron nad metryczną siatką, z jego rozmiarem, zgadniętym materiałem i wagą oraz przyciskiem pod każdym widokiem, który robi z tej strony przód. Agenci dostają ten sam obraz przez MCP.
+news-pack-cards-title = Paczki jako karty
+news-pack-cards-body = Strona paczek pokazuje każdą paczkę jako kartę z dużą okładką i paskiem tego, co zawiera, rodzaj po rodzaju. Paczka pokazuje swój stan tylko, dopóki nie jest gotowa, a filtry mieszczą się w jednym wierszu, na telefonie pod przyciskiem Filtry.
+news-quiet-tags-title = Tylko tagi, które coś zawężają
+news-quiet-tags-body = Pasek boczny pomija tag, który mają już wszystkie wyniki, na przykład sfx przy przeglądaniu dźwięków; wybrany przez ciebie zostaje. Nad siatką klipy zebrane na kafelku swojego pliku liczone są osobno od plików pomocniczych.
+news-tidier-title = Bardziej uporządkowany ekran
+news-tidier-body = Górny pasek, dół szczegółów zasobu i pasek wybranych zasobów mieszczą się każdy w jednym wierszu, a reszta jest pod ⋯. Podglądy otwierają się z miniaturą zasobu zamiast pustego pola.
+news-take-stacks-title = Klipy jednego pliku na jednym kafelku
+news-take-stacks-body = Gdy jeden plik zawiera wiele klipów animacji, przeglądanie pokazuje je jako jeden kafelek z ich liczbą. Wyszukaj klip po nazwie albo wybierz Pokaż wszystkie w jego szczegółach.
 news-model-fronts-title = Modele od przodu
 news-model-fronts-body = Przycisk nad biblioteką pokazuje każdy model od strony ustawionej jako przód, więc ten odwrócony źle od razu się wyróżnia.
 news-hoardignore-title = Pomijaj pliki w paczce

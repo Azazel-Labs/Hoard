@@ -55,13 +55,14 @@ test.describe('where assets are used', () => {
       await expect(used).toContainText(name)
       await expect(used).toContainText('props/crate.obj')
 
-      // Archiving asks, and Cancel leaves it be.
+      // Archiving (under ⋯) asks, and Cancel leaves it be.
+      await detail.getByRole('button', { name: 'More actions' }).click()
       await detail.getByRole('button', { name: 'Archive', exact: true }).click()
       const dialog = page.getByRole('dialog')
       await expect(dialog).toContainText(`${name} uses this`)
       await expect(dialog).toContainText('props/crate.obj')
       await dialog.getByRole('button', { name: 'Cancel' }).click()
-      await expect(detail.getByRole('button', { name: 'Archive', exact: true })).toBeVisible()
+      await expect(dialog).toBeHidden()
       for (const c of crates) expect(((await (await api.get(`/api/assets/${c.id}`)).json()) as { archived_at?: string | null }).archived_at ?? null).toBeNull()
 
       await used.getByRole('button', { name }).click()

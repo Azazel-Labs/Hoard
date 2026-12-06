@@ -692,6 +692,10 @@ translation = "Afegeix fitxers"
 source = "Add"
 translation = "Afegeix"
 
+[messages.app-add-more]
+source = "More ways to add"
+translation = "Més maneres d'afegir"
+
 [messages.app-alt-leave-out]
 source = "Alt-click to leave it out"
 translation = "Alt+clic per excloure-ho"
@@ -1203,6 +1207,10 @@ translation = "Biblioteca"
 [messages.app-loading-more]
 source = "Loading more"
 translation = "S'està carregant més"
+
+[messages.app-more]
+source = "More"
+translation = "Més"
 
 [messages.app-music]
 source = "Music"
@@ -1732,6 +1740,18 @@ translation = """
             }
     }"""
 
+[messages.app-takes-stacked]
+source = """
+{ $count } more { $count ->
+        [one] clip
+       *[other] clips
+    } stacked on their files"""
+translation = "Més clips apilats als seus fitxers: { $count }"
+
+[messages.app-takes-title]
+source = "A file holding many animation clips shows as one tile, which says how many there are. Show lists every clip on its own; searching for a clip’s name finds it either way."
+translation = "Un fitxer amb molts clips d'animació es mostra com una sola fitxa que diu quants n'hi ha. Mostra'ls llista cada clip per separat; si cerques el nom d'un clip, el trobes igualment."
+
 [messages.app-tempo]
 source = "BPM"
 translation = "BPM"
@@ -2146,6 +2166,10 @@ translation = "Desfés"
 source = "{ $uses } { $body }"
 translation = "{ $uses } { $body }"
 
+[messages.asset-actions]
+source = "More actions"
+translation = "Més accions"
+
 [messages.asset-animations]
 source = "Animations"
 translation = "Animacions"
@@ -2197,6 +2221,10 @@ translation = "En cua…"
 [messages.asset-as-size]
 source = "Size"
 translation = "Mida"
+
+[messages.asset-as-toggle]
+source = "More ways to download"
+translation = "Més maneres de baixar"
 
 [messages.asset-as-up-to]
 source = "Up to { $size } px"
@@ -3285,6 +3313,14 @@ translation = "Els semblants tenen:"
 [messages.asset-tags-rejected]
 source = "Turned down:"
 translation = "Rebutjades:"
+
+[messages.asset-take-of]
+source = "One of { $count } clips from { $file }"
+translation = "Un de { $count } clips de { $file }"
+
+[messages.asset-take-show-all]
+source = "Show all"
+translation = "Mostra'ls tots"
 
 [messages.asset-teach]
 source = "Teach Hoard this file"
@@ -7707,8 +7743,8 @@ source = "The front"
 translation = "El davant"
 
 [messages.measured-make-front]
-source = "This is the front"
-translation = "Aquest és el davant"
+source = "Make this the front"
+translation = "Fes que sigui el davant"
 
 [messages.measured-make-front-view]
 source = "Make the { $view } view the front"
@@ -8508,6 +8544,14 @@ translation = "Trajectòries a les animacions"
 source = "Nothing new to find right now."
 translation = "Ara mateix no hi ha res de nou per descobrir."
 
+[messages.news-pack-cards-body]
+source = "The packs page shows each pack as a card with a big cover and a bar of what it holds, kind by kind. A pack shows its status only while it isn’t ready, and the filters fit on one row, behind Filters on a phone."
+translation = "La pàgina de paquets mostra cada paquet com una targeta amb una portada gran i una barra del que conté, tipus per tipus. Un paquet només mostra el seu estat mentre no està llest, i els filtres caben en una fila, darrere de Filtres en un telèfon."
+
+[messages.news-pack-cards-title]
+source = "Packs as cards"
+translation = "Paquets com a targetes"
+
 [messages.news-pack-covers-body]
 source = "A pack that comes with previews or screenshots uses them as its cover, stepping through them while the pointer is over it on the packs list, and on its panel."
 translation = "Un paquet que inclou previsualitzacions o captures de pantalla les fa servir de portada i les va passant mentre hi tens el punter a la llista de paquets, i també al seu panell."
@@ -8555,6 +8599,14 @@ translation = """
 
 # reference quicky-title
 Quicky"""
+
+[messages.news-quiet-tags-body]
+source = "The sidebar leaves out a tag every result already has, like sfx while you look at sounds; one you picked stays. Above the grid, clips stacked on their file’s tile are counted apart from supporting files."
+translation = "La barra lateral omet una etiqueta que ja tenen tots els resultats, com sfx mentre mires sons; la que hagis triat es queda. Sobre la graella, els clips apilats a la fitxa del seu fitxer es compten a part dels fitxers de suport."
+
+[messages.news-quiet-tags-title]
+source = "Only tags that narrow things down"
+translation = "Només les etiquetes que acoten"
 
 [messages.news-seen-lately]
 source = "Seen lately"
@@ -8608,6 +8660,14 @@ translation = "Una etiqueta troba tot el que té a sota"
 source = "Take me there"
 translation = "Porta-m’hi"
 
+[messages.news-take-stacks-body]
+source = "When one file holds many animation clips, browsing shows them as one tile with how many there are. Search for a clip by name, or pick Show all in its details."
+translation = "Quan un fitxer conté molts clips d'animació, en navegar es mostren com una sola fitxa amb quants n'hi ha. Cerca un clip pel nom, o tria Mostra'ls tots als seus detalls."
+
+[messages.news-take-stacks-title]
+source = "A file’s clips on one tile"
+translation = "Els clips d'un fitxer en una sola fitxa"
+
 [messages.news-text-size-body]
 source = "Make the writing bigger or smaller and the page roomier or more compact, and pick what the tiles and the top bar show."
 translation = "Fes la lletra més gran o més petita i la pàgina més espaiosa o més compacta, i tria què mostren les miniatures i la barra superior."
@@ -8623,6 +8683,14 @@ translation = "Cel, Menta, Albercoc i Llimona s’afegeixen als temes clars, i M
 [messages.news-themes-title]
 source = "Ten light and ten dark themes"
 translation = "Deu temes clars i deu de foscos"
+
+[messages.news-tidier-body]
+source = "The top bar, the foot of an asset’s details and the bar for picked assets each fit on one row, with the rest under ⋯. Previews open on the asset’s thumbnail instead of an empty box."
+translation = "La barra superior, el peu dels detalls d'un recurs i la barra dels recursos triats caben cadascuna en una fila, amb la resta sota ⋯. Les previsualitzacions s'obren amb la miniatura del recurs en lloc d'una caixa buida."
+
+[messages.news-tidier-title]
+source = "A tidier screen"
+translation = "Una pantalla més endreçada"
 
 [messages.news-tile-spin-body]
 source = """
@@ -8750,10 +8818,6 @@ translation = """
 source = "{ $count } files failed their last integrity check."
 translation = "{ $count } fitxers no han superat l'última comprovació d'integritat."
 
-[messages.packs-browse]
-source = "Browse"
-translation = "Explora"
-
 [messages.packs-browse-named]
 source = "Browse { $name }"
 translation = "Explora { $name }"
@@ -8810,6 +8874,18 @@ translation = "No s'han pogut carregar els detalls de botiga del paquet: { $erro
 source = "Couldn't save store details: { $error }"
 translation = "No s'han pogut desar els detalls de botiga: { $error }"
 
+[messages.packs-count]
+source = """
+{ $count ->
+        [one] { $count } pack
+       *[other] { $count } packs
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } paquet
+       *[other] { $count } paquets
+    }"""
+
 [messages.packs-credits]
 source = "Download credits"
 translation = "Baixa els crèdits"
@@ -8853,6 +8929,10 @@ translation = '{ "" }'
 [messages.packs-from-before]
 source = "From"
 translation = "De"
+
+[messages.packs-kind-any]
+source = "Any kind"
+translation = "Qualsevol tipus"
 
 [messages.packs-license]
 source = "License: { $license }"
@@ -13966,6 +14046,10 @@ translation = "Reprodueix { $name }"
 [messages.tile-select]
 source = "Select { $name }"
 translation = "Selecciona { $name }"
+
+[messages.tile-takes]
+source = "{ $count } clips"
+translation = "{ $count } clips"
 
 [messages.tile-triangles]
 source = "{ $count } tris"

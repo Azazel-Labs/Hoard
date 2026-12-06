@@ -692,6 +692,10 @@ translation = "Legg til filer"
 source = "Add"
 translation = "Legg til"
 
+[messages.app-add-more]
+source = "More ways to add"
+translation = "Flere måter å legge til på"
+
 [messages.app-alt-leave-out]
 source = "Alt-click to leave it out"
 translation = "Alt-klikk for å utelate det"
@@ -1203,6 +1207,10 @@ translation = "Bibliotek"
 [messages.app-loading-more]
 source = "Loading more"
 translation = "Laster flere"
+
+[messages.app-more]
+source = "More"
+translation = "Mer"
 
 [messages.app-music]
 source = "Music"
@@ -1732,6 +1740,18 @@ translation = """
             }
     }"""
 
+[messages.app-takes-stacked]
+source = """
+{ $count } more { $count ->
+        [one] clip
+       *[other] clips
+    } stacked on their files"""
+translation = "Flere klipp stablet på filene sine: { $count }"
+
+[messages.app-takes-title]
+source = "A file holding many animation clips shows as one tile, which says how many there are. Show lists every clip on its own; searching for a clip’s name finds it either way."
+translation = "En fil med mange animasjonsklipp vises som én flis som sier hvor mange det er. Vis lister hvert klipp for seg; søker du på et klipps navn, finner du det uansett."
+
 [messages.app-tempo]
 source = "BPM"
 translation = "BPM"
@@ -2146,6 +2166,10 @@ translation = "Angre"
 source = "{ $uses } { $body }"
 translation = "{ $uses } { $body }"
 
+[messages.asset-actions]
+source = "More actions"
+translation = "Flere handlinger"
+
 [messages.asset-animations]
 source = "Animations"
 translation = "Animasjoner"
@@ -2197,6 +2221,10 @@ translation = "I kø …"
 [messages.asset-as-size]
 source = "Size"
 translation = "Størrelse"
+
+[messages.asset-as-toggle]
+source = "More ways to download"
+translation = "Flere måter å laste ned på"
 
 [messages.asset-as-up-to]
 source = "Up to { $size } px"
@@ -3285,6 +3313,14 @@ translation = "Lignende har:"
 [messages.asset-tags-rejected]
 source = "Turned down:"
 translation = "Avvist:"
+
+[messages.asset-take-of]
+source = "One of { $count } clips from { $file }"
+translation = "Ett av { $count } klipp fra { $file }"
+
+[messages.asset-take-show-all]
+source = "Show all"
+translation = "Vis alle"
 
 [messages.asset-teach]
 source = "Teach Hoard this file"
@@ -7707,8 +7743,8 @@ source = "The front"
 translation = "Forsiden"
 
 [messages.measured-make-front]
-source = "This is the front"
-translation = "Dette er forsiden"
+source = "Make this the front"
+translation = "Gjør dette til forsiden"
 
 [messages.measured-make-front-view]
 source = "Make the { $view } view the front"
@@ -8508,6 +8544,14 @@ translation = "Bevegelsesspor på animasjoner"
 source = "Nothing new to find right now."
 translation = "Ingenting nytt å finne akkurat nå."
 
+[messages.news-pack-cards-body]
+source = "The packs page shows each pack as a card with a big cover and a bar of what it holds, kind by kind. A pack shows its status only while it isn’t ready, and the filters fit on one row, behind Filters on a phone."
+translation = "Pakkesiden viser hver pakke som et kort med et stort omslag og en stolpe over hva den inneholder, type for type. En pakke viser statusen sin bare mens den ikke er klar, og filtrene får plass på én rad, bak Filtre på en telefon."
+
+[messages.news-pack-cards-title]
+source = "Packs as cards"
+translation = "Pakker som kort"
+
 [messages.news-pack-covers-body]
 source = "A pack that comes with previews or screenshots uses them as its cover, stepping through them while the pointer is over it on the packs list, and on its panel."
 translation = "En pakke med forhåndsvisninger eller skjermbilder bruker dem som omslag og blar gjennom dem mens pekeren er over den i pakkelisten, og i panelet dens."
@@ -8555,6 +8599,14 @@ translation = """
 
 # reference quicky-title
 Quicky"""
+
+[messages.news-quiet-tags-body]
+source = "The sidebar leaves out a tag every result already has, like sfx while you look at sounds; one you picked stays. Above the grid, clips stacked on their file’s tile are counted apart from supporting files."
+translation = "Sidepanelet utelater en etikett som alle resultatene allerede har, som sfx når du ser på lyder; en du har valgt, blir værende. Over rutenettet telles klipp stablet på filens flis for seg, atskilt fra støttefiler."
+
+[messages.news-quiet-tags-title]
+source = "Only tags that narrow things down"
+translation = "Bare etiketter som snevrer inn"
 
 [messages.news-seen-lately]
 source = "Seen lately"
@@ -8608,6 +8660,14 @@ translation = "En etikett finner alt under seg"
 source = "Take me there"
 translation = "Ta meg dit"
 
+[messages.news-take-stacks-body]
+source = "When one file holds many animation clips, browsing shows them as one tile with how many there are. Search for a clip by name, or pick Show all in its details."
+translation = "Når én fil har mange animasjonsklipp, viser blaingen dem som én flis med antallet. Søk etter et klipp med navnet, eller velg Vis alle i detaljene."
+
+[messages.news-take-stacks-title]
+source = "A file’s clips on one tile"
+translation = "En fils klipp på én flis"
+
 [messages.news-text-size-body]
 source = "Make the writing bigger or smaller and the page roomier or more compact, and pick what the tiles and the top bar show."
 translation = "Gjør skriften større eller mindre og siden luftigere eller mer kompakt, og velg hva flisene og topplinjen viser."
@@ -8623,6 +8683,14 @@ translation = "Himmel, Mynte, Aprikos og Sitron slutter seg til de lyse temaene 
 [messages.news-themes-title]
 source = "Ten light and ten dark themes"
 translation = "Ti lyse og ti mørke temaer"
+
+[messages.news-tidier-body]
+source = "The top bar, the foot of an asset’s details and the bar for picked assets each fit on one row, with the rest under ⋯. Previews open on the asset’s thumbnail instead of an empty box."
+translation = "Topplinjen, bunnen av en ressurs’ detaljer og linjen for valgte ressurser får plass på én rad hver, med resten under ⋯. Forhåndsvisninger åpner med ressursens miniatyrbilde i stedet for en tom boks."
+
+[messages.news-tidier-title]
+source = "A tidier screen"
+translation = "En ryddigere skjerm"
 
 [messages.news-tile-spin-body]
 source = """
@@ -8750,10 +8818,6 @@ translation = """
 source = "{ $count } files failed their last integrity check."
 translation = "{ $count } filer besto ikke den siste integritetssjekken."
 
-[messages.packs-browse]
-source = "Browse"
-translation = "Bla gjennom"
-
 [messages.packs-browse-named]
 source = "Browse { $name }"
 translation = "Bla gjennom { $name }"
@@ -8810,6 +8874,18 @@ translation = "Kunne ikke laste pakkens butikkdetaljer: { $error }"
 source = "Couldn't save store details: { $error }"
 translation = "Kunne ikke lagre butikkdetaljene: { $error }"
 
+[messages.packs-count]
+source = """
+{ $count ->
+        [one] { $count } pack
+       *[other] { $count } packs
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } pakke
+       *[other] { $count } pakker
+    }"""
+
 [messages.packs-credits]
 source = "Download credits"
 translation = "Last ned kreditering"
@@ -8853,6 +8929,10 @@ translation = '{ "" }'
 [messages.packs-from-before]
 source = "From"
 translation = "Fra"
+
+[messages.packs-kind-any]
+source = "Any kind"
+translation = "Alle typer"
 
 [messages.packs-license]
 source = "License: { $license }"
@@ -13964,6 +14044,10 @@ translation = "Spill av { $name }"
 [messages.tile-select]
 source = "Select { $name }"
 translation = "Velg { $name }"
+
+[messages.tile-takes]
+source = "{ $count } clips"
+translation = "{ $count } klipp"
 
 [messages.tile-triangles]
 source = "{ $count } tris"

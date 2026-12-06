@@ -38,6 +38,7 @@ test('an asset in several formats is shown once, its other formats beside it', a
     await expect(others.getByRole('button')).toContainText('OBJ')
 
     // The pack's own OBJ downloads as it is, rather than converted.
+    await panel.getByRole('button', { name: 'More ways to download' }).click()
     await panel.getByLabel('Download as').selectOption(`file:${obj.id}`)
     await expect(panel.locator('.asrow a.btn')).toHaveAttribute('href', `/api/assets/${obj.id}/file?download=1`)
 

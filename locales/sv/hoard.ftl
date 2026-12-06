@@ -693,6 +693,8 @@ app-palette-title = Kommandopalett ({ $keys })
 app-import-folder = Importera mapp
 app-add-files = Lägg till filer
 app-add-files-short = Lägg till
+app-add-more = Fler sätt att lägga till
+app-more = Mer
 app-split-label = Hur mappen ska importeras
 app-split-before = { "" }
 app-split-after = { " " }innehåller { $count } mappar eller arkiv.
@@ -761,6 +763,8 @@ app-supporting-hidden =
         [one] stödfil
        *[other] stödfiler
     } dolda
+app-takes-stacked = Fler klipp staplade på sina filer: { $count }
+app-takes-title = En fil med många animationsklipp visas som en ruta som säger hur många det är. Visa listar varje klipp för sig; söker du på ett klipps namn hittar du det ändå.
 app-supporting-show = Visa
 app-supporting-shown = Inklusive stödfiler
 app-supporting-hide = Dölj
@@ -1027,6 +1031,7 @@ activity-percent = { $pct } %
 ## AssetTile.vue
 
 tile-triangles = { $count } trianglar
+tile-takes = { $count } klipp
 tile-label = { $name }, { $category }
 tile-label-detail = { $name }, { $category }, { $detail }
 tile-play = Spela upp { $name }
@@ -1397,7 +1402,6 @@ packs-assets =
        *[other] { $count } resurser
     }
 packs-updated = Uppdaterad { $date }
-packs-browse = Bläddra
 packs-collection-download = Ladda ner (.zip)
 packs-collection-credits = Krediteringar
 packs-collection-credits-title = Vem som gjorde paketen som resurserna kommer från, deras licenser och de krediteringsrader de ber om
@@ -1416,6 +1420,12 @@ packs-sort-count = Antal resurser
 packs-sort-smallest = Minst först
 packs-sort-fewest = Färst resurser först
 packs-with-kind = Paket med
+packs-kind-any = Alla slag
+packs-count =
+    { $count ->
+        [one] { $count } paket
+       *[other] { $count } paket
+    }
 packs-state = Status
 packs-state-any = Valfri status
 packs-state-working = Pågår
@@ -1594,6 +1604,7 @@ asset-as-converting-percent = Konverterar… { $percent } %
 asset-as-queued = I kö…
 asset-download = Ladda ner
 asset-as-label = Ladda ner som
+asset-as-toggle = Fler sätt att ladda ner
 asset-as-original = { $format } (originalformat)
 asset-as-pack-files = Paketets egna filer
 asset-as-size = Storlek
@@ -1814,7 +1825,7 @@ measured-front-saved = Framsidan sparad. Vyerna vrids efter den.
 measured-alt = Modellen från sex håll över ett metriskt rutnät: 3/4, framifrån, höger, bakifrån, vänster och ovanifrån
 measured-failed = De uppmätta vyerna kunde inte ritas för den här modellen.
 measured-is-front = Framsidan
-measured-make-front = Det här är framsidan
+measured-make-front = Gör detta till framsidan
 measured-piece = Del
 measured-whole-file = Hela filen
 asset-palette = Färger i bilden
@@ -1943,6 +1954,8 @@ asset-file = Fil
 asset-bytes = Byte
 asset-source = Källa
 asset-path = Sökväg
+asset-take-of = Ett av { $count } klipp från { $file }
+asset-take-show-all = Visa alla
 asset-path-open-folder = Se vad mer som finns i { $folder }
 asset-download-maps =
     { $count ->
@@ -1960,6 +1973,7 @@ asset-include-animations = Ta med animationer i .zip-filen
 asset-include-character = Ta med figuren { $name }
 asset-copy-toml = Kopiera hoard.toml-post
 asset-copy-id = Kopiera ID
+asset-actions = Fler åtgärder
 asset-teach = Lär Hoard den här filen
 asset-teach-title = Beskriv den här butikens fil så att Hoard läser den (Inställningar → Butiksfiler)
 asset-archive = Arkivera
@@ -4053,6 +4067,14 @@ unreal-browser-link = Länk för Epic ZIP-hämtning
 unreal-browser-help = Om Epic kräver en webbläsarkontroll, kopiera länken för att hämta Linux ZIP-filen från deras webbplats. Länken sparas inte.
 news-measured-views-title = { measured-heading }
 news-measured-views-body = En modells sida visar den från sex håll över ett metriskt rutnät, med storlek, ett gissat material och en gissad vikt, och en knapp under varje vy som gör den sidan till framsidan. Agenter får samma bild över MCP.
+news-pack-cards-title = Paket som kort
+news-pack-cards-body = Paketsidan visar varje paket som ett kort med ett stort omslag och en stapel över vad det innehåller, sort för sort. Ett paket visar sin status bara medan det inte är klart, och filtren ryms på en rad, bakom Filter på en telefon.
+news-quiet-tags-title = Bara taggar som smalnar av
+news-quiet-tags-body = Sidofältet utelämnar en tagg som alla resultat redan har, som sfx när du tittar på ljud; en du har valt stannar kvar. Ovanför rutnätet räknas klipp som staplats på sin fils ruta för sig, skilt från stödfiler.
+news-tidier-title = En snyggare skärm
+news-tidier-body = Toppfältet, botten av en resurs detaljer och fältet för valda resurser ryms vart och ett på en rad, med resten under ⋯. Förhandsvisningar öppnas med resursens miniatyr i stället för en tom ruta.
+news-take-stacks-title = En fils klipp på en ruta
+news-take-stacks-body = När en fil innehåller många animationsklipp visas de vid bläddring som en ruta med antalet. Sök efter ett klipp med namn, eller välj Visa alla i dess detaljer.
 news-model-fronts-title = Se modeller framifrån
 news-model-fronts-body = En knapp ovanför biblioteket visar varje modell från sidan som är satt som framsida, så en som vänder åt fel håll sticker ut.
 news-hoardignore-title = Utelämna filer ur ett paket

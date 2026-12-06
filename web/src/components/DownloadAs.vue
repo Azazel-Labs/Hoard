@@ -1,13 +1,14 @@
 <script setup lang="ts">
 // "Download as": the asset in another format or smaller, made on the server (its progress on the button), or the
-// pack's own file in that format when it has one.
+// pack's own file in that format when it has one. Shown while `open` (the arrow beside the detail's Download), which
+// it only offers when there's something to choose (`available`).
 import { computed, ref, watch } from 'vue'
 import { api, asUrl, fileUrl, RESIZABLE_AS_ITSELF, type Asset, type ConversionStatus } from '../api'
 import { humanBytes } from '../format'
 import { extOf, formatsOf } from '../assetLinks'
 import { t } from '../i18n'
 
-const props = defineProps<{ asset: Asset }>()
+const props = defineProps<{ asset: Asset; open?: boolean }>()
 const otherFormats = computed(() => formatsOf(props.asset))
 
 // "Download as": another format, or the same one scaled down. '' = the original format.
@@ -119,10 +120,11 @@ const asNote = computed(() => SHEET_NOTE[asFormat.value]?.() ?? '')
 const showAs = computed(
   () => asFormats.value.length > 0 || otherFormats.value.length > 0 || (sameFormat.value !== null && sizeChoices.value.length > 0),
 )
+defineExpose({ available: showAs })
 </script>
 
 <template>
-  <template v-if="showAs">
+  <template v-if="showAs && open">
     <div class="asrow">
       <label for="as-format">{{ t('asset-as-label') }}</label>
       <select id="as-format" v-model="asFormat" class="field">

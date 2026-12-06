@@ -7,8 +7,8 @@ use rusqlite::Connection;
 
 use super::tag_rows::{Rows, tag_rows};
 use super::{
-    Counts, LIVE, SUPPORTING, SearchQuery, Tree, Words, asked_kinds, browsed_folder, chosen_order, kind_facets,
-    words_in,
+    Counts, LATER_TAKE, LIVE, SUPPORTING, SearchQuery, Tree, Words, asked_kinds, browsed_folder, chosen_order,
+    kind_facets, words_in,
 };
 
 /// What a search tells assets apart by, for every asset in the library by its row: its kind and pack, whether it's in
@@ -21,7 +21,7 @@ use super::{
 pub(super) struct Facts {
     /// Each row's kind, as its place in `kinds`: [`NO_ASSET`] for a row no asset has.
     pub(super) kind: Vec<u16>,
-    /// Each row's [`IN_LIBRARY`] and [`SUPPORTS`].
+    /// Each row's [`IN_LIBRARY`], [`SUPPORTS`] and [`LATER`].
     pub(super) flags: Vec<u8>,
     /// Each row's pack, as its place in `packs`.
     pub(super) pack: Vec<u32>,
@@ -42,13 +42,15 @@ pub(super) const NO_ROW: u32 = u32::MAX;
 pub(super) const IN_LIBRARY: u8 = 1;
 /// See [`SUPPORTING`].
 pub(super) const SUPPORTS: u8 = 2;
+/// See [`LATER_TAKE`]: hidden with supporting files only while browsing.
+pub(super) const LATER: u8 = 4;
 
 /// What [`Facts`] read of each asset, as `a`: its row, its row in the search index, kind, pack, whether it's
-/// [`IN_LIBRARY`], whether it [`SUPPORTS`] another, and the asset owning it, for a material (as text, as the
-/// library compares it with its ids).
+/// [`IN_LIBRARY`], whether it [`SUPPORTS`] another (1) and is a [`LATER`] take (2), and the asset owning it, for a
+/// material (as text, as the library compares it with its ids).
 pub(super) fn fact_columns() -> String {
     format!(
-        "a.rowid, a.fts_row, a.kind, a.pack_id, {LIVE}, {SUPPORTING},
+        "a.rowid, a.fts_row, a.kind, a.pack_id, {LIVE}, ({SUPPORTING}) + 2 * ({LATER_TAKE}),
          CASE WHEN a.ext = 'material' THEN CAST(json_extract(a.meta, '$.owned_by') AS TEXT) END"
     )
 }
@@ -100,7 +102,12 @@ impl AssetFacts {
             fts_row: r.get::<_, Option<i64>>(1)?.and_then(|f| usize::try_from(f).ok()),
             kind: r.get(2)?,
             pack: r.get(3)?,
-            flags: (u8::from(r.get::<_, bool>(4)?) * IN_LIBRARY) | (u8::from(r.get::<_, bool>(5)?) * SUPPORTS),
+            flags: {
+                let hidden = r.get::<_, i64>(5)?;
+                (u8::from(r.get::<_, bool>(4)?) * IN_LIBRARY)
+                    | (u8::from(hidden & 1 != 0) * SUPPORTS)
+                    | (u8::from(hidden & 2 != 0) * LATER)
+            },
             owner: r.get(6)?,
         })
     }
@@ -441,7 +448,9 @@ pub(super) fn search_facts(
         }
         None => Box::new(facts.order.iter().copied()),
     };
-    let (mut found, mut supporting_hidden) = (Vec::new(), 0);
+    // Browsing, a file's later takes go with its first.
+    let hidden = if s.find.is_none() { SUPPORTS | LATER } else { SUPPORTS };
+    let (mut found, mut supporting_hidden, mut takes_hidden) = (Vec::new(), 0, 0);
     let mut kinds = vec![0_i64; facts.kinds.len()];
     for row in candidates {
         let at = row as usize;
@@ -455,9 +464,13 @@ pub(super) fn search_facts(
             continue;
         }
         let of_kind = kind.as_ref().is_none_or(|ks| ks.contains(&k));
-        // Kinds count every kind; the rest only the kind asked for. Supporting files count only as hidden ones.
-        if s.hide_supporting && flags & SUPPORTS != 0 {
-            supporting_hidden += i64::from(of_kind);
+        // Kinds count every kind; the rest only the kind asked for. What's hidden counts only as hidden.
+        if s.hide_supporting && flags & hidden != 0 {
+            if flags & SUPPORTS != 0 {
+                supporting_hidden += i64::from(of_kind);
+            } else {
+                takes_hidden += i64::from(of_kind);
+            }
             continue;
         }
         if of_kind {
@@ -467,5 +480,8 @@ pub(super) fn search_facts(
     }
     let kinds = facts.kinds.iter().cloned().zip(kinds).filter(|(_, n)| *n > 0).collect();
     let total = found.len() as i64;
-    Ok((found, Counts { total, supporting_hidden, kinds: kind_facets(kinds), folders: Vec::new(), tags: None }))
+    Ok((
+        found,
+        Counts { total, supporting_hidden, takes_hidden, kinds: kind_facets(kinds), folders: Vec::new(), tags: None },
+    ))
 }

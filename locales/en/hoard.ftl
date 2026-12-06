@@ -780,6 +780,10 @@ app-import-folder = Import folder
 app-add-files = Add files
 # The add files button on narrow screens.
 app-add-files-short = Add
+# The arrow beside Add files, opening the other ways to add (importing a folder).
+app-add-more = More ways to add
+# A phone's top bar menu, holding what's new, Settings, the archive and signing in.
+app-more = More
 # Asked when a dropped folder holds several packs. The folder's name goes between app-split-before and app-split-after.
 app-split-label = How to import this folder
 app-split-before = { "" }
@@ -855,6 +859,14 @@ app-supporting-hidden =
         [one] file
        *[other] files
     } hidden
+# Above the grid while browsing: a file holding many animation clips shows as one tile, and this says how many more
+# clips are stacked on such tiles. It may be followed by the supporting-files count and the Show button.
+app-takes-stacked =
+    { $count } more { $count ->
+        [one] clip
+       *[other] clips
+    } stacked on their files
+app-takes-title = A file holding many animation clips shows as one tile, which says how many there are. Show lists every clip on its own; searching for a clip’s name finds it either way.
 app-supporting-show = Show
 app-supporting-shown = Including supporting files
 app-supporting-hide = Hide
@@ -1149,6 +1161,8 @@ activity-percent = { $pct }%
 
 # A model's triangle count, under its tile.
 tile-triangles = { $count } tris
+# A tile standing for every clip of a file that holds many (always two or more), under its name.
+tile-takes = { $count } clips
 # Screen-reader name of a tile: the asset's name, its category (or kind) and, in the next one, its size or length.
 tile-label = { $name }, { $category }
 tile-label-detail = { $name }, { $category }, { $detail }
@@ -1561,7 +1575,6 @@ packs-assets =
        *[other] { $count } assets
     }
 packs-updated = Updated { $date }
-packs-browse = Browse
 packs-collection-download = Download (.zip)
 packs-collection-credits = Credits
 packs-collection-credits-title = Who made the packs these assets come from, their licenses and the credit lines they ask for
@@ -1584,6 +1597,13 @@ packs-sort-smallest = Smallest first
 packs-sort-fewest = Fewest assets first
 # Label for a row of asset kind chips that filter the packs.
 packs-with-kind = Packs with
+packs-kind-any = Any kind
+# Above the pack cards, before how many assets they hold and their size.
+packs-count =
+    { $count ->
+        [one] { $count } pack
+       *[other] { $count } packs
+    }
 packs-state = Status
 packs-state-any = Any status
 packs-state-working = Working on
@@ -1779,6 +1799,8 @@ asset-as-converting-percent = Converting… { $percent }%
 asset-as-queued = Queued…
 asset-download = Download
 asset-as-label = Download as
+# The arrow beside the detail's Download button, showing or hiding "Download as" (other formats and sizes).
+asset-as-toggle = More ways to download
 # The first "Download as" choice; $format is the file's own format, like PNG.
 asset-as-original = { $format } (original format)
 # In "Download as", the group of the asset's other formats the pack has as files of their own.
@@ -2033,7 +2055,7 @@ measured-front-saved = Front saved. The views turn to match.
 measured-alt = The model from six directions over a metric grid: 3/4, front, right, back, left and top
 measured-failed = The measured views couldn't be drawn for this model.
 measured-is-front = The front
-measured-make-front = This is the front
+measured-make-front = Make this the front
 measured-piece = Piece
 measured-whole-file = The whole file
 asset-palette = Colors in the picture
@@ -2177,6 +2199,9 @@ asset-file = File
 asset-bytes = Bytes
 asset-source = Source
 asset-path = Path
+# Under the name of one clip of a file that holds many; then a button that searches for all of them.
+asset-take-of = One of { $count } clips from { $file }
+asset-take-show-all = Show all
 # The tooltip of a folder in the asset's path, which opens that folder of its pack.
 asset-path-open-folder = See what else is in { $folder }
 asset-download-maps =
@@ -2193,6 +2218,8 @@ asset-download-only-title = Just this file, without the files it uses
 asset-download-only = This file only
 asset-include-animations = Include animations in the .zip
 asset-include-character = Include the character { $name }
+# The ⋯ button at the foot of an asset's details: copying its hoard.toml entry or ID, teaching Hoard the file, archiving it.
+asset-actions = More actions
 asset-copy-toml = Copy hoard.toml entry
 asset-copy-id = Copy ID
 asset-teach = Teach Hoard this file
@@ -4542,6 +4569,14 @@ unreal-browser-link = Epic ZIP download link
 unreal-browser-help = If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved.
 news-measured-views-title = { measured-heading }
 news-measured-views-body = A model’s page shows it from six sides over a metric grid, with its size, a guessed material and weight, and a button under each view to make that side its front. Agents get the same picture over MCP.
+news-pack-cards-title = Packs as cards
+news-pack-cards-body = The packs page shows each pack as a card with a big cover and a bar of what it holds, kind by kind. A pack shows its status only while it isn’t ready, and the filters fit on one row, behind Filters on a phone.
+news-quiet-tags-title = Only tags that narrow things down
+news-quiet-tags-body = The sidebar leaves out a tag every result already has, like sfx while you look at sounds; one you picked stays. Above the grid, clips stacked on their file’s tile are counted apart from supporting files.
+news-tidier-title = A tidier screen
+news-tidier-body = The top bar, the foot of an asset’s details and the bar for picked assets each fit on one row, with the rest under ⋯. Previews open on the asset’s thumbnail instead of an empty box.
+news-take-stacks-title = A file’s clips on one tile
+news-take-stacks-body = When one file holds many animation clips, browsing shows them as one tile with how many there are. Search for a clip by name, or pick Show all in its details.
 news-model-fronts-title = See models from the front
 news-model-fronts-body = A button above the library shows every model from the side set as its front, so one facing the wrong way stands out.
 news-hoardignore-title = Leave files out of a pack

@@ -722,6 +722,8 @@ app-palette-title = Paleta příkazů ({ $keys })
 app-import-folder = Importovat složku
 app-add-files = Přidat soubory
 app-add-files-short = Přidat
+app-add-more = Další způsoby přidání
+app-more = Další
 app-split-label = Jak importovat tuto složku
 app-split-before = Složka{ " " }
 app-split-after =
@@ -798,6 +800,8 @@ app-supporting-hidden =
         [few] { $count } podpůrné soubory jsou skryté
        *[other] { $count } podpůrných souborů je skrytých
     }
+app-takes-stacked = Další klipy složené na svých souborech: { $count }
+app-takes-title = Soubor s mnoha animačními klipy se zobrazí jako jedna dlaždice s jejich počtem. Zobrazit vypíše každý klip zvlášť; hledání názvu klipu ho najde tak jako tak.
 app-supporting-show = Zobrazit
 app-supporting-shown = Včetně podpůrných souborů
 app-supporting-hide = Skrýt
@@ -1075,6 +1079,7 @@ activity-percent = { $pct } %
 ## AssetTile.vue
 
 tile-triangles = { $count } troj.
+tile-takes = Klipů: { $count }
 tile-label = { $name }, { $category }
 tile-label-detail = { $name }, { $category }, { $detail }
 tile-play = Přehrát { $name }
@@ -1501,7 +1506,6 @@ packs-assets =
        *[other] { $count } assetů
     }
 packs-updated = Aktualizováno { $date }
-packs-browse = Procházet
 packs-collection-download = Stáhnout (.zip)
 packs-collection-credits = Poděkování
 packs-collection-credits-title = Kdo vytvořil balíčky, ze kterých tyto assety pocházejí, jejich licence a řádky s poděkováním, o které žádají
@@ -1520,6 +1524,13 @@ packs-sort-count = Počet assetů
 packs-sort-smallest = Od nejmenších
 packs-sort-fewest = Od nejmenšího počtu assetů
 packs-with-kind = Balíčky obsahující
+packs-kind-any = Jakýkoli druh
+packs-count =
+    { $count ->
+        [one] { $count } balíček
+        [few] { $count } balíčky
+       *[other] { $count } balíčků
+    }
 packs-state = Stav
 packs-state-any = Jakýkoli stav
 packs-state-working = Zpracovávají se
@@ -1712,6 +1723,7 @@ asset-as-converting-percent = Převádím… { $percent } %
 asset-as-queued = Ve frontě…
 asset-download = Stáhnout
 asset-as-label = Stáhnout jako
+asset-as-toggle = Další způsoby stažení
 asset-as-original = { $format } (původní formát)
 asset-as-pack-files = Vlastní soubory balíčku
 asset-as-size = Velikost
@@ -1940,7 +1952,7 @@ measured-front-saved = Přední strana uložena. Pohledy se otočí.
 measured-alt = Model ze šesti směrů nad metrickou mřížkou: 3/4, zepředu, zprava, zezadu, zleva a shora
 measured-failed = Změřené pohledy tohoto modelu se nepodařilo vykreslit.
 measured-is-front = Přední strana
-measured-make-front = Tohle je přední strana
+measured-make-front = Nastavit jako přední stranu
 measured-piece = Díl
 measured-whole-file = Celý soubor
 asset-palette = Barvy na obrázku
@@ -2075,6 +2087,8 @@ asset-file = Soubor
 asset-bytes = Bajty
 asset-source = Zdroj
 asset-path = Cesta
+asset-take-of = Jeden z klipů ({ $count }) ze souboru { $file }
+asset-take-show-all = Zobrazit vše
 asset-path-open-folder = Co dalšího je ve složce { $folder }
 asset-download-maps =
     { $count ->
@@ -2094,6 +2108,7 @@ asset-include-animations = Zahrnout animace do .zip
 asset-include-character = Přidat postavu { $name }
 asset-copy-toml = Kopírovat záznam do hoard.toml
 asset-copy-id = Kopírovat ID
+asset-actions = Další akce
 asset-teach = Naučit Hoard tento soubor
 asset-teach-title = Popište tento soubor obchodu, aby ho Hoard uměl přečíst (Nastavení → Soubory obchodů)
 asset-archive = Archivovat
@@ -4331,6 +4346,14 @@ unreal-browser-link = Odkaz ke stažení ZIP od Epicu
 unreal-browser-help = Pokud Epic vyžaduje kontrolu v prohlížeči, zkopírujte z jeho webu odkaz ke stažení ZIP pro Linux. Odkaz se neukládá.
 news-measured-views-title = { measured-heading }
 news-measured-views-body = Stránka modelu ho ukazuje ze šesti stran nad metrickou mřížkou, s jeho velikostí, odhadnutým materiálem a hmotností a s tlačítkem pod každým pohledem, které z té strany udělá přední. Agenti dostanou stejný obrázek přes MCP.
+news-pack-cards-title = Balíčky jako karty
+news-pack-cards-body = Stránka balíčků ukazuje každý balíček jako kartu s velkým obalem a pruhem toho, co obsahuje, druh po druhu. Balíček ukazuje svůj stav jen dokud není připravený a filtry se vejdou na jeden řádek, na telefonu za tlačítkem Filtry.
+news-quiet-tags-title = Jen štítky, které něco zúží
+news-quiet-tags-body = Postranní panel vynechá štítek, který mají všechny výsledky, třeba sfx při procházení zvuků; vámi vybraný štítek zůstane. Nad mřížkou se klipy složené na dlaždici svého souboru počítají zvlášť od pomocných souborů.
+news-tidier-title = Přehlednější obrazovka
+news-tidier-body = Horní lišta, spodek detailů assetu i lišta vybraných assetů se vejdou každá na jeden řádek a zbytek je pod ⋯. Náhledy se otevírají s miniaturou assetu místo prázdného rámečku.
+news-take-stacks-title = Klipy jednoho souboru na jedné dlaždici
+news-take-stacks-body = Když jeden soubor obsahuje mnoho animačních klipů, procházení je ukáže jako jednu dlaždici s jejich počtem. Klip najdete hledáním jeho názvu nebo volbou Zobrazit vše v jeho detailech.
 news-model-fronts-title = Modely zepředu
 news-model-fronts-body = Tlačítko nad knihovnou ukáže každý model ze strany nastavené jako přední, takže ten otočený špatně hned vynikne.
 news-hoardignore-title = Vynechte soubory z balíčku

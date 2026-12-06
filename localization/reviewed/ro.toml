@@ -692,6 +692,10 @@ translation = "Adăugați fișiere"
 source = "Add"
 translation = "Adăugați"
 
+[messages.app-add-more]
+source = "More ways to add"
+translation = "Alte moduri de adăugare"
+
 [messages.app-alt-leave-out]
 source = "Alt-click to leave it out"
 translation = "Alt-clic pentru a-l omite"
@@ -1227,6 +1231,10 @@ translation = "Bibliotecă"
 [messages.app-loading-more]
 source = "Loading more"
 translation = "Se încarcă mai multe"
+
+[messages.app-more]
+source = "More"
+translation = "Mai multe"
 
 [messages.app-music]
 source = "Music"
@@ -1768,6 +1776,18 @@ translation = """
             }
     }"""
 
+[messages.app-takes-stacked]
+source = """
+{ $count } more { $count ->
+        [one] clip
+       *[other] clips
+    } stacked on their files"""
+translation = "Alte clipuri strânse pe fișierele lor: { $count }"
+
+[messages.app-takes-title]
+source = "A file holding many animation clips shows as one tile, which says how many there are. Show lists every clip on its own; searching for a clip’s name finds it either way."
+translation = "Un fișier cu multe clipuri de animație apare ca o singură piesă care spune câte sunt. Afișează listează fiecare clip separat; căutarea numelui unui clip îl găsește oricum."
+
 [messages.app-tempo]
 source = "BPM"
 translation = "BPM"
@@ -2188,6 +2208,10 @@ translation = "Anulați"
 source = "{ $uses } { $body }"
 translation = "{ $uses } { $body }"
 
+[messages.asset-actions]
+source = "More actions"
+translation = "Mai multe acțiuni"
+
 [messages.asset-animations]
 source = "Animations"
 translation = "Animații"
@@ -2239,6 +2263,10 @@ translation = "În așteptare…"
 [messages.asset-as-size]
 source = "Size"
 translation = "Mărime"
+
+[messages.asset-as-toggle]
+source = "More ways to download"
+translation = "Alte moduri de descărcare"
 
 [messages.asset-as-up-to]
 source = "Up to { $size } px"
@@ -3350,6 +3378,14 @@ translation = "Cele asemănătoare au:"
 [messages.asset-tags-rejected]
 source = "Turned down:"
 translation = "Respinse:"
+
+[messages.asset-take-of]
+source = "One of { $count } clips from { $file }"
+translation = "Unul dintre clipurile ({ $count }) din { $file }"
+
+[messages.asset-take-show-all]
+source = "Show all"
+translation = "Arată toate"
 
 [messages.asset-teach]
 source = "Teach Hoard this file"
@@ -7810,8 +7846,8 @@ source = "The front"
 translation = "Fața"
 
 [messages.measured-make-front]
-source = "This is the front"
-translation = "Aceasta este fața"
+source = "Make this the front"
+translation = "Fă din aceasta fața"
 
 [messages.measured-make-front-view]
 source = "Make the { $view } view the front"
@@ -8633,6 +8669,14 @@ translation = "Urme de mișcare pe animații"
 source = "Nothing new to find right now."
 translation = "Nimic nou de descoperit deocamdată."
 
+[messages.news-pack-cards-body]
+source = "The packs page shows each pack as a card with a big cover and a bar of what it holds, kind by kind. A pack shows its status only while it isn’t ready, and the filters fit on one row, behind Filters on a phone."
+translation = "Pagina de pachete arată fiecare pachet ca o fișă cu o copertă mare și o bară cu ce conține, tip cu tip. Un pachet își arată starea doar cât timp nu e gata, iar filtrele încap pe un rând, în spatele butonului Filtre pe telefon."
+
+[messages.news-pack-cards-title]
+source = "Packs as cards"
+translation = "Pachete ca fișe"
+
 [messages.news-pack-covers-body]
 source = "A pack that comes with previews or screenshots uses them as its cover, stepping through them while the pointer is over it on the packs list, and on its panel."
 translation = "Un pachet care vine cu previzualizări sau capturi de ecran le folosește drept copertă și trece de la una la alta cât timp cursorul e deasupra lui în lista de pachete, precum și în panoul său."
@@ -8681,6 +8725,14 @@ translation = """
 
 # reference quicky-title
 Quicky"""
+
+[messages.news-quiet-tags-body]
+source = "The sidebar leaves out a tag every result already has, like sfx while you look at sounds; one you picked stays. Above the grid, clips stacked on their file’s tile are counted apart from supporting files."
+translation = "Bara laterală omite o etichetă pe care o au deja toate rezultatele, cum ar fi sfx când te uiți la sunete; cea aleasă de tine rămâne. Deasupra grilei, clipurile strânse pe piesa fișierului lor sunt numărate separat de fișierele auxiliare."
+
+[messages.news-quiet-tags-title]
+source = "Only tags that narrow things down"
+translation = "Doar etichetele care restrâng"
 
 [messages.news-seen-lately]
 source = "Seen lately"
@@ -8734,6 +8786,14 @@ translation = "O etichetă găsește tot ce e sub ea"
 source = "Take me there"
 translation = "Du-mă acolo"
 
+[messages.news-take-stacks-body]
+source = "When one file holds many animation clips, browsing shows them as one tile with how many there are. Search for a clip by name, or pick Show all in its details."
+translation = "Când un fișier conține multe clipuri de animație, navigarea le arată ca o singură placă, cu numărul lor. Căutați un clip după nume sau alegeți Arată toate în detaliile lui."
+
+[messages.news-take-stacks-title]
+source = "A file’s clips on one tile"
+translation = "Clipurile unui fișier pe o singură placă"
+
 [messages.news-text-size-body]
 source = "Make the writing bigger or smaller and the page roomier or more compact, and pick what the tiles and the top bar show."
 translation = "Măriți sau micșorați textul, faceți pagina mai aerisită sau mai compactă și alegeți ce arată dalele și bara de sus."
@@ -8749,6 +8809,14 @@ translation = "Sky, Mint, Apricot și Lemon se alătură temelor luminoase, iar 
 [messages.news-themes-title]
 source = "Ten light and ten dark themes"
 translation = "Zece teme luminoase și zece întunecate"
+
+[messages.news-tidier-body]
+source = "The top bar, the foot of an asset’s details and the bar for picked assets each fit on one row, with the rest under ⋯. Previews open on the asset’s thumbnail instead of an empty box."
+translation = "Bara de sus, partea de jos a detaliilor unei resurse și bara resurselor alese încap fiecare pe un rând, restul fiind sub ⋯. Previzualizările se deschid cu miniatura resursei în loc de o casetă goală."
+
+[messages.news-tidier-title]
+source = "A tidier screen"
+translation = "Un ecran mai ordonat"
 
 [messages.news-tile-spin-body]
 source = """
@@ -8888,10 +8956,6 @@ translation = """
        *[other] { $count } de fișiere nu au trecut ultima verificare a integrității.
     }"""
 
-[messages.packs-browse]
-source = "Browse"
-translation = "Răsfoiți"
-
 [messages.packs-browse-named]
 source = "Browse { $name }"
 translation = "Răsfoiți { $name }"
@@ -8948,6 +9012,19 @@ translation = "Detaliile de magazin ale pachetului nu au putut fi încărcate: {
 source = "Couldn't save store details: { $error }"
 translation = "Detaliile de magazin nu au putut fi salvate: { $error }"
 
+[messages.packs-count]
+source = """
+{ $count ->
+        [one] { $count } pack
+       *[other] { $count } packs
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } pachet
+        [few] { $count } pachete
+       *[other] { $count } de pachete
+    }"""
+
 [messages.packs-credits]
 source = "Download credits"
 translation = "Descărcați creditele"
@@ -8991,6 +9068,10 @@ translation = '{ "" }'
 [messages.packs-from-before]
 source = "From"
 translation = "De pe"
+
+[messages.packs-kind-any]
+source = "Any kind"
+translation = "Orice tip"
 
 [messages.packs-license]
 source = "License: { $license }"
@@ -14200,6 +14281,10 @@ translation = "Redați { $name }"
 [messages.tile-select]
 source = "Select { $name }"
 translation = "Selectați { $name }"
+
+[messages.tile-takes]
+source = "{ $count } clips"
+translation = "Clipuri: { $count }"
 
 [messages.tile-triangles]
 source = "{ $count } tris"

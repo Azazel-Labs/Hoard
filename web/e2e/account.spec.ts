@@ -289,6 +289,8 @@ test.describe('account', () => {
           const detail = page.getByRole('complementary', { name: 'Asset details' })
           await expect(detail.getByRole('heading', { name: 'Tags' })).toBeVisible()
           await expect(detail.getByLabel('Add a tag')).toHaveCount(0)
+          await detail.getByRole('button', { name: 'More actions' }).click()
+          await expect(detail.getByRole('button', { name: 'Copy ID' })).toBeVisible()
           await expect(detail.getByRole('button', { name: 'Archive', exact: true })).toHaveCount(0)
 
           await page.goto('/#settings/account')

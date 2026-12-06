@@ -39,19 +39,34 @@ export interface Prefs {
   tilesAlwaysMove: boolean
   /** Models' tiles show each one's flat front view (the side set as its front) instead of its thumbnail. */
   modelFronts: boolean
+  /** The detail's "Download as" (other formats and sizes) left open, under its Download. */
+  downloadAs: boolean
   /** Parts of the page turned off in Settings → Appearance, by id (see HIDEABLE in AppearancePanel.vue). */
   hidden: string[]
+  /** Which top bar these preferences were last brought up to date with (see TOP_BAR). */
+  topBar: number
   /** Features still being worked on that this browser tries, by id (see EXPERIMENTS in experiments.ts). */
   experiments: string[]
 }
 
 const KEY = 'hoard.prefs'
-const DEFAULTS: Prefs = { tile: 156, showSupporting: false, collapsed: ['license', 'format', 'blender'], expanded: [], theme: 'system', lightTheme: 'slate', darkTheme: 'graphite', detailWidth: null, detailPage: false, language: 'auto', packFolders: false, uploadsCollapsed: false, hoardArcade: true, tagSort: 'count', textSize: 'normal', density: 'comfortable', tilesAlwaysMove: false, modelFronts: false, hidden: [], experiments: [] }
+const DEFAULTS: Prefs = { tile: 156, showSupporting: false, collapsed: ['license', 'format', 'blender'], expanded: [], theme: 'system', lightTheme: 'slate', darkTheme: 'graphite', detailWidth: null, detailPage: false, language: 'auto', packFolders: false, uploadsCollapsed: false, hoardArcade: true, tagSort: 'count', textSize: 'normal', density: 'comfortable', tilesAlwaysMove: false, modelFronts: false, downloadAs: false, hidden: ['header-theme', 'header-palette'], topBar: 2, experiments: [] }
+
+/** The top bar's second layout left out the light and dark switch and the command palette button (both still in
+ *  Settings → Appearance), so preferences kept from before it leave them out once too. */
+const TOP_BAR = 2
 
 function load(): Prefs {
   try {
     const raw = localStorage.getItem(KEY)
-    return raw ? { ...DEFAULTS, ...(JSON.parse(raw) as Partial<Prefs>) } : { ...DEFAULTS }
+    if (!raw) return { ...DEFAULTS }
+    const kept = JSON.parse(raw) as Partial<Prefs>
+    const p = { ...DEFAULTS, ...kept }
+    if ((kept.topBar ?? 1) < TOP_BAR) {
+      p.hidden = [...new Set([...p.hidden, 'header-theme', 'header-palette'])]
+      p.topBar = TOP_BAR
+    }
+    return p
   } catch {
     return { ...DEFAULTS }
   }

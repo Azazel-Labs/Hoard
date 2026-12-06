@@ -692,6 +692,10 @@ translation = "เพิ่มไฟล์"
 source = "Add"
 translation = "เพิ่ม"
 
+[messages.app-add-more]
+source = "More ways to add"
+translation = "วิธีเพิ่มอื่นๆ"
+
 [messages.app-alt-leave-out]
 source = "Alt-click to leave it out"
 translation = "Alt-คลิกเพื่อไม่รวม"
@@ -1167,6 +1171,10 @@ translation = "คลัง"
 [messages.app-loading-more]
 source = "Loading more"
 translation = "กำลังโหลดเพิ่ม"
+
+[messages.app-more]
+source = "More"
+translation = "เพิ่มเติม"
 
 [messages.app-music]
 source = "Music"
@@ -1669,6 +1677,18 @@ source = """
     }"""
 translation = "เพิ่ม { $count } แท็กให้ { $assets } แอสเซ็ตแล้ว"
 
+[messages.app-takes-stacked]
+source = """
+{ $count } more { $count ->
+        [one] clip
+       *[other] clips
+    } stacked on their files"""
+translation = "คลิปอื่นที่ซ้อนอยู่บนไฟล์ของมัน: { $count }"
+
+[messages.app-takes-title]
+source = "A file holding many animation clips shows as one tile, which says how many there are. Show lists every clip on its own; searching for a clip’s name finds it either way."
+translation = "ไฟล์ที่มีคลิปแอนิเมชันหลายคลิปจะแสดงเป็นไทล์เดียวที่บอกจำนวนคลิป แสดงจะแยกรายการทุกคลิป ส่วนการค้นหาชื่อคลิปก็หาเจอได้ทั้งสองแบบ"
+
 [messages.app-tempo]
 source = "BPM"
 translation = "BPM"
@@ -2060,6 +2080,10 @@ translation = "เลิกทำ"
 source = "{ $uses } { $body }"
 translation = "{ $uses } { $body }"
 
+[messages.asset-actions]
+source = "More actions"
+translation = "การดำเนินการเพิ่มเติม"
+
 [messages.asset-animations]
 source = "Animations"
 translation = "แอนิเมชัน"
@@ -2111,6 +2135,10 @@ translation = "รอคิว…"
 [messages.asset-as-size]
 source = "Size"
 translation = "ขนาด"
+
+[messages.asset-as-toggle]
+source = "More ways to download"
+translation = "วิธีดาวน์โหลดอื่นๆ"
 
 [messages.asset-as-up-to]
 source = "Up to { $size } px"
@@ -3156,6 +3184,14 @@ translation = "รายการที่คล้ายกันมี:"
 [messages.asset-tags-rejected]
 source = "Turned down:"
 translation = "ที่ปฏิเสธไว้:"
+
+[messages.asset-take-of]
+source = "One of { $count } clips from { $file }"
+translation = "หนึ่งใน { $count } คลิปจาก { $file }"
+
+[messages.asset-take-show-all]
+source = "Show all"
+translation = "แสดงทั้งหมด"
 
 [messages.asset-teach]
 source = "Teach Hoard this file"
@@ -7519,8 +7555,8 @@ source = "The front"
 translation = "ด้านหน้า"
 
 [messages.measured-make-front]
-source = "This is the front"
-translation = "นี่คือด้านหน้า"
+source = "Make this the front"
+translation = "ให้ด้านนี้เป็นด้านหน้า"
 
 [messages.measured-make-front-view]
 source = "Make the { $view } view the front"
@@ -8302,6 +8338,14 @@ translation = "เส้นทางการเคลื่อนไหวบ�
 source = "Nothing new to find right now."
 translation = "ตอนนี้ยังไม่มีอะไรใหม่ให้ค้นพบ"
 
+[messages.news-pack-cards-body]
+source = "The packs page shows each pack as a card with a big cover and a bar of what it holds, kind by kind. A pack shows its status only while it isn’t ready, and the filters fit on one row, behind Filters on a phone."
+translation = "หน้าแพ็กแสดงแต่ละแพ็กเป็นการ์ดที่มีภาพปกใหญ่และแถบบอกสิ่งที่อยู่ข้างใน แยกตามประเภท แพ็กจะแสดงสถานะเฉพาะตอนที่ยังไม่พร้อม และตัวกรองอยู่ในแถวเดียว (บนโทรศัพท์อยู่หลังปุ่มตัวกรอง)"
+
+[messages.news-pack-cards-title]
+source = "Packs as cards"
+translation = "แพ็กแบบการ์ด"
+
 [messages.news-pack-covers-body]
 source = "A pack that comes with previews or screenshots uses them as its cover, stepping through them while the pointer is over it on the packs list, and on its panel."
 translation = "แพ็กที่มีภาพตัวอย่างหรือภาพหน้าจอมาด้วยจะใช้ภาพเหล่านั้นเป็นปก และสลับไปทีละภาพขณะที่ตัวชี้อยู่บนแพ็กในรายการแพ็ก รวมถึงในแผงของแพ็ก"
@@ -8349,6 +8393,14 @@ translation = """
 
 # reference quicky-title
 Quicky"""
+
+[messages.news-quiet-tags-body]
+source = "The sidebar leaves out a tag every result already has, like sfx while you look at sounds; one you picked stays. Above the grid, clips stacked on their file’s tile are counted apart from supporting files."
+translation = "แถบข้างจะไม่แสดงแท็กที่ทุกผลลัพธ์มีอยู่แล้ว เช่น sfx ขณะดูเสียง แต่แท็กที่คุณเลือกไว้จะยังอยู่ เหนือกริด คลิปที่ซ้อนอยู่บนไทล์ของไฟล์จะนับแยกจากไฟล์ประกอบ"
+
+[messages.news-quiet-tags-title]
+source = "Only tags that narrow things down"
+translation = "เฉพาะแท็กที่ช่วยกรองได้"
 
 [messages.news-seen-lately]
 source = "Seen lately"
@@ -8402,6 +8454,14 @@ translation = "แท็กเดียวค้นเจอทุกอย่�
 source = "Take me there"
 translation = "พาไปที่นั่น"
 
+[messages.news-take-stacks-body]
+source = "When one file holds many animation clips, browsing shows them as one tile with how many there are. Search for a clip by name, or pick Show all in its details."
+translation = "เมื่อไฟล์หนึ่งมีคลิปแอนิเมชันจำนวนมาก การเรียกดูจะแสดงเป็นไทล์เดียวพร้อมจำนวนคลิป ค้นหาคลิปด้วยชื่อ หรือเลือก แสดงทั้งหมด ในรายละเอียดของคลิป"
+
+[messages.news-take-stacks-title]
+source = "A file’s clips on one tile"
+translation = "คลิปของไฟล์เดียวในไทล์เดียว"
+
 [messages.news-text-size-body]
 source = "Make the writing bigger or smaller and the page roomier or more compact, and pick what the tiles and the top bar show."
 translation = "ปรับตัวหนังสือให้ใหญ่ขึ้นหรือเล็กลง ปรับหน้าให้โปร่งขึ้นหรือกะทัดรัดขึ้น และเลือกสิ่งที่ไทล์และแถบด้านบนแสดง"
@@ -8417,6 +8477,14 @@ translation = "Sky, Mint, Apricot และ Lemon มาร่วมกับธ
 [messages.news-themes-title]
 source = "Ten light and ten dark themes"
 translation = "ธีมสว่างสิบแบบและธีมมืดสิบแบบ"
+
+[messages.news-tidier-body]
+source = "The top bar, the foot of an asset’s details and the bar for picked assets each fit on one row, with the rest under ⋯. Previews open on the asset’s thumbnail instead of an empty box."
+translation = "แถบด้านบน ส่วนท้ายของรายละเอียดแอสเซ็ต และแถบแอสเซ็ตที่เลือก แต่ละอย่างอยู่ในแถวเดียว ส่วนที่เหลืออยู่ใต้ ⋯ ตัวอย่างจะเปิดด้วยภาพย่อของแอสเซ็ตแทนกล่องว่าง"
+
+[messages.news-tidier-title]
+source = "A tidier screen"
+translation = "หน้าจอที่เป็นระเบียบขึ้น"
 
 [messages.news-tile-spin-body]
 source = """
@@ -8539,10 +8607,6 @@ translation = "{ $count } แอสเซ็ต"
 source = "{ $count } files failed their last integrity check."
 translation = "มี { $count } ไฟล์ที่ไม่ผ่านการตรวจสอบความสมบูรณ์ครั้งล่าสุด"
 
-[messages.packs-browse]
-source = "Browse"
-translation = "เรียกดู"
-
 [messages.packs-browse-named]
 source = "Browse { $name }"
 translation = "เรียกดู { $name }"
@@ -8599,6 +8663,14 @@ translation = "โหลดรายละเอียดร้านค้า�
 source = "Couldn't save store details: { $error }"
 translation = "บันทึกรายละเอียดร้านค้าไม่ได้: { $error }"
 
+[messages.packs-count]
+source = """
+{ $count ->
+        [one] { $count } pack
+       *[other] { $count } packs
+    }"""
+translation = "{ $count } แพ็ก"
+
 [messages.packs-credits]
 source = "Download credits"
 translation = "ดาวน์โหลดเครดิต"
@@ -8642,6 +8714,10 @@ translation = '{ "" }'
 [messages.packs-from-before]
 source = "From"
 translation = "จาก"
+
+[messages.packs-kind-any]
+source = "Any kind"
+translation = "ทุกประเภท"
 
 [messages.packs-license]
 source = "License: { $license }"
@@ -13679,6 +13755,10 @@ translation = "เล่น { $name }"
 [messages.tile-select]
 source = "Select { $name }"
 translation = "เลือก { $name }"
+
+[messages.tile-takes]
+source = "{ $count } clips"
+translation = "{ $count } คลิป"
 
 [messages.tile-triangles]
 source = "{ $count } tris"

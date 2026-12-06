@@ -693,6 +693,8 @@ app-palette-title = Kommandopalet ({ $keys })
 app-import-folder = Importér mappe
 app-add-files = Tilføj filer
 app-add-files-short = Tilføj
+app-add-more = Flere måder at tilføje på
+app-more = Mere
 app-split-label = Sådan importeres denne mappe
 app-split-before = { "" }
 app-split-after = { " " }indeholder { $count } mapper eller arkiver.
@@ -761,6 +763,8 @@ app-supporting-hidden =
         [one] understøttende fil
        *[other] understøttende filer
     } skjult
+app-takes-stacked = Flere klip stablet på deres filer: { $count }
+app-takes-title = En fil med mange animationsklip vises som én flise med antallet. Vis viser hvert klip for sig; søger du på et klips navn, finder du det under alle omstændigheder.
 app-supporting-show = Vis
 app-supporting-shown = Inklusive understøttende filer
 app-supporting-hide = Skjul
@@ -1027,6 +1031,7 @@ activity-percent = { $pct } %
 ## AssetTile.vue
 
 tile-triangles = { $count } trekanter
+tile-takes = { $count } klip
 tile-label = { $name }, { $category }
 tile-label-detail = { $name }, { $category }, { $detail }
 tile-play = Afspil { $name }
@@ -1397,7 +1402,6 @@ packs-assets =
        *[other] { $count } assets
     }
 packs-updated = Opdateret { $date }
-packs-browse = Gennemse
 packs-collection-download = Download (.zip)
 packs-collection-credits = Krediteringer
 packs-collection-credits-title = Hvem der lavede de pakker, disse assets kommer fra, deres licenser og de krediteringslinjer, de beder om
@@ -1416,6 +1420,12 @@ packs-sort-count = Antal assets
 packs-sort-smallest = Mindste først
 packs-sort-fewest = Færrest assets først
 packs-with-kind = Pakker med
+packs-kind-any = Enhver slags
+packs-count =
+    { $count ->
+        [one] { $count } pakke
+       *[other] { $count } pakker
+    }
 packs-state = Status
 packs-state-any = Enhver status
 packs-state-working = I gang
@@ -1593,6 +1603,7 @@ asset-as-converting-percent = Konverterer… { $percent } %
 asset-as-queued = I kø…
 asset-download = Download
 asset-as-label = Download som
+asset-as-toggle = Flere måder at downloade på
 asset-as-original = { $format } (originalt format)
 asset-as-pack-files = Pakkens egne filer
 asset-as-size = Størrelse
@@ -1813,7 +1824,7 @@ measured-front-saved = Forside gemt. Visningerne drejer med.
 measured-alt = Modellen fra seks retninger over et metrisk gitter: 3/4, forfra, højre, bagfra, venstre og oppefra
 measured-failed = De målte visninger kunne ikke tegnes for denne model.
 measured-is-front = Forsiden
-measured-make-front = Det her er forsiden
+measured-make-front = Gør dette til forsiden
 measured-piece = Del
 measured-whole-file = Hele filen
 asset-palette = Farver i billedet
@@ -1942,6 +1953,8 @@ asset-file = Fil
 asset-bytes = Bytes
 asset-source = Kilde
 asset-path = Sti
+asset-take-of = Et af { $count } klip fra { $file }
+asset-take-show-all = Vis alle
 asset-path-open-folder = Se, hvad der ellers er i { $folder }
 asset-download-maps =
     { $count ->
@@ -1959,6 +1972,7 @@ asset-include-animations = Medtag animationer i .zip-filen
 asset-include-character = Medtag figuren { $name }
 asset-copy-toml = Kopiér hoard.toml-post
 asset-copy-id = Kopiér ID
+asset-actions = Flere handlinger
 asset-teach = Lær Hoard denne fil
 asset-teach-title = Beskriv denne butiks fil, så Hoard kan læse den (Indstillinger → Butiksfiler)
 asset-archive = Arkivér
@@ -4049,6 +4063,14 @@ unreal-browser-link = Link til Epic ZIP-download
 unreal-browser-help = Hvis Epic kræver en browserkontrol, skal du kopiere linket til Linux ZIP-filen fra deres websted. Linket gemmes ikke.
 news-measured-views-title = { measured-heading }
 news-measured-views-body = En models side viser den fra seks sider over et metrisk gitter med dens størrelse, et gættet materiale og en gættet vægt og en knap under hver visning, der gør den side til forsiden. Agenter får det samme billede over MCP.
+news-pack-cards-title = Pakker som kort
+news-pack-cards-body = Pakkesiden viser hver pakke som et kort med et stort omslag og en bjælke over, hvad den rummer, slags for slags. En pakke viser kun sin status, mens den ikke er klar, og filtrene fylder én række, bag Filtre på en telefon.
+news-quiet-tags-title = Kun tags der indsnævrer
+news-quiet-tags-body = Sidepanelet udelader et tag, som alle resultater allerede har, som sfx når du ser på lyde; et du har valgt, bliver. Over gitteret tælles klip stablet på deres fils flise for sig, adskilt fra støttefiler.
+news-tidier-title = En mere ryddelig skærm
+news-tidier-body = Topbjælken, bunden af et assets detaljer og bjælken for valgte assets fylder hver kun én række, med resten under ⋯. Forhåndsvisninger åbner med assettets miniature i stedet for en tom boks.
+news-take-stacks-title = En fils klip på én flise
+news-take-stacks-body = Når én fil rummer mange animationsklip, viser gennemsyn dem som én flise med antallet. Søg efter et klip ved navn, eller vælg Vis alle i dets detaljer.
 news-model-fronts-title = Se modeller forfra
 news-model-fronts-body = En knap over biblioteket viser hver model fra den side, der er sat som forside, så en, der vender forkert, springer i øjnene.
 news-hoardignore-title = Udelad filer fra en pakke

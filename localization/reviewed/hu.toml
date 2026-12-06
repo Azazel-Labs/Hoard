@@ -692,6 +692,10 @@ translation = "Fájlok hozzáadása"
 source = "Add"
 translation = "Hozzáadás"
 
+[messages.app-add-more]
+source = "More ways to add"
+translation = "További hozzáadási módok"
+
 [messages.app-alt-leave-out]
 source = "Alt-click to leave it out"
 translation = "Alt-kattintással kihagyja"
@@ -1183,6 +1187,10 @@ translation = "Könyvtár"
 [messages.app-loading-more]
 source = "Loading more"
 translation = "További találatok betöltése"
+
+[messages.app-more]
+source = "More"
+translation = "Továbbiak"
 
 [messages.app-music]
 source = "Music"
@@ -1708,6 +1716,18 @@ translation = """
             }
     }"""
 
+[messages.app-takes-stacked]
+source = """
+{ $count } more { $count ->
+        [one] clip
+       *[other] clips
+    } stacked on their files"""
+translation = "További klipek a fájljukra halmozva: { $count }"
+
+[messages.app-takes-title]
+source = "A file holding many animation clips shows as one tile, which says how many there are. Show lists every clip on its own; searching for a clip’s name finds it either way."
+translation = "A sok animációs klipet tartalmazó fájl egyetlen csempeként jelenik meg, amely mutatja, hány klip van benne. A Mutatás minden klipet külön listáz; a klip nevére keresve így is, úgy is megtalálod."
+
 [messages.app-tempo]
 source = "BPM"
 translation = "BPM"
@@ -2099,6 +2119,10 @@ translation = "Visszavonás"
 source = "{ $uses } { $body }"
 translation = "{ $uses } { $body }"
 
+[messages.asset-actions]
+source = "More actions"
+translation = "További műveletek"
+
 [messages.asset-animations]
 source = "Animations"
 translation = "Animációk"
@@ -2150,6 +2174,10 @@ translation = "Sorban áll…"
 [messages.asset-as-size]
 source = "Size"
 translation = "Méret"
+
+[messages.asset-as-toggle]
+source = "More ways to download"
+translation = "További letöltési módok"
 
 [messages.asset-as-up-to]
 source = "Up to { $size } px"
@@ -3218,6 +3246,14 @@ translation = "A hasonlókon ezek vannak:"
 [messages.asset-tags-rejected]
 source = "Turned down:"
 translation = "Elutasítva:"
+
+[messages.asset-take-of]
+source = "One of { $count } clips from { $file }"
+translation = "{ $count } klip egyike innen: { $file }"
+
+[messages.asset-take-show-all]
+source = "Show all"
+translation = "Összes mutatása"
 
 [messages.asset-teach]
 source = "Teach Hoard this file"
@@ -7589,8 +7625,8 @@ source = "The front"
 translation = "Az eleje"
 
 [messages.measured-make-front]
-source = "This is the front"
-translation = "Ez az eleje"
+source = "Make this the front"
+translation = "Legyen ez az eleje"
 
 [messages.measured-make-front-view]
 source = "Make the { $view } view the front"
@@ -8371,6 +8407,14 @@ translation = "Mozgásnyomok az animációkon"
 source = "Nothing new to find right now."
 translation = "Most nincs felfedeznivaló újdonság."
 
+[messages.news-pack-cards-body]
+source = "The packs page shows each pack as a card with a big cover and a bar of what it holds, kind by kind. A pack shows its status only while it isn’t ready, and the filters fit on one row, behind Filters on a phone."
+translation = "A csomagok oldala minden csomagot kártyaként mutat, nagy borítóval és egy sávval arról, mit tartalmaz, fajtánként. Egy csomag csak addig mutatja az állapotát, amíg nincs kész, a szűrők pedig elférnek egy sorban, telefonon a Szűrők gomb mögött."
+
+[messages.news-pack-cards-title]
+source = "Packs as cards"
+translation = "Csomagok kártyaként"
+
 [messages.news-pack-covers-body]
 source = "A pack that comes with previews or screenshots uses them as its cover, stepping through them while the pointer is over it on the packs list, and on its panel."
 translation = "Az előnézeti képekkel vagy képernyőképekkel érkező csomag ezeket használja borítóként, és végiglapozza őket, amíg a mutató rajta van a csomaglistában, valamint a saját paneljén."
@@ -8418,6 +8462,14 @@ translation = """
 
 # reference quicky-title
 Quicky"""
+
+[messages.news-quiet-tags-body]
+source = "The sidebar leaves out a tag every result already has, like sfx while you look at sounds; one you picked stays. Above the grid, clips stacked on their file’s tile are counted apart from supporting files."
+translation = "Az oldalsáv kihagyja azt a címkét, amely már minden találaton megvan, például az sfx-et hangok böngészésekor; az általad választott megmarad. A rács fölött a fájljuk csempéjére halmozott klipeket a kiegészítő fájloktól külön számolja."
+
+[messages.news-quiet-tags-title]
+source = "Only tags that narrow things down"
+translation = "Csak a szűkítő címkék"
 
 [messages.news-seen-lately]
 source = "Seen lately"
@@ -8471,6 +8523,14 @@ translation = "Egy címke mindent megtalál, ami alatta van"
 source = "Take me there"
 translation = "Ugrás oda"
 
+[messages.news-take-stacks-body]
+source = "When one file holds many animation clips, browsing shows them as one tile with how many there are. Search for a clip by name, or pick Show all in its details."
+translation = "Ha egy fájl sok animációs klipet tartalmaz, böngészéskor egy csempeként jelennek meg a számukkal. Keress rá egy klipre a neve alapján, vagy válaszd a részleteinél az Összes mutatása lehetőséget."
+
+[messages.news-take-stacks-title]
+source = "A file’s clips on one tile"
+translation = "Egy fájl klipjei egy csempén"
+
 [messages.news-text-size-body]
 source = "Make the writing bigger or smaller and the page roomier or more compact, and pick what the tiles and the top bar show."
 translation = "Legyen nagyobb vagy kisebb a szöveg, tágasabb vagy tömörebb az oldal, és válassza ki, mit mutassanak a csempék és a felső sáv."
@@ -8486,6 +8546,14 @@ translation = "Az Égbolt, a Menta, a Sárgabarack és a Citrom a világos, az �
 [messages.news-themes-title]
 source = "Ten light and ten dark themes"
 translation = "Tíz világos és tíz sötét téma"
+
+[messages.news-tidier-body]
+source = "The top bar, the foot of an asset’s details and the bar for picked assets each fit on one row, with the rest under ⋯. Previews open on the asset’s thumbnail instead of an empty box."
+translation = "A felső sáv, egy asset részleteinek alja és a kijelölt assetek sávja egyaránt elfér egy sorban, a többi a ⋯ alatt van. Az előnézetek az asset bélyegképével nyílnak meg üres keret helyett."
+
+[messages.news-tidier-title]
+source = "A tidier screen"
+translation = "Rendezettebb képernyő"
 
 [messages.news-tile-spin-body]
 source = """
@@ -8609,10 +8677,6 @@ translation = "{ $count } asset"
 source = "{ $count } files failed their last integrity check."
 translation = "{ $count } fájl nem ment át a legutóbbi sértetlenség-ellenőrzésen."
 
-[messages.packs-browse]
-source = "Browse"
-translation = "Böngészés"
-
 [messages.packs-browse-named]
 source = "Browse { $name }"
 translation = "Böngészés: { $name }"
@@ -8669,6 +8733,14 @@ translation = "Nem sikerült betölteni a csomag áruházi adatait: { $error }"
 source = "Couldn't save store details: { $error }"
 translation = "Nem sikerült menteni az áruházi adatokat: { $error }"
 
+[messages.packs-count]
+source = """
+{ $count ->
+        [one] { $count } pack
+       *[other] { $count } packs
+    }"""
+translation = "{ $count } csomag"
+
 [messages.packs-credits]
 source = "Download credits"
 translation = "Szerzők letöltése"
@@ -8712,6 +8784,10 @@ translation = '{ "" }'
 [messages.packs-from-before]
 source = "From"
 translation = "Forrás:"
+
+[messages.packs-kind-any]
+source = "Any kind"
+translation = "Bármilyen fajta"
 
 [messages.packs-license]
 source = "License: { $license }"
@@ -13770,6 +13846,10 @@ translation = "Lejátszás: { $name }"
 [messages.tile-select]
 source = "Select { $name }"
 translation = "Kijelölés: { $name }"
+
+[messages.tile-takes]
+source = "{ $count } clips"
+translation = "{ $count } klip"
 
 [messages.tile-triangles]
 source = "{ $count } tris"

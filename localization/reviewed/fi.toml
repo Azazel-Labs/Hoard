@@ -692,6 +692,10 @@ translation = "Lisää tiedostoja"
 source = "Add"
 translation = "Lisää"
 
+[messages.app-add-more]
+source = "More ways to add"
+translation = "Muita tapoja lisätä"
+
 [messages.app-alt-leave-out]
 source = "Alt-click to leave it out"
 translation = "Alt-napsautus jättää sen pois"
@@ -1203,6 +1207,10 @@ translation = "Kirjasto"
 [messages.app-loading-more]
 source = "Loading more"
 translation = "Ladataan lisää"
+
+[messages.app-more]
+source = "More"
+translation = "Lisää"
 
 [messages.app-music]
 source = "Music"
@@ -1736,6 +1744,18 @@ translation = """
             }
     }"""
 
+[messages.app-takes-stacked]
+source = """
+{ $count } more { $count ->
+        [one] clip
+       *[other] clips
+    } stacked on their files"""
+translation = "Lisää leikkeitä pinottuna tiedostoihinsa: { $count }"
+
+[messages.app-takes-title]
+source = "A file holding many animation clips shows as one tile, which says how many there are. Show lists every clip on its own; searching for a clip’s name finds it either way."
+translation = "Tiedosto, jossa on monta animaatioleikettä, näkyy yhtenä ruutuna, joka kertoo niiden määrän. Näytä listaa jokaisen leikkeen erikseen; leikkeen nimellä haku löytää sen joka tapauksessa."
+
 [messages.app-tempo]
 source = "BPM"
 translation = "BPM"
@@ -2150,6 +2170,10 @@ translation = "Kumoa"
 source = "{ $uses } { $body }"
 translation = "{ $uses } { $body }"
 
+[messages.asset-actions]
+source = "More actions"
+translation = "Lisää toimintoja"
+
 [messages.asset-animations]
 source = "Animations"
 translation = "Animaatiot"
@@ -2201,6 +2225,10 @@ translation = "Jonossa…"
 [messages.asset-as-size]
 source = "Size"
 translation = "Koko"
+
+[messages.asset-as-toggle]
+source = "More ways to download"
+translation = "Muita latausvaihtoehtoja"
 
 [messages.asset-as-up-to]
 source = "Up to { $size } px"
@@ -3289,6 +3317,14 @@ translation = "Samankaltaisilla on:"
 [messages.asset-tags-rejected]
 source = "Turned down:"
 translation = "Hylätyt:"
+
+[messages.asset-take-of]
+source = "One of { $count } clips from { $file }"
+translation = "Yksi { $count } leikkeestä tiedostosta { $file }"
+
+[messages.asset-take-show-all]
+source = "Show all"
+translation = "Näytä kaikki"
 
 [messages.asset-teach]
 source = "Teach Hoard this file"
@@ -7727,8 +7763,8 @@ source = "The front"
 translation = "Etupuoli"
 
 [messages.measured-make-front]
-source = "This is the front"
-translation = "Tämä on etupuoli"
+source = "Make this the front"
+translation = "Tee tästä etupuoli"
 
 [messages.measured-make-front-view]
 source = "Make the { $view } view the front"
@@ -8531,6 +8567,14 @@ translation = "Liikeradat animaatioissa"
 source = "Nothing new to find right now."
 translation = "Juuri nyt ei ole mitään uutta löydettävää."
 
+[messages.news-pack-cards-body]
+source = "The packs page shows each pack as a card with a big cover and a bar of what it holds, kind by kind. A pack shows its status only while it isn’t ready, and the filters fit on one row, behind Filters on a phone."
+translation = "Pakettisivu näyttää jokaisen paketin korttina, jossa on iso kansikuva ja palkki sen sisällöstä laji kerrallaan. Paketti näyttää tilansa vain, kun se ei ole valmis, ja suodattimet mahtuvat yhdelle riville, puhelimessa Suodattimet-painikkeen taakse."
+
+[messages.news-pack-cards-title]
+source = "Packs as cards"
+translation = "Paketit kortteina"
+
 [messages.news-pack-covers-body]
 source = "A pack that comes with previews or screenshots uses them as its cover, stepping through them while the pointer is over it on the packs list, and on its panel."
 translation = "Paketti, jonka mukana tulee esikatselukuvia tai kuvakaappauksia, käyttää niitä kansikuvanaan ja vaihtaa niitä, kun osoitin on sen päällä pakettiluettelossa, sekä omassa paneelissaan."
@@ -8578,6 +8622,14 @@ translation = """
 
 # reference quicky-title
 Quicky"""
+
+[messages.news-quiet-tags-body]
+source = "The sidebar leaves out a tag every result already has, like sfx while you look at sounds; one you picked stays. Above the grid, clips stacked on their file’s tile are counted apart from supporting files."
+translation = "Sivupalkki jättää pois tunnisteen, joka on jo kaikilla tuloksilla, kuten sfx ääniä selatessa; valitsemasi tunniste pysyy. Ruudukon yläpuolella tiedoston ruutuun pinotut leikkeet lasketaan erikseen tukitiedostoista."
+
+[messages.news-quiet-tags-title]
+source = "Only tags that narrow things down"
+translation = "Vain tunnisteet, jotka rajaavat"
 
 [messages.news-seen-lately]
 source = "Seen lately"
@@ -8631,6 +8683,14 @@ translation = "Tunniste löytää kaiken alaisensa"
 source = "Take me there"
 translation = "Vie minut sinne"
 
+[messages.news-take-stacks-body]
+source = "When one file holds many animation clips, browsing shows them as one tile with how many there are. Search for a clip by name, or pick Show all in its details."
+translation = "Kun yhdessä tiedostossa on monta animaatioleikettä, selaus näyttää ne yhtenä ruutuna, jossa näkyy niiden määrä. Etsi leike nimellä tai valitse sen tiedoista Näytä kaikki."
+
+[messages.news-take-stacks-title]
+source = "A file’s clips on one tile"
+translation = "Tiedoston leikkeet yhdessä ruudussa"
+
 [messages.news-text-size-body]
 source = "Make the writing bigger or smaller and the page roomier or more compact, and pick what the tiles and the top bar show."
 translation = "Suurenna tai pienennä tekstiä, tee sivusta väljempi tai tiiviimpi ja valitse, mitä ruudut ja yläpalkki näyttävät."
@@ -8646,6 +8706,14 @@ translation = "Taivas, Minttu, Aprikoosi ja Sitruuna liittyvät vaaleisiin teemo
 [messages.news-themes-title]
 source = "Ten light and ten dark themes"
 translation = "Kymmenen vaaleaa ja kymmenen tummaa teemaa"
+
+[messages.news-tidier-body]
+source = "The top bar, the foot of an asset’s details and the bar for picked assets each fit on one row, with the rest under ⋯. Previews open on the asset’s thumbnail instead of an empty box."
+translation = "Yläpalkki, resurssin tietojen alaosa ja valittujen resurssien palkki mahtuvat kukin yhdelle riville, ja loput ovat ⋯-valikossa. Esikatselut avautuvat resurssin pikkukuvalla tyhjän laatikon sijaan."
+
+[messages.news-tidier-title]
+source = "A tidier screen"
+translation = "Siistimpi näkymä"
 
 [messages.news-tile-spin-body]
 source = """
@@ -8781,10 +8849,6 @@ translation = """
        *[other] { $count } tiedostoa ei läpäissyt viimeisintä eheystarkistusta.
     }"""
 
-[messages.packs-browse]
-source = "Browse"
-translation = "Selaa"
-
 [messages.packs-browse-named]
 source = "Browse { $name }"
 translation = "Selaa: { $name }"
@@ -8841,6 +8905,18 @@ translation = "Paketin kauppatietojen lataus epäonnistui: { $error }"
 source = "Couldn't save store details: { $error }"
 translation = "Kauppatietojen tallennus epäonnistui: { $error }"
 
+[messages.packs-count]
+source = """
+{ $count ->
+        [one] { $count } pack
+       *[other] { $count } packs
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } paketti
+       *[other] { $count } pakettia
+    }"""
+
 [messages.packs-credits]
 source = "Download credits"
 translation = "Lataa tekijätiedot"
@@ -8884,6 +8960,10 @@ translation = '{ "" }'
 [messages.packs-from-before]
 source = "From"
 translation = "Lähde:"
+
+[messages.packs-kind-any]
+source = "Any kind"
+translation = "Mikä tahansa laji"
 
 [messages.packs-license]
 source = "License: { $license }"
@@ -14035,6 +14115,10 @@ translation = "Toista { $name }"
 [messages.tile-select]
 source = "Select { $name }"
 translation = "Valitse { $name }"
+
+[messages.tile-takes]
+source = "{ $count } clips"
+translation = "{ $count } leikettä"
 
 [messages.tile-triangles]
 source = "{ $count } tris"

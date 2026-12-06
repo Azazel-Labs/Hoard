@@ -51,6 +51,8 @@ export interface Asset {
   has_motion?: boolean
   /** An animation's length in seconds: its longest clip that isn't a pose. */
   clip_secs?: number
+  /** For one take of a file of many, how many takes the file has, it among them (see `takes.ts`). */
+  takes?: number
   meta: Record<string, unknown>
   tags: Tag[]
   created_at: string
@@ -439,6 +441,8 @@ export interface SearchResult {
   tags: Facet[]
   /** Matches left out because `hide_supporting` was on (glTF buffers, .mtl files). */
   supporting_hidden: number
+  /** Browsing with `hide_supporting`, a file's clips beyond the one whose tile stands for them all. */
+  takes_hidden?: number
   /** Browsing a folder of a pack: the folders in it, each with how many matches are under it. */
   folders?: Facet[]
 }

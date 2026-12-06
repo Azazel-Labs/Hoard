@@ -14,7 +14,9 @@ pub(super) const ASSET_COLS: &str = "a.id, a.pack_id, p.name, a.name, a.path, a.
     a.kind = 'animation' AND EXISTS (SELECT 1 FROM derivatives d WHERE d.asset_id = a.id AND d.kind = 'motion'),
     CASE WHEN a.kind = 'animation' THEN (SELECT MAX(json_extract(c.value, '$.secs')) FROM rigs r, json_each(r.rig, '$.clips') c
       WHERE r.asset_id = a.id AND json_extract(c.value, '$.secs') >= 0.1) END,
-    a.reviewed_at, a.rating, a.license, a.source_url";
+    a.reviewed_at, a.rating, a.license, a.source_url,
+    CASE WHEN json_extract(a.meta, '$.take_of') IS NOT NULL THEN (SELECT COUNT(*) FROM assets t
+      WHERE json_extract(t.meta, '$.take_of') = json_extract(a.meta, '$.take_of') AND t.archived_at IS NULL) END";
 
 pub(super) fn asset_from_row(r: &Row<'_>) -> rusqlite::Result<Asset> {
     let meta: String = r.get(12)?;
@@ -46,6 +48,7 @@ pub(super) fn asset_from_row(r: &Row<'_>) -> rusqlite::Result<Asset> {
         rating: r.get::<_, Option<i64>>(23)?.and_then(|n| u8::try_from(n).ok()).filter(|n| (1..=5).contains(n)),
         license: r.get(24)?,
         source_url: r.get(25)?,
+        takes: r.get::<_, Option<i64>>(26)?.and_then(|n| u32::try_from(n).ok()),
         pack_license: None,
         fields: std::collections::BTreeMap::new(),
         rejected_tags: Vec::new(),

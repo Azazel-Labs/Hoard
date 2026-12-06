@@ -146,6 +146,10 @@ pub struct Asset {
     /// An animation's length in seconds: its longest clip that isn't a pose.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub clip_secs: Option<f64>,
+    /// For one take of a file of many, how many takes the file has, it among them. Browsing shows them all as the
+    /// first one (by path), which says how many there are.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub takes: Option<u32>,
     pub meta: Value,
     pub tags: Vec<Tag>,
     pub created_at: String,

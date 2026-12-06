@@ -693,6 +693,8 @@ app-palette-title = Kommandopalett ({ $keys })
 app-import-folder = Importer mappe
 app-add-files = Legg til filer
 app-add-files-short = Legg til
+app-add-more = Flere måter å legge til på
+app-more = Mer
 app-split-label = Slik importerer du denne mappen
 app-split-before = { "" }
 app-split-after = { " " }inneholder { $count } mapper eller arkiver.
@@ -761,6 +763,8 @@ app-supporting-hidden =
         [one] støttefil
        *[other] støttefiler
     } skjult
+app-takes-stacked = Flere klipp stablet på filene sine: { $count }
+app-takes-title = En fil med mange animasjonsklipp vises som én flis som sier hvor mange det er. Vis lister hvert klipp for seg; søker du på et klipps navn, finner du det uansett.
 app-supporting-show = Vis
 app-supporting-shown = Inkluderer støttefiler
 app-supporting-hide = Skjul
@@ -1027,6 +1031,7 @@ activity-percent = { $pct } %
 ## AssetTile.vue
 
 tile-triangles = { $count } trekanter
+tile-takes = { $count } klipp
 tile-label = { $name }, { $category }
 tile-label-detail = { $name }, { $category }, { $detail }
 tile-play = Spill av { $name }
@@ -1397,7 +1402,6 @@ packs-assets =
        *[other] { $count } ressurser
     }
 packs-updated = Oppdatert { $date }
-packs-browse = Bla gjennom
 packs-collection-download = Last ned (.zip)
 packs-collection-credits = Kreditering
 packs-collection-credits-title = Hvem som laget pakkene disse ressursene kommer fra, lisensene og krediteringslinjene de ber om
@@ -1416,6 +1420,12 @@ packs-sort-count = Antall ressurser
 packs-sort-smallest = Minste først
 packs-sort-fewest = Færrest ressurser først
 packs-with-kind = Pakker med
+packs-kind-any = Alle typer
+packs-count =
+    { $count ->
+        [one] { $count } pakke
+       *[other] { $count } pakker
+    }
 packs-state = Status
 packs-state-any = Alle statuser
 packs-state-working = Under arbeid
@@ -1593,6 +1603,7 @@ asset-as-converting-percent = Konverterer … { $percent } %
 asset-as-queued = I kø …
 asset-download = Last ned
 asset-as-label = Last ned som
+asset-as-toggle = Flere måter å laste ned på
 asset-as-original = { $format } (opprinnelig format)
 asset-as-pack-files = Pakkens egne filer
 asset-as-size = Størrelse
@@ -1813,7 +1824,7 @@ measured-front-saved = Forside lagret. Visningene snur seg etter den.
 measured-alt = Modellen fra seks retninger over et metrisk rutenett: 3/4, forfra, høyre, bakfra, venstre og ovenfra
 measured-failed = De målte visningene kunne ikke tegnes for denne modellen.
 measured-is-front = Forsiden
-measured-make-front = Dette er forsiden
+measured-make-front = Gjør dette til forsiden
 measured-piece = Del
 measured-whole-file = Hele filen
 asset-palette = Farger i bildet
@@ -1942,6 +1953,8 @@ asset-file = Fil
 asset-bytes = Byte
 asset-source = Kilde
 asset-path = Bane
+asset-take-of = Ett av { $count } klipp fra { $file }
+asset-take-show-all = Vis alle
 asset-path-open-folder = Se hva mer som ligger i { $folder }
 asset-download-maps =
     { $count ->
@@ -1959,6 +1972,7 @@ asset-include-animations = Ta med animasjoner i .zip-filen
 asset-include-character = Ta med figuren { $name }
 asset-copy-toml = Kopier hoard.toml-oppføring
 asset-copy-id = Kopier ID
+asset-actions = Flere handlinger
 asset-teach = Lær Hoard denne filen
 asset-teach-title = Beskriv denne butikkens fil slik at Hoard leser den (Innstillinger → Butikkfiler)
 asset-archive = Arkiver
@@ -4052,6 +4066,14 @@ unreal-browser-link = Lenke til Epic ZIP-nedlasting
 unreal-browser-help = Hvis Epic krever en nettleserkontroll, kopierer du nedlastingslenken til Linux ZIP-filen fra nettstedet deres. Lenken lagres ikke.
 news-measured-views-title = { measured-heading }
 news-measured-views-body = En modells side viser den fra seks sider over et metrisk rutenett, med størrelsen, et gjettet materiale og en gjettet vekt, og en knapp under hver visning som gjør den siden til forsiden. Agenter får det samme bildet over MCP.
+news-pack-cards-title = Pakker som kort
+news-pack-cards-body = Pakkesiden viser hver pakke som et kort med et stort omslag og en stolpe over hva den inneholder, type for type. En pakke viser statusen sin bare mens den ikke er klar, og filtrene får plass på én rad, bak Filtre på en telefon.
+news-quiet-tags-title = Bare etiketter som snevrer inn
+news-quiet-tags-body = Sidepanelet utelater en etikett som alle resultatene allerede har, som sfx når du ser på lyder; en du har valgt, blir værende. Over rutenettet telles klipp stablet på filens flis for seg, atskilt fra støttefiler.
+news-tidier-title = En ryddigere skjerm
+news-tidier-body = Topplinjen, bunnen av en ressurs’ detaljer og linjen for valgte ressurser får plass på én rad hver, med resten under ⋯. Forhåndsvisninger åpner med ressursens miniatyrbilde i stedet for en tom boks.
+news-take-stacks-title = En fils klipp på én flis
+news-take-stacks-body = Når én fil har mange animasjonsklipp, viser blaingen dem som én flis med antallet. Søk etter et klipp med navnet, eller velg Vis alle i detaljene.
 news-model-fronts-title = Se modeller forfra
 news-model-fronts-body = En knapp over biblioteket viser hver modell fra siden som er satt som forside, så en som vender feil vei, skiller seg ut.
 news-hoardignore-title = Utelat filer fra en pakke

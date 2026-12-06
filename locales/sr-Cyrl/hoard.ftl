@@ -712,6 +712,8 @@ app-palette-title = Палета команди ({ $keys })
 app-import-folder = Увези фасциклу
 app-add-files = Додај датотеке
 app-add-files-short = Додај
+app-add-more = Други начини додавања
+app-more = Још
 app-split-label = Како увести ову фасциклу
 app-split-before = { "" }
 app-split-after =
@@ -789,6 +791,8 @@ app-supporting-hidden =
         [few] Скривене су { $count } пратеће датотеке
        *[other] Скривено је { $count } пратећих датотека
     }
+app-takes-stacked = Још клипова сложених на својим датотекама: { $count }
+app-takes-title = Датотека са много анимационих клипова приказује се као једна плочица која каже колико их има. Прикажи наводи сваки клип засебно; претрага по имену клипа га свакако проналази.
 app-supporting-show = Прикажи
 app-supporting-shown = Укључујући пратеће датотеке
 app-supporting-hide = Сакриј
@@ -1066,6 +1070,7 @@ tile-triangles =
         [few] { $count } троугла
        *[other] { $count } троуглова
     }
+tile-takes = Клипова: { $count }
 tile-label = { $name }, { $category }
 tile-label-detail = { $name }, { $category }, { $detail }
 tile-play = Пусти { $name }
@@ -1453,7 +1458,6 @@ packs-assets =
        *[other] { $count } ресурса
     }
 packs-updated = Ажурирано { $date }
-packs-browse = Прегледај
 packs-collection-download = Преузми (.zip)
 packs-collection-credits = Заслуге
 packs-collection-credits-title = Ко је направио пакете из којих ови ресурси потичу, њихове лиценце и наводи заслуга које траже
@@ -1472,6 +1476,13 @@ packs-sort-count = Број ресурса
 packs-sort-smallest = Прво најмањи
 packs-sort-fewest = Прво они с најмање ресурса
 packs-with-kind = Пакети са
+packs-kind-any = Било која врста
+packs-count =
+    { $count ->
+        [one] { $count } пакет
+        [few] { $count } пакета
+       *[other] { $count } пакета
+    }
 packs-state = Стање
 packs-state-any = Било које стање
 packs-state-working = У обради
@@ -1662,6 +1673,7 @@ asset-as-converting-percent = Претварање… { $percent }%
 asset-as-queued = На чекању…
 asset-download = Преузми
 asset-as-label = Преузми као
+asset-as-toggle = Други начини преузимања
 asset-as-original = { $format } (оригинални формат)
 asset-as-pack-files = Датотеке из пакета
 asset-as-size = Величина
@@ -1887,7 +1899,7 @@ measured-front-saved = Предња страна је сачувана. Погл
 measured-alt = Модел из шест праваца преко метричке мреже: 3/4, спреда, здесна, отпозади, слева и одозго
 measured-failed = Измерени погледи овог модела нису могли да се нацртају.
 measured-is-front = Предња страна
-measured-make-front = Ово је предња страна
+measured-make-front = Нека ово буде предња страна
 measured-piece = Део
 measured-whole-file = Цела датотека
 asset-palette = Боје на слици
@@ -2023,6 +2035,8 @@ asset-file = Датотека
 asset-bytes = Бајтови
 asset-source = Извор
 asset-path = Путања
+asset-take-of = Један од клипова из { $file } (укупно { $count })
+asset-take-show-all = Прикажи све
 asset-path-open-folder = Погледај шта још има у { $folder }
 asset-download-maps =
     { $count ->
@@ -2042,6 +2056,7 @@ asset-include-animations = Укључи анимације у .zip
 asset-include-character = Укључи лик { $name }
 asset-copy-toml = Копирај hoard.toml унос
 asset-copy-id = Копирај ID
+asset-actions = Још радњи
 asset-teach = Научи Hoard ову датотеку
 asset-teach-title = Опишите ову датотеку продавнице да би је Hoard читао (Подешавања → Датотеке продавница)
 asset-archive = Архивирај
@@ -4208,6 +4223,14 @@ unreal-browser-link = Веза за преузимање Epic ZIP-а
 unreal-browser-help = Ако Epic захтева проверу у прегледачу, копирајте везу за преузимање Linux ZIP-а са његовог сајта. Веза се не чува.
 news-measured-views-title = { measured-heading }
 news-measured-views-body = Страница модела приказује га са шест страна изнад метричке мреже, са величином, процењеним материјалом и тежином, и дугметом испод сваког погледа које ту страну чини предњом. Агенти добијају исту слику преко MCP-а.
+news-pack-cards-title = Пакети као картице
+news-pack-cards-body = Страница пакета приказује сваки пакет као картицу са великом насловницом и траком онога што садржи, врсту по врсту. Пакет приказује стање само док није спреман, а филтери стају у један ред, на телефону иза дугмета Филтери.
+news-quiet-tags-title = Само ознаке које сужавају
+news-quiet-tags-body = Бочна трака изоставља ознаку коју већ имају сви резултати, као sfx док гледате звукове; она коју сте изабрали остаје. Изнад мреже, клипови сложени на плочици своје датотеке броје се одвојено од помоћних датотека.
+news-tidier-title = Уреднији екран
+news-tidier-body = Горња трака, дно детаља ресурса и трака изабраних ресурса стају свака у један ред, а остало је под ⋯. Прегледи се отварају са сличицом ресурса уместо празног оквира.
+news-take-stacks-title = Клипови једне датотеке на једној плочици
+news-take-stacks-body = Када једна датотека садржи много анимационих клипова, прегледање их приказује као једну плочицу са њиховим бројем. Потражите клип по имену или изаберите Прикажи све у његовим детаљима.
 news-model-fronts-title = Модели спреда
 news-model-fronts-body = Дугме изнад библиотеке приказује сваки модел са стране постављене као предња, па се онај окренут погрешно одмах види.
 news-hoardignore-title = Изоставите датотеке из пакета

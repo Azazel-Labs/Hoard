@@ -733,6 +733,8 @@ app-palette-title = Палитра команд ({ $keys })
 app-import-folder = Импортировать папку
 app-add-files = Добавить файлы
 app-add-files-short = Добавить
+app-add-more = Другие способы добавления
+app-more = Ещё
 app-split-label = Как импортировать эту папку
 app-split-before = { "" }
 app-split-after =
@@ -813,6 +815,8 @@ app-supporting-hidden =
         [many] Скрыто { $count } вспомогательных файлов
        *[other] Скрыто { $count } вспомогательного файла
     }
+app-takes-stacked = Ещё клипы, собранные на плитках своих файлов: { $count }
+app-takes-title = Файл с множеством анимационных клипов показан одной плиткой с их числом. «Показать» выводит каждый клип отдельно; поиск по имени клипа находит его в любом случае.
 app-supporting-show = Показать
 app-supporting-shown = Со вспомогательными файлами
 app-supporting-hide = Скрыть
@@ -1097,6 +1101,7 @@ activity-percent = { $pct }%
 ## AssetTile.vue
 
 tile-triangles = { $count } треуг.
+tile-takes = Клипов: { $count }
 tile-label = { $name }, { $category }
 tile-label-detail = { $name }, { $category }, { $detail }
 tile-play = Проиграть { $name }
@@ -1529,7 +1534,6 @@ packs-assets =
        *[other] { $count } ассета
     }
 packs-updated = Обновлено { $date }
-packs-browse = Открыть
 packs-collection-download = Скачать (.zip)
 packs-collection-credits = Авторы
 packs-collection-credits-title = Кто сделал паки, из которых взяты эти ассеты, их лицензии и строки благодарности, которые они просят указать
@@ -1548,6 +1552,14 @@ packs-sort-count = Количество ассетов
 packs-sort-smallest = Сначала маленькие
 packs-sort-fewest = Меньше всего ассетов
 packs-with-kind = Паки, в которых есть
+packs-kind-any = Любой вид
+packs-count =
+    { $count ->
+        [one] { $count } пак
+        [few] { $count } пака
+        [many] { $count } паков
+       *[other] { $count } пака
+    }
 packs-state = Состояние
 packs-state-any = Любое состояние
 packs-state-working = В работе
@@ -1747,6 +1759,7 @@ asset-as-converting-percent = Преобразование… { $percent }%
 asset-as-queued = В очереди…
 asset-download = Скачать
 asset-as-label = Скачать как
+asset-as-toggle = Другие способы скачать
 asset-as-original = { $format } (исходный формат)
 asset-as-pack-files = Файлы из набора
 asset-as-size = Размер
@@ -1977,7 +1990,7 @@ measured-front-saved = Перед сохранён. Виды повернутс�
 measured-alt = Модель с шести сторон на метрической сетке: 3/4, спереди, справа, сзади, слева и сверху
 measured-failed = Не удалось отрисовать измеренные виды этой модели.
 measured-is-front = Перед
-measured-make-front = Это перед
+measured-make-front = Сделать передом
 measured-piece = Часть
 measured-whole-file = Весь файл
 asset-palette = Цвета на картинке
@@ -2124,6 +2137,8 @@ asset-file = Файл
 asset-bytes = Байты
 asset-source = Источник
 asset-path = Путь
+asset-take-of = Один из клипов файла { $file } (всего { $count })
+asset-take-show-all = Показать все
 asset-path-open-folder = Что ещё лежит в { $folder }
 asset-download-maps =
     { $count ->
@@ -2145,6 +2160,7 @@ asset-include-animations = Включить анимации в .zip
 asset-include-character = Добавить персонажа { $name }
 asset-copy-toml = Скопировать запись hoard.toml
 asset-copy-id = Скопировать ID
+asset-actions = Другие действия
 asset-teach = Научить Hoard этому файлу
 asset-teach-title = Описать этот файл магазина, чтобы Hoard умел его читать («Настройки → Файлы магазинов»)
 asset-archive = В архив
@@ -4396,6 +4412,14 @@ unreal-browser-link = Ссылка на ZIP-файл Epic
 unreal-browser-help = Если Epic требует проверку в браузере, скопируйте ссылку на ZIP-файл для Linux с сайта Epic. Ссылка не сохраняется.
 news-measured-views-title = { measured-heading }
 news-measured-views-body = Страница модели показывает её с шести сторон над метрической сеткой, с размером, предполагаемым материалом и весом, а под каждым видом есть кнопка, которая делает эту сторону передней. Агенты получают ту же картинку по MCP.
+news-pack-cards-title = Паки карточками
+news-pack-cards-body = Страница паков показывает каждый пак карточкой с большой обложкой и полосой содержимого по видам. Пак показывает статус, только пока он не готов, а фильтры помещаются в одну строку, на телефоне — за кнопкой «Фильтры».
+news-quiet-tags-title = Только теги, которые сужают поиск
+news-quiet-tags-body = Боковая панель не показывает тег, который уже есть у всех результатов, например sfx при просмотре звуков; выбранный вами тег остаётся. Над сеткой клипы, собранные на плитке своего файла, считаются отдельно от вспомогательных файлов.
+news-tidier-title = Более аккуратный экран
+news-tidier-body = Верхняя панель, низ сведений об ассете и панель выбранных ассетов помещаются каждая в одну строку, а остальное — под ⋯. Превью открываются с миниатюрой ассета, а не с пустой рамкой.
+news-take-stacks-title = Клипы одного файла на одной плитке
+news-take-stacks-body = Если в одном файле много клипов анимации, при просмотре они показаны одной плиткой с их числом. Найдите клип по имени или выберите «Показать все» в его сведениях.
 news-model-fronts-title = Модели спереди
 news-model-fronts-body = Кнопка над библиотекой показывает каждую модель со стороны, заданной как перед, так что повёрнутая не туда сразу видна.
 news-hoardignore-title = Исключайте файлы из пака

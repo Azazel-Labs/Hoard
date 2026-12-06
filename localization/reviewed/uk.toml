@@ -692,6 +692,10 @@ translation = "Додати файли"
 source = "Add"
 translation = "Додати"
 
+[messages.app-add-more]
+source = "More ways to add"
+translation = "Інші способи додавання"
+
 [messages.app-alt-leave-out]
 source = "Alt-click to leave it out"
 translation = "Alt-клік, щоб виключити"
@@ -1234,6 +1238,10 @@ translation = "Бібліотека"
 [messages.app-loading-more]
 source = "Loading more"
 translation = "Завантаження…"
+
+[messages.app-more]
+source = "More"
+translation = "Більше"
 
 [messages.app-music]
 source = "Music"
@@ -1783,6 +1791,18 @@ translation = """
             }
     }"""
 
+[messages.app-takes-stacked]
+source = """
+{ $count } more { $count ->
+        [one] clip
+       *[other] clips
+    } stacked on their files"""
+translation = "Ще кліпи, зібрані на плитках своїх файлів: { $count }"
+
+[messages.app-takes-title]
+source = "A file holding many animation clips shows as one tile, which says how many there are. Show lists every clip on its own; searching for a clip’s name finds it either way."
+translation = "Файл із багатьма анімаційними кліпами показано однією плиткою з їхньою кількістю. «Показати» виводить кожен кліп окремо; пошук за назвою кліпу знаходить його в будь-якому разі."
+
 [messages.app-tempo]
 source = "BPM"
 translation = "BPM"
@@ -2209,6 +2229,10 @@ translation = "Скасувати"
 source = "{ $uses } { $body }"
 translation = "{ $uses } { $body }"
 
+[messages.asset-actions]
+source = "More actions"
+translation = "Інші дії"
+
 [messages.asset-animations]
 source = "Animations"
 translation = "Анімації"
@@ -2266,6 +2290,10 @@ translation = "У черзі…"
 [messages.asset-as-size]
 source = "Size"
 translation = "Розмір"
+
+[messages.asset-as-toggle]
+source = "More ways to download"
+translation = "Інші способи завантаження"
 
 [messages.asset-as-up-to]
 source = "Up to { $size } px"
@@ -3386,6 +3414,14 @@ translation = "У схожих є:"
 [messages.asset-tags-rejected]
 source = "Turned down:"
 translation = "Відхилені:"
+
+[messages.asset-take-of]
+source = "One of { $count } clips from { $file }"
+translation = "Один із кліпів файлу { $file } (усього { $count })"
+
+[messages.asset-take-show-all]
+source = "Show all"
+translation = "Показати всі"
 
 [messages.asset-teach]
 source = "Teach Hoard this file"
@@ -7858,8 +7894,8 @@ source = "The front"
 translation = "Перед"
 
 [messages.measured-make-front]
-source = "This is the front"
-translation = "Це перед"
+source = "Make this the front"
+translation = "Зробити передом"
 
 [messages.measured-make-front-view]
 source = "Make the { $view } view the front"
@@ -8690,6 +8726,14 @@ translation = "Траєкторії руху в анімаціях"
 source = "Nothing new to find right now."
 translation = "Поки нічого нового."
 
+[messages.news-pack-cards-body]
+source = "The packs page shows each pack as a card with a big cover and a bar of what it holds, kind by kind. A pack shows its status only while it isn’t ready, and the filters fit on one row, behind Filters on a phone."
+translation = "Сторінка пакетів показує кожен пакет карткою з великою обкладинкою та смугою вмісту за видами. Пакет показує стан, лише поки він не готовий, а фільтри вміщаються в один рядок, на телефоні — за кнопкою «Фільтри»."
+
+[messages.news-pack-cards-title]
+source = "Packs as cards"
+translation = "Пакети картками"
+
 [messages.news-pack-covers-body]
 source = "A pack that comes with previews or screenshots uses them as its cover, stepping through them while the pointer is over it on the packs list, and on its panel."
 translation = "Пакет із прев’ю чи знімками екрана використовує їх як обкладинку й гортає їх, поки вказівник над ним у списку пакетів, а також на своїй панелі."
@@ -8740,6 +8784,14 @@ translation = """
 
 # reference quicky-title
 Quicky"""
+
+[messages.news-quiet-tags-body]
+source = "The sidebar leaves out a tag every result already has, like sfx while you look at sounds; one you picked stays. Above the grid, clips stacked on their file’s tile are counted apart from supporting files."
+translation = "Бічна панель не показує тег, який уже мають усі результати, як-от sfx під час перегляду звуків; вибраний вами тег лишається. Над сіткою кліпи, зібрані на плитці свого файлу, рахуються окремо від допоміжних файлів."
+
+[messages.news-quiet-tags-title]
+source = "Only tags that narrow things down"
+translation = "Лише теги, що звужують пошук"
 
 [messages.news-seen-lately]
 source = "Seen lately"
@@ -8793,6 +8845,14 @@ translation = "Тег знаходить усе, що під ним"
 source = "Take me there"
 translation = "Перейти"
 
+[messages.news-take-stacks-body]
+source = "When one file holds many animation clips, browsing shows them as one tile with how many there are. Search for a clip by name, or pick Show all in its details."
+translation = "Якщо в одному файлі багато кліпів анімації, під час перегляду вони показані однією плиткою з їхньою кількістю. Знайдіть кліп за назвою або виберіть «Показати всі» в його відомостях."
+
+[messages.news-take-stacks-title]
+source = "A file’s clips on one tile"
+translation = "Кліпи одного файлу на одній плитці"
+
 [messages.news-text-size-body]
 source = "Make the writing bigger or smaller and the page roomier or more compact, and pick what the tiles and the top bar show."
 translation = "Зробіть текст більшим або меншим, сторінку — просторішою або компактнішою, і виберіть, що показують плитки й верхня панель."
@@ -8808,6 +8868,14 @@ translation = "До світлих тем додалися Sky, Mint, Apricot і
 [messages.news-themes-title]
 source = "Ten light and ten dark themes"
 translation = "Десять світлих і десять темних тем"
+
+[messages.news-tidier-body]
+source = "The top bar, the foot of an asset’s details and the bar for picked assets each fit on one row, with the rest under ⋯. Previews open on the asset’s thumbnail instead of an empty box."
+translation = "Верхня панель, низ відомостей про ресурс і панель вибраних ресурсів уміщуються кожна в один рядок, а решта — під ⋯. Попередні перегляди відкриваються з мініатюрою ресурсу, а не з порожньою рамкою."
+
+[messages.news-tidier-title]
+source = "A tidier screen"
+translation = "Охайніший екран"
 
 [messages.news-tile-spin-body]
 source = """
@@ -8951,10 +9019,6 @@ translation = """
        *[other] { $count } файлу не пройшли останню перевірку цілісності.
     }"""
 
-[messages.packs-browse]
-source = "Browse"
-translation = "Переглянути"
-
 [messages.packs-browse-named]
 source = "Browse { $name }"
 translation = "Переглянути { $name }"
@@ -9011,6 +9075,20 @@ translation = "Не вдалося завантажити відомості п�
 source = "Couldn't save store details: { $error }"
 translation = "Не вдалося зберегти відомості з магазину: { $error }"
 
+[messages.packs-count]
+source = """
+{ $count ->
+        [one] { $count } pack
+       *[other] { $count } packs
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } пакет
+        [few] { $count } пакети
+        [many] { $count } пакетів
+       *[other] { $count } пакета
+    }"""
+
 [messages.packs-credits]
 source = "Download credits"
 translation = "Завантажити список авторів"
@@ -9054,6 +9132,10 @@ translation = '{ "" }'
 [messages.packs-from-before]
 source = "From"
 translation = "З"
+
+[messages.packs-kind-any]
+source = "Any kind"
+translation = "Будь-який вид"
 
 [messages.packs-license]
 source = "License: { $license }"
@@ -14317,6 +14399,10 @@ translation = "Відтворити { $name }"
 [messages.tile-select]
 source = "Select { $name }"
 translation = "Вибрати { $name }"
+
+[messages.tile-takes]
+source = "{ $count } clips"
+translation = "Кліпів: { $count }"
 
 [messages.tile-triangles]
 source = "{ $count } tris"

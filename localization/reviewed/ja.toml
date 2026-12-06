@@ -692,6 +692,10 @@ translation = "ファイルを追加"
 source = "Add"
 translation = "追加"
 
+[messages.app-add-more]
+source = "More ways to add"
+translation = "その他の追加方法"
+
 [messages.app-alt-leave-out]
 source = "Alt-click to leave it out"
 translation = "Alt+クリックで除外"
@@ -1167,6 +1171,10 @@ translation = "ライブラリ"
 [messages.app-loading-more]
 source = "Loading more"
 translation = "さらに読み込み中"
+
+[messages.app-more]
+source = "More"
+translation = "その他"
 
 [messages.app-music]
 source = "Music"
@@ -1669,6 +1677,18 @@ source = """
     }"""
 translation = "{ $assets } 件のアセットに { $count } 個のタグを追加しました"
 
+[messages.app-takes-stacked]
+source = """
+{ $count } more { $count ->
+        [one] clip
+       *[other] clips
+    } stacked on their files"""
+translation = "ファイルにまとめたほかのクリップ: { $count }"
+
+[messages.app-takes-title]
+source = "A file holding many animation clips shows as one tile, which says how many there are. Show lists every clip on its own; searching for a clip’s name finds it either way."
+translation = "アニメーションクリップが多いファイルは、その数を示す 1 枚のタイルとして表示されます。「表示」で各クリップを個別に一覧できます。クリップ名で検索すればどちらでも見つかります。"
+
 [messages.app-tempo]
 source = "BPM"
 translation = "BPM"
@@ -2060,6 +2080,10 @@ translation = "元に戻す"
 source = "{ $uses } { $body }"
 translation = "{ $uses }{ $body }"
 
+[messages.asset-actions]
+source = "More actions"
+translation = "その他の操作"
+
 [messages.asset-animations]
 source = "Animations"
 translation = "アニメーション"
@@ -2111,6 +2135,10 @@ translation = "待機中…"
 [messages.asset-as-size]
 source = "Size"
 translation = "サイズ"
+
+[messages.asset-as-toggle]
+source = "More ways to download"
+translation = "その他のダウンロード方法"
 
 [messages.asset-as-up-to]
 source = "Up to { $size } px"
@@ -3156,6 +3184,14 @@ translation = "似たアセットのタグ:"
 [messages.asset-tags-rejected]
 source = "Turned down:"
 translation = "却下済み:"
+
+[messages.asset-take-of]
+source = "One of { $count } clips from { $file }"
+translation = "{ $file } の { $count } クリップのうちの 1 つ"
+
+[messages.asset-take-show-all]
+source = "Show all"
+translation = "すべて表示"
 
 [messages.asset-teach]
 source = "Teach Hoard this file"
@@ -7533,8 +7569,8 @@ source = "The front"
 translation = "正面"
 
 [messages.measured-make-front]
-source = "This is the front"
-translation = "これが正面"
+source = "Make this the front"
+translation = "ここを正面にする"
 
 [messages.measured-make-front-view]
 source = "Make the { $view } view the front"
@@ -8313,6 +8349,14 @@ translation = "アニメーションの軌跡"
 source = "Nothing new to find right now."
 translation = "今のところ新着はありません。"
 
+[messages.news-pack-cards-body]
+source = "The packs page shows each pack as a card with a big cover and a bar of what it holds, kind by kind. A pack shows its status only while it isn’t ready, and the filters fit on one row, behind Filters on a phone."
+translation = "パックのページでは、各パックを大きなカバーと中身を種類ごとに示すバー付きのカードで表示します。状態は準備ができていない間だけ表示され、フィルターは 1 行に収まります（スマートフォンでは「フィルター」の中）。"
+
+[messages.news-pack-cards-title]
+source = "Packs as cards"
+translation = "パックをカードで"
+
 [messages.news-pack-covers-body]
 source = "A pack that comes with previews or screenshots uses them as its cover, stepping through them while the pointer is over it on the packs list, and on its panel."
 translation = "プレビューやスクリーンショットが付いたパックは、それを表紙として使い、パック一覧でポインターを重ねている間とパックのパネルで順に切り替えて表示します。"
@@ -8360,6 +8404,14 @@ translation = """
 
 # reference quicky-title
 Quicky"""
+
+[messages.news-quiet-tags-body]
+source = "The sidebar leaves out a tag every result already has, like sfx while you look at sounds; one you picked stays. Above the grid, clips stacked on their file’s tile are counted apart from supporting files."
+translation = "サイドバーは、すべての結果がすでに持っているタグ（サウンドを見ているときの sfx など）を省きます。選んだタグは残ります。グリッドの上では、ファイルのタイルにまとめたクリップをサポートファイルとは別に数えます。"
+
+[messages.news-quiet-tags-title]
+source = "Only tags that narrow things down"
+translation = "絞り込めるタグだけ"
 
 [messages.news-seen-lately]
 source = "Seen lately"
@@ -8413,6 +8465,14 @@ translation = "タグでその下にあるものもすべて見つかる"
 source = "Take me there"
 translation = "見に行く"
 
+[messages.news-take-stacks-body]
+source = "When one file holds many animation clips, browsing shows them as one tile with how many there are. Search for a clip by name, or pick Show all in its details."
+translation = "1 つのファイルに多くのアニメーションクリップがある場合、一覧ではその数を示す 1 枚のタイルとして表示されます。クリップは名前で検索するか、詳細の「すべて表示」を選んでください。"
+
+[messages.news-take-stacks-title]
+source = "A file’s clips on one tile"
+translation = "1 つのファイルのクリップを 1 枚のタイルに"
+
 [messages.news-text-size-body]
 source = "Make the writing bigger or smaller and the page roomier or more compact, and pick what the tiles and the top bar show."
 translation = "文字を大きくも小さくも、ページをゆったりともコンパクトにもできます。タイルと上部バーに表示するものも選べます。"
@@ -8428,6 +8488,14 @@ translation = "ライトテーマに Sky、Mint、Apricot、Lemon、ダークテ
 [messages.news-themes-title]
 source = "Ten light and ten dark themes"
 translation = "ライトテーマとダークテーマが 10 種類ずつ"
+
+[messages.news-tidier-body]
+source = "The top bar, the foot of an asset’s details and the bar for picked assets each fit on one row, with the rest under ⋯. Previews open on the asset’s thumbnail instead of an empty box."
+translation = "上部バー、アセット詳細の下部、選択したアセットのバーがそれぞれ 1 行に収まり、残りは ⋯ の中にあります。プレビューは空の枠ではなく、アセットのサムネイルから開きます。"
+
+[messages.news-tidier-title]
+source = "A tidier screen"
+translation = "すっきりした画面"
 
 [messages.news-tile-spin-body]
 source = """
@@ -8550,10 +8618,6 @@ translation = "{ $count } 件のアセット"
 source = "{ $count } files failed their last integrity check."
 translation = "{ $count } 個のファイルが前回の整合性チェックに失敗しました。"
 
-[messages.packs-browse]
-source = "Browse"
-translation = "閲覧"
-
 [messages.packs-browse-named]
 source = "Browse { $name }"
 translation = "{ $name } を閲覧"
@@ -8610,6 +8674,14 @@ translation = "パックのストア情報を読み込めませんでした: { $
 source = "Couldn't save store details: { $error }"
 translation = "ストア情報を保存できませんでした: { $error }"
 
+[messages.packs-count]
+source = """
+{ $count ->
+        [one] { $count } pack
+       *[other] { $count } packs
+    }"""
+translation = "{ $count } 個のパック"
+
 [messages.packs-credits]
 source = "Download credits"
 translation = "クレジットをダウンロード"
@@ -8653,6 +8725,10 @@ translation = '{ "" }'
 [messages.packs-from-before]
 source = "From"
 translation = "入手元:"
+
+[messages.packs-kind-any]
+source = "Any kind"
+translation = "すべての種類"
 
 [messages.packs-license]
 source = "License: { $license }"
@@ -13690,6 +13766,10 @@ translation = "{ $name } を再生"
 [messages.tile-select]
 source = "Select { $name }"
 translation = "{ $name } を選択"
+
+[messages.tile-takes]
+source = "{ $count } clips"
+translation = "{ $count } クリップ"
 
 [messages.tile-triangles]
 source = "{ $count } tris"

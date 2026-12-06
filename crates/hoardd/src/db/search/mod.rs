@@ -334,7 +334,7 @@ fn build_filter(q: &SearchQuery, include_kind: bool, look: Option<&LookRank>, tr
         f.params.extend(std::iter::once(tag).chain(under).map(|t| SqlValue::Text(t.clone())));
     }
     if q.hide_supporting {
-        f.clauses.push(format!("NOT {SUPPORTING}"));
+        f.clauses.push(format!("{} = 0", hidden_sql(q)));
     }
     if let Some(reviewed) = q.reviewed {
         f.clauses.push(if reviewed { "a.reviewed_at IS NOT NULL" } else { "a.reviewed_at IS NULL" }.to_owned());
@@ -420,7 +420,7 @@ fn count(
         }
         None => "''",
     };
-    let supporting = if q.hide_supporting { SUPPORTING } else { "0" };
+    let supporting = if q.hide_supporting { hidden_sql(q) } else { "0".to_owned() };
     params.extend(w.params.iter().cloned());
     // Tallied here as they come rather than grouped in SQL, which put every asset found in order first: most of the
     // time counting a quarter of a million took. Those in the total are what the search finds, whose tags the sidebar
@@ -432,17 +432,19 @@ fn count(
     ))?;
     let mut rows = stmt.query(params_from_iter(&params))?;
     let asked = asked_kinds(q.kind.as_deref());
-    let (mut total, mut supporting_hidden) = (0, 0);
+    let (mut total, mut supporting_hidden, mut takes_hidden) = (0, 0, 0);
     let mut kinds = std::collections::HashMap::<String, i64>::new();
     let mut folders = std::collections::BTreeMap::<String, i64>::new();
     let mut found = Vec::new();
     while let Some(r) = rows.next()? {
         let kind = r.get_ref(0)?.as_str()?;
         let of_kind = asked.as_ref().is_none_or(|ks| ks.contains(&kind));
-        let supports = r.get::<_, bool>(1)?;
+        let hidden = r.get::<_, i64>(1)?;
+        let supports = hidden != 0;
         let rest = r.get_ref(2)?.as_str()?;
-        // Kinds count every kind; the rest only the kind asked for. Supporting files count only as hidden ones.
+        // Kinds count every kind; the rest only the kind asked for. What's hidden counts only as hidden.
         match rest.split_once('/') {
+            None if hidden == 2 => takes_hidden += i64::from(of_kind),
             None if supports => supporting_hidden += i64::from(of_kind),
             None => {
                 if of_kind {
@@ -471,7 +473,7 @@ fn count(
     let mut folders = folders.into_iter().map(facet).collect::<Vec<_>>();
     folders.sort_by_cached_key(|f| f.value.to_ascii_lowercase());
     let tags = if with_facets { Some(tags_of_rows(conn, &found, tree)?) } else { None };
-    Ok(Counts { total, supporting_hidden, kinds: kind_facets(kinds), folders, tags })
+    Ok(Counts { total, supporting_hidden, takes_hidden, kinds: kind_facets(kinds), folders, tags })
 }
 
 /// The search without the three things [`count`] tells apart: the kind, whether a file supports another, and in a
@@ -506,7 +508,7 @@ fn rank_and_count(
     tree: &Tree,
 ) -> Result<(Vec<i64>, Counts)> {
     let w = wide_filter(q, None, tree);
-    let supporting = if q.hide_supporting { SUPPORTING } else { "0" };
+    let supporting = if q.hide_supporting { hidden_sql(q) } else { "0".to_owned() };
     let mut stmt = conn.prepare(&format!(
         "SELECT a.rowid, a.kind, {supporting} FROM assets a {blobs} {} {} ORDER BY {order}",
         w.join,
@@ -514,15 +516,22 @@ fn rank_and_count(
     ))?;
     let mut rows = stmt.query(params_from_iter(&w.params))?;
     let asked = asked_kinds(q.kind.as_deref());
-    let (mut found, mut supporting_hidden) = (Vec::new(), 0);
+    let (mut found, mut supporting_hidden, mut takes_hidden) = (Vec::new(), 0, 0);
     let mut kinds = std::collections::HashMap::<String, i64>::new();
     while let Some(r) = rows.next()? {
         let kind = r.get_ref(1)?.as_str()?;
         let of_kind = asked.as_ref().is_none_or(|ks| ks.contains(&kind));
-        // Kinds count every kind; the rest only the kind asked for. Supporting files count only as hidden ones.
-        if r.get::<_, bool>(2)? {
-            supporting_hidden += i64::from(of_kind);
-            continue;
+        // Kinds count every kind; the rest only the kind asked for. What's hidden counts only as hidden.
+        match r.get::<_, i64>(2)? {
+            0 => {}
+            2 => {
+                takes_hidden += i64::from(of_kind);
+                continue;
+            }
+            _ => {
+                supporting_hidden += i64::from(of_kind);
+                continue;
+            }
         }
         if of_kind {
             found.push(r.get::<_, i64>(0)?);
@@ -535,7 +544,10 @@ fn rank_and_count(
         }
     }
     let total = found.len() as i64;
-    Ok((found, Counts { total, supporting_hidden, kinds: kind_facets(kinds), folders: Vec::new(), tags: None }))
+    Ok((
+        found,
+        Counts { total, supporting_hidden, takes_hidden, kinds: kind_facets(kinds), folders: Vec::new(), tags: None },
+    ))
 }
 
 /// In the library rather than the archive: neither the asset nor its pack is archived. Expects the asset as `a`.
@@ -557,6 +569,23 @@ pub(crate) const SUPPORTING: &str = "(a.supports
      OR (a.ext = 'material' AND EXISTS (SELECT 1 FROM assets o WHERE o.id = json_extract(a.meta, '$.owned_by')))
      OR (a.kind = 'animation' AND EXISTS (SELECT 1 FROM assets t WHERE json_extract(t.meta, '$.take_of') = +a.id)))";
 
+/// A take that isn't the first of its file's (by path): browsing with supporting files hidden shows a file's takes as
+/// that first one, which says how many there are, rather than a tile for each (a rover's nine clips, each the whole
+/// rover). Searching words still finds each, named for its clip.
+pub(crate) const LATER_TAKE: &str = "(json_extract(a.meta, '$.take_of') IS NOT NULL AND EXISTS (SELECT 1 FROM assets t
+     WHERE json_extract(t.meta, '$.take_of') = json_extract(a.meta, '$.take_of') AND t.path < a.path
+       AND t.archived_at IS NULL))";
+
+/// What hiding supporting files leaves out of this search, and why: 1 for [`SUPPORTING`], and browsing (no words), 2 for
+/// [`LATER_TAKE`]; 0 for what it shows. The two are counted apart: a file's clips aren't supporting files.
+fn hidden_sql(q: &SearchQuery) -> String {
+    if fts_query_of(q).is_some() {
+        format!("(CASE WHEN {SUPPORTING} THEN 1 ELSE 0 END)")
+    } else {
+        format!("(CASE WHEN {SUPPORTING} THEN 1 WHEN {LATER_TAKE} THEN 2 ELSE 0 END)")
+    }
+}
+
 impl Filter {
     fn where_sql(&self) -> String {
         if self.clauses.is_empty() { String::new() } else { format!("WHERE {}", self.clauses.join(" AND ")) }
@@ -569,6 +598,7 @@ pub(crate) struct SearchPage {
     pub(crate) kinds: Vec<Facet>,
     pub(crate) tags: Vec<Facet>,
     pub(crate) supporting_hidden: u64,
+    pub(crate) takes_hidden: u64,
     pub(crate) folders: Vec<Facet>,
 }
 
@@ -754,10 +784,18 @@ pub(crate) fn search_ranked(
     let mut items = assets_in_order(conn, &rows)?;
     attach_tags(conn, &mut items)?;
 
-    let Counts { total, supporting_hidden, kinds, folders, tags } = counts;
+    let Counts { total, supporting_hidden, takes_hidden, kinds, folders, tags } = counts;
     // The kinds are counted anyway; the tags take a pass of their own.
     let tags = if with_facets { tags.unwrap_or_default() } else { Vec::new() };
-    Ok(SearchPage { items, total: total as u64, kinds, tags, supporting_hidden: supporting_hidden as u64, folders })
+    Ok(SearchPage {
+        items,
+        total: total as u64,
+        kinds,
+        tags,
+        supporting_hidden: supporting_hidden as u64,
+        takes_hidden: takes_hidden as u64,
+        folders,
+    })
 }
 
 /// The assets in these rows, in their order. (A search keeps what it finds by row, a number, rather than by id: a
@@ -784,6 +822,8 @@ fn assets_in_order(conn: &Connection, rows: &[i64]) -> Result<Vec<Asset>> {
 struct Counts {
     total: i64,
     supporting_hidden: i64,
+    /// Browsing, a file's clips after its first, which show as it (see [`LATER_TAKE`]).
+    takes_hidden: i64,
     kinds: Vec<Facet>,
     folders: Vec<Facet>,
     tags: Option<Vec<Facet>>,

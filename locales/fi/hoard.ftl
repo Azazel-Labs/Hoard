@@ -701,6 +701,8 @@ app-palette-title = Komentopaletti ({ $keys })
 app-import-folder = Tuo kansio
 app-add-files = Lisää tiedostoja
 app-add-files-short = Lisää
+app-add-more = Muita tapoja lisätä
+app-more = Lisää
 app-split-label = Miten tämä kansio tuodaan
 app-split-before = Kansiossa{ " " }
 app-split-after =
@@ -773,6 +775,8 @@ app-supporting-hidden =
         [one] { $count } tukitiedosto piilotettu
        *[other] { $count } tukitiedostoa piilotettu
     }
+app-takes-stacked = Lisää leikkeitä pinottuna tiedostoihinsa: { $count }
+app-takes-title = Tiedosto, jossa on monta animaatioleikettä, näkyy yhtenä ruutuna, joka kertoo niiden määrän. Näytä listaa jokaisen leikkeen erikseen; leikkeen nimellä haku löytää sen joka tapauksessa.
 app-supporting-show = Näytä
 app-supporting-shown = Tukitiedostot mukana
 app-supporting-hide = Piilota
@@ -1051,6 +1055,7 @@ tile-triangles =
         [one] { $count } kolmio
        *[other] { $count } kolmiota
     }
+tile-takes = { $count } leikettä
 tile-label = { $name }, { $category }
 tile-label-detail = { $name }, { $category }, { $detail }
 tile-play = Toista { $name }
@@ -1441,7 +1446,6 @@ packs-assets =
        *[other] { $count } resurssia
     }
 packs-updated = Päivitetty { $date }
-packs-browse = Selaa
 packs-collection-download = Lataa (.zip)
 packs-collection-credits = Tekijätiedot
 packs-collection-credits-title = Kuka teki paketit, joista nämä resurssit ovat, niiden lisenssit ja niiden pyytämät tekijämaininnat
@@ -1460,6 +1464,12 @@ packs-sort-count = Resurssien määrä
 packs-sort-smallest = Pienimmät ensin
 packs-sort-fewest = Vähiten resursseja ensin
 packs-with-kind = Paketit, joissa on
+packs-kind-any = Mikä tahansa laji
+packs-count =
+    { $count ->
+        [one] { $count } paketti
+       *[other] { $count } pakettia
+    }
 packs-state = Tila
 packs-state-any = Mikä tahansa tila
 packs-state-working = Työn alla
@@ -1641,6 +1651,7 @@ asset-as-converting-percent = Muunnetaan… { $percent } %
 asset-as-queued = Jonossa…
 asset-download = Lataa
 asset-as-label = Lataa muodossa
+asset-as-toggle = Muita latausvaihtoehtoja
 asset-as-original = { $format } (alkuperäinen muoto)
 asset-as-pack-files = Paketin omat tiedostot
 asset-as-size = Koko
@@ -1861,7 +1872,7 @@ measured-front-saved = Etupuoli tallennettu. Näkymät kääntyvät sen mukaan.
 measured-alt = Malli kuudesta suunnasta metrisen ruudukon päällä: 3/4, edestä, oikealta, takaa, vasemmalta ja ylhäältä
 measured-failed = Tämän mallin mitattuja näkymiä ei voitu piirtää.
 measured-is-front = Etupuoli
-measured-make-front = Tämä on etupuoli
+measured-make-front = Tee tästä etupuoli
 measured-piece = Osa
 measured-whole-file = Koko tiedosto
 asset-palette = Kuvan värit
@@ -1994,6 +2005,8 @@ asset-file = Tiedosto
 asset-bytes = Tavut
 asset-source = Lähde
 asset-path = Polku
+asset-take-of = Yksi { $count } leikkeestä tiedostosta { $file }
+asset-take-show-all = Näytä kaikki
 asset-path-open-folder = Katso, mitä muuta kansiossa { $folder } on
 asset-download-maps =
     { $count ->
@@ -2011,6 +2024,7 @@ asset-include-animations = Sisällytä animaatiot .zip-tiedostoon
 asset-include-character = Sisällytä hahmo { $name }
 asset-copy-toml = Kopioi hoard.toml-merkintä
 asset-copy-id = Kopioi ID
+asset-actions = Lisää toimintoja
 asset-teach = Opeta Hoardille tämä tiedosto
 asset-teach-title = Kuvaile tämän kaupan tiedosto, jotta Hoard osaa lukea sen (Asetukset → Kauppatiedostot)
 asset-archive = Arkistoi
@@ -4135,6 +4149,14 @@ unreal-browser-link = Epicin ZIP-latauslinkki
 unreal-browser-help = Jos Epic vaatii selaintarkistuksen, kopioi Linuxin ZIP-latauslinkki sen verkkosivulta. Linkkiä ei tallenneta.
 news-measured-views-title = { measured-heading }
 news-measured-views-body = Mallin sivu näyttää sen kuudelta puolelta metrisen ruudukon päällä, kokonsa, arvatun materiaalin ja painon kera, ja jokaisen näkymän alla on painike, joka tekee siitä puolesta etupuolen. Agentit saavat saman kuvan MCP:n kautta.
+news-pack-cards-title = Paketit kortteina
+news-pack-cards-body = Pakettisivu näyttää jokaisen paketin korttina, jossa on iso kansikuva ja palkki sen sisällöstä laji kerrallaan. Paketti näyttää tilansa vain, kun se ei ole valmis, ja suodattimet mahtuvat yhdelle riville, puhelimessa Suodattimet-painikkeen taakse.
+news-quiet-tags-title = Vain tunnisteet, jotka rajaavat
+news-quiet-tags-body = Sivupalkki jättää pois tunnisteen, joka on jo kaikilla tuloksilla, kuten sfx ääniä selatessa; valitsemasi tunniste pysyy. Ruudukon yläpuolella tiedoston ruutuun pinotut leikkeet lasketaan erikseen tukitiedostoista.
+news-tidier-title = Siistimpi näkymä
+news-tidier-body = Yläpalkki, resurssin tietojen alaosa ja valittujen resurssien palkki mahtuvat kukin yhdelle riville, ja loput ovat ⋯-valikossa. Esikatselut avautuvat resurssin pikkukuvalla tyhjän laatikon sijaan.
+news-take-stacks-title = Tiedoston leikkeet yhdessä ruudussa
+news-take-stacks-body = Kun yhdessä tiedostossa on monta animaatioleikettä, selaus näyttää ne yhtenä ruutuna, jossa näkyy niiden määrä. Etsi leike nimellä tai valitse sen tiedoista Näytä kaikki.
 news-model-fronts-title = Mallit edestä
 news-model-fronts-body = Kirjaston yläpuolella oleva painike näyttää jokaisen mallin etupuoleksi asetetulta puolelta, joten väärin päin oleva erottuu.
 news-hoardignore-title = Jätä tiedostoja paketin ulkopuolelle

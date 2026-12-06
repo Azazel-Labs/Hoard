@@ -692,6 +692,10 @@ translation = "Bestanden toevoegen"
 source = "Add"
 translation = "Toevoegen"
 
+[messages.app-add-more]
+source = "More ways to add"
+translation = "Meer manieren om toe te voegen"
+
 [messages.app-alt-leave-out]
 source = "Alt-click to leave it out"
 translation = "Alt-klik om het weg te laten"
@@ -1203,6 +1207,10 @@ translation = "Bibliotheek"
 [messages.app-loading-more]
 source = "Loading more"
 translation = "Meer laden"
+
+[messages.app-more]
+source = "More"
+translation = "Meer"
 
 [messages.app-music]
 source = "Music"
@@ -1732,6 +1740,18 @@ translation = """
             }
     }"""
 
+[messages.app-takes-stacked]
+source = """
+{ $count } more { $count ->
+        [one] clip
+       *[other] clips
+    } stacked on their files"""
+translation = "Meer clips gestapeld op hun bestand: { $count }"
+
+[messages.app-takes-title]
+source = "A file holding many animation clips shows as one tile, which says how many there are. Show lists every clip on its own; searching for a clip’s name finds it either way."
+translation = "Een bestand met veel animatieclips verschijnt als één tegel die zegt hoeveel het er zijn. Tonen zet elke clip apart in de lijst; zoeken op de naam van een clip vindt hem hoe dan ook."
+
 [messages.app-tempo]
 source = "BPM"
 translation = "BPM"
@@ -2146,6 +2166,10 @@ translation = "Ongedaan maken"
 source = "{ $uses } { $body }"
 translation = "{ $uses } { $body }"
 
+[messages.asset-actions]
+source = "More actions"
+translation = "Meer acties"
+
 [messages.asset-animations]
 source = "Animations"
 translation = "Animaties"
@@ -2197,6 +2221,10 @@ translation = "In de wachtrij…"
 [messages.asset-as-size]
 source = "Size"
 translation = "Grootte"
+
+[messages.asset-as-toggle]
+source = "More ways to download"
+translation = "Meer manieren om te downloaden"
 
 [messages.asset-as-up-to]
 source = "Up to { $size } px"
@@ -3285,6 +3313,14 @@ translation = "Vergelijkbare hebben:"
 [messages.asset-tags-rejected]
 source = "Turned down:"
 translation = "Afgewezen:"
+
+[messages.asset-take-of]
+source = "One of { $count } clips from { $file }"
+translation = "Een van { $count } clips uit { $file }"
+
+[messages.asset-take-show-all]
+source = "Show all"
+translation = "Alles tonen"
 
 [messages.asset-teach]
 source = "Teach Hoard this file"
@@ -7710,8 +7746,8 @@ source = "The front"
 translation = "De voorkant"
 
 [messages.measured-make-front]
-source = "This is the front"
-translation = "Dit is de voorkant"
+source = "Make this the front"
+translation = "Maak dit de voorkant"
 
 [messages.measured-make-front-view]
 source = "Make the { $view } view the front"
@@ -8507,6 +8543,14 @@ translation = "Bewegingssporen op animaties"
 source = "Nothing new to find right now."
 translation = "Op dit moment niets nieuws te ontdekken."
 
+[messages.news-pack-cards-body]
+source = "The packs page shows each pack as a card with a big cover and a bar of what it holds, kind by kind. A pack shows its status only while it isn’t ready, and the filters fit on one row, behind Filters on a phone."
+translation = "De pakkettenpagina toont elk pakket als een kaart met een grote omslag en een balk van wat erin zit, soort voor soort. Een pakket toont zijn status alleen zolang het niet klaar is, en de filters passen op één rij, achter Filters op een telefoon."
+
+[messages.news-pack-cards-title]
+source = "Packs as cards"
+translation = "Pakketten als kaarten"
+
 [messages.news-pack-covers-body]
 source = "A pack that comes with previews or screenshots uses them as its cover, stepping through them while the pointer is over it on the packs list, and on its panel."
 translation = "Een pakket met voorbeelden of schermafbeeldingen gebruikt die als omslag en bladert erdoor zolang de aanwijzer erboven staat in de pakketlijst, en in zijn paneel."
@@ -8554,6 +8598,14 @@ translation = """
 
 # reference quicky-title
 Quicky"""
+
+[messages.news-quiet-tags-body]
+source = "The sidebar leaves out a tag every result already has, like sfx while you look at sounds; one you picked stays. Above the grid, clips stacked on their file’s tile are counted apart from supporting files."
+translation = "De zijbalk laat een tag weg die elk resultaat al heeft, zoals sfx terwijl je naar geluiden kijkt; een tag die je koos blijft staan. Boven het raster worden clips die op de tegel van hun bestand gestapeld zijn apart van ondersteunende bestanden geteld."
+
+[messages.news-quiet-tags-title]
+source = "Only tags that narrow things down"
+translation = "Alleen tags die iets inperken"
 
 [messages.news-seen-lately]
 source = "Seen lately"
@@ -8607,6 +8659,14 @@ translation = "Een tag vindt alles eronder"
 source = "Take me there"
 translation = "Breng me erheen"
 
+[messages.news-take-stacks-body]
+source = "When one file holds many animation clips, browsing shows them as one tile with how many there are. Search for a clip by name, or pick Show all in its details."
+translation = "Als één bestand veel animatieclips bevat, toont bladeren ze als één tegel met hun aantal. Zoek een clip op naam, of kies Alles tonen in de details."
+
+[messages.news-take-stacks-title]
+source = "A file’s clips on one tile"
+translation = "De clips van een bestand op één tegel"
+
 [messages.news-text-size-body]
 source = "Make the writing bigger or smaller and the page roomier or more compact, and pick what the tiles and the top bar show."
 translation = "Maak de tekst groter of kleiner en de pagina ruimer of compacter, en kies wat de tegels en de bovenbalk laten zien."
@@ -8622,6 +8682,14 @@ translation = "Hemel, Munt, Abrikoos en Citroen komen bij de lichte thema’s en
 [messages.news-themes-title]
 source = "Ten light and ten dark themes"
 translation = "Tien lichte en tien donkere thema’s"
+
+[messages.news-tidier-body]
+source = "The top bar, the foot of an asset’s details and the bar for picked assets each fit on one row, with the rest under ⋯. Previews open on the asset’s thumbnail instead of an empty box."
+translation = "De bovenbalk, de onderkant van de details van een asset en de balk voor gekozen assets passen elk op één rij, met de rest onder ⋯. Voorbeelden openen met de miniatuur van het asset in plaats van een leeg vak."
+
+[messages.news-tidier-title]
+source = "A tidier screen"
+translation = "Een opgeruimder scherm"
 
 [messages.news-tile-spin-body]
 source = """
@@ -8749,10 +8817,6 @@ translation = """
 source = "{ $count } files failed their last integrity check."
 translation = "{ $count } bestanden kwamen niet door hun laatste integriteitscontrole."
 
-[messages.packs-browse]
-source = "Browse"
-translation = "Bekijken"
-
 [messages.packs-browse-named]
 source = "Browse { $name }"
 translation = "{ $name } bekijken"
@@ -8809,6 +8873,18 @@ translation = "Kon de storegegevens van het pakket niet laden: { $error }"
 source = "Couldn't save store details: { $error }"
 translation = "Kon de storegegevens niet opslaan: { $error }"
 
+[messages.packs-count]
+source = """
+{ $count ->
+        [one] { $count } pack
+       *[other] { $count } packs
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } pakket
+       *[other] { $count } pakketten
+    }"""
+
 [messages.packs-credits]
 source = "Download credits"
 translation = "Vermeldingen downloaden"
@@ -8852,6 +8928,10 @@ translation = '{ "" }'
 [messages.packs-from-before]
 source = "From"
 translation = "Van"
+
+[messages.packs-kind-any]
+source = "Any kind"
+translation = "Elk soort"
 
 [messages.packs-license]
 source = "License: { $license }"
@@ -13960,6 +14040,10 @@ translation = "{ $name } afspelen"
 [messages.tile-select]
 source = "Select { $name }"
 translation = "{ $name } selecteren"
+
+[messages.tile-takes]
+source = "{ $count } clips"
+translation = "{ $count } clips"
 
 [messages.tile-triangles]
 source = "{ $count } tris"

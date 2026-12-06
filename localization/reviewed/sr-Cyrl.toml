@@ -692,6 +692,10 @@ translation = "Додај датотеке"
 source = "Add"
 translation = "Додај"
 
+[messages.app-add-more]
+source = "More ways to add"
+translation = "Други начини додавања"
+
 [messages.app-alt-leave-out]
 source = "Alt-click to leave it out"
 translation = "Alt-клик да изоставите"
@@ -1207,6 +1211,10 @@ translation = "Библиотека"
 [messages.app-loading-more]
 source = "Loading more"
 translation = "Учитавање још"
+
+[messages.app-more]
+source = "More"
+translation = "Још"
 
 [messages.app-music]
 source = "Music"
@@ -1752,6 +1760,18 @@ translation = """
             }
     }"""
 
+[messages.app-takes-stacked]
+source = """
+{ $count } more { $count ->
+        [one] clip
+       *[other] clips
+    } stacked on their files"""
+translation = "Још клипова сложених на својим датотекама: { $count }"
+
+[messages.app-takes-title]
+source = "A file holding many animation clips shows as one tile, which says how many there are. Show lists every clip on its own; searching for a clip’s name finds it either way."
+translation = "Датотека са много анимационих клипова приказује се као једна плочица која каже колико их има. Прикажи наводи сваки клип засебно; претрага по имену клипа га свакако проналази."
+
 [messages.app-tempo]
 source = "BPM"
 translation = "BPM"
@@ -2167,6 +2187,10 @@ translation = "Опозови"
 source = "{ $uses } { $body }"
 translation = "{ $uses } { $body }"
 
+[messages.asset-actions]
+source = "More actions"
+translation = "Још радњи"
+
 [messages.asset-animations]
 source = "Animations"
 translation = "Анимације"
@@ -2218,6 +2242,10 @@ translation = "На чекању…"
 [messages.asset-as-size]
 source = "Size"
 translation = "Величина"
+
+[messages.asset-as-toggle]
+source = "More ways to download"
+translation = "Други начини преузимања"
 
 [messages.asset-as-up-to]
 source = "Up to { $size } px"
@@ -3320,6 +3348,14 @@ translation = "Слични имају:"
 [messages.asset-tags-rejected]
 source = "Turned down:"
 translation = "Одбијене:"
+
+[messages.asset-take-of]
+source = "One of { $count } clips from { $file }"
+translation = "Један од клипова из { $file } (укупно { $count })"
+
+[messages.asset-take-show-all]
+source = "Show all"
+translation = "Прикажи све"
 
 [messages.asset-teach]
 source = "Teach Hoard this file"
@@ -7761,8 +7797,8 @@ source = "The front"
 translation = "Предња страна"
 
 [messages.measured-make-front]
-source = "This is the front"
-translation = "Ово је предња страна"
+source = "Make this the front"
+translation = "Нека ово буде предња страна"
 
 [messages.measured-make-front-view]
 source = "Make the { $view } view the front"
@@ -8568,6 +8604,14 @@ translation = "Трагови кретања на анимацијама"
 source = "Nothing new to find right now."
 translation = "Тренутно нема ничег новог."
 
+[messages.news-pack-cards-body]
+source = "The packs page shows each pack as a card with a big cover and a bar of what it holds, kind by kind. A pack shows its status only while it isn’t ready, and the filters fit on one row, behind Filters on a phone."
+translation = "Страница пакета приказује сваки пакет као картицу са великом насловницом и траком онога што садржи, врсту по врсту. Пакет приказује стање само док није спреман, а филтери стају у један ред, на телефону иза дугмета Филтери."
+
+[messages.news-pack-cards-title]
+source = "Packs as cards"
+translation = "Пакети као картице"
+
 [messages.news-pack-covers-body]
 source = "A pack that comes with previews or screenshots uses them as its cover, stepping through them while the pointer is over it on the packs list, and on its panel."
 translation = "Пакет који долази са прегледима или снимцима екрана користи их као насловну слику и мења их док је показивач изнад њега на листи пакета, као и на свом панелу."
@@ -8617,6 +8661,14 @@ translation = """
 
 # reference quicky-title
 Quicky"""
+
+[messages.news-quiet-tags-body]
+source = "The sidebar leaves out a tag every result already has, like sfx while you look at sounds; one you picked stays. Above the grid, clips stacked on their file’s tile are counted apart from supporting files."
+translation = "Бочна трака изоставља ознаку коју већ имају сви резултати, као sfx док гледате звукове; она коју сте изабрали остаје. Изнад мреже, клипови сложени на плочици своје датотеке броје се одвојено од помоћних датотека."
+
+[messages.news-quiet-tags-title]
+source = "Only tags that narrow things down"
+translation = "Само ознаке које сужавају"
 
 [messages.news-seen-lately]
 source = "Seen lately"
@@ -8670,6 +8722,14 @@ translation = "Ознака проналази све испод себе"
 source = "Take me there"
 translation = "Води ме тамо"
 
+[messages.news-take-stacks-body]
+source = "When one file holds many animation clips, browsing shows them as one tile with how many there are. Search for a clip by name, or pick Show all in its details."
+translation = "Када једна датотека садржи много анимационих клипова, прегледање их приказује као једну плочицу са њиховим бројем. Потражите клип по имену или изаберите Прикажи све у његовим детаљима."
+
+[messages.news-take-stacks-title]
+source = "A file’s clips on one tile"
+translation = "Клипови једне датотеке на једној плочици"
+
 [messages.news-text-size-body]
 source = "Make the writing bigger or smaller and the page roomier or more compact, and pick what the tiles and the top bar show."
 translation = "Повећајте или смањите слова, учините страницу пространијом или збијенијом и изаберите шта приказују плочице и горња трака."
@@ -8685,6 +8745,14 @@ translation = "Светлим темама придружују се Sky, Mint, 
 [messages.news-themes-title]
 source = "Ten light and ten dark themes"
 translation = "Десет светлих и десет тамних тема"
+
+[messages.news-tidier-body]
+source = "The top bar, the foot of an asset’s details and the bar for picked assets each fit on one row, with the rest under ⋯. Previews open on the asset’s thumbnail instead of an empty box."
+translation = "Горња трака, дно детаља ресурса и трака изабраних ресурса стају свака у један ред, а остало је под ⋯. Прегледи се отварају са сличицом ресурса уместо празног оквира."
+
+[messages.news-tidier-title]
+source = "A tidier screen"
+translation = "Уреднији екран"
 
 [messages.news-tile-spin-body]
 source = """
@@ -8819,10 +8887,6 @@ translation = """
        *[other] { $count } датотека није прошло последњу проверу интегритета.
     }"""
 
-[messages.packs-browse]
-source = "Browse"
-translation = "Прегледај"
-
 [messages.packs-browse-named]
 source = "Browse { $name }"
 translation = "Прегледај { $name }"
@@ -8879,6 +8943,19 @@ translation = "Није могуће учитати податке о пакет
 source = "Couldn't save store details: { $error }"
 translation = "Није могуће сачувати податке из продавнице: { $error }"
 
+[messages.packs-count]
+source = """
+{ $count ->
+        [one] { $count } pack
+       *[other] { $count } packs
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } пакет
+        [few] { $count } пакета
+       *[other] { $count } пакета
+    }"""
+
 [messages.packs-credits]
 source = "Download credits"
 translation = "Преузми заслуге"
@@ -8922,6 +8999,10 @@ translation = '{ "" }'
 [messages.packs-from-before]
 source = "From"
 translation = "Извор:"
+
+[messages.packs-kind-any]
+source = "Any kind"
+translation = "Било која врста"
 
 [messages.packs-license]
 source = "License: { $license }"
@@ -14112,6 +14193,10 @@ translation = "Пусти { $name }"
 [messages.tile-select]
 source = "Select { $name }"
 translation = "Изабери { $name }"
+
+[messages.tile-takes]
+source = "{ $count } clips"
+translation = "Клипова: { $count }"
 
 [messages.tile-triangles]
 source = "{ $count } tris"

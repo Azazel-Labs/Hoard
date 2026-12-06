@@ -39,6 +39,26 @@ export const NEWS: NewThing[] = [
     crumb: settingsCrumb(() => t('settings-page-experimental')),
   },
   {
+    id: 'pack-cards', date: '2026-12-06', where: { packs: true },
+    title: () => t('news-pack-cards-title'), body: () => t('news-pack-cards-body'),
+    crumb: () => [t('app-packs')],
+  },
+  {
+    id: 'quiet-tags', date: '2026-12-06', where: { library: {} },
+    title: () => t('news-quiet-tags-title'), body: () => t('news-quiet-tags-body'),
+    crumb: () => [t('app-library')],
+  },
+  {
+    id: 'take-stacks', date: '2026-12-06', where: { library: { kind: 'animation' } },
+    title: () => t('news-take-stacks-title'), body: () => t('news-take-stacks-body'),
+    crumb: () => [t('app-library')],
+  },
+  {
+    id: 'tidier-screen', date: '2026-12-06', where: { library: {} },
+    title: () => t('news-tidier-title'), body: () => t('news-tidier-body'),
+    crumb: () => [t('app-library')],
+  },
+  {
     id: 'measured-views', date: '2026-12-05', where: { library: { kind: 'model' } },
     title: () => t('news-measured-views-title'), body: () => t('news-measured-views-body'),
     crumb: () => [t('app-library')],

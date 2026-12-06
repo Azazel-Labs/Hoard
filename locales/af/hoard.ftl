@@ -693,6 +693,8 @@ app-palette-title = Opdragpalet ({ $keys })
 app-import-folder = Voer vouer in
 app-add-files = Voeg lêers by
 app-add-files-short = Voeg by
+app-add-more = Meer maniere om by te voeg
+app-more = Meer
 app-split-label = Hoe om hierdie vouer in te voer
 app-split-before = { "" }
 app-split-after = { " " }bevat { $count } vouers of argiewe.
@@ -761,6 +763,8 @@ app-supporting-hidden =
         [one] lêer
        *[other] lêers
     } versteek
+app-takes-stacked = Nog grepe op hul lêers gestapel: { $count }
+app-takes-title = ’n Lêer met baie animasiegrepe wys as een teël wat sê hoeveel daar is. Wys lys elke greep apart; soek ’n greep se naam en jy vind dit in elk geval.
 app-supporting-show = Wys
 app-supporting-shown = Ondersteunende lêers ingesluit
 app-supporting-hide = Versteek
@@ -1027,6 +1031,7 @@ activity-percent = { $pct }%
 ## AssetTile.vue
 
 tile-triangles = { $count } driehoeke
+tile-takes = { $count } grepe
 tile-label = { $name }, { $category }
 tile-label-detail = { $name }, { $category }, { $detail }
 tile-play = Speel { $name }
@@ -1397,7 +1402,6 @@ packs-assets =
        *[other] { $count } bates
     }
 packs-updated = Bygewerk { $date }
-packs-browse = Blaai
 packs-collection-download = Laai af (.zip)
 packs-collection-credits = Erkennings
 packs-collection-credits-title = Wie die pakke gemaak het waaruit hierdie bates kom, hul lisensies en die erkenningsreëls waarvoor hulle vra
@@ -1416,6 +1420,12 @@ packs-sort-count = Aantal bates
 packs-sort-smallest = Kleinste eerste
 packs-sort-fewest = Minste bates eerste
 packs-with-kind = Pakke met
+packs-kind-any = Enige soort
+packs-count =
+    { $count ->
+        [one] { $count } pak
+       *[other] { $count } pakke
+    }
 packs-state = Status
 packs-state-any = Enige status
 packs-state-working = Word aan gewerk
@@ -1591,6 +1601,7 @@ asset-as-converting-percent = Skakel om… { $percent }%
 asset-as-queued = In die tou…
 asset-download = Laai af
 asset-as-label = Laai af as
+asset-as-toggle = Meer maniere om af te laai
 asset-as-original = { $format } (oorspronklike formaat)
 asset-as-pack-files = Die pak se eie lêers
 asset-as-size = Grootte
@@ -1811,7 +1822,7 @@ measured-front-saved = Voorkant gestoor. Die aansigte draai om te pas.
 measured-alt = Die model uit ses rigtings oor 'n metriese rooster: 3/4, voor, regs, agter, links en bo
 measured-failed = Die gemete aansigte kon nie vir hierdie model geteken word nie.
 measured-is-front = Die voorkant
-measured-make-front = Dit is die voorkant
+measured-make-front = Maak dit die voorkant
 measured-piece = Stuk
 measured-whole-file = Die hele lêer
 asset-palette = Kleure in die prent
@@ -1940,6 +1951,8 @@ asset-file = Lêer
 asset-bytes = Grepe
 asset-source = Bron
 asset-path = Pad
+asset-take-of = Een van { $count } grepe uit { $file }
+asset-take-show-all = Wys almal
 asset-path-open-folder = Sien wat nog in { $folder } is
 asset-download-maps =
     { $count ->
@@ -1957,6 +1970,7 @@ asset-include-animations = Sluit animasies by die .zip in
 asset-include-character = Sluit die karakter { $name } in
 asset-copy-toml = Kopieer hoard.toml-inskrywing
 asset-copy-id = Kopieer ID
+asset-actions = Meer aksies
 asset-teach = Leer Hoard hierdie lêer
 asset-teach-title = Beskryf hierdie winkel se lêer sodat Hoard dit lees (Instellings → Winkellêers)
 asset-archive = Argiveer
@@ -4043,6 +4057,14 @@ unreal-browser-link = Epic ZIP-aflaaiskakel
 unreal-browser-help = As Epic ’n blaaierkontrole vereis, kopieer die Linux ZIP-aflaaiskakel vanaf sy webwerf. Die skakel word nie gestoor nie.
 news-measured-views-title = { measured-heading }
 news-measured-views-body = ’n Model se bladsy wys dit van ses kante oor ’n metrieke rooster, met sy grootte, ’n geraaide materiaal en gewig, en ’n knoppie onder elke aansig om daardie kant die voorkant te maak. Agente kry dieselfde prent oor MCP.
+news-pack-cards-title = Pakke as kaarte
+news-pack-cards-body = Die pakkebladsy wys elke pak as ’n kaart met ’n groot voorblad en ’n balk van wat dit bevat, soort vir soort. ’n Pak wys sy status net terwyl dit nie gereed is nie, en die filters pas op een ry, agter Filters op ’n foon.
+news-quiet-tags-title = Net etikette wat iets vernou
+news-quiet-tags-body = Die kantbalk laat ’n etiket weg wat elke resultaat reeds het, soos sfx terwyl jy na klanke kyk; een wat jy gekies het, bly. Bo die rooster word grepe wat op hul lêer se teël gestapel is apart van ondersteunende lêers getel.
+news-tidier-title = ’n Netter skerm
+news-tidier-body = Die boonste balk, die onderkant van ’n bate se besonderhede en die balk vir gekose bates pas elk op een ry, met die res onder ⋯. Voorskoue begin met die bate se duimnael in plaas van ’n leë blok.
+news-take-stacks-title = ’n Lêer se grepe op een teël
+news-take-stacks-body = As een lêer baie animasiegrepe bevat, wys blaai hulle as een teël met hoeveel daar is. Soek ’n greep op sy naam, of kies Wys almal in sy besonderhede.
 news-model-fronts-title = Sien modelle van voor
 news-model-fronts-body = ’n Knoppie bo die biblioteek wys elke model van die kant wat as sy voorkant gestel is, sodat een wat verkeerd kyk, uitstaan.
 news-hoardignore-title = Laat lêers uit ’n pak weg

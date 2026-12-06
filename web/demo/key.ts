@@ -51,4 +51,6 @@ export interface DemoAsset {
   rating?: number | null
   palette?: { hex: string; share: number }[]
   meta?: Record<string, unknown>
+  /** A take: how many its file has (the file's first by path stands for them all, browsing). */
+  takes?: number
 }

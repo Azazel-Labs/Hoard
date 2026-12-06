@@ -692,6 +692,10 @@ translation = "添加文件"
 source = "Add"
 translation = "添加"
 
+[messages.app-add-more]
+source = "More ways to add"
+translation = "更多添加方式"
+
 [messages.app-alt-leave-out]
 source = "Alt-click to leave it out"
 translation = "Alt+点击可排除"
@@ -1170,6 +1174,10 @@ translation = "资源库"
 [messages.app-loading-more]
 source = "Loading more"
 translation = "正在加载更多"
+
+[messages.app-more]
+source = "More"
+translation = "更多"
 
 [messages.app-music]
 source = "Music"
@@ -1672,6 +1680,18 @@ source = """
     }"""
 translation = "已为 { $assets } 个资源添加 { $count } 个标签"
 
+[messages.app-takes-stacked]
+source = """
+{ $count } more { $count ->
+        [one] clip
+       *[other] clips
+    } stacked on their files"""
+translation = "叠放在所属文件上的其他片段：{ $count }"
+
+[messages.app-takes-title]
+source = "A file holding many animation clips shows as one tile, which says how many there are. Show lists every clip on its own; searching for a clip’s name finds it either way."
+translation = "包含许多动画片段的文件显示为一个图块，并注明片段数量。点“显示”会逐个列出每个片段；按片段名称搜索则无论哪种方式都能找到。"
+
 [messages.app-tempo]
 source = "BPM"
 translation = "BPM"
@@ -2063,6 +2083,10 @@ translation = "撤销"
 source = "{ $uses } { $body }"
 translation = "{ $uses }{ $body }"
 
+[messages.asset-actions]
+source = "More actions"
+translation = "更多操作"
+
 [messages.asset-animations]
 source = "Animations"
 translation = "动画"
@@ -2114,6 +2138,10 @@ translation = "排队中…"
 [messages.asset-as-size]
 source = "Size"
 translation = "尺寸"
+
+[messages.asset-as-toggle]
+source = "More ways to download"
+translation = "更多下载方式"
 
 [messages.asset-as-up-to]
 source = "Up to { $size } px"
@@ -3153,6 +3181,14 @@ translation = "相似的有："
 [messages.asset-tags-rejected]
 source = "Turned down:"
 translation = "已拒绝："
+
+[messages.asset-take-of]
+source = "One of { $count } clips from { $file }"
+translation = "{ $file } 的 { $count } 个片段之一"
+
+[messages.asset-take-show-all]
+source = "Show all"
+translation = "全部显示"
 
 [messages.asset-teach]
 source = "Teach Hoard this file"
@@ -7533,8 +7569,8 @@ source = "The front"
 translation = "正面"
 
 [messages.measured-make-front]
-source = "This is the front"
-translation = "这是正面"
+source = "Make this the front"
+translation = "设为正面"
 
 [messages.measured-make-front-view]
 source = "Make the { $view } view the front"
@@ -8313,6 +8349,14 @@ translation = "动画运动轨迹"
 source = "Nothing new to find right now."
 translation = "暂时没有新功能可看。"
 
+[messages.news-pack-cards-body]
+source = "The packs page shows each pack as a card with a big cover and a bar of what it holds, kind by kind. A pack shows its status only while it isn’t ready, and the filters fit on one row, behind Filters on a phone."
+translation = "资源包页面将每个资源包显示为一张卡片，带有大封面和按类型显示内容的条形图。资源包只在尚未就绪时显示状态，筛选器排成一行（手机上收在“筛选”按钮后）。"
+
+[messages.news-pack-cards-title]
+source = "Packs as cards"
+translation = "以卡片显示资源包"
+
 [messages.news-pack-covers-body]
 source = "A pack that comes with previews or screenshots uses them as its cover, stepping through them while the pointer is over it on the packs list, and on its panel."
 translation = "附带预览图或截图的资源包会将其用作封面：在资源包列表中指针悬停时，以及在资源包面板中，会逐张切换显示。"
@@ -8360,6 +8404,14 @@ translation = """
 
 # reference quicky-title
 Quicky"""
+
+[messages.news-quiet-tags-body]
+source = "The sidebar leaves out a tag every result already has, like sfx while you look at sounds; one you picked stays. Above the grid, clips stacked on their file’s tile are counted apart from supporting files."
+translation = "侧边栏会省略所有结果都已带有的标签，例如浏览声音时的 sfx；你选中的标签会保留。网格上方，叠放在所属文件图块上的片段与辅助文件分开计数。"
+
+[messages.news-quiet-tags-title]
+source = "Only tags that narrow things down"
+translation = "只留下能缩小范围的标签"
 
 [messages.news-seen-lately]
 source = "Seen lately"
@@ -8413,6 +8465,14 @@ translation = "一个标签能找到其下的一切"
 source = "Take me there"
 translation = "带我去看"
 
+[messages.news-take-stacks-body]
+source = "When one file holds many animation clips, browsing shows them as one tile with how many there are. Search for a clip by name, or pick Show all in its details."
+translation = "当一个文件包含很多动画片段时，浏览时会显示为一个图块并标出数量。可按名称搜索片段，或在详情中选择“全部显示”。"
+
+[messages.news-take-stacks-title]
+source = "A file’s clips on one tile"
+translation = "一个文件的片段合为一个图块"
+
 [messages.news-text-size-body]
 source = "Make the writing bigger or smaller and the page roomier or more compact, and pick what the tiles and the top bar show."
 translation = "把文字调大或调小、页面调得宽松或紧凑，并选择图块和顶栏显示的内容。"
@@ -8428,6 +8488,14 @@ translation = "浅色主题新增 Sky、Mint、Apricot 和 Lemon，深色主题�
 [messages.news-themes-title]
 source = "Ten light and ten dark themes"
 translation = "十款浅色和十款深色主题"
+
+[messages.news-tidier-body]
+source = "The top bar, the foot of an asset’s details and the bar for picked assets each fit on one row, with the rest under ⋯. Previews open on the asset’s thumbnail instead of an empty box."
+translation = "顶部栏、资源详情底部和已选资源栏都各占一行，其余内容在 ⋯ 中。预览先显示资源的缩略图，而不是空白框。"
+
+[messages.news-tidier-title]
+source = "A tidier screen"
+translation = "更整洁的界面"
 
 [messages.news-tile-spin-body]
 source = """
@@ -8550,10 +8618,6 @@ translation = "{ $count } 个资源"
 source = "{ $count } files failed their last integrity check."
 translation = "{ $count } 个文件未通过上次完整性检查。"
 
-[messages.packs-browse]
-source = "Browse"
-translation = "浏览"
-
 [messages.packs-browse-named]
 source = "Browse { $name }"
 translation = "浏览 { $name }"
@@ -8610,6 +8674,14 @@ translation = "无法加载资源包的商店详情：{ $error }"
 source = "Couldn't save store details: { $error }"
 translation = "无法保存商店详情：{ $error }"
 
+[messages.packs-count]
+source = """
+{ $count ->
+        [one] { $count } pack
+       *[other] { $count } packs
+    }"""
+translation = "{ $count } 个资源包"
+
 [messages.packs-credits]
 source = "Download credits"
 translation = "下载致谢名单"
@@ -8653,6 +8725,10 @@ translation = '{ "" }'
 [messages.packs-from-before]
 source = "From"
 translation = "来自"
+
+[messages.packs-kind-any]
+source = "Any kind"
+translation = "任意类型"
 
 [messages.packs-license]
 source = "License: { $license }"
@@ -13690,6 +13766,10 @@ translation = "播放 { $name }"
 [messages.tile-select]
 source = "Select { $name }"
 translation = "选择 { $name }"
+
+[messages.tile-takes]
+source = "{ $count } clips"
+translation = "{ $count } 个片段"
 
 [messages.tile-triangles]
 source = "{ $count } tris"

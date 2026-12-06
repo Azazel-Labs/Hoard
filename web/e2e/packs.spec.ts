@@ -45,14 +45,13 @@ test.describe('packs page', () => {
     await expect(packNames(page).filter({ hasText: BIG })).toHaveCount(0)
   })
 
-  test('kind chips, status and store filters narrow the list; Clear resets them', async ({ page }) => {
-    const kinds = page.getByRole('group', { name: 'Packs with' })
-    await kinds.getByRole('button', { name: 'Models' }).click()
-    await expect(kinds.getByRole('button', { name: 'Models' })).toHaveAttribute('aria-pressed', 'true')
+  test('kind, status and store filters narrow the list; Clear resets them', async ({ page }) => {
+    const kinds = page.getByLabel('Packs with', { exact: true })
+    await kinds.selectOption({ label: 'Models' })
     await expect(packNames(page).filter({ hasText: MODELS })).toBeVisible()
     await expect(packNames(page).filter({ hasText: TEXTURES })).toHaveCount(0)
     await expect(packNames(page).filter({ hasText: BIG })).toHaveCount(0)
-    await kinds.getByRole('button', { name: 'Models' }).click()
+    await kinds.selectOption({ label: 'Any kind' })
     await expect(packNames(page).filter({ hasText: TEXTURES })).toBeVisible()
 
     await page.getByLabel('Store', { exact: true }).selectOption({ label: `From ${STORE}` })
@@ -68,7 +67,7 @@ test.describe('packs page', () => {
 
     await page.getByLabel('Status', { exact: true }).selectOption({ label: 'Failed' })
     await expect(page.getByText('No packs match.')).toBeVisible()
-    await page.getByRole('button', { name: 'Clear', exact: true }).click()
+    await page.getByRole('button', { name: 'Clear the search and filters' }).click()
     await expect(page.getByLabel('Status', { exact: true })).toHaveValue('')
     await expect(page.getByText('No packs match.')).toHaveCount(0)
     await expect(packNames(page).filter({ hasText: BIG })).toBeVisible()
@@ -154,6 +153,7 @@ test.describe('packs page', () => {
     await page.getByLabel('Find a pack').fill(name)
     await expect(packNames(page)).toHaveText([name])
 
+    await page.getByLabel(`More actions for ${name}`).click()
     await page.getByRole('button', { name: 'Store details' }).click()
     await expect(page.getByLabel('Search the stores for')).toHaveValue(name)
     // Use lays the match out field by field first; what differs is ticked, and filling in takes it.

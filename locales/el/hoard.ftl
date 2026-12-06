@@ -705,6 +705,8 @@ app-palette-title = Παλέτα εντολών ({ $keys })
 app-import-folder = Εισαγωγή φακέλου
 app-add-files = Προσθήκη αρχείων
 app-add-files-short = Προσθήκη
+app-add-more = Περισσότεροι τρόποι προσθήκης
+app-more = Περισσότερα
 app-split-label = Πώς να εισαχθεί αυτός ο φάκελος
 app-split-before = Ο φάκελος{ " " }
 app-split-after =
@@ -777,6 +779,8 @@ app-supporting-hidden =
         [one] { $count } βοηθητικό αρχείο κρυφό
        *[other] { $count } βοηθητικά αρχεία κρυφά
     }
+app-takes-stacked = Ακόμη κλιπ στοιβαγμένα στα αρχεία τους: { $count }
+app-takes-title = Ένα αρχείο με πολλά κλιπ animation εμφανίζεται ως ένα πλακίδιο που λέει πόσα είναι. Η Εμφάνιση παραθέτει κάθε κλιπ χωριστά· η αναζήτηση του ονόματος ενός κλιπ το βρίσκει έτσι κι αλλιώς.
 app-supporting-show = Εμφάνιση
 app-supporting-shown = Με τα βοηθητικά αρχεία
 app-supporting-hide = Απόκρυψη
@@ -1047,6 +1051,7 @@ activity-percent = { $pct }%
 ## AssetTile.vue
 
 tile-triangles = { $count } τρίγωνα
+tile-takes = { $count } κλιπ
 tile-label = { $name }, { $category }
 tile-label-detail = { $name }, { $category }, { $detail }
 tile-play = Αναπαραγωγή: { $name }
@@ -1441,7 +1446,6 @@ packs-assets =
        *[other] { $count } στοιχεία
     }
 packs-updated = Ενημερώθηκε { $date }
-packs-browse = Περιήγηση
 packs-collection-download = Λήψη (.zip)
 packs-collection-credits = Credits
 packs-collection-credits-title = Ποιος δημιούργησε τα πακέτα από τα οποία προέρχονται αυτά τα στοιχεία, οι άδειες χρήσης τους και οι αναφορές που ζητούν
@@ -1460,6 +1464,12 @@ packs-sort-count = Πλήθος στοιχείων
 packs-sort-smallest = Μικρότερα πρώτα
 packs-sort-fewest = Λιγότερα στοιχεία πρώτα
 packs-with-kind = Πακέτα με
+packs-kind-any = Οποιοδήποτε είδος
+packs-count =
+    { $count ->
+        [one] { $count } πακέτο
+       *[other] { $count } πακέτα
+    }
 packs-state = Κατάσταση
 packs-state-any = Οποιαδήποτε κατάσταση
 packs-state-working = Σε επεξεργασία
@@ -1641,6 +1651,7 @@ asset-as-converting-percent = Μετατροπή… { $percent }%
 asset-as-queued = Σε αναμονή…
 asset-download = Λήψη
 asset-as-label = Λήψη ως
+asset-as-toggle = Περισσότεροι τρόποι λήψης
 asset-as-original = { $format } (αρχική μορφή)
 asset-as-pack-files = Τα αρχεία του πακέτου
 asset-as-size = Μέγεθος
@@ -1861,7 +1872,7 @@ measured-front-saved = Η μπροστινή πλευρά αποθηκεύτηκ
 measured-alt = Το μοντέλο από έξι κατευθύνσεις πάνω σε μετρικό κάνναβο: 3/4, μπροστά, δεξιά, πίσω, αριστερά και από πάνω
 measured-failed = Δεν ήταν δυνατό να σχεδιαστούν οι μετρημένες όψεις για αυτό το μοντέλο.
 measured-is-front = Η μπροστινή πλευρά
-measured-make-front = Αυτή είναι η μπροστινή πλευρά
+measured-make-front = Ορισμός ως μπροστινή πλευρά
 measured-piece = Κομμάτι
 measured-whole-file = Όλο το αρχείο
 asset-palette = Χρώματα στην εικόνα
@@ -1990,6 +2001,8 @@ asset-file = Αρχείο
 asset-bytes = Byte
 asset-source = Πηγή
 asset-path = Διαδρομή
+asset-take-of = Ένα από { $count } κλιπ από το { $file }
+asset-take-show-all = Εμφάνιση όλων
 asset-path-open-folder = Δείτε τι άλλο υπάρχει στο { $folder }
 asset-download-maps =
     { $count ->
@@ -2007,6 +2020,7 @@ asset-include-animations = Συμπερίληψη των animation στο .zip
 asset-include-character = Συμπερίληψη του χαρακτήρα { $name }
 asset-copy-toml = Αντιγραφή καταχώρισης hoard.toml
 asset-copy-id = Αντιγραφή ID
+asset-actions = Περισσότερες ενέργειες
 asset-teach = Μάθετε στο Hoard αυτό το αρχείο
 asset-teach-title = Περιγράψτε αυτό το αρχείο καταστήματος ώστε να το διαβάζει το Hoard (Ρυθμίσεις → Αρχεία καταστημάτων)
 asset-archive = Αρχειοθέτηση
@@ -4137,6 +4151,14 @@ unreal-browser-link = Σύνδεσμος λήψης ZIP της Epic
 unreal-browser-help = Αν η Epic απαιτεί έλεγχο στο πρόγραμμα περιήγησης, αντιγράψτε τον σύνδεσμο λήψης του ZIP για Linux από τον ιστότοπό της. Ο σύνδεσμος δεν αποθηκεύεται.
 news-measured-views-title = { measured-heading }
 news-measured-views-body = Η σελίδα ενός μοντέλου το δείχνει από έξι πλευρές πάνω σε μετρικό πλέγμα, με το μέγεθός του, ένα εκτιμώμενο υλικό και βάρος και ένα κουμπί κάτω από κάθε όψη που κάνει εκείνη την πλευρά μπροστινή. Οι πράκτορες παίρνουν την ίδια εικόνα μέσω MCP.
+news-pack-cards-title = Πακέτα ως κάρτες
+news-pack-cards-body = Η σελίδα πακέτων δείχνει κάθε πακέτο ως κάρτα με μεγάλο εξώφυλλο και μια μπάρα με όσα περιέχει, είδος προς είδος. Ένα πακέτο δείχνει την κατάστασή του μόνο όσο δεν είναι έτοιμο, και τα φίλτρα χωρούν σε μία σειρά, πίσω από τα Φίλτρα στο κινητό.
+news-quiet-tags-title = Μόνο ετικέτες που περιορίζουν
+news-quiet-tags-body = Η πλευρική στήλη παραλείπει μια ετικέτα που έχουν ήδη όλα τα αποτελέσματα, όπως το sfx όταν βλέπετε ήχους· όποια έχετε επιλέξει μένει. Πάνω από το πλέγμα, τα κλιπ που στοιβάζονται στο πλακίδιο του αρχείου τους μετρώνται χωριστά από τα βοηθητικά αρχεία.
+news-tidier-title = Πιο τακτοποιημένη οθόνη
+news-tidier-body = Η πάνω γραμμή, το κάτω μέρος των λεπτομερειών ενός στοιχείου και η γραμμή των επιλεγμένων στοιχείων χωρούν η καθεμία σε μία σειρά, με τα υπόλοιπα κάτω από το ⋯. Οι προεπισκοπήσεις ανοίγουν με τη μικρογραφία του στοιχείου αντί για ένα άδειο πλαίσιο.
+news-take-stacks-title = Τα κλιπ ενός αρχείου σε ένα πλακίδιο
+news-take-stacks-body = Όταν ένα αρχείο έχει πολλά κλιπ animation, η περιήγηση τα δείχνει ως ένα πλακίδιο με το πλήθος τους. Αναζητήστε ένα κλιπ με το όνομά του ή επιλέξτε «Εμφάνιση όλων» στις λεπτομέρειές του.
 news-model-fronts-title = Δείτε τα μοντέλα από μπροστά
 news-model-fronts-body = Ένα κουμπί πάνω από τη βιβλιοθήκη δείχνει κάθε μοντέλο από την πλευρά που ορίστηκε ως μπροστινή, ώστε να ξεχωρίζει όποιο κοιτάζει λάθος.
 news-hoardignore-title = Αφήστε αρχεία έξω από ένα πακέτο

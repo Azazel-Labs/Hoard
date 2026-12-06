@@ -5428,6 +5428,14 @@ translation = "Fjernkopier i mesh-udforskeren"
 source = "Detailed models come as simpler copies the server makes on the fly, so more of a search shows sooner. Picking one loads it in full if it’s small enough; a bigger one has a button for that."
 translation = "Detaljerede modeller kommer som enklere kopier, serveren laver i farten, så mere af en søgning vises hurtigere. Vælger du en, indlæses den helt, hvis den er lille nok; en større har en knap til det."
 
+[messages.experiment-tile-spin]
+source = "Turn tiles under the pointer"
+translation = "Drej fliser under markøren"
+
+[messages.experiment-tile-spin-what]
+source = "Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes."
+translation = "Hold markøren et øjeblik på en models eller et materiales flise, og før den så hen over: modellen eller kuglen drejer med."
+
 [messages.experiments-none]
 source = "Nothing to try just now."
 translation = "Intet at prøve lige nu."
@@ -8683,6 +8691,30 @@ translation = "Topbjælken, bunden af et assets detaljer og bjælken for valgte 
 [messages.news-tidier-title]
 source = "A tidier screen"
 translation = "En mere ryddelig skærm"
+
+[messages.news-tile-spin-body]
+source = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes."""
+translation = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+Hold markøren et øjeblik på en models eller et materiales flise, og før den så hen over: modellen eller kuglen drejer med."""
+
+[messages.news-tile-spin-title]
+source = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+Turn tiles under the pointer"""
+translation = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+Drej fliser under markøren"""
 
 [messages.news-tiles-move-body]
 source = "Animations and animated pictures on the library tiles can play all the time, not only under the pointer."

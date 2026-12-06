@@ -5287,6 +5287,14 @@ translation = "สำเนาระยะไกลในตัวสำรว�
 source = "Detailed models come as simpler copies the server makes on the fly, so more of a search shows sooner. Picking one loads it in full if it’s small enough; a bigger one has a button for that."
 translation = "โมเดลที่มีรายละเอียดสูงจะมาเป็นสำเนาที่เรียบง่ายกว่าซึ่งเซิร์ฟเวอร์สร้างขึ้นทันที ผลการค้นหาจึงแสดงได้มากขึ้นและเร็วขึ้น โมเดลที่เลือกจะโหลดเต็มถ้าเล็กพอ ส่วนโมเดลที่ใหญ่กว่าจะมีปุ่มสำหรับโหลด"
 
+[messages.experiment-tile-spin]
+source = "Turn tiles under the pointer"
+translation = "หมุนไทล์ใต้ตัวชี้"
+
+[messages.experiment-tile-spin-what]
+source = "Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes."
+translation = "วางตัวชี้บนไทล์ของโมเดลหรือวัสดุสักครู่ แล้วเลื่อนผ่าน โมเดลหรือทรงกลมจะหมุนตามไป"
+
 [messages.experiments-none]
 source = "Nothing to try just now."
 translation = "ตอนนี้ยังไม่มีอะไรให้ลอง"
@@ -8477,6 +8485,30 @@ translation = "แถบด้านบน ส่วนท้ายของร�
 [messages.news-tidier-title]
 source = "A tidier screen"
 translation = "หน้าจอที่เป็นระเบียบขึ้น"
+
+[messages.news-tile-spin-body]
+source = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes."""
+translation = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+วางตัวชี้บนไทล์ของโมเดลหรือวัสดุสักครู่ แล้วเลื่อนผ่าน โมเดลหรือทรงกลมจะหมุนตามไป"""
+
+[messages.news-tile-spin-title]
+source = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+Turn tiles under the pointer"""
+translation = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+หมุนไทล์ใต้ตัวชี้"""
 
 [messages.news-tiles-move-body]
 source = "Animations and animated pictures on the library tiles can play all the time, not only under the pointer."

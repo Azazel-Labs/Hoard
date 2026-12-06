@@ -5444,6 +5444,14 @@ translation = "Μακρινά αντίγραφα στον εξερευνητή �
 source = "Detailed models come as simpler copies the server makes on the fly, so more of a search shows sooner. Picking one loads it in full if it’s small enough; a bigger one has a button for that."
 translation = "Τα λεπτομερή μοντέλα έρχονται ως απλούστερα αντίγραφα που φτιάχνει ο διακομιστής επιτόπου, ώστε να εμφανίζεται νωρίτερα περισσότερο από μια αναζήτηση. Αν επιλέξετε ένα, φορτώνεται ολόκληρο αν είναι αρκετά μικρό· ένα μεγαλύτερο έχει κουμπί γι’ αυτό."
 
+[messages.experiment-tile-spin]
+source = "Turn tiles under the pointer"
+translation = "Περιστροφή πλακιδίων κάτω από τον δείκτη"
+
+[messages.experiment-tile-spin-what]
+source = "Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes."
+translation = "Αφήστε τον δείκτη λίγο πάνω στο πλακίδιο ενός μοντέλου ή υλικού και μετά σύρετέ τον κατά μήκος: το μοντέλο ή η σφαίρα γυρίζει μαζί του."
+
 [messages.experiments-none]
 source = "Nothing to try just now."
 translation = "Δεν υπάρχει κάτι να δοκιμάσετε αυτή τη στιγμή."
@@ -8724,6 +8732,30 @@ translation = "Η πάνω γραμμή, το κάτω μέρος των λεπ�
 [messages.news-tidier-title]
 source = "A tidier screen"
 translation = "Πιο τακτοποιημένη οθόνη"
+
+[messages.news-tile-spin-body]
+source = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes."""
+translation = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+Αφήστε τον δείκτη λίγο πάνω στο πλακίδιο ενός μοντέλου ή υλικού και μετά σύρετέ τον κατά μήκος: το μοντέλο ή η σφαίρα γυρίζει μαζί του."""
+
+[messages.news-tile-spin-title]
+source = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+Turn tiles under the pointer"""
+translation = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+Περιστροφή πλακιδίων κάτω από τον δείκτη"""
 
 [messages.news-tiles-move-body]
 source = "Animations and animated pictures on the library tiles can play all the time, not only under the pointer."

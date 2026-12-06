@@ -5353,6 +5353,14 @@ translation = "Távoli másolatok a hálóböngészőben"
 source = "Detailed models come as simpler copies the server makes on the fly, so more of a search shows sooner. Picking one loads it in full if it’s small enough; a bigger one has a button for that."
 translation = "A részletes modellek egyszerűbb másolatokként érkeznek, amelyeket a szerver menet közben készít, így egy keresésből több látszik hamarabb. A kiválasztott modell teljesen betöltődik, ha elég kicsi; egy nagyobbnál erre gomb van."
 
+[messages.experiment-tile-spin]
+source = "Turn tiles under the pointer"
+translation = "Csempék forgatása a mutató alatt"
+
+[messages.experiment-tile-spin-what]
+source = "Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes."
+translation = "Hagyd a mutatót egy pillanatig egy modell vagy anyag csempéjén, majd húzd át rajta: a modell vagy a gömb vele forog."
+
 [messages.experiments-none]
 source = "Nothing to try just now."
 translation = "Most nincs mit kipróbálni."
@@ -8546,6 +8554,30 @@ translation = "A felső sáv, egy asset részleteinek alja és a kijelölt asset
 [messages.news-tidier-title]
 source = "A tidier screen"
 translation = "Rendezettebb képernyő"
+
+[messages.news-tile-spin-body]
+source = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes."""
+translation = """
+{ experiment-tile-spin-what }
+
+# reference experiment-tile-spin-what
+Hagyd a mutatót egy pillanatig egy modell vagy anyag csempéjén, majd húzd át rajta: a modell vagy a gömb vele forog."""
+
+[messages.news-tile-spin-title]
+source = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+Turn tiles under the pointer"""
+translation = """
+{ experiment-tile-spin }
+
+# reference experiment-tile-spin
+Csempék forgatása a mutató alatt"""
 
 [messages.news-tiles-move-body]
 source = "Animations and animated pictures on the library tiles can play all the time, not only under the pointer."

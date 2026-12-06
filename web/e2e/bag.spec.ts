@@ -22,6 +22,11 @@ test.describe('selection bag', () => {
     const bar = page.getByRole('region', { name: 'Selected assets' })
     await expect(bar.getByRole('link', { name: 'Download zip' })).toHaveCount(0)
     await expect(bag.getByRole('link', { name: 'Download zip' })).toBeVisible()
+    // One row: the rest of the edits wait under More.
+    await expect(bar.getByRole('button', { name: 'Mark reviewed' })).toHaveCount(0)
+    await bar.getByRole('button', { name: 'More' }).click()
+    await expect(bar.getByRole('button', { name: 'Mark reviewed' })).toBeVisible()
+    await bar.getByRole('button', { name: 'More' }).click()
 
     // Taking one out.
     await bag.getByRole('button', { name: /^Take notes out of the selection$/i }).click()

@@ -1543,7 +1543,6 @@ const commands = computed<Command[]>(() => {
       <SelectionBar
         v-if="selecting"
         v-model:prefer-sources="preferSources"
-        :class="{ beside: sidePanel }"
         :checked="checked"
         :items="items"
         :bag-shown="bagShown"
@@ -1556,6 +1555,7 @@ const commands = computed<Command[]>(() => {
         :total="total"
         :all-matching="allMatching"
         :can-match-all="canMatchAll"
+        :narrow="isNarrow"
         @patched="patchLoaded"
         @edit="openBulkEdit()"
         @match-all="pickAllMatching"
@@ -1748,7 +1748,7 @@ const commands = computed<Command[]>(() => {
   grid-area: main; position: relative; overflow-y: auto; overscroll-behavior: contain; padding: 0 1.25rem 4rem;
   scrollbar-gutter: stable;
 }
-.app:has(.selbar) .main { padding-bottom: 7rem; }
+.app:has(.selbar) .main { padding-bottom: 5rem; }
 .bar {
   position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 0.9rem;
   margin-inline: -1.25rem; padding: 0.75rem 1.25rem; background: var(--bg);

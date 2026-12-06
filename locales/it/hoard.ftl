@@ -4084,3 +4084,36 @@ news-model-fronts-title = Vedere i modelli di fronte
 news-model-fronts-body = Un pulsante sopra la libreria mostra ogni modello dal lato impostato come fronte, così quello girato male salta all’occhio.
 news-hoardignore-title = Lascia dei file fuori da un pacchetto
 news-hoardignore-body = Metti un file .hoardignore nella cartella di un pacchetto, scritto come un .gitignore, e Hoard lascia fuori dalla libreria i file che elenca. Restano dove sono.
+observations-heading = Imparato usandolo
+observations-what = Ciò che agenti e persone hanno scoperto usando questa risorsa, conservato per il prossimo. Quanto è sicuro ciascun dato dipende da quanti hanno detto la stessa cosa.
+observations-everywhere = ovunque
+observations-agree =
+    { $count ->
+        [one] { $count } l’ha detto
+       *[other] { $count } l’hanno detto
+    }
+observations-disagree =
+    { $count ->
+        [one] { $count } ha detto altro
+       *[other] { $count } hanno detto altro
+    }
+observations-others = detto anche: { $values }
+observations-all =
+    { $count ->
+        [one] { $count } osservazione
+       *[other] Tutte le { $count } osservazioni
+    }
+observations-retract = Ritira
+observations-retract-title = Ritiralo: resta in elenco, segnato come ritirato, e non conta più in ciò che si sa
+observations-retracted = ritirato
+observations-promote = Rendilo un campo
+observations-promote-title = Imposta il campo “{ $key }” della risorsa su questo
+observations-promoted = { $key } ora è { $value }
+observations-load-failed = Impossibile caricare ciò che è stato imparato: { $error }
+observations-failed = Impossibile modificarlo: { $error }
+observations-evidence = Prova:
+error-observation-key = Un’osservazione richiede una chiave, come “pivot” o “clearance_m”.
+error-observation-value = Un’osservazione richiede un valore di al massimo { $most } caratteri in JSON.
+error-observation-not-found = Questa risorsa non ha l’osservazione { $id }.
+news-observations-title = Gli agenti ricordano ciò che imparano
+news-observations-body = Quando un agente scopre qualcosa usando una risorsa (dov’è il suo pivot, quanto spazio le serve, che deve stare contro un muro), può annotarlo via MCP, e l’agente successivo lo vede con la risorsa. La pagina di ogni risorsa li elenca in “Imparato usandolo”.

@@ -3802,3 +3802,36 @@ news-model-fronts-title = Lihat model dari depan
 news-model-fronts-body = Tombol di atas pustaka menampilkan setiap model dari sisi yang ditetapkan sebagai depannya, jadi yang menghadap salah langsung terlihat.
 news-hoardignore-title = Kecualikan file dari paket
 news-hoardignore-body = Taruh file .hoardignore di folder paket, ditulis seperti .gitignore, dan Hoard tidak memasukkan file yang tercantum di dalamnya ke pustaka. File tetap di tempatnya.
+observations-heading = Dipelajari saat dipakai
+observations-what = Apa yang ditemukan agen dan orang saat memakai aset ini, disimpan untuk yang berikutnya. Seberapa yakin tiap temuan dilihat dari berapa banyak yang mengatakan hal sama.
+observations-everywhere = di mana saja
+observations-agree =
+    { $count ->
+        [one] { $count } mengatakan ini
+       *[other] { $count } mengatakan ini
+    }
+observations-disagree =
+    { $count ->
+        [one] { $count } mengatakan lain
+       *[other] { $count } mengatakan lain
+    }
+observations-others = juga dikatakan: { $values }
+observations-all =
+    { $count ->
+        [one] { $count } observasi
+       *[other] Semua { $count } observasi
+    }
+observations-retract = Tarik kembali
+observations-retract-title = Tarik kembali: tetap tercantum, ditandai ditarik, dan tidak dihitung sebagai yang diketahui
+observations-retracted = ditarik
+observations-promote = Jadikan kolom
+observations-promote-title = Isi kolom “{ $key }” milik aset dengan ini
+observations-promoted = { $key } sekarang { $value }
+observations-load-failed = Tidak dapat memuat yang dipelajari: { $error }
+observations-failed = Tidak dapat mengubahnya: { $error }
+observations-evidence = Bukti:
+error-observation-key = Observasi memerlukan kunci, seperti “pivot” atau “clearance_m”.
+error-observation-value = Observasi memerlukan nilai, paling banyak { $most } karakter sebagai JSON.
+error-observation-not-found = Tidak ada observasi { $id } pada aset ini.
+news-observations-title = Agen mengingat apa yang mereka pelajari
+news-observations-body = Saat agen menemukan sesuatu ketika memakai aset (di mana pivot-nya, berapa ruang yang diperlukan, bahwa ia harus menempel di dinding), ia dapat mencatatnya lewat MCP, dan agen berikutnya melihatnya bersama aset itu. Halaman tiap aset mencantumkannya di “Dipelajari saat dipakai”.

@@ -4065,3 +4065,36 @@ news-model-fronts-title = Sien modelle van voor
 news-model-fronts-body = ’n Knoppie bo die biblioteek wys elke model van die kant wat as sy voorkant gestel is, sodat een wat verkeerd kyk, uitstaan.
 news-hoardignore-title = Laat lêers uit ’n pak weg
 news-hoardignore-body = Sit ’n .hoardignore-lêer in ’n pak se gids, geskryf soos ’n .gitignore, en Hoard laat die lêers wat dit noem uit die biblioteek weg. Hulle bly waar hulle is.
+observations-heading = Geleer terwyl dit gebruik is
+observations-what = Wat agente en mense uitgevind het terwyl hulle hierdie bate gebruik het, gehou vir die volgende een. Hoe seker elkeen is, kom van hoeveel dieselfde gesê het.
+observations-everywhere = oral
+observations-agree =
+    { $count ->
+        [one] { $count } het dit gesê
+       *[other] { $count } het dit gesê
+    }
+observations-disagree =
+    { $count ->
+        [one] { $count } het anders gesê
+       *[other] { $count } het anders gesê
+    }
+observations-others = ook gesê: { $values }
+observations-all =
+    { $count ->
+        [one] { $count } waarneming
+       *[other] Al { $count } waarnemings
+    }
+observations-retract = Trek terug
+observations-retract-title = Neem dit terug: dit bly gelys, gemerk as teruggetrek, en word uitgelaat uit wat bekend is
+observations-retracted = teruggetrek
+observations-promote = Maak dit ’n veld
+observations-promote-title = Stel die bate se eie “{ $key }”-veld hierop
+observations-promoted = { $key } is nou { $value }
+observations-load-failed = Kon nie laai wat geleer is nie: { $error }
+observations-failed = Kon dit nie verander nie: { $error }
+observations-evidence = Bewys:
+error-observation-key = ’n Waarneming het ’n sleutel nodig, soos “pivot” of “clearance_m”.
+error-observation-value = ’n Waarneming het ’n waarde nodig, hoogstens { $most } karakters as JSON.
+error-observation-not-found = Daar is geen waarneming { $id } op hierdie bate nie.
+news-observations-title = Agente onthou wat hulle leer
+news-observations-body = Wanneer ’n agent iets uitvind terwyl hy ’n bate gebruik (waar sy spilpunt is, hoeveel ruimte dit nodig het, dat dit teen ’n muur moet staan), kan hy dit oor MCP neerskryf, en die volgende agent sien dit by die bate. Elke bate se bladsy lys dit onder “Geleer terwyl dit gebruik is”.

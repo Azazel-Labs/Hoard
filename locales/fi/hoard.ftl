@@ -4157,3 +4157,36 @@ news-model-fronts-title = Mallit edestä
 news-model-fronts-body = Kirjaston yläpuolella oleva painike näyttää jokaisen mallin etupuoleksi asetetulta puolelta, joten väärin päin oleva erottuu.
 news-hoardignore-title = Jätä tiedostoja paketin ulkopuolelle
 news-hoardignore-body = Lisää paketin kansioon .hoardignore-tiedosto, kirjoitettuna kuten .gitignore, niin Hoard jättää siinä luetellut tiedostot pois kirjastosta. Ne pysyvät paikallaan.
+observations-heading = Opittu käytössä
+observations-what = Mitä agentit ja ihmiset ovat saaneet selville tätä assetia käyttäessään, talletettuna seuraavalle. Kunkin varmuus perustuu siihen, kuinka moni sanoi saman.
+observations-everywhere = kaikkialla
+observations-agree =
+    { $count ->
+        [one] { $count } sanoi näin
+       *[other] { $count } sanoi näin
+    }
+observations-disagree =
+    { $count ->
+        [one] { $count } sanoi muuta
+       *[other] { $count } sanoi muuta
+    }
+observations-others = sanottu myös: { $values }
+observations-all =
+    { $count ->
+        [one] { $count } havainto
+       *[other] Kaikki { $count } havaintoa
+    }
+observations-retract = Peru
+observations-retract-title = Peru se: se jää listaan perutuksi merkittynä eikä kuulu tunnettuun
+observations-retracted = peruttu
+observations-promote = Tee siitä kenttä
+observations-promote-title = Aseta assetin oma kenttä ”{ $key }” tähän
+observations-promoted = { $key } on nyt { $value }
+observations-load-failed = Opitun lataus epäonnistui: { $error }
+observations-failed = Muutos epäonnistui: { $error }
+observations-evidence = Näyttö:
+error-observation-key = Havainto tarvitsee avaimen, esimerkiksi ”pivot” tai ”clearance_m”.
+error-observation-value = Havainto tarvitsee arvon, enintään { $most } merkkiä JSONina.
+error-observation-not-found = Tällä assetilla ei ole havaintoa { $id }.
+news-observations-title = Agentit muistavat oppimansa
+news-observations-body = Kun agentti saa assetia käyttäessään jotain selville (missä sen pivot on, kuinka paljon tilaa se vie, että sen on oltava seinää vasten), se voi kirjata sen MCP:n kautta, ja seuraava agentti näkee sen assetin kanssa. Kunkin assetin sivu näyttää ne kohdassa ”Opittu käytössä”.

@@ -4076,3 +4076,36 @@ news-model-fronts-title = Veure els models de davant
 news-model-fronts-body = Un botó a sobre de la biblioteca mostra cada model des del costat marcat com a davant, perquè el que mira cap a on no toca destaqui.
 news-hoardignore-title = Deixa fitxers fora d’un paquet
 news-hoardignore-body = Posa un fitxer .hoardignore a la carpeta d’un paquet, escrit com un .gitignore, i Hoard deixa fora de la biblioteca els fitxers que hi consten. Es queden on són.
+observations-heading = Après en fer-lo servir
+observations-what = El que agents i persones han descobert fent servir aquest recurs, guardat per al següent. La seguretat de cadascun ve de quants han dit el mateix.
+observations-everywhere = a tot arreu
+observations-agree =
+    { $count ->
+        [one] { $count } ho ha dit
+       *[other] { $count } ho han dit
+    }
+observations-disagree =
+    { $count ->
+        [one] { $count } ha dit una altra cosa
+       *[other] { $count } han dit una altra cosa
+    }
+observations-others = també s’ha dit: { $values }
+observations-all =
+    { $count ->
+        [one] { $count } observació
+       *[other] Totes les { $count } observacions
+    }
+observations-retract = Retira
+observations-retract-title = Fes-ho enrere: continua a la llista, marcat com a retirat, i queda fora del que se sap
+observations-retracted = retirat
+observations-promote = Fes-ne un camp
+observations-promote-title = Posa això al camp “{ $key }” propi del recurs
+observations-promoted = { $key } ara és { $value }
+observations-load-failed = No s’ha pogut carregar el que s’ha après: { $error }
+observations-failed = No s’ha pogut canviar: { $error }
+observations-evidence = Prova:
+error-observation-key = Una observació necessita una clau, com ara “pivot” o “clearance_m”.
+error-observation-value = Una observació necessita un valor d’un màxim de { $most } caràcters en JSON.
+error-observation-not-found = No hi ha cap observació { $id } en aquest recurs.
+news-observations-title = Els agents recorden el que aprenen
+news-observations-body = Quan un agent descobreix alguna cosa fent servir un recurs (on és el pivot, quant d’espai necessita, que ha d’anar contra una paret), ho pot anotar per MCP, i el següent agent ho veu amb el recurs. La pàgina de cada recurs ho mostra a “Après en fer-lo servir”.

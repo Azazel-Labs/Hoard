@@ -4853,6 +4853,18 @@ translation = "제공자의 사용자 정보 주소에 연결할 수 없습니�
 source = "Say which claim holds the person's name"
 translation = "사용자 이름이 들어 있는 클레임을 지정하세요"
 
+[messages.error-observation-key]
+source = "An observation needs a key, such as “pivot” or “clearance_m”."
+translation = "관찰에는 키가 필요합니다(예: “pivot”, “clearance_m”)."
+
+[messages.error-observation-not-found]
+source = "There’s no observation { $id } on this asset."
+translation = "이 에셋에는 관찰 { $id }이(가) 없습니다."
+
+[messages.error-observation-value]
+source = "An observation needs a value, at most { $most } characters as JSON."
+translation = "관찰에는 값이 필요합니다(JSON으로 최대 { $most }자)."
+
 [messages.error-only-images-resize]
 source = "only images can be resized"
 translation = "이미지만 크기를 조정할 수 있습니다"
@@ -8321,6 +8333,14 @@ translation = "애니메이션의 움직임 궤적"
 source = "Nothing new to find right now."
 translation = "지금은 새로운 항목이 없습니다."
 
+[messages.news-observations-body]
+source = "When an agent finds something out using an asset (where its pivot is, how much room it needs, that it must stand against a wall), it can write it down over MCP, and the next agent sees it with the asset. Each asset’s page lists them under “Learned while using it”."
+translation = "에이전트가 에셋을 사용하다 무언가를 알게 되면(피벗 위치, 필요한 공간, 벽에 붙여야 한다는 것 등) MCP로 기록할 수 있고, 다음 에이전트는 에셋과 함께 그것을 봅니다. 각 에셋 페이지의 “사용하며 알게 된 것”에 표시됩니다."
+
+[messages.news-observations-title]
+source = "Agents remember what they learn"
+translation = "에이전트가 배운 것을 기억합니다"
+
 [messages.news-pack-cards-body]
 source = "The packs page shows each pack as a card with a big cover and a bar of what it holds, kind by kind. A pack shows its status only while it isn’t ready, and the filters fit on one row, behind Filters on a phone."
 translation = "팩 페이지는 각 팩을 큰 표지와 종류별 구성 막대가 있는 카드로 보여 줍니다. 팩 상태는 준비되지 않았을 때만 표시되고, 필터는 한 줄에 들어갑니다(휴대폰에서는 필터 버튼 안)."
@@ -8513,6 +8533,82 @@ Epic에서 브라우저 확인을 요구하면 Epic 웹사이트에서 Linux ZIP
 [messages.news-unreal-epic-install-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
+
+[messages.observations-agree]
+source = """
+{ $count ->
+        [one] { $count } said this
+       *[other] { $count } said this
+    }"""
+translation = "{ $count }건 같음"
+
+[messages.observations-all]
+source = """
+{ $count ->
+        [one] { $count } observation
+       *[other] All { $count } observations
+    }"""
+translation = "전체 { $count }건"
+
+[messages.observations-disagree]
+source = """
+{ $count ->
+        [one] { $count } said otherwise
+       *[other] { $count } said otherwise
+    }"""
+translation = "{ $count }건 다름"
+
+[messages.observations-everywhere]
+source = "everywhere"
+translation = "어디서나"
+
+[messages.observations-evidence]
+source = "Evidence:"
+translation = "근거:"
+
+[messages.observations-failed]
+source = "Couldn’t change it: { $error }"
+translation = "변경하지 못했습니다: { $error }"
+
+[messages.observations-heading]
+source = "Learned while using it"
+translation = "사용하며 알게 된 것"
+
+[messages.observations-load-failed]
+source = "Couldn’t load what was learned: { $error }"
+translation = "알게 된 것을 불러오지 못했습니다: { $error }"
+
+[messages.observations-others]
+source = "also said: { $values }"
+translation = "다른 값: { $values }"
+
+[messages.observations-promote]
+source = "Make it a field"
+translation = "필드로 만들기"
+
+[messages.observations-promote-title]
+source = "Set the asset’s own “{ $key }” field to this"
+translation = "에셋의 “{ $key }” 필드를 이 값으로 설정합니다"
+
+[messages.observations-promoted]
+source = "{ $key } is now { $value }"
+translation = "{ $key }이(가) 이제 { $value }입니다"
+
+[messages.observations-retract]
+source = "Retract"
+translation = "철회"
+
+[messages.observations-retract-title]
+source = "Take it back: it stays listed, marked retracted, and is left out of what’s known"
+translation = "철회합니다. 목록에는 철회됨으로 남고, 알려진 것에서는 빠집니다"
+
+[messages.observations-retracted]
+source = "retracted"
+translation = "철회됨"
+
+[messages.observations-what]
+source = "What agents and people found out using this asset, kept for the next one. How sure each is comes from how many said the same."
+translation = "에이전트와 사람이 이 에셋을 사용하며 알아낸 것을 다음 사용자를 위해 남겨 둔 것입니다. 얼마나 확실한지는 같은 말을 한 수로 알 수 있습니다."
 
 [messages.pack-cover-next]
 source = "Next picture"

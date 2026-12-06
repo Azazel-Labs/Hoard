@@ -4075,3 +4075,36 @@ news-model-fronts-title = Se modeller framifrån
 news-model-fronts-body = En knapp ovanför biblioteket visar varje modell från sidan som är satt som framsida, så en som vänder åt fel håll sticker ut.
 news-hoardignore-title = Utelämna filer ur ett paket
 news-hoardignore-body = Lägg en .hoardignore-fil i ett pakets mapp, skriven som en .gitignore, så utelämnar Hoard filerna den listar ur biblioteket. De ligger kvar där de är.
+observations-heading = Lärt vid användning
+observations-what = Vad agenter och människor har kommit fram till när de använt den här tillgången, sparat till nästa. Hur säkert något är avgörs av hur många som sa samma sak.
+observations-everywhere = överallt
+observations-agree =
+    { $count ->
+        [one] { $count } sa detta
+       *[other] { $count } sa detta
+    }
+observations-disagree =
+    { $count ->
+        [one] { $count } sa något annat
+       *[other] { $count } sa något annat
+    }
+observations-others = också sagt: { $values }
+observations-all =
+    { $count ->
+        [one] { $count } observation
+       *[other] Alla { $count } observationer
+    }
+observations-retract = Dra tillbaka
+observations-retract-title = Ta tillbaka det: det står kvar, markerat som tillbakadraget, och räknas inte till det kända
+observations-retracted = tillbakadraget
+observations-promote = Gör det till ett fält
+observations-promote-title = Sätt tillgångens eget fält ”{ $key }” till detta
+observations-promoted = { $key } är nu { $value }
+observations-load-failed = Kunde inte läsa in det som lärts: { $error }
+observations-failed = Kunde inte ändra det: { $error }
+observations-evidence = Belägg:
+error-observation-key = En observation behöver en nyckel, till exempel ”pivot” eller ”clearance_m”.
+error-observation-value = En observation behöver ett värde på högst { $most } tecken som JSON.
+error-observation-not-found = Tillgången har ingen observation { $id }.
+news-observations-title = Agenter minns vad de lär sig
+news-observations-body = När en agent kommer fram till något när den använder en tillgång (var pivotpunkten är, hur mycket plats den behöver, att den måste stå mot en vägg) kan den skriva ner det via MCP, och nästa agent ser det tillsammans med tillgången. Varje tillgångs sida visar dem under ”Lärt vid användning”.

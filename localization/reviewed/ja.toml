@@ -4862,6 +4862,18 @@ translation = "プロバイダーのユーザー情報アドレスに接続で�
 source = "Say which claim holds the person's name"
 translation = "ユーザーの名前を持つクレームを指定してください"
 
+[messages.error-observation-key]
+source = "An observation needs a key, such as “pivot” or “clearance_m”."
+translation = "観察にはキーが必要です（例:「pivot」「clearance_m」）。"
+
+[messages.error-observation-not-found]
+source = "There’s no observation { $id } on this asset."
+translation = "このアセットに観察 { $id } はありません。"
+
+[messages.error-observation-value]
+source = "An observation needs a value, at most { $most } characters as JSON."
+translation = "観察には値が必要です（JSON で { $most } 文字まで）。"
+
 [messages.error-only-images-resize]
 source = "only images can be resized"
 translation = "サイズを変更できるのは画像だけです"
@@ -8341,6 +8353,14 @@ translation = "アニメーションの軌跡"
 source = "Nothing new to find right now."
 translation = "今のところ新着はありません。"
 
+[messages.news-observations-body]
+source = "When an agent finds something out using an asset (where its pivot is, how much room it needs, that it must stand against a wall), it can write it down over MCP, and the next agent sees it with the asset. Each asset’s page lists them under “Learned while using it”."
+translation = "エージェントがアセットを使って何かを知ったとき（ピボットの位置、必要な広さ、壁際に置く必要があることなど）、MCP で書き残せます。次のエージェントはそれをアセットと一緒に見られます。各アセットのページの「使って分かったこと」に一覧表示されます。"
+
+[messages.news-observations-title]
+source = "Agents remember what they learn"
+translation = "エージェントが学んだことを覚えます"
+
 [messages.news-pack-cards-body]
 source = "The packs page shows each pack as a card with a big cover and a bar of what it holds, kind by kind. A pack shows its status only while it isn’t ready, and the filters fit on one row, behind Filters on a phone."
 translation = "パックのページでは、各パックを大きなカバーと中身を種類ごとに示すバー付きのカードで表示します。状態は準備ができていない間だけ表示され、フィルターは 1 行に収まります（スマートフォンでは「フィルター」の中）。"
@@ -8533,6 +8553,82 @@ Epic がブラウザーでの確認を求めた場合は、Epic のサイトか�
 [messages.news-unreal-epic-install-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
+
+[messages.observations-agree]
+source = """
+{ $count ->
+        [one] { $count } said this
+       *[other] { $count } said this
+    }"""
+translation = "{ $count } 件が同じ"
+
+[messages.observations-all]
+source = """
+{ $count ->
+        [one] { $count } observation
+       *[other] All { $count } observations
+    }"""
+translation = "全 { $count } 件"
+
+[messages.observations-disagree]
+source = """
+{ $count ->
+        [one] { $count } said otherwise
+       *[other] { $count } said otherwise
+    }"""
+translation = "{ $count } 件が異なる"
+
+[messages.observations-everywhere]
+source = "everywhere"
+translation = "すべて"
+
+[messages.observations-evidence]
+source = "Evidence:"
+translation = "根拠:"
+
+[messages.observations-failed]
+source = "Couldn’t change it: { $error }"
+translation = "変更できませんでした: { $error }"
+
+[messages.observations-heading]
+source = "Learned while using it"
+translation = "使って分かったこと"
+
+[messages.observations-load-failed]
+source = "Couldn’t load what was learned: { $error }"
+translation = "分かったことを読み込めませんでした: { $error }"
+
+[messages.observations-others]
+source = "also said: { $values }"
+translation = "ほかの値: { $values }"
+
+[messages.observations-promote]
+source = "Make it a field"
+translation = "フィールドにする"
+
+[messages.observations-promote-title]
+source = "Set the asset’s own “{ $key }” field to this"
+translation = "アセットの「{ $key }」フィールドをこの値にします"
+
+[messages.observations-promoted]
+source = "{ $key } is now { $value }"
+translation = "{ $key } を { $value } にしました"
+
+[messages.observations-retract]
+source = "Retract"
+translation = "取り消す"
+
+[messages.observations-retract-title]
+source = "Take it back: it stays listed, marked retracted, and is left out of what’s known"
+translation = "取り消します。一覧には取り消し済みとして残り、分かっていることからは外れます"
+
+[messages.observations-retracted]
+source = "retracted"
+translation = "取り消し済み"
+
+[messages.observations-what]
+source = "What agents and people found out using this asset, kept for the next one. How sure each is comes from how many said the same."
+translation = "エージェントや人がこのアセットを使って分かったことを、次の人のために残したものです。確かさは、同じことを言った数で分かります。"
 
 [messages.pack-cover-next]
 source = "Next picture"

@@ -3864,3 +3864,36 @@ news-model-fronts-title = Modellek elölről
 news-model-fronts-body = A könyvtár fölötti gomb minden modellt az elejeként beállított oldaláról mutat, így feltűnik, amelyik rossz irányba néz.
 news-hoardignore-title = Fájlok kihagyása egy csomagból
 news-hoardignore-body = Tegyen egy .hoardignore fájlt a csomag mappájába, .gitignore módjára megírva, és a Hoard kihagyja a könyvtárból a benne felsorolt fájlokat. Azok a helyükön maradnak.
+observations-heading = Használat közben tanultak
+observations-what = Amit ügynökök és emberek ennek az eszköznek a használata közben kiderítettek, megőrizve a következőnek. Hogy mennyire biztos egy-egy, abból derül ki, hányan mondták ugyanazt.
+observations-everywhere = mindenhol
+observations-agree =
+    { $count ->
+        [one] { $count } ezt mondta
+       *[other] { $count } ezt mondta
+    }
+observations-disagree =
+    { $count ->
+        [one] { $count } mást mondott
+       *[other] { $count } mást mondott
+    }
+observations-others = még mondták: { $values }
+observations-all =
+    { $count ->
+        [one] { $count } megfigyelés
+       *[other] Mind a(z) { $count } megfigyelés
+    }
+observations-retract = Visszavonás
+observations-retract-title = Visszavonás: a listában marad visszavontként jelölve, és nem számít bele az ismertekbe
+observations-retracted = visszavonva
+observations-promote = Legyen belőle mező
+observations-promote-title = Az eszköz saját „{ $key }” mezőjének beállítása erre
+observations-promoted = { $key } mostantól { $value }
+observations-load-failed = Nem sikerült betölteni a tanultakat: { $error }
+observations-failed = Nem sikerült módosítani: { $error }
+observations-evidence = Bizonyíték:
+error-observation-key = A megfigyeléshez kulcs kell, például „pivot” vagy „clearance_m”.
+error-observation-value = A megfigyeléshez érték kell, JSON-ként legfeljebb { $most } karakter.
+error-observation-not-found = Ennek az eszköznek nincs { $id } megfigyelése.
+news-observations-title = Az ügynökök megjegyzik, amit tanulnak
+news-observations-body = Ha egy ügynök egy eszköz használata közben kideríti, hol a forgáspontja, mennyi hely kell neki, vagy hogy falnak kell állnia, MCP-n keresztül feljegyezheti, és a következő ügynök látja az eszköznél. Minden eszköz oldala a „Használat közben tanultak” részben mutatja őket.

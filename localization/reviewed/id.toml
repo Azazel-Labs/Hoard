@@ -4887,6 +4887,18 @@ translation = "tidak dapat menghubungi alamat info pengguna penyedia"
 source = "Say which claim holds the person's name"
 translation = "Sebutkan claim yang berisi nama orang tersebut"
 
+[messages.error-observation-key]
+source = "An observation needs a key, such as “pivot” or “clearance_m”."
+translation = "Observasi memerlukan kunci, seperti “pivot” atau “clearance_m”."
+
+[messages.error-observation-not-found]
+source = "There’s no observation { $id } on this asset."
+translation = "Tidak ada observasi { $id } pada aset ini."
+
+[messages.error-observation-value]
+source = "An observation needs a value, at most { $most } characters as JSON."
+translation = "Observasi memerlukan nilai, paling banyak { $most } karakter sebagai JSON."
+
 [messages.error-only-images-resize]
 source = "only images can be resized"
 translation = "hanya gambar yang dapat diubah ukurannya"
@@ -8359,6 +8371,14 @@ translation = "Jejak gerak pada animasi"
 source = "Nothing new to find right now."
 translation = "Tidak ada hal baru untuk saat ini."
 
+[messages.news-observations-body]
+source = "When an agent finds something out using an asset (where its pivot is, how much room it needs, that it must stand against a wall), it can write it down over MCP, and the next agent sees it with the asset. Each asset’s page lists them under “Learned while using it”."
+translation = "Saat agen menemukan sesuatu ketika memakai aset (di mana pivot-nya, berapa ruang yang diperlukan, bahwa ia harus menempel di dinding), ia dapat mencatatnya lewat MCP, dan agen berikutnya melihatnya bersama aset itu. Halaman tiap aset mencantumkannya di “Dipelajari saat dipakai”."
+
+[messages.news-observations-title]
+source = "Agents remember what they learn"
+translation = "Agen mengingat apa yang mereka pelajari"
+
 [messages.news-pack-cards-body]
 source = "The packs page shows each pack as a card with a big cover and a bar of what it holds, kind by kind. A pack shows its status only while it isn’t ready, and the filters fit on one row, behind Filters on a phone."
 translation = "Halaman paket menampilkan setiap paket sebagai kartu dengan sampul besar dan bilah isi paket, jenis demi jenis. Paket hanya menampilkan statusnya selama belum siap, dan filter muat dalam satu baris, di balik Filter di ponsel."
@@ -8551,6 +8571,94 @@ Hubungkan Epic di Menambahkan paket → Fab. Mode otomatis mengunduh editor Linu
 [messages.news-unreal-epic-install-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
+
+[messages.observations-agree]
+source = """
+{ $count ->
+        [one] { $count } said this
+       *[other] { $count } said this
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } mengatakan ini
+       *[other] { $count } mengatakan ini
+    }"""
+
+[messages.observations-all]
+source = """
+{ $count ->
+        [one] { $count } observation
+       *[other] All { $count } observations
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } observasi
+       *[other] Semua { $count } observasi
+    }"""
+
+[messages.observations-disagree]
+source = """
+{ $count ->
+        [one] { $count } said otherwise
+       *[other] { $count } said otherwise
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } mengatakan lain
+       *[other] { $count } mengatakan lain
+    }"""
+
+[messages.observations-everywhere]
+source = "everywhere"
+translation = "di mana saja"
+
+[messages.observations-evidence]
+source = "Evidence:"
+translation = "Bukti:"
+
+[messages.observations-failed]
+source = "Couldn’t change it: { $error }"
+translation = "Tidak dapat mengubahnya: { $error }"
+
+[messages.observations-heading]
+source = "Learned while using it"
+translation = "Dipelajari saat dipakai"
+
+[messages.observations-load-failed]
+source = "Couldn’t load what was learned: { $error }"
+translation = "Tidak dapat memuat yang dipelajari: { $error }"
+
+[messages.observations-others]
+source = "also said: { $values }"
+translation = "juga dikatakan: { $values }"
+
+[messages.observations-promote]
+source = "Make it a field"
+translation = "Jadikan kolom"
+
+[messages.observations-promote-title]
+source = "Set the asset’s own “{ $key }” field to this"
+translation = "Isi kolom “{ $key }” milik aset dengan ini"
+
+[messages.observations-promoted]
+source = "{ $key } is now { $value }"
+translation = "{ $key } sekarang { $value }"
+
+[messages.observations-retract]
+source = "Retract"
+translation = "Tarik kembali"
+
+[messages.observations-retract-title]
+source = "Take it back: it stays listed, marked retracted, and is left out of what’s known"
+translation = "Tarik kembali: tetap tercantum, ditandai ditarik, dan tidak dihitung sebagai yang diketahui"
+
+[messages.observations-retracted]
+source = "retracted"
+translation = "ditarik"
+
+[messages.observations-what]
+source = "What agents and people found out using this asset, kept for the next one. How sure each is comes from how many said the same."
+translation = "Apa yang ditemukan agen dan orang saat memakai aset ini, disimpan untuk yang berikutnya. Seberapa yakin tiap temuan dilihat dari berapa banyak yang mengatakan hal sama."
 
 [messages.pack-cover-next]
 source = "Next picture"

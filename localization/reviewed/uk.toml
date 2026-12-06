@@ -5119,6 +5119,18 @@ translation = "не вдалося зв’язатися з адресою ві�
 source = "Say which claim holds the person's name"
 translation = "Вкажіть, яке твердження (claim) містить ім’я людини"
 
+[messages.error-observation-key]
+source = "An observation needs a key, such as “pivot” or “clearance_m”."
+translation = "Спостереження потребує ключа, наприклад «pivot» або «clearance_m»."
+
+[messages.error-observation-not-found]
+source = "There’s no observation { $id } on this asset."
+translation = "Цей ресурс не має спостереження { $id }."
+
+[messages.error-observation-value]
+source = "An observation needs a value, at most { $most } characters as JSON."
+translation = "Спостереження потребує значення — не більше { $most } символів у JSON."
+
 [messages.error-only-images-resize]
 source = "only images can be resized"
 translation = "змінювати розмір можна лише в зображень"
@@ -8718,6 +8730,14 @@ translation = "Траєкторії руху в анімаціях"
 source = "Nothing new to find right now."
 translation = "Поки нічого нового."
 
+[messages.news-observations-body]
+source = "When an agent finds something out using an asset (where its pivot is, how much room it needs, that it must stand against a wall), it can write it down over MCP, and the next agent sees it with the asset. Each asset’s page lists them under “Learned while using it”."
+translation = "Коли агент, використовуючи ресурс, щось з’ясовує (де його опорна точка, скільки потрібно місця, що його слід ставити до стіни), він може записати це через MCP, і наступний агент побачить це разом із ресурсом. Сторінка кожного ресурсу показує їх у розділі «З’ясовано під час використання»."
+
+[messages.news-observations-title]
+source = "Agents remember what they learn"
+translation = "Агенти пам’ятають, що дізналися"
+
 [messages.news-pack-cards-body]
 source = "The packs page shows each pack as a card with a big cover and a bar of what it holds, kind by kind. A pack shows its status only while it isn’t ready, and the filters fit on one row, behind Filters on a phone."
 translation = "Сторінка пакетів показує кожен пакет карткою з великою обкладинкою та смугою вмісту за видами. Пакет показує стан, лише поки він не готовий, а фільтри вміщаються в один рядок, на телефоні — за кнопкою «Фільтри»."
@@ -8916,6 +8936,94 @@ translation = """
 [messages.news-unreal-epic-install-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
+
+[messages.observations-agree]
+source = """
+{ $count ->
+        [one] { $count } said this
+       *[other] { $count } said this
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } сказав так
+       *[other] { $count } сказали так
+    }"""
+
+[messages.observations-all]
+source = """
+{ $count ->
+        [one] { $count } observation
+       *[other] All { $count } observations
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } спостереження
+       *[other] Усього спостережень: { $count }
+    }"""
+
+[messages.observations-disagree]
+source = """
+{ $count ->
+        [one] { $count } said otherwise
+       *[other] { $count } said otherwise
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } сказав інакше
+       *[other] { $count } сказали інакше
+    }"""
+
+[messages.observations-everywhere]
+source = "everywhere"
+translation = "усюди"
+
+[messages.observations-evidence]
+source = "Evidence:"
+translation = "Підтвердження:"
+
+[messages.observations-failed]
+source = "Couldn’t change it: { $error }"
+translation = "Не вдалося змінити: { $error }"
+
+[messages.observations-heading]
+source = "Learned while using it"
+translation = "З’ясовано під час використання"
+
+[messages.observations-load-failed]
+source = "Couldn’t load what was learned: { $error }"
+translation = "Не вдалося завантажити з’ясоване: { $error }"
+
+[messages.observations-others]
+source = "also said: { $values }"
+translation = "також казали: { $values }"
+
+[messages.observations-promote]
+source = "Make it a field"
+translation = "Зробити полем"
+
+[messages.observations-promote-title]
+source = "Set the asset’s own “{ $key }” field to this"
+translation = "Записати це у власне поле ресурсу «{ $key }»"
+
+[messages.observations-promoted]
+source = "{ $key } is now { $value }"
+translation = "{ $key } тепер { $value }"
+
+[messages.observations-retract]
+source = "Retract"
+translation = "Відкликати"
+
+[messages.observations-retract-title]
+source = "Take it back: it stays listed, marked retracted, and is left out of what’s known"
+translation = "Відкликати: запис залишиться в списку з позначкою «відкликано» й не враховуватиметься серед відомого"
+
+[messages.observations-retracted]
+source = "retracted"
+translation = "відкликано"
+
+[messages.observations-what]
+source = "What agents and people found out using this asset, kept for the next one. How sure each is comes from how many said the same."
+translation = "Що агенти й люди з’ясували, використовуючи цей ресурс, збережено для наступних. Наскільки це надійно, видно з того, скільки сказали те саме."
 
 [messages.pack-cover-next]
 source = "Next picture"

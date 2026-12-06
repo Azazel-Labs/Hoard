@@ -5004,6 +5004,18 @@ translation = "impossibile raggiungere l'indirizzo delle informazioni utente del
 source = "Say which claim holds the person's name"
 translation = "Indica quale claim contiene il nome della persona"
 
+[messages.error-observation-key]
+source = "An observation needs a key, such as “pivot” or “clearance_m”."
+translation = "Un’osservazione richiede una chiave, come “pivot” o “clearance_m”."
+
+[messages.error-observation-not-found]
+source = "There’s no observation { $id } on this asset."
+translation = "Questa risorsa non ha l’osservazione { $id }."
+
+[messages.error-observation-value]
+source = "An observation needs a value, at most { $most } characters as JSON."
+translation = "Un’osservazione richiede un valore di al massimo { $most } caratteri in JSON."
+
 [messages.error-only-images-resize]
 source = "only images can be resized"
 translation = "solo le immagini possono essere ridimensionate"
@@ -8543,6 +8555,14 @@ translation = "Scie di movimento sulle animazioni"
 source = "Nothing new to find right now."
 translation = "Nessuna novità da scoprire per ora."
 
+[messages.news-observations-body]
+source = "When an agent finds something out using an asset (where its pivot is, how much room it needs, that it must stand against a wall), it can write it down over MCP, and the next agent sees it with the asset. Each asset’s page lists them under “Learned while using it”."
+translation = "Quando un agente scopre qualcosa usando una risorsa (dov’è il suo pivot, quanto spazio le serve, che deve stare contro un muro), può annotarlo via MCP, e l’agente successivo lo vede con la risorsa. La pagina di ogni risorsa li elenca in “Imparato usandolo”."
+
+[messages.news-observations-title]
+source = "Agents remember what they learn"
+translation = "Gli agenti ricordano ciò che imparano"
+
 [messages.news-pack-cards-body]
 source = "The packs page shows each pack as a card with a big cover and a bar of what it holds, kind by kind. A pack shows its status only while it isn’t ready, and the filters fit on one row, behind Filters on a phone."
 translation = "La pagina dei pacchetti mostra ogni pacchetto come una scheda con una copertina grande e una barra di ciò che contiene, tipo per tipo. Un pacchetto mostra il suo stato solo finché non è pronto, e i filtri stanno su una riga, dietro Filtri sul telefono."
@@ -8736,6 +8756,94 @@ Collega Epic in Aggiunta pacchetti → Fab. La modalità automatica scarica l’
 [messages.news-unreal-epic-install-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
+
+[messages.observations-agree]
+source = """
+{ $count ->
+        [one] { $count } said this
+       *[other] { $count } said this
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } l’ha detto
+       *[other] { $count } l’hanno detto
+    }"""
+
+[messages.observations-all]
+source = """
+{ $count ->
+        [one] { $count } observation
+       *[other] All { $count } observations
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } osservazione
+       *[other] Tutte le { $count } osservazioni
+    }"""
+
+[messages.observations-disagree]
+source = """
+{ $count ->
+        [one] { $count } said otherwise
+       *[other] { $count } said otherwise
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } ha detto altro
+       *[other] { $count } hanno detto altro
+    }"""
+
+[messages.observations-everywhere]
+source = "everywhere"
+translation = "ovunque"
+
+[messages.observations-evidence]
+source = "Evidence:"
+translation = "Prova:"
+
+[messages.observations-failed]
+source = "Couldn’t change it: { $error }"
+translation = "Impossibile modificarlo: { $error }"
+
+[messages.observations-heading]
+source = "Learned while using it"
+translation = "Imparato usandolo"
+
+[messages.observations-load-failed]
+source = "Couldn’t load what was learned: { $error }"
+translation = "Impossibile caricare ciò che è stato imparato: { $error }"
+
+[messages.observations-others]
+source = "also said: { $values }"
+translation = "detto anche: { $values }"
+
+[messages.observations-promote]
+source = "Make it a field"
+translation = "Rendilo un campo"
+
+[messages.observations-promote-title]
+source = "Set the asset’s own “{ $key }” field to this"
+translation = "Imposta il campo “{ $key }” della risorsa su questo"
+
+[messages.observations-promoted]
+source = "{ $key } is now { $value }"
+translation = "{ $key } ora è { $value }"
+
+[messages.observations-retract]
+source = "Retract"
+translation = "Ritira"
+
+[messages.observations-retract-title]
+source = "Take it back: it stays listed, marked retracted, and is left out of what’s known"
+translation = "Ritiralo: resta in elenco, segnato come ritirato, e non conta più in ciò che si sa"
+
+[messages.observations-retracted]
+source = "retracted"
+translation = "ritirato"
+
+[messages.observations-what]
+source = "What agents and people found out using this asset, kept for the next one. How sure each is comes from how many said the same."
+translation = "Ciò che agenti e persone hanno scoperto usando questa risorsa, conservato per il prossimo. Quanto è sicuro ciascun dato dipende da quanti hanno detto la stessa cosa."
 
 [messages.pack-cover-next]
 source = "Next picture"

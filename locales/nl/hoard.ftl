@@ -4070,3 +4070,36 @@ news-model-fronts-title = Modellen van voren zien
 news-model-fronts-body = Een knop boven de bibliotheek toont elk model vanaf de kant die als voorkant is ingesteld, zodat een model dat de verkeerde kant op kijkt opvalt.
 news-hoardignore-title = Bestanden buiten een pakket laten
 news-hoardignore-body = Zet een .hoardignore-bestand in de map van een pakket, geschreven als een .gitignore, en Hoard laat de bestanden die erin staan buiten de bibliotheek. Ze blijven waar ze zijn.
+observations-heading = Geleerd bij gebruik
+observations-what = Wat agents en mensen ontdekten tijdens het gebruik van deze asset, bewaard voor de volgende. Hoe zeker iets is, volgt uit hoeveel er hetzelfde zeiden.
+observations-everywhere = overal
+observations-agree =
+    { $count ->
+        [one] { $count } zei dit
+       *[other] { $count } zeiden dit
+    }
+observations-disagree =
+    { $count ->
+        [one] { $count } zei iets anders
+       *[other] { $count } zeiden iets anders
+    }
+observations-others = ook gezegd: { $values }
+observations-all =
+    { $count ->
+        [one] { $count } observatie
+       *[other] Alle { $count } observaties
+    }
+observations-retract = Intrekken
+observations-retract-title = Terugnemen: het blijft in de lijst, gemarkeerd als ingetrokken, en telt niet meer mee in wat bekend is
+observations-retracted = ingetrokken
+observations-promote = Maak er een veld van
+observations-promote-title = Zet het eigen veld ‘{ $key }’ van de asset hierop
+observations-promoted = { $key } is nu { $value }
+observations-load-failed = Kon het geleerde niet laden: { $error }
+observations-failed = Kon het niet wijzigen: { $error }
+observations-evidence = Bewijs:
+error-observation-key = Een observatie heeft een sleutel nodig, zoals ‘pivot’ of ‘clearance_m’.
+error-observation-value = Een observatie heeft een waarde nodig van hoogstens { $most } tekens als JSON.
+error-observation-not-found = Deze asset heeft geen observatie { $id }.
+news-observations-title = Agents onthouden wat ze leren
+news-observations-body = Als een agent iets ontdekt bij het gebruik van een asset (waar het draaipunt zit, hoeveel ruimte het nodig heeft, dat het tegen een muur moet staan), kan hij het via MCP vastleggen, en de volgende agent ziet het bij de asset. De pagina van elke asset toont ze onder ‘Geleerd bij gebruik’.

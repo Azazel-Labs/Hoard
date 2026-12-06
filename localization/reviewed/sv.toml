@@ -5000,6 +5000,18 @@ translation = "kunde inte nå leverantörens adress för användarinformation"
 source = "Say which claim holds the person's name"
 translation = "Ange vilket claim som innehåller personens namn"
 
+[messages.error-observation-key]
+source = "An observation needs a key, such as “pivot” or “clearance_m”."
+translation = "En observation behöver en nyckel, till exempel ”pivot” eller ”clearance_m”."
+
+[messages.error-observation-not-found]
+source = "There’s no observation { $id } on this asset."
+translation = "Tillgången har ingen observation { $id }."
+
+[messages.error-observation-value]
+source = "An observation needs a value, at most { $most } characters as JSON."
+translation = "En observation behöver ett värde på högst { $most } tecken som JSON."
+
 [messages.error-only-images-resize]
 source = "only images can be resized"
 translation = "bara bilder kan skalas om"
@@ -8536,6 +8548,14 @@ translation = "Rörelsespår på animationer"
 source = "Nothing new to find right now."
 translation = "Inget nytt att upptäcka just nu."
 
+[messages.news-observations-body]
+source = "When an agent finds something out using an asset (where its pivot is, how much room it needs, that it must stand against a wall), it can write it down over MCP, and the next agent sees it with the asset. Each asset’s page lists them under “Learned while using it”."
+translation = "När en agent kommer fram till något när den använder en tillgång (var pivotpunkten är, hur mycket plats den behöver, att den måste stå mot en vägg) kan den skriva ner det via MCP, och nästa agent ser det tillsammans med tillgången. Varje tillgångs sida visar dem under ”Lärt vid användning”."
+
+[messages.news-observations-title]
+source = "Agents remember what they learn"
+translation = "Agenter minns vad de lär sig"
+
 [messages.news-pack-cards-body]
 source = "The packs page shows each pack as a card with a big cover and a bar of what it holds, kind by kind. A pack shows its status only while it isn’t ready, and the filters fit on one row, behind Filters on a phone."
 translation = "Paketsidan visar varje paket som ett kort med ett stort omslag och en stapel över vad det innehåller, sort för sort. Ett paket visar sin status bara medan det inte är klart, och filtren ryms på en rad, bakom Filter på en telefon."
@@ -8729,6 +8749,94 @@ Anslut Epic under Lägg till paket → Fab. Automatiskt hämtar Linux-redigerare
 [messages.news-unreal-epic-install-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
+
+[messages.observations-agree]
+source = """
+{ $count ->
+        [one] { $count } said this
+       *[other] { $count } said this
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } sa detta
+       *[other] { $count } sa detta
+    }"""
+
+[messages.observations-all]
+source = """
+{ $count ->
+        [one] { $count } observation
+       *[other] All { $count } observations
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } observation
+       *[other] Alla { $count } observationer
+    }"""
+
+[messages.observations-disagree]
+source = """
+{ $count ->
+        [one] { $count } said otherwise
+       *[other] { $count } said otherwise
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } sa något annat
+       *[other] { $count } sa något annat
+    }"""
+
+[messages.observations-everywhere]
+source = "everywhere"
+translation = "överallt"
+
+[messages.observations-evidence]
+source = "Evidence:"
+translation = "Belägg:"
+
+[messages.observations-failed]
+source = "Couldn’t change it: { $error }"
+translation = "Kunde inte ändra det: { $error }"
+
+[messages.observations-heading]
+source = "Learned while using it"
+translation = "Lärt vid användning"
+
+[messages.observations-load-failed]
+source = "Couldn’t load what was learned: { $error }"
+translation = "Kunde inte läsa in det som lärts: { $error }"
+
+[messages.observations-others]
+source = "also said: { $values }"
+translation = "också sagt: { $values }"
+
+[messages.observations-promote]
+source = "Make it a field"
+translation = "Gör det till ett fält"
+
+[messages.observations-promote-title]
+source = "Set the asset’s own “{ $key }” field to this"
+translation = "Sätt tillgångens eget fält ”{ $key }” till detta"
+
+[messages.observations-promoted]
+source = "{ $key } is now { $value }"
+translation = "{ $key } är nu { $value }"
+
+[messages.observations-retract]
+source = "Retract"
+translation = "Dra tillbaka"
+
+[messages.observations-retract-title]
+source = "Take it back: it stays listed, marked retracted, and is left out of what’s known"
+translation = "Ta tillbaka det: det står kvar, markerat som tillbakadraget, och räknas inte till det kända"
+
+[messages.observations-retracted]
+source = "retracted"
+translation = "tillbakadraget"
+
+[messages.observations-what]
+source = "What agents and people found out using this asset, kept for the next one. How sure each is comes from how many said the same."
+translation = "Vad agenter och människor har kommit fram till när de använt den här tillgången, sparat till nästa. Hur säkert något är avgörs av hur många som sa samma sak."
 
 [messages.pack-cover-next]
 source = "Next picture"

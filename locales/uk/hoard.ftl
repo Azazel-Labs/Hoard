@@ -4459,3 +4459,36 @@ news-model-fronts-title = Моделі спереду
 news-model-fronts-body = Кнопка над бібліотекою показує кожну модель з боку, заданого як перед, тож повернута не туди одразу помітна.
 news-hoardignore-title = Виключайте файли з пакета
 news-hoardignore-body = Покладіть у теку пакета файл .hoardignore, написаний як .gitignore, і Hoard не додаватиме до бібліотеки перелічені в ньому файли. Самі файли лишаються на місці.
+observations-heading = З’ясовано під час використання
+observations-what = Що агенти й люди з’ясували, використовуючи цей ресурс, збережено для наступних. Наскільки це надійно, видно з того, скільки сказали те саме.
+observations-everywhere = усюди
+observations-agree =
+    { $count ->
+        [one] { $count } сказав так
+       *[other] { $count } сказали так
+    }
+observations-disagree =
+    { $count ->
+        [one] { $count } сказав інакше
+       *[other] { $count } сказали інакше
+    }
+observations-others = також казали: { $values }
+observations-all =
+    { $count ->
+        [one] { $count } спостереження
+       *[other] Усього спостережень: { $count }
+    }
+observations-retract = Відкликати
+observations-retract-title = Відкликати: запис залишиться в списку з позначкою «відкликано» й не враховуватиметься серед відомого
+observations-retracted = відкликано
+observations-promote = Зробити полем
+observations-promote-title = Записати це у власне поле ресурсу «{ $key }»
+observations-promoted = { $key } тепер { $value }
+observations-load-failed = Не вдалося завантажити з’ясоване: { $error }
+observations-failed = Не вдалося змінити: { $error }
+observations-evidence = Підтвердження:
+error-observation-key = Спостереження потребує ключа, наприклад «pivot» або «clearance_m».
+error-observation-value = Спостереження потребує значення — не більше { $most } символів у JSON.
+error-observation-not-found = Цей ресурс не має спостереження { $id }.
+news-observations-title = Агенти пам’ятають, що дізналися
+news-observations-body = Коли агент, використовуючи ресурс, щось з’ясовує (де його опорна точка, скільки потрібно місця, що його слід ставити до стіни), він може записати це через MCP, і наступний агент побачить це разом із ресурсом. Сторінка кожного ресурсу показує їх у розділі «З’ясовано під час використання».

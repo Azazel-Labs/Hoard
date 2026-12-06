@@ -3836,3 +3836,36 @@ news-model-fronts-title = Modelleri önden görün
 news-model-fronts-body = Kütüphanenin üstündeki düğme her modeli ön olarak ayarlanan tarafından gösterir; yanlış yöne bakan hemen göze çarpar.
 news-hoardignore-title = Paketteki dosyaları dışarıda bırakın
 news-hoardignore-body = Bir paketin klasörüne .gitignore gibi yazılmış bir .hoardignore dosyası koyun; Hoard, listelediği dosyaları kütüphaneye almaz. Dosyalar oldukları yerde kalır.
+observations-heading = Kullanırken öğrenilenler
+observations-what = Ajanların ve insanların bu varlığı kullanırken öğrendikleri, bir sonraki için saklanır. Her birinin ne kadar kesin olduğu, kaçının aynı şeyi söylediğinden anlaşılır.
+observations-everywhere = her yerde
+observations-agree =
+    { $count ->
+        [one] { $count } bunu söyledi
+       *[other] { $count } bunu söyledi
+    }
+observations-disagree =
+    { $count ->
+        [one] { $count } başka söyledi
+       *[other] { $count } başka söyledi
+    }
+observations-others = ayrıca söylenen: { $values }
+observations-all =
+    { $count ->
+        [one] { $count } gözlem
+       *[other] Tüm { $count } gözlem
+    }
+observations-retract = Geri çek
+observations-retract-title = Geri al: listede geri çekildi olarak işaretli kalır ve bilinenlere katılmaz
+observations-retracted = geri çekildi
+observations-promote = Alan yap
+observations-promote-title = Varlığın kendi “{ $key }” alanını buna ayarla
+observations-promoted = { $key } artık { $value }
+observations-load-failed = Öğrenilenler yüklenemedi: { $error }
+observations-failed = Değiştirilemedi: { $error }
+observations-evidence = Kanıt:
+error-observation-key = Bir gözlemin “pivot” ya da “clearance_m” gibi bir anahtarı olmalı.
+error-observation-value = Bir gözlemin JSON olarak en fazla { $most } karakterlik bir değeri olmalı.
+error-observation-not-found = Bu varlıkta { $id } gözlemi yok.
+news-observations-title = Ajanlar öğrendiklerini hatırlar
+news-observations-body = Bir ajan bir varlığı kullanırken bir şey öğrendiğinde (pivotunun nerede olduğu, ne kadar yer kapladığı, duvara dayanması gerektiği), bunu MCP üzerinden yazabilir ve bir sonraki ajan bunu varlıkla birlikte görür. Her varlığın sayfası bunları “Kullanırken öğrenilenler” altında listeler.

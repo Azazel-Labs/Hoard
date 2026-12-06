@@ -4067,3 +4067,36 @@ news-model-fronts-title = Modelle von vorn sehen
 news-model-fronts-body = Ein Knopf über der Bibliothek zeigt jedes Modell von der Seite, die als Vorderseite festgelegt ist, sodass eines, das falsch herum steht, auffällt.
 news-hoardignore-title = Dateien aus einem Paket auslassen
 news-hoardignore-body = Lege eine .hoardignore-Datei in den Ordner eines Pakets, geschrieben wie eine .gitignore, und Hoard lässt die darin aufgeführten Dateien aus der Bibliothek weg. Sie bleiben, wo sie sind.
+observations-heading = Beim Verwenden gelernt
+observations-what = Was Agenten und Menschen beim Verwenden dieses Assets herausgefunden haben, aufbewahrt für den nächsten. Wie sicher etwas ist, ergibt sich daraus, wie viele dasselbe gesagt haben.
+observations-everywhere = überall
+observations-agree =
+    { $count ->
+        [one] { $count } sagte das
+       *[other] { $count } sagten das
+    }
+observations-disagree =
+    { $count ->
+        [one] { $count } sagte etwas anderes
+       *[other] { $count } sagten etwas anderes
+    }
+observations-others = außerdem gesagt: { $values }
+observations-all =
+    { $count ->
+        [one] { $count } Beobachtung
+       *[other] Alle { $count } Beobachtungen
+    }
+observations-retract = Zurückziehen
+observations-retract-title = Zurücknehmen: Es bleibt aufgeführt, als zurückgezogen markiert, und zählt nicht mehr zum Bekannten
+observations-retracted = zurückgezogen
+observations-promote = Als Feld übernehmen
+observations-promote-title = Das eigene Feld „{ $key }“ des Assets darauf setzen
+observations-promoted = { $key } ist jetzt { $value }
+observations-load-failed = Gelerntes konnte nicht geladen werden: { $error }
+observations-failed = Konnte nicht geändert werden: { $error }
+observations-evidence = Beleg:
+error-observation-key = Eine Beobachtung braucht einen Schlüssel, etwa „pivot“ oder „clearance_m“.
+error-observation-value = Eine Beobachtung braucht einen Wert, höchstens { $most } Zeichen als JSON.
+error-observation-not-found = Dieses Asset hat keine Beobachtung { $id }.
+news-observations-title = Agenten merken sich, was sie lernen
+news-observations-body = Findet ein Agent beim Verwenden eines Assets etwas heraus (wo sein Pivot liegt, wie viel Platz es braucht, dass es an einer Wand stehen muss), kann er es über MCP festhalten, und der nächste Agent sieht es beim Asset. Die Seite jedes Assets zeigt sie unter „Beim Verwenden gelernt“.

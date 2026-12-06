@@ -45,9 +45,14 @@ fn stamp_suffix() -> String {
 
 /// A piece's path: inside its file, as though the file were a folder (`Props/kit.glb/Chair.glb`).
 fn piece_path(file: &str, piece: &str) -> String {
+    format!("{file}/{}.glb", safe_name(piece))
+}
+
+/// A piece's name as its path holds it: what a path can't hold made `_`, and trimmed.
+fn safe_name(piece: &str) -> String {
     let piece: String =
         piece.chars().map(|c| if "/\\:*?\"<>|".contains(c) || c.is_control() { '_' } else { c }).collect();
-    format!("{file}/{}.glb", piece.trim())
+    piece.trim().to_owned()
 }
 
 fn list<'a>(doc: &'a Map<String, Value>, key: &str) -> &'a [Value] {
@@ -73,10 +78,14 @@ fn draws(nodes: &[Value], n: usize, depth: usize) -> bool {
 }
 
 /// The pieces of a GLB, named as `hoard_render::measured` names them (a name twice gets a number): the wrapper nodes
-/// above them and each piece's top node. None for a file of fewer than two, or more than [`MAX_PIECES`].
+/// above them and each piece's top node. None for a file of fewer than two, or more than [`MAX_PIECES`], and none for
+/// a file with a skin: a character's body, hair and eyes are one thing, posed by one skeleton, not a kit.
 fn pieces(doc: &Map<String, Value>) -> (Vec<usize>, Vec<(String, usize)>) {
     let nodes = list(doc, "nodes");
-    let scene = index(&Value::Object(doc.clone()), "scene").unwrap_or(0);
+    if !list(doc, "skins").is_empty() {
+        return (Vec::new(), Vec::new());
+    }
+    let scene = doc.get("scene").and_then(Value::as_u64).and_then(|i| usize::try_from(i).ok()).unwrap_or(0);
     let mut top: Vec<usize> = list(doc, "scenes")
         .get(scene)
         .and_then(|s| s.get("nodes"))
@@ -101,7 +110,7 @@ fn pieces(doc: &Map<String, Value>) -> (Vec<usize>, Vec<(String, usize)>) {
     if generic.count() * 2 > top.len() {
         return (wrappers, Vec::new());
     }
-    let mut seen: HashMap<String, usize> = HashMap::new();
+    let mut seen: HashSet<String> = HashSet::new();
     let named = top
         .iter()
         .enumerate()
@@ -113,9 +122,15 @@ fn pieces(doc: &Map<String, Value>) -> (Vec<usize>, Vec<(String, usize)>) {
                 .and_then(Value::as_str)
                 .or(mesh_name)
                 .map_or_else(|| format!("object {}", at + 1), str::to_owned);
-            let k = seen.entry(name.to_lowercase()).or_default();
-            *k += 1;
-            (if *k == 1 { name } else { format!("{name} {k}") }, n)
+            // A name twice gets a number, and so do names that only differ by what a path can't hold (`a/b`, `a_b`),
+            // which would otherwise be the same piece's path.
+            let mut named = name.clone();
+            let mut k = 1;
+            while !seen.insert(safe_name(&named).to_lowercase()) {
+                k += 1;
+                named = format!("{name} {k}");
+            }
+            (named, n)
         })
         .collect();
     (wrappers, named)
@@ -264,6 +279,11 @@ fn subset(doc: &Map<String, Value>, bin: &[u8], wrappers: &[usize], top: usize) 
     for &s in &skin_k.old {
         accessors.extend(list(doc, "skins").get(s).and_then(|s| index(s, "inverseBindMatrices")));
     }
+    // A node drawn many times over (`EXT_mesh_gpu_instancing`) keeps where each copy goes.
+    for &n in &node_set {
+        accessors
+            .extend(instancing(&nodes[n]).into_iter().flatten().filter_map(|(_, a)| a.as_u64()).map(|a| a as usize));
+    }
     // Clips go with the piece where they move its nodes, and only those channels.
     let mut animations: Vec<Value> = Vec::new();
     for anim in list(doc, "animations") {
@@ -347,6 +367,19 @@ fn subset(doc: &Map<String, Value>, bin: &[u8], wrappers: &[usize], top: usize) 
         mesh_k.remap(n, "mesh");
         skin_k.remap(n, "skin");
         camera_k.remap(n, "camera");
+        if let Some(e) = n.get_mut("extensions").and_then(Value::as_object_mut) {
+            // Levels of detail name nodes of the whole file, which the piece may not have: it keeps its own mesh.
+            e.remove("MSFT_lod");
+            if let Some(attrs) = e
+                .get_mut("EXT_mesh_gpu_instancing")
+                .and_then(|i| i.get_mut("attributes"))
+                .and_then(Value::as_object_mut)
+            {
+                for a in attrs.values_mut() {
+                    remap_value(a, &accessor_k);
+                }
+            }
+        }
         if let Some(c) = n.get_mut("children").and_then(Value::as_array_mut) {
             *c = c
                 .iter()
@@ -448,6 +481,11 @@ fn subset(doc: &Map<String, Value>, bin: &[u8], wrappers: &[usize], top: usize) 
     crate::webglb::write_glb(&Value::Object(out), &out_bin)
 }
 
+/// The accessors of a node's `EXT_mesh_gpu_instancing`: where each copy of it goes.
+fn instancing(node: &Value) -> Option<&Map<String, Value>> {
+    node.get("extensions")?.get("EXT_mesh_gpu_instancing")?.get("attributes")?.as_object()
+}
+
 fn remap_value(v: &mut Value, k: &Kept) {
     if let Some(n) = v.as_u64().and_then(|i| usize::try_from(i).ok()).and_then(|i| k.new.get(&i)) {
         *v = (*n).into();
@@ -491,11 +529,12 @@ struct Piece {
 type Found = (Vec<File>, HashMap<String, Made>, HashSet<String>);
 
 fn find(c: &rusqlite::Connection, pack_id: &str) -> Result<Found> {
-    // Another format's copy of a file (the FBX beside its GLB) would only make the same pieces again.
+    // Another format's copy of a file (the FBX beside its GLB) would only make the same pieces again. An archived
+    // file is still read, as a file of takes is: its pieces stay with it, to come back when it does.
     let mut stmt = c.prepare(&format!(
         "SELECT a.id, a.path, a.blob_hash, a.category, json_extract(a.meta, '$.pieces_checked') FROM assets a
           WHERE a.pack_id = ?1 AND a.kind = 'model' AND NOT {IS_PIECE} AND NOT {take}
-            AND COALESCE(json_extract(a.meta, '$.nodes'), 2) >= 2 AND a.archived_at IS NULL
+            AND COALESCE(json_extract(a.meta, '$.nodes'), 2) >= 2
             AND NOT EXISTS (SELECT 1 FROM asset_links l WHERE l.to_id = a.id AND l.rel = 'format')
           ORDER BY a.path",
         take = crate::takes::IS_TAKE
@@ -579,10 +618,10 @@ pub(crate) async fn make(state: &AppState, pack_id: &str) -> Result<bool> {
         let split = match split {
             Ok(s) => s,
             Err(e) => {
-                // Its pieces from before stay until it can be read.
+                // Its pieces from before stay until it can be read, and it's tried again next time: a .blend read
+                // before Blender made its GLB, or a full disk, is read once it can be.
                 tracing::info!(path = %f.path, error = %format!("{e:#}"), "couldn't split a file into its pieces");
                 keep.extend(mine.into_iter().cloned());
-                whole.push((f.id.clone(), stamp(&f.blob)));
                 continue;
             }
         };
@@ -645,13 +684,16 @@ fn write(
     gone: &[(String, String)],
 ) -> Result<Vec<(String, i64)>> {
     let now = db::now();
-    let tx = db::transaction(c, "pieces::write")?;
+    // A slice at a time (see `db::Slices`): each piece is written whole, and a pass cut short leaves pieces whose
+    // stamps say to cut the file again.
+    let mut slices = db::Slices::new(c, "pieces::write");
     let mut replaced: Vec<(String, i64)> = Vec::new();
     let size_of = |tx: &rusqlite::Transaction<'_>, hash: &str| -> rusqlite::Result<i64> {
         tx.prepare_cached("SELECT COALESCE((SELECT size FROM blobs WHERE hash = ?1), 0)")?
             .query_row([hash], |r| r.get(0))
     };
     for p in fresh {
+        let tx = slices.tx()?;
         for b in std::iter::once(&p.blob).chain(p.thumb.as_ref()) {
             tx.prepare_cached(
                 "INSERT INTO blobs (hash, size, created_at) VALUES (?1, ?2, ?3) ON CONFLICT (hash) DO NOTHING",
@@ -714,7 +756,7 @@ fn write(
                 .collect::<rusqlite::Result<_>>()?;
             replaced.extend(drawn);
             tx.prepare_cached("DELETE FROM derivatives WHERE asset_id = ?1")?.execute([&id])?;
-            replaced.push((was.clone(), size_of(&tx, &was)?));
+            replaced.push((was.clone(), size_of(tx, &was)?));
         }
         // Its tags are its file's, but for what it alone is.
         tx.prepare_cached("DELETE FROM asset_tags WHERE asset_id = ?1 AND source <> 'human'")?.execute([&id])?;
@@ -725,14 +767,15 @@ fn write(
              ON CONFLICT DO NOTHING",
         )?
         .execute(params![id, p.of])?;
-        db::upsert_tag(&tx, &id, "kind:model", TagSource::Meta, 1.0)?;
-        db::reindex_asset(&tx, &id)?;
+        db::upsert_tag(tx, &id, "kind:model", TagSource::Meta, 1.0)?;
+        db::reindex_asset(tx, &id)?;
     }
     for (id, blob) in gone {
+        let tx = slices.tx()?;
         tx.prepare_cached("DELETE FROM assets WHERE id = ?1")?.execute([id])?;
-        replaced.push((blob.clone(), size_of(&tx, blob)?));
+        replaced.push((blob.clone(), size_of(tx, blob)?));
     }
-    tx.commit()?;
+    slices.commit()?;
     Ok(replaced)
 }
 
@@ -752,7 +795,7 @@ pub(crate) async fn backfill(state: &AppState) {
             "SELECT DISTINCT a.pack_id FROM assets a
               WHERE a.kind = 'model' AND NOT {IS_PIECE} AND COALESCE(json_extract(a.meta, '$.nodes'), 2) >= 2
                 AND json_extract(a.meta, '$.pieces_checked') IS NOT a.blob_hash || ?1
-                AND NOT EXISTS (SELECT 1 FROM assets p WHERE json_extract(p.meta, '$.piece_of') = a.id
+                AND NOT EXISTS (SELECT 1 FROM assets p WHERE json_extract(p.meta, '$.piece_of') = +a.id
                                    AND json_extract(p.meta, '$.piece_from') = a.blob_hash || ?1)
                 AND a.pack_id IN (SELECT id FROM packs WHERE status = 'ready')"
         ))?;
@@ -837,6 +880,47 @@ mod tests {
             json["nodes"][i + 1]["name"] = name.into();
         }
         assert_eq!(split(&crate::webglb::write_glb(&json, &bin).unwrap()).unwrap(), Vec::new());
+    }
+
+    #[test]
+    fn a_skinned_file_is_one_character() {
+        let (mut json, bin) = crate::formats::read_glb(&kit(3)).unwrap();
+        json["skins"] = json!([{ "joints": [1] }]);
+        assert_eq!(split(&crate::webglb::write_glb(&json, &bin).unwrap()).unwrap(), Vec::new());
+    }
+
+    #[test]
+    fn names_a_path_holds_alike_are_numbered() {
+        let (mut json, bin) = crate::formats::read_glb(&kit(3)).unwrap();
+        for (i, name) in ["a/b", "a_b", "A_B"].into_iter().enumerate() {
+            json["nodes"][i + 1]["name"] = name.into();
+        }
+        let pieces = split(&crate::webglb::write_glb(&json, &bin).unwrap()).unwrap();
+        let paths: Vec<String> = pieces.iter().map(|(n, _)| piece_path("kit.glb", n)).collect();
+        assert_eq!(paths, ["kit.glb/a_b.glb", "kit.glb/a_b 2.glb", "kit.glb/A_B 3.glb"]);
+    }
+
+    #[test]
+    fn an_instanced_piece_keeps_where_its_copies_go() {
+        let (mut json, mut bin) = crate::formats::read_glb(&kit(2)).unwrap();
+        // Piece 1's copies' places: one more accessor and view, after the others.
+        let at = bin.len();
+        bin.extend((0..6).flat_map(|i| (i as f32).to_le_bytes()));
+        json["bufferViews"].as_array_mut().unwrap().push(json!({ "buffer": 0, "byteOffset": at, "byteLength": 24 }));
+        json["accessors"]
+            .as_array_mut()
+            .unwrap()
+            .push(json!({ "bufferView": 2, "componentType": 5126, "count": 2, "type": "VEC3" }));
+        json["buffers"][0]["byteLength"] = bin.len().into();
+        json["nodes"][2]["extensions"] =
+            json!({ "EXT_mesh_gpu_instancing": { "attributes": { "TRANSLATION": 2 } }, "MSFT_lod": { "ids": [1] } });
+        let pieces = split(&crate::webglb::write_glb(&json, &bin).unwrap()).unwrap();
+        let (json, bin) = crate::formats::read_glb(&pieces[1].1).unwrap();
+        let ext = &json["nodes"][1]["extensions"];
+        assert_eq!(ext["EXT_mesh_gpu_instancing"]["attributes"]["TRANSLATION"], 1);
+        assert!(ext.get("MSFT_lod").is_none());
+        assert_eq!(json["accessors"].as_array().unwrap().len(), 2);
+        assert_eq!(bin.len(), 36 + 24);
     }
 
     #[test]

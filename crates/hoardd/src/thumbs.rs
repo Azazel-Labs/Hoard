@@ -10,7 +10,8 @@
 //!   drive the library is on.
 //! - **Drawn again** from the asset's file, by analyzing it again: a fix to how its kind is drawn, or bigger or at a
 //!   higher quality, which the stored thumbnail hasn't the detail for. Animations are drawn again by `motion`,
-//!   pieces by `pieces` (cut again from their file), and materials, takes and `.blend` files keep what they have
+//!   pieces by `pieces` (cut again from their file when how models are drawn changes; they're only encoded again
+//!   for a new size or quality), and materials, takes and `.blend` files keep what they have
 //!   (they're drawn otherwise), encoded again.
 //!
 //! What a thumbnail looks like to image search and to search by look is carried over to the one made from it, so the

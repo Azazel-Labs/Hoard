@@ -442,7 +442,7 @@ mod tests {
         // An 8 cm apple (measured from a real model): 0.000258 m³ at 950 kg/m³ is 0.25 kg, lighter than 0.0205 m²
         // of 30 mm walls, so it's weighed whole.
         let apple = json!({ "measured": {
-            "volume_m3": 0.000258, "area_m2": 0.0205, "material_guess": { "material": "produce" }
+            "volume_m3": 0.000_258, "area_m2": 0.0205, "material_guess": { "material": "produce" }
         }});
         let w = &facts(&apple, &none)["weight_kg"];
         assert_eq!(w["value"], 0.25);

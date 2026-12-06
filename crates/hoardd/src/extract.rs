@@ -13,7 +13,8 @@ use std::path::Path;
 
 use anyhow::{Context, Result};
 use hoard_core::{AssetKind, AssetOrigin, PendingPackage, UnrealPackStatus, UnrealStatus};
-use hoard_unreal::convert::{self, Outcome};
+use hoard_unreal::convert::{self, Outcome, TextureSettings};
+use hoard_unreal::graph::Inputs;
 use rusqlite::{Connection, OptionalExtension, Transaction, params};
 use serde::{Deserialize, Serialize};
 use serde_json::json;
@@ -99,6 +100,10 @@ pub(crate) struct Origin {
     /// Which code, at which revision, made the file and how ("hoard-unreal r2: PNG source, red and blue put right").
     /// Empty says only Hoard's version and the method.
     pub(crate) converter: String,
+    /// How Unreal reads a texture's pixels.
+    pub(crate) texture: Option<TextureSettings>,
+    /// What an Unreal material's inputs are fed.
+    pub(crate) material: Option<Inputs>,
 }
 
 /// What [`Origin::converter`] says for a file made by `hoard-unreal` the way `how` says.
@@ -150,17 +155,20 @@ pub(crate) fn replace_asset(
     } else {
         origin.converter.clone()
     };
+    let texture = origin.texture.map(|t| json!(t).to_string());
+    let material = origin.material.as_ref().map(|m| json!(m).to_string());
     // A second conversion adds to the record of the first rather than replacing it.
     let record = |target_id: &str| -> rusqlite::Result<usize> {
         tx.execute(
             "INSERT INTO asset_origin (asset_id, path, ext, blob_hash, orig_hash, class, engine, dependencies, method,
-                                       notes, converter, converted_at)
-             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12)
+                                       notes, converter, converted_at, texture, material)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14)
              ON CONFLICT (asset_id) DO UPDATE SET blob_hash = CASE WHEN ?4 IS NULL THEN NULL ELSE blob_hash END,
                  orig_hash = COALESCE(asset_origin.orig_hash, excluded.orig_hash),
                  method = excluded.method, notes = excluded.notes,
                  converter = COALESCE(asset_origin.converter, 'unrecorded') || '; then ' || excluded.converter,
-                 converted_at = excluded.converted_at",
+                 texture = COALESCE(asset_origin.texture, excluded.texture),
+                 material = COALESCE(asset_origin.material, excluded.material), converted_at = excluded.converted_at",
             params![
                 target_id,
                 orig_path,
@@ -173,7 +181,9 @@ pub(crate) fn replace_asset(
                 origin.method,
                 notes,
                 converter,
-                now
+                now,
+                texture,
+                material
             ],
         )
     };
@@ -227,10 +237,13 @@ pub(crate) fn editor_can_export(class: Option<&str>) -> bool {
     matches!(class, Some("StaticMesh" | "SkeletalMesh" | "AnimSequence" | "Texture2D" | "TextureCube" | "SoundWave"))
 }
 
+/// The largest package read into memory.
+const MAX_READ: u64 = 512 * 1024 * 1024;
+
 /// Convert one package's bytes, off the async runtime.
 fn convert_file(local: &Path) -> (Outcome, Origin) {
     // Inspect large sources by their header; a worker can export them without loading them into Hoard.
-    if std::fs::metadata(local).is_ok_and(|m| m.len() > 512 * 1024 * 1024) {
+    if std::fs::metadata(local).is_ok_and(|m| m.len() > MAX_READ) {
         let pkg = match hoard_unreal::read(local) {
             Ok(pkg) => pkg,
             Err(e) => return (Outcome::Failed(format!("{e:#}")), Origin::default()),
@@ -266,6 +279,8 @@ fn convert_file(local: &Path) -> (Outcome, Origin) {
         method: "native",
         notes: Vec::new(),
         converter: String::new(),
+        texture: convert::texture_settings(&data, &pkg),
+        material: hoard_unreal::graph::material_inputs(&data, &pkg),
     };
     (convert::convert(&data, &pkg), origin)
 }
@@ -536,12 +551,53 @@ pub(crate) struct OriginFacts {
     pub(crate) class: Option<String>,
     pub(crate) engine: Option<String>,
     pub(crate) dependencies: Vec<String>,
+    pub(crate) texture: Option<TextureSettings>,
+}
+
+/// Read the settings of the pack's textures and the wiring of its materials, where they were converted before Hoard kept
+/// those, or by Unreal Editor, from the packages they came from, where those are kept. One that can't be read is marked
+/// so, and not read again.
+pub(crate) fn read_unreal_settings(
+    state: &AppState,
+    rt: &tokio::runtime::Handle,
+    conn: &Connection,
+    pack_id: &str,
+) -> Result<()> {
+    let todo: Vec<(String, String, bool)> = conn
+        .prepare(
+            "SELECT o.asset_id, o.blob_hash, o.class = 'Material' FROM asset_origin o JOIN assets a ON a.id = o.asset_id
+               JOIN blobs b ON b.hash = o.blob_hash
+              WHERE a.pack_id = ?1 AND o.ext = 'uasset' AND b.size <= ?2
+                AND (o.class = 'Texture2D' AND o.texture IS NULL OR o.class = 'Material' AND o.material IS NULL)",
+        )?
+        .query_map(params![pack_id, MAX_READ as i64], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)))?
+        .collect::<rusqlite::Result<_>>()?;
+    for (id, hash, material) in todo {
+        let data = match rt.block_on(state.blobs.read_all(&hash)) {
+            Ok(d) => d,
+            // Its storage may be away: tried again when the pack is next read.
+            Err(e) => {
+                tracing::debug!(asset = %id, error = %format!("{e:#}"), "Unreal settings not read");
+                continue;
+            }
+        };
+        let pkg = hoard_unreal::parse(&data).ok();
+        let (sql, read) = if material {
+            let inputs = pkg.and_then(|pkg| hoard_unreal::graph::material_inputs(&data, &pkg));
+            ("UPDATE asset_origin SET material = ?2 WHERE asset_id = ?1", inputs.map_or(json!(false), |i| json!(i)))
+        } else {
+            let settings = pkg.and_then(|pkg| convert::texture_settings(&data, &pkg));
+            ("UPDATE asset_origin SET texture = ?2 WHERE asset_id = ?1", settings.map_or(json!({}), |s| json!(s)))
+        };
+        conn.prepare_cached(sql)?.execute(params![id, read.to_string()])?;
+    }
+    Ok(())
 }
 
 /// Origins for a pack, keyed by asset id.
 pub(crate) fn pack_origins(conn: &Connection, pack_id: &str) -> Result<HashMap<String, OriginFacts>> {
     let mut stmt = conn.prepare(
-        "SELECT o.asset_id, o.path, o.class, o.engine, o.dependencies FROM asset_origin o
+        "SELECT o.asset_id, o.path, o.class, o.engine, o.dependencies, o.texture FROM asset_origin o
          JOIN assets a ON a.id = o.asset_id WHERE a.pack_id = ?1",
     )?;
     let rows = stmt
@@ -552,6 +608,7 @@ pub(crate) fn pack_origins(conn: &Connection, pack_id: &str) -> Result<HashMap<S
                 class: r.get(2)?,
                 engine: r.get(3)?,
                 dependencies: serde_json::from_str(&deps).unwrap_or_default(),
+                texture: r.get::<_, Option<String>>(5)?.and_then(|t| serde_json::from_str(&t).ok()),
             };
             Ok((r.get::<_, String>(0)?, facts))
         })?
@@ -584,8 +641,13 @@ mod tests {
         )
         .unwrap();
         let made = native_converter("PNG source, red and blue put right");
-        let origin =
-            Origin { class: Some("Texture2D".into()), method: "native", converter: made.clone(), ..Origin::default() };
+        let origin = Origin {
+            class: Some("Texture2D".into()),
+            method: "native",
+            converter: made.clone(),
+            texture: Some(TextureSettings { srgb: false, flip_green: true }),
+            ..Origin::default()
+        };
         let tx = db::transaction(&conn, "extract::where_a_file_came_from_outlives_the_original").unwrap();
         assert!(replace_asset(&tx, "t", &StoredBlob { hash: "png".into(), size: 2 }, "png", &origin, false).unwrap());
         tx.commit().unwrap();
@@ -605,5 +667,7 @@ mod tests {
         assert_eq!(orig.as_deref(), Some("pkg"));
         assert_eq!(by, format!("{made}; then hoard {} rule", env!("CARGO_PKG_VERSION")));
         assert_eq!(path, "T_Jar.uasset");
+        let facts = pack_origins(&conn, "p").unwrap();
+        assert_eq!(facts["t"].texture, Some(TextureSettings { srgb: false, flip_green: true }), "its settings stay");
     }
 }

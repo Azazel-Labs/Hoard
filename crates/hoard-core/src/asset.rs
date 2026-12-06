@@ -263,7 +263,8 @@ pub struct MaterialInfo {
     /// How far its height map reaches, in meters, when the store says.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub displacement: Option<f32>,
-    /// The settings its maps are drawn with, when it was read from an engine's material (a Unity `.mat`).
+    /// The settings its maps are drawn with, when an engine's material gives them (a Unity `.mat`, or the Unreal
+    /// materials using its maps).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub look: Option<MaterialLook>,
     /// On a model's materials: the model's material slots this one goes in (Unity's `.mat` for an FBX's slot).
@@ -272,7 +273,7 @@ pub struct MaterialInfo {
     pub slots: Vec<String>,
 }
 
-/// How a material read from an engine's file draws its maps, in glTF's terms. Anything unset is as a material
+/// How an engine's file says a material draws its maps, in glTF's terms. Anything unset is as a material
 /// made from maps alone draws it.
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize, schemars::JsonSchema)]
 pub struct MaterialLook {
@@ -285,6 +286,18 @@ pub struct MaterialLook {
     /// 0..=1, where there's no roughness map.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub roughness: Option<f32>,
+    /// Multiplied into the roughness map. Can be over 1; what comes of it stops at 1.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub roughness_scale: Option<f32>,
+    /// How much a surface that isn't metal reflects, on Unreal's scale: 0.5 is the usual 4%, 0 none, 1 is 8%.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub specular: Option<f32>,
+    /// Linear RGB of the light coming through it (a leaf, wax), as Unreal's Subsurface shading model draws it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub subsurface: Option<[f32; 3]>,
+    /// How solid it is to that light: 0 glows evenly, 1 only where it faces the light.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub subsurface_opacity: Option<f32>,
     /// Linear RGB light it gives off, multiplied into the emissive map (or the light itself, without one).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub emissive: Option<[f32; 3]>,
@@ -293,6 +306,9 @@ pub struct MaterialLook {
     pub alpha_mode: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub alpha_cutoff: Option<f32>,
+    /// Its back shows too, where it's cut out or see-through.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub double_sided: Option<bool>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub normal_scale: Option<f32>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -322,6 +338,10 @@ pub struct MaterialMap {
     pub height: Option<u32>,
     pub has_thumb: bool,
     pub size: u64,
+    /// Whether the engine it came from reads its values as sRGB, when that's known. Otherwise color and emissive maps
+    /// are sRGB, and the rest are plain numbers.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub srgb: Option<bool>,
 }
 
 /// A format an asset can be converted to on download.

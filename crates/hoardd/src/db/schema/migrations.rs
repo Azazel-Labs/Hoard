@@ -1314,4 +1314,29 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
     // behind it, so a box showed its own inside through its walls. A model's thumbnail a browser drew gives way to
     // the server's drawing, and a browser draws it again when it's next shown.
     "UPDATE assets SET thumb_source = NULL WHERE kind = 'model' AND thumb_source = 'browser';",
+    // 117: how Unreal reads a texture (`texture`: whether it's sRGB, whether its green is turned over) is kept with what
+    // it came from, and materials made of Unreal's textures are drawn by it: normal maps DirectX style, leaves cut out
+    // as the Unreal materials using them say. Textures converted before are read again in the background, which reads
+    // their settings from the packages still kept and redraws the materials that change.
+    "ALTER TABLE asset_origin ADD COLUMN texture TEXT;
+     INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
+       SELECT 'retag', a.pack_id, json_object('assets', json_group_array(a.id), 'then_llm', json('false')),
+              strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
+              strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+       FROM asset_origin o JOIN assets a ON a.id = o.asset_id JOIN packs p ON p.id = a.pack_id
+       WHERE p.status = 'ready' AND p.archived_at IS NULL AND a.archived_at IS NULL AND o.class = 'Texture2D'
+       GROUP BY a.pack_id;",
+    // 118: what an Unreal material's inputs are fed (`material`: its maps, and the numbers they're multiplied by) is kept
+    // with what it came from, and the texture sets it uses are drawn by it: how rough, how shiny, what glows and what
+    // light comes through. Materials converted before are read again in the background, from the packages still kept,
+    // unless the step above has queued their pack already.
+    "ALTER TABLE asset_origin ADD COLUMN material TEXT;
+     INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
+       SELECT 'retag', a.pack_id, json_object('assets', json_group_array(a.id), 'then_llm', json('false')),
+              strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
+              strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+       FROM asset_origin o JOIN assets a ON a.id = o.asset_id JOIN packs p ON p.id = a.pack_id
+       WHERE p.status = 'ready' AND p.archived_at IS NULL AND a.archived_at IS NULL AND o.class = 'Material'
+         AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.pack_id = a.pack_id AND j.kind = 'retag' AND j.status = 'queued')
+       GROUP BY a.pack_id;",
 ];

@@ -128,6 +128,10 @@ fn carry_origin(item: &mut Item, o: &crate::extract::OriginFacts) {
     if let Some(engine) = &o.engine {
         m.entry("ue_engine").or_insert_with(|| serde_json::json!(engine));
     }
+    if let Some(t) = o.texture {
+        m.insert("ue_srgb".into(), serde_json::json!(t.srgb));
+        m.insert("ue_flip_green".into(), serde_json::json!(t.flip_green));
+    }
     if !o.dependencies.is_empty() {
         m.entry("ue_dependencies").or_insert_with(|| serde_json::json!(o.dependencies));
         item.refs
@@ -548,6 +552,7 @@ pub(crate) fn retag_pack(state: &AppState, rt: &Handle, pack_id: &str, only: Opt
         params![pack_id, todo.len() as i64],
     )?;
 
+    crate::extract::read_unreal_settings(state, rt, &conn, pack_id)?;
     let origins = crate::extract::pack_origins(&conn, pack_id)?;
     // The license comes first, from just the license files: every file's tags carry it.
     let license =

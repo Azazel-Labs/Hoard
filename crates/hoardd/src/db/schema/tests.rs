@@ -1050,3 +1050,65 @@ fn models_hoard_reads_now_are_analyzed_again() {
     assert_eq!(assets, ["avatar", "ship"]);
     assert_eq!(payload["then_llm"], serde_json::json!(false));
 }
+
+/// Textures converted from Unreal packages are read again, for the settings Hoard now keeps.
+#[test]
+fn unreal_textures_are_read_again_for_their_settings() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut conn = baseline_db(dir.path());
+    let step = MIGRATIONS.iter().position(|m| m.contains("asset_origin ADD COLUMN texture")).unwrap();
+    migrate(&mut conn, &dir.path().join("backups"), &MIGRATIONS[..step]).unwrap();
+    conn.execute_batch(
+        "INSERT INTO blobs (hash, size, created_at) VALUES ('h', 1, 'x');
+         INSERT INTO assets (id, pack_id, blob_hash, path, name, ext, kind, created_at, updated_at) VALUES
+           ('leaf', 'p1', 'h', 'T_Leaf.png', 'leaf', 'png', 'texture', 'x', 'x'),
+           ('wind', 'p1', 'h', 'S_Wind.wav', 'wind', 'wav', 'audio', 'x', 'x'),
+           ('photo', 'p1', 'h', 'photo.png', 'photo', 'png', 'texture', 'x', 'x');
+         INSERT INTO asset_origin (asset_id, path, ext, blob_hash, class, method, converted_at) VALUES
+           ('leaf', 'T_Leaf.uasset', 'uasset', 'h', 'Texture2D', 'native', 'x'),
+           ('wind', 'S_Wind.uasset', 'uasset', 'h', 'SoundWave', 'native', 'x');",
+    )
+    .unwrap();
+    migrate(&mut conn, &dir.path().join("backups"), &MIGRATIONS[..=step]).unwrap();
+    let payload: String = conn
+        .query_row(
+            "SELECT json_extract(payload, '$.assets') FROM jobs WHERE kind = 'retag' AND pack_id = 'p1'",
+            [],
+            |r| r.get(0),
+        )
+        .unwrap();
+    assert_eq!(payload, r#"["leaf"]"#);
+}
+
+/// Unreal materials are read again for what their inputs are fed, once a pack.
+#[test]
+fn unreal_materials_are_read_again_for_their_wiring() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut conn = baseline_db(dir.path());
+    let step = MIGRATIONS.iter().position(|m| m.contains("asset_origin ADD COLUMN material")).unwrap();
+    migrate(&mut conn, &dir.path().join("backups"), &MIGRATIONS[..step]).unwrap();
+    conn.execute_batch(
+        "INSERT INTO packs (id, name, status, created_at) VALUES ('p2', 'Queued', 'ready', 'x');
+         INSERT INTO blobs (hash, size, created_at) VALUES ('h', 1, 'x');
+         INSERT INTO assets (id, pack_id, blob_hash, path, name, ext, kind, created_at, updated_at) VALUES
+           ('leaf', 'p1', 'h', 'M_Leaf.json', 'leaf', 'json', 'material', 'x', 'x'),
+           ('tex', 'p1', 'h', 'T_Leaf.png', 'tex', 'png', 'texture', 'x', 'x'),
+           ('rock', 'p2', 'h', 'M_Rock.json', 'rock', 'json', 'material', 'x', 'x');
+         INSERT INTO asset_origin (asset_id, path, ext, blob_hash, class, method, converted_at) VALUES
+           ('leaf', 'M_Leaf.uasset', 'uasset', 'h', 'Material', 'native', 'x'),
+           ('tex', 'T_Leaf.uasset', 'uasset', 'h', 'Texture2D', 'native', 'x'),
+           ('rock', 'M_Rock.uasset', 'uasset', 'h', 'Material', 'native', 'x');
+         DELETE FROM jobs;
+         INSERT INTO jobs (kind, pack_id, run_after, created_at, updated_at) VALUES ('retag', 'p2', 'x', 'x', 'x');",
+    )
+    .unwrap();
+    migrate(&mut conn, &dir.path().join("backups"), &MIGRATIONS[..=step]).unwrap();
+    let jobs: Vec<String> = conn
+        .prepare("SELECT pack_id || ' ' || COALESCE(json_extract(payload, '$.assets'), '-') FROM jobs ORDER BY pack_id")
+        .unwrap()
+        .query_map([], |r| r.get(0))
+        .unwrap()
+        .collect::<rusqlite::Result<_>>()
+        .unwrap();
+    assert_eq!(jobs, [r#"p1 ["leaf"]"#, "p2 -"]);
+}

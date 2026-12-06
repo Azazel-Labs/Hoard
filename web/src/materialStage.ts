@@ -11,6 +11,9 @@ import type { Background } from './modelStage'
 export type Shape = 'sphere' | 'cube' | 'plane'
 export const SHAPES: Shape[] = ['sphere', 'cube', 'plane']
 
+/** About how much light the studio room throws on a surface, averaged over all directions. */
+const ENV_LIGHT = 0.4
+
 export class MaterialStage {
   readonly host: HTMLElement
   private renderer: THREE.WebGPURenderer | null = null
@@ -20,7 +23,7 @@ export class MaterialStage {
   private hemi = new THREE.HemisphereLight(0xdfe8ff, 0x3a3226, 1)
   private key = new THREE.DirectionalLight(0xffffff, 2)
   private envMap: THREE.Texture | null = null
-  private material = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, metalness: 0 })
+  private material = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 1, metalness: 0 })
   private mesh: THREE.Mesh | null = null
   private shape: Shape = 'sphere'
   private set: MapSet | null = null
@@ -114,7 +117,7 @@ export class MaterialStage {
   }
 
   private applyMaps() {
-    const m = this.material as THREE.MeshStandardMaterial & Record<string, unknown>
+    const m = this.material as THREE.MeshPhysicalMaterial & Record<string, unknown>
     const set = this.set
     let changed = false
     for (const slot of Object.keys(SLOT_PROP) as Slot[]) {
@@ -148,16 +151,29 @@ export class MaterialStage {
     const [r, g, b, a] = look?.base_color ?? [1, 1, 1, 1]
     m.color.setRGB(r, g, b, THREE.LinearSRGBColorSpace)
     // With no roughness map a plain surface reads best a little rough; with no metal map, not metal.
-    m.roughness = m.roughnessMap ? 1 : (look?.roughness ?? 0.6)
+    m.roughness = m.roughnessMap ? (look?.roughness_scale ?? 1) : (look?.roughness ?? 0.6)
     m.metalness = m.metalnessMap ? 1 : (look?.metallic ?? 0)
     if (look?.emissive) m.emissive.setRGB(...look.emissive, THREE.LinearSRGBColorSpace)
     else m.emissive.set(m.emissiveMap ? 0xffffff : 0x000000)
+    // Light through a leaf reaches every side of it about evenly, so it's drawn as a glow as bright as the lights are.
+    if (look?.subsurface && !m.emissiveMap) {
+      const [x, y, z] = look.subsurface
+      const k = this.key.intensity / (2 * Math.PI) + (this.hemi.intensity * 0.45) / Math.PI + (this.envOn ? ENV_LIGHT : 0)
+      m.emissive.add(new THREE.Color().setRGB(x * k, y * k, z * k, THREE.LinearSRGBColorSpace))
+    }
+    // Half is the usual 4%: less dims the reflection, more is a denser surface.
+    const spec = look?.specular ?? 0.5
+    m.specularIntensity = Math.min(1, spec * 2)
+    const f = Math.sqrt(0.08 * Math.max(0.5, spec))
+    m.ior = (1 + f) / (1 - f)
     const blend = look?.alpha_mode === 'blend'
     if (m.transparent !== blend) changed = true
     m.transparent = blend
     m.opacity = blend ? a : 1
     m.alphaTest = look?.alpha_mode === 'mask' ? (look.alpha_cutoff ?? 0.5) : m.alphaMap ? 0.5 : 0
-    m.side = m.alphaMap || this.shape === 'plane' ? THREE.DoubleSide : THREE.FrontSide
+    const side = m.alphaMap || look?.double_sided || this.shape === 'plane' ? THREE.DoubleSide : THREE.FrontSide
+    if (m.side !== side) changed = true
+    m.side = side
     if (changed) m.needsUpdate = true
     if (this.paused) this.renderOnce()
   }
@@ -211,6 +227,7 @@ export class MaterialStage {
     this.scene.environment = on ? this.envMap : null
     if (!on && this.scene.background === this.envMap) this.scene.background = null
     this.applyLights()
+    this.applyMaps()
     this.material.needsUpdate = true
   }
 

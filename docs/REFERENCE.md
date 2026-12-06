@@ -352,6 +352,17 @@ An FBX, OBJ or 3DS model's material slots wear the Unity materials named after t
 `Crate.fbx`; the nearest one when several share a name), or the ones its `.meta` puts in them, each slot drawn in its
 own in the thumbnail and the 3D viewer.
 
+Textures converted from Unreal packages are drawn as Unreal reads them. Their normal maps are DirectX style (OpenGL
+where the texture has Flip Green Channel on), unless the name says which. Each map is read as sRGB or not as its own
+setting says. Where every Unreal material using a set's color map is masked or translucent, the set is cut out or
+see-through by its opacity map or its color map's alpha. Those materials' own numbers are used too, as their nodes are
+wired: a roughness map times a parameter, Specular, a glow's color, how often the color map repeats and the light a
+Subsurface Color lets through. Only textures, constants, parameters, multiplying and simple blends are followed; an input
+made any other way is drawn from its map alone, as is one whose materials disagree. Textures whose names don't make them
+a set (`WaterTexture`, `WaterTexture_Normal`) are one when an Unreal material is wired to them, named after that
+material, and a set found by name also gets any kind of map it lacks that all its materials use. The converted image's
+pixels stay as they were imported.
+
 An OBJ's `.mtl` colors with no maps (as SketchUp exports them) become swatches too, worn by the OBJs whose `.mtl` names
 them. The same name and color in several `.mtl` files of a folder is one swatch. The `.mtl` itself shows its materials
 side by side as its thumbnail.

@@ -67,9 +67,23 @@ interface Want {
   track?: (name: string) => (ok: boolean) => void
 }
 
+/** Whether a map's values are sRGB: as the engine it came from reads them, else color maps are and data maps aren't.
+ *  A normal map never is. */
+function isSrgb(map: MaterialMap, role: MapRole): boolean {
+  if (role === 'normal' || role === 'normal_dx') return false
+  return map.srgb ?? (role === 'base_color' || role === 'emissive')
+}
+
+/** An sRGB byte as a linear one. */
+const toLinear = (v: number) => {
+  const c = v / 255
+  return Math.round(255 * (c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4)))
+}
+
 /** Decode a map for one slot. Color maps keep their color profile; data maps are read as raw numbers. */
-async function decode(blob: Blob, role: MapRole, want: Want): Promise<THREE.Texture> {
-  const color = role === 'base_color' || role === 'emissive'
+async function decode(blob: Blob, map: MaterialMap, role: MapRole, want: Want): Promise<THREE.Texture> {
+  let srgb = isSrgb(map, role)
+  const color = srgb && (role === 'base_color' || role === 'emissive')
   const bitmap = await createImageBitmap(blob, {
     imageOrientation: want.flipY ? 'flipY' : 'from-image',
     premultiplyAlpha: 'none',
@@ -84,6 +98,12 @@ async function decode(blob: Blob, role: MapRole, want: Want): Promise<THREE.Text
     bitmap.close()
     const img = ctx.getImageData(0, 0, canvas.width, canvas.height)
     const d = img.data
+    if (srgb) {
+      // Made linear here, so what's worked out below is too.
+      const lut = Uint8Array.from({ length: 256 }, (_, v) => toLinear(v))
+      for (let i = 0; i < d.length; i++) if (i % 4 !== 3) d[i] = lut[d[i]]
+      srgb = false
+    }
     if (repack) {
       const [r, g, b] = repack
       for (let i = 0; i < d.length; i += 4) {
@@ -106,7 +126,7 @@ async function decode(blob: Blob, role: MapRole, want: Want): Promise<THREE.Text
   }
   // The bitmap is already the right way up.
   tex.flipY = false
-  tex.colorSpace = color ? THREE.SRGBColorSpace : THREE.NoColorSpace
+  tex.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace
   tex.wrapS = tex.wrapT = THREE.RepeatWrapping
   tex.anisotropy = 8
   tex.generateMipmaps = true
@@ -172,7 +192,7 @@ export function loadMaps(
       const end = isFull ? want.track?.(j.map.name) : undefined
       let ok = false
       try {
-        const tex = await decode(await fetchImage(url, abort.signal), j.role, want)
+        const tex = await decode(await fetchImage(url, abort.signal), j.map, j.role, want)
         if (abort.signal.aborted || (!isFull && done.has(key))) {
           tex.dispose()
           return

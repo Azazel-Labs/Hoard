@@ -17,7 +17,7 @@ use crate::{AppState, db};
 /// what's drawn changes.
 const KIND: &str = "as:turntable.1";
 /// The same for a material's sphere.
-const SPHERE_KIND: &str = "as:turntable-sphere.1";
+const SPHERE_KIND: &str = "as:turntable-sphere.3";
 
 /// A model turning once (WebP): [`hoard_render::turntable::FRAMES`] square frames, [`hoard_render::turntable::ACROSS`]
 /// to a row, from its thumbnail's view round to the left; or a material's sphere turning the same way. Checked with
@@ -72,7 +72,7 @@ async fn draw(state: &AppState, id: &str, front: &str, kind: &str) -> ApiResult<
     keep(state, id, kind, bytes, "api::turntable::draw").await
 }
 
-/// Draw material `id`'s sphere turning, from its maps' thumbnails, and keep it as `kind`.
+/// Draw material `id`'s sphere turning, from its maps, and keep it as `kind`.
 async fn draw_sphere(state: &AppState, id: &str, kind: &str) -> ApiResult<String> {
     let _slot = SLOTS.acquire().await.map_err(anyhow::Error::from)?;
     let id2 = id.to_owned();
@@ -83,19 +83,27 @@ async fn draw_sphere(state: &AppState, id: &str, kind: &str) -> ApiResult<String
             .and_then(|m| serde_json::from_value::<hoard_core::MaterialLook>(m["look"].clone()).ok());
         // Each role's largest map first, as the thumbnail takes them.
         let mut stmt = c.prepare(
-            "SELECT m.role, a.thumb_hash FROM material_maps m JOIN assets a ON a.id = m.texture_id
+            "SELECT m.role, a.thumb_hash, json_extract(a.meta, '$.ue_srgb'), a.blob_hash, a.ext,
+                    MAX(COALESCE(json_extract(a.meta, '$.width'), 0), COALESCE(json_extract(a.meta, '$.height'), 0))
+               FROM material_maps m JOIN assets a ON a.id = m.texture_id
               WHERE m.material_id = ?1 AND a.thumb_hash IS NOT NULL
               ORDER BY m.role, json_extract(a.meta, '$.width') DESC",
         )?;
         let maps = stmt
-            .query_map([&id2], |r| Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?)))?
+            .query_map([&id2], |r| {
+                let role: String = r.get(0)?;
+                let px = r.get::<_, i64>(5)?.try_into().ok().filter(|&px: &u32| px > 0);
+                let whole = crate::materials::Role::parse(&role)
+                    .is_some_and(|k| crate::materials::reads_whole(k, &r.get::<_, String>(4).unwrap_or_default(), px));
+                Ok((role, r.get::<_, String>(if whole { 3 } else { 1 })?, r.get::<_, Option<bool>>(2)?))
+            })?
             .collect::<rusqlite::Result<Vec<_>>>()?;
         Ok((look, maps))
     })
     .await?;
     let mut read = Vec::new();
-    for (role, hash) in maps {
-        read.push((role, state.blobs.read_all(&hash).await?.to_vec()));
+    for (role, hash, srgb) in maps {
+        read.push((role, state.blobs.read_all(&hash).await?.to_vec(), srgb));
     }
     let cell = crate::analyze::thumb_size();
     let drawn =

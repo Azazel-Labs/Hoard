@@ -133,9 +133,18 @@ export interface MaterialLook {
   base_color?: [number, number, number, number]
   metallic?: number
   roughness?: number
+  /** Multiplied into the roughness map; can be over 1. */
+  roughness_scale?: number
+  /** How much a surface that isn't metal reflects, on Unreal's scale: 0.5 is the usual 4%. */
+  specular?: number
+  /** Light coming through it (a leaf), and how solid it is to it: 0 glows evenly, 1 only where it faces the light. */
+  subsurface?: [number, number, number]
+  subsurface_opacity?: number
   emissive?: [number, number, number]
   alpha_mode?: 'mask' | 'blend'
   alpha_cutoff?: number
+  /** Its back shows too, where it's cut out or see-through. */
+  double_sided?: boolean
   normal_scale?: number
   occlusion_strength?: number
   uv_scale?: [number, number]
@@ -160,6 +169,8 @@ export interface MaterialMap {
   height: number | null
   has_thumb: boolean
   size: number
+  /** Whether the engine it came from reads its values as sRGB, when known; else color and emissive maps are. */
+  srgb?: boolean
 }
 
 export interface Swatch { hex: string; share: number }

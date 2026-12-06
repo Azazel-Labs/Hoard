@@ -347,7 +347,7 @@ fn root(parent: &mut [usize], mut i: usize) -> usize {
     i
 }
 
-/// Spots grouped into surfaces (neighbouring cells at nearly the same height), each measured.
+/// Spots grouped into surfaces (neighboring cells at nearly the same height), each measured.
 fn surfaces(spots: &[Spot], grid: &Grid, floor: f32, from_hoard: Mat3) -> Vec<Surface> {
     use std::collections::HashMap;
     let mut at: HashMap<(usize, usize), Vec<usize>> = HashMap::new();
@@ -548,7 +548,7 @@ fn contact(tris: &[[Vec3; 3]], grid: &Grid, floor: f32, height: f32) -> Vec<Rect
             }
         }
     }
-    // Groups of marked cells, a cell's eight neighbours and the ones beyond them counting as touching (a leg's
+    // Groups of marked cells, a cell's eight neighbors and the ones beyond them counting as touching (a leg's
     // ring of vertices marks cells with gaps between them).
     let mut group = vec![usize::MAX; marked.len()];
     let mut rects: Vec<Rect> = Vec::new();

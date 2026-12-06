@@ -8584,6 +8584,14 @@ translation = """
        *[other] { $count } nyheter här
     }"""
 
+[messages.news-placement-body]
+source = "Hoard works out a model’s footprint and the flat places that could hold smaller things (their height, usable size and the room above) for agents laying out scenes, over MCP with get_placement and on a model’s page under Placement. Agents correct it, and write down how much room a model needs, as observations."
+translation = "Hoard räknar ut en modells fotavtryck och de plana ställen som kan bära mindre saker (höjd, användbar storlek och platsen ovanför) för agenter som bygger scener, över MCP med get_placement och på modellens sida under Placering. Agenter rättar det och skriver ner hur mycket plats en modell behöver, som observationer."
+
+[messages.news-placement-title]
+source = "What a model stands on, and what stands on it"
+translation = "Vad en modell står på, och vad som står på den"
+
 [messages.news-point-out]
 source = "Point out new things again"
 translation = "Markera nya saker igen"
@@ -9860,6 +9868,90 @@ translation = "utseende färg appearance color"
 [messages.palette-title]
 source = "Command palette"
 translation = "Kommandopalett"
+
+[messages.placement-clear-above]
+source = "{ $height } clear above"
+translation = "{ $height } fritt ovanför"
+
+[messages.placement-clearance]
+source = "Room needed"
+translation = "Plats som behövs"
+
+[messages.placement-contact]
+source = "places touching the floor: { $count }"
+translation = "ställen som rör golvet: { $count }"
+
+[messages.placement-corrected]
+source = "corrected"
+translation = "rättad"
+
+[messages.placement-failed]
+source = "Couldn’t work out where it stands: { $error }"
+translation = "Kunde inte räkna ut var den står: { $error }"
+
+[messages.placement-footprint]
+source = "Footprint"
+translation = "Fotavtryck"
+
+[messages.placement-heading]
+source = "Placement"
+translation = "Placering"
+
+[messages.placement-none]
+source = "No flat place facing up."
+translation = "Inget plant ställe som vänder uppåt."
+
+[messages.placement-not-usable]
+source = "can’t hold anything"
+translation = "kan inte bära något"
+
+[messages.placement-open-above]
+source = "open above"
+translation = "öppen ovanför"
+
+[messages.placement-pivot]
+source = "its origin is { $height } above its lowest point"
+translation = "origo ligger { $height } över den lägsta punkten"
+
+[messages.placement-side-back]
+source = "back"
+translation = "bak"
+
+[messages.placement-side-front]
+source = "front"
+translation = "fram"
+
+[messages.placement-side-left]
+source = "left"
+translation = "vänster"
+
+[messages.placement-side-right]
+source = "right"
+translation = "höger"
+
+[messages.placement-side-top]
+source = "above"
+translation = "ovanför"
+
+[messages.placement-surface-height]
+source = "{ $height } up"
+translation = "{ $height } upp"
+
+[messages.placement-surface-size]
+source = "{ $width } × { $depth }"
+translation = "{ $width } × { $depth }"
+
+[messages.placement-surfaces]
+source = "Surfaces that could hold things"
+translation = "Ytor som kan bära saker"
+
+[messages.placement-what]
+source = "Where it stands and what can stand on it, worked out from its shape for agents laying out scenes. They correct it, and write down how much room it needs, as observations."
+translation = "Var den står och vad som kan stå på den, uträknat från formen för agenter som bygger scener. De rättar det och skriver ner hur mycket plats den behöver, som observationer."
+
+[messages.placement-working]
+source = "Working it out…"
+translation = "Räknar ut…"
 
 [messages.profiler]
 source = "Profiler"

@@ -8607,6 +8607,14 @@ translation = """
        *[other] { $count } uutta asiaa täällä
     }"""
 
+[messages.news-placement-body]
+source = "Hoard works out a model’s footprint and the flat places that could hold smaller things (their height, usable size and the room above) for agents laying out scenes, over MCP with get_placement and on a model’s page under Placement. Agents correct it, and write down how much room a model needs, as observations."
+translation = "Hoard laskee mallin pohjan alan ja tasaiset kohdat, joille pienempiä esineitä voi laskea (niiden korkeuden, käyttökelpoisen koon ja tilan yläpuolella), kohtauksia rakentaville agenteille: MCP:n kautta get_placement-työkalulla ja mallin sivulla kohdassa Sijoittelu. Agentit korjaavat sitä ja kirjaavat, paljonko tilaa malli tarvitsee, havaintoina."
+
+[messages.news-placement-title]
+source = "What a model stands on, and what stands on it"
+translation = "Mihin malli asettuu ja mitä sen päälle mahtuu"
+
 [messages.news-point-out]
 source = "Point out new things again"
 translation = "Huomauta taas uusista asioista"
@@ -9902,6 +9910,90 @@ translation = "ulkoasu väri appearance color"
 [messages.palette-title]
 source = "Command palette"
 translation = "Komentopaletti"
+
+[messages.placement-clear-above]
+source = "{ $height } clear above"
+translation = "{ $height } vapaata yläpuolella"
+
+[messages.placement-clearance]
+source = "Room needed"
+translation = "Tarvittava tila"
+
+[messages.placement-contact]
+source = "places touching the floor: { $count }"
+translation = "lattiakosketuksia: { $count }"
+
+[messages.placement-corrected]
+source = "corrected"
+translation = "korjattu"
+
+[messages.placement-failed]
+source = "Couldn’t work out where it stands: { $error }"
+translation = "Ei voitu laskea, miten se asettuu: { $error }"
+
+[messages.placement-footprint]
+source = "Footprint"
+translation = "Pohjan ala"
+
+[messages.placement-heading]
+source = "Placement"
+translation = "Sijoittelu"
+
+[messages.placement-none]
+source = "No flat place facing up."
+translation = "Ei tasaista ylöspäin osoittavaa kohtaa."
+
+[messages.placement-not-usable]
+source = "can’t hold anything"
+translation = "ei kanna mitään"
+
+[messages.placement-open-above]
+source = "open above"
+translation = "avoin yläpuolelta"
+
+[messages.placement-pivot]
+source = "its origin is { $height } above its lowest point"
+translation = "sen origo on { $height } alimman kohdan yläpuolella"
+
+[messages.placement-side-back]
+source = "back"
+translation = "takana"
+
+[messages.placement-side-front]
+source = "front"
+translation = "edessä"
+
+[messages.placement-side-left]
+source = "left"
+translation = "vasemmalla"
+
+[messages.placement-side-right]
+source = "right"
+translation = "oikealla"
+
+[messages.placement-side-top]
+source = "above"
+translation = "yläpuolella"
+
+[messages.placement-surface-height]
+source = "{ $height } up"
+translation = "{ $height } korkeudella"
+
+[messages.placement-surface-size]
+source = "{ $width } × { $depth }"
+translation = "{ $width } × { $depth }"
+
+[messages.placement-surfaces]
+source = "Surfaces that could hold things"
+translation = "Pinnat, joille voi laskea tavaraa"
+
+[messages.placement-what]
+source = "Where it stands and what can stand on it, worked out from its shape for agents laying out scenes. They correct it, and write down how much room it needs, as observations."
+translation = "Mihin se asettuu ja mitä sen päälle voi laittaa, laskettu sen muodosta kohtauksia rakentaville agenteille. He korjaavat sitä ja kirjaavat, paljonko tilaa se tarvitsee, havaintoina."
+
+[messages.placement-working]
+source = "Working it out…"
+translation = "Lasketaan…"
 
 [messages.profiler]
 source = "Profiler"

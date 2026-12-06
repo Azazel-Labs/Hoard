@@ -8710,6 +8710,14 @@ translation = """
        *[other] { $count } de noutăți aici
     }"""
 
+[messages.news-placement-body]
+source = "Hoard works out a model’s footprint and the flat places that could hold smaller things (their height, usable size and the room above) for agents laying out scenes, over MCP with get_placement and on a model’s page under Placement. Agents correct it, and write down how much room a model needs, as observations."
+translation = "Hoard calculează amprenta la sol a unui model și locurile plate care ar putea ține lucruri mai mici (înălțimea, dimensiunea utilă și spațiul de deasupra) pentru agenții care compun scene, prin MCP cu get_placement și pe pagina modelului la Amplasare. Agenții îl corectează și notează cât spațiu îi trebuie unui model, ca observații."
+
+[messages.news-placement-title]
+source = "What a model stands on, and what stands on it"
+translation = "Pe ce stă un model și ce stă pe el"
+
 [messages.news-point-out]
 source = "Point out new things again"
 translation = "Semnalați din nou noutățile"
@@ -10014,6 +10022,90 @@ translation = "aspect culoare appearance color"
 [messages.palette-title]
 source = "Command palette"
 translation = "Paleta de comenzi"
+
+[messages.placement-clear-above]
+source = "{ $height } clear above"
+translation = "{ $height } liber deasupra"
+
+[messages.placement-clearance]
+source = "Room needed"
+translation = "Spațiu necesar"
+
+[messages.placement-contact]
+source = "places touching the floor: { $count }"
+translation = "puncte de contact cu podeaua: { $count }"
+
+[messages.placement-corrected]
+source = "corrected"
+translation = "corectată"
+
+[messages.placement-failed]
+source = "Couldn’t work out where it stands: { $error }"
+translation = "Nu s-a putut calcula cum stă: { $error }"
+
+[messages.placement-footprint]
+source = "Footprint"
+translation = "Amprentă la sol"
+
+[messages.placement-heading]
+source = "Placement"
+translation = "Amplasare"
+
+[messages.placement-none]
+source = "No flat place facing up."
+translation = "Niciun loc plat orientat în sus."
+
+[messages.placement-not-usable]
+source = "can’t hold anything"
+translation = "nu poate ține nimic"
+
+[messages.placement-open-above]
+source = "open above"
+translation = "liberă deasupra"
+
+[messages.placement-pivot]
+source = "its origin is { $height } above its lowest point"
+translation = "originea sa este la { $height } deasupra celui mai jos punct"
+
+[messages.placement-side-back]
+source = "back"
+translation = "spate"
+
+[messages.placement-side-front]
+source = "front"
+translation = "față"
+
+[messages.placement-side-left]
+source = "left"
+translation = "stânga"
+
+[messages.placement-side-right]
+source = "right"
+translation = "dreapta"
+
+[messages.placement-side-top]
+source = "above"
+translation = "deasupra"
+
+[messages.placement-surface-height]
+source = "{ $height } up"
+translation = "la { $height } înălțime"
+
+[messages.placement-surface-size]
+source = "{ $width } × { $depth }"
+translation = "{ $width } × { $depth }"
+
+[messages.placement-surfaces]
+source = "Surfaces that could hold things"
+translation = "Suprafețe care pot ține lucruri"
+
+[messages.placement-what]
+source = "Where it stands and what can stand on it, worked out from its shape for agents laying out scenes. They correct it, and write down how much room it needs, as observations."
+translation = "Pe ce stă și ce se poate pune pe el, dedus din forma sa pentru agenții care compun scene. Ei îl corectează și notează cât spațiu îi trebuie, ca observații."
+
+[messages.placement-working]
+source = "Working it out…"
+translation = "Se calculează…"
 
 [messages.profiler]
 source = "Profiler"

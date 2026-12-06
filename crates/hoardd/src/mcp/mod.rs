@@ -287,7 +287,28 @@ async fn learned(state: &AppState, id: &str, scope: Option<String>) -> Result<Op
     Ok((!observed.is_empty()).then(|| json!(crate::observations::summarize(&observed))))
 }
 
-/// `list_observation_keys`, `list_observations` and `add_observation`: what was learned using an asset.
+/// `get_asset`'s answer `v`, with the model's placement added when `include_placement` asks for it. A help, not the
+/// point: the asset still comes back, saying why there's no placement.
+async fn with_placement(state: &AppState, a: &hoard_core::Asset, args: &Value, mut v: Value) -> Value {
+    if a.kind != hoard_core::AssetKind::Model || args.get("include_placement").and_then(Value::as_bool) != Some(true) {
+        return v;
+    }
+    v["placement"] = placed(state, &a.id, str_arg(args, "scope")).await.unwrap_or_else(|e| match e {
+        ToolError::Failed(why) => json!({ "error": why }),
+        ToolError::Unknown => json!({ "error": "no placement" }),
+    });
+    v
+}
+
+/// Model `id`'s placement (see `api::placement`), for `get_placement` and `get_asset`'s `include_placement`.
+async fn placed(state: &AppState, id: &str, scope: Option<String>) -> Result<Value, ToolError> {
+    crate::api::placement::placement(state, id, scope.as_deref())
+        .await
+        .map_err(|e| ToolError::Failed(format!("{:#}", e.err)))
+}
+
+/// `list_observation_keys`, `list_observations` and `add_observation`: what was learned using an asset; and
+/// `get_placement`, which those correct.
 async fn observation_call(
     state: &AppState,
     who: &crate::auth::Who,
@@ -335,6 +356,10 @@ async fn observation_call(
                 .ok_or_else(|| ToolError::Failed("no asset with that id".into()))?;
             Ok(json!({ "observation": written }))
         }
+        "get_placement" => {
+            let id = str_arg(args, "id").ok_or_else(|| ToolError::Failed("`id` is required".into()))?;
+            placed(state, &id, str_arg(args, "scope")).await
+        }
         _ => Err(ToolError::Unknown),
     }
 }
@@ -352,7 +377,7 @@ async fn call_tool(
     if matches!(name, "next_to_tag" | "save_tags") {
         return tagging_call(state, name, &args).await;
     }
-    if matches!(name, "list_observation_keys" | "list_observations" | "add_observation") {
+    if matches!(name, "list_observation_keys" | "list_observations" | "add_observation" | "get_placement") {
         return observation_call(state, who, name, &args).await;
     }
     if matches!(name, "search_sounds" | "describe_sound" | "sounds_like") {
@@ -393,7 +418,7 @@ async fn call_tool(
             {
                 with_views(state, &a, &args, &mut v).await;
             }
-            Ok(v)
+            Ok(with_placement(state, &a, &args, v).await)
         }
         "get_bundle" => {
             let id = str_arg(&args, "id").ok_or_else(|| ToolError::Failed("`id` is required".into()))?;

@@ -29,9 +29,9 @@ static SLOTS: tokio::sync::Semaphore = tokio::sync::Semaphore::const_new(2);
 /// How a model is drawn: the side a person set as its front, and how its pack's models are turned (see
 /// `hoard_core::Facing`). A strip or front view drawn either way is a different picture, kept under its own kind.
 #[derive(Clone, Copy)]
-struct Look {
-    front: &'static str,
-    facing: hoard_core::Facing,
+pub(super) struct Look {
+    pub(super) front: &'static str,
+    pub(super) facing: hoard_core::Facing,
 }
 
 impl Look {
@@ -138,7 +138,7 @@ async fn kept(state: &AppState, id: &str, kind: &str, facts: bool) -> ApiResult<
 }
 
 /// How model `id` is drawn now (see [`Look`]); not found, naming `what` was asked for, when it isn't a model.
-async fn look_of(state: &AppState, id: &str, what: &'static str) -> ApiResult<Look> {
+pub(super) async fn look_of(state: &AppState, id: &str, what: &'static str) -> ApiResult<Look> {
     let id2 = id.to_owned();
     let found = db::call(&state.pool, move |c| {
         let row: Option<(String, String)> = c
@@ -162,7 +162,7 @@ async fn look_of(state: &AppState, id: &str, what: &'static str) -> ApiResult<Lo
 }
 
 /// One drawing of a picture at a time: whoever asks for one being drawn waits for it, then finds it kept.
-struct InFlight {
+pub(super) struct InFlight {
     key: String,
     held: tokio::sync::OwnedMutexGuard<()>,
 }
@@ -172,7 +172,7 @@ static DRAWING: std::sync::LazyLock<std::sync::Mutex<Drawing>> = std::sync::Lazy
 
 impl InFlight {
     /// Wait until nobody else is drawing model `id`'s `kind`, and hold it.
-    async fn wait(id: &str, kind: &str) -> Self {
+    pub(super) async fn wait(id: &str, kind: &str) -> Self {
         let key = format!("{id}/{kind}");
         let lock = std::sync::Arc::clone(
             DRAWING.lock().unwrap_or_else(std::sync::PoisonError::into_inner).entry(key.clone()).or_default(),

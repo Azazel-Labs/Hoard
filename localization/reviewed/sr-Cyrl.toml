@@ -8646,6 +8646,14 @@ translation = """
        *[other] { $count } новина овде
     }"""
 
+[messages.news-placement-body]
+source = "Hoard works out a model’s footprint and the flat places that could hold smaller things (their height, usable size and the room above) for agents laying out scenes, over MCP with get_placement and on a model’s page under Placement. Agents correct it, and write down how much room a model needs, as observations."
+translation = "Hoard израчунава отисак модела и равна места која могу да држе мање ствари (њихову висину, употребљиву величину и простор изнад) за агенте који слажу сцене, преко MCP-а алатом get_placement и на страници модела под Постављање. Агенти то исправљају и записују колико простора моделу треба, као запажања."
+
+[messages.news-placement-title]
+source = "What a model stands on, and what stands on it"
+translation = "На чему модел стоји и шта стоји на њему"
+
 [messages.news-point-out]
 source = "Point out new things again"
 translation = "Поново истичи новине"
@@ -9945,6 +9953,90 @@ translation = "изглед боја appearance color"
 [messages.palette-title]
 source = "Command palette"
 translation = "Палета команди"
+
+[messages.placement-clear-above]
+source = "{ $height } clear above"
+translation = "{ $height } слободно изнад"
+
+[messages.placement-clearance]
+source = "Room needed"
+translation = "Потребан простор"
+
+[messages.placement-contact]
+source = "places touching the floor: { $count }"
+translation = "места додира са подом: { $count }"
+
+[messages.placement-corrected]
+source = "corrected"
+translation = "исправљено"
+
+[messages.placement-failed]
+source = "Couldn’t work out where it stands: { $error }"
+translation = "Није могуће израчунати како стоји: { $error }"
+
+[messages.placement-footprint]
+source = "Footprint"
+translation = "Отисак"
+
+[messages.placement-heading]
+source = "Placement"
+translation = "Постављање"
+
+[messages.placement-none]
+source = "No flat place facing up."
+translation = "Нема равног места окренутог нагоре."
+
+[messages.placement-not-usable]
+source = "can’t hold anything"
+translation = "не може ништа да држи"
+
+[messages.placement-open-above]
+source = "open above"
+translation = "слободно изнад"
+
+[messages.placement-pivot]
+source = "its origin is { $height } above its lowest point"
+translation = "његово исходиште је { $height } изнад најниже тачке"
+
+[messages.placement-side-back]
+source = "back"
+translation = "позади"
+
+[messages.placement-side-front]
+source = "front"
+translation = "напред"
+
+[messages.placement-side-left]
+source = "left"
+translation = "лево"
+
+[messages.placement-side-right]
+source = "right"
+translation = "десно"
+
+[messages.placement-side-top]
+source = "above"
+translation = "изнад"
+
+[messages.placement-surface-height]
+source = "{ $height } up"
+translation = "на висини { $height }"
+
+[messages.placement-surface-size]
+source = "{ $width } × { $depth }"
+translation = "{ $width } × { $depth }"
+
+[messages.placement-surfaces]
+source = "Surfaces that could hold things"
+translation = "Површине које могу да држе ствари"
+
+[messages.placement-what]
+source = "Where it stands and what can stand on it, worked out from its shape for agents laying out scenes. They correct it, and write down how much room it needs, as observations."
+translation = "На чему стоји и шта се може ставити на њега, изведено из облика за агенте који слажу сцене. Они то исправљају и записују колико му простора треба, као запажања."
+
+[messages.placement-working]
+source = "Working it out…"
+translation = "Израчунава се…"
 
 [messages.profiler]
 source = "Profiler"

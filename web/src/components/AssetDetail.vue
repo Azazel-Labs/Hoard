@@ -14,6 +14,7 @@ import MeasuredViews from './MeasuredViews.vue'
 import TagInput from './TagInput.vue'
 import AssetHistory from './AssetHistory.vue'
 import AssetObservations from './AssetObservations.vue'
+import AssetPlacement from './AssetPlacement.vue'
 import AssetOrigin from './AssetOrigin.vue'
 import AudioPreview from './AudioPreview.vue'
 import DownloadAs from './DownloadAs.vue'
@@ -684,6 +685,7 @@ onBeforeUnmount(() => unswipe())
     </div>
 
     <MeasuredViews v-if="isModel && asset.kind !== 'animation'":asset="asset" :editor="editor" :save="patch" @updated="(a) => emit('updated', a)" />
+    <AssetPlacement v-if="asset.kind === 'model'" :asset="asset" />
     </div>
 
     <div class="infocol">

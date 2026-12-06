@@ -8755,6 +8755,14 @@ translation = """
        *[other] Здесь { $count } новинки
     }"""
 
+[messages.news-placement-body]
+source = "Hoard works out a model’s footprint and the flat places that could hold smaller things (their height, usable size and the room above) for agents laying out scenes, over MCP with get_placement and on a model’s page under Placement. Agents correct it, and write down how much room a model needs, as observations."
+translation = "Hoard вычисляет площадь опоры модели и ровные места, куда можно поставить вещи поменьше (их высоту, полезный размер и место над ними), для агентов, которые собирают сцены: через MCP инструментом get_placement и на странице модели в разделе «Размещение». Агенты исправляют это и записывают, сколько места нужно модели, в виде наблюдений."
+
+[messages.news-placement-title]
+source = "What a model stands on, and what stands on it"
+translation = "На чём стоит модель и что стоит на ней"
+
 [messages.news-point-out]
 source = "Point out new things again"
 translation = "Снова отмечать новое"
@@ -10076,6 +10084,90 @@ translation = "оформление цвет appearance color"
 [messages.palette-title]
 source = "Command palette"
 translation = "Палитра команд"
+
+[messages.placement-clear-above]
+source = "{ $height } clear above"
+translation = "{ $height } свободно сверху"
+
+[messages.placement-clearance]
+source = "Room needed"
+translation = "Нужное место"
+
+[messages.placement-contact]
+source = "places touching the floor: { $count }"
+translation = "точек касания пола: { $count }"
+
+[messages.placement-corrected]
+source = "corrected"
+translation = "исправлено"
+
+[messages.placement-failed]
+source = "Couldn’t work out where it stands: { $error }"
+translation = "Не удалось определить, как он стоит: { $error }"
+
+[messages.placement-footprint]
+source = "Footprint"
+translation = "Площадь опоры"
+
+[messages.placement-heading]
+source = "Placement"
+translation = "Размещение"
+
+[messages.placement-none]
+source = "No flat place facing up."
+translation = "Нет ровного места, обращённого вверх."
+
+[messages.placement-not-usable]
+source = "can’t hold anything"
+translation = "ничего не удержит"
+
+[messages.placement-open-above]
+source = "open above"
+translation = "сверху свободно"
+
+[messages.placement-pivot]
+source = "its origin is { $height } above its lowest point"
+translation = "его начало координат на { $height } выше самой нижней точки"
+
+[messages.placement-side-back]
+source = "back"
+translation = "сзади"
+
+[messages.placement-side-front]
+source = "front"
+translation = "спереди"
+
+[messages.placement-side-left]
+source = "left"
+translation = "слева"
+
+[messages.placement-side-right]
+source = "right"
+translation = "справа"
+
+[messages.placement-side-top]
+source = "above"
+translation = "сверху"
+
+[messages.placement-surface-height]
+source = "{ $height } up"
+translation = "на высоте { $height }"
+
+[messages.placement-surface-size]
+source = "{ $width } × { $depth }"
+translation = "{ $width } × { $depth }"
+
+[messages.placement-surfaces]
+source = "Surfaces that could hold things"
+translation = "Поверхности, на которые можно что-то поставить"
+
+[messages.placement-what]
+source = "Where it stands and what can stand on it, worked out from its shape for agents laying out scenes. They correct it, and write down how much room it needs, as observations."
+translation = "На чём стоит и что можно на него поставить — выведено из формы для агентов, которые собирают сцены. Они исправляют это и записывают, сколько места ему нужно, в виде наблюдений."
+
+[messages.placement-working]
+source = "Working it out…"
+translation = "Вычисляется…"
 
 [messages.profiler]
 source = "Profiler"

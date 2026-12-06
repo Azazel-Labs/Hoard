@@ -8369,6 +8369,14 @@ translation = """
        *[other] 이곳의 새 항목 { $count }개
     }"""
 
+[messages.news-placement-body]
+source = "Hoard works out a model’s footprint and the flat places that could hold smaller things (their height, usable size and the room above) for agents laying out scenes, over MCP with get_placement and on a model’s page under Placement. Agents correct it, and write down how much room a model needs, as observations."
+translation = "Hoard는 장면을 꾸미는 에이전트를 위해 모델의 바닥 면적과 작은 물건을 올릴 수 있는 평평한 곳(높이, 쓸 수 있는 크기, 위쪽 공간)을 계산합니다. MCP의 get_placement와 모델 페이지의 배치에서 볼 수 있습니다. 에이전트는 관찰로 이를 고치고 모델에 필요한 공간도 기록합니다."
+
+[messages.news-placement-title]
+source = "What a model stands on, and what stands on it"
+translation = "모델이 무엇 위에 서고, 무엇이 그 위에 서는지"
+
 [messages.news-point-out]
 source = "Point out new things again"
 translation = "새로운 것 다시 알려 주기"
@@ -9581,6 +9589,90 @@ translation = "모양 색상 appearance color"
 [messages.palette-title]
 source = "Command palette"
 translation = "명령 팔레트"
+
+[messages.placement-clear-above]
+source = "{ $height } clear above"
+translation = "위로 { $height } 여유"
+
+[messages.placement-clearance]
+source = "Room needed"
+translation = "필요한 공간"
+
+[messages.placement-contact]
+source = "places touching the floor: { $count }"
+translation = "바닥에 닿는 곳: { $count }"
+
+[messages.placement-corrected]
+source = "corrected"
+translation = "수정됨"
+
+[messages.placement-failed]
+source = "Couldn’t work out where it stands: { $error }"
+translation = "놓이는 방식을 계산하지 못했습니다: { $error }"
+
+[messages.placement-footprint]
+source = "Footprint"
+translation = "바닥 면적"
+
+[messages.placement-heading]
+source = "Placement"
+translation = "배치"
+
+[messages.placement-none]
+source = "No flat place facing up."
+translation = "위를 향한 평평한 곳이 없습니다."
+
+[messages.placement-not-usable]
+source = "can’t hold anything"
+translation = "아무것도 올릴 수 없음"
+
+[messages.placement-open-above]
+source = "open above"
+translation = "위가 트여 있음"
+
+[messages.placement-pivot]
+source = "its origin is { $height } above its lowest point"
+translation = "원점이 가장 낮은 점보다 { $height } 위에 있습니다"
+
+[messages.placement-side-back]
+source = "back"
+translation = "뒤"
+
+[messages.placement-side-front]
+source = "front"
+translation = "앞"
+
+[messages.placement-side-left]
+source = "left"
+translation = "왼쪽"
+
+[messages.placement-side-right]
+source = "right"
+translation = "오른쪽"
+
+[messages.placement-side-top]
+source = "above"
+translation = "위"
+
+[messages.placement-surface-height]
+source = "{ $height } up"
+translation = "높이 { $height }"
+
+[messages.placement-surface-size]
+source = "{ $width } × { $depth }"
+translation = "{ $width } × { $depth }"
+
+[messages.placement-surfaces]
+source = "Surfaces that could hold things"
+translation = "물건을 올릴 수 있는 면"
+
+[messages.placement-what]
+source = "Where it stands and what can stand on it, worked out from its shape for agents laying out scenes. They correct it, and write down how much room it needs, as observations."
+translation = "어떻게 놓이고 그 위에 무엇을 올릴 수 있는지, 장면을 꾸미는 에이전트를 위해 모양에서 계산합니다. 에이전트는 관찰로 이를 고치고 필요한 주변 공간도 기록합니다."
+
+[messages.placement-working]
+source = "Working it out…"
+translation = "계산 중…"
 
 [messages.profiler]
 source = "Profiler"

@@ -8584,6 +8584,14 @@ translation = """
        *[other] { $count } novetats aquí
     }"""
 
+[messages.news-placement-body]
+source = "Hoard works out a model’s footprint and the flat places that could hold smaller things (their height, usable size and the room above) for agents laying out scenes, over MCP with get_placement and on a model’s page under Placement. Agents correct it, and write down how much room a model needs, as observations."
+translation = "Hoard calcula l’empremta d’un model i els llocs plans que podrien aguantar coses més petites (la seva alçada, la mida útil i l’espai a sobre) per als agents que munten escenes, per MCP amb get_placement i a la pàgina del model sota Col·locació. Els agents ho corregeixen, i anoten quant espai necessita un model, com a observacions."
+
+[messages.news-placement-title]
+source = "What a model stands on, and what stands on it"
+translation = "On s’aguanta un model, i què s’hi aguanta"
+
 [messages.news-point-out]
 source = "Point out new things again"
 translation = "Torna a assenyalar les novetats"
@@ -9863,6 +9871,90 @@ translation = "aparença color appearance"
 [messages.palette-title]
 source = "Command palette"
 translation = "Paleta d'ordres"
+
+[messages.placement-clear-above]
+source = "{ $height } clear above"
+translation = "{ $height } lliures a sobre"
+
+[messages.placement-clearance]
+source = "Room needed"
+translation = "Espai necessari"
+
+[messages.placement-contact]
+source = "places touching the floor: { $count }"
+translation = "punts de contacte amb el terra: { $count }"
+
+[messages.placement-corrected]
+source = "corrected"
+translation = "corregida"
+
+[messages.placement-failed]
+source = "Couldn’t work out where it stands: { $error }"
+translation = "No s’ha pogut calcular on s’aguanta: { $error }"
+
+[messages.placement-footprint]
+source = "Footprint"
+translation = "Empremta"
+
+[messages.placement-heading]
+source = "Placement"
+translation = "Col·locació"
+
+[messages.placement-none]
+source = "No flat place facing up."
+translation = "Cap lloc pla mirant amunt."
+
+[messages.placement-not-usable]
+source = "can’t hold anything"
+translation = "no pot aguantar res"
+
+[messages.placement-open-above]
+source = "open above"
+translation = "oberta a sobre"
+
+[messages.placement-pivot]
+source = "its origin is { $height } above its lowest point"
+translation = "el seu origen és { $height } per sobre del seu punt més baix"
+
+[messages.placement-side-back]
+source = "back"
+translation = "darrere"
+
+[messages.placement-side-front]
+source = "front"
+translation = "davant"
+
+[messages.placement-side-left]
+source = "left"
+translation = "esquerra"
+
+[messages.placement-side-right]
+source = "right"
+translation = "dreta"
+
+[messages.placement-side-top]
+source = "above"
+translation = "a sobre"
+
+[messages.placement-surface-height]
+source = "{ $height } up"
+translation = "a { $height } d’alçada"
+
+[messages.placement-surface-size]
+source = "{ $width } × { $depth }"
+translation = "{ $width } × { $depth }"
+
+[messages.placement-surfaces]
+source = "Surfaces that could hold things"
+translation = "Superfícies que poden aguantar coses"
+
+[messages.placement-what]
+source = "Where it stands and what can stand on it, worked out from its shape for agents laying out scenes. They correct it, and write down how much room it needs, as observations."
+translation = "On s’aguanta i què s’hi pot posar a sobre, calculat a partir de la seva forma per als agents que munten escenes. Ells ho corregeixen, i anoten quant espai necessita, com a observacions."
+
+[messages.placement-working]
+source = "Working it out…"
+translation = "S’està calculant…"
 
 [messages.profiler]
 source = "Profiler"

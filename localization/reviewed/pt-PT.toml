@@ -8587,6 +8587,14 @@ translation = """
        *[other] { $count } novidades aqui
     }"""
 
+[messages.news-placement-body]
+source = "Hoard works out a model’s footprint and the flat places that could hold smaller things (their height, usable size and the room above) for agents laying out scenes, over MCP with get_placement and on a model’s page under Placement. Agents correct it, and write down how much room a model needs, as observations."
+translation = "O Hoard calcula a área de apoio de um modelo e os locais planos onde se podem pousar coisas mais pequenas (altura, tamanho útil e o espaço em cima) para agentes que montam cenas, por MCP com get_placement e na página do modelo em Posicionamento. Os agentes corrigem-no e registam quanto espaço um modelo precisa, como observações."
+
+[messages.news-placement-title]
+source = "What a model stands on, and what stands on it"
+translation = "Onde assenta um modelo, e o que assenta nele"
+
 [messages.news-point-out]
 source = "Point out new things again"
 translation = "Voltar a destacar novidades"
@@ -9866,6 +9874,90 @@ translation = "aspeto cor appearance color"
 [messages.palette-title]
 source = "Command palette"
 translation = "Paleta de comandos"
+
+[messages.placement-clear-above]
+source = "{ $height } clear above"
+translation = "{ $height } livres em cima"
+
+[messages.placement-clearance]
+source = "Room needed"
+translation = "Espaço necessário"
+
+[messages.placement-contact]
+source = "places touching the floor: { $count }"
+translation = "pontos de contacto com o chão: { $count }"
+
+[messages.placement-corrected]
+source = "corrected"
+translation = "corrigida"
+
+[messages.placement-failed]
+source = "Couldn’t work out where it stands: { $error }"
+translation = "Não foi possível calcular onde assenta: { $error }"
+
+[messages.placement-footprint]
+source = "Footprint"
+translation = "Área de apoio"
+
+[messages.placement-heading]
+source = "Placement"
+translation = "Posicionamento"
+
+[messages.placement-none]
+source = "No flat place facing up."
+translation = "Nenhum local plano virado para cima."
+
+[messages.placement-not-usable]
+source = "can’t hold anything"
+translation = "não aguenta nada"
+
+[messages.placement-open-above]
+source = "open above"
+translation = "aberta em cima"
+
+[messages.placement-pivot]
+source = "its origin is { $height } above its lowest point"
+translation = "a origem está { $height } acima do ponto mais baixo"
+
+[messages.placement-side-back]
+source = "back"
+translation = "trás"
+
+[messages.placement-side-front]
+source = "front"
+translation = "frente"
+
+[messages.placement-side-left]
+source = "left"
+translation = "esquerda"
+
+[messages.placement-side-right]
+source = "right"
+translation = "direita"
+
+[messages.placement-side-top]
+source = "above"
+translation = "em cima"
+
+[messages.placement-surface-height]
+source = "{ $height } up"
+translation = "a { $height } de altura"
+
+[messages.placement-surface-size]
+source = "{ $width } × { $depth }"
+translation = "{ $width } × { $depth }"
+
+[messages.placement-surfaces]
+source = "Surfaces that could hold things"
+translation = "Superfícies onde se podem pousar coisas"
+
+[messages.placement-what]
+source = "Where it stands and what can stand on it, worked out from its shape for agents laying out scenes. They correct it, and write down how much room it needs, as observations."
+translation = "Onde assenta e o que se pode pousar em cima, calculado a partir da forma para agentes que montam cenas. Eles corrigem-no e registam quanto espaço precisa, como observações."
+
+[messages.placement-working]
+source = "Working it out…"
+translation = "A calcular…"
 
 [messages.profiler]
 source = "Profiler"

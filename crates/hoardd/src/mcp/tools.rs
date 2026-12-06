@@ -19,7 +19,8 @@ pub(super) fn tool_list(may_change: bool) -> Value {
                     "id": { "type": "string" },
                     "include_views": { "type": "boolean", "default": false, "description": "For a model: also return its measured view strip as an image (drawn the first time, about half a second)." },
                     "object": { "type": "string", "description": "With include_views, draw only this one of the separate things the file holds (a kit, or a piece with its lid), by a name from meta.measured.objects." },
-                    "scope": { "type": "string", "description": "Your project or engine (e.g. 'godot'): observations then sum up what holds everywhere and there, leaving out other projects'." }
+                    "scope": { "type": "string", "description": "Your project or engine (e.g. 'godot'): observations then sum up what holds everywhere and there, leaving out other projects'." },
+                    "include_placement": { "type": "boolean", "default": false, "description": "For a model: also return its placement, as get_placement gives it." }
                 },
                 "required": ["id"]
             },
@@ -173,6 +174,20 @@ fn observation_tools() -> Value {
                     "id": { "type": "string" },
                     "key": { "type": "string", "description": "Only this key." },
                     "scope": { "type": "string", "description": "Only what holds everywhere and in this project or engine." }
+                },
+                "required": ["id"]
+            },
+            "annotations": read
+        },
+        {
+            "name": "get_placement",
+            "title": "Where a model stands and what can stand on it",
+            "description": "For laying out a scene: a model's footprint and where it touches the floor (contact), and its support surfaces, the flat places facing up that could hold smaller things, each with height_m (above the model's lowest point), the biggest rectangle that fits (width_m by depth_m, the longer side running `along` x or z), clear_m (the room above it; null when open) and an `id`. Worked out from its triangles the first time it's asked for; sizes are in meters in the measured views' frame (front +Z), and center_file_m gives each surface's middle in the file's own coordinates, as an engine places it. The room it needs around it (`clearance`) is never guessed: it comes from what was written down. When something's wrong or missing, write it down with add_observation so the next agent gets it: key `hoard.placement.clearance_m.front` (or .back, .left, .right, .top) with meters; `hoard.placement.surface.<id>` with false (can't hold anything) or {width_m, depth_m, height_m, clear_m}; `hoard.placement.surface.added` with {height_m, width_m, depth_m} for one Hoard missed. Corrections show with their source and how many agreed; the computed value is kept beside them.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "id": { "type": "string" },
+                    "scope": { "type": "string", "description": "Your project or engine: apply corrections that hold everywhere and there, not other projects'." }
                 },
                 "required": ["id"]
             },

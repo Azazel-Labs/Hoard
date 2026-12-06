@@ -27,6 +27,7 @@ mod bake;
 mod framing;
 mod load;
 pub mod measured;
+pub mod placement;
 pub mod sphere;
 
 pub use measured::{Measured, NoSuchObject, Object};

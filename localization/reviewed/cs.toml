@@ -8715,6 +8715,14 @@ translation = """
        *[other] { $count } novinek tady
     }"""
 
+[messages.news-placement-body]
+source = "Hoard works out a model’s footprint and the flat places that could hold smaller things (their height, usable size and the room above) for agents laying out scenes, over MCP with get_placement and on a model’s page under Placement. Agents correct it, and write down how much room a model needs, as observations."
+translation = "Hoard zjistí půdorys modelu a rovná místa, na která se vejdou menší věci (jejich výšku, použitelnou velikost a místo nad nimi), pro agenty, kteří skládají scény: přes MCP pomocí get_placement a na stránce modelu v části Umístění. Agenti to opravují a zapisují, kolik místa model potřebuje, jako zjištění."
+
+[messages.news-placement-title]
+source = "What a model stands on, and what stands on it"
+translation = "Na čem model stojí a co stojí na něm"
+
 [messages.news-point-out]
 source = "Point out new things again"
 translation = "Znovu upozorňovat na novinky"
@@ -10022,6 +10030,90 @@ translation = "vzhled barva appearance color"
 [messages.palette-title]
 source = "Command palette"
 translation = "Paleta příkazů"
+
+[messages.placement-clear-above]
+source = "{ $height } clear above"
+translation = "{ $height } volno nad"
+
+[messages.placement-clearance]
+source = "Room needed"
+translation = "Potřebné místo"
+
+[messages.placement-contact]
+source = "places touching the floor: { $count }"
+translation = "míst dotyku s podlahou: { $count }"
+
+[messages.placement-corrected]
+source = "corrected"
+translation = "opraveno"
+
+[messages.placement-failed]
+source = "Couldn’t work out where it stands: { $error }"
+translation = "Nepodařilo se zjistit, jak stojí: { $error }"
+
+[messages.placement-footprint]
+source = "Footprint"
+translation = "Půdorys"
+
+[messages.placement-heading]
+source = "Placement"
+translation = "Umístění"
+
+[messages.placement-none]
+source = "No flat place facing up."
+translation = "Žádné rovné místo směřující nahoru."
+
+[messages.placement-not-usable]
+source = "can’t hold anything"
+translation = "nic neunese"
+
+[messages.placement-open-above]
+source = "open above"
+translation = "volno nahoře"
+
+[messages.placement-pivot]
+source = "its origin is { $height } above its lowest point"
+translation = "jeho počátek je { $height } nad nejnižším bodem"
+
+[messages.placement-side-back]
+source = "back"
+translation = "vzadu"
+
+[messages.placement-side-front]
+source = "front"
+translation = "vpředu"
+
+[messages.placement-side-left]
+source = "left"
+translation = "vlevo"
+
+[messages.placement-side-right]
+source = "right"
+translation = "vpravo"
+
+[messages.placement-side-top]
+source = "above"
+translation = "nahoře"
+
+[messages.placement-surface-height]
+source = "{ $height } up"
+translation = "ve výšce { $height }"
+
+[messages.placement-surface-size]
+source = "{ $width } × { $depth }"
+translation = "{ $width } × { $depth }"
+
+[messages.placement-surfaces]
+source = "Surfaces that could hold things"
+translation = "Plochy, na které se dá něco položit"
+
+[messages.placement-what]
+source = "Where it stands and what can stand on it, worked out from its shape for agents laying out scenes. They correct it, and write down how much room it needs, as observations."
+translation = "Na čem stojí a co se na něj dá postavit, zjištěno z jeho tvaru pro agenty, kteří skládají scény. Opravují to a zapisují, kolik místa potřebuje, jako zjištění."
+
+[messages.placement-working]
+source = "Working it out…"
+translation = "Zjišťuje se…"
 
 [messages.profiler]
 source = "Profiler"

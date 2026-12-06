@@ -8381,6 +8381,14 @@ translation = """
        *[other] 這裡有 { $count } 項新功能
     }"""
 
+[messages.news-placement-body]
+source = "Hoard works out a model’s footprint and the flat places that could hold smaller things (their height, usable size and the room above) for agents laying out scenes, over MCP with get_placement and on a model’s page under Placement. Agents correct it, and write down how much room a model needs, as observations."
+translation = "Hoard 為布置場景的代理算出模型的佔地，以及能放較小物件的平面（高度、可用尺寸和上方空間），可透過 MCP 的 get_placement 取得，也顯示在模型頁面的「擺放」下。代理會以觀察紀錄的形式修正，並記下模型需要多少空間。"
+
+[messages.news-placement-title]
+source = "What a model stands on, and what stands on it"
+translation = "模型放在什麼上，什麼能放在它上面"
+
 [messages.news-point-out]
 source = "Point out new things again"
 translation = "重新提示新功能"
@@ -9611,6 +9619,90 @@ translation = "外觀 顏色 appearance color"
 [messages.palette-title]
 source = "Command palette"
 translation = "命令面板"
+
+[messages.placement-clear-above]
+source = "{ $height } clear above"
+translation = "上方淨空 { $height }"
+
+[messages.placement-clearance]
+source = "Room needed"
+translation = "所需空間"
+
+[messages.placement-contact]
+source = "places touching the floor: { $count }"
+translation = "接觸地面處：{ $count }"
+
+[messages.placement-corrected]
+source = "corrected"
+translation = "已修正"
+
+[messages.placement-failed]
+source = "Couldn’t work out where it stands: { $error }"
+translation = "無法算出它怎麼放：{ $error }"
+
+[messages.placement-footprint]
+source = "Footprint"
+translation = "佔地"
+
+[messages.placement-heading]
+source = "Placement"
+translation = "擺放"
+
+[messages.placement-none]
+source = "No flat place facing up."
+translation = "沒有朝上的平面。"
+
+[messages.placement-not-usable]
+source = "can’t hold anything"
+translation = "放不了東西"
+
+[messages.placement-open-above]
+source = "open above"
+translation = "上方敞開"
+
+[messages.placement-pivot]
+source = "its origin is { $height } above its lowest point"
+translation = "原點比最低點高 { $height }"
+
+[messages.placement-side-back]
+source = "back"
+translation = "後"
+
+[messages.placement-side-front]
+source = "front"
+translation = "前"
+
+[messages.placement-side-left]
+source = "left"
+translation = "左"
+
+[messages.placement-side-right]
+source = "right"
+translation = "右"
+
+[messages.placement-side-top]
+source = "above"
+translation = "上方"
+
+[messages.placement-surface-height]
+source = "{ $height } up"
+translation = "高 { $height }"
+
+[messages.placement-surface-size]
+source = "{ $width } × { $depth }"
+translation = "{ $width } × { $depth }"
+
+[messages.placement-surfaces]
+source = "Surfaces that could hold things"
+translation = "可以放東西的面"
+
+[messages.placement-what]
+source = "Where it stands and what can stand on it, worked out from its shape for agents laying out scenes. They correct it, and write down how much room it needs, as observations."
+translation = "它怎麼放、上面能放什麼，由形狀算出，供布置場景的代理使用。它們會以觀察紀錄的形式修正，並記下它周圍需要多少空間。"
+
+[messages.placement-working]
+source = "Working it out…"
+translation = "正在計算…"
 
 [messages.profiler]
 source = "Profiler"

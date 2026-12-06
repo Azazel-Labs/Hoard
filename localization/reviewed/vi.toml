@@ -8375,6 +8375,14 @@ translation = """
        *[other] { $count } điều mới ở đây
     }"""
 
+[messages.news-placement-body]
+source = "Hoard works out a model’s footprint and the flat places that could hold smaller things (their height, usable size and the room above) for agents laying out scenes, over MCP with get_placement and on a model’s page under Placement. Agents correct it, and write down how much room a model needs, as observations."
+translation = "Hoard tính diện tích chân đế của mô hình và các chỗ phẳng có thể đặt đồ nhỏ hơn (độ cao, kích thước dùng được và khoảng trống phía trên) cho các tác tử dựng cảnh, qua MCP với get_placement và trên trang của mô hình ở mục Sắp đặt. Các tác tử sửa lại và ghi lại mô hình cần bao nhiêu chỗ trống, dưới dạng quan sát."
+
+[messages.news-placement-title]
+source = "What a model stands on, and what stands on it"
+translation = "Mô hình đứng trên gì, và gì đứng trên nó"
+
 [messages.news-point-out]
 source = "Point out new things again"
 translation = "Đánh dấu lại những điều mới"
@@ -9605,6 +9613,90 @@ translation = "giao diện màu appearance color"
 [messages.palette-title]
 source = "Command palette"
 translation = "Bảng lệnh"
+
+[messages.placement-clear-above]
+source = "{ $height } clear above"
+translation = "trống { $height } phía trên"
+
+[messages.placement-clearance]
+source = "Room needed"
+translation = "Khoảng trống cần"
+
+[messages.placement-contact]
+source = "places touching the floor: { $count }"
+translation = "chỗ chạm sàn: { $count }"
+
+[messages.placement-corrected]
+source = "corrected"
+translation = "đã sửa"
+
+[messages.placement-failed]
+source = "Couldn’t work out where it stands: { $error }"
+translation = "Không tính được cách nó đứng: { $error }"
+
+[messages.placement-footprint]
+source = "Footprint"
+translation = "Diện tích chân đế"
+
+[messages.placement-heading]
+source = "Placement"
+translation = "Sắp đặt"
+
+[messages.placement-none]
+source = "No flat place facing up."
+translation = "Không có chỗ phẳng nào hướng lên."
+
+[messages.placement-not-usable]
+source = "can’t hold anything"
+translation = "không đặt được gì"
+
+[messages.placement-open-above]
+source = "open above"
+translation = "phía trên thông thoáng"
+
+[messages.placement-pivot]
+source = "its origin is { $height } above its lowest point"
+translation = "gốc toạ độ cao hơn điểm thấp nhất { $height }"
+
+[messages.placement-side-back]
+source = "back"
+translation = "sau"
+
+[messages.placement-side-front]
+source = "front"
+translation = "trước"
+
+[messages.placement-side-left]
+source = "left"
+translation = "trái"
+
+[messages.placement-side-right]
+source = "right"
+translation = "phải"
+
+[messages.placement-side-top]
+source = "above"
+translation = "phía trên"
+
+[messages.placement-surface-height]
+source = "{ $height } up"
+translation = "cao { $height }"
+
+[messages.placement-surface-size]
+source = "{ $width } × { $depth }"
+translation = "{ $width } × { $depth }"
+
+[messages.placement-surfaces]
+source = "Surfaces that could hold things"
+translation = "Bề mặt có thể đặt đồ"
+
+[messages.placement-what]
+source = "Where it stands and what can stand on it, worked out from its shape for agents laying out scenes. They correct it, and write down how much room it needs, as observations."
+translation = "Nó đứng thế nào và có thể đặt gì lên trên, được tính từ hình dạng cho các tác tử dựng cảnh. Họ sửa lại và ghi lại nó cần bao nhiêu chỗ trống, dưới dạng quan sát."
+
+[messages.placement-working]
+source = "Working it out…"
+translation = "Đang tính…"
 
 [messages.profiler]
 source = "Profiler"

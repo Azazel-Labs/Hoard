@@ -8419,6 +8419,14 @@ translation = """
        *[other] Burada { $count } yenilik var
     }"""
 
+[messages.news-placement-body]
+source = "Hoard works out a model’s footprint and the flat places that could hold smaller things (their height, usable size and the room above) for agents laying out scenes, over MCP with get_placement and on a model’s page under Placement. Agents correct it, and write down how much room a model needs, as observations."
+translation = "Hoard, sahne kuran ajanlar için bir modelin taban alanını ve daha küçük şeylerin konabileceği düz yerleri (yüksekliklerini, kullanılabilir boyutlarını ve üstlerindeki boşluğu) hesaplar: MCP üzerinden get_placement ile ve modelin sayfasında Yerleşim altında. Ajanlar bunu düzeltir ve bir modelin ne kadar yer gerektirdiğini gözlem olarak yazar."
+
+[messages.news-placement-title]
+source = "What a model stands on, and what stands on it"
+translation = "Bir model neyin üstünde durur, üstünde ne durur"
+
 [messages.news-point-out]
 source = "Point out new things again"
 translation = "Yeni şeyleri yeniden işaretle"
@@ -9666,6 +9674,90 @@ translation = "görünüm renk appearance color"
 [messages.palette-title]
 source = "Command palette"
 translation = "Komut paleti"
+
+[messages.placement-clear-above]
+source = "{ $height } clear above"
+translation = "üstünde { $height } boşluk"
+
+[messages.placement-clearance]
+source = "Room needed"
+translation = "Gereken yer"
+
+[messages.placement-contact]
+source = "places touching the floor: { $count }"
+translation = "zemine değen yerler: { $count }"
+
+[messages.placement-corrected]
+source = "corrected"
+translation = "düzeltildi"
+
+[messages.placement-failed]
+source = "Couldn’t work out where it stands: { $error }"
+translation = "Nasıl durduğu hesaplanamadı: { $error }"
+
+[messages.placement-footprint]
+source = "Footprint"
+translation = "Taban alanı"
+
+[messages.placement-heading]
+source = "Placement"
+translation = "Yerleşim"
+
+[messages.placement-none]
+source = "No flat place facing up."
+translation = "Yukarı bakan düz bir yer yok."
+
+[messages.placement-not-usable]
+source = "can’t hold anything"
+translation = "hiçbir şey taşıyamaz"
+
+[messages.placement-open-above]
+source = "open above"
+translation = "üstü açık"
+
+[messages.placement-pivot]
+source = "its origin is { $height } above its lowest point"
+translation = "orijini en alçak noktasının { $height } üstünde"
+
+[messages.placement-side-back]
+source = "back"
+translation = "arka"
+
+[messages.placement-side-front]
+source = "front"
+translation = "ön"
+
+[messages.placement-side-left]
+source = "left"
+translation = "sol"
+
+[messages.placement-side-right]
+source = "right"
+translation = "sağ"
+
+[messages.placement-side-top]
+source = "above"
+translation = "üst"
+
+[messages.placement-surface-height]
+source = "{ $height } up"
+translation = "{ $height } yükseklikte"
+
+[messages.placement-surface-size]
+source = "{ $width } × { $depth }"
+translation = "{ $width } × { $depth }"
+
+[messages.placement-surfaces]
+source = "Surfaces that could hold things"
+translation = "Üstüne bir şey konabilen yüzeyler"
+
+[messages.placement-what]
+source = "Where it stands and what can stand on it, worked out from its shape for agents laying out scenes. They correct it, and write down how much room it needs, as observations."
+translation = "Nasıl durduğu ve üstüne ne konabileceği, sahne kuran ajanlar için şeklinden hesaplanır. Ajanlar bunu düzeltir ve ne kadar yer gerektiğini gözlem olarak yazar."
+
+[messages.placement-working]
+source = "Working it out…"
+translation = "Hesaplanıyor…"
 
 [messages.profiler]
 source = "Profiler"

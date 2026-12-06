@@ -8580,6 +8580,14 @@ translation = """
        *[other] { $count } nuwe dinge hier
     }"""
 
+[messages.news-placement-body]
+source = "Hoard works out a model’s footprint and the flat places that could hold smaller things (their height, usable size and the room above) for agents laying out scenes, over MCP with get_placement and on a model’s page under Placement. Agents correct it, and write down how much room a model needs, as observations."
+translation = "Hoard werk ’n model se voetspoor uit en die plat plekke wat kleiner goed kan hou (hul hoogte, bruikbare grootte en die ruimte bo) vir agente wat tonele uitlê, oor MCP met get_placement en op ’n model se blad onder Plasing. Agente korrigeer dit, en skryf neer hoeveel ruimte ’n model nodig het, as waarnemings."
+
+[messages.news-placement-title]
+source = "What a model stands on, and what stands on it"
+translation = "Waarop ’n model staan, en wat daarop staan"
+
 [messages.news-point-out]
 source = "Point out new things again"
 translation = "Wys weer nuwe dinge uit"
@@ -9853,6 +9861,90 @@ translation = "voorkoms kleur appearance color"
 [messages.palette-title]
 source = "Command palette"
 translation = "Opdragpalet"
+
+[messages.placement-clear-above]
+source = "{ $height } clear above"
+translation = "{ $height } vry bo"
+
+[messages.placement-clearance]
+source = "Room needed"
+translation = "Ruimte nodig"
+
+[messages.placement-contact]
+source = "places touching the floor: { $count }"
+translation = "plekke wat die vloer raak: { $count }"
+
+[messages.placement-corrected]
+source = "corrected"
+translation = "reggestel"
+
+[messages.placement-failed]
+source = "Couldn’t work out where it stands: { $error }"
+translation = "Kon nie uitwerk waar dit staan nie: { $error }"
+
+[messages.placement-footprint]
+source = "Footprint"
+translation = "Voetspoor"
+
+[messages.placement-heading]
+source = "Placement"
+translation = "Plasing"
+
+[messages.placement-none]
+source = "No flat place facing up."
+translation = "Geen plat plek wat na bo wys nie."
+
+[messages.placement-not-usable]
+source = "can’t hold anything"
+translation = "kan niks hou nie"
+
+[messages.placement-open-above]
+source = "open above"
+translation = "oop bo"
+
+[messages.placement-pivot]
+source = "its origin is { $height } above its lowest point"
+translation = "sy oorsprong is { $height } bo sy laagste punt"
+
+[messages.placement-side-back]
+source = "back"
+translation = "agter"
+
+[messages.placement-side-front]
+source = "front"
+translation = "voor"
+
+[messages.placement-side-left]
+source = "left"
+translation = "links"
+
+[messages.placement-side-right]
+source = "right"
+translation = "regs"
+
+[messages.placement-side-top]
+source = "above"
+translation = "bo"
+
+[messages.placement-surface-height]
+source = "{ $height } up"
+translation = "{ $height } hoog"
+
+[messages.placement-surface-size]
+source = "{ $width } × { $depth }"
+translation = "{ $width } × { $depth }"
+
+[messages.placement-surfaces]
+source = "Surfaces that could hold things"
+translation = "Oppervlakke wat goed kan hou"
+
+[messages.placement-what]
+source = "Where it stands and what can stand on it, worked out from its shape for agents laying out scenes. They correct it, and write down how much room it needs, as observations."
+translation = "Waar dit staan en wat daarop kan staan, uit sy vorm uitgewerk vir agente wat tonele uitlê. Hulle korrigeer dit, en skryf neer hoeveel ruimte dit nodig het, as waarnemings."
+
+[messages.placement-working]
+source = "Working it out…"
+translation = "Besig om dit uit te werk…"
 
 [messages.profiler]
 source = "Profiler"

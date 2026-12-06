@@ -34,6 +34,16 @@ const settingsCrumb = (page: () => string) => () => [t('settings-title'), page()
  *  Take things off the end once they're well past NEW_FOR_DAYS. */
 export const NEWS: NewThing[] = [
   {
+    id: 'measured-views', date: '2026-12-05', where: { library: { kind: 'model' } },
+    title: () => t('news-measured-views-title'), body: () => t('news-measured-views-body'),
+    crumb: () => [t('app-library')],
+  },
+  {
+    id: 'model-fronts', date: '2026-12-05', where: { library: { kind: 'model' } },
+    title: () => t('news-model-fronts-title'), body: () => t('news-model-fronts-body'),
+    crumb: () => [t('app-library')],
+  },
+  {
     id: 'unreal-epic-install', date: '2026-12-04', need: 'admin', where: { settings: 'tools' },
     title: () => t('news-unreal-epic-install-title'), body: () => t('news-unreal-epic-install-body'),
     crumb: settingsCrumb(() => t('settings-page-tools')),
@@ -42,16 +52,6 @@ export const NEWS: NewThing[] = [
     id: 'quicky-access', date: '2026-12-04', where: { settings: 'account' },
     title: () => t('news-quicky-access-title'), body: () => t('news-quicky-access-body'),
     crumb: settingsCrumb(() => t('settings-page-account')),
-  },
-  {
-    id: 'measured-views', date: '2026-12-04', where: { library: { kind: 'model' } },
-    title: () => t('news-measured-views-title'), body: () => t('news-measured-views-body'),
-    crumb: () => [t('app-library')],
-  },
-  {
-    id: 'model-fronts', date: '2026-12-04', where: { library: { kind: 'model' } },
-    title: () => t('news-model-fronts-title'), body: () => t('news-model-fronts-body'),
-    crumb: () => [t('app-library')],
   },
   {
     id: 'hoardignore', date: '2026-12-04', where: { packs: true },

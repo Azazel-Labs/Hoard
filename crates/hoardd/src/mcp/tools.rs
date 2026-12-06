@@ -230,6 +230,17 @@ fn search_tools() -> Value {
                     "pack_id": { "type": "string" },
                     "collection": { "type": "string", "description": "Only assets in this collection (id or name)." },
                     "observed": { "type": "string", "description": "Only assets something was learned about under this observation key (see list_observation_keys)." },
+                    "surface": {
+                        "type": "object",
+                        "description": "Only models with a flat place facing up that meets all of these at once, e.g. {height_min_m: 0.6, height_max_m: 0.9, min_width_m: 0.3, min_depth_m: 0.2} for a counter a lamp fits on; each result lists its surfaces that do. Only models whose placement is worked out (get_placement, or work_out_placement for a pack) are found, so the result says how many are, under `placement_worked_out`. Corrections that hold everywhere count; a surface said to hold nothing is left out.",
+                        "properties": {
+                            "min_width_m": { "type": "number", "minimum": 0, "description": "The usable rectangle's longer side, in meters." },
+                            "min_depth_m": { "type": "number", "minimum": 0, "description": "Its shorter side." },
+                            "height_min_m": { "type": "number", "description": "Lowest height above the floor." },
+                            "height_max_m": { "type": "number", "description": "Highest height above the floor." },
+                            "min_clear_m": { "type": "number", "minimum": 0, "description": "Room above it, up to whatever is over it (surfaces open above always pass)." }
+                        }
+                    },
                     "limit": { "type": "integer", "minimum": 1, "maximum": 100, "default": 20 },
                     "include_previews": { "type": "boolean", "default": false, "description": "Also return the first 8 thumbnails as images, so you can see what you found." }
                 }

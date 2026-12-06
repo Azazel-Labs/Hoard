@@ -432,6 +432,7 @@ server-job-hear = Распознавание того, как звучат зв�
 server-job-materials = Поиск материалов: { $pack }
 server-job-read-files = Чтение файлов: { $pack }
 server-job-measure = Измерение моделей: { $pack }
+server-job-placement = Вычисляется, как стоят модели
 server-job-store-lookup = Поиск страницы в магазине
 server-maintenance-backup = Создать резервную копию базы данных
 server-maintenance-backup-blurb = Целостная копия базы данных (паки, теги, заметки, коллекции и настройки) в папке backups рядом с ней. Файлов библиотеки в ней нет: после сохранения они никогда не меняются, так что их резервирует любая синхронизация файлов.

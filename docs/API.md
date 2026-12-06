@@ -17,7 +17,7 @@ operation tools are built from, so it can't fall behind them.
 
 | Method | Path | |
 |---|---|---|
-| GET | `/api/assets` | search: `q`, `kind`, `tags=a,b`, `pack`, `collection`, `ext`, `similar=<asset id>`, `color=<hex>`, `imitation=<word>` (sounds shaped like it), `favorites=true` (whoever's asking), `project` (name or id), `sort`, `limit`, `offset`, `hide_supporting`; results plus kind/tag facets |
+| GET | `/api/assets` | search: `q`, `kind`, `tags=a,b`, `pack`, `collection`, `ext`, `similar=<asset id>`, `color=<hex>`, `imitation=<word>` (sounds shaped like it), `surface_min_width_m`, `surface_min_depth_m`, `surface_height_min_m`, `surface_height_max_m`, `surface_min_clear_m` (models with one [support surface](REFERENCE.md#finding-by-surface) meeting all of them), `favorites=true` (whoever's asking), `project` (name or id), `sort`, `limit`, `offset`, `hide_supporting`; results plus kind/tag facets |
 | GET | `/api/assets/{id}` | one asset, with tags, metadata and dependencies |
 | GET | `/api/duplicates?offset=&limit=` | the library's sets of near copies, the best of each first, the most space taken by the rest first, and how much they take in all |
 | PATCH 🔒 | `/api/assets/{id}` | rename, recategorize, describe, tag; `apply_to_family` for a whole variant family |
@@ -27,6 +27,7 @@ operation tools are built from, so it can't fall behind them.
 | POST 🔒 | `/api/assets/{id}/observations/{obs}/promote` | make one the asset's own field (its key, or `{field}`) |
 | GET | `/api/observations/keys` | the keys in use, most-used first (`?prefix=`, `?scope=`) |
 | GET | `/api/assets/{id}/placement` | a model's [placement](REFERENCE.md#placement): footprint, floor contact and support surfaces (height, usable size, room above), with corrections from `hoard.placement.` observations applied; worked out the first time it's asked for; `?scope=` for one project's corrections |
+| POST 🔒 | `/api/placement/work-out` | `{pack_id?}`: work out the placement of a pack's models (or the library's) that have none or one out of date, in the background, so a [search by surface](REFERENCE.md#finding-by-surface) finds them |
 | GET | `/api/assets/{id}/file` | the file (`?download=1` to save it) |
 | GET | `/api/assets/{id}/thumb` | thumbnail (`?v=` its `thumb_rev`, for a URL that's cached for good) |
 | PUT 🔒 | `/api/assets/{id}/thumb` | a model's thumbnail drawn by a browser (PNG/JPEG/WebP body, `?source=browser` or `browser-partial`); kept only if it's no worse than the one there |

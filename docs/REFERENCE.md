@@ -478,6 +478,20 @@ person's and wins (`source: "set"`). A correction naming a surface that's no lon
 listed under `unmatched`; one of the wrong shape under `invalid`. Other keys, such as `placement.needs_wall` or
 `clearance_m`, stay free notes and are never read as corrections.
 
+### Finding by surface
+
+`search_assets` over MCP takes `surface`, `{min_width_m, min_depth_m, height_min_m, height_max_m, min_clear_m}`, and
+`GET /api/assets` the same as `surface_min_width_m` and so on: only models with one surface that meets all of them at
+once (a counter between 0.8 and 1 m up with 0.3 by 0.2 m free), the longer and shorter side whichever way round
+they're asked. Each result lists the surfaces that fit, under `surfaces`. A surface open above meets any
+`min_clear_m`. Corrections that hold everywhere count (a surface said to hold nothing isn't found, a resized or added
+one is found at its new size); a project's own are left to `get_placement`.
+
+Only models whose placement is worked out are found, so a search by surface also says how many are,
+`placement_worked_out: {models, of}`. Nothing is worked out ahead unless asked: someone who edits can run
+`work_out_placement` (over MCP with `run_operation`; `POST /api/placement/work-out`) for a pack, or with no pack for the whole library. It runs in
+the background like other slow work, can be stopped from the activity list, and skips models already worked out.
+
 ## Getting assets into an engine
 
 **Bundles.** Every asset with links has a "Download with N linked files (.zip)" button, built on the fly, that keeps
@@ -941,7 +955,7 @@ both connect.
 
 | Tool | What it does |
 |---|---|
-| `search_assets` | full-text + kind/tag/pack filters (`observed` for assets with an observation under a key), with thumbnail and download URLs (and a model's `measured_views`, and the observation keys known in `learned`); `include_previews` returns the first 8 thumbnails as images |
+| `search_assets` | full-text + kind/tag/pack filters (`observed` for assets with an observation under a key, `surface` for models with a [support surface](#finding-by-surface) of a size and height), with thumbnail and download URLs (and a model's `measured_views`, and the observation keys known in `learned`); `include_previews` returns the first 8 thumbnails as images |
 | `find_similar` | assets that look like a given one (colors, surface, near-copies), across every pack; same result shape as `search_assets` |
 | `find_by_color` | assets with much of a hex color in them, most of it first |
 | `search_sounds` | sounds ranked by how well what was measured of them fits a word imitating them (`imitation`: "WHOOOM", "pew") and the agent's own reading of it (`shape`: seconds, a sharp or soft attack, ringing on or cutting off, dark or bright, tonal or noisy, pitch falling or rising, loud), with how Hoard read the word; or by tempo (`bpm_min`, `bpm_max`) and key (`key`, `compatible_keys`); each sound comes with its measurements, the same in words and a link to listen |

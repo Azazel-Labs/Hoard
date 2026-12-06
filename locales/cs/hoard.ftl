@@ -430,6 +430,7 @@ server-job-hear = Učení, jak zní zvuky
 server-job-materials = Hledání materiálů: { $pack }
 server-job-read-files = Čtení souborů: { $pack }
 server-job-measure = Měření modelů: { $pack }
+server-job-placement = Zjišťuje se, jak modely stojí
 server-job-store-lookup = Vyhledávání stránky v obchodě
 server-maintenance-backup = Zálohovat databázi
 server-maintenance-backup-blurb = Konzistentní kopie databáze (balíčky, štítky, poznámky, kolekce a Nastavení) ve složce backups vedle ní. Soubory knihovny v ní nejsou: po uložení se nikdy nemění, takže je zálohuje jakákoli synchronizace souborů.

@@ -420,6 +420,7 @@ server-job-hear = Seslerin neye benzediği öğreniliyor
 server-job-materials = Malzemeler aranıyor: { $pack }
 server-job-read-files = Dosyalar okunuyor: { $pack }
 server-job-measure = Modeller ölçülüyor: { $pack }
+server-job-placement = Modellerin nasıl durduğu hesaplanıyor
 server-job-store-lookup = Bir mağaza sayfası aranıyor
 server-maintenance-backup = Veritabanını yedekle
 server-maintenance-backup-blurb = Veritabanının (paketler, etiketler, notlar, koleksiyonlar ve Ayarlar) tutarlı bir kopyası, yanındaki backups klasörüne. Kütüphanenin dosyaları buna dahil değildir: saklandıktan sonra hiç değişmezler, bu yüzden herhangi bir dosya eşitleme aracı onları yedekler.

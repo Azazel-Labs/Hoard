@@ -420,6 +420,7 @@ server-job-hear = Mempelajari bunyi suara
 server-job-materials = Mencari material di { $pack }
 server-job-read-files = Membaca berkas { $pack }
 server-job-measure = Mengukur model di { $pack }
+server-job-placement = Menghitung letak model
 server-job-store-lookup = Mencari halaman toko
 server-maintenance-backup = Cadangkan basis data
 server-maintenance-backup-blurb = Salinan basis data yang konsisten (paket, tag, catatan, koleksi, dan Pengaturan) di folder backups di sebelahnya. Berkas pustaka tidak termasuk: berkas itu tidak pernah berubah setelah disimpan, jadi sinkronisasi berkas apa pun dapat mencadangkannya.

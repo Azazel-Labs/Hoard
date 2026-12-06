@@ -45,8 +45,15 @@ const SAME_SURFACE_WITHIN: f32 = 0.2;
 static SLOTS: tokio::sync::Semaphore = tokio::sync::Semaphore::const_new(2);
 
 pub(super) fn operations() -> Vec<crate::catalog::Operation> {
-    use crate::catalog::Access::Reader;
-    vec![Reader.get("/api/assets/{id}/placement", get).named(
+    use crate::catalog::Access::{Editor, Reader};
+    vec![
+        Editor.post("/api/placement/work-out", work_out).named(
+            "work_out_placement",
+            "Work out the placement of every model in a pack (`{\"pack_id\": \"…\"}`) or, with none, the whole library, \
+             in the background, so a search by surface (`surface_min_width_m` and the rest) finds them: only models \
+             whose placement is missing or out of date are worked out. Nothing does this unless asked.",
+        ),
+        Reader.get("/api/assets/{id}/placement", get).named(
         "get_placement",
         "Where a model stands and what can stand on it, for laying out a scene: its footprint and where it touches \
          the floor, and its support surfaces (flat places facing up that could hold smaller things), each with its \
@@ -54,7 +61,8 @@ pub(super) fn operations() -> Vec<crate::catalog::Operation> {
          it needs around it comes only from observations. Corrections written as observations under \
          `hoard.placement.` keys (see the docs) are applied, the computed value kept beside them. With `scope`, what \
          holds everywhere and in that project or engine.",
-    )]
+        ),
+    ]
 }
 
 #[derive(Debug, Default, Deserialize, schemars::JsonSchema)]
@@ -155,6 +163,7 @@ async fn computed(state: &AppState, id: &str) -> ApiResult<Value> {
                source_hash = excluded.source_hash, json = excluded.json, computed_at = excluded.computed_at",
         )?
         .execute(params![id2, now.computed_as, now.source_hash, text, at])?;
+        refresh_rows(&tx, &id2)?;
         tx.commit()?;
         Ok(())
     })
@@ -175,6 +184,219 @@ async fn kept(state: &AppState, id: &str, now: &Current) -> ApiResult<Option<Val
         Ok(text.and_then(|t| serde_json::from_str(&t).ok()))
     })
     .await?)
+}
+
+/// The job that works out the placement of every model in pack `pack` (or the whole library) that has none, or one
+/// out of date. A model that can't be read is left without and logged.
+pub(crate) const JOB: &str = "placement";
+
+#[derive(Debug, Default, Deserialize, schemars::JsonSchema)]
+pub(crate) struct WorkOut {
+    /// Only this pack's models; the whole library's when left out.
+    #[serde(default)]
+    pack_id: Option<String>,
+}
+
+async fn work_out(State(state): State<AppState>, body: Option<Json<WorkOut>>) -> ApiResult<Json<Value>> {
+    let pack = body.and_then(|Json(w)| w.pack_id).map(|p| p.trim().to_owned()).filter(|p| !p.is_empty());
+    let asked = pack.clone().unwrap_or_default();
+    let queued = db::call(&state.pool, move |c| {
+        if let Some(p) = &pack
+            && db::get_pack(c, p)?.is_none()
+        {
+            return Ok(false);
+        }
+        let tx = db::transaction(c, "api::placement::work_out")?;
+        if !db::job_pending(&tx, JOB, pack.as_deref(), None)? {
+            db::enqueue(&tx, JOB, pack.as_deref(), &json!({}))?;
+        }
+        tx.commit()?;
+        Ok(true)
+    })
+    .await?;
+    if !queued {
+        return Err(AppError::not_found(tr!("error-pack-not-found", id = asked.as_str())));
+    }
+    state.wake.notify_one();
+    Ok(Json(json!({ "queued": true })))
+}
+
+/// The [`JOB`]: every model of `pack` (or the library) worked out where its placement is missing or out of date.
+pub(crate) async fn run_job(state: &AppState, pack: Option<&str>) -> anyhow::Result<()> {
+    let pack2 = pack.map(str::to_owned);
+    let ids: Vec<String> = db::call(&state.pool, move |c| {
+        Ok(c.prepare_cached("SELECT id FROM assets WHERE kind = 'model' AND (?1 IS NULL OR pack_id = ?1) ORDER BY id")?
+            .query_map([pack2], |r| r.get(0))?
+            .collect::<rusqlite::Result<Vec<String>>>()?)
+    })
+    .await?;
+    let (total, mut placed) = (ids.len(), 0usize);
+    for (done, id) in ids.iter().enumerate() {
+        crate::activity::job_progress(JOB, pack, done, total, "models");
+        match computed(state, id).await {
+            Ok(_) => placed += 1,
+            Err(e) => tracing::debug!(asset = %id, error = %format!("{:#}", e.err), "model not placed"),
+        }
+    }
+    tracing::info!(pack = ?pack, placed, of = total, "worked out where models stand");
+    Ok(())
+}
+
+/// Whether `q` asks for a support surface.
+pub(crate) fn surface_search(q: &hoard_core::SearchQuery) -> bool {
+    [
+        q.surface_min_width_m,
+        q.surface_min_depth_m,
+        q.surface_height_min_m,
+        q.surface_height_max_m,
+        q.surface_min_clear_m,
+    ]
+    .iter()
+    .any(Option::is_some)
+}
+
+/// The search clause for `q`'s `surface_` limits, all for one surface, added to `clauses` and `params`.
+pub(crate) fn surface_filter(
+    q: &hoard_core::SearchQuery,
+    clauses: &mut Vec<String>,
+    params: &mut Vec<rusqlite::types::Value>,
+) {
+    if !surface_search(q) {
+        return;
+    }
+    let mut on = Vec::new();
+    let mut limit = |v: Option<f32>, sql: &str| {
+        if let Some(v) = v.filter(|v| v.is_finite()) {
+            on.push(sql.to_owned());
+            params.push(rusqlite::types::Value::Real(f64::from(v)));
+        }
+    };
+    let (long, short) = asked_sides(q);
+    limit(long, "s.width_m >= ?");
+    limit(short, "s.depth_m >= ?");
+    limit(q.surface_height_min_m, "s.height_m >= ?");
+    limit(q.surface_height_max_m, "s.height_m <= ?");
+    limit(q.surface_min_clear_m, "(s.clear_m IS NULL OR s.clear_m >= ?)");
+    if on.is_empty() {
+        on.push("1".to_owned());
+    }
+    clauses.push(format!("a.id IN (SELECT s.asset_id FROM asset_surfaces s WHERE {})", on.join(" AND ")));
+}
+
+/// The longer and shorter side `q` asks a surface for, whichever way round it gives them: a surface's width is its
+/// longer side.
+fn asked_sides(q: &hoard_core::SearchQuery) -> (Option<f32>, Option<f32>) {
+    match (q.surface_min_width_m, q.surface_min_depth_m) {
+        (Some(a), Some(b)) => (Some(a.max(b)), Some(a.min(b))),
+        (one, None) | (None, one) => (one, None),
+    }
+}
+
+/// The surfaces of each of `ids` that meet `q`'s `surface_` limits, as search results give them.
+pub(crate) fn matching_surfaces(
+    c: &rusqlite::Connection,
+    ids: &[String],
+    q: &hoard_core::SearchQuery,
+) -> rusqlite::Result<std::collections::HashMap<String, Vec<Value>>> {
+    let mut out: std::collections::HashMap<String, Vec<Value>> = std::collections::HashMap::new();
+    if ids.is_empty() || !surface_search(q) {
+        return Ok(out);
+    }
+    let mut stmt = c.prepare_cached(
+        "SELECT asset_id, surface_id, height_m, width_m, depth_m, clear_m, source FROM asset_surfaces
+          WHERE asset_id IN (SELECT value FROM json_each(?1)) ORDER BY asset_id, width_m * depth_m DESC",
+    )?;
+    let list = serde_json::to_string(ids).unwrap_or_default();
+    let fits = |v: f64, lo: Option<f32>, hi: Option<f32>| {
+        lo.is_none_or(|lo| v >= f64::from(lo)) && hi.is_none_or(|hi| v <= f64::from(hi))
+    };
+    let rows = stmt.query_map([list], |r| {
+        Ok((
+            r.get::<_, String>(0)?,
+            r.get::<_, String>(1)?,
+            r.get::<_, f64>(2)?,
+            r.get::<_, f64>(3)?,
+            r.get::<_, f64>(4)?,
+            r.get::<_, Option<f64>>(5)?,
+            r.get::<_, String>(6)?,
+        ))
+    })?;
+    for row in rows {
+        let (asset, id, height, width, depth, clear, source) = row?;
+        let (long, short) = asked_sides(q);
+        let ok = fits(width, long, None)
+            && fits(depth, short, None)
+            && fits(height, q.surface_height_min_m, q.surface_height_max_m)
+            && clear.is_none_or(|c| fits(c, q.surface_min_clear_m, None));
+        if ok {
+            out.entry(asset).or_default().push(json!({
+                "id": id, "height_m": height, "width_m": width, "depth_m": depth, "clear_m": clear, "source": source,
+            }));
+        }
+    }
+    Ok(out)
+}
+
+/// How many models have their placement worked out, and how many there are: a search by surface only finds the first.
+pub(crate) fn worked_out(c: &rusqlite::Connection) -> rusqlite::Result<(u64, u64)> {
+    c.query_row(
+        "SELECT (SELECT COUNT(*) FROM asset_placement), (SELECT COUNT(*) FROM assets WHERE kind = 'model')",
+        [],
+        |r| Ok((r.get::<_, i64>(0)?.unsigned_abs(), r.get::<_, i64>(1)?.unsigned_abs())),
+    )
+}
+
+/// Rebuild asset `id`'s rows in `asset_surfaces`, what a search by surface reads, from its kept placement with the
+/// corrections that hold everywhere applied (another scope's are left to `get_placement`): surfaces said to hold
+/// nothing are left out, and an added one put in. Called in a write already open: when a placement is kept, and
+/// after an observation under [`PREFIX`] is written or taken back.
+pub(crate) fn refresh_rows(c: &rusqlite::Connection, id: &str) -> rusqlite::Result<()> {
+    c.prepare_cached("DELETE FROM asset_surfaces WHERE asset_id = ?1")?.execute([id])?;
+    let text: Option<String> = c
+        .prepare_cached("SELECT json FROM asset_placement WHERE asset_id = ?1")?
+        .query_row([id], |r| r.get(0))
+        .optional()?;
+    let Some(computed) = text.and_then(|t| serde_json::from_str::<Value>(&t).ok()) else { return Ok(()) };
+    let observed: Vec<_> = crate::observations::of_asset(c, id, None, None, false)?
+        .into_iter()
+        .filter(|o| o.key.starts_with(PREFIX) && o.scope.is_empty())
+        .collect();
+    let fields: BTreeMap<String, String> = c
+        .prepare_cached("SELECT key, value FROM asset_fields WHERE asset_id = ?1 AND substr(key, 1, ?2) = ?3")?
+        .query_map(params![id, PREFIX.len() as i64, PREFIX], |r| Ok((r.get(0)?, r.get(1)?)))?
+        .collect::<rusqlite::Result<_>>()?;
+    let placed = overlay(computed, &crate::observations::summarize(&observed), None, &fields);
+    let mut insert = c.prepare_cached(
+        "INSERT INTO asset_surfaces (asset_id, n, surface_id, height_m, width_m, depth_m, area_m2, clear_m, source)
+         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)",
+    )?;
+    let surfaces = placed["surfaces"].as_array().cloned().unwrap_or_default();
+    for (n, s) in surfaces.iter().enumerate().filter(|(_, s)| s["usable"] != false) {
+        let num = |k: &str| s[k].as_f64();
+        let (Some(height), Some(a), Some(b)) = (num("height_m"), num("width_m"), num("depth_m")) else {
+            continue;
+        };
+        // A correction may give the sides either way round.
+        let (width, depth) = (a.max(b), a.min(b));
+        insert.execute(params![
+            id,
+            n as i64,
+            s["id"].as_str().unwrap_or_default(),
+            height,
+            width,
+            depth,
+            num("area_m2").unwrap_or(width * depth),
+            num("clear_m"),
+            s["source"].as_str().unwrap_or("computed"),
+        ])?;
+    }
+    Ok(())
+}
+
+/// [`refresh_rows`], in the write that just added or took back observation `key` on asset `id` (nothing when it isn't
+/// one of placement's).
+pub(crate) fn observed(tx: &rusqlite::Connection, id: &str, key: &str) -> rusqlite::Result<()> {
+    if key.starts_with(PREFIX) { refresh_rows(tx, id) } else { Ok(()) }
 }
 
 /// Millimeters are as fine as a placement is worth giving.
@@ -514,5 +736,100 @@ mod tests {
         assert_eq!(out["clearance"], json!({}));
         assert_eq!(out["invalid"].as_array().unwrap().len(), 3);
         assert_eq!(out["surfaces"][0]["source"], "computed");
+    }
+
+    /// A library of a table (top 0.75 m, shelf 0.4 m) and a stool (seat 0.45 m, 0.3 m across), both worked out.
+    fn library() -> rusqlite::Connection {
+        let c = db::test_library();
+        c.execute_batch(
+            "INSERT INTO blobs (hash, size, created_at) VALUES ('t', 1, 'x'), ('s', 2, 'x');
+             INSERT INTO packs (id, name, status, created_at) VALUES ('p1', 'Kit', 'ready', 'x');
+             INSERT INTO assets (id, pack_id, blob_hash, path, name, ext, kind, created_at, updated_at) VALUES
+               ('table', 'p1', 't', 'table.glb', 'Table', 'glb', 'model', 'x', 'x'),
+               ('stool', 'p1', 's', 'stool.glb', 'Stool', 'glb', 'model', 'x', 'x');",
+        )
+        .unwrap();
+        let stool = json!({ "version": "placement.1", "surfaces": [
+            { "id": "x0y45z0", "height_m": 0.45, "width_m": 0.3, "depth_m": 0.3, "clear_m": null,
+              "center_file_m": [0.0, 0.45, 0.0], "source": "computed" },
+        ] });
+        for (id, json) in [("table", computed()), ("stool", stool)] {
+            c.execute(
+                "INSERT INTO asset_placement (asset_id, computed_as, source_hash, json, computed_at)
+                 VALUES (?1, 'placement.1~0~0@', 'h', ?2, 'x')",
+                params![id, json.to_string()],
+            )
+            .unwrap();
+            refresh_rows(&c, id).unwrap();
+        }
+        c
+    }
+
+    fn found(c: &rusqlite::Connection, q: &hoard_core::SearchQuery) -> Vec<String> {
+        let mut ids: Vec<String> = db::search(c, q, false).unwrap().items.into_iter().map(|a| a.id).collect();
+        ids.sort();
+        ids
+    }
+
+    fn surface(height: (f32, f32), long: f32, short: f32) -> hoard_core::SearchQuery {
+        hoard_core::SearchQuery {
+            surface_height_min_m: Some(height.0),
+            surface_height_max_m: Some(height.1),
+            surface_min_width_m: Some(long),
+            surface_min_depth_m: Some(short),
+            ..Default::default()
+        }
+    }
+
+    #[test]
+    fn a_search_by_surface_finds_models_with_one_that_fits_on_its_own() {
+        let c = library();
+        assert_eq!(found(&c, &surface((0.3, 1.0), 0.25, 0.25)), ["stool", "table"]);
+        // The table's shelf is low enough and its top big enough, but no one surface is both.
+        assert_eq!(found(&c, &surface((0.3, 0.5), 1.15, 0.55)), Vec::<String>::new());
+        // The sides can be asked either way round.
+        assert_eq!(found(&c, &surface((0.6, 1.0), 0.55, 1.15)), ["table"]);
+        let low_and_roomy = hoard_core::SearchQuery { surface_min_clear_m: Some(0.5), ..surface((0.3, 0.5), 0.2, 0.2) };
+        // The shelf has 0.32 m above it; the stool's seat is open above.
+        assert_eq!(found(&c, &low_and_roomy), ["stool"]);
+        let matched = matching_surfaces(&c, &["table".into(), "stool".into()], &low_and_roomy).unwrap();
+        assert_eq!(matched.len(), 1);
+        assert_eq!(matched["stool"][0]["id"], "x0y45z0");
+        assert_eq!(worked_out(&c).unwrap(), (2, 2));
+        // Without a surface asked for, nothing changes.
+        assert_eq!(found(&c, &hoard_core::SearchQuery::default()), ["stool", "table"]);
+    }
+
+    #[test]
+    fn corrections_change_what_a_search_by_surface_finds() {
+        let c = library();
+        let me = db::Actor { who: Some("sam".into()), source: "human" };
+        let say = |key: &str, value: Value, scope: Option<&str>| {
+            let new = crate::observations::NewObservation {
+                key: key.into(),
+                value,
+                scope: scope.map(Into::into),
+                note: None,
+                evidence: None,
+            };
+            crate::observations::write(&c, "stool", &new, &me).unwrap().unwrap()
+        };
+        let seat = || surface((0.4, 0.5), 0.2, 0.2);
+        // Said of one project only, it doesn't change the library's search.
+        say("hoard.placement.surface.x0y45z0", json!(false), Some("my-game"));
+        assert_eq!(found(&c, &seat()), ["stool"]);
+        let o = say("hoard.placement.surface.x0y45z0", json!(false), None);
+        assert_eq!(found(&c, &seat()), Vec::<String>::new());
+        // Taken back, the seat is found again.
+        c.execute("UPDATE asset_observations SET retracted_at = 'x' WHERE id = ?1", [o.id]).unwrap();
+        observed(&c, "stool", &o.key).unwrap();
+        assert_eq!(found(&c, &seat()), ["stool"]);
+        // An asset field of the same name wins, and a correction can make a surface bigger.
+        let mut patch = hoard_core::AssetPatch::default();
+        patch
+            .fields
+            .insert("hoard.placement.surface.x0y45z0".into(), json!({ "width_m": 0.5, "depth_m": 0.4 }).to_string());
+        assert!(db::apply(&c, "stool", &patch, &me).unwrap());
+        assert_eq!(found(&c, &surface((0.4, 0.5), 0.45, 0.35)), ["stool"]);
     }
 }

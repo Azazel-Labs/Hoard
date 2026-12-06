@@ -10783,6 +10783,10 @@ translation = "Пошук матеріалів: { $pack }"
 source = "Measuring the models in { $pack }"
 translation = "Вимірювання моделей: { $pack }"
 
+[messages.server-job-placement]
+source = "Working out where models stand"
+translation = "Обчислюється, як стоять моделі"
+
 [messages.server-job-read-files]
 source = "Reading the files of { $pack }"
 translation = "Читання файлів: { $pack }"

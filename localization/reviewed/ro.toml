@@ -10691,6 +10691,10 @@ translation = "Se caută materialele din { $pack }"
 source = "Measuring the models in { $pack }"
 translation = "Se măsoară modelele din { $pack }"
 
+[messages.server-job-placement]
+source = "Working out where models stand"
+translation = "Se calculează cum stau modelele"
+
 [messages.server-job-read-files]
 source = "Reading the files of { $pack }"
 translation = "Se citesc fișierele din { $pack }"

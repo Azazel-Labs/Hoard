@@ -420,6 +420,7 @@ server-job-hear = 正在识别声音听起来像什么
 server-job-materials = 正在查找 { $pack } 中的材质
 server-job-read-files = 正在读取 { $pack } 的文件
 server-job-measure = 正在测量 { $pack } 的模型
+server-job-placement = 正在计算模型的摆放方式
 server-job-store-lookup = 正在查找商店页面
 server-maintenance-backup = 备份数据库
 server-maintenance-backup-blurb = 在数据库旁的 backups 文件夹中生成一份一致的数据库副本（资源包、标签、备注、合集和设置）。资源库的文件不在其中：文件一经存储就不会再改变，因此任何文件同步工具都能备份它们。

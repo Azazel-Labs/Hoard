@@ -10575,6 +10575,10 @@ translation = "Etsitään materiaaleja: { $pack }"
 source = "Measuring the models in { $pack }"
 translation = "Mitataan malleja: { $pack }"
 
+[messages.server-job-placement]
+source = "Working out where models stand"
+translation = "Selvitetään, miten mallit seisovat"
+
 [messages.server-job-read-files]
 source = "Reading the files of { $pack }"
 translation = "Luetaan tiedostoja: { $pack }"

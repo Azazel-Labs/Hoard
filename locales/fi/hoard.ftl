@@ -428,6 +428,7 @@ server-job-hear = Opetellaan, miltä äänet kuulostavat
 server-job-materials = Etsitään materiaaleja: { $pack }
 server-job-read-files = Luetaan tiedostoja: { $pack }
 server-job-measure = Mitataan malleja: { $pack }
+server-job-placement = Selvitetään, miten mallit seisovat
 server-job-store-lookup = Haetaan kauppasivua
 server-maintenance-backup = Varmuuskopioi tietokanta
 server-maintenance-backup-blurb = Eheä kopio tietokannasta (paketit, tunnisteet, muistiinpanot, kokoelmat ja asetukset) sen vieressä olevaan backups-kansioon. Kirjaston tiedostot eivät ole siinä: ne eivät muutu tallentamisen jälkeen, joten mikä tahansa tiedostojen synkronointi varmuuskopioi ne.

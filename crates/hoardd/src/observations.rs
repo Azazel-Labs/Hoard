@@ -312,6 +312,7 @@ pub(crate) fn write(
     let written = tx
         .prepare_cached(&format!("SELECT {COLUMNS} FROM asset_observations WHERE id = ?1"))?
         .query_row([new_id], row)?;
+    crate::api::placement::observed(&tx, id, &key)?;
     tx.commit()?;
     Ok(Some(written))
 }
@@ -358,6 +359,9 @@ async fn retract(
             .prepare_cached(&format!("SELECT {COLUMNS} FROM asset_observations WHERE id = ?1 AND asset_id = ?2"))?
             .query_row(params![obs, id2], row)
             .optional()?;
+        if let Some(o) = &found {
+            crate::api::placement::observed(&tx, &id2, &o.key)?;
+        }
         tx.commit()?;
         Ok(found)
     })

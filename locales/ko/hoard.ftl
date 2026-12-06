@@ -420,6 +420,7 @@ server-job-hear = 사운드가 어떻게 들리는지 학습하는 중
 server-job-materials = { $pack }에서 머티리얼 찾는 중
 server-job-read-files = { $pack }의 파일 읽는 중
 server-job-measure = { $pack }의 모델 측정 중
+server-job-placement = 모델이 놓이는 방식을 계산하는 중
 server-job-store-lookup = 스토어 페이지 찾는 중
 server-maintenance-backup = 데이터베이스 백업
 server-maintenance-backup-blurb = 데이터베이스(팩, 태그, 메모, 컬렉션, 설정)의 일관된 사본을 데이터베이스 옆의 backups 폴더에 만듭니다. 라이브러리의 파일은 포함되지 않습니다. 한 번 저장된 파일은 바뀌지 않으므로 어떤 파일 동기화 도구로든 백업할 수 있습니다.

@@ -474,6 +474,7 @@ server-job-hear = Learning what sounds sound like
 server-job-materials = Finding materials in { $pack }
 server-job-read-files = Reading the files of { $pack }
 server-job-measure = Measuring the models in { $pack }
+server-job-placement = Working out where models stand
 server-job-store-lookup = Looking up a store page
 # Settings → Maintenance: each task's name and what it does.
 server-maintenance-backup = Back up the database

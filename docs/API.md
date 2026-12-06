@@ -26,6 +26,7 @@ operation tools are built from, so it can't fall behind them.
 | POST 🔒 | `/api/assets/{id}/observations/{obs}/retract` | take one back (kept, marked retracted) |
 | POST 🔒 | `/api/assets/{id}/observations/{obs}/promote` | make one the asset's own field (its key, or `{field}`) |
 | GET | `/api/observations/keys` | the keys in use, most-used first (`?prefix=`, `?scope=`) |
+| GET | `/api/assets/{id}/placement` | a model's [placement](REFERENCE.md#placement): footprint, floor contact and support surfaces (height, usable size, room above), with corrections from `hoard.placement.` observations applied; worked out the first time it's asked for; `?scope=` for one project's corrections |
 | GET | `/api/assets/{id}/file` | the file (`?download=1` to save it) |
 | GET | `/api/assets/{id}/thumb` | thumbnail (`?v=` its `thumb_rev`, for a URL that's cached for good) |
 | PUT 🔒 | `/api/assets/{id}/thumb` | a model's thumbnail drawn by a browser (PNG/JPEG/WebP body, `?source=browser` or `browser-partial`); kept only if it's no worse than the one there |

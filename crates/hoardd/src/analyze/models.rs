@@ -153,6 +153,19 @@ pub(crate) fn front_view(path: &Path, ext: &str, root: &Path, turn: f32) -> anyh
     Ok(Some(thumb_bytes(&img, false)?))
 }
 
+/// Any model Hoard reads as a self-contained GLB of its meshes, where the file puts them, for working out its shape
+/// on the CPU (see `api::placement`): a glTF or GLB with its buffers taken in and any meshopt, Draco or quantization
+/// decoded; anything else flattened as it rests. Unlike [`draw_any`] it needs no renderer, and it doesn't turn the
+/// model by its pack's facing. `root` is the folder laid out like the pack.
+pub(crate) fn geometry_glb(path: &Path, ext: &str, root: &Path) -> anyhow::Result<Vec<u8>> {
+    if matches!(ext, "glb" | "gltf") {
+        return crate::meshes::plain_glb(path, ext, hoard_core::Facing::default());
+    }
+    let (mesh, _) = crate::meshes::load(path, ext, root)?;
+    let mesh = mesh.context("the model has no surfaces")?;
+    Ok(mesh.to_glb()?)
+}
+
 /// Draw any model Hoard reads with `draw`: a glTF or GLB as it is, anything else from a GLB made on the spot. `root`
 /// is the folder laid out like the pack. `None` when no renderer is running.
 fn draw_any<T>(

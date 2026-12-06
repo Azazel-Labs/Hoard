@@ -8386,6 +8386,14 @@ translation = """
        *[other] มีสิ่งใหม่ { $count } รายการที่นี่
     }"""
 
+[messages.news-placement-body]
+source = "Hoard works out a model’s footprint and the flat places that could hold smaller things (their height, usable size and the room above) for agents laying out scenes, over MCP with get_placement and on a model’s page under Placement. Agents correct it, and write down how much room a model needs, as observations."
+translation = "Hoard คำนวณพื้นที่ฐานของโมเดลและพื้นผิวเรียบที่วางของชิ้นเล็กกว่าได้ (ความสูง ขนาดที่ใช้ได้ และพื้นที่ด้านบน) สำหรับเอเจนต์ที่จัดฉาก ผ่าน MCP ด้วย get_placement และในหน้าของโมเดลใต้หัวข้อการวาง เอเจนต์แก้ไขได้ และจดว่าโมเดลต้องการพื้นที่เท่าใด ในรูปของข้อสังเกต"
+
+[messages.news-placement-title]
+source = "What a model stands on, and what stands on it"
+translation = "โมเดลตั้งอยู่บนอะไร และอะไรตั้งอยู่บนมัน"
+
 [messages.news-point-out]
 source = "Point out new things again"
 translation = "กลับมาชี้สิ่งใหม่อีกครั้ง"
@@ -9640,6 +9648,90 @@ translation = "รูปลักษณ์ สี appearance color"
 [messages.palette-title]
 source = "Command palette"
 translation = "แผงคำสั่ง"
+
+[messages.placement-clear-above]
+source = "{ $height } clear above"
+translation = "ว่างด้านบน { $height }"
+
+[messages.placement-clearance]
+source = "Room needed"
+translation = "พื้นที่ที่ต้องการ"
+
+[messages.placement-contact]
+source = "places touching the floor: { $count }"
+translation = "จุดที่แตะพื้น: { $count }"
+
+[messages.placement-corrected]
+source = "corrected"
+translation = "แก้ไขแล้ว"
+
+[messages.placement-failed]
+source = "Couldn’t work out where it stands: { $error }"
+translation = "คำนวณการวางตั้งไม่ได้: { $error }"
+
+[messages.placement-footprint]
+source = "Footprint"
+translation = "พื้นที่ฐาน"
+
+[messages.placement-heading]
+source = "Placement"
+translation = "การวาง"
+
+[messages.placement-none]
+source = "No flat place facing up."
+translation = "ไม่มีพื้นผิวเรียบที่หันขึ้น"
+
+[messages.placement-not-usable]
+source = "can’t hold anything"
+translation = "วางอะไรไม่ได้"
+
+[messages.placement-open-above]
+source = "open above"
+translation = "ด้านบนโล่ง"
+
+[messages.placement-pivot]
+source = "its origin is { $height } above its lowest point"
+translation = "จุดกำเนิดอยู่สูงกว่าจุดต่ำสุด { $height }"
+
+[messages.placement-side-back]
+source = "back"
+translation = "ด้านหลัง"
+
+[messages.placement-side-front]
+source = "front"
+translation = "ด้านหน้า"
+
+[messages.placement-side-left]
+source = "left"
+translation = "ซ้าย"
+
+[messages.placement-side-right]
+source = "right"
+translation = "ขวา"
+
+[messages.placement-side-top]
+source = "above"
+translation = "ด้านบน"
+
+[messages.placement-surface-height]
+source = "{ $height } up"
+translation = "สูง { $height }"
+
+[messages.placement-surface-size]
+source = "{ $width } × { $depth }"
+translation = "{ $width } × { $depth }"
+
+[messages.placement-surfaces]
+source = "Surfaces that could hold things"
+translation = "พื้นผิวที่วางของได้"
+
+[messages.placement-what]
+source = "Where it stands and what can stand on it, worked out from its shape for agents laying out scenes. They correct it, and write down how much room it needs, as observations."
+translation = "วางตั้งอย่างไรและวางอะไรบนมันได้ คำนวณจากรูปทรงสำหรับเอเจนต์ที่จัดฉาก เอเจนต์แก้ไขได้ และจดว่าต้องการพื้นที่รอบ ๆ เท่าใด ในรูปของข้อสังเกต"
+
+[messages.placement-working]
+source = "Working it out…"
+translation = "กำลังคำนวณ…"
 
 [messages.profiler]
 source = "Profiler"

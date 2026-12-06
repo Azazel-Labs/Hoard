@@ -8397,6 +8397,14 @@ translation = """
        *[other] ここに新着 { $count } 件
     }"""
 
+[messages.news-placement-body]
+source = "Hoard works out a model’s footprint and the flat places that could hold smaller things (their height, usable size and the room above) for agents laying out scenes, over MCP with get_placement and on a model’s page under Placement. Agents correct it, and write down how much room a model needs, as observations."
+translation = "Hoard はシーンを組むエージェントのために、モデルの接地面積と、小さな物を置ける平らな面（高さ、使える大きさ、上の空き）を割り出します。MCP の get_placement と、モデルのページの「配置」で見られます。エージェントは観察として修正し、モデルに必要な空きも書き残します。"
+
+[messages.news-placement-title]
+source = "What a model stands on, and what stands on it"
+translation = "モデルが何の上に立ち、何がその上に立つか"
+
 [messages.news-point-out]
 source = "Point out new things again"
 translation = "新着をまた知らせる"
@@ -9651,6 +9659,90 @@ translation = "外観 色 appearance color"
 [messages.palette-title]
 source = "Command palette"
 translation = "コマンドパレット"
+
+[messages.placement-clear-above]
+source = "{ $height } clear above"
+translation = "上に { $height } の空き"
+
+[messages.placement-clearance]
+source = "Room needed"
+translation = "必要な空き"
+
+[messages.placement-contact]
+source = "places touching the floor: { $count }"
+translation = "床に触れる箇所: { $count }"
+
+[messages.placement-corrected]
+source = "corrected"
+translation = "修正済み"
+
+[messages.placement-failed]
+source = "Couldn’t work out where it stands: { $error }"
+translation = "置き方を割り出せませんでした: { $error }"
+
+[messages.placement-footprint]
+source = "Footprint"
+translation = "接地面積"
+
+[messages.placement-heading]
+source = "Placement"
+translation = "配置"
+
+[messages.placement-none]
+source = "No flat place facing up."
+translation = "上向きの平らな面はありません。"
+
+[messages.placement-not-usable]
+source = "can’t hold anything"
+translation = "何も置けない"
+
+[messages.placement-open-above]
+source = "open above"
+translation = "上は空いている"
+
+[messages.placement-pivot]
+source = "its origin is { $height } above its lowest point"
+translation = "原点は最も低い点から { $height } 上にあります"
+
+[messages.placement-side-back]
+source = "back"
+translation = "後ろ"
+
+[messages.placement-side-front]
+source = "front"
+translation = "前"
+
+[messages.placement-side-left]
+source = "left"
+translation = "左"
+
+[messages.placement-side-right]
+source = "right"
+translation = "右"
+
+[messages.placement-side-top]
+source = "above"
+translation = "上"
+
+[messages.placement-surface-height]
+source = "{ $height } up"
+translation = "高さ { $height }"
+
+[messages.placement-surface-size]
+source = "{ $width } × { $depth }"
+translation = "{ $width } × { $depth }"
+
+[messages.placement-surfaces]
+source = "Surfaces that could hold things"
+translation = "物を置ける面"
+
+[messages.placement-what]
+source = "Where it stands and what can stand on it, worked out from its shape for agents laying out scenes. They correct it, and write down how much room it needs, as observations."
+translation = "どう置かれ、上に何を置けるか。シーンを組むエージェントのために形から割り出します。エージェントは観察として修正し、必要な周りの空きも書き残します。"
+
+[messages.placement-working]
+source = "Working it out…"
+translation = "計算中…"
 
 [messages.profiler]
 source = "Profiler"

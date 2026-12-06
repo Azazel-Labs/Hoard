@@ -2,7 +2,7 @@
 // types/, and come from here too.
 import { language } from './i18n'
 import type {
-  ArchiveCount, ArchiveItems, Asset, AssetKind, AssetPatch, BulkEdit, Change, Collection, Observation, ObservationSummary, ConversionPreview, ConversionRules,
+  ArchiveCount, ArchiveItems, Asset, AssetKind, AssetPatch, BulkEdit, Change, Collection, Observation, ObservationSummary, Placement, ConversionPreview, ConversionRules,
   ConversionStatus, CopyGroups, CreditsRequest, Facet, Facing, FolderListing, LibraryStats, Pack, PackContext,
   Project, ProjectUse, SavedSearch, SearchParams, SearchResult, SheetData, Stats, StoreMatches, TagInfo, TagSuggestions, ThumbSource,
   ThumbUpload, UnrealPackStatus, UsageItems,
@@ -208,6 +208,8 @@ export const api = {
    *  summary per key and scope. */
   observations: (id: string) =>
     request<{ summary: ObservationSummary[]; observations: Observation[] }>(`/api/assets/${id}/observations?all=true`),
+  /** Where a model stands and what can stand on it, with corrections applied (worked out now if it hasn't been). */
+  placement: (id: string) => request<Placement>(`/api/assets/${id}/placement`),
   retractObservation: (id: string, obs: number) => post<Observation>(`/api/assets/${id}/observations/${obs}/retract`, {}),
   /** Make an observation the asset's own field (its key's). */
   promoteObservation: (id: string, obs: number) =>

@@ -1333,4 +1333,14 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
      );
      CREATE INDEX asset_observations_asset ON asset_observations(asset_id, key, scope);
      CREATE INDEX asset_observations_key ON asset_observations(key, scope) WHERE retracted_at IS NULL;",
+    // 118: where a model stands and what can stand on it (see `api/placement.rs`), as worked out: `computed_as` is
+    // the way it was (the version, the pack's facing and the model's front), `source_hash` the files it was read
+    // from, so it's worked out again when either changes. Kept apart from `meta`, which a retag rewrites whole.
+    "CREATE TABLE asset_placement (
+       asset_id     TEXT PRIMARY KEY REFERENCES assets(id) ON DELETE CASCADE,
+       computed_as  TEXT NOT NULL,
+       source_hash  TEXT NOT NULL,
+       json         TEXT NOT NULL,
+       computed_at  TEXT NOT NULL
+     );",
 ];

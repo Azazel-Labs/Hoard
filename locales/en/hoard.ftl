@@ -4581,3 +4581,36 @@ news-model-fronts-title = See models from the front
 news-model-fronts-body = A button above the library shows every model from the side set as its front, so one facing the wrong way stands out.
 news-hoardignore-title = Leave files out of a pack
 news-hoardignore-body = Put a .hoardignore file in a pack’s folder, written like a .gitignore, and Hoard leaves the files it lists out of the library. They stay where they are.
+observations-heading = Learned while using it
+observations-what = What agents and people found out using this asset, kept for the next one. How sure each is comes from how many said the same.
+observations-everywhere = everywhere
+observations-agree =
+    { $count ->
+        [one] { $count } said this
+       *[other] { $count } said this
+    }
+observations-disagree =
+    { $count ->
+        [one] { $count } said otherwise
+       *[other] { $count } said otherwise
+    }
+observations-others = also said: { $values }
+observations-all =
+    { $count ->
+        [one] { $count } observation
+       *[other] All { $count } observations
+    }
+observations-retract = Retract
+observations-retract-title = Take it back: it stays listed, marked retracted, and is left out of what’s known
+observations-retracted = retracted
+observations-promote = Make it a field
+observations-promote-title = Set the asset’s own “{ $key }” field to this
+observations-promoted = { $key } is now { $value }
+observations-load-failed = Couldn’t load what was learned: { $error }
+observations-failed = Couldn’t change it: { $error }
+observations-evidence = Evidence:
+error-observation-key = An observation needs a key, such as “pivot” or “clearance_m”.
+error-observation-value = An observation needs a value, at most { $most } characters as JSON.
+error-observation-not-found = There’s no observation { $id } on this asset.
+news-observations-title = Agents remember what they learn
+news-observations-body = When an agent finds something out using an asset (where its pivot is, how much room it needs, that it must stand against a wall), it can write it down over MCP, and the next agent sees it with the asset. Each asset’s page lists them under “Learned while using it”.

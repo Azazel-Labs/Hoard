@@ -4862,6 +4862,18 @@ translation = "無法連線到提供者的使用者資訊網址"
 source = "Say which claim holds the person's name"
 translation = "請指定哪個 claim 存放使用者的名稱"
 
+[messages.error-observation-key]
+source = "An observation needs a key, such as “pivot” or “clearance_m”."
+translation = "觀察需要一個鍵，例如「pivot」或「clearance_m」。"
+
+[messages.error-observation-not-found]
+source = "There’s no observation { $id } on this asset."
+translation = "此資源沒有觀察 { $id }。"
+
+[messages.error-observation-value]
+source = "An observation needs a value, at most { $most } characters as JSON."
+translation = "觀察需要一個值，JSON 形式最多 { $most } 個字元。"
+
 [messages.error-only-images-resize]
 source = "only images can be resized"
 translation = "只有圖片可以調整大小"
@@ -8341,6 +8353,14 @@ translation = "動畫運動軌跡"
 source = "Nothing new to find right now."
 translation = "目前沒有新功能可看。"
 
+[messages.news-observations-body]
+source = "When an agent finds something out using an asset (where its pivot is, how much room it needs, that it must stand against a wall), it can write it down over MCP, and the next agent sees it with the asset. Each asset’s page lists them under “Learned while using it”."
+translation = "代理在使用資源時發現了什麼（樞軸在哪、需要多少空間、必須靠牆擺放），都可以透過 MCP 記下來，下一個代理會隨資源一起看到。每個資源的頁面在「使用中了解到的」中列出它們。"
+
+[messages.news-observations-title]
+source = "Agents remember what they learn"
+translation = "代理會記住學到的東西"
+
 [messages.news-pack-cards-body]
 source = "The packs page shows each pack as a card with a big cover and a bar of what it holds, kind by kind. A pack shows its status only while it isn’t ready, and the filters fit on one row, behind Filters on a phone."
 translation = "素材包頁面將每個素材包顯示為一張卡片，附有大封面和依類型顯示內容的長條。素材包只在尚未就緒時顯示狀態，篩選器排成一列（手機上收在「篩選」按鈕後）。"
@@ -8557,6 +8577,82 @@ translation = """
 [messages.news-unreal-epic-install-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
+
+[messages.observations-agree]
+source = """
+{ $count ->
+        [one] { $count } said this
+       *[other] { $count } said this
+    }"""
+translation = "{ $count } 條相同"
+
+[messages.observations-all]
+source = """
+{ $count ->
+        [one] { $count } observation
+       *[other] All { $count } observations
+    }"""
+translation = "全部 { $count } 條"
+
+[messages.observations-disagree]
+source = """
+{ $count ->
+        [one] { $count } said otherwise
+       *[other] { $count } said otherwise
+    }"""
+translation = "{ $count } 條不同"
+
+[messages.observations-everywhere]
+source = "everywhere"
+translation = "所有地方"
+
+[messages.observations-evidence]
+source = "Evidence:"
+translation = "依據："
+
+[messages.observations-failed]
+source = "Couldn’t change it: { $error }"
+translation = "無法變更：{ $error }"
+
+[messages.observations-heading]
+source = "Learned while using it"
+translation = "使用中了解到的"
+
+[messages.observations-load-failed]
+source = "Couldn’t load what was learned: { $error }"
+translation = "無法載入了解到的內容：{ $error }"
+
+[messages.observations-others]
+source = "also said: { $values }"
+translation = "也有人說：{ $values }"
+
+[messages.observations-promote]
+source = "Make it a field"
+translation = "設為欄位"
+
+[messages.observations-promote-title]
+source = "Set the asset’s own “{ $key }” field to this"
+translation = "將資源的「{ $key }」欄位設為此值"
+
+[messages.observations-promoted]
+source = "{ $key } is now { $value }"
+translation = "{ $key } 現在是 { $value }"
+
+[messages.observations-retract]
+source = "Retract"
+translation = "撤回"
+
+[messages.observations-retract-title]
+source = "Take it back: it stays listed, marked retracted, and is left out of what’s known"
+translation = "撤回：仍保留在清單中並標記為已撤回，不再計入已知資訊"
+
+[messages.observations-retracted]
+source = "retracted"
+translation = "已撤回"
+
+[messages.observations-what]
+source = "What agents and people found out using this asset, kept for the next one. How sure each is comes from how many said the same."
+translation = "代理和人在使用此資源時發現的情況，留給下一位。每條有多可靠，看有多少人說了同樣的話。"
 
 [messages.pack-cover-next]
 source = "Next picture"

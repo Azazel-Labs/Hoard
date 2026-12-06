@@ -4334,3 +4334,36 @@ news-model-fronts-title = Vezi modelele din față
 news-model-fronts-body = Un buton deasupra bibliotecii arată fiecare model din partea setată ca față, așa că cel întors greșit iese în evidență.
 news-hoardignore-title = Lasă fișiere în afara unui pachet
 news-hoardignore-body = Pune un fișier .hoardignore în dosarul unui pachet, scris ca un .gitignore, iar Hoard lasă în afara bibliotecii fișierele pe care le enumeră. Ele rămân unde sunt.
+observations-heading = Aflat în timpul folosirii
+observations-what = Ce au aflat agenții și oamenii folosind această resursă, păstrat pentru următorul. Cât de sigur e fiecare lucru reiese din câți au spus același lucru.
+observations-everywhere = peste tot
+observations-agree =
+    { $count ->
+        [one] { $count } a spus asta
+       *[other] { $count } au spus asta
+    }
+observations-disagree =
+    { $count ->
+        [one] { $count } a spus altceva
+       *[other] { $count } au spus altceva
+    }
+observations-others = s-a mai spus: { $values }
+observations-all =
+    { $count ->
+        [one] { $count } observație
+       *[other] Toate cele { $count } observații
+    }
+observations-retract = Retrage
+observations-retract-title = Retrage-o: rămâne în listă, marcată ca retrasă, și nu mai intră în ce se știe
+observations-retracted = retrasă
+observations-promote = Fă din asta un câmp
+observations-promote-title = Setează câmpul „{ $key }” al resursei la această valoare
+observations-promoted = { $key } este acum { $value }
+observations-load-failed = Nu s-a putut încărca ce s-a aflat: { $error }
+observations-failed = Nu s-a putut modifica: { $error }
+observations-evidence = Dovadă:
+error-observation-key = O observație are nevoie de o cheie, cum ar fi „pivot” sau „clearance_m”.
+error-observation-value = O observație are nevoie de o valoare de cel mult { $most } caractere ca JSON.
+error-observation-not-found = Această resursă nu are observația { $id }.
+news-observations-title = Agenții țin minte ce învață
+news-observations-body = Când un agent află ceva folosind o resursă (unde e pivotul, cât spațiu îi trebuie, că trebuie să stea lângă un perete), îl poate nota prin MCP, iar următorul agent îl vede împreună cu resursa. Pagina fiecărei resurse le arată la „Aflat în timpul folosirii”.

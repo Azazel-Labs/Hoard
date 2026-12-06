@@ -5012,6 +5012,18 @@ translation = "palveluntarjoajan käyttäjätieto-osoite ei vastaa"
 source = "Say which claim holds the person's name"
 translation = "Kerro, mikä claim sisältää henkilön nimen"
 
+[messages.error-observation-key]
+source = "An observation needs a key, such as “pivot” or “clearance_m”."
+translation = "Havainto tarvitsee avaimen, esimerkiksi ”pivot” tai ”clearance_m”."
+
+[messages.error-observation-not-found]
+source = "There’s no observation { $id } on this asset."
+translation = "Tällä assetilla ei ole havaintoa { $id }."
+
+[messages.error-observation-value]
+source = "An observation needs a value, at most { $most } characters as JSON."
+translation = "Havainto tarvitsee arvon, enintään { $most } merkkiä JSONina."
+
 [messages.error-only-images-resize]
 source = "only images can be resized"
 translation = "vain kuvien kokoa voi muuttaa"
@@ -8567,6 +8579,14 @@ translation = "Liikeradat animaatioissa"
 source = "Nothing new to find right now."
 translation = "Juuri nyt ei ole mitään uutta löydettävää."
 
+[messages.news-observations-body]
+source = "When an agent finds something out using an asset (where its pivot is, how much room it needs, that it must stand against a wall), it can write it down over MCP, and the next agent sees it with the asset. Each asset’s page lists them under “Learned while using it”."
+translation = "Kun agentti saa assetia käyttäessään jotain selville (missä sen pivot on, kuinka paljon tilaa se vie, että sen on oltava seinää vasten), se voi kirjata sen MCP:n kautta, ja seuraava agentti näkee sen assetin kanssa. Kunkin assetin sivu näyttää ne kohdassa ”Opittu käytössä”."
+
+[messages.news-observations-title]
+source = "Agents remember what they learn"
+translation = "Agentit muistavat oppimansa"
+
 [messages.news-pack-cards-body]
 source = "The packs page shows each pack as a card with a big cover and a bar of what it holds, kind by kind. A pack shows its status only while it isn’t ready, and the filters fit on one row, behind Filters on a phone."
 translation = "Pakettisivu näyttää jokaisen paketin korttina, jossa on iso kansikuva ja palkki sen sisällöstä laji kerrallaan. Paketti näyttää tilansa vain, kun se ei ole valmis, ja suodattimet mahtuvat yhdelle riville, puhelimessa Suodattimet-painikkeen taakse."
@@ -8784,6 +8804,94 @@ Yhdistä Epic kohdassa Pakettien lisääminen → Fab. Automaattinen tila lataa 
 [messages.news-unreal-epic-install-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
+
+[messages.observations-agree]
+source = """
+{ $count ->
+        [one] { $count } said this
+       *[other] { $count } said this
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } sanoi näin
+       *[other] { $count } sanoi näin
+    }"""
+
+[messages.observations-all]
+source = """
+{ $count ->
+        [one] { $count } observation
+       *[other] All { $count } observations
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } havainto
+       *[other] Kaikki { $count } havaintoa
+    }"""
+
+[messages.observations-disagree]
+source = """
+{ $count ->
+        [one] { $count } said otherwise
+       *[other] { $count } said otherwise
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } sanoi muuta
+       *[other] { $count } sanoi muuta
+    }"""
+
+[messages.observations-everywhere]
+source = "everywhere"
+translation = "kaikkialla"
+
+[messages.observations-evidence]
+source = "Evidence:"
+translation = "Näyttö:"
+
+[messages.observations-failed]
+source = "Couldn’t change it: { $error }"
+translation = "Muutos epäonnistui: { $error }"
+
+[messages.observations-heading]
+source = "Learned while using it"
+translation = "Opittu käytössä"
+
+[messages.observations-load-failed]
+source = "Couldn’t load what was learned: { $error }"
+translation = "Opitun lataus epäonnistui: { $error }"
+
+[messages.observations-others]
+source = "also said: { $values }"
+translation = "sanottu myös: { $values }"
+
+[messages.observations-promote]
+source = "Make it a field"
+translation = "Tee siitä kenttä"
+
+[messages.observations-promote-title]
+source = "Set the asset’s own “{ $key }” field to this"
+translation = "Aseta assetin oma kenttä ”{ $key }” tähän"
+
+[messages.observations-promoted]
+source = "{ $key } is now { $value }"
+translation = "{ $key } on nyt { $value }"
+
+[messages.observations-retract]
+source = "Retract"
+translation = "Peru"
+
+[messages.observations-retract-title]
+source = "Take it back: it stays listed, marked retracted, and is left out of what’s known"
+translation = "Peru se: se jää listaan perutuksi merkittynä eikä kuulu tunnettuun"
+
+[messages.observations-retracted]
+source = "retracted"
+translation = "peruttu"
+
+[messages.observations-what]
+source = "What agents and people found out using this asset, kept for the next one. How sure each is comes from how many said the same."
+translation = "Mitä agentit ja ihmiset ovat saaneet selville tätä assetia käyttäessään, talletettuna seuraavalle. Kunkin varmuus perustuu siihen, kuinka moni sanoi saman."
 
 [messages.pack-cover-next]
 source = "Next picture"

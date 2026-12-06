@@ -371,6 +371,12 @@ fn build_filter(q: &SearchQuery, include_kind: bool, look: Option<&LookRank>, tr
         f.params.push(SqlValue::Text(p.to_owned()));
         f.params.push(SqlValue::Text(p.to_owned()));
     }
+    if let Some(key) = q.observed.as_deref().and_then(crate::observations::normalize_key) {
+        f.clauses.push(
+            "a.id IN (SELECT asset_id FROM asset_observations WHERE key = ? AND retracted_at IS NULL)".to_owned(),
+        );
+        f.params.push(SqlValue::Text(key));
+    }
     if let Some(c) = q.collection.as_deref().filter(|c| !c.is_empty()) {
         f.clauses.push(
             "a.id IN (SELECT ca.asset_id FROM collection_assets ca JOIN collections c ON c.id = ca.collection_id

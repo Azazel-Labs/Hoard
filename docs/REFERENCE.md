@@ -423,6 +423,24 @@ with `include_views` over MCP, or `GET /api/assets/{id}/measured`).
   (nothing says whether a closed model is solid or hollow), times the material's density. Both are in the model's
   `physical` facts.
 
+
+## What agents learned
+
+An agent that finds something out while using an asset (where a model's pivot is, how much room it needs, that it
+must stand against a wall, that its collision box is too big for a doorway) can write it down with `add_observation`
+over MCP, so the next agent doesn't have to find it out again. Each observation has a **key**, named like a tag
+(`pivot`, `clearance_m`, `placement.needs_wall`; spaces and dashes become `_`, and `list_observation_keys` shows the
+ones in use), a **value** (a number, text, true or false, or an object), an optional **scope** (a project's name or an
+engine, for what only holds there; none for what holds everywhere), a note, the evidence, and who wrote it and how.
+
+- **Nothing is written over.** Observations only add up. How sure one is comes from how many gave the same value and
+  how many gave another: `get_asset` sums them up per key and scope, and search results list the keys known in
+  `learned`. With `scope`, an agent sees what holds everywhere and in its own project, not other projects'.
+- **Nobody has to review them.** They're there for the next agent as soon as they're written. On the asset's page,
+  under "Learned while using it", someone who edits can retract a wrong one (it stays listed, marked) or make one
+  the asset's own field: `front`, `material` and `weight_kg` then change how Hoard draws and weighs it.
+- The most kept of one key in one scope on one asset is 200; past that the oldest go.
+
 ## Getting assets into an engine
 
 **Bundles.** Every asset with links has a "Download with N linked files (.zip)" button, built on the fly, that keeps
@@ -886,18 +904,19 @@ both connect.
 
 | Tool | What it does |
 |---|---|
-| `search_assets` | full-text + kind/tag/pack filters, with thumbnail and download URLs (and a model's `measured_views`); `include_previews` returns the first 8 thumbnails as images |
+| `search_assets` | full-text + kind/tag/pack filters (`observed` for assets with an observation under a key), with thumbnail and download URLs (and a model's `measured_views`, and the observation keys known in `learned`); `include_previews` returns the first 8 thumbnails as images |
 | `find_similar` | assets that look like a given one (colors, surface, near-copies), across every pack; same result shape as `search_assets` |
 | `find_by_color` | assets with much of a hex color in them, most of it first |
 | `search_sounds` | sounds ranked by how well what was measured of them fits a word imitating them (`imitation`: "WHOOOM", "pew") and the agent's own reading of it (`shape`: seconds, a sharp or soft attack, ringing on or cutting off, dark or bright, tonal or noisy, pitch falling or rising, loud), with how Hoard read the word; or by tempo (`bpm_min`, `bpm_max`) and key (`key`, `compatible_keys`); each sound comes with its measurements, the same in words and a link to listen |
 | `describe_sound` | what one sound sounds like, as measured, in numbers and words |
 | `sounds_like` | the sounds that sound like a given one, described the same way |
-| `get_asset` | full detail: metadata, tags with sources, links, what uses it, variants, identical copies, near copies (the best marked), the thumbnail's colors; for a model, `include_views` returns its [measured views](#measured-views) as a picture (`object` for one piece of the file) |
+| `get_asset` | full detail: metadata, tags with sources, links, what uses it, variants, identical copies, near copies (the best marked), the thumbnail's colors, a summary of [what agents learned](#what-agents-learned) using it (`scope` for one project's); for a model, `include_views` returns its [measured views](#measured-views) as a picture (`object` for one piece of the file) |
 | `get_bundle` | download URLs and save-as paths for an asset and everything it needs, plus a zip URL |
 | `list_packs`, `list_tags`, `list_collections` | browse the library, its tag vocabulary and collections (`search_assets` takes `collection` too) |
 | `get_credits` | who made the packs behind some packs, collections, assets or a search, their licenses and the credit lines they ask for (`markdown` for a ready `CREDITS.md`) |
 | `check_files` | given the BLAKE3 hashes of the files a project ships: which came from Hoard, their credits, and which need a look (unknown or limiting license, AI-made images); see [Ship check](#ship-check) |
 | `tag_asset`, `update_asset` | edits, recorded in the asset's history as made over MCP |
+| `add_observation`, `list_observations`, `list_observation_keys` | write down and read back what was learned using an asset; see [What agents learned](#what-agents-learned) |
 | `next_to_tag` | the next files nothing has described yet (up to 16, one pack at a time), with facts, the pack's store page and README, and a numbered contact sheet image |
 | `save_tags` | names, categories, descriptions and tags for a batch (and the pack), recorded as AI-made exactly like Hoard's own AI tagger: a person's edits always win |
 | `find_operations` | every other operation of the [HTTP API](API.md#api-overview) this sign-in may call, found by a few words ("tag parents", "rename pack") or listed by group |

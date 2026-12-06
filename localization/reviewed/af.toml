@@ -5000,6 +5000,18 @@ translation = "kon nie die verskaffer se gebruikersinligting-adres bereik nie"
 source = "Say which claim holds the person's name"
 translation = "Sê watter claim die persoon se naam bevat"
 
+[messages.error-observation-key]
+source = "An observation needs a key, such as “pivot” or “clearance_m”."
+translation = "’n Waarneming het ’n sleutel nodig, soos “pivot” of “clearance_m”."
+
+[messages.error-observation-not-found]
+source = "There’s no observation { $id } on this asset."
+translation = "Daar is geen waarneming { $id } op hierdie bate nie."
+
+[messages.error-observation-value]
+source = "An observation needs a value, at most { $most } characters as JSON."
+translation = "’n Waarneming het ’n waarde nodig, hoogstens { $most } karakters as JSON."
+
 [messages.error-only-images-resize]
 source = "only images can be resized"
 translation = "net prente kan van grootte verander word"
@@ -8540,6 +8552,14 @@ translation = "Bewegingspore op animasies"
 source = "Nothing new to find right now."
 translation = "Niks nuuts om nou te vind nie."
 
+[messages.news-observations-body]
+source = "When an agent finds something out using an asset (where its pivot is, how much room it needs, that it must stand against a wall), it can write it down over MCP, and the next agent sees it with the asset. Each asset’s page lists them under “Learned while using it”."
+translation = "Wanneer ’n agent iets uitvind terwyl hy ’n bate gebruik (waar sy spilpunt is, hoeveel ruimte dit nodig het, dat dit teen ’n muur moet staan), kan hy dit oor MCP neerskryf, en die volgende agent sien dit by die bate. Elke bate se bladsy lys dit onder “Geleer terwyl dit gebruik is”."
+
+[messages.news-observations-title]
+source = "Agents remember what they learn"
+translation = "Agente onthou wat hulle leer"
+
 [messages.news-pack-cards-body]
 source = "The packs page shows each pack as a card with a big cover and a bar of what it holds, kind by kind. A pack shows its status only while it isn’t ready, and the filters fit on one row, behind Filters on a phone."
 translation = "Die pakkebladsy wys elke pak as ’n kaart met ’n groot voorblad en ’n balk van wat dit bevat, soort vir soort. ’n Pak wys sy status net terwyl dit nie gereed is nie, en die filters pas op een ry, agter Filters op ’n foon."
@@ -8757,6 +8777,94 @@ Koppel Epic onder Pakke byvoeg → Fab. Outomaties laai die Linux-redigeerder af
 [messages.news-unreal-epic-install-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
+
+[messages.observations-agree]
+source = """
+{ $count ->
+        [one] { $count } said this
+       *[other] { $count } said this
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } het dit gesê
+       *[other] { $count } het dit gesê
+    }"""
+
+[messages.observations-all]
+source = """
+{ $count ->
+        [one] { $count } observation
+       *[other] All { $count } observations
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } waarneming
+       *[other] Al { $count } waarnemings
+    }"""
+
+[messages.observations-disagree]
+source = """
+{ $count ->
+        [one] { $count } said otherwise
+       *[other] { $count } said otherwise
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } het anders gesê
+       *[other] { $count } het anders gesê
+    }"""
+
+[messages.observations-everywhere]
+source = "everywhere"
+translation = "oral"
+
+[messages.observations-evidence]
+source = "Evidence:"
+translation = "Bewys:"
+
+[messages.observations-failed]
+source = "Couldn’t change it: { $error }"
+translation = "Kon dit nie verander nie: { $error }"
+
+[messages.observations-heading]
+source = "Learned while using it"
+translation = "Geleer terwyl dit gebruik is"
+
+[messages.observations-load-failed]
+source = "Couldn’t load what was learned: { $error }"
+translation = "Kon nie laai wat geleer is nie: { $error }"
+
+[messages.observations-others]
+source = "also said: { $values }"
+translation = "ook gesê: { $values }"
+
+[messages.observations-promote]
+source = "Make it a field"
+translation = "Maak dit ’n veld"
+
+[messages.observations-promote-title]
+source = "Set the asset’s own “{ $key }” field to this"
+translation = "Stel die bate se eie “{ $key }”-veld hierop"
+
+[messages.observations-promoted]
+source = "{ $key } is now { $value }"
+translation = "{ $key } is nou { $value }"
+
+[messages.observations-retract]
+source = "Retract"
+translation = "Trek terug"
+
+[messages.observations-retract-title]
+source = "Take it back: it stays listed, marked retracted, and is left out of what’s known"
+translation = "Neem dit terug: dit bly gelys, gemerk as teruggetrek, en word uitgelaat uit wat bekend is"
+
+[messages.observations-retracted]
+source = "retracted"
+translation = "teruggetrek"
+
+[messages.observations-what]
+source = "What agents and people found out using this asset, kept for the next one. How sure each is comes from how many said the same."
+translation = "Wat agente en mense uitgevind het terwyl hulle hierdie bate gebruik het, gehou vir die volgende een. Hoe seker elkeen is, kom van hoeveel dieselfde gesê het."
 
 [messages.pack-cover-next]
 source = "Next picture"

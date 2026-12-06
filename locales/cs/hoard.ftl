@@ -4358,3 +4358,36 @@ news-model-fronts-title = Modely zepředu
 news-model-fronts-body = Tlačítko nad knihovnou ukáže každý model ze strany nastavené jako přední, takže ten otočený špatně hned vynikne.
 news-hoardignore-title = Vynechte soubory z balíčku
 news-hoardignore-body = Vložte do složky balíčku soubor .hoardignore, psaný jako .gitignore, a Hoard soubory v něm uvedené do knihovny nezařadí. Zůstanou, kde jsou.
+observations-heading = Zjištěno při používání
+observations-what = Co agenti a lidé zjistili při používání tohoto assetu, uchované pro další. Jak jisté to je, určuje, kolik jich řeklo totéž.
+observations-everywhere = všude
+observations-agree =
+    { $count ->
+        [one] { $count } to uvedl
+       *[other] { $count } to uvedli
+    }
+observations-disagree =
+    { $count ->
+        [one] { $count } uvedl něco jiného
+       *[other] { $count } uvedli něco jiného
+    }
+observations-others = také uvedeno: { $values }
+observations-all =
+    { $count ->
+        [one] { $count } zjištění
+       *[other] Všech { $count } zjištění
+    }
+observations-retract = Odvolat
+observations-retract-title = Vzít zpět: zůstane v seznamu označené jako odvolané a do toho, co se ví, se nepočítá
+observations-retracted = odvoláno
+observations-promote = Udělat z toho pole
+observations-promote-title = Nastavit vlastní pole assetu „{ $key }“ na tuto hodnotu
+observations-promoted = { $key } je teď { $value }
+observations-load-failed = Nepodařilo se načíst, co bylo zjištěno: { $error }
+observations-failed = Nepodařilo se to změnit: { $error }
+observations-evidence = Doklad:
+error-observation-key = Zjištění potřebuje klíč, například „pivot“ nebo „clearance_m“.
+error-observation-value = Zjištění potřebuje hodnotu, nejvýše { $most } znaků jako JSON.
+error-observation-not-found = Tento asset nemá zjištění { $id }.
+news-observations-title = Agenti si pamatují, co zjistí
+news-observations-body = Když agent při používání assetu něco zjistí (kde má pivot, kolik potřebuje místa, že musí stát u zdi), může to zapsat přes MCP a další agent to u assetu uvidí. Stránka každého assetu je uvádí v části „Zjištěno při používání“.

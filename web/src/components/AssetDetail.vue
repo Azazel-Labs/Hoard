@@ -13,6 +13,7 @@ import AssetFields from './AssetFields.vue'
 import MeasuredViews from './MeasuredViews.vue'
 import TagInput from './TagInput.vue'
 import AssetHistory from './AssetHistory.vue'
+import AssetObservations from './AssetObservations.vue'
 import AssetOrigin from './AssetOrigin.vue'
 import AudioPreview from './AudioPreview.vue'
 import DownloadAs from './DownloadAs.vue'
@@ -836,6 +837,7 @@ onBeforeUnmount(() => unswipe())
       </dl>
     </section>
 
+    <AssetObservations :asset="asset" :editor="editor" @updated="(a) => emit('updated', a)" />
     <AssetHistory :asset="asset" :editor="editor" @updated="(a) => emit('updated', a)" />
 
     <!-- One row: the download, an arrow for other formats and sizes (left open once opened), and the odds and ends

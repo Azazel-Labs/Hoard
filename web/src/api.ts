@@ -2,7 +2,7 @@
 // types/, and come from here too.
 import { language } from './i18n'
 import type {
-  ArchiveCount, ArchiveItems, Asset, AssetKind, AssetPatch, BulkEdit, Change, Collection, ConversionPreview, ConversionRules,
+  ArchiveCount, ArchiveItems, Asset, AssetKind, AssetPatch, BulkEdit, Change, Collection, Observation, ObservationSummary, ConversionPreview, ConversionRules,
   ConversionStatus, CopyGroups, CreditsRequest, Facet, Facing, FolderListing, LibraryStats, Pack, PackContext,
   Project, ProjectUse, SavedSearch, SearchParams, SearchResult, SheetData, Stats, StoreMatches, TagInfo, TagSuggestions, ThumbSource,
   ThumbUpload, UnrealPackStatus, UsageItems,
@@ -204,6 +204,14 @@ export const api = {
   /** Put back what one change changed. */
   revertChange: (id: string, change: number) =>
     post<Asset>(`/api/assets/${id}/history/${change}/revert`, {}).then(normalize),
+  /** What agents and people learned using it: each observation, the latest first (retracted ones too), and the
+   *  summary per key and scope. */
+  observations: (id: string) =>
+    request<{ summary: ObservationSummary[]; observations: Observation[] }>(`/api/assets/${id}/observations?all=true`),
+  retractObservation: (id: string, obs: number) => post<Observation>(`/api/assets/${id}/observations/${obs}/retract`, {}),
+  /** Make an observation the asset's own field (its key's). */
+  promoteObservation: (id: string, obs: number) =>
+    post<Asset>(`/api/assets/${id}/observations/${obs}/promote`, {}).then(normalize),
   patchAsset: (id: string, patch: AssetPatch) =>
     request<Asset>(`/api/assets/${id}`, {
       method: 'PATCH',

@@ -610,6 +610,33 @@ export interface Change {
   at: string
 }
 
+/** Something an agent or person learned about an asset while using it (see `observations.rs`). */
+export interface Observation {
+  id: number
+  key: string
+  value: unknown
+  /** A project or engine it holds in; `''` for everywhere. */
+  scope: string
+  note: string | null
+  evidence: string | null
+  who: string | null
+  source: string
+  at: string
+  retracted_at?: string
+  retracted_by?: string
+}
+
+/** What's known of one key in one scope: the latest value, and how many said it and otherwise. */
+export interface ObservationSummary {
+  key: string
+  scope: string
+  value: unknown
+  at: string
+  agree: number
+  disagree: number
+  others?: { value: unknown; count: number }[]
+}
+
 /** A sprite sheet as Hoard keeps it (see crates/hoardd/src/spritesheet/). */
 export interface SheetData {
   hoard_sheet: number

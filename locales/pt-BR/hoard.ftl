@@ -4085,3 +4085,36 @@ news-model-fronts-title = Ver os modelos de frente
 news-model-fronts-body = Um botão acima da biblioteca mostra cada modelo pelo lado definido como frente, para que o que está virado errado se destaque.
 news-hoardignore-title = Deixe arquivos fora de um pacote
 news-hoardignore-body = Coloque um arquivo .hoardignore na pasta de um pacote, escrito como um .gitignore, e o Hoard deixa fora da biblioteca os arquivos que ele lista. Eles continuam onde estão.
+observations-heading = Aprendido ao usar
+observations-what = O que agentes e pessoas descobriram usando este recurso, guardado para o próximo. O quanto cada coisa é certa vem de quantos disseram o mesmo.
+observations-everywhere = em todo lugar
+observations-agree =
+    { $count ->
+        [one] { $count } disse isso
+       *[other] { $count } disseram isso
+    }
+observations-disagree =
+    { $count ->
+        [one] { $count } disse outra coisa
+       *[other] { $count } disseram outra coisa
+    }
+observations-others = também foi dito: { $values }
+observations-all =
+    { $count ->
+        [one] { $count } observação
+       *[other] Todas as { $count } observações
+    }
+observations-retract = Retirar
+observations-retract-title = Voltar atrás: continua na lista, marcado como retirado, e fica de fora do que se sabe
+observations-retracted = retirado
+observations-promote = Transformar em campo
+observations-promote-title = Definir o campo “{ $key }” do recurso como isto
+observations-promoted = { $key } agora é { $value }
+observations-load-failed = Não foi possível carregar o que foi aprendido: { $error }
+observations-failed = Não foi possível alterar: { $error }
+observations-evidence = Evidência:
+error-observation-key = Uma observação precisa de uma chave, como “pivot” ou “clearance_m”.
+error-observation-value = Uma observação precisa de um valor de até { $most } caracteres em JSON.
+error-observation-not-found = Não há observação { $id } neste recurso.
+news-observations-title = Agentes lembram o que aprendem
+news-observations-body = Quando um agente descobre algo usando um recurso (onde fica o pivô, quanto espaço precisa, que deve ficar encostado numa parede), ele pode anotar via MCP, e o próximo agente vê isso junto do recurso. A página de cada recurso mostra em “Aprendido ao usar”.

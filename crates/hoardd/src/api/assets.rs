@@ -34,6 +34,9 @@ pub(super) struct AssetsParams {
     /// Only what this project (id or name) has.
     #[serde(default)]
     project: Option<String>,
+    /// Only assets something was learned about under this observation key.
+    #[serde(default)]
+    observed: Option<String>,
     /// Search the archive instead of the library.
     #[serde(default)]
     archived: Option<bool>,
@@ -83,6 +86,7 @@ impl From<AssetsParams> for SearchQuery {
             hide_supporting: p.hide_supporting.unwrap_or(false),
             collection: p.collection,
             project: p.project,
+            observed: p.observed,
             archived: p.archived.unwrap_or(false),
             similar: p.similar,
             color: p.color,

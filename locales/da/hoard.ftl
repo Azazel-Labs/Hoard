@@ -4075,3 +4075,36 @@ news-model-fronts-title = Se modeller forfra
 news-model-fronts-body = En knap over biblioteket viser hver model fra den side, der er sat som forside, så en, der vender forkert, springer i øjnene.
 news-hoardignore-title = Udelad filer fra en pakke
 news-hoardignore-body = Læg en .hoardignore-fil i en pakkes mappe, skrevet som en .gitignore, så udelader Hoard de filer, den nævner, fra biblioteket. De bliver, hvor de er.
+observations-heading = Lært under brug
+observations-what = Hvad agenter og mennesker har fundet ud af ved at bruge dette asset, gemt til den næste. Hvor sikkert hvert punkt er, afhænger af hvor mange der sagde det samme.
+observations-everywhere = overalt
+observations-agree =
+    { $count ->
+        [one] { $count } sagde dette
+       *[other] { $count } sagde dette
+    }
+observations-disagree =
+    { $count ->
+        [one] { $count } sagde noget andet
+       *[other] { $count } sagde noget andet
+    }
+observations-others = også sagt: { $values }
+observations-all =
+    { $count ->
+        [one] { $count } observation
+       *[other] Alle { $count } observationer
+    }
+observations-retract = Træk tilbage
+observations-retract-title = Tag det tilbage: det bliver stående, markeret som trukket tilbage, og regnes ikke med i det kendte
+observations-retracted = trukket tilbage
+observations-promote = Gør det til et felt
+observations-promote-title = Sæt assettets eget felt “{ $key }” til dette
+observations-promoted = { $key } er nu { $value }
+observations-load-failed = Kunne ikke hente det lærte: { $error }
+observations-failed = Kunne ikke ændre det: { $error }
+observations-evidence = Belæg:
+error-observation-key = En observation skal have en nøgle, fx “pivot” eller “clearance_m”.
+error-observation-value = En observation skal have en værdi på højst { $most } tegn som JSON.
+error-observation-not-found = Der er ingen observation { $id } på dette asset.
+news-observations-title = Agenter husker, hvad de lærer
+news-observations-body = Når en agent finder ud af noget ved at bruge et asset (hvor dets pivot er, hvor meget plads det kræver, at det skal stå op ad en væg), kan den skrive det ned via MCP, og den næste agent ser det sammen med assettet. Hvert assets side viser dem under “Lært under brug”.

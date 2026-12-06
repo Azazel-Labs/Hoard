@@ -5000,6 +5000,18 @@ translation = "no s'ha pogut connectar amb l'adreça d'informació d'usuari del 
 source = "Say which claim holds the person's name"
 translation = "Indiqueu quina claim conté el nom de la persona"
 
+[messages.error-observation-key]
+source = "An observation needs a key, such as “pivot” or “clearance_m”."
+translation = "Una observació necessita una clau, com ara “pivot” o “clearance_m”."
+
+[messages.error-observation-not-found]
+source = "There’s no observation { $id } on this asset."
+translation = "No hi ha cap observació { $id } en aquest recurs."
+
+[messages.error-observation-value]
+source = "An observation needs a value, at most { $most } characters as JSON."
+translation = "Una observació necessita un valor d’un màxim de { $most } caràcters en JSON."
+
 [messages.error-only-images-resize]
 source = "only images can be resized"
 translation = "només es poden redimensionar imatges"
@@ -8544,6 +8556,14 @@ translation = "Trajectòries a les animacions"
 source = "Nothing new to find right now."
 translation = "Ara mateix no hi ha res de nou per descobrir."
 
+[messages.news-observations-body]
+source = "When an agent finds something out using an asset (where its pivot is, how much room it needs, that it must stand against a wall), it can write it down over MCP, and the next agent sees it with the asset. Each asset’s page lists them under “Learned while using it”."
+translation = "Quan un agent descobreix alguna cosa fent servir un recurs (on és el pivot, quant d’espai necessita, que ha d’anar contra una paret), ho pot anotar per MCP, i el següent agent ho veu amb el recurs. La pàgina de cada recurs ho mostra a “Après en fer-lo servir”."
+
+[messages.news-observations-title]
+source = "Agents remember what they learn"
+translation = "Els agents recorden el que aprenen"
+
 [messages.news-pack-cards-body]
 source = "The packs page shows each pack as a card with a big cover and a bar of what it holds, kind by kind. A pack shows its status only while it isn’t ready, and the filters fit on one row, behind Filters on a phone."
 translation = "La pàgina de paquets mostra cada paquet com una targeta amb una portada gran i una barra del que conté, tipus per tipus. Un paquet només mostra el seu estat mentre no està llest, i els filtres caben en una fila, darrere de Filtres en un telèfon."
@@ -8761,6 +8781,94 @@ Connecta Epic a Afegir paquets → Fab. El mode automàtic baixa l’editor de L
 [messages.news-unreal-epic-install-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
+
+[messages.observations-agree]
+source = """
+{ $count ->
+        [one] { $count } said this
+       *[other] { $count } said this
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } ho ha dit
+       *[other] { $count } ho han dit
+    }"""
+
+[messages.observations-all]
+source = """
+{ $count ->
+        [one] { $count } observation
+       *[other] All { $count } observations
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } observació
+       *[other] Totes les { $count } observacions
+    }"""
+
+[messages.observations-disagree]
+source = """
+{ $count ->
+        [one] { $count } said otherwise
+       *[other] { $count } said otherwise
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } ha dit una altra cosa
+       *[other] { $count } han dit una altra cosa
+    }"""
+
+[messages.observations-everywhere]
+source = "everywhere"
+translation = "a tot arreu"
+
+[messages.observations-evidence]
+source = "Evidence:"
+translation = "Prova:"
+
+[messages.observations-failed]
+source = "Couldn’t change it: { $error }"
+translation = "No s’ha pogut canviar: { $error }"
+
+[messages.observations-heading]
+source = "Learned while using it"
+translation = "Après en fer-lo servir"
+
+[messages.observations-load-failed]
+source = "Couldn’t load what was learned: { $error }"
+translation = "No s’ha pogut carregar el que s’ha après: { $error }"
+
+[messages.observations-others]
+source = "also said: { $values }"
+translation = "també s’ha dit: { $values }"
+
+[messages.observations-promote]
+source = "Make it a field"
+translation = "Fes-ne un camp"
+
+[messages.observations-promote-title]
+source = "Set the asset’s own “{ $key }” field to this"
+translation = "Posa això al camp “{ $key }” propi del recurs"
+
+[messages.observations-promoted]
+source = "{ $key } is now { $value }"
+translation = "{ $key } ara és { $value }"
+
+[messages.observations-retract]
+source = "Retract"
+translation = "Retira"
+
+[messages.observations-retract-title]
+source = "Take it back: it stays listed, marked retracted, and is left out of what’s known"
+translation = "Fes-ho enrere: continua a la llista, marcat com a retirat, i queda fora del que se sap"
+
+[messages.observations-retracted]
+source = "retracted"
+translation = "retirat"
+
+[messages.observations-what]
+source = "What agents and people found out using this asset, kept for the next one. How sure each is comes from how many said the same."
+translation = "El que agents i persones han descobert fent servir aquest recurs, guardat per al següent. La seguretat de cadascun ve de quants han dit el mateix."
 
 [messages.pack-cover-next]
 source = "Next picture"

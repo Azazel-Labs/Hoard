@@ -4859,6 +4859,18 @@ translation = "เชื่อมต่อที่อยู่ user info ขอ
 source = "Say which claim holds the person's name"
 translation = "ระบุว่า claim ใดเก็บชื่อของผู้ใช้"
 
+[messages.error-observation-key]
+source = "An observation needs a key, such as “pivot” or “clearance_m”."
+translation = "การสังเกตต้องมีคีย์ เช่น “pivot” หรือ “clearance_m”"
+
+[messages.error-observation-not-found]
+source = "There’s no observation { $id } on this asset."
+translation = "แอสเซ็ตนี้ไม่มีการสังเกต { $id }"
+
+[messages.error-observation-value]
+source = "An observation needs a value, at most { $most } characters as JSON."
+translation = "การสังเกตต้องมีค่า ไม่เกิน { $most } อักขระเมื่อเป็น JSON"
+
 [messages.error-only-images-resize]
 source = "only images can be resized"
 translation = "ปรับขนาดได้เฉพาะภาพเท่านั้น"
@@ -8338,6 +8350,14 @@ translation = "เส้นทางการเคลื่อนไหวบ�
 source = "Nothing new to find right now."
 translation = "ตอนนี้ยังไม่มีอะไรใหม่ให้ค้นพบ"
 
+[messages.news-observations-body]
+source = "When an agent finds something out using an asset (where its pivot is, how much room it needs, that it must stand against a wall), it can write it down over MCP, and the next agent sees it with the asset. Each asset’s page lists them under “Learned while using it”."
+translation = "เมื่อเอเจนต์ค้นพบบางอย่างจากการใช้แอสเซ็ต (จุดหมุนอยู่ตรงไหน ต้องใช้พื้นที่เท่าไร ต้องวางชิดผนัง) ก็บันทึกไว้ผ่าน MCP ได้ และเอเจนต์ถัดไปจะเห็นพร้อมกับแอสเซ็ต หน้าของแต่ละแอสเซ็ตแสดงไว้ใน “สิ่งที่ได้เรียนรู้จากการใช้”"
+
+[messages.news-observations-title]
+source = "Agents remember what they learn"
+translation = "เอเจนต์จำสิ่งที่เรียนรู้ได้"
+
 [messages.news-pack-cards-body]
 source = "The packs page shows each pack as a card with a big cover and a bar of what it holds, kind by kind. A pack shows its status only while it isn’t ready, and the filters fit on one row, behind Filters on a phone."
 translation = "หน้าแพ็กแสดงแต่ละแพ็กเป็นการ์ดที่มีภาพปกใหญ่และแถบบอกสิ่งที่อยู่ข้างใน แยกตามประเภท แพ็กจะแสดงสถานะเฉพาะตอนที่ยังไม่พร้อม และตัวกรองอยู่ในแถวเดียว (บนโทรศัพท์อยู่หลังปุ่มตัวกรอง)"
@@ -8554,6 +8574,82 @@ translation = """
 [messages.news-unreal-epic-install-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
+
+[messages.observations-agree]
+source = """
+{ $count ->
+        [one] { $count } said this
+       *[other] { $count } said this
+    }"""
+translation = "{ $count } รายการตรงกัน"
+
+[messages.observations-all]
+source = """
+{ $count ->
+        [one] { $count } observation
+       *[other] All { $count } observations
+    }"""
+translation = "ทั้งหมด { $count } รายการ"
+
+[messages.observations-disagree]
+source = """
+{ $count ->
+        [one] { $count } said otherwise
+       *[other] { $count } said otherwise
+    }"""
+translation = "{ $count } รายการต่างออกไป"
+
+[messages.observations-everywhere]
+source = "everywhere"
+translation = "ทุกที่"
+
+[messages.observations-evidence]
+source = "Evidence:"
+translation = "หลักฐาน:"
+
+[messages.observations-failed]
+source = "Couldn’t change it: { $error }"
+translation = "เปลี่ยนไม่ได้: { $error }"
+
+[messages.observations-heading]
+source = "Learned while using it"
+translation = "สิ่งที่ได้เรียนรู้จากการใช้"
+
+[messages.observations-load-failed]
+source = "Couldn’t load what was learned: { $error }"
+translation = "โหลดสิ่งที่เรียนรู้ไม่ได้: { $error }"
+
+[messages.observations-others]
+source = "also said: { $values }"
+translation = "ค่าอื่นที่บอก: { $values }"
+
+[messages.observations-promote]
+source = "Make it a field"
+translation = "ทำเป็นฟิลด์"
+
+[messages.observations-promote-title]
+source = "Set the asset’s own “{ $key }” field to this"
+translation = "ตั้งฟิลด์ “{ $key }” ของแอสเซ็ตเป็นค่านี้"
+
+[messages.observations-promoted]
+source = "{ $key } is now { $value }"
+translation = "ตอนนี้ { $key } เป็น { $value }"
+
+[messages.observations-retract]
+source = "Retract"
+translation = "ถอน"
+
+[messages.observations-retract-title]
+source = "Take it back: it stays listed, marked retracted, and is left out of what’s known"
+translation = "ถอนคืน: ยังอยู่ในรายการโดยมีเครื่องหมายว่าถอนแล้ว และไม่นับรวมในสิ่งที่รู้"
+
+[messages.observations-retracted]
+source = "retracted"
+translation = "ถอนแล้ว"
+
+[messages.observations-what]
+source = "What agents and people found out using this asset, kept for the next one. How sure each is comes from how many said the same."
+translation = "สิ่งที่เอเจนต์และผู้คนค้นพบจากการใช้แอสเซ็ตนี้ เก็บไว้ให้คนถัดไป ความแน่นอนของแต่ละข้อดูได้จากจำนวนที่บอกเหมือนกัน"
 
 [messages.pack-cover-next]
 source = "Next picture"

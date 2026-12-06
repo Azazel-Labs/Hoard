@@ -4395,3 +4395,36 @@ news-model-fronts-title = Modele od przodu
 news-model-fronts-body = Przycisk nad biblioteką pokazuje każdy model od strony ustawionej jako przód, więc ten odwrócony źle od razu się wyróżnia.
 news-hoardignore-title = Pomijaj pliki w paczce
 news-hoardignore-body = Umieść w folderze paczki plik .hoardignore, napisany jak .gitignore, a Hoard pominie w bibliotece wymienione w nim pliki. Zostaną tam, gdzie są.
+observations-heading = Ustalone podczas używania
+observations-what = To, co agenci i ludzie ustalili, używając tego zasobu, zachowane dla następnych. Pewność każdej informacji wynika z tego, ilu powiedziało to samo.
+observations-everywhere = wszędzie
+observations-agree =
+    { $count ->
+        [one] { $count } tak powiedział
+       *[other] { $count } tak powiedziało
+    }
+observations-disagree =
+    { $count ->
+        [one] { $count } powiedział inaczej
+       *[other] { $count } powiedziało inaczej
+    }
+observations-others = mówiono też: { $values }
+observations-all =
+    { $count ->
+        [one] { $count } obserwacja
+       *[other] Wszystkie obserwacje: { $count }
+    }
+observations-retract = Wycofaj
+observations-retract-title = Wycofaj: zostaje na liście oznaczone jako wycofane i nie liczy się do tego, co wiadomo
+observations-retracted = wycofane
+observations-promote = Zrób z tego pole
+observations-promote-title = Ustaw własne pole zasobu „{ $key }” na tę wartość
+observations-promoted = { $key } to teraz { $value }
+observations-load-failed = Nie udało się wczytać ustaleń: { $error }
+observations-failed = Nie udało się zmienić: { $error }
+observations-evidence = Dowód:
+error-observation-key = Obserwacja wymaga klucza, np. „pivot” lub „clearance_m”.
+error-observation-value = Obserwacja wymaga wartości, najwyżej { $most } znaków jako JSON.
+error-observation-not-found = Ten zasób nie ma obserwacji { $id }.
+news-observations-title = Agenci pamiętają, czego się nauczyli
+news-observations-body = Gdy agent podczas używania zasobu coś ustali (gdzie jest jego punkt obrotu, ile potrzebuje miejsca, że musi stać przy ścianie), może to zapisać przez MCP, a następny agent zobaczy to przy zasobie. Strona każdego zasobu pokazuje je w części „Ustalone podczas używania”.

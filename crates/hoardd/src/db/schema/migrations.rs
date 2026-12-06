@@ -1314,4 +1314,23 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
     // behind it, so a box showed its own inside through its walls. A model's thumbnail a browser drew gives way to
     // the server's drawing, and a browser draws it again when it's next shown.
     "UPDATE assets SET thumb_source = NULL WHERE kind = 'model' AND thumb_source = 'browser';",
+    // 117: what agents and people learned about an asset while using it (see `observations.rs`): a list that only
+    // grows, each with its key, value, the scope it holds in (`''` for everywhere), and who wrote it and how. A
+    // retracted one is kept, marked.
+    "CREATE TABLE asset_observations (
+       id           INTEGER PRIMARY KEY,
+       asset_id     TEXT NOT NULL REFERENCES assets(id) ON DELETE CASCADE,
+       key          TEXT NOT NULL,
+       value        TEXT NOT NULL,
+       scope        TEXT NOT NULL DEFAULT '',
+       note         TEXT,
+       evidence     TEXT,
+       who          TEXT,
+       source       TEXT NOT NULL,
+       at           TEXT NOT NULL,
+       retracted_at TEXT,
+       retracted_by TEXT
+     );
+     CREATE INDEX asset_observations_asset ON asset_observations(asset_id, key, scope);
+     CREATE INDEX asset_observations_key ON asset_observations(key, scope) WHERE retracted_at IS NULL;",
 ];

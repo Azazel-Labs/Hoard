@@ -516,6 +516,7 @@ pub(crate) fn operations() -> Vec<Operation> {
     ops.extend(crate::format_wizard::operations());
     ops.extend(crate::uploads::operations());
     ops.extend(crate::projects::operations());
+    ops.extend(crate::observations::operations());
     ops.extend(crate::https::operations());
     ops.extend(crate::signin::operations());
     ops.extend(crate::auth::operations());

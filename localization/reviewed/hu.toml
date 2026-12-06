@@ -4925,6 +4925,18 @@ translation = "nem sikerült elérni a szolgáltató felhasználóiadat-címét"
 source = "Say which claim holds the person's name"
 translation = "Adja meg, melyik claim tartalmazza a felhasználó nevét"
 
+[messages.error-observation-key]
+source = "An observation needs a key, such as “pivot” or “clearance_m”."
+translation = "A megfigyeléshez kulcs kell, például „pivot” vagy „clearance_m”."
+
+[messages.error-observation-not-found]
+source = "There’s no observation { $id } on this asset."
+translation = "Ennek az eszköznek nincs { $id } megfigyelése."
+
+[messages.error-observation-value]
+source = "An observation needs a value, at most { $most } characters as JSON."
+translation = "A megfigyeléshez érték kell, JSON-ként legfeljebb { $most } karakter."
+
 [messages.error-only-images-resize]
 source = "only images can be resized"
 translation = "csak képek méretezhetők át"
@@ -8407,6 +8419,14 @@ translation = "Mozgásnyomok az animációkon"
 source = "Nothing new to find right now."
 translation = "Most nincs felfedeznivaló újdonság."
 
+[messages.news-observations-body]
+source = "When an agent finds something out using an asset (where its pivot is, how much room it needs, that it must stand against a wall), it can write it down over MCP, and the next agent sees it with the asset. Each asset’s page lists them under “Learned while using it”."
+translation = "Ha egy ügynök egy eszköz használata közben kideríti, hol a forgáspontja, mennyi hely kell neki, vagy hogy falnak kell állnia, MCP-n keresztül feljegyezheti, és a következő ügynök látja az eszköznél. Minden eszköz oldala a „Használat közben tanultak” részben mutatja őket."
+
+[messages.news-observations-title]
+source = "Agents remember what they learn"
+translation = "Az ügynökök megjegyzik, amit tanulnak"
+
 [messages.news-pack-cards-body]
 source = "The packs page shows each pack as a card with a big cover and a bar of what it holds, kind by kind. A pack shows its status only while it isn’t ready, and the filters fit on one row, behind Filters on a phone."
 translation = "A csomagok oldala minden csomagot kártyaként mutat, nagy borítóval és egy sávval arról, mit tartalmaz, fajtánként. Egy csomag csak addig mutatja az állapotát, amíg nincs kész, a szűrők pedig elférnek egy sorban, telefonon a Szűrők gomb mögött."
@@ -8624,6 +8644,94 @@ Csatlakoztasd az Epic-fiókot a Csomagok hozzáadása → Fab alatt. Az automati
 [messages.news-unreal-epic-install-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
+
+[messages.observations-agree]
+source = """
+{ $count ->
+        [one] { $count } said this
+       *[other] { $count } said this
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } ezt mondta
+       *[other] { $count } ezt mondta
+    }"""
+
+[messages.observations-all]
+source = """
+{ $count ->
+        [one] { $count } observation
+       *[other] All { $count } observations
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } megfigyelés
+       *[other] Mind a(z) { $count } megfigyelés
+    }"""
+
+[messages.observations-disagree]
+source = """
+{ $count ->
+        [one] { $count } said otherwise
+       *[other] { $count } said otherwise
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } mást mondott
+       *[other] { $count } mást mondott
+    }"""
+
+[messages.observations-everywhere]
+source = "everywhere"
+translation = "mindenhol"
+
+[messages.observations-evidence]
+source = "Evidence:"
+translation = "Bizonyíték:"
+
+[messages.observations-failed]
+source = "Couldn’t change it: { $error }"
+translation = "Nem sikerült módosítani: { $error }"
+
+[messages.observations-heading]
+source = "Learned while using it"
+translation = "Használat közben tanultak"
+
+[messages.observations-load-failed]
+source = "Couldn’t load what was learned: { $error }"
+translation = "Nem sikerült betölteni a tanultakat: { $error }"
+
+[messages.observations-others]
+source = "also said: { $values }"
+translation = "még mondták: { $values }"
+
+[messages.observations-promote]
+source = "Make it a field"
+translation = "Legyen belőle mező"
+
+[messages.observations-promote-title]
+source = "Set the asset’s own “{ $key }” field to this"
+translation = "Az eszköz saját „{ $key }” mezőjének beállítása erre"
+
+[messages.observations-promoted]
+source = "{ $key } is now { $value }"
+translation = "{ $key } mostantól { $value }"
+
+[messages.observations-retract]
+source = "Retract"
+translation = "Visszavonás"
+
+[messages.observations-retract-title]
+source = "Take it back: it stays listed, marked retracted, and is left out of what’s known"
+translation = "Visszavonás: a listában marad visszavontként jelölve, és nem számít bele az ismertekbe"
+
+[messages.observations-retracted]
+source = "retracted"
+translation = "visszavonva"
+
+[messages.observations-what]
+source = "What agents and people found out using this asset, kept for the next one. How sure each is comes from how many said the same."
+translation = "Amit ügynökök és emberek ennek az eszköznek a használata közben kiderítettek, megőrizve a következőnek. Hogy mennyire biztos egy-egy, abból derül ki, hányan mondták ugyanazt."
 
 [messages.pack-cover-next]
 source = "Next picture"

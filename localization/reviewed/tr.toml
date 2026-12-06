@@ -4897,6 +4897,18 @@ translation = "sağlayıcının kullanıcı bilgisi adresine ulaşılamadı"
 source = "Say which claim holds the person's name"
 translation = "Kişinin adını hangi claim’in tuttuğunu belirtin"
 
+[messages.error-observation-key]
+source = "An observation needs a key, such as “pivot” or “clearance_m”."
+translation = "Bir gözlemin “pivot” ya da “clearance_m” gibi bir anahtarı olmalı."
+
+[messages.error-observation-not-found]
+source = "There’s no observation { $id } on this asset."
+translation = "Bu varlıkta { $id } gözlemi yok."
+
+[messages.error-observation-value]
+source = "An observation needs a value, at most { $most } characters as JSON."
+translation = "Bir gözlemin JSON olarak en fazla { $most } karakterlik bir değeri olmalı."
+
 [messages.error-only-images-resize]
 source = "only images can be resized"
 translation = "yalnızca görseller yeniden boyutlandırılabilir"
@@ -8379,6 +8391,14 @@ translation = "Animasyonlarda hareket izleri"
 source = "Nothing new to find right now."
 translation = "Şu an keşfedilecek yeni bir şey yok."
 
+[messages.news-observations-body]
+source = "When an agent finds something out using an asset (where its pivot is, how much room it needs, that it must stand against a wall), it can write it down over MCP, and the next agent sees it with the asset. Each asset’s page lists them under “Learned while using it”."
+translation = "Bir ajan bir varlığı kullanırken bir şey öğrendiğinde (pivotunun nerede olduğu, ne kadar yer kapladığı, duvara dayanması gerektiği), bunu MCP üzerinden yazabilir ve bir sonraki ajan bunu varlıkla birlikte görür. Her varlığın sayfası bunları “Kullanırken öğrenilenler” altında listeler."
+
+[messages.news-observations-title]
+source = "Agents remember what they learn"
+translation = "Ajanlar öğrendiklerini hatırlar"
+
 [messages.news-pack-cards-body]
 source = "The packs page shows each pack as a card with a big cover and a bar of what it holds, kind by kind. A pack shows its status only while it isn’t ready, and the filters fit on one row, behind Filters on a phone."
 translation = "Paketler sayfası her paketi büyük bir kapak ve içeriğini tür tür gösteren bir çubukla kart olarak gösterir. Bir paket durumunu yalnızca hazır değilken gösterir ve filtreler tek satıra sığar; telefonda Filtreler düğmesinin arkasındadır."
@@ -8596,6 +8616,94 @@ Paket ekleme → Fab altında Epic hesabını bağlayın. Otomatik mod Linux dü
 [messages.news-unreal-epic-install-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
+
+[messages.observations-agree]
+source = """
+{ $count ->
+        [one] { $count } said this
+       *[other] { $count } said this
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } bunu söyledi
+       *[other] { $count } bunu söyledi
+    }"""
+
+[messages.observations-all]
+source = """
+{ $count ->
+        [one] { $count } observation
+       *[other] All { $count } observations
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } gözlem
+       *[other] Tüm { $count } gözlem
+    }"""
+
+[messages.observations-disagree]
+source = """
+{ $count ->
+        [one] { $count } said otherwise
+       *[other] { $count } said otherwise
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } başka söyledi
+       *[other] { $count } başka söyledi
+    }"""
+
+[messages.observations-everywhere]
+source = "everywhere"
+translation = "her yerde"
+
+[messages.observations-evidence]
+source = "Evidence:"
+translation = "Kanıt:"
+
+[messages.observations-failed]
+source = "Couldn’t change it: { $error }"
+translation = "Değiştirilemedi: { $error }"
+
+[messages.observations-heading]
+source = "Learned while using it"
+translation = "Kullanırken öğrenilenler"
+
+[messages.observations-load-failed]
+source = "Couldn’t load what was learned: { $error }"
+translation = "Öğrenilenler yüklenemedi: { $error }"
+
+[messages.observations-others]
+source = "also said: { $values }"
+translation = "ayrıca söylenen: { $values }"
+
+[messages.observations-promote]
+source = "Make it a field"
+translation = "Alan yap"
+
+[messages.observations-promote-title]
+source = "Set the asset’s own “{ $key }” field to this"
+translation = "Varlığın kendi “{ $key }” alanını buna ayarla"
+
+[messages.observations-promoted]
+source = "{ $key } is now { $value }"
+translation = "{ $key } artık { $value }"
+
+[messages.observations-retract]
+source = "Retract"
+translation = "Geri çek"
+
+[messages.observations-retract-title]
+source = "Take it back: it stays listed, marked retracted, and is left out of what’s known"
+translation = "Geri al: listede geri çekildi olarak işaretli kalır ve bilinenlere katılmaz"
+
+[messages.observations-retracted]
+source = "retracted"
+translation = "geri çekildi"
+
+[messages.observations-what]
+source = "What agents and people found out using this asset, kept for the next one. How sure each is comes from how many said the same."
+translation = "Ajanların ve insanların bu varlığı kullanırken öğrendikleri, bir sonraki için saklanır. Her birinin ne kadar kesin olduğu, kaçının aynı şeyi söylediğinden anlaşılır."
 
 [messages.pack-cover-next]
 source = "Next picture"

@@ -4078,3 +4078,36 @@ news-model-fronts-title = Se modeller forfra
 news-model-fronts-body = En knapp over biblioteket viser hver modell fra siden som er satt som forside, så en som vender feil vei, skiller seg ut.
 news-hoardignore-title = Utelat filer fra en pakke
 news-hoardignore-body = Legg en .hoardignore-fil i mappen til en pakke, skrevet som en .gitignore, så utelater Hoard filene den lister opp fra biblioteket. De blir der de er.
+observations-heading = Lært under bruk
+observations-what = Det agenter og mennesker har funnet ut ved å bruke denne ressursen, tatt vare på til neste. Hvor sikkert hvert punkt er, avhenger av hvor mange som sa det samme.
+observations-everywhere = overalt
+observations-agree =
+    { $count ->
+        [one] { $count } sa dette
+       *[other] { $count } sa dette
+    }
+observations-disagree =
+    { $count ->
+        [one] { $count } sa noe annet
+       *[other] { $count } sa noe annet
+    }
+observations-others = også sagt: { $values }
+observations-all =
+    { $count ->
+        [one] { $count } observasjon
+       *[other] Alle { $count } observasjoner
+    }
+observations-retract = Trekk tilbake
+observations-retract-title = Ta det tilbake: det blir stående, merket som trukket tilbake, og regnes ikke med i det kjente
+observations-retracted = trukket tilbake
+observations-promote = Gjør det til et felt
+observations-promote-title = Sett ressursens eget felt «{ $key }» til dette
+observations-promoted = { $key } er nå { $value }
+observations-load-failed = Kunne ikke laste det som er lært: { $error }
+observations-failed = Kunne ikke endre det: { $error }
+observations-evidence = Belegg:
+error-observation-key = En observasjon trenger en nøkkel, som «pivot» eller «clearance_m».
+error-observation-value = En observasjon trenger en verdi på høyst { $most } tegn som JSON.
+error-observation-not-found = Det finnes ingen observasjon { $id } på denne ressursen.
+news-observations-title = Agenter husker det de lærer
+news-observations-body = Når en agent finner ut noe ved å bruke en ressurs (hvor pivoten er, hvor mye plass den trenger, at den må stå inntil en vegg), kan den skrive det ned via MCP, og neste agent ser det sammen med ressursen. Hver ressurs’ side viser dem under «Lært under bruk».

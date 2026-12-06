@@ -4163,3 +4163,36 @@ news-model-fronts-title = Δείτε τα μοντέλα από μπροστά
 news-model-fronts-body = Ένα κουμπί πάνω από τη βιβλιοθήκη δείχνει κάθε μοντέλο από την πλευρά που ορίστηκε ως μπροστινή, ώστε να ξεχωρίζει όποιο κοιτάζει λάθος.
 news-hoardignore-title = Αφήστε αρχεία έξω από ένα πακέτο
 news-hoardignore-body = Βάλτε ένα αρχείο .hoardignore στον φάκελο ενός πακέτου, γραμμένο όπως ένα .gitignore, και το Hoard αφήνει έξω από τη βιβλιοθήκη τα αρχεία που αναφέρει. Μένουν εκεί που είναι.
+observations-heading = Μαθήματα από τη χρήση
+observations-what = Ό,τι ανακάλυψαν πράκτορες και άνθρωποι χρησιμοποιώντας αυτό το στοιχείο, κρατημένο για τον επόμενο. Η βεβαιότητα του καθενός προκύπτει από το πόσοι είπαν το ίδιο.
+observations-everywhere = παντού
+observations-agree =
+    { $count ->
+        [one] { $count } το είπε
+       *[other] { $count } το είπαν
+    }
+observations-disagree =
+    { $count ->
+        [one] { $count } είπε κάτι άλλο
+       *[other] { $count } είπαν κάτι άλλο
+    }
+observations-others = ειπώθηκε επίσης: { $values }
+observations-all =
+    { $count ->
+        [one] { $count } παρατήρηση
+       *[other] Όλες οι { $count } παρατηρήσεις
+    }
+observations-retract = Ανάκληση
+observations-retract-title = Πάρτε το πίσω: μένει στη λίστα, σημειωμένο ως ανακληθέν, και δεν μετρά σε όσα είναι γνωστά
+observations-retracted = ανακλήθηκε
+observations-promote = Κάν’ το πεδίο
+observations-promote-title = Ορισμός του πεδίου «{ $key }» του στοιχείου σε αυτό
+observations-promoted = Το { $key } είναι τώρα { $value }
+observations-load-failed = Δεν φορτώθηκαν όσα μάθαμε: { $error }
+observations-failed = Δεν ήταν δυνατή η αλλαγή: { $error }
+observations-evidence = Τεκμήριο:
+error-observation-key = Μια παρατήρηση χρειάζεται κλειδί, όπως «pivot» ή «clearance_m».
+error-observation-value = Μια παρατήρηση χρειάζεται τιμή, έως { $most } χαρακτήρες ως JSON.
+error-observation-not-found = Δεν υπάρχει παρατήρηση { $id } σε αυτό το στοιχείο.
+news-observations-title = Οι πράκτορες θυμούνται ό,τι μαθαίνουν
+news-observations-body = Όταν ένας πράκτορας ανακαλύπτει κάτι χρησιμοποιώντας ένα στοιχείο (πού είναι ο άξονάς του, πόσο χώρο χρειάζεται, ότι πρέπει να ακουμπά σε τοίχο), μπορεί να το καταγράψει μέσω MCP, και ο επόμενος πράκτορας το βλέπει μαζί με το στοιχείο. Η σελίδα κάθε στοιχείου τα δείχνει στο «Μαθήματα από τη χρήση».

@@ -2154,6 +2154,10 @@ translation = "Rückgängig"
 source = "{ $uses } { $body }"
 translation = "{ $uses } { $body }"
 
+[messages.asset-actions]
+source = "More actions"
+translation = "Weitere Aktionen"
+
 [messages.asset-animations]
 source = "Animations"
 translation = "Animationen"
@@ -2205,6 +2209,10 @@ translation = "In der Warteschlange…"
 [messages.asset-as-size]
 source = "Size"
 translation = "Größe"
+
+[messages.asset-as-toggle]
+source = "More ways to download"
+translation = "Weitere Download-Möglichkeiten"
 
 [messages.asset-as-up-to]
 source = "Up to { $size } px"

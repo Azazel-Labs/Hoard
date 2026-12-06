@@ -2194,6 +2194,10 @@ translation = "Zpět"
 source = "{ $uses } { $body }"
 translation = "{ $uses } { $body }"
 
+[messages.asset-actions]
+source = "More actions"
+translation = "Další akce"
+
 [messages.asset-animations]
 source = "Animations"
 translation = "Animace"
@@ -2245,6 +2249,10 @@ translation = "Ve frontě…"
 [messages.asset-as-size]
 source = "Size"
 translation = "Velikost"
+
+[messages.asset-as-toggle]
+source = "More ways to download"
+translation = "Další způsoby stažení"
 
 [messages.asset-as-up-to]
 source = "Up to { $size } px"

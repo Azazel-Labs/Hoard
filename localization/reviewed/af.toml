@@ -2154,6 +2154,10 @@ translation = "Ontdoen"
 source = "{ $uses } { $body }"
 translation = "{ $uses } { $body }"
 
+[messages.asset-actions]
+source = "More actions"
+translation = "Meer aksies"
+
 [messages.asset-animations]
 source = "Animations"
 translation = "Animasies"
@@ -2205,6 +2209,10 @@ translation = "In die tou…"
 [messages.asset-as-size]
 source = "Size"
 translation = "Grootte"
+
+[messages.asset-as-toggle]
+source = "More ways to download"
+translation = "Meer maniere om af te laai"
 
 [messages.asset-as-up-to]
 source = "Up to { $size } px"

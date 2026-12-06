@@ -19,6 +19,7 @@ import DownloadAs from './DownloadAs.vue'
 import KindGlyph from './KindGlyph.vue'
 import TagChip from './TagChip.vue'
 import { copyText, daysAgo, showOk, swipeToClose } from '../ui'
+import { prefs } from '../prefs'
 import { may, mayEdit } from '../auth'
 import { canStar, mine, toggleFavorite } from '../mine'
 import { MAX_STORE_FILE, TEXT_EXTS } from '../storeFormats'
@@ -190,6 +191,25 @@ const hasViews = computed(() => props.asset.derivatives.includes('views'))
 const editingName = ref(false)
 const nameEl = ref<HTMLElement | null>(null)
 const copied = ref('')
+/** "Download as" (other formats, smaller sizes): offered when the asset has any, under the arrow beside Download. */
+const downloadAs = ref<InstanceType<typeof DownloadAs> | null>(null)
+const asAvailable = computed(() => !!downloadAs.value?.available)
+/** The ⋯ menu at the foot: open until an item is picked, or a click lands anywhere else, or Esc. */
+const actsOpen = ref(false)
+const actsEl = ref<HTMLElement | null>(null)
+function closeActsOutside(e: Event) {
+  if (!actsOpen.value) return
+  if (e instanceof KeyboardEvent ? e.key === 'Escape' : !actsEl.value?.contains(e.target as Node)) actsOpen.value = false
+}
+watch(() => props.asset.id, () => (actsOpen.value = false))
+onMounted(() => {
+  document.addEventListener('click', closeActsOutside)
+  document.addEventListener('keydown', closeActsOutside)
+})
+onBeforeUnmount(() => {
+  document.removeEventListener('click', closeActsOutside)
+  document.removeEventListener('keydown', closeActsOutside)
+})
 /** The full-screen viewer that's open, if any. */
 const inspecting = ref<ViewerKind | ''>('')
 watch(() => props.asset.id, () => (inspecting.value = ''))
@@ -809,25 +829,50 @@ onBeforeUnmount(() => unswipe())
 
     <AssetHistory :asset="asset" :editor="editor" @updated="(a) => emit('updated', a)" />
 
+    <!-- One row: the download, an arrow for other formats and sizes (left open once opened), and the odds and ends
+         under ⋯. -->
     <footer>
       <div class="get">
-        <a v-if="isMaterial && needs.length" class="btn primary whole" :href="bundleUrl(asset)">
-          <span>{{ t('asset-download-maps', { count: needs.length }) }}</span>
-          <span class="bytes">.zip · {{ humanBytes(bundleBytes) }}</span>
-        </a>
-        <!-- With nothing linked going in (its animations or character left out), the zip would be the file alone. -->
-        <template v-else-if="linkedCount">
-          <a class="btn primary whole" :href="bundleUrl(asset, withAnimations, withCharacter ? character?.id : '')">
+        <div class="getrow">
+          <a v-if="isMaterial && needs.length" class="btn primary whole" :href="bundleUrl(asset)">
+            <span>{{ t('asset-download-maps', { count: needs.length }) }}</span>
+            <span class="bytes">.zip · {{ humanBytes(bundleBytes) }}</span>
+          </a>
+          <!-- With nothing linked going in (its animations or character left out), the zip would be the file alone. -->
+          <a v-else-if="linkedCount" class="btn primary whole" :href="bundleUrl(asset, withAnimations, withCharacter ? character?.id : '')">
             <span>{{ t('asset-download-linked', { count: linkedCount }) }}</span>
             <span class="bytes">.zip · {{ humanBytes(bundleBytes) }}</span>
           </a>
-          <a class="btn" :href="fileUrl(asset, true)" :title="t('asset-download-only-title')">
-            <span>{{ t('asset-download-only') }}</span>
+          <a v-else class="btn primary whole" :href="fileUrl(asset, true)">
+            <span>{{ t('asset-download') }}</span>
             <span class="bytes">.{{ asset.ext }} · {{ humanBytes(asset.size) }}</span>
           </a>
-        </template>
-        <a v-else class="btn primary whole" :href="fileUrl(asset, true)">
-          <span>{{ t('asset-download') }}</span>
+          <button
+            v-if="asAvailable"
+            type="button"
+            class="btn more-dl"
+            :aria-expanded="prefs.downloadAs"
+            :aria-label="t('asset-as-toggle')"
+            :title="t('asset-as-toggle')"
+            @click="prefs.downloadAs = !prefs.downloadAs"
+          >
+            <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path :d="prefs.downloadAs ? 'm4 10 4-4 4 4' : 'm4 6 4 4 4-4'" /></svg>
+          </button>
+          <div ref="actsEl" class="acts">
+            <button type="button" class="btn ghost" :aria-expanded="actsOpen" :aria-label="t('asset-actions')" :title="t('asset-actions')" @click="actsOpen = !actsOpen">
+              <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="currentColor"><circle cx="3" cy="8" r="1.4" /><circle cx="8" cy="8" r="1.4" /><circle cx="13" cy="8" r="1.4" /></svg>
+            </button>
+            <div v-if="actsOpen" class="menu-items" @click="actsOpen = false">
+              <button type="button" @click="copy(tomlSnippet, 'toml')">{{ t('asset-copy-toml') }}</button>
+              <button type="button" @click="copy(asset.id, 'id')">{{ t('asset-copy-id') }}</button>
+              <button v-if="teachable" type="button" :title="t('asset-teach-title')" @click="emit('teach')">{{ t('asset-teach') }}</button>
+              <button v-if="!asset.archived_at && editor" type="button" class="danger" :title="t('asset-archive-title')" @click="emit('archive')">{{ t('asset-archive') }}</button>
+            </div>
+            <span v-if="copied === 'toml' || copied === 'id'" class="copytip end" aria-hidden="true">{{ copiedNote(copied) }}</span>
+          </div>
+        </div>
+        <a v-if="linkedCount && !(isMaterial && needs.length)" class="btn" :href="fileUrl(asset, true)" :title="t('asset-download-only-title')">
+          <span>{{ t('asset-download-only') }}</span>
           <span class="bytes">.{{ asset.ext }} · {{ humanBytes(asset.size) }}</span>
         </a>
       </div>
@@ -837,19 +882,7 @@ onBeforeUnmount(() => unswipe())
       <label v-if="character" class="animcheck">
         <input v-model="withCharacter" type="checkbox" /> {{ t('asset-include-character', { name: character.name }) }}
       </label>
-      <DownloadAs :asset="asset" />
-      <div class="tools">
-        <span class="copywrap">
-          <button class="btn ghost" type="button" @click="copy(tomlSnippet, 'toml')">{{ t('asset-copy-toml') }}</button>
-          <span v-if="copied === 'toml'" class="copytip" aria-hidden="true">{{ copiedNote('toml') }}</span>
-        </span>
-        <span class="copywrap">
-          <button class="btn ghost" type="button" @click="copy(asset.id, 'id')">{{ t('asset-copy-id') }}</button>
-          <span v-if="copied === 'id'" class="copytip" aria-hidden="true">{{ copiedNote('id') }}</span>
-        </span>
-        <button v-if="teachable" class="btn ghost" type="button" :title="t('asset-teach-title')" @click="emit('teach')">{{ t('asset-teach') }}</button>
-        <button v-if="!asset.archived_at && editor" class="btn ghost danger archive" type="button" :title="t('asset-archive-title')" @click="emit('archive')">{{ t('asset-archive') }}</button>
-      </div>
+      <DownloadAs ref="downloadAs" :asset="asset" :open="prefs.downloadAs" />
     </footer>
     </template>
     <span class="visually-hidden" role="status">{{ copied ? copiedNote(copied) : '' }}</span>
@@ -973,14 +1006,26 @@ footer {
 .get { display: flex; flex-direction: column; gap: 0.4rem; }
 .get .btn { justify-content: space-between; gap: 0.8rem; }
 .get .whole { padding-block: 0.65em; }
-.tools {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 0.15rem; margin: 0 -0.55rem; padding-top: 0.35rem;
-  border-top: 1px dashed color-mix(in srgb, var(--line) 80%, transparent);
+.getrow { display: flex; gap: 0.3rem; }
+.getrow .whole { flex: 1; min-width: 0; }
+.getrow .whole span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.more-dl { flex: none; padding-inline: 0.6em; }
+.acts { position: relative; flex: none; }
+.acts > .btn { height: 100%; padding-inline: 0.55em; color: var(--muted); }
+.acts .menu-items {
+  position: absolute; bottom: calc(100% + 6px); right: 0; z-index: 6; min-width: 13rem; padding: 0.3rem;
+  display: flex; flex-direction: column; background: var(--raised); border: 1px solid var(--line);
+  border-radius: var(--r-tile); box-shadow: var(--elev-3); transform-origin: bottom right;
 }
-.tools .btn { padding: 0.35em 0.55em; color: var(--muted); border-color: transparent; }
-.tools .btn:hover:not(:disabled) { color: var(--text); }
-.tools .btn.danger { color: var(--danger); }
-.tools .archive { margin-left: auto; }
+.acts .menu-items { animation: acts-in var(--dur-3) var(--ease-pop); }
+@keyframes acts-in { from { opacity: 0; scale: 0.95; translate: 0 4px; } }
+.acts .menu-items button {
+  border: 0; background: none; text-align: left; color: inherit; padding: 0.5rem 0.6rem; border-radius: var(--r-chip);
+  cursor: pointer; font-size: var(--step--1); transition: background-color var(--dur-1);
+}
+.acts .menu-items button:hover { background: var(--panel); }
+.acts .menu-items .danger { color: var(--danger); }
+.copytip.end { left: auto; right: 0; transform: none; }
 .looks { display: flex; gap: 0.6rem; align-items: center; }
 .palette {
   flex: 1; display: flex; height: 1.9rem; min-width: 0; border-radius: 6px; overflow: hidden;

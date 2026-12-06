@@ -2216,6 +2216,10 @@ translation = "Отменить"
 source = "{ $uses } { $body }"
 translation = "{ $uses } { $body }"
 
+[messages.asset-actions]
+source = "More actions"
+translation = "Другие действия"
+
 [messages.asset-animations]
 source = "Animations"
 translation = "Анимации"
@@ -2267,6 +2271,10 @@ translation = "В очереди…"
 [messages.asset-as-size]
 source = "Size"
 translation = "Размер"
+
+[messages.asset-as-toggle]
+source = "More ways to download"
+translation = "Другие способы скачать"
 
 [messages.asset-as-up-to]
 source = "Up to { $size } px"

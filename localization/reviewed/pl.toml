@@ -2204,6 +2204,10 @@ translation = "Cofnij"
 source = "{ $uses } { $body }"
 translation = "{ $uses } { $body }"
 
+[messages.asset-actions]
+source = "More actions"
+translation = "Więcej działań"
+
 [messages.asset-animations]
 source = "Animations"
 translation = "Animacje"
@@ -2255,6 +2259,10 @@ translation = "W kolejce…"
 [messages.asset-as-size]
 source = "Size"
 translation = "Rozmiar"
+
+[messages.asset-as-toggle]
+source = "More ways to download"
+translation = "Więcej sposobów pobierania"
 
 [messages.asset-as-up-to]
 source = "Up to { $size } px"

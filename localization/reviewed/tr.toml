@@ -2095,6 +2095,10 @@ translation = "Geri al"
 source = "{ $uses } { $body }"
 translation = "{ $uses } { $body }"
 
+[messages.asset-actions]
+source = "More actions"
+translation = "Diğer işlemler"
+
 [messages.asset-animations]
 source = "Animations"
 translation = "Animasyonlar"
@@ -2146,6 +2150,10 @@ translation = "Sırada…"
 [messages.asset-as-size]
 source = "Size"
 translation = "Boyut"
+
+[messages.asset-as-toggle]
+source = "More ways to download"
+translation = "Diğer indirme yolları"
 
 [messages.asset-as-up-to]
 source = "Up to { $size } px"

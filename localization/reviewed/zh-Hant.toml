@@ -2071,6 +2071,10 @@ translation = "復原"
 source = "{ $uses } { $body }"
 translation = "{ $uses }{ $body }"
 
+[messages.asset-actions]
+source = "More actions"
+translation = "更多動作"
+
 [messages.asset-animations]
 source = "Animations"
 translation = "動畫"
@@ -2122,6 +2126,10 @@ translation = "排隊中…"
 [messages.asset-as-size]
 source = "Size"
 translation = "大小"
+
+[messages.asset-as-toggle]
+source = "More ways to download"
+translation = "更多下載方式"
 
 [messages.asset-as-up-to]
 source = "Up to { $size } px"

@@ -2158,6 +2158,10 @@ translation = "Kumoa"
 source = "{ $uses } { $body }"
 translation = "{ $uses } { $body }"
 
+[messages.asset-actions]
+source = "More actions"
+translation = "Lisää toimintoja"
+
 [messages.asset-animations]
 source = "Animations"
 translation = "Animaatiot"
@@ -2209,6 +2213,10 @@ translation = "Jonossa…"
 [messages.asset-as-size]
 source = "Size"
 translation = "Koko"
+
+[messages.asset-as-toggle]
+source = "More ways to download"
+translation = "Muita latausvaihtoehtoja"
 
 [messages.asset-as-up-to]
 source = "Up to { $size } px"

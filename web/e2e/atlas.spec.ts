@@ -72,6 +72,7 @@ test('a sprite atlas becomes a sprite sheet that shows its sprites, plays their 
     await expect(panel.getByRole('img', { name: 'walk_1' })).toBeVisible()
 
     // Each format says what it can hold.
+    await panel.getByRole('button', { name: 'More ways to download' }).click()
     await panel.getByLabel('Download as').selectOption('sheet-godot-frames')
     await expect(panel.getByText('Sprites never turned, their trim kept as margins')).toBeVisible()
     await panel.getByLabel('Download as').selectOption('sheet-libgdx')

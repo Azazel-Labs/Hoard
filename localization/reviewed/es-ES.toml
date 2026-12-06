@@ -2162,6 +2162,10 @@ translation = "Deshacer"
 source = "{ $uses } { $body }"
 translation = "{ $uses } { $body }"
 
+[messages.asset-actions]
+source = "More actions"
+translation = "Más acciones"
+
 [messages.asset-animations]
 source = "Animations"
 translation = "Animaciones"
@@ -2213,6 +2217,10 @@ translation = "En cola…"
 [messages.asset-as-size]
 source = "Size"
 translation = "Tamaño"
+
+[messages.asset-as-toggle]
+source = "More ways to download"
+translation = "Más formas de descargar"
 
 [messages.asset-as-up-to]
 source = "Up to { $size } px"

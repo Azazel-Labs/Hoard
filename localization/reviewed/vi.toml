@@ -2071,6 +2071,10 @@ translation = "Hoàn tác"
 source = "{ $uses } { $body }"
 translation = "{ $uses } { $body }"
 
+[messages.asset-actions]
+source = "More actions"
+translation = "Thêm thao tác"
+
 [messages.asset-animations]
 source = "Animations"
 translation = "Hoạt ảnh"
@@ -2122,6 +2126,10 @@ translation = "Đang chờ…"
 [messages.asset-as-size]
 source = "Size"
 translation = "Kích thước"
+
+[messages.asset-as-toggle]
+source = "More ways to download"
+translation = "Các cách tải xuống khác"
 
 [messages.asset-as-up-to]
 source = "Up to { $size } px"

@@ -2107,6 +2107,10 @@ translation = "Visszavonás"
 source = "{ $uses } { $body }"
 translation = "{ $uses } { $body }"
 
+[messages.asset-actions]
+source = "More actions"
+translation = "További műveletek"
+
 [messages.asset-animations]
 source = "Animations"
 translation = "Animációk"
@@ -2158,6 +2162,10 @@ translation = "Sorban áll…"
 [messages.asset-as-size]
 source = "Size"
 translation = "Méret"
+
+[messages.asset-as-toggle]
+source = "More ways to download"
+translation = "További letöltési módok"
 
 [messages.asset-as-up-to]
 source = "Up to { $size } px"

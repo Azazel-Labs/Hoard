@@ -2154,6 +2154,10 @@ translation = "Desfés"
 source = "{ $uses } { $body }"
 translation = "{ $uses } { $body }"
 
+[messages.asset-actions]
+source = "More actions"
+translation = "Més accions"
+
 [messages.asset-animations]
 source = "Animations"
 translation = "Animacions"
@@ -2205,6 +2209,10 @@ translation = "En cua…"
 [messages.asset-as-size]
 source = "Size"
 translation = "Mida"
+
+[messages.asset-as-toggle]
+source = "More ways to download"
+translation = "Més maneres de baixar"
 
 [messages.asset-as-up-to]
 source = "Up to { $size } px"

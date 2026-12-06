@@ -2068,6 +2068,10 @@ translation = "실행 취소"
 source = "{ $uses } { $body }"
 translation = "{ $uses } { $body }"
 
+[messages.asset-actions]
+source = "More actions"
+translation = "추가 작업"
+
 [messages.asset-animations]
 source = "Animations"
 translation = "애니메이션"
@@ -2119,6 +2123,10 @@ translation = "대기 중…"
 [messages.asset-as-size]
 source = "Size"
 translation = "크기"
+
+[messages.asset-as-toggle]
+source = "More ways to download"
+translation = "다른 다운로드 방법"
 
 [messages.asset-as-up-to]
 source = "Up to { $size } px"

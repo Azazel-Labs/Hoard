@@ -2154,6 +2154,10 @@ translation = "Annulla"
 source = "{ $uses } { $body }"
 translation = "{ $uses } { $body }"
 
+[messages.asset-actions]
+source = "More actions"
+translation = "Altre azioni"
+
 [messages.asset-animations]
 source = "Animations"
 translation = "Animazioni"
@@ -2205,6 +2209,10 @@ translation = "In coda…"
 [messages.asset-as-size]
 source = "Size"
 translation = "Dimensione"
+
+[messages.asset-as-toggle]
+source = "More ways to download"
+translation = "Altri modi per scaricare"
 
 [messages.asset-as-up-to]
 source = "Up to { $size } px"

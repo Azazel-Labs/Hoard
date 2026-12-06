@@ -2068,6 +2068,10 @@ translation = "เลิกทำ"
 source = "{ $uses } { $body }"
 translation = "{ $uses } { $body }"
 
+[messages.asset-actions]
+source = "More actions"
+translation = "การดำเนินการเพิ่มเติม"
+
 [messages.asset-animations]
 source = "Animations"
 translation = "แอนิเมชัน"
@@ -2119,6 +2123,10 @@ translation = "รอคิว…"
 [messages.asset-as-size]
 source = "Size"
 translation = "ขนาด"
+
+[messages.asset-as-toggle]
+source = "More ways to download"
+translation = "วิธีดาวน์โหลดอื่นๆ"
 
 [messages.asset-as-up-to]
 source = "Up to { $size } px"

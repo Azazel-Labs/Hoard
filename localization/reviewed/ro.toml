@@ -2196,6 +2196,10 @@ translation = "Anulați"
 source = "{ $uses } { $body }"
 translation = "{ $uses } { $body }"
 
+[messages.asset-actions]
+source = "More actions"
+translation = "Mai multe acțiuni"
+
 [messages.asset-animations]
 source = "Animations"
 translation = "Animații"
@@ -2247,6 +2251,10 @@ translation = "În așteptare…"
 [messages.asset-as-size]
 source = "Size"
 translation = "Mărime"
+
+[messages.asset-as-toggle]
+source = "More ways to download"
+translation = "Alte moduri de descărcare"
 
 [messages.asset-as-up-to]
 source = "Up to { $size } px"

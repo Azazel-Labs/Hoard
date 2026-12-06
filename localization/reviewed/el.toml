@@ -2166,6 +2166,10 @@ translation = "Αναίρεση"
 source = "{ $uses } { $body }"
 translation = "{ $uses } { $body }"
 
+[messages.asset-actions]
+source = "More actions"
+translation = "Περισσότερες ενέργειες"
+
 [messages.asset-animations]
 source = "Animations"
 translation = "Animation"
@@ -2217,6 +2221,10 @@ translation = "Σε αναμονή…"
 [messages.asset-as-size]
 source = "Size"
 translation = "Μέγεθος"
+
+[messages.asset-as-toggle]
+source = "More ways to download"
+translation = "Περισσότεροι τρόποι λήψης"
 
 [messages.asset-as-up-to]
 source = "Up to { $size } px"

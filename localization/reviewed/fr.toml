@@ -694,7 +694,7 @@ translation = "Ajouter"
 
 [messages.app-add-more]
 source = "More ways to add"
-translation = "Autres façons d'ajouter"
+translation = "Autres façons d’ajouter"
 
 [messages.app-alt-leave-out]
 source = "Alt-click to leave it out"
@@ -2166,6 +2166,10 @@ translation = "Annuler"
 source = "{ $uses } { $body }"
 translation = "{ $uses } { $body }"
 
+[messages.asset-actions]
+source = "More actions"
+translation = "Plus d’actions"
+
 [messages.asset-animations]
 source = "Animations"
 translation = "Animations"
@@ -2217,6 +2221,10 @@ translation = "En attente…"
 [messages.asset-as-size]
 source = "Size"
 translation = "Taille"
+
+[messages.asset-as-toggle]
+source = "More ways to download"
+translation = "Autres façons de télécharger"
 
 [messages.asset-as-up-to]
 source = "Up to { $size } px"

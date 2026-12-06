@@ -2068,6 +2068,10 @@ translation = "元に戻す"
 source = "{ $uses } { $body }"
 translation = "{ $uses }{ $body }"
 
+[messages.asset-actions]
+source = "More actions"
+translation = "その他の操作"
+
 [messages.asset-animations]
 source = "Animations"
 translation = "アニメーション"
@@ -2119,6 +2123,10 @@ translation = "待機中…"
 [messages.asset-as-size]
 source = "Size"
 translation = "サイズ"
+
+[messages.asset-as-toggle]
+source = "More ways to download"
+translation = "その他のダウンロード方法"
 
 [messages.asset-as-up-to]
 source = "Up to { $size } px"

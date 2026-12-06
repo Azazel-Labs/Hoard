@@ -1783,6 +1783,8 @@ asset-as-converting-percent = Converting… { $percent }%
 asset-as-queued = Queued…
 asset-download = Download
 asset-as-label = Download as
+# The arrow beside the detail's Download button, showing or hiding "Download as" (other formats and sizes).
+asset-as-toggle = More ways to download
 # The first "Download as" choice; $format is the file's own format, like PNG.
 asset-as-original = { $format } (original format)
 # In "Download as", the group of the asset's other formats the pack has as files of their own.
@@ -2197,6 +2199,8 @@ asset-download-only-title = Just this file, without the files it uses
 asset-download-only = This file only
 asset-include-animations = Include animations in the .zip
 asset-include-character = Include the character { $name }
+# The ⋯ button at the foot of an asset's details: copying its hoard.toml entry or ID, teaching Hoard the file, archiving it.
+asset-actions = More actions
 asset-copy-toml = Copy hoard.toml entry
 asset-copy-id = Copy ID
 asset-teach = Teach Hoard this file

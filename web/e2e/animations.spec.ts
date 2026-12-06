@@ -126,6 +126,7 @@ test('an animation fits the characters with its skeleton in other packs, and eac
     await expect(panel.locator('a[href*="bundle.zip"]')).toContainText('1 linked file')
     const zip = await api.get(`/api/assets/${run.id}/bundle.zip?character=${hero.id}`)
     expect((await zip.body()).toString('latin1')).toContain(`${heroes}/hero.glb`)
+    await panel.getByRole('button', { name: 'More ways to download' }).click()
     await expect(panel.locator('#as-format option', { hasText: 'Clip only, no mesh (GLB)' })).toHaveCount(1)
     const clip = await api.get(`/api/assets/${run.id}/as/clip?wait=60`)
     expect(clip.status()).toBe(200)

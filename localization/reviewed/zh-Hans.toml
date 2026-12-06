@@ -2071,6 +2071,10 @@ translation = "撤销"
 source = "{ $uses } { $body }"
 translation = "{ $uses }{ $body }"
 
+[messages.asset-actions]
+source = "More actions"
+translation = "更多操作"
+
 [messages.asset-animations]
 source = "Animations"
 translation = "动画"
@@ -2122,6 +2126,10 @@ translation = "排队中…"
 [messages.asset-as-size]
 source = "Size"
 translation = "尺寸"
+
+[messages.asset-as-toggle]
+source = "More ways to download"
+translation = "更多下载方式"
 
 [messages.asset-as-up-to]
 source = "Up to { $size } px"

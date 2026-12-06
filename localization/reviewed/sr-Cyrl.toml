@@ -2175,6 +2175,10 @@ translation = "Опозови"
 source = "{ $uses } { $body }"
 translation = "{ $uses } { $body }"
 
+[messages.asset-actions]
+source = "More actions"
+translation = "Још радњи"
+
 [messages.asset-animations]
 source = "Animations"
 translation = "Анимације"
@@ -2226,6 +2230,10 @@ translation = "На чекању…"
 [messages.asset-as-size]
 source = "Size"
 translation = "Величина"
+
+[messages.asset-as-toggle]
+source = "More ways to download"
+translation = "Други начини преузимања"
 
 [messages.asset-as-up-to]
 source = "Up to { $size } px"

@@ -11,21 +11,34 @@ struct Material { color: vec4<f32>, flags: vec4<f32>, glass: vec4<f32> };
 @group(1) @binding(2) var samp: sampler;
 @group(1) @binding(3) var mr_tex: texture_2d<f32>;
 @group(1) @binding(4) var normal_tex: texture_2d<f32>;
+@group(1) @binding(5) var mr_samp: sampler;
+@group(1) @binding(6) var normal_samp: sampler;
 
+// Each texture has its own coordinates (its own set and KHR_texture_transform, applied when the model was baked).
 struct VOut {
     @builtin(position) pos: vec4<f32>,
     @location(0) n: vec3<f32>,
     @location(1) uv: vec2<f32>,
     @location(2) world: vec3<f32>,
+    @location(3) uv_mr: vec2<f32>,
+    @location(4) uv_normal: vec2<f32>,
 };
 
 @vertex
-fn vs(@location(0) p: vec3<f32>, @location(1) n: vec3<f32>, @location(2) uv: vec2<f32>) -> VOut {
+fn vs(
+    @location(0) p: vec3<f32>,
+    @location(1) n: vec3<f32>,
+    @location(2) uv: vec2<f32>,
+    @location(3) uv_mr: vec2<f32>,
+    @location(4) uv_normal: vec2<f32>,
+) -> VOut {
     var o: VOut;
     o.pos = g.view_proj * vec4<f32>(p, 1.0);
     o.n = n;
     o.uv = uv;
     o.world = p;
+    o.uv_mr = uv_mr;
+    o.uv_normal = uv_normal;
     return o;
 }
 
@@ -53,7 +66,7 @@ fn bumped(n: vec3<f32>, world: vec3<f32>, uv: vec2<f32>, scale: f32) -> vec3<f32
     let dp2 = dpdy(world);
     let duv1 = dpdx(uv);
     let duv2 = dpdy(uv);
-    let sampled = textureSample(normal_tex, samp, uv).xyz * 2.0 - 1.0;
+    let sampled = textureSample(normal_tex, normal_samp, uv).xyz * 2.0 - 1.0;
     let dp2perp = cross(dp2, n);
     let dp1perp = cross(n, dp1);
     let t = dp2perp * duv1.x + dp1perp * duv2.x;
@@ -70,39 +83,41 @@ fn bumped(n: vec3<f32>, world: vec3<f32>, uv: vec2<f32>, scale: f32) -> vec3<f32
 @fragment
 fn fs(i: VOut, @builtin(front_facing) front: bool) -> @location(0) vec4<f32> {
     let sampled = textureSample(tex, samp, i.uv);
-    let mr = textureSample(mr_tex, samp, i.uv);
+    let mr = textureSample(mr_tex, mr_samp, i.uv_mr);
     let base = m.color * select(vec4<f32>(1.0), sampled, m.flags.x > 0.5);
     if (m.flags.y > 0.0 && base.a < m.flags.y) { discard; }
     // The see-through part of a surface whose solid part was drawn already.
     if (m.flags.w == 3.0 && base.a >= 0.98) { discard; }
+    let metal = clamp(m.glass.z * mr.b, 0.0, 1.0);
     // Metal lets no light through, whatever the transmission says (a lantern's brass and glass can share one
     // material and one texture).
-    let t = m.glass.x * (1.0 - clamp(m.glass.z * mr.b, 0.0, 1.0));
+    let t = m.glass.x * (1.0 - metal);
     let glassy = t > 0.05;
     if ((m.flags.w == 1.0 && glassy) || (m.flags.w == 2.0 && !glassy)) { discard; }
     // Both sides of a face are drawn; the back lights as if it faced the camera.
     let flat = normalize(select(-i.n, i.n, front));
-    let n = select(flat, bumped(flat, i.world, i.uv, m.glass.w), m.glass.w != 0.0);
+    let n = select(flat, bumped(flat, i.world, i.uv_normal, m.glass.w), m.glass.w != 0.0);
     let key = max(dot(n, g.light_dir.xyz), 0.0);
     // A soft room, bright overhead and darker toward the floor so no side goes black (the browser's environment
     // light), plus the key light.
     let room = mix(0.5, 0.95, 0.5 + 0.5 * n.y);
     // Every surface also reflects a little of that room, more at a glancing angle and the glossier it is, and shows
-    // the key light's highlight: what gives a dark surface (black plastic, a tyre) its shape, where light scattered
-    // off its color alone comes to nearly nothing. Dielectric reflectance (4% head on), as glTF's model has it.
-    // The light is the same relative to the camera in every view, so each view of a strip is lit alike.
+    // the key light's highlight: what gives a dark surface (black plastic, a tire) its shape, where light scattered
+    // off its color alone comes to nearly nothing. As glTF's model has it, what isn't metal reflects 4% head on, in
+    // white; metal scatters no light of its own color but reflects it all, tinted by that color (brass reads gold,
+    // copper red). The light is the same relative to the camera in every view, so each view of a strip is lit alike.
     let to_eye = normalize(g.eye.xyz - i.world);
     let rough = clamp(m.glass.y * mr.g, 0.08, 1.0);
     let nv = max(dot(n, to_eye), 0.0);
-    let f0 = 0.04;
-    let fresnel = f0 + (max(1.0 - rough, f0) - f0) * pow(1.0 - nv, 5.0);
+    let f0 = mix(vec3<f32>(0.04), base.rgb, metal);
+    let fresnel = f0 + (max(vec3<f32>(1.0 - rough), f0) - f0) * pow(1.0 - nv, 5.0);
     let r = reflect(-to_eye, n);
     let seen = mix(0.5, 0.95, 0.5 + 0.5 * r.y);
     let mid = normalize(to_eye + g.light_dir.xyz);
     let power = 2.0 / (rough * rough * rough * rough) - 2.0;
     let highlight = pow(max(dot(n, mid), 0.0), max(power, 1.0)) * (power + 8.0) / 8.0 * key;
     let sheen = fresnel * (seen + 0.6 * min(highlight, 16.0));
-    var rgb = neutral(base.rgb * (room + 0.6 * key) * (1.0 - fresnel) + vec3<f32>(sheen));
+    var rgb = neutral(base.rgb * (1.0 - metal) * (room + 0.6 * key) * (1.0 - fresnel) + sheen);
     var a = select(1.0, base.a, m.flags.z > 0.5);
     // Glass: light passes through, so the surface shows what's behind it, as much as its color lets through (dark
     // glass hides more, as the browser's viewer tints what's behind by it) and less the rougher (frosted) it is.

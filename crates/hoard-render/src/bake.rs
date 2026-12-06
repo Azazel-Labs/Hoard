@@ -2,7 +2,7 @@
 
 use glam::{Mat3, Mat4, Vec3};
 
-use super::{Alpha, Draw, Vertex};
+use super::{Alpha, Draw, Sampling, Vertex, Wrap};
 
 /// An image as the `gltf` crate decoded it, as RGBA.
 pub(super) fn gltf_image(i: &gltf::image::Data) -> Option<image::RgbaImage> {
@@ -122,32 +122,39 @@ fn bake_mesh(mesh: &gltf::Mesh<'_>, world: Mat4, buffers: &[gltf::buffer::Data],
         };
         let material = prim.material();
         let pbr = material.pbr_metallic_roughness();
-        // The surface has one set of coordinates for its textures: the color texture's (or else the
-        // metallic-roughness one's), with that texture's `KHR_texture_transform` (a fabric repeated five times
-        // over, say) applied here, once, rather than in the shader.
-        let place = pbr
-            .base_color_texture()
-            .map(|t| uv_place(&t))
-            .or_else(|| pbr.metallic_roughness_texture().map(|t| uv_place(&t)));
-        let (set, place) = place.unwrap_or((0, UvPlace::IDENTITY));
-        let uvs: Vec<[f32; 2]> = reader
-            .read_tex_coords(set)
-            .or_else(|| reader.read_tex_coords(0))
-            .map_or_else(|| vec![[0.0, 0.0]; positions.len()], |t| t.into_f32().map(|uv| place.apply(uv)).collect());
+        let (color, metal_rough, normal) =
+            (pbr.base_color_texture(), pbr.metallic_roughness_texture(), material.normal_texture());
+        // Each texture reads its own coordinate set, placed by its own `KHR_texture_transform` (a fabric repeated
+        // five times over, a detail normal map tiled finer than the color): applied here, once, rather than in the
+        // shader. A role with no texture reads the first set as it is.
+        let places =
+            [color.as_ref().map(uv_place), metal_rough.as_ref().map(uv_place), normal.as_ref().map(normal_place)]
+                .map(|p| p.unwrap_or((0, UvPlace::IDENTITY)));
+        let mut sets: Vec<(u32, Option<Vec<[f32; 2]>>)> = Vec::new();
+        for (set, _) in places {
+            if !sets.iter().any(|(s, _)| *s == set) {
+                let read = reader.read_tex_coords(set).or_else(|| reader.read_tex_coords(0));
+                sets.push((set, read.map(|t| t.into_f32().collect())));
+            }
+        }
+        let uv = |(set, place): (u32, UvPlace), i: usize| {
+            let coords = sets.iter().find(|(s, _)| *s == set).and_then(|(_, c)| c.as_ref());
+            coords.and_then(|c| c.get(i)).map_or([0.0, 0.0], |&at| place.apply(at))
+        };
         let vertices = positions
             .iter()
             .enumerate()
             .map(|(i, p)| Vertex {
                 pos: p.to_array(),
                 normal: normals.get(i).copied().unwrap_or(Vec3::Y).to_array(),
-                uv: uvs.get(i).copied().unwrap_or([0.0, 0.0]),
+                uv: places.map(|place| uv(place, i)),
             })
             .collect();
         out.push(Draw {
             vertices,
             indices,
             color: pbr.base_color_factor(),
-            texture: pbr.base_color_texture().map(|t| t.texture().source().index()),
+            texture: color.as_ref().map(|t| t.texture().source().index()),
             alpha: match material.alpha_mode() {
                 gltf::material::AlphaMode::Opaque => Alpha::Opaque,
                 gltf::material::AlphaMode::Mask => Alpha::Mask(material.alpha_cutoff().unwrap_or(0.5)),
@@ -156,11 +163,29 @@ fn bake_mesh(mesh: &gltf::Mesh<'_>, world: Mat4, buffers: &[gltf::buffer::Data],
             transmission: material.transmission().map_or(0.0, |t| t.transmission_factor().clamp(0.0, 1.0)),
             metallic: pbr.metallic_factor(),
             roughness: pbr.roughness_factor(),
-            metallic_roughness: pbr.metallic_roughness_texture().map(|t| t.texture().source().index()),
-            normal_map: material.normal_texture().map(|t| t.texture().source().index()),
-            normal_scale: material.normal_texture().map_or(1.0, |t| t.scale()),
+            metallic_roughness: metal_rough.as_ref().map(|t| t.texture().source().index()),
+            normal_map: normal.as_ref().map(|t| t.texture().source().index()),
+            normal_scale: normal.as_ref().map_or(1.0, gltf::material::NormalTexture::scale),
+            sampling: [
+                color.as_ref().map(|t| sampling(&t.texture())),
+                metal_rough.as_ref().map(|t| sampling(&t.texture())),
+                normal.as_ref().map(|t| sampling(&t.texture())),
+            ]
+            .map(Option::unwrap_or_default),
         });
     }
+}
+
+/// How a texture is read, as its glTF sampler says.
+fn sampling(texture: &gltf::Texture<'_>) -> Sampling {
+    use gltf::texture::{MagFilter, WrappingMode};
+    let s = texture.sampler();
+    let wrap = |m| match m {
+        WrappingMode::Repeat => Wrap::Repeat,
+        WrappingMode::MirroredRepeat => Wrap::Mirror,
+        WrappingMode::ClampToEdge => Wrap::Clamp,
+    };
+    Sampling { wrap: [wrap(s.wrap_s()), wrap(s.wrap_t())], sharp: s.mag_filter() == Some(MagFilter::Nearest) }
 }
 
 /// Where a texture sits on a surface: glTF's `KHR_texture_transform` (offset, rotation, scale), as a 2×3 matrix.
@@ -169,6 +194,12 @@ struct UvPlace([[f32; 3]; 2]);
 
 impl UvPlace {
     const IDENTITY: Self = Self([[1.0, 0.0, 0.0], [0.0, 1.0, 0.0]]);
+
+    /// Translation × rotation × scale, as the extension's spec writes it.
+    fn new([ox, oy]: [f32; 2], rotation: f32, [sx, sy]: [f32; 2]) -> Self {
+        let (sin, cos) = rotation.sin_cos();
+        Self([[cos * sx, sin * sy, ox], [-sin * sx, cos * sy, oy]])
+    }
 
     fn apply(self, [u, v]: [f32; 2]) -> [f32; 2] {
         let [a, b] = self.0;
@@ -180,12 +211,17 @@ impl UvPlace {
 /// texture's, as the extension says.
 fn uv_place(info: &gltf::texture::Info<'_>) -> (u32, UvPlace) {
     let Some(t) = info.texture_transform() else { return (info.tex_coord(), UvPlace::IDENTITY) };
-    let [ox, oy] = t.offset();
-    let [sx, sy] = t.scale();
-    let (sin, cos) = t.rotation().sin_cos();
-    // Translation × rotation × scale, as the extension's spec writes it.
-    let place = UvPlace([[cos * sx, sin * sy, ox], [-sin * sx, cos * sy, oy]]);
-    (t.tex_coord().unwrap_or(info.tex_coord()), place)
+    (t.tex_coord().unwrap_or(info.tex_coord()), UvPlace::new(t.offset(), t.rotation(), t.scale()))
+}
+
+/// [`uv_place`] for a normal map, whose transform the `gltf` crate leaves in its raw extensions.
+fn normal_place(normal: &gltf::material::NormalTexture<'_>) -> (u32, UvPlace) {
+    use gltf::json::extensions::texture::TextureTransform;
+    let transform = normal
+        .extension_value("KHR_texture_transform")
+        .and_then(|v| serde_json::from_value::<TextureTransform>(v.clone()).ok());
+    let Some(t) = transform else { return (normal.tex_coord(), UvPlace::IDENTITY) };
+    (t.tex_coord.unwrap_or(normal.tex_coord()), UvPlace::new(t.offset.0, t.rotation.0, t.scale.0))
 }
 
 fn flat_normals(positions: &[Vec3], indices: &[u32]) -> Vec<Vec3> {
@@ -202,7 +238,50 @@ fn flat_normals(positions: &[Vec3], indices: &[u32]) -> Vec<Vec3> {
 
 #[cfg(test)]
 mod tests {
-    use super::UvPlace;
+    use super::{Sampling, UvPlace, Wrap, bake};
+    use crate::{COLOR, METAL_ROUGH, NORMAL};
+
+    #[test]
+    fn each_map_reads_its_own_coordinates_and_sampler() {
+        use base64::Engine as _;
+        // One triangle with two coordinate sets: the color map tiled twice over set 0, the metallic-roughness map
+        // on set 0 as it is, and a normal map on set 1 moved half across, clamped and mirrored, with hard pixels.
+        let floats: [f32; 21] = [
+            0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, // positions
+            0.0, 0.0, 1.0, 0.0, 0.0, 1.0, // TEXCOORD_0
+            0.1, 0.2, 0.3, 0.4, 0.5, 0.6, // TEXCOORD_1
+        ];
+        let data = base64::engine::general_purpose::STANDARD.encode(bytemuck::cast_slice::<f32, u8>(&floats));
+        let gltf = format!(
+            r#"{{"asset":{{"version":"2.0"}},"extensionsUsed":["KHR_texture_transform"],
+            "scene":0,"scenes":[{{"nodes":[0]}}],"nodes":[{{"mesh":0}}],
+            "meshes":[{{"primitives":[{{"attributes":{{"POSITION":0,"TEXCOORD_0":1,"TEXCOORD_1":2}},"material":0}}]}}],
+            "materials":[{{"pbrMetallicRoughness":{{
+                "baseColorTexture":{{"index":0,"extensions":{{"KHR_texture_transform":{{"scale":[2,2]}}}}}},
+                "metallicRoughnessTexture":{{"index":0}}}},
+              "normalTexture":{{"index":1,"texCoord":1,"extensions":{{"KHR_texture_transform":{{"offset":[0.5,0]}}}}}}}}],
+            "textures":[{{"source":0}},{{"source":0,"sampler":0}}],
+            "samplers":[{{"wrapS":33071,"wrapT":33648,"magFilter":9728}}],
+            "images":[{{"uri":"a.png"}}],
+            "accessors":[
+              {{"bufferView":0,"componentType":5126,"count":3,"type":"VEC3","min":[0,0,0],"max":[1,1,0]}},
+              {{"bufferView":0,"byteOffset":36,"componentType":5126,"count":3,"type":"VEC2"}},
+              {{"bufferView":0,"byteOffset":60,"componentType":5126,"count":3,"type":"VEC2"}}],
+            "bufferViews":[{{"buffer":0,"byteLength":84}}],
+            "buffers":[{{"byteLength":84,"uri":"data:application/octet-stream;base64,{data}"}}]}}"#
+        );
+        let g = gltf::Gltf::from_slice(gltf.as_bytes()).unwrap();
+        let buffers = gltf::import_buffers(&g.document, None, g.blob).unwrap();
+        let draws = bake(&g.document, &buffers);
+        let uvs = |role: usize| draws[0].vertices.iter().map(|v| v.uv[role]).collect::<Vec<_>>();
+        assert_eq!(uvs(COLOR), [[0.0, 0.0], [2.0, 0.0], [0.0, 2.0]]);
+        assert_eq!(uvs(METAL_ROUGH), [[0.0, 0.0], [1.0, 0.0], [0.0, 1.0]]);
+        for (got, want) in uvs(NORMAL).iter().zip([[0.6, 0.2], [0.8, 0.4], [1.0, 0.6]]) {
+            assert!(near(*got, want), "{got:?} != {want:?}");
+        }
+        assert_eq!(draws[0].sampling[COLOR], Sampling::default());
+        assert_eq!(draws[0].sampling[NORMAL], Sampling { wrap: [Wrap::Clamp, Wrap::Mirror], sharp: true });
+    }
 
     fn near(a: [f32; 2], b: [f32; 2]) -> bool {
         (a[0] - b[0]).abs() < 1e-5 && (a[1] - b[1]).abs() < 1e-5

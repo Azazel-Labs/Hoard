@@ -3,7 +3,9 @@
 //!
 //! Deliberately small: bakes every mesh primitive of the default scene into world space, frames the model tightly
 //! from a 3/4 angle, and shades with base color (factor × texture, with alpha cut-outs and blending; glass, glTF's
-//! transmission, as a mostly clear surface that shows edges and a highlight) under a soft sky/ground light and a key light over the camera's shoulder, tone mapped like the browser viewer (Khronos PBR
+//! transmission, as a mostly clear surface that shows edges and a highlight), metalness and roughness (metal
+//! reflects in its own color) and normal maps, each texture on its own coordinates and sampler, under a soft
+//! sky/ground light and a key light over the camera's shoulder, tone mapped like the browser viewer (Khronos PBR
 //! Neutral), so a thumbnail looks like the model does when opened. No skinning or morph targets (meshes render in
 //! bind pose).
 //!
@@ -42,7 +44,55 @@ const SHADER: &str = include_str!("shader.wgsl");
 struct Vertex {
     pos: [f32; 3],
     normal: [f32; 3],
-    uv: [f32; 2],
+    /// Where each of the surface's textures reads, by role ([`COLOR`], [`METAL_ROUGH`], [`NORMAL`]): each map has
+    /// its own coordinate set and its own `KHR_texture_transform`, applied once when the model is baked.
+    uv: [[f32; 2]; 3],
+}
+
+impl Vertex {
+    /// A vertex whose textures all read the same coordinates.
+    fn new(pos: [f32; 3], normal: [f32; 3], uv: [f32; 2]) -> Self {
+        Self { pos, normal, uv: [uv; 3] }
+    }
+}
+
+/// The texture roles, as indexes into [`Vertex::uv`] and [`Draw::sampling`].
+const COLOR: usize = 0;
+const METAL_ROUGH: usize = 1;
+const NORMAL: usize = 2;
+
+/// How a texture is read where it's drawn, as its glTF sampler says: how it wraps each way, and whether it's
+/// enlarged with hard pixel edges (pixel art, `NEAREST`) or smoothly.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
+struct Sampling {
+    wrap: [Wrap; 2],
+    sharp: bool,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
+enum Wrap {
+    #[default]
+    Repeat,
+    Mirror,
+    Clamp,
+}
+
+impl Sampling {
+    fn sampler(self, device: &wgpu::Device) -> wgpu::Sampler {
+        let mode = |w| match w {
+            Wrap::Repeat => wgpu::AddressMode::Repeat,
+            Wrap::Mirror => wgpu::AddressMode::MirrorRepeat,
+            Wrap::Clamp => wgpu::AddressMode::ClampToEdge,
+        };
+        device.create_sampler(&wgpu::SamplerDescriptor {
+            address_mode_u: mode(self.wrap[0]),
+            address_mode_v: mode(self.wrap[1]),
+            mag_filter: if self.sharp { wgpu::FilterMode::Nearest } else { wgpu::FilterMode::Linear },
+            // Textures are scaled down before upload and have no mipmaps: shrinking stays smooth either way.
+            min_filter: wgpu::FilterMode::Linear,
+            ..Default::default()
+        })
+    }
 }
 
 #[repr(C)]
@@ -86,10 +136,12 @@ struct Draw {
     /// The metallic-roughness texture (roughness in green, metalness in blue), as an image index.
     metallic_roughness: Option<usize>,
     /// The normal map (glTF's `normalTexture`: tangent space, green up), as an image index: the creases, weave and
-    /// dents a surface's shape leaves out. It reads the color texture's coordinates.
+    /// dents a surface's shape leaves out.
     normal_map: Option<usize>,
     /// How strongly the normal map bends the surface (its `scale`).
     normal_scale: f32,
+    /// How each texture is read, by role ([`COLOR`], [`METAL_ROUGH`], [`NORMAL`]).
+    sampling: [Sampling; 3],
 }
 
 /// How a surface is drawn. One marked see-through (`BLEND`) whose color is solid and whose texture, if it has one,
@@ -148,7 +200,6 @@ pub struct Renderer {
     blend_pipeline: wgpu::RenderPipeline,
     globals_layout: wgpu::BindGroupLayout,
     material_layout: wgpu::BindGroupLayout,
-    sampler: wgpu::Sampler,
     white: wgpu::TextureView,
     adapter_name: String,
     hardware: bool,
@@ -219,6 +270,12 @@ impl Renderer {
             },
             count: None,
         };
+        let sampler_entry = |binding| wgpu::BindGroupLayoutEntry {
+            binding,
+            visibility: wgpu::ShaderStages::FRAGMENT,
+            ty: wgpu::BindingType::Sampler(wgpu::SamplerBindingType::Filtering),
+            count: None,
+        };
         let globals_layout = device.create_bind_group_layout(&wgpu::BindGroupLayoutDescriptor {
             label: Some("globals"),
             entries: &[uniform_entry(0, wgpu::ShaderStages::VERTEX_FRAGMENT)],
@@ -228,14 +285,11 @@ impl Renderer {
             entries: &[
                 uniform_entry(0, wgpu::ShaderStages::FRAGMENT),
                 texture_entry(1),
-                wgpu::BindGroupLayoutEntry {
-                    binding: 2,
-                    visibility: wgpu::ShaderStages::FRAGMENT,
-                    ty: wgpu::BindingType::Sampler(wgpu::SamplerBindingType::Filtering),
-                    count: None,
-                },
+                sampler_entry(2),
                 texture_entry(3),
                 texture_entry(4),
+                sampler_entry(5),
+                sampler_entry(6),
             ],
         });
         let layout = device.create_pipeline_layout(&wgpu::PipelineLayoutDescriptor {
@@ -254,7 +308,9 @@ impl Renderer {
                     buffers: &[Some(wgpu::VertexBufferLayout {
                         array_stride: size_of::<Vertex>() as u64,
                         step_mode: wgpu::VertexStepMode::Vertex,
-                        attributes: &wgpu::vertex_attr_array![0 => Float32x3, 1 => Float32x3, 2 => Float32x2],
+                        attributes: &wgpu::vertex_attr_array![
+                            0 => Float32x3, 1 => Float32x3, 2 => Float32x2, 3 => Float32x2, 4 => Float32x2
+                        ],
                     })],
                 },
                 primitive: wgpu::PrimitiveState { cull_mode: None, ..Default::default() },
@@ -282,13 +338,6 @@ impl Renderer {
         };
         let pipeline = make_pipeline(false);
         let blend_pipeline = make_pipeline(true);
-        let sampler = device.create_sampler(&wgpu::SamplerDescriptor {
-            address_mode_u: wgpu::AddressMode::Repeat,
-            address_mode_v: wgpu::AddressMode::Repeat,
-            mag_filter: wgpu::FilterMode::Linear,
-            min_filter: wgpu::FilterMode::Linear,
-            ..Default::default()
-        });
         let white = upload_rgba(&device, &queue, 1, 1, &[255, 255, 255, 255], true);
         Ok(Self {
             device,
@@ -297,7 +346,6 @@ impl Renderer {
             blend_pipeline,
             globals_layout,
             material_layout,
-            sampler,
             white,
             adapter_name,
             hardware,
@@ -377,9 +425,8 @@ impl Renderer {
         let (doc, buffers, images) = load::slice(first)?;
         let mut posed = vec![bake(&doc, &buffers)];
         for f in rest {
-            let g = gltf::Gltf::from_slice(f).context("parse glTF")?;
-            let buffers = gltf::import_buffers(&g.document, None, g.blob).context("read glTF buffers")?;
-            posed.push(bake(&g.document, &buffers));
+            let (doc, buffers) = load::geometry(f)?;
+            posed.push(bake(&doc, &buffers));
         }
         let mut images = images;
         let room = room(&posed, THREE_QUARTER, images.len()).context("model has no vertices")?;
@@ -467,10 +514,17 @@ impl Renderer {
             }
         }
 
+        // One sampler for each way a texture here is read.
+        let mut samplers: std::collections::HashMap<Sampling, wgpu::Sampler> = std::collections::HashMap::new();
+        for s in draws.iter().flat_map(|d| d.sampling) {
+            samplers.entry(s).or_insert_with(|| s.sampler(d));
+        }
+
         let gpu: Vec<Gpu> = draws
             .iter()
             .zip(&alphas)
             .map(|(draw, &alpha)| {
+                let sampler = |role: usize| wgpu::BindingResource::Sampler(&samplers[&draw.sampling[role]]);
                 let tex = draw.texture.and_then(|i| textures[i].as_ref());
                 let mr = draw.metallic_roughness.and_then(|i| data_textures[i].as_ref());
                 let bumps = draw.normal_map.and_then(|i| data_textures[i].as_ref());
@@ -511,10 +565,7 @@ impl Renderer {
                                 binding: 1,
                                 resource: wgpu::BindingResource::TextureView(tex.unwrap_or(&self.white)),
                             },
-                            wgpu::BindGroupEntry {
-                                binding: 2,
-                                resource: wgpu::BindingResource::Sampler(&self.sampler),
-                            },
+                            wgpu::BindGroupEntry { binding: 2, resource: sampler(COLOR) },
                             wgpu::BindGroupEntry {
                                 binding: 3,
                                 resource: wgpu::BindingResource::TextureView(mr.unwrap_or(&self.white)),
@@ -523,6 +574,8 @@ impl Renderer {
                                 binding: 4,
                                 resource: wgpu::BindingResource::TextureView(bumps.unwrap_or(&self.white)),
                             },
+                            wgpu::BindGroupEntry { binding: 5, resource: sampler(METAL_ROUGH) },
+                            wgpu::BindGroupEntry { binding: 6, resource: sampler(NORMAL) },
                         ],
                     })
                 };
@@ -732,10 +785,12 @@ mod tests {
 
     fn figure(y: f32) -> Vec<Draw> {
         let vertices = (0..8)
-            .map(|i| Vertex {
-                pos: [(i & 1) as f32 - 0.5, y + 2.0 * ((i >> 1) & 1) as f32, ((i >> 2) & 1) as f32 - 0.5],
-                normal: [0.0, 1.0, 0.0],
-                uv: [0.0, 0.0],
+            .map(|i| {
+                Vertex::new(
+                    [(i & 1) as f32 - 0.5, y + 2.0 * ((i >> 1) & 1) as f32, ((i >> 2) & 1) as f32 - 0.5],
+                    [0.0, 1.0, 0.0],
+                    [0.0, 0.0],
+                )
             })
             .collect();
         vec![Draw {
@@ -753,6 +808,7 @@ mod tests {
             metallic_roughness: None,
             normal_map: None,
             normal_scale: 1.0,
+            sampling: Default::default(),
         }]
     }
 
@@ -829,7 +885,7 @@ mod tests {
 
     #[test]
     fn see_through_triangles_are_drawn_farthest_first() {
-        let corner = |z: f32| Vertex { pos: [0.0, 0.0, z], normal: [0.0, 0.0, 1.0], uv: [0.0, 0.0] };
+        let corner = |z: f32| Vertex::new([0.0, 0.0, z], [0.0, 0.0, 1.0], [0.0, 0.0]);
         let draw = Draw {
             vertices: vec![corner(1.0), corner(1.0), corner(1.0), corner(-1.0), corner(-1.0), corner(-1.0)],
             indices: vec![0, 1, 2, 3, 4, 5],
@@ -842,6 +898,7 @@ mod tests {
             metallic_roughness: None,
             normal_map: None,
             normal_scale: 1.0,
+            sampling: Default::default(),
         };
         assert_eq!(back_to_front(&draw, Vec3::new(0.0, 0.0, 5.0)), [3, 4, 5, 0, 1, 2]);
         assert_eq!(back_to_front(&draw, Vec3::new(0.0, 0.0, -5.0)), [0, 1, 2, 3, 4, 5]);
@@ -869,5 +926,37 @@ mod tests {
         assert!((d.transmission - 0.9).abs() < 1e-6);
         assert!(d.metallic.abs() < 1e-6 && (d.roughness - 0.1).abs() < 1e-6);
         assert_eq!(d.alpha, Alpha::Opaque, "the alpha mode stays; the renderer splits off the clear part");
+    }
+
+    /// Red metal reflects the room in red, with no white sheen; red plastic reflects a little of it in white, so
+    /// its green shows. Skipped where no GPU or software renderer can be made.
+    #[test]
+    fn metal_reflects_in_its_own_color() {
+        let Ok(r) = Renderer::new() else { return };
+        let quad = |metallic: f32| Draw {
+            vertices: [[-1.0, -1.0], [1.0, -1.0], [1.0, 1.0], [-1.0, 1.0]]
+                .map(|[x, y]| Vertex::new([x, y, 0.0], [0.0, 0.0, 1.0], [0.0, 0.0]))
+                .to_vec(),
+            indices: vec![0, 1, 2, 0, 2, 3],
+            color: [0.5, 0.0, 0.0, 1.0],
+            texture: None,
+            alpha: Alpha::Opaque,
+            transmission: 0.0,
+            metallic,
+            roughness: 1.0,
+            metallic_roughness: None,
+            normal_map: None,
+            normal_scale: 1.0,
+            sampling: Default::default(),
+        };
+        let green = |metallic: f32| {
+            let img = r.render(&[quad(metallic)], &[], 64, THREE_QUARTER).unwrap();
+            let solid: Vec<_> = img.pixels().filter(|p| p.0[3] == 255).collect();
+            assert_ne!(solid.len(), 0, "nothing drawn");
+            solid.iter().map(|p| f32::from(p.0[1])).sum::<f32>() / solid.len() as f32
+        };
+        let (metal, plastic) = (green(1.0), green(0.0));
+        assert!(metal < 8.0, "metal's reflection isn't tinted: green {metal}");
+        assert!(plastic > metal + 15.0, "plastic {plastic}, metal {metal}");
     }
 }

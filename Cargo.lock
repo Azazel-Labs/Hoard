@@ -3382,7 +3382,7 @@ dependencies = [
 
 [[package]]
 name = "hoard"
-version = "2.1.4"
+version = "2.1.5"
 dependencies = [
  "anyhow",
  "blake3",
@@ -3399,7 +3399,7 @@ dependencies = [
 
 [[package]]
 name = "hoard-core"
-version = "2.1.4"
+version = "2.1.5"
 dependencies = [
  "icu_normalizer",
  "icu_properties",
@@ -3410,7 +3410,7 @@ dependencies = [
 
 [[package]]
 name = "hoard-desktop"
-version = "2.1.4"
+version = "2.1.5"
 dependencies = [
  "anyhow",
  "hoardd",
@@ -3427,9 +3427,10 @@ dependencies = [
 
 [[package]]
 name = "hoard-render"
-version = "2.1.4"
+version = "2.1.5"
 dependencies = [
  "anyhow",
+ "base64 0.22.1",
  "bytemuck",
  "glam 0.34.3",
  "gltf",
@@ -3441,7 +3442,7 @@ dependencies = [
 
 [[package]]
 name = "hoard-unreal"
-version = "2.1.4"
+version = "2.1.5"
 dependencies = [
  "anyhow",
  "hoard-core",
@@ -3453,7 +3454,7 @@ dependencies = [
 
 [[package]]
 name = "hoardd"
-version = "2.1.4"
+version = "2.1.5"
 dependencies = [
  "ab_glyph",
  "allsorts",
@@ -10442,7 +10443,7 @@ dependencies = [
 
 [[package]]
 name = "xtask"
-version = "2.1.4"
+version = "2.1.5"
 dependencies = [
  "anyhow",
  "clap",

@@ -1246,9 +1246,10 @@ const commands = computed<Command[]>(() => {
           @click="view === 'settings' ? setView('library') : openSettings()"
         >
           <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-            <path d="M2.5 4.5h6M11.5 4.5h2M2.5 11.5h2M7.5 11.5h6" />
-            <circle cx="10" cy="4.5" r="1.6" />
-            <circle cx="6" cy="11.5" r="1.6" />
+            <!-- A cog: sliders read as the library's filters. -->
+            <circle cx="8" cy="8" r="4.3" />
+            <circle cx="8" cy="8" r="1.7" />
+            <path d="M8 1.6v2.1M8 12.3v2.1M1.6 8h2.1M12.3 8h2.1M3.5 3.5 5 5M11 11l1.5 1.5M3.5 12.5 5 11M11 5l1.5-1.5" />
           </svg>
         </button>
         <button v-if="shows('header-palette')" type="button" class="btn ghost cmdk" :title="t('app-palette-title', { keys: `${mod}K` })" @click="paletteOpen = true">

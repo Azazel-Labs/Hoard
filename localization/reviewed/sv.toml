@@ -7910,9 +7910,17 @@ translation = "Metall"
 source = "Paper"
 translation = "Papper"
 
+[messages.measured-material-plant]
+source = "Plants"
+translation = "Växter"
+
 [messages.measured-material-plastic]
 source = "Plastic"
 translation = "Plast"
+
+[messages.measured-material-produce]
+source = "Fruit and vegetables"
+translation = "Frukt och grönsaker"
 
 [messages.measured-material-rubber]
 source = "Rubber"

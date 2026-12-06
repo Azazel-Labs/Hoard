@@ -7714,9 +7714,17 @@ translation = "금속"
 source = "Paper"
 translation = "종이"
 
+[messages.measured-material-plant]
+source = "Plants"
+translation = "식물"
+
 [messages.measured-material-plastic]
 source = "Plastic"
 translation = "플라스틱"
+
+[messages.measured-material-produce]
+source = "Fruit and vegetables"
+translation = "과일과 채소"
 
 [messages.measured-material-rubber]
 source = "Rubber"

@@ -8065,9 +8065,17 @@ translation = "Метал"
 source = "Paper"
 translation = "Папір"
 
+[messages.measured-material-plant]
+source = "Plants"
+translation = "Рослини"
+
 [messages.measured-material-plastic]
 source = "Plastic"
 translation = "Пластик"
+
+[messages.measured-material-produce]
+source = "Fruit and vegetables"
+translation = "Фрукти й овочі"
 
 [messages.measured-material-rubber]
 source = "Rubber"

@@ -7720,9 +7720,17 @@ translation = "โลหะ"
 source = "Paper"
 translation = "กระดาษ"
 
+[messages.measured-material-plant]
+source = "Plants"
+translation = "พืช"
+
 [messages.measured-material-plastic]
 source = "Plastic"
 translation = "พลาสติก"
+
+[messages.measured-material-produce]
+source = "Fruit and vegetables"
+translation = "ผักและผลไม้"
 
 [messages.measured-material-rubber]
 source = "Rubber"

@@ -7966,9 +7966,17 @@ translation = "Метал"
 source = "Paper"
 translation = "Папир"
 
+[messages.measured-material-plant]
+source = "Plants"
+translation = "Биљке"
+
 [messages.measured-material-plastic]
 source = "Plastic"
 translation = "Пластика"
+
+[messages.measured-material-produce]
+source = "Fruit and vegetables"
+translation = "Воће и поврће"
 
 [messages.measured-material-rubber]
 source = "Rubber"

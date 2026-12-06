@@ -512,7 +512,7 @@ mod tests {
             let byte = |v: f32| ((v * 0.5 + 0.5) * 255.0).round() as u8;
             Rgba([byte(nx), byte(ny), byte(nz), 255])
         });
-        let corner = |x: f32, y: f32, u: f32, v: f32| Vertex { pos: [x, y, 0.0], normal: [0.0, 0.0, 1.0], uv: [u, v] };
+        let corner = |x: f32, y: f32, u: f32, v: f32| Vertex::new([x, y, 0.0], [0.0, 0.0, 1.0], [u, v]);
         let quad = Draw {
             vertices: vec![
                 corner(-1.0, -1.0, 0.0, 1.0),
@@ -530,6 +530,7 @@ mod tests {
             metallic_roughness: None,
             normal_map: Some(0),
             normal_scale: 1.0,
+            sampling: Default::default(),
         };
         let draws = [quad];
         let (lo, hi) = extent(&draws).unwrap();
@@ -564,7 +565,7 @@ mod tests {
     fn closed_box(at: Vec3, size: f32, inside_out: bool) -> Draw {
         let corner = |i: u32| {
             let p = at + Vec3::new((i & 1) as f32, ((i >> 1) & 1) as f32, ((i >> 2) & 1) as f32) * size;
-            Vertex { pos: p.to_array(), normal: [0.0, 1.0, 0.0], uv: [0.0, 0.0] }
+            Vertex::new(p.to_array(), [0.0, 1.0, 0.0], [0.0, 0.0])
         };
         let quads = [[0, 2, 3, 1], [4, 5, 7, 6], [0, 1, 5, 4], [2, 6, 7, 3], [0, 4, 6, 2], [1, 3, 7, 5]];
         let mut indices = Vec::new();
@@ -589,6 +590,7 @@ mod tests {
             metallic_roughness: None,
             normal_map: None,
             normal_scale: 1.0,
+            sampling: Default::default(),
         }
     }
 

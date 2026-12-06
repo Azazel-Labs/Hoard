@@ -26,6 +26,13 @@ pub(crate) fn slice(bytes: &[u8]) -> Result<Loaded> {
     read(gltf::Gltf::from_slice(&webp_as_source(bytes)).context("parse glTF")?, None).context("parse glTF")
 }
 
+/// A self-contained GLB's document and buffers alone, for a clip's later frames, which share the first's images.
+pub(crate) fn geometry(bytes: &[u8]) -> Result<(gltf::Document, Vec<gltf::buffer::Data>)> {
+    let g = gltf::Gltf::from_slice(&webp_as_source(bytes)).context("parse glTF")?;
+    let buffers = gltf::import_buffers(&g.document, None, g.blob).context("read glTF buffers")?;
+    Ok((g.document, buffers))
+}
+
 /// The `gltf` crate refuses a file that requires `EXT_texture_webp` (Godot and gltfpack write such files), and reads
 /// a texture whose only image is the WebP one as having none. So a texture without its own `source` takes the
 /// WebP's, and the extension is no longer marked required; [`image`] decodes the WebP. Anything else, or anything
@@ -93,14 +100,20 @@ fn image(source: Source<'_>, base: Option<&Path>, buffers: &[gltf::buffer::Data]
             let bytes = buffers.get(view.buffer().index())?.0.get(view.offset()..view.offset() + view.length())?;
             image::load_from_memory(bytes)
         }
-        // A data URI the crate couldn't decode was in a format it doesn't know, which is said in the URI and not
-        // worth decoding base64 for again here; a file is read wherever it is.
-        Source::Uri { uri, .. } if !uri.starts_with("data:") => {
-            image::load_from_memory(&std::fs::read(base?.join(unescape(uri)?)).ok()?)
-        }
-        Source::Uri { .. } => return None,
+        // A data URI (a .gltf with a WebP written into it) is decoded here; a file is read wherever it is.
+        Source::Uri { uri, .. } => match uri.strip_prefix("data:") {
+            Some(data) => image::load_from_memory(&data_uri(data)?),
+            None => image::load_from_memory(&std::fs::read(base?.join(unescape(uri)?)).ok()?),
+        },
     };
     decoded.ok().map(|i| i.to_rgba8())
+}
+
+/// The bytes of a `data:` URI, given what follows `data:` (`image/webp;base64,UklG…`). Only base64 carries an image.
+fn data_uri(data: &str) -> Option<Vec<u8>> {
+    use base64::Engine as _;
+    let (_, encoded) = data.split_once(";base64,")?;
+    base64::engine::general_purpose::STANDARD.decode(encoded.trim()).ok()
 }
 
 /// A URI's `%XX` escapes undone (`my%20texture.webp` names `my texture.webp`).
@@ -196,6 +209,21 @@ mod tests {
         let (doc, _, images) = slice(&file).unwrap();
         assert_eq!(doc.textures().next().unwrap().source().index(), 0);
         assert!(images[0].is_some());
+        // A clip's later frames are read the same way.
+        assert!(geometry(&file).is_ok());
+    }
+
+    #[test]
+    fn a_webp_written_into_a_gltf_decodes() {
+        use base64::Engine as _;
+        let webp = base64::engine::general_purpose::STANDARD.encode(encoded(image::ImageFormat::WebP));
+        let gltf = format!(
+            r#"{{"asset":{{"version":"2.0"}},"images":[{{"uri":"data:image/webp;base64,{webp}"}},
+            {{"uri":"data:text/plain,not a picture"}}]}}"#
+        );
+        let (_, _, images) = slice(gltf.as_bytes()).unwrap();
+        assert_eq!(images[0].as_ref().map(|i| i.as_raw().clone()), Some(vec![255, 0, 0, 255, 0, 0, 255, 255]));
+        assert!(images[1].is_none());
     }
 
     #[test]

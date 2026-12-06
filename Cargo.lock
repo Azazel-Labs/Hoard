@@ -3430,6 +3430,7 @@ name = "hoard-render"
 version = "2.1.4"
 dependencies = [
  "anyhow",
+ "base64 0.22.1",
  "bytemuck",
  "glam 0.34.3",
  "gltf",

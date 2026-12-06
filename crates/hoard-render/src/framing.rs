@@ -205,11 +205,7 @@ pub(super) fn room(frames: &[Vec<Draw>], dir: Vec3, tiles: usize) -> Option<Vec<
     let (floor, top) = (lo.y, hi.y + tall * 2.0);
     let uv = |a: f32, b: f32| [a / (tile * 2.0), b / (tile * 2.0)];
     let quad = |corners: [Vec3; 4], normal: Vec3, uvs: [[f32; 2]; 4], color: [f32; 4]| Draw {
-        vertices: corners
-            .iter()
-            .zip(uvs)
-            .map(|(p, uv)| Vertex { pos: p.to_array(), normal: normal.to_array(), uv })
-            .collect(),
+        vertices: corners.iter().zip(uvs).map(|(p, uv)| Vertex::new(p.to_array(), normal.to_array(), uv)).collect(),
         indices: vec![0, 1, 2, 0, 2, 3],
         color,
         texture: Some(tiles),
@@ -220,6 +216,7 @@ pub(super) fn room(frames: &[Vec<Draw>], dir: Vec3, tiles: usize) -> Option<Vec<
         metallic_roughness: None,
         normal_map: None,
         normal_scale: 1.0,
+        sampling: Default::default(),
     };
     let floor_quad = {
         let c = [

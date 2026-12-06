@@ -222,6 +222,11 @@ but concurrent counters, histories, and dismissals benefit from database transac
      surface's real size and height go with its material (see the "Real" repeat below). The file goes with the
      whole pack's download, not with a model's or a material's. More → "Read the pack's files again" reads them again,
      for example after the description was deleted.
+   - **Fab listings.** The `fab.json` JamFabSync writes into each pack it downloads has the whole Fab listing. The pack
+     takes its title (a folder's `Title [8f4e6f03]` becomes `Title`, unless someone typed a name), seller, license, store
+     page and description, so nothing is searched for or fetched. Its keywords and categories tag the pack. What its
+     license says tags every file too: `unreal-only`, `no-ai-training`, `ai-generated`, `mature`. Uploading the folder
+     again goes into the same pack, and a description nobody changed follows the listing's.
    - **Sketchfab files.** The `license.txt` in a Sketchfab download names the model, its author, its license and its
      page, which becomes the pack's store page without a search. Each store's file is described in TOML, not code, so
      reading another store's takes one file and a sample ([docs/store-formats.md](../docs/store-formats.md)). PRs for

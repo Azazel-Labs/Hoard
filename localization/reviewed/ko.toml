@@ -8230,6 +8230,14 @@ translation = """
 # reference explorer-title
 메시 탐색기"""
 
+[messages.news-fab-listings-body]
+source = "A pack downloaded with JamFabSync takes its name, seller, license, store page and tags from the Fab listing saved with it. Add its folder again after an update and it goes into the same pack."
+translation = "JamFabSync로 내려받은 팩은 함께 저장된 Fab 상품 정보에서 이름, 판매자, 라이선스, 스토어 페이지, 태그를 가져옵니다. 업데이트 후 폴더를 다시 추가하면 같은 팩에 들어갑니다."
+
+[messages.news-fab-listings-title]
+source = "Fab packs that explain themselves"
+translation = "스스로 설명하는 Fab 팩"
+
 [messages.news-got-it]
 source = "Got it"
 translation = "확인"

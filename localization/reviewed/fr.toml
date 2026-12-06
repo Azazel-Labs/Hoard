@@ -8459,6 +8459,14 @@ translation = """
 # reference explorer-title
 Explorateur de maillages"""
 
+[messages.news-fab-listings-body]
+source = "A pack downloaded with JamFabSync takes its name, seller, license, store page and tags from the Fab listing saved with it. Add its folder again after an update and it goes into the same pack."
+translation = "Un pack téléchargé avec JamFabSync reprend son nom, son vendeur, sa licence, sa page de boutique et ses étiquettes de la fiche Fab enregistrée avec lui. Ajoutez de nouveau son dossier après une mise à jour et il rejoint le même pack."
+
+[messages.news-fab-listings-title]
+source = "Fab packs that explain themselves"
+translation = "Des packs Fab qui se présentent tout seuls"
+
 [messages.news-got-it]
 source = "Got it"
 translation = "Compris"

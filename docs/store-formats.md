@@ -1,7 +1,7 @@
 # Store file formats
 
 Some stores ship a small file beside the art that says what it is: Megascans' `<id>.json`, Sketchfab's
-`license.txt`, Kenney's `License.txt`. Hoard reads these to name the pack, tag it, describe it, and find its store page. Each store's file is
+`license.txt`, Kenney's `License.txt`. A tool that downloads from a store can write one too: JamFabSync's `fab.json`. Hoard reads these to name the pack, tag it, describe it, and find its store page. Each store's file is
 described by a TOML file in [`crates/hoardd/formats/`](../crates/hoardd/formats/). No Rust is needed. Adding a store
 means adding a TOML file and a sample, which makes a small PR.
 
@@ -63,6 +63,14 @@ describes = "asset"         # optional; "pack" when the file speaks for a whole 
 [fields]
 title = "semanticTags.name"
 # …
+
+[license_names]             # optional; the store's names for its licenses, and what they're called elsewhere
+"Creative Commons" = "CC BY 4.0"
+"unknown" = ""              # says nothing: no license
+
+[[flags]]                   # optional, any number; a tag for what the file says yes to
+tag = "no-ai-training"
+when = "license.aiTrainingForbidden"  # yes is anything found that isn't `false`, `no`, `0` or empty
 ```
 
 A file is read as the first format whose `files` match its name, whose `require` holds, and in which `title` finds
@@ -70,7 +78,9 @@ something. Other files are skipped. Keep `require` specific: `*.json` matches ev
 
 A file speaks for everything in its folder and below. By default it describes one asset: a lone model there takes its
 title, and the file is shown behind the model. With `describes = "pack"` the title only names the pack, and the
-models keep their own names.
+models keep their own names. Its `words` and `type` then tag the pack alone, while `tags` and `flags` tag every file too;
+and its `url` (on a known store) and `text` become the pack's store page straight away. When such a file sits above a
+pack's other store files, it's the one that names and credits the pack.
 
 `require` lists the ways to recognize the file. Each way is one selector, or a list of selectors that must all find
 something. `["semanticTags", ["id", "meta"]]` means: it has `semanticTags`, or it has both `id` and `meta`.
@@ -91,6 +101,7 @@ the first that finds something, so put the best place first. A field with many v
 | `seller` | one | who made or sells it; beats the format's `seller` |
 | `license` | one | the license as the file writes it ("CC-BY-4.0"); one the credits know becomes the pack's |
 | `url` | one | the store page; it must start with `http://` or `https://` |
+| `text` | one | the listing's description, plain or HTML; kept as the store page's text with `describes = "pack"` |
 | `size_min`, `size_max`, `size` | one | its size in words ("1 m to 2 m"), from a range or else `size` |
 | `texel_density` | one | for the description |
 | `tiles` | yes/no | it's a surface that repeats: anything found that isn't `false`, `no`, `0` or empty |

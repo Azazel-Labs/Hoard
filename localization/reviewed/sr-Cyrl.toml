@@ -8503,6 +8503,14 @@ translation = """
 # reference explorer-title
 Истраживач мрежа"""
 
+[messages.news-fab-listings-body]
+source = "A pack downloaded with JamFabSync takes its name, seller, license, store page and tags from the Fab listing saved with it. Add its folder again after an update and it goes into the same pack."
+translation = "Пакет преузет помоћу JamFabSync-а узима назив, продавца, лиценцу, страницу продавнице и ознаке из Fab огласа сачуваног уз њега. Додајте његову фасциклу поново после ажурирања и иде у исти пакет."
+
+[messages.news-fab-listings-title]
+source = "Fab packs that explain themselves"
+translation = "Fab пакети који сами себе објашњавају"
+
 [messages.news-got-it]
 source = "Got it"
 translation = "Важи"

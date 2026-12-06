@@ -8444,6 +8444,14 @@ translation = """
 # reference explorer-title
 Mesh-udforsker"""
 
+[messages.news-fab-listings-body]
+source = "A pack downloaded with JamFabSync takes its name, seller, license, store page and tags from the Fab listing saved with it. Add its folder again after an update and it goes into the same pack."
+translation = "En pakke hentet med JamFabSync får navn, sælger, licens, butiksside og tags fra den Fab-annonce, der er gemt sammen med den. Tilføj dens mappe igen efter en opdatering, så havner den i samme pakke."
+
+[messages.news-fab-listings-title]
+source = "Fab packs that explain themselves"
+translation = "Fab-pakker der forklarer sig selv"
+
 [messages.news-got-it]
 source = "Got it"
 translation = "Forstået"

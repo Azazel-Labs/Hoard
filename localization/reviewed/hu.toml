@@ -8307,6 +8307,14 @@ translation = """
 # reference explorer-title
 Hálóböngésző"""
 
+[messages.news-fab-listings-body]
+source = "A pack downloaded with JamFabSync takes its name, seller, license, store page and tags from the Fab listing saved with it. Add its folder again after an update and it goes into the same pack."
+translation = "A JamFabSync segítségével letöltött csomag a vele mentett Fab-adatlapról kapja a nevét, eladóját, licencét, áruházi oldalát és címkéit. Ha frissítés után újra hozzáadod a mappáját, ugyanabba a csomagba kerül."
+
+[messages.news-fab-listings-title]
+source = "Fab packs that explain themselves"
+translation = "Fab-csomagok, amelyek bemutatják magukat"
+
 [messages.news-got-it]
 source = "Got it"
 translation = "Értem"

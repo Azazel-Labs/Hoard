@@ -8239,6 +8239,14 @@ translation = """
 # reference explorer-title
 ตัวสำรวจเมช"""
 
+[messages.news-fab-listings-body]
+source = "A pack downloaded with JamFabSync takes its name, seller, license, store page and tags from the Fab listing saved with it. Add its folder again after an update and it goes into the same pack."
+translation = "แพ็กที่ดาวน์โหลดด้วย JamFabSync จะใช้ชื่อ ผู้ขาย สัญญาอนุญาต หน้าร้านค้า และแท็กจากรายการ Fab ที่บันทึกมาพร้อมกัน เพิ่มโฟลเดอร์เดิมอีกครั้งหลังอัปเดต แล้วไฟล์จะเข้าไปอยู่ในแพ็กเดิม"
+
+[messages.news-fab-listings-title]
+source = "Fab packs that explain themselves"
+translation = "แพ็ก Fab ที่อธิบายตัวเองได้"
+
 [messages.news-got-it]
 source = "Got it"
 translation = "รับทราบ"

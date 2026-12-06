@@ -505,8 +505,12 @@ export interface StoreFileRead {
   seller: string | null
   license: string | null
   url: string | null
+  /** The listing's description, as plain text. */
+  text: string | null
   asset_type: string | null
   tags: string[]
+  /** The tags that go on each file too, not only on the pack. */
+  file_tags: string[]
   origin: string | null
   dims: [string, string][]
   size: string | null

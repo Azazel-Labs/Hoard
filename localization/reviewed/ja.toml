@@ -8250,6 +8250,14 @@ translation = """
 # reference explorer-title
 メッシュエクスプローラー"""
 
+[messages.news-fab-listings-body]
+source = "A pack downloaded with JamFabSync takes its name, seller, license, store page and tags from the Fab listing saved with it. Add its folder again after an update and it goes into the same pack."
+translation = "JamFabSync でダウンロードしたパックは、一緒に保存された Fab の商品情報から名前、販売者、ライセンス、ストアページ、タグを取り込みます。更新後に同じフォルダーをもう一度追加すると、同じパックに入ります。"
+
+[messages.news-fab-listings-title]
+source = "Fab packs that explain themselves"
+translation = "自己紹介する Fab のパック"
+
 [messages.news-got-it]
 source = "Got it"
 translation = "了解"

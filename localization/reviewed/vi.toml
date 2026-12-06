@@ -8236,6 +8236,14 @@ translation = """
 # reference explorer-title
 Trình khám phá lưới"""
 
+[messages.news-fab-listings-body]
+source = "A pack downloaded with JamFabSync takes its name, seller, license, store page and tags from the Fab listing saved with it. Add its folder again after an update and it goes into the same pack."
+translation = "Gói tải về bằng JamFabSync lấy tên, người bán, giấy phép, trang cửa hàng và thẻ từ mục Fab được lưu kèm. Thêm lại thư mục của gói sau khi cập nhật thì nó vào đúng gói cũ."
+
+[messages.news-fab-listings-title]
+source = "Fab packs that explain themselves"
+translation = "Gói Fab tự giới thiệu"
+
 [messages.news-got-it]
 source = "Got it"
 translation = "Đã hiểu"

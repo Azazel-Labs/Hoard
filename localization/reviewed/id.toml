@@ -8268,6 +8268,14 @@ translation = """
 # reference explorer-title
 Penjelajah mesh"""
 
+[messages.news-fab-listings-body]
+source = "A pack downloaded with JamFabSync takes its name, seller, license, store page and tags from the Fab listing saved with it. Add its folder again after an update and it goes into the same pack."
+translation = "Paket yang diunduh dengan JamFabSync mengambil nama, penjual, lisensi, halaman toko, dan tag dari entri Fab yang disimpan bersamanya. Tambahkan lagi foldernya setelah pembaruan dan isinya masuk ke paket yang sama."
+
+[messages.news-fab-listings-title]
+source = "Fab packs that explain themselves"
+translation = "Paket Fab yang menjelaskan dirinya sendiri"
+
 [messages.news-got-it]
 source = "Got it"
 translation = "Mengerti"

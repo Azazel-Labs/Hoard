@@ -8597,6 +8597,14 @@ translation = """
 # reference explorer-title
 Eksplorator siatek"""
 
+[messages.news-fab-listings-body]
+source = "A pack downloaded with JamFabSync takes its name, seller, license, store page and tags from the Fab listing saved with it. Add its folder again after an update and it goes into the same pack."
+translation = "Paczka pobrana przez JamFabSync bierze nazwę, sprzedawcę, licencję, stronę w sklepie i tagi z zapisanej z nią oferty Fab. Dodaj jej folder ponownie po aktualizacji, a trafi do tej samej paczki."
+
+[messages.news-fab-listings-title]
+source = "Fab packs that explain themselves"
+translation = "Paczki z Fab, które same się opisują"
+
 [messages.news-got-it]
 source = "Got it"
 translation = "Rozumiem"

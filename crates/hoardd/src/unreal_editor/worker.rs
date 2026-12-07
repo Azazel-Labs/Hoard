@@ -15,6 +15,44 @@ pub(super) async fn run(state: &crate::AppState, tool: Tool, generation: u64) {
     }
 }
 
+/// How far an export has got: files that stop waiting for the editor are done, and ones that start to are more to do.
+#[derive(Debug, Default)]
+struct Tally {
+    done: usize,
+    left: usize,
+}
+
+impl Tally {
+    fn now_waiting(&mut self, waiting: usize) {
+        self.done += self.left.saturating_sub(waiting);
+        self.left = waiting;
+    }
+
+    fn total(&self) -> usize {
+        self.done + self.left
+    }
+}
+
+async fn waiting(state: &crate::AppState) -> Result<usize> {
+    crate::db::call(&state.pool, |c| {
+        let n: i64 =
+            c.query_row("SELECT COUNT(*) FROM unreal_status WHERE status = 'needs_editor'", [], |r| r.get(0))?;
+        Ok(usize::try_from(n)?)
+    })
+    .await
+}
+
+/// Keep the activity list's count of exported files current, for as long as it's polled.
+async fn show_progress(state: &crate::AppState, mut tally: Tally) -> std::convert::Infallible {
+    loop {
+        crate::activity::job_progress("unreal", None, tally.done, tally.total(), "files");
+        tokio::time::sleep(Duration::from_secs(3)).await;
+        if let Ok(n) = waiting(state).await {
+            tally.now_waiting(n);
+        }
+    }
+}
+
 async fn work(state: &crate::AppState, tool: Tool, generation: u64) -> Result<()> {
     let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await?;
     let base = format!("http://{}", listener.local_addr()?);
@@ -31,16 +69,15 @@ async fn work(state: &crate::AppState, tool: Tool, generation: u64) -> Result<()
     };
     let export = async {
         while SLOT.current(generation) {
-            let pending = crate::db::call(&state.pool, |c| {
-                Ok(c.query_row("SELECT EXISTS(SELECT 1 FROM unreal_status WHERE status='needs_editor')", [], |r| {
-                    r.get::<_, bool>(0)
-                })?)
-            })
-            .await?;
-            if pending {
+            let left = waiting(state).await?;
+            if left > 0 {
                 let activity =
                     crate::activity::start("unreal", format!("Exporting with Unreal Editor {}", tool.version), None);
-                if let Err(error) = hoard::unreal_worker::run(&client, &args).await {
+                let exported = tokio::select! {
+                    done = hoard::unreal_worker::run(&client, &args) => done,
+                    never = show_progress(state, Tally { done: 0, left }) => match never {},
+                };
+                if let Err(error) = exported {
                     tracing::warn!(server_issue = true, %error, "Unreal exports will retry");
                 }
                 drop(activity);
@@ -54,5 +91,22 @@ async fn work(state: &crate::AppState, tool: Tool, generation: u64) -> Result<()
         () = stopped => Ok(()),
         result = export => result,
         result = axum::serve(listener, router) => result.map_err(Into::into),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn files_that_stop_waiting_are_done_and_new_ones_add_to_the_total() {
+        let mut tally = Tally { done: 0, left: 500 };
+        tally.now_waiting(373);
+        assert_eq!((tally.done, tally.total()), (127, 500));
+        // Another pack came in.
+        tally.now_waiting(400);
+        assert_eq!((tally.done, tally.total()), (127, 527));
+        tally.now_waiting(0);
+        assert_eq!((tally.done, tally.total()), (527, 527));
     }
 }

@@ -10,6 +10,7 @@
 //! modeled from parts never grouped, not a kit someone named the pieces of.
 
 use std::collections::{BTreeMap, HashMap, HashSet};
+use std::fmt::Write as _;
 
 use anyhow::{Context, Result, bail};
 use hoard_core::{AssetKind, TagSource};
@@ -25,10 +26,14 @@ pub(crate) const IS_PIECE: &str = "(json_extract(a.meta, '$.piece_of') IS NOT NU
 const MAX_PIECES: usize = 400;
 
 /// What made a piece, for its origin record. Raised with [`REVISION`].
-const MADE_BY: &str = "hoard pieces r7: one top-level node of the file, its meshes, materials and textures";
+const MADE_BY: &str =
+    "hoard pieces r8: one top-level node of the file, its meshes and materials, pointing at the textures it shares";
+/// What made a texture a file's pieces share, for its origin record.
+const TEXTURE_MADE_BY: &str = "hoard pieces r8: an image the file holds, beside its pieces for them to share";
 /// Which cut of [`MADE_BY`] is current: files read before by another are read again. r1 to r6 were cut by builds of
-/// Hoard from before pieces were released, some of which drew pieces' thumbnails otherwise than Hoard does now.
-const REVISION: u32 = 7;
+/// Hoard from before pieces were released, some of which drew pieces' thumbnails otherwise than Hoard does now; r7
+/// kept a copy of every texture in each piece that used it, where r8 keeps each once beside them, which they share.
+const REVISION: u32 = 8;
 
 /// What a file's pieces, or its being whole, were read from: its contents, the cut, and the drawing of models'
 /// thumbnails ([`crate::thumbs::drawn`]). A piece has no file of its own in the pack to draw it from again, so the
@@ -46,6 +51,11 @@ fn stamp_suffix() -> String {
 /// A piece's path: inside its file, as though the file were a folder (`Props/kit.glb/Chair.glb`).
 fn piece_path(file: &str, piece: &str) -> String {
     format!("{file}/{}.glb", safe_name(piece))
+}
+
+/// A shared texture's path: in the textures folder beside its file's pieces (`Props/kit.glb/textures/Atlas.png`).
+fn texture_path(file: &str, texture: &str) -> String {
+    format!("{file}/{TEXTURES}/{texture}")
 }
 
 /// A piece's name as its path holds it: what a path can't hold made `_`, and trimmed.
@@ -171,20 +181,31 @@ fn is_default_name(name: &str) -> bool {
     stem.is_empty() || DEFAULTS.contains(&stem)
 }
 
-/// Each piece of a GLB (see the module's docs) as a GLB of its own, with its name. None for a file that isn't a kit.
-pub(crate) fn split(glb: &[u8]) -> Result<Vec<(String, Vec<u8>)>> {
+/// Each piece of a GLB (see the module's docs) as a GLB of its own, with its name, and the textures they share as
+/// files beside them (a kit's one atlas is kept once, not in every piece). None for a file that isn't a kit.
+pub(crate) fn split(glb: &[u8]) -> Result<Split> {
     let (json, bin) = crate::formats::read_glb(glb)?;
     let doc = json.as_object().context("glTF JSON is not an object")?;
     let (wrappers, named) = pieces(doc);
     if named.is_empty() {
-        return Ok(Vec::new());
+        return Ok(Split::default());
     }
     if list(doc, "buffers").iter().any(|b| b.get("uri").is_some())
         || list(doc, "bufferViews").iter().any(|v| index(v, "buffer").unwrap_or(0) != 0)
     {
         bail!("its data is in more than one buffer");
     }
-    named.into_iter().map(|(name, top)| Ok((name, subset(doc, &bin, &wrappers, top)?))).collect()
+    let (shared, textures) = shareable(doc, &bin);
+    let mut drawn = HashSet::new();
+    let mut pieces = Vec::with_capacity(named.len());
+    for (name, top) in named {
+        let (glb, uses) = subset(doc, &bin, &wrappers, top, &shared)?;
+        drawn.extend(uses.iter().cloned());
+        pieces.push(Cut { name, glb, textures: uses });
+    }
+    // Only what some piece uses: an image of the file that no piece draws (a thumbnail it carries) isn't kept.
+    let textures = textures.into_iter().filter(|t| drawn.contains(&t.file)).collect();
+    Ok(Split { pieces, textures })
 }
 
 /// Which items of one of the document's lists are kept, in their old order, and where each old one went.
@@ -233,9 +254,16 @@ fn texture_refs(v: &mut Value, f: &mut dyn FnMut(&mut Value)) {
     }
 }
 
-/// The GLB of one piece: the wrappers above it with only it below them, its nodes, and only what they use.
+/// The GLB of one piece: the wrappers above it with only it below them, its nodes, and only what they use, pointing
+/// at the `shared` images (by their index in the file) as files in [`TEXTURES`]. With the shared files it uses.
 #[expect(clippy::too_many_lines, reason = "each of glTF's lists in turn: what's kept, then where each index went")]
-fn subset(doc: &Map<String, Value>, bin: &[u8], wrappers: &[usize], top: usize) -> Result<Vec<u8>> {
+fn subset(
+    doc: &Map<String, Value>,
+    bin: &[u8],
+    wrappers: &[usize],
+    top: usize,
+    shared: &HashMap<usize, String>,
+) -> Result<(Vec<u8>, Vec<String>)> {
     let nodes = list(doc, "nodes");
     let mut node_set: HashSet<usize> = wrappers.iter().copied().collect();
     let mut stack = vec![top];
@@ -337,6 +365,16 @@ fn subset(doc: &Map<String, Value>, bin: &[u8], wrappers: &[usize], top: usize) 
     let accessor_k = Kept::from(&accessors);
     let mut kept_accessors = accessor_k.take(list(doc, "accessors"));
     let mut kept_images = image_k.take(list(doc, "images"));
+    // An image the file's pieces share is a file beside them, which the piece points at, rather than a copy in it.
+    let mut uses = Vec::new();
+    for (image, &old) in kept_images.iter_mut().zip(&image_k.old) {
+        if let (Some(file), Some(o)) = (shared.get(&old), image.as_object_mut()) {
+            o.remove("bufferView");
+            o.remove("mimeType");
+            o.insert("uri".into(), format!("{TEXTURES}/{}", uri_encode(file)).into());
+            uses.push(file.clone());
+        }
+    }
     let mut views = HashSet::new();
     for a in &kept_accessors {
         views.extend(index(a, "bufferView"));
@@ -478,7 +516,89 @@ fn subset(doc: &Map<String, Value>, bin: &[u8], wrappers: &[usize], top: usize) 
     out.insert("scenes".into(), json!([{ "nodes": [scene_root] }]));
     out.insert("scene".into(), 0.into());
     out.insert("buffers".into(), json!([{ "byteLength": out_bin.len() }]));
-    crate::webglb::write_glb(&Value::Object(out), &out_bin)
+    Ok((crate::webglb::write_glb(&Value::Object(out), &out_bin)?, uses))
+}
+
+/// The folder beside a file's pieces that holds the textures they share: `kit.glb/textures/Atlas.png`.
+const TEXTURES: &str = "textures";
+
+/// A file name as a glTF `uri` gives it: percent-encoded but for what a URI leaves as it is.
+fn uri_encode(name: &str) -> String {
+    let mut out = String::with_capacity(name.len());
+    for b in name.bytes() {
+        if b.is_ascii_alphanumeric() || b"-._~".contains(&b) {
+            out.push(b as char);
+        } else {
+            let _ = write!(out, "%{b:02X}");
+        }
+    }
+    out
+}
+
+/// The images of a file its pieces can share, each once, with the file name each is shared as: those kept in the
+/// file's own data as PNG, JPEG or WebP (what any glTF reader reads as a file of its own). Images alike byte for byte
+/// are one file; a name twice gets a number.
+fn shareable(doc: &Map<String, Value>, bin: &[u8]) -> (HashMap<usize, String>, Vec<Texture>) {
+    let mut by_bytes: HashMap<blake3::Hash, String> = HashMap::new();
+    let mut names: HashSet<String> = HashSet::new();
+    let mut shared = HashMap::new();
+    let mut files = Vec::new();
+    for (i, image) in list(doc, "images").iter().enumerate() {
+        let ext = match image.get("mimeType").and_then(Value::as_str) {
+            Some("image/png") => "png",
+            Some("image/jpeg") => "jpg",
+            Some("image/webp") => "webp",
+            _ => continue,
+        };
+        let Some(view) = index(image, "bufferView").and_then(|v| list(doc, "bufferViews").get(v)) else { continue };
+        let start = index(view, "byteOffset").unwrap_or(0);
+        let Some(bytes) = index(view, "byteLength").and_then(|len| bin.get(start..start + len)) else { continue };
+        let hash = blake3::hash(bytes);
+        if let Some(file) = by_bytes.get(&hash) {
+            shared.insert(i, file.clone());
+            continue;
+        }
+        let stem = image
+            .get("name")
+            .and_then(Value::as_str)
+            .map(|n| n.rsplit_once('.').filter(|(_, e)| e.len() <= 4).map_or(n, |(s, _)| s))
+            .map(safe_name)
+            .filter(|n| !n.is_empty())
+            .unwrap_or_else(|| format!("texture {}", i + 1));
+        let mut file = format!("{stem}.{ext}");
+        let mut k = 1;
+        while !names.insert(file.to_lowercase()) {
+            k += 1;
+            file = format!("{stem} {k}.{ext}");
+        }
+        by_bytes.insert(hash, file.clone());
+        shared.insert(i, file.clone());
+        files.push(Texture { file, bytes: bytes.to_vec() });
+    }
+    (shared, files)
+}
+
+/// An image a file's pieces share, as a file beside them.
+#[derive(Debug, PartialEq)]
+pub(crate) struct Texture {
+    /// Its name in the textures folder (`Atlas.png`).
+    pub(crate) file: String,
+    pub(crate) bytes: Vec<u8>,
+}
+
+/// One piece cut out of a file: its name, its GLB, and the shared textures it points at (their names in [`TEXTURES`]).
+#[derive(Debug, PartialEq)]
+pub(crate) struct Cut {
+    pub(crate) name: String,
+    pub(crate) glb: Vec<u8>,
+    pub(crate) textures: Vec<String>,
+}
+
+/// A file cut into its pieces, and the textures they share.
+#[derive(Debug, Default, PartialEq)]
+pub(crate) struct Split {
+    pub(crate) pieces: Vec<Cut>,
+    pub(crate) textures: Vec<Texture>,
 }
 
 /// The accessors of a node's `EXT_mesh_gpu_instancing`: where each copy of it goes.
@@ -510,7 +630,7 @@ struct Made {
     from: String,
 }
 
-/// A piece to write.
+/// A piece to write, or a texture its file's pieces share.
 struct Piece {
     of: String,
     from: String,
@@ -518,10 +638,17 @@ struct Piece {
     category: Option<String>,
     name: String,
     path: String,
+    kind: AssetKind,
+    ext: String,
     blob: crate::blobs::StoredBlob,
     meta: Map<String, Value>,
     thumb: Option<crate::blobs::StoredBlob>,
+    /// The paths of the shared textures a piece points at.
+    textures: Vec<String>,
 }
+
+/// A file cut, with what reading each piece and texture found (its facts and its picture).
+type Read = (Vec<(Cut, crate::analyze::Analysis)>, Vec<(Texture, crate::analyze::Analysis)>);
 
 /// A pack's models that may hold pieces (by how many top-level nodes the file has), the pieces made already (by path),
 /// and the paths of its other assets.
@@ -584,18 +711,27 @@ pub(crate) async fn make(state: &AppState, pack_id: &str) -> Result<bool> {
         let split = async {
             let local = crate::motion::fetch(state, &f.id, &work).await?;
             let dir = work.join("pieces");
-            crate::heavy::run("pieces", move || -> Result<Vec<(String, Vec<u8>, crate::analyze::Analysis)>> {
+            crate::heavy::run("pieces", move || -> Result<Read> {
                 let glb = crate::meshes::decoded_glb(&local.path, &local.ext, &local.root)?;
-                std::fs::create_dir_all(&dir)?;
-                let mut out = Vec::new();
-                for (i, (name, glb)) in split(&glb)?.into_iter().enumerate() {
+                let cut = split(&glb)?;
+                // The shared textures first, where the pieces point, so each piece is drawn with them.
+                std::fs::create_dir_all(dir.join(TEXTURES))?;
+                let mut textures = Vec::new();
+                for t in cut.textures {
+                    let at = dir.join(TEXTURES).join(&t.file);
+                    std::fs::write(&at, &t.bytes)?;
+                    let a = crate::analyze::analyze(&at, &dir, AssetKind::Texture, &crate::ingest::ext_of(&t.file));
+                    textures.push((t, a));
+                }
+                let mut pieces = Vec::new();
+                for (i, c) in cut.pieces.into_iter().enumerate() {
                     // Read as any model is: its facts and its picture.
                     let at = dir.join(format!("{i}.glb"));
-                    std::fs::write(&at, &glb)?;
+                    std::fs::write(&at, &c.glb)?;
                     let a = crate::analyze::analyze(&at, &dir, AssetKind::Model, "glb");
-                    out.push((name, glb, a));
+                    pieces.push((c, a));
                 }
-                Ok(out)
+                Ok((pieces, textures))
             })
             .await?
         }
@@ -625,30 +761,67 @@ pub(crate) async fn make(state: &AppState, pack_id: &str) -> Result<bool> {
                 continue;
             }
         };
-        if split.is_empty() {
+        let (cut, textures) = split;
+        if cut.is_empty() {
             whole.push((f.id.clone(), stamp(&f.blob)));
         }
-        for (name, glb, a) in split {
-            let path = piece_path(&f.path, &name);
+        // The textures first: the pieces after them link to them.
+        let mut shared: HashSet<String> = HashSet::new();
+        for (t, a) in textures {
+            let path = texture_path(&f.path, &t.file);
             if paths.contains(&path) {
                 continue;
             }
-            let blob = state.blobs.put_bytes(glb, AssetKind::Model).await?;
+            let ext = crate::ingest::ext_of(&t.file);
+            let blob = state.blobs.put_bytes(t.bytes, AssetKind::Texture).await?;
             let thumb = match a.thumb {
                 Some(t) => Some(state.blobs.put_cache_bytes(t).await?),
                 None => None,
             };
             keep.insert(path.clone());
+            shared.insert(t.file.clone());
+            let name = t.file.rsplit_once('.').map_or(t.file.as_str(), |(s, _)| s).to_owned();
+            fresh.push(Piece {
+                of: f.id.clone(),
+                from: f.blob.clone(),
+                file: f.path.clone(),
+                category: None,
+                name,
+                path,
+                kind: AssetKind::Texture,
+                ext,
+                blob,
+                meta: a.meta,
+                thumb,
+                textures: Vec::new(),
+            });
+        }
+        for (c, a) in cut {
+            let path = piece_path(&f.path, &c.name);
+            if paths.contains(&path) {
+                continue;
+            }
+            let blob = state.blobs.put_bytes(c.glb, AssetKind::Model).await?;
+            let thumb = match a.thumb {
+                Some(t) => Some(state.blobs.put_cache_bytes(t).await?),
+                None => None,
+            };
+            keep.insert(path.clone());
+            let textures =
+                c.textures.iter().filter(|t| shared.contains(*t)).map(|t| texture_path(&f.path, t)).collect();
             fresh.push(Piece {
                 of: f.id.clone(),
                 from: f.blob.clone(),
                 file: f.path.clone(),
                 category: f.category.clone(),
-                name,
+                name: c.name,
                 path,
+                kind: AssetKind::Model,
+                ext: "glb".into(),
                 blob,
                 meta: a.meta,
                 thumb,
+                textures,
             });
         }
     }
@@ -713,7 +886,7 @@ fn write(
         tx.prepare_cached(
             "INSERT INTO assets (id, pack_id, blob_hash, path, name, ext, kind, category, meta, words, thumb_hash,
                                  created_at, updated_at)
-             VALUES (?1, ?2, ?3, ?4, ?5, 'glb', 'model', ?6, ?7, ?8, ?9, ?10, ?10)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?11, ?12, ?6, ?7, ?8, ?9, ?10, ?10)
              ON CONFLICT (pack_id, path) DO UPDATE SET
                  meta = excluded.meta, words = excluded.words,
                  category = excluded.category, updated_at = excluded.updated_at,
@@ -735,16 +908,19 @@ fn write(
             Value::Object(meta).to_string(),
             crate::tagger::fts_words(&p.path),
             p.thumb.as_ref().map(|t| t.hash.clone()),
-            now
+            now,
+            p.ext,
+            p.kind.as_str()
         ])?;
         // Where it came from, for good (see AGENTS.md): the file's contents and what cut it out.
+        let made_by = if p.kind == AssetKind::Texture { TEXTURE_MADE_BY } else { MADE_BY };
         tx.prepare_cached(
             "INSERT INTO asset_origin (asset_id, path, ext, orig_hash, method, converter, converted_at)
              VALUES (?1, ?2, ?3, ?4, 'piece', ?5, ?6)
              ON CONFLICT (asset_id) DO UPDATE SET path = excluded.path, ext = excluded.ext,
                  orig_hash = excluded.orig_hash, converter = excluded.converter, converted_at = excluded.converted_at",
         )?
-        .execute(params![id, p.file, crate::ingest::ext_of(&p.file), p.from, MADE_BY, now])?;
+        .execute(params![id, p.file, crate::ingest::ext_of(&p.file), p.from, made_by, now])?;
         if let Some((_, was)) = old.filter(|(_, was)| *was != p.blob.hash) {
             // Made again from changed contents: what was made from the old piece goes, to be made again.
             let drawn: Vec<(String, i64)> = tx
@@ -758,16 +934,30 @@ fn write(
             tx.prepare_cached("DELETE FROM derivatives WHERE asset_id = ?1")?.execute([&id])?;
             replaced.push((was.clone(), size_of(tx, &was)?));
         }
-        // Its tags are its file's, but for what it alone is.
+        // A piece's tags are its file's, but for what it alone is. A texture's are only what it is.
         tx.prepare_cached("DELETE FROM asset_tags WHERE asset_id = ?1 AND source <> 'human'")?.execute([&id])?;
-        tx.prepare_cached(
-            "INSERT INTO asset_tags (asset_id, tag, source, confidence)
-             SELECT ?1, tag, source, confidence FROM asset_tags WHERE asset_id = ?2
-                AND tag NOT LIKE 'poly:%' AND tag NOT LIKE 'size:%'
-             ON CONFLICT DO NOTHING",
-        )?
-        .execute(params![id, p.of])?;
-        db::upsert_tag(tx, &id, "kind:model", TagSource::Meta, 1.0)?;
+        if p.kind == AssetKind::Model {
+            tx.prepare_cached(
+                "INSERT INTO asset_tags (asset_id, tag, source, confidence)
+                 SELECT ?1, tag, source, confidence FROM asset_tags WHERE asset_id = ?2
+                    AND tag NOT LIKE 'poly:%' AND tag NOT LIKE 'size:%' AND tag NOT LIKE 'kind:%'
+                 ON CONFLICT DO NOTHING",
+            )?
+            .execute(params![id, p.of])?;
+        }
+        db::upsert_tag(tx, &id, &format!("kind:{}", p.kind.as_str()), TagSource::Meta, 1.0)?;
+        // The textures it points at, which go with it (a download, the viewer): those of the file, shared.
+        if p.kind == AssetKind::Model {
+            tx.prepare_cached("DELETE FROM asset_links WHERE from_id = ?1 AND rel = 'texture'")?.execute([&id])?;
+            for t in &p.textures {
+                tx.prepare_cached(
+                    "INSERT INTO asset_links (from_id, to_id, rel)
+                     SELECT ?1, id, 'texture' FROM assets WHERE pack_id = ?2 AND path = ?3
+                     ON CONFLICT DO NOTHING",
+                )?
+                .execute(params![id, pack_id, t])?;
+            }
+        }
         db::reindex_asset(tx, &id)?;
     }
     for (id, blob) in gone {
@@ -850,6 +1040,11 @@ async fn wait_for_room(state: &AppState) {
 mod tests {
     use super::*;
 
+    /// The pieces of a GLB, by name.
+    fn cut(glb: &[u8]) -> Vec<(String, Vec<u8>)> {
+        split(glb).unwrap().pieces.into_iter().map(|c| (c.name, c.glb)).collect()
+    }
+
     /// A GLB of `n` one-triangle pieces under a wrapper, each its own mesh and material.
     fn kit(n: usize) -> Vec<u8> {
         let mut bin = Vec::new();
@@ -883,7 +1078,7 @@ mod tests {
 
     #[test]
     fn a_kit_splits_into_its_pieces_each_with_only_its_own() {
-        let pieces = split(&kit(3)).unwrap();
+        let pieces = cut(&kit(3));
         let names: Vec<&str> = pieces.iter().map(|(n, _)| n.as_str()).collect();
         assert_eq!(names, ["piece0", "piece1", "piece2"]);
         let (json, bin) = crate::formats::read_glb(&pieces[2].1).unwrap();
@@ -911,14 +1106,14 @@ mod tests {
         for (i, name) in ["Cylinder", "Cube.001", "wheel"].into_iter().enumerate() {
             json["nodes"][i + 1]["name"] = name.into();
         }
-        assert_eq!(split(&crate::webglb::write_glb(&json, &bin).unwrap()).unwrap(), Vec::new());
+        assert_eq!(cut(&crate::webglb::write_glb(&json, &bin).unwrap()), Vec::new());
     }
 
     #[test]
     fn a_skinned_file_is_one_character() {
         let (mut json, bin) = crate::formats::read_glb(&kit(3)).unwrap();
         json["skins"] = json!([{ "joints": [1] }]);
-        assert_eq!(split(&crate::webglb::write_glb(&json, &bin).unwrap()).unwrap(), Vec::new());
+        assert_eq!(cut(&crate::webglb::write_glb(&json, &bin).unwrap()), Vec::new());
     }
 
     #[test]
@@ -927,7 +1122,7 @@ mod tests {
         for (i, name) in ["a/b", "a_b", "A_B"].into_iter().enumerate() {
             json["nodes"][i + 1]["name"] = name.into();
         }
-        let pieces = split(&crate::webglb::write_glb(&json, &bin).unwrap()).unwrap();
+        let pieces = cut(&crate::webglb::write_glb(&json, &bin).unwrap());
         let paths: Vec<String> = pieces.iter().map(|(n, _)| piece_path("kit.glb", n)).collect();
         assert_eq!(paths, ["kit.glb/a_b.glb", "kit.glb/a_b 2.glb", "kit.glb/A_B 3.glb"]);
     }
@@ -946,7 +1141,7 @@ mod tests {
         json["buffers"][0]["byteLength"] = bin.len().into();
         json["nodes"][2]["extensions"] =
             json!({ "EXT_mesh_gpu_instancing": { "attributes": { "TRANSLATION": 2 } }, "MSFT_lod": { "ids": [1] } });
-        let pieces = split(&crate::webglb::write_glb(&json, &bin).unwrap()).unwrap();
+        let pieces = cut(&crate::webglb::write_glb(&json, &bin).unwrap());
         let (json, bin) = crate::formats::read_glb(&pieces[1].1).unwrap();
         let ext = &json["nodes"][1]["extensions"];
         assert_eq!(ext["EXT_mesh_gpu_instancing"]["attributes"]["TRANSLATION"], 1);
@@ -956,8 +1151,76 @@ mod tests {
     }
 
     #[test]
+    fn the_viewer_finds_a_shared_texture_beside_its_piece() {
+        let (mut json, mut bin) = crate::formats::read_glb(&kit(2)).unwrap();
+        let mut png = Vec::new();
+        image::RgbaImage::from_pixel(4, 4, image::Rgba([200, 30, 30, 255]))
+            .write_to(&mut std::io::Cursor::new(&mut png), image::ImageFormat::Png)
+            .unwrap();
+        bin.resize(bin.len().next_multiple_of(4), 0);
+        json["bufferViews"]
+            .as_array_mut()
+            .unwrap()
+            .push(json!({ "buffer": 0, "byteOffset": bin.len(), "byteLength": png.len() }));
+        bin.extend_from_slice(&png);
+        json["buffers"][0]["byteLength"] = bin.len().into();
+        let view = json["bufferViews"].as_array().unwrap().len() - 1;
+        json["images"] = json!([{ "name": "Red paint #1.png", "bufferView": view, "mimeType": "image/png" }]);
+        json["textures"] = json!([{ "source": 0 }]);
+        for m in 0..2 {
+            json["materials"][m]["pbrMetallicRoughness"] = json!({ "baseColorTexture": { "index": 0 } });
+        }
+        let cut = split(&crate::webglb::write_glb(&json, &bin).unwrap()).unwrap();
+        // Laid out as a download or the viewer's conversion lays out a piece and what it links to.
+        let dir = tempfile::tempdir().unwrap();
+        let file = dir.path().join("kit.glb");
+        std::fs::create_dir_all(file.join(TEXTURES)).unwrap();
+        std::fs::write(file.join(TEXTURES).join(&cut.textures[0].file), &cut.textures[0].bytes).unwrap();
+        let piece = file.join("a.glb");
+        std::fs::write(&piece, &cut.pieces[0].glb).unwrap();
+        let (json, _) = crate::formats::read_glb(&crate::meshes::view_glb(&piece, "glb", dir.path()).unwrap()).unwrap();
+        let image = &json["images"][0];
+        assert!(image.get("bufferView").is_some() && image.get("uri").is_none(), "taken in: {image}");
+        assert_eq!(json["asset"]["extras"].get("missing_textures"), None);
+    }
+
+    #[test]
+    fn pieces_share_one_copy_of_the_textures_they_use() {
+        let (mut json, mut bin) = crate::formats::read_glb(&kit(3)).unwrap();
+        // One atlas, in the file twice over (byte for byte), used by pieces 0 and 1; piece 2 has no texture.
+        let png = b"\x89PNG\r\n\x1a\n not really a picture".to_vec();
+        let mut views = Vec::new();
+        for _ in 0..2 {
+            bin.resize(bin.len().next_multiple_of(4), 0);
+            views.push(json!({ "buffer": 0, "byteOffset": bin.len(), "byteLength": png.len() }));
+            bin.extend_from_slice(&png);
+        }
+        json["bufferViews"].as_array_mut().unwrap().extend(views);
+        json["buffers"][0]["byteLength"] = bin.len().into();
+        json["images"] = json!([
+            { "name": "Atlas.png", "bufferView": 3, "mimeType": "image/png" },
+            { "name": "Atlas copy", "bufferView": 4, "mimeType": "image/png" },
+        ]);
+        json["textures"] = json!([{ "source": 0 }, { "source": 1 }]);
+        json["materials"][0]["pbrMetallicRoughness"] = json!({ "baseColorTexture": { "index": 0 } });
+        json["materials"][1]["pbrMetallicRoughness"] = json!({ "baseColorTexture": { "index": 1 } });
+        let cut = split(&crate::webglb::write_glb(&json, &bin).unwrap()).unwrap();
+        assert_eq!(cut.textures, [Texture { file: "Atlas.png".into(), bytes: png }]);
+        let uses: Vec<&[String]> = cut.pieces.iter().map(|c| c.textures.as_slice()).collect();
+        assert_eq!(uses, [&["Atlas.png".to_owned()][..], &["Atlas.png".to_owned()][..], &[][..]]);
+        for c in &cut.pieces[..2] {
+            let (json, bin) = crate::formats::read_glb(&c.glb).unwrap();
+            assert_eq!(json["images"], json!([{ "name": json["images"][0]["name"], "uri": "textures/Atlas.png" }]));
+            // Only the triangle's bytes: the picture is beside it, not in it.
+            assert_eq!(bin.len(), 36);
+        }
+        assert_eq!(uri_encode("Wood floor #2.png"), "Wood%20floor%20%232.png");
+        assert_eq!(texture_path("Props/kit.glb", "Atlas.png"), "Props/kit.glb/textures/Atlas.png");
+    }
+
+    #[test]
     fn one_piece_is_the_file_itself() {
-        assert_eq!(split(&kit(1)).unwrap(), Vec::new());
+        assert_eq!(cut(&kit(1)), Vec::new());
     }
 
     #[test]

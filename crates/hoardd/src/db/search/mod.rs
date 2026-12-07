@@ -592,7 +592,7 @@ pub(crate) const LIVE: &str =
 /// one object only (`owned_by`, see `materials::mark_owned`): then it's part of that model, which shows it.
 /// A sprite sheet's pages, and the loose images it has its sprites as too, are shown with the sheet. A file of clips
 /// whose takes are animations of their own (see `takes`) is shown by them, and a model file cut into pieces of its own
-/// (see `pieces`) by its pieces, which each link back to it. (`+a.id` drops the column's text affinity, so the lookup
+/// (see `pieces`) by its pieces, which each link back to it, and the textures its pieces share go with them. (`+a.id` drops the column's text affinity, so the lookup
 /// can use the `take_of` and `piece_of` indexes instead of reading all of it for every animation and model.)
 ///
 /// What the links and material maps say is kept in `assets.supports` (migration 82, whose triggers keep it up to
@@ -601,7 +601,8 @@ pub(crate) const LIVE: &str =
 pub(crate) const SUPPORTING: &str = "(a.supports
      OR (a.ext = 'material' AND EXISTS (SELECT 1 FROM assets o WHERE o.id = json_extract(a.meta, '$.owned_by')))
      OR (a.kind = 'animation' AND EXISTS (SELECT 1 FROM assets t WHERE json_extract(t.meta, '$.take_of') = +a.id))
-     OR (a.kind = 'model' AND EXISTS (SELECT 1 FROM assets p WHERE json_extract(p.meta, '$.piece_of') = +a.id)))";
+     OR (a.kind = 'model' AND EXISTS (SELECT 1 FROM assets p WHERE json_extract(p.meta, '$.piece_of') = +a.id))
+     OR (a.kind = 'texture' AND json_extract(a.meta, '$.piece_of') IS NOT NULL))";
 
 /// A take that isn't the first of its file's (by path): browsing with supporting files hidden shows a file's takes as
 /// that first one, which says how many there are, rather than a tile for each (a rover's nine clips, each the whole

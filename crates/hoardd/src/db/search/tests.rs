@@ -727,7 +727,13 @@ fn supporting_follows_links_and_maps() {
     )
     .unwrap();
     assert_eq!(supporting(), ["gltf"], "a model cut into pieces is shown by them");
-    conn.execute("DELETE FROM assets WHERE id = 'chair'", []).unwrap();
+    conn.execute_batch(
+        "INSERT INTO assets (id, pack_id, blob_hash, path, name, ext, kind, meta, created_at, updated_at) VALUES
+           ('wood', 'p', 'h', 'a.gltf/textures/Wood.png', 'Wood', 'png', 'texture', '{\"piece_of\":\"gltf\"}', 'x', 'x');",
+    )
+    .unwrap();
+    assert_eq!(supporting(), ["gltf", "wood"], "a texture the pieces share goes with them");
+    conn.execute("DELETE FROM assets WHERE id IN ('chair', 'wood')", []).unwrap();
     assert_eq!(supporting(), Vec::<String>::new());
 }
 

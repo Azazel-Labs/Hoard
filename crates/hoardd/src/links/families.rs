@@ -45,7 +45,11 @@ pub(crate) fn family_base(rel: &str, kind: AssetKind) -> Option<String> {
 pub(crate) fn assign_families(conn: &Connection, pack_id: &str) -> Result<usize> {
     anyhow::ensure!(conn.is_autocommit(), "family matching must run outside a write transaction");
     let rows: Vec<(String, String, String)> = {
-        let mut stmt = conn.prepare("SELECT id, path, kind FROM assets WHERE pack_id = ?1")?;
+        let mut stmt = conn.prepare(
+            // A song's parts are told apart by what they are, not counted as takes.
+            "SELECT id, path, kind FROM assets WHERE pack_id = ?1 AND ext <> 'dynamicmusic'
+                AND id NOT IN (SELECT asset_id FROM song_parts)",
+        )?;
         stmt.query_map([pack_id], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)))?.collect::<rusqlite::Result<_>>()?
     };
     let mut groups: HashMap<String, Vec<String>> = HashMap::new();

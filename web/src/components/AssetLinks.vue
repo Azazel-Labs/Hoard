@@ -7,6 +7,7 @@ import { formatDuration, humanBytes } from '../format'
 import { animsOf, formatsOf, linkLabel, needsOf } from '../assetLinks'
 import { copyFacts } from '../copies'
 import { t } from '../i18n'
+import { isSongAsset } from '../songs'
 import { isMaterialAsset, ROLE_LABEL, ROLE_NAME, sizeLabel } from '../materials'
 import KindGlyph from './KindGlyph.vue'
 
@@ -25,9 +26,9 @@ const wears = (m: MaterialInfo) => !m.maps.some((x) => x.id === props.asset.id)
 /** Files shown under a material already, so "Needs" doesn't list them again. */
 const inMaterials = computed(() => new Set(partOf.value.flatMap((m) => [m.id, ...m.maps.map((x) => x.id)])))
 const mapSize = (m: MaterialMap) => (m.resolution ? sizeLabel(m.resolution) : m.width ? `${m.width}×${m.height}` : m.ext)
-// The materials it belongs to have a section of their own.
+// The materials and the song it belongs to have sections of their own.
 const usedBy = computed(() =>
-  props.asset.linked_from.filter((l) => l.rel !== 'sprite' && l.rel !== 'format' && !partOf.value.some((m) => m.id === l.id)),
+  props.asset.linked_from.filter((l) => l.rel !== 'sprite' && l.rel !== 'format' && !partOf.value.some((m) => m.id === l.id) && l.id !== props.asset.song?.id),
 )
 // A sheet's sprites the pack has as loose images too, and on one of those, the sheet it's a sprite of.
 const looseSprites = computed(() => props.asset.links.filter((l) => l.rel === 'sprite'))
@@ -37,7 +38,7 @@ const otherFormats = computed(() => formatsOf(props.asset))
 const shownAs = computed(() => props.asset.linked_from.filter((l) => l.rel === 'format'))
 const linkGroups = computed(() =>
   [
-    { key: 'needs', title: t('asset-needs'), items: isMaterialAsset(props.asset) ? [] : needsOf(props.asset).filter((l) => !inMaterials.value.has(l.id)) },
+    { key: 'needs', title: t('asset-needs'), items: isMaterialAsset(props.asset) || isSongAsset(props.asset) ? [] : needsOf(props.asset).filter((l) => !inMaterials.value.has(l.id)) },
     { key: 'animations', title: t('asset-animations'), items: animsOf(props.asset) },
     { key: 'loose', title: t('asset-loose-sprites'), items: looseSprites.value },
     { key: 'in-sheet', title: t('asset-in-sheet'), items: inSheets.value },

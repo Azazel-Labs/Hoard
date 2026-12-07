@@ -52,6 +52,14 @@ export function toStandard(m: THREE.Material): THREE.Material {
   return s
 }
 
+/** A material for a slot that wears one of Unreal's: bare, as the whole look comes with that. Vertex colors are left out:
+ *  in Unreal they're the material's to use, mostly as masks (how far a leaf sways), not a tint. */
+export function toDress(m: THREE.Material): THREE.Material {
+  const bare = new THREE.MeshPhysicalMaterial({ name: m.name, side: m.side, flatShading: !!(m as THREE.MeshStandardMaterial).flatShading })
+  m.dispose()
+  return bare
+}
+
 /** Fix what commonly makes an imported model invisible or black in a viewer. */
 export function sanitize(m: AnyMaterial, geometry: THREE.BufferGeometry | undefined) {
   // Exporters disagree on what FBX's TransparencyFactor and MTL's `d`/`Tr` mean; a fully transparent material with

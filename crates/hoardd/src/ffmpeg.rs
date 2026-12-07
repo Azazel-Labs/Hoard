@@ -423,10 +423,18 @@ fn run(tool: &Tool, args: &[std::ffi::OsString], duration: Option<f64>, progress
         .with_context(|| format!("couldn't start {}", tool.path.display()))?;
     let stdout = child.stdout.take().context("ffmpeg stdout")?;
     let stderr = child.stderr.take().context("ffmpeg stderr")?;
+    // Read to the end, keeping the last 64 KB: stopping at 64 KB closed the pipe on a chatty ffmpeg, which then
+    // failed partway, and kept the start of what it said when the end is what's reported.
     let errors = std::thread::spawn(move || {
-        let mut text = String::new();
-        std::io::BufReader::new(stderr).take(64 * 1024).read_to_string(&mut text).ok();
-        text
+        const KEEP: usize = 64 * 1024;
+        let (mut stderr, mut kept, mut buf) = (stderr, Vec::new(), [0u8; 8192]);
+        while let Ok(n @ 1..) = stderr.read(&mut buf) {
+            kept.extend_from_slice(&buf[..n]);
+            if kept.len() > 2 * KEEP {
+                kept.drain(..kept.len() - KEEP);
+            }
+        }
+        String::from_utf8_lossy(&kept).into_owned()
     });
     let started = Instant::now();
     let total_us = duration.filter(|d| *d > 0.0).map(|d| d * 1e6);
@@ -441,8 +449,14 @@ fn run(tool: &Tool, args: &[std::ffi::OsString], duration: Option<f64>, progress
             }
         });
         loop {
-            if let Some(status) = child.try_wait()? {
+            let waited = child.try_wait();
+            if let Ok(Some(status)) = waited {
                 return Ok::<_, anyhow::Error>(status);
+            }
+            if let Err(e) = waited {
+                child.kill().ok();
+                child.wait().ok();
+                return Err(e.into());
             }
             if started.elapsed() > limit {
                 child.kill().ok();

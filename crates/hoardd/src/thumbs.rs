@@ -156,7 +156,10 @@ async fn fill(state: &AppState) -> Result<()> {
     }
     let found = db::call(&state.pool, move |c| Ok(stale(c, px, q)?)).await?;
     let due: Vec<Stale> = {
-        let tried = TRIED.lock().unwrap_or_else(PoisonError::into_inner);
+        let mut tried = TRIED.lock().unwrap_or_else(PoisonError::into_inner);
+        // Only what's still out of date is remembered, so a library redrawn from end to end isn't kept by name.
+        let out_of_date: HashSet<&str> = found.iter().map(|s| s.id.as_str()).collect();
+        tried.retain(|id| out_of_date.contains(id.as_str()));
         found.into_iter().filter(|s| !tried.contains(&s.id)).collect()
     };
     if due.is_empty() {
@@ -235,7 +238,8 @@ fn stale(c: &Connection, px: u32, q: u8) -> rusqlite::Result<Vec<Stale>> {
                 COALESCE(json_extract(a.meta, '$.\"pixel-art-likely\"'), 0),
                 json_extract(a.meta, '$.width'), json_extract(a.meta, '$.height'),
                 json_extract(a.meta, '$.frames') IS NULL AND json_extract(a.meta, '$.hdr') IS NULL,
-                a.kind <> 'animation' AND a.ext <> 'blend' AND NOT {} AND NOT {} AND NOT {} AND p.status = 'ready',
+                a.kind <> 'animation' AND a.ext <> 'blend' AND NOT {} AND NOT {} AND NOT {} AND NOT {}
+                    AND p.status = 'ready',
                 a.kind IN ('document', 'data', 'shader', 'other') AND a.ext <> 'pdf'
            FROM assets a JOIN packs p ON p.id = a.pack_id
            LEFT JOIN blobs tb ON tb.hash = a.thumb_hash LEFT JOIN blobs ob ON ob.hash = a.blob_hash
@@ -244,6 +248,7 @@ fn stale(c: &Connection, px: u32, q: u8) -> rusqlite::Result<Vec<Stale>> {
           ORDER BY a.pack_id, a.path",
         crate::materials::IS_MATERIAL,
         crate::takes::IS_TAKE,
+        crate::songs::IS_SONG,
         crate::pieces::IS_PIECE,
     );
     c.prepare(&sql)?

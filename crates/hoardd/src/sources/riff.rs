@@ -16,6 +16,9 @@ pub(crate) struct RiffMeta {
     pub(crate) keywords: Vec<String>,
     pub(crate) genre: Option<String>,
     pub(crate) artist: Option<String>,
+    /// BWF's Originator. It may name who made the file, but audio programs put their own name there (`Logic Pro X`), so
+    /// it's never the artist.
+    pub(crate) made_with: Option<String>,
     pub(crate) library: Option<String>,
     /// UCS fields from iXML (`CATEGORY`, `SUBCATEGORY`, `CATID`).
     pub(crate) ucs_category: Option<String>,
@@ -30,9 +33,11 @@ pub(crate) struct RiffMeta {
     pub(crate) cue_points: u32,
 }
 
+/// A field's text, which ends at its first NUL. What's after isn't part of it: Logic Pro leaves whatever its memory had
+/// there, even in a field with no text.
 fn clean_text(b: &[u8]) -> Option<String> {
-    let s = String::from_utf8_lossy(b);
-    let s = s.trim_matches(|c: char| c == '\0' || c.is_whitespace()).replace('\0', " ");
+    let text = b.split(|&c| c == 0).next().unwrap_or_default();
+    let s = String::from_utf8_lossy(text);
     let s = s.trim();
     (!s.is_empty()).then(|| s.to_owned())
 }
@@ -82,7 +87,7 @@ pub(crate) fn read_riff(path: &Path) -> Result<RiffMeta> {
             b"bext" if small => {
                 let d = read_vec(&mut f, size)?;
                 meta.description = meta.description.or_else(|| d.get(0..256).and_then(clean_text));
-                meta.artist = meta.artist.or_else(|| d.get(256..288).and_then(clean_text));
+                meta.made_with = d.get(256..288).and_then(clean_text);
                 skip_pad(&mut f, size)?;
             }
             b"LIST" if small => {

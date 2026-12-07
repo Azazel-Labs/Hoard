@@ -5,7 +5,7 @@ import {
   type UnitRef, type UnitRole,
 } from '../api'
 import { humanBytes } from '../format'
-import { looksAlike } from '../kinds'
+import { kindColor, looksAlike } from '../kinds'
 import CollectionPicker from './CollectionPicker.vue'
 import UnitPicker from './UnitPicker.vue'
 import { likelyRole, roleName } from '../units'
@@ -18,8 +18,10 @@ import TagInput from './TagInput.vue'
 import AssetHistory from './AssetHistory.vue'
 import AssetObservations from './AssetObservations.vue'
 import AssetPlacement from './AssetPlacement.vue'
+import AssetSong from './AssetSong.vue'
 import AssetOrigin from './AssetOrigin.vue'
 import AudioPreview from './AudioPreview.vue'
+import SongPreview from './SongPreview.vue'
 import DownloadAs from './DownloadAs.vue'
 import KindGlyph from './KindGlyph.vue'
 import TagChip from './TagChip.vue'
@@ -33,6 +35,7 @@ import { lazy } from '../lazy'
 import { t } from '../i18n'
 import { isSkeletonAsset, isLottieAsset, isModelAsset, isRiveAsset, isTextAsset, takeViewRequest, viewRequest, viewerFor, type ViewerKind } from '../viewers'
 import { isMaterialAsset } from '../materials'
+import { assetBytes, isSongAsset } from '../songs'
 import { withThumb } from '../browserThumbs'
 import { animsOf, needsOf } from '../assetLinks'
 import { broaderTags } from '../tagTree'
@@ -97,6 +100,8 @@ const emit = defineEmits<{
   folder: [string]
   /** Show every take of the file this one is from (its name). */
   clips: [string]
+  /** The song it is, or was part of, changed: show this asset now. */
+  songChanged: [string]
 }>()
 /** The folders the file sits in, from the pack's top, each with the path that opens it; then the file's name. */
 const pathParts = computed(() => {
@@ -148,6 +153,9 @@ const needs = computed(() => needsOf(props.asset))
 // A material made from texture maps lists its maps by role instead of as "Needs"; a texture or model that belongs
 // to one names it.
 const isMaterial = computed(() => isMaterialAsset(props.asset))
+const isSong = computed(() => isSongAsset(props.asset))
+/** Its own file says only what it's made of: its zip is all there is to download. */
+const onlyParts = computed(() => (isMaterial.value || isSong.value) && needs.value.length > 0)
 const material = computed(() => props.asset.material ?? null)
 const partOf = computed(() => props.asset.materials ?? [])
 const mapsBytes = computed(() => material.value?.maps.reduce((n, m) => n + m.size, 0) ?? 0)
@@ -199,7 +207,7 @@ const bundleBytes = computed(() => {
     if (!seen.delete(m.id)) continue
     for (const x of m.maps) seen.set(x.id, x.size)
   }
-  return props.asset.size + [...seen.values()].reduce((s, n) => s + n, 0)
+  return (isSong.value ? 0 : props.asset.size) + [...seen.values()].reduce((s, n) => s + n, 0)
 })
 
 // Variant families: tag edits can fan out to every take.
@@ -511,7 +519,7 @@ onBeforeUnmount(() => unswipe())
 </script>
 
 <template>
-  <aside ref="root" class="detail" :class="{ page }" :style="{ '--kind': `var(--k-${asset.kind})` }" :aria-label="t('asset-details')">
+  <aside ref="root" class="detail" :class="{ page }" :style="{ '--kind': kindColor(asset) }" :aria-label="t('asset-details')">
     <header>
       <div class="topbar">
         <p class="where">
@@ -658,6 +666,7 @@ onBeforeUnmount(() => unswipe())
         </svg>
       </span>
     </button>
+    <SongPreview v-else-if="isAudio && isSong" :key="asset.id" :asset="asset" @error="(m) => emit('error', m)" />
     <AudioPreview v-else-if="isAudio" :asset="asset" @error="(m) => emit('error', m)" />
     <TextPreview v-else-if="isText" :asset="asset" @expand="inspecting = 'text'" />
     <div v-else class="preview checker">
@@ -697,6 +706,14 @@ onBeforeUnmount(() => unswipe())
       </button>
     </div>
 
+    <AssetSong
+      v-if="asset.kind === 'audio'"
+      :asset="asset"
+      :editor="editor"
+      @open="(id) => emit('open', id)"
+      @changed="(id) => emit('songChanged', id)"
+      @error="(m) => emit('error', m)"
+    />
     <MeasuredViews v-if="isModel && asset.kind !== 'animation'":asset="asset" :editor="editor" :save="patch" @updated="(a) => emit('updated', a)" />
     <AssetPlacement v-if="asset.kind === 'model'" :asset="asset" />
     </div>
@@ -850,7 +867,7 @@ onBeforeUnmount(() => unswipe())
           <dd v-else>{{ v }}</dd>
         </template>
         <dt>{{ t('asset-bytes') }}</dt>
-        <dd>{{ humanBytes(material ? mapsBytes : asset.size) }}</dd>
+        <dd>{{ humanBytes(material ? mapsBytes : assetBytes(asset)) }}</dd>
       </dl>
     </section>
 
@@ -884,8 +901,8 @@ onBeforeUnmount(() => unswipe())
       <div class="dlbody">
       <div class="get">
         <div class="getrow">
-          <a v-if="isMaterial && needs.length" class="btn primary whole" :href="bundleUrl(asset)">
-            <span>{{ t('asset-download-maps', { count: needs.length }) }}</span>
+          <a v-if="onlyParts" class="btn primary whole" :href="bundleUrl(asset)">
+            <span>{{ isSong ? t('asset-download-parts', { count: needs.length }) : t('asset-download-maps', { count: needs.length }) }}</span>
             <span class="bytes">.zip · {{ humanBytes(bundleBytes) }}</span>
           </a>
           <!-- With nothing linked going in (its animations or character left out), the zip would be the file alone. -->
@@ -921,12 +938,12 @@ onBeforeUnmount(() => unswipe())
             <span v-if="copied === 'toml' || copied === 'id'" class="copytip end" aria-hidden="true">{{ copiedNote(copied) }}</span>
           </div>
         </div>
-        <a v-if="linkedCount && !(isMaterial && needs.length)" class="btn" :href="fileUrl(asset, true)" :title="t('asset-download-only-title')">
+        <a v-if="linkedCount && !onlyParts" class="btn" :href="fileUrl(asset, true)" :title="t('asset-download-only-title')">
           <span>{{ t('asset-download-only') }}</span>
           <span class="bytes">.{{ asset.ext }} · {{ humanBytes(asset.size) }}</span>
         </a>
       </div>
-      <label v-if="anims.length && !(isMaterial && needs.length)" class="animcheck">
+      <label v-if="anims.length && !onlyParts" class="animcheck">
         <input v-model="withAnimations" type="checkbox" /> {{ t('asset-include-animations') }}
       </label>
       <label v-if="character" class="animcheck">

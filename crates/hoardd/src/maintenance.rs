@@ -557,7 +557,7 @@ fn remove_stale(dir: &std::path::Path) -> (usize, u64) {
     (n, bytes)
 }
 
-fn dir_size(dir: &std::path::Path) -> u64 {
+pub(crate) fn dir_size(dir: &std::path::Path) -> u64 {
     std::fs::read_dir(dir).map_or(0, |entries| {
         entries
             .flatten()

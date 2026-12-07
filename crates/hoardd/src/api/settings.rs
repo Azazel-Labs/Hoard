@@ -85,6 +85,7 @@ fn settings_json_sync(state: &AppState) -> Value {
             &now.unreal, &cfg.unreal, saved.unreal.is_some(), &crate::unreal_editor::describe(), crate::unreal_editor::can_download() && crate::tools::editor_downloads(cfg),
         ),
         "unreal_image": option(&now.unreal_image, &cfg.unreal_image, saved.unreal_image.is_some()),
+        "unreal_project": option(now.unreal_project.as_deref().unwrap_or(""), "", saved.unreal_project.is_some()),
         // Who Epic's images are downloaded as. The token is never sent back, only whether there is one.
         "unreal_github": {
             "user": saved.ghcr_user.as_deref().unwrap_or(""),
@@ -139,6 +140,11 @@ fn settings_json_sync(state: &AppState) -> Value {
         // Server options that used to need a restart. `default` is what the flags (or env) give.
         "options": {
             "workers": option(now.workers, cfg.workers, saved.workers.is_some()),
+            "unreal_workers": option(
+                now.unreal_workers,
+                crate::settings::DEFAULT_UNREAL_WORKERS,
+                saved.unreal_workers.is_some(),
+            ),
             "max_upload_mb": option(now.max_upload_mb, cfg.max_upload_mb, saved.max_upload_mb.is_some()),
             "max_expand_mb": option(now.max_expand_mb, cfg.max_expand_mb, saved.max_expand_mb.is_some()),
             "render": option(now.render, cfg.render, saved.render.is_some()),
@@ -383,7 +389,11 @@ pub(super) async fn put_settings(State(state): State<AppState>, Json(patch): Jso
     if before.blender != after.blender {
         crate::convert::start_blender(&state, true);
     }
-    if before.unreal != after.unreal || before.unreal_image != after.unreal_image || before.ghcr != after.ghcr {
+    if before.unreal != after.unreal
+        || before.unreal_image != after.unreal_image
+        || before.unreal_project != after.unreal_project
+        || before.ghcr != after.ghcr
+    {
         crate::unreal_editor::start(&state);
     }
     if before.ffmpeg != after.ffmpeg {
@@ -447,7 +457,7 @@ pub(super) async fn put_settings(State(state): State<AppState>, Json(patch): Jso
     {
         tracing::warn!(error = %format!("{e:#}"), "couldn't open the library locations again");
     }
-    if after.workers > before.workers {
+    if after.workers > before.workers || after.unreal_workers > before.unreal_workers {
         state.wake.notify_waiters();
     }
     if (after.backup_every, after.backup_keep, &after.backup_copy_to)

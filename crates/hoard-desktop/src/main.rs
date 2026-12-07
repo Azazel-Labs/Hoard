@@ -45,6 +45,11 @@ const TRAFFIC_LIGHTS: (f64, f64) = (18.0, 24.0);
 /// A log bigger than this starts over when the app does.
 const LOG_LIMIT: u64 = 16 * 1024 * 1024;
 
+/// glibc keeps what a thread freed for that thread, and seldom gives it back: after a big import or a day of
+/// thumbnails, the server held its busiest hour's memory for good. mimalloc returns it.
+#[global_allocator]
+static ALLOCATOR: mimalloc::MiMalloc = mimalloc::MiMalloc;
+
 /// The server's thread, joined when the app quits.
 static SERVER: Mutex<Option<JoinHandle<()>>> = Mutex::new(None);
 /// An update downloaded and waiting for the app to quit.

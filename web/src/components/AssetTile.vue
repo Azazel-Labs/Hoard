@@ -3,12 +3,13 @@ import { canStar, mine, toggleFavorite } from '../mine'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { motionUrl, thumbUrl, type Asset } from '../api'
 import { formatDuration } from '../format'
-import { looksAlike } from '../kinds'
+import { kindColor, looksAlike } from '../kinds'
 import { trying } from '../experiments'
 import { canPreview, player, toggle } from '../player'
 import KindGlyph from './KindGlyph.vue'
 import { noteTileClick } from '../viewers'
 import { materialSummary } from '../materials'
+import { isSongAsset, songSummary } from '../songs'
 import { animatedSrc, PLAY_ON_TILE } from '../sprites'
 import { t } from '../i18n'
 import { prefs, shows } from '../prefs'
@@ -22,6 +23,7 @@ const stack = computed(() => standsForTakes(props.asset))
 const shownName = computed(() => (stack.value ? takeFile(props.asset)! : props.asset.name))
 const detail = computed(() => {
   if (stack.value) return t('tile-takes', { count: props.asset.takes! })
+  if (isSongAsset(props.asset)) return songSummary(props.asset)
   const m = props.asset.meta
   if (typeof m.width === 'number' && typeof m.height === 'number') return `${m.width}×${m.height}`
   if (typeof m.duration_secs === 'number') return formatDuration(m.duration_secs)
@@ -144,7 +146,7 @@ function onClick(e: MouseEvent) {
   <div
     class="tile"
     :class="{ selected, checked, selecting, playing, stack }"
-    :style="{ '--kind': `var(--k-${asset.kind})`, '--progress': isCurrent ? player.progress : 0 }"
+    :style="{ '--kind': kindColor(asset), '--progress': isCurrent ? player.progress : 0 }"
     @pointerenter="hoverPlay(true, $event); turnStart($event)"
     @pointermove="turnMove"
     @pointerleave="hoverPlay(false, $event); turnEnd()"

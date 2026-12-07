@@ -1,5 +1,7 @@
 //! An asset and what belongs to it: its kind, materials, origin, links and edits.
 
+use std::collections::BTreeMap;
+
 use crate::{CollectionRef, Duplicate, Facing, Family, Fit, NearCopy, Tag, UnitRef, UnrealStatus};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -174,8 +176,8 @@ pub struct Asset {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub pack_license: Option<String>,
     /// Fields of the library's own, by name ("Artist": "Kim"). Detail view only.
-    #[serde(default, skip_serializing_if = "std::collections::BTreeMap::is_empty")]
-    pub fields: std::collections::BTreeMap<String, String>,
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub fields: BTreeMap<String, String>,
     /// Tags a rule or the AI gave it that a person turned down, which retagging won't give it again. Detail view
     /// only.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
@@ -236,6 +238,16 @@ pub struct Asset {
     /// Materials made from texture maps that this texture is one of, or this model uses. Detail view only.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub materials: Vec<MaterialInfo>,
+    /// For a song, or one of its parts: the song and all its parts. Detail view only.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub song: Option<SongInfo>,
+    /// Sounds whose names say they may be more of this song, or may make one with this sound, but which don't sound it.
+    /// Detail view only.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub song_suggestions: Vec<SongPart>,
+    /// On one of those: the sound it may go with. Detail view only.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub song_suggested_with: Option<SongPart>,
     /// For a model: how its pack's models are turned to be shown, when they are. Detail view only.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub facing: Option<Facing>,
@@ -266,16 +278,21 @@ pub struct MaterialInfo {
     /// How far its height map reaches, in meters, when the store says.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub displacement: Option<f32>,
-    /// The settings its maps are drawn with, when it was read from an engine's material (a Unity `.mat`).
+    /// The settings its maps are drawn with, when an engine's material gives them (a Unity `.mat`, or the Unreal
+    /// materials using its maps).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub look: Option<MaterialLook>,
-    /// On a model's materials: the model's material slots this one goes in (Unity's `.mat` for an FBX's slot).
-    /// Empty when it goes on the whole model.
+    /// On a model's materials: the model's material slots this one goes in (Unity's `.mat` for an FBX's slot, or the
+    /// maps of the Unreal material in it). Empty when it goes on the whole model.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub slots: Vec<String>,
+    /// How the slots of a model exported from Unreal draw it, by slot, in place of `look`: Unreal materials can share
+    /// maps and draw them differently (a campfire's logs and its smoke, a rock in two tints).
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub slot_looks: BTreeMap<String, MaterialLook>,
 }
 
-/// How a material read from an engine's file draws its maps, in glTF's terms. Anything unset is as a material
+/// How an engine's file says a material draws its maps, in glTF's terms. Anything unset is as a material
 /// made from maps alone draws it.
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize, schemars::JsonSchema)]
 pub struct MaterialLook {
@@ -288,6 +305,18 @@ pub struct MaterialLook {
     /// 0..=1, where there's no roughness map.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub roughness: Option<f32>,
+    /// Multiplied into the roughness map. Can be over 1; what comes of it stops at 1.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub roughness_scale: Option<f32>,
+    /// How much a surface that isn't metal reflects, on Unreal's scale: 0.5 is the usual 4%, 0 none, 1 is 8%.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub specular: Option<f32>,
+    /// Linear RGB of the light coming through it (a leaf, wax), as Unreal's Subsurface shading model draws it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub subsurface: Option<[f32; 3]>,
+    /// How solid it is to that light: 0 glows evenly, 1 only where it faces the light.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub subsurface_opacity: Option<f32>,
     /// Linear RGB light it gives off, multiplied into the emissive map (or the light itself, without one).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub emissive: Option<[f32; 3]>,
@@ -296,6 +325,9 @@ pub struct MaterialLook {
     pub alpha_mode: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub alpha_cutoff: Option<f32>,
+    /// Its back shows too, where it's cut out or see-through.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub double_sided: Option<bool>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub normal_scale: Option<f32>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -325,6 +357,52 @@ pub struct MaterialMap {
     pub height: Option<u32>,
     pub has_thumb: bool,
     pub size: u64,
+    /// Whether the engine it came from reads its values as sRGB, when that's known. Otherwise color and emissive maps
+    /// are sRGB, and the rest are plain numbers.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub srgb: Option<bool>,
+}
+
+/// Music that comes in several files, as one asset (kind `audio`, ext `dynamicmusic`).
+#[derive(Debug, Clone, Serialize, Deserialize, schemars::JsonSchema)]
+pub struct SongInfo {
+    pub id: String,
+    pub name: String,
+    /// The part that stands for the song first (the whole song, or else its loop), then its versions, sections and
+    /// layers.
+    pub parts: Vec<SongPart>,
+}
+
+/// One file of a song and which part it is.
+#[derive(Debug, Clone, Serialize, Deserialize, schemars::JsonSchema)]
+pub struct SongPart {
+    /// The sound's asset id.
+    pub id: String,
+    pub name: String,
+    pub path: String,
+    pub ext: String,
+    pub secs: Option<f64>,
+    /// `mp3` when it's played from the server's rendering (`/derivative/preview`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub preview: Option<String>,
+    /// The format of the sound recovered from inside it (`/derivative/source`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub source_ext: Option<String>,
+    pub has_thumb: bool,
+    /// `intro`, `loop`, `part` (one of several to put together), `transition`, `ending` (the song played to a close),
+    /// `outro` or `stinger`. None for the whole song.
+    pub section: Option<String>,
+    /// Which of several.
+    pub number: Option<u32>,
+    /// What sets it apart from the song as it is: `instrumental`, `short`, `high`, several joined with commas.
+    pub version: Option<String>,
+    /// The instruments it has, when it's one layer of the mix: `drums`.
+    pub layer: Option<String>,
+    /// Seconds into the first part that this one starts, when it's the same recording (an instrumental, a minute's
+    /// cut). Negative when it starts before it.
+    pub offset_secs: Option<f64>,
+    /// A person put it in the song or said which part it is.
+    pub by_hand: bool,
 }
 
 /// A format an asset can be converted to on download.
@@ -382,6 +460,8 @@ pub enum LinkRel {
     Format,
     /// A sound an instrument plays (an SFZ's samples): part of it, not an asset on its own.
     Sample,
+    /// A file of a song that comes in several: part of it, and a sound on its own as well.
+    Part,
 }
 
 impl LinkRel {
@@ -398,6 +478,7 @@ impl LinkRel {
             LinkRel::Sprite => "sprite",
             LinkRel::Format => "format",
             LinkRel::Sample => "sample",
+            LinkRel::Part => "part",
         }
     }
     pub fn parse(s: &str) -> Option<Self> {
@@ -413,6 +494,7 @@ impl LinkRel {
             "sprite" => LinkRel::Sprite,
             "format" => LinkRel::Format,
             "sample" => LinkRel::Sample,
+            "part" => LinkRel::Part,
             _ => return None,
         })
     }
@@ -426,6 +508,7 @@ impl LinkRel {
                 | LinkRel::Library
                 | LinkRel::Guess
                 | LinkRel::Sample
+                | LinkRel::Part
         )
     }
 }
@@ -463,7 +546,7 @@ pub struct AssetPatch {
     pub reviewed: Option<bool>,
     /// Fields of the library's own to set, by name; an empty value removes one.
     #[serde(default)]
-    pub fields: std::collections::BTreeMap<String, String>,
+    pub fields: BTreeMap<String, String>,
     #[serde(default)]
     pub add_tags: Vec<String>,
     /// Tags to take off. A rule's or the AI's tag taken off stays off: retagging won't add it again, until

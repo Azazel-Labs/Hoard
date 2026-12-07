@@ -249,7 +249,9 @@ fn read_value(
         "SoftObjectProperty" | "SoftClassProperty" => read_soft_path(r, ctx)?,
         "StructProperty" => {
             let name = ty.param(0).map_or("", |t| t.name.as_str());
-            read_struct(r, ctx, name, limit, depth)?
+            let v = read_struct(r, ctx, name, limit, depth)?;
+            ensure!(!top_level || !is_link(name) || r.pos() == limit, "{name} isn't laid out as expected");
+            v
         }
         "ArrayProperty" | "SetProperty" => {
             if ty.name == "SetProperty" {
@@ -346,6 +348,55 @@ fn read_text(r: &mut Reader<'_>) -> Result<Value> {
     }
 }
 
+/// `FCoreObjectVersion` GUID (375EC13C-06E4-48FB-B500-84F0262A717E), as serialized.
+const CORE_OBJECT: [u8; 16] = crate::convert::guid(0x375E_C13C, 0x06E4_48FB, 0xB500_84F0, 0x262A_717E);
+/// Core object version from which links between a material's nodes have their own layout.
+const MATERIAL_INPUT_NATIVE_SERIALIZE: i32 = 1;
+
+/// Structs linking a material's node, or one of the material's own inputs, to the node that feeds it.
+fn is_link(name: &str) -> bool {
+    matches!(
+        name,
+        "ExpressionInput"
+            | "ColorMaterialInput"
+            | "ScalarMaterialInput"
+            | "VectorMaterialInput"
+            | "Vector2MaterialInput"
+    )
+}
+
+/// `FExpressionInput`: the node a value comes from, which of its outputs, and the channels taken (`mask`, as "rgb";
+/// left out when it's all of them). The material's own inputs also have a constant, used in place of a node.
+fn read_link(r: &mut Reader<'_>, ctx: &Ctx<'_>, name: &str) -> Result<Value> {
+    let node = r.i32()?;
+    let output = r.i32()?;
+    fname(r, ctx)?; // input name
+    let masked = r.i32()? != 0;
+    let mut mask = String::new();
+    for c in ['r', 'g', 'b', 'a'] {
+        if r.i32()? != 0 {
+            mask.push(c);
+        }
+    }
+    let mut v = json!({ "node": ctx.pkg.object_path(node), "output": output });
+    if masked {
+        v["mask"] = json!(mask);
+    }
+    if name != "ExpressionInput" {
+        let constant = r.i32()? != 0;
+        let value = match name {
+            "ColorMaterialInput" => read_struct(r, ctx, "Color", usize::MAX, 0)?,
+            "ScalarMaterialInput" => json!(r.f32()?),
+            "VectorMaterialInput" => read_struct(r, ctx, "Vector3f", usize::MAX, 0)?,
+            _ => read_struct(r, ctx, "Vector2f", usize::MAX, 0)?,
+        };
+        if constant {
+            v["constant"] = value;
+        }
+    }
+    Ok(v)
+}
+
 /// Structs with their own binary layout instead of tagged properties.
 fn read_struct(r: &mut Reader<'_>, ctx: &Ctx<'_>, name: &str, limit: usize, depth: usize) -> Result<Value> {
     let lwc = ctx.pkg.ue5 >= ue5::LARGE_WORLD_COORDINATES;
@@ -385,6 +436,11 @@ fn read_struct(r: &mut Reader<'_>, ctx: &Ctx<'_>, name: &str, limit: usize, dept
             let v = [real(r)?, real(r)?, real(r)?, real(r)?];
             r.u8()?;
             json!(v)
+        }
+        _ if is_link(name)
+            && ctx.pkg.custom_version(CORE_OBJECT).is_some_and(|v| v >= MATERIAL_INPUT_NATIVE_SERIALIZE) =>
+        {
+            read_link(r, ctx, name)?
         }
         _ => Value::Object(read_tags(r, ctx, limit, depth + 1)?),
     })

@@ -312,6 +312,9 @@ pub(crate) async fn fetch_page(http: &reqwest::Client, url: &str, accept: &str) 
 /// The version of [`page_summary`]. Store text read by an older one is read again (see `store_lookup`); 0 is text from
 /// before versions were kept, which is read again only if it's still what that reader made of the page.
 pub(crate) const STORE_READER: i64 = 1;
+/// In place of a reader's version: the text is from the store's own file in the pack (see [`crate::sidecar`]), so the
+/// page isn't read for it, and the file's next version replaces it.
+pub(crate) const STORE_FILE: i64 = 1 << 32;
 
 /// Title and description of a store page as plain text, the description keeping its paragraphs and lists: the
 /// listing's own description where the page carries it (Fab and the Unity Asset Store keep it in the page's data,
@@ -376,7 +379,7 @@ fn full_description(html: &str, title: &str, meta: &str) -> Option<String> {
         else {
             continue;
         };
-        let text = if value.contains('<') { html_text(&value) } else { tidy_lines(&unescape(&value)) };
+        let text = listing_text(&value);
         if (key.len() >= 20 && gist(&text, 4000).contains(&key)) || names_listing(&html[..i], title) {
             found.push(text);
         }
@@ -457,6 +460,11 @@ fn element_inner<'a>(html: &'a str, name: &str) -> Option<&'a str> {
             at = next_close + close.len();
         }
     }
+}
+
+/// A listing's description, HTML or not, as plain text.
+pub(crate) fn listing_text(s: &str) -> String {
+    if s.contains('<') { html_text(s) } else { tidy_lines(&unescape(s)) }
 }
 
 /// HTML as plain text that keeps its paragraphs, line breaks and list items.

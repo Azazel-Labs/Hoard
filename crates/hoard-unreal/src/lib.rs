@@ -2,6 +2,7 @@
 //!
 //! - [`package`]: the package header: summary, names, imports, exports, thumbnail, asset registry tags.
 //! - [`props`]: tagged properties of an export (what the Details panel shows), as a value tree.
+//! - [`graph`]: what a material's inputs are fed: its maps, and the numbers they're multiplied by.
 //! - [`bulk`]: bulk data: UE5 package trailers and compressed buffers, UE4 byte bulk data.
 //! - [`convert`]: turning assets into common files: sounds to WAV, textures to PNG/EXR, materials to JSON.
 //!
@@ -12,6 +13,7 @@
 
 pub mod bulk;
 pub mod convert;
+pub mod graph;
 pub mod package;
 pub mod props;
 mod reader;

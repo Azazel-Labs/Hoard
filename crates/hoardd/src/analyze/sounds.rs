@@ -159,6 +159,7 @@ fn analyze_audio(path: &Path, ext: &str, a: &mut Analysis) -> anyhow::Result<()>
             ("library", r.library),
             ("genre", r.genre),
             ("artist", r.artist),
+            ("made_with", r.made_with),
         ] {
             if let Some(v) = v {
                 m.insert(k.into(), json!(v));
@@ -188,8 +189,9 @@ fn analyze_audio(path: &Path, ext: &str, a: &mut Analysis) -> anyhow::Result<()>
     if let Some(tag) = tagged.primary_tag().or_else(|| tagged.first_tag()) {
         for (k, v) in [("title", tag.title()), ("artist", tag.artist()), ("album", tag.album()), ("genre", tag.genre())]
         {
-            if let Some(v) = v.filter(|v| !v.trim().is_empty()) {
-                meta.insert(k.into(), json!(v.trim()));
+            let v = v.as_deref().map(|v| v.trim_matches(|c: char| c.is_whitespace() || c.is_control()));
+            if let Some(v) = v.filter(|v| !v.is_empty()) {
+                meta.insert(k.into(), json!(v));
             }
         }
         // The tempo and key a music file states (ID3's TBPM and TKEY, and the like), unless a WAV's ACID chunk did.

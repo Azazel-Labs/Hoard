@@ -1208,6 +1208,14 @@ translation = "Kirjasto"
 source = "Loading more"
 translation = "Ladataan lisää"
 
+[messages.app-make-song]
+source = "Group as a song"
+translation = "Ryhmitä kappaleeksi"
+
+[messages.app-make-song-title]
+source = "One song from these sounds, each a part of it; pick a song too and the rest go into it"
+translation = "Yksi kappale näistä äänistä, kukin sen osana; jos valitset myös kappaleen, muut lisätään siihen"
+
 [messages.app-make-unit]
 source = "Make a unit from selection"
 translation = "Luo kokonaisuus valinnasta"
@@ -2450,6 +2458,10 @@ translation = "Vain tämä tiedosto"
 source = "Just this file, without the files it uses"
 translation = "Vain tämä tiedosto ilman tiedostoja, joita se käyttää"
 
+[messages.asset-download-parts]
+source = "Download all { $count } parts"
+translation = "Lataa kaikki { $count } osaa"
+
 [messages.asset-favorite]
 source = "Favorite"
 translation = "Suosikki"
@@ -2706,6 +2718,10 @@ translation = "Kanavat"
 source = "Color mode"
 translation = "Väritila"
 
+[messages.asset-meta-color-space]
+source = "Color space"
+translation = "Väriavaruus"
+
 [messages.asset-meta-compression]
 source = "Compression"
 translation = "Pakkaus"
@@ -2802,6 +2818,10 @@ translation = "huippu { $peak } dBFS, RMS { $rms } dBFS"
 source = "Library"
 translation = "Kirjasto"
 
+[messages.asset-meta-linear]
+source = "Linear"
+translation = "Lineaarinen"
+
 [messages.asset-meta-loop]
 source = "Loop"
 translation = "Silmukka"
@@ -2813,6 +2833,10 @@ translation = "{ $start }–{ $end }"
 [messages.asset-meta-loops-cleanly]
 source = "Loops cleanly"
 translation = "Toistuu saumattomasti"
+
+[messages.asset-meta-made-with]
+source = "Made with"
+translation = "Tehty ohjelmalla"
 
 [messages.asset-meta-maps]
 source = "Maps"
@@ -5232,6 +5256,10 @@ translation = "muunnettu tiedosto on sama kuin paketissa jo oleva tiedosto; pake
 source = "ext must be a short file extension"
 translation = "ext-arvon on oltava lyhyt tiedostopääte"
 
+[messages.error-resume-low-disk]
+source = "Only { $free } is free. Make at least { $need } of room, then resume."
+translation = "Vapaana on vain { $free }. Vapauta vähintään { $need } tilaa ja jatka sitten."
+
 [messages.error-role]
 source = "A role is view, edit or admin"
 translation = "Rooli on view, edit tai admin"
@@ -5303,6 +5331,26 @@ translation = "tämän sivun osoite on vanhentunut; avaa sivu uudelleen Hoardist
 [messages.error-site-not-a-page]
 source = "only web pages open as pages"
 translation = "vain verkkosivut avautuvat sivuina"
+
+[messages.error-song-not-a-part]
+source = "{ $id } isn't a sound that can be part of this song"
+translation = "{ $id } ei ole ääni, joka voi olla tämän kappaleen osa"
+
+[messages.error-song-not-found]
+source = "song { $id } not found"
+translation = "kappaletta { $id } ei löydy"
+
+[messages.error-song-section]
+source = "{ $section } isn't a section of a song: use one of { $sections }"
+translation = "{ $section } ei ole kappaleen jakso: käytä jotakin näistä: { $sections }"
+
+[messages.error-song-too-few]
+source = "a song needs at least two sounds"
+translation = "kappaleeseen tarvitaan vähintään kaksi ääntä"
+
+[messages.error-song-two-packs]
+source = "a song's parts must all be in one pack"
+translation = "kappaleen kaikkien osien on oltava samassa paketissa"
 
 [messages.error-soundfont-bad]
 source = "{ $name } isn’t a SoundFont MIDI can play with: { $reason }"
@@ -5455,6 +5503,10 @@ translation = "tuntematon resurssityyppi { $kind }"
 [messages.error-unreal-image]
 source = "Enter an Unreal 5 version, an Epic dev/dev-slim version tag, or an Epic SHA-256 image reference."
 translation = "Anna Unreal 5 -versio, Epicin dev/dev-slim-versiotunniste tai Epicin SHA-256-kuvaviite."
+
+[messages.error-unreal-workers]
+source = "Unreal conversions at once: between 1 and { $max }"
+translation = "Unreal-muunnoksia kerrallaan: 1–{ $max }"
 
 [messages.error-update-hook-address]
 source = "The address to call for updates should start with http:// or https://"
@@ -7942,9 +7994,17 @@ translation = "Metalli"
 source = "Paper"
 translation = "Paperi"
 
+[messages.measured-material-plant]
+source = "Plants"
+translation = "Kasvit"
+
 [messages.measured-material-plastic]
 source = "Plastic"
 translation = "Muovi"
+
+[messages.measured-material-produce]
+source = "Fruit and vegetables"
+translation = "Hedelmät ja vihannekset"
 
 [messages.measured-material-rubber]
 source = "Rubber"
@@ -8615,6 +8675,14 @@ translation = """
 # reference explorer-title
 Mesh-tutkija"""
 
+[messages.news-fab-listings-body]
+source = "A pack downloaded with JamFabSync takes its name, seller, license, store page and tags from the Fab listing saved with it. Add its folder again after an update and it goes into the same pack."
+translation = "JamFabSyncillä ladattu paketti saa nimensä, myyjänsä, lisenssinsä, kauppasivunsa ja tunnisteensa mukana tallennetusta Fab-ilmoituksesta. Kun lisäät sen kansion uudelleen päivityksen jälkeen, se menee samaan pakettiin."
+
+[messages.news-fab-listings-title]
+source = "Fab packs that explain themselves"
+translation = "Fab-paketit, jotka kertovat itse itsestään"
+
 [messages.news-got-it]
 source = "Got it"
 translation = "Selvä"
@@ -8739,6 +8807,14 @@ translation = "Paketti, jonka mukana tulee esikatselukuvia tai kuvakaappauksia, 
 source = "Packs show their own pictures"
 translation = "Paketit näyttävät omat kuvansa"
 
+[messages.news-pause-body]
+source = "When the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Make room, then press Resume above the packs. Unreal conversions also have their own limit in Performance, one at a time to start with."
+translation = "Kun levytila tai muisti loppuu, Hoard lakkaa aloittamasta uusia töitä ja pitää kaiken jonossa sen sijaan, että paketti toisensa jälkeen epäonnistuisi. Vapauta tilaa ja paina sitten pakettien yläpuolella olevaa Jatka-painiketta. Unreal-muunnoksilla on myös oma rajansa Suorituskyky-kohdassa, aluksi yksi kerrallaan."
+
+[messages.news-pause-title]
+source = "Imports wait when the disk fills"
+translation = "Tuonnit odottavat, kun levy täyttyy"
+
 [messages.news-pieces-body]
 source = "A model file of separate named pieces, such as a kit of props, now shows each piece as a model of its own: found, drawn, measured and downloaded alone, and cut again whenever the file changes."
 translation = "Mallitiedosto, jossa on erillisiä nimettyjä osia, kuten rekvisiittasarja, näyttää nyt jokaisen osan omana mallinaan: sen voi löytää, piirtää, mitata ja ladata erikseen, ja se leikataan uudelleen aina, kun tiedosto muuttuu."
@@ -8806,6 +8882,14 @@ translation = "Vain tunnisteet, jotka rajaavat"
 [messages.news-seen-lately]
 source = "Seen lately"
 translation = "Äskettäin nähdyt"
+
+[messages.news-songs-body]
+source = "Music that comes as an intro, a loop, an instrumental version or separate layers shows as one song. Play its sections without gaps, keep the loop going, and switch versions mid-song. Put a wrong part right in its details, or pick sounds and group them yourself."
+translation = "Musiikki, joka tulee introna, luuppina, instrumentaaliversiona tai erillisinä raitoina, näkyy yhtenä kappaleena. Soita sen osat ilman taukoja, pidä luuppi käynnissä ja vaihda versiota kesken kappaleen. Korjaa väärä ryhmittely kappaleen tiedoissa tai valitse ääniä ja ryhmitä ne itse."
+
+[messages.news-songs-title]
+source = "Songs in several parts"
+translation = "Moniosaiset kappaleet"
 
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"
@@ -8935,9 +9019,20 @@ translation = """
        *[other] { $count } löydettävänä
     }"""
 
-[messages.news-unreal-epic-install-body]
+[messages.news-unreal-materials-body]
+source = "Models exported from Unreal packages show their materials, in thumbnails and in the 3D viewer. Each part wears its own, with leaves cut out and smoke see-through. Models already in your library are redrawn by themselves."
+translation = "Unreal-paketeista viedyt mallit näyttävät materiaalinsa sekä pikkukuvissa että 3D-katselimessa. Joka osalla on omansa: lehdet on leikattu muotoonsa ja savu on läpikuultavaa. Kirjastossasi jo olevat mallit piirretään uudelleen itsestään."
+
+[messages.news-unreal-materials-title]
+source = "Unreal models in their own materials"
+translation = "Unreal-mallit omissa materiaaleissaan"
+
+[messages.news-unreal-project-body]
 source = """
-{ unreal-epic } { unreal-browser-help }
+{ unreal-epic } { unreal-browser-help } { settings-unreal-project-what }
+
+# reference settings-unreal-project-what
+If your editor was compiled for one project, give that project’s name or .uproject file. Exports then use its plugin choices. The project itself isn’t opened or changed.
 
 # reference unreal-browser-help
 If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved.
@@ -8945,7 +9040,10 @@ If Epic requires a browser check, copy the Linux ZIP download link from its webs
 # reference unreal-epic
 Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
 translation = """
-{ unreal-epic } { unreal-browser-help }
+{ unreal-epic } { unreal-browser-help } { settings-unreal-project-what }
+
+# reference settings-unreal-project-what
+Jos editorisi on käännetty yhtä projektia varten, anna projektin nimi tai .uproject-tiedosto. Viennit käyttävät silloin sen liitännäisvalintoja. Itse projektia ei avata eikä muuteta.
 
 # reference unreal-browser-help
 Jos Epic vaatii selaintarkistuksen, kopioi Linuxin ZIP-latauslinkki sen verkkosivulta. Linkkiä ei tallenneta.
@@ -8953,7 +9051,7 @@ Jos Epic vaatii selaintarkistuksen, kopioi Linuxin ZIP-latauslinkki sen verkkosi
 # reference unreal-epic
 Yhdistä Epic kohdassa Pakettien lisääminen → Fab. Automaattinen tila lataa Linux-editorin ja suorittaa odottavat viennit."""
 
-[messages.news-unreal-epic-install-title]
+[messages.news-unreal-project-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
 
@@ -9072,6 +9170,10 @@ translation = "Mitä siinä on"
 [messages.pack-panel-label]
 source = "About this pack"
 translation = "Tietoja tästä paketista"
+
+[messages.packs-about-named]
+source = "About { $name }"
+translation = "Tietoja: { $name }"
 
 [messages.packs-added]
 source = "Added { $date }"
@@ -9368,6 +9470,22 @@ translation = "Paketin nimi"
 [messages.packs-packs]
 source = "Packs"
 translation = "Paketit"
+
+[messages.packs-paused-disk]
+source = "Imports are paused: the disk is full"
+translation = "Tuonnit on keskeytetty: levy on täynnä"
+
+[messages.packs-paused-memory]
+source = "Imports are paused: the server ran out of memory"
+translation = "Tuonnit on keskeytetty: palvelimen muisti loppui"
+
+[messages.packs-paused-resume]
+source = "Resume"
+translation = "Jatka"
+
+[messages.packs-paused-what]
+source = "What was waiting stays queued and carries on where it left off. Make room, then resume."
+translation = "Odottaneet työt pysyvät jonossa ja jatkuvat siitä, mihin jäivät. Vapauta tilaa ja jatka sitten."
 
 [messages.packs-read-files]
 source = "Read the pack's files again"
@@ -10778,6 +10896,10 @@ translation = "Päivitetään tunnisteita: { $pack }"
 [messages.server-job-scan]
 source = "Scanning a watched folder"
 translation = "Tarkistetaan valvottua kansiota"
+
+[messages.server-job-songs]
+source = "Finding songs in { $pack }"
+translation = "Etsitään kappaleita: { $pack }"
 
 [messages.server-job-sounds]
 source = "Listening to sounds"
@@ -12561,6 +12683,14 @@ translation = "Jätä ennalleen"
 source = "Convert from a pack’s page when you want to."
 translation = "Muunna paketin sivulta, kun haluat."
 
+[messages.settings-unreal-project]
+source = "Unreal project (optional)"
+translation = "Unreal-projekti (valinnainen)"
+
+[messages.settings-unreal-project-what]
+source = "If your editor was compiled for one project, give that project’s name or .uproject file. Exports then use its plugin choices. The project itself isn’t opened or changed."
+translation = "Jos editorisi on käännetty yhtä projektia varten, anna projektin nimi tai .uproject-tiedosto. Viennit käyttävät silloin sen liitännäisvalintoja. Itse projektia ei avata eikä muuteta."
+
 [messages.settings-unreal-replace]
 source = "Convert, drop originals"
 translation = "Muunna, hylkää alkuperäiset"
@@ -12576,6 +12706,14 @@ translation = "Unreal-paketit: palauta oletus"
 [messages.settings-unreal-what]
 source = "What to do with .uasset files."
 translation = "Mitä .uasset-tiedostoille tehdään."
+
+[messages.settings-unreal-workers]
+source = "Unreal conversions"
+translation = "Unreal-muunnokset"
+
+[messages.settings-unreal-workers-unit]
+source = "at once, out of the workers (each takes far more memory and disk)"
+translation = "kerrallaan, taustatyöntekijöistä (jokainen vie paljon enemmän muistia ja levytilaa)"
 
 [messages.settings-update-check]
 source = "Check GitHub once a day for a new release"
@@ -12980,6 +13118,134 @@ translation = "Koko, kuten 100 GB, 512 MB tai 1.5 TB; pelkkä luku tarkoittaa gi
 [messages.size-invalid]
 source = "A size like 100 GB, 512 MB or 1.5 TB"
 translation = "Koko, kuten 100 GB, 512 MB tai 1.5 TB"
+
+[messages.song-add]
+source = "Add"
+translation = "Lisää"
+
+[messages.song-change-failed]
+source = "The song couldn't be changed: { $error }"
+translation = "Kappaleen muuttaminen epäonnistui: { $error }"
+
+[messages.song-edit]
+source = "Edit parts"
+translation = "Muokkaa osia"
+
+[messages.song-field-layer]
+source = "Layer"
+translation = "Raita"
+
+[messages.song-field-number]
+source = "Number"
+translation = "Numero"
+
+[messages.song-field-section]
+source = "Section"
+translation = "Jakso"
+
+[messages.song-field-version]
+source = "Version"
+translation = "Versio"
+
+[messages.song-keep-looping]
+source = "Keep looping"
+translation = "Jatka luuppia"
+
+[messages.song-layer-placeholder]
+source = "e.g. drums"
+translation = "esim. rummut"
+
+[messages.song-made]
+source = "{ $name } is one song now"
+translation = "{ $name } on nyt yksi kappale"
+
+[messages.song-maybe]
+source = "May belong to this song"
+translation = "Kuuluu ehkä tähän kappaleeseen"
+
+[messages.song-maybe-note]
+source = "The names match, but the recordings don't clearly sound the same."
+translation = "Nimet täsmäävät, mutta äänitteet eivät kuulosta selvästi samalta."
+
+[messages.song-maybe-with]
+source = "May be one song with"
+translation = "Ehkä samaa kappaletta kuin"
+
+[messages.song-next]
+source = "Next: { $part }"
+translation = "Seuraava: { $part }"
+
+[messages.song-next-title]
+source = "Moves on when this pass of the loop ends"
+translation = "Siirtyy eteenpäin, kun tämä luupin kierros päättyy"
+
+[messages.song-original]
+source = "Original"
+translation = "Alkuperäinen"
+
+[messages.song-part-of]
+source = "Part of"
+translation = "Osa kappaletta"
+
+[messages.song-parts]
+source = "Parts"
+translation = "Osat"
+
+[messages.song-section-ending]
+source = "Ending"
+translation = "Lopetus"
+
+[messages.song-section-intro]
+source = "Intro"
+translation = "Intro"
+
+[messages.song-section-loop]
+source = "Loop"
+translation = "Luuppi"
+
+[messages.song-section-outro]
+source = "Outro"
+translation = "Outro"
+
+[messages.song-section-part]
+source = "Part"
+translation = "Osa"
+
+[messages.song-section-stinger]
+source = "Stinger"
+translation = "Stinger"
+
+[messages.song-section-transition]
+source = "Transition"
+translation = "Siirtymä"
+
+[messages.song-section-whole]
+source = "Whole song"
+translation = "Koko kappale"
+
+[messages.song-take-out]
+source = "Take { $name } out of the song"
+translation = "Poista { $name } kappaleesta"
+
+[messages.song-taken-out]
+source = "{ $name } is on its own again"
+translation = "{ $name } on taas yksinään"
+
+[messages.song-turn-down]
+source = "Leave out"
+translation = "Jätä pois"
+
+[messages.song-ungroup]
+source = "Ungroup"
+translation = "Pura ryhmä"
+
+[messages.song-ungrouped]
+source = "{ $name } is separate sounds again"
+translation = "{ $name } on taas erillisinä ääninä"
+
+[messages.song-version-placeholder]
+source = "e.g. instrumental"
+translation = "esim. instrumentaali"
 
 [messages.sprite-all-frames]
 source = "All frames"
@@ -14455,6 +14721,10 @@ translation = "Samankaltaisia: { $name }"
 [messages.tile-more-like-this]
 source = "More like this"
 translation = "Lisää samankaltaisia"
+
+[messages.tile-parts]
+source = "{ $count } parts"
+translation = "{ $count } osaa"
 
 [messages.tile-pause]
 source = "Pause { $name }"

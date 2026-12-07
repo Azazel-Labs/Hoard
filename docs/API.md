@@ -112,6 +112,21 @@ or `extra`; a `label` (lowercase) says which skin or variant. An asset can be in
 under `units`. Joining, leaving and changing role are written in the asset's history as `unit:<id>` and can be
 reverted.
 
+**Songs** (music that comes in several files, as one asset of kind `audio` and extension `dynamicmusic`)
+
+| Method | Path | |
+|---|---|---|
+| POST 🔒 | `/api/songs` | `{assets, name?}`: one song of these sounds of one pack. With a song among them, or a part of one, the rest go into it |
+| PATCH 🔒 | `/api/songs/{id}` | `{parts: [{asset, section, number, version, layer}]}`: which part each of these is; what's left out is cleared |
+| POST 🔒 | `/api/songs/apart` | `{assets}`: these sounds, or these songs' parts, are in no song (turns a suggestion down too) |
+
+A song's detail, and each of its parts', has `song: {id, name, parts}`, the part that stands for it first. A part's
+`section` is `intro`, `loop`, `part`, `transition`, `ending`, `outro` or `stinger`, or null for the whole song;
+`version` says what sets it apart (`instrumental`), `layer` which instruments it has when it's one layer of the mix.
+`offset_secs` is how far into the first part it starts when it's the same recording, negative when it starts before
+it. `song_suggestions` lists sounds named like more of the song that don't clearly sound it, and `song_suggested_with`
+on one of those is the sound it may go with. What a person says is kept when the pack is read again.
+
 **Projects** (what each `hoard sync` last had)
 
 | Method | Path | |

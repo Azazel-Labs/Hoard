@@ -5,6 +5,7 @@ import * as THREE from 'three/webgpu'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import type { MapRole, MaterialInfo, MaterialLook } from './api'
+import { putLook } from './materialLook'
 import { loadMaps, SLOT_PROP, type MapSet, type Slot } from './materialMaps'
 import type { Background } from './modelStage'
 
@@ -20,7 +21,7 @@ export class MaterialStage {
   private hemi = new THREE.HemisphereLight(0xdfe8ff, 0x3a3226, 1)
   private key = new THREE.DirectionalLight(0xffffff, 2)
   private envMap: THREE.Texture | null = null
-  private material = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, metalness: 0 })
+  private material = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 1, metalness: 0 })
   private mesh: THREE.Mesh | null = null
   private shape: Shape = 'sphere'
   private set: MapSet | null = null
@@ -114,7 +115,7 @@ export class MaterialStage {
   }
 
   private applyMaps() {
-    const m = this.material as THREE.MeshStandardMaterial & Record<string, unknown>
+    const m = this.material as THREE.MeshPhysicalMaterial & Record<string, unknown>
     const set = this.set
     let changed = false
     for (const slot of Object.keys(SLOT_PROP) as Slot[]) {
@@ -139,25 +140,17 @@ export class MaterialStage {
       }
     }
     const look = this.look
-    const ns = look?.normal_scale ?? 1
-    m.normalScale.set(ns, set?.normalDx ? -ns : ns)
-    m.aoMapIntensity = look?.occlusion_strength ?? 1
     m.displacementScale = this.displacement
     m.displacementBias = -this.displacement / 2
-    // An engine material's color tints its color map (or is the color, without one); the numbers are linear.
-    const [r, g, b, a] = look?.base_color ?? [1, 1, 1, 1]
-    m.color.setRGB(r, g, b, THREE.LinearSRGBColorSpace)
-    // With no roughness map a plain surface reads best a little rough; with no metal map, not metal.
-    m.roughness = m.roughnessMap ? 1 : (look?.roughness ?? 0.6)
-    m.metalness = m.metalnessMap ? 1 : (look?.metallic ?? 0)
-    if (look?.emissive) m.emissive.setRGB(...look.emissive, THREE.LinearSRGBColorSpace)
-    else m.emissive.set(m.emissiveMap ? 0xffffff : 0x000000)
-    const blend = look?.alpha_mode === 'blend'
-    if (m.transparent !== blend) changed = true
-    m.transparent = blend
-    m.opacity = blend ? a : 1
-    m.alphaTest = look?.alpha_mode === 'mask' ? (look.alpha_cutoff ?? 0.5) : m.alphaMap ? 0.5 : 0
-    m.side = m.alphaMap || this.shape === 'plane' ? THREE.DoubleSide : THREE.FrontSide
+    const seeThrough = m.transparent
+    const has = { roughness: !!m.roughnessMap, metalness: !!m.metalnessMap, emissive: !!m.emissiveMap, opacity: !!m.alphaMap }
+    putLook(m, look, has, !!set?.normalDx, { key: this.key.intensity, hemi: this.hemi.intensity, room: this.envOn })
+    // A material's own preview cuts out by an opacity map however it's blended.
+    if (m.alphaMap && look?.alpha_mode !== 'mask') m.alphaTest = 0.5
+    if (m.transparent !== seeThrough) changed = true
+    const side = m.alphaMap || look?.double_sided || this.shape === 'plane' ? THREE.DoubleSide : THREE.FrontSide
+    if (m.side !== side) changed = true
+    m.side = side
     if (changed) m.needsUpdate = true
     if (this.paused) this.renderOnce()
   }
@@ -211,6 +204,7 @@ export class MaterialStage {
     this.scene.environment = on ? this.envMap : null
     if (!on && this.scene.background === this.envMap) this.scene.background = null
     this.applyLights()
+    this.applyMaps()
     this.material.needsUpdate = true
   }
 

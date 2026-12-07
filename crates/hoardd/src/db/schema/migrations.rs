@@ -1404,7 +1404,129 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
                 strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
            FROM unit_members m WHERE m.asset_id = old.id;
      END;",
-    // 121: a model file cut into pieces of its own is shown by them (see `db::SUPPORTING`), as a file of clips is by
+    // 121: how Unreal reads a texture (`texture`: whether it's sRGB, whether its green is turned over) is kept with what
+    // it came from, and materials made of Unreal's textures are drawn by it: normal maps DirectX style, leaves cut out
+    // as the Unreal materials using them say. Textures converted before are read again in the background, which reads
+    // their settings from the packages still kept and redraws the materials that change.
+    "ALTER TABLE asset_origin ADD COLUMN texture TEXT;
+     INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
+       SELECT 'retag', a.pack_id, json_object('assets', json_group_array(a.id), 'then_llm', json('false')),
+              strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
+              strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+       FROM asset_origin o JOIN assets a ON a.id = o.asset_id JOIN packs p ON p.id = a.pack_id
+       WHERE p.status = 'ready' AND p.archived_at IS NULL AND a.archived_at IS NULL AND o.class = 'Texture2D'
+       GROUP BY a.pack_id;",
+    // 122: what an Unreal material's inputs are fed (`material`: its maps, and the numbers they're multiplied by) is kept
+    // with what it came from, and the texture sets it uses are drawn by it: how rough, how shiny, what glows and what
+    // light comes through. Materials converted before are read again in the background, from the packages still kept,
+    // unless the step above has queued their pack already.
+    "ALTER TABLE asset_origin ADD COLUMN material TEXT;
+     INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
+       SELECT 'retag', a.pack_id, json_object('assets', json_group_array(a.id), 'then_llm', json('false')),
+              strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
+              strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+       FROM asset_origin o JOIN assets a ON a.id = o.asset_id JOIN packs p ON p.id = a.pack_id
+       WHERE p.status = 'ready' AND p.archived_at IS NULL AND a.archived_at IS NULL AND o.class = 'Material'
+         AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.pack_id = a.pack_id AND j.kind = 'retag' AND j.status = 'queued')
+       GROUP BY a.pack_id;",
+    // 123: songs, music that comes in several files (an intro and a loop, an instrumental, a minute's cut), as one asset
+    // each (see `songs`). `song_parts` has what each file of one is and how far into the first it starts;
+    // `song_suggestions`, files that may go with another by their names but don't sound it; `song_choices`, what people
+    // said: the song a file is in by its key, or NULL for none; `song_matches`, recordings compared, by their hashes
+    // (with no offset when one can't be heard). The packs there already are gone through in the background.
+    "CREATE TABLE song_parts (
+       asset_id    TEXT PRIMARY KEY REFERENCES assets(id) ON DELETE CASCADE,
+       song_id     TEXT NOT NULL REFERENCES assets(id) ON DELETE CASCADE,
+       n           INTEGER NOT NULL,
+       section     TEXT,
+       number      INTEGER,
+       version     TEXT,
+       layer       TEXT,
+       offset_secs REAL,
+       by_hand     INTEGER NOT NULL DEFAULT 0
+     ) WITHOUT ROWID;
+     CREATE INDEX song_parts_song ON song_parts(song_id, n);
+     CREATE TABLE song_suggestions (
+       asset_id TEXT PRIMARY KEY REFERENCES assets(id) ON DELETE CASCADE,
+       with_id  TEXT NOT NULL REFERENCES assets(id) ON DELETE CASCADE,
+       part     TEXT NOT NULL
+     ) WITHOUT ROWID;
+     CREATE INDEX song_suggestions_with ON song_suggestions(with_id);
+     CREATE TABLE song_choices (
+       asset_id TEXT PRIMARY KEY REFERENCES assets(id) ON DELETE CASCADE,
+       song_key TEXT,
+       part     TEXT,
+       who      TEXT,
+       at       TEXT NOT NULL
+     ) WITHOUT ROWID;
+     CREATE TABLE song_matches (
+       whole       TEXT NOT NULL,
+       part        TEXT NOT NULL,
+       version     INTEGER NOT NULL,
+       offset_secs REAL,
+       score       REAL,
+       lift        REAL,
+       PRIMARY KEY (whole, part)
+     ) WITHOUT ROWID;
+     INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
+       SELECT 'songs', a.pack_id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
+              strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+       FROM assets a JOIN packs p ON p.id = a.pack_id
+       WHERE p.status = 'ready' AND p.archived_at IS NULL AND a.archived_at IS NULL AND a.kind = 'audio'
+       GROUP BY a.pack_id HAVING COUNT(*) > 1;",
+    // 124: a WAV's description and artist were read past their end, into what Logic Pro's memory had there, which came out
+    // as gibberish: characters no text has. Those descriptions go, and the sounds are read again in the background, then
+    // the songs they stand for.
+    "CREATE TEMP TABLE garbled AS
+       SELECT a.id, a.pack_id, a.ext FROM assets a,
+              (SELECT '*[' || char(1) || '-' || char(8) || char(14) || '-' || char(31) || char(127) || char(65533) || ']*'
+                 AS junk)
+        WHERE a.kind = 'audio'
+          AND (a.source_description GLOB junk OR json_extract(a.meta, '$.artist') GLOB junk);
+     UPDATE assets SET source_description = NULL WHERE id IN (SELECT id FROM garbled);
+     INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
+       SELECT k.value, g.pack_id,
+              CASE k.value WHEN 'songs' THEN '{}'
+                ELSE json_object('assets', json_group_array(g.id ORDER BY g.id) FILTER (WHERE g.ext <> 'dynamicmusic'),
+                                 'then_llm', json('false')) END,
+              strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
+              strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+       FROM json_each('[\"retag\",\"songs\"]') k, garbled g JOIN packs p ON p.id = g.pack_id
+       WHERE p.status = 'ready' AND p.archived_at IS NULL
+         AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.pack_id = g.pack_id AND j.kind = k.value AND j.status = 'queued'
+                            AND (k.value = 'songs' OR json_extract(j.payload, '$.assets') IS NULL))
+       GROUP BY k.value, g.pack_id ORDER BY k.value;
+     DROP TABLE garbled;",
+    // 125: names in zips from Japanese Windows were read as CP437. Those that aren't plain ASCII are looked at once, at
+    // start (see `zip_names`).
+    "CREATE TABLE misread_names (asset_id TEXT PRIMARY KEY REFERENCES assets(id) ON DELETE CASCADE) WITHOUT ROWID;
+     INSERT INTO misread_names SELECT id FROM assets WHERE path GLOB '*[^ -~]*';",
+    // 126: models exported from Unreal wear the Unreal materials in their slots, and are drawn in them. Packs with some look
+    // for materials again in the background, which works that out from the files Hoard has and redraws them, unless
+    // they're about to anyway.
+    "INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
+       SELECT 'materials', p.id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
+              strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+       FROM packs p WHERE p.status = 'ready' AND p.archived_at IS NULL
+         AND EXISTS (SELECT 1 FROM assets a JOIN asset_origin o ON o.asset_id = a.id
+                      WHERE a.pack_id = p.id AND a.kind = 'model' AND o.class IN ('StaticMesh', 'SkeletalMesh'))
+         AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind IN ('materials', 'retag') AND j.pack_id = p.id
+                           AND j.status = 'queued');",
+    // 127: the program a WAV was made with (BWF's Originator, "Logic Pro X") was taken for its artist. WAVs with an artist
+    // are read again in the background, then the songs they stand for.
+    "INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
+       SELECT k.value, a.pack_id,
+              CASE k.value WHEN 'songs' THEN '{}'
+                ELSE json_object('assets', json_group_array(a.id ORDER BY a.id), 'then_llm', json('false')) END,
+              strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
+              strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+       FROM json_each('[\"retag\",\"songs\"]') k, assets a JOIN packs p ON p.id = a.pack_id
+       WHERE p.status = 'ready' AND p.archived_at IS NULL AND a.ext IN ('wav', 'wave', 'bwf')
+         AND json_extract(a.meta, '$.artist') IS NOT NULL
+         AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.pack_id = a.pack_id AND j.kind = k.value AND j.status = 'queued'
+                            AND (k.value = 'songs' OR json_extract(j.payload, '$.assets') IS NULL))
+       GROUP BY k.value, a.pack_id ORDER BY k.value;",
+    // 128: a model file cut into pieces of its own is shown by them (see `db::SUPPORTING`), as a file of clips is by
     // its takes: what a piece is of is looked up as quickly as what a take is of. (Libraries that ran a build of this
     // before it was released have the index already.)
     "CREATE INDEX IF NOT EXISTS assets_piece_of ON assets (json_extract(meta, '$.piece_of'));",

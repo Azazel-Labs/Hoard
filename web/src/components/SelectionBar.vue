@@ -30,6 +30,8 @@ const props = defineProps<{
   allMatching: boolean
   /** Whether everything the search finds can be picked (not when it's by look or sound). */
   canMatchAll: boolean
+  /** What's picked could be one song: two sounds or more. */
+  songable: boolean
   /** A phone-width screen. */
   narrow: boolean
 }>()
@@ -42,6 +44,8 @@ const emit = defineEmits<{
   uncollect: [id: string]
   /** Make a unit of what's picked. */
   makeUnit: []
+  /** Make one song of what's picked. */
+  makeSong: []
   /** Take what's picked out of this unit. */
   ununit: [id: string]
   favorite: [on: boolean]
@@ -184,6 +188,7 @@ async function bulkAccept() {
               {{ t('app-remove-from-collection', { name: filters.collection.name }) }}
             </button>
             <button v-if="checked.length" type="button" :title="t('app-make-unit-title')" @click="pick(() => emit('makeUnit'))">{{ t('app-make-unit') }}</button>
+            <button v-if="songable" type="button" :title="t('app-make-song-title')" @click="pick(() => emit('makeSong'))">{{ t('app-make-song') }}</button>
             <button v-if="filters.unit && checked.length" type="button" @click="pick(() => emit('ununit', filters.unit!.id))">
               {{ t('app-remove-from-unit', { name: filters.unit.name }) }}
             </button>

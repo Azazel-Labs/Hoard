@@ -248,6 +248,8 @@ pub(super) async fn replace_asset(
         method: if p.method.as_deref() == Some("native") { "native" } else { "editor" },
         notes: p.notes.into_iter().collect(),
         converter: p.converter.map_or_default(|c| c.chars().take(500).collect()),
+        texture: None,
+        material: None,
     };
     let keep = p.keep_original.unwrap_or(1) != 0;
     let id2 = id.clone();

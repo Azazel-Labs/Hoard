@@ -2,7 +2,8 @@
 //! `<id>.json` with the listing's exact title, tags, color, where it was scanned and its real-world size, while its
 //! files are named `Historic_Miscellaneous_Stand_Wood_Old_05_xeokah0_Raw…`. It also lists the asset's texture maps by
 //! kind, its levels of detail with their triangle counts and, for a surface, how much ground one repeat covers. A
-//! Sketchfab download's `license.txt` names the model, its page, its author and its license.
+//! Sketchfab download's `license.txt` names the model, its page, its author and its license. `JamFabSync` writes the whole
+//! Fab listing into `fab.json` beside the packs it downloads.
 //!
 //! Each store's file is described in TOML ([`crate::store_formats`]); this module makes sense of what they find.
 //! [`read`] understands one such file; [`apply`] reads a pack's and names, tags and describes the pack from them.
@@ -13,6 +14,7 @@ use std::fmt::Write as _;
 use hoard_core::AssetKind;
 use serde::Serialize;
 
+use crate::context;
 use crate::store_formats::{self, Format};
 use crate::tagger::{self, TagSet};
 
@@ -48,6 +50,8 @@ pub(crate) struct Sidecar {
     pub(crate) license: Option<String>,
     /// The store page.
     pub(crate) url: Option<String>,
+    /// The listing's description, as plain text.
+    pub(crate) text: Option<String>,
     /// How the description says where it's from ("scanned in").
     #[serde(skip)]
     pub(crate) origin_words: String,
@@ -55,6 +59,9 @@ pub(crate) struct Sidecar {
     pub(crate) asset_type: Option<String>,
     /// Plain, normalized tags (`table`, `wood`, `color:brown`, `megascans`).
     pub(crate) tags: Vec<String>,
+    /// The ones among them that hold for each file it describes: the format's own and its flags (`unreal-only`). The
+    /// rest of a whole pack's are a listing's keywords, which say what's somewhere in the pack.
+    pub(crate) file_tags: Vec<String>,
     /// Where it was scanned ("Denmark").
     pub(crate) origin: Option<String>,
     /// Real-world measurements as written ("length", "120 cm").
@@ -162,7 +169,7 @@ pub(crate) fn read_as(f: &Format, path: &str, text: &str) -> Option<Sidecar> {
     let doc = f.open(text)?;
     let at = doc.root();
     let x = &f.fields;
-    let title = x.title.first(at).map(|t| tidy(&t)).filter(|t| !t.is_empty() && t.len() <= 120)?;
+    let title = x.title.first(at).map(|t| tidy(&t)).filter(|t| !t.is_empty() && t.chars().count() <= 120)?;
     let file_stem = path.rsplit('/').next().unwrap_or(path).rsplit_once('.').map_or(path, |(s, _)| s);
     let id =
         x.id.first(at)
@@ -185,8 +192,11 @@ pub(crate) fn read_as(f: &Format, path: &str, text: &str) -> Option<Sidecar> {
             tags.push(t);
         }
     };
-    for t in &f.tags {
-        push(hoard_core::normalize_tag(t));
+    // First, so a long list of keywords doesn't push them out.
+    let sure = f.tags.iter().chain(f.flags.iter().filter(|f| f.when.holds(at)).map(|f| &f.tag));
+    let sure: Vec<String> = sure.filter_map(|t| hoard_core::normalize_tag(t)).collect();
+    for t in &sure {
+        push(Some(t.clone()));
     }
     for w in &words {
         push(hoard_core::normalize_tag(&w.replace(':', " ")));
@@ -195,6 +205,8 @@ pub(crate) fn read_as(f: &Format, path: &str, text: &str) -> Option<Sidecar> {
         push(hoard_core::normalize_tag(&format!("color:{c}")));
     }
     tags.truncate(MAX_TAGS);
+    let file_tags =
+        if f.whole_pack { tags.iter().filter(|t| sure.contains(t)).cloned().collect() } else { tags.clone() };
 
     let mut places: Vec<String> = Vec::new();
     for p in x.origin.all(at).iter().map(|p| tidy(p)) {
@@ -256,11 +268,22 @@ pub(crate) fn read_as(f: &Format, path: &str, text: &str) -> Option<Sidecar> {
         source: f.called.clone(),
         whole_pack: f.whole_pack,
         seller: x.seller.first(at).map(|s| tidy(&s)).filter(|s| !s.is_empty() && s.len() <= 80).or(f.seller.clone()),
-        license: x.license.first(at).map(|s| tidy(&s)).filter(|s| !s.is_empty() && s.len() <= 120),
+        license: x
+            .license
+            .first(at)
+            .map(|s| tidy(&s))
+            .filter(|s| !s.is_empty() && s.len() <= 120)
+            .and_then(|s| f.license_called(s)),
         url: x.url.first(at).filter(|u| u.starts_with("https://") || u.starts_with("http://")),
+        text: x
+            .text
+            .first(at)
+            .map(|s| context::listing_text(&s).chars().take(context::MAX_STORE_TEXT).collect::<String>())
+            .filter(|s| !s.is_empty()),
         origin_words: f.origin_words.clone(),
         asset_type,
         tags,
+        file_tags,
         origin: (!places.is_empty()).then(|| places.join(", ")),
         dims,
         size,
@@ -280,19 +303,31 @@ fn capitalized(s: &str) -> String {
 /// The kind of file the asset type describes, for reading its tags as the tagger would.
 fn kind_of(asset_type: Option<&str>) -> AssetKind {
     let t = asset_type.unwrap_or_default().to_ascii_lowercase();
-    if ["surface", "decal", "atlas", "imperfection", "brush"].iter().any(|k| t.contains(k)) {
+    let any = |words: &[&str]| words.iter().any(|k| t.contains(k));
+    if any(&["surface", "decal", "atlas", "imperfection", "brush", "texture", "sprite"]) {
         AssetKind::Texture
+    } else if any(&["audio", "sound", "music"]) {
+        AssetKind::Audio
     } else {
         AssetKind::Model
     }
 }
 
 impl Sidecar {
-    /// Its tags, with the tagger's words for them where it has one (`wood` → `material:wood`).
+    /// The pack's tags, with the tagger's words for them where it has one (`wood` → `material:wood`).
     pub(crate) fn all_tags(&self) -> Vec<String> {
-        let mut out = self.tags.clone();
+        self.with_vocab(&self.tags)
+    }
+
+    /// The tags of the files it describes, likewise.
+    pub(crate) fn all_file_tags(&self) -> Vec<String> {
+        self.with_vocab(&self.file_tags)
+    }
+
+    fn with_vocab(&self, tags: &[String]) -> Vec<String> {
+        let mut out = tags.to_vec();
         let kind = kind_of(self.asset_type.as_deref());
-        for t in &self.tags {
+        for t in tags {
             let mut set = TagSet::default();
             tagger::vocab_tags(&t.replace(['-', ':'], "_"), kind, &mut set);
             for s in set.into_vec() {
@@ -339,9 +374,16 @@ impl Sidecar {
 
     /// A short description from the facts: what it is, where it's from, its size and maps.
     pub(crate) fn describe(&self, maps: &[&str]) -> String {
-        let kind = self.asset_type.as_deref().unwrap_or(if self.whole_pack { "pack" } else { "asset" });
-        let lead = if kind.starts_with(['A', 'E', 'I', 'O', 'U', 'a', 'e', 'i', 'o', 'u']) { "An" } else { "A" };
-        let mut out = format!("{lead} {kind}");
+        let mut out = match (self.asset_type.as_deref(), self.whole_pack) {
+            // "Audio pack", "Tools & Plugins pack".
+            (Some(kind), true) => format!("{} pack", capitalized(kind)),
+            (None, true) => "A pack".to_owned(),
+            (kind, false) => {
+                let kind = kind.unwrap_or("asset");
+                let vowel = kind.starts_with(['A', 'E', 'I', 'O', 'U', 'a', 'e', 'i', 'o', 'u']);
+                format!("{} {kind}", if vowel { "An" } else { "A" })
+            }
+        };
         if let Some(s) = &self.seller {
             let _ = write!(out, " from {s}");
         }
@@ -413,6 +455,15 @@ fn map_words(map: &str) -> &str {
 const MAP_ORDER: &[&str] =
     &["albedo", "normal", "roughness", "metallic", "specular", "ao", "height", "opacity", "emissive", "orm"];
 
+/// Whether a name carries the asset's id, or enough of its start to be no accident: `JamFabSync` names a pack's folder
+/// `Title [8f4e6f03]`, after the first 8 of the id's 32 characters.
+pub(crate) fn names_id(name: &str, id: &str) -> bool {
+    let id = id.to_lowercase();
+    name.split(|c: char| !c.is_alphanumeric())
+        .map(str::to_lowercase)
+        .any(|w| w == id || (w.len() >= 8 && id.starts_with(&w)))
+}
+
 /// Is the pack's name one nobody typed: the upload's folder or file name, or the asset's file-name form
 /// (`historic_miscellaneous_stand_wood_old_05_xeokah0_raw`)?
 pub(crate) fn name_is_automatic(name: &str, sidecar: &Sidecar, folder: Option<&str>) -> bool {
@@ -431,8 +482,7 @@ pub(crate) fn name_is_automatic(name: &str, sidecar: &Sidecar, folder: Option<&s
     {
         return true;
     }
-    let id = sidecar.id.as_deref().map(str::to_lowercase);
-    if id.as_ref().is_some_and(|id| have.contains(id)) {
+    if sidecar.id.as_deref().is_some_and(|id| names_id(name, id)) {
         return true;
     }
     let bare: Vec<&String> = have.iter().filter(|w| w.as_str() != "raw").collect();
@@ -442,6 +492,16 @@ pub(crate) fn name_is_automatic(name: &str, sidecar: &Sidecar, folder: Option<&s
     }
     let json_dir = sidecar.path.rsplit_once('/').map(|(d, _)| d.rsplit('/').next().unwrap_or(d));
     [json_dir, folder].into_iter().flatten().any(|f| words(f) == have)
+}
+
+/// The file that speaks for the pack: its only one, or the one for a whole pack whose folder all the others are in (a
+/// `fab.json` above the files of the scans it came with).
+pub(crate) fn lead(sidecars: &[Sidecar]) -> Option<&Sidecar> {
+    if let [only] = sidecars {
+        return Some(only);
+    }
+    let mut over = sidecars.iter().filter(|s| s.whole_pack && sidecars.iter().all(|o| s.owns(&o.path, false)));
+    over.next().filter(|_| over.next().is_none())
 }
 
 /// SQL that's true for an asset (`a`) whose path some format reads, and its parameters.

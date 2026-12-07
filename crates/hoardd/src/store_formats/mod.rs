@@ -6,6 +6,7 @@
 //! A JSON format points at values with paths (`semanticTags.name`, `meta[key=scanArea].value`). A text format
 //! points at them with regular expressions, whose first group is the value.
 
+use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, LazyLock, OnceLock, PoisonError, RwLock};
 
@@ -21,6 +22,7 @@ use selector::{Sel, Sels, glob};
 
 /// The formats Hoard ships with, by file name (a test checks every file in `formats/` is here).
 const BUILT_IN: &[(&str, &str)] = &[
+    ("fab.toml", include_str!("../../formats/fab.toml")),
     ("kenney.toml", include_str!("../../formats/kenney.toml")),
     ("megascans.toml", include_str!("../../formats/megascans.toml")),
     ("sketchfab.toml", include_str!("../../formats/sketchfab.toml")),
@@ -124,6 +126,10 @@ pub(crate) struct Format {
     pub(crate) id_from_file_name: bool,
     /// The file speaks for its whole pack (a kit of many models), not one asset.
     pub(crate) whole_pack: bool,
+    /// Tags for what the file says yes to (`unreal-only`).
+    pub(crate) flags: Vec<Flag>,
+    /// What the store's names for its licenses are elsewhere, by the lowercase name; empty for none.
+    license_names: HashMap<String, String>,
     pub(crate) fields: Fields,
     /// Its file's name (`megascans.toml`).
     pub(crate) file: String,
@@ -157,9 +163,17 @@ pub(crate) struct Fields {
     pub(crate) seller: Sels,
     pub(crate) license: Sels,
     pub(crate) url: Sels,
+    pub(crate) text: Sels,
     pub(crate) dims: Vec<Dims>,
     pub(crate) maps: Vec<Maps>,
     pub(crate) lods: Vec<Lods>,
+}
+
+/// A tag for what the file describes when `when` finds a value that says yes.
+#[derive(Debug)]
+pub(crate) struct Flag {
+    pub(crate) tag: String,
+    pub(crate) when: Sels,
 }
 
 /// Measurements: for each value `each` finds, a name and a value inside it.
@@ -234,6 +248,12 @@ impl Format {
         (self.require.is_empty() || self.require.iter().any(|all| all.iter().all(|s| s.finds(root)))).then_some(doc)
     }
 
+    /// A license by its usual name, as `license_names` gives it: `None` for a name that says nothing ("unknown").
+    pub(crate) fn license_called(&self, name: String) -> Option<String> {
+        let name = self.license_names.get(&name.to_lowercase()).cloned().unwrap_or(name);
+        (!name.is_empty()).then_some(name)
+    }
+
     /// The file names it reads, as SQL `LIKE` patterns for lowercase paths (escaped with `\`).
     pub(crate) fn like_patterns(&self) -> Vec<String> {
         let mut out = Vec::new();
@@ -290,6 +310,7 @@ impl Format {
             seller: sels(&f.seller, "fields.seller")?,
             license: sels(&f.license, "fields.license")?,
             url: sels(&f.url, "fields.url")?,
+            text: sels(&f.text, "fields.text")?,
             dims: f
                 .dims
                 .iter()
@@ -332,6 +353,12 @@ impl Format {
             origin_words: spec.origin_words.unwrap_or_else(|| "from".to_owned()),
             id_from_file_name: spec.id_from_file_name,
             whole_pack: spec.describes == Describes::Pack,
+            flags: spec
+                .flags
+                .iter()
+                .map(|f| Ok(Flag { tag: f.tag.clone(), when: sels(&f.when, "flags.when")? }))
+                .collect::<Result<_>>()?,
+            license_names: spec.license_names.iter().map(|(k, v)| (k.to_lowercase(), v.trim().to_owned())).collect(),
             fields,
             file: String::new(),
             custom: false,
@@ -363,7 +390,18 @@ struct Spec {
     #[serde(default)]
     describes: Describes,
     #[serde(default)]
+    flags: Vec<FlagSpec>,
+    #[serde(default)]
+    license_names: HashMap<String, String>,
+    #[serde(default)]
     fields: FieldSpec,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct FlagSpec {
+    tag: String,
+    when: OneOrMany,
 }
 
 /// What a file speaks for: the asset beside it (whose model takes its title), or the whole pack.
@@ -395,6 +433,7 @@ struct FieldSpec {
     seller: OneOrMany,
     license: OneOrMany,
     url: OneOrMany,
+    text: OneOrMany,
     dims: Vec<DimsSpec>,
     maps: Vec<MapsSpec>,
     lods: Vec<LodsSpec>,

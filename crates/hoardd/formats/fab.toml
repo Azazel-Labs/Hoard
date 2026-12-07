@@ -1,0 +1,46 @@
+# JamFabSync, which downloads a Fab library, writes fab.json into each pack's folder (`Title [first 8 of fabId]`):
+# the whole listing, and what its license allows.
+#
+#   "title": "Pickaxe Sounds",
+#   "fabUrl": "https://www.fab.com/listings/f0ed89d3-…",
+#   "fabId": "8f4e6f03…", "listingId": "f0ed89d3-…",
+#   "listingType": "Audio", "seller": "Some Studio", "categories": [{ "name": "Sound Effects" }],
+#   "description": "<p>50 sounds…</p>", "tags": ["Mining", "Fantasy"],
+#   "license": { "type": "Fab Standard License", "unrealEngineOnly": "no", "aiTrainingForbidden": true, … }
+#
+# `unrealEngineOnly` is "yes", "likely" (Epic's own, when the page couldn't be read), "no" or "unknown".
+name = "Fab"
+files = ["fab.json"]
+describes = "pack"
+require = [["fabId", "listingId"]]
+
+[fields]
+title = "title"
+id = "fabId"
+type = "listingType"
+words = ["categories.name", "tags"]
+seller = "seller"
+license = "license.type"
+url = "fabUrl"
+text = "description"
+
+# Fab sells one Creative Commons license.
+[license_names]
+"Creative Commons" = "CC BY 4.0"
+"unknown" = ""
+
+[[flags]]
+tag = "unreal-only"
+when = ["license.unrealEngineOnly ~ yes", "license.unrealEngineOnly ~ likely"]
+
+[[flags]]
+tag = "no-ai-training"
+when = "license.aiTrainingForbidden"
+
+[[flags]]
+tag = "ai-generated"
+when = "license.aiGenerated"
+
+[[flags]]
+tag = "mature"
+when = "license.mature"

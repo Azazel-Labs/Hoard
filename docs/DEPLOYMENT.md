@@ -402,6 +402,11 @@ to select an installed editor. Linux ARM containers cannot run the x86-64 editor
 `UnrealEditor-Cmd.exe`; on Linux select `Engine/Binaries/Linux/UnrealEditor`. The loader check cannot validate
 libraries loaded later by plugins; failures appear in the worker diagnostics.
 
+An editor compiled from source for one project (the `MyGameEditor` target) has only the plugins that project uses, and
+stops as it starts if asked for others. Give that project under the editor's path: its `.uproject`, or just its name
+when it's beside the engine. Exports then use its plugin choices. They still run in a throwaway project: yours isn't
+opened or changed, and its own code and plugins aren't loaded.
+
 For existing GHCR setups, an explicit `ghcr.io/epicgames/unreal-engine:dev-slim-<version>`, `dev-<version>`, or
 `@sha256:<digest>` still selects the registry installer and reveals **Connect GitHub**. Only this explicit route
 uses GitHub credentials. `HOARD_UNREAL_IMAGE` / `--unreal-image` sets the default version or reference; the portal's

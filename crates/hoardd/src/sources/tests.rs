@@ -53,9 +53,12 @@ fn reads_wav_library_metadata() {
     fmt.extend_from_slice(&16u16.to_le_bytes());
     let mut bext = vec![0u8; 602];
     bext[..34].copy_from_slice(b"Short crystalline ice cast, bright");
+    // Logic Pro's name, and what its memory had after it.
+    bext[256..288].copy_from_slice(b"Logic Pro X\0\0\0\0\0\x03/\xff\xfe\x7f\0\0\0\0\0\0\0\0\0\0\0");
     let mut info = b"INFO".to_vec();
     info.extend(chunk(*b"INAM", b"Ice Cast 35\0"));
     info.extend(chunk(*b"IKEY", b"ice; cast; shatter\0"));
+    info.extend(chunk(*b"IART", b"Mara Quill\0"));
     let ixml =
         b"<BWFXML><USER><CATEGORY>MAGIC</CATEGORY><SUBCATEGORY>ICE</SUBCATEGORY><CATID>MAGIce</CATID></USER></BWFXML>";
     let mut smpl = vec![0u8; 36 + 24];
@@ -85,11 +88,29 @@ fn reads_wav_library_metadata() {
     File::create(&p).unwrap().write_all(&wav).unwrap();
     let m = read_riff(&p).unwrap();
     assert_eq!(m.description.as_deref(), Some("Short crystalline ice cast, bright"));
+    assert_eq!((m.artist.as_deref(), m.made_with.as_deref()), (Some("Mara Quill"), Some("Logic Pro X")));
     assert_eq!(m.title.as_deref(), Some("Ice Cast 35"));
     assert_eq!(m.keywords, ["cast", "ice", "shatter"]);
     assert_eq!((m.ucs_category.as_deref(), m.ucs_subcategory.as_deref()), (Some("MAGIC"), Some("ICE")));
     assert_eq!(m.loop_points, Some((100, 44_000)));
     assert_eq!((m.acid_one_shot, m.tempo, m.root_note.map(note_name)), (Some(false), Some(120.0), Some("C4".into())));
+}
+
+/// A description with no text but Logic Pro's leftovers after its end is none.
+#[test]
+fn a_wav_field_ends_at_its_nul() {
+    let mut bext = vec![0u8; 602];
+    bext[1..9].copy_from_slice(b"\x90\xf2HW\xfd\x7f\0P");
+    let mut body = b"WAVE".to_vec();
+    body.extend(chunk(*b"bext", &bext));
+    let mut wav = b"RIFF".to_vec();
+    wav.extend_from_slice(&(body.len() as u32).to_le_bytes());
+    wav.extend(body);
+    let dir = tempfile::tempdir().unwrap();
+    let p = dir.path().join("logic.wav");
+    std::fs::write(&p, &wav).unwrap();
+    let m = read_riff(&p).unwrap();
+    assert_eq!((m.description, m.artist, m.made_with), (None, None, None));
 }
 
 #[test]

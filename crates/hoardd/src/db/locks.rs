@@ -228,7 +228,13 @@ pub(super) fn install(c: &mut Connection) -> rusqlite::Result<Arc<Tracked>> {
     let id = NEXT.fetch_add(1, Ordering::Relaxed);
     let database = c.path().filter(|p| !p.is_empty()).map_or_else(|| format!("memory:{id}"), str::to_owned);
     let tracked = Arc::new(Tracked { id, database, owner: Mutex::new(None), statement: Mutex::new(None) });
-    CONNECTIONS.lock().unwrap_or_else(PoisonError::into_inner).insert(id, Arc::downgrade(&tracked));
+    {
+        // Connections come and go (the pool replaces its own every half hour, the issue recorder opens one for each
+        // save): their entries go with the next one, not only when someone asks who holds a lock.
+        let mut connections = CONNECTIONS.lock().unwrap_or_else(PoisonError::into_inner);
+        connections.retain(|_, c| c.strong_count() > 0);
+        connections.insert(id, Arc::downgrade(&tracked));
+    }
     let registered = Arc::clone(&tracked);
     c.create_scalar_function(
         "hoard_connection_id",

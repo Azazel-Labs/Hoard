@@ -128,6 +128,10 @@ fn carry_origin(item: &mut Item, o: &crate::extract::OriginFacts) {
     if let Some(engine) = &o.engine {
         m.entry("ue_engine").or_insert_with(|| serde_json::json!(engine));
     }
+    if let Some(t) = o.texture {
+        m.insert("ue_srgb".into(), serde_json::json!(t.srgb));
+        m.insert("ue_flip_green".into(), serde_json::json!(t.flip_green));
+    }
     if !o.dependencies.is_empty() {
         m.entry("ue_dependencies").or_insert_with(|| serde_json::json!(o.dependencies));
         item.refs
@@ -419,10 +423,11 @@ fn replace_changed(
     let assets: Vec<(String, String, String)> = {
         let mut stmt = conn.prepare(&format!(
             "SELECT a.id, a.path, a.blob_hash FROM assets a
-              WHERE a.pack_id = ?1 AND NOT {} AND NOT {}
+              WHERE a.pack_id = ?1 AND NOT {} AND NOT {} AND NOT {}
                 AND NOT EXISTS (SELECT 1 FROM asset_origin o WHERE o.asset_id = a.id)",
             crate::materials::IS_MATERIAL,
-            crate::takes::IS_TAKE
+            crate::takes::IS_TAKE,
+            crate::songs::IS_SONG
         ))?;
         stmt.query_map([pack_id], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)))?.collect::<rusqlite::Result<_>>()?
     };
@@ -530,10 +535,11 @@ pub(crate) fn retag_pack(state: &AppState, rt: &Handle, pack_id: &str, only: Opt
     let upright = db::upright_models(&conn, pack_id)?;
     let rows: Vec<Row> = {
         let mut stmt = conn.prepare(&format!(
-            "SELECT id, path, blob_hash, human_edited, kind FROM assets a WHERE pack_id = ?1 AND NOT {} AND NOT {}
-                 AND NOT {} ORDER BY path",
+            "SELECT id, path, blob_hash, human_edited, kind FROM assets a
+              WHERE pack_id = ?1 AND NOT {} AND NOT {} AND NOT {} AND NOT {} ORDER BY path",
             crate::materials::IS_MATERIAL,
             crate::takes::IS_TAKE,
+            crate::songs::IS_SONG,
             crate::pieces::IS_PIECE
         ))?;
         stmt.query_map([pack_id], |r| {
@@ -542,13 +548,15 @@ pub(crate) fn retag_pack(state: &AppState, rt: &Handle, pack_id: &str, only: Opt
         .collect::<rusqlite::Result<_>>()?
     };
     let todo: Vec<&Row> = rows.iter().filter(|r| only.is_none_or(|o| o.contains(&r.id))).collect();
-    let work = state.cfg.tmp_dir().join(format!("retag-{pack_id}"));
-    fs::create_dir_all(&work)?;
+    // Removed however this ends: an error partway left every file fetched for it behind.
+    let scratch = state.cfg.scratch(&format!("retag-{pack_id}-"))?;
+    let work = scratch.path().to_owned();
     conn.execute(
         "UPDATE packs SET files_total = ?2, files_done = 0 WHERE id = ?1",
         params![pack_id, todo.len() as i64],
     )?;
 
+    crate::extract::read_unreal_settings(state, rt, &conn, pack_id)?;
     let origins = crate::extract::pack_origins(&conn, pack_id)?;
     // The license comes first, from just the license files: every file's tags carry it.
     let license =
@@ -619,7 +627,7 @@ pub(crate) fn retag_pack(state: &AppState, rt: &Handle, pack_id: &str, only: Opt
                                               ELSE COALESCE(?4, thumb_hash) END,
                             thumb_drawn = CASE WHEN thumb_source IS NULL AND ?4 IS NOT NULL
                                                THEN MAX(thumb_drawn, ?9) ELSE thumb_drawn END,
-                            words = ?5,
+                            words = ?5, source_description = COALESCE(?10, source_description),
                             category = CASE WHEN ?6 THEN category ELSE ?7 END, updated_at = ?8
                      WHERE id = ?1",
                 )?
@@ -633,6 +641,7 @@ pub(crate) fn retag_pack(state: &AppState, rt: &Handle, pack_id: &str, only: Opt
                     item.category,
                     now,
                     crate::thumbs::drawn(item.kind.as_str()),
+                    item.analysis.description,
                 ])?;
                 write_tags(&tx, &id, item.tags)?;
                 db::reindex_asset(&tx, &id)?;
@@ -668,7 +677,7 @@ pub(crate) fn retag_pack(state: &AppState, rt: &Handle, pack_id: &str, only: Opt
     tx.commit()?;
     links::link_pack(&conn, pack_id, &refs)?;
     links::assign_families(&conn, pack_id)?;
-    fs::remove_dir_all(&work).ok();
+    drop(scratch);
     convert::thumbs_from_conversions(state, rt, pack_id)?;
     crate::animations::rigs_from_conversions(state, rt, pack_id)?;
     // Materials first: they say which characters are dressed, and so which its animations are drawn on.

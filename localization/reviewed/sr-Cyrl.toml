@@ -1212,6 +1212,14 @@ translation = "Библиотека"
 source = "Loading more"
 translation = "Учитавање још"
 
+[messages.app-make-song]
+source = "Group as a song"
+translation = "Групиши као песму"
+
+[messages.app-make-song-title]
+source = "One song from these sounds, each a part of it; pick a song too and the rest go into it"
+translation = "Једна песма од ових звукова, сваки као њен део; ако изаберете и песму, остали улазе у њу"
+
 [messages.app-make-unit]
 source = "Make a unit from selection"
 translation = "Направи ентитет од избора"
@@ -2471,6 +2479,14 @@ translation = "Само ова датотека"
 source = "Just this file, without the files it uses"
 translation = "Само ова датотека, без датотека које користи"
 
+[messages.asset-download-parts]
+source = "Download all { $count } parts"
+translation = """
+{ $count ->
+        [few] Преузми сва { $count } дела
+       *[other] Преузми свих { $count } делова
+    }"""
+
 [messages.asset-favorite]
 source = "Favorite"
 translation = "Омиљено"
@@ -2729,6 +2745,10 @@ translation = "Канали"
 source = "Color mode"
 translation = "Режим боја"
 
+[messages.asset-meta-color-space]
+source = "Color space"
+translation = "Простор боја"
+
 [messages.asset-meta-compression]
 source = "Compression"
 translation = "Компресија"
@@ -2825,6 +2845,10 @@ translation = "врх { $peak } dBFS, RMS { $rms } dBFS"
 source = "Library"
 translation = "Библиотека"
 
+[messages.asset-meta-linear]
+source = "Linear"
+translation = "Линеаран"
+
 [messages.asset-meta-loop]
 source = "Loop"
 translation = "Петља"
@@ -2836,6 +2860,10 @@ translation = "{ $start } до { $end }"
 [messages.asset-meta-loops-cleanly]
 source = "Loops cleanly"
 translation = "Понавља се без прекида"
+
+[messages.asset-meta-made-with]
+source = "Made with"
+translation = "Направљено у"
 
 [messages.asset-meta-maps]
 source = "Maps"
@@ -5268,6 +5296,10 @@ translation = "претворена датотека је дупликат је�
 source = "ext must be a short file extension"
 translation = "ext мора бити кратка екстензија датотеке"
 
+[messages.error-resume-low-disk]
+source = "Only { $free } is free. Make at least { $need } of room, then resume."
+translation = "Слободно је само { $free }. Ослободите бар { $need } простора, па наставите."
+
 [messages.error-role]
 source = "A role is view, edit or admin"
 translation = "Улога је view, edit или admin"
@@ -5339,6 +5371,26 @@ translation = "адреса ове странице је истекла; отв�
 [messages.error-site-not-a-page]
 source = "only web pages open as pages"
 translation = "као странице се отварају само веб-странице"
+
+[messages.error-song-not-a-part]
+source = "{ $id } isn't a sound that can be part of this song"
+translation = "{ $id } није звук који може бити део ове песме"
+
+[messages.error-song-not-found]
+source = "song { $id } not found"
+translation = "песма { $id } није пронађена"
+
+[messages.error-song-section]
+source = "{ $section } isn't a section of a song: use one of { $sections }"
+translation = "{ $section } није одељак песме: користите један од ових: { $sections }"
+
+[messages.error-song-too-few]
+source = "a song needs at least two sounds"
+translation = "за песму су потребна бар два звука"
+
+[messages.error-song-two-packs]
+source = "a song's parts must all be in one pack"
+translation = "сви делови песме морају бити у истом пакету"
 
 [messages.error-soundfont-bad]
 source = "{ $name } isn’t a SoundFont MIDI can play with: { $reason }"
@@ -5491,6 +5543,10 @@ translation = "непозната врста ресурса { $kind }"
 [messages.error-unreal-image]
 source = "Enter an Unreal 5 version, an Epic dev/dev-slim version tag, or an Epic SHA-256 image reference."
 translation = "Унесите Unreal 5 верзију, Epic dev/dev-slim ознаку верзије или Epic SHA-256 референцу слике."
+
+[messages.error-unreal-workers]
+source = "Unreal conversions at once: between 1 and { $max }"
+translation = "Истовремена Unreal претварања: између 1 и { $max }"
 
 [messages.error-update-hook-address]
 source = "The address to call for updates should start with http:// or https://"
@@ -7978,9 +8034,17 @@ translation = "Метал"
 source = "Paper"
 translation = "Папир"
 
+[messages.measured-material-plant]
+source = "Plants"
+translation = "Биљке"
+
 [messages.measured-material-plastic]
 source = "Plastic"
 translation = "Пластика"
+
+[messages.measured-material-produce]
+source = "Fruit and vegetables"
+translation = "Воће и поврће"
 
 [messages.measured-material-rubber]
 source = "Rubber"
@@ -8653,6 +8717,14 @@ translation = """
 # reference explorer-title
 Истраживач мрежа"""
 
+[messages.news-fab-listings-body]
+source = "A pack downloaded with JamFabSync takes its name, seller, license, store page and tags from the Fab listing saved with it. Add its folder again after an update and it goes into the same pack."
+translation = "Пакет преузет помоћу JamFabSync-а узима назив, продавца, лиценцу, страницу продавнице и ознаке из Fab огласа сачуваног уз њега. Додајте његову фасциклу поново после ажурирања и иде у исти пакет."
+
+[messages.news-fab-listings-title]
+source = "Fab packs that explain themselves"
+translation = "Fab пакети који сами себе објашњавају"
+
 [messages.news-got-it]
 source = "Got it"
 translation = "Важи"
@@ -8778,6 +8850,14 @@ translation = "Пакет који долази са прегледима или
 source = "Packs show their own pictures"
 translation = "Пакети приказују своје слике"
 
+[messages.news-pause-body]
+source = "When the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Make room, then press Resume above the packs. Unreal conversions also have their own limit in Performance, one at a time to start with."
+translation = "Кад понестане диска или меморије, Hoard престаје да покреће нове послове и све држи у реду, уместо да пакет за пакетом не успева. Ослободите простор, па притисните Настави изнад пакета. Unreal претварања имају и своје ограничење у одељку Перформансе, за почетак једно по једно."
+
+[messages.news-pause-title]
+source = "Imports wait when the disk fills"
+translation = "Увози чекају кад се диск напуни"
+
 [messages.news-pieces-body]
 source = "A model file of separate named pieces, such as a kit of props, now shows each piece as a model of its own: found, drawn, measured and downloaded alone, and cut again whenever the file changes."
 translation = "Датотека модела од засебних именованих делова, на пример комплет реквизита, сада приказује сваки део као засебан модел: проналази се, исцртава, мери и преузима засебно, и поново се исеца кад год се датотека промени."
@@ -8847,6 +8927,14 @@ translation = "Само ознаке које сужавају"
 [messages.news-seen-lately]
 source = "Seen lately"
 translation = "Недавно виђено"
+
+[messages.news-songs-body]
+source = "Music that comes as an intro, a loop, an instrumental version or separate layers shows as one song. Play its sections without gaps, keep the loop going, and switch versions mid-song. Put a wrong part right in its details, or pick sounds and group them yourself."
+translation = "Музика која долази као увод, петља, инструментална верзија или засебни слојеви приказује се као једна песма. Пуштајте њене делове без прекида, оставите петљу да свира и мењајте верзију усред песме. Грешку исправите у детаљима песме или сами изаберите звукове и групишите их."
+
+[messages.news-songs-title]
+source = "Songs in several parts"
+translation = "Песме у више делова"
 
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"
@@ -8977,9 +9065,20 @@ translation = """
        *[other] За откривање: { $count }
     }"""
 
-[messages.news-unreal-epic-install-body]
+[messages.news-unreal-materials-body]
+source = "Models exported from Unreal packages show their materials, in thumbnails and in the 3D viewer. Each part wears its own, with leaves cut out and smoke see-through. Models already in your library are redrawn by themselves."
+translation = "Модели извезени из Unreal пакета приказују своје материјале, на сличицама и у 3D приказу. Сваки део носи свој, са исеченим лишћем и провидним димом. Модели који су већ у библиотеци поново се исцртавају сами."
+
+[messages.news-unreal-materials-title]
+source = "Unreal models in their own materials"
+translation = "Unreal модели у сопственим материјалима"
+
+[messages.news-unreal-project-body]
 source = """
-{ unreal-epic } { unreal-browser-help }
+{ unreal-epic } { unreal-browser-help } { settings-unreal-project-what }
+
+# reference settings-unreal-project-what
+If your editor was compiled for one project, give that project’s name or .uproject file. Exports then use its plugin choices. The project itself isn’t opened or changed.
 
 # reference unreal-browser-help
 If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved.
@@ -8987,7 +9086,10 @@ If Epic requires a browser check, copy the Linux ZIP download link from its webs
 # reference unreal-epic
 Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
 translation = """
-{ unreal-epic } { unreal-browser-help }
+{ unreal-epic } { unreal-browser-help } { settings-unreal-project-what }
+
+# reference settings-unreal-project-what
+Ако је ваш уређивач компајлиран за један пројекат, наведите назив или .uproject датотеку тог пројекта. Извози тада користе његов избор додатака. Сам пројекат се не отвара нити мења.
 
 # reference unreal-browser-help
 Ако Epic захтева проверу у прегледачу, копирајте везу за преузимање Linux ZIP-а са његовог сајта. Веза се не чува.
@@ -8995,7 +9097,7 @@ translation = """
 # reference unreal-epic
 Повежите Epic у Додавање пакета → Fab. Аутоматски режим преузима Linux уређивач и покреће извозе на чекању."""
 
-[messages.news-unreal-epic-install-title]
+[messages.news-unreal-project-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
 
@@ -9114,6 +9216,10 @@ translation = "Шта садржи"
 [messages.pack-panel-label]
 source = "About this pack"
 translation = "О овом пакету"
+
+[messages.packs-about-named]
+source = "About { $name }"
+translation = "О пакету { $name }"
 
 [messages.packs-added]
 source = "Added { $date }"
@@ -9410,6 +9516,22 @@ translation = "Назив пакета"
 [messages.packs-packs]
 source = "Packs"
 translation = "Пакети"
+
+[messages.packs-paused-disk]
+source = "Imports are paused: the disk is full"
+translation = "Увози су паузирани: диск је пун"
+
+[messages.packs-paused-memory]
+source = "Imports are paused: the server ran out of memory"
+translation = "Увози су паузирани: серверу је понестало меморије"
+
+[messages.packs-paused-resume]
+source = "Resume"
+translation = "Настави"
+
+[messages.packs-paused-what]
+source = "What was waiting stays queued and carries on where it left off. Make room, then resume."
+translation = "Оно што је чекало остаје у реду и наставља тамо где је стало. Ослободите простор, па наставите."
 
 [messages.packs-read-files]
 source = "Read the pack's files again"
@@ -10827,6 +10949,10 @@ translation = "Поновно означавање: { $pack }"
 [messages.server-job-scan]
 source = "Scanning a watched folder"
 translation = "Скенирање праћене фасцикле"
+
+[messages.server-job-songs]
+source = "Finding songs in { $pack }"
+translation = "Тражење песама: { $pack }"
 
 [messages.server-job-sounds]
 source = "Listening to sounds"
@@ -12629,6 +12755,14 @@ translation = "Остави какве јесу"
 source = "Convert from a pack’s page when you want to."
 translation = "Претварајте са странице пакета кад пожелите."
 
+[messages.settings-unreal-project]
+source = "Unreal project (optional)"
+translation = "Unreal пројекат (опционо)"
+
+[messages.settings-unreal-project-what]
+source = "If your editor was compiled for one project, give that project’s name or .uproject file. Exports then use its plugin choices. The project itself isn’t opened or changed."
+translation = "Ако је ваш уређивач компајлиран за један пројекат, наведите назив или .uproject датотеку тог пројекта. Извози тада користе његов избор додатака. Сам пројекат се не отвара нити мења."
+
 [messages.settings-unreal-replace]
 source = "Convert, drop originals"
 translation = "Претвори, одбаци оригинале"
@@ -12644,6 +12778,14 @@ translation = "Unreal пакети: врати на подразумевано"
 [messages.settings-unreal-what]
 source = "What to do with .uasset files."
 translation = "Шта радити с .uasset датотекама."
+
+[messages.settings-unreal-workers]
+source = "Unreal conversions"
+translation = "Unreal претварања"
+
+[messages.settings-unreal-workers-unit]
+source = "at once, out of the workers (each takes far more memory and disk)"
+translation = "истовремено, од позадинских радника (свако заузима много више меморије и диска)"
 
 [messages.settings-update-check]
 source = "Check GitHub once a day for a new release"
@@ -13051,6 +13193,134 @@ translation = "Величина као 100 GB, 512 MB или 1.5 TB; број б
 [messages.size-invalid]
 source = "A size like 100 GB, 512 MB or 1.5 TB"
 translation = "Величина као 100 GB, 512 MB или 1.5 TB"
+
+[messages.song-add]
+source = "Add"
+translation = "Додај"
+
+[messages.song-change-failed]
+source = "The song couldn't be changed: { $error }"
+translation = "Није могуће променити песму: { $error }"
+
+[messages.song-edit]
+source = "Edit parts"
+translation = "Уреди делове"
+
+[messages.song-field-layer]
+source = "Layer"
+translation = "Слој"
+
+[messages.song-field-number]
+source = "Number"
+translation = "Број"
+
+[messages.song-field-section]
+source = "Section"
+translation = "Одељак"
+
+[messages.song-field-version]
+source = "Version"
+translation = "Верзија"
+
+[messages.song-keep-looping]
+source = "Keep looping"
+translation = "Понављај петљу"
+
+[messages.song-layer-placeholder]
+source = "e.g. drums"
+translation = "нпр. бубњеви"
+
+[messages.song-made]
+source = "{ $name } is one song now"
+translation = "{ $name }: сада једна песма"
+
+[messages.song-maybe]
+source = "May belong to this song"
+translation = "Можда припада овој песми"
+
+[messages.song-maybe-note]
+source = "The names match, but the recordings don't clearly sound the same."
+translation = "Називи се поклапају, али снимци не звуче јасно исто."
+
+[messages.song-maybe-with]
+source = "May be one song with"
+translation = "Можда је једна песма са"
+
+[messages.song-next]
+source = "Next: { $part }"
+translation = "Следеће: { $part }"
+
+[messages.song-next-title]
+source = "Moves on when this pass of the loop ends"
+translation = "Прелази даље када се заврши овај пролаз петље"
+
+[messages.song-original]
+source = "Original"
+translation = "Оригинал"
+
+[messages.song-part-of]
+source = "Part of"
+translation = "Део песме"
+
+[messages.song-parts]
+source = "Parts"
+translation = "Делови"
+
+[messages.song-section-ending]
+source = "Ending"
+translation = "Завршетак"
+
+[messages.song-section-intro]
+source = "Intro"
+translation = "Увод"
+
+[messages.song-section-loop]
+source = "Loop"
+translation = "Петља"
+
+[messages.song-section-outro]
+source = "Outro"
+translation = "Аутро"
+
+[messages.song-section-part]
+source = "Part"
+translation = "Део"
+
+[messages.song-section-stinger]
+source = "Stinger"
+translation = "Стингер"
+
+[messages.song-section-transition]
+source = "Transition"
+translation = "Прелаз"
+
+[messages.song-section-whole]
+source = "Whole song"
+translation = "Цела песма"
+
+[messages.song-take-out]
+source = "Take { $name } out of the song"
+translation = "Извади { $name } из песме"
+
+[messages.song-taken-out]
+source = "{ $name } is on its own again"
+translation = "{ $name }: поново засебно"
+
+[messages.song-turn-down]
+source = "Leave out"
+translation = "Изостави"
+
+[messages.song-ungroup]
+source = "Ungroup"
+translation = "Разгрупиши"
+
+[messages.song-ungrouped]
+source = "{ $name } is separate sounds again"
+translation = "{ $name }: поново засебни звукови"
+
+[messages.song-version-placeholder]
+source = "e.g. instrumental"
+translation = "нпр. инструментал"
 
 [messages.sprite-all-frames]
 source = "All frames"
@@ -14535,6 +14805,10 @@ translation = "Још сличних као { $name }"
 [messages.tile-more-like-this]
 source = "More like this"
 translation = "Још сличних"
+
+[messages.tile-parts]
+source = "{ $count } parts"
+translation = "Делова: { $count }"
 
 [messages.tile-pause]
 source = "Pause { $name }"

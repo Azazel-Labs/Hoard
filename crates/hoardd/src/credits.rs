@@ -133,6 +133,10 @@ fn license(name: &str) -> Option<License> {
         "fabstandardlicense" | "fabstandard" => {
             l(FAB_STANDARD, Some("https://www.fab.com/eula"), Attribution::No, None)
         }
+        // What Unreal Marketplace packs were sold under before Fab.
+        "uemarketplacelicense" | "uemarketplace" | "unrealmarketplacelicense" => {
+            l("UE Marketplace License", None, Attribution::Unknown, Some("Read the license it was bought under."))
+        }
         _ => None,
     }
 }

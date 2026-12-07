@@ -7,6 +7,7 @@ import { t } from '../i18n'
 /** The server options typed into a field, saved when it's left (or on Enter). */
 export interface Opts {
   workers: number
+  unreal_workers: number
   max_upload_mb: number
   max_expand_mb: number
   conversion_cache_mb: number

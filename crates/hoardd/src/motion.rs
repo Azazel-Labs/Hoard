@@ -314,7 +314,8 @@ async fn make(state: &AppState, t: &Todo, motion: bool, fps: u32) -> Result<()> 
     // The character its skeleton plays on now, even when it moves none of that one's bones and is drawn on its own
     // mesh: a change of character is what draws it again (`drawn_on_another`). Empty for none.
     let drawn_on = crate::animations::body_id(state, t.id.clone()).await?.unwrap_or_default();
-    let work = state.cfg.tmp_dir().join(format!("motion-{}", uuid::Uuid::now_v7()));
+    let scratch = state.cfg.scratch("motion-")?;
+    let work = scratch.path().to_owned();
     let result = async {
         let clip = fetch(state, &t.id, &work.join("clip")).await?;
         let local = match &body {
@@ -386,7 +387,7 @@ async fn make(state: &AppState, t: &Todo, motion: bool, fps: u32) -> Result<()> 
         Ok(())
     }
     .await;
-    tokio::fs::remove_dir_all(&work).await.ok();
+    drop(scratch);
     result
 }
 

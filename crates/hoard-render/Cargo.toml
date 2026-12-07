@@ -13,7 +13,8 @@ workspace = true
 [dependencies]
 anyhow.workspace = true
 wgpu = "30"
-gltf = { version = "1.4", features = ["utils", "import", "extensions", "KHR_materials_emissive_strength", "KHR_materials_transmission", "KHR_texture_transform"] }
+gltf = { version = "1.4", features = ["utils", "import", "extensions", "extras", "KHR_materials_emissive_strength", "KHR_materials_transmission", "KHR_texture_transform"] }
+serde.workspace = true
 serde_json.workspace = true
 base64 = "0.22"
 glam = { version = "0.34", features = ["bytemuck"] }

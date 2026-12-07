@@ -16,6 +16,11 @@
 //! its thumbnail and the 3D viewer draw it with. The `.mat` goes behind the material as its source file, and a
 //! set found by name that shares a map with it gives way to it.
 //!
+//! A set of textures converted from Unreal packages is drawn as Unreal reads them: sRGB or not, its normal map DirectX
+//! style, and cut out or see-through where the Unreal materials using its color map are. Textures not named as a set are one
+//! when an Unreal material is wired to them (see [`unreal`]). A model exported from Unreal wears them, each slot drawn
+//! the way the Unreal material in it draws them.
+//!
 //! A Wavefront material (`newmtl` in an OBJ's `.mtl`) with a color and no maps (as SketchUp exports them) is one too, a
 //! swatch, worn by the OBJs whose `.mtl` defines it; the same name and color in several `.mtl` files of a folder is
 //! one material. The `.mtl` itself is drawn as its materials side by side.
@@ -25,6 +30,7 @@
 mod engines;
 mod models;
 mod names;
+mod unreal;
 
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 
@@ -38,7 +44,11 @@ use crate::tagger::{self, TagSet};
 use crate::{AppState, db, links};
 use engines::{draw_mtls, mtl_materials, prefer_engines, unity_materials};
 pub(crate) use models::fetch_model;
-use models::{dress_models, link_models, mark_owned, read_material_names, recolor_stls, redraw_glass};
+pub(crate) use models::{Outfit, outfit};
+use models::{
+    Slotted, dress_models, link_models, link_unreal_slots, mark_owned, read_material_names, recolor_stls, redraw_glass,
+    unreal_slots,
+};
 pub(crate) use names::{ALL_ROLES, Role, parse_map};
 use names::{Candidate, Found, dir_of, find, role_of_word};
 
@@ -61,6 +71,12 @@ struct Texture {
     hash: String,
     thumb: Option<String>,
     size_px: Option<u32>,
+    alpha: bool,
+    /// The Unreal package it was converted from, and which way Unreal reads it as a normal map.
+    package: Option<String>,
+    unreal_normal: Option<Role>,
+    /// Whether Unreal reads it as sRGB.
+    srgb: Option<bool>,
 }
 
 /// What the store's JSON files of the pack say each texture is (see [`Candidate::listed`]).
@@ -130,6 +146,8 @@ fn detect_turned(state: &AppState, rt: &Handle, conn: &mut Connection, pack_id: 
         Ok(assets) => tracing::info!(pack = pack_id, assets, "assets in several formats found"),
         Err(e) => tracing::warn!(pack = pack_id, error = %format!("{e:#}"), "could not find assets in several formats"),
     }
+    // After the formats, so a song has each recording once.
+    crate::songs::detect_logged(state, rt, conn, pack_id);
     // Before dressing, which then redraws the dressed ones among them.
     if let Err(e) = redraw_glass(state, rt, conn, pack_id) {
         tracing::warn!(pack = pack_id, error = %format!("{e:#}"), "could not redraw thumbnails of models with glass");
@@ -183,6 +201,11 @@ fn descriptor(
             "hash": textures[*i].hash,
         })).collect::<Vec<_>>(),
     });
+    for (n, (i, ..)) in f.maps.iter().enumerate() {
+        if let Some(srgb) = textures[*i].srgb {
+            descriptor["maps"][n]["srgb"] = serde_json::json!(srgb);
+        }
+    }
     if let Some(size) = physical_size {
         descriptor["physical_size_m"] = serde_json::json!(size);
     }
@@ -198,6 +221,17 @@ fn descriptor(
     descriptor
 }
 
+/// The pack's `.material` assets by path: the ID, the descriptor's hash, whether it has a thumbnail, and whether Hoard
+/// made it.
+fn existing_materials(conn: &Connection, pack_id: &str) -> Result<HashMap<String, (String, String, bool, bool)>> {
+    let mut stmt = conn.prepare(&format!(
+        "SELECT a.path, a.id, a.blob_hash, a.thumb_hash IS NOT NULL, {IS_MATERIAL} FROM assets a WHERE a.pack_id = ?1
+           AND a.ext = 'material'"
+    ))?;
+    let rows = stmt.query_map([pack_id], |r| Ok((r.get(0)?, (r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?))))?;
+    Ok(rows.collect::<rusqlite::Result<_>>()?)
+}
+
 /// The materials in a pack's textures, made into assets, and the models that use them linked.
 fn find_materials(state: &AppState, rt: &Handle, conn: &mut Connection, pack_id: &str) -> Result<usize> {
     crate::issues::clear(
@@ -211,12 +245,13 @@ fn find_materials(state: &AppState, rt: &Handle, conn: &mut Connection, pack_id:
     let candidates: Vec<Candidate<'_>> = textures
         .iter()
         .zip(&listed)
-        .map(|(t, l)| Candidate { path: &t.path, size_px: t.size_px, listed: *l })
+        .map(|(t, l)| Candidate { path: &t.path, size_px: t.size_px, listed: *l, unreal_normal: t.unreal_normal })
         .collect();
     let mut found = find(&candidates);
     name_from_sidecars(&sidecars, &mut found);
+    let wears = unreal::add_looks(state, rt, conn, pack_id, &textures, &mut found)?;
     let unity = unity_materials(state, rt, conn, pack_id, &textures)?;
-    if !unity.is_empty()
+    if (!unity.is_empty() || !wears.is_empty())
         && let Err(e) = read_material_names(state, rt, conn, pack_id)
     {
         tracing::warn!(pack = pack_id, error = %format!("{e:#}"), "could not read models' material names");
@@ -225,14 +260,9 @@ fn find_materials(state: &AppState, rt: &Handle, conn: &mut Connection, pack_id:
     if let Err(e) = draw_mtls(state, rt, conn, pack_id, &textures) {
         tracing::warn!(pack = pack_id, error = %format!("{e:#}"), "could not draw MTL files");
     }
-    let existing: HashMap<String, (String, String, bool, bool)> = {
-        let mut stmt = conn.prepare(&format!(
-            "SELECT a.path, a.id, a.blob_hash, a.thumb_hash IS NOT NULL, {IS_MATERIAL} FROM assets a WHERE a.pack_id = ?1
-               AND a.ext = 'material'"
-        ))?;
-        stmt.query_map([pack_id], |r| Ok((r.get(0)?, (r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?))))?
-            .collect::<rusqlite::Result<_>>()?
-    };
+    // Matched before anything is written.
+    let slotted = unreal_slots(conn, pack_id, &wears)?;
+    let existing = existing_materials(conn, pack_id)?;
 
     // Files and thumbnails first, outside any transaction.
     let mut made = Vec::new();
@@ -279,6 +309,7 @@ fn find_materials(state: &AppState, rt: &Handle, conn: &mut Connection, pack_id:
     // A big pack has thousands: in slices, so nobody else waits seconds to write meanwhile.
     let mut slices = db::Slices::new(conn, "materials::mod::find_materials");
     let mut kept = HashSet::new();
+    let mut ids: HashMap<&str, String> = HashMap::new();
     // Its statements are cached, as they run for each material and compiling the ones on the assets table costs more
     // than running them.
     for m in &made {
@@ -286,6 +317,7 @@ fn find_materials(state: &AppState, rt: &Handle, conn: &mut Connection, pack_id:
         let f = &m.found;
         let id = existing.get(&f.path).map_or_else(|| uuid::Uuid::now_v7().to_string(), |(id, ..)| id.clone());
         kept.insert(id.clone());
+        ids.insert(&f.path, id.clone());
         for b in [Some(&m.descriptor), m.thumb.as_ref()].into_iter().flatten() {
             tx.prepare_cached(
                 "INSERT INTO blobs (hash, size, created_at) VALUES (?1, ?2, ?3) ON CONFLICT (hash) DO NOTHING",
@@ -317,6 +349,11 @@ fn find_materials(state: &AppState, rt: &Handle, conn: &mut Connection, pack_id:
             m.thumb.as_ref().map(|t| t.hash.clone()),
             now,
         ])?;
+        // Drawn anew, so its turning sphere is too, when next asked for.
+        if m.thumb.is_some() {
+            tx.prepare_cached("DELETE FROM derivatives WHERE asset_id = ?1 AND kind LIKE 'as:turntable-sphere.%'")?
+                .execute([&id])?;
+        }
         // A reviewed asset keeps the rule tags it was reviewed with.
         tx.prepare_cached(
             "DELETE FROM asset_tags WHERE asset_id = ?1 AND (source = 'meta' OR source = 'rule' AND NOT EXISTS
@@ -349,7 +386,7 @@ fn find_materials(state: &AppState, rt: &Handle, conn: &mut Connection, pack_id:
             slices.tx()?.execute("DELETE FROM assets WHERE id = ?1", [id])?;
         }
     }
-    tie_up(&mut slices, pack_id, &were_maps)?;
+    tie_up(&mut slices, pack_id, &were_maps, &slotted, &ids)?;
     slices.commit()?;
     links::assign_families(conn, pack_id)?;
     Ok(made.len())
@@ -359,17 +396,28 @@ fn find_materials(state: &AppState, rt: &Handle, conn: &mut Connection, pack_id:
 fn pack_textures(conn: &Connection, pack_id: &str) -> Result<Vec<Texture>> {
     let mut stmt = conn.prepare(
         "SELECT a.id, a.path, a.blob_hash, a.thumb_hash,
-                MAX(COALESCE(json_extract(a.meta, '$.width'), 0), COALESCE(json_extract(a.meta, '$.height'), 0))
-         FROM assets a WHERE a.pack_id = ?1 AND a.kind = 'texture' ORDER BY a.path",
+                MAX(COALESCE(json_extract(a.meta, '$.width'), 0), COALESCE(json_extract(a.meta, '$.height'), 0)),
+                COALESCE(json_extract(a.meta, '$.alpha'), 0), o.path, json_extract(a.meta, '$.ue_flip_green'),
+                json_extract(a.meta, '$.ue_srgb')
+         FROM assets a LEFT JOIN asset_origin o ON o.asset_id = a.id AND o.class = 'Texture2D'
+         WHERE a.pack_id = ?1 AND a.kind = 'texture' ORDER BY a.path",
     )?;
     let textures = stmt
         .query_map([pack_id], |r| {
+            let package: Option<String> = r.get(6)?;
+            // Unreal's normal maps are DirectX style, unless it's told to turn their green over.
+            let flipped = r.get::<_, Option<bool>>(7)?.unwrap_or(false);
+            let unreal_normal = package.as_ref().map(|_| if flipped { Role::Normal } else { Role::NormalDx });
             Ok(Texture {
                 id: r.get(0)?,
                 path: r.get(1)?,
                 hash: r.get(2)?,
                 thumb: r.get(3)?,
                 size_px: r.get::<_, Option<i64>>(4)?.and_then(|n| u32::try_from(n).ok()).filter(|&n| n > 0),
+                alpha: r.get(5)?,
+                package,
+                unreal_normal,
+                srgb: r.get(8)?,
             })
         })?
         .collect::<rusqlite::Result<_>>()?;
@@ -403,11 +451,19 @@ fn link_source(tx: &Connection, id: &str, f: &Found) -> Result<()> {
 
 /// Once a pack's materials are in: name their maps, put the materials on the models, and group the pack's files.
 /// Each step is its own transaction.
-fn tie_up(slices: &mut db::Slices<'_>, pack_id: &str, were_maps: &[(String, String)]) -> Result<()> {
+fn tie_up(
+    slices: &mut db::Slices<'_>,
+    pack_id: &str,
+    were_maps: &[(String, String)],
+    slotted: &Slotted,
+    ids: &HashMap<&str, String>,
+) -> Result<()> {
     slices.turn()?;
     crate::naming::rename_maps(slices.tx()?, pack_id, were_maps)?;
     slices.turn()?;
-    link_models(slices.tx()?, pack_id)?;
+    link_models(slices.tx()?, pack_id, slotted)?;
+    slices.turn()?;
+    link_unreal_slots(slices, pack_id, slotted, ids)?;
     slices.turn()?;
     mark_owned(slices.tx()?, pack_id)?;
     Ok(())
@@ -492,7 +548,7 @@ fn material_tags(tx: &Connection, textures: &[Texture], f: &Found) -> Result<Tag
     Ok(tags)
 }
 
-/// Shade a sphere from the maps' thumbnails. None when there's nothing to shade it with.
+/// Shade a sphere from the maps (see [`reads_whole`]). None when there's nothing to shade it with.
 fn render_thumb(state: &AppState, rt: &Handle, textures: &[Texture], f: &Found) -> Result<Option<Vec<u8>>> {
     sphere(state, rt, textures, f, crate::analyze::thumb_size())?
         .map(|img| crate::analyze::thumb_bytes(&img, false))
@@ -514,16 +570,53 @@ fn sphere(
         if by_role.contains_key(role) {
             continue;
         }
-        let Some(hash) = &textures[*i].thumb else { continue };
+        let t = &textures[*i];
+        let Some(thumb) = &t.thumb else { continue };
+        let ext = t.path.rsplit('.').next().unwrap_or_default();
+        let hash = if reads_whole(*role, ext, t.size_px) { &t.hash } else { thumb };
         let bytes = rt.block_on(state.blobs.read_all(hash))?;
         match image::load_from_memory(&bytes) {
             Ok(img) => {
-                by_role.insert(*role, img.to_rgba8());
+                by_role.insert(*role, as_read(img.to_rgba8(), *role, textures[*i].srgb));
             }
             Err(e) => tracing::debug!(map = %textures[*i].path, error = %e, "unreadable map thumbnail"),
         }
     }
     Ok(sphere_maps(by_role, f.look.as_ref()).map(|maps| render_sphere(&maps, size)))
+}
+
+/// The size a map read whole is drawn at: about a pixel of it for each the sphere is worked out at.
+const DETAIL_PX: u32 = 512;
+/// The same for a map on a model, which shows more of it at once: as big as the renderer takes one.
+const MODEL_PX: u32 = 1024;
+
+/// Whether a sphere is drawn from a map's own file rather than its thumbnail, which is too small for fine detail (a
+/// weave, a carving, the grain of wood): the color and normal maps are, as that's where it shows. The other maps do well
+/// enough by their thumbnails, as does one so big that it's slow to read.
+pub(crate) fn reads_whole(role: Role, ext: &str, px: Option<u32>) -> bool {
+    matches!(role, Role::BaseColor | Role::Normal | Role::NormalDx)
+        && px.is_some_and(|px| px <= 4096)
+        && ["png", "jpg", "jpeg"].iter().any(|e| ext.eq_ignore_ascii_case(e))
+}
+
+/// A map as [`hoard_render::sphere`] takes one of its role (color as sRGB, the rest linear), where the engine it came
+/// from reads it the other way. Normal maps are never sRGB.
+fn as_read(img: image::RgbaImage, role: Role, srgb: Option<bool>) -> image::RgbaImage {
+    as_read_at(img, role, srgb, DETAIL_PX)
+}
+
+/// [`as_read`], at most `most` pixels across.
+fn as_read_at(mut img: image::RgbaImage, role: Role, srgb: Option<bool>, most: u32) -> image::RgbaImage {
+    let (w, h) = img.dimensions();
+    if w.max(h) > most {
+        let to = |v: u32| (v * most / w.max(h)).max(1);
+        img = image::imageops::resize(&img, to(w), to(h), image::imageops::FilterType::Triangle);
+    }
+    let color = matches!(role, Role::BaseColor | Role::Emissive);
+    if let Some(srgb) = srgb.filter(|s| *s != color && !matches!(role, Role::Normal | Role::NormalDx)) {
+        hoard_render::sphere::recode(&mut img, !srgb);
+    }
+    img
 }
 
 /// The maps a sphere is shaded with: the first image of each role, and how an engine's material says to draw them.
@@ -540,17 +633,31 @@ fn sphere_maps(
         base_color: l.base_color,
         metallic: l.metallic,
         roughness: l.roughness,
+        roughness_scale: l.roughness_scale.unwrap_or(1.0),
+        specular: l.specular.unwrap_or(0.5),
+        subsurface: l.subsurface,
+        subsurface_opacity: l.subsurface_opacity.unwrap_or(1.0),
         emissive: l.emissive,
         alpha: match l.alpha_mode.as_deref() {
             Some("mask") => Alpha::Mask(l.alpha_cutoff.unwrap_or(0.5)),
             Some("blend") => Alpha::Blend,
             _ => Alpha::Opaque,
         },
+        double_sided: l.double_sided.unwrap_or(false),
         uv_scale: l.uv_scale.unwrap_or([1.0, 1.0]),
         uv_offset: l.uv_offset.unwrap_or([0.0, 0.0]),
         normal_scale: l.normal_scale.unwrap_or(1.0),
         occlusion_strength: l.occlusion_strength.unwrap_or(1.0),
     });
+    // Repeated, a map is drawn smaller: shrunk by as much, its detail evens out instead of flickering.
+    for img in by_role.values_mut() {
+        let (w, h) = img.dimensions();
+        let to = |v: u32, times: f32| ((v as f32 / times.abs().max(1.0)).round() as u32).clamp(1, v.max(1));
+        let (nw, nh) = (to(w, factors.uv_scale[0]), to(h, factors.uv_scale[1]));
+        if (nw, nh) != (w, h) {
+            *img = image::imageops::resize(img, nw, nh, image::imageops::FilterType::Triangle);
+        }
+    }
     let mut take = |r: Role| by_role.remove(&r);
     let (normal, normal_dx) = match take(Role::Normal) {
         Some(n) => (Some(n), false),
@@ -596,7 +703,7 @@ fn info(conn: &Connection, id: &str) -> Result<Option<MaterialInfo>> {
     let displacement = meta["displacement"].as_f64().map(|d| d as f32);
     let mut stmt = conn.prepare_cached(
         "SELECT a.id, a.name, a.path, a.ext, m.role, m.resolution, json_extract(a.meta, '$.width'),
-                json_extract(a.meta, '$.height'), a.thumb_hash IS NOT NULL, b.size
+                json_extract(a.meta, '$.height'), a.thumb_hash IS NOT NULL, b.size, json_extract(a.meta, '$.ue_srgb')
          FROM material_maps m JOIN assets a ON a.id = m.texture_id JOIN blobs b ON b.hash = a.blob_hash
          WHERE m.material_id = ?1",
     )?;
@@ -613,6 +720,7 @@ fn info(conn: &Connection, id: &str) -> Result<Option<MaterialInfo>> {
                 height: r.get::<_, Option<i64>>(7)?.and_then(|n| u32::try_from(n).ok()),
                 has_thumb: r.get(8)?,
                 size: r.get::<_, i64>(9)? as u64,
+                srgb: r.get(10)?,
             })
         })?
         .collect::<rusqlite::Result<_>>()?;
@@ -631,6 +739,7 @@ fn info(conn: &Connection, id: &str) -> Result<Option<MaterialInfo>> {
         displacement,
         look,
         slots: Vec::new(),
+        slot_looks: BTreeMap::new(),
     }))
 }
 
@@ -654,12 +763,21 @@ pub(crate) fn attach(conn: &Connection, asset: &mut hoard_core::Asset) -> Result
              WHERE l.from_id = ?1 AND l.rel = 'material' AND {IS_MATERIAL}
          ) LIMIT 16"
     ))?;
-    let ids: Vec<String> = stmt.query_map([&asset.id], |r| r.get(0))?.collect::<rusqlite::Result<_>>()?;
+    let mut ids: Vec<String> = stmt.query_map([&asset.id], |r| r.get(0))?.collect::<rusqlite::Result<_>>()?;
     let slots: BTreeMap<String, String> =
         asset.meta.get("material_slots").and_then(|s| serde_json::from_value(s.clone()).ok()).unwrap_or_default();
+    let looks: BTreeMap<String, MaterialLook> =
+        asset.meta.get("slot_looks").and_then(|s| serde_json::from_value(s.clone()).ok()).unwrap_or_default();
+    // However many slots it has, each is drawn.
+    for id in slots.values() {
+        if !ids.contains(id) {
+            ids.push(id.clone());
+        }
+    }
     for id in ids {
         if let Some(mut m) = info(conn, &id)? {
             m.slots = slots.iter().filter(|(_, mat)| **mat == id).map(|(slot, _)| slot.clone()).collect();
+            m.slot_looks = m.slots.iter().filter_map(|s| Some((s.clone(), looks.get(s)?.clone()))).collect();
             asset.materials.push(m);
         }
     }
@@ -688,21 +806,21 @@ pub(crate) fn run_job(state: &AppState, rt: &Handle, pack_id: &str) -> Result<()
 }
 
 /// A material's sphere turning once, as a WebP sheet (see [`hoard_render::sphere::render_sphere_turntable`]), from
-/// its maps' thumbnails, as its own thumbnail is drawn. `maps` are each map's role and thumbnail bytes, largest
-/// first. None when there's nothing to shade it with.
+/// its maps, as its own thumbnail is drawn (see [`reads_whole`]). `maps` are each map's role, image and whether its
+/// engine reads it as sRGB, largest first. None when there's nothing to shade it with.
 pub(crate) fn turntable_sheet(
-    maps: &[(String, Vec<u8>)],
+    maps: &[(String, Vec<u8>, Option<bool>)],
     look: Option<&MaterialLook>,
     cell: u32,
 ) -> Result<Option<Vec<u8>>> {
     let mut by_role: HashMap<Role, image::RgbaImage> = HashMap::new();
-    for (role, bytes) in maps {
+    for (role, bytes, srgb) in maps {
         let Some(role) = Role::parse(role) else { continue };
         if by_role.contains_key(&role) {
             continue;
         }
         if let Ok(img) = image::load_from_memory(bytes) {
-            by_role.insert(role, img.to_rgba8());
+            by_role.insert(role, as_read(img.to_rgba8(), role, *srgb));
         }
     }
     let Some(maps) = sphere_maps(by_role, look) else { return Ok(None) };
@@ -714,6 +832,35 @@ pub(crate) fn turntable_sheet(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn detail_comes_from_the_maps_that_have_it() {
+        assert!(reads_whole(Role::BaseColor, "png", Some(2048)) && reads_whole(Role::NormalDx, "JPG", Some(4096)));
+        assert!(!reads_whole(Role::Roughness, "png", Some(2048)), "its thumbnail will do");
+        assert!(!reads_whole(Role::Normal, "png", Some(8192)), "slow to read");
+        assert!(!reads_whole(Role::Normal, "exr", Some(2048)) && !reads_whole(Role::Normal, "png", None));
+        let wide = as_read(image::RgbaImage::new(2048, 1024), Role::Normal, None);
+        assert_eq!(wide.dimensions(), (DETAIL_PX, DETAIL_PX / 2));
+    }
+
+    #[test]
+    fn maps_are_read_as_their_engine_reads_them() {
+        let read = |role, srgb| {
+            as_read(image::RgbaImage::from_pixel(1, 1, image::Rgba([188, 188, 188, 255])), role, srgb).get_pixel(0, 0)
+                [0]
+        };
+        assert_eq!(read(Role::Roughness, Some(true)), 128, "roughness saved as sRGB is darker");
+        assert_eq!(read(Role::BaseColor, Some(false)), 223, "a color used as it is looks brighter");
+        for (role, srgb) in [
+            (Role::Roughness, Some(false)),
+            (Role::Roughness, None),
+            (Role::BaseColor, Some(true)),
+            (Role::BaseColor, None),
+            (Role::NormalDx, Some(true)),
+        ] {
+            assert_eq!(read(role, srgb), 188, "{role:?} {srgb:?}");
+        }
+    }
 
     #[test]
     fn titles_from_json_beside_the_maps() {

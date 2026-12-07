@@ -28,6 +28,7 @@ ones too, and bytes count a file again in each pack it's in.
 | `HUM_A_SOUND` | Hum It | Find a sound by making the noise into your microphone |
 | `TEMPO_OR_KEY` | In Tune | Find music by its tempo or key |
 | `COLLECTION` | Curator | Make a collection |
+| `UNIT` | Assembled | Make a unit: a character or prop and the assets that make it up |
 | `FAVORITE` | Favorite | Mark an asset as a favorite |
 | `SAVED_SEARCH` | Remembered | Save a search |
 | `EDIT_ASSET` | Labeler | Edit an asset's tags, name or details |

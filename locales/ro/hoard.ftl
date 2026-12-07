@@ -48,6 +48,11 @@ error-selection-size = dați între 1 și { $max } ID-uri de resurse
 error-collection-needs-name = o colecție are nevoie de un nume
 error-collection-exists = există deja o colecție numită { $name }
 error-collection-empty = colecția { $name } este goală
+error-unit-not-found = entitatea { $id } nu a fost găsită
+error-unit-gone = entitatea respectivă nu mai există
+error-unit-needs-name = o entitate are nevoie de un nume
+error-unit-exists = există deja o entitate numită { $name }
+error-unit-main-taken = { $name } are deja o resursă principală ({ $asset }): dați-i mai întâi alt rol
 error-conversion-failed = conversia în { $format } nu a reușit: { $reason }
 error-max-size = max trebuie să fie o putere a lui doi între 64 și 16384
 error-replace-ext = ext trebuie să fie o extensie scurtă de fișier
@@ -430,6 +435,7 @@ server-job-hear = Se învață cum sună sunetele
 server-job-materials = Se caută materialele din { $pack }
 server-job-read-files = Se citesc fișierele din { $pack }
 server-job-measure = Se măsoară modelele din { $pack }
+server-job-placement = Se calculează cum stau modelele
 server-job-store-lookup = Se caută o pagină de magazin
 server-maintenance-backup = Copie de rezervă a bazei de date
 server-maintenance-backup-blurb = O copie consecventă a bazei de date (pachete, etichete, note, colecții și Setări) în dosarul de copii de rezervă de lângă ea. Fișierele bibliotecii nu sunt incluse: ele nu se mai schimbă după ce sunt stocate, așa că orice sincronizare de fișiere le salvează.
@@ -590,6 +596,20 @@ app-collection-removed =
        *[other] S-au eliminat { $count } de resurse din { $name }
     }
 app-collection-remove-failed = Nu s-a putut elimina din colecție: { $error }
+app-unit-added =
+    { $count ->
+        [one] S-a adăugat { $count } resursă în { $name }
+        [few] S-au adăugat { $count } resurse în { $name }
+       *[other] S-au adăugat { $count } de resurse în { $name }
+    }
+app-unit-removed = Scoase din { $name }: { $count }
+app-unit-made =
+    { $count ->
+        [one] S-a creat entitatea { $name } din { $count } resursă
+        [few] S-a creat entitatea { $name } din { $count } resurse
+       *[other] S-a creat entitatea { $name } din { $count } de resurse
+    }
+app-unit-show = Afișați
 app-ns-subject = Subiect
 app-ns-style = Stil
 app-ns-theme = Temă
@@ -700,6 +720,7 @@ app-archived-one = S-a arhivat { $name }
 app-open-failed = Resursa nu a putut fi deschisă: { $error }
 app-unnamed-pack = pachet
 app-unnamed-collection = colecție
+app-unnamed-unit = entitate
 app-unnamed-asset = resursă
 app-home-version = Hoard { $version } — înapoi la bibliotecă
 app-home = Înapoi la bibliotecă
@@ -767,6 +788,8 @@ app-projects = Proiecte
 app-project-synced = Sincronizat { $when }
 app-project-synced-by = Sincronizat { $when } de { $who }
 app-collections = Colecții
+app-units = Entități
+app-units-title = Personaje și recuzită, fiecare cu resursele care îl alcătuiesc
 app-no-filters = Niciun filtru pentru această căutare.
 app-kind = Tip
 app-facets-more = încă { $count }
@@ -863,6 +886,9 @@ app-bulk-tag-add = Adăugați
 app-bulk-tag-remove-title = Scoateți această etichetă de pe fiecare resursă selectată
 app-bulk-tag-remove = Eliminați
 app-remove-from-collection = Eliminați din { $name }
+app-make-unit = Creați o entitate din selecție
+app-make-unit-title = O entitate numită după primul model ales, care devine resursa ei principală; restul intră după tip
+app-remove-from-unit = Scoateți din { $name }
 app-unfavorite = Scoateți din favorite
 app-favorite = Adăugați la favorite
 app-select-all = Selectați toate ({ $count })
@@ -939,6 +965,7 @@ palette-news-keywords = noutăți nou nouă schimbări funcții versiune văzute
 palette-group-kinds = Tipuri
 palette-group-packs = Pachete
 palette-group-collections = Colecții
+palette-group-units = Entități
 palette-group-projects = Proiecte
 palette-group-saved = Căutări salvate
 palette-group-assets = Resurse
@@ -1101,6 +1128,47 @@ collections-find-label = Găsiți sau creați o colecție
 collections-find-placeholder = Găsiți sau denumiți o colecție nouă
 collections-create = Creați
 collections-empty = Încă nicio colecție. Tastați un nume pentru a crea una.
+units-add = Adăugați în entitate
+units-menu = Entități
+units-role-label = Ca
+units-skin-label = Ce skin sau variantă
+units-skin-placeholder = Etichetă (roșu, iarnă…)
+units-find-label = Găsiți sau denumiți o entitate
+units-find-placeholder = Găsiți sau denumiți o entitate nouă
+units-create = Creați
+units-empty = Încă nicio entitate. Tastați un nume pentru a crea una.
+unit-role-main = Principală
+unit-role-look = Aspect
+unit-role-rig = Rig
+unit-role-animation = Animație
+unit-role-part = Piesă
+unit-role-skin = Skin
+unit-role-variant = Variantă
+unit-role-sound = Sunet
+unit-role-extra = Extra
+unit-load-failed = Entitatea nu a putut fi încărcată: { $error }
+unit-change-failed = Entitatea nu a putut fi modificată: { $error }
+unit-member-removed = { $asset } a fost scoasă din { $name }
+unit-member-remove = Scoateți { $asset } din { $name }
+unit-member-archived = În arhivă: exclusă din căutări până la restaurare
+unit-rename-label = Numele entității
+unit-rename = Redenumiți
+unit-delete = Ștergeți entitatea
+unit-delete-title = Ștergeți entitatea { $name }?
+unit-delete-body =
+    { $count ->
+        [one] Resursa ei rămâne în bibliotecă.
+        [few] Cele { $count } resurse ale ei rămân în bibliotecă.
+       *[other] Cele { $count } de resurse ale ei rămân în bibliotecă.
+    }
+unit-deleted = Entitatea { $name } a fost ștearsă
+unit-count =
+    { $count ->
+        [one] { $count } resursă
+        [few] { $count } resurse
+       *[other] { $count } de resurse
+    }
+unit-empty = Încă nimic în această entitate. Adăugați resurse din detaliile lor, fiecare cu rolul ei.
 
 ## FolderPicker.vue
 
@@ -1722,6 +1790,7 @@ asset-as-converting = Se convertește…
 asset-as-converting-percent = Se convertește… { $percent }%
 asset-as-queued = În așteptare…
 asset-download = Descărcați
+asset-download-heading = Descărcare
 asset-as-label = Descărcați ca
 asset-as-toggle = Alte moduri de descărcare
 asset-as-original = { $format } (formatul original)
@@ -1886,6 +1955,10 @@ history-tag-added = Etichetă adăugată: { $tag }
 history-tag-removed = Etichetă eliminată: { $tag }
 history-tag-kept = Etichetă sugerată păstrată: { $tag }
 history-tag-changed = Etichetă modificată: { $tag }
+history-unit-joined = Adăugată în { $unit } ca { $role }
+history-unit-left = Scoasă din { $unit } (era { $role })
+history-unit-role = În { $unit }: { $from } → { $to }
+history-unit-gone = o entitate ștearsă
 history-reviewed = Marcat ca verificat
 history-unreviewed = Marcat ca neverificat
 # One change to a field. $field is its name (Name, Category, Rating…), $from and $to what it was and became.
@@ -1945,6 +2018,8 @@ measured-material-stone = Piatră
 measured-material-concrete = Beton
 measured-material-fabric = Țesătură
 measured-material-paper = Hârtie
+measured-material-plant = Plante
+measured-material-produce = Fructe și legume
 measured-material-rubber = Cauciuc
 measured-material-leather = Piele
 measured-weight-after-views = Se calculează după ce vederile măsurate sunt desenate
@@ -2042,6 +2117,11 @@ asset-collections = Colecții
 asset-collection-remove = Eliminați din { $name }
 asset-collection-add-another = Adăugați în alta
 asset-collection-add = Adăugați în colecție
+asset-units = Entități
+asset-unit-add = Adăugați în entitate
+asset-unit-add-another = Adăugați în alta
+asset-unit-make = Creați o entitate din aceasta
+asset-unit-remove = Scoateți-o din { $name }
 asset-used-in = Folosit în
 asset-used-in-title = Afișați ce conține { $name }
 asset-used-in-synced = sincronizat { $when }
@@ -4336,3 +4416,61 @@ news-model-fronts-title = Vezi modelele din față
 news-model-fronts-body = Un buton deasupra bibliotecii arată fiecare model din partea setată ca față, așa că cel întors greșit iese în evidență.
 news-hoardignore-title = Lasă fișiere în afara unui pachet
 news-hoardignore-body = Pune un fișier .hoardignore în dosarul unui pachet, scris ca un .gitignore, iar Hoard lasă în afara bibliotecii fișierele pe care le enumeră. Ele rămân unde sunt.
+observations-heading = Aflat în timpul folosirii
+observations-what = Ce au aflat agenții și oamenii folosind această resursă, păstrat pentru următorul. Cât de sigur e fiecare lucru reiese din câți au spus același lucru.
+observations-everywhere = peste tot
+observations-agree =
+    { $count ->
+        [one] { $count } a spus asta
+       *[other] { $count } au spus asta
+    }
+observations-disagree =
+    { $count ->
+        [one] { $count } a spus altceva
+       *[other] { $count } au spus altceva
+    }
+observations-others = s-a mai spus: { $values }
+observations-all =
+    { $count ->
+        [one] { $count } observație
+       *[other] Toate cele { $count } observații
+    }
+observations-retract = Retrage
+observations-retract-title = Retrage-o: rămâne în listă, marcată ca retrasă, și nu mai intră în ce se știe
+observations-retracted = retrasă
+observations-promote = Fă din asta un câmp
+observations-promote-title = Setează câmpul „{ $key }” al resursei la această valoare
+observations-promoted = { $key } este acum { $value }
+observations-load-failed = Nu s-a putut încărca ce s-a aflat: { $error }
+observations-failed = Nu s-a putut modifica: { $error }
+observations-evidence = Dovadă:
+error-observation-key = O observație are nevoie de o cheie, cum ar fi „pivot” sau „clearance_m”.
+error-observation-value = O observație are nevoie de o valoare de cel mult { $most } caractere ca JSON.
+error-observation-not-found = Această resursă nu are observația { $id }.
+news-observations-title = Agenții țin minte ce învață
+news-observations-body = Când un agent află ceva folosind o resursă (unde e pivotul, cât spațiu îi trebuie, că trebuie să stea lângă un perete), îl poate nota prin MCP, iar următorul agent îl vede împreună cu resursa. Pagina fiecărei resurse le arată la „Aflat în timpul folosirii”.
+placement-heading = Amplasare
+placement-what = Pe ce stă și ce se poate pune pe el, dedus din forma sa pentru agenții care compun scene. Ei îl corectează și notează cât spațiu îi trebuie, ca observații.
+placement-working = Se calculează…
+placement-failed = Nu s-a putut calcula cum stă: { $error }
+placement-footprint = Amprentă la sol
+placement-contact = puncte de contact cu podeaua: { $count }
+placement-pivot = originea sa este la { $height } deasupra celui mai jos punct
+placement-clearance = Spațiu necesar
+placement-side-front = față
+placement-side-back = spate
+placement-side-left = stânga
+placement-side-right = dreapta
+placement-side-top = deasupra
+placement-surfaces = Suprafețe care pot ține lucruri
+placement-surface-size = { $width } × { $depth }
+placement-surface-height = la { $height } înălțime
+placement-clear-above = { $height } liber deasupra
+placement-open-above = liberă deasupra
+placement-not-usable = nu poate ține nimic
+placement-corrected = corectată
+placement-none = Niciun loc plat orientat în sus.
+news-placement-title = Pe ce stă un model și ce stă pe el
+news-placement-body = Hoard calculează amprenta la sol a unui model și locurile plate care ar putea ține lucruri mai mici (înălțimea, dimensiunea utilă și spațiul de deasupra) pentru agenții care compun scene, prin MCP cu get_placement și pe pagina modelului la Amplasare. Agenții îl corectează și notează cât spațiu îi trebuie unui model, ca observații.
+news-download-fold-title = Butoanele de descărcare vin la final și se pot restrânge
+news-download-fold-body = În detaliile unui element, butoanele de descărcare sunt acum la sfârșitul listei, după tot restul, și se restrâng până la titlul lor. Acest browser ține minte dacă le-ai lăsat restrânse.

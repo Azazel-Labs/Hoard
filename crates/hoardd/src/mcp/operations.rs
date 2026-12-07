@@ -410,6 +410,22 @@ mod tests {
     }
 
     #[test]
+    fn units_are_found_and_changing_them_needs_an_editor() {
+        let found = find(Role::Edit, &json!({ "words": "put assets in a unit" }));
+        assert!(found["operations"].as_array().unwrap().iter().any(|o| o["name"] == "change_unit_assets"), "{found:#}");
+        let units = find(Role::Edit, &json!({ "group": "units" }));
+        let names: Vec<&str> =
+            units["operations"].as_array().unwrap().iter().filter_map(|o| o["name"].as_str()).collect();
+        for op in ["list_units", "get_unit", "create_unit", "change_unit", "delete_unit", "change_unit_assets"] {
+            assert!(names.contains(&op), "{op} in {units:#}");
+        }
+        let view = |name| lookup(Role::View, &json!({ "name": name }));
+        assert!(view("get_unit").is_ok());
+        assert!(view("create_unit").is_err());
+        assert!(view("change_unit_assets").is_err());
+    }
+
+    #[test]
     fn what_a_sign_in_cant_call_isnt_offered() {
         let names = |role| offered(role).map(|d| d.name).collect::<Vec<_>>();
         assert!(names(Role::View).contains(&"get_tag_tree"));

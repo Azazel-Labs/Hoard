@@ -36,7 +36,8 @@ impl Actor {
 
 /// One change in an asset's history. `field` is a column (`name`, `category`, `description`, `license`,
 /// `source_url`, `rating`, `reviewed`), `tag:<tag>` (old and new are its source then, `ai:0.83` with a confidence
-/// under 1, or nothing where it didn't have it) or `field:<name>` for a field of the library's own.
+/// under 1, or nothing where it didn't have it), `field:<name>` for a field of the library's own or `unit:<id>` (old
+/// and new are its role in that unit then, `skin|red` with a label, or nothing where it wasn't in it).
 #[derive(Debug, Clone, Serialize, schemars::JsonSchema)]
 pub(crate) struct Change {
     pub id: i64,
@@ -94,6 +95,10 @@ pub(crate) fn apply(tx: &Connection, id: &str, patch: &AssetPatch, actor: &Actor
         if !key.is_empty() {
             log.set_field(id, &key, Some(clip(value, TEXT_MAX)).filter(|v| !v.is_empty()).as_deref())?;
         }
+    }
+    // A field correcting its placement changes what a search by surface finds.
+    if patch.fields.keys().any(|k| k.trim().starts_with(crate::api::placement::PREFIX)) {
+        crate::api::placement::refresh_rows(tx, id)?;
     }
 
     // Shared across the family: the category, description, license, source and tags.
@@ -167,6 +172,10 @@ pub(crate) fn revert(tx: &Connection, asset_id: &str, change_id: i64, actor: &Ac
         log.set_tag(asset_id, tag, old.as_deref())?;
     } else if let Some(key) = field.strip_prefix("field:") {
         log.set_field(asset_id, key, old.as_deref())?;
+    } else if let Some(unit) = field.strip_prefix("unit:") {
+        // Gone back to the role it had, unless the unit's gone, or its main member is now another asset.
+        let to = old.as_deref().and_then(super::units::parse_member_state);
+        super::set_member(tx, unit, asset_id, to.as_ref().map(|(r, l)| (*r, l.as_deref())), actor)?;
     } else if field == "reviewed" {
         log.set_reviewed(asset_id, old.is_some())?;
     } else if COLUMNS.iter().any(|(c, _)| *c == field) {

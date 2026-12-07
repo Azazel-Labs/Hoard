@@ -9,6 +9,8 @@ export type Named = { id: string; name: string }
 
 export const filters = reactive({
   q: '', kind: '', tags: [] as string[], pack: null as Named | null, collection: null as Named | null, sort: '',
+  /** Only the members of this unit. */
+  unit: null as Named | null,
   /** With a pack: the folder of it being browsed (`''` its top), as if it were still on disk; null for everything. */
   folder: null as string | null,
   /** Only your favorites. */
@@ -38,12 +40,12 @@ export const NO_MUSIC = { bpmMin: '', bpmMax: '', key: '' } as const
 
 /** Anything narrowing the library at all. */
 export const hasFilters = computed(
-  () => !!(filters.q || filters.kind || filters.tags.length || filters.pack || filters.collection || filters.similar || filters.color || filters.imitation || filters.favorites || filters.project || filters.reviewed || filters.ratingMin ||
+  () => !!(filters.q || filters.kind || filters.tags.length || filters.pack || filters.collection || filters.unit || filters.similar || filters.color || filters.imitation || filters.favorites || filters.project || filters.reviewed || filters.ratingMin ||
     filters.bpmMin !== '' || filters.bpmMax !== '' || filters.key),
 )
 /** Back to the whole library (the order chosen stays). */
 export function clearFilters() {
-  Object.assign(filters, { q: '', kind: '', tags: [], pack: null, folder: null, collection: null, favorites: false, project: '', reviewed: '', ratingMin: 0, similar: null, color: '', imitation: '', ...NO_MUSIC })
+  Object.assign(filters, { q: '', kind: '', tags: [], pack: null, folder: null, collection: null, unit: null, favorites: false, project: '', reviewed: '', ratingMin: 0, similar: null, color: '', imitation: '', ...NO_MUSIC })
 }
 
 /** How a noise made into the microphone travels as `imitation` (its shape, as the server measured it). */
@@ -59,6 +61,7 @@ export const filterSources = [
   () => filters.pack?.id,
   () => filters.folder,
   () => filters.collection?.id,
+  () => filters.unit?.id,
   () => filters.similar?.id,
   () => filters.color,
   () => filters.imitation,
@@ -76,7 +79,7 @@ export const filterSources = [
 export function filterPlace(): string {
   return [
     filters.kind, filters.tags.join(','), filters.sort, filters.pack?.id, filters.folder, filters.collection?.id,
-    filters.similar?.id, filters.color, filters.imitation, filters.favorites, filters.project, filters.reviewed,
+    filters.unit?.id, filters.similar?.id, filters.color, filters.imitation, filters.favorites, filters.project, filters.reviewed,
     filters.ratingMin, filters.bpmMin, filters.bpmMax, filters.key, filters.mixKeys,
   ].join('|')
 }
@@ -93,6 +96,8 @@ export function readFilters(search: string) {
   filters.folder = pack ? u.get('folder') : null
   const col = u.get('collection')
   filters.collection = col ? { id: col, name: u.get('collection_name') ?? t('app-unnamed-collection') } : null
+  const unit = u.get('unit')
+  filters.unit = unit ? { id: unit, name: u.get('unit_name') ?? t('app-unnamed-unit') } : null
   const like = u.get('similar')
   filters.similar = like ? { id: like, name: u.get('similar_name') ?? t('app-unnamed-asset') } : null
   const color = u.get('color') ?? ''
@@ -126,6 +131,10 @@ export function filterQuery(): string {
   if (filters.collection) {
     u.set('collection', filters.collection.id)
     u.set('collection_name', filters.collection.name)
+  }
+  if (filters.unit) {
+    u.set('unit', filters.unit.id)
+    u.set('unit_name', filters.unit.name)
   }
   if (filters.similar) {
     u.set('similar', filters.similar.id)

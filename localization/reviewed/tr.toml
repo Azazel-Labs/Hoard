@@ -1176,6 +1176,14 @@ translation = "Kütüphane"
 source = "Loading more"
 translation = "Daha fazlası yükleniyor"
 
+[messages.app-make-unit]
+source = "Make a unit from selection"
+translation = "Seçimden nesne oluştur"
+
+[messages.app-make-unit-title]
+source = "A unit named after the first model picked, which is its main asset; the rest go in by kind"
+translation = "Adını seçilen ilk modelden alan bir nesne; o model ana varlığı olur, kalanlar türlerine göre eklenir"
+
 [messages.app-more]
 source = "More"
 translation = "Daha fazla"
@@ -1407,6 +1415,10 @@ translation = """
 [messages.app-remove-from-collection]
 source = "Remove from { $name }"
 translation = "{ $name } koleksiyonundan çıkar"
+
+[messages.app-remove-from-unit]
+source = "Take out of { $name }"
+translation = "{ $name } nesnesinden çıkar"
 
 [messages.app-rename-search]
 source = "Rename"
@@ -1764,6 +1776,46 @@ translation = "Geri al"
 source = "Unfavorite"
 translation = "Favorilerden çıkar"
 
+[messages.app-unit-added]
+source = """
+Added { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    } to { $name }"""
+translation = """
+{ $count ->
+        [one] { $count } varlık
+       *[other] { $count } varlık
+    } şuraya eklendi: { $name }"""
+
+[messages.app-unit-made]
+source = """
+Made the unit { $name } of { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    }"""
+translation = """
+{ $name } nesnesi { $count ->
+        [one] { $count } varlıktan
+       *[other] { $count } varlıktan
+    } oluşturuldu"""
+
+[messages.app-unit-removed]
+source = "Took { $count } out of { $name }"
+translation = "{ $count } öğe şuradan çıkarıldı: { $name }"
+
+[messages.app-unit-show]
+source = "Show"
+translation = "Göster"
+
+[messages.app-units]
+source = "Units"
+translation = "Nesneler"
+
+[messages.app-units-title]
+source = "Characters and props, each with the assets that make it up"
+translation = "Karakterler ve sahne eşyaları, her biri kendisini oluşturan varlıklarla"
+
 [messages.app-unnamed-asset]
 source = "asset"
 translation = "varlık"
@@ -1775,6 +1827,10 @@ translation = "koleksiyon"
 [messages.app-unnamed-pack]
 source = "pack"
 translation = "paket"
+
+[messages.app-unnamed-unit]
+source = "unit"
+translation = "nesne"
 
 [messages.app-unreachable]
 source = "Couldn't reach the server: { $error }"
@@ -2294,6 +2350,10 @@ translation = "Ayrıntılar"
 [messages.asset-download]
 source = "Download"
 translation = "İndir"
+
+[messages.asset-download-heading]
+source = "Download"
+translation = "İndirme"
 
 [messages.asset-download-linked]
 source = """
@@ -3274,6 +3334,26 @@ translation = "Paket olarak tutuldu: { $reason }."
 [messages.asset-undo]
 source = "Undo"
 translation = "Geri al"
+
+[messages.asset-unit-add]
+source = "Add to unit"
+translation = "Nesneye ekle"
+
+[messages.asset-unit-add-another]
+source = "Add to another"
+translation = "Başka birine ekle"
+
+[messages.asset-unit-make]
+source = "Make a unit from this"
+translation = "Bundan nesne oluştur"
+
+[messages.asset-unit-remove]
+source = "Take it out of { $name }"
+translation = "{ $name } nesnesinden çıkar"
+
+[messages.asset-units]
+source = "Units"
+translation = "Nesneler"
 
 [messages.asset-unreal-converted]
 source = "Converted from Unreal"
@@ -4897,6 +4977,18 @@ translation = "sağlayıcının kullanıcı bilgisi adresine ulaşılamadı"
 source = "Say which claim holds the person's name"
 translation = "Kişinin adını hangi claim’in tuttuğunu belirtin"
 
+[messages.error-observation-key]
+source = "An observation needs a key, such as “pivot” or “clearance_m”."
+translation = "Bir gözlemin “pivot” ya da “clearance_m” gibi bir anahtarı olmalı."
+
+[messages.error-observation-not-found]
+source = "There’s no observation { $id } on this asset."
+translation = "Bu varlıkta { $id } gözlemi yok."
+
+[messages.error-observation-value]
+source = "An observation needs a value, at most { $most } characters as JSON."
+translation = "Bir gözlemin JSON olarak en fazla { $most } karakterlik bir değeri olmalı."
+
 [messages.error-only-images-resize]
 source = "only images can be resized"
 translation = "yalnızca görseller yeniden boyutlandırılabilir"
@@ -5208,6 +5300,26 @@ translation = "Çok fazla yanlış deneme: { $seconds } saniye bekleyin"
 [messages.error-tool-setting]
 source = "{ $tool }: choose off, automatic, or give a path"
 translation = "{ $tool }: kapalı ya da otomatik seçin veya bir yol verin"
+
+[messages.error-unit-exists]
+source = "there's already a unit called { $name }"
+translation = "{ $name } adlı bir nesne zaten var"
+
+[messages.error-unit-gone]
+source = "that unit no longer exists"
+translation = "o nesne artık yok"
+
+[messages.error-unit-main-taken]
+source = "{ $name } already has a main asset ({ $asset }): give that one another role first"
+translation = "{ $name } nesnesinin zaten bir ana varlığı var ({ $asset }): önce ona başka bir rol verin"
+
+[messages.error-unit-needs-name]
+source = "a unit needs a name"
+translation = "bir nesnenin adı olmalı"
+
+[messages.error-unit-not-found]
+source = "unit { $id } not found"
+translation = "nesne bulunamadı: { $id }"
 
 [messages.error-unknown-kind]
 source = "unknown asset kind { $kind }"
@@ -5959,6 +6071,22 @@ translation = "Önerilen { $tag } etiketi korundu"
 [messages.history-tag-removed]
 source = "Took off { $tag }"
 translation = "{ $tag } etiketi kaldırıldı"
+
+[messages.history-unit-gone]
+source = "a deleted unit"
+translation = "silinmiş bir nesne"
+
+[messages.history-unit-joined]
+source = "Added to { $unit } as { $role }"
+translation = "{ $unit } nesnesine { $role } olarak eklendi"
+
+[messages.history-unit-left]
+source = "Taken out of { $unit } (was { $role })"
+translation = "{ $unit } nesnesinden çıkarıldı (rolü: { $role })"
+
+[messages.history-unit-role]
+source = "In { $unit }: { $from } → { $to }"
+translation = "{ $unit } içinde: { $from } → { $to }"
 
 [messages.history-unreviewed]
 source = "Marked not reviewed"
@@ -7636,9 +7764,17 @@ translation = "Metal"
 source = "Paper"
 translation = "Kâğıt"
 
+[messages.measured-material-plant]
+source = "Plants"
+translation = "Bitki"
+
 [messages.measured-material-plastic]
 source = "Plastic"
 translation = "Plastik"
+
+[messages.measured-material-produce]
+source = "Fruit and vegetables"
+translation = "Meyve ve sebze"
 
 [messages.measured-material-rubber]
 source = "Rubber"
@@ -8247,6 +8383,14 @@ translation = """
 source = "Close"
 translation = "Kapat"
 
+[messages.news-download-fold-body]
+source = "In an asset’s details, the download buttons now sit at the end of the list, after everything else, and fold down to their heading. This browser remembers whether you left them folded."
+translation = "Bir varlığın ayrıntılarında indirme düğmeleri artık her şeyden sonra, listenin sonunda yer alıyor ve başlıklarına kadar katlanabiliyor. Bu tarayıcı onları katlı bırakıp bırakmadığınızı hatırlar."
+
+[messages.news-download-fold-title]
+source = "The download buttons come last and fold away"
+translation = "İndirme düğmeleri en sonda ve katlanabiliyor"
+
 [messages.news-experiments-body]
 source = "Settings › Experimental lists features still being worked on, each off until you turn it on in your browser. First up: far copies in the mesh explorer."
 translation = "Ayarlar › Deneysel, hâlâ üzerinde çalışılan özellikleri listeler; her biri siz tarayıcınızda açana kadar kapalıdır. İlki: örgü gezgininde uzak kopyalar."
@@ -8387,6 +8531,14 @@ translation = "Animasyonlarda hareket izleri"
 source = "Nothing new to find right now."
 translation = "Şu an keşfedilecek yeni bir şey yok."
 
+[messages.news-observations-body]
+source = "When an agent finds something out using an asset (where its pivot is, how much room it needs, that it must stand against a wall), it can write it down over MCP, and the next agent sees it with the asset. Each asset’s page lists them under “Learned while using it”."
+translation = "Bir ajan bir varlığı kullanırken bir şey öğrendiğinde (pivotunun nerede olduğu, ne kadar yer kapladığı, duvara dayanması gerektiği), bunu MCP üzerinden yazabilir ve bir sonraki ajan bunu varlıkla birlikte görür. Her varlığın sayfası bunları “Kullanırken öğrenilenler” altında listeler."
+
+[messages.news-observations-title]
+source = "Agents remember what they learn"
+translation = "Ajanlar öğrendiklerini hatırlar"
+
 [messages.news-pack-cards-body]
 source = "The packs page shows each pack as a card with a big cover and a bar of what it holds, kind by kind. A pack shows its status only while it isn’t ready, and the filters fit on one row, behind Filters on a phone."
 translation = "Paketler sayfası her paketi büyük bir kapak ve içeriğini tür tür gösteren bir çubukla kart olarak gösterir. Bir paket durumunu yalnızca hazır değilken gösterir ve filtreler tek satıra sığar; telefonda Filtreler düğmesinin arkasındadır."
@@ -8414,6 +8566,14 @@ translation = """
         [one] Hoard’da yeni
        *[other] Burada { $count } yenilik var
     }"""
+
+[messages.news-placement-body]
+source = "Hoard works out a model’s footprint and the flat places that could hold smaller things (their height, usable size and the room above) for agents laying out scenes, over MCP with get_placement and on a model’s page under Placement. Agents correct it, and write down how much room a model needs, as observations."
+translation = "Hoard, sahne kuran ajanlar için bir modelin taban alanını ve daha küçük şeylerin konabileceği düz yerleri (yüksekliklerini, kullanılabilir boyutlarını ve üstlerindeki boşluğu) hesaplar: MCP üzerinden get_placement ile ve modelin sayfasında Yerleşim altında. Ajanlar bunu düzeltir ve bir modelin ne kadar yer gerektirdiğini gözlem olarak yazar."
+
+[messages.news-placement-title]
+source = "What a model stands on, and what stands on it"
+translation = "Bir model neyin üstünde durur, üstünde ne durur"
 
 [messages.news-point-out]
 source = "Point out new things again"
@@ -8604,6 +8764,94 @@ Paket ekleme → Fab altında Epic hesabını bağlayın. Otomatik mod Linux dü
 [messages.news-unreal-epic-install-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
+
+[messages.observations-agree]
+source = """
+{ $count ->
+        [one] { $count } said this
+       *[other] { $count } said this
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } bunu söyledi
+       *[other] { $count } bunu söyledi
+    }"""
+
+[messages.observations-all]
+source = """
+{ $count ->
+        [one] { $count } observation
+       *[other] All { $count } observations
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } gözlem
+       *[other] Tüm { $count } gözlem
+    }"""
+
+[messages.observations-disagree]
+source = """
+{ $count ->
+        [one] { $count } said otherwise
+       *[other] { $count } said otherwise
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } başka söyledi
+       *[other] { $count } başka söyledi
+    }"""
+
+[messages.observations-everywhere]
+source = "everywhere"
+translation = "her yerde"
+
+[messages.observations-evidence]
+source = "Evidence:"
+translation = "Kanıt:"
+
+[messages.observations-failed]
+source = "Couldn’t change it: { $error }"
+translation = "Değiştirilemedi: { $error }"
+
+[messages.observations-heading]
+source = "Learned while using it"
+translation = "Kullanırken öğrenilenler"
+
+[messages.observations-load-failed]
+source = "Couldn’t load what was learned: { $error }"
+translation = "Öğrenilenler yüklenemedi: { $error }"
+
+[messages.observations-others]
+source = "also said: { $values }"
+translation = "ayrıca söylenen: { $values }"
+
+[messages.observations-promote]
+source = "Make it a field"
+translation = "Alan yap"
+
+[messages.observations-promote-title]
+source = "Set the asset’s own “{ $key }” field to this"
+translation = "Varlığın kendi “{ $key }” alanını buna ayarla"
+
+[messages.observations-promoted]
+source = "{ $key } is now { $value }"
+translation = "{ $key } artık { $value }"
+
+[messages.observations-retract]
+source = "Retract"
+translation = "Geri çek"
+
+[messages.observations-retract-title]
+source = "Take it back: it stays listed, marked retracted, and is left out of what’s known"
+translation = "Geri al: listede geri çekildi olarak işaretli kalır ve bilinenlere katılmaz"
+
+[messages.observations-retracted]
+source = "retracted"
+translation = "geri çekildi"
+
+[messages.observations-what]
+source = "What agents and people found out using this asset, kept for the next one. How sure each is comes from how many said the same."
+translation = "Ajanların ve insanların bu varlığı kullanırken öğrendikleri, bir sonraki için saklanır. Her birinin ne kadar kesin olduğu, kaçının aynı şeyi söylediğinden anlaşılır."
 
 [messages.pack-cover-next]
 source = "Next picture"
@@ -9439,6 +9687,10 @@ translation = "Kayıtlı aramalar"
 source = "Theme"
 translation = "Tema"
 
+[messages.palette-group-units]
+source = "Units"
+translation = "Nesneler"
+
 [messages.palette-hide-supporting]
 source = "Hide supporting files"
 translation = "Yardımcı dosyaları gizle"
@@ -9598,6 +9850,90 @@ translation = "görünüm renk appearance color"
 [messages.palette-title]
 source = "Command palette"
 translation = "Komut paleti"
+
+[messages.placement-clear-above]
+source = "{ $height } clear above"
+translation = "üstünde { $height } boşluk"
+
+[messages.placement-clearance]
+source = "Room needed"
+translation = "Gereken yer"
+
+[messages.placement-contact]
+source = "places touching the floor: { $count }"
+translation = "zemine değen yerler: { $count }"
+
+[messages.placement-corrected]
+source = "corrected"
+translation = "düzeltildi"
+
+[messages.placement-failed]
+source = "Couldn’t work out where it stands: { $error }"
+translation = "Nasıl durduğu hesaplanamadı: { $error }"
+
+[messages.placement-footprint]
+source = "Footprint"
+translation = "Taban alanı"
+
+[messages.placement-heading]
+source = "Placement"
+translation = "Yerleşim"
+
+[messages.placement-none]
+source = "No flat place facing up."
+translation = "Yukarı bakan düz bir yer yok."
+
+[messages.placement-not-usable]
+source = "can’t hold anything"
+translation = "hiçbir şey taşıyamaz"
+
+[messages.placement-open-above]
+source = "open above"
+translation = "üstü açık"
+
+[messages.placement-pivot]
+source = "its origin is { $height } above its lowest point"
+translation = "orijini en alçak noktasının { $height } üstünde"
+
+[messages.placement-side-back]
+source = "back"
+translation = "arka"
+
+[messages.placement-side-front]
+source = "front"
+translation = "ön"
+
+[messages.placement-side-left]
+source = "left"
+translation = "sol"
+
+[messages.placement-side-right]
+source = "right"
+translation = "sağ"
+
+[messages.placement-side-top]
+source = "above"
+translation = "üst"
+
+[messages.placement-surface-height]
+source = "{ $height } up"
+translation = "{ $height } yükseklikte"
+
+[messages.placement-surface-size]
+source = "{ $width } × { $depth }"
+translation = "{ $width } × { $depth }"
+
+[messages.placement-surfaces]
+source = "Surfaces that could hold things"
+translation = "Üstüne bir şey konabilen yüzeyler"
+
+[messages.placement-what]
+source = "Where it stands and what can stand on it, worked out from its shape for agents laying out scenes. They correct it, and write down how much room it needs, as observations."
+translation = "Nasıl durduğu ve üstüne ne konabileceği, sahne kuran ajanlar için şeklinden hesaplanır. Ajanlar bunu düzeltir ve ne kadar yer gerektiğini gözlem olarak yazar."
+
+[messages.placement-working]
+source = "Working it out…"
+translation = "Hesaplanıyor…"
 
 [messages.profiler]
 source = "Profiler"
@@ -10170,6 +10506,10 @@ translation = "Malzemeler aranıyor: { $pack }"
 [messages.server-job-measure]
 source = "Measuring the models in { $pack }"
 translation = "Modeller ölçülüyor: { $pack }"
+
+[messages.server-job-placement]
+source = "Working out where models stand"
+translation = "Modellerin nasıl durduğu hesaplanıyor"
 
 [messages.server-job-read-files]
 source = "Reading the files of { $pack }"
@@ -13878,6 +14218,146 @@ translation = "Geri al"
 [messages.ui-yesterday]
 source = "yesterday"
 translation = "dün"
+
+[messages.unit-change-failed]
+source = "Couldn't change the unit: { $error }"
+translation = "Nesne değiştirilemedi: { $error }"
+
+[messages.unit-count]
+source = """
+{ $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } varlık
+       *[other] { $count } varlık
+    }"""
+
+[messages.unit-delete]
+source = "Delete unit"
+translation = "Nesneyi sil"
+
+[messages.unit-delete-body]
+source = """
+{ $count ->
+        [one] Its asset stays in the library.
+       *[other] Its { $count } assets stay in the library.
+    }"""
+translation = """
+{ $count ->
+        [one] Varlığı kütüphanede kalır.
+       *[other] { $count } varlığı kütüphanede kalır.
+    }"""
+
+[messages.unit-delete-title]
+source = "Delete the unit { $name }?"
+translation = "{ $name } nesnesi silinsin mi?"
+
+[messages.unit-deleted]
+source = "Deleted the unit { $name }"
+translation = "{ $name } nesnesi silindi"
+
+[messages.unit-empty]
+source = "Nothing in this unit yet. Add assets to it from their details, each with its role."
+translation = "Bu nesnede henüz bir şey yok. Varlıkları ayrıntılar bölümünden, her birini kendi rolüyle ekleyin."
+
+[messages.unit-load-failed]
+source = "Couldn't load the unit: { $error }"
+translation = "Nesne yüklenemedi: { $error }"
+
+[messages.unit-member-archived]
+source = "In the archive: left out of searches until it's restored"
+translation = "Arşivde: geri yüklenene kadar aramalarda görünmez"
+
+[messages.unit-member-remove]
+source = "Take { $asset } out of { $name }"
+translation = "{ $asset } varlığını { $name } nesnesinden çıkar"
+
+[messages.unit-member-removed]
+source = "Took { $asset } out of { $name }"
+translation = "{ $asset } şuradan çıkarıldı: { $name }"
+
+[messages.unit-rename]
+source = "Rename"
+translation = "Yeniden adlandır"
+
+[messages.unit-rename-label]
+source = "Unit name"
+translation = "Nesne adı"
+
+[messages.unit-role-animation]
+source = "Animation"
+translation = "Animasyon"
+
+[messages.unit-role-extra]
+source = "Extra"
+translation = "Ek"
+
+[messages.unit-role-look]
+source = "Look"
+translation = "Görünüm"
+
+[messages.unit-role-main]
+source = "Main"
+translation = "Ana"
+
+[messages.unit-role-part]
+source = "Part"
+translation = "Parça"
+
+[messages.unit-role-rig]
+source = "Rig"
+translation = "Rig"
+
+[messages.unit-role-skin]
+source = "Skin"
+translation = "Kaplama"
+
+[messages.unit-role-sound]
+source = "Sound"
+translation = "Ses"
+
+[messages.unit-role-variant]
+source = "Variant"
+translation = "Varyant"
+
+[messages.units-add]
+source = "Add to unit"
+translation = "Nesneye ekle"
+
+[messages.units-create]
+source = "Create"
+translation = "Oluştur"
+
+[messages.units-empty]
+source = "No units yet. Type a name to start one."
+translation = "Henüz nesne yok. Başlatmak için bir ad yazın."
+
+[messages.units-find-label]
+source = "Find or name a unit"
+translation = "Bir nesne bul ya da adlandır"
+
+[messages.units-find-placeholder]
+source = "Find or name a new unit"
+translation = "Bir nesne bulun ya da yenisine ad verin"
+
+[messages.units-menu]
+source = "Units"
+translation = "Nesneler"
+
+[messages.units-role-label]
+source = "As"
+translation = "Rolü"
+
+[messages.units-skin-label]
+source = "Which skin or variant"
+translation = "Hangi kaplama ya da varyant"
+
+[messages.units-skin-placeholder]
+source = "Label (red, winter…)"
+translation = "Etiket (kırmızı, kış…)"
 
 [messages.unreal-browser-help]
 source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."

@@ -1212,6 +1212,14 @@ translation = "Библиотека"
 source = "Loading more"
 translation = "Учитавање још"
 
+[messages.app-make-unit]
+source = "Make a unit from selection"
+translation = "Направи ентитет од избора"
+
+[messages.app-make-unit-title]
+source = "A unit named after the first model picked, which is its main asset; the rest go in by kind"
+translation = "Ентитет добија назив по првом изабраном моделу, који постаје његов главни ресурс; остали се додају по врсти"
+
 [messages.app-more]
 source = "More"
 translation = "Још"
@@ -1444,6 +1452,10 @@ translation = """
 
 [messages.app-remove-from-collection]
 source = "Remove from { $name }"
+translation = "Уклони из { $name }"
+
+[messages.app-remove-from-unit]
+source = "Take out of { $name }"
 translation = "Уклони из { $name }"
 
 [messages.app-rename-search]
@@ -1820,6 +1832,48 @@ translation = "Опозови"
 source = "Unfavorite"
 translation = "Уклони из омиљених"
 
+[messages.app-unit-added]
+source = """
+Added { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    } to { $name }"""
+translation = """
+Додато у { $name }: { $count ->
+        [one] { $count } ресурс
+        [few] { $count } ресурса
+       *[other] { $count } ресурса
+    }"""
+
+[messages.app-unit-made]
+source = """
+Made the unit { $name } of { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    }"""
+translation = """
+Направљен ентитет { $name } од { $count ->
+        [one] { $count } ресурса
+        [few] { $count } ресурса
+       *[other] { $count } ресурса
+    }"""
+
+[messages.app-unit-removed]
+source = "Took { $count } out of { $name }"
+translation = "Уклоњено из { $name }: { $count }"
+
+[messages.app-unit-show]
+source = "Show"
+translation = "Прикажи"
+
+[messages.app-units]
+source = "Units"
+translation = "Ентитети"
+
+[messages.app-units-title]
+source = "Characters and props, each with the assets that make it up"
+translation = "Ликови и реквизити, сваки са ресурсима од којих се састоји"
+
 [messages.app-unnamed-asset]
 source = "asset"
 translation = "ресурс"
@@ -1831,6 +1885,10 @@ translation = "колекција"
 [messages.app-unnamed-pack]
 source = "pack"
 translation = "пакет"
+
+[messages.app-unnamed-unit]
+source = "unit"
+translation = "ентитет"
 
 [messages.app-unreachable]
 source = "Couldn't reach the server: { $error }"
@@ -2374,6 +2432,10 @@ translation = "Детаљи"
 [messages.asset-download]
 source = "Download"
 translation = "Преузми"
+
+[messages.asset-download-heading]
+source = "Download"
+translation = "Преузимање"
 
 [messages.asset-download-linked]
 source = """
@@ -3409,6 +3471,26 @@ translation = "Задржано као пакет: { $reason }."
 [messages.asset-undo]
 source = "Undo"
 translation = "Опозови"
+
+[messages.asset-unit-add]
+source = "Add to unit"
+translation = "Додај у ентитет"
+
+[messages.asset-unit-add-another]
+source = "Add to another"
+translation = "Додај у други"
+
+[messages.asset-unit-make]
+source = "Make a unit from this"
+translation = "Направи ентитет од овога"
+
+[messages.asset-unit-remove]
+source = "Take it out of { $name }"
+translation = "Уклони из { $name }"
+
+[messages.asset-units]
+source = "Units"
+translation = "Ентитети"
 
 [messages.asset-unreal-converted]
 source = "Converted from Unreal"
@@ -5046,6 +5128,18 @@ translation = "адреса добављача за податке о корис
 source = "Say which claim holds the person's name"
 translation = "Наведите који claim садржи име особе"
 
+[messages.error-observation-key]
+source = "An observation needs a key, such as “pivot” or “clearance_m”."
+translation = "Запажању је потребан кључ, нпр. „pivot” или „clearance_m”."
+
+[messages.error-observation-not-found]
+source = "There’s no observation { $id } on this asset."
+translation = "Овај ресурс нема запажање { $id }."
+
+[messages.error-observation-value]
+source = "An observation needs a value, at most { $most } characters as JSON."
+translation = "Запажању је потребна вредност од највише { $most } знакова као JSON."
+
 [messages.error-only-images-resize]
 source = "only images can be resized"
 translation = "величина може да се мења само сликама"
@@ -5357,6 +5451,26 @@ translation = "Превише погрешних покушаја: сачека�
 [messages.error-tool-setting]
 source = "{ $tool }: choose off, automatic, or give a path"
 translation = "{ $tool }: изаберите искључено, аутоматски или наведите путању"
+
+[messages.error-unit-exists]
+source = "there's already a unit called { $name }"
+translation = "већ постоји ентитет под називом { $name }"
+
+[messages.error-unit-gone]
+source = "that unit no longer exists"
+translation = "тај ентитет више не постоји"
+
+[messages.error-unit-main-taken]
+source = "{ $name } already has a main asset ({ $asset }): give that one another role first"
+translation = "{ $name } већ има главни ресурс ({ $asset }): прво му доделите другу улогу"
+
+[messages.error-unit-needs-name]
+source = "a unit needs a name"
+translation = "ентитет мора имати назив"
+
+[messages.error-unit-not-found]
+source = "unit { $id } not found"
+translation = "ентитет { $id } није пронађен"
 
 [messages.error-unknown-kind]
 source = "unknown asset kind { $kind }"
@@ -6127,6 +6241,22 @@ translation = "Задржана предложена ознака { $tag }"
 [messages.history-tag-removed]
 source = "Took off { $tag }"
 translation = "Уклоњена ознака { $tag }"
+
+[messages.history-unit-gone]
+source = "a deleted unit"
+translation = "обрисан ентитет"
+
+[messages.history-unit-joined]
+source = "Added to { $unit } as { $role }"
+translation = "Додато у { $unit } као { $role }"
+
+[messages.history-unit-left]
+source = "Taken out of { $unit } (was { $role })"
+translation = "Уклоњено из { $unit } (било: { $role })"
+
+[messages.history-unit-role]
+source = "In { $unit }: { $from } → { $to }"
+translation = "У { $unit }: { $from } → { $to }"
 
 [messages.history-unreviewed]
 source = "Marked not reviewed"
@@ -7836,9 +7966,17 @@ translation = "Метал"
 source = "Paper"
 translation = "Папир"
 
+[messages.measured-material-plant]
+source = "Plants"
+translation = "Биљке"
+
 [messages.measured-material-plastic]
 source = "Plastic"
 translation = "Пластика"
+
+[messages.measured-material-produce]
+source = "Fruit and vegetables"
+translation = "Воће и поврће"
 
 [messages.measured-material-rubber]
 source = "Rubber"
@@ -8471,6 +8609,14 @@ translation = """
 source = "Close"
 translation = "Затвори"
 
+[messages.news-download-fold-body]
+source = "In an asset’s details, the download buttons now sit at the end of the list, after everything else, and fold down to their heading. This browser remembers whether you left them folded."
+translation = "У детаљима ресурса дугмад за преузимање сада су на крају листе, после свега осталог, и скупљају се до свог наслова. Овај прегледач памти да ли сте их оставили скупљене."
+
+[messages.news-download-fold-title]
+source = "The download buttons come last and fold away"
+translation = "Дугмад за преузимање су на крају и могу да се скупе"
+
 [messages.news-experiments-body]
 source = "Settings › Experimental lists features still being worked on, each off until you turn it on in your browser. First up: far copies in the mesh explorer."
 translation = "Подешавања › Експериментално наводи функције на којима се још ради, свака искључена док је не укључите у свом прегледачу. Прва: удаљене копије у истраживачу мрежа."
@@ -8612,6 +8758,14 @@ translation = "Трагови кретања на анимацијама"
 source = "Nothing new to find right now."
 translation = "Тренутно нема ничег новог."
 
+[messages.news-observations-body]
+source = "When an agent finds something out using an asset (where its pivot is, how much room it needs, that it must stand against a wall), it can write it down over MCP, and the next agent sees it with the asset. Each asset’s page lists them under “Learned while using it”."
+translation = "Кад агент користећи ресурс нешто сазна (где му је тачка ослонца, колико му простора треба, да мора да стоји уз зид), може то да запише преко MCP-а, а следећи агент то види уз ресурс. Страница сваког ресурса их приказује под „Сазнато током коришћења”."
+
+[messages.news-observations-title]
+source = "Agents remember what they learn"
+translation = "Агенти памте шта науче"
+
 [messages.news-pack-cards-body]
 source = "The packs page shows each pack as a card with a big cover and a bar of what it holds, kind by kind. A pack shows its status only while it isn’t ready, and the filters fit on one row, behind Filters on a phone."
 translation = "Страница пакета приказује сваки пакет као картицу са великом насловницом и траком онога што садржи, врсту по врсту. Пакет приказује стање само док није спреман, а филтери стају у један ред, на телефону иза дугмета Филтери."
@@ -8641,6 +8795,14 @@ translation = """
         [few] { $count } новине овде
        *[other] { $count } новина овде
     }"""
+
+[messages.news-placement-body]
+source = "Hoard works out a model’s footprint and the flat places that could hold smaller things (their height, usable size and the room above) for agents laying out scenes, over MCP with get_placement and on a model’s page under Placement. Agents correct it, and write down how much room a model needs, as observations."
+translation = "Hoard израчунава отисак модела и равна места која могу да држе мање ствари (њихову висину, употребљиву величину и простор изнад) за агенте који слажу сцене, преко MCP-а алатом get_placement и на страници модела под Постављање. Агенти то исправљају и записују колико простора моделу треба, као запажања."
+
+[messages.news-placement-title]
+source = "What a model stands on, and what stands on it"
+translation = "На чему модел стоји и шта стоји на њему"
 
 [messages.news-point-out]
 source = "Point out new things again"
@@ -8832,6 +8994,94 @@ translation = """
 [messages.news-unreal-epic-install-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
+
+[messages.observations-agree]
+source = """
+{ $count ->
+        [one] { $count } said this
+       *[other] { $count } said this
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } је ово рекао
+       *[other] { $count } је ово рекло
+    }"""
+
+[messages.observations-all]
+source = """
+{ $count ->
+        [one] { $count } observation
+       *[other] All { $count } observations
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } запажање
+       *[other] Сва запажања: { $count }
+    }"""
+
+[messages.observations-disagree]
+source = """
+{ $count ->
+        [one] { $count } said otherwise
+       *[other] { $count } said otherwise
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } је рекао друго
+       *[other] { $count } је рекло друго
+    }"""
+
+[messages.observations-everywhere]
+source = "everywhere"
+translation = "свуда"
+
+[messages.observations-evidence]
+source = "Evidence:"
+translation = "Доказ:"
+
+[messages.observations-failed]
+source = "Couldn’t change it: { $error }"
+translation = "Није могуће изменити: { $error }"
+
+[messages.observations-heading]
+source = "Learned while using it"
+translation = "Сазнато током коришћења"
+
+[messages.observations-load-failed]
+source = "Couldn’t load what was learned: { $error }"
+translation = "Није могуће учитати сазнато: { $error }"
+
+[messages.observations-others]
+source = "also said: { $values }"
+translation = "речено је и: { $values }"
+
+[messages.observations-promote]
+source = "Make it a field"
+translation = "Претвори у поље"
+
+[messages.observations-promote-title]
+source = "Set the asset’s own “{ $key }” field to this"
+translation = "Постави сопствено поље ресурса „{ $key }” на ово"
+
+[messages.observations-promoted]
+source = "{ $key } is now { $value }"
+translation = "{ $key } је сада { $value }"
+
+[messages.observations-retract]
+source = "Retract"
+translation = "Повуци"
+
+[messages.observations-retract-title]
+source = "Take it back: it stays listed, marked retracted, and is left out of what’s known"
+translation = "Повуци: остаје на списку, означено као повучено, и не рачуна се у оно што се зна"
+
+[messages.observations-retracted]
+source = "retracted"
+translation = "повучено"
+
+[messages.observations-what]
+source = "What agents and people found out using this asset, kept for the next one. How sure each is comes from how many said the same."
+translation = "Шта су агенти и људи сазнали користећи овај ресурс, сачувано за следећег. Колико је нешто сигурно зависи од тога колико њих је рекло исто."
 
 [messages.pack-cover-next]
 source = "Next picture"
@@ -9718,6 +9968,10 @@ translation = "Сачуване претраге"
 source = "Theme"
 translation = "Тема"
 
+[messages.palette-group-units]
+source = "Units"
+translation = "Ентитети"
+
 [messages.palette-hide-supporting]
 source = "Hide supporting files"
 translation = "Сакриј пратеће датотеке"
@@ -9877,6 +10131,90 @@ translation = "изглед боја appearance color"
 [messages.palette-title]
 source = "Command palette"
 translation = "Палета команди"
+
+[messages.placement-clear-above]
+source = "{ $height } clear above"
+translation = "{ $height } слободно изнад"
+
+[messages.placement-clearance]
+source = "Room needed"
+translation = "Потребан простор"
+
+[messages.placement-contact]
+source = "places touching the floor: { $count }"
+translation = "места додира са подом: { $count }"
+
+[messages.placement-corrected]
+source = "corrected"
+translation = "исправљено"
+
+[messages.placement-failed]
+source = "Couldn’t work out where it stands: { $error }"
+translation = "Није могуће израчунати како стоји: { $error }"
+
+[messages.placement-footprint]
+source = "Footprint"
+translation = "Отисак"
+
+[messages.placement-heading]
+source = "Placement"
+translation = "Постављање"
+
+[messages.placement-none]
+source = "No flat place facing up."
+translation = "Нема равног места окренутог нагоре."
+
+[messages.placement-not-usable]
+source = "can’t hold anything"
+translation = "не може ништа да држи"
+
+[messages.placement-open-above]
+source = "open above"
+translation = "слободно изнад"
+
+[messages.placement-pivot]
+source = "its origin is { $height } above its lowest point"
+translation = "његово исходиште је { $height } изнад најниже тачке"
+
+[messages.placement-side-back]
+source = "back"
+translation = "позади"
+
+[messages.placement-side-front]
+source = "front"
+translation = "напред"
+
+[messages.placement-side-left]
+source = "left"
+translation = "лево"
+
+[messages.placement-side-right]
+source = "right"
+translation = "десно"
+
+[messages.placement-side-top]
+source = "above"
+translation = "изнад"
+
+[messages.placement-surface-height]
+source = "{ $height } up"
+translation = "на висини { $height }"
+
+[messages.placement-surface-size]
+source = "{ $width } × { $depth }"
+translation = "{ $width } × { $depth }"
+
+[messages.placement-surfaces]
+source = "Surfaces that could hold things"
+translation = "Површине које могу да држе ствари"
+
+[messages.placement-what]
+source = "Where it stands and what can stand on it, worked out from its shape for agents laying out scenes. They correct it, and write down how much room it needs, as observations."
+translation = "На чему стоји и шта се може ставити на њега, изведено из облика за агенте који слажу сцене. Они то исправљају и записују колико му простора треба, као запажања."
+
+[messages.placement-working]
+source = "Working it out…"
+translation = "Израчунава се…"
 
 [messages.profiler]
 source = "Profiler"
@@ -10461,6 +10799,10 @@ translation = "Тражење материјала: { $pack }"
 [messages.server-job-measure]
 source = "Measuring the models in { $pack }"
 translation = "Мерење модела: { $pack }"
+
+[messages.server-job-placement]
+source = "Working out where models stand"
+translation = "Израчунава се како модели стоје"
 
 [messages.server-job-read-files]
 source = "Reading the files of { $pack }"
@@ -14263,6 +14605,148 @@ translation = "Опозови"
 [messages.ui-yesterday]
 source = "yesterday"
 translation = "јуче"
+
+[messages.unit-change-failed]
+source = "Couldn't change the unit: { $error }"
+translation = "Није могуће променити ентитет: { $error }"
+
+[messages.unit-count]
+source = """
+{ $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } ресурс
+        [few] { $count } ресурса
+       *[other] { $count } ресурса
+    }"""
+
+[messages.unit-delete]
+source = "Delete unit"
+translation = "Обриши ентитет"
+
+[messages.unit-delete-body]
+source = """
+{ $count ->
+        [one] Its asset stays in the library.
+       *[other] Its { $count } assets stay in the library.
+    }"""
+translation = """
+{ $count ->
+        [one] Његов ресурс остаје у библиотеци.
+        [few] Његова { $count } ресурса остају у библиотеци.
+       *[other] Његових { $count } ресурса остаје у библиотеци.
+    }"""
+
+[messages.unit-delete-title]
+source = "Delete the unit { $name }?"
+translation = "Обрисати ентитет { $name }?"
+
+[messages.unit-deleted]
+source = "Deleted the unit { $name }"
+translation = "Ентитет { $name } је обрисан"
+
+[messages.unit-empty]
+source = "Nothing in this unit yet. Add assets to it from their details, each with its role."
+translation = "У овом ентитету још нема ничега. Додајте ресурсе из њихових детаља, сваки са својом улогом."
+
+[messages.unit-load-failed]
+source = "Couldn't load the unit: { $error }"
+translation = "Није могуће учитати ентитет: { $error }"
+
+[messages.unit-member-archived]
+source = "In the archive: left out of searches until it's restored"
+translation = "У архиви: изостављен из претрага док се не врати"
+
+[messages.unit-member-remove]
+source = "Take { $asset } out of { $name }"
+translation = "Уклони { $asset } из { $name }"
+
+[messages.unit-member-removed]
+source = "Took { $asset } out of { $name }"
+translation = "{ $asset } је уклоњен из { $name }"
+
+[messages.unit-rename]
+source = "Rename"
+translation = "Преименуј"
+
+[messages.unit-rename-label]
+source = "Unit name"
+translation = "Назив ентитета"
+
+[messages.unit-role-animation]
+source = "Animation"
+translation = "Анимација"
+
+[messages.unit-role-extra]
+source = "Extra"
+translation = "Додатно"
+
+[messages.unit-role-look]
+source = "Look"
+translation = "Изглед"
+
+[messages.unit-role-main]
+source = "Main"
+translation = "Главни"
+
+[messages.unit-role-part]
+source = "Part"
+translation = "Део"
+
+[messages.unit-role-rig]
+source = "Rig"
+translation = "Риг"
+
+[messages.unit-role-skin]
+source = "Skin"
+translation = "Скин"
+
+[messages.unit-role-sound]
+source = "Sound"
+translation = "Звук"
+
+[messages.unit-role-variant]
+source = "Variant"
+translation = "Варијанта"
+
+[messages.units-add]
+source = "Add to unit"
+translation = "Додај у ентитет"
+
+[messages.units-create]
+source = "Create"
+translation = "Направи"
+
+[messages.units-empty]
+source = "No units yet. Type a name to start one."
+translation = "Још нема ентитета. Унесите назив да бисте започели један."
+
+[messages.units-find-label]
+source = "Find or name a unit"
+translation = "Пронађи или именуј ентитет"
+
+[messages.units-find-placeholder]
+source = "Find or name a new unit"
+translation = "Пронађите или дајте назив новом ентитету"
+
+[messages.units-menu]
+source = "Units"
+translation = "Ентитети"
+
+[messages.units-role-label]
+source = "As"
+translation = "Као"
+
+[messages.units-skin-label]
+source = "Which skin or variant"
+translation = "Који скин или варијанта"
+
+[messages.units-skin-placeholder]
+source = "Label (red, winter…)"
+translation = "Ознака (црвени, зимски…)"
 
 [messages.unreal-browser-help]
 source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."

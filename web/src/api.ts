@@ -2,10 +2,10 @@
 // types/, and come from here too.
 import { language } from './i18n'
 import type {
-  ArchiveCount, ArchiveItems, Asset, AssetKind, AssetPatch, BulkEdit, Change, Collection, ConversionPreview, ConversionRules,
+  ArchiveCount, ArchiveItems, Asset, AssetKind, AssetPatch, BulkEdit, Change, Collection, Observation, ObservationSummary, Placement, ConversionPreview, ConversionRules,
   ConversionStatus, CopyGroups, CreditsRequest, Facet, Facing, FolderListing, LibraryStats, Pack, PackContext,
   Project, ProjectUse, SavedSearch, SearchParams, SearchResult, SheetData, Stats, StoreMatches, TagInfo, TagSuggestions, ThumbSource,
-  ThumbUpload, UnrealPackStatus, UsageItems,
+  ThumbUpload, Unit, UnitRole, UnrealPackStatus, UsageItems,
 } from './types/library'
 import type {
   AccessToken, Account, AccountSource, ActivityItem, AuthConfig, AuthSettings, AuthStatus, CertCheck, ChatGptStatus,
@@ -180,6 +180,8 @@ export const api = {
     if (p.facets === false) qs.set('facets', 'false')
     if (p.hide_supporting) qs.set('hide_supporting', 'true')
     if (p.collection) qs.set('collection', p.collection)
+    if (p.unit) qs.set('unit', p.unit)
+    if (p.roles?.length) qs.set('roles', p.roles.join(','))
     if (p.project) qs.set('project', p.project)
     if (p.archived) qs.set('archived', 'true')
     if (p.similar) qs.set('similar', p.similar)
@@ -204,6 +206,16 @@ export const api = {
   /** Put back what one change changed. */
   revertChange: (id: string, change: number) =>
     post<Asset>(`/api/assets/${id}/history/${change}/revert`, {}).then(normalize),
+  /** What agents and people learned using it: each observation, the latest first (retracted ones too), and the
+   *  summary per key and scope. */
+  observations: (id: string) =>
+    request<{ summary: ObservationSummary[]; observations: Observation[] }>(`/api/assets/${id}/observations?all=true`),
+  /** Where a model stands and what can stand on it, with corrections applied (worked out now if it hasn't been). */
+  placement: (id: string) => request<Placement>(`/api/assets/${id}/placement`),
+  retractObservation: (id: string, obs: number) => post<Observation>(`/api/assets/${id}/observations/${obs}/retract`, {}),
+  /** Make an observation the asset's own field (its key's). */
+  promoteObservation: (id: string, obs: number) =>
+    post<Asset>(`/api/assets/${id}/observations/${obs}/promote`, {}).then(normalize),
   patchAsset: (id: string, patch: AssetPatch) =>
     request<Asset>(`/api/assets/${id}`, {
       method: 'PATCH',
@@ -244,6 +256,22 @@ export const api = {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(change),
     }),
+  /** Every unit, or with `asset`, the units it's in. */
+  units: (asset?: string) => request<Unit[]>(`/api/units${asset ? `?asset=${encodeURIComponent(asset)}` : ''}`),
+  /** One unit with its members. */
+  unit: (id: string) => request<Unit>(`/api/units/${encodeURIComponent(id)}`),
+  /** Make a unit, with `asset` as its main member. */
+  createUnit: (body: { name: string; kind?: string; description?: string; asset?: string }) => post<Unit>('/api/units', body),
+  updateUnit: (id: string, patch: { name?: string; kind?: string; description?: string; cover_id?: string }) =>
+    request<Unit>(`/api/units/${id}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(patch),
+    }),
+  deleteUnit: (id: string) => request<void>(`/api/units/${id}`, { method: 'DELETE', keepalive: true }),
+  /** Put assets in a unit (or change their role), or take them out; those taken out go first. */
+  unitMembers: (id: string, change: { add?: { asset: string; role: UnitRole; label?: string | null }[]; remove?: string[] }) =>
+    post<Unit>(`/api/units/${id}/assets`, change),
   unrealStatus: (packId: string) => request<UnrealPackStatus>(`/api/packs/${packId}/unreal`),
   unrealConvert: (packId: string, opts: { discard_originals: boolean; drop_unsupported: boolean }) =>
     request<void>(`/api/packs/${packId}/unreal/convert`, {

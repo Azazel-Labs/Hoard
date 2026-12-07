@@ -1238,6 +1238,14 @@ translation = "Библиотека"
 source = "Loading more"
 translation = "Загружаем ещё"
 
+[messages.app-make-unit]
+source = "Make a unit from selection"
+translation = "Создать сущность из выбранного"
+
+[messages.app-make-unit-title]
+source = "A unit named after the first model picked, which is its main asset; the rest go in by kind"
+translation = "Сущность получает название первой выбранной модели, которая становится её главным ассетом; остальные добавляются по виду"
+
 [messages.app-more]
 source = "More"
 translation = "Ещё"
@@ -1470,6 +1478,10 @@ translation = """
 
 [messages.app-remove-from-collection]
 source = "Remove from { $name }"
+translation = "Убрать из «{ $name }»"
+
+[messages.app-remove-from-unit]
+source = "Take out of { $name }"
 translation = "Убрать из «{ $name }»"
 
 [messages.app-rename-search]
@@ -1850,6 +1862,50 @@ translation = "Отменить"
 source = "Unfavorite"
 translation = "Убрать из избранного"
 
+[messages.app-unit-added]
+source = """
+Added { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    } to { $name }"""
+translation = """
+{ $count ->
+        [one] В «{ $name }» добавлен { $count } ассет
+        [few] В «{ $name }» добавлено { $count } ассета
+        [many] В «{ $name }» добавлено { $count } ассетов
+       *[other] В «{ $name }» добавлено { $count } ассета
+    }"""
+
+[messages.app-unit-made]
+source = """
+Made the unit { $name } of { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    }"""
+translation = """
+{ $count ->
+        [one] Создана сущность «{ $name }» из { $count } ассета
+        [few] Создана сущность «{ $name }» из { $count } ассетов
+        [many] Создана сущность «{ $name }» из { $count } ассетов
+       *[other] Создана сущность «{ $name }» из { $count } ассета
+    }"""
+
+[messages.app-unit-removed]
+source = "Took { $count } out of { $name }"
+translation = "Убрано из «{ $name }»: { $count }"
+
+[messages.app-unit-show]
+source = "Show"
+translation = "Показать"
+
+[messages.app-units]
+source = "Units"
+translation = "Сущности"
+
+[messages.app-units-title]
+source = "Characters and props, each with the assets that make it up"
+translation = "Персонажи и предметы, у каждого — ассеты, из которых он состоит"
+
 [messages.app-unnamed-asset]
 source = "asset"
 translation = "ассет"
@@ -1861,6 +1917,10 @@ translation = "коллекция"
 [messages.app-unnamed-pack]
 source = "pack"
 translation = "пак"
+
+[messages.app-unnamed-unit]
+source = "unit"
+translation = "сущность"
 
 [messages.app-unreachable]
 source = "Couldn't reach the server: { $error }"
@@ -2421,6 +2481,10 @@ translation = "Сведения"
 [messages.asset-download]
 source = "Download"
 translation = "Скачать"
+
+[messages.asset-download-heading]
+source = "Download"
+translation = "Скачивание"
 
 [messages.asset-download-linked]
 source = """
@@ -3469,6 +3533,26 @@ translation = "Оставлен как пакет: { $reason }."
 [messages.asset-undo]
 source = "Undo"
 translation = "Отменить"
+
+[messages.asset-unit-add]
+source = "Add to unit"
+translation = "Добавить в сущность"
+
+[messages.asset-unit-add-another]
+source = "Add to another"
+translation = "Добавить в другую"
+
+[messages.asset-unit-make]
+source = "Make a unit from this"
+translation = "Создать сущность из этого ассета"
+
+[messages.asset-unit-remove]
+source = "Take it out of { $name }"
+translation = "Убрать из «{ $name }»"
+
+[messages.asset-units]
+source = "Units"
+translation = "Сущности"
 
 [messages.asset-unreal-converted]
 source = "Converted from Unreal"
@@ -5112,6 +5196,18 @@ translation = "не удалось связаться с адресом свед
 source = "Say which claim holds the person's name"
 translation = "Укажите, в каком claim хранится имя пользователя"
 
+[messages.error-observation-key]
+source = "An observation needs a key, such as “pivot” or “clearance_m”."
+translation = "У наблюдения должен быть ключ, например «pivot» или «clearance_m»."
+
+[messages.error-observation-not-found]
+source = "There’s no observation { $id } on this asset."
+translation = "У этого ресурса нет наблюдения { $id }."
+
+[messages.error-observation-value]
+source = "An observation needs a value, at most { $most } characters as JSON."
+translation = "У наблюдения должно быть значение — не более { $most } символов в JSON."
+
 [messages.error-only-images-resize]
 source = "only images can be resized"
 translation = "менять размер можно только у изображений"
@@ -5423,6 +5519,26 @@ translation = "Слишком много неверных попыток: под
 [messages.error-tool-setting]
 source = "{ $tool }: choose off, automatic, or give a path"
 translation = "{ $tool }: выберите «выкл.», «автоматически» или укажите путь"
+
+[messages.error-unit-exists]
+source = "there's already a unit called { $name }"
+translation = "сущность «{ $name }» уже есть"
+
+[messages.error-unit-gone]
+source = "that unit no longer exists"
+translation = "этой сущности больше нет"
+
+[messages.error-unit-main-taken]
+source = "{ $name } already has a main asset ({ $asset }): give that one another role first"
+translation = "у «{ $name }» уже есть главный ассет ({ $asset }): сначала назначьте ему другую роль"
+
+[messages.error-unit-needs-name]
+source = "a unit needs a name"
+translation = "у сущности должно быть название"
+
+[messages.error-unit-not-found]
+source = "unit { $id } not found"
+translation = "сущность { $id } не найдена"
 
 [messages.error-unknown-kind]
 source = "unknown asset kind { $kind }"
@@ -6203,6 +6319,22 @@ translation = "Оставлен предложенный тег { $tag }"
 [messages.history-tag-removed]
 source = "Took off { $tag }"
 translation = "Снят тег { $tag }"
+
+[messages.history-unit-gone]
+source = "a deleted unit"
+translation = "удалённая сущность"
+
+[messages.history-unit-joined]
+source = "Added to { $unit } as { $role }"
+translation = "Добавлен в «{ $unit }» как { $role }"
+
+[messages.history-unit-left]
+source = "Taken out of { $unit } (was { $role })"
+translation = "Убран из «{ $unit }» (был: { $role })"
+
+[messages.history-unit-role]
+source = "In { $unit }: { $from } → { $to }"
+translation = "В «{ $unit }»: { $from } → { $to }"
 
 [messages.history-unreviewed]
 source = "Marked not reviewed"
@@ -7924,9 +8056,17 @@ translation = "Металл"
 source = "Paper"
 translation = "Бумага"
 
+[messages.measured-material-plant]
+source = "Plants"
+translation = "Растения"
+
 [messages.measured-material-plastic]
 source = "Plastic"
 translation = "Пластик"
+
+[messages.measured-material-produce]
+source = "Fruit and vegetables"
+translation = "Фрукты и овощи"
 
 [messages.measured-material-rubber]
 source = "Rubber"
@@ -8578,6 +8718,14 @@ translation = """
 source = "Close"
 translation = "Закрыть"
 
+[messages.news-download-fold-body]
+source = "In an asset’s details, the download buttons now sit at the end of the list, after everything else, and fold down to their heading. This browser remembers whether you left them folded."
+translation = "В сведениях о ресурсе кнопки скачивания теперь стоят в конце списка, после всего остального, и сворачиваются до заголовка. Этот браузер запоминает, оставили ли вы их свёрнутыми."
+
+[messages.news-download-fold-title]
+source = "The download buttons come last and fold away"
+translation = "Кнопки скачивания теперь в конце и сворачиваются"
+
 [messages.news-experiments-body]
 source = "Settings › Experimental lists features still being worked on, each off until you turn it on in your browser. First up: far copies in the mesh explorer."
 translation = "В разделе Настройки › Экспериментальное перечислены функции, над которыми ещё идёт работа; каждая выключена, пока вы не включите её в своём браузере. Первая: дальние копии в обозревателе мешей."
@@ -8720,6 +8868,14 @@ translation = "Траектории движения в анимациях"
 source = "Nothing new to find right now."
 translation = "Пока ничего нового."
 
+[messages.news-observations-body]
+source = "When an agent finds something out using an asset (where its pivot is, how much room it needs, that it must stand against a wall), it can write it down over MCP, and the next agent sees it with the asset. Each asset’s page lists them under “Learned while using it”."
+translation = "Когда агент, используя ресурс, что-то выясняет (где у него опорная точка, сколько нужно места, что его надо ставить к стене), он может записать это через MCP, и следующий агент увидит это вместе с ресурсом. На странице каждого ресурса они показаны в разделе «Выяснено при использовании»."
+
+[messages.news-observations-title]
+source = "Agents remember what they learn"
+translation = "Агенты помнят, что узнали"
+
 [messages.news-pack-cards-body]
 source = "The packs page shows each pack as a card with a big cover and a bar of what it holds, kind by kind. A pack shows its status only while it isn’t ready, and the filters fit on one row, behind Filters on a phone."
 translation = "Страница паков показывает каждый пак карточкой с большой обложкой и полосой содержимого по видам. Пак показывает статус, только пока он не готов, а фильтры помещаются в одну строку, на телефоне — за кнопкой «Фильтры»."
@@ -8750,6 +8906,14 @@ translation = """
         [many] Здесь { $count } новинок
        *[other] Здесь { $count } новинки
     }"""
+
+[messages.news-placement-body]
+source = "Hoard works out a model’s footprint and the flat places that could hold smaller things (their height, usable size and the room above) for agents laying out scenes, over MCP with get_placement and on a model’s page under Placement. Agents correct it, and write down how much room a model needs, as observations."
+translation = "Hoard вычисляет площадь опоры модели и ровные места, куда можно поставить вещи поменьше (их высоту, полезный размер и место над ними), для агентов, которые собирают сцены: через MCP инструментом get_placement и на странице модели в разделе «Размещение». Агенты исправляют это и записывают, сколько места нужно модели, в виде наблюдений."
+
+[messages.news-placement-title]
+source = "What a model stands on, and what stands on it"
+translation = "На чём стоит модель и что стоит на ней"
 
 [messages.news-point-out]
 source = "Point out new things again"
@@ -8942,6 +9106,94 @@ translation = """
 [messages.news-unreal-epic-install-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
+
+[messages.observations-agree]
+source = """
+{ $count ->
+        [one] { $count } said this
+       *[other] { $count } said this
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } сказал так
+       *[other] { $count } сказали так
+    }"""
+
+[messages.observations-all]
+source = """
+{ $count ->
+        [one] { $count } observation
+       *[other] All { $count } observations
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } наблюдение
+       *[other] Всего наблюдений: { $count }
+    }"""
+
+[messages.observations-disagree]
+source = """
+{ $count ->
+        [one] { $count } said otherwise
+       *[other] { $count } said otherwise
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } сказал иначе
+       *[other] { $count } сказали иначе
+    }"""
+
+[messages.observations-everywhere]
+source = "everywhere"
+translation = "везде"
+
+[messages.observations-evidence]
+source = "Evidence:"
+translation = "Подтверждение:"
+
+[messages.observations-failed]
+source = "Couldn’t change it: { $error }"
+translation = "Не удалось изменить: { $error }"
+
+[messages.observations-heading]
+source = "Learned while using it"
+translation = "Выяснено при использовании"
+
+[messages.observations-load-failed]
+source = "Couldn’t load what was learned: { $error }"
+translation = "Не удалось загрузить выясненное: { $error }"
+
+[messages.observations-others]
+source = "also said: { $values }"
+translation = "также говорили: { $values }"
+
+[messages.observations-promote]
+source = "Make it a field"
+translation = "Сделать полем"
+
+[messages.observations-promote-title]
+source = "Set the asset’s own “{ $key }” field to this"
+translation = "Записать это в собственное поле ресурса «{ $key }»"
+
+[messages.observations-promoted]
+source = "{ $key } is now { $value }"
+translation = "{ $key } теперь { $value }"
+
+[messages.observations-retract]
+source = "Retract"
+translation = "Отозвать"
+
+[messages.observations-retract-title]
+source = "Take it back: it stays listed, marked retracted, and is left out of what’s known"
+translation = "Отозвать: запись останется в списке с пометкой «отозвано» и не будет учитываться в том, что известно"
+
+[messages.observations-retracted]
+source = "retracted"
+translation = "отозвано"
+
+[messages.observations-what]
+source = "What agents and people found out using this asset, kept for the next one. How sure each is comes from how many said the same."
+translation = "Что агенты и люди выяснили, используя этот ресурс, сохранено для следующих. Насколько это надёжно, видно по тому, сколько сказали то же самое."
 
 [messages.pack-cover-next]
 source = "Next picture"
@@ -9849,6 +10101,10 @@ translation = "Сохранённые поиски"
 source = "Theme"
 translation = "Тема"
 
+[messages.palette-group-units]
+source = "Units"
+translation = "Сущности"
+
 [messages.palette-hide-supporting]
 source = "Hide supporting files"
 translation = "Скрыть вспомогательные файлы"
@@ -10008,6 +10264,90 @@ translation = "оформление цвет appearance color"
 [messages.palette-title]
 source = "Command palette"
 translation = "Палитра команд"
+
+[messages.placement-clear-above]
+source = "{ $height } clear above"
+translation = "{ $height } свободно сверху"
+
+[messages.placement-clearance]
+source = "Room needed"
+translation = "Нужное место"
+
+[messages.placement-contact]
+source = "places touching the floor: { $count }"
+translation = "точек касания пола: { $count }"
+
+[messages.placement-corrected]
+source = "corrected"
+translation = "исправлено"
+
+[messages.placement-failed]
+source = "Couldn’t work out where it stands: { $error }"
+translation = "Не удалось определить, как он стоит: { $error }"
+
+[messages.placement-footprint]
+source = "Footprint"
+translation = "Площадь опоры"
+
+[messages.placement-heading]
+source = "Placement"
+translation = "Размещение"
+
+[messages.placement-none]
+source = "No flat place facing up."
+translation = "Нет ровного места, обращённого вверх."
+
+[messages.placement-not-usable]
+source = "can’t hold anything"
+translation = "ничего не удержит"
+
+[messages.placement-open-above]
+source = "open above"
+translation = "сверху свободно"
+
+[messages.placement-pivot]
+source = "its origin is { $height } above its lowest point"
+translation = "его начало координат на { $height } выше самой нижней точки"
+
+[messages.placement-side-back]
+source = "back"
+translation = "сзади"
+
+[messages.placement-side-front]
+source = "front"
+translation = "спереди"
+
+[messages.placement-side-left]
+source = "left"
+translation = "слева"
+
+[messages.placement-side-right]
+source = "right"
+translation = "справа"
+
+[messages.placement-side-top]
+source = "above"
+translation = "сверху"
+
+[messages.placement-surface-height]
+source = "{ $height } up"
+translation = "на высоте { $height }"
+
+[messages.placement-surface-size]
+source = "{ $width } × { $depth }"
+translation = "{ $width } × { $depth }"
+
+[messages.placement-surfaces]
+source = "Surfaces that could hold things"
+translation = "Поверхности, на которые можно что-то поставить"
+
+[messages.placement-what]
+source = "Where it stands and what can stand on it, worked out from its shape for agents laying out scenes. They correct it, and write down how much room it needs, as observations."
+translation = "На чём стоит и что можно на него поставить — выведено из формы для агентов, которые собирают сцены. Они исправляют это и записывают, сколько места ему нужно, в виде наблюдений."
+
+[messages.placement-working]
+source = "Working it out…"
+translation = "Вычисляется…"
 
 [messages.profiler]
 source = "Profiler"
@@ -10596,6 +10936,10 @@ translation = "Поиск материалов: { $pack }"
 [messages.server-job-measure]
 source = "Measuring the models in { $pack }"
 translation = "Измерение моделей: { $pack }"
+
+[messages.server-job-placement]
+source = "Working out where models stand"
+translation = "Вычисляется, как стоят модели"
 
 [messages.server-job-read-files]
 source = "Reading the files of { $pack }"
@@ -14443,6 +14787,150 @@ translation = "Отменить"
 [messages.ui-yesterday]
 source = "yesterday"
 translation = "вчера"
+
+[messages.unit-change-failed]
+source = "Couldn't change the unit: { $error }"
+translation = "Не удалось изменить сущность: { $error }"
+
+[messages.unit-count]
+source = """
+{ $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } ассет
+        [few] { $count } ассета
+        [many] { $count } ассетов
+       *[other] { $count } ассета
+    }"""
+
+[messages.unit-delete]
+source = "Delete unit"
+translation = "Удалить сущность"
+
+[messages.unit-delete-body]
+source = """
+{ $count ->
+        [one] Its asset stays in the library.
+       *[other] Its { $count } assets stay in the library.
+    }"""
+translation = """
+{ $count ->
+        [one] Её ассет останется в библиотеке.
+        [few] Её { $count } ассета останутся в библиотеке.
+        [many] Её { $count } ассетов останутся в библиотеке.
+       *[other] Её { $count } ассета останутся в библиотеке.
+    }"""
+
+[messages.unit-delete-title]
+source = "Delete the unit { $name }?"
+translation = "Удалить сущность «{ $name }»?"
+
+[messages.unit-deleted]
+source = "Deleted the unit { $name }"
+translation = "Сущность «{ $name }» удалена"
+
+[messages.unit-empty]
+source = "Nothing in this unit yet. Add assets to it from their details, each with its role."
+translation = "В этой сущности пока ничего нет. Добавляйте ассеты из их сведений, каждому — свою роль."
+
+[messages.unit-load-failed]
+source = "Couldn't load the unit: { $error }"
+translation = "Не удалось загрузить сущность: { $error }"
+
+[messages.unit-member-archived]
+source = "In the archive: left out of searches until it's restored"
+translation = "В архиве: не попадает в поиск, пока его не восстановят"
+
+[messages.unit-member-remove]
+source = "Take { $asset } out of { $name }"
+translation = "Убрать { $asset } из «{ $name }»"
+
+[messages.unit-member-removed]
+source = "Took { $asset } out of { $name }"
+translation = "{ $asset } убран из «{ $name }»"
+
+[messages.unit-rename]
+source = "Rename"
+translation = "Переименовать"
+
+[messages.unit-rename-label]
+source = "Unit name"
+translation = "Название сущности"
+
+[messages.unit-role-animation]
+source = "Animation"
+translation = "Анимация"
+
+[messages.unit-role-extra]
+source = "Extra"
+translation = "Дополнительно"
+
+[messages.unit-role-look]
+source = "Look"
+translation = "Облик"
+
+[messages.unit-role-main]
+source = "Main"
+translation = "Главный"
+
+[messages.unit-role-part]
+source = "Part"
+translation = "Часть"
+
+[messages.unit-role-rig]
+source = "Rig"
+translation = "Риг"
+
+[messages.unit-role-skin]
+source = "Skin"
+translation = "Скин"
+
+[messages.unit-role-sound]
+source = "Sound"
+translation = "Звук"
+
+[messages.unit-role-variant]
+source = "Variant"
+translation = "Вариант"
+
+[messages.units-add]
+source = "Add to unit"
+translation = "Добавить в сущность"
+
+[messages.units-create]
+source = "Create"
+translation = "Создать"
+
+[messages.units-empty]
+source = "No units yet. Type a name to start one."
+translation = "Сущностей пока нет. Введите название, чтобы создать первую."
+
+[messages.units-find-label]
+source = "Find or name a unit"
+translation = "Найти или назвать сущность"
+
+[messages.units-find-placeholder]
+source = "Find or name a new unit"
+translation = "Найдите или назовите новую сущность"
+
+[messages.units-menu]
+source = "Units"
+translation = "Сущности"
+
+[messages.units-role-label]
+source = "As"
+translation = "Как"
+
+[messages.units-skin-label]
+source = "Which skin or variant"
+translation = "Какой скин или вариант"
+
+[messages.units-skin-placeholder]
+source = "Label (red, winter…)"
+translation = "Метка (красный, зимний…)"
 
 [messages.unreal-browser-help]
 source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."

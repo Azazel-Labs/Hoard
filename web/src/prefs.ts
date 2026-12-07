@@ -41,6 +41,8 @@ export interface Prefs {
   modelFronts: boolean
   /** The detail's "Download as" (other formats and sizes) left open, under its Download. */
   downloadAs: boolean
+  /** The detail's download section (last in its list) folded down to its heading. */
+  downloadFolded: boolean
   /** Parts of the page turned off in Settings → Appearance, by id (see HIDEABLE in AppearancePanel.vue). */
   hidden: string[]
   /** Which top bar these preferences were last brought up to date with (see TOP_BAR). */
@@ -50,7 +52,7 @@ export interface Prefs {
 }
 
 const KEY = 'hoard.prefs'
-const DEFAULTS: Prefs = { tile: 156, showSupporting: false, collapsed: ['license', 'format', 'blender'], expanded: [], theme: 'system', lightTheme: 'slate', darkTheme: 'graphite', detailWidth: null, detailPage: false, language: 'auto', packFolders: false, uploadsCollapsed: false, hoardArcade: true, tagSort: 'count', textSize: 'normal', density: 'comfortable', tilesAlwaysMove: false, modelFronts: false, downloadAs: false, hidden: ['header-theme', 'header-palette'], topBar: 2, experiments: [] }
+const DEFAULTS: Prefs = { tile: 156, showSupporting: false, collapsed: ['license', 'format', 'blender'], expanded: [], theme: 'system', lightTheme: 'slate', darkTheme: 'graphite', detailWidth: null, detailPage: false, language: 'auto', packFolders: false, uploadsCollapsed: false, hoardArcade: true, tagSort: 'count', textSize: 'normal', density: 'comfortable', tilesAlwaysMove: false, modelFronts: false, downloadAs: false, downloadFolded: false, hidden: ['header-theme', 'header-palette'], topBar: 2, experiments: [] }
 
 /** The top bar's second layout left out the light and dark switch and the command palette button (both still in
  *  Settings → Appearance), so preferences kept from before it leave them out once too. */

@@ -53,6 +53,12 @@ error-selection-size = give between 1 and { $max } asset ids
 error-collection-needs-name = a collection needs a name
 error-collection-exists = there's already a collection called { $name }
 error-collection-empty = collection { $name } is empty
+error-unit-not-found = unit { $id } not found
+error-unit-gone = that unit no longer exists
+error-unit-needs-name = a unit needs a name
+error-unit-exists = there's already a unit called { $name }
+# $name is the unit's name, $asset the name of the asset that's its main one now.
+error-unit-main-taken = { $name } already has a main asset ({ $asset }): give that one another role first
 # $format is a file format (png, glb…); $reason is why, often in English from the tool that converts.
 error-conversion-failed = couldn't convert to { $format }: { $reason }
 error-max-size = max must be a power of two from 64 to 16384
@@ -474,6 +480,7 @@ server-job-hear = Learning what sounds sound like
 server-job-materials = Finding materials in { $pack }
 server-job-read-files = Reading the files of { $pack }
 server-job-measure = Measuring the models in { $pack }
+server-job-placement = Working out where models stand
 server-job-store-lookup = Looking up a store page
 # Settings → Maintenance: each task's name and what it does.
 server-maintenance-backup = Back up the database
@@ -646,6 +653,19 @@ app-collection-added =
 app-collection-add-failed = Couldn't add to the collection: { $error }
 app-collection-removed = Removed { $count } from { $name }
 app-collection-remove-failed = Couldn't remove from the collection: { $error }
+app-unit-added =
+    Added { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    } to { $name }
+app-unit-removed = Took { $count } out of { $name }
+app-unit-made =
+    Made the unit { $name } of { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    }
+# Button on the toast after adding to a unit: shows the unit.
+app-unit-show = Show
 # Headings of the tag groups in Filters, one per kind of tag.
 app-ns-subject = Subject
 app-ns-style = Style
@@ -749,6 +769,7 @@ app-open-failed = Couldn't open that asset: { $error }
 # Names a filter shows when the address doesn't say which pack, collection or asset it is.
 app-unnamed-pack = pack
 app-unnamed-collection = collection
+app-unnamed-unit = unit
 app-unnamed-asset = asset
 # Tooltip on the logo; $version is the server's version.
 app-home-version = Hoard { $version } — back to the library
@@ -822,6 +843,9 @@ app-projects = Projects
 app-project-synced = Synced { $when }
 app-project-synced-by = Synced { $when } by { $who }
 app-collections = Collections
+# A unit is one named thing (a character, a prop) and the assets that make it up.
+app-units = Units
+app-units-title = Characters and props, each with the assets that make it up
 app-no-filters = No filters for this search.
 app-kind = Kind
 # Shows the rest of a long tag group.
@@ -936,6 +960,9 @@ app-bulk-tag-add = Add
 app-bulk-tag-remove-title = Take this tag off every selected asset
 app-bulk-tag-remove = Remove
 app-remove-from-collection = Remove from { $name }
+app-make-unit = Make a unit from selection
+app-make-unit-title = A unit named after the first model picked, which is its main asset; the rest go in by kind
+app-remove-from-unit = Take out of { $name }
 app-unfavorite = Unfavorite
 app-favorite = Favorite
 app-select-all = Select all { $count }
@@ -1005,6 +1032,7 @@ palette-news-keywords = new news changes features release seen
 palette-group-kinds = Kinds
 palette-group-packs = Packs
 palette-group-collections = Collections
+palette-group-units = Units
 palette-group-projects = Projects
 palette-group-saved = Saved searches
 palette-group-assets = Assets
@@ -1183,6 +1211,48 @@ collections-find-label = Find or create a collection
 collections-find-placeholder = Find or name a new collection
 collections-create = Create
 collections-empty = No collections yet. Type a name to start one.
+units-add = Add to unit
+units-menu = Units
+# Before the menu of roles: the role an asset goes into a unit as.
+units-role-label = As
+units-skin-label = Which skin or variant
+units-skin-placeholder = Label (red, winter…)
+units-find-label = Find or name a unit
+units-find-placeholder = Find or name a new unit
+units-create = Create
+units-empty = No units yet. Type a name to start one.
+# What an asset is to a unit (a character, a prop) it's in.
+unit-role-main = Main
+unit-role-look = Look
+unit-role-rig = Rig
+unit-role-animation = Animation
+unit-role-part = Part
+unit-role-skin = Skin
+unit-role-variant = Variant
+unit-role-sound = Sound
+unit-role-extra = Extra
+unit-load-failed = Couldn't load the unit: { $error }
+unit-change-failed = Couldn't change the unit: { $error }
+# $asset is an asset's name, $name the unit's.
+unit-member-removed = Took { $asset } out of { $name }
+unit-member-remove = Take { $asset } out of { $name }
+unit-member-archived = In the archive: left out of searches until it's restored
+unit-rename-label = Unit name
+unit-rename = Rename
+unit-delete = Delete unit
+unit-delete-title = Delete the unit { $name }?
+unit-delete-body =
+    { $count ->
+        [one] Its asset stays in the library.
+       *[other] Its { $count } assets stay in the library.
+    }
+unit-deleted = Deleted the unit { $name }
+unit-count =
+    { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    }
+unit-empty = Nothing in this unit yet. Add assets to it from their details, each with its role.
 
 ## FolderPicker.vue
 
@@ -1798,6 +1868,8 @@ asset-as-converting = Converting…
 asset-as-converting-percent = Converting… { $percent }%
 asset-as-queued = Queued…
 asset-download = Download
+# Heading of the foldable section at the end of an asset’s details that holds its download buttons.
+asset-download-heading = Download
 asset-as-label = Download as
 # The arrow beside the detail's Download button, showing or hiding "Download as" (other formats and sizes).
 asset-as-toggle = More ways to download
@@ -1981,6 +2053,11 @@ history-tag-added = Tagged { $tag }
 history-tag-removed = Took off { $tag }
 history-tag-kept = Kept the suggested tag { $tag }
 history-tag-changed = Changed the tag { $tag }
+# $unit is a unit's name, $role (and $from, $to) an asset's role in it, such as "Skin (red)".
+history-unit-joined = Added to { $unit } as { $role }
+history-unit-left = Taken out of { $unit } (was { $role })
+history-unit-role = In { $unit }: { $from } → { $to }
+history-unit-gone = a deleted unit
 history-reviewed = Marked reviewed
 history-unreviewed = Marked not reviewed
 # One change to a field. $field is its name (Name, Category, Rating…), $from and $to what it was and became.
@@ -2045,6 +2122,8 @@ measured-material-stone = Stone
 measured-material-concrete = Concrete
 measured-material-fabric = Fabric
 measured-material-paper = Paper
+measured-material-plant = Plants
+measured-material-produce = Fruit and vegetables
 measured-material-rubber = Rubber
 measured-material-leather = Leather
 measured-weight-after-views = Worked out once the measured views are drawn
@@ -2138,6 +2217,12 @@ asset-collections = Collections
 asset-collection-remove = Remove from { $name }
 asset-collection-add-another = Add to another
 asset-collection-add = Add to collection
+asset-units = Units
+asset-unit-add = Add to unit
+asset-unit-add-another = Add to another
+asset-unit-make = Make a unit from this
+# $name is a unit's name.
+asset-unit-remove = Take it out of { $name }
 asset-used-in = Used in
 # $name is a project's name.
 asset-used-in-title = Show what { $name } has
@@ -4583,3 +4668,61 @@ news-model-fronts-title = See models from the front
 news-model-fronts-body = A button above the library shows every model from the side set as its front, so one facing the wrong way stands out.
 news-hoardignore-title = Leave files out of a pack
 news-hoardignore-body = Put a .hoardignore file in a pack’s folder, written like a .gitignore, and Hoard leaves the files it lists out of the library. They stay where they are.
+observations-heading = Learned while using it
+observations-what = What agents and people found out using this asset, kept for the next one. How sure each is comes from how many said the same.
+observations-everywhere = everywhere
+observations-agree =
+    { $count ->
+        [one] { $count } said this
+       *[other] { $count } said this
+    }
+observations-disagree =
+    { $count ->
+        [one] { $count } said otherwise
+       *[other] { $count } said otherwise
+    }
+observations-others = also said: { $values }
+observations-all =
+    { $count ->
+        [one] { $count } observation
+       *[other] All { $count } observations
+    }
+observations-retract = Retract
+observations-retract-title = Take it back: it stays listed, marked retracted, and is left out of what’s known
+observations-retracted = retracted
+observations-promote = Make it a field
+observations-promote-title = Set the asset’s own “{ $key }” field to this
+observations-promoted = { $key } is now { $value }
+observations-load-failed = Couldn’t load what was learned: { $error }
+observations-failed = Couldn’t change it: { $error }
+observations-evidence = Evidence:
+error-observation-key = An observation needs a key, such as “pivot” or “clearance_m”.
+error-observation-value = An observation needs a value, at most { $most } characters as JSON.
+error-observation-not-found = There’s no observation { $id } on this asset.
+news-observations-title = Agents remember what they learn
+news-observations-body = When an agent finds something out using an asset (where its pivot is, how much room it needs, that it must stand against a wall), it can write it down over MCP, and the next agent sees it with the asset. Each asset’s page lists them under “Learned while using it”.
+placement-heading = Placement
+placement-what = Where it stands and what can stand on it, worked out from its shape for agents laying out scenes. They correct it, and write down how much room it needs, as observations.
+placement-working = Working it out…
+placement-failed = Couldn’t work out where it stands: { $error }
+placement-footprint = Footprint
+placement-contact = places touching the floor: { $count }
+placement-pivot = its origin is { $height } above its lowest point
+placement-clearance = Room needed
+placement-side-front = front
+placement-side-back = back
+placement-side-left = left
+placement-side-right = right
+placement-side-top = above
+placement-surfaces = Surfaces that could hold things
+placement-surface-size = { $width } × { $depth }
+placement-surface-height = { $height } up
+placement-clear-above = { $height } clear above
+placement-open-above = open above
+placement-not-usable = can’t hold anything
+placement-corrected = corrected
+placement-none = No flat place facing up.
+news-placement-title = What a model stands on, and what stands on it
+news-placement-body = Hoard works out a model’s footprint and the flat places that could hold smaller things (their height, usable size and the room above) for agents laying out scenes, over MCP with get_placement and on a model’s page under Placement. Agents correct it, and write down how much room a model needs, as observations.
+news-download-fold-title = The download buttons come last and fold away
+news-download-fold-body = In an asset’s details, the download buttons now sit at the end of the list, after everything else, and fold down to their heading. This browser remembers whether you left them folded.

@@ -48,6 +48,11 @@ error-selection-size = 1 ile { $max } arasında varlık kimliği verin
 error-collection-needs-name = bir koleksiyonun adı olmalı
 error-collection-exists = { $name } adlı bir koleksiyon zaten var
 error-collection-empty = { $name } adlı koleksiyon boş
+error-unit-not-found = nesne bulunamadı: { $id }
+error-unit-gone = o nesne artık yok
+error-unit-needs-name = bir nesnenin adı olmalı
+error-unit-exists = { $name } adlı bir nesne zaten var
+error-unit-main-taken = { $name } nesnesinin zaten bir ana varlığı var ({ $asset }): önce ona başka bir rol verin
 error-conversion-failed = { $format } biçimine dönüştürülemedi: { $reason }
 error-max-size = max, 64 ile 16384 arasında ikinin bir kuvveti olmalı
 error-replace-ext = ext kısa bir dosya uzantısı olmalı
@@ -420,6 +425,7 @@ server-job-hear = Seslerin neye benzediği öğreniliyor
 server-job-materials = Malzemeler aranıyor: { $pack }
 server-job-read-files = Dosyalar okunuyor: { $pack }
 server-job-measure = Modeller ölçülüyor: { $pack }
+server-job-placement = Modellerin nasıl durduğu hesaplanıyor
 server-job-store-lookup = Bir mağaza sayfası aranıyor
 server-maintenance-backup = Veritabanını yedekle
 server-maintenance-backup-blurb = Veritabanının (paketler, etiketler, notlar, koleksiyonlar ve Ayarlar) tutarlı bir kopyası, yanındaki backups klasörüne. Kütüphanenin dosyaları buna dahil değildir: saklandıktan sonra hiç değişmezler, bu yüzden herhangi bir dosya eşitleme aracı onları yedekler.
@@ -565,6 +571,18 @@ app-collection-added = { $count } varlık şuraya eklendi: { $name }
 app-collection-add-failed = Koleksiyona eklenemedi: { $error }
 app-collection-removed = { $count } öğe şuradan kaldırıldı: { $name }
 app-collection-remove-failed = Koleksiyondan kaldırılamadı: { $error }
+app-unit-added =
+    { $count ->
+        [one] { $count } varlık
+       *[other] { $count } varlık
+    } şuraya eklendi: { $name }
+app-unit-removed = { $count } öğe şuradan çıkarıldı: { $name }
+app-unit-made =
+    { $name } nesnesi { $count ->
+        [one] { $count } varlıktan
+       *[other] { $count } varlıktan
+    } oluşturuldu
+app-unit-show = Göster
 app-ns-subject = Konu
 app-ns-style = Tarz
 app-ns-theme = Tema
@@ -641,6 +659,7 @@ app-archived-one = Arşivlendi: { $name }
 app-open-failed = Bu varlık açılamadı: { $error }
 app-unnamed-pack = paket
 app-unnamed-collection = koleksiyon
+app-unnamed-unit = nesne
 app-unnamed-asset = varlık
 app-home-version = Hoard { $version } — kütüphaneye dön
 app-home = Kütüphaneye dön
@@ -702,6 +721,8 @@ app-projects = Projeler
 app-project-synced = Son eşitleme: { $when }
 app-project-synced-by = Son eşitleme: { $when }, eşitleyen: { $who }
 app-collections = Koleksiyonlar
+app-units = Nesneler
+app-units-title = Karakterler ve sahne eşyaları, her biri kendisini oluşturan varlıklarla
 app-no-filters = Bu arama için filtre yok.
 app-kind = Tür
 app-facets-more = { $count } tane daha
@@ -787,6 +808,9 @@ app-bulk-tag-add = Ekle
 app-bulk-tag-remove-title = Bu etiketi seçili her varlıktan kaldır
 app-bulk-tag-remove = Kaldır
 app-remove-from-collection = { $name } koleksiyonundan çıkar
+app-make-unit = Seçimden nesne oluştur
+app-make-unit-title = Adını seçilen ilk modelden alan bir nesne; o model ana varlığı olur, kalanlar türlerine göre eklenir
+app-remove-from-unit = { $name } nesnesinden çıkar
 app-unfavorite = Favorilerden çıkar
 app-favorite = Favorilere ekle
 app-select-all = Tümünü seç ({ $count })
@@ -853,6 +877,7 @@ palette-news-keywords = yeni yenilikler değişiklikler özellikler sürüm gör
 palette-group-kinds = Türler
 palette-group-packs = Paketler
 palette-group-collections = Koleksiyonlar
+palette-group-units = Nesneler
 palette-group-projects = Projeler
 palette-group-saved = Kayıtlı aramalar
 palette-group-assets = Varlıklar
@@ -1015,6 +1040,45 @@ collections-find-label = Bir koleksiyon bul ya da oluştur
 collections-find-placeholder = Bir koleksiyon bulun ya da yenisine ad verin
 collections-create = Oluştur
 collections-empty = Henüz koleksiyon yok. Başlatmak için bir ad yazın.
+units-add = Nesneye ekle
+units-menu = Nesneler
+units-role-label = Rolü
+units-skin-label = Hangi kaplama ya da varyant
+units-skin-placeholder = Etiket (kırmızı, kış…)
+units-find-label = Bir nesne bul ya da adlandır
+units-find-placeholder = Bir nesne bulun ya da yenisine ad verin
+units-create = Oluştur
+units-empty = Henüz nesne yok. Başlatmak için bir ad yazın.
+unit-role-main = Ana
+unit-role-look = Görünüm
+unit-role-rig = Rig
+unit-role-animation = Animasyon
+unit-role-part = Parça
+unit-role-skin = Kaplama
+unit-role-variant = Varyant
+unit-role-sound = Ses
+unit-role-extra = Ek
+unit-load-failed = Nesne yüklenemedi: { $error }
+unit-change-failed = Nesne değiştirilemedi: { $error }
+unit-member-removed = { $asset } şuradan çıkarıldı: { $name }
+unit-member-remove = { $asset } varlığını { $name } nesnesinden çıkar
+unit-member-archived = Arşivde: geri yüklenene kadar aramalarda görünmez
+unit-rename-label = Nesne adı
+unit-rename = Yeniden adlandır
+unit-delete = Nesneyi sil
+unit-delete-title = { $name } nesnesi silinsin mi?
+unit-delete-body =
+    { $count ->
+        [one] Varlığı kütüphanede kalır.
+       *[other] { $count } varlığı kütüphanede kalır.
+    }
+unit-deleted = { $name } nesnesi silindi
+unit-count =
+    { $count ->
+        [one] { $count } varlık
+       *[other] { $count } varlık
+    }
+unit-empty = Bu nesnede henüz bir şey yok. Varlıkları ayrıntılar bölümünden, her birini kendi rolüyle ekleyin.
 
 ## FolderPicker.vue
 
@@ -1495,6 +1559,7 @@ asset-as-converting = Dönüştürülüyor…
 asset-as-converting-percent = Dönüştürülüyor… %{ $percent }
 asset-as-queued = Sırada…
 asset-download = İndir
+asset-download-heading = İndirme
 asset-as-label = Farklı indir
 asset-as-toggle = Diğer indirme yolları
 asset-as-original = { $format } (özgün biçim)
@@ -1633,6 +1698,10 @@ history-tag-added = { $tag } etiketi eklendi
 history-tag-removed = { $tag } etiketi kaldırıldı
 history-tag-kept = Önerilen { $tag } etiketi korundu
 history-tag-changed = { $tag } etiketi değiştirildi
+history-unit-joined = { $unit } nesnesine { $role } olarak eklendi
+history-unit-left = { $unit } nesnesinden çıkarıldı (rolü: { $role })
+history-unit-role = { $unit } içinde: { $from } → { $to }
+history-unit-gone = silinmiş bir nesne
 history-reviewed = İncelendi olarak işaretlendi
 history-unreviewed = İncelenmedi olarak işaretlendi
 # One change to a field. $field is its name (Name, Category, Rating…), $from and $to what it was and became.
@@ -1692,6 +1761,8 @@ measured-material-stone = Taş
 measured-material-concrete = Beton
 measured-material-fabric = Kumaş
 measured-material-paper = Kâğıt
+measured-material-plant = Bitki
+measured-material-produce = Meyve ve sebze
 measured-material-rubber = Kauçuk
 measured-material-leather = Deri
 measured-weight-after-views = Ölçülü görünümler çizildiğinde hesaplanır
@@ -1768,6 +1839,11 @@ asset-collections = Koleksiyonlar
 asset-collection-remove = { $name } koleksiyonundan çıkar
 asset-collection-add-another = Başka birine ekle
 asset-collection-add = Koleksiyona ekle
+asset-units = Nesneler
+asset-unit-add = Nesneye ekle
+asset-unit-add-another = Başka birine ekle
+asset-unit-make = Bundan nesne oluştur
+asset-unit-remove = { $name } nesnesinden çıkar
 asset-used-in = Kullanıldığı yerler
 asset-used-in-title = { $name } projesinde neler olduğunu göster
 asset-used-in-synced = eşitleme: { $when }
@@ -3842,3 +3918,61 @@ news-model-fronts-title = Modelleri önden görün
 news-model-fronts-body = Kütüphanenin üstündeki düğme her modeli ön olarak ayarlanan tarafından gösterir; yanlış yöne bakan hemen göze çarpar.
 news-hoardignore-title = Paketteki dosyaları dışarıda bırakın
 news-hoardignore-body = Bir paketin klasörüne .gitignore gibi yazılmış bir .hoardignore dosyası koyun; Hoard, listelediği dosyaları kütüphaneye almaz. Dosyalar oldukları yerde kalır.
+observations-heading = Kullanırken öğrenilenler
+observations-what = Ajanların ve insanların bu varlığı kullanırken öğrendikleri, bir sonraki için saklanır. Her birinin ne kadar kesin olduğu, kaçının aynı şeyi söylediğinden anlaşılır.
+observations-everywhere = her yerde
+observations-agree =
+    { $count ->
+        [one] { $count } bunu söyledi
+       *[other] { $count } bunu söyledi
+    }
+observations-disagree =
+    { $count ->
+        [one] { $count } başka söyledi
+       *[other] { $count } başka söyledi
+    }
+observations-others = ayrıca söylenen: { $values }
+observations-all =
+    { $count ->
+        [one] { $count } gözlem
+       *[other] Tüm { $count } gözlem
+    }
+observations-retract = Geri çek
+observations-retract-title = Geri al: listede geri çekildi olarak işaretli kalır ve bilinenlere katılmaz
+observations-retracted = geri çekildi
+observations-promote = Alan yap
+observations-promote-title = Varlığın kendi “{ $key }” alanını buna ayarla
+observations-promoted = { $key } artık { $value }
+observations-load-failed = Öğrenilenler yüklenemedi: { $error }
+observations-failed = Değiştirilemedi: { $error }
+observations-evidence = Kanıt:
+error-observation-key = Bir gözlemin “pivot” ya da “clearance_m” gibi bir anahtarı olmalı.
+error-observation-value = Bir gözlemin JSON olarak en fazla { $most } karakterlik bir değeri olmalı.
+error-observation-not-found = Bu varlıkta { $id } gözlemi yok.
+news-observations-title = Ajanlar öğrendiklerini hatırlar
+news-observations-body = Bir ajan bir varlığı kullanırken bir şey öğrendiğinde (pivotunun nerede olduğu, ne kadar yer kapladığı, duvara dayanması gerektiği), bunu MCP üzerinden yazabilir ve bir sonraki ajan bunu varlıkla birlikte görür. Her varlığın sayfası bunları “Kullanırken öğrenilenler” altında listeler.
+placement-heading = Yerleşim
+placement-what = Nasıl durduğu ve üstüne ne konabileceği, sahne kuran ajanlar için şeklinden hesaplanır. Ajanlar bunu düzeltir ve ne kadar yer gerektiğini gözlem olarak yazar.
+placement-working = Hesaplanıyor…
+placement-failed = Nasıl durduğu hesaplanamadı: { $error }
+placement-footprint = Taban alanı
+placement-contact = zemine değen yerler: { $count }
+placement-pivot = orijini en alçak noktasının { $height } üstünde
+placement-clearance = Gereken yer
+placement-side-front = ön
+placement-side-back = arka
+placement-side-left = sol
+placement-side-right = sağ
+placement-side-top = üst
+placement-surfaces = Üstüne bir şey konabilen yüzeyler
+placement-surface-size = { $width } × { $depth }
+placement-surface-height = { $height } yükseklikte
+placement-clear-above = üstünde { $height } boşluk
+placement-open-above = üstü açık
+placement-not-usable = hiçbir şey taşıyamaz
+placement-corrected = düzeltildi
+placement-none = Yukarı bakan düz bir yer yok.
+news-placement-title = Bir model neyin üstünde durur, üstünde ne durur
+news-placement-body = Hoard, sahne kuran ajanlar için bir modelin taban alanını ve daha küçük şeylerin konabileceği düz yerleri (yüksekliklerini, kullanılabilir boyutlarını ve üstlerindeki boşluğu) hesaplar: MCP üzerinden get_placement ile ve modelin sayfasında Yerleşim altında. Ajanlar bunu düzeltir ve bir modelin ne kadar yer gerektirdiğini gözlem olarak yazar.
+news-download-fold-title = İndirme düğmeleri en sonda ve katlanabiliyor
+news-download-fold-body = Bir varlığın ayrıntılarında indirme düğmeleri artık her şeyden sonra, listenin sonunda yer alıyor ve başlıklarına kadar katlanabiliyor. Bu tarayıcı onları katlı bırakıp bırakmadığınızı hatırlar.

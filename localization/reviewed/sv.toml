@@ -1208,6 +1208,14 @@ translation = "Bibliotek"
 source = "Loading more"
 translation = "Läser in fler"
 
+[messages.app-make-unit]
+source = "Make a unit from selection"
+translation = "Gör en enhet av markeringen"
+
+[messages.app-make-unit-title]
+source = "A unit named after the first model picked, which is its main asset; the rest go in by kind"
+translation = "En enhet med namn efter den första valda modellen, som blir dess huvudresurs; resten läggs till efter typ"
+
 [messages.app-more]
 source = "More"
 translation = "Mer"
@@ -1439,6 +1447,10 @@ translation = """
 [messages.app-remove-from-collection]
 source = "Remove from { $name }"
 translation = "Ta bort från { $name }"
+
+[messages.app-remove-from-unit]
+source = "Take out of { $name }"
+translation = "Ta ut ur { $name }"
 
 [messages.app-rename-search]
 source = "Rename"
@@ -1800,6 +1812,46 @@ translation = "Ångra"
 source = "Unfavorite"
 translation = "Ta bort favorit"
 
+[messages.app-unit-added]
+source = """
+Added { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    } to { $name }"""
+translation = """
+Lade till { $count ->
+        [one] { $count } resurs
+       *[other] { $count } resurser
+    } i { $name }"""
+
+[messages.app-unit-made]
+source = """
+Made the unit { $name } of { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    }"""
+translation = """
+Skapade enheten { $name } av { $count ->
+        [one] { $count } resurs
+       *[other] { $count } resurser
+    }"""
+
+[messages.app-unit-removed]
+source = "Took { $count } out of { $name }"
+translation = "Tog ut { $count } ur { $name }"
+
+[messages.app-unit-show]
+source = "Show"
+translation = "Visa"
+
+[messages.app-units]
+source = "Units"
+translation = "Enheter"
+
+[messages.app-units-title]
+source = "Characters and props, each with the assets that make it up"
+translation = "Karaktärer och rekvisita, var och en med resurserna den består av"
+
 [messages.app-unnamed-asset]
 source = "asset"
 translation = "resurs"
@@ -1811,6 +1863,10 @@ translation = "samling"
 [messages.app-unnamed-pack]
 source = "pack"
 translation = "paket"
+
+[messages.app-unnamed-unit]
+source = "unit"
+translation = "enhet"
 
 [messages.app-unreachable]
 source = "Couldn't reach the server: { $error }"
@@ -2353,6 +2409,10 @@ translation = "Detaljer"
 [messages.asset-download]
 source = "Download"
 translation = "Ladda ner"
+
+[messages.asset-download-heading]
+source = "Download"
+translation = "Nedladdning"
 
 [messages.asset-download-linked]
 source = """
@@ -3373,6 +3433,26 @@ translation = "Behålls som paketfil: { $reason }."
 [messages.asset-undo]
 source = "Undo"
 translation = "Ångra"
+
+[messages.asset-unit-add]
+source = "Add to unit"
+translation = "Lägg till i enhet"
+
+[messages.asset-unit-add-another]
+source = "Add to another"
+translation = "Lägg till i en annan"
+
+[messages.asset-unit-make]
+source = "Make a unit from this"
+translation = "Gör en enhet av den här"
+
+[messages.asset-unit-remove]
+source = "Take it out of { $name }"
+translation = "Ta ut den ur { $name }"
+
+[messages.asset-units]
+source = "Units"
+translation = "Enheter"
 
 [messages.asset-unreal-converted]
 source = "Converted from Unreal"
@@ -5000,6 +5080,18 @@ translation = "kunde inte nå leverantörens adress för användarinformation"
 source = "Say which claim holds the person's name"
 translation = "Ange vilket claim som innehåller personens namn"
 
+[messages.error-observation-key]
+source = "An observation needs a key, such as “pivot” or “clearance_m”."
+translation = "En observation behöver en nyckel, till exempel ”pivot” eller ”clearance_m”."
+
+[messages.error-observation-not-found]
+source = "There’s no observation { $id } on this asset."
+translation = "Tillgången har ingen observation { $id }."
+
+[messages.error-observation-value]
+source = "An observation needs a value, at most { $most } characters as JSON."
+translation = "En observation behöver ett värde på högst { $most } tecken som JSON."
+
 [messages.error-only-images-resize]
 source = "only images can be resized"
 translation = "bara bilder kan skalas om"
@@ -5311,6 +5403,26 @@ translation = "För många felaktiga försök: vänta { $seconds } sekunder"
 [messages.error-tool-setting]
 source = "{ $tool }: choose off, automatic, or give a path"
 translation = "{ $tool }: välj av, automatiskt eller ange en sökväg"
+
+[messages.error-unit-exists]
+source = "there's already a unit called { $name }"
+translation = "det finns redan en enhet som heter { $name }"
+
+[messages.error-unit-gone]
+source = "that unit no longer exists"
+translation = "den enheten finns inte längre"
+
+[messages.error-unit-main-taken]
+source = "{ $name } already has a main asset ({ $asset }): give that one another role first"
+translation = "{ $name } har redan en huvudresurs ({ $asset }): ge den en annan roll först"
+
+[messages.error-unit-needs-name]
+source = "a unit needs a name"
+translation = "en enhet behöver ett namn"
+
+[messages.error-unit-not-found]
+source = "unit { $id } not found"
+translation = "enheten { $id } hittades inte"
 
 [messages.error-unknown-kind]
 source = "unknown asset kind { $kind }"
@@ -6077,6 +6189,22 @@ translation = "Den föreslagna taggen { $tag } behölls"
 [messages.history-tag-removed]
 source = "Took off { $tag }"
 translation = "Taggen { $tag } togs bort"
+
+[messages.history-unit-gone]
+source = "a deleted unit"
+translation = "en raderad enhet"
+
+[messages.history-unit-joined]
+source = "Added to { $unit } as { $role }"
+translation = "Lades till i { $unit } som { $role }"
+
+[messages.history-unit-left]
+source = "Taken out of { $unit } (was { $role })"
+translation = "Togs ut ur { $unit } (var { $role })"
+
+[messages.history-unit-role]
+source = "In { $unit }: { $from } → { $to }"
+translation = "I { $unit }: { $from } → { $to }"
 
 [messages.history-unreviewed]
 source = "Marked not reviewed"
@@ -7782,9 +7910,17 @@ translation = "Metall"
 source = "Paper"
 translation = "Papper"
 
+[messages.measured-material-plant]
+source = "Plants"
+translation = "Växter"
+
 [messages.measured-material-plastic]
 source = "Plastic"
 translation = "Plast"
+
+[messages.measured-material-produce]
+source = "Fruit and vegetables"
+translation = "Frukt och grönsaker"
 
 [messages.measured-material-rubber]
 source = "Rubber"
@@ -8412,6 +8548,14 @@ translation = """
 source = "Close"
 translation = "Stäng"
 
+[messages.news-download-fold-body]
+source = "In an asset’s details, the download buttons now sit at the end of the list, after everything else, and fold down to their heading. This browser remembers whether you left them folded."
+translation = "I en tillgångs detaljer står nedladdningsknapparna nu sist i listan, efter allt annat, och kan fällas ihop till sin rubrik. Den här webbläsaren kommer ihåg om du lät dem vara hopfällda."
+
+[messages.news-download-fold-title]
+source = "The download buttons come last and fold away"
+translation = "Nedladdningsknapparna kommer sist och kan fällas ihop"
+
 [messages.news-experiments-body]
 source = "Settings › Experimental lists features still being worked on, each off until you turn it on in your browser. First up: far copies in the mesh explorer."
 translation = "Inställningar › Experimentellt listar funktioner som fortfarande är under arbete, var och en av tills du slår på den i din webbläsare. Först ut: fjärrkopior i mesh-utforskaren."
@@ -8552,6 +8696,14 @@ translation = "Rörelsespår på animationer"
 source = "Nothing new to find right now."
 translation = "Inget nytt att upptäcka just nu."
 
+[messages.news-observations-body]
+source = "When an agent finds something out using an asset (where its pivot is, how much room it needs, that it must stand against a wall), it can write it down over MCP, and the next agent sees it with the asset. Each asset’s page lists them under “Learned while using it”."
+translation = "När en agent kommer fram till något när den använder en tillgång (var pivotpunkten är, hur mycket plats den behöver, att den måste stå mot en vägg) kan den skriva ner det via MCP, och nästa agent ser det tillsammans med tillgången. Varje tillgångs sida visar dem under ”Lärt vid användning”."
+
+[messages.news-observations-title]
+source = "Agents remember what they learn"
+translation = "Agenter minns vad de lär sig"
+
 [messages.news-pack-cards-body]
 source = "The packs page shows each pack as a card with a big cover and a bar of what it holds, kind by kind. A pack shows its status only while it isn’t ready, and the filters fit on one row, behind Filters on a phone."
 translation = "Paketsidan visar varje paket som ett kort med ett stort omslag och en stapel över vad det innehåller, sort för sort. Ett paket visar sin status bara medan det inte är klart, och filtren ryms på en rad, bakom Filter på en telefon."
@@ -8579,6 +8731,14 @@ translation = """
         [one] Nytt i Hoard
        *[other] { $count } nyheter här
     }"""
+
+[messages.news-placement-body]
+source = "Hoard works out a model’s footprint and the flat places that could hold smaller things (their height, usable size and the room above) for agents laying out scenes, over MCP with get_placement and on a model’s page under Placement. Agents correct it, and write down how much room a model needs, as observations."
+translation = "Hoard räknar ut en modells fotavtryck och de plana ställen som kan bära mindre saker (höjd, användbar storlek och platsen ovanför) för agenter som bygger scener, över MCP med get_placement och på modellens sida under Placering. Agenter rättar det och skriver ner hur mycket plats en modell behöver, som observationer."
+
+[messages.news-placement-title]
+source = "What a model stands on, and what stands on it"
+translation = "Vad en modell står på, och vad som står på den"
 
 [messages.news-point-out]
 source = "Point out new things again"
@@ -8769,6 +8929,94 @@ Anslut Epic under Lägg till paket → Fab. Automatiskt hämtar Linux-redigerare
 [messages.news-unreal-epic-install-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
+
+[messages.observations-agree]
+source = """
+{ $count ->
+        [one] { $count } said this
+       *[other] { $count } said this
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } sa detta
+       *[other] { $count } sa detta
+    }"""
+
+[messages.observations-all]
+source = """
+{ $count ->
+        [one] { $count } observation
+       *[other] All { $count } observations
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } observation
+       *[other] Alla { $count } observationer
+    }"""
+
+[messages.observations-disagree]
+source = """
+{ $count ->
+        [one] { $count } said otherwise
+       *[other] { $count } said otherwise
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } sa något annat
+       *[other] { $count } sa något annat
+    }"""
+
+[messages.observations-everywhere]
+source = "everywhere"
+translation = "överallt"
+
+[messages.observations-evidence]
+source = "Evidence:"
+translation = "Belägg:"
+
+[messages.observations-failed]
+source = "Couldn’t change it: { $error }"
+translation = "Kunde inte ändra det: { $error }"
+
+[messages.observations-heading]
+source = "Learned while using it"
+translation = "Lärt vid användning"
+
+[messages.observations-load-failed]
+source = "Couldn’t load what was learned: { $error }"
+translation = "Kunde inte läsa in det som lärts: { $error }"
+
+[messages.observations-others]
+source = "also said: { $values }"
+translation = "också sagt: { $values }"
+
+[messages.observations-promote]
+source = "Make it a field"
+translation = "Gör det till ett fält"
+
+[messages.observations-promote-title]
+source = "Set the asset’s own “{ $key }” field to this"
+translation = "Sätt tillgångens eget fält ”{ $key }” till detta"
+
+[messages.observations-promoted]
+source = "{ $key } is now { $value }"
+translation = "{ $key } är nu { $value }"
+
+[messages.observations-retract]
+source = "Retract"
+translation = "Dra tillbaka"
+
+[messages.observations-retract-title]
+source = "Take it back: it stays listed, marked retracted, and is left out of what’s known"
+translation = "Ta tillbaka det: det står kvar, markerat som tillbakadraget, och räknas inte till det kända"
+
+[messages.observations-retracted]
+source = "retracted"
+translation = "tillbakadraget"
+
+[messages.observations-what]
+source = "What agents and people found out using this asset, kept for the next one. How sure each is comes from how many said the same."
+translation = "Vad agenter och människor har kommit fram till när de använt den här tillgången, sparat till nästa. Hur säkert något är avgörs av hur många som sa samma sak."
 
 [messages.pack-cover-next]
 source = "Next picture"
@@ -9633,6 +9881,10 @@ translation = "Sparade sökningar"
 source = "Theme"
 translation = "Tema"
 
+[messages.palette-group-units]
+source = "Units"
+translation = "Enheter"
+
 [messages.palette-hide-supporting]
 source = "Hide supporting files"
 translation = "Dölj stödfiler"
@@ -9792,6 +10044,90 @@ translation = "utseende färg appearance color"
 [messages.palette-title]
 source = "Command palette"
 translation = "Kommandopalett"
+
+[messages.placement-clear-above]
+source = "{ $height } clear above"
+translation = "{ $height } fritt ovanför"
+
+[messages.placement-clearance]
+source = "Room needed"
+translation = "Plats som behövs"
+
+[messages.placement-contact]
+source = "places touching the floor: { $count }"
+translation = "ställen som rör golvet: { $count }"
+
+[messages.placement-corrected]
+source = "corrected"
+translation = "rättad"
+
+[messages.placement-failed]
+source = "Couldn’t work out where it stands: { $error }"
+translation = "Kunde inte räkna ut var den står: { $error }"
+
+[messages.placement-footprint]
+source = "Footprint"
+translation = "Fotavtryck"
+
+[messages.placement-heading]
+source = "Placement"
+translation = "Placering"
+
+[messages.placement-none]
+source = "No flat place facing up."
+translation = "Inget plant ställe som vänder uppåt."
+
+[messages.placement-not-usable]
+source = "can’t hold anything"
+translation = "kan inte bära något"
+
+[messages.placement-open-above]
+source = "open above"
+translation = "öppen ovanför"
+
+[messages.placement-pivot]
+source = "its origin is { $height } above its lowest point"
+translation = "origo ligger { $height } över den lägsta punkten"
+
+[messages.placement-side-back]
+source = "back"
+translation = "bak"
+
+[messages.placement-side-front]
+source = "front"
+translation = "fram"
+
+[messages.placement-side-left]
+source = "left"
+translation = "vänster"
+
+[messages.placement-side-right]
+source = "right"
+translation = "höger"
+
+[messages.placement-side-top]
+source = "above"
+translation = "ovanför"
+
+[messages.placement-surface-height]
+source = "{ $height } up"
+translation = "{ $height } upp"
+
+[messages.placement-surface-size]
+source = "{ $width } × { $depth }"
+translation = "{ $width } × { $depth }"
+
+[messages.placement-surfaces]
+source = "Surfaces that could hold things"
+translation = "Ytor som kan bära saker"
+
+[messages.placement-what]
+source = "Where it stands and what can stand on it, worked out from its shape for agents laying out scenes. They correct it, and write down how much room it needs, as observations."
+translation = "Var den står och vad som kan stå på den, uträknat från formen för agenter som bygger scener. De rättar det och skriver ner hur mycket plats den behöver, som observationer."
+
+[messages.placement-working]
+source = "Working it out…"
+translation = "Räknar ut…"
 
 [messages.profiler]
 source = "Profiler"
@@ -10368,6 +10704,10 @@ translation = "Letar efter material i { $pack }"
 [messages.server-job-measure]
 source = "Measuring the models in { $pack }"
 translation = "Mäter modellerna i { $pack }"
+
+[messages.server-job-placement]
+source = "Working out where models stand"
+translation = "Räknar ut var modellerna står"
 
 [messages.server-job-read-files]
 source = "Reading the files of { $pack }"
@@ -14109,6 +14449,146 @@ translation = "Ångra"
 [messages.ui-yesterday]
 source = "yesterday"
 translation = "i går"
+
+[messages.unit-change-failed]
+source = "Couldn't change the unit: { $error }"
+translation = "Kunde inte ändra enheten: { $error }"
+
+[messages.unit-count]
+source = """
+{ $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } resurs
+       *[other] { $count } resurser
+    }"""
+
+[messages.unit-delete]
+source = "Delete unit"
+translation = "Radera enhet"
+
+[messages.unit-delete-body]
+source = """
+{ $count ->
+        [one] Its asset stays in the library.
+       *[other] Its { $count } assets stay in the library.
+    }"""
+translation = """
+{ $count ->
+        [one] Dess resurs blir kvar i biblioteket.
+       *[other] Dess { $count } resurser blir kvar i biblioteket.
+    }"""
+
+[messages.unit-delete-title]
+source = "Delete the unit { $name }?"
+translation = "Radera enheten { $name }?"
+
+[messages.unit-deleted]
+source = "Deleted the unit { $name }"
+translation = "Raderade enheten { $name }"
+
+[messages.unit-empty]
+source = "Nothing in this unit yet. Add assets to it from their details, each with its role."
+translation = "Inget i den här enheten än. Lägg till resurser från deras detaljer, var och en med sin roll."
+
+[messages.unit-load-failed]
+source = "Couldn't load the unit: { $error }"
+translation = "Kunde inte läsa in enheten: { $error }"
+
+[messages.unit-member-archived]
+source = "In the archive: left out of searches until it's restored"
+translation = "I arkivet: utesluts från sökningar tills den återställs"
+
+[messages.unit-member-remove]
+source = "Take { $asset } out of { $name }"
+translation = "Ta ut { $asset } ur { $name }"
+
+[messages.unit-member-removed]
+source = "Took { $asset } out of { $name }"
+translation = "Tog ut { $asset } ur { $name }"
+
+[messages.unit-rename]
+source = "Rename"
+translation = "Byt namn"
+
+[messages.unit-rename-label]
+source = "Unit name"
+translation = "Enhetens namn"
+
+[messages.unit-role-animation]
+source = "Animation"
+translation = "Animation"
+
+[messages.unit-role-extra]
+source = "Extra"
+translation = "Extra"
+
+[messages.unit-role-look]
+source = "Look"
+translation = "Utseende"
+
+[messages.unit-role-main]
+source = "Main"
+translation = "Huvud"
+
+[messages.unit-role-part]
+source = "Part"
+translation = "Del"
+
+[messages.unit-role-rig]
+source = "Rig"
+translation = "Rigg"
+
+[messages.unit-role-skin]
+source = "Skin"
+translation = "Skin"
+
+[messages.unit-role-sound]
+source = "Sound"
+translation = "Ljud"
+
+[messages.unit-role-variant]
+source = "Variant"
+translation = "Variant"
+
+[messages.units-add]
+source = "Add to unit"
+translation = "Lägg till i enhet"
+
+[messages.units-create]
+source = "Create"
+translation = "Skapa"
+
+[messages.units-empty]
+source = "No units yet. Type a name to start one."
+translation = "Inga enheter än. Skriv ett namn för att skapa en."
+
+[messages.units-find-label]
+source = "Find or name a unit"
+translation = "Hitta eller namnge en enhet"
+
+[messages.units-find-placeholder]
+source = "Find or name a new unit"
+translation = "Hitta eller namnge en ny enhet"
+
+[messages.units-menu]
+source = "Units"
+translation = "Enheter"
+
+[messages.units-role-label]
+source = "As"
+translation = "Som"
+
+[messages.units-skin-label]
+source = "Which skin or variant"
+translation = "Vilken skin eller variant"
+
+[messages.units-skin-placeholder]
+source = "Label (red, winter…)"
+translation = "Etikett (röd, vinter…)"
 
 [messages.unreal-browser-help]
 source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."

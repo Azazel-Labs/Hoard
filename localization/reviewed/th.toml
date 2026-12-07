@@ -1172,6 +1172,14 @@ translation = "คลัง"
 source = "Loading more"
 translation = "กำลังโหลดเพิ่ม"
 
+[messages.app-make-unit]
+source = "Make a unit from selection"
+translation = "สร้างเอนทิตีจากรายการที่เลือก"
+
+[messages.app-make-unit-title]
+source = "A unit named after the first model picked, which is its main asset; the rest go in by kind"
+translation = "เอนทิตีจะใช้ชื่อตามโมเดลแรกที่เลือก ซึ่งเป็นแอสเซ็ตหลักของมัน ส่วนที่เหลือจะเข้าไปตามประเภท"
+
 [messages.app-more]
 source = "More"
 translation = "เพิ่มเติม"
@@ -1401,6 +1409,10 @@ translation = """
 
 [messages.app-remove-from-collection]
 source = "Remove from { $name }"
+translation = "นำออกจาก { $name }"
+
+[messages.app-remove-from-unit]
+source = "Take out of { $name }"
 translation = "นำออกจาก { $name }"
 
 [messages.app-rename-search]
@@ -1737,6 +1749,44 @@ translation = "เลิกทำ"
 source = "Unfavorite"
 translation = "นำออกจากรายการโปรด"
 
+[messages.app-unit-added]
+source = """
+Added { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    } to { $name }"""
+translation = """
+เพิ่ม { $count ->
+       *[other] { $count } แอสเซ็ต
+    } ลงใน { $name } แล้ว"""
+
+[messages.app-unit-made]
+source = """
+Made the unit { $name } of { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    }"""
+translation = """
+สร้างเอนทิตี { $name } จาก { $count ->
+       *[other] { $count } แอสเซ็ต
+    } แล้ว"""
+
+[messages.app-unit-removed]
+source = "Took { $count } out of { $name }"
+translation = "นำ { $count } รายการออกจาก { $name } แล้ว"
+
+[messages.app-unit-show]
+source = "Show"
+translation = "แสดง"
+
+[messages.app-units]
+source = "Units"
+translation = "เอนทิตี"
+
+[messages.app-units-title]
+source = "Characters and props, each with the assets that make it up"
+translation = "ตัวละครและพร็อพ แต่ละรายการพร้อมแอสเซ็ตที่ประกอบขึ้นเป็นตัวมัน"
+
 [messages.app-unnamed-asset]
 source = "asset"
 translation = "แอสเซ็ต"
@@ -1748,6 +1798,10 @@ translation = "คอลเลกชัน"
 [messages.app-unnamed-pack]
 source = "pack"
 translation = "แพ็ก"
+
+[messages.app-unnamed-unit]
+source = "unit"
+translation = "เอนทิตี"
 
 [messages.app-unreachable]
 source = "Couldn't reach the server: { $error }"
@@ -2265,6 +2319,10 @@ source = "Details"
 translation = "รายละเอียด"
 
 [messages.asset-download]
+source = "Download"
+translation = "ดาวน์โหลด"
+
+[messages.asset-download-heading]
 source = "Download"
 translation = "ดาวน์โหลด"
 
@@ -3240,6 +3298,26 @@ translation = "เก็บไว้เป็นแพ็กเกจ: { $reason
 [messages.asset-undo]
 source = "Undo"
 translation = "เลิกทำ"
+
+[messages.asset-unit-add]
+source = "Add to unit"
+translation = "เพิ่มลงในเอนทิตี"
+
+[messages.asset-unit-add-another]
+source = "Add to another"
+translation = "เพิ่มลงในเอนทิตีอื่น"
+
+[messages.asset-unit-make]
+source = "Make a unit from this"
+translation = "สร้างเอนทิตีจากแอสเซ็ตนี้"
+
+[messages.asset-unit-remove]
+source = "Take it out of { $name }"
+translation = "นำออกจาก { $name }"
+
+[messages.asset-units]
+source = "Units"
+translation = "เอนทิตี"
 
 [messages.asset-unreal-converted]
 source = "Converted from Unreal"
@@ -4859,6 +4937,18 @@ translation = "เชื่อมต่อที่อยู่ user info ขอ
 source = "Say which claim holds the person's name"
 translation = "ระบุว่า claim ใดเก็บชื่อของผู้ใช้"
 
+[messages.error-observation-key]
+source = "An observation needs a key, such as “pivot” or “clearance_m”."
+translation = "การสังเกตต้องมีคีย์ เช่น “pivot” หรือ “clearance_m”"
+
+[messages.error-observation-not-found]
+source = "There’s no observation { $id } on this asset."
+translation = "แอสเซ็ตนี้ไม่มีการสังเกต { $id }"
+
+[messages.error-observation-value]
+source = "An observation needs a value, at most { $most } characters as JSON."
+translation = "การสังเกตต้องมีค่า ไม่เกิน { $most } อักขระเมื่อเป็น JSON"
+
 [messages.error-only-images-resize]
 source = "only images can be resized"
 translation = "ปรับขนาดได้เฉพาะภาพเท่านั้น"
@@ -5170,6 +5260,26 @@ translation = "ลองผิดหลายครั้งเกินไป: 
 [messages.error-tool-setting]
 source = "{ $tool }: choose off, automatic, or give a path"
 translation = "{ $tool }: เลือก ปิด, อัตโนมัติ หรือระบุพาธ"
+
+[messages.error-unit-exists]
+source = "there's already a unit called { $name }"
+translation = "มีเอนทิตีชื่อ { $name } อยู่แล้ว"
+
+[messages.error-unit-gone]
+source = "that unit no longer exists"
+translation = "เอนทิตีนั้นไม่มีอยู่แล้ว"
+
+[messages.error-unit-main-taken]
+source = "{ $name } already has a main asset ({ $asset }): give that one another role first"
+translation = "{ $name } มีแอสเซ็ตหลักอยู่แล้ว ({ $asset }): กำหนดบทบาทอื่นให้แอสเซ็ตนั้นก่อน"
+
+[messages.error-unit-needs-name]
+source = "a unit needs a name"
+translation = "เอนทิตีต้องมีชื่อ"
+
+[messages.error-unit-not-found]
+source = "unit { $id } not found"
+translation = "ไม่พบเอนทิตี { $id }"
 
 [messages.error-unknown-kind]
 source = "unknown asset kind { $kind }"
@@ -5921,6 +6031,22 @@ translation = "เก็บแท็กที่แนะนำ { $tag } ไว�
 [messages.history-tag-removed]
 source = "Took off { $tag }"
 translation = "นำแท็ก { $tag } ออก"
+
+[messages.history-unit-gone]
+source = "a deleted unit"
+translation = "เอนทิตีที่ถูกลบไปแล้ว"
+
+[messages.history-unit-joined]
+source = "Added to { $unit } as { $role }"
+translation = "เพิ่มลงใน { $unit } เป็น { $role }"
+
+[messages.history-unit-left]
+source = "Taken out of { $unit } (was { $role })"
+translation = "นำออกจาก { $unit } (เดิมเป็น { $role })"
+
+[messages.history-unit-role]
+source = "In { $unit }: { $from } → { $to }"
+translation = "ใน { $unit }: { $from } → { $to }"
 
 [messages.history-unreviewed]
 source = "Marked not reviewed"
@@ -7594,9 +7720,17 @@ translation = "โลหะ"
 source = "Paper"
 translation = "กระดาษ"
 
+[messages.measured-material-plant]
+source = "Plants"
+translation = "พืช"
+
 [messages.measured-material-plastic]
 source = "Plastic"
 translation = "พลาสติก"
+
+[messages.measured-material-produce]
+source = "Fruit and vegetables"
+translation = "ผักและผลไม้"
 
 [messages.measured-material-rubber]
 source = "Rubber"
@@ -8207,6 +8341,14 @@ translation = """
 source = "Close"
 translation = "ปิด"
 
+[messages.news-download-fold-body]
+source = "In an asset’s details, the download buttons now sit at the end of the list, after everything else, and fold down to their heading. This browser remembers whether you left them folded."
+translation = "ในรายละเอียดของแอสเซ็ต ปุ่มดาวน์โหลดจะอยู่ท้ายรายการ ต่อจากทุกอย่าง และพับเก็บเหลือเพียงหัวข้อได้ เบราว์เซอร์นี้จะจำว่าคุณพับไว้หรือไม่"
+
+[messages.news-download-fold-title]
+source = "The download buttons come last and fold away"
+translation = "ปุ่มดาวน์โหลดย้ายไปอยู่ท้ายสุดและพับเก็บได้"
+
 [messages.news-experiments-body]
 source = "Settings › Experimental lists features still being worked on, each off until you turn it on in your browser. First up: far copies in the mesh explorer."
 translation = "การตั้งค่า › ทดลอง แสดงฟีเจอร์ที่ยังพัฒนาอยู่ แต่ละรายการปิดอยู่จนกว่าคุณจะเปิดในเบราว์เซอร์ของคุณ รายการแรก: สำเนาระยะไกลในตัวสำรวจเมช"
@@ -8346,6 +8488,14 @@ translation = "เส้นทางการเคลื่อนไหวบ�
 source = "Nothing new to find right now."
 translation = "ตอนนี้ยังไม่มีอะไรใหม่ให้ค้นพบ"
 
+[messages.news-observations-body]
+source = "When an agent finds something out using an asset (where its pivot is, how much room it needs, that it must stand against a wall), it can write it down over MCP, and the next agent sees it with the asset. Each asset’s page lists them under “Learned while using it”."
+translation = "เมื่อเอเจนต์ค้นพบบางอย่างจากการใช้แอสเซ็ต (จุดหมุนอยู่ตรงไหน ต้องใช้พื้นที่เท่าไร ต้องวางชิดผนัง) ก็บันทึกไว้ผ่าน MCP ได้ และเอเจนต์ถัดไปจะเห็นพร้อมกับแอสเซ็ต หน้าของแต่ละแอสเซ็ตแสดงไว้ใน “สิ่งที่ได้เรียนรู้จากการใช้”"
+
+[messages.news-observations-title]
+source = "Agents remember what they learn"
+translation = "เอเจนต์จำสิ่งที่เรียนรู้ได้"
+
 [messages.news-pack-cards-body]
 source = "The packs page shows each pack as a card with a big cover and a bar of what it holds, kind by kind. A pack shows its status only while it isn’t ready, and the filters fit on one row, behind Filters on a phone."
 translation = "หน้าแพ็กแสดงแต่ละแพ็กเป็นการ์ดที่มีภาพปกใหญ่และแถบบอกสิ่งที่อยู่ข้างใน แยกตามประเภท แพ็กจะแสดงสถานะเฉพาะตอนที่ยังไม่พร้อม และตัวกรองอยู่ในแถวเดียว (บนโทรศัพท์อยู่หลังปุ่มตัวกรอง)"
@@ -8373,6 +8523,14 @@ translation = """
         [1] ใหม่ใน Hoard
        *[other] มีสิ่งใหม่ { $count } รายการที่นี่
     }"""
+
+[messages.news-placement-body]
+source = "Hoard works out a model’s footprint and the flat places that could hold smaller things (their height, usable size and the room above) for agents laying out scenes, over MCP with get_placement and on a model’s page under Placement. Agents correct it, and write down how much room a model needs, as observations."
+translation = "Hoard คำนวณพื้นที่ฐานของโมเดลและพื้นผิวเรียบที่วางของชิ้นเล็กกว่าได้ (ความสูง ขนาดที่ใช้ได้ และพื้นที่ด้านบน) สำหรับเอเจนต์ที่จัดฉาก ผ่าน MCP ด้วย get_placement และในหน้าของโมเดลใต้หัวข้อการวาง เอเจนต์แก้ไขได้ และจดว่าโมเดลต้องการพื้นที่เท่าใด ในรูปของข้อสังเกต"
+
+[messages.news-placement-title]
+source = "What a model stands on, and what stands on it"
+translation = "โมเดลตั้งอยู่บนอะไร และอะไรตั้งอยู่บนมัน"
 
 [messages.news-point-out]
 source = "Point out new things again"
@@ -8562,6 +8720,82 @@ translation = """
 [messages.news-unreal-epic-install-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
+
+[messages.observations-agree]
+source = """
+{ $count ->
+        [one] { $count } said this
+       *[other] { $count } said this
+    }"""
+translation = "{ $count } รายการตรงกัน"
+
+[messages.observations-all]
+source = """
+{ $count ->
+        [one] { $count } observation
+       *[other] All { $count } observations
+    }"""
+translation = "ทั้งหมด { $count } รายการ"
+
+[messages.observations-disagree]
+source = """
+{ $count ->
+        [one] { $count } said otherwise
+       *[other] { $count } said otherwise
+    }"""
+translation = "{ $count } รายการต่างออกไป"
+
+[messages.observations-everywhere]
+source = "everywhere"
+translation = "ทุกที่"
+
+[messages.observations-evidence]
+source = "Evidence:"
+translation = "หลักฐาน:"
+
+[messages.observations-failed]
+source = "Couldn’t change it: { $error }"
+translation = "เปลี่ยนไม่ได้: { $error }"
+
+[messages.observations-heading]
+source = "Learned while using it"
+translation = "สิ่งที่ได้เรียนรู้จากการใช้"
+
+[messages.observations-load-failed]
+source = "Couldn’t load what was learned: { $error }"
+translation = "โหลดสิ่งที่เรียนรู้ไม่ได้: { $error }"
+
+[messages.observations-others]
+source = "also said: { $values }"
+translation = "ค่าอื่นที่บอก: { $values }"
+
+[messages.observations-promote]
+source = "Make it a field"
+translation = "ทำเป็นฟิลด์"
+
+[messages.observations-promote-title]
+source = "Set the asset’s own “{ $key }” field to this"
+translation = "ตั้งฟิลด์ “{ $key }” ของแอสเซ็ตเป็นค่านี้"
+
+[messages.observations-promoted]
+source = "{ $key } is now { $value }"
+translation = "ตอนนี้ { $key } เป็น { $value }"
+
+[messages.observations-retract]
+source = "Retract"
+translation = "ถอน"
+
+[messages.observations-retract-title]
+source = "Take it back: it stays listed, marked retracted, and is left out of what’s known"
+translation = "ถอนคืน: ยังอยู่ในรายการโดยมีเครื่องหมายว่าถอนแล้ว และไม่นับรวมในสิ่งที่รู้"
+
+[messages.observations-retracted]
+source = "retracted"
+translation = "ถอนแล้ว"
+
+[messages.observations-what]
+source = "What agents and people found out using this asset, kept for the next one. How sure each is comes from how many said the same."
+translation = "สิ่งที่เอเจนต์และผู้คนค้นพบจากการใช้แอสเซ็ตนี้ เก็บไว้ให้คนถัดไป ความแน่นอนของแต่ละข้อดูได้จากจำนวนที่บอกเหมือนกัน"
 
 [messages.pack-cover-next]
 source = "Next picture"
@@ -9397,6 +9631,10 @@ translation = "การค้นหาที่บันทึกไว้"
 source = "Theme"
 translation = "ธีม"
 
+[messages.palette-group-units]
+source = "Units"
+translation = "เอนทิตี"
+
 [messages.palette-hide-supporting]
 source = "Hide supporting files"
 translation = "ซ่อนไฟล์ประกอบ"
@@ -9552,6 +9790,90 @@ translation = "รูปลักษณ์ สี appearance color"
 [messages.palette-title]
 source = "Command palette"
 translation = "แผงคำสั่ง"
+
+[messages.placement-clear-above]
+source = "{ $height } clear above"
+translation = "ว่างด้านบน { $height }"
+
+[messages.placement-clearance]
+source = "Room needed"
+translation = "พื้นที่ที่ต้องการ"
+
+[messages.placement-contact]
+source = "places touching the floor: { $count }"
+translation = "จุดที่แตะพื้น: { $count }"
+
+[messages.placement-corrected]
+source = "corrected"
+translation = "แก้ไขแล้ว"
+
+[messages.placement-failed]
+source = "Couldn’t work out where it stands: { $error }"
+translation = "คำนวณการวางตั้งไม่ได้: { $error }"
+
+[messages.placement-footprint]
+source = "Footprint"
+translation = "พื้นที่ฐาน"
+
+[messages.placement-heading]
+source = "Placement"
+translation = "การวาง"
+
+[messages.placement-none]
+source = "No flat place facing up."
+translation = "ไม่มีพื้นผิวเรียบที่หันขึ้น"
+
+[messages.placement-not-usable]
+source = "can’t hold anything"
+translation = "วางอะไรไม่ได้"
+
+[messages.placement-open-above]
+source = "open above"
+translation = "ด้านบนโล่ง"
+
+[messages.placement-pivot]
+source = "its origin is { $height } above its lowest point"
+translation = "จุดกำเนิดอยู่สูงกว่าจุดต่ำสุด { $height }"
+
+[messages.placement-side-back]
+source = "back"
+translation = "ด้านหลัง"
+
+[messages.placement-side-front]
+source = "front"
+translation = "ด้านหน้า"
+
+[messages.placement-side-left]
+source = "left"
+translation = "ซ้าย"
+
+[messages.placement-side-right]
+source = "right"
+translation = "ขวา"
+
+[messages.placement-side-top]
+source = "above"
+translation = "ด้านบน"
+
+[messages.placement-surface-height]
+source = "{ $height } up"
+translation = "สูง { $height }"
+
+[messages.placement-surface-size]
+source = "{ $width } × { $depth }"
+translation = "{ $width } × { $depth }"
+
+[messages.placement-surfaces]
+source = "Surfaces that could hold things"
+translation = "พื้นผิวที่วางของได้"
+
+[messages.placement-what]
+source = "Where it stands and what can stand on it, worked out from its shape for agents laying out scenes. They correct it, and write down how much room it needs, as observations."
+translation = "วางตั้งอย่างไรและวางอะไรบนมันได้ คำนวณจากรูปทรงสำหรับเอเจนต์ที่จัดฉาก เอเจนต์แก้ไขได้ และจดว่าต้องการพื้นที่รอบ ๆ เท่าใด ในรูปของข้อสังเกต"
+
+[messages.placement-working]
+source = "Working it out…"
+translation = "กำลังคำนวณ…"
 
 [messages.profiler]
 source = "Profiler"
@@ -10122,6 +10444,10 @@ translation = "กำลังค้นหาแมทีเรียลใน {
 [messages.server-job-measure]
 source = "Measuring the models in { $pack }"
 translation = "กำลังวัดขนาดโมเดลของ { $pack }"
+
+[messages.server-job-placement]
+source = "Working out where models stand"
+translation = "กำลังคำนวณตำแหน่งวางของโมเดล"
 
 [messages.server-job-read-files]
 source = "Reading the files of { $pack }"
@@ -13815,6 +14141,144 @@ translation = "เลิกทำ"
 [messages.ui-yesterday]
 source = "yesterday"
 translation = "เมื่อวาน"
+
+[messages.unit-change-failed]
+source = "Couldn't change the unit: { $error }"
+translation = "เปลี่ยนเอนทิตีไม่ได้: { $error }"
+
+[messages.unit-count]
+source = """
+{ $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    }"""
+translation = """
+{ $count ->
+       *[other] { $count } แอสเซ็ต
+    }"""
+
+[messages.unit-delete]
+source = "Delete unit"
+translation = "ลบเอนทิตี"
+
+[messages.unit-delete-body]
+source = """
+{ $count ->
+        [one] Its asset stays in the library.
+       *[other] Its { $count } assets stay in the library.
+    }"""
+translation = """
+{ $count ->
+       *[other] แอสเซ็ต { $count } รายการของเอนทิตีนี้จะยังอยู่ในคลัง
+    }"""
+
+[messages.unit-delete-title]
+source = "Delete the unit { $name }?"
+translation = "ลบเอนทิตี { $name } หรือไม่?"
+
+[messages.unit-deleted]
+source = "Deleted the unit { $name }"
+translation = "ลบเอนทิตี { $name } แล้ว"
+
+[messages.unit-empty]
+source = "Nothing in this unit yet. Add assets to it from their details, each with its role."
+translation = "ยังไม่มีอะไรในเอนทิตีนี้ เพิ่มแอสเซ็ตได้จากรายละเอียดของแอสเซ็ตนั้น พร้อมกำหนดบทบาทของแต่ละรายการ"
+
+[messages.unit-load-failed]
+source = "Couldn't load the unit: { $error }"
+translation = "โหลดเอนทิตีไม่ได้: { $error }"
+
+[messages.unit-member-archived]
+source = "In the archive: left out of searches until it's restored"
+translation = "อยู่ในที่เก็บถาวร: จะไม่ปรากฏในการค้นหาจนกว่าจะกู้คืน"
+
+[messages.unit-member-remove]
+source = "Take { $asset } out of { $name }"
+translation = "นำ { $asset } ออกจาก { $name }"
+
+[messages.unit-member-removed]
+source = "Took { $asset } out of { $name }"
+translation = "นำ { $asset } ออกจาก { $name } แล้ว"
+
+[messages.unit-rename]
+source = "Rename"
+translation = "เปลี่ยนชื่อ"
+
+[messages.unit-rename-label]
+source = "Unit name"
+translation = "ชื่อเอนทิตี"
+
+[messages.unit-role-animation]
+source = "Animation"
+translation = "แอนิเมชัน"
+
+[messages.unit-role-extra]
+source = "Extra"
+translation = "เพิ่มเติม"
+
+[messages.unit-role-look]
+source = "Look"
+translation = "ลุค"
+
+[messages.unit-role-main]
+source = "Main"
+translation = "หลัก"
+
+[messages.unit-role-part]
+source = "Part"
+translation = "ชิ้นส่วน"
+
+[messages.unit-role-rig]
+source = "Rig"
+translation = "ริก"
+
+[messages.unit-role-skin]
+source = "Skin"
+translation = "สกิน"
+
+[messages.unit-role-sound]
+source = "Sound"
+translation = "เสียง"
+
+[messages.unit-role-variant]
+source = "Variant"
+translation = "รูปแบบย่อย"
+
+[messages.units-add]
+source = "Add to unit"
+translation = "เพิ่มลงในเอนทิตี"
+
+[messages.units-create]
+source = "Create"
+translation = "สร้าง"
+
+[messages.units-empty]
+source = "No units yet. Type a name to start one."
+translation = "ยังไม่มีเอนทิตี พิมพ์ชื่อเพื่อเริ่มสร้าง"
+
+[messages.units-find-label]
+source = "Find or name a unit"
+translation = "ค้นหาหรือตั้งชื่อเอนทิตี"
+
+[messages.units-find-placeholder]
+source = "Find or name a new unit"
+translation = "ค้นหาหรือตั้งชื่อเอนทิตีใหม่"
+
+[messages.units-menu]
+source = "Units"
+translation = "เอนทิตี"
+
+[messages.units-role-label]
+source = "As"
+translation = "เป็น"
+
+[messages.units-skin-label]
+source = "Which skin or variant"
+translation = "สกินหรือรูปแบบย่อยใด"
+
+[messages.units-skin-placeholder]
+source = "Label (red, winter…)"
+translation = "ป้ายกำกับ (แดง, ฤดูหนาว…)"
 
 [messages.unreal-browser-help]
 source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."

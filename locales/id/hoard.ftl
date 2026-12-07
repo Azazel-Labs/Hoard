@@ -48,6 +48,11 @@ error-selection-size = berikan antara 1 dan { $max } ID aset
 error-collection-needs-name = koleksi perlu nama
 error-collection-exists = sudah ada koleksi bernama { $name }
 error-collection-empty = koleksi { $name } kosong
+error-unit-not-found = entitas { $id } tidak ditemukan
+error-unit-gone = entitas itu sudah tidak ada
+error-unit-needs-name = entitas perlu nama
+error-unit-exists = sudah ada entitas bernama { $name }
+error-unit-main-taken = { $name } sudah punya aset utama ({ $asset }): beri aset itu peran lain dulu
 error-conversion-failed = tidak dapat mengonversi ke { $format }: { $reason }
 error-max-size = max harus pangkat dua dari 64 sampai 16384
 error-replace-ext = ext harus ekstensi berkas yang pendek
@@ -420,6 +425,7 @@ server-job-hear = Mempelajari bunyi suara
 server-job-materials = Mencari material di { $pack }
 server-job-read-files = Membaca berkas { $pack }
 server-job-measure = Mengukur model di { $pack }
+server-job-placement = Menghitung letak model
 server-job-store-lookup = Mencari halaman toko
 server-maintenance-backup = Cadangkan basis data
 server-maintenance-backup-blurb = Salinan basis data yang konsisten (paket, tag, catatan, koleksi, dan Pengaturan) di folder backups di sebelahnya. Berkas pustaka tidak termasuk: berkas itu tidak pernah berubah setelah disimpan, jadi sinkronisasi berkas apa pun dapat mencadangkannya.
@@ -565,6 +571,16 @@ app-collection-added = { $count } aset ditambahkan ke { $name }
 app-collection-add-failed = Tidak dapat menambahkan ke koleksi: { $error }
 app-collection-removed = { $count } dikeluarkan dari { $name }
 app-collection-remove-failed = Tidak dapat mengeluarkan dari koleksi: { $error }
+app-unit-added =
+    { $count ->
+       *[other] { $count } aset
+    } ditambahkan ke { $name }
+app-unit-removed = { $count } dikeluarkan dari { $name }
+app-unit-made =
+    Entitas { $name } dibuat dari { $count ->
+       *[other] { $count } aset
+    }
+app-unit-show = Tampilkan
 app-ns-subject = Subjek
 app-ns-style = Gaya
 app-ns-theme = Tema
@@ -629,6 +645,7 @@ app-archived-one = { $name } diarsipkan
 app-open-failed = Tidak dapat membuka aset itu: { $error }
 app-unnamed-pack = paket
 app-unnamed-collection = koleksi
+app-unnamed-unit = entitas
 app-unnamed-asset = aset
 app-home-version = Hoard { $version } — kembali ke pustaka
 app-home = Kembali ke pustaka
@@ -689,6 +706,8 @@ app-projects = Proyek
 app-project-synced = Disinkronkan { $when }
 app-project-synced-by = Disinkronkan { $when } oleh { $who }
 app-collections = Koleksi
+app-units = Entitas
+app-units-title = Karakter dan properti, masing-masing dengan aset yang menyusunnya
 app-no-filters = Tidak ada filter untuk pencarian ini.
 app-kind = Jenis
 app-facets-more = { $count } lagi
@@ -773,6 +792,9 @@ app-bulk-tag-add = Tambah
 app-bulk-tag-remove-title = Lepas tag ini dari setiap aset terpilih
 app-bulk-tag-remove = Lepas
 app-remove-from-collection = Keluarkan dari { $name }
+app-make-unit = Buat entitas dari pilihan
+app-make-unit-title = Entitas dinamai menurut model pertama yang dipilih, yang menjadi aset utamanya; sisanya masuk menurut jenisnya
+app-remove-from-unit = Keluarkan dari { $name }
 app-unfavorite = Hapus dari favorit
 app-favorite = Favoritkan
 app-select-all = Pilih semua { $count }
@@ -834,6 +856,7 @@ palette-news-keywords = baru berita perubahan fitur rilis dilihat new news chang
 palette-group-kinds = Jenis
 palette-group-packs = Paket
 palette-group-collections = Koleksi
+palette-group-units = Entitas
 palette-group-projects = Proyek
 palette-group-saved = Pencarian tersimpan
 palette-group-assets = Aset
@@ -992,6 +1015,43 @@ collections-find-label = Cari atau buat koleksi
 collections-find-placeholder = Cari atau beri nama koleksi baru
 collections-create = Buat
 collections-empty = Belum ada koleksi. Ketik nama untuk memulai.
+units-add = Tambahkan ke entitas
+units-menu = Entitas
+units-role-label = Sebagai
+units-skin-label = Skin atau varian yang mana
+units-skin-placeholder = Label (merah, musim dingin…)
+units-find-label = Cari atau beri nama entitas
+units-find-placeholder = Cari atau beri nama entitas baru
+units-create = Buat
+units-empty = Belum ada entitas. Ketik nama untuk memulai.
+unit-role-main = Utama
+unit-role-look = Tampilan
+unit-role-rig = Rig
+unit-role-animation = Animasi
+unit-role-part = Bagian
+unit-role-skin = Skin
+unit-role-variant = Varian
+unit-role-sound = Suara
+unit-role-extra = Ekstra
+unit-load-failed = Tidak dapat memuat entitas: { $error }
+unit-change-failed = Tidak dapat mengubah entitas: { $error }
+unit-member-removed = { $asset } dikeluarkan dari { $name }
+unit-member-remove = Keluarkan { $asset } dari { $name }
+unit-member-archived = Di arsip: tidak muncul di pencarian sampai dipulihkan
+unit-rename-label = Nama entitas
+unit-rename = Ganti nama
+unit-delete = Hapus entitas
+unit-delete-title = Hapus entitas { $name }?
+unit-delete-body =
+    { $count ->
+       *[other] { $count } asetnya tetap ada di pustaka.
+    }
+unit-deleted = Entitas { $name } dihapus
+unit-count =
+    { $count ->
+       *[other] { $count } aset
+    }
+unit-empty = Belum ada apa pun di entitas ini. Tambahkan aset dari detailnya, masing-masing dengan perannya.
 
 ## FolderPicker.vue
 
@@ -1472,6 +1532,7 @@ asset-as-converting = Mengonversi…
 asset-as-converting-percent = Mengonversi… { $percent }%
 asset-as-queued = Dalam antrean…
 asset-download = Unduh
+asset-download-heading = Unduhan
 asset-as-label = Unduh sebagai
 asset-as-toggle = Cara lain untuk mengunduh
 asset-as-original = { $format } (format asli)
@@ -1613,6 +1674,10 @@ history-tag-added = Tag { $tag } ditambahkan
 history-tag-removed = Tag { $tag } dilepas
 history-tag-kept = Tag usulan { $tag } dipertahankan
 history-tag-changed = Tag { $tag } diubah
+history-unit-joined = Ditambahkan ke { $unit } sebagai { $role }
+history-unit-left = Dikeluarkan dari { $unit } (sebelumnya { $role })
+history-unit-role = Di { $unit }: { $from } → { $to }
+history-unit-gone = entitas yang sudah dihapus
 history-reviewed = Ditandai sudah ditinjau
 history-unreviewed = Ditandai belum ditinjau
 # One change to a field. $field is its name (Name, Category, Rating…), $from and $to what it was and became.
@@ -1672,6 +1737,8 @@ measured-material-stone = Batu
 measured-material-concrete = Beton
 measured-material-fabric = Kain
 measured-material-paper = Kertas
+measured-material-plant = Tanaman
+measured-material-produce = Buah dan sayur
 measured-material-rubber = Karet
 measured-material-leather = Kulit
 measured-weight-after-views = Dihitung setelah tampilan terukur digambar
@@ -1759,6 +1826,11 @@ asset-collections = Koleksi
 asset-collection-remove = Keluarkan dari { $name }
 asset-collection-add-another = Tambahkan ke koleksi lain
 asset-collection-add = Tambahkan ke koleksi
+asset-units = Entitas
+asset-unit-add = Tambahkan ke entitas
+asset-unit-add-another = Tambahkan ke entitas lain
+asset-unit-make = Buat entitas dari ini
+asset-unit-remove = Keluarkan dari { $name }
 asset-used-in = Dipakai di
 asset-used-in-title = Tampilkan isi { $name }
 asset-used-in-synced = disinkronkan { $when }
@@ -3808,3 +3880,61 @@ news-model-fronts-title = Lihat model dari depan
 news-model-fronts-body = Tombol di atas pustaka menampilkan setiap model dari sisi yang ditetapkan sebagai depannya, jadi yang menghadap salah langsung terlihat.
 news-hoardignore-title = Kecualikan file dari paket
 news-hoardignore-body = Taruh file .hoardignore di folder paket, ditulis seperti .gitignore, dan Hoard tidak memasukkan file yang tercantum di dalamnya ke pustaka. File tetap di tempatnya.
+observations-heading = Dipelajari saat dipakai
+observations-what = Apa yang ditemukan agen dan orang saat memakai aset ini, disimpan untuk yang berikutnya. Seberapa yakin tiap temuan dilihat dari berapa banyak yang mengatakan hal sama.
+observations-everywhere = di mana saja
+observations-agree =
+    { $count ->
+        [one] { $count } mengatakan ini
+       *[other] { $count } mengatakan ini
+    }
+observations-disagree =
+    { $count ->
+        [one] { $count } mengatakan lain
+       *[other] { $count } mengatakan lain
+    }
+observations-others = juga dikatakan: { $values }
+observations-all =
+    { $count ->
+        [one] { $count } observasi
+       *[other] Semua { $count } observasi
+    }
+observations-retract = Tarik kembali
+observations-retract-title = Tarik kembali: tetap tercantum, ditandai ditarik, dan tidak dihitung sebagai yang diketahui
+observations-retracted = ditarik
+observations-promote = Jadikan kolom
+observations-promote-title = Isi kolom “{ $key }” milik aset dengan ini
+observations-promoted = { $key } sekarang { $value }
+observations-load-failed = Tidak dapat memuat yang dipelajari: { $error }
+observations-failed = Tidak dapat mengubahnya: { $error }
+observations-evidence = Bukti:
+error-observation-key = Observasi memerlukan kunci, seperti “pivot” atau “clearance_m”.
+error-observation-value = Observasi memerlukan nilai, paling banyak { $most } karakter sebagai JSON.
+error-observation-not-found = Tidak ada observasi { $id } pada aset ini.
+news-observations-title = Agen mengingat apa yang mereka pelajari
+news-observations-body = Saat agen menemukan sesuatu ketika memakai aset (di mana pivot-nya, berapa ruang yang diperlukan, bahwa ia harus menempel di dinding), ia dapat mencatatnya lewat MCP, dan agen berikutnya melihatnya bersama aset itu. Halaman tiap aset mencantumkannya di “Dipelajari saat dipakai”.
+placement-heading = Penempatan
+placement-what = Di mana ia berdiri dan apa yang bisa diletakkan di atasnya, dihitung dari bentuknya untuk agen yang menata adegan. Mereka mengoreksinya, dan mencatat berapa banyak ruang yang dibutuhkannya, sebagai observasi.
+placement-working = Sedang dihitung…
+placement-failed = Tidak bisa menghitung cara ia berdiri: { $error }
+placement-footprint = Tapak
+placement-contact = titik yang menyentuh lantai: { $count }
+placement-pivot = titik asalnya { $height } di atas titik terendahnya
+placement-clearance = Ruang yang dibutuhkan
+placement-side-front = depan
+placement-side-back = belakang
+placement-side-left = kiri
+placement-side-right = kanan
+placement-side-top = atas
+placement-surfaces = Permukaan yang bisa menampung barang
+placement-surface-size = { $width } × { $depth }
+placement-surface-height = setinggi { $height }
+placement-clear-above = { $height } lega di atas
+placement-open-above = terbuka di atas
+placement-not-usable = tidak bisa menampung apa pun
+placement-corrected = dikoreksi
+placement-none = Tidak ada tempat datar yang menghadap ke atas.
+news-placement-title = Di mana model berdiri, dan apa yang berdiri di atasnya
+news-placement-body = Hoard menghitung tapak sebuah model dan tempat datar yang bisa menampung barang lebih kecil (tingginya, ukuran yang bisa dipakai, dan ruang di atasnya) untuk agen yang menata adegan, lewat MCP dengan get_placement dan di halaman model pada bagian Penempatan. Agen mengoreksinya, dan mencatat berapa banyak ruang yang dibutuhkan model, sebagai observasi.
+news-download-fold-title = Tombol unduh kini di akhir dan bisa dilipat
+news-download-fold-body = Di detail aset, tombol unduh kini ada di akhir daftar, setelah semua yang lain, dan bisa dilipat hingga tinggal judulnya. Browser ini mengingat apakah kamu membiarkannya terlipat.

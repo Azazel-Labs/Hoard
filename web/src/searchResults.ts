@@ -19,6 +19,7 @@ export function queryParams(): SearchParams {
     pack: filters.pack?.id,
     folder: filters.pack ? (filters.folder ?? undefined) : undefined,
     collection: filters.collection?.id,
+    unit: filters.unit?.id,
     sort: filters.sort || undefined,
     similar: filters.similar?.id,
     color: filters.color || undefined,

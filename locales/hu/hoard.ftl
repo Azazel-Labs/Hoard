@@ -48,6 +48,11 @@ error-selection-size = adjon meg 1 és { $max } közötti számú asset-azonosí
 error-collection-needs-name = a gyűjteménynek nevet kell adni
 error-collection-exists = már van ilyen nevű gyűjtemény: { $name }
 error-collection-empty = a gyűjtemény üres: { $name }
+error-unit-not-found = nem található entitás: { $id }
+error-unit-gone = ez az entitás már nem létezik
+error-unit-needs-name = az entitásnak nevet kell adni
+error-unit-exists = már van ilyen nevű entitás: { $name }
+error-unit-main-taken = { $name } entitásnak már van fő assetje ({ $asset }): előbb adjon annak más szerepet
 error-conversion-failed = az átalakítás sikertelen ({ $format }): { $reason }
 error-max-size = a max értéke 64 és 16384 közötti kettőhatvány lehet
 error-replace-ext = az ext értéke rövid fájlkiterjesztés legyen
@@ -420,6 +425,7 @@ server-job-hear = A hangok hangzásának megtanulása
 server-job-materials = Anyagok keresése: { $pack }
 server-job-read-files = Fájlok beolvasása: { $pack }
 server-job-measure = Modellek lemérése: { $pack }
+server-job-placement = A modellek elhelyezésének kiszámítása
 server-job-store-lookup = Áruházi oldal keresése
 server-maintenance-backup = Adatbázis biztonsági mentése
 server-maintenance-backup-blurb = Konzisztens másolat az adatbázisról (csomagok, címkék, jegyzetek, gyűjtemények és beállítások) a mellette lévő backups mappában. A könyvtár fájljai nincsenek benne: tárolás után sosem változnak, így bármilyen fájlszinkronizálás menti őket.
@@ -565,6 +571,16 @@ app-collection-added = { $count } asset hozzáadva ehhez a gyűjteményhez: { $n
 app-collection-add-failed = Nem sikerült hozzáadni a gyűjteményhez: { $error }
 app-collection-removed = { $count } eltávolítva ebből a gyűjteményből: { $name }
 app-collection-remove-failed = Nem sikerült eltávolítani a gyűjteményből: { $error }
+app-unit-added =
+    { $count ->
+       *[other] { $count } asset
+    } hozzáadva ehhez az entitáshoz: { $name }
+app-unit-removed = { $count } eltávolítva ebből az entitásból: { $name }
+app-unit-made =
+    { $name } entitás létrehozva { $count ->
+       *[other] { $count } assetből
+    }
+app-unit-show = Megjelenítés
 app-ns-subject = Tárgy
 app-ns-style = Stílus
 app-ns-theme = Téma
@@ -653,6 +669,7 @@ app-archived-one = Archiválva: { $name }
 app-open-failed = Nem sikerült megnyitni az assetet: { $error }
 app-unnamed-pack = csomag
 app-unnamed-collection = gyűjtemény
+app-unnamed-unit = entitás
 app-unnamed-asset = asset
 app-home-version = Hoard { $version } – vissza a könyvtárhoz
 app-home = Vissza a könyvtárhoz
@@ -714,6 +731,8 @@ app-projects = Projektek
 app-project-synced = Szinkronizálva: { $when }
 app-project-synced-by = Szinkronizálta: { $who }, { $when }
 app-collections = Gyűjtemények
+app-units = Entitások
+app-units-title = Karakterek és kellékek, mindegyik az őt alkotó assetekkel
 app-no-filters = Ehhez a kereséshez nincsenek szűrők.
 app-kind = Típus
 app-facets-more = még { $count }
@@ -799,6 +818,9 @@ app-bulk-tag-add = Hozzáadás
 app-bulk-tag-remove-title = A címke eltávolítása minden kijelölt assetről
 app-bulk-tag-remove = Eltávolítás
 app-remove-from-collection = Eltávolítás innen: { $name }
+app-make-unit = Entitás létrehozása a kijelölésből
+app-make-unit-title = Az entitás az elsőként kiválasztott modellről kapja a nevét, és ez lesz a fő assetje; a többi a fajtája szerint kerül bele
+app-remove-from-unit = Eltávolítás innen: { $name }
 app-unfavorite = Eltávolítás a kedvencekből
 app-favorite = Kedvencekhez
 app-select-all = Mind kijelölése ({ $count })
@@ -865,6 +887,7 @@ palette-news-keywords = új újdonság újdonságok változások funkciók kiad�
 palette-group-kinds = Típusok
 palette-group-packs = Csomagok
 palette-group-collections = Gyűjtemények
+palette-group-units = Entitások
 palette-group-projects = Projektek
 palette-group-saved = Mentett keresések
 palette-group-assets = Assetek
@@ -1027,6 +1050,44 @@ collections-find-label = Gyűjtemény keresése vagy létrehozása
 collections-find-placeholder = Keressen, vagy adja meg egy új gyűjtemény nevét
 collections-create = Létrehozás
 collections-empty = Még nincsenek gyűjtemények. Írjon be egy nevet az elsőhöz.
+units-add = Hozzáadás entitáshoz
+units-menu = Entitások
+units-role-label = Szerep
+units-skin-label = Melyik skin vagy változat
+units-skin-placeholder = Címke (piros, téli…)
+units-find-label = Entitás keresése vagy elnevezése
+units-find-placeholder = Keressen, vagy adja meg egy új entitás nevét
+units-create = Létrehozás
+units-empty = Még nincsenek entitások. Írjon be egy nevet az elsőhöz.
+unit-role-main = Fő
+unit-role-look = Megjelenés
+unit-role-rig = Rig
+unit-role-animation = Animáció
+unit-role-part = Alkatrész
+unit-role-skin = Skin
+unit-role-variant = Változat
+unit-role-sound = Hang
+unit-role-extra = Extra
+unit-load-failed = Nem sikerült betölteni az entitást: { $error }
+unit-change-failed = Nem sikerült módosítani az entitást: { $error }
+unit-member-removed = { $asset } eltávolítva ebből: { $name }
+unit-member-remove = { $asset } eltávolítása ebből: { $name }
+unit-member-archived = Az archívumban: kimarad a keresésekből, amíg vissza nem állítja
+unit-rename-label = Entitás neve
+unit-rename = Átnevezés
+unit-delete = Entitás törlése
+unit-delete-title = Törli ezt az entitást: { $name }?
+unit-delete-body =
+    { $count ->
+        [one] Az assetje a könyvtárban marad.
+       *[other] Az assetjei ({ $count }) a könyvtárban maradnak.
+    }
+unit-deleted = Entitás törölve: { $name }
+unit-count =
+    { $count ->
+       *[other] { $count } asset
+    }
+unit-empty = Ebben az entitásban még nincs semmi. Asseteket a részleteiknél adhat hozzá, mindegyiket a saját szerepével.
 
 ## Mappaválasztó
 
@@ -1507,6 +1568,7 @@ asset-as-converting = Átalakítás…
 asset-as-converting-percent = Átalakítás… { $percent }%
 asset-as-queued = Sorban áll…
 asset-download = Letöltés
+asset-download-heading = Letöltés
 asset-as-label = Letöltés másként
 asset-as-toggle = További letöltési módok
 asset-as-original = { $format } (eredeti formátum)
@@ -1653,6 +1715,10 @@ history-tag-added = Címke hozzáadva: { $tag }
 history-tag-removed = Címke eltávolítva: { $tag }
 history-tag-kept = Javasolt címke megtartva: { $tag }
 history-tag-changed = Címke módosítva: { $tag }
+history-unit-joined = Hozzáadva ehhez: { $unit }, szerep: { $role }
+history-unit-left = Eltávolítva innen: { $unit } (szerep volt: { $role })
+history-unit-role = { $unit }: { $from } → { $to }
+history-unit-gone = egy törölt entitás
 history-reviewed = Átnézettnek jelölve
 history-unreviewed = Nem átnézettnek jelölve
 # One change to a field. $field is its name (Name, Category, Rating…), $from and $to what it was and became.
@@ -1712,6 +1778,8 @@ measured-material-stone = Kő
 measured-material-concrete = Beton
 measured-material-fabric = Szövet
 measured-material-paper = Papír
+measured-material-plant = Növények
+measured-material-produce = Gyümölcs és zöldség
 measured-material-rubber = Gumi
 measured-material-leather = Bőr
 measured-weight-after-views = Akkor számolódik ki, amikor a mért nézetek elkészülnek
@@ -1800,6 +1868,11 @@ asset-collections = Gyűjtemények
 asset-collection-remove = Eltávolítás innen: { $name }
 asset-collection-add-another = Hozzáadás máshoz
 asset-collection-add = Hozzáadás gyűjteményhez
+asset-units = Entitások
+asset-unit-add = Hozzáadás entitáshoz
+asset-unit-add-another = Hozzáadás máshoz
+asset-unit-make = Entitás létrehozása ebből
+asset-unit-remove = Eltávolítás innen: { $name }
 asset-used-in = Használat helye
 asset-used-in-title = A projekt tartalmának megjelenítése: { $name }
 asset-used-in-synced = szinkronizálva: { $when }
@@ -3870,3 +3943,61 @@ news-model-fronts-title = Modellek elölről
 news-model-fronts-body = A könyvtár fölötti gomb minden modellt az elejeként beállított oldaláról mutat, így feltűnik, amelyik rossz irányba néz.
 news-hoardignore-title = Fájlok kihagyása egy csomagból
 news-hoardignore-body = Tegyen egy .hoardignore fájlt a csomag mappájába, .gitignore módjára megírva, és a Hoard kihagyja a könyvtárból a benne felsorolt fájlokat. Azok a helyükön maradnak.
+observations-heading = Használat közben tanultak
+observations-what = Amit ügynökök és emberek ennek az eszköznek a használata közben kiderítettek, megőrizve a következőnek. Hogy mennyire biztos egy-egy, abból derül ki, hányan mondták ugyanazt.
+observations-everywhere = mindenhol
+observations-agree =
+    { $count ->
+        [one] { $count } ezt mondta
+       *[other] { $count } ezt mondta
+    }
+observations-disagree =
+    { $count ->
+        [one] { $count } mást mondott
+       *[other] { $count } mást mondott
+    }
+observations-others = még mondták: { $values }
+observations-all =
+    { $count ->
+        [one] { $count } megfigyelés
+       *[other] Mind a(z) { $count } megfigyelés
+    }
+observations-retract = Visszavonás
+observations-retract-title = Visszavonás: a listában marad visszavontként jelölve, és nem számít bele az ismertekbe
+observations-retracted = visszavonva
+observations-promote = Legyen belőle mező
+observations-promote-title = Az eszköz saját „{ $key }” mezőjének beállítása erre
+observations-promoted = { $key } mostantól { $value }
+observations-load-failed = Nem sikerült betölteni a tanultakat: { $error }
+observations-failed = Nem sikerült módosítani: { $error }
+observations-evidence = Bizonyíték:
+error-observation-key = A megfigyeléshez kulcs kell, például „pivot” vagy „clearance_m”.
+error-observation-value = A megfigyeléshez érték kell, JSON-ként legfeljebb { $most } karakter.
+error-observation-not-found = Ennek az eszköznek nincs { $id } megfigyelése.
+news-observations-title = Az ügynökök megjegyzik, amit tanulnak
+news-observations-body = Ha egy ügynök egy eszköz használata közben kideríti, hol a forgáspontja, mennyi hely kell neki, vagy hogy falnak kell állnia, MCP-n keresztül feljegyezheti, és a következő ügynök látja az eszköznél. Minden eszköz oldala a „Használat közben tanultak” részben mutatja őket.
+placement-heading = Elhelyezés
+placement-what = Hogyan áll és mi tehető rá, az alakjából kiszámítva a jeleneteket összeállító ügynököknek. Ők javítják, és megfigyelésként feljegyzik, mennyi hely kell neki.
+placement-working = Számítás…
+placement-failed = Nem sikerült kiszámítani, hogyan áll: { $error }
+placement-footprint = Alapterület
+placement-contact = padlóérintkezések: { $count }
+placement-pivot = az origója { $height } magasan van a legalsó pontja fölött
+placement-clearance = Szükséges hely
+placement-side-front = elöl
+placement-side-back = hátul
+placement-side-left = balra
+placement-side-right = jobbra
+placement-side-top = felül
+placement-surfaces = Felületek, amelyekre tárgy tehető
+placement-surface-size = { $width } × { $depth }
+placement-surface-height = { $height } magasan
+placement-clear-above = { $height } szabad fölötte
+placement-open-above = fölötte szabad
+placement-not-usable = semmit sem bír el
+placement-corrected = javítva
+placement-none = Nincs felfelé néző sík felület.
+news-placement-title = Min áll egy modell, és mi áll rajta
+news-placement-body = A Hoard kiszámítja egy modell alapterületét és azokat a sík felületeket, amelyekre kisebb tárgyak tehetők (magasságukat, hasznos méretüket és a fölöttük lévő helyet) a jeleneteket összeállító ügynököknek: MCP-n a get_placement eszközzel, és a modell oldalán az Elhelyezés részben. Az ügynökök javítják, és megfigyelésként feljegyzik, mennyi hely kell egy modellnek.
+news-download-fold-title = A letöltőgombok a végére kerültek, és összecsukhatók
+news-download-fold-body = Egy elem részleteiben a letöltőgombok mostantól a lista végén vannak, minden más után, és a címsorukig összecsukhatók. Ez a böngésző megjegyzi, hogy összecsukva hagytad-e őket.

@@ -27,10 +27,12 @@ mod files;
 mod github;
 pub(crate) mod measured;
 mod packs;
+pub(crate) mod placement;
 mod settings;
 mod site;
 mod stats;
 mod turntable;
+mod units;
 
 pub(crate) use files::serve_blob;
 pub(crate) use github::keep_fresh as keep_github_fresh;
@@ -115,7 +117,7 @@ pub(crate) fn operations() -> Vec<Operation> {
         Reader.get("/api/assets", assets::search_assets).named(
             "search_assets",
             "Search the library, a page at a time (`limit`, `offset`): `q` is what the search box takes, and `kind`, \
-             `tags` (comma-separated, all must match), `pack`, `ext`, `collection` and `project` narrow it. \
+             `tags` (comma-separated, all must match), `pack`, `ext`, `collection`, `unit` (with `roles`,              comma-separated, only its members in those) and `project` narrow it. \
              `facets` also counts what's found by kind, tag and pack. `archived` searches the archive.",
         ),
         Reader.get("/api/assets/{id}", assets::get_asset).named(
@@ -321,6 +323,31 @@ pub(crate) fn operations() -> Vec<Operation> {
         Reader
             .get("/api/collections/{id}/bundle.zip", bundles::collection_bundle)
             .named("download_collection", "A collection's assets and what they need, in one zip."),
+        // Units.
+        Reader.get("/api/units", units::list_units).named(
+            "list_units",
+            "Every unit (a named thing, like a character or a prop, and the assets that make it up), with how many              members each has. `asset` lists only the units that asset is in.",
+        ),
+        Reader.get("/api/units/{id}", units::get_unit).named(
+            "get_unit",
+            "One unit, by id or name, and its members in role order (`main`, `look`, `rig`, `animation`, `part`,              `skin`, `variant`, `sound`, `extra`), skins and variants with their label.",
+        ),
+        Editor.post("/api/units", units::create_unit).named(
+            "create_unit",
+            "Make a unit: a named thing (`kind` says what sort, such as `character` or `prop`) whose members are              assets from any packs, each in one role. `asset` starts it with that asset as its main member.",
+        ),
+        Editor.patch("/api/units/{id}", units::patch_unit).named(
+            "change_unit",
+            "Rename a unit, or change its kind, description or cover (`cover_id`, an asset id; empty for its main              member's). An empty text clears.",
+        ),
+        Editor.delete("/api/units/{id}", units::delete_unit).named(
+            "delete_unit",
+            "Delete a unit. Its members stay in the library.",
+        ),
+        Editor.post("/api/units/{id}/assets", units::unit_members).named(
+            "change_unit_assets",
+            "Put assets in a unit, each with its role (and a `label` for a skin or variant, such as `red`), change              the role of one already in it, or take them out (`remove`, first). A unit has one `main` member at              most. Each asset's history records it, for `revert_change`.",
+        ),
         // The archive.
         Editor.post("/api/archive", assets::archive).named(
             "archive",
@@ -516,6 +543,8 @@ pub(crate) fn operations() -> Vec<Operation> {
     ops.extend(crate::format_wizard::operations());
     ops.extend(crate::uploads::operations());
     ops.extend(crate::projects::operations());
+    ops.extend(crate::observations::operations());
+    ops.extend(placement::operations());
     ops.extend(crate::https::operations());
     ops.extend(crate::signin::operations());
     ops.extend(crate::auth::operations());

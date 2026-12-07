@@ -17,10 +17,17 @@ operation tools are built from, so it can't fall behind them.
 
 | Method | Path | |
 |---|---|---|
-| GET | `/api/assets` | search: `q`, `kind`, `tags=a,b`, `pack`, `collection`, `ext`, `similar=<asset id>`, `color=<hex>`, `imitation=<word>` (sounds shaped like it), `favorites=true` (whoever's asking), `project` (name or id), `sort`, `limit`, `offset`, `hide_supporting`; results plus kind/tag facets |
+| GET | `/api/assets` | search: `q`, `kind`, `tags=a,b`, `pack`, `collection`, `unit` (id or name), `roles=main,skin` (with `unit`, its members in those roles; alone, those roles in any unit), `ext`, `similar=<asset id>`, `color=<hex>`, `imitation=<word>` (sounds shaped like it), `surface_min_width_m`, `surface_min_depth_m`, `surface_height_min_m`, `surface_height_max_m`, `surface_min_clear_m` (models with one [support surface](REFERENCE.md#finding-by-surface) meeting all of them), `favorites=true` (whoever's asking), `project` (name or id), `sort`, `limit`, `offset`, `hide_supporting`; results plus kind/tag facets |
 | GET | `/api/assets/{id}` | one asset, with tags, metadata and dependencies |
 | GET | `/api/duplicates?offset=&limit=` | the library's sets of near copies, the best of each first, the most space taken by the rest first, and how much they take in all |
 | PATCH 🔒 | `/api/assets/{id}` | rename, recategorize, describe, tag; `apply_to_family` for a whole variant family |
+| GET | `/api/assets/{id}/observations` | what agents and people learned using it, the latest first, and a summary per key and scope (latest value, how many agreed or said otherwise); `?scope=` for what holds everywhere and there, `?key=`, `?all=true` for retracted ones too |
+| POST 🔒 | `/api/assets/{id}/observations` | add one: `{key, value, scope?, note?, evidence?}`; never written over |
+| POST 🔒 | `/api/assets/{id}/observations/{obs}/retract` | take one back (kept, marked retracted) |
+| POST 🔒 | `/api/assets/{id}/observations/{obs}/promote` | make one the asset's own field (its key, or `{field}`) |
+| GET | `/api/observations/keys` | the keys in use, most-used first (`?prefix=`, `?scope=`) |
+| GET | `/api/assets/{id}/placement` | a model's [placement](REFERENCE.md#placement): footprint, floor contact and support surfaces (height, usable size, room above), with corrections from `hoard.placement.` observations applied; worked out the first time it's asked for; `?scope=` for one project's corrections |
+| POST 🔒 | `/api/placement/work-out` | `{pack_id?}`: work out the placement of a pack's models (or the library's) that have none or one out of date, in the background, so a [search by surface](REFERENCE.md#finding-by-surface) finds them |
 | GET | `/api/assets/{id}/file` | the file (`?download=1` to save it) |
 | GET | `/api/assets/{id}/thumb` | thumbnail (`?v=` its `thumb_rev`, for a URL that's cached for good) |
 | PUT 🔒 | `/api/assets/{id}/thumb` | a model's thumbnail drawn by a browser (PNG/JPEG/WebP body, `?source=browser` or `browser-partial`); kept only if it's no worse than the one there |
@@ -91,6 +98,19 @@ operation tools are built from, so it can't fall behind them.
 | POST 🔒 | `/api/collections/{id}/assets` | `add` / `remove` assets |
 | GET | `/api/collections/{id}/bundle.zip` | all of it as a zip (`?sources=1`) |
 | GET | `/api/collections/{id}/credits` | credits for its packs (`?format=md`) |
+
+**Units** (a named thing, such as a character or a prop, and the assets that make it up)
+
+| Method | Path | |
+|---|---|---|
+| GET, POST 🔒 | `/api/units` | list (`?asset=<id>`: the units it's in), or create (`name`, `kind`, `description`, `cover_id`; `asset` starts it as its main member) |
+| GET, PATCH 🔒, DELETE 🔒 | `/api/units/{id}` | one unit, by id or name, with its `members` in role order |
+| POST 🔒 | `/api/units/{id}/assets` | `add: [{asset, role, label}]` (or change an asset's role), `remove: [asset ids]` |
+
+Each member has one role: `main` (one a unit at most), `look`, `rig`, `animation`, `part`, `skin`, `variant`, `sound`
+or `extra`; a `label` (lowercase) says which skin or variant. An asset can be in many units, and its detail lists them
+under `units`. Joining, leaving and changing role are written in the asset's history as `unit:<id>` and can be
+reverted.
 
 **Projects** (what each `hoard sync` last had)
 

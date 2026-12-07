@@ -48,6 +48,11 @@ error-selection-size = вкажіть від 1 до { $max } ідентифік�
 error-collection-needs-name = колекції потрібна назва
 error-collection-exists = колекція з назвою { $name } уже є
 error-collection-empty = колекція { $name } порожня
+error-unit-not-found = сутність { $id } не знайдено
+error-unit-gone = цієї сутності більше немає
+error-unit-needs-name = сутності потрібна назва
+error-unit-exists = сутність із назвою { $name } уже є
+error-unit-main-taken = { $name } уже має головний ресурс ({ $asset }): спершу призначте йому іншу роль
 error-conversion-failed = не вдалося перетворити на { $format }: { $reason }
 error-max-size = max має бути степенем двійки від 64 до 16384
 error-replace-ext = ext має бути коротким розширенням файлу
@@ -432,6 +437,7 @@ server-job-hear = Розпізнавання того, як звучать зв�
 server-job-materials = Пошук матеріалів: { $pack }
 server-job-read-files = Читання файлів: { $pack }
 server-job-measure = Вимірювання моделей: { $pack }
+server-job-placement = Обчислюється, як стоять моделі
 server-job-store-lookup = Пошук сторінки в магазині
 server-maintenance-backup = Створити резервну копію бази даних
 server-maintenance-backup-blurb = Узгоджена копія бази даних (пакети, теги, нотатки, колекції та налаштування) у теці backups поруч із нею. Файлів бібліотеки в ній немає: після збереження вони ніколи не змінюються, тож будь-яка синхронізація файлів зберігає їхні копії.
@@ -589,6 +595,22 @@ app-collection-added =
 app-collection-add-failed = Не вдалося додати до колекції: { $error }
 app-collection-removed = Вилучено з { $name }: { $count }
 app-collection-remove-failed = Не вдалося вилучити з колекції: { $error }
+app-unit-added =
+    { $count ->
+        [one] Додано { $count } ресурс до { $name }
+        [few] Додано { $count } ресурси до { $name }
+        [many] Додано { $count } ресурсів до { $name }
+       *[other] Додано { $count } ресурсу до { $name }
+    }
+app-unit-removed = Вилучено з { $name }: { $count }
+app-unit-made =
+    { $count ->
+        [one] Створено сутність { $name } з { $count } ресурсу
+        [few] Створено сутність { $name } з { $count } ресурсів
+        [many] Створено сутність { $name } з { $count } ресурсів
+       *[other] Створено сутність { $name } з { $count } ресурсу
+    }
+app-unit-show = Показати
 app-ns-subject = Предмет
 app-ns-style = Стиль
 app-ns-theme = Тематика
@@ -710,6 +732,7 @@ app-archived-one = { $name } перенесено в архів
 app-open-failed = Не вдалося відкрити цей ресурс: { $error }
 app-unnamed-pack = пакет
 app-unnamed-collection = колекція
+app-unnamed-unit = сутність
 app-unnamed-asset = ресурс
 app-home-version = Hoard { $version } — назад до бібліотеки
 app-home = Назад до бібліотеки
@@ -779,6 +802,8 @@ app-projects = Проєкти
 app-project-synced = Синхронізовано { $when }
 app-project-synced-by = Синхронізовано { $when }, автор: { $who }
 app-collections = Колекції
+app-units = Сутності
+app-units-title = Персонажі та предмети, кожен із ресурсами, з яких він складається
 app-no-filters = Для цього пошуку немає фільтрів.
 app-kind = Тип
 app-facets-more = ще { $count }
@@ -878,6 +903,9 @@ app-bulk-tag-add = Додати
 app-bulk-tag-remove-title = Зняти цей тег з кожного вибраного ресурсу
 app-bulk-tag-remove = Зняти
 app-remove-from-collection = Вилучити з { $name }
+app-make-unit = Створити сутність із вибраного
+app-make-unit-title = Сутність отримує назву першої вибраної моделі, яка стає її головним ресурсом; решта додаються за типом
+app-remove-from-unit = Вилучити з { $name }
 app-unfavorite = Прибрати з обраного
 app-favorite = В обране
 app-select-all = Вибрати всі ({ $count })
@@ -960,6 +988,7 @@ palette-news-keywords = нове новинки зміни функції мож
 palette-group-kinds = Типи
 palette-group-packs = Пакети
 palette-group-collections = Колекції
+palette-group-units = Сутності
 palette-group-projects = Проєкти
 palette-group-saved = Збережені пошуки
 palette-group-assets = Ресурси
@@ -1140,6 +1169,49 @@ collections-find-label = Знайти або створити колекцію
 collections-find-placeholder = Знайдіть колекцію або назвіть нову
 collections-create = Створити
 collections-empty = Колекцій ще немає. Введіть назву, щоб створити першу.
+units-add = Додати до сутності
+units-menu = Сутності
+units-role-label = Як
+units-skin-label = Який скін чи варіант
+units-skin-placeholder = Мітка (червоний, зимовий…)
+units-find-label = Знайти або назвати сутність
+units-find-placeholder = Знайдіть сутність або назвіть нову
+units-create = Створити
+units-empty = Сутностей ще немає. Введіть назву, щоб створити першу.
+unit-role-main = Головний
+unit-role-look = Вигляд
+unit-role-rig = Риг
+unit-role-animation = Анімація
+unit-role-part = Частина
+unit-role-skin = Скін
+unit-role-variant = Варіант
+unit-role-sound = Звук
+unit-role-extra = Додаткове
+unit-load-failed = Не вдалося завантажити сутність: { $error }
+unit-change-failed = Не вдалося змінити сутність: { $error }
+unit-member-removed = { $asset } вилучено з { $name }
+unit-member-remove = Вилучити { $asset } з { $name }
+unit-member-archived = В архіві: не потрапляє в пошук, доки його не відновлять
+unit-rename-label = Назва сутності
+unit-rename = Перейменувати
+unit-delete = Видалити сутність
+unit-delete-title = Видалити сутність { $name }?
+unit-delete-body =
+    { $count ->
+        [one] Її ресурс залишиться в бібліотеці.
+        [few] Її { $count } ресурси залишаться в бібліотеці.
+        [many] Її { $count } ресурсів залишаться в бібліотеці.
+       *[other] Її { $count } ресурсу залишаться в бібліотеці.
+    }
+unit-deleted = Сутність { $name } видалено
+unit-count =
+    { $count ->
+        [one] { $count } ресурс
+        [few] { $count } ресурси
+        [many] { $count } ресурсів
+       *[other] { $count } ресурсу
+    }
+unit-empty = У цій сутності ще нічого немає. Додавайте ресурси з їхніх відомостей, кожному — свою роль.
 
 ## FolderPicker.vue
 
@@ -1790,6 +1862,7 @@ asset-as-converting = Перетворення…
 asset-as-converting-percent = Перетворення… { $percent }%
 asset-as-queued = У черзі…
 asset-download = Завантажити
+asset-download-heading = Завантаження
 asset-as-label = Завантажити як
 asset-as-toggle = Інші способи завантаження
 asset-as-original = { $format } (оригінальний формат)
@@ -1954,6 +2027,10 @@ history-tag-added = Додано тег { $tag }
 history-tag-removed = Знято тег { $tag }
 history-tag-kept = Залишено запропонований тег { $tag }
 history-tag-changed = Змінено тег { $tag }
+history-unit-joined = Додано до { $unit } як { $role }
+history-unit-left = Вилучено з { $unit } (було: { $role })
+history-unit-role = У { $unit }: { $from } → { $to }
+history-unit-gone = видалена сутність
 history-reviewed = Позначено як перевірене
 history-unreviewed = Позначено як неперевірене
 # One change to a field. $field is its name (Name, Category, Rating…), $from and $to what it was and became.
@@ -2013,6 +2090,8 @@ measured-material-stone = Камінь
 measured-material-concrete = Бетон
 measured-material-fabric = Тканина
 measured-material-paper = Папір
+measured-material-plant = Рослини
+measured-material-produce = Фрукти й овочі
 measured-material-rubber = Гума
 measured-material-leather = Шкіра
 measured-weight-after-views = Обчислюється, щойно виміряні види намальовано
@@ -2121,6 +2200,11 @@ asset-collections = Колекції
 asset-collection-remove = Вилучити з { $name }
 asset-collection-add-another = Додати до іншої
 asset-collection-add = Додати до колекції
+asset-units = Сутності
+asset-unit-add = Додати до сутності
+asset-unit-add-another = Додати до іншої
+asset-unit-make = Створити сутність із цього ресурсу
+asset-unit-remove = Вилучити з { $name }
 asset-used-in = Використовується в
 asset-used-in-title = Показати, що є в { $name }
 asset-used-in-synced = синхронізовано { $when }
@@ -4465,3 +4549,61 @@ news-model-fronts-title = Моделі спереду
 news-model-fronts-body = Кнопка над бібліотекою показує кожну модель з боку, заданого як перед, тож повернута не туди одразу помітна.
 news-hoardignore-title = Виключайте файли з пакета
 news-hoardignore-body = Покладіть у теку пакета файл .hoardignore, написаний як .gitignore, і Hoard не додаватиме до бібліотеки перелічені в ньому файли. Самі файли лишаються на місці.
+observations-heading = З’ясовано під час використання
+observations-what = Що агенти й люди з’ясували, використовуючи цей ресурс, збережено для наступних. Наскільки це надійно, видно з того, скільки сказали те саме.
+observations-everywhere = усюди
+observations-agree =
+    { $count ->
+        [one] { $count } сказав так
+       *[other] { $count } сказали так
+    }
+observations-disagree =
+    { $count ->
+        [one] { $count } сказав інакше
+       *[other] { $count } сказали інакше
+    }
+observations-others = також казали: { $values }
+observations-all =
+    { $count ->
+        [one] { $count } спостереження
+       *[other] Усього спостережень: { $count }
+    }
+observations-retract = Відкликати
+observations-retract-title = Відкликати: запис залишиться в списку з позначкою «відкликано» й не враховуватиметься серед відомого
+observations-retracted = відкликано
+observations-promote = Зробити полем
+observations-promote-title = Записати це у власне поле ресурсу «{ $key }»
+observations-promoted = { $key } тепер { $value }
+observations-load-failed = Не вдалося завантажити з’ясоване: { $error }
+observations-failed = Не вдалося змінити: { $error }
+observations-evidence = Підтвердження:
+error-observation-key = Спостереження потребує ключа, наприклад «pivot» або «clearance_m».
+error-observation-value = Спостереження потребує значення — не більше { $most } символів у JSON.
+error-observation-not-found = Цей ресурс не має спостереження { $id }.
+news-observations-title = Агенти пам’ятають, що дізналися
+news-observations-body = Коли агент, використовуючи ресурс, щось з’ясовує (де його опорна точка, скільки потрібно місця, що його слід ставити до стіни), він може записати це через MCP, і наступний агент побачить це разом із ресурсом. Сторінка кожного ресурсу показує їх у розділі «З’ясовано під час використання».
+placement-heading = Розміщення
+placement-what = На чому стоїть і що можна на нього поставити — виведено з форми для агентів, які складають сцени. Вони це виправляють і записують, скільки місця йому потрібно, як спостереження.
+placement-working = Обчислюється…
+placement-failed = Не вдалося визначити, як він стоїть: { $error }
+placement-footprint = Площа опори
+placement-contact = точок дотику до підлоги: { $count }
+placement-pivot = його початок координат на { $height } вище найнижчої точки
+placement-clearance = Потрібне місце
+placement-side-front = спереду
+placement-side-back = ззаду
+placement-side-left = ліворуч
+placement-side-right = праворуч
+placement-side-top = згори
+placement-surfaces = Поверхні, на які можна щось поставити
+placement-surface-size = { $width } × { $depth }
+placement-surface-height = на висоті { $height }
+placement-clear-above = { $height } вільно згори
+placement-open-above = згори вільно
+placement-not-usable = нічого не втримає
+placement-corrected = виправлено
+placement-none = Немає рівного місця, оберненого догори.
+news-placement-title = На чому стоїть модель і що стоїть на ній
+news-placement-body = Hoard обчислює площу опори моделі та рівні місця, куди можна поставити менші речі (їхню висоту, корисний розмір і місце над ними), для агентів, які складають сцени: через MCP інструментом get_placement і на сторінці моделі в розділі «Розміщення». Агенти це виправляють і записують, скільки місця потрібно моделі, як спостереження.
+news-download-fold-title = Кнопки завантаження тепер наприкінці й згортаються
+news-download-fold-body = У відомостях про ресурс кнопки завантаження тепер стоять наприкінці списку, після всього іншого, і згортаються до заголовка. Цей браузер пам’ятає, чи ви залишили їх згорнутими.

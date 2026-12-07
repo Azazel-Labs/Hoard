@@ -48,6 +48,11 @@ error-selection-size = zadejte 1 až { $max } ID assetů
 error-collection-needs-name = kolekce potřebuje název
 error-collection-exists = kolekce s názvem { $name } už existuje
 error-collection-empty = kolekce { $name } je prázdná
+error-unit-not-found = jednotka { $id } nebyla nalezena
+error-unit-gone = tato jednotka už neexistuje
+error-unit-needs-name = jednotka potřebuje název
+error-unit-exists = jednotka s názvem { $name } už existuje
+error-unit-main-taken = { $name } už má hlavní asset ({ $asset }): nejdřív mu přiřaďte jinou roli
 error-conversion-failed = převod do { $format } se nezdařil: { $reason }
 error-max-size = max musí být mocnina dvou od 64 do 16384
 error-replace-ext = ext musí být krátká přípona souboru
@@ -430,6 +435,7 @@ server-job-hear = Učení, jak zní zvuky
 server-job-materials = Hledání materiálů: { $pack }
 server-job-read-files = Čtení souborů: { $pack }
 server-job-measure = Měření modelů: { $pack }
+server-job-placement = Zjišťuje se, jak modely stojí
 server-job-store-lookup = Vyhledávání stránky v obchodě
 server-maintenance-backup = Zálohovat databázi
 server-maintenance-backup-blurb = Konzistentní kopie databáze (balíčky, štítky, poznámky, kolekce a Nastavení) ve složce backups vedle ní. Soubory knihovny v ní nejsou: po uložení se nikdy nemění, takže je zálohuje jakákoli synchronizace souborů.
@@ -585,6 +591,22 @@ app-collection-added =
 app-collection-add-failed = Nepodařilo se přidat do kolekce: { $error }
 app-collection-removed = Odebráno z { $name }: { $count }
 app-collection-remove-failed = Nepodařilo se odebrat z kolekce: { $error }
+app-unit-added =
+    { $count ->
+        [one] Přidán { $count } asset
+        [few] Přidány { $count } assety
+        [many] Přidáno { $count } assetu
+       *[other] Přidáno { $count } assetů
+    } do { $name }
+app-unit-removed = Odebráno z { $name }: { $count }
+app-unit-made =
+    Vytvořena jednotka { $name } z { $count ->
+        [one] { $count } assetu
+        [few] { $count } assetů
+        [many] { $count } assetu
+       *[other] { $count } assetů
+    }
+app-unit-show = Zobrazit
 app-ns-subject = Námět
 app-ns-style = Styl
 app-ns-theme = Téma
@@ -698,6 +720,7 @@ app-archived-one = Archivováno: { $name }
 app-open-failed = Tento asset se nepodařilo otevřít: { $error }
 app-unnamed-pack = balíček
 app-unnamed-collection = kolekce
+app-unnamed-unit = jednotka
 app-unnamed-asset = asset
 app-home-version = Hoard { $version } — zpět do knihovny
 app-home = Zpět do knihovny
@@ -765,6 +788,8 @@ app-projects = Projekty
 app-project-synced = Synchronizováno { $when }
 app-project-synced-by = Synchronizováno { $when }, { $who }
 app-collections = Kolekce
+app-units = Jednotky
+app-units-title = Postavy a rekvizity, každá s assety, ze kterých se skládá
 app-no-filters = Pro toto hledání nejsou žádné filtry.
 app-kind = Druh
 app-facets-more = Další ({ $count })
@@ -861,6 +886,9 @@ app-bulk-tag-add = Přidat
 app-bulk-tag-remove-title = Odebrat tento štítek všem vybraným assetům
 app-bulk-tag-remove = Odebrat
 app-remove-from-collection = Odebrat z { $name }
+app-make-unit = Vytvořit jednotku z výběru
+app-make-unit-title = Jednotka pojmenovaná podle prvního vybraného modelu, který je jejím hlavním assetem; ostatní se zařadí podle druhu
+app-remove-from-unit = Odebrat z { $name }
 app-unfavorite = Odebrat z oblíbených
 app-favorite = Přidat do oblíbených
 app-select-all = Vybrat vše ({ $count })
@@ -937,6 +965,7 @@ palette-news-keywords = nové novinky změny funkce vydání zobrazené new news
 palette-group-kinds = Druhy
 palette-group-packs = Balíčky
 palette-group-collections = Kolekce
+palette-group-units = Jednotky
 palette-group-projects = Projekty
 palette-group-saved = Uložená hledání
 palette-group-assets = Assety
@@ -1099,6 +1128,49 @@ collections-find-label = Najít nebo vytvořit kolekci
 collections-find-placeholder = Najděte nebo pojmenujte novou kolekci
 collections-create = Vytvořit
 collections-empty = Zatím žádné kolekce. Začněte novou zadáním názvu.
+units-add = Přidat do jednotky
+units-menu = Jednotky
+units-role-label = Jako
+units-skin-label = Který skin nebo varianta
+units-skin-placeholder = Označení (červený, zimní…)
+units-find-label = Najít nebo pojmenovat jednotku
+units-find-placeholder = Najděte nebo pojmenujte novou jednotku
+units-create = Vytvořit
+units-empty = Zatím žádné jednotky. Začněte novou zadáním názvu.
+unit-role-main = Hlavní
+unit-role-look = Vzhled
+unit-role-rig = Rig
+unit-role-animation = Animace
+unit-role-part = Část
+unit-role-skin = Skin
+unit-role-variant = Varianta
+unit-role-sound = Zvuk
+unit-role-extra = Doplněk
+unit-load-failed = Jednotku se nepodařilo načíst: { $error }
+unit-change-failed = Jednotku se nepodařilo změnit: { $error }
+unit-member-removed = Z { $name } odebráno: { $asset }
+unit-member-remove = Odebrat { $asset } z { $name }
+unit-member-archived = V archivu: mimo hledání, dokud ho neobnovíte
+unit-rename-label = Název jednotky
+unit-rename = Přejmenovat
+unit-delete = Smazat jednotku
+unit-delete-title = Smazat jednotku { $name }?
+unit-delete-body =
+    { $count ->
+        [one] Její asset zůstane v knihovně.
+        [few] Její { $count } assety zůstanou v knihovně.
+        [many] Jejích { $count } assetu zůstane v knihovně.
+       *[other] Jejích { $count } assetů zůstane v knihovně.
+    }
+unit-deleted = Jednotka { $name } byla smazána
+unit-count =
+    { $count ->
+        [one] { $count } asset
+        [few] { $count } assety
+        [many] { $count } assetu
+       *[other] { $count } assetů
+    }
+unit-empty = V této jednotce zatím nic není. Přidejte do ní assety z jejich podrobností, každý s jeho rolí.
 
 ## FolderPicker.vue
 
@@ -1722,6 +1794,7 @@ asset-as-converting = Převádím…
 asset-as-converting-percent = Převádím… { $percent } %
 asset-as-queued = Ve frontě…
 asset-download = Stáhnout
+asset-download-heading = Stažení
 asset-as-label = Stáhnout jako
 asset-as-toggle = Další způsoby stažení
 asset-as-original = { $format } (původní formát)
@@ -1884,6 +1957,10 @@ history-tag-added = Přidán štítek { $tag }
 history-tag-removed = Odebrán štítek { $tag }
 history-tag-kept = Ponechán navržený štítek { $tag }
 history-tag-changed = Změněn štítek { $tag }
+history-unit-joined = Jednotka { $unit }: přidáno jako { $role }
+history-unit-left = Jednotka { $unit }: odebráno (bylo { $role })
+history-unit-role = Jednotka { $unit }: { $from } → { $to }
+history-unit-gone = (smazaná)
 history-reviewed = Označeno jako zkontrolované
 history-unreviewed = Označeno jako nezkontrolované
 # One change to a field. $field is its name (Name, Category, Rating…), $from and $to what it was and became.
@@ -1943,6 +2020,8 @@ measured-material-stone = Kámen
 measured-material-concrete = Beton
 measured-material-fabric = Látka
 measured-material-paper = Papír
+measured-material-plant = Rostliny
+measured-material-produce = Ovoce a zelenina
 measured-material-rubber = Guma
 measured-material-leather = Kůže
 measured-weight-after-views = Spočítá se, až se vykreslí změřené pohledy
@@ -2035,6 +2114,11 @@ asset-collections = Kolekce
 asset-collection-remove = Odebrat z { $name }
 asset-collection-add-another = Přidat do další
 asset-collection-add = Přidat do kolekce
+asset-units = Jednotky
+asset-unit-add = Přidat do jednotky
+asset-unit-add-another = Přidat do další
+asset-unit-make = Vytvořit z něj jednotku
+asset-unit-remove = Odebrat z { $name }
 asset-used-in = Používá se v
 asset-used-in-title = Zobrazit, co má { $name }
 asset-used-in-synced = synchronizováno { $when }
@@ -4360,3 +4444,61 @@ news-model-fronts-title = Modely zepředu
 news-model-fronts-body = Tlačítko nad knihovnou ukáže každý model ze strany nastavené jako přední, takže ten otočený špatně hned vynikne.
 news-hoardignore-title = Vynechte soubory z balíčku
 news-hoardignore-body = Vložte do složky balíčku soubor .hoardignore, psaný jako .gitignore, a Hoard soubory v něm uvedené do knihovny nezařadí. Zůstanou, kde jsou.
+observations-heading = Zjištěno při používání
+observations-what = Co agenti a lidé zjistili při používání tohoto assetu, uchované pro další. Jak jisté to je, určuje, kolik jich řeklo totéž.
+observations-everywhere = všude
+observations-agree =
+    { $count ->
+        [one] { $count } to uvedl
+       *[other] { $count } to uvedli
+    }
+observations-disagree =
+    { $count ->
+        [one] { $count } uvedl něco jiného
+       *[other] { $count } uvedli něco jiného
+    }
+observations-others = také uvedeno: { $values }
+observations-all =
+    { $count ->
+        [one] { $count } zjištění
+       *[other] Všech { $count } zjištění
+    }
+observations-retract = Odvolat
+observations-retract-title = Vzít zpět: zůstane v seznamu označené jako odvolané a do toho, co se ví, se nepočítá
+observations-retracted = odvoláno
+observations-promote = Udělat z toho pole
+observations-promote-title = Nastavit vlastní pole assetu „{ $key }“ na tuto hodnotu
+observations-promoted = { $key } je teď { $value }
+observations-load-failed = Nepodařilo se načíst, co bylo zjištěno: { $error }
+observations-failed = Nepodařilo se to změnit: { $error }
+observations-evidence = Doklad:
+error-observation-key = Zjištění potřebuje klíč, například „pivot“ nebo „clearance_m“.
+error-observation-value = Zjištění potřebuje hodnotu, nejvýše { $most } znaků jako JSON.
+error-observation-not-found = Tento asset nemá zjištění { $id }.
+news-observations-title = Agenti si pamatují, co zjistí
+news-observations-body = Když agent při používání assetu něco zjistí (kde má pivot, kolik potřebuje místa, že musí stát u zdi), může to zapsat přes MCP a další agent to u assetu uvidí. Stránka každého assetu je uvádí v části „Zjištěno při používání“.
+placement-heading = Umístění
+placement-what = Na čem stojí a co se na něj dá postavit, zjištěno z jeho tvaru pro agenty, kteří skládají scény. Opravují to a zapisují, kolik místa potřebuje, jako zjištění.
+placement-working = Zjišťuje se…
+placement-failed = Nepodařilo se zjistit, jak stojí: { $error }
+placement-footprint = Půdorys
+placement-contact = míst dotyku s podlahou: { $count }
+placement-pivot = jeho počátek je { $height } nad nejnižším bodem
+placement-clearance = Potřebné místo
+placement-side-front = vpředu
+placement-side-back = vzadu
+placement-side-left = vlevo
+placement-side-right = vpravo
+placement-side-top = nahoře
+placement-surfaces = Plochy, na které se dá něco položit
+placement-surface-size = { $width } × { $depth }
+placement-surface-height = ve výšce { $height }
+placement-clear-above = { $height } volno nad
+placement-open-above = volno nahoře
+placement-not-usable = nic neunese
+placement-corrected = opraveno
+placement-none = Žádné rovné místo směřující nahoru.
+news-placement-title = Na čem model stojí a co stojí na něm
+news-placement-body = Hoard zjistí půdorys modelu a rovná místa, na která se vejdou menší věci (jejich výšku, použitelnou velikost a místo nad nimi), pro agenty, kteří skládají scény: přes MCP pomocí get_placement a na stránce modelu v části Umístění. Agenti to opravují a zapisují, kolik místa model potřebuje, jako zjištění.
+news-download-fold-title = Tlačítka pro stažení jsou na konci a dají se sbalit
+news-download-fold-body = V podrobnostech položky jsou tlačítka pro stažení nyní na konci seznamu, za vším ostatním, a dají se sbalit pod svůj nadpis. Tento prohlížeč si pamatuje, zda jste je nechali sbalená.

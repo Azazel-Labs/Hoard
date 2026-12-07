@@ -1,6 +1,6 @@
 //! An asset and what belongs to it: its kind, materials, origin, links and edits.
 
-use crate::{CollectionRef, Duplicate, Facing, Family, Fit, NearCopy, Tag, UnrealStatus};
+use crate::{CollectionRef, Duplicate, Facing, Family, Fit, NearCopy, Tag, UnitRef, UnrealStatus};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
@@ -215,6 +215,9 @@ pub struct Asset {
     /// Collections this asset is in (detail view only).
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub collections: Vec<CollectionRef>,
+    /// Units this asset is in, with its role in each (detail view only).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub units: Vec<UnitRef>,
     /// What this file was converted from (an Unreal package, say). Detail view only.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub origin: Option<AssetOrigin>,

@@ -48,6 +48,11 @@ error-selection-size = gee tussen 1 en { $max } bate-ID's
 error-collection-needs-name = 'n versameling het 'n naam nodig
 error-collection-exists = daar is reeds 'n versameling met die naam { $name }
 error-collection-empty = versameling { $name } is leeg
+error-unit-not-found = eenheid { $id } nie gevind nie
+error-unit-gone = daardie eenheid bestaan nie meer nie
+error-unit-needs-name = 'n eenheid het 'n naam nodig
+error-unit-exists = daar is reeds 'n eenheid met die naam { $name }
+error-unit-main-taken = { $name } het reeds 'n hoofbate ({ $asset }): gee daardie een eers 'n ander rol
 error-conversion-failed = kon nie na { $format } omskakel nie: { $reason }
 error-max-size = max moet 'n mag van twee van 64 tot 16384 wees
 error-replace-ext = ext moet 'n kort lêeruitbreiding wees
@@ -420,6 +425,7 @@ server-job-hear = Leer hoe klanke klink
 server-job-materials = Soek materiale in { $pack }
 server-job-read-files = Lees die lêers van { $pack }
 server-job-measure = Meet die modelle in { $pack }
+server-job-placement = Besig om uit te werk waar modelle staan
 server-job-store-lookup = Soek 'n winkelbladsy op
 server-maintenance-backup = Rugsteun die databasis
 server-maintenance-backup-blurb = 'n Konsekwente kopie van die databasis (pakke, etikette, notas, versamelings en Instellings) in die rugsteunvouer langsaan. Die biblioteek se lêers is nie daarin nie: hulle verander nooit nadat hulle gestoor is nie, dus rugsteun enige lêersinkronisering hulle.
@@ -569,6 +575,18 @@ app-collection-added =
 app-collection-add-failed = Kon nie by die versameling voeg nie: { $error }
 app-collection-removed = { $count } uit { $name } verwyder
 app-collection-remove-failed = Kon nie uit die versameling verwyder nie: { $error }
+app-unit-added =
+    { $count ->
+        [one] { $count } bate
+       *[other] { $count } bates
+    } by { $name } gevoeg
+app-unit-removed = { $count } uit { $name } gehaal
+app-unit-made =
+    Eenheid { $name } geskep uit { $count ->
+        [one] { $count } bate
+       *[other] { $count } bates
+    }
+app-unit-show = Wys
 app-ns-subject = Onderwerp
 app-ns-style = Styl
 app-ns-theme = Tema
@@ -669,6 +687,7 @@ app-archived-one = { $name } geargiveer
 app-open-failed = Kon nie daardie bate oopmaak nie: { $error }
 app-unnamed-pack = pak
 app-unnamed-collection = versameling
+app-unnamed-unit = eenheid
 app-unnamed-asset = bate
 app-home-version = Hoard { $version } — terug na die biblioteek
 app-home = Terug na die biblioteek
@@ -730,6 +749,8 @@ app-projects = Projekte
 app-project-synced = { $when } gesinkroniseer
 app-project-synced-by = { $when } deur { $who } gesinkroniseer
 app-collections = Versamelings
+app-units = Eenhede
+app-units-title = Karakters en rekwisiete, elk met die bates waaruit dit bestaan
 app-no-filters = Geen filters vir hierdie soektog nie.
 app-kind = Soort
 app-facets-more = Nog { $count }
@@ -823,6 +844,9 @@ app-bulk-tag-add = Voeg by
 app-bulk-tag-remove-title = Haal hierdie etiket van elke gekose bate af
 app-bulk-tag-remove = Verwyder
 app-remove-from-collection = Verwyder uit { $name }
+app-make-unit = Skep 'n eenheid uit die keuse
+app-make-unit-title = 'n Eenheid vernoem na die eerste gekose model, wat sy hoofbate is; die res gaan in volgens soort
+app-remove-from-unit = Haal uit { $name }
 app-unfavorite = Haal uit gunstelinge
 app-favorite = Gunsteling
 app-select-all = Kies al { $count }
@@ -889,6 +913,7 @@ palette-news-keywords = nuut nuus veranderinge funksies vrystelling gesien new n
 palette-group-kinds = Soorte
 palette-group-packs = Pakke
 palette-group-collections = Versamelings
+palette-group-units = Eenhede
 palette-group-projects = Projekte
 palette-group-saved = Gestoorde soektogte
 palette-group-assets = Bates
@@ -1051,6 +1076,45 @@ collections-find-label = Vind of skep 'n versameling
 collections-find-placeholder = Vind of benoem 'n nuwe versameling
 collections-create = Skep
 collections-empty = Nog geen versamelings nie. Tik 'n naam om een te begin.
+units-add = Voeg by eenheid
+units-menu = Eenhede
+units-role-label = As
+units-skin-label = Watter skin of variant
+units-skin-placeholder = Etiket (rooi, winter…)
+units-find-label = Vind of benoem 'n eenheid
+units-find-placeholder = Vind of benoem 'n nuwe eenheid
+units-create = Skep
+units-empty = Nog geen eenhede nie. Tik 'n naam om een te begin.
+unit-role-main = Hoof
+unit-role-look = Voorkoms
+unit-role-rig = Rig
+unit-role-animation = Animasie
+unit-role-part = Deel
+unit-role-skin = Skin
+unit-role-variant = Variant
+unit-role-sound = Klank
+unit-role-extra = Ekstra
+unit-load-failed = Kon nie die eenheid laai nie: { $error }
+unit-change-failed = Kon nie die eenheid verander nie: { $error }
+unit-member-removed = { $asset } uit { $name } gehaal
+unit-member-remove = Haal { $asset } uit { $name }
+unit-member-archived = In die argief: uit soektogte totdat dit herstel word
+unit-rename-label = Eenheid se naam
+unit-rename = Hernoem
+unit-delete = Vee eenheid uit
+unit-delete-title = Vee die eenheid { $name } uit?
+unit-delete-body =
+    { $count ->
+        [one] Sy bate bly in die biblioteek.
+       *[other] Sy { $count } bates bly in die biblioteek.
+    }
+unit-deleted = Eenheid { $name } uitgevee
+unit-count =
+    { $count ->
+        [one] { $count } bate
+       *[other] { $count } bates
+    }
+unit-empty = Nog niks in hierdie eenheid nie. Voeg bates daarby vanuit hul besonderhede, elk met sy rol.
 
 ## FolderPicker.vue
 
@@ -1600,6 +1664,7 @@ asset-as-converting = Skakel om…
 asset-as-converting-percent = Skakel om… { $percent }%
 asset-as-queued = In die tou…
 asset-download = Laai af
+asset-download-heading = Aflaai
 asset-as-label = Laai af as
 asset-as-toggle = Meer maniere om af te laai
 asset-as-original = { $format } (oorspronklike formaat)
@@ -1754,6 +1819,10 @@ history-tag-added = Etiket { $tag } bygevoeg
 history-tag-removed = Etiket { $tag } verwyder
 history-tag-kept = Voorgestelde etiket { $tag } behou
 history-tag-changed = Etiket { $tag } verander
+history-unit-joined = By { $unit } gevoeg as { $role }
+history-unit-left = Uit { $unit } gehaal (was { $role })
+history-unit-role = In { $unit }: { $from } → { $to }
+history-unit-gone = 'n uitgevee eenheid
 history-reviewed = As nagegaan gemerk
 history-unreviewed = As nie nagegaan gemerk nie
 # One change to a field. $field is its name (Name, Category, Rating…), $from and $to what it was and became.
@@ -1813,6 +1882,8 @@ measured-material-stone = Klip
 measured-material-concrete = Beton
 measured-material-fabric = Stof
 measured-material-paper = Papier
+measured-material-plant = Plante
+measured-material-produce = Vrugte en groente
 measured-material-rubber = Rubber
 measured-material-leather = Leer
 measured-weight-after-views = Word uitgewerk sodra die gemete aansigte geteken is
@@ -1901,6 +1972,11 @@ asset-collections = Versamelings
 asset-collection-remove = Verwyder uit { $name }
 asset-collection-add-another = Voeg by nog een
 asset-collection-add = Voeg by versameling
+asset-units = Eenhede
+asset-unit-add = Voeg by eenheid
+asset-unit-add-another = Voeg by nog een
+asset-unit-make = Skep 'n eenheid hiervan
+asset-unit-remove = Haal dit uit { $name }
 asset-used-in = Gebruik in
 asset-used-in-title = Wys wat { $name } het
 asset-used-in-synced = { $when } gesinkroniseer
@@ -4071,3 +4147,61 @@ news-model-fronts-title = Sien modelle van voor
 news-model-fronts-body = ’n Knoppie bo die biblioteek wys elke model van die kant wat as sy voorkant gestel is, sodat een wat verkeerd kyk, uitstaan.
 news-hoardignore-title = Laat lêers uit ’n pak weg
 news-hoardignore-body = Sit ’n .hoardignore-lêer in ’n pak se gids, geskryf soos ’n .gitignore, en Hoard laat die lêers wat dit noem uit die biblioteek weg. Hulle bly waar hulle is.
+observations-heading = Geleer terwyl dit gebruik is
+observations-what = Wat agente en mense uitgevind het terwyl hulle hierdie bate gebruik het, gehou vir die volgende een. Hoe seker elkeen is, kom van hoeveel dieselfde gesê het.
+observations-everywhere = oral
+observations-agree =
+    { $count ->
+        [one] { $count } het dit gesê
+       *[other] { $count } het dit gesê
+    }
+observations-disagree =
+    { $count ->
+        [one] { $count } het anders gesê
+       *[other] { $count } het anders gesê
+    }
+observations-others = ook gesê: { $values }
+observations-all =
+    { $count ->
+        [one] { $count } waarneming
+       *[other] Al { $count } waarnemings
+    }
+observations-retract = Trek terug
+observations-retract-title = Neem dit terug: dit bly gelys, gemerk as teruggetrek, en word uitgelaat uit wat bekend is
+observations-retracted = teruggetrek
+observations-promote = Maak dit ’n veld
+observations-promote-title = Stel die bate se eie “{ $key }”-veld hierop
+observations-promoted = { $key } is nou { $value }
+observations-load-failed = Kon nie laai wat geleer is nie: { $error }
+observations-failed = Kon dit nie verander nie: { $error }
+observations-evidence = Bewys:
+error-observation-key = ’n Waarneming het ’n sleutel nodig, soos “pivot” of “clearance_m”.
+error-observation-value = ’n Waarneming het ’n waarde nodig, hoogstens { $most } karakters as JSON.
+error-observation-not-found = Daar is geen waarneming { $id } op hierdie bate nie.
+news-observations-title = Agente onthou wat hulle leer
+news-observations-body = Wanneer ’n agent iets uitvind terwyl hy ’n bate gebruik (waar sy spilpunt is, hoeveel ruimte dit nodig het, dat dit teen ’n muur moet staan), kan hy dit oor MCP neerskryf, en die volgende agent sien dit by die bate. Elke bate se bladsy lys dit onder “Geleer terwyl dit gebruik is”.
+placement-heading = Plasing
+placement-what = Waar dit staan en wat daarop kan staan, uit sy vorm uitgewerk vir agente wat tonele uitlê. Hulle korrigeer dit, en skryf neer hoeveel ruimte dit nodig het, as waarnemings.
+placement-working = Besig om dit uit te werk…
+placement-failed = Kon nie uitwerk waar dit staan nie: { $error }
+placement-footprint = Voetspoor
+placement-contact = plekke wat die vloer raak: { $count }
+placement-pivot = sy oorsprong is { $height } bo sy laagste punt
+placement-clearance = Ruimte nodig
+placement-side-front = voor
+placement-side-back = agter
+placement-side-left = links
+placement-side-right = regs
+placement-side-top = bo
+placement-surfaces = Oppervlakke wat goed kan hou
+placement-surface-size = { $width } × { $depth }
+placement-surface-height = { $height } hoog
+placement-clear-above = { $height } vry bo
+placement-open-above = oop bo
+placement-not-usable = kan niks hou nie
+placement-corrected = reggestel
+placement-none = Geen plat plek wat na bo wys nie.
+news-placement-title = Waarop ’n model staan, en wat daarop staan
+news-placement-body = Hoard werk ’n model se voetspoor uit en die plat plekke wat kleiner goed kan hou (hul hoogte, bruikbare grootte en die ruimte bo) vir agente wat tonele uitlê, oor MCP met get_placement en op ’n model se blad onder Plasing. Agente korrigeer dit, en skryf neer hoeveel ruimte ’n model nodig het, as waarnemings.
+news-download-fold-title = Die aflaaiknoppies kom laaste en vou weg
+news-download-fold-body = In ’n bate se besonderhede staan die aflaaiknoppies nou aan die einde van die lys, ná alles anders, en vou tot by hul opskrif toe. Hierdie blaaier onthou of jy hulle toegevou gelaat het.

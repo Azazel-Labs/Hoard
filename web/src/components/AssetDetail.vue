@@ -1,11 +1,14 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import {
-  api, bundleUrl, fileUrl, liteUrl, thumbUrl, type Asset, type Collection, type CollectionRef, type ProjectUse,
+  api, bundleUrl, fileUrl, liteUrl, thumbUrl, type Asset, type Collection, type CollectionRef, type ProjectUse, type Unit,
+  type UnitRef, type UnitRole,
 } from '../api'
 import { humanBytes } from '../format'
 import { looksAlike } from '../kinds'
 import CollectionPicker from './CollectionPicker.vue'
+import UnitPicker from './UnitPicker.vue'
+import { likelyRole, roleName } from '../units'
 import { playableUrl } from '../player'
 import AssetLinks from './AssetLinks.vue'
 import AssetDescriptions from './AssetDescriptions.vue'
@@ -13,6 +16,8 @@ import AssetFields from './AssetFields.vue'
 import MeasuredViews from './MeasuredViews.vue'
 import TagInput from './TagInput.vue'
 import AssetHistory from './AssetHistory.vue'
+import AssetObservations from './AssetObservations.vue'
+import AssetPlacement from './AssetPlacement.vue'
 import AssetOrigin from './AssetOrigin.vue'
 import AudioPreview from './AudioPreview.vue'
 import DownloadAs from './DownloadAs.vue'
@@ -53,6 +58,7 @@ const props = defineProps<{
   /** Where this asset sits in the current results, for previous/next. */
   position: { index: number; total: number; hasPrev: boolean; hasNext: boolean } | null
   collections: Collection[]
+  units: Unit[]
   /** Shown over the whole results area: the preview large on the left, the details beside it. */
   page?: boolean
   /** False while `asset` is still the search hit it was opened from, before its full record (links, copies,
@@ -67,6 +73,13 @@ const emit = defineEmits<{
   collect: [id: string, create?: string]
   uncollect: [id: string]
   browseCollection: [CollectionRef]
+  /** Put it in a unit with a role (changing its role there if it's in already), or make the unit first. */
+  joinUnit: [id: string, role: UnitRole, label: string | null]
+  createUnit: [name: string, role: UnitRole, label: string | null]
+  leaveUnit: [id: string]
+  browseUnit: [UnitRef]
+  /** Make a unit of it, as its main member. */
+  makeUnit: []
   /** Show what this project (its name) has. */
   browseProject: [string]
   browsePack: [{ id: string; name: string }]
@@ -101,6 +114,8 @@ const teachable = computed(
 )
 const alikeable = computed(() => looksAlike(props.asset))
 const inCollections = computed(() => props.asset.collections ?? [])
+const inUnits = computed(() => props.asset.units ?? [])
+const unitNames = computed(() => Object.fromEntries(props.units.map((u) => [u.id, u.name])))
 
 /** The projects whose last hoard sync had this asset. */
 const usedIn = ref<ProjectUse[]>([])
@@ -683,6 +698,7 @@ onBeforeUnmount(() => unswipe())
     </div>
 
     <MeasuredViews v-if="isModel && asset.kind !== 'animation'":asset="asset" :editor="editor" :save="patch" @updated="(a) => emit('updated', a)" />
+    <AssetPlacement v-if="asset.kind === 'model'" :asset="asset" />
     </div>
 
     <div class="infocol">
@@ -786,6 +802,27 @@ onBeforeUnmount(() => unswipe())
       </div>
     </section>
 
+    <section v-if="editor || inUnits.length" class="cols units">
+      <h3>{{ t('asset-units') }}</h3>
+      <div class="tags">
+        <span v-for="u in inUnits" :key="u.id" class="chip src-human colchip">
+          <button type="button" class="linkish" @click="$emit('browseUnit', u)">{{ u.name }}</button>
+          <span class="role">{{ u.label ? `${roleName(u.role)} · ${u.label}` : roleName(u.role) }}</span>
+          <button v-if="editor" class="x" type="button" :aria-label="t('asset-unit-remove', { name: u.name })" @click="$emit('leaveUnit', u.id)">×</button>
+        </span>
+        <UnitPicker
+          v-if="editor"
+          :units="units"
+          :current="inUnits"
+          :role="likelyRole(asset.kind)"
+          :label="inUnits.length ? t('asset-unit-add-another') : t('asset-unit-add')"
+          @add="(id, role, label) => $emit('joinUnit', id, role, label)"
+          @create="(name, role, label) => $emit('createUnit', name, role, label)"
+        />
+        <button v-if="editor" type="button" class="btn" @click="$emit('makeUnit')">{{ t('asset-unit-make') }}</button>
+      </div>
+    </section>
+
     <template v-if="settled">
     <section v-if="usedIn.length" class="used">
       <h3>{{ t('asset-used-in') }}</h3>
@@ -836,11 +873,15 @@ onBeforeUnmount(() => unswipe())
       </dl>
     </section>
 
-    <AssetHistory :asset="asset" :editor="editor" @updated="(a) => emit('updated', a)" />
+    <AssetObservations :asset="asset" :editor="editor" @updated="(a) => emit('updated', a)" />
+    <AssetHistory :asset="asset" :editor="editor" :unit-names="unitNames" @updated="(a) => emit('updated', a)" />
 
-    <!-- One row: the download, an arrow for other formats and sizes (left open once opened), and the odds and ends
-         under ⋯. -->
+    <!-- Last in the list, reached by scrolling, and folded away if it was last folded. One row: the download, an arrow
+         for other formats and sizes (left open once opened), and the odds and ends under ⋯. -->
     <footer>
+      <details :open="!prefs.downloadFolded" @toggle="(e) => (prefs.downloadFolded = !(e.target as HTMLDetailsElement).open)">
+      <summary><h3>{{ t('asset-download-heading') }}</h3></summary>
+      <div class="dlbody">
       <div class="get">
         <div class="getrow">
           <a v-if="isMaterial && needs.length" class="btn primary whole" :href="bundleUrl(asset)">
@@ -892,6 +933,8 @@ onBeforeUnmount(() => unswipe())
         <input v-model="withCharacter" type="checkbox" /> {{ t('asset-include-character', { name: character.name }) }}
       </label>
       <DownloadAs ref="downloadAs" :asset="asset" :open="prefs.downloadAs" />
+      </div>
+      </details>
     </footer>
     </template>
     <span class="visually-hidden" role="status">{{ copied ? copiedNote(copied) : '' }}</span>
@@ -937,12 +980,12 @@ onBeforeUnmount(() => unswipe())
 .page .stagecol :is(.preview, :deep(.canvas), :deep(.peek)) { max-height: calc(100dvh - 14rem); }
 .page .stagecol .preview:not(.audio) { min-height: min(24rem, calc(100dvh - 14rem)); }
 .page .stagecol :deep(.peek) { max-height: calc(100dvh - 14rem); }
-.page footer { bottom: 0; margin: auto 0 0; padding-inline: 0; padding-bottom: 1rem; }
+.page footer { margin: auto 0 0; padding-inline: 0; padding-bottom: 1rem; }
 @media (max-width: 900px) {
   .detail.page { display: flex; flex-direction: column; padding: 1.1rem 1.2rem 1.4rem; }
   .page .stagecol, .page .infocol { display: contents; }
   .page .name { font-size: 1.3rem; }
-  .page footer { bottom: -1.4rem; margin: auto -1.2rem -1.4rem; padding: 0.85rem 1.2rem 0.7rem; }
+  .page footer { margin: auto -1.2rem 0; padding: 0.85rem 1.2rem 0; }
   .layout { display: none; }
 }
 /* Where it lives and the stepping buttons share a row, so the name below gets the panel's whole width. */
@@ -1007,11 +1050,15 @@ onBeforeUnmount(() => unswipe())
 .path { word-break: break-all; }
 .path .sep { color: var(--faint); padding: 0 0.1em; }
 .btn .bytes { font-weight: 400; opacity: 0.75; font-variant-numeric: tabular-nums; }
-/* The download actions stay in reach while the panel scrolls. */
-footer {
-  position: sticky; bottom: -1.4rem; z-index: 1; display: flex; flex-direction: column; gap: 0.6rem;
-  margin: auto -1.2rem -1.4rem; padding: 0.85rem 1.2rem 0.7rem; background: var(--panel); border-top: 1px solid var(--line);
-}
+/* The download actions end the list, under a line of their own, and fold away like History. */
+footer { margin: auto -1.2rem 0; padding: 0.85rem 1.2rem 0; border-top: 1px solid var(--line); }
+footer summary { display: flex; align-items: center; gap: 0.4rem; cursor: pointer; list-style: none; }
+footer summary::-webkit-details-marker { display: none; }
+footer summary::before { content: '›'; color: var(--faint); transition: transform 0.15s; }
+footer details[open] > summary::before { transform: rotate(90deg); }
+footer summary h3 { margin: 0; font-size: var(--step--1); font-weight: 650; color: var(--muted); }
+footer details[open] > summary { margin-bottom: 0.6rem; }
+.dlbody { display: flex; flex-direction: column; gap: 0.6rem; }
 /* The download first and widest, the file alone beside it, converting under them, and the odds and ends last. */
 .get { display: flex; flex-direction: column; gap: 0.4rem; }
 .get .btn { justify-content: space-between; gap: 0.8rem; }
@@ -1070,6 +1117,8 @@ footer {
 .colchip { gap: 0.35em; }
 .colchip .x { border: 0; background: none; cursor: pointer; color: var(--faint); padding: 0; font: inherit; }
 .colchip .x:hover { color: var(--text); }
+.units .role { color: var(--muted); font-size: 0.85em; }
+.units .btn { padding: 0.2em 0.6em; }
 .cols :deep(.picker .btn) { padding: 0.2em 0.6em; }
 </style>
 <style scoped src="./detailSection.css"></style>

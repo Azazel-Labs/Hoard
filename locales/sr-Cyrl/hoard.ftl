@@ -48,6 +48,11 @@ error-selection-size = наведите између 1 и { $max } ID-ова р�
 error-collection-needs-name = колекција мора имати назив
 error-collection-exists = већ постоји колекција под називом { $name }
 error-collection-empty = колекција { $name } је празна
+error-unit-not-found = ентитет { $id } није пронађен
+error-unit-gone = тај ентитет више не постоји
+error-unit-needs-name = ентитет мора имати назив
+error-unit-exists = већ постоји ентитет под називом { $name }
+error-unit-main-taken = { $name } већ има главни ресурс ({ $asset }): прво му доделите другу улогу
 error-conversion-failed = претварање у { $format } није успело: { $reason }
 error-max-size = max мора бити степен двојке од 64 до 16384
 error-replace-ext = ext мора бити кратка екстензија датотеке
@@ -430,6 +435,7 @@ server-job-hear = Учење како звуци звуче
 server-job-materials = Тражење материјала: { $pack }
 server-job-read-files = Читање датотека: { $pack }
 server-job-measure = Мерење модела: { $pack }
+server-job-placement = Израчунава се како модели стоје
 server-job-store-lookup = Тражење странице у продавници
 server-maintenance-backup = Направи резервну копију базе
 server-maintenance-backup-blurb = Доследна копија базе података (пакети, ознаке, белешке, колекције и Подешавања) у фасцикли backups поред ње. Датотеке библиотеке нису у њој: оне се никад не мењају кад се сачувају, па их свака синхронизација датотека чува.
@@ -580,6 +586,20 @@ app-collection-added =
 app-collection-add-failed = Није могуће додати у колекцију: { $error }
 app-collection-removed = Уклоњено из { $name }: { $count }
 app-collection-remove-failed = Није могуће уклонити из колекције: { $error }
+app-unit-added =
+    Додато у { $name }: { $count ->
+        [one] { $count } ресурс
+        [few] { $count } ресурса
+       *[other] { $count } ресурса
+    }
+app-unit-removed = Уклоњено из { $name }: { $count }
+app-unit-made =
+    Направљен ентитет { $name } од { $count ->
+        [one] { $count } ресурса
+        [few] { $count } ресурса
+       *[other] { $count } ресурса
+    }
+app-unit-show = Прикажи
 app-ns-subject = Предмет
 app-ns-style = Стил
 app-ns-theme = Тема
@@ -688,6 +708,7 @@ app-archived-one = Архивирано: { $name }
 app-open-failed = Није могуће отворити тај ресурс: { $error }
 app-unnamed-pack = пакет
 app-unnamed-collection = колекција
+app-unnamed-unit = ентитет
 app-unnamed-asset = ресурс
 app-home-version = Hoard { $version } — назад у библиотеку
 app-home = Назад у библиотеку
@@ -756,6 +777,8 @@ app-projects = Пројекти
 app-project-synced = Синхронизовано { $when }
 app-project-synced-by = Синхронизовано { $when }, корисник { $who }
 app-collections = Колекције
+app-units = Ентитети
+app-units-title = Ликови и реквизити, сваки са ресурсима од којих се састоји
 app-no-filters = Нема филтера за ову претрагу.
 app-kind = Врста
 app-facets-more = још { $count }
@@ -852,6 +875,9 @@ app-bulk-tag-add = Додај
 app-bulk-tag-remove-title = Уклони ову ознаку са сваког изабраног ресурса
 app-bulk-tag-remove = Уклони
 app-remove-from-collection = Уклони из { $name }
+app-make-unit = Направи ентитет од избора
+app-make-unit-title = Ентитет добија назив по првом изабраном моделу, који постаје његов главни ресурс; остали се додају по врсти
+app-remove-from-unit = Уклони из { $name }
 app-unfavorite = Уклони из омиљених
 app-favorite = Додај у омиљене
 app-select-all = Изабери све ({ $count })
@@ -923,6 +949,7 @@ palette-news-keywords = ново новине новости измене мог
 palette-group-kinds = Врсте
 palette-group-packs = Пакети
 palette-group-collections = Колекције
+palette-group-units = Ентитети
 palette-group-projects = Пројекти
 palette-group-saved = Сачуване претраге
 palette-group-assets = Ресурси
@@ -1090,6 +1117,47 @@ collections-find-label = Пронађи или направи колекцију
 collections-find-placeholder = Пронађите или дајте назив новој колекцији
 collections-create = Направи
 collections-empty = Још нема колекција. Унесите назив да бисте започели једну.
+units-add = Додај у ентитет
+units-menu = Ентитети
+units-role-label = Као
+units-skin-label = Који скин или варијанта
+units-skin-placeholder = Ознака (црвени, зимски…)
+units-find-label = Пронађи или именуј ентитет
+units-find-placeholder = Пронађите или дајте назив новом ентитету
+units-create = Направи
+units-empty = Још нема ентитета. Унесите назив да бисте започели један.
+unit-role-main = Главни
+unit-role-look = Изглед
+unit-role-rig = Риг
+unit-role-animation = Анимација
+unit-role-part = Део
+unit-role-skin = Скин
+unit-role-variant = Варијанта
+unit-role-sound = Звук
+unit-role-extra = Додатно
+unit-load-failed = Није могуће учитати ентитет: { $error }
+unit-change-failed = Није могуће променити ентитет: { $error }
+unit-member-removed = { $asset } је уклоњен из { $name }
+unit-member-remove = Уклони { $asset } из { $name }
+unit-member-archived = У архиви: изостављен из претрага док се не врати
+unit-rename-label = Назив ентитета
+unit-rename = Преименуј
+unit-delete = Обриши ентитет
+unit-delete-title = Обрисати ентитет { $name }?
+unit-delete-body =
+    { $count ->
+        [one] Његов ресурс остаје у библиотеци.
+        [few] Његова { $count } ресурса остају у библиотеци.
+       *[other] Његових { $count } ресурса остаје у библиотеци.
+    }
+unit-deleted = Ентитет { $name } је обрисан
+unit-count =
+    { $count ->
+        [one] { $count } ресурс
+        [few] { $count } ресурса
+       *[other] { $count } ресурса
+    }
+unit-empty = У овом ентитету још нема ничега. Додајте ресурсе из њихових детаља, сваки са својом улогом.
 
 ## FolderPicker.vue
 
@@ -1672,6 +1740,7 @@ asset-as-converting = Претварање…
 asset-as-converting-percent = Претварање… { $percent }%
 asset-as-queued = На чекању…
 asset-download = Преузми
+asset-download-heading = Преузимање
 asset-as-label = Преузми као
 asset-as-toggle = Други начини преузимања
 asset-as-original = { $format } (оригинални формат)
@@ -1831,6 +1900,10 @@ history-tag-added = Додата ознака { $tag }
 history-tag-removed = Уклоњена ознака { $tag }
 history-tag-kept = Задржана предложена ознака { $tag }
 history-tag-changed = Промењена ознака { $tag }
+history-unit-joined = Додато у { $unit } као { $role }
+history-unit-left = Уклоњено из { $unit } (било: { $role })
+history-unit-role = У { $unit }: { $from } → { $to }
+history-unit-gone = обрисан ентитет
 history-reviewed = Означено као прегледано
 history-unreviewed = Означено као непрегледано
 # One change to a field. $field is its name (Name, Category, Rating…), $from and $to what it was and became.
@@ -1890,6 +1963,8 @@ measured-material-stone = Камен
 measured-material-concrete = Бетон
 measured-material-fabric = Тканина
 measured-material-paper = Папир
+measured-material-plant = Биљке
+measured-material-produce = Воће и поврће
 measured-material-rubber = Гума
 measured-material-leather = Кожа
 measured-weight-after-views = Израчунава се кад се измерени погледи нацртају
@@ -1983,6 +2058,11 @@ asset-collections = Колекције
 asset-collection-remove = Уклони из { $name }
 asset-collection-add-another = Додај у другу
 asset-collection-add = Додај у колекцију
+asset-units = Ентитети
+asset-unit-add = Додај у ентитет
+asset-unit-add-another = Додај у други
+asset-unit-make = Направи ентитет од овога
+asset-unit-remove = Уклони из { $name }
 asset-used-in = Користи се у
 asset-used-in-title = Прикажи шта има { $name }
 asset-used-in-synced = синхронизовано { $when }
@@ -4237,3 +4317,61 @@ news-model-fronts-title = Модели спреда
 news-model-fronts-body = Дугме изнад библиотеке приказује сваки модел са стране постављене као предња, па се онај окренут погрешно одмах види.
 news-hoardignore-title = Изоставите датотеке из пакета
 news-hoardignore-body = Ставите датотеку .hoardignore у фасциклу пакета, написану као .gitignore, и Hoard ће изоставити из библиотеке датотеке које она наводи. Оне остају где јесу.
+observations-heading = Сазнато током коришћења
+observations-what = Шта су агенти и људи сазнали користећи овај ресурс, сачувано за следећег. Колико је нешто сигурно зависи од тога колико њих је рекло исто.
+observations-everywhere = свуда
+observations-agree =
+    { $count ->
+        [one] { $count } је ово рекао
+       *[other] { $count } је ово рекло
+    }
+observations-disagree =
+    { $count ->
+        [one] { $count } је рекао друго
+       *[other] { $count } је рекло друго
+    }
+observations-others = речено је и: { $values }
+observations-all =
+    { $count ->
+        [one] { $count } запажање
+       *[other] Сва запажања: { $count }
+    }
+observations-retract = Повуци
+observations-retract-title = Повуци: остаје на списку, означено као повучено, и не рачуна се у оно што се зна
+observations-retracted = повучено
+observations-promote = Претвори у поље
+observations-promote-title = Постави сопствено поље ресурса „{ $key }” на ово
+observations-promoted = { $key } је сада { $value }
+observations-load-failed = Није могуће учитати сазнато: { $error }
+observations-failed = Није могуће изменити: { $error }
+observations-evidence = Доказ:
+error-observation-key = Запажању је потребан кључ, нпр. „pivot” или „clearance_m”.
+error-observation-value = Запажању је потребна вредност од највише { $most } знакова као JSON.
+error-observation-not-found = Овај ресурс нема запажање { $id }.
+news-observations-title = Агенти памте шта науче
+news-observations-body = Кад агент користећи ресурс нешто сазна (где му је тачка ослонца, колико му простора треба, да мора да стоји уз зид), може то да запише преко MCP-а, а следећи агент то види уз ресурс. Страница сваког ресурса их приказује под „Сазнато током коришћења”.
+placement-heading = Постављање
+placement-what = На чему стоји и шта се може ставити на њега, изведено из облика за агенте који слажу сцене. Они то исправљају и записују колико му простора треба, као запажања.
+placement-working = Израчунава се…
+placement-failed = Није могуће израчунати како стоји: { $error }
+placement-footprint = Отисак
+placement-contact = места додира са подом: { $count }
+placement-pivot = његово исходиште је { $height } изнад најниже тачке
+placement-clearance = Потребан простор
+placement-side-front = напред
+placement-side-back = позади
+placement-side-left = лево
+placement-side-right = десно
+placement-side-top = изнад
+placement-surfaces = Површине које могу да држе ствари
+placement-surface-size = { $width } × { $depth }
+placement-surface-height = на висини { $height }
+placement-clear-above = { $height } слободно изнад
+placement-open-above = слободно изнад
+placement-not-usable = не може ништа да држи
+placement-corrected = исправљено
+placement-none = Нема равног места окренутог нагоре.
+news-placement-title = На чему модел стоји и шта стоји на њему
+news-placement-body = Hoard израчунава отисак модела и равна места која могу да држе мање ствари (њихову висину, употребљиву величину и простор изнад) за агенте који слажу сцене, преко MCP-а алатом get_placement и на страници модела под Постављање. Агенти то исправљају и записују колико простора моделу треба, као запажања.
+news-download-fold-title = Дугмад за преузимање су на крају и могу да се скупе
+news-download-fold-body = У детаљима ресурса дугмад за преузимање сада су на крају листе, после свега осталог, и скупљају се до свог наслова. Овај прегледач памти да ли сте их оставили скупљене.

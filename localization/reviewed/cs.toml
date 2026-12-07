@@ -1227,6 +1227,14 @@ translation = "Knihovna"
 source = "Loading more"
 translation = "Načítám další"
 
+[messages.app-make-unit]
+source = "Make a unit from selection"
+translation = "Vytvořit jednotku z výběru"
+
+[messages.app-make-unit-title]
+source = "A unit named after the first model picked, which is its main asset; the rest go in by kind"
+translation = "Jednotka pojmenovaná podle prvního vybraného modelu, který je jejím hlavním assetem; ostatní se zařadí podle druhu"
+
 [messages.app-more]
 source = "More"
 translation = "Další"
@@ -1458,6 +1466,10 @@ translation = """
 
 [messages.app-remove-from-collection]
 source = "Remove from { $name }"
+translation = "Odebrat z { $name }"
+
+[messages.app-remove-from-unit]
+source = "Take out of { $name }"
 translation = "Odebrat z { $name }"
 
 [messages.app-rename-search]
@@ -1834,6 +1846,50 @@ translation = "Zpět"
 source = "Unfavorite"
 translation = "Odebrat z oblíbených"
 
+[messages.app-unit-added]
+source = """
+Added { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    } to { $name }"""
+translation = """
+{ $count ->
+        [one] Přidán { $count } asset
+        [few] Přidány { $count } assety
+        [many] Přidáno { $count } assetu
+       *[other] Přidáno { $count } assetů
+    } do { $name }"""
+
+[messages.app-unit-made]
+source = """
+Made the unit { $name } of { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    }"""
+translation = """
+Vytvořena jednotka { $name } z { $count ->
+        [one] { $count } assetu
+        [few] { $count } assetů
+        [many] { $count } assetu
+       *[other] { $count } assetů
+    }"""
+
+[messages.app-unit-removed]
+source = "Took { $count } out of { $name }"
+translation = "Odebráno z { $name }: { $count }"
+
+[messages.app-unit-show]
+source = "Show"
+translation = "Zobrazit"
+
+[messages.app-units]
+source = "Units"
+translation = "Jednotky"
+
+[messages.app-units-title]
+source = "Characters and props, each with the assets that make it up"
+translation = "Postavy a rekvizity, každá s assety, ze kterých se skládá"
+
 [messages.app-unnamed-asset]
 source = "asset"
 translation = "asset"
@@ -1845,6 +1901,10 @@ translation = "kolekce"
 [messages.app-unnamed-pack]
 source = "pack"
 translation = "balíček"
+
+[messages.app-unnamed-unit]
+source = "unit"
+translation = "jednotka"
 
 [messages.app-unreachable]
 source = "Couldn't reach the server: { $error }"
@@ -2393,6 +2453,10 @@ translation = "Podrobnosti"
 [messages.asset-download]
 source = "Download"
 translation = "Stáhnout"
+
+[messages.asset-download-heading]
+source = "Download"
+translation = "Stažení"
 
 [messages.asset-download-linked]
 source = """
@@ -3430,6 +3494,26 @@ translation = "Ponecháno jako soubor Unrealu: { $reason }."
 [messages.asset-undo]
 source = "Undo"
 translation = "Zpět"
+
+[messages.asset-unit-add]
+source = "Add to unit"
+translation = "Přidat do jednotky"
+
+[messages.asset-unit-add-another]
+source = "Add to another"
+translation = "Přidat do další"
+
+[messages.asset-unit-make]
+source = "Make a unit from this"
+translation = "Vytvořit z něj jednotku"
+
+[messages.asset-unit-remove]
+source = "Take it out of { $name }"
+translation = "Odebrat z { $name }"
+
+[messages.asset-units]
+source = "Units"
+translation = "Jednotky"
 
 [messages.asset-unreal-converted]
 source = "Converted from Unreal"
@@ -5067,6 +5151,18 @@ translation = "nepodařilo se spojit s adresou informací o uživateli u poskyto
 source = "Say which claim holds the person's name"
 translation = "Uveďte, který claim obsahuje jméno člověka"
 
+[messages.error-observation-key]
+source = "An observation needs a key, such as “pivot” or “clearance_m”."
+translation = "Zjištění potřebuje klíč, například „pivot“ nebo „clearance_m“."
+
+[messages.error-observation-not-found]
+source = "There’s no observation { $id } on this asset."
+translation = "Tento asset nemá zjištění { $id }."
+
+[messages.error-observation-value]
+source = "An observation needs a value, at most { $most } characters as JSON."
+translation = "Zjištění potřebuje hodnotu, nejvýše { $most } znaků jako JSON."
+
 [messages.error-only-images-resize]
 source = "only images can be resized"
 translation = "měnit velikost lze jen u obrázků"
@@ -5378,6 +5474,26 @@ translation = "Příliš mnoho špatných pokusů: počkejte { $seconds } s"
 [messages.error-tool-setting]
 source = "{ $tool }: choose off, automatic, or give a path"
 translation = "{ $tool }: zvolte vypnuto, automaticky, nebo zadejte cestu"
+
+[messages.error-unit-exists]
+source = "there's already a unit called { $name }"
+translation = "jednotka s názvem { $name } už existuje"
+
+[messages.error-unit-gone]
+source = "that unit no longer exists"
+translation = "tato jednotka už neexistuje"
+
+[messages.error-unit-main-taken]
+source = "{ $name } already has a main asset ({ $asset }): give that one another role first"
+translation = "{ $name } už má hlavní asset ({ $asset }): nejdřív mu přiřaďte jinou roli"
+
+[messages.error-unit-needs-name]
+source = "a unit needs a name"
+translation = "jednotka potřebuje název"
+
+[messages.error-unit-not-found]
+source = "unit { $id } not found"
+translation = "jednotka { $id } nebyla nalezena"
 
 [messages.error-unknown-kind]
 source = "unknown asset kind { $kind }"
@@ -6157,6 +6273,22 @@ translation = "Ponechán navržený štítek { $tag }"
 [messages.history-tag-removed]
 source = "Took off { $tag }"
 translation = "Odebrán štítek { $tag }"
+
+[messages.history-unit-gone]
+source = "a deleted unit"
+translation = "(smazaná)"
+
+[messages.history-unit-joined]
+source = "Added to { $unit } as { $role }"
+translation = "Jednotka { $unit }: přidáno jako { $role }"
+
+[messages.history-unit-left]
+source = "Taken out of { $unit } (was { $role })"
+translation = "Jednotka { $unit }: odebráno (bylo { $role })"
+
+[messages.history-unit-role]
+source = "In { $unit }: { $from } → { $to }"
+translation = "Jednotka { $unit }: { $from } → { $to }"
 
 [messages.history-unreviewed]
 source = "Marked not reviewed"
@@ -7885,9 +8017,17 @@ translation = "Kov"
 source = "Paper"
 translation = "Papír"
 
+[messages.measured-material-plant]
+source = "Plants"
+translation = "Rostliny"
+
 [messages.measured-material-plastic]
 source = "Plastic"
 translation = "Plast"
+
+[messages.measured-material-produce]
+source = "Fruit and vegetables"
+translation = "Ovoce a zelenina"
 
 [messages.measured-material-rubber]
 source = "Rubber"
@@ -8539,6 +8679,14 @@ translation = """
 source = "Close"
 translation = "Zavřít"
 
+[messages.news-download-fold-body]
+source = "In an asset’s details, the download buttons now sit at the end of the list, after everything else, and fold down to their heading. This browser remembers whether you left them folded."
+translation = "V podrobnostech položky jsou tlačítka pro stažení nyní na konci seznamu, za vším ostatním, a dají se sbalit pod svůj nadpis. Tento prohlížeč si pamatuje, zda jste je nechali sbalená."
+
+[messages.news-download-fold-title]
+source = "The download buttons come last and fold away"
+translation = "Tlačítka pro stažení jsou na konci a dají se sbalit"
+
 [messages.news-experiments-body]
 source = "Settings › Experimental lists features still being worked on, each off until you turn it on in your browser. First up: far copies in the mesh explorer."
 translation = "Nastavení › Experimentální uvádí funkce, na kterých se ještě pracuje; každá je vypnutá, dokud ji ve svém prohlížeči nezapnete. Jako první: vzdálené kopie v průzkumníku sítí."
@@ -8681,6 +8829,14 @@ translation = "Stopy pohybu u animací"
 source = "Nothing new to find right now."
 translation = "Teď tu není nic nového k objevení."
 
+[messages.news-observations-body]
+source = "When an agent finds something out using an asset (where its pivot is, how much room it needs, that it must stand against a wall), it can write it down over MCP, and the next agent sees it with the asset. Each asset’s page lists them under “Learned while using it”."
+translation = "Když agent při používání assetu něco zjistí (kde má pivot, kolik potřebuje místa, že musí stát u zdi), může to zapsat přes MCP a další agent to u assetu uvidí. Stránka každého assetu je uvádí v části „Zjištěno při používání“."
+
+[messages.news-observations-title]
+source = "Agents remember what they learn"
+translation = "Agenti si pamatují, co zjistí"
+
 [messages.news-pack-cards-body]
 source = "The packs page shows each pack as a card with a big cover and a bar of what it holds, kind by kind. A pack shows its status only while it isn’t ready, and the filters fit on one row, behind Filters on a phone."
 translation = "Stránka balíčků ukazuje každý balíček jako kartu s velkým obalem a pruhem toho, co obsahuje, druh po druhu. Balíček ukazuje svůj stav jen dokud není připravený a filtry se vejdou na jeden řádek, na telefonu za tlačítkem Filtry."
@@ -8710,6 +8866,14 @@ translation = """
         [many] { $count } novinky tady
        *[other] { $count } novinek tady
     }"""
+
+[messages.news-placement-body]
+source = "Hoard works out a model’s footprint and the flat places that could hold smaller things (their height, usable size and the room above) for agents laying out scenes, over MCP with get_placement and on a model’s page under Placement. Agents correct it, and write down how much room a model needs, as observations."
+translation = "Hoard zjistí půdorys modelu a rovná místa, na která se vejdou menší věci (jejich výšku, použitelnou velikost a místo nad nimi), pro agenty, kteří skládají scény: přes MCP pomocí get_placement a na stránce modelu v části Umístění. Agenti to opravují a zapisují, kolik místa model potřebuje, jako zjištění."
+
+[messages.news-placement-title]
+source = "What a model stands on, and what stands on it"
+translation = "Na čem model stojí a co stojí na něm"
 
 [messages.news-point-out]
 source = "Point out new things again"
@@ -8902,6 +9066,94 @@ Připojte Epic v Přidávání balíčků → Fab. Automatický režim stáhne e
 [messages.news-unreal-epic-install-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
+
+[messages.observations-agree]
+source = """
+{ $count ->
+        [one] { $count } said this
+       *[other] { $count } said this
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } to uvedl
+       *[other] { $count } to uvedli
+    }"""
+
+[messages.observations-all]
+source = """
+{ $count ->
+        [one] { $count } observation
+       *[other] All { $count } observations
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } zjištění
+       *[other] Všech { $count } zjištění
+    }"""
+
+[messages.observations-disagree]
+source = """
+{ $count ->
+        [one] { $count } said otherwise
+       *[other] { $count } said otherwise
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } uvedl něco jiného
+       *[other] { $count } uvedli něco jiného
+    }"""
+
+[messages.observations-everywhere]
+source = "everywhere"
+translation = "všude"
+
+[messages.observations-evidence]
+source = "Evidence:"
+translation = "Doklad:"
+
+[messages.observations-failed]
+source = "Couldn’t change it: { $error }"
+translation = "Nepodařilo se to změnit: { $error }"
+
+[messages.observations-heading]
+source = "Learned while using it"
+translation = "Zjištěno při používání"
+
+[messages.observations-load-failed]
+source = "Couldn’t load what was learned: { $error }"
+translation = "Nepodařilo se načíst, co bylo zjištěno: { $error }"
+
+[messages.observations-others]
+source = "also said: { $values }"
+translation = "také uvedeno: { $values }"
+
+[messages.observations-promote]
+source = "Make it a field"
+translation = "Udělat z toho pole"
+
+[messages.observations-promote-title]
+source = "Set the asset’s own “{ $key }” field to this"
+translation = "Nastavit vlastní pole assetu „{ $key }“ na tuto hodnotu"
+
+[messages.observations-promoted]
+source = "{ $key } is now { $value }"
+translation = "{ $key } je teď { $value }"
+
+[messages.observations-retract]
+source = "Retract"
+translation = "Odvolat"
+
+[messages.observations-retract-title]
+source = "Take it back: it stays listed, marked retracted, and is left out of what’s known"
+translation = "Vzít zpět: zůstane v seznamu označené jako odvolané a do toho, co se ví, se nepočítá"
+
+[messages.observations-retracted]
+source = "retracted"
+translation = "odvoláno"
+
+[messages.observations-what]
+source = "What agents and people found out using this asset, kept for the next one. How sure each is comes from how many said the same."
+translation = "Co agenti a lidé zjistili při používání tohoto assetu, uchované pro další. Jak jisté to je, určuje, kolik jich řeklo totéž."
 
 [messages.pack-cover-next]
 source = "Next picture"
@@ -9795,6 +10047,10 @@ translation = "Uložená hledání"
 source = "Theme"
 translation = "Motiv"
 
+[messages.palette-group-units]
+source = "Units"
+translation = "Jednotky"
+
 [messages.palette-hide-supporting]
 source = "Hide supporting files"
 translation = "Skrýt podpůrné soubory"
@@ -9954,6 +10210,90 @@ translation = "vzhled barva appearance color"
 [messages.palette-title]
 source = "Command palette"
 translation = "Paleta příkazů"
+
+[messages.placement-clear-above]
+source = "{ $height } clear above"
+translation = "{ $height } volno nad"
+
+[messages.placement-clearance]
+source = "Room needed"
+translation = "Potřebné místo"
+
+[messages.placement-contact]
+source = "places touching the floor: { $count }"
+translation = "míst dotyku s podlahou: { $count }"
+
+[messages.placement-corrected]
+source = "corrected"
+translation = "opraveno"
+
+[messages.placement-failed]
+source = "Couldn’t work out where it stands: { $error }"
+translation = "Nepodařilo se zjistit, jak stojí: { $error }"
+
+[messages.placement-footprint]
+source = "Footprint"
+translation = "Půdorys"
+
+[messages.placement-heading]
+source = "Placement"
+translation = "Umístění"
+
+[messages.placement-none]
+source = "No flat place facing up."
+translation = "Žádné rovné místo směřující nahoru."
+
+[messages.placement-not-usable]
+source = "can’t hold anything"
+translation = "nic neunese"
+
+[messages.placement-open-above]
+source = "open above"
+translation = "volno nahoře"
+
+[messages.placement-pivot]
+source = "its origin is { $height } above its lowest point"
+translation = "jeho počátek je { $height } nad nejnižším bodem"
+
+[messages.placement-side-back]
+source = "back"
+translation = "vzadu"
+
+[messages.placement-side-front]
+source = "front"
+translation = "vpředu"
+
+[messages.placement-side-left]
+source = "left"
+translation = "vlevo"
+
+[messages.placement-side-right]
+source = "right"
+translation = "vpravo"
+
+[messages.placement-side-top]
+source = "above"
+translation = "nahoře"
+
+[messages.placement-surface-height]
+source = "{ $height } up"
+translation = "ve výšce { $height }"
+
+[messages.placement-surface-size]
+source = "{ $width } × { $depth }"
+translation = "{ $width } × { $depth }"
+
+[messages.placement-surfaces]
+source = "Surfaces that could hold things"
+translation = "Plochy, na které se dá něco položit"
+
+[messages.placement-what]
+source = "Where it stands and what can stand on it, worked out from its shape for agents laying out scenes. They correct it, and write down how much room it needs, as observations."
+translation = "Na čem stojí a co se na něj dá postavit, zjištěno z jeho tvaru pro agenty, kteří skládají scény. Opravují to a zapisují, kolik místa potřebuje, jako zjištění."
+
+[messages.placement-working]
+source = "Working it out…"
+translation = "Zjišťuje se…"
 
 [messages.profiler]
 source = "Profiler"
@@ -10545,6 +10885,10 @@ translation = "Hledání materiálů: { $pack }"
 [messages.server-job-measure]
 source = "Measuring the models in { $pack }"
 translation = "Měření modelů: { $pack }"
+
+[messages.server-job-placement]
+source = "Working out where models stand"
+translation = "Zjišťuje se, jak modely stojí"
 
 [messages.server-job-read-files]
 source = "Reading the files of { $pack }"
@@ -14366,6 +14710,150 @@ translation = "Zpět"
 [messages.ui-yesterday]
 source = "yesterday"
 translation = "včera"
+
+[messages.unit-change-failed]
+source = "Couldn't change the unit: { $error }"
+translation = "Jednotku se nepodařilo změnit: { $error }"
+
+[messages.unit-count]
+source = """
+{ $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } asset
+        [few] { $count } assety
+        [many] { $count } assetu
+       *[other] { $count } assetů
+    }"""
+
+[messages.unit-delete]
+source = "Delete unit"
+translation = "Smazat jednotku"
+
+[messages.unit-delete-body]
+source = """
+{ $count ->
+        [one] Its asset stays in the library.
+       *[other] Its { $count } assets stay in the library.
+    }"""
+translation = """
+{ $count ->
+        [one] Její asset zůstane v knihovně.
+        [few] Její { $count } assety zůstanou v knihovně.
+        [many] Jejích { $count } assetu zůstane v knihovně.
+       *[other] Jejích { $count } assetů zůstane v knihovně.
+    }"""
+
+[messages.unit-delete-title]
+source = "Delete the unit { $name }?"
+translation = "Smazat jednotku { $name }?"
+
+[messages.unit-deleted]
+source = "Deleted the unit { $name }"
+translation = "Jednotka { $name } byla smazána"
+
+[messages.unit-empty]
+source = "Nothing in this unit yet. Add assets to it from their details, each with its role."
+translation = "V této jednotce zatím nic není. Přidejte do ní assety z jejich podrobností, každý s jeho rolí."
+
+[messages.unit-load-failed]
+source = "Couldn't load the unit: { $error }"
+translation = "Jednotku se nepodařilo načíst: { $error }"
+
+[messages.unit-member-archived]
+source = "In the archive: left out of searches until it's restored"
+translation = "V archivu: mimo hledání, dokud ho neobnovíte"
+
+[messages.unit-member-remove]
+source = "Take { $asset } out of { $name }"
+translation = "Odebrat { $asset } z { $name }"
+
+[messages.unit-member-removed]
+source = "Took { $asset } out of { $name }"
+translation = "Z { $name } odebráno: { $asset }"
+
+[messages.unit-rename]
+source = "Rename"
+translation = "Přejmenovat"
+
+[messages.unit-rename-label]
+source = "Unit name"
+translation = "Název jednotky"
+
+[messages.unit-role-animation]
+source = "Animation"
+translation = "Animace"
+
+[messages.unit-role-extra]
+source = "Extra"
+translation = "Doplněk"
+
+[messages.unit-role-look]
+source = "Look"
+translation = "Vzhled"
+
+[messages.unit-role-main]
+source = "Main"
+translation = "Hlavní"
+
+[messages.unit-role-part]
+source = "Part"
+translation = "Část"
+
+[messages.unit-role-rig]
+source = "Rig"
+translation = "Rig"
+
+[messages.unit-role-skin]
+source = "Skin"
+translation = "Skin"
+
+[messages.unit-role-sound]
+source = "Sound"
+translation = "Zvuk"
+
+[messages.unit-role-variant]
+source = "Variant"
+translation = "Varianta"
+
+[messages.units-add]
+source = "Add to unit"
+translation = "Přidat do jednotky"
+
+[messages.units-create]
+source = "Create"
+translation = "Vytvořit"
+
+[messages.units-empty]
+source = "No units yet. Type a name to start one."
+translation = "Zatím žádné jednotky. Začněte novou zadáním názvu."
+
+[messages.units-find-label]
+source = "Find or name a unit"
+translation = "Najít nebo pojmenovat jednotku"
+
+[messages.units-find-placeholder]
+source = "Find or name a new unit"
+translation = "Najděte nebo pojmenujte novou jednotku"
+
+[messages.units-menu]
+source = "Units"
+translation = "Jednotky"
+
+[messages.units-role-label]
+source = "As"
+translation = "Jako"
+
+[messages.units-skin-label]
+source = "Which skin or variant"
+translation = "Který skin nebo varianta"
+
+[messages.units-skin-placeholder]
+source = "Label (red, winter…)"
+translation = "Označení (červený, zimní…)"
 
 [messages.unreal-browser-help]
 source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."

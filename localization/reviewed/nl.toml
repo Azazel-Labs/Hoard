@@ -1208,6 +1208,14 @@ translation = "Bibliotheek"
 source = "Loading more"
 translation = "Meer laden"
 
+[messages.app-make-unit]
+source = "Make a unit from selection"
+translation = "Entiteit maken van selectie"
+
+[messages.app-make-unit-title]
+source = "A unit named after the first model picked, which is its main asset; the rest go in by kind"
+translation = "Een entiteit genoemd naar het eerst gekozen model, dat het hoofdasset wordt; de rest gaat erin per soort"
+
 [messages.app-more]
 source = "More"
 translation = "Meer"
@@ -1438,6 +1446,10 @@ translation = """
 
 [messages.app-remove-from-collection]
 source = "Remove from { $name }"
+translation = "Verwijderen uit { $name }"
+
+[messages.app-remove-from-unit]
+source = "Take out of { $name }"
 translation = "Verwijderen uit { $name }"
 
 [messages.app-rename-search]
@@ -1800,6 +1812,46 @@ translation = "Ongedaan maken"
 source = "Unfavorite"
 translation = "Uit favorieten"
 
+[messages.app-unit-added]
+source = """
+Added { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    } to { $name }"""
+translation = """
+{ $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    } toegevoegd aan { $name }"""
+
+[messages.app-unit-made]
+source = """
+Made the unit { $name } of { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    }"""
+translation = """
+Entiteit { $name } gemaakt van { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    }"""
+
+[messages.app-unit-removed]
+source = "Took { $count } out of { $name }"
+translation = "{ $count } verwijderd uit { $name }"
+
+[messages.app-unit-show]
+source = "Show"
+translation = "Tonen"
+
+[messages.app-units]
+source = "Units"
+translation = "Entiteiten"
+
+[messages.app-units-title]
+source = "Characters and props, each with the assets that make it up"
+translation = "Personages en props, elk met de assets waaruit het bestaat"
+
 [messages.app-unnamed-asset]
 source = "asset"
 translation = "asset"
@@ -1811,6 +1863,10 @@ translation = "collectie"
 [messages.app-unnamed-pack]
 source = "pack"
 translation = "pakket"
+
+[messages.app-unnamed-unit]
+source = "unit"
+translation = "entiteit"
 
 [messages.app-unreachable]
 source = "Couldn't reach the server: { $error }"
@@ -2351,6 +2407,10 @@ source = "Details"
 translation = "Details"
 
 [messages.asset-download]
+source = "Download"
+translation = "Downloaden"
+
+[messages.asset-download-heading]
 source = "Download"
 translation = "Downloaden"
 
@@ -3373,6 +3433,26 @@ translation = "Bewaard als package: { $reason }."
 [messages.asset-undo]
 source = "Undo"
 translation = "Ongedaan maken"
+
+[messages.asset-unit-add]
+source = "Add to unit"
+translation = "Aan entiteit toevoegen"
+
+[messages.asset-unit-add-another]
+source = "Add to another"
+translation = "Aan een andere toevoegen"
+
+[messages.asset-unit-make]
+source = "Make a unit from this"
+translation = "Hiervan een entiteit maken"
+
+[messages.asset-unit-remove]
+source = "Take it out of { $name }"
+translation = "Verwijderen uit { $name }"
+
+[messages.asset-units]
+source = "Units"
+translation = "Entiteiten"
 
 [messages.asset-unreal-converted]
 source = "Converted from Unreal"
@@ -5000,6 +5080,18 @@ translation = "kon het adres voor gebruikersgegevens van de provider niet bereik
 source = "Say which claim holds the person's name"
 translation = "Geef aan welke claim de naam van de persoon bevat"
 
+[messages.error-observation-key]
+source = "An observation needs a key, such as “pivot” or “clearance_m”."
+translation = "Een observatie heeft een sleutel nodig, zoals ‘pivot’ of ‘clearance_m’."
+
+[messages.error-observation-not-found]
+source = "There’s no observation { $id } on this asset."
+translation = "Deze asset heeft geen observatie { $id }."
+
+[messages.error-observation-value]
+source = "An observation needs a value, at most { $most } characters as JSON."
+translation = "Een observatie heeft een waarde nodig van hoogstens { $most } tekens als JSON."
+
 [messages.error-only-images-resize]
 source = "only images can be resized"
 translation = "alleen afbeeldingen kunnen van formaat worden veranderd"
@@ -5311,6 +5403,26 @@ translation = "Te veel mislukte pogingen: wacht { $seconds } seconden"
 [messages.error-tool-setting]
 source = "{ $tool }: choose off, automatic, or give a path"
 translation = "{ $tool }: kies uit, automatisch, of geef een pad op"
+
+[messages.error-unit-exists]
+source = "there's already a unit called { $name }"
+translation = "er is al een entiteit met de naam { $name }"
+
+[messages.error-unit-gone]
+source = "that unit no longer exists"
+translation = "die entiteit bestaat niet meer"
+
+[messages.error-unit-main-taken]
+source = "{ $name } already has a main asset ({ $asset }): give that one another role first"
+translation = "{ $name } heeft al een hoofdasset ({ $asset }): geef dat asset eerst een andere rol"
+
+[messages.error-unit-needs-name]
+source = "a unit needs a name"
+translation = "een entiteit heeft een naam nodig"
+
+[messages.error-unit-not-found]
+source = "unit { $id } not found"
+translation = "entiteit { $id } niet gevonden"
 
 [messages.error-unknown-kind]
 source = "unknown asset kind { $kind }"
@@ -6080,6 +6192,22 @@ translation = "Voorgestelde tag { $tag } behouden"
 [messages.history-tag-removed]
 source = "Took off { $tag }"
 translation = "Tag { $tag } verwijderd"
+
+[messages.history-unit-gone]
+source = "a deleted unit"
+translation = "een verwijderde entiteit"
+
+[messages.history-unit-joined]
+source = "Added to { $unit } as { $role }"
+translation = "Toegevoegd aan { $unit } als { $role }"
+
+[messages.history-unit-left]
+source = "Taken out of { $unit } (was { $role })"
+translation = "Verwijderd uit { $unit } (was { $role })"
+
+[messages.history-unit-role]
+source = "In { $unit }: { $from } → { $to }"
+translation = "In { $unit }: { $from } → { $to }"
 
 [messages.history-unreviewed]
 source = "Marked not reviewed"
@@ -7785,9 +7913,17 @@ translation = "Metaal"
 source = "Paper"
 translation = "Papier"
 
+[messages.measured-material-plant]
+source = "Plants"
+translation = "Planten"
+
 [messages.measured-material-plastic]
 source = "Plastic"
 translation = "Kunststof"
+
+[messages.measured-material-produce]
+source = "Fruit and vegetables"
+translation = "Groente en fruit"
 
 [messages.measured-material-rubber]
 source = "Rubber"
@@ -8411,6 +8547,14 @@ translation = """
 source = "Close"
 translation = "Sluiten"
 
+[messages.news-download-fold-body]
+source = "In an asset’s details, the download buttons now sit at the end of the list, after everything else, and fold down to their heading. This browser remembers whether you left them folded."
+translation = "In de details van een asset staan de downloadknoppen nu aan het eind van de lijst, na al het andere, en klappen in tot hun kop. Deze browser onthoudt of je ze ingeklapt hebt gelaten."
+
+[messages.news-download-fold-title]
+source = "The download buttons come last and fold away"
+translation = "De downloadknoppen staan onderaan en klappen in"
+
 [messages.news-experiments-body]
 source = "Settings › Experimental lists features still being worked on, each off until you turn it on in your browser. First up: far copies in the mesh explorer."
 translation = "Instellingen › Experimenteel toont functies waar nog aan gewerkt wordt, elk uit tot je het in je browser aanzet. Als eerste: verre kopieën in de mesh-verkenner."
@@ -8551,6 +8695,14 @@ translation = "Bewegingssporen op animaties"
 source = "Nothing new to find right now."
 translation = "Op dit moment niets nieuws te ontdekken."
 
+[messages.news-observations-body]
+source = "When an agent finds something out using an asset (where its pivot is, how much room it needs, that it must stand against a wall), it can write it down over MCP, and the next agent sees it with the asset. Each asset’s page lists them under “Learned while using it”."
+translation = "Als een agent iets ontdekt bij het gebruik van een asset (waar het draaipunt zit, hoeveel ruimte het nodig heeft, dat het tegen een muur moet staan), kan hij het via MCP vastleggen, en de volgende agent ziet het bij de asset. De pagina van elke asset toont ze onder ‘Geleerd bij gebruik’."
+
+[messages.news-observations-title]
+source = "Agents remember what they learn"
+translation = "Agents onthouden wat ze leren"
+
 [messages.news-pack-cards-body]
 source = "The packs page shows each pack as a card with a big cover and a bar of what it holds, kind by kind. A pack shows its status only while it isn’t ready, and the filters fit on one row, behind Filters on a phone."
 translation = "De pakkettenpagina toont elk pakket als een kaart met een grote omslag en een balk van wat erin zit, soort voor soort. Een pakket toont zijn status alleen zolang het niet klaar is, en de filters passen op één rij, achter Filters op een telefoon."
@@ -8578,6 +8730,14 @@ translation = """
         [one] Nieuw in Hoard
        *[other] { $count } nieuwe dingen hier
     }"""
+
+[messages.news-placement-body]
+source = "Hoard works out a model’s footprint and the flat places that could hold smaller things (their height, usable size and the room above) for agents laying out scenes, over MCP with get_placement and on a model’s page under Placement. Agents correct it, and write down how much room a model needs, as observations."
+translation = "Hoard rekent de voetafdruk van een model uit en de vlakke plekken waar kleinere dingen op kunnen (hun hoogte, bruikbare maat en de ruimte erboven) voor agents die scènes inrichten, via MCP met get_placement en op de pagina van het model onder Plaatsing. Agents verbeteren het, en noteren hoeveel ruimte een model nodig heeft, als observaties."
+
+[messages.news-placement-title]
+source = "What a model stands on, and what stands on it"
+translation = "Waar een model op staat, en wat erop staat"
 
 [messages.news-point-out]
 source = "Point out new things again"
@@ -8768,6 +8928,94 @@ Verbind Epic onder Pakketten toevoegen → Fab. Automatisch downloadt de Linux-e
 [messages.news-unreal-epic-install-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
+
+[messages.observations-agree]
+source = """
+{ $count ->
+        [one] { $count } said this
+       *[other] { $count } said this
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } zei dit
+       *[other] { $count } zeiden dit
+    }"""
+
+[messages.observations-all]
+source = """
+{ $count ->
+        [one] { $count } observation
+       *[other] All { $count } observations
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } observatie
+       *[other] Alle { $count } observaties
+    }"""
+
+[messages.observations-disagree]
+source = """
+{ $count ->
+        [one] { $count } said otherwise
+       *[other] { $count } said otherwise
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } zei iets anders
+       *[other] { $count } zeiden iets anders
+    }"""
+
+[messages.observations-everywhere]
+source = "everywhere"
+translation = "overal"
+
+[messages.observations-evidence]
+source = "Evidence:"
+translation = "Bewijs:"
+
+[messages.observations-failed]
+source = "Couldn’t change it: { $error }"
+translation = "Kon het niet wijzigen: { $error }"
+
+[messages.observations-heading]
+source = "Learned while using it"
+translation = "Geleerd bij gebruik"
+
+[messages.observations-load-failed]
+source = "Couldn’t load what was learned: { $error }"
+translation = "Kon het geleerde niet laden: { $error }"
+
+[messages.observations-others]
+source = "also said: { $values }"
+translation = "ook gezegd: { $values }"
+
+[messages.observations-promote]
+source = "Make it a field"
+translation = "Maak er een veld van"
+
+[messages.observations-promote-title]
+source = "Set the asset’s own “{ $key }” field to this"
+translation = "Zet het eigen veld ‘{ $key }’ van de asset hierop"
+
+[messages.observations-promoted]
+source = "{ $key } is now { $value }"
+translation = "{ $key } is nu { $value }"
+
+[messages.observations-retract]
+source = "Retract"
+translation = "Intrekken"
+
+[messages.observations-retract-title]
+source = "Take it back: it stays listed, marked retracted, and is left out of what’s known"
+translation = "Terugnemen: het blijft in de lijst, gemarkeerd als ingetrokken, en telt niet meer mee in wat bekend is"
+
+[messages.observations-retracted]
+source = "retracted"
+translation = "ingetrokken"
+
+[messages.observations-what]
+source = "What agents and people found out using this asset, kept for the next one. How sure each is comes from how many said the same."
+translation = "Wat agents en mensen ontdekten tijdens het gebruik van deze asset, bewaard voor de volgende. Hoe zeker iets is, volgt uit hoeveel er hetzelfde zeiden."
 
 [messages.pack-cover-next]
 source = "Next picture"
@@ -9629,6 +9877,10 @@ translation = "Opgeslagen zoekopdrachten"
 source = "Theme"
 translation = "Thema"
 
+[messages.palette-group-units]
+source = "Units"
+translation = "Entiteiten"
+
 [messages.palette-hide-supporting]
 source = "Hide supporting files"
 translation = "Ondersteunende bestanden verbergen"
@@ -9788,6 +10040,90 @@ translation = "weergave kleur color"
 [messages.palette-title]
 source = "Command palette"
 translation = "Opdrachtpalet"
+
+[messages.placement-clear-above]
+source = "{ $height } clear above"
+translation = "{ $height } vrij erboven"
+
+[messages.placement-clearance]
+source = "Room needed"
+translation = "Benodigde ruimte"
+
+[messages.placement-contact]
+source = "places touching the floor: { $count }"
+translation = "plekken die de vloer raken: { $count }"
+
+[messages.placement-corrected]
+source = "corrected"
+translation = "verbeterd"
+
+[messages.placement-failed]
+source = "Couldn’t work out where it stands: { $error }"
+translation = "Kon niet uitrekenen waar het op staat: { $error }"
+
+[messages.placement-footprint]
+source = "Footprint"
+translation = "Voetafdruk"
+
+[messages.placement-heading]
+source = "Placement"
+translation = "Plaatsing"
+
+[messages.placement-none]
+source = "No flat place facing up."
+translation = "Geen vlakke plek die naar boven wijst."
+
+[messages.placement-not-usable]
+source = "can’t hold anything"
+translation = "kan niets dragen"
+
+[messages.placement-open-above]
+source = "open above"
+translation = "vrij erboven"
+
+[messages.placement-pivot]
+source = "its origin is { $height } above its lowest point"
+translation = "de oorsprong ligt { $height } boven het laagste punt"
+
+[messages.placement-side-back]
+source = "back"
+translation = "achter"
+
+[messages.placement-side-front]
+source = "front"
+translation = "voor"
+
+[messages.placement-side-left]
+source = "left"
+translation = "links"
+
+[messages.placement-side-right]
+source = "right"
+translation = "rechts"
+
+[messages.placement-side-top]
+source = "above"
+translation = "boven"
+
+[messages.placement-surface-height]
+source = "{ $height } up"
+translation = "op { $height } hoogte"
+
+[messages.placement-surface-size]
+source = "{ $width } × { $depth }"
+translation = "{ $width } × { $depth }"
+
+[messages.placement-surfaces]
+source = "Surfaces that could hold things"
+translation = "Vlakken waar iets op kan"
+
+[messages.placement-what]
+source = "Where it stands and what can stand on it, worked out from its shape for agents laying out scenes. They correct it, and write down how much room it needs, as observations."
+translation = "Waar het op staat en wat erop kan staan, uit de vorm afgeleid voor agents die scènes inrichten. Zij verbeteren het, en noteren hoeveel ruimte het nodig heeft, als observaties."
+
+[messages.placement-working]
+source = "Working it out…"
+translation = "Bezig met uitrekenen…"
 
 [messages.profiler]
 source = "Profiler"
@@ -10364,6 +10700,10 @@ translation = "Materialen zoeken in { $pack }"
 [messages.server-job-measure]
 source = "Measuring the models in { $pack }"
 translation = "De modellen in { $pack } opmeten"
+
+[messages.server-job-placement]
+source = "Working out where models stand"
+translation = "Bepalen waar modellen staan"
 
 [messages.server-job-read-files]
 source = "Reading the files of { $pack }"
@@ -14104,6 +14444,146 @@ translation = "Ongedaan maken"
 [messages.ui-yesterday]
 source = "yesterday"
 translation = "gisteren"
+
+[messages.unit-change-failed]
+source = "Couldn't change the unit: { $error }"
+translation = "Kon de entiteit niet wijzigen: { $error }"
+
+[messages.unit-count]
+source = """
+{ $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    }"""
+
+[messages.unit-delete]
+source = "Delete unit"
+translation = "Entiteit verwijderen"
+
+[messages.unit-delete-body]
+source = """
+{ $count ->
+        [one] Its asset stays in the library.
+       *[other] Its { $count } assets stay in the library.
+    }"""
+translation = """
+{ $count ->
+        [one] Het asset blijft in de bibliotheek.
+       *[other] De { $count } assets blijven in de bibliotheek.
+    }"""
+
+[messages.unit-delete-title]
+source = "Delete the unit { $name }?"
+translation = "De entiteit { $name } verwijderen?"
+
+[messages.unit-deleted]
+source = "Deleted the unit { $name }"
+translation = "De entiteit { $name } is verwijderd"
+
+[messages.unit-empty]
+source = "Nothing in this unit yet. Add assets to it from their details, each with its role."
+translation = "Nog niets in deze entiteit. Voeg assets toe vanuit hun details, elk met een eigen rol."
+
+[messages.unit-load-failed]
+source = "Couldn't load the unit: { $error }"
+translation = "Kon de entiteit niet laden: { $error }"
+
+[messages.unit-member-archived]
+source = "In the archive: left out of searches until it's restored"
+translation = "In het archief: niet in zoekresultaten tot het wordt teruggezet"
+
+[messages.unit-member-remove]
+source = "Take { $asset } out of { $name }"
+translation = "{ $asset } verwijderen uit { $name }"
+
+[messages.unit-member-removed]
+source = "Took { $asset } out of { $name }"
+translation = "{ $asset } verwijderd uit { $name }"
+
+[messages.unit-rename]
+source = "Rename"
+translation = "Naam wijzigen"
+
+[messages.unit-rename-label]
+source = "Unit name"
+translation = "Naam van de entiteit"
+
+[messages.unit-role-animation]
+source = "Animation"
+translation = "Animatie"
+
+[messages.unit-role-extra]
+source = "Extra"
+translation = "Extra"
+
+[messages.unit-role-look]
+source = "Look"
+translation = "Uiterlijk"
+
+[messages.unit-role-main]
+source = "Main"
+translation = "Hoofd"
+
+[messages.unit-role-part]
+source = "Part"
+translation = "Onderdeel"
+
+[messages.unit-role-rig]
+source = "Rig"
+translation = "Rig"
+
+[messages.unit-role-skin]
+source = "Skin"
+translation = "Skin"
+
+[messages.unit-role-sound]
+source = "Sound"
+translation = "Geluid"
+
+[messages.unit-role-variant]
+source = "Variant"
+translation = "Variant"
+
+[messages.units-add]
+source = "Add to unit"
+translation = "Aan entiteit toevoegen"
+
+[messages.units-create]
+source = "Create"
+translation = "Aanmaken"
+
+[messages.units-empty]
+source = "No units yet. Type a name to start one."
+translation = "Nog geen entiteiten. Typ een naam om er een te beginnen."
+
+[messages.units-find-label]
+source = "Find or name a unit"
+translation = "Een entiteit zoeken of een naam geven"
+
+[messages.units-find-placeholder]
+source = "Find or name a new unit"
+translation = "Zoek of geef een nieuwe entiteit een naam"
+
+[messages.units-menu]
+source = "Units"
+translation = "Entiteiten"
+
+[messages.units-role-label]
+source = "As"
+translation = "Als"
+
+[messages.units-skin-label]
+source = "Which skin or variant"
+translation = "Welke skin of variant"
+
+[messages.units-skin-placeholder]
+source = "Label (red, winter…)"
+translation = "Label (rood, winter…)"
 
 [messages.unreal-browser-help]
 source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."

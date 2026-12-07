@@ -39,6 +39,21 @@ export const NEWS: NewThing[] = [
     crumb: () => [t('app-packs')],
   },
   {
+    id: 'download-fold', date: '2026-12-06', where: { library: {} },
+    title: () => t('news-download-fold-title'), body: () => t('news-download-fold-body'),
+    crumb: () => [t('app-library')],
+  },
+  {
+    id: 'placement', date: '2026-12-06', where: { library: { kind: 'model' } },
+    title: () => t('news-placement-title'), body: () => t('news-placement-body'),
+    crumb: () => [t('app-library')],
+  },
+  {
+    id: 'observations', date: '2026-12-06', where: { library: {} },
+    title: () => t('news-observations-title'), body: () => t('news-observations-body'),
+    crumb: () => [t('app-library')],
+  },
+  {
     id: 'tile-spin', date: '2026-12-06', where: { settings: 'experimental' },
     title: () => t('news-tile-spin-title'), body: () => t('news-tile-spin-body'),
     crumb: settingsCrumb(() => t('settings-page-experimental')),

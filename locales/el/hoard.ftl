@@ -48,6 +48,11 @@ error-selection-size = δώστε από 1 έως { $max } αναγνωριστ�
 error-collection-needs-name = μια συλλογή χρειάζεται όνομα
 error-collection-exists = υπάρχει ήδη συλλογή με όνομα { $name }
 error-collection-empty = η συλλογή { $name } είναι κενή
+error-unit-not-found = η οντότητα { $id } δεν βρέθηκε
+error-unit-gone = αυτή η οντότητα δεν υπάρχει πια
+error-unit-needs-name = μια οντότητα χρειάζεται όνομα
+error-unit-exists = υπάρχει ήδη οντότητα με όνομα { $name }
+error-unit-main-taken = η οντότητα { $name } έχει ήδη κύριο στοιχείο ({ $asset }): δώστε πρώτα άλλον ρόλο σε εκείνο
 error-conversion-failed = δεν ήταν δυνατή η μετατροπή σε { $format }: { $reason }
 error-max-size = το max πρέπει να είναι δύναμη του δύο από 64 έως 16384
 error-replace-ext = το ext πρέπει να είναι σύντομη επέκταση αρχείου
@@ -424,6 +429,7 @@ server-job-hear = Εκμάθηση του πώς ακούγονται οι ήχ�
 server-job-materials = Εύρεση υλικών: { $pack }
 server-job-read-files = Ανάγνωση αρχείων: { $pack }
 server-job-measure = Μέτρηση μοντέλων: { $pack }
+server-job-placement = Υπολογίζεται πού στέκονται τα μοντέλα
 server-job-store-lookup = Αναζήτηση σελίδας καταστήματος
 server-maintenance-backup = Αντίγραφο ασφαλείας της βάσης δεδομένων
 server-maintenance-backup-blurb = Ένα συνεπές αντίγραφο της βάσης δεδομένων (πακέτα, ετικέτες, σημειώσεις, συλλογές και Ρυθμίσεις) στον φάκελο backups δίπλα της. Τα αρχεία της βιβλιοθήκης δεν περιλαμβάνονται: δεν αλλάζουν ποτέ μετά την αποθήκευση, οπότε οποιοσδήποτε συγχρονισμός αρχείων τα αντιγράφει.
@@ -581,6 +587,18 @@ app-collection-removed =
        *[other] Αφαιρέθηκαν { $count } από τη συλλογή { $name }
     }
 app-collection-remove-failed = Δεν ήταν δυνατή η αφαίρεση από τη συλλογή: { $error }
+app-unit-added =
+    { $count ->
+        [one] Προστέθηκε { $count } στοιχείο στην οντότητα { $name }
+       *[other] Προστέθηκαν { $count } στοιχεία στην οντότητα { $name }
+    }
+app-unit-removed = Αφαιρέθηκαν από την οντότητα { $name }: { $count }
+app-unit-made =
+    Δημιουργήθηκε η οντότητα { $name } από { $count ->
+        [one] { $count } στοιχείο
+       *[other] { $count } στοιχεία
+    }
+app-unit-show = Εμφάνιση
 app-ns-subject = Αντικείμενο
 app-ns-style = Στιλ
 app-ns-theme = Θεματολογία
@@ -681,6 +699,7 @@ app-archived-one = Αρχειοθετήθηκε: { $name }
 app-open-failed = Δεν ήταν δυνατό το άνοιγμα αυτού του στοιχείου: { $error }
 app-unnamed-pack = πακέτο
 app-unnamed-collection = συλλογή
+app-unnamed-unit = οντότητα
 app-unnamed-asset = στοιχείο
 app-home-version = Hoard { $version } — πίσω στη βιβλιοθήκη
 app-home = Πίσω στη βιβλιοθήκη
@@ -746,6 +765,8 @@ app-projects = Έργα
 app-project-synced = Συγχρονίστηκε { $when }
 app-project-synced-by = Συγχρονίστηκε { $when } από { $who }
 app-collections = Συλλογές
+app-units = Οντότητες
+app-units-title = Χαρακτήρες και αντικείμενα, το καθένα με τα στοιχεία που το αποτελούν
 app-no-filters = Δεν υπάρχουν φίλτρα για αυτή την αναζήτηση.
 app-kind = Τύπος
 app-facets-more = { $count } ακόμη
@@ -839,6 +860,9 @@ app-bulk-tag-add = Προσθήκη
 app-bulk-tag-remove-title = Αφαίρεση αυτής της ετικέτας από κάθε επιλεγμένο στοιχείο
 app-bulk-tag-remove = Αφαίρεση
 app-remove-from-collection = Αφαίρεση από τη συλλογή { $name }
+app-make-unit = Δημιουργία οντότητας από την επιλογή
+app-make-unit-title = Μια οντότητα με το όνομα του πρώτου μοντέλου που επιλέχθηκε, το οποίο είναι το κύριο στοιχείο της· τα υπόλοιπα μπαίνουν ανάλογα με το είδος τους
+app-remove-from-unit = Αφαίρεση από την οντότητα { $name }
 app-unfavorite = Αφαίρεση από αγαπημένα
 app-favorite = Αγαπημένο
 app-select-all = Επιλογή και των { $count }
@@ -905,6 +929,7 @@ palette-news-keywords = νέο νέα νεότερα αλλαγές λειτου
 palette-group-kinds = Τύποι
 palette-group-packs = Πακέτα
 palette-group-collections = Συλλογές
+palette-group-units = Οντότητες
 palette-group-projects = Έργα
 palette-group-saved = Αποθηκευμένες αναζητήσεις
 palette-group-assets = Στοιχεία
@@ -1071,6 +1096,45 @@ collections-find-label = Βρείτε ή δημιουργήστε μια συλ�
 collections-find-placeholder = Βρείτε ή ονομάστε μια νέα συλλογή
 collections-create = Δημιουργία
 collections-empty = Δεν υπάρχουν ακόμη συλλογές. Πληκτρολογήστε ένα όνομα για να ξεκινήσετε μία.
+units-add = Προσθήκη σε οντότητα
+units-menu = Οντότητες
+units-role-label = Ως
+units-skin-label = Ποιο skin ή ποια παραλλαγή
+units-skin-placeholder = Ετικέτα (κόκκινο, χειμερινό…)
+units-find-label = Βρείτε ή ονομάστε μια οντότητα
+units-find-placeholder = Βρείτε ή ονομάστε μια νέα οντότητα
+units-create = Δημιουργία
+units-empty = Δεν υπάρχουν ακόμη οντότητες. Πληκτρολογήστε ένα όνομα για να ξεκινήσετε μία.
+unit-role-main = Κύριο
+unit-role-look = Όψη
+unit-role-rig = Rig
+unit-role-animation = Animation
+unit-role-part = Τμήμα
+unit-role-skin = Skin
+unit-role-variant = Παραλλαγή
+unit-role-sound = Ήχος
+unit-role-extra = Επιπλέον
+unit-load-failed = Δεν ήταν δυνατή η φόρτωση της οντότητας: { $error }
+unit-change-failed = Δεν ήταν δυνατή η αλλαγή της οντότητας: { $error }
+unit-member-removed = Το { $asset } αφαιρέθηκε από την οντότητα { $name }
+unit-member-remove = Αφαίρεση του { $asset } από την οντότητα { $name }
+unit-member-archived = Στην αρχειοθήκη: εκτός αναζήτησης μέχρι να γίνει επαναφορά
+unit-rename-label = Όνομα οντότητας
+unit-rename = Μετονομασία
+unit-delete = Διαγραφή οντότητας
+unit-delete-title = Διαγραφή της οντότητας { $name };
+unit-delete-body =
+    { $count ->
+        [one] Το στοιχείο της παραμένει στη βιβλιοθήκη.
+       *[other] Τα { $count } στοιχεία της παραμένουν στη βιβλιοθήκη.
+    }
+unit-deleted = Διαγράφηκε η οντότητα { $name }
+unit-count =
+    { $count ->
+        [one] { $count } στοιχείο
+       *[other] { $count } στοιχεία
+    }
+unit-empty = Δεν υπάρχει τίποτα ακόμη σε αυτή την οντότητα. Προσθέστε στοιχεία από τις λεπτομέρειές τους, το καθένα με τον ρόλο του.
 
 ## FolderPicker.vue
 
@@ -1650,6 +1714,7 @@ asset-as-converting = Μετατροπή…
 asset-as-converting-percent = Μετατροπή… { $percent }%
 asset-as-queued = Σε αναμονή…
 asset-download = Λήψη
+asset-download-heading = Λήψη
 asset-as-label = Λήψη ως
 asset-as-toggle = Περισσότεροι τρόποι λήψης
 asset-as-original = { $format } (αρχική μορφή)
@@ -1804,6 +1869,10 @@ history-tag-added = Προστέθηκε η ετικέτα { $tag }
 history-tag-removed = Αφαιρέθηκε η ετικέτα { $tag }
 history-tag-kept = Διατηρήθηκε η προτεινόμενη ετικέτα { $tag }
 history-tag-changed = Άλλαξε η ετικέτα { $tag }
+history-unit-joined = Προστέθηκε στην οντότητα { $unit } ως { $role }
+history-unit-left = Αφαιρέθηκε από την οντότητα { $unit } (ήταν { $role })
+history-unit-role = Στην οντότητα { $unit }: { $from } → { $to }
+history-unit-gone = (διαγραμμένη)
 history-reviewed = Επισημάνθηκε ως ελεγμένο
 history-unreviewed = Επισημάνθηκε ως μη ελεγμένο
 # One change to a field. $field is its name (Name, Category, Rating…), $from and $to what it was and became.
@@ -1863,6 +1932,8 @@ measured-material-stone = Πέτρα
 measured-material-concrete = Σκυρόδεμα
 measured-material-fabric = Ύφασμα
 measured-material-paper = Χαρτί
+measured-material-plant = Φυτά
+measured-material-produce = Φρούτα και λαχανικά
 measured-material-rubber = Λάστιχο
 measured-material-leather = Δέρμα
 measured-weight-after-views = Υπολογίζεται μόλις σχεδιαστούν οι μετρημένες όψεις
@@ -1951,6 +2022,11 @@ asset-collections = Συλλογές
 asset-collection-remove = Αφαίρεση από τη συλλογή { $name }
 asset-collection-add-another = Προσθήκη σε άλλη
 asset-collection-add = Προσθήκη σε συλλογή
+asset-units = Οντότητες
+asset-unit-add = Προσθήκη σε οντότητα
+asset-unit-add-another = Προσθήκη σε άλλη
+asset-unit-make = Δημιουργία οντότητας από αυτό
+asset-unit-remove = Αφαίρεση από την οντότητα { $name }
 asset-used-in = Χρησιμοποιείται σε
 asset-used-in-title = Εμφάνιση του τι έχει το { $name }
 asset-used-in-synced = συγχρονίστηκε { $when }
@@ -4165,3 +4241,61 @@ news-model-fronts-title = Δείτε τα μοντέλα από μπροστά
 news-model-fronts-body = Ένα κουμπί πάνω από τη βιβλιοθήκη δείχνει κάθε μοντέλο από την πλευρά που ορίστηκε ως μπροστινή, ώστε να ξεχωρίζει όποιο κοιτάζει λάθος.
 news-hoardignore-title = Αφήστε αρχεία έξω από ένα πακέτο
 news-hoardignore-body = Βάλτε ένα αρχείο .hoardignore στον φάκελο ενός πακέτου, γραμμένο όπως ένα .gitignore, και το Hoard αφήνει έξω από τη βιβλιοθήκη τα αρχεία που αναφέρει. Μένουν εκεί που είναι.
+observations-heading = Μαθήματα από τη χρήση
+observations-what = Ό,τι ανακάλυψαν πράκτορες και άνθρωποι χρησιμοποιώντας αυτό το στοιχείο, κρατημένο για τον επόμενο. Η βεβαιότητα του καθενός προκύπτει από το πόσοι είπαν το ίδιο.
+observations-everywhere = παντού
+observations-agree =
+    { $count ->
+        [one] { $count } το είπε
+       *[other] { $count } το είπαν
+    }
+observations-disagree =
+    { $count ->
+        [one] { $count } είπε κάτι άλλο
+       *[other] { $count } είπαν κάτι άλλο
+    }
+observations-others = ειπώθηκε επίσης: { $values }
+observations-all =
+    { $count ->
+        [one] { $count } παρατήρηση
+       *[other] Όλες οι { $count } παρατηρήσεις
+    }
+observations-retract = Ανάκληση
+observations-retract-title = Πάρτε το πίσω: μένει στη λίστα, σημειωμένο ως ανακληθέν, και δεν μετρά σε όσα είναι γνωστά
+observations-retracted = ανακλήθηκε
+observations-promote = Κάν’ το πεδίο
+observations-promote-title = Ορισμός του πεδίου «{ $key }» του στοιχείου σε αυτό
+observations-promoted = Το { $key } είναι τώρα { $value }
+observations-load-failed = Δεν φορτώθηκαν όσα μάθαμε: { $error }
+observations-failed = Δεν ήταν δυνατή η αλλαγή: { $error }
+observations-evidence = Τεκμήριο:
+error-observation-key = Μια παρατήρηση χρειάζεται κλειδί, όπως «pivot» ή «clearance_m».
+error-observation-value = Μια παρατήρηση χρειάζεται τιμή, έως { $most } χαρακτήρες ως JSON.
+error-observation-not-found = Δεν υπάρχει παρατήρηση { $id } σε αυτό το στοιχείο.
+news-observations-title = Οι πράκτορες θυμούνται ό,τι μαθαίνουν
+news-observations-body = Όταν ένας πράκτορας ανακαλύπτει κάτι χρησιμοποιώντας ένα στοιχείο (πού είναι ο άξονάς του, πόσο χώρο χρειάζεται, ότι πρέπει να ακουμπά σε τοίχο), μπορεί να το καταγράψει μέσω MCP, και ο επόμενος πράκτορας το βλέπει μαζί με το στοιχείο. Η σελίδα κάθε στοιχείου τα δείχνει στο «Μαθήματα από τη χρήση».
+placement-heading = Τοποθέτηση
+placement-what = Πού στέκεται και τι μπορεί να σταθεί πάνω του, υπολογισμένο από το σχήμα του για πράκτορες που στήνουν σκηνές. Το διορθώνουν και σημειώνουν πόσο χώρο χρειάζεται, ως παρατηρήσεις.
+placement-working = Υπολογίζεται…
+placement-failed = Δεν ήταν δυνατό να υπολογιστεί πού στέκεται: { $error }
+placement-footprint = Αποτύπωμα
+placement-contact = σημεία επαφής με το δάπεδο: { $count }
+placement-pivot = η αρχή του είναι { $height } πάνω από το χαμηλότερο σημείο του
+placement-clearance = Χώρος που χρειάζεται
+placement-side-front = μπροστά
+placement-side-back = πίσω
+placement-side-left = αριστερά
+placement-side-right = δεξιά
+placement-side-top = από πάνω
+placement-surfaces = Επιφάνειες που μπορούν να κρατήσουν αντικείμενα
+placement-surface-size = { $width } × { $depth }
+placement-surface-height = σε ύψος { $height }
+placement-clear-above = { $height } ελεύθερα από πάνω
+placement-open-above = ανοιχτή από πάνω
+placement-not-usable = δεν μπορεί να κρατήσει τίποτα
+placement-corrected = διορθωμένη
+placement-none = Καμία επίπεδη θέση στραμμένη προς τα πάνω.
+news-placement-title = Πού στέκεται ένα μοντέλο, και τι στέκεται πάνω του
+news-placement-body = Το Hoard υπολογίζει το αποτύπωμα ενός μοντέλου και τα επίπεδα σημεία που μπορούν να κρατήσουν μικρότερα αντικείμενα (το ύψος τους, το ωφέλιμο μέγεθος και τον χώρο από πάνω) για πράκτορες που στήνουν σκηνές, μέσω MCP με το get_placement και στη σελίδα του μοντέλου στην Τοποθέτηση. Οι πράκτορες το διορθώνουν και σημειώνουν πόσο χώρο χρειάζεται ένα μοντέλο, ως παρατηρήσεις.
+news-download-fold-title = Τα κουμπιά λήψης έρχονται τελευταία και διπλώνουν
+news-download-fold-body = Στις λεπτομέρειες ενός στοιχείου, τα κουμπιά λήψης βρίσκονται πλέον στο τέλος της λίστας, μετά από όλα τα άλλα, και διπλώνουν ως την επικεφαλίδα τους. Αυτό το πρόγραμμα περιήγησης θυμάται αν τα άφησες διπλωμένα.

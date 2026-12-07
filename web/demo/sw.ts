@@ -236,8 +236,8 @@ function facet(counts: Map<string, number>): { value: string; count: number }[] 
 
 function search(d: Data, p: URLSearchParams) {
   const empty = { items: [], total: 0, kinds: [], tags: [], supporting_hidden: 0, takes_hidden: 0 }
-  // Nothing in the demo is archived, in a collection or project, a favorite, or a sound made into the microphone.
-  for (const k of ['collection', 'project', 'archived', 'favorites', 'imitation']) if (p.get(k) && p.get(k) !== 'false') return empty
+  // Nothing in the demo is archived, in a collection, unit or project, a favorite, or a sound made into the microphone.
+  for (const k of ['collection', 'unit', 'roles', 'project', 'archived', 'favorites', 'imitation']) if (p.get(k) && p.get(k) !== 'false') return empty
   const limit = Math.min(Number(p.get('limit') ?? 60) || 60, 500)
   const offset = Number(p.get('offset') ?? 0) || 0
   // One kind, or several a comma apart (the mesh explorer's `model,animation`), as the server reads it.

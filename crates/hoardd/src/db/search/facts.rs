@@ -372,7 +372,11 @@ pub(super) fn facts_search(q: &SearchQuery, tree: &Tree) -> Option<FactsSearch> 
         && q.key.as_deref().is_none_or(|k| k.trim().is_empty())
         && q.favorites_of.is_none()
         && q.project.as_deref().is_none_or(str::is_empty)
+        && q.observed.as_deref().is_none_or(str::is_empty)
+        && !crate::api::placement::surface_search(q)
         && q.collection.as_deref().is_none_or(str::is_empty)
+        && q.unit.as_deref().is_none_or(str::is_empty)
+        && q.roles.is_empty()
         && !q.archived
         // `set:` tags aren't in [`TagRows`].
         && !q.tags.iter().any(|t| set(t) || tree.narrower(t).iter().any(set));

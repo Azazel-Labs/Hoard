@@ -48,6 +48,11 @@ error-selection-size = ange mellan 1 och { $max } resurs-id:n
 error-collection-needs-name = en samling behöver ett namn
 error-collection-exists = det finns redan en samling som heter { $name }
 error-collection-empty = samlingen { $name } är tom
+error-unit-not-found = enheten { $id } hittades inte
+error-unit-gone = den enheten finns inte längre
+error-unit-needs-name = en enhet behöver ett namn
+error-unit-exists = det finns redan en enhet som heter { $name }
+error-unit-main-taken = { $name } har redan en huvudresurs ({ $asset }): ge den en annan roll först
 error-conversion-failed = kunde inte konvertera till { $format }: { $reason }
 error-max-size = max måste vara en tvåpotens från 64 till 16384
 error-replace-ext = ext måste vara en kort filändelse
@@ -420,6 +425,7 @@ server-job-hear = Lär sig hur ljud låter
 server-job-materials = Letar efter material i { $pack }
 server-job-read-files = Läser filerna i { $pack }
 server-job-measure = Mäter modellerna i { $pack }
+server-job-placement = Räknar ut var modellerna står
 server-job-store-lookup = Slår upp en butikssida
 server-maintenance-backup = Säkerhetskopiera databasen
 server-maintenance-backup-blurb = En konsekvent kopia av databasen (paket, taggar, anteckningar, samlingar och inställningar) i mappen backups bredvid den. Bibliotekets filer ingår inte: de ändras aldrig när de väl har lagrats, så vilken filsynkronisering som helst säkerhetskopierar dem.
@@ -569,6 +575,18 @@ app-collection-added =
 app-collection-add-failed = Kunde inte lägga till i samlingen: { $error }
 app-collection-removed = Tog bort { $count } från { $name }
 app-collection-remove-failed = Kunde inte ta bort från samlingen: { $error }
+app-unit-added =
+    Lade till { $count ->
+        [one] { $count } resurs
+       *[other] { $count } resurser
+    } i { $name }
+app-unit-removed = Tog ut { $count } ur { $name }
+app-unit-made =
+    Skapade enheten { $name } av { $count ->
+        [one] { $count } resurs
+       *[other] { $count } resurser
+    }
+app-unit-show = Visa
 app-ns-subject = Motiv
 app-ns-style = Stil
 app-ns-theme = Tema
@@ -669,6 +687,7 @@ app-archived-one = Arkiverade { $name }
 app-open-failed = Kunde inte öppna resursen: { $error }
 app-unnamed-pack = paket
 app-unnamed-collection = samling
+app-unnamed-unit = enhet
 app-unnamed-asset = resurs
 app-home-version = Hoard { $version } – tillbaka till biblioteket
 app-home = Tillbaka till biblioteket
@@ -730,6 +749,8 @@ app-projects = Projekt
 app-project-synced = Synkat { $when }
 app-project-synced-by = Synkat { $when } av { $who }
 app-collections = Samlingar
+app-units = Enheter
+app-units-title = Karaktärer och rekvisita, var och en med resurserna den består av
 app-no-filters = Inga filter för den här sökningen.
 app-kind = Typ
 app-facets-more = { $count } till
@@ -823,6 +844,9 @@ app-bulk-tag-add = Lägg till
 app-bulk-tag-remove-title = Ta bort taggen från alla valda resurser
 app-bulk-tag-remove = Ta bort
 app-remove-from-collection = Ta bort från { $name }
+app-make-unit = Gör en enhet av markeringen
+app-make-unit-title = En enhet med namn efter den första valda modellen, som blir dess huvudresurs; resten läggs till efter typ
+app-remove-from-unit = Ta ut ur { $name }
 app-unfavorite = Ta bort favorit
 app-favorite = Favorit
 app-select-all = Välj alla { $count }
@@ -889,6 +913,7 @@ palette-news-keywords = nytt nyheter ändringar funktioner version sett new news
 palette-group-kinds = Typer
 palette-group-packs = Paket
 palette-group-collections = Samlingar
+palette-group-units = Enheter
 palette-group-projects = Projekt
 palette-group-saved = Sparade sökningar
 palette-group-assets = Resurser
@@ -1051,6 +1076,45 @@ collections-find-label = Hitta eller skapa en samling
 collections-find-placeholder = Hitta eller namnge en ny samling
 collections-create = Skapa
 collections-empty = Inga samlingar än. Skriv ett namn för att skapa en.
+units-add = Lägg till i enhet
+units-menu = Enheter
+units-role-label = Som
+units-skin-label = Vilken skin eller variant
+units-skin-placeholder = Etikett (röd, vinter…)
+units-find-label = Hitta eller namnge en enhet
+units-find-placeholder = Hitta eller namnge en ny enhet
+units-create = Skapa
+units-empty = Inga enheter än. Skriv ett namn för att skapa en.
+unit-role-main = Huvud
+unit-role-look = Utseende
+unit-role-rig = Rigg
+unit-role-animation = Animation
+unit-role-part = Del
+unit-role-skin = Skin
+unit-role-variant = Variant
+unit-role-sound = Ljud
+unit-role-extra = Extra
+unit-load-failed = Kunde inte läsa in enheten: { $error }
+unit-change-failed = Kunde inte ändra enheten: { $error }
+unit-member-removed = Tog ut { $asset } ur { $name }
+unit-member-remove = Ta ut { $asset } ur { $name }
+unit-member-archived = I arkivet: utesluts från sökningar tills den återställs
+unit-rename-label = Enhetens namn
+unit-rename = Byt namn
+unit-delete = Radera enhet
+unit-delete-title = Radera enheten { $name }?
+unit-delete-body =
+    { $count ->
+        [one] Dess resurs blir kvar i biblioteket.
+       *[other] Dess { $count } resurser blir kvar i biblioteket.
+    }
+unit-deleted = Raderade enheten { $name }
+unit-count =
+    { $count ->
+        [one] { $count } resurs
+       *[other] { $count } resurser
+    }
+unit-empty = Inget i den här enheten än. Lägg till resurser från deras detaljer, var och en med sin roll.
 
 ## FolderPicker.vue
 
@@ -1603,6 +1667,7 @@ asset-as-converting = Konverterar…
 asset-as-converting-percent = Konverterar… { $percent } %
 asset-as-queued = I kö…
 asset-download = Ladda ner
+asset-download-heading = Nedladdning
 asset-as-label = Ladda ner som
 asset-as-toggle = Fler sätt att ladda ner
 asset-as-original = { $format } (originalformat)
@@ -1757,6 +1822,10 @@ history-tag-added = Taggen { $tag } lades till
 history-tag-removed = Taggen { $tag } togs bort
 history-tag-kept = Den föreslagna taggen { $tag } behölls
 history-tag-changed = Taggen { $tag } ändrades
+history-unit-joined = Lades till i { $unit } som { $role }
+history-unit-left = Togs ut ur { $unit } (var { $role })
+history-unit-role = I { $unit }: { $from } → { $to }
+history-unit-gone = en raderad enhet
 history-reviewed = Markerad som granskad
 history-unreviewed = Markerad som ogranskad
 # One change to a field. $field is its name (Name, Category, Rating…), $from and $to what it was and became.
@@ -1816,6 +1885,8 @@ measured-material-stone = Sten
 measured-material-concrete = Betong
 measured-material-fabric = Tyg
 measured-material-paper = Papper
+measured-material-plant = Växter
+measured-material-produce = Frukt och grönsaker
 measured-material-rubber = Gummi
 measured-material-leather = Läder
 measured-weight-after-views = Räknas ut när de uppmätta vyerna har ritats
@@ -1904,6 +1975,11 @@ asset-collections = Samlingar
 asset-collection-remove = Ta bort från { $name }
 asset-collection-add-another = Lägg till i en annan
 asset-collection-add = Lägg till i samling
+asset-units = Enheter
+asset-unit-add = Lägg till i enhet
+asset-unit-add-another = Lägg till i en annan
+asset-unit-make = Gör en enhet av den här
+asset-unit-remove = Ta ut den ur { $name }
 asset-used-in = Används i
 asset-used-in-title = Visa vad { $name } har
 asset-used-in-synced = synkat { $when }
@@ -4081,3 +4157,61 @@ news-model-fronts-title = Se modeller framifrån
 news-model-fronts-body = En knapp ovanför biblioteket visar varje modell från sidan som är satt som framsida, så en som vänder åt fel håll sticker ut.
 news-hoardignore-title = Utelämna filer ur ett paket
 news-hoardignore-body = Lägg en .hoardignore-fil i ett pakets mapp, skriven som en .gitignore, så utelämnar Hoard filerna den listar ur biblioteket. De ligger kvar där de är.
+observations-heading = Lärt vid användning
+observations-what = Vad agenter och människor har kommit fram till när de använt den här tillgången, sparat till nästa. Hur säkert något är avgörs av hur många som sa samma sak.
+observations-everywhere = överallt
+observations-agree =
+    { $count ->
+        [one] { $count } sa detta
+       *[other] { $count } sa detta
+    }
+observations-disagree =
+    { $count ->
+        [one] { $count } sa något annat
+       *[other] { $count } sa något annat
+    }
+observations-others = också sagt: { $values }
+observations-all =
+    { $count ->
+        [one] { $count } observation
+       *[other] Alla { $count } observationer
+    }
+observations-retract = Dra tillbaka
+observations-retract-title = Ta tillbaka det: det står kvar, markerat som tillbakadraget, och räknas inte till det kända
+observations-retracted = tillbakadraget
+observations-promote = Gör det till ett fält
+observations-promote-title = Sätt tillgångens eget fält ”{ $key }” till detta
+observations-promoted = { $key } är nu { $value }
+observations-load-failed = Kunde inte läsa in det som lärts: { $error }
+observations-failed = Kunde inte ändra det: { $error }
+observations-evidence = Belägg:
+error-observation-key = En observation behöver en nyckel, till exempel ”pivot” eller ”clearance_m”.
+error-observation-value = En observation behöver ett värde på högst { $most } tecken som JSON.
+error-observation-not-found = Tillgången har ingen observation { $id }.
+news-observations-title = Agenter minns vad de lär sig
+news-observations-body = När en agent kommer fram till något när den använder en tillgång (var pivotpunkten är, hur mycket plats den behöver, att den måste stå mot en vägg) kan den skriva ner det via MCP, och nästa agent ser det tillsammans med tillgången. Varje tillgångs sida visar dem under ”Lärt vid användning”.
+placement-heading = Placering
+placement-what = Var den står och vad som kan stå på den, uträknat från formen för agenter som bygger scener. De rättar det och skriver ner hur mycket plats den behöver, som observationer.
+placement-working = Räknar ut…
+placement-failed = Kunde inte räkna ut var den står: { $error }
+placement-footprint = Fotavtryck
+placement-contact = ställen som rör golvet: { $count }
+placement-pivot = origo ligger { $height } över den lägsta punkten
+placement-clearance = Plats som behövs
+placement-side-front = fram
+placement-side-back = bak
+placement-side-left = vänster
+placement-side-right = höger
+placement-side-top = ovanför
+placement-surfaces = Ytor som kan bära saker
+placement-surface-size = { $width } × { $depth }
+placement-surface-height = { $height } upp
+placement-clear-above = { $height } fritt ovanför
+placement-open-above = öppen ovanför
+placement-not-usable = kan inte bära något
+placement-corrected = rättad
+placement-none = Inget plant ställe som vänder uppåt.
+news-placement-title = Vad en modell står på, och vad som står på den
+news-placement-body = Hoard räknar ut en modells fotavtryck och de plana ställen som kan bära mindre saker (höjd, användbar storlek och platsen ovanför) för agenter som bygger scener, över MCP med get_placement och på modellens sida under Placering. Agenter rättar det och skriver ner hur mycket plats en modell behöver, som observationer.
+news-download-fold-title = Nedladdningsknapparna kommer sist och kan fällas ihop
+news-download-fold-body = I en tillgångs detaljer står nedladdningsknapparna nu sist i listan, efter allt annat, och kan fällas ihop till sin rubrik. Den här webbläsaren kommer ihåg om du lät dem vara hopfällda.

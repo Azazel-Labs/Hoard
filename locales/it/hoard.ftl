@@ -48,6 +48,11 @@ error-selection-size = indica da 1 a { $max } ID di asset
 error-collection-needs-name = una raccolta ha bisogno di un nome
 error-collection-exists = esiste già una raccolta chiamata { $name }
 error-collection-empty = la raccolta { $name } è vuota
+error-unit-not-found = entità { $id } non trovata
+error-unit-gone = questa entità non esiste più
+error-unit-needs-name = un'entità ha bisogno di un nome
+error-unit-exists = esiste già un'entità chiamata { $name }
+error-unit-main-taken = { $name } ha già un asset principale ({ $asset }): prima assegna a quello un altro ruolo
 error-conversion-failed = impossibile convertire in { $format }: { $reason }
 error-max-size = max deve essere una potenza di due da 64 a 16384
 error-replace-ext = ext deve essere una breve estensione di file
@@ -428,6 +433,7 @@ server-job-hear = Ascolto dei suoni
 server-job-materials = Ricerca dei materiali in { $pack }
 server-job-read-files = Lettura dei file di { $pack }
 server-job-measure = Misurazione dei modelli di { $pack }
+server-job-placement = Calcolo di come poggiano i modelli
 server-job-store-lookup = Ricerca di una pagina dello store
 server-maintenance-backup = Esegui il backup del database
 server-maintenance-backup-blurb = Una copia coerente del database (pacchetti, tag, note, raccolte e Impostazioni) nella cartella dei backup accanto ad esso. I file della libreria non ci sono: non cambiano mai una volta salvati, quindi qualsiasi sincronizzazione di file ne fa il backup.
@@ -577,6 +583,18 @@ app-collection-added =
 app-collection-add-failed = Impossibile aggiungere alla raccolta: { $error }
 app-collection-removed = { $count } rimossi da { $name }
 app-collection-remove-failed = Impossibile rimuovere dalla raccolta: { $error }
+app-unit-added =
+    { $count ->
+        [one] { $count } asset aggiunto
+       *[other] { $count } asset aggiunti
+    } a { $name }
+app-unit-removed = { $count } rimossi da { $name }
+app-unit-made =
+    Creata l'entità { $name } da { $count ->
+        [one] { $count } asset
+       *[other] { $count } asset
+    }
+app-unit-show = Mostra
 app-ns-subject = Soggetto
 app-ns-style = Stile
 app-ns-theme = Tema
@@ -677,6 +695,7 @@ app-archived-one = { $name } archiviato
 app-open-failed = Impossibile aprire quell'asset: { $error }
 app-unnamed-pack = pacchetto
 app-unnamed-collection = raccolta
+app-unnamed-unit = entità
 app-unnamed-asset = asset
 app-home-version = Hoard { $version } — torna alla libreria
 app-home = Torna alla libreria
@@ -738,6 +757,8 @@ app-projects = Progetti
 app-project-synced = Sincronizzato { $when }
 app-project-synced-by = Sincronizzato { $when } da { $who }
 app-collections = Raccolte
+app-units = Entità
+app-units-title = Personaggi e oggetti di scena, ciascuno con gli asset che lo compongono
 app-no-filters = Nessun filtro per questa ricerca.
 app-kind = Tipo
 app-facets-more = Altri { $count }
@@ -831,6 +852,9 @@ app-bulk-tag-add = Aggiungi
 app-bulk-tag-remove-title = Togli questo tag da ogni asset selezionato
 app-bulk-tag-remove = Rimuovi
 app-remove-from-collection = Rimuovi da { $name }
+app-make-unit = Crea un'entità dalla selezione
+app-make-unit-title = Un'entità che prende il nome dal primo modello scelto, che ne è l'asset principale; gli altri entrano in base al tipo
+app-remove-from-unit = Rimuovi da { $name }
 app-unfavorite = Togli dai preferiti
 app-favorite = Aggiungi ai preferiti
 app-select-all = Seleziona tutti e { $count }
@@ -897,6 +921,7 @@ palette-news-keywords = novità nuovo nuove notizie modifiche funzionalità vers
 palette-group-kinds = Tipi
 palette-group-packs = Pacchetti
 palette-group-collections = Raccolte
+palette-group-units = Entità
 palette-group-projects = Progetti
 palette-group-saved = Ricerche salvate
 palette-group-assets = Asset
@@ -1059,6 +1084,45 @@ collections-find-label = Trova o crea una raccolta
 collections-find-placeholder = Trova o dai un nome a una nuova raccolta
 collections-create = Crea
 collections-empty = Ancora nessuna raccolta. Scrivi un nome per crearne una.
+units-add = Aggiungi all'entità
+units-menu = Entità
+units-role-label = Come
+units-skin-label = Quale skin o variante
+units-skin-placeholder = Etichetta (rosso, inverno…)
+units-find-label = Trova o dai un nome a un'entità
+units-find-placeholder = Trova o dai un nome a una nuova entità
+units-create = Crea
+units-empty = Ancora nessuna entità. Scrivi un nome per crearne una.
+unit-role-main = Principale
+unit-role-look = Aspetto
+unit-role-rig = Rig
+unit-role-animation = Animazione
+unit-role-part = Parte
+unit-role-skin = Skin
+unit-role-variant = Variante
+unit-role-sound = Suono
+unit-role-extra = Extra
+unit-load-failed = Impossibile caricare l'entità: { $error }
+unit-change-failed = Impossibile modificare l'entità: { $error }
+unit-member-removed = { $asset } rimosso da { $name }
+unit-member-remove = Rimuovi { $asset } da { $name }
+unit-member-archived = Nell'archivio: escluso dalle ricerche finché non viene ripristinato
+unit-rename-label = Nome dell'entità
+unit-rename = Rinomina
+unit-delete = Elimina entità
+unit-delete-title = Eliminare l'entità { $name }?
+unit-delete-body =
+    { $count ->
+        [one] Il suo asset resta nella libreria.
+       *[other] I suoi { $count } asset restano nella libreria.
+    }
+unit-deleted = Entità { $name } eliminata
+unit-count =
+    { $count ->
+        [one] { $count } asset
+       *[other] { $count } asset
+    }
+unit-empty = Ancora niente in questa entità. Aggiungi gli asset dai loro dettagli, ciascuno con il suo ruolo.
 
 ## FolderPicker.vue
 
@@ -1614,6 +1678,7 @@ asset-as-converting = Conversione…
 asset-as-converting-percent = Conversione… { $percent }%
 asset-as-queued = In coda…
 asset-download = Scarica
+asset-download-heading = Download
 asset-as-label = Scarica come
 asset-as-toggle = Altri modi per scaricare
 asset-as-original = { $format } (formato originale)
@@ -1768,6 +1833,10 @@ history-tag-added = Tag { $tag } aggiunto
 history-tag-removed = Tag { $tag } rimosso
 history-tag-kept = Tag suggerito { $tag } mantenuto
 history-tag-changed = Tag { $tag } modificato
+history-unit-joined = Aggiunto a { $unit } come { $role }
+history-unit-left = Rimosso da { $unit } (era { $role })
+history-unit-role = In { $unit }: { $from } → { $to }
+history-unit-gone = un'entità eliminata
 history-reviewed = Segnato come rivisto
 history-unreviewed = Segnato come non rivisto
 # One change to a field. $field is its name (Name, Category, Rating…), $from and $to what it was and became.
@@ -1827,6 +1896,8 @@ measured-material-stone = Pietra
 measured-material-concrete = Calcestruzzo
 measured-material-fabric = Tessuto
 measured-material-paper = Carta
+measured-material-plant = Piante
+measured-material-produce = Frutta e verdura
 measured-material-rubber = Gomma
 measured-material-leather = Pelle
 measured-weight-after-views = Si calcola quando le viste misurate sono disegnate
@@ -1915,6 +1986,11 @@ asset-collections = Raccolte
 asset-collection-remove = Rimuovi da { $name }
 asset-collection-add-another = Aggiungi a un'altra
 asset-collection-add = Aggiungi alla raccolta
+asset-units = Entità
+asset-unit-add = Aggiungi all'entità
+asset-unit-add-another = Aggiungi a un'altra
+asset-unit-make = Crea un'entità da questo
+asset-unit-remove = Rimuovi da { $name }
 asset-used-in = Usato in
 asset-used-in-title = Mostra cosa contiene { $name }
 asset-used-in-synced = sincronizzato { $when }
@@ -4090,3 +4166,61 @@ news-model-fronts-title = Vedere i modelli di fronte
 news-model-fronts-body = Un pulsante sopra la libreria mostra ogni modello dal lato impostato come fronte, così quello girato male salta all’occhio.
 news-hoardignore-title = Lascia dei file fuori da un pacchetto
 news-hoardignore-body = Metti un file .hoardignore nella cartella di un pacchetto, scritto come un .gitignore, e Hoard lascia fuori dalla libreria i file che elenca. Restano dove sono.
+observations-heading = Imparato usandolo
+observations-what = Ciò che agenti e persone hanno scoperto usando questa risorsa, conservato per il prossimo. Quanto è sicuro ciascun dato dipende da quanti hanno detto la stessa cosa.
+observations-everywhere = ovunque
+observations-agree =
+    { $count ->
+        [one] { $count } l’ha detto
+       *[other] { $count } l’hanno detto
+    }
+observations-disagree =
+    { $count ->
+        [one] { $count } ha detto altro
+       *[other] { $count } hanno detto altro
+    }
+observations-others = detto anche: { $values }
+observations-all =
+    { $count ->
+        [one] { $count } osservazione
+       *[other] Tutte le { $count } osservazioni
+    }
+observations-retract = Ritira
+observations-retract-title = Ritiralo: resta in elenco, segnato come ritirato, e non conta più in ciò che si sa
+observations-retracted = ritirato
+observations-promote = Rendilo un campo
+observations-promote-title = Imposta il campo “{ $key }” della risorsa su questo
+observations-promoted = { $key } ora è { $value }
+observations-load-failed = Impossibile caricare ciò che è stato imparato: { $error }
+observations-failed = Impossibile modificarlo: { $error }
+observations-evidence = Prova:
+error-observation-key = Un’osservazione richiede una chiave, come “pivot” o “clearance_m”.
+error-observation-value = Un’osservazione richiede un valore di al massimo { $most } caratteri in JSON.
+error-observation-not-found = Questa risorsa non ha l’osservazione { $id }.
+news-observations-title = Gli agenti ricordano ciò che imparano
+news-observations-body = Quando un agente scopre qualcosa usando una risorsa (dov’è il suo pivot, quanto spazio le serve, che deve stare contro un muro), può annotarlo via MCP, e l’agente successivo lo vede con la risorsa. La pagina di ogni risorsa li elenca in “Imparato usandolo”.
+placement-heading = Posizionamento
+placement-what = Su cosa poggia e cosa ci si può appoggiare sopra, ricavato dalla sua forma per gli agenti che compongono scene. Loro lo correggono, e annotano quanto spazio gli serve, come osservazioni.
+placement-working = Calcolo in corso…
+placement-failed = Impossibile capire su cosa poggia: { $error }
+placement-footprint = Ingombro a terra
+placement-contact = punti di contatto con il pavimento: { $count }
+placement-pivot = la sua origine è { $height } sopra il suo punto più basso
+placement-clearance = Spazio necessario
+placement-side-front = davanti
+placement-side-back = dietro
+placement-side-left = sinistra
+placement-side-right = destra
+placement-side-top = sopra
+placement-surfaces = Superfici che possono reggere oggetti
+placement-surface-size = { $width } × { $depth }
+placement-surface-height = a { $height } d’altezza
+placement-clear-above = { $height } liberi sopra
+placement-open-above = libera sopra
+placement-not-usable = non può reggere nulla
+placement-corrected = corretta
+placement-none = Nessun punto piano rivolto verso l’alto.
+news-placement-title = Su cosa poggia un modello, e cosa ci poggia sopra
+news-placement-body = Hoard ricava l’ingombro a terra di un modello e i punti piani che potrebbero reggere oggetti più piccoli (altezza, dimensione utile e spazio sopra) per gli agenti che compongono scene, via MCP con get_placement e nella pagina del modello sotto Posizionamento. Gli agenti lo correggono, e annotano quanto spazio serve a un modello, come osservazioni.
+news-download-fold-title = I pulsanti di download vengono per ultimi e si possono ripiegare
+news-download-fold-body = Nei dettagli di una risorsa, i pulsanti di download ora sono alla fine dell’elenco, dopo tutto il resto, e si ripiegano fino al loro titolo. Questo browser ricorda se li hai lasciati ripiegati.

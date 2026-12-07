@@ -1232,6 +1232,14 @@ translation = "Bibliotecă"
 source = "Loading more"
 translation = "Se încarcă mai multe"
 
+[messages.app-make-unit]
+source = "Make a unit from selection"
+translation = "Creați o entitate din selecție"
+
+[messages.app-make-unit-title]
+source = "A unit named after the first model picked, which is its main asset; the rest go in by kind"
+translation = "O entitate numită după primul model ales, care devine resursa ei principală; restul intră după tip"
+
 [messages.app-more]
 source = "More"
 translation = "Mai multe"
@@ -1464,6 +1472,10 @@ translation = """
 [messages.app-remove-from-collection]
 source = "Remove from { $name }"
 translation = "Eliminați din { $name }"
+
+[messages.app-remove-from-unit]
+source = "Take out of { $name }"
+translation = "Scoateți din { $name }"
 
 [messages.app-rename-search]
 source = "Rename"
@@ -1836,6 +1848,48 @@ translation = "Anulați"
 source = "Unfavorite"
 translation = "Scoateți din favorite"
 
+[messages.app-unit-added]
+source = """
+Added { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    } to { $name }"""
+translation = """
+{ $count ->
+        [one] S-a adăugat { $count } resursă în { $name }
+        [few] S-au adăugat { $count } resurse în { $name }
+       *[other] S-au adăugat { $count } de resurse în { $name }
+    }"""
+
+[messages.app-unit-made]
+source = """
+Made the unit { $name } of { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    }"""
+translation = """
+{ $count ->
+        [one] S-a creat entitatea { $name } din { $count } resursă
+        [few] S-a creat entitatea { $name } din { $count } resurse
+       *[other] S-a creat entitatea { $name } din { $count } de resurse
+    }"""
+
+[messages.app-unit-removed]
+source = "Took { $count } out of { $name }"
+translation = "Scoase din { $name }: { $count }"
+
+[messages.app-unit-show]
+source = "Show"
+translation = "Afișați"
+
+[messages.app-units]
+source = "Units"
+translation = "Entități"
+
+[messages.app-units-title]
+source = "Characters and props, each with the assets that make it up"
+translation = "Personaje și recuzită, fiecare cu resursele care îl alcătuiesc"
+
 [messages.app-unnamed-asset]
 source = "asset"
 translation = "resursă"
@@ -1847,6 +1901,10 @@ translation = "colecție"
 [messages.app-unnamed-pack]
 source = "pack"
 translation = "pachet"
+
+[messages.app-unnamed-unit]
+source = "unit"
+translation = "entitate"
 
 [messages.app-unreachable]
 source = "Couldn't reach the server: { $error }"
@@ -2400,6 +2458,10 @@ translation = "Detalii"
 [messages.asset-download]
 source = "Download"
 translation = "Descărcați"
+
+[messages.asset-download-heading]
+source = "Download"
+translation = "Descărcare"
 
 [messages.asset-download-linked]
 source = """
@@ -3439,6 +3501,26 @@ translation = "Păstrat ca pachet: { $reason }."
 [messages.asset-undo]
 source = "Undo"
 translation = "Anulați"
+
+[messages.asset-unit-add]
+source = "Add to unit"
+translation = "Adăugați în entitate"
+
+[messages.asset-unit-add-another]
+source = "Add to another"
+translation = "Adăugați în alta"
+
+[messages.asset-unit-make]
+source = "Make a unit from this"
+translation = "Creați o entitate din aceasta"
+
+[messages.asset-unit-remove]
+source = "Take it out of { $name }"
+translation = "Scoateți-o din { $name }"
+
+[messages.asset-units]
+source = "Units"
+translation = "Entități"
 
 [messages.asset-unreal-converted]
 source = "Converted from Unreal"
@@ -5081,6 +5163,18 @@ translation = "adresa de informații despre utilizator a furnizorului nu a putut
 source = "Say which claim holds the person's name"
 translation = "Spuneți ce claim conține numele persoanei"
 
+[messages.error-observation-key]
+source = "An observation needs a key, such as “pivot” or “clearance_m”."
+translation = "O observație are nevoie de o cheie, cum ar fi „pivot” sau „clearance_m”."
+
+[messages.error-observation-not-found]
+source = "There’s no observation { $id } on this asset."
+translation = "Această resursă nu are observația { $id }."
+
+[messages.error-observation-value]
+source = "An observation needs a value, at most { $most } characters as JSON."
+translation = "O observație are nevoie de o valoare de cel mult { $most } caractere ca JSON."
+
 [messages.error-only-images-resize]
 source = "only images can be resized"
 translation = "doar imaginile pot fi redimensionate"
@@ -5392,6 +5486,26 @@ translation = "Prea multe încercări greșite: așteptați { $seconds } secunde
 [messages.error-tool-setting]
 source = "{ $tool }: choose off, automatic, or give a path"
 translation = "{ $tool }: alegeți oprit, automat sau dați o cale"
+
+[messages.error-unit-exists]
+source = "there's already a unit called { $name }"
+translation = "există deja o entitate numită { $name }"
+
+[messages.error-unit-gone]
+source = "that unit no longer exists"
+translation = "entitatea respectivă nu mai există"
+
+[messages.error-unit-main-taken]
+source = "{ $name } already has a main asset ({ $asset }): give that one another role first"
+translation = "{ $name } are deja o resursă principală ({ $asset }): dați-i mai întâi alt rol"
+
+[messages.error-unit-needs-name]
+source = "a unit needs a name"
+translation = "o entitate are nevoie de un nume"
+
+[messages.error-unit-not-found]
+source = "unit { $id } not found"
+translation = "entitatea { $id } nu a fost găsită"
 
 [messages.error-unknown-kind]
 source = "unknown asset kind { $kind }"
@@ -6167,6 +6281,22 @@ translation = "Etichetă sugerată păstrată: { $tag }"
 [messages.history-tag-removed]
 source = "Took off { $tag }"
 translation = "Etichetă eliminată: { $tag }"
+
+[messages.history-unit-gone]
+source = "a deleted unit"
+translation = "o entitate ștearsă"
+
+[messages.history-unit-joined]
+source = "Added to { $unit } as { $role }"
+translation = "Adăugată în { $unit } ca { $role }"
+
+[messages.history-unit-left]
+source = "Taken out of { $unit } (was { $role })"
+translation = "Scoasă din { $unit } (era { $role })"
+
+[messages.history-unit-role]
+source = "In { $unit }: { $from } → { $to }"
+translation = "În { $unit }: { $from } → { $to }"
 
 [messages.history-unreviewed]
 source = "Marked not reviewed"
@@ -7885,9 +8015,17 @@ translation = "Metal"
 source = "Paper"
 translation = "Hârtie"
 
+[messages.measured-material-plant]
+source = "Plants"
+translation = "Plante"
+
 [messages.measured-material-plastic]
 source = "Plastic"
 translation = "Plastic"
+
+[messages.measured-material-produce]
+source = "Fruit and vegetables"
+translation = "Fructe și legume"
 
 [messages.measured-material-rubber]
 source = "Rubber"
@@ -8536,6 +8674,14 @@ translation = """
 source = "Close"
 translation = "Închide"
 
+[messages.news-download-fold-body]
+source = "In an asset’s details, the download buttons now sit at the end of the list, after everything else, and fold down to their heading. This browser remembers whether you left them folded."
+translation = "În detaliile unui element, butoanele de descărcare sunt acum la sfârșitul listei, după tot restul, și se restrâng până la titlul lor. Acest browser ține minte dacă le-ai lăsat restrânse."
+
+[messages.news-download-fold-title]
+source = "The download buttons come last and fold away"
+translation = "Butoanele de descărcare vin la final și se pot restrânge"
+
 [messages.news-experiments-body]
 source = "Settings › Experimental lists features still being worked on, each off until you turn it on in your browser. First up: far copies in the mesh explorer."
 translation = "Setări › Experimental listează funcții la care încă se lucrează, fiecare oprită până o porniți în browser. Prima: copii îndepărtate în exploratorul de mesh-uri."
@@ -8677,6 +8823,14 @@ translation = "Urme de mișcare pe animații"
 source = "Nothing new to find right now."
 translation = "Nimic nou de descoperit deocamdată."
 
+[messages.news-observations-body]
+source = "When an agent finds something out using an asset (where its pivot is, how much room it needs, that it must stand against a wall), it can write it down over MCP, and the next agent sees it with the asset. Each asset’s page lists them under “Learned while using it”."
+translation = "Când un agent află ceva folosind o resursă (unde e pivotul, cât spațiu îi trebuie, că trebuie să stea lângă un perete), îl poate nota prin MCP, iar următorul agent îl vede împreună cu resursa. Pagina fiecărei resurse le arată la „Aflat în timpul folosirii”."
+
+[messages.news-observations-title]
+source = "Agents remember what they learn"
+translation = "Agenții țin minte ce învață"
+
 [messages.news-pack-cards-body]
 source = "The packs page shows each pack as a card with a big cover and a bar of what it holds, kind by kind. A pack shows its status only while it isn’t ready, and the filters fit on one row, behind Filters on a phone."
 translation = "Pagina de pachete arată fiecare pachet ca o fișă cu o copertă mare și o bară cu ce conține, tip cu tip. Un pachet își arată starea doar cât timp nu e gata, iar filtrele încap pe un rând, în spatele butonului Filtre pe telefon."
@@ -8705,6 +8859,14 @@ translation = """
         [few] { $count } noutăți aici
        *[other] { $count } de noutăți aici
     }"""
+
+[messages.news-placement-body]
+source = "Hoard works out a model’s footprint and the flat places that could hold smaller things (their height, usable size and the room above) for agents laying out scenes, over MCP with get_placement and on a model’s page under Placement. Agents correct it, and write down how much room a model needs, as observations."
+translation = "Hoard calculează amprenta la sol a unui model și locurile plate care ar putea ține lucruri mai mici (înălțimea, dimensiunea utilă și spațiul de deasupra) pentru agenții care compun scene, prin MCP cu get_placement și pe pagina modelului la Amplasare. Agenții îl corectează și notează cât spațiu îi trebuie unui model, ca observații."
+
+[messages.news-placement-title]
+source = "What a model stands on, and what stands on it"
+translation = "Pe ce stă un model și ce stă pe el"
 
 [messages.news-point-out]
 source = "Point out new things again"
@@ -8896,6 +9058,94 @@ Conectează Epic în Adăugare pachete → Fab. Modul automat descarcă editorul
 [messages.news-unreal-epic-install-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
+
+[messages.observations-agree]
+source = """
+{ $count ->
+        [one] { $count } said this
+       *[other] { $count } said this
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } a spus asta
+       *[other] { $count } au spus asta
+    }"""
+
+[messages.observations-all]
+source = """
+{ $count ->
+        [one] { $count } observation
+       *[other] All { $count } observations
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } observație
+       *[other] Toate cele { $count } observații
+    }"""
+
+[messages.observations-disagree]
+source = """
+{ $count ->
+        [one] { $count } said otherwise
+       *[other] { $count } said otherwise
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } a spus altceva
+       *[other] { $count } au spus altceva
+    }"""
+
+[messages.observations-everywhere]
+source = "everywhere"
+translation = "peste tot"
+
+[messages.observations-evidence]
+source = "Evidence:"
+translation = "Dovadă:"
+
+[messages.observations-failed]
+source = "Couldn’t change it: { $error }"
+translation = "Nu s-a putut modifica: { $error }"
+
+[messages.observations-heading]
+source = "Learned while using it"
+translation = "Aflat în timpul folosirii"
+
+[messages.observations-load-failed]
+source = "Couldn’t load what was learned: { $error }"
+translation = "Nu s-a putut încărca ce s-a aflat: { $error }"
+
+[messages.observations-others]
+source = "also said: { $values }"
+translation = "s-a mai spus: { $values }"
+
+[messages.observations-promote]
+source = "Make it a field"
+translation = "Fă din asta un câmp"
+
+[messages.observations-promote-title]
+source = "Set the asset’s own “{ $key }” field to this"
+translation = "Setează câmpul „{ $key }” al resursei la această valoare"
+
+[messages.observations-promoted]
+source = "{ $key } is now { $value }"
+translation = "{ $key } este acum { $value }"
+
+[messages.observations-retract]
+source = "Retract"
+translation = "Retrage"
+
+[messages.observations-retract-title]
+source = "Take it back: it stays listed, marked retracted, and is left out of what’s known"
+translation = "Retrage-o: rămâne în listă, marcată ca retrasă, și nu mai intră în ce se știe"
+
+[messages.observations-retracted]
+source = "retracted"
+translation = "retrasă"
+
+[messages.observations-what]
+source = "What agents and people found out using this asset, kept for the next one. How sure each is comes from how many said the same."
+translation = "Ce au aflat agenții și oamenii folosind această resursă, păstrat pentru următorul. Cât de sigur e fiecare lucru reiese din câți au spus același lucru."
 
 [messages.pack-cover-next]
 source = "Next picture"
@@ -9787,6 +10037,10 @@ translation = "Căutări salvate"
 source = "Theme"
 translation = "Temă"
 
+[messages.palette-group-units]
+source = "Units"
+translation = "Entități"
+
 [messages.palette-hide-supporting]
 source = "Hide supporting files"
 translation = "Ascundeți fișierele auxiliare"
@@ -9946,6 +10200,90 @@ translation = "aspect culoare appearance color"
 [messages.palette-title]
 source = "Command palette"
 translation = "Paleta de comenzi"
+
+[messages.placement-clear-above]
+source = "{ $height } clear above"
+translation = "{ $height } liber deasupra"
+
+[messages.placement-clearance]
+source = "Room needed"
+translation = "Spațiu necesar"
+
+[messages.placement-contact]
+source = "places touching the floor: { $count }"
+translation = "puncte de contact cu podeaua: { $count }"
+
+[messages.placement-corrected]
+source = "corrected"
+translation = "corectată"
+
+[messages.placement-failed]
+source = "Couldn’t work out where it stands: { $error }"
+translation = "Nu s-a putut calcula cum stă: { $error }"
+
+[messages.placement-footprint]
+source = "Footprint"
+translation = "Amprentă la sol"
+
+[messages.placement-heading]
+source = "Placement"
+translation = "Amplasare"
+
+[messages.placement-none]
+source = "No flat place facing up."
+translation = "Niciun loc plat orientat în sus."
+
+[messages.placement-not-usable]
+source = "can’t hold anything"
+translation = "nu poate ține nimic"
+
+[messages.placement-open-above]
+source = "open above"
+translation = "liberă deasupra"
+
+[messages.placement-pivot]
+source = "its origin is { $height } above its lowest point"
+translation = "originea sa este la { $height } deasupra celui mai jos punct"
+
+[messages.placement-side-back]
+source = "back"
+translation = "spate"
+
+[messages.placement-side-front]
+source = "front"
+translation = "față"
+
+[messages.placement-side-left]
+source = "left"
+translation = "stânga"
+
+[messages.placement-side-right]
+source = "right"
+translation = "dreapta"
+
+[messages.placement-side-top]
+source = "above"
+translation = "deasupra"
+
+[messages.placement-surface-height]
+source = "{ $height } up"
+translation = "la { $height } înălțime"
+
+[messages.placement-surface-size]
+source = "{ $width } × { $depth }"
+translation = "{ $width } × { $depth }"
+
+[messages.placement-surfaces]
+source = "Surfaces that could hold things"
+translation = "Suprafețe care pot ține lucruri"
+
+[messages.placement-what]
+source = "Where it stands and what can stand on it, worked out from its shape for agents laying out scenes. They correct it, and write down how much room it needs, as observations."
+translation = "Pe ce stă și ce se poate pune pe el, dedus din forma sa pentru agenții care compun scene. Ei îl corectează și notează cât spațiu îi trebuie, ca observații."
+
+[messages.placement-working]
+source = "Working it out…"
+translation = "Se calculează…"
 
 [messages.profiler]
 source = "Profiler"
@@ -10530,6 +10868,10 @@ translation = "Se caută materialele din { $pack }"
 [messages.server-job-measure]
 source = "Measuring the models in { $pack }"
 translation = "Se măsoară modelele din { $pack }"
+
+[messages.server-job-placement]
+source = "Working out where models stand"
+translation = "Se calculează cum stau modelele"
 
 [messages.server-job-read-files]
 source = "Reading the files of { $pack }"
@@ -14346,6 +14688,148 @@ translation = "Anulați"
 [messages.ui-yesterday]
 source = "yesterday"
 translation = "ieri"
+
+[messages.unit-change-failed]
+source = "Couldn't change the unit: { $error }"
+translation = "Entitatea nu a putut fi modificată: { $error }"
+
+[messages.unit-count]
+source = """
+{ $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } resursă
+        [few] { $count } resurse
+       *[other] { $count } de resurse
+    }"""
+
+[messages.unit-delete]
+source = "Delete unit"
+translation = "Ștergeți entitatea"
+
+[messages.unit-delete-body]
+source = """
+{ $count ->
+        [one] Its asset stays in the library.
+       *[other] Its { $count } assets stay in the library.
+    }"""
+translation = """
+{ $count ->
+        [one] Resursa ei rămâne în bibliotecă.
+        [few] Cele { $count } resurse ale ei rămân în bibliotecă.
+       *[other] Cele { $count } de resurse ale ei rămân în bibliotecă.
+    }"""
+
+[messages.unit-delete-title]
+source = "Delete the unit { $name }?"
+translation = "Ștergeți entitatea { $name }?"
+
+[messages.unit-deleted]
+source = "Deleted the unit { $name }"
+translation = "Entitatea { $name } a fost ștearsă"
+
+[messages.unit-empty]
+source = "Nothing in this unit yet. Add assets to it from their details, each with its role."
+translation = "Încă nimic în această entitate. Adăugați resurse din detaliile lor, fiecare cu rolul ei."
+
+[messages.unit-load-failed]
+source = "Couldn't load the unit: { $error }"
+translation = "Entitatea nu a putut fi încărcată: { $error }"
+
+[messages.unit-member-archived]
+source = "In the archive: left out of searches until it's restored"
+translation = "În arhivă: exclusă din căutări până la restaurare"
+
+[messages.unit-member-remove]
+source = "Take { $asset } out of { $name }"
+translation = "Scoateți { $asset } din { $name }"
+
+[messages.unit-member-removed]
+source = "Took { $asset } out of { $name }"
+translation = "{ $asset } a fost scoasă din { $name }"
+
+[messages.unit-rename]
+source = "Rename"
+translation = "Redenumiți"
+
+[messages.unit-rename-label]
+source = "Unit name"
+translation = "Numele entității"
+
+[messages.unit-role-animation]
+source = "Animation"
+translation = "Animație"
+
+[messages.unit-role-extra]
+source = "Extra"
+translation = "Extra"
+
+[messages.unit-role-look]
+source = "Look"
+translation = "Aspect"
+
+[messages.unit-role-main]
+source = "Main"
+translation = "Principală"
+
+[messages.unit-role-part]
+source = "Part"
+translation = "Piesă"
+
+[messages.unit-role-rig]
+source = "Rig"
+translation = "Rig"
+
+[messages.unit-role-skin]
+source = "Skin"
+translation = "Skin"
+
+[messages.unit-role-sound]
+source = "Sound"
+translation = "Sunet"
+
+[messages.unit-role-variant]
+source = "Variant"
+translation = "Variantă"
+
+[messages.units-add]
+source = "Add to unit"
+translation = "Adăugați în entitate"
+
+[messages.units-create]
+source = "Create"
+translation = "Creați"
+
+[messages.units-empty]
+source = "No units yet. Type a name to start one."
+translation = "Încă nicio entitate. Tastați un nume pentru a crea una."
+
+[messages.units-find-label]
+source = "Find or name a unit"
+translation = "Găsiți sau denumiți o entitate"
+
+[messages.units-find-placeholder]
+source = "Find or name a new unit"
+translation = "Găsiți sau denumiți o entitate nouă"
+
+[messages.units-menu]
+source = "Units"
+translation = "Entități"
+
+[messages.units-role-label]
+source = "As"
+translation = "Ca"
+
+[messages.units-skin-label]
+source = "Which skin or variant"
+translation = "Ce skin sau variantă"
+
+[messages.units-skin-placeholder]
+source = "Label (red, winter…)"
+translation = "Etichetă (roșu, iarnă…)"
 
 [messages.unreal-browser-help]
 source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."

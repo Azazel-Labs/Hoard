@@ -1314,7 +1314,97 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
     // behind it, so a box showed its own inside through its walls. A model's thumbnail a browser drew gives way to
     // the server's drawing, and a browser draws it again when it's next shown.
     "UPDATE assets SET thumb_source = NULL WHERE kind = 'model' AND thumb_source = 'browser';",
-    // 117: how Unreal reads a texture (`texture`: whether it's sRGB, whether its green is turned over) is kept with what
+    // 117: what agents and people learned about an asset while using it (see `observations.rs`): a list that only
+    // grows, each with its key, value, the scope it holds in (`''` for everywhere), and who wrote it and how. A
+    // retracted one is kept, marked.
+    "CREATE TABLE asset_observations (
+       id           INTEGER PRIMARY KEY,
+       asset_id     TEXT NOT NULL REFERENCES assets(id) ON DELETE CASCADE,
+       key          TEXT NOT NULL,
+       value        TEXT NOT NULL,
+       scope        TEXT NOT NULL DEFAULT '',
+       note         TEXT,
+       evidence     TEXT,
+       who          TEXT,
+       source       TEXT NOT NULL,
+       at           TEXT NOT NULL,
+       retracted_at TEXT,
+       retracted_by TEXT
+     );
+     CREATE INDEX asset_observations_asset ON asset_observations(asset_id, key, scope);
+     CREATE INDEX asset_observations_key ON asset_observations(key, scope) WHERE retracted_at IS NULL;",
+    // 118: where a model stands and what can stand on it (see `api/placement.rs`), as worked out: `computed_as` is
+    // the way it was (the version, the pack's facing and the model's front), `source_hash` the files it was read
+    // from, so it's worked out again when either changes. Kept apart from `meta`, which a retag rewrites whole.
+    "CREATE TABLE asset_placement (
+       asset_id     TEXT PRIMARY KEY REFERENCES assets(id) ON DELETE CASCADE,
+       computed_as  TEXT NOT NULL,
+       source_hash  TEXT NOT NULL,
+       json         TEXT NOT NULL,
+       computed_at  TEXT NOT NULL
+     );",
+    // 119: the support surfaces of each model whose placement is worked out, as a search by surface reads them:
+    // corrections that hold everywhere applied, surfaces said to hold nothing left out (see `api/placement.rs`).
+    "CREATE TABLE asset_surfaces (
+       asset_id    TEXT NOT NULL REFERENCES assets(id) ON DELETE CASCADE,
+       n           INTEGER NOT NULL,
+       surface_id  TEXT NOT NULL,
+       height_m    REAL NOT NULL,
+       width_m     REAL NOT NULL,
+       depth_m     REAL NOT NULL,
+       area_m2     REAL NOT NULL,
+       clear_m     REAL,
+       source      TEXT NOT NULL,
+       PRIMARY KEY (asset_id, n)
+     );
+     CREATE INDEX asset_surfaces_width ON asset_surfaces(width_m, depth_m);
+     CREATE INDEX asset_surfaces_height ON asset_surfaces(height_m);",
+    // 120: units, a named thing (a character, a soda can) and the assets that make it up, each in one role. An asset
+    // can be in many units. A member whose asset is deleted (its pack read again, say) leaves a tombstone saying what
+    // it was, by its file's bytes and path, so it can be found again; one a person takes out by hand leaves none.
+    "CREATE TABLE units (
+       id          TEXT PRIMARY KEY,
+       name        TEXT NOT NULL UNIQUE COLLATE NOCASE,
+       kind        TEXT,
+       description TEXT,
+       cover_id    TEXT REFERENCES assets(id) ON DELETE SET NULL,
+       created_at  TEXT NOT NULL,
+       updated_at  TEXT NOT NULL
+     );
+     CREATE INDEX units_cover ON units(cover_id) WHERE cover_id IS NOT NULL;
+     CREATE TABLE unit_members (
+       unit_id   TEXT NOT NULL REFERENCES units(id) ON DELETE CASCADE,
+       asset_id  TEXT NOT NULL REFERENCES assets(id) ON DELETE CASCADE,
+       role      TEXT NOT NULL
+                 CHECK (role IN ('main', 'look', 'rig', 'animation', 'part', 'skin', 'variant', 'sound', 'extra')),
+       label     TEXT,
+       who       TEXT,
+       source    TEXT NOT NULL,
+       suggested INTEGER NOT NULL DEFAULT 0,
+       added_at  TEXT NOT NULL,
+       PRIMARY KEY (unit_id, asset_id)
+     ) WITHOUT ROWID;
+     CREATE INDEX unit_members_asset ON unit_members(asset_id);
+     CREATE UNIQUE INDEX unit_members_main ON unit_members(unit_id) WHERE role = 'main';
+     CREATE TABLE unit_tombstones (
+       unit_id   TEXT NOT NULL REFERENCES units(id) ON DELETE CASCADE,
+       blob_hash TEXT NOT NULL,
+       pack_id   TEXT NOT NULL,
+       path      TEXT NOT NULL,
+       role      TEXT NOT NULL,
+       label     TEXT,
+       gone_at   TEXT NOT NULL,
+       PRIMARY KEY (unit_id, blob_hash, path)
+     ) WITHOUT ROWID;
+     CREATE INDEX unit_tombstones_gone ON unit_tombstones(gone_at);
+     CREATE TRIGGER unit_members_tombstone BEFORE DELETE ON assets
+       WHEN EXISTS (SELECT 1 FROM unit_members WHERE asset_id = old.id) BEGIN
+       INSERT OR REPLACE INTO unit_tombstones (unit_id, blob_hash, pack_id, path, role, label, gone_at)
+         SELECT m.unit_id, old.blob_hash, old.pack_id, old.path, m.role, m.label,
+                strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+           FROM unit_members m WHERE m.asset_id = old.id;
+     END;",
+    // 121: how Unreal reads a texture (`texture`: whether it's sRGB, whether its green is turned over) is kept with what
     // it came from, and materials made of Unreal's textures are drawn by it: normal maps DirectX style, leaves cut out
     // as the Unreal materials using them say. Textures converted before are read again in the background, which reads
     // their settings from the packages still kept and redraws the materials that change.
@@ -1326,7 +1416,7 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
        FROM asset_origin o JOIN assets a ON a.id = o.asset_id JOIN packs p ON p.id = a.pack_id
        WHERE p.status = 'ready' AND p.archived_at IS NULL AND a.archived_at IS NULL AND o.class = 'Texture2D'
        GROUP BY a.pack_id;",
-    // 118: what an Unreal material's inputs are fed (`material`: its maps, and the numbers they're multiplied by) is kept
+    // 122: what an Unreal material's inputs are fed (`material`: its maps, and the numbers they're multiplied by) is kept
     // with what it came from, and the texture sets it uses are drawn by it: how rough, how shiny, what glows and what
     // light comes through. Materials converted before are read again in the background, from the packages still kept,
     // unless the step above has queued their pack already.

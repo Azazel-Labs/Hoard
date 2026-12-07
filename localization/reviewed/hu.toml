@@ -1188,6 +1188,14 @@ translation = "Könyvtár"
 source = "Loading more"
 translation = "További találatok betöltése"
 
+[messages.app-make-unit]
+source = "Make a unit from selection"
+translation = "Entitás létrehozása a kijelölésből"
+
+[messages.app-make-unit-title]
+source = "A unit named after the first model picked, which is its main asset; the rest go in by kind"
+translation = "Az entitás az elsőként kiválasztott modellről kapja a nevét, és ez lesz a fő assetje; a többi a fajtája szerint kerül bele"
+
 [messages.app-more]
 source = "More"
 translation = "Továbbiak"
@@ -1418,6 +1426,10 @@ translation = """
 
 [messages.app-remove-from-collection]
 source = "Remove from { $name }"
+translation = "Eltávolítás innen: { $name }"
+
+[messages.app-remove-from-unit]
+source = "Take out of { $name }"
 translation = "Eltávolítás innen: { $name }"
 
 [messages.app-rename-search]
@@ -1776,6 +1788,44 @@ translation = "Visszavonás"
 source = "Unfavorite"
 translation = "Eltávolítás a kedvencekből"
 
+[messages.app-unit-added]
+source = """
+Added { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    } to { $name }"""
+translation = """
+{ $count ->
+       *[other] { $count } asset
+    } hozzáadva ehhez az entitáshoz: { $name }"""
+
+[messages.app-unit-made]
+source = """
+Made the unit { $name } of { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    }"""
+translation = """
+{ $name } entitás létrehozva { $count ->
+       *[other] { $count } assetből
+    }"""
+
+[messages.app-unit-removed]
+source = "Took { $count } out of { $name }"
+translation = "{ $count } eltávolítva ebből az entitásból: { $name }"
+
+[messages.app-unit-show]
+source = "Show"
+translation = "Megjelenítés"
+
+[messages.app-units]
+source = "Units"
+translation = "Entitások"
+
+[messages.app-units-title]
+source = "Characters and props, each with the assets that make it up"
+translation = "Karakterek és kellékek, mindegyik az őt alkotó assetekkel"
+
 [messages.app-unnamed-asset]
 source = "asset"
 translation = "asset"
@@ -1787,6 +1837,10 @@ translation = "gyűjtemény"
 [messages.app-unnamed-pack]
 source = "pack"
 translation = "csomag"
+
+[messages.app-unnamed-unit]
+source = "unit"
+translation = "entitás"
 
 [messages.app-unreachable]
 source = "Couldn't reach the server: { $error }"
@@ -2304,6 +2358,10 @@ source = "Details"
 translation = "Részletek"
 
 [messages.asset-download]
+source = "Download"
+translation = "Letöltés"
+
+[messages.asset-download-heading]
 source = "Download"
 translation = "Letöltés"
 
@@ -3302,6 +3360,26 @@ translation = "Csomagfájlként megtartva: { $reason }."
 [messages.asset-undo]
 source = "Undo"
 translation = "Visszavonás"
+
+[messages.asset-unit-add]
+source = "Add to unit"
+translation = "Hozzáadás entitáshoz"
+
+[messages.asset-unit-add-another]
+source = "Add to another"
+translation = "Hozzáadás máshoz"
+
+[messages.asset-unit-make]
+source = "Make a unit from this"
+translation = "Entitás létrehozása ebből"
+
+[messages.asset-unit-remove]
+source = "Take it out of { $name }"
+translation = "Eltávolítás innen: { $name }"
+
+[messages.asset-units]
+source = "Units"
+translation = "Entitások"
 
 [messages.asset-unreal-converted]
 source = "Converted from Unreal"
@@ -4925,6 +5003,18 @@ translation = "nem sikerült elérni a szolgáltató felhasználóiadat-címét"
 source = "Say which claim holds the person's name"
 translation = "Adja meg, melyik claim tartalmazza a felhasználó nevét"
 
+[messages.error-observation-key]
+source = "An observation needs a key, such as “pivot” or “clearance_m”."
+translation = "A megfigyeléshez kulcs kell, például „pivot” vagy „clearance_m”."
+
+[messages.error-observation-not-found]
+source = "There’s no observation { $id } on this asset."
+translation = "Ennek az eszköznek nincs { $id } megfigyelése."
+
+[messages.error-observation-value]
+source = "An observation needs a value, at most { $most } characters as JSON."
+translation = "A megfigyeléshez érték kell, JSON-ként legfeljebb { $most } karakter."
+
 [messages.error-only-images-resize]
 source = "only images can be resized"
 translation = "csak képek méretezhetők át"
@@ -5236,6 +5326,26 @@ translation = "Túl sok sikertelen próbálkozás: várjon { $seconds } másodpe
 [messages.error-tool-setting]
 source = "{ $tool }: choose off, automatic, or give a path"
 translation = "{ $tool }: válassza a Ki vagy az Automatikus lehetőséget, vagy adjon meg elérési utat"
+
+[messages.error-unit-exists]
+source = "there's already a unit called { $name }"
+translation = "már van ilyen nevű entitás: { $name }"
+
+[messages.error-unit-gone]
+source = "that unit no longer exists"
+translation = "ez az entitás már nem létezik"
+
+[messages.error-unit-main-taken]
+source = "{ $name } already has a main asset ({ $asset }): give that one another role first"
+translation = "{ $name } entitásnak már van fő assetje ({ $asset }): előbb adjon annak más szerepet"
+
+[messages.error-unit-needs-name]
+source = "a unit needs a name"
+translation = "az entitásnak nevet kell adni"
+
+[messages.error-unit-not-found]
+source = "unit { $id } not found"
+translation = "nem található entitás: { $id }"
 
 [messages.error-unknown-kind]
 source = "unknown asset kind { $kind }"
@@ -5987,6 +6097,22 @@ translation = "Javasolt címke megtartva: { $tag }"
 [messages.history-tag-removed]
 source = "Took off { $tag }"
 translation = "Címke eltávolítva: { $tag }"
+
+[messages.history-unit-gone]
+source = "a deleted unit"
+translation = "egy törölt entitás"
+
+[messages.history-unit-joined]
+source = "Added to { $unit } as { $role }"
+translation = "Hozzáadva ehhez: { $unit }, szerep: { $role }"
+
+[messages.history-unit-left]
+source = "Taken out of { $unit } (was { $role })"
+translation = "Eltávolítva innen: { $unit } (szerep volt: { $role })"
+
+[messages.history-unit-role]
+source = "In { $unit }: { $from } → { $to }"
+translation = "{ $unit }: { $from } → { $to }"
 
 [messages.history-unreviewed]
 source = "Marked not reviewed"
@@ -7664,9 +7790,17 @@ translation = "Fém"
 source = "Paper"
 translation = "Papír"
 
+[messages.measured-material-plant]
+source = "Plants"
+translation = "Növények"
+
 [messages.measured-material-plastic]
 source = "Plastic"
 translation = "Műanyag"
+
+[messages.measured-material-produce]
+source = "Fruit and vegetables"
+translation = "Gyümölcs és zöldség"
 
 [messages.measured-material-rubber]
 source = "Rubber"
@@ -8275,6 +8409,14 @@ translation = """
 source = "Close"
 translation = "Bezárás"
 
+[messages.news-download-fold-body]
+source = "In an asset’s details, the download buttons now sit at the end of the list, after everything else, and fold down to their heading. This browser remembers whether you left them folded."
+translation = "Egy elem részleteiben a letöltőgombok mostantól a lista végén vannak, minden más után, és a címsorukig összecsukhatók. Ez a böngésző megjegyzi, hogy összecsukva hagytad-e őket."
+
+[messages.news-download-fold-title]
+source = "The download buttons come last and fold away"
+translation = "A letöltőgombok a végére kerültek, és összecsukhatók"
+
 [messages.news-experiments-body]
 source = "Settings › Experimental lists features still being worked on, each off until you turn it on in your browser. First up: far copies in the mesh explorer."
 translation = "A Beállítások › Kísérleti a még fejlesztés alatt álló funkciókat sorolja fel, mindegyik ki van kapcsolva, amíg a böngészőjében be nem kapcsolja. Elsőként: távoli másolatok a hálóböngészőben."
@@ -8415,6 +8557,14 @@ translation = "Mozgásnyomok az animációkon"
 source = "Nothing new to find right now."
 translation = "Most nincs felfedeznivaló újdonság."
 
+[messages.news-observations-body]
+source = "When an agent finds something out using an asset (where its pivot is, how much room it needs, that it must stand against a wall), it can write it down over MCP, and the next agent sees it with the asset. Each asset’s page lists them under “Learned while using it”."
+translation = "Ha egy ügynök egy eszköz használata közben kideríti, hol a forgáspontja, mennyi hely kell neki, vagy hogy falnak kell állnia, MCP-n keresztül feljegyezheti, és a következő ügynök látja az eszköznél. Minden eszköz oldala a „Használat közben tanultak” részben mutatja őket."
+
+[messages.news-observations-title]
+source = "Agents remember what they learn"
+translation = "Az ügynökök megjegyzik, amit tanulnak"
+
 [messages.news-pack-cards-body]
 source = "The packs page shows each pack as a card with a big cover and a bar of what it holds, kind by kind. A pack shows its status only while it isn’t ready, and the filters fit on one row, behind Filters on a phone."
 translation = "A csomagok oldala minden csomagot kártyaként mutat, nagy borítóval és egy sávval arról, mit tartalmaz, fajtánként. Egy csomag csak addig mutatja az állapotát, amíg nincs kész, a szűrők pedig elférnek egy sorban, telefonon a Szűrők gomb mögött."
@@ -8442,6 +8592,14 @@ translation = """
         [one] Újdonság a Hoardban
        *[other] { $count } újdonság itt
     }"""
+
+[messages.news-placement-body]
+source = "Hoard works out a model’s footprint and the flat places that could hold smaller things (their height, usable size and the room above) for agents laying out scenes, over MCP with get_placement and on a model’s page under Placement. Agents correct it, and write down how much room a model needs, as observations."
+translation = "A Hoard kiszámítja egy modell alapterületét és azokat a sík felületeket, amelyekre kisebb tárgyak tehetők (magasságukat, hasznos méretüket és a fölöttük lévő helyet) a jeleneteket összeállító ügynököknek: MCP-n a get_placement eszközzel, és a modell oldalán az Elhelyezés részben. Az ügynökök javítják, és megfigyelésként feljegyzik, mennyi hely kell egy modellnek."
+
+[messages.news-placement-title]
+source = "What a model stands on, and what stands on it"
+translation = "Min áll egy modell, és mi áll rajta"
 
 [messages.news-point-out]
 source = "Point out new things again"
@@ -8632,6 +8790,94 @@ Csatlakoztasd az Epic-fiókot a Csomagok hozzáadása → Fab alatt. Az automati
 [messages.news-unreal-epic-install-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
+
+[messages.observations-agree]
+source = """
+{ $count ->
+        [one] { $count } said this
+       *[other] { $count } said this
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } ezt mondta
+       *[other] { $count } ezt mondta
+    }"""
+
+[messages.observations-all]
+source = """
+{ $count ->
+        [one] { $count } observation
+       *[other] All { $count } observations
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } megfigyelés
+       *[other] Mind a(z) { $count } megfigyelés
+    }"""
+
+[messages.observations-disagree]
+source = """
+{ $count ->
+        [one] { $count } said otherwise
+       *[other] { $count } said otherwise
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } mást mondott
+       *[other] { $count } mást mondott
+    }"""
+
+[messages.observations-everywhere]
+source = "everywhere"
+translation = "mindenhol"
+
+[messages.observations-evidence]
+source = "Evidence:"
+translation = "Bizonyíték:"
+
+[messages.observations-failed]
+source = "Couldn’t change it: { $error }"
+translation = "Nem sikerült módosítani: { $error }"
+
+[messages.observations-heading]
+source = "Learned while using it"
+translation = "Használat közben tanultak"
+
+[messages.observations-load-failed]
+source = "Couldn’t load what was learned: { $error }"
+translation = "Nem sikerült betölteni a tanultakat: { $error }"
+
+[messages.observations-others]
+source = "also said: { $values }"
+translation = "még mondták: { $values }"
+
+[messages.observations-promote]
+source = "Make it a field"
+translation = "Legyen belőle mező"
+
+[messages.observations-promote-title]
+source = "Set the asset’s own “{ $key }” field to this"
+translation = "Az eszköz saját „{ $key }” mezőjének beállítása erre"
+
+[messages.observations-promoted]
+source = "{ $key } is now { $value }"
+translation = "{ $key } mostantól { $value }"
+
+[messages.observations-retract]
+source = "Retract"
+translation = "Visszavonás"
+
+[messages.observations-retract-title]
+source = "Take it back: it stays listed, marked retracted, and is left out of what’s known"
+translation = "Visszavonás: a listában marad visszavontként jelölve, és nem számít bele az ismertekbe"
+
+[messages.observations-retracted]
+source = "retracted"
+translation = "visszavonva"
+
+[messages.observations-what]
+source = "What agents and people found out using this asset, kept for the next one. How sure each is comes from how many said the same."
+translation = "Amit ügynökök és emberek ennek az eszköznek a használata közben kiderítettek, megőrizve a következőnek. Hogy mennyire biztos egy-egy, abból derül ki, hányan mondták ugyanazt."
 
 [messages.pack-cover-next]
 source = "Next picture"
@@ -9467,6 +9713,10 @@ translation = "Mentett keresések"
 source = "Theme"
 translation = "Téma"
 
+[messages.palette-group-units]
+source = "Units"
+translation = "Entitások"
+
 [messages.palette-hide-supporting]
 source = "Hide supporting files"
 translation = "Kiegészítő fájlok elrejtése"
@@ -9626,6 +9876,90 @@ translation = "megjelenés szín appearance color"
 [messages.palette-title]
 source = "Command palette"
 translation = "Parancspaletta"
+
+[messages.placement-clear-above]
+source = "{ $height } clear above"
+translation = "{ $height } szabad fölötte"
+
+[messages.placement-clearance]
+source = "Room needed"
+translation = "Szükséges hely"
+
+[messages.placement-contact]
+source = "places touching the floor: { $count }"
+translation = "padlóérintkezések: { $count }"
+
+[messages.placement-corrected]
+source = "corrected"
+translation = "javítva"
+
+[messages.placement-failed]
+source = "Couldn’t work out where it stands: { $error }"
+translation = "Nem sikerült kiszámítani, hogyan áll: { $error }"
+
+[messages.placement-footprint]
+source = "Footprint"
+translation = "Alapterület"
+
+[messages.placement-heading]
+source = "Placement"
+translation = "Elhelyezés"
+
+[messages.placement-none]
+source = "No flat place facing up."
+translation = "Nincs felfelé néző sík felület."
+
+[messages.placement-not-usable]
+source = "can’t hold anything"
+translation = "semmit sem bír el"
+
+[messages.placement-open-above]
+source = "open above"
+translation = "fölötte szabad"
+
+[messages.placement-pivot]
+source = "its origin is { $height } above its lowest point"
+translation = "az origója { $height } magasan van a legalsó pontja fölött"
+
+[messages.placement-side-back]
+source = "back"
+translation = "hátul"
+
+[messages.placement-side-front]
+source = "front"
+translation = "elöl"
+
+[messages.placement-side-left]
+source = "left"
+translation = "balra"
+
+[messages.placement-side-right]
+source = "right"
+translation = "jobbra"
+
+[messages.placement-side-top]
+source = "above"
+translation = "felül"
+
+[messages.placement-surface-height]
+source = "{ $height } up"
+translation = "{ $height } magasan"
+
+[messages.placement-surface-size]
+source = "{ $width } × { $depth }"
+translation = "{ $width } × { $depth }"
+
+[messages.placement-surfaces]
+source = "Surfaces that could hold things"
+translation = "Felületek, amelyekre tárgy tehető"
+
+[messages.placement-what]
+source = "Where it stands and what can stand on it, worked out from its shape for agents laying out scenes. They correct it, and write down how much room it needs, as observations."
+translation = "Hogyan áll és mi tehető rá, az alakjából kiszámítva a jeleneteket összeállító ügynököknek. Ők javítják, és megfigyelésként feljegyzik, mennyi hely kell neki."
+
+[messages.placement-working]
+source = "Working it out…"
+translation = "Számítás…"
 
 [messages.profiler]
 source = "Profiler"
@@ -10198,6 +10532,10 @@ translation = "Anyagok keresése: { $pack }"
 [messages.server-job-measure]
 source = "Measuring the models in { $pack }"
 translation = "Modellek lemérése: { $pack }"
+
+[messages.server-job-placement]
+source = "Working out where models stand"
+translation = "A modellek elhelyezésének kiszámítása"
 
 [messages.server-job-read-files]
 source = "Reading the files of { $pack }"
@@ -13906,6 +14244,145 @@ translation = "Visszavonás"
 [messages.ui-yesterday]
 source = "yesterday"
 translation = "tegnap"
+
+[messages.unit-change-failed]
+source = "Couldn't change the unit: { $error }"
+translation = "Nem sikerült módosítani az entitást: { $error }"
+
+[messages.unit-count]
+source = """
+{ $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    }"""
+translation = """
+{ $count ->
+       *[other] { $count } asset
+    }"""
+
+[messages.unit-delete]
+source = "Delete unit"
+translation = "Entitás törlése"
+
+[messages.unit-delete-body]
+source = """
+{ $count ->
+        [one] Its asset stays in the library.
+       *[other] Its { $count } assets stay in the library.
+    }"""
+translation = """
+{ $count ->
+        [one] Az assetje a könyvtárban marad.
+       *[other] Az assetjei ({ $count }) a könyvtárban maradnak.
+    }"""
+
+[messages.unit-delete-title]
+source = "Delete the unit { $name }?"
+translation = "Törli ezt az entitást: { $name }?"
+
+[messages.unit-deleted]
+source = "Deleted the unit { $name }"
+translation = "Entitás törölve: { $name }"
+
+[messages.unit-empty]
+source = "Nothing in this unit yet. Add assets to it from their details, each with its role."
+translation = "Ebben az entitásban még nincs semmi. Asseteket a részleteiknél adhat hozzá, mindegyiket a saját szerepével."
+
+[messages.unit-load-failed]
+source = "Couldn't load the unit: { $error }"
+translation = "Nem sikerült betölteni az entitást: { $error }"
+
+[messages.unit-member-archived]
+source = "In the archive: left out of searches until it's restored"
+translation = "Az archívumban: kimarad a keresésekből, amíg vissza nem állítja"
+
+[messages.unit-member-remove]
+source = "Take { $asset } out of { $name }"
+translation = "{ $asset } eltávolítása ebből: { $name }"
+
+[messages.unit-member-removed]
+source = "Took { $asset } out of { $name }"
+translation = "{ $asset } eltávolítva ebből: { $name }"
+
+[messages.unit-rename]
+source = "Rename"
+translation = "Átnevezés"
+
+[messages.unit-rename-label]
+source = "Unit name"
+translation = "Entitás neve"
+
+[messages.unit-role-animation]
+source = "Animation"
+translation = "Animáció"
+
+[messages.unit-role-extra]
+source = "Extra"
+translation = "Extra"
+
+[messages.unit-role-look]
+source = "Look"
+translation = "Megjelenés"
+
+[messages.unit-role-main]
+source = "Main"
+translation = "Fő"
+
+[messages.unit-role-part]
+source = "Part"
+translation = "Alkatrész"
+
+[messages.unit-role-rig]
+source = "Rig"
+translation = "Rig"
+
+[messages.unit-role-skin]
+source = "Skin"
+translation = "Skin"
+
+[messages.unit-role-sound]
+source = "Sound"
+translation = "Hang"
+
+[messages.unit-role-variant]
+source = "Variant"
+translation = "Változat"
+
+[messages.units-add]
+source = "Add to unit"
+translation = "Hozzáadás entitáshoz"
+
+[messages.units-create]
+source = "Create"
+translation = "Létrehozás"
+
+[messages.units-empty]
+source = "No units yet. Type a name to start one."
+translation = "Még nincsenek entitások. Írjon be egy nevet az elsőhöz."
+
+[messages.units-find-label]
+source = "Find or name a unit"
+translation = "Entitás keresése vagy elnevezése"
+
+[messages.units-find-placeholder]
+source = "Find or name a new unit"
+translation = "Keressen, vagy adja meg egy új entitás nevét"
+
+[messages.units-menu]
+source = "Units"
+translation = "Entitások"
+
+[messages.units-role-label]
+source = "As"
+translation = "Szerep"
+
+[messages.units-skin-label]
+source = "Which skin or variant"
+translation = "Melyik skin vagy változat"
+
+[messages.units-skin-placeholder]
+source = "Label (red, winter…)"
+translation = "Címke (piros, téli…)"
 
 [messages.unreal-browser-help]
 source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."

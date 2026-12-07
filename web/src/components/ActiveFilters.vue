@@ -35,7 +35,7 @@ const saveName = ref('')
 const saveNameEl = ref<HTMLInputElement | null>(null)
 async function startNaming() {
   saveName.value = [
-    filters.q.trim(), filters.kind, ...filters.tags, filters.pack?.name, filters.collection?.name,
+    filters.q.trim(), filters.kind, ...filters.tags, filters.pack?.name, filters.collection?.name, filters.unit?.name,
     filters.similar && t('app-save-name-like', { name: filters.similar.name }), filters.color,
     heardNoise.value ? t('app-imitation-heard') : filters.imitation, filters.favorites && t('app-save-name-favorites'), filters.project,
     filters.ratingMin && `${'★'.repeat(filters.ratingMin)}+`,
@@ -69,6 +69,7 @@ async function updateBasis() {
     </span>
     <TagChip v-if="filters.pack" :tag="`pack:${filters.pack.name}`" removable @remove="filters.pack = null" />
     <TagChip v-if="filters.collection" :tag="`collection:${filters.collection.name}`" removable @remove="filters.collection = null" />
+    <TagChip v-if="filters.unit" :tag="`unit:${filters.unit.name}`" removable @remove="filters.unit = null" />
     <TagChip v-if="filters.favorites" tag="your:favorites" removable @remove="filters.favorites = false" />
     <TagChip v-if="filters.project" :tag="`project:${filters.project}`" removable @remove="filters.project = ''" />
     <TagChip v-if="filters.ratingMin" :tag="`rated:${'★'.repeat(filters.ratingMin)}+`" removable @remove="filters.ratingMin = 0" />

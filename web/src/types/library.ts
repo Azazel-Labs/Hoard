@@ -94,6 +94,8 @@ export interface Asset {
   plays_its_skeleton?: boolean
   /** Collections this asset is in. */
   collections?: CollectionRef[]
+  /** Units this asset is in, with its role in each (detail view only). */
+  units?: UnitRef[]
   /** What this file was converted from (an Unreal package). */
   origin?: AssetOrigin | null
   /** For an Unreal package not converted yet: why. */
@@ -313,6 +315,43 @@ export interface Collection {
   updated_at: string
 }
 export interface CollectionRef { id: string; name: string }
+
+/** What an asset is to a unit it's in. */
+export type UnitRole = 'main' | 'look' | 'rig' | 'animation' | 'part' | 'skin' | 'variant' | 'sound' | 'extra'
+
+/** A named thing (a character, a prop) and the assets that make it up, each in one role. */
+export interface Unit {
+  id: string
+  name: string
+  /** What sort of thing it is (`character`, `prop`), if anyone's said. */
+  kind: string | null
+  description: string | null
+  cover_id: string | null
+  member_count: number
+  /** Up to four member ids with thumbnails, the cover first. */
+  preview: string[]
+  /** Only when one unit is asked for: in role order, then by label and name. */
+  members?: UnitMember[]
+  created_at: string
+  updated_at: string
+}
+export interface UnitMember {
+  asset_id: string
+  name: string
+  kind: string
+  pack_id: string
+  has_thumb: boolean
+  role: UnitRole
+  /** Which skin or variant (`red`), lowercase. */
+  label: string | null
+  who: string | null
+  source: string
+  suggested: boolean
+  /** In the archive: left out of searches until restored. */
+  archived: boolean
+  added_at: string
+}
+export interface UnitRef { id: string; name: string; role: UnitRole; label?: string | null }
 
 /** What the seller says about a pack; fed to the LLM tagger with every file. */
 /** A store page that may be where a pack came from (`GET /api/packs/{id}/store-matches`). */
@@ -550,6 +589,10 @@ export interface SearchParams {
   facets?: boolean
   hide_supporting?: boolean
   collection?: string
+  /** Only the members of this unit (id or name). */
+  unit?: string
+  /** With `unit`, only its members in these roles. */
+  roles?: UnitRole[]
   /** Only what this project (name) has. */
   project?: string
   /** Search the archive instead of the library. */
@@ -619,6 +662,60 @@ export interface Change {
   who: string | null
   source: string
   at: string
+}
+
+/** Something an agent or person learned about an asset while using it (see `observations.rs`). */
+export interface Observation {
+  id: number
+  key: string
+  value: unknown
+  /** A project or engine it holds in; `''` for everywhere. */
+  scope: string
+  note: string | null
+  evidence: string | null
+  who: string | null
+  source: string
+  at: string
+  retracted_at?: string
+  retracted_by?: string
+}
+
+/** What's known of one key in one scope: the latest value, and how many said it and otherwise. */
+export interface ObservationSummary {
+  key: string
+  scope: string
+  value: unknown
+  at: string
+  agree: number
+  disagree: number
+  others?: { value: unknown; count: number }[]
+}
+
+/** A flat place facing up on a model, that could hold smaller things (see `api/placement.rs`). */
+export interface PlacementSurface {
+  id: string
+  height_m: number
+  width_m: number
+  depth_m: number
+  along?: 'x' | 'z'
+  area_m2?: number
+  /** The room above it; null when nothing is. */
+  clear_m: number | null
+  /** `computed`, or `observed` / `set` when corrected (or added). */
+  source: 'computed' | 'observed' | 'set'
+  /** False when someone said it can't hold anything. */
+  usable?: boolean
+}
+
+/** Where a model stands and what can stand on it. */
+export interface Placement {
+  version: string
+  size_m: [number, number, number]
+  pivot_above_floor_m: number
+  footprint: { width_m: number; depth_m: number; contact: { center_m: [number, number]; size_m: [number, number] }[] }
+  surfaces: PlacementSurface[]
+  /** The room it needs on each side, as written down (never guessed). */
+  clearance: Record<string, { value_m: number; source: 'observed' | 'set' }>
 }
 
 /** A sprite sheet as Hoard keeps it (see crates/hoardd/src/spritesheet/). */

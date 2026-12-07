@@ -344,6 +344,7 @@ fn build_filter(q: &SearchQuery, include_kind: bool, look: Option<&LookRank>, tr
         f.params.push(SqlValue::Integer(i64::from(stars.min(5))));
     }
     music_filter(q, &mut f);
+    crate::api::placement::surface_filter(q, &mut f.clauses, &mut f.params);
     f.clauses.push(
         match (q.archived, q.pack.as_deref().is_some_and(|p| !p.is_empty())) {
             (false, _) => LIVE,
@@ -371,6 +372,12 @@ fn build_filter(q: &SearchQuery, include_kind: bool, look: Option<&LookRank>, tr
         f.params.push(SqlValue::Text(p.to_owned()));
         f.params.push(SqlValue::Text(p.to_owned()));
     }
+    if let Some(key) = q.observed.as_deref().and_then(crate::observations::normalize_key) {
+        f.clauses.push(
+            "a.id IN (SELECT asset_id FROM asset_observations WHERE key = ? AND retracted_at IS NULL)".to_owned(),
+        );
+        f.params.push(SqlValue::Text(key));
+    }
     if let Some(c) = q.collection.as_deref().filter(|c| !c.is_empty()) {
         f.clauses.push(
             "a.id IN (SELECT ca.asset_id FROM collection_assets ca JOIN collections c ON c.id = ca.collection_id
@@ -380,7 +387,32 @@ fn build_filter(q: &SearchQuery, include_kind: bool, look: Option<&LookRank>, tr
         f.params.push(SqlValue::Text(c.to_owned()));
         f.params.push(SqlValue::Text(c.to_owned()));
     }
+    unit_filter(q, &mut f);
     f
+}
+
+/// Only the members of a unit (by id or name), and with `roles`, only those in those roles; `roles` alone, the
+/// assets in those roles in any unit.
+fn unit_filter(q: &SearchQuery, f: &mut Filter) {
+    let unit = q.unit.as_deref().map(str::trim).filter(|u| !u.is_empty());
+    let roles: Vec<String> = q.roles.iter().map(|r| r.trim().to_lowercase()).filter(|r| !r.is_empty()).collect();
+    if unit.is_none() && roles.is_empty() {
+        return;
+    }
+    let mut sql = "a.id IN (SELECT m.asset_id FROM unit_members m JOIN units u ON u.id = m.unit_id WHERE 1".to_owned();
+    if let Some(u) = unit {
+        sql.push_str(" AND (u.id = ? OR u.name = ?)");
+        f.params.push(SqlValue::Text(u.to_owned()));
+        f.params.push(SqlValue::Text(u.to_owned()));
+    }
+    if !roles.is_empty() {
+        sql.push_str(" AND m.role IN (");
+        sql.push_str(&vec!["?"; roles.len()].join(", "));
+        sql.push(')');
+        f.params.extend(roles.into_iter().map(SqlValue::Text));
+    }
+    sql.push(')');
+    f.clauses.push(sql);
 }
 
 /// The folder of a pack being browsed, without slashes at either end (`""` for its top).

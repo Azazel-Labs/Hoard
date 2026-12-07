@@ -88,6 +88,7 @@ const USES: &[Use] = &[
     searched("bpm_max", "TEMPO_OR_KEY"),
     searched("key", "TEMPO_OR_KEY"),
     tried(Method::POST, "/api/collections", "COLLECTION"),
+    tried(Method::POST, "/api/units", "UNIT"),
     tried(Method::POST, "/api/me/favorites", "FAVORITE"),
     tried(Method::POST, "/api/me/searches", "SAVED_SEARCH"),
     tried(Method::PATCH, "/api/assets/{id}", "EDIT_ASSET"),

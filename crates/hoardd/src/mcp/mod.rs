@@ -276,6 +276,117 @@ async fn with_views(state: &AppState, a: &hoard_core::Asset, args: &Value, v: &m
     }
 }
 
+/// What `get_asset` says of an asset from its record alone: the summary, then where its tags came from, its links,
+/// its variants and copies, its colors and the units it's in.
+fn details(base: &str, a: &hoard_core::Asset) -> Value {
+    let mut v = summarize(base, a);
+    v["tag_sources"] = json!(a.tags.iter().map(|t| json!({ "tag": t.tag, "source": t.source })).collect::<Vec<_>>());
+    v["hash_blake3"] = json!(a.hash);
+    v["links"] = json!(a.links);
+    v["linked_from"] = json!(a.linked_from);
+    if let Some(f) = &a.family {
+        v["variants"] = json!(f.members);
+    }
+    if !a.duplicates.is_empty() {
+        v["identical_copies"] = json!(a.duplicates);
+    }
+    if !a.palette.is_empty() {
+        v["colors"] = json!(a.palette);
+    }
+    if !a.units.is_empty() {
+        v["units"] = json!(a.units);
+    }
+    v
+}
+
+/// What was learned using asset `id` (in `scope` and everywhere), summed up per key and scope; None when nothing was.
+async fn learned(state: &AppState, id: &str, scope: Option<String>) -> Result<Option<Value>, ToolError> {
+    let id = id.to_owned();
+    let observed = db::call(&state.pool, move |c| {
+        let scope = scope.as_deref().map(str::trim).filter(|s| !s.is_empty());
+        Ok(crate::observations::of_asset(c, &id, scope, None, false)?)
+    })
+    .await?;
+    Ok((!observed.is_empty()).then(|| json!(crate::observations::summarize(&observed))))
+}
+
+/// `get_asset`'s answer `v`, with the model's placement added when `include_placement` asks for it. A help, not the
+/// point: the asset still comes back, saying why there's no placement.
+async fn with_placement(state: &AppState, a: &hoard_core::Asset, args: &Value, mut v: Value) -> Value {
+    if a.kind != hoard_core::AssetKind::Model || args.get("include_placement").and_then(Value::as_bool) != Some(true) {
+        return v;
+    }
+    v["placement"] = placed(state, &a.id, str_arg(args, "scope")).await.unwrap_or_else(|e| match e {
+        ToolError::Failed(why) => json!({ "error": why }),
+        ToolError::Unknown => json!({ "error": "no placement" }),
+    });
+    v
+}
+
+/// Model `id`'s placement (see `api::placement`), for `get_placement` and `get_asset`'s `include_placement`.
+async fn placed(state: &AppState, id: &str, scope: Option<String>) -> Result<Value, ToolError> {
+    crate::api::placement::placement(state, id, scope.as_deref())
+        .await
+        .map_err(|e| ToolError::Failed(format!("{:#}", e.err)))
+}
+
+/// `list_observation_keys`, `list_observations` and `add_observation`: what was learned using an asset; and
+/// `get_placement`, which those correct.
+async fn observation_call(
+    state: &AppState,
+    who: &crate::auth::Who,
+    name: &str,
+    args: &Value,
+) -> Result<Value, ToolError> {
+    match name {
+        "list_observation_keys" => {
+            let p = crate::observations::KeyParams {
+                prefix: str_arg(args, "prefix"),
+                scope: str_arg(args, "scope"),
+                limit: args.get("limit").and_then(Value::as_u64).map(|n| n.min(500) as u32),
+            };
+            let keys = db::call(&state.pool, move |c| Ok(crate::observations::key_uses(c, &p)?)).await?;
+            Ok(json!({ "keys": keys }))
+        }
+        "list_observations" => {
+            let id = str_arg(args, "id").ok_or_else(|| ToolError::Failed("`id` is required".into()))?;
+            let (key, scope) = (str_arg(args, "key"), str_arg(args, "scope"));
+            let found = db::call(&state.pool, move |c| {
+                if db::asset_file_info(c, &id)?.is_none() {
+                    return Ok(None);
+                }
+                let key = key.as_deref().and_then(crate::observations::normalize_key);
+                Ok(Some(crate::observations::of_asset(
+                    c,
+                    &id,
+                    scope.as_deref().map(str::trim).filter(|s| !s.is_empty()),
+                    key.as_deref(),
+                    false,
+                )?))
+            })
+            .await?
+            .ok_or_else(|| ToolError::Failed("no asset with that id".into()))?;
+            Ok(json!({ "summary": crate::observations::summarize(&found), "observations": found }))
+        }
+        "add_observation" => {
+            let id = str_arg(args, "id").ok_or_else(|| ToolError::Failed("`id` is required".into()))?;
+            let new: crate::observations::NewObservation = serde_json::from_value(args.clone())
+                .map_err(|e| ToolError::Failed(format!("`key` and `value` are required: {e}")))?;
+            crate::observations::check(&new).map_err(|e| ToolError::Failed(format!("{:#}", e.err)))?;
+            let actor = db::Actor::mcp(who);
+            let written = db::call(&state.pool, move |c| crate::observations::write(c, &id, &new, &actor))
+                .await?
+                .ok_or_else(|| ToolError::Failed("no asset with that id".into()))?;
+            Ok(json!({ "observation": written }))
+        }
+        "get_placement" => {
+            let id = str_arg(args, "id").ok_or_else(|| ToolError::Failed("`id` is required".into()))?;
+            placed(state, &id, str_arg(args, "scope")).await
+        }
+        _ => Err(ToolError::Unknown),
+    }
+}
+
 async fn call_tool(
     state: &AppState,
     who: &crate::auth::Who,
@@ -289,6 +400,9 @@ async fn call_tool(
     if matches!(name, "next_to_tag" | "save_tags") {
         return tagging_call(state, name, &args).await;
     }
+    if matches!(name, "list_observation_keys" | "list_observations" | "add_observation" | "get_placement") {
+        return observation_call(state, who, name, &args).await;
+    }
     if matches!(name, "search_sounds" | "describe_sound" | "sounds_like") {
         return sounds_call(state, name, &args, base).await;
     }
@@ -298,32 +412,22 @@ async fn call_tool(
             let id = str_arg(&args, "id").ok_or_else(|| ToolError::Failed("`id` is required".into()))?;
             let asset = db::call(&state.pool, move |c| db::get_asset(c, &id)).await?;
             let a = asset.ok_or_else(|| ToolError::Failed("no asset with that id".into()))?;
-            let mut v = summarize(&base, &a);
-            v["tag_sources"] =
-                json!(a.tags.iter().map(|t| json!({ "tag": t.tag, "source": t.source })).collect::<Vec<_>>());
-            v["hash_blake3"] = json!(a.hash);
-            v["links"] = json!(a.links);
-            v["linked_from"] = json!(a.linked_from);
-            if let Some(f) = &a.family {
-                v["variants"] = json!(f.members);
-            }
-            if !a.duplicates.is_empty() {
-                v["identical_copies"] = json!(a.duplicates);
-            }
+            let mut v = details(&base, &a);
             // A help, not the point: an asset still comes back if they can't be looked for.
             let near = crate::nearcopies::for_asset(state, a.id.clone()).await.unwrap_or_default();
             if !near.is_empty() {
                 v["near_copies"] = json!(near);
             }
-            if !a.palette.is_empty() {
-                v["colors"] = json!(a.palette);
+            // What was learned using it, so it isn't worked out again.
+            if let Some(known) = learned(state, &a.id, str_arg(&args, "scope")).await? {
+                v["observations"] = known;
             }
             if a.kind == hoard_core::AssetKind::Model
                 && args.get("include_views").and_then(Value::as_bool) == Some(true)
             {
                 with_views(state, &a, &args, &mut v).await;
             }
-            Ok(v)
+            Ok(with_placement(state, &a, &args, v).await)
         }
         "get_bundle" => {
             let id = str_arg(&args, "id").ok_or_else(|| ToolError::Failed("`id` is required".into()))?;

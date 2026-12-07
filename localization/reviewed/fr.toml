@@ -1216,6 +1216,14 @@ translation = "Bibliothèque"
 source = "Loading more"
 translation = "Chargement de la suite"
 
+[messages.app-make-unit]
+source = "Make a unit from selection"
+translation = "Créer une unité à partir de la sélection"
+
+[messages.app-make-unit-title]
+source = "A unit named after the first model picked, which is its main asset; the rest go in by kind"
+translation = "Une unité nommée d’après le premier modèle choisi, qui en est la ressource principale ; les autres sont classées selon leur type"
+
 [messages.app-more]
 source = "More"
 translation = "Plus"
@@ -1446,6 +1454,10 @@ translation = """
 
 [messages.app-remove-from-collection]
 source = "Remove from { $name }"
+translation = "Retirer de { $name }"
+
+[messages.app-remove-from-unit]
+source = "Take out of { $name }"
 translation = "Retirer de { $name }"
 
 [messages.app-rename-search]
@@ -1812,6 +1824,46 @@ translation = "Annuler"
 source = "Unfavorite"
 translation = "Retirer des favoris"
 
+[messages.app-unit-added]
+source = """
+Added { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    } to { $name }"""
+translation = """
+{ $count ->
+        [one] { $count } ressource ajoutée
+       *[other] { $count } ressources ajoutées
+    } à { $name }"""
+
+[messages.app-unit-made]
+source = """
+Made the unit { $name } of { $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    }"""
+translation = """
+Unité { $name } créée à partir de { $count ->
+        [one] { $count } ressource
+       *[other] { $count } ressources
+    }"""
+
+[messages.app-unit-removed]
+source = "Took { $count } out of { $name }"
+translation = "Retiré de { $name } : { $count }"
+
+[messages.app-unit-show]
+source = "Show"
+translation = "Afficher"
+
+[messages.app-units]
+source = "Units"
+translation = "Unités"
+
+[messages.app-units-title]
+source = "Characters and props, each with the assets that make it up"
+translation = "Personnages et accessoires, chacun avec les ressources qui le composent"
+
 [messages.app-unnamed-asset]
 source = "asset"
 translation = "ressource"
@@ -1823,6 +1875,10 @@ translation = "collection"
 [messages.app-unnamed-pack]
 source = "pack"
 translation = "pack"
+
+[messages.app-unnamed-unit]
+source = "unit"
+translation = "unité"
 
 [messages.app-unreachable]
 source = "Couldn't reach the server: { $error }"
@@ -2365,6 +2421,10 @@ translation = "Détails"
 [messages.asset-download]
 source = "Download"
 translation = "Télécharger"
+
+[messages.asset-download-heading]
+source = "Download"
+translation = "Téléchargement"
 
 [messages.asset-download-linked]
 source = """
@@ -3385,6 +3445,26 @@ translation = "Conservé en tant que paquet : { $reason }."
 [messages.asset-undo]
 source = "Undo"
 translation = "Annuler"
+
+[messages.asset-unit-add]
+source = "Add to unit"
+translation = "Ajouter à une unité"
+
+[messages.asset-unit-add-another]
+source = "Add to another"
+translation = "Ajouter à une autre"
+
+[messages.asset-unit-make]
+source = "Make a unit from this"
+translation = "Créer une unité à partir de celle-ci"
+
+[messages.asset-unit-remove]
+source = "Take it out of { $name }"
+translation = "La retirer de { $name }"
+
+[messages.asset-units]
+source = "Units"
+translation = "Unités"
 
 [messages.asset-unreal-converted]
 source = "Converted from Unreal"
@@ -5012,6 +5092,18 @@ translation = "impossible de joindre l’adresse des informations utilisateur du
 source = "Say which claim holds the person's name"
 translation = "Indiquez quel claim contient le nom de la personne"
 
+[messages.error-observation-key]
+source = "An observation needs a key, such as “pivot” or “clearance_m”."
+translation = "Une observation a besoin d’une clé, comme « pivot » ou « clearance_m »."
+
+[messages.error-observation-not-found]
+source = "There’s no observation { $id } on this asset."
+translation = "Cette ressource n’a pas d’observation { $id }."
+
+[messages.error-observation-value]
+source = "An observation needs a value, at most { $most } characters as JSON."
+translation = "Une observation a besoin d’une valeur d’au plus { $most } caractères en JSON."
+
 [messages.error-only-images-resize]
 source = "only images can be resized"
 translation = "seules les images peuvent être redimensionnées"
@@ -5323,6 +5415,26 @@ translation = "Trop de tentatives erronées : patientez { $seconds } secondes"
 [messages.error-tool-setting]
 source = "{ $tool }: choose off, automatic, or give a path"
 translation = "{ $tool } : choisissez désactivé, automatique, ou indiquez un chemin"
+
+[messages.error-unit-exists]
+source = "there's already a unit called { $name }"
+translation = "il existe déjà une unité nommée { $name }"
+
+[messages.error-unit-gone]
+source = "that unit no longer exists"
+translation = "cette unité n’existe plus"
+
+[messages.error-unit-main-taken]
+source = "{ $name } already has a main asset ({ $asset }): give that one another role first"
+translation = "{ $name } a déjà une ressource principale ({ $asset }) : donnez-lui d’abord un autre rôle"
+
+[messages.error-unit-needs-name]
+source = "a unit needs a name"
+translation = "une unité doit avoir un nom"
+
+[messages.error-unit-not-found]
+source = "unit { $id } not found"
+translation = "unité { $id } introuvable"
 
 [messages.error-unknown-kind]
 source = "unknown asset kind { $kind }"
@@ -6092,6 +6204,22 @@ translation = "Étiquette suggérée { $tag } conservée"
 [messages.history-tag-removed]
 source = "Took off { $tag }"
 translation = "Étiquette { $tag } retirée"
+
+[messages.history-unit-gone]
+source = "a deleted unit"
+translation = "une unité supprimée"
+
+[messages.history-unit-joined]
+source = "Added to { $unit } as { $role }"
+translation = "Ajouté à { $unit } en tant que { $role }"
+
+[messages.history-unit-left]
+source = "Taken out of { $unit } (was { $role })"
+translation = "Retiré de { $unit } (était { $role })"
+
+[messages.history-unit-role]
+source = "In { $unit }: { $from } → { $to }"
+translation = "Dans { $unit } : { $from } → { $to }"
 
 [messages.history-unreviewed]
 source = "Marked not reviewed"
@@ -7797,9 +7925,17 @@ translation = "Métal"
 source = "Paper"
 translation = "Papier"
 
+[messages.measured-material-plant]
+source = "Plants"
+translation = "Plantes"
+
 [messages.measured-material-plastic]
 source = "Plastic"
 translation = "Plastique"
+
+[messages.measured-material-produce]
+source = "Fruit and vegetables"
+translation = "Fruits et légumes"
 
 [messages.measured-material-rubber]
 source = "Rubber"
@@ -8427,6 +8563,14 @@ translation = """
 source = "Close"
 translation = "Fermer"
 
+[messages.news-download-fold-body]
+source = "In an asset’s details, the download buttons now sit at the end of the list, after everything else, and fold down to their heading. This browser remembers whether you left them folded."
+translation = "Dans les détails d’une ressource, les boutons de téléchargement sont désormais à la fin de la liste, après tout le reste, et se replient sous leur titre. Ce navigateur se souvient si vous les avez laissés repliés."
+
+[messages.news-download-fold-title]
+source = "The download buttons come last and fold away"
+translation = "Les boutons de téléchargement passent en dernier et se replient"
+
 [messages.news-experiments-body]
 source = "Settings › Experimental lists features still being worked on, each off until you turn it on in your browser. First up: far copies in the mesh explorer."
 translation = "Paramètres › Expérimental liste des fonctionnalités encore en chantier, chacune désactivée jusqu’à ce que vous l’activiez dans votre navigateur. Pour commencer : les copies lointaines dans l’explorateur de maillages."
@@ -8567,6 +8711,14 @@ translation = "Trajectoires sur les animations"
 source = "Nothing new to find right now."
 translation = "Rien de nouveau à découvrir pour l’instant."
 
+[messages.news-observations-body]
+source = "When an agent finds something out using an asset (where its pivot is, how much room it needs, that it must stand against a wall), it can write it down over MCP, and the next agent sees it with the asset. Each asset’s page lists them under “Learned while using it”."
+translation = "Quand un agent découvre quelque chose en utilisant une ressource (où est son pivot, la place qu’il lui faut, qu’elle doit être contre un mur), il peut le noter via MCP, et l’agent suivant le voit avec la ressource. La page de chaque ressource les liste sous « Appris en l’utilisant »."
+
+[messages.news-observations-title]
+source = "Agents remember what they learn"
+translation = "Les agents retiennent ce qu’ils apprennent"
+
 [messages.news-pack-cards-body]
 source = "The packs page shows each pack as a card with a big cover and a bar of what it holds, kind by kind. A pack shows its status only while it isn’t ready, and the filters fit on one row, behind Filters on a phone."
 translation = "La page des packs montre chaque pack sous forme de carte avec une grande couverture et une barre de ce qu’il contient, type par type. Un pack n’affiche son état que tant qu’il n’est pas prêt, et les filtres tiennent sur une ligne, derrière Filtres sur un téléphone."
@@ -8594,6 +8746,14 @@ translation = """
         [one] Nouveau dans Hoard
        *[other] { $count } nouveautés ici
     }"""
+
+[messages.news-placement-body]
+source = "Hoard works out a model’s footprint and the flat places that could hold smaller things (their height, usable size and the room above) for agents laying out scenes, over MCP with get_placement and on a model’s page under Placement. Agents correct it, and write down how much room a model needs, as observations."
+translation = "Hoard détermine l’emprise au sol d’un modèle et les surfaces planes qui pourraient accueillir de plus petits objets (leur hauteur, leur taille utile et la place au-dessus) pour les agents qui composent des scènes, via MCP avec get_placement et sur la page du modèle sous Placement. Les agents le corrigent, et notent la place qu’il faut à un modèle, sous forme d’observations."
+
+[messages.news-placement-title]
+source = "What a model stands on, and what stands on it"
+translation = "Sur quoi repose un modèle, et ce qui repose dessus"
 
 [messages.news-point-out]
 source = "Point out new things again"
@@ -8784,6 +8944,94 @@ Connectez Epic dans Ajout de packs → Fab. Le mode automatique télécharge l�
 [messages.news-unreal-epic-install-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
+
+[messages.observations-agree]
+source = """
+{ $count ->
+        [one] { $count } said this
+       *[other] { $count } said this
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } l’a dit
+       *[other] { $count } l’ont dit
+    }"""
+
+[messages.observations-all]
+source = """
+{ $count ->
+        [one] { $count } observation
+       *[other] All { $count } observations
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } observation
+       *[other] Les { $count } observations
+    }"""
+
+[messages.observations-disagree]
+source = """
+{ $count ->
+        [one] { $count } said otherwise
+       *[other] { $count } said otherwise
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } a dit autre chose
+       *[other] { $count } ont dit autre chose
+    }"""
+
+[messages.observations-everywhere]
+source = "everywhere"
+translation = "partout"
+
+[messages.observations-evidence]
+source = "Evidence:"
+translation = "Preuve :"
+
+[messages.observations-failed]
+source = "Couldn’t change it: { $error }"
+translation = "Impossible de le modifier : { $error }"
+
+[messages.observations-heading]
+source = "Learned while using it"
+translation = "Appris en l’utilisant"
+
+[messages.observations-load-failed]
+source = "Couldn’t load what was learned: { $error }"
+translation = "Impossible de charger ce qui a été appris : { $error }"
+
+[messages.observations-others]
+source = "also said: { $values }"
+translation = "aussi dit : { $values }"
+
+[messages.observations-promote]
+source = "Make it a field"
+translation = "En faire un champ"
+
+[messages.observations-promote-title]
+source = "Set the asset’s own “{ $key }” field to this"
+translation = "Mettre ceci dans le champ « { $key } » de la ressource"
+
+[messages.observations-promoted]
+source = "{ $key } is now { $value }"
+translation = "{ $key } vaut maintenant { $value }"
+
+[messages.observations-retract]
+source = "Retract"
+translation = "Retirer"
+
+[messages.observations-retract-title]
+source = "Take it back: it stays listed, marked retracted, and is left out of what’s known"
+translation = "Le reprendre : il reste listé, marqué comme retiré, et n’entre plus dans ce qui est connu"
+
+[messages.observations-retracted]
+source = "retracted"
+translation = "retiré"
+
+[messages.observations-what]
+source = "What agents and people found out using this asset, kept for the next one. How sure each is comes from how many said the same."
+translation = "Ce que des agents et des personnes ont découvert en utilisant cette ressource, gardé pour le suivant. La fiabilité de chaque point vient du nombre de ceux qui ont dit la même chose."
 
 [messages.pack-cover-next]
 source = "Next picture"
@@ -9659,6 +9907,10 @@ translation = "Recherches enregistrées"
 source = "Theme"
 translation = "Thème"
 
+[messages.palette-group-units]
+source = "Units"
+translation = "Unités"
+
 [messages.palette-hide-supporting]
 source = "Hide supporting files"
 translation = "Masquer les fichiers annexes"
@@ -9818,6 +10070,90 @@ translation = "apparence couleur appearance color"
 [messages.palette-title]
 source = "Command palette"
 translation = "Palette de commandes"
+
+[messages.placement-clear-above]
+source = "{ $height } clear above"
+translation = "{ $height } de dégagement au-dessus"
+
+[messages.placement-clearance]
+source = "Room needed"
+translation = "Place nécessaire"
+
+[messages.placement-contact]
+source = "places touching the floor: { $count }"
+translation = "points de contact avec le sol : { $count }"
+
+[messages.placement-corrected]
+source = "corrected"
+translation = "corrigée"
+
+[messages.placement-failed]
+source = "Couldn’t work out where it stands: { $error }"
+translation = "Impossible de déterminer comment il repose : { $error }"
+
+[messages.placement-footprint]
+source = "Footprint"
+translation = "Emprise au sol"
+
+[messages.placement-heading]
+source = "Placement"
+translation = "Placement"
+
+[messages.placement-none]
+source = "No flat place facing up."
+translation = "Aucune surface plane tournée vers le haut."
+
+[messages.placement-not-usable]
+source = "can’t hold anything"
+translation = "ne peut rien accueillir"
+
+[messages.placement-open-above]
+source = "open above"
+translation = "dégagée au-dessus"
+
+[messages.placement-pivot]
+source = "its origin is { $height } above its lowest point"
+translation = "son origine est { $height } au-dessus de son point le plus bas"
+
+[messages.placement-side-back]
+source = "back"
+translation = "derrière"
+
+[messages.placement-side-front]
+source = "front"
+translation = "devant"
+
+[messages.placement-side-left]
+source = "left"
+translation = "gauche"
+
+[messages.placement-side-right]
+source = "right"
+translation = "droite"
+
+[messages.placement-side-top]
+source = "above"
+translation = "au-dessus"
+
+[messages.placement-surface-height]
+source = "{ $height } up"
+translation = "à { $height } de haut"
+
+[messages.placement-surface-size]
+source = "{ $width } × { $depth }"
+translation = "{ $width } × { $depth }"
+
+[messages.placement-surfaces]
+source = "Surfaces that could hold things"
+translation = "Surfaces pouvant accueillir des objets"
+
+[messages.placement-what]
+source = "Where it stands and what can stand on it, worked out from its shape for agents laying out scenes. They correct it, and write down how much room it needs, as observations."
+translation = "Sur quoi il repose et ce qu’on peut poser dessus, déduit de sa forme pour les agents qui composent des scènes. Ils le corrigent, et notent la place qu’il lui faut, sous forme d’observations."
+
+[messages.placement-working]
+source = "Working it out…"
+translation = "Calcul en cours…"
 
 [messages.profiler]
 source = "Profiler"
@@ -10394,6 +10730,10 @@ translation = "Recherche des matériaux de { $pack }"
 [messages.server-job-measure]
 source = "Measuring the models in { $pack }"
 translation = "Mesure des modèles de { $pack }"
+
+[messages.server-job-placement]
+source = "Working out where models stand"
+translation = "Calcul de la position des modèles"
 
 [messages.server-job-read-files]
 source = "Reading the files of { $pack }"
@@ -14147,6 +14487,146 @@ translation = "Annuler"
 [messages.ui-yesterday]
 source = "yesterday"
 translation = "hier"
+
+[messages.unit-change-failed]
+source = "Couldn't change the unit: { $error }"
+translation = "Impossible de modifier l’unité : { $error }"
+
+[messages.unit-count]
+source = """
+{ $count ->
+        [one] { $count } asset
+       *[other] { $count } assets
+    }"""
+translation = """
+{ $count ->
+        [one] { $count } ressource
+       *[other] { $count } ressources
+    }"""
+
+[messages.unit-delete]
+source = "Delete unit"
+translation = "Supprimer l’unité"
+
+[messages.unit-delete-body]
+source = """
+{ $count ->
+        [one] Its asset stays in the library.
+       *[other] Its { $count } assets stay in the library.
+    }"""
+translation = """
+{ $count ->
+        [one] Sa ressource reste dans la bibliothèque.
+       *[other] Ses { $count } ressources restent dans la bibliothèque.
+    }"""
+
+[messages.unit-delete-title]
+source = "Delete the unit { $name }?"
+translation = "Supprimer l’unité { $name } ?"
+
+[messages.unit-deleted]
+source = "Deleted the unit { $name }"
+translation = "Unité { $name } supprimée"
+
+[messages.unit-empty]
+source = "Nothing in this unit yet. Add assets to it from their details, each with its role."
+translation = "Rien dans cette unité pour l’instant. Ajoutez-y des ressources depuis leurs détails, chacune avec son rôle."
+
+[messages.unit-load-failed]
+source = "Couldn't load the unit: { $error }"
+translation = "Impossible de charger l’unité : { $error }"
+
+[messages.unit-member-archived]
+source = "In the archive: left out of searches until it's restored"
+translation = "Dans les archives : exclu des recherches jusqu’à sa restauration"
+
+[messages.unit-member-remove]
+source = "Take { $asset } out of { $name }"
+translation = "Retirer { $asset } de { $name }"
+
+[messages.unit-member-removed]
+source = "Took { $asset } out of { $name }"
+translation = "{ $asset } retiré de { $name }"
+
+[messages.unit-rename]
+source = "Rename"
+translation = "Renommer"
+
+[messages.unit-rename-label]
+source = "Unit name"
+translation = "Nom de l’unité"
+
+[messages.unit-role-animation]
+source = "Animation"
+translation = "Animation"
+
+[messages.unit-role-extra]
+source = "Extra"
+translation = "Extra"
+
+[messages.unit-role-look]
+source = "Look"
+translation = "Aspect"
+
+[messages.unit-role-main]
+source = "Main"
+translation = "Principale"
+
+[messages.unit-role-part]
+source = "Part"
+translation = "Pièce"
+
+[messages.unit-role-rig]
+source = "Rig"
+translation = "Rig"
+
+[messages.unit-role-skin]
+source = "Skin"
+translation = "Skin"
+
+[messages.unit-role-sound]
+source = "Sound"
+translation = "Son"
+
+[messages.unit-role-variant]
+source = "Variant"
+translation = "Variante"
+
+[messages.units-add]
+source = "Add to unit"
+translation = "Ajouter à une unité"
+
+[messages.units-create]
+source = "Create"
+translation = "Créer"
+
+[messages.units-empty]
+source = "No units yet. Type a name to start one."
+translation = "Aucune unité pour l’instant. Saisissez un nom pour en commencer une."
+
+[messages.units-find-label]
+source = "Find or name a unit"
+translation = "Trouver ou nommer une unité"
+
+[messages.units-find-placeholder]
+source = "Find or name a new unit"
+translation = "Trouvez ou nommez une nouvelle unité"
+
+[messages.units-menu]
+source = "Units"
+translation = "Unités"
+
+[messages.units-role-label]
+source = "As"
+translation = "En tant que"
+
+[messages.units-skin-label]
+source = "Which skin or variant"
+translation = "Quel skin ou quelle variante"
+
+[messages.units-skin-placeholder]
+source = "Label (red, winter…)"
+translation = "Libellé (rouge, hiver…)"
 
 [messages.unreal-browser-help]
 source = "If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved."

@@ -48,6 +48,11 @@ error-selection-size = anna 1–{ $max } resurssin tunnistetta
 error-collection-needs-name = kokoelma tarvitsee nimen
 error-collection-exists = kokoelma nimeltä { $name } on jo olemassa
 error-collection-empty = kokoelma { $name } on tyhjä
+error-unit-not-found = kokonaisuutta { $id } ei löydy
+error-unit-gone = sitä kokonaisuutta ei enää ole
+error-unit-needs-name = kokonaisuus tarvitsee nimen
+error-unit-exists = kokonaisuus nimeltä { $name } on jo olemassa
+error-unit-main-taken = kokonaisuudella { $name } on jo pääresurssi ({ $asset }): anna sille ensin toinen rooli
 error-conversion-failed = muunnos muotoon { $format } epäonnistui: { $reason }
 error-max-size = max-arvon on oltava kahden potenssi väliltä 64–16384
 error-replace-ext = ext-arvon on oltava lyhyt tiedostopääte
@@ -428,6 +433,7 @@ server-job-hear = Opetellaan, miltä äänet kuulostavat
 server-job-materials = Etsitään materiaaleja: { $pack }
 server-job-read-files = Luetaan tiedostoja: { $pack }
 server-job-measure = Mitataan malleja: { $pack }
+server-job-placement = Selvitetään, miten mallit seisovat
 server-job-store-lookup = Haetaan kauppasivua
 server-maintenance-backup = Varmuuskopioi tietokanta
 server-maintenance-backup-blurb = Eheä kopio tietokannasta (paketit, tunnisteet, muistiinpanot, kokoelmat ja asetukset) sen vieressä olevaan backups-kansioon. Kirjaston tiedostot eivät ole siinä: ne eivät muutu tallentamisen jälkeen, joten mikä tahansa tiedostojen synkronointi varmuuskopioi ne.
@@ -577,6 +583,18 @@ app-collection-added =
 app-collection-add-failed = Kokoelmaan lisääminen epäonnistui: { $error }
 app-collection-removed = Kokoelmasta { $name } poistettiin { $count }
 app-collection-remove-failed = Kokoelmasta poistaminen epäonnistui: { $error }
+app-unit-added =
+    { $count ->
+        [one] Lisättiin { $count } resurssi kokonaisuuteen { $name }
+       *[other] Lisättiin { $count } resurssia kokonaisuuteen { $name }
+    }
+app-unit-removed = Poistettiin kokonaisuudesta { $name }: { $count }
+app-unit-made =
+    Luotiin kokonaisuus { $name }, jossa { $count ->
+        [one] { $count } resurssi
+       *[other] { $count } resurssia
+    }
+app-unit-show = Näytä
 app-ns-subject = Aihe
 app-ns-style = Tyyli
 app-ns-theme = Teema
@@ -677,6 +695,7 @@ app-archived-one = Arkistoitu: { $name }
 app-open-failed = Resurssin avaaminen epäonnistui: { $error }
 app-unnamed-pack = paketti
 app-unnamed-collection = kokoelma
+app-unnamed-unit = kokonaisuus
 app-unnamed-asset = resurssi
 app-home-version = Hoard { $version } – takaisin kirjastoon
 app-home = Takaisin kirjastoon
@@ -742,6 +761,8 @@ app-projects = Projektit
 app-project-synced = Synkronoitu { $when }
 app-project-synced-by = Synkronoitu { $when }, synkronoija: { $who }
 app-collections = Kokoelmat
+app-units = Kokonaisuudet
+app-units-title = Hahmot ja esineet, kukin niistä koostuvine resursseineen
 app-no-filters = Tälle haulle ei ole suodattimia.
 app-kind = Tyyppi
 app-facets-more = { $count } lisää
@@ -835,6 +856,9 @@ app-bulk-tag-add = Lisää
 app-bulk-tag-remove-title = Poista tämä tunniste jokaisesta valitusta resurssista
 app-bulk-tag-remove = Poista
 app-remove-from-collection = Poista kokoelmasta { $name }
+app-make-unit = Luo kokonaisuus valinnasta
+app-make-unit-title = Kokonaisuus, joka nimetään ensimmäisen valitun mallin mukaan ja jonka pääresurssi se on; muut lisätään lajinsa mukaan
+app-remove-from-unit = Poista kokonaisuudesta { $name }
 app-unfavorite = Poista suosikeista
 app-favorite = Suosikiksi
 app-select-all = Valitse kaikki { $count }
@@ -901,6 +925,7 @@ palette-news-keywords = uusi uutta uutiset muutokset ominaisuudet julkaisu näht
 palette-group-kinds = Tyypit
 palette-group-packs = Paketit
 palette-group-collections = Kokoelmat
+palette-group-units = Kokonaisuudet
 palette-group-projects = Projektit
 palette-group-saved = Tallennetut haut
 palette-group-assets = Resurssit
@@ -1075,6 +1100,45 @@ collections-find-label = Etsi tai luo kokoelma
 collections-find-placeholder = Etsi tai nimeä uusi kokoelma
 collections-create = Luo
 collections-empty = Ei vielä kokoelmia. Kirjoita nimi aloittaaksesi uuden.
+units-add = Lisää kokonaisuuteen
+units-menu = Kokonaisuudet
+units-role-label = Roolina
+units-skin-label = Mikä skini tai muunnelma
+units-skin-placeholder = Nimike (punainen, talvi…)
+units-find-label = Etsi tai nimeä kokonaisuus
+units-find-placeholder = Etsi tai nimeä uusi kokonaisuus
+units-create = Luo
+units-empty = Ei vielä kokonaisuuksia. Kirjoita nimi aloittaaksesi uuden.
+unit-role-main = Pääresurssi
+unit-role-look = Ulkoasu
+unit-role-rig = Rig
+unit-role-animation = Animaatio
+unit-role-part = Osa
+unit-role-skin = Skini
+unit-role-variant = Muunnelma
+unit-role-sound = Ääni
+unit-role-extra = Lisä
+unit-load-failed = Kokonaisuuden lataus epäonnistui: { $error }
+unit-change-failed = Kokonaisuuden muuttaminen epäonnistui: { $error }
+unit-member-removed = { $asset } poistettiin kokonaisuudesta { $name }
+unit-member-remove = Poista { $asset } kokonaisuudesta { $name }
+unit-member-archived = Arkistossa: ei näy hauissa ennen kuin se palautetaan
+unit-rename-label = Kokonaisuuden nimi
+unit-rename = Nimeä uudelleen
+unit-delete = Poista kokonaisuus
+unit-delete-title = Poistetaanko kokonaisuus { $name }?
+unit-delete-body =
+    { $count ->
+        [one] Sen resurssi jää kirjastoon.
+       *[other] Sen { $count } resurssia jää kirjastoon.
+    }
+unit-deleted = Kokonaisuus { $name } poistettiin
+unit-count =
+    { $count ->
+        [one] { $count } resurssi
+       *[other] { $count } resurssia
+    }
+unit-empty = Tässä kokonaisuudessa ei ole vielä mitään. Lisää siihen resursseja niiden tiedoista, kullekin oma roolinsa.
 
 ## Kansiovalitsin
 
@@ -1650,6 +1714,7 @@ asset-as-converting = Muunnetaan…
 asset-as-converting-percent = Muunnetaan… { $percent } %
 asset-as-queued = Jonossa…
 asset-download = Lataa
+asset-download-heading = Lataus
 asset-as-label = Lataa muodossa
 asset-as-toggle = Muita latausvaihtoehtoja
 asset-as-original = { $format } (alkuperäinen muoto)
@@ -1804,6 +1869,10 @@ history-tag-added = Lisätty tunniste { $tag }
 history-tag-removed = Poistettu tunniste { $tag }
 history-tag-kept = Säilytetty ehdotettu tunniste { $tag }
 history-tag-changed = Muutettu tunnistetta { $tag }
+history-unit-joined = Lisätty kokonaisuuteen { $unit } roolissa { $role }
+history-unit-left = Poistettu kokonaisuudesta { $unit } (rooli oli { $role })
+history-unit-role = Kokonaisuudessa { $unit }: { $from } → { $to }
+history-unit-gone = (poistettu)
 history-reviewed = Merkitty tarkistetuksi
 history-unreviewed = Merkitty tarkistamattomaksi
 # One change to a field. $field is its name (Name, Category, Rating…), $from and $to what it was and became.
@@ -1863,6 +1932,8 @@ measured-material-stone = Kivi
 measured-material-concrete = Betoni
 measured-material-fabric = Kangas
 measured-material-paper = Paperi
+measured-material-plant = Kasvit
+measured-material-produce = Hedelmät ja vihannekset
 measured-material-rubber = Kumi
 measured-material-leather = Nahka
 measured-weight-after-views = Lasketaan, kun mitatut näkymät on piirretty
@@ -1951,6 +2022,11 @@ asset-collections = Kokoelmat
 asset-collection-remove = Poista kokoelmasta { $name }
 asset-collection-add-another = Lisää toiseen
 asset-collection-add = Lisää kokoelmaan
+asset-units = Kokonaisuudet
+asset-unit-add = Lisää kokonaisuuteen
+asset-unit-add-another = Lisää toiseen
+asset-unit-make = Luo tästä kokonaisuus
+asset-unit-remove = Poista se kokonaisuudesta { $name }
 asset-used-in = Käytössä
 asset-used-in-title = Näytä, mitä projektissa { $name } on
 asset-used-in-synced = synkronoitu { $when }
@@ -4163,3 +4239,61 @@ news-model-fronts-title = Mallit edestä
 news-model-fronts-body = Kirjaston yläpuolella oleva painike näyttää jokaisen mallin etupuoleksi asetetulta puolelta, joten väärin päin oleva erottuu.
 news-hoardignore-title = Jätä tiedostoja paketin ulkopuolelle
 news-hoardignore-body = Lisää paketin kansioon .hoardignore-tiedosto, kirjoitettuna kuten .gitignore, niin Hoard jättää siinä luetellut tiedostot pois kirjastosta. Ne pysyvät paikallaan.
+observations-heading = Opittu käytössä
+observations-what = Mitä agentit ja ihmiset ovat saaneet selville tätä assetia käyttäessään, talletettuna seuraavalle. Kunkin varmuus perustuu siihen, kuinka moni sanoi saman.
+observations-everywhere = kaikkialla
+observations-agree =
+    { $count ->
+        [one] { $count } sanoi näin
+       *[other] { $count } sanoi näin
+    }
+observations-disagree =
+    { $count ->
+        [one] { $count } sanoi muuta
+       *[other] { $count } sanoi muuta
+    }
+observations-others = sanottu myös: { $values }
+observations-all =
+    { $count ->
+        [one] { $count } havainto
+       *[other] Kaikki { $count } havaintoa
+    }
+observations-retract = Peru
+observations-retract-title = Peru se: se jää listaan perutuksi merkittynä eikä kuulu tunnettuun
+observations-retracted = peruttu
+observations-promote = Tee siitä kenttä
+observations-promote-title = Aseta assetin oma kenttä ”{ $key }” tähän
+observations-promoted = { $key } on nyt { $value }
+observations-load-failed = Opitun lataus epäonnistui: { $error }
+observations-failed = Muutos epäonnistui: { $error }
+observations-evidence = Näyttö:
+error-observation-key = Havainto tarvitsee avaimen, esimerkiksi ”pivot” tai ”clearance_m”.
+error-observation-value = Havainto tarvitsee arvon, enintään { $most } merkkiä JSONina.
+error-observation-not-found = Tällä assetilla ei ole havaintoa { $id }.
+news-observations-title = Agentit muistavat oppimansa
+news-observations-body = Kun agentti saa assetia käyttäessään jotain selville (missä sen pivot on, kuinka paljon tilaa se vie, että sen on oltava seinää vasten), se voi kirjata sen MCP:n kautta, ja seuraava agentti näkee sen assetin kanssa. Kunkin assetin sivu näyttää ne kohdassa ”Opittu käytössä”.
+placement-heading = Sijoittelu
+placement-what = Mihin se asettuu ja mitä sen päälle voi laittaa, laskettu sen muodosta kohtauksia rakentaville agenteille. He korjaavat sitä ja kirjaavat, paljonko tilaa se tarvitsee, havaintoina.
+placement-working = Lasketaan…
+placement-failed = Ei voitu laskea, miten se asettuu: { $error }
+placement-footprint = Pohjan ala
+placement-contact = lattiakosketuksia: { $count }
+placement-pivot = sen origo on { $height } alimman kohdan yläpuolella
+placement-clearance = Tarvittava tila
+placement-side-front = edessä
+placement-side-back = takana
+placement-side-left = vasemmalla
+placement-side-right = oikealla
+placement-side-top = yläpuolella
+placement-surfaces = Pinnat, joille voi laskea tavaraa
+placement-surface-size = { $width } × { $depth }
+placement-surface-height = { $height } korkeudella
+placement-clear-above = { $height } vapaata yläpuolella
+placement-open-above = avoin yläpuolelta
+placement-not-usable = ei kanna mitään
+placement-corrected = korjattu
+placement-none = Ei tasaista ylöspäin osoittavaa kohtaa.
+news-placement-title = Mihin malli asettuu ja mitä sen päälle mahtuu
+news-placement-body = Hoard laskee mallin pohjan alan ja tasaiset kohdat, joille pienempiä esineitä voi laskea (niiden korkeuden, käyttökelpoisen koon ja tilan yläpuolella), kohtauksia rakentaville agenteille: MCP:n kautta get_placement-työkalulla ja mallin sivulla kohdassa Sijoittelu. Agentit korjaavat sitä ja kirjaavat, paljonko tilaa malli tarvitsee, havaintoina.
+news-download-fold-title = Latauspainikkeet ovat viimeisinä ja ne voi taittaa piiloon
+news-download-fold-body = Kohteen tiedoissa latauspainikkeet ovat nyt luettelon lopussa kaiken muun jälkeen, ja ne voi taittaa otsikkonsa alle. Tämä selain muistaa, jätitkö ne taitetuiksi.

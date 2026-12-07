@@ -775,7 +775,10 @@ hoard --server https://hoard.example.com unreal-worker --editor "C:/Program File
 
 It polls `GET /api/unreal/pending`, lays each pack out as a throwaway project with every package at its
 `/Game/...` path (inferring the mount when an upload lost the `Content/` folder), runs the bundled export script
-headless, uploads the FBX files (`POST /api/assets/{id}/replace`) and has the server re-analyze the pack.
+headless, uploads each FBX file as it's made (`POST /api/assets/{id}/replace`) and has the server re-analyze the pack.
+Skeletal meshes get a run of their own with rendering on, which Unreal 5.8 needs to export them; the first one can take
+several minutes while Unreal builds its shaders. If the editor crashes, what it exported is kept and it's started again
+for the rest. The file it crashed on gets one more try the other way (with rendering on, or off), then counts as failed.
 `--once` works through the queue and exits, `--keep-originals` keeps the packages, and `--dry-run` shows the
 layout without starting the editor. For an editor compiled for one project, `--project <name or .uproject>` uses that
 project's plugin choices (in the portal: Settings → Tools → Unreal Editor). `cargo xtask unreal-export <pack>/Content --editor …` still exports a local

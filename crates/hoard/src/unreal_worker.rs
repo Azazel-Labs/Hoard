@@ -4,7 +4,8 @@
 //!
 //! For each pack with waiting packages it rebuilds a throwaway project, putting every package back at the
 //! `/Game/...` path its references expect, runs the bundled export script, uploads the FBX/PNG/WAV results as
-//! replacements, and asks the server to re-analyze the pack.
+//! replacements as they're made, and asks the server to re-analyze the pack. If the editor crashes, it's started again
+//! for the rest.
 #![expect(clippy::print_stdout, reason = "the CLI worker reports its progress; the managed worker shares that output")]
 
 use std::collections::{BTreeMap, HashMap, HashSet};
@@ -14,12 +15,15 @@ use std::time::Duration;
 
 use anyhow::{Context, Result, bail};
 use hoard_core::{Asset, PendingPackage, SearchQuery};
-use serde::Deserialize;
 
 use crate::Client;
 
+mod runs;
+use runs::{End, Entry, Journal, Mode, Plan};
+
 /// The editor-side export script, shipped inside the binary.
 const EXPORT_SCRIPT: &str = include_str!("../../../tools/unreal_export.py");
+const SCRIPT_NAME: &str = "hoard_unreal_export.py";
 
 #[derive(Debug, Clone, clap::Args)]
 pub struct WorkerArgs {
@@ -193,23 +197,6 @@ impl Layout {
     }
 }
 
-#[derive(Debug, Deserialize)]
-struct Report {
-    #[serde(default)]
-    exported: Vec<ReportEntry>,
-    #[serde(default)]
-    failed: Vec<ReportEntry>,
-    #[serde(default)]
-    skipped: Vec<ReportEntry>,
-}
-
-#[derive(Debug, Deserialize)]
-struct ReportEntry {
-    package: String,
-    #[serde(default)]
-    file: Option<String>,
-}
-
 fn package_name(placed: &str) -> String {
     format!("/Game/{placed}")
 }
@@ -243,13 +230,11 @@ async fn convert_pack(client: &Client, args: &WorkerArgs, pack_id: &str, items: 
         tokio::fs::remove_dir_all(&base).await?;
     }
     let content = base.join("project/Content");
-    let out = base.join("out");
     tokio::fs::create_dir_all(&content).await?;
-    tokio::fs::create_dir_all(&out).await?;
 
     // Lay out every package we can get, so the waiting ones load with their materials, skeletons and textures.
-    let wanted: HashSet<&str> = items.iter().map(|p| p.asset_id.as_str()).collect();
-    let mut by_package: HashMap<String, String> = HashMap::new(); // package name -> asset id to replace
+    let wanted: HashMap<&str, Option<&str>> = items.iter().map(|p| (p.asset_id.as_str(), p.class.as_deref())).collect();
+    let mut by_package: BTreeMap<String, String> = BTreeMap::new(); // package name -> asset id to replace
     let mut fetched = 0usize;
     for (path, asset, is_original) in &packages {
         let placed = layout.place(path);
@@ -270,102 +255,210 @@ async fn convert_pack(client: &Client, args: &WorkerArgs, pack_id: &str, items: 
         let bytes = resp.error_for_status()?.bytes().await?;
         tokio::fs::write(&dest, &bytes).await?;
         fetched += 1;
-        if wanted.contains(asset.id.as_str()) && !is_original {
+        if wanted.contains_key(asset.id.as_str()) && !is_original {
             by_package.insert(package_name(&placed), asset.id.clone());
         }
     }
-    let only: Vec<&String> = by_package.keys().collect();
-    let only_file = base.join("only.txt");
-    let list: Vec<&str> = only.iter().map(|s| s.as_str()).collect();
-    tokio::fs::write(&only_file, list.join("\n") + "\n").await?;
-    let script = base.join("hoard_unreal_export.py");
-    tokio::fs::write(&script, EXPORT_SCRIPT).await?;
+    tokio::fs::write(base.join(SCRIPT_NAME), EXPORT_SCRIPT).await?;
     let project = base.join("project/HoardWorker.uproject");
     tokio::fs::write(&project, descriptor(&args.editor, args.project.as_deref())?.to_string()).await?;
     let mount = if layout.prefix.is_empty() { "(as uploaded)".to_owned() } else { format!("/Game/{}", layout.prefix) };
     println!("  laid out {fetched} package(s) in {} (mount {mount})", content.display());
     if args.dry_run {
-        for p in &only {
+        for p in by_package.keys() {
             println!("  would export {p}");
         }
         return Ok(());
     }
 
-    let mut cmd = tokio::process::Command::new(&args.editor);
-    cmd.arg(&project)
-        .args(["-run=pythonscript", "-unattended", "-nosplash", "-nop4", "-NullRHI", "-stdout"])
-        // Script arguments go through the environment: paths with spaces survive Unreal's command-line parsing.
-        .env("HOARD_EXPORT_ROOT", "/Game")
-        .env("HOARD_EXPORT_OUT", &out)
-        .env("HOARD_EXPORT_ONLY", &only_file)
-        .stdin(Stdio::null())
-        .kill_on_drop(true);
-    script_arg(&mut cmd, &script);
-    let started = std::time::Instant::now();
-    let output = tokio::time::timeout(Duration::from_secs(args.timeout), cmd.output())
-        .await
-        .context("Unreal Editor timed out")?
-        .with_context(|| format!("couldn't start {}", args.editor.display()))?;
-    let report_path = out.join("hoard-export.json");
-    if !report_path.is_file() {
-        let tail: Vec<String> =
-            String::from_utf8_lossy(&output.stdout).lines().rev().take(15).map(str::to_owned).collect();
-        bail!(
-            "the editor exited with {} and wrote no report; last lines:\n{}",
-            output.status,
-            tail.into_iter().rev().collect::<Vec<_>>().join("\n")
-        );
-    }
-    let report: Report = serde_json::from_slice(&tokio::fs::read(&report_path).await?)?;
-    println!("  editor finished in {:.0}s", started.elapsed().as_secs_f32());
+    let mut plan = Plan::new(by_package.iter().map(|(p, id)| (p.as_str(), wanted.get(id.as_str()).copied().flatten())));
+    let mut export = Export {
+        client,
+        args,
+        base: &base,
+        out: base.join("out"),
+        runs: 0,
+        by_package: &by_package,
+        uploaded: 0,
+        failed: Vec::new(),
+    };
+    let ran = export.run_all(&mut plan).await;
+    // Whatever stopped it, what was found out stands.
+    export.report(pack_id).await?;
+    println!("  uploaded {}, failed {}", export.uploaded, export.failed.len());
+    ran?;
+    tokio::fs::remove_dir_all(&base).await.ok();
+    Ok(())
+}
 
-    let converter = converter(&args.editor, args.project.as_deref());
-    let mut uploaded = 0usize;
-    for e in &report.exported {
-        let (Some(id), Some(file)) = (by_package.get(&e.package), &e.file) else { continue };
-        let local = out.join(file);
+/// A pack's exports, over as many runs of the editor as they take.
+struct Export<'a> {
+    client: &'a Client,
+    args: &'a WorkerArgs,
+    /// Where the project is laid out.
+    base: &'a Path,
+    /// Where this run's exports go. Each run has its own: an editor stopped a moment ago may still hold its files.
+    out: PathBuf,
+    runs: usize,
+    /// Package name -> asset ID to replace.
+    by_package: &'a BTreeMap<String, String>,
+    uploaded: usize,
+    /// Asset IDs.
+    failed: Vec<String>,
+}
+
+/// What a run of the editor did.
+struct Ran {
+    end: End,
+    answered: HashSet<String>,
+    /// The package it was exporting when it ended.
+    on: Option<String>,
+    /// The last of the editor's output.
+    tail: String,
+}
+
+impl Export<'_> {
+    async fn run_all(&mut self, plan: &mut Plan) -> Result<()> {
+        let mut tail = String::new();
+        while let Some((mode, packages)) = plan.next() {
+            let started = std::time::Instant::now();
+            let ran = self.run_editor(mode, &packages).await?;
+            let how = match ran.end {
+                End::Finished => "finished",
+                End::Crashed => "crashed",
+                End::TimedOut => "ran out of time",
+            };
+            println!("  editor {how} in {:.0}s", started.elapsed().as_secs_f32());
+            if ran.end != End::Finished {
+                match &ran.on {
+                    Some(package) => eprintln!("  it was exporting {package}"),
+                    None => tail = ran.tail,
+                }
+            }
+            if let Some(package) = plan.ran(mode, ran.end, &ran.answered, ran.on.as_deref()) {
+                self.fail(&package);
+            }
+        }
+        if plan.stuck > 0 {
+            bail!("the editor didn't get to {} package(s); its last lines:\n{tail}", plan.stuck);
+        }
+        Ok(())
+    }
+
+    /// Run the editor on some packages, uploading each export as soon as it's made.
+    async fn run_editor(&mut self, mode: Mode, packages: &[String]) -> Result<Ran> {
+        self.runs += 1;
+        self.out = self.base.join(format!("out-{}", self.runs));
+        tokio::fs::create_dir_all(&self.out).await?;
+        let report = self.out.join("hoard-export.json");
+        let only = self.base.join("only.txt");
+        tokio::fs::write(&only, packages.join("\n") + "\n").await?;
+        let mut cmd = tokio::process::Command::new(&self.args.editor);
+        cmd.arg(self.base.join("project/HoardWorker.uproject"))
+            .args(["-run=pythonscript", "-unattended", "-nosplash", "-nop4", "-stdout"])
+            .args(mode.flags())
+            // Script arguments go through the environment: paths with spaces survive Unreal's command-line parsing.
+            .env("HOARD_EXPORT_ROOT", "/Game")
+            .env("HOARD_EXPORT_OUT", &self.out)
+            .env("HOARD_EXPORT_ONLY", &only)
+            .stdin(Stdio::null())
+            .kill_on_drop(true);
+        script_arg(&mut cmd, &self.base.join(SCRIPT_NAME));
+
+        let mut journal = Journal::new(self.out.join("hoard-journal.jsonl"));
+        let mut ran = Ran { end: End::TimedOut, answered: HashSet::new(), on: None, tail: String::new() };
+        {
+            let deadline = tokio::time::sleep(Duration::from_secs(self.args.timeout));
+            let editor = cmd.output();
+            tokio::pin!(deadline, editor);
+            loop {
+                tokio::select! {
+                    output = &mut editor => {
+                        let output = output.with_context(|| format!("couldn't start {}", self.args.editor.display()))?;
+                        // Its exit code says little: it's often 1 after a good run.
+                        ran.end = if report.is_file() { End::Finished } else { End::Crashed };
+                        let text = String::from_utf8_lossy(&output.stdout);
+                        let last: Vec<&str> = text.lines().rev().take(15).collect();
+                        ran.tail = last.into_iter().rev().collect::<Vec<_>>().join("\n");
+                        break;
+                    }
+                    () = &mut deadline => break,
+                    () = tokio::time::sleep(Duration::from_secs(2)) => self.take_in(mode, journal.news()?, &mut ran).await,
+                }
+            }
+        }
+        self.take_in(mode, journal.news()?, &mut ran).await;
+        Ok(ran)
+    }
+
+    async fn take_in(&mut self, mode: Mode, news: Vec<Entry>, ran: &mut Ran) {
+        for entry in news {
+            let package = match entry {
+                Entry::Started { package } => {
+                    ran.on = Some(package);
+                    continue;
+                }
+                Entry::Exported { package, file } => {
+                    if let Err(error) = self.upload(mode, &package, &file).await {
+                        eprintln!("  {package}: {error:#}"); // it stays waiting, for the next sweep
+                    }
+                    package
+                }
+                Entry::Failed { package } | Entry::Skipped { package } => {
+                    self.fail(&package);
+                    package
+                }
+            };
+            ran.on = None;
+            ran.answered.insert(package);
+        }
+    }
+
+    async fn upload(&mut self, mode: Mode, package: &str, file: &str) -> Result<()> {
+        let Some(id) = self.by_package.get(package) else { return Ok(()) };
+        let local = self.out.join(file);
         let ext = file.rsplit_once('.').map_or("bin", |(_, x)| x).to_ascii_lowercase();
         let bytes = tokio::fs::read(&local).await.with_context(|| format!("read {}", local.display()))?;
-        let req = client
+        let converter = converter(&self.args.editor, self.args.project.as_deref(), mode);
+        let req = self
+            .client
             .http
-            .post(client.url(&format!("/api/assets/{id}/replace")))
+            .post(self.client.url(&format!("/api/assets/{id}/replace")))
             .query(&[
                 ("ext", ext.as_str()),
                 ("method", "editor"),
-                ("keep_original", if args.keep_originals { "1" } else { "0" }),
+                ("keep_original", if self.args.keep_originals { "1" } else { "0" }),
                 ("notes", "exported by Unreal Editor"),
                 ("converter", converter.as_str()),
             ])
             .body(bytes);
-        match client.auth(req).send().await {
-            Ok(r) if r.status().is_success() || r.status() == reqwest::StatusCode::CONFLICT => {
-                uploaded += 1;
-                println!("  {} -> .{ext}", e.package);
-            }
-            Ok(r) => eprintln!("  {}: server returned {}", e.package, r.status()),
-            Err(err) => eprintln!("  {}: {err}", e.package),
+        let status = self.client.auth(req).send().await?.status();
+        if !status.is_success() && status != reqwest::StatusCode::CONFLICT {
+            bail!("server returned {status}");
         }
+        self.uploaded += 1;
+        println!("  {package} -> .{ext}");
+        Ok(())
     }
-    for e in &report.failed {
-        eprintln!("  {}: the editor couldn't export it", e.package);
+
+    fn fail(&mut self, package: &str) {
+        eprintln!("  {package}: the editor couldn't export it");
+        self.failed.extend(self.by_package.get(package).cloned());
     }
-    let failed: Vec<&String> =
-        report.failed.iter().chain(&report.skipped).filter_map(|entry| by_package.get(&entry.package)).collect();
-    if !failed.is_empty() {
-        let response = client
-            .auth(client.http.post(client.url(&format!("/api/packs/{pack_id}/unreal/report"))))
-            .json(&serde_json::json!({ "failed": failed }))
-            .send()
-            .await?;
-        response.error_for_status()?;
-    } else if uploaded > 0 {
-        let r =
-            client.auth(client.http.post(client.url(&format!("/api/packs/{pack_id}/unreal/finish")))).send().await?;
-        r.error_for_status()?;
+
+    /// Tell the server what couldn't be exported, and to read what was.
+    async fn report(&self, pack_id: &str) -> Result<()> {
+        let url = |what: &str| self.client.url(&format!("/api/packs/{pack_id}/unreal/{what}"));
+        let request = if !self.failed.is_empty() {
+            self.client.http.post(url("report")).json(&serde_json::json!({ "failed": self.failed }))
+        } else if self.uploaded > 0 {
+            self.client.http.post(url("finish"))
+        } else {
+            return Ok(());
+        };
+        self.client.auth(request).send().await?.error_for_status()?;
+        Ok(())
     }
-    println!("  uploaded {uploaded}, failed {}", report.failed.len());
-    tokio::fs::remove_dir_all(&base).await.ok();
-    Ok(())
 }
 
 /// The `.uproject` that `project` names: a path to one, or the name of a project beside the engine (in the engine's
@@ -431,7 +524,7 @@ pub fn descriptor(editor: &Path, project: Option<&str>) -> Result<serde_json::Va
 }
 
 /// The cache may be named "latest": retain the actual engine version in permanent provenance.
-fn converter(editor: &Path, project: Option<&str>) -> String {
+fn converter(editor: &Path, project: Option<&str>, mode: Mode) -> String {
     let engine_version = editor
         .ancestors()
         .find(|p| p.file_name().is_some_and(|n| n == "Engine"))
@@ -448,9 +541,10 @@ fn converter(editor: &Path, project: Option<&str>) -> String {
         .unwrap_or_else(|| "unknown".into());
     let plugins = project.map_or_default(|p| format!(", with the plugins of {}", p.trim().trim_matches('"')));
     format!(
-        "hoard unreal-worker {}: Unreal Engine {engine_version}; exported by {}{plugins}",
+        "hoard unreal-worker {}: Unreal Engine {engine_version}; exported by {}{plugins}{}",
         env!("CARGO_PKG_VERSION"),
-        editor.display()
+        editor.display(),
+        if mode == Mode::Rendering { ", with rendering on" } else { "" }
     )
 }
 
@@ -556,7 +650,7 @@ mod tests {
         }
         let plain = descriptor(&editor, None).unwrap();
         assert_eq!(plain["Plugins"], serde_json::json!([{ "Name": "PythonScriptPlugin", "Enabled": true }]));
-        assert!(converter(&editor, Some("Kart")).ends_with(", with the plugins of Kart"));
+        assert!(converter(&editor, Some("Kart"), Mode::Plain).ends_with(", with the plugins of Kart"));
     }
 
     #[test]

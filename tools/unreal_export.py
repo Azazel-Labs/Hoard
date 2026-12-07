@@ -9,6 +9,11 @@ or let `cargo xtask unreal-export` set up a throwaway project around a pack's Co
 `hoard unreal-worker` uses it too, with `--only` listing the packages a Hoard server is waiting on.
 The output mirrors the content tree (/Game/ForestKit/Meshes/SM_Rock -> <out>/Meshes/SM_Rock.fbx) and includes
 `hoard-export.json` listing what was exported, skipped or failed. Drop the folder into Hoard as a pack.
+`hoard-journal.jsonl` says the same a line at a time as it happens, so it survives the editor crashing: the last
+package started but not answered is the one it crashed on.
+
+Unreal 5.8 can't export skeletal meshes with -NullRHI (it crashes); give it `-AllowCommandletRendering
+-RenderOffscreen` instead for those.
 
 Needs the Python Editor Script Plugin (on by default in recent engines). Hoard reads .uasset files without Unreal,
 but only Unreal can turn its mesh and animation data back into FBX.
@@ -64,6 +69,25 @@ def export_one(obj, filename, ext):
     return unreal.Exporter.run_asset_export_task(task) and os.path.isfile(filename)
 
 
+class Report:
+    """What became of each package: kept for the report, and written to the journal at once."""
+
+    def __init__(self, root, journal):
+        self.lists = {"root": root, "exported": [], "skipped": [], "failed": []}
+        self.journal = journal
+
+    def started(self, package):
+        self.write("started", {"package": package})
+
+    def add(self, event, **entry):
+        self.lists[event].append(entry)
+        self.write(event, entry)
+
+    def write(self, event, entry):
+        self.journal.write(json.dumps({"event": event, **entry}) + "\n")
+        self.journal.flush()
+
+
 def main(argv):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--root", default=os.environ.get("HOARD_EXPORT_ROOT", "/Game"))
@@ -83,24 +107,39 @@ def main(argv):
     wanted = None
     if args.only:
         with open(args.only, encoding="utf-8") as f:
-            wanted = {line.strip() for line in f if line.strip()}
-        assets = [a for a in assets if str(a.package_name) in wanted]
-    report = {"root": root, "exported": [], "skipped": [], "failed": []}
+            wanted = {line.strip(): i for i, line in enumerate(f) if line.strip()}
+        # In the order they're listed.
+        assets = sorted((a for a in assets if str(a.package_name) in wanted), key=lambda a: wanted[str(a.package_name)])
     unreal.log(f"hoard: {len(assets)} assets under {root}")
+    with open(os.path.join(out, "hoard-journal.jsonl"), "w", encoding="utf-8") as journal:
+        report = Report(root, journal)
+        export_all(assets, root, out, report)
+        seen = {str(data.package_name) for data in assets}
+        for package in sorted(set(wanted or ()) - seen):
+            report.add("failed", package=package, reason="not found by Unreal Editor")
 
+    lists = report.lists
+    with open(os.path.join(out, "hoard-export.json"), "w", encoding="utf-8") as f:
+        json.dump(lists, f, indent=2)
+    unreal.log(f"hoard: exported {len(lists['exported'])}, skipped {len(lists['skipped'])}, "
+               f"failed {len(lists['failed'])} -> {out}")
+
+
+def export_all(assets, root, out, report):
     for data in assets:
         cls = asset_class(data)
         package = str(data.package_name)
         rel = package[len(root):].lstrip("/") if package.startswith(root) else package.lstrip("/")
         types = EXPORTS.get(cls)
         if not types:
-            report["skipped"].append({"package": package, "class": cls})
+            report.add("skipped", **{"package": package, "class": cls})
             continue
+        report.started(package)
         try:
             obj = data.get_asset()
         except Exception as e:
             unreal.log_warning(f"hoard: {package} could not load: {e}")
-            report["failed"].append({"package": package, "class": cls})
+            report.add("failed", **{"package": package, "class": cls})
             continue
         done = None
         for ext in types:
@@ -113,19 +152,9 @@ def main(argv):
             except Exception as e:  # keep going: one broken asset shouldn't stop the batch
                 unreal.log_warning(f"hoard: {package} as .{ext}: {e}")
         if done:
-            report["exported"].append({"package": package, "class": cls, "file": os.path.relpath(done, out)})
+            report.add("exported", **{"package": package, "class": cls, "file": os.path.relpath(done, out)})
         else:
-            report["failed"].append({"package": package, "class": cls})
-
-    if wanted is not None:
-        seen = {str(data.package_name) for data in assets}
-        for package in sorted(wanted - seen):
-            report["failed"].append({"package": package, "reason": "not found by Unreal Editor"})
-
-    with open(os.path.join(out, "hoard-export.json"), "w", encoding="utf-8") as f:
-        json.dump(report, f, indent=2)
-    unreal.log(f"hoard: exported {len(report['exported'])}, skipped {len(report['skipped'])}, "
-               f"failed {len(report['failed'])} -> {out}")
+            report.add("failed", **{"package": package, "class": cls})
 
 
 if __name__ == "__main__":

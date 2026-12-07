@@ -7780,21 +7780,17 @@ translation = "Da"
 source = "Metal"
 translation = "Kim loại"
 
+[messages.measured-material-organic]
+source = "Organic matter"
+translation = "Chất hữu cơ"
+
 [messages.measured-material-paper]
 source = "Paper"
 translation = "Giấy"
 
-[messages.measured-material-plant]
-source = "Plants"
-translation = "Cây cối"
-
 [messages.measured-material-plastic]
 source = "Plastic"
 translation = "Nhựa"
-
-[messages.measured-material-produce]
-source = "Fruit and vegetables"
-translation = "Rau củ quả"
 
 [messages.measured-material-rubber]
 source = "Rubber"

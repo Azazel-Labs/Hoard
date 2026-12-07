@@ -144,3 +144,25 @@ fn knows_a_name_nobody_typed() {
     assert!(!name_is_automatic("Market stall table", &s, Some("xeokah0")));
     assert!(!name_is_automatic("Historic stand", &s, None));
 }
+
+#[test]
+fn reads_what_a_fab_license_allows() {
+    let sample = include_str!("../../formats/samples/fab/fab.json");
+    let with = |from: &str, to: &str| {
+        assert!(sample.contains(from), "{from}");
+        read("Pack/fab.json", &sample.replace(from, to)).unwrap()
+    };
+    for (says, limited) in [("yes", true), ("likely", true), ("no", false), ("unknown", false)] {
+        let s = with(r#""unrealEngineOnly": "no""#, &format!(r#""unrealEngineOnly": "{says}""#));
+        assert_eq!(s.file_tags.contains(&"unreal-only".to_owned()), limited, "{says}");
+    }
+    let license = |l: &str| with(r#""type": "Fab Standard License""#, &format!(r#""type": "{l}""#)).license;
+    assert_eq!(license("Creative Commons").as_deref(), Some("CC BY 4.0"));
+    assert_eq!(license("unknown"), None);
+    assert_eq!(license("UE Marketplace License").as_deref(), Some("UE Marketplace License"));
+    // A long list of keywords doesn't push out what the license says.
+    let many = (0..40).map(|n| format!(r#""word{n}", "#)).collect::<Vec<_>>().concat();
+    let s = with(r#""tags": ["#, &format!(r#""tags": [{many}"#));
+    assert!(s.tags.len() == MAX_TAGS && s.tags.contains(&"no-ai-training".to_owned()), "{:?}", s.tags);
+    assert!(name_is_automatic("Pickaxes [8f4e6f03]", &s, None) && !name_is_automatic("Pickaxes [8f4e]", &s, None));
+}

@@ -423,6 +423,8 @@ export interface Settings {
   blender: ToolSetting
   unreal: ToolSetting
   unreal_image: OptionSetting<string>
+  /** The project an installed editor was built for (its .uproject, or its name beside the engine); empty: none. */
+  unreal_project: OptionSetting<string>
   /** Who Epic's private Unreal Editor images are downloaded as; the token itself is never sent back. */
   unreal_github: { user: string; has_token: boolean; from_server: boolean; /** "Sign in with GitHub" can be offered. */ device: boolean }
   ffmpeg: ToolSetting
@@ -443,6 +445,8 @@ export interface Settings {
   }
   options: {
     workers: OptionSetting<number>
+    /** Unreal conversions at once, out of the workers: each takes far more memory and scratch space. */
+    unreal_workers: OptionSetting<number>
     max_upload_mb: OptionSetting<number>
     max_expand_mb: OptionSetting<number>
     render: OptionSetting<boolean>
@@ -505,8 +509,12 @@ export interface StoreFileRead {
   seller: string | null
   license: string | null
   url: string | null
+  /** The listing's description, as plain text. */
+  text: string | null
   asset_type: string | null
   tags: string[]
+  /** The tags that go on each file too, not only on the pack. */
+  file_tags: string[]
   origin: string | null
   dims: [string, string][]
   size: string | null
@@ -598,6 +606,7 @@ export interface SettingsPatch {
   blender?: string | null
   unreal?: string | null
   unreal_image?: string | null
+  unreal_project?: string | null
   ghcr_user?: string | null
   ghcr_token?: string | null
   ffmpeg?: string | null
@@ -609,6 +618,7 @@ export interface SettingsPatch {
   llm_chatgpt?: boolean | null
   llm_batch?: number | null
   workers?: number | null
+  unreal_workers?: number | null
   max_upload_mb?: number | null
   max_expand_mb?: number | null
   render?: boolean | null

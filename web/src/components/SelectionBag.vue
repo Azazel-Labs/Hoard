@@ -2,9 +2,10 @@
 import { computed } from 'vue'
 import { thumbUrl, type Asset, type AssetKind } from '../api'
 import { humanBytes } from '../format'
-import { KIND_LABEL } from '../kinds'
+import { KIND_LABEL, kindColor } from '../kinds'
 import KindGlyph from './KindGlyph.vue'
 import { formatNumber, t } from '../i18n'
+import { assetBytes } from '../songs'
 
 // What's selected, in the panel's place: how many, how big, and ways to download them all.
 const props = defineProps<{
@@ -25,7 +26,7 @@ const emit = defineEmits<{ remove: [string]; clear: []; credits: [] }>()
 /** The list stops here; the rest are counted. */
 const SHOWN = 200
 
-const size = computed(() => props.assets.reduce((n, a) => n + a.size, 0))
+const size = computed(() => assetBytes(...props.assets))
 const kinds = computed(() => {
   const by = new Map<AssetKind, number>()
   for (const a of props.assets) by.set(a.kind, (by.get(a.kind) ?? 0) + 1)
@@ -68,13 +69,13 @@ const shown = computed(() => props.assets.slice(-SHOWN).reverse())
     </section>
 
     <ul class="items">
-      <li v-for="a in shown" :key="a.id" :style="{ '--kind': `var(--k-${a.kind})` }">
+      <li v-for="a in shown" :key="a.id" :style="{ '--kind': kindColor(a) }">
         <span class="thumb">
           <img v-if="a.has_thumb" :src="thumbUrl(a)" alt="" loading="lazy" />
           <KindGlyph v-else :kind="a.kind" :size="20" />
         </span>
         <span class="name" :title="a.name">{{ a.name }}</span>
-        <span class="meta mono">{{ humanBytes(a.size) }}</span>
+        <span class="meta mono">{{ humanBytes(assetBytes(a)) }}</span>
         <button type="button" class="btn ghost icon" :aria-label="t('bag-remove', { name: a.name })" @click="emit('remove', a.id)">
           <svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
         </button>

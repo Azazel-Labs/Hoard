@@ -1,0 +1,23 @@
+{
+ "title": "Pickaxe Mining Sounds",
+ "fabUrl": "https://www.fab.com/listings/11111111-2222-4333-8444-555555555555",
+ "fabId": "8f4e6f03aaaabbbbccccddddeeeeffff",
+ "listingId": "11111111-2222-4333-8444-555555555555",
+ "listingType": "Audio",
+ "seller": "Example Studio",
+ "categories": [{ "id": "1", "name": "Sound Effects" }],
+ "description": "<p>50 sounds of <strong>pickaxes</strong> &amp; debris.</p><p></p><ul><li><p>Basic</p></li><li><p>Crystal</p></li></ul>",
+ "images": [{ "type": "Featured", "url": "https://media.fab.com/example.jpg" }],
+ "downloads": [{ "format": "unreal-engine", "folder": "UE_5.4", "engineVersion": "5.4" }],
+ "account": "someone",
+ "license": {
+  "type": "Fab Standard License",
+  "termsUrl": "https://www.fab.com/eula",
+  "unrealEngineOnly": "no",
+  "aiTrainingForbidden": true,
+  "aiGenerated": false,
+  "mature": false
+ },
+ "tags": ["Mining", "Fantasy", "SoundEffect"],
+ "changelog": [{ "date": "2024-10-11", "notes": "Initial release" }]
+}

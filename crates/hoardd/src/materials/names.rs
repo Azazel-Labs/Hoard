@@ -64,7 +64,7 @@ impl Role {
     }
 
     /// Roles that say the same thing count once toward "two kinds of map" (GL and DX normals are one).
-    fn family(self) -> Self {
+    pub(super) fn family(self) -> Self {
         if self == Role::NormalDx { Role::Normal } else { self }
     }
 }
@@ -257,6 +257,8 @@ pub(crate) struct MapName {
     pub(crate) weak: bool,
     /// A resolution in the name (`8K`).
     pub(crate) resolution: Option<String>,
+    /// The name says which way a normal map's green points (`NormalGL`).
+    pub(crate) says_way: bool,
 }
 
 /// Does `words` (space-separated) end exactly at `end` in `toks`? Returns where it starts.
@@ -324,7 +326,8 @@ pub(crate) fn parse_map(stem: &str) -> Option<MapName> {
         } else {
             role
         };
-    Some(MapName { base, key, role, weak, resolution })
+    let says_way = flip.is_some() || matches!(toks[start].text.as_str(), "normalgl" | "normaldx");
+    Some(MapName { base, key, role, weak, resolution, says_way })
 }
 
 /// A folder as a grouping key: segments that carry a resolution (`2K`, `Bricks059_2K-JPG`) lose it, so the same set
@@ -351,6 +354,9 @@ pub(crate) struct Candidate<'a> {
     /// What the store's JSON beside it says it is, and the asset it's part of (its id), to group by when the file
     /// name doesn't say.
     pub(crate) listed: Option<(Role, &'a str)>,
+    /// Which way Unreal reads it as a normal map, when it came from Unreal: [`Role::NormalDx`], or [`Role::Normal`]
+    /// when the engine turns its green over first.
+    pub(crate) unreal_normal: Option<Role>,
 }
 
 /// A store's word for a kind of map (`albedo`, `displacement`, `ambient occlusion`) as a role.
@@ -425,9 +431,15 @@ pub(crate) fn find(textures: &[Candidate<'_>]) -> Vec<Found> {
             (Some(name), Some((role, _))) => MapName { role, weak: false, ..name },
             (Some(name), None) => name,
             (None, Some((role, asset))) => {
-                MapName { base: asset.to_owned(), key: asset.to_lowercase(), role, weak: false, resolution: None }
+                let (base, key) = (asset.to_owned(), asset.to_lowercase());
+                MapName { base, key, role, weak: false, resolution: None, says_way: false }
             }
             (None, None) => continue,
+        };
+        // Unreal's own setting beats a guess, but not a name that says it outright.
+        let name = match c.unreal_normal {
+            Some(way) if name.role.family() == Role::Normal && !name.says_way => MapName { role: way, ..name },
+            _ => name,
         };
         groups.entry((dir_key(dir_of(c.path)), name.key.clone())).or_default().push(Member { idx, name });
     }
@@ -488,15 +500,32 @@ mod tests {
         assert_eq!(role_of_word("fuzz"), None);
         // Named so nothing could tell, listed by the JSON beside them.
         let c = [
-            Candidate { path: "S/sbkpa_4K_a.jpg", size_px: None, listed: Some((Role::BaseColor, "sbkpa")) },
-            Candidate { path: "S/sbkpa_4K_b.jpg", size_px: None, listed: Some((Role::Normal, "sbkpa")) },
+            candidate("S/sbkpa_4K_a.jpg", Some((Role::BaseColor, "sbkpa"))),
+            candidate("S/sbkpa_4K_b.jpg", Some((Role::Normal, "sbkpa"))),
             // The list beats a name that says otherwise.
-            Candidate { path: "S/sbkpa_4K_Bump.jpg", size_px: None, listed: Some((Role::Height, "sbkpa")) },
+            candidate("S/sbkpa_4K_Bump.jpg", Some((Role::Height, "sbkpa"))),
         ];
         let found = find(&c);
         assert_eq!(found.len(), 1, "{found:?}");
         let roles: Vec<Role> = found[0].maps.iter().map(|(_, r, _)| *r).collect();
         assert_eq!(roles, [Role::BaseColor, Role::Normal, Role::Height]);
+    }
+
+    fn candidate<'a>(path: &'a str, listed: Option<(Role, &'a str)>) -> Candidate<'a> {
+        Candidate { path, size_px: None, listed, unreal_normal: None }
+    }
+
+    #[test]
+    fn unreal_says_which_way_a_normal_map_points() {
+        let normal = |file: &str, unreal_normal| {
+            let c = [candidate("T_Rock_BaseColor.png", None), Candidate { unreal_normal, ..candidate(file, None) }];
+            find(&c)[0].maps[1].1
+        };
+        assert_eq!(normal("T_Rock_Normal.png", None), Role::Normal);
+        assert_eq!(normal("T_Rock_Normal.png", Some(Role::NormalDx)), Role::NormalDx);
+        // Its green is turned over on the way in, whatever `T_…_N` usually means.
+        assert_eq!(normal("T_Rock_N.png", Some(Role::Normal)), Role::Normal);
+        assert_eq!(normal("T_Rock_Normal_GL.png", Some(Role::NormalDx)), Role::Normal);
     }
 
     fn role(stem: &str) -> Option<(String, Role, Option<String>)> {
@@ -574,7 +603,7 @@ mod tests {
     }
 
     fn found(paths: &[&str]) -> Vec<Found> {
-        let c: Vec<Candidate<'_>> = paths.iter().map(|p| Candidate { path: p, size_px: None, listed: None }).collect();
+        let c: Vec<Candidate<'_>> = paths.iter().map(|p| candidate(p, None)).collect();
         find(&c)
     }
 

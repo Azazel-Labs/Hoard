@@ -113,6 +113,7 @@ pub(super) async fn report(State(state): State<AppState>) -> ApiResult<Json<Valu
         ("Moving thumbnails", if now.motion_thumbs { format!("on, {} fps", now.motion_fps) } else { "off".into() }),
         ("Guest browsing", on(now.guest_browsing).into()),
         ("Workers", now.workers.to_string()),
+        ("Unreal workers", now.unreal_workers.to_string()),
     ];
     Ok(Json(json!({
         "version": hoard_core::VERSION,

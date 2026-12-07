@@ -6,18 +6,21 @@ use anyhow::Result;
 use hoard_core::{AssetKind, TagSource};
 use rusqlite::{OptionalExtension as _, params, params_from_iter};
 
-use super::{MAP_ORDER, MAX_SIDECARS, SIDECAR_BYTES, Sidecar, lod_of, map_words, name_is_automatic, path_filter, read};
-use crate::tagger;
-use crate::{AppState, db};
+use super::{
+    MAP_ORDER, MAX_SIDECARS, SIDECAR_BYTES, Sidecar, lead, lod_of, map_words, name_is_automatic, names_id, path_filter,
+    read,
+};
+use crate::{AppState, context, db, tagger, uploads};
 
-/// The store files in a pack (small files any format reads).
+/// The store files in a pack (small files any format reads), the ones for the whole of it first.
 pub(crate) async fn pack_sidecars(state: &AppState, pack_id: &str) -> Result<Vec<Sidecar>> {
     let pid = pack_id.to_owned();
     let files = db::call(&state.pool, move |c| {
         let (filter, patterns) = path_filter();
         let mut stmt = c.prepare(&format!(
             "SELECT a.path, a.blob_hash FROM assets a JOIN blobs b ON b.hash = a.blob_hash
-             WHERE a.pack_id = ? AND b.size <= ? AND {filter} ORDER BY a.path LIMIT ?"
+             WHERE a.pack_id = ? AND b.size <= ? AND {filter}
+             ORDER BY length(a.path) - length(replace(a.path, '/', '')), a.path LIMIT ?"
         ))?;
         let mut args: Vec<rusqlite::types::Value> = vec![pid.into(), SIDECAR_BYTES.into()];
         args.extend(patterns.into_iter().map(Into::into));
@@ -49,7 +52,7 @@ pub(crate) struct Applied {
 
 /// Name, tag and describe a pack from its store files. The name changes only when nobody typed it (`auto_name`, or
 /// see [`name_is_automatic`]; `folder` is the upload's folder name). Tags go on the pack and on the files each
-/// JSON describes; the description is written only where the pack has none.
+/// JSON describes (a whole pack's keywords on the pack alone); the description is written only where the pack has none.
 pub(crate) async fn apply(state: &AppState, pack_id: &str, auto_name: bool, folder: Option<String>) -> Result<Applied> {
     let sidecars = pack_sidecars(state, pack_id).await?;
     let pid = pack_id.to_owned();
@@ -120,8 +123,9 @@ fn write(
         let words: Vec<&str> = maps.iter().map(|m| map_words(m)).collect();
         descriptions.push(s.describe(&words));
         let tags: Vec<String> = s.all_tags().into_iter().map(&alias).collect::<rusqlite::Result<_>>()?;
+        let on_files: Vec<String> = s.all_file_tags().into_iter().map(&alias).collect::<rusqlite::Result<_>>()?;
         for (asset, _, kind) in &mine {
-            for t in &tags {
+            for t in &on_files {
                 // A color is the model's, not its normal map's.
                 if t.starts_with("color:") && kind != AssetKind::Model.as_str() {
                     continue;
@@ -168,42 +172,19 @@ fn write(
         }
     }
 
-    let titles: BTreeSet<&str> = sidecars.iter().map(|s| s.title.as_str()).collect();
     let mut applied = Applied { files: sidecars.len(), ..Applied::default() };
-    if let [only] = sidecars
-        && titles.len() == 1
-        && name != only.title
-        && (auto_name || name_is_automatic(&name, only, folder))
+    let lead = lead(sidecars);
+    if let Some(s) = lead
+        && name != s.title
+        && (auto_name || name_is_automatic(&name, s, folder))
     {
-        applied.renamed = Some(only.title.clone());
+        applied.renamed = Some(s.title.clone());
+        if s.id.as_deref().is_some_and(|id| names_id(&name, id)) {
+            uploads::known_as(&tx, pack_id, &name)?;
+        }
     }
-    let new_description = if let [one] = descriptions.as_slice() {
-        one.clone()
-    } else {
-        let names: Vec<&str> = titles.iter().copied().collect();
-        let shown = names.iter().take(4).copied().collect::<Vec<_>>().join(", ");
-        let more = names.len().saturating_sub(4);
-        // Only so many files are read: a bundle of hundreds of kits has more than were counted.
-        let capped = i64::try_from(sidecars.len()).is_ok_and(|n| n >= MAX_SIDECARS);
-        let formats: BTreeSet<&str> = sidecars.iter().map(|s| s.format.as_str()).collect();
-        let whose = match formats.into_iter().collect::<Vec<_>>().as_slice() {
-            [one] => format!("{one} "),
-            _ => String::new(),
-        };
-        let things = if sidecars.iter().all(|s| s.whole_pack) { "packs" } else { "assets" };
-        format!(
-            "{}{} {whose}{things}: {shown}{}.",
-            sidecars.len(),
-            if capped { "+" } else { "" },
-            if capped {
-                " and more".to_owned()
-            } else if more > 0 {
-                format!(" and {more} more")
-            } else {
-                String::new()
-            }
-        )
-    };
+    let for_all = lead.and_then(|l| sidecars.iter().zip(&descriptions).find(|(s, _)| s.path == l.path));
+    let new_description = if let Some((_, one)) = for_all { one.clone() } else { describe_several(sidecars) };
     applied.described = description.is_none();
     tx.prepare_cached(
         "UPDATE packs SET name = COALESCE(?2, name), description = COALESCE(description, ?3), tags = ?4, file_tags = ?5
@@ -216,9 +197,40 @@ fn write(
         serde_json::to_string(&pack_tags)?,
         serde_json::to_string(&file_tags)?
     ])?;
-    credit(&tx, pack_id, sidecars)?;
+    credit(&tx, pack_id, lead.map_or(sidecars, std::slice::from_ref))?;
+    if let Some(s) = lead.filter(|s| s.whole_pack) {
+        store_page(&tx, pack_id, s)?;
+    }
     tx.commit()?;
     Ok(applied)
+}
+
+/// A pack of several assets or kits in a line: "2 Kenney packs: Car Kit, Pirate Kit."
+fn describe_several(sidecars: &[Sidecar]) -> String {
+    let titles: BTreeSet<&str> = sidecars.iter().map(|s| s.title.as_str()).collect();
+    let names: Vec<&str> = titles.iter().copied().collect();
+    let shown = names.iter().take(4).copied().collect::<Vec<_>>().join(", ");
+    let more = names.len().saturating_sub(4);
+    // Only so many files are read: a bundle of hundreds of kits has more than were counted.
+    let capped = i64::try_from(sidecars.len()).is_ok_and(|n| n >= MAX_SIDECARS);
+    let formats: BTreeSet<&str> = sidecars.iter().map(|s| s.format.as_str()).collect();
+    let whose = match formats.into_iter().collect::<Vec<_>>().as_slice() {
+        [one] => format!("{one} "),
+        _ => String::new(),
+    };
+    let things = if sidecars.iter().all(|s| s.whole_pack) { "packs" } else { "assets" };
+    format!(
+        "{}{} {whose}{things}: {shown}{}.",
+        sidecars.len(),
+        if capped { "+" } else { "" },
+        if capped {
+            " and more".to_owned()
+        } else if more > 0 {
+            format!(" and {more} more")
+        } else {
+            String::new()
+        }
+    )
 }
 
 /// Who made the pack, and the license the credits give it when every file that names one names the same one, and it's
@@ -240,6 +252,38 @@ fn credit(tx: &rusqlite::Connection, pack_id: &str, sidecars: &[Sidecar]) -> Res
              ON CONFLICT (pack_id) DO UPDATE SET store_license = COALESCE(store_license, excluded.store_license)",
         )?
         .execute(params![pack_id, license])?;
+    }
+    Ok(())
+}
+
+/// The store page and what it says, from a file with the whole listing in it, so there's nothing to search for or fetch.
+/// It takes the place of a link found in a README, which may be to anything; a page someone chose stays, and so does
+/// text that's neither from such a file nor from a page it replaces.
+fn store_page(tx: &rusqlite::Connection, pack_id: &str, s: &Sidecar) -> Result<()> {
+    let Some((url, store)) = s.url.as_deref().and_then(|u| Some((u, context::store_from_url(u)?))) else {
+        return Ok(());
+    };
+    tx.prepare_cached("INSERT INTO pack_context (pack_id) VALUES (?1) ON CONFLICT DO NOTHING")?.execute([pack_id])?;
+    let (had, readme): (Option<String>, Option<String>) = tx
+        .prepare_cached("SELECT NULLIF(store_url, ''), readme FROM pack_context WHERE pack_id = ?1")?
+        .query_row([pack_id], |r| Ok((r.get(0)?, r.get(1)?)))?;
+    if had.as_deref() != Some(url) {
+        if had.is_some() && had != readme.as_deref().and_then(context::store_link).map(|(_, u)| u) {
+            return Ok(());
+        }
+        tx.prepare_cached(
+            "UPDATE pack_context SET store = ?2, store_url = ?3, store_auto = NULL,
+                    store_text = IIF(store_text_read IS NULL, store_text, NULL), store_text_read = NULL
+             WHERE pack_id = ?1",
+        )?
+        .execute(params![pack_id, store, url])?;
+    }
+    if let Some(text) = &s.text {
+        tx.prepare_cached(
+            "UPDATE pack_context SET store_text = ?2, store_text_read = ?3
+             WHERE pack_id = ?1 AND (COALESCE(store_text, '') = '' OR store_text_read = ?3)",
+        )?
+        .execute(params![pack_id, text, context::STORE_FILE])?;
     }
     Ok(())
 }
@@ -319,5 +363,101 @@ mod tests {
             .unwrap();
         assert_eq!(description, "2 Kenney packs: Car Kit, Pirate Kit.");
         assert_eq!((seller.as_str(), license.as_str()), ("Kenney", "CC0"));
+    }
+
+    const FAB: &str = include_str!("../../formats/samples/fab/fab.json");
+    const PAGE: &str = "https://www.fab.com/listings/11111111-2222-4333-8444-555555555555";
+
+    fn fab_pack(name: &str) -> rusqlite::Connection {
+        let conn = db::test_library();
+        conn.execute_batch(
+            "PRAGMA foreign_keys = OFF;
+             INSERT INTO packs (id, name, status, created_at) VALUES ('p', '', 'ready', 'x');
+             INSERT INTO assets (id, pack_id, blob_hash, path, name, ext, kind, created_at, updated_at) VALUES
+               ('hit', 'p', 'h', 'UE_5.4/Content/Hit.uasset', 'Hit', 'uasset', 'audio', 'x', 'x'),
+               ('fab', 'p', 'h', 'fab.json', 'fab', 'json', 'data', 'x', 'x');",
+        )
+        .unwrap();
+        conn.execute("UPDATE packs SET name = ?1", [name]).unwrap();
+        conn
+    }
+
+    type Page = (Option<String>, Option<String>, Option<String>, Option<i64>);
+
+    fn page(c: &rusqlite::Connection) -> Page {
+        c.query_row("SELECT store, store_url, store_text, store_text_read FROM pack_context", [], |r| {
+            Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?))
+        })
+        .unwrap()
+    }
+
+    #[test]
+    fn a_fab_listing_names_credits_and_explains_its_pack() {
+        let mut c = fab_pack("Pickaxe Mining Sounds [8f4e6f03]");
+        let files = [read("fab.json", FAB).unwrap()];
+        let applied = write(&mut c, "p", &files, false, None).unwrap();
+        assert_eq!(applied.renamed.as_deref(), Some("Pickaxe Mining Sounds"));
+        let one = |c: &rusqlite::Connection, sql: &str| -> String { c.query_row(sql, [], |r| r.get(0)).unwrap() };
+        assert_eq!(
+            one(&c, "SELECT description FROM packs"),
+            "Audio pack from Example Studio. License: Fab Standard License."
+        );
+        assert_eq!(
+            one(&c, "SELECT seller || '/' || store_license FROM pack_context"),
+            "Example Studio/Fab Standard License"
+        );
+        // The folder it came from is still known by its name.
+        assert_eq!(one(&c, "SELECT import_key FROM import_keys"), "name:pickaxe mining sounds [8f4e6f03]");
+        // The keywords say what's somewhere in the pack; what the license allows goes for each file.
+        let pack_tags: Vec<String> = serde_json::from_str(&one(&c, "SELECT tags FROM packs")).unwrap();
+        assert!(pack_tags.contains(&"mining".to_owned()) && pack_tags.contains(&"no-ai-training".to_owned()));
+        let on_file: Vec<String> = c
+            .prepare("SELECT tag FROM asset_tags WHERE asset_id = 'hit'")
+            .unwrap()
+            .query_map([], |r| r.get(0))
+            .unwrap()
+            .collect::<rusqlite::Result<_>>()
+            .unwrap();
+        assert_eq!(on_file, ["no-ai-training"]);
+        let text = files[0].text.clone();
+        assert_eq!(page(&c), (Some("Fab".into()), Some(PAGE.into()), text, Some(context::STORE_FILE)));
+
+        // The listing changed: its text does too, until someone writes their own.
+        let newer = [read("fab.json", &FAB.replace("50 sounds", "60 sounds")).unwrap()];
+        write(&mut c, "p", &newer, false, None).unwrap();
+        assert_eq!(page(&c).2, newer[0].text);
+        c.execute("UPDATE pack_context SET store_text = 'mine', store_text_read = NULL", []).unwrap();
+        write(&mut c, "p", &files, false, None).unwrap();
+        assert_eq!(page(&c).2.as_deref(), Some("mine"));
+    }
+
+    #[test]
+    fn a_fab_listing_beats_a_readmes_link_but_not_a_chosen_page_or_name() {
+        let files = [read("fab.json", FAB).unwrap()];
+        let other = "https://www.artstation.com/someone";
+        let with = |readme: &str| {
+            let mut c = fab_pack("My pickaxes");
+            c.execute(
+                "INSERT INTO pack_context (pack_id, readme, store, store_url, store_text, store_text_read)
+                 VALUES ('p', ?1, 'ArtStation', ?2, 'Art', 1)",
+                [readme, other],
+            )
+            .unwrap();
+            assert_eq!(write(&mut c, "p", &files, false, None).unwrap().renamed, None);
+            page(&c)
+        };
+        assert_eq!(with(&format!("See {other}.")).1.as_deref(), Some(PAGE));
+        assert_eq!(with("Hello"), (Some("ArtStation".into()), Some(other.into()), Some("Art".into()), Some(1)));
+    }
+
+    #[test]
+    fn a_listing_speaks_for_the_files_under_it() {
+        let mut c = fab_pack("Pickaxe Mining Sounds [8f4e6f03]");
+        let stand = read("UE_5.4/stand/xeokah0.json", crate::sidecar::tests::STAND).unwrap();
+        let files = [read("fab.json", FAB).unwrap(), stand];
+        assert_eq!(write(&mut c, "p", &files, false, None).unwrap().renamed.as_deref(), Some("Pickaxe Mining Sounds"));
+        assert!(lead(&files[1..]).is_some());
+        // Two packs side by side: neither speaks for both.
+        assert!(lead(&[read("a/fab.json", FAB).unwrap(), read("b/fab.json", FAB).unwrap()]).is_none());
     }
 }

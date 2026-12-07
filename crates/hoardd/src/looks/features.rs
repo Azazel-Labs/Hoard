@@ -457,7 +457,7 @@ fn print(work: &Work) -> Vec<u8> {
 
 /// How far apart two prints are, as the mean and the largest distance of a cell in `OKLab` (with a difference in
 /// opacity counted half). `None` when either isn't a print.
-pub(super) fn print_distance(a: &[u8], b: &[u8]) -> Option<(f32, f32)> {
+pub(crate) fn print_distance(a: &[u8], b: &[u8]) -> Option<(f32, f32)> {
     if a.len() != PRINT * PRINT * 4 || b.len() != a.len() {
         return None;
     }

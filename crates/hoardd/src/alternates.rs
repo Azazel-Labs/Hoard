@@ -65,7 +65,8 @@ pub(crate) fn detect_pack(conn: &mut Connection, pack_id: &str) -> Result<usize>
     {
         let mut stmt = conn.prepare(
             "SELECT id, path, lower(ext), kind, thumb_hash IS NOT NULL FROM assets
-              WHERE pack_id = ?1 AND archived_at IS NULL AND kind IN ('model', 'audio', 'font')",
+              WHERE pack_id = ?1 AND archived_at IS NULL AND kind IN ('model', 'audio', 'font')
+                AND ext <> 'dynamicmusic'",
         )?;
         let rows = stmt.query_map([pack_id], |r| {
             Ok((File { id: r.get(0)?, path: r.get(1)?, ext: r.get(2)?, drawn: r.get(4)? }, r.get::<_, String>(3)?))

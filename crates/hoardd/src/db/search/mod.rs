@@ -711,6 +711,16 @@ pub(crate) fn search_ranked(
             insert.execute(params![hash, f64::from(*score)])?;
         }
         drop(insert);
+        if !matches!(look.keys, Keys::Thumbs) {
+            // A song isn't listened to itself: it ranks as the best of its parts.
+            conn.prepare_cached(
+                "INSERT OR REPLACE INTO temp.look_rank (hash, score)
+                 SELECT s.blob_hash, MAX(r.score) FROM song_parts p JOIN assets a ON a.id = p.asset_id
+                   JOIN temp.look_rank r ON r.hash = a.blob_hash JOIN assets s ON s.id = p.song_id
+                  GROUP BY s.blob_hash",
+            )?
+            .execute([])?;
+        }
         if let Some(tx) = tx {
             tx.commit()?;
         }

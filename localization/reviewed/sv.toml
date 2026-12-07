@@ -1208,6 +1208,14 @@ translation = "Bibliotek"
 source = "Loading more"
 translation = "Läser in fler"
 
+[messages.app-make-song]
+source = "Group as a song"
+translation = "Gruppera som låt"
+
+[messages.app-make-song-title]
+source = "One song from these sounds, each a part of it; pick a song too and the rest go into it"
+translation = "En låt av de här ljuden, vart och ett som en del av den; väljer du också en låt hamnar resten i den"
+
 [messages.app-make-unit]
 source = "Make a unit from selection"
 translation = "Gör en enhet av markeringen"
@@ -2446,6 +2454,10 @@ translation = "Bara den här filen"
 source = "Just this file, without the files it uses"
 translation = "Bara den här filen, utan filerna den använder"
 
+[messages.asset-download-parts]
+source = "Download all { $count } parts"
+translation = "Ladda ner alla { $count } delar"
+
 [messages.asset-favorite]
 source = "Favorite"
 translation = "Favorit"
@@ -2702,6 +2714,10 @@ translation = "Kanaler"
 source = "Color mode"
 translation = "Färgläge"
 
+[messages.asset-meta-color-space]
+source = "Color space"
+translation = "Färgrymd"
+
 [messages.asset-meta-compression]
 source = "Compression"
 translation = "Komprimering"
@@ -2798,6 +2814,10 @@ translation = "topp { $peak } dBFS, RMS { $rms } dBFS"
 source = "Library"
 translation = "Bibliotek"
 
+[messages.asset-meta-linear]
+source = "Linear"
+translation = "Linjär"
+
 [messages.asset-meta-loop]
 source = "Loop"
 translation = "Loop"
@@ -2809,6 +2829,10 @@ translation = "{ $start } till { $end }"
 [messages.asset-meta-loops-cleanly]
 source = "Loops cleanly"
 translation = "Loopar sömlöst"
+
+[messages.asset-meta-made-with]
+source = "Made with"
+translation = "Gjord med"
 
 [messages.asset-meta-maps]
 source = "Maps"
@@ -5220,6 +5244,10 @@ translation = "den konverterade filen är en dubblett av en som redan finns i pa
 source = "ext must be a short file extension"
 translation = "ext måste vara en kort filändelse"
 
+[messages.error-resume-low-disk]
+source = "Only { $free } is free. Make at least { $need } of room, then resume."
+translation = "Bara { $free } är ledigt. Frigör minst { $need } utrymme och återuppta sedan."
+
 [messages.error-role]
 source = "A role is view, edit or admin"
 translation = "En roll är view, edit eller admin"
@@ -5291,6 +5319,26 @@ translation = "sidans adress har gått ut; öppna sidan igen från Hoard"
 [messages.error-site-not-a-page]
 source = "only web pages open as pages"
 translation = "bara webbsidor öppnas som sidor"
+
+[messages.error-song-not-a-part]
+source = "{ $id } isn't a sound that can be part of this song"
+translation = "{ $id } är inte ett ljud som kan vara en del av den här låten"
+
+[messages.error-song-not-found]
+source = "song { $id } not found"
+translation = "låten { $id } hittades inte"
+
+[messages.error-song-section]
+source = "{ $section } isn't a section of a song: use one of { $sections }"
+translation = "{ $section } är inte ett avsnitt i en låt: använd något av { $sections }"
+
+[messages.error-song-too-few]
+source = "a song needs at least two sounds"
+translation = "en låt behöver minst två ljud"
+
+[messages.error-song-two-packs]
+source = "a song's parts must all be in one pack"
+translation = "alla delar av en låt måste finnas i samma paket"
 
 [messages.error-soundfont-bad]
 source = "{ $name } isn’t a SoundFont MIDI can play with: { $reason }"
@@ -5443,6 +5491,10 @@ translation = "okänd resurstyp { $kind }"
 [messages.error-unreal-image]
 source = "Enter an Unreal 5 version, an Epic dev/dev-slim version tag, or an Epic SHA-256 image reference."
 translation = "Ange en Unreal 5-version, en Epic dev/dev-slim-versionstagg eller en Epic SHA-256-avbildsreferens."
+
+[messages.error-unreal-workers]
+source = "Unreal conversions at once: between 1 and { $max }"
+translation = "Unreal-konverteringar samtidigt: mellan 1 och { $max }"
 
 [messages.error-update-hook-address]
 source = "The address to call for updates should start with http:// or https://"
@@ -7922,9 +7974,17 @@ translation = "Metall"
 source = "Paper"
 translation = "Papper"
 
+[messages.measured-material-plant]
+source = "Plants"
+translation = "Växter"
+
 [messages.measured-material-plastic]
 source = "Plastic"
 translation = "Plast"
+
+[messages.measured-material-produce]
+source = "Fruit and vegetables"
+translation = "Frukt och grönsaker"
 
 [messages.measured-material-rubber]
 source = "Rubber"
@@ -8592,6 +8652,14 @@ translation = """
 # reference explorer-title
 Mesh-utforskare"""
 
+[messages.news-fab-listings-body]
+source = "A pack downloaded with JamFabSync takes its name, seller, license, store page and tags from the Fab listing saved with it. Add its folder again after an update and it goes into the same pack."
+translation = "Ett paket som hämtats med JamFabSync får namn, säljare, licens, butikssida och taggar från Fab-annonsen som sparats med det. Lägg till mappen igen efter en uppdatering så hamnar den i samma paket."
+
+[messages.news-fab-listings-title]
+source = "Fab packs that explain themselves"
+translation = "Fab-paket som förklarar sig själva"
+
 [messages.news-got-it]
 source = "Got it"
 translation = "Uppfattat"
@@ -8716,6 +8784,14 @@ translation = "Ett paket med förhandsvisningar eller skärmbilder använder dem
 source = "Packs show their own pictures"
 translation = "Paket visar sina egna bilder"
 
+[messages.news-pause-body]
+source = "When the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Make room, then press Resume above the packs. Unreal conversions also have their own limit in Performance, one at a time to start with."
+translation = "När disken eller minnet tar slut slutar Hoard starta nytt arbete och håller allt i kö, i stället för att misslyckas med paket efter paket. Frigör utrymme och tryck sedan på Återuppta ovanför paketen. Unreal-konverteringar har också en egen gräns under Prestanda, en i taget till att börja med."
+
+[messages.news-pause-title]
+source = "Imports wait when the disk fills"
+translation = "Importer väntar när disken blir full"
+
 [messages.news-pieces-body]
 source = "A model file of separate named pieces, such as a kit of props, now shows each piece as a model of its own: found, drawn, measured and downloaded alone, and cut again whenever the file changes."
 translation = "En modellfil med separata, namngivna delar, som ett kit med rekvisita, visar nu varje del som en egen modell: hittad, ritad, mätt och nedladdad för sig, och utskuren på nytt varje gång filen ändras."
@@ -8783,6 +8859,14 @@ translation = "Bara taggar som smalnar av"
 [messages.news-seen-lately]
 source = "Seen lately"
 translation = "Nyligen sett"
+
+[messages.news-songs-body]
+source = "Music that comes as an intro, a loop, an instrumental version or separate layers shows as one song. Play its sections without gaps, keep the loop going, and switch versions mid-song. Put a wrong part right in its details, or pick sounds and group them yourself."
+translation = "Musik som kommer som intro, loop, instrumentalversion eller separata lager visas som en låt. Spela delarna utan glapp, håll loopen igång och byt version mitt i låten. Rätta en felaktig del i låtens detaljer, eller välj ljud och gruppera dem själv."
+
+[messages.news-songs-title]
+source = "Songs in several parts"
+translation = "Låtar i flera delar"
 
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"
@@ -8912,9 +8996,20 @@ translation = """
        *[other] { $count } att upptäcka
     }"""
 
-[messages.news-unreal-epic-install-body]
+[messages.news-unreal-materials-body]
+source = "Models exported from Unreal packages show their materials, in thumbnails and in the 3D viewer. Each part wears its own, with leaves cut out and smoke see-through. Models already in your library are redrawn by themselves."
+translation = "Modeller som exporterats från Unreal-paket visar sina material, både i miniatyrer och i 3D-visaren. Varje del bär sitt eget, med utskurna löv och genomskinlig rök. Modeller som redan finns i ditt bibliotek ritas om av sig själva."
+
+[messages.news-unreal-materials-title]
+source = "Unreal models in their own materials"
+translation = "Unreal-modeller i sina egna material"
+
+[messages.news-unreal-project-body]
 source = """
-{ unreal-epic } { unreal-browser-help }
+{ unreal-epic } { unreal-browser-help } { settings-unreal-project-what }
+
+# reference settings-unreal-project-what
+If your editor was compiled for one project, give that project’s name or .uproject file. Exports then use its plugin choices. The project itself isn’t opened or changed.
 
 # reference unreal-browser-help
 If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved.
@@ -8922,7 +9017,10 @@ If Epic requires a browser check, copy the Linux ZIP download link from its webs
 # reference unreal-epic
 Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
 translation = """
-{ unreal-epic } { unreal-browser-help }
+{ unreal-epic } { unreal-browser-help } { settings-unreal-project-what }
+
+# reference settings-unreal-project-what
+Om din redigerare har kompilerats för ett visst projekt anger du projektets namn eller .uproject-fil. Exporter använder då projektets val av insticksprogram. Själva projektet varken öppnas eller ändras.
 
 # reference unreal-browser-help
 Om Epic kräver en webbläsarkontroll, kopiera länken för att hämta Linux ZIP-filen från deras webbplats. Länken sparas inte.
@@ -8930,7 +9028,7 @@ Om Epic kräver en webbläsarkontroll, kopiera länken för att hämta Linux ZIP
 # reference unreal-epic
 Anslut Epic under Lägg till paket → Fab. Automatiskt hämtar Linux-redigeraren och kör väntande exporter."""
 
-[messages.news-unreal-epic-install-title]
+[messages.news-unreal-project-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
 
@@ -9049,6 +9147,10 @@ translation = "Vad det innehåller"
 [messages.pack-panel-label]
 source = "About this pack"
 translation = "Om det här paketet"
+
+[messages.packs-about-named]
+source = "About { $name }"
+translation = "Om { $name }"
 
 [messages.packs-added]
 source = "Added { $date }"
@@ -9337,6 +9439,22 @@ translation = "Paketets namn"
 [messages.packs-packs]
 source = "Packs"
 translation = "Paket"
+
+[messages.packs-paused-disk]
+source = "Imports are paused: the disk is full"
+translation = "Importer är pausade: disken är full"
+
+[messages.packs-paused-memory]
+source = "Imports are paused: the server ran out of memory"
+translation = "Importer är pausade: servern fick slut på minne"
+
+[messages.packs-paused-resume]
+source = "Resume"
+translation = "Återuppta"
+
+[messages.packs-paused-what]
+source = "What was waiting stays queued and carries on where it left off. Make room, then resume."
+translation = "Det som väntade ligger kvar i kön och fortsätter där det slutade. Frigör utrymme och återuppta sedan."
 
 [messages.packs-read-files]
 source = "Read the pack's files again"
@@ -10732,6 +10850,10 @@ translation = "Taggar om { $pack }"
 [messages.server-job-scan]
 source = "Scanning a watched folder"
 translation = "Söker igenom en bevakad mapp"
+
+[messages.server-job-songs]
+source = "Finding songs in { $pack }"
+translation = "Letar efter låtar i { $pack }"
 
 [messages.server-job-sounds]
 source = "Listening to sounds"
@@ -12515,6 +12637,14 @@ translation = "Lämna som de är"
 source = "Convert from a pack’s page when you want to."
 translation = "Konvertera från ett pakets sida när du vill."
 
+[messages.settings-unreal-project]
+source = "Unreal project (optional)"
+translation = "Unreal-projekt (valfritt)"
+
+[messages.settings-unreal-project-what]
+source = "If your editor was compiled for one project, give that project’s name or .uproject file. Exports then use its plugin choices. The project itself isn’t opened or changed."
+translation = "Om din redigerare har kompilerats för ett visst projekt anger du projektets namn eller .uproject-fil. Exporter använder då projektets val av insticksprogram. Själva projektet varken öppnas eller ändras."
+
 [messages.settings-unreal-replace]
 source = "Convert, drop originals"
 translation = "Konvertera, kasta originalen"
@@ -12530,6 +12660,14 @@ translation = "Unreal-paketfiler: tillbaka till standardvärdet"
 [messages.settings-unreal-what]
 source = "What to do with .uasset files."
 translation = "Vad som ska göras med .uasset-filer."
+
+[messages.settings-unreal-workers]
+source = "Unreal conversions"
+translation = "Unreal-konverteringar"
+
+[messages.settings-unreal-workers-unit]
+source = "at once, out of the workers (each takes far more memory and disk)"
+translation = "samtidigt, av arbetarna (var och en tar mycket mer minne och disk)"
 
 [messages.settings-update-check]
 source = "Check GitHub once a day for a new release"
@@ -12934,6 +13072,134 @@ translation = "En storlek som 100 GB, 512 MB eller 1,5 TB; ett tal utan enhet ä
 [messages.size-invalid]
 source = "A size like 100 GB, 512 MB or 1.5 TB"
 translation = "En storlek som 100 GB, 512 MB eller 1,5 TB"
+
+[messages.song-add]
+source = "Add"
+translation = "Lägg till"
+
+[messages.song-change-failed]
+source = "The song couldn't be changed: { $error }"
+translation = "Kunde inte ändra låten: { $error }"
+
+[messages.song-edit]
+source = "Edit parts"
+translation = "Redigera delar"
+
+[messages.song-field-layer]
+source = "Layer"
+translation = "Lager"
+
+[messages.song-field-number]
+source = "Number"
+translation = "Nummer"
+
+[messages.song-field-section]
+source = "Section"
+translation = "Avsnitt"
+
+[messages.song-field-version]
+source = "Version"
+translation = "Version"
+
+[messages.song-keep-looping]
+source = "Keep looping"
+translation = "Fortsätt loopa"
+
+[messages.song-layer-placeholder]
+source = "e.g. drums"
+translation = "t.ex. trummor"
+
+[messages.song-made]
+source = "{ $name } is one song now"
+translation = "{ $name } är nu en låt"
+
+[messages.song-maybe]
+source = "May belong to this song"
+translation = "Hör kanske till den här låten"
+
+[messages.song-maybe-note]
+source = "The names match, but the recordings don't clearly sound the same."
+translation = "Namnen stämmer överens, men inspelningarna låter inte tydligt likadana."
+
+[messages.song-maybe-with]
+source = "May be one song with"
+translation = "Är kanske en låt tillsammans med"
+
+[messages.song-next]
+source = "Next: { $part }"
+translation = "Nästa: { $part }"
+
+[messages.song-next-title]
+source = "Moves on when this pass of the loop ends"
+translation = "Går vidare när det här varvet av loopen är slut"
+
+[messages.song-original]
+source = "Original"
+translation = "Original"
+
+[messages.song-part-of]
+source = "Part of"
+translation = "Del av"
+
+[messages.song-parts]
+source = "Parts"
+translation = "Delar"
+
+[messages.song-section-ending]
+source = "Ending"
+translation = "Avslutning"
+
+[messages.song-section-intro]
+source = "Intro"
+translation = "Intro"
+
+[messages.song-section-loop]
+source = "Loop"
+translation = "Loop"
+
+[messages.song-section-outro]
+source = "Outro"
+translation = "Outro"
+
+[messages.song-section-part]
+source = "Part"
+translation = "Del"
+
+[messages.song-section-stinger]
+source = "Stinger"
+translation = "Stinger"
+
+[messages.song-section-transition]
+source = "Transition"
+translation = "Övergång"
+
+[messages.song-section-whole]
+source = "Whole song"
+translation = "Hela låten"
+
+[messages.song-take-out]
+source = "Take { $name } out of the song"
+translation = "Ta ut { $name } ur låten"
+
+[messages.song-taken-out]
+source = "{ $name } is on its own again"
+translation = "{ $name } står för sig själv igen"
+
+[messages.song-turn-down]
+source = "Leave out"
+translation = "Utelämna"
+
+[messages.song-ungroup]
+source = "Ungroup"
+translation = "Dela upp"
+
+[messages.song-ungrouped]
+source = "{ $name } is separate sounds again"
+translation = "{ $name } är separata ljud igen"
+
+[messages.song-version-placeholder]
+source = "e.g. instrumental"
+translation = "t.ex. instrumental"
 
 [messages.sprite-all-frames]
 source = "All frames"
@@ -14385,6 +14651,10 @@ translation = "Fler som { $name }"
 [messages.tile-more-like-this]
 source = "More like this"
 translation = "Fler som den här"
+
+[messages.tile-parts]
+source = "{ $count } parts"
+translation = "{ $count } delar"
 
 [messages.tile-pause]
 source = "Pause { $name }"

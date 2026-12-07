@@ -1239,6 +1239,14 @@ translation = "Бібліотека"
 source = "Loading more"
 translation = "Завантаження…"
 
+[messages.app-make-song]
+source = "Group as a song"
+translation = "Об’єднати в композицію"
+
+[messages.app-make-song-title]
+source = "One song from these sounds, each a part of it; pick a song too and the rest go into it"
+translation = "Одна композиція з цих звуків, кожен стає її частиною; якщо вибрати й композицію, решта увійде до неї"
+
 [messages.app-make-unit]
 source = "Make a unit from selection"
 translation = "Створити сутність із вибраного"
@@ -2529,6 +2537,15 @@ translation = "Лише цей файл"
 source = "Just this file, without the files it uses"
 translation = "Лише цей файл, без файлів, які він використовує"
 
+[messages.asset-download-parts]
+source = "Download all { $count } parts"
+translation = """
+{ $count ->
+        [few] Завантажити всі { $count } частини
+        [many] Завантажити всі { $count } частин
+       *[other] Завантажити всі { $count } частини
+    }"""
+
 [messages.asset-favorite]
 source = "Favorite"
 translation = "В обране"
@@ -2789,6 +2806,10 @@ translation = "Канали"
 source = "Color mode"
 translation = "Колірний режим"
 
+[messages.asset-meta-color-space]
+source = "Color space"
+translation = "Колірний простір"
+
 [messages.asset-meta-compression]
 source = "Compression"
 translation = "Стиснення"
@@ -2885,6 +2906,10 @@ translation = "пік { $peak } dBFS, RMS { $rms } dBFS"
 source = "Library"
 translation = "Бібліотека"
 
+[messages.asset-meta-linear]
+source = "Linear"
+translation = "Лінійний"
+
 [messages.asset-meta-loop]
 source = "Loop"
 translation = "Цикл"
@@ -2896,6 +2921,10 @@ translation = "від { $start } до { $end }"
 [messages.asset-meta-loops-cleanly]
 source = "Loops cleanly"
 translation = "Безшовно зациклюється"
+
+[messages.asset-meta-made-with]
+source = "Made with"
+translation = "Створено в"
 
 [messages.asset-meta-maps]
 source = "Maps"
@@ -5343,6 +5372,10 @@ translation = "перетворений файл дублює файл, що в�
 source = "ext must be a short file extension"
 translation = "ext має бути коротким розширенням файлу"
 
+[messages.error-resume-low-disk]
+source = "Only { $free } is free. Make at least { $need } of room, then resume."
+translation = "Вільно лише { $free }. Звільніть щонайменше { $need } і продовжте."
+
 [messages.error-role]
 source = "A role is view, edit or admin"
 translation = "Роль — це view, edit або admin"
@@ -5414,6 +5447,26 @@ translation = "адреса цієї сторінки застаріла; від
 [messages.error-site-not-a-page]
 source = "only web pages open as pages"
 translation = "сторінками відкриваються лише вебсторінки"
+
+[messages.error-song-not-a-part]
+source = "{ $id } isn't a sound that can be part of this song"
+translation = "{ $id } не є звуком, який може бути частиною цієї композиції"
+
+[messages.error-song-not-found]
+source = "song { $id } not found"
+translation = "композицію { $id } не знайдено"
+
+[messages.error-song-section]
+source = "{ $section } isn't a section of a song: use one of { $sections }"
+translation = "{ $section } не є розділом композиції: використайте один із { $sections }"
+
+[messages.error-song-too-few]
+source = "a song needs at least two sounds"
+translation = "для композиції потрібно щонайменше два звуки"
+
+[messages.error-song-two-packs]
+source = "a song's parts must all be in one pack"
+translation = "усі частини композиції мають бути в одному пакунку"
 
 [messages.error-soundfont-bad]
 source = "{ $name } isn’t a SoundFont MIDI can play with: { $reason }"
@@ -5566,6 +5619,10 @@ translation = "невідомий тип ресурсу { $kind }"
 [messages.error-unreal-image]
 source = "Enter an Unreal 5 version, an Epic dev/dev-slim version tag, or an Epic SHA-256 image reference."
 translation = "Вкажіть версію Unreal 5, тег версії Epic dev/dev-slim або посилання на образ Epic із SHA-256."
+
+[messages.error-unreal-workers]
+source = "Unreal conversions at once: between 1 and { $max }"
+translation = "Одночасні перетворення Unreal: від 1 до { $max }"
 
 [messages.error-update-hook-address]
 source = "The address to call for updates should start with http:// or https://"
@@ -8077,9 +8134,17 @@ translation = "Метал"
 source = "Paper"
 translation = "Папір"
 
+[messages.measured-material-plant]
+source = "Plants"
+translation = "Рослини"
+
 [messages.measured-material-plastic]
 source = "Plastic"
 translation = "Пластик"
+
+[messages.measured-material-produce]
+source = "Fruit and vegetables"
+translation = "Фрукти й овочі"
 
 [messages.measured-material-rubber]
 source = "Rubber"
@@ -8776,6 +8841,14 @@ translation = """
 # reference explorer-title
 Оглядач мешів"""
 
+[messages.news-fab-listings-body]
+source = "A pack downloaded with JamFabSync takes its name, seller, license, store page and tags from the Fab listing saved with it. Add its folder again after an update and it goes into the same pack."
+translation = "Пакет, завантажений через JamFabSync, бере назву, продавця, ліцензію, сторінку магазину й теги зі збереженого разом із ним опису Fab. Додайте його теку знову після оновлення, і вона потрапить у той самий пакет."
+
+[messages.news-fab-listings-title]
+source = "Fab packs that explain themselves"
+translation = "Пакети Fab, які самі себе пояснюють"
+
 [messages.news-got-it]
 source = "Got it"
 translation = "Зрозуміло"
@@ -8902,6 +8975,14 @@ translation = "Пакет із прев’ю чи знімками екрана 
 source = "Packs show their own pictures"
 translation = "Пакети показують власні зображення"
 
+[messages.news-pause-body]
+source = "When the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Make room, then press Resume above the packs. Unreal conversions also have their own limit in Performance, one at a time to start with."
+translation = "Коли закінчується місце на диску чи пам’ять, Hoard перестає запускати нову роботу й тримає все в черзі, замість того щоб пакет за пакетом завершувалися помилкою. Звільніть місце й натисніть «Продовжити» над пакетами. Перетворення Unreal також мають власний ліміт у розділі «Продуктивність»: для початку по одному."
+
+[messages.news-pause-title]
+source = "Imports wait when the disk fills"
+translation = "Імпорт чекає, коли диск заповнюється"
+
 [messages.news-pieces-body]
 source = "A model file of separate named pieces, such as a kit of props, now shows each piece as a model of its own: found, drawn, measured and downloaded alone, and cut again whenever the file changes."
 translation = "Файл моделі з окремих іменованих деталей, як-от набір реквізиту, тепер показує кожну деталь як окрему модель: її можна знайти, відмалювати, виміряти й завантажити окремо, і вона вирізається знову щоразу, коли файл змінюється."
@@ -8972,6 +9053,14 @@ translation = "Лише теги, що звужують пошук"
 [messages.news-seen-lately]
 source = "Seen lately"
 translation = "Нещодавно переглянуте"
+
+[messages.news-songs-body]
+source = "Music that comes as an intro, a loop, an instrumental version or separate layers shows as one song. Play its sections without gaps, keep the loop going, and switch versions mid-song. Put a wrong part right in its details, or pick sounds and group them yourself."
+translation = "Музика, розбита на вступ, луп, інструментальну версію чи окремі шари, показується як одна композиція. Слухайте її частини без пауз, залишайте луп грати й змінюйте версію посеред композиції. Помилку виправте в подробицях композиції або виберіть звуки й об’єднайте їх самі."
+
+[messages.news-songs-title]
+source = "Songs in several parts"
+translation = "Композиції з кількох частин"
 
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"
@@ -9103,9 +9192,20 @@ translation = """
        *[other] Залишилося знайти: { $count }
     }"""
 
-[messages.news-unreal-epic-install-body]
+[messages.news-unreal-materials-body]
+source = "Models exported from Unreal packages show their materials, in thumbnails and in the 3D viewer. Each part wears its own, with leaves cut out and smoke see-through. Models already in your library are redrawn by themselves."
+translation = "Моделі, експортовані з пакетів Unreal, показують свої матеріали на мініатюрах і в 3D-перегляді. Кожна частина має власний: листя вирізане за контуром, дим прозорий. Моделі, які вже є у вашій бібліотеці, перемалюються самі."
+
+[messages.news-unreal-materials-title]
+source = "Unreal models in their own materials"
+translation = "Моделі Unreal у власних матеріалах"
+
+[messages.news-unreal-project-body]
 source = """
-{ unreal-epic } { unreal-browser-help }
+{ unreal-epic } { unreal-browser-help } { settings-unreal-project-what }
+
+# reference settings-unreal-project-what
+If your editor was compiled for one project, give that project’s name or .uproject file. Exports then use its plugin choices. The project itself isn’t opened or changed.
 
 # reference unreal-browser-help
 If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved.
@@ -9113,7 +9213,10 @@ If Epic requires a browser check, copy the Linux ZIP download link from its webs
 # reference unreal-epic
 Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
 translation = """
-{ unreal-epic } { unreal-browser-help }
+{ unreal-epic } { unreal-browser-help } { settings-unreal-project-what }
+
+# reference settings-unreal-project-what
+Якщо ваш редактор скомпільовано для одного проєкту, вкажіть назву або файл .uproject цього проєкту. Тоді під час експорту використовуватиметься його набір плагінів. Сам проєкт не відкривається й не змінюється.
 
 # reference unreal-browser-help
 Якщо Epic вимагає перевірку в браузері, скопіюйте посилання на ZIP-файл для Linux із сайту Epic. Посилання не зберігається.
@@ -9121,7 +9224,7 @@ translation = """
 # reference unreal-epic
 Підключіть Epic у розділі Додавання пакунків → Fab. Автоматичний режим завантажить редактор Linux і виконає експорти, що очікують."""
 
-[messages.news-unreal-epic-install-title]
+[messages.news-unreal-project-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
 
@@ -9240,6 +9343,10 @@ translation = "Що всередині"
 [messages.pack-panel-label]
 source = "About this pack"
 translation = "Про цей пакет"
+
+[messages.packs-about-named]
+source = "About { $name }"
+translation = "Про пакет { $name }"
 
 [messages.packs-added]
 source = "Added { $date }"
@@ -9546,6 +9653,22 @@ translation = "Назва пакета"
 [messages.packs-packs]
 source = "Packs"
 translation = "Пакети"
+
+[messages.packs-paused-disk]
+source = "Imports are paused: the disk is full"
+translation = "Імпорт призупинено: диск заповнений"
+
+[messages.packs-paused-memory]
+source = "Imports are paused: the server ran out of memory"
+translation = "Імпорт призупинено: на сервері скінчилася пам’ять"
+
+[messages.packs-paused-resume]
+source = "Resume"
+translation = "Продовжити"
+
+[messages.packs-paused-what]
+source = "What was waiting stays queued and carries on where it left off. Make room, then resume."
+translation = "Те, що чекало, лишається в черзі й продовжиться з того місця, де зупинилося. Звільніть місце і продовжте."
 
 [messages.packs-read-files]
 source = "Read the pack's files again"
@@ -10990,6 +11113,10 @@ translation = "Повторне тегування: { $pack }"
 [messages.server-job-scan]
 source = "Scanning a watched folder"
 translation = "Сканування відстежуваної теки"
+
+[messages.server-job-songs]
+source = "Finding songs in { $pack }"
+translation = "Пошук композицій: { $pack }"
 
 [messages.server-job-sounds]
 source = "Listening to sounds"
@@ -12803,6 +12930,14 @@ translation = "Залишати як є"
 source = "Convert from a pack’s page when you want to."
 translation = "Перетворюйте зі сторінки пакета, коли захочете."
 
+[messages.settings-unreal-project]
+source = "Unreal project (optional)"
+translation = "Проєкт Unreal (необов’язково)"
+
+[messages.settings-unreal-project-what]
+source = "If your editor was compiled for one project, give that project’s name or .uproject file. Exports then use its plugin choices. The project itself isn’t opened or changed."
+translation = "Якщо ваш редактор скомпільовано для одного проєкту, вкажіть назву або файл .uproject цього проєкту. Тоді під час експорту використовуватиметься його набір плагінів. Сам проєкт не відкривається й не змінюється."
+
 [messages.settings-unreal-replace]
 source = "Convert, drop originals"
 translation = "Перетворювати, видаляти оригінали"
@@ -12818,6 +12953,14 @@ translation = "Пакунки Unreal: повернуто типове значе
 [messages.settings-unreal-what]
 source = "What to do with .uasset files."
 translation = "Що робити з файлами .uasset."
+
+[messages.settings-unreal-workers]
+source = "Unreal conversions"
+translation = "Перетворення Unreal"
+
+[messages.settings-unreal-workers-unit]
+source = "at once, out of the workers (each takes far more memory and disk)"
+translation = "одночасно, з числа обробників (кожне займає значно більше пам’яті й місця на диску)"
 
 [messages.settings-update-check]
 source = "Check GitHub once a day for a new release"
@@ -13228,6 +13371,134 @@ translation = "Розмір на зразок 100 GB, 512 MB чи 1.5 TB; про
 [messages.size-invalid]
 source = "A size like 100 GB, 512 MB or 1.5 TB"
 translation = "Розмір на зразок 100 GB, 512 MB чи 1.5 TB"
+
+[messages.song-add]
+source = "Add"
+translation = "Додати"
+
+[messages.song-change-failed]
+source = "The song couldn't be changed: { $error }"
+translation = "Не вдалося змінити композицію: { $error }"
+
+[messages.song-edit]
+source = "Edit parts"
+translation = "Редагувати частини"
+
+[messages.song-field-layer]
+source = "Layer"
+translation = "Шар"
+
+[messages.song-field-number]
+source = "Number"
+translation = "Номер"
+
+[messages.song-field-section]
+source = "Section"
+translation = "Розділ"
+
+[messages.song-field-version]
+source = "Version"
+translation = "Версія"
+
+[messages.song-keep-looping]
+source = "Keep looping"
+translation = "Повторювати луп"
+
+[messages.song-layer-placeholder]
+source = "e.g. drums"
+translation = "напр. ударні"
+
+[messages.song-made]
+source = "{ $name } is one song now"
+translation = "{ $name }: тепер одна композиція"
+
+[messages.song-maybe]
+source = "May belong to this song"
+translation = "Можливо, з цієї композиції"
+
+[messages.song-maybe-note]
+source = "The names match, but the recordings don't clearly sound the same."
+translation = "Назви збігаються, але записи не звучать явно однаково."
+
+[messages.song-maybe-with]
+source = "May be one song with"
+translation = "Можливо, одна композиція з"
+
+[messages.song-next]
+source = "Next: { $part }"
+translation = "Далі: { $part }"
+
+[messages.song-next-title]
+source = "Moves on when this pass of the loop ends"
+translation = "Перейде далі, коли закінчиться цей прохід лупа"
+
+[messages.song-original]
+source = "Original"
+translation = "Оригінал"
+
+[messages.song-part-of]
+source = "Part of"
+translation = "Частина композиції"
+
+[messages.song-parts]
+source = "Parts"
+translation = "Частини"
+
+[messages.song-section-ending]
+source = "Ending"
+translation = "Завершення"
+
+[messages.song-section-intro]
+source = "Intro"
+translation = "Вступ"
+
+[messages.song-section-loop]
+source = "Loop"
+translation = "Луп"
+
+[messages.song-section-outro]
+source = "Outro"
+translation = "Аутро"
+
+[messages.song-section-part]
+source = "Part"
+translation = "Частина"
+
+[messages.song-section-stinger]
+source = "Stinger"
+translation = "Стингер"
+
+[messages.song-section-transition]
+source = "Transition"
+translation = "Перехід"
+
+[messages.song-section-whole]
+source = "Whole song"
+translation = "Уся композиція"
+
+[messages.song-take-out]
+source = "Take { $name } out of the song"
+translation = "Вилучити { $name } з композиції"
+
+[messages.song-taken-out]
+source = "{ $name } is on its own again"
+translation = "{ $name }: знову окремо"
+
+[messages.song-turn-down]
+source = "Leave out"
+translation = "Не включати"
+
+[messages.song-ungroup]
+source = "Ungroup"
+translation = "Роз’єднати"
+
+[messages.song-ungrouped]
+source = "{ $name } is separate sounds again"
+translation = "{ $name }: знову окремі звуки"
+
+[messages.song-version-placeholder]
+source = "e.g. instrumental"
+translation = "напр. інструментал"
 
 [messages.sprite-all-frames]
 source = "All frames"
@@ -14743,6 +15014,10 @@ translation = "Більше схожого на { $name }"
 [messages.tile-more-like-this]
 source = "More like this"
 translation = "Більше схожого"
+
+[messages.tile-parts]
+source = "{ $count } parts"
+translation = "Частин: { $count }"
 
 [messages.tile-pause]
 source = "Pause { $name }"

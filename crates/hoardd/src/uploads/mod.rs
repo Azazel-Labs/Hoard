@@ -234,16 +234,31 @@ async fn session_status(state: &AppState, id: &str) -> ApiResult<SessionStatus> 
     })
 }
 
-/// The pack an upload goes into: `same` (the pack these very files made) or else the oldest pack called `name`, if
+/// The import key that says a pack used to be called `name`.
+fn name_key(name: &str) -> String {
+    format!("name:{}", name.to_lowercase())
+}
+
+/// Remember the name a pack was uploaded under, when it's taken its listing's title instead, so the same folder
+/// uploaded again still goes into it.
+pub(crate) fn known_as(c: &rusqlite::Connection, pack_id: &str, name: &str) -> rusqlite::Result<()> {
+    c.prepare_cached("INSERT OR IGNORE INTO import_keys (import_key, pack_id) VALUES (?1, ?2)")?
+        .execute(params![name_key(name), pack_id])?;
+    Ok(())
+}
+
+/// The pack an upload goes into: `same` (the pack these very files made) or else the oldest pack called `name`, or
+/// uploaded under that name before it took its listing's title (see [`known_as`]), if
 /// it's one Hoard keeps the files of itself (not a watched folder's, which is read where it sits) and isn't archived.
 fn merge_target(c: &rusqlite::Connection, same: Option<&str>, name: Option<&str>) -> anyhow::Result<Option<String>> {
     Ok(c.query_row(
         "SELECT p.id FROM packs p
           WHERE p.status <> 'uploading' AND p.archived_at IS NULL
-            AND (p.id = ?1 OR (?1 IS NULL AND p.name = ?2 COLLATE NOCASE))
+            AND (p.id = ?1 OR (?1 IS NULL AND (p.name = ?2 COLLATE NOCASE
+                 OR p.id IN (SELECT pack_id FROM import_keys WHERE import_key = ?3))))
             AND NOT EXISTS (SELECT 1 FROM locations l WHERE l.id = p.location_id AND l.mode = 'watched')
           ORDER BY p.created_at LIMIT 1",
-        params![same, name],
+        params![same, name, name.map(name_key)],
         |r| r.get(0),
     )
     .optional()?)
@@ -955,6 +970,10 @@ mod tests {
         let target = |same: Option<&str>, name: Option<&str>| merge_target(&c, same, name).unwrap();
         assert_eq!(target(None, Some("VIKING VILLAGE")).as_deref(), Some("old"));
         assert_eq!(target(Some("new"), Some("Viking Village")).as_deref(), Some("new"));
+        // The folder it was uploaded from, though it's called by its title now.
+        known_as(&c, "new", "Viking Village [8f4e6f03]").unwrap();
+        assert_eq!(target(None, Some("viking village [8F4E6F03]")).as_deref(), Some("new"));
+        assert_eq!(target(None, Some("Viking Village [11111111]")), None);
         for name in ["Castle", "Market", "Cathedral", "Elsewhere"] {
             assert_eq!(target(None, Some(name)), None, "{name}");
         }

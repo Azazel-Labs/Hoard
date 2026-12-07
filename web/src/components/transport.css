@@ -1,0 +1,14 @@
+/* A sound's play button and clock, in the detail panel. */
+.transport { display: flex; align-items: center; gap: 0.6rem; }
+.play {
+  display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; cursor: pointer;
+  border: 0; background: var(--kind); color: var(--bg); box-shadow: var(--elev-1);
+  transition: scale var(--dur-2) var(--ease-pop), box-shadow var(--dur-2) var(--ease-out);
+}
+.play:hover:not(:disabled) { scale: 1.06; box-shadow: var(--elev-2); }
+.play:active { scale: 0.92; transition-duration: 60ms; }
+.play:disabled { opacity: 0.5; cursor: default; }
+.play[aria-busy='true'] { cursor: progress; }
+.time { white-space: nowrap; font-size: 0.78rem; font-variant-numeric: tabular-nums; }
+.time .of { color: var(--faint); }
+.wavenote { margin-left: auto; font-size: 0.72rem; color: var(--faint); }

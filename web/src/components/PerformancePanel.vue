@@ -185,6 +185,22 @@ watch(
         <span class="unit">{{ t('settings-workers-unit') }}</span>
         <ResetButton v-if="changed('workers')" :to="formatNumber(s.options.workers.default)" :disabled="busy" @reset="resetOpt('workers')" />
       </div>
+      <label for="opt-unreal-workers">{{ t('settings-unreal-workers') }}</label>
+      <div class="key">
+        <input
+          id="opt-unreal-workers"
+          v-model.number="opts.unreal_workers"
+          class="field num"
+          type="number"
+          min="1"
+          :max="s.max_workers"
+          :disabled="busy"
+          @change="saveOpt('unreal_workers')"
+          @keydown.enter.prevent="saveOpt('unreal_workers')"
+        />
+        <span class="unit">{{ t('settings-unreal-workers-unit') }}</span>
+        <ResetButton v-if="changed('unreal_workers')" :to="formatNumber(s.options.unreal_workers.default)" :disabled="busy" @reset="resetOpt('unreal_workers')" />
+      </div>
       <label for="opt-upload">{{ t('settings-max-upload') }}</label>
       <div class="key">
         <SizeInput id="opt-upload" v-model="opts.max_upload_mb" class="num" :disabled="busy" @update:model-value="saveOpt('max_upload_mb')" />

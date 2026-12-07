@@ -70,6 +70,9 @@ pub(super) fn asset_from_row(r: &Row<'_>) -> rusqlite::Result<Asset> {
         palette: Vec::new(),
         material: None,
         materials: Vec::new(),
+        song: None,
+        song_suggestions: Vec::new(),
+        song_suggested_with: None,
         facing: None,
     })
 }
@@ -174,6 +177,7 @@ pub(crate) fn get_asset(conn: &Connection, id: &str) -> Result<Option<Asset>> {
     asset.units = super::unit_refs(conn, &asset.id)?;
     asset.origin = crate::extract::origin_of(conn, &asset.id)?;
     crate::materials::attach(conn, &mut asset)?;
+    crate::songs::attach(conn, &mut asset)?;
     asset.unreal = crate::extract::status_of(conn, &asset.id)?;
     let thumb: Option<String> = conn.query_row("SELECT thumb_hash FROM assets WHERE id = ?1", [id], |r| r.get(0))?;
     if let Some(thumb) = thumb {
@@ -347,7 +351,8 @@ pub(crate) fn bundle_files(conn: &Connection, ids: &[String]) -> Result<Vec<Bund
     let mut stmt = conn.prepare(
         "SELECT a.id, a.path, a.blob_hash, b.size, u.guid FROM assets a JOIN blobs b ON b.hash = a.blob_hash
          LEFT JOIN unity_guids u ON u.pack_id = a.pack_id AND u.path = a.path
-         WHERE a.id = ?1 AND NOT EXISTS (SELECT 1 FROM material_maps m WHERE m.material_id = a.id)",
+         WHERE a.id = ?1 AND NOT EXISTS (SELECT 1 FROM material_maps m WHERE m.material_id = a.id)
+           AND NOT EXISTS (SELECT 1 FROM song_parts s WHERE s.song_id = a.id)",
     )?;
     let mut out = Vec::with_capacity(ids.len());
     for id in ids {

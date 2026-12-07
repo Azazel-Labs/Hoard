@@ -1212,6 +1212,14 @@ translation = "Biblioteca"
 source = "Loading more"
 translation = "Cargando más"
 
+[messages.app-make-song]
+source = "Group as a song"
+translation = "Agrupar como canción"
+
+[messages.app-make-song-title]
+source = "One song from these sounds, each a part of it; pick a song too and the rest go into it"
+translation = "Una sola canción con estos sonidos, cada uno como parte; si también eliges una canción, el resto entra en ella"
+
 [messages.app-make-unit]
 source = "Make a unit from selection"
 translation = "Crear una unidad con la selección"
@@ -2454,6 +2462,10 @@ translation = "Solo este archivo"
 source = "Just this file, without the files it uses"
 translation = "Solo este archivo, sin los archivos que usa"
 
+[messages.asset-download-parts]
+source = "Download all { $count } parts"
+translation = "Descargar las { $count } partes"
+
 [messages.asset-favorite]
 source = "Favorite"
 translation = "Favorito"
@@ -2710,6 +2722,10 @@ translation = "Canales"
 source = "Color mode"
 translation = "Modo de color"
 
+[messages.asset-meta-color-space]
+source = "Color space"
+translation = "Espacio de color"
+
 [messages.asset-meta-compression]
 source = "Compression"
 translation = "Compresión"
@@ -2806,6 +2822,10 @@ translation = "pico { $peak } dBFS, RMS { $rms } dBFS"
 source = "Library"
 translation = "Biblioteca"
 
+[messages.asset-meta-linear]
+source = "Linear"
+translation = "Lineal"
+
 [messages.asset-meta-loop]
 source = "Loop"
 translation = "Bucle"
@@ -2817,6 +2837,10 @@ translation = "de { $start } a { $end }"
 [messages.asset-meta-loops-cleanly]
 source = "Loops cleanly"
 translation = "Se repite sin cortes"
+
+[messages.asset-meta-made-with]
+source = "Made with"
+translation = "Hecho con"
 
 [messages.asset-meta-maps]
 source = "Maps"
@@ -5232,6 +5256,10 @@ translation = "el archivo convertido duplica uno que ya está en el paquete; el 
 source = "ext must be a short file extension"
 translation = "ext debe ser una extensión de archivo corta"
 
+[messages.error-resume-low-disk]
+source = "Only { $free } is free. Make at least { $need } of room, then resume."
+translation = "Solo hay { $free } libres. Libera al menos { $need } de espacio y luego reanuda."
+
 [messages.error-role]
 source = "A role is view, edit or admin"
 translation = "Un rol es view, edit o admin"
@@ -5303,6 +5331,26 @@ translation = "la dirección de esta página ha caducado; vuelve a abrirla desde
 [messages.error-site-not-a-page]
 source = "only web pages open as pages"
 translation = "solo las páginas web se abren como páginas"
+
+[messages.error-song-not-a-part]
+source = "{ $id } isn't a sound that can be part of this song"
+translation = "{ $id } no es un sonido que pueda ser parte de esta canción"
+
+[messages.error-song-not-found]
+source = "song { $id } not found"
+translation = "no se ha encontrado la canción { $id }"
+
+[messages.error-song-section]
+source = "{ $section } isn't a section of a song: use one of { $sections }"
+translation = "{ $section } no es una sección de una canción: usa una de estas: { $sections }"
+
+[messages.error-song-too-few]
+source = "a song needs at least two sounds"
+translation = "una canción necesita al menos dos sonidos"
+
+[messages.error-song-two-packs]
+source = "a song's parts must all be in one pack"
+translation = "todas las partes de una canción deben estar en el mismo paquete"
 
 [messages.error-soundfont-bad]
 source = "{ $name } isn’t a SoundFont MIDI can play with: { $reason }"
@@ -5455,6 +5503,10 @@ translation = "tipo de recurso desconocido { $kind }"
 [messages.error-unreal-image]
 source = "Enter an Unreal 5 version, an Epic dev/dev-slim version tag, or an Epic SHA-256 image reference."
 translation = "Introduce una versión de Unreal 5, una etiqueta de versión dev/dev-slim de Epic o una referencia de imagen SHA-256 de Epic."
+
+[messages.error-unreal-workers]
+source = "Unreal conversions at once: between 1 and { $max }"
+translation = "Conversiones de Unreal a la vez: entre 1 y { $max }"
 
 [messages.error-update-hook-address]
 source = "The address to call for updates should start with http:// or https://"
@@ -7942,9 +7994,17 @@ translation = "Metal"
 source = "Paper"
 translation = "Papel"
 
+[messages.measured-material-plant]
+source = "Plants"
+translation = "Plantas"
+
 [messages.measured-material-plastic]
 source = "Plastic"
 translation = "Plástico"
+
+[messages.measured-material-produce]
+source = "Fruit and vegetables"
+translation = "Frutas y verduras"
 
 [messages.measured-material-rubber]
 source = "Rubber"
@@ -8612,6 +8672,14 @@ translation = """
 # reference explorer-title
 Explorador de mallas"""
 
+[messages.news-fab-listings-body]
+source = "A pack downloaded with JamFabSync takes its name, seller, license, store page and tags from the Fab listing saved with it. Add its folder again after an update and it goes into the same pack."
+translation = "Un paquete descargado con JamFabSync toma su nombre, vendedor, licencia, página de la tienda y etiquetas de la ficha de Fab guardada con él. Añade su carpeta otra vez tras una actualización y va al mismo paquete."
+
+[messages.news-fab-listings-title]
+source = "Fab packs that explain themselves"
+translation = "Paquetes de Fab que se explican solos"
+
 [messages.news-got-it]
 source = "Got it"
 translation = "Entendido"
@@ -8736,6 +8804,14 @@ translation = "Un paquete que trae vistas previas o capturas de pantalla las usa
 source = "Packs show their own pictures"
 translation = "Los paquetes muestran sus propias imágenes"
 
+[messages.news-pause-body]
+source = "When the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Make room, then press Resume above the packs. Unreal conversions also have their own limit in Performance, one at a time to start with."
+translation = "Cuando se acaba el disco o la memoria, Hoard deja de iniciar trabajo nuevo y lo mantiene todo en cola, en lugar de fallar un paquete tras otro. Libera espacio y luego pulsa Reanudar encima de los paquetes. Las conversiones de Unreal también tienen su propio límite en Rendimiento, una a una para empezar."
+
+[messages.news-pause-title]
+source = "Imports wait when the disk fills"
+translation = "Las importaciones esperan cuando se llena el disco"
+
 [messages.news-pieces-body]
 source = "A model file of separate named pieces, such as a kit of props, now shows each piece as a model of its own: found, drawn, measured and downloaded alone, and cut again whenever the file changes."
 translation = "Un archivo de modelo con piezas separadas y con nombre, como un kit de atrezo, ahora muestra cada pieza como un modelo propio: se encuentra, se dibuja, se mide y se descarga por separado, y se vuelve a recortar cada vez que cambia el archivo."
@@ -8803,6 +8879,14 @@ translation = "Solo etiquetas que acotan"
 [messages.news-seen-lately]
 source = "Seen lately"
 translation = "Visto hace poco"
+
+[messages.news-songs-body]
+source = "Music that comes as an intro, a loop, an instrumental version or separate layers shows as one song. Play its sections without gaps, keep the loop going, and switch versions mid-song. Put a wrong part right in its details, or pick sounds and group them yourself."
+translation = "La música que viene como intro, bucle, versión instrumental o capas separadas se muestra como una sola canción. Reproduce sus secciones sin cortes, deja el bucle sonando y cambia de versión a mitad de la canción. Corrige una parte equivocada en sus detalles, o elige sonidos y agrúpalos tú."
+
+[messages.news-songs-title]
+source = "Songs in several parts"
+translation = "Canciones en varias partes"
 
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"
@@ -8932,9 +9016,20 @@ translation = """
        *[other] { $count } por descubrir
     }"""
 
-[messages.news-unreal-epic-install-body]
+[messages.news-unreal-materials-body]
+source = "Models exported from Unreal packages show their materials, in thumbnails and in the 3D viewer. Each part wears its own, with leaves cut out and smoke see-through. Models already in your library are redrawn by themselves."
+translation = "Los modelos exportados de paquetes de Unreal muestran sus materiales, en las miniaturas y en el visor 3D. Cada parte lleva el suyo, con las hojas recortadas y el humo translúcido. Los modelos que ya tienes en la biblioteca se vuelven a dibujar solos."
+
+[messages.news-unreal-materials-title]
+source = "Unreal models in their own materials"
+translation = "Modelos de Unreal con sus propios materiales"
+
+[messages.news-unreal-project-body]
 source = """
-{ unreal-epic } { unreal-browser-help }
+{ unreal-epic } { unreal-browser-help } { settings-unreal-project-what }
+
+# reference settings-unreal-project-what
+If your editor was compiled for one project, give that project’s name or .uproject file. Exports then use its plugin choices. The project itself isn’t opened or changed.
 
 # reference unreal-browser-help
 If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved.
@@ -8942,7 +9037,10 @@ If Epic requires a browser check, copy the Linux ZIP download link from its webs
 # reference unreal-epic
 Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
 translation = """
-{ unreal-epic } { unreal-browser-help }
+{ unreal-epic } { unreal-browser-help } { settings-unreal-project-what }
+
+# reference settings-unreal-project-what
+Si tu editor se compiló para un solo proyecto, indica el nombre o el archivo .uproject de ese proyecto. Las exportaciones usarán su selección de plugins. El proyecto en sí no se abre ni se modifica.
 
 # reference unreal-browser-help
 Si Epic solicita una comprobación en el navegador, copia el enlace de descarga del ZIP para Linux desde su sitio web. El enlace no se guarda.
@@ -8950,7 +9048,7 @@ Si Epic solicita una comprobación en el navegador, copia el enlace de descarga 
 # reference unreal-epic
 Conecta Epic en Añadir paquetes → Fab. El modo automático descarga el editor de Linux y ejecuta las exportaciones pendientes."""
 
-[messages.news-unreal-epic-install-title]
+[messages.news-unreal-project-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
 
@@ -9069,6 +9167,10 @@ translation = "Qué contiene"
 [messages.pack-panel-label]
 source = "About this pack"
 translation = "Acerca de este paquete"
+
+[messages.packs-about-named]
+source = "About { $name }"
+translation = "Acerca de { $name }"
 
 [messages.packs-added]
 source = "Added { $date }"
@@ -9365,6 +9467,22 @@ translation = "Nombre del paquete"
 [messages.packs-packs]
 source = "Packs"
 translation = "Paquetes"
+
+[messages.packs-paused-disk]
+source = "Imports are paused: the disk is full"
+translation = "Las importaciones están en pausa: el disco está lleno"
+
+[messages.packs-paused-memory]
+source = "Imports are paused: the server ran out of memory"
+translation = "Las importaciones están en pausa: el servidor se ha quedado sin memoria"
+
+[messages.packs-paused-resume]
+source = "Resume"
+translation = "Reanudar"
+
+[messages.packs-paused-what]
+source = "What was waiting stays queued and carries on where it left off. Make room, then resume."
+translation = "Lo que esperaba sigue en cola y continuará donde se quedó. Libera espacio y luego reanuda."
 
 [messages.packs-read-files]
 source = "Read the pack's files again"
@@ -10764,6 +10882,10 @@ translation = "Volviendo a etiquetar { $pack }"
 [messages.server-job-scan]
 source = "Scanning a watched folder"
 translation = "Escaneando una carpeta vigilada"
+
+[messages.server-job-songs]
+source = "Finding songs in { $pack }"
+translation = "Buscando canciones en { $pack }"
 
 [messages.server-job-sounds]
 source = "Listening to sounds"
@@ -12547,6 +12669,14 @@ translation = "Dejarlos como están"
 source = "Convert from a pack’s page when you want to."
 translation = "Conviértelos desde la página de un paquete cuando quieras."
 
+[messages.settings-unreal-project]
+source = "Unreal project (optional)"
+translation = "Proyecto de Unreal (opcional)"
+
+[messages.settings-unreal-project-what]
+source = "If your editor was compiled for one project, give that project’s name or .uproject file. Exports then use its plugin choices. The project itself isn’t opened or changed."
+translation = "Si tu editor se compiló para un solo proyecto, indica el nombre o el archivo .uproject de ese proyecto. Las exportaciones usarán su selección de plugins. El proyecto en sí no se abre ni se modifica."
+
 [messages.settings-unreal-replace]
 source = "Convert, drop originals"
 translation = "Convertir y descartar los originales"
@@ -12562,6 +12692,14 @@ translation = "Paquetes de Unreal: se ha vuelto al valor predeterminado"
 [messages.settings-unreal-what]
 source = "What to do with .uasset files."
 translation = "Qué hacer con los archivos .uasset."
+
+[messages.settings-unreal-workers]
+source = "Unreal conversions"
+translation = "Conversiones de Unreal"
+
+[messages.settings-unreal-workers-unit]
+source = "at once, out of the workers (each takes far more memory and disk)"
+translation = "a la vez, de entre los procesos (cada una usa mucha más memoria y disco)"
 
 [messages.settings-update-check]
 source = "Check GitHub once a day for a new release"
@@ -12966,6 +13104,134 @@ translation = "Un tamaño como 100 GB, 512 MB o 1,5 TB; un número solo son GB"
 [messages.size-invalid]
 source = "A size like 100 GB, 512 MB or 1.5 TB"
 translation = "Un tamaño como 100 GB, 512 MB o 1,5 TB"
+
+[messages.song-add]
+source = "Add"
+translation = "Añadir"
+
+[messages.song-change-failed]
+source = "The song couldn't be changed: { $error }"
+translation = "No se ha podido cambiar la canción: { $error }"
+
+[messages.song-edit]
+source = "Edit parts"
+translation = "Editar partes"
+
+[messages.song-field-layer]
+source = "Layer"
+translation = "Capa"
+
+[messages.song-field-number]
+source = "Number"
+translation = "Número"
+
+[messages.song-field-section]
+source = "Section"
+translation = "Sección"
+
+[messages.song-field-version]
+source = "Version"
+translation = "Versión"
+
+[messages.song-keep-looping]
+source = "Keep looping"
+translation = "Seguir en bucle"
+
+[messages.song-layer-placeholder]
+source = "e.g. drums"
+translation = "p. ej., batería"
+
+[messages.song-made]
+source = "{ $name } is one song now"
+translation = "{ $name } ahora es una sola canción"
+
+[messages.song-maybe]
+source = "May belong to this song"
+translation = "Quizá sean de esta canción"
+
+[messages.song-maybe-note]
+source = "The names match, but the recordings don't clearly sound the same."
+translation = "Los nombres coinciden, pero las grabaciones no suenan claramente igual."
+
+[messages.song-maybe-with]
+source = "May be one song with"
+translation = "Quizá sea una sola canción con"
+
+[messages.song-next]
+source = "Next: { $part }"
+translation = "Siguiente: { $part }"
+
+[messages.song-next-title]
+source = "Moves on when this pass of the loop ends"
+translation = "Avanza cuando termine esta vuelta del bucle"
+
+[messages.song-original]
+source = "Original"
+translation = "Original"
+
+[messages.song-part-of]
+source = "Part of"
+translation = "Parte de"
+
+[messages.song-parts]
+source = "Parts"
+translation = "Partes"
+
+[messages.song-section-ending]
+source = "Ending"
+translation = "Final"
+
+[messages.song-section-intro]
+source = "Intro"
+translation = "Intro"
+
+[messages.song-section-loop]
+source = "Loop"
+translation = "Bucle"
+
+[messages.song-section-outro]
+source = "Outro"
+translation = "Outro"
+
+[messages.song-section-part]
+source = "Part"
+translation = "Parte"
+
+[messages.song-section-stinger]
+source = "Stinger"
+translation = "Stinger"
+
+[messages.song-section-transition]
+source = "Transition"
+translation = "Transición"
+
+[messages.song-section-whole]
+source = "Whole song"
+translation = "Canción completa"
+
+[messages.song-take-out]
+source = "Take { $name } out of the song"
+translation = "Quitar { $name } de la canción"
+
+[messages.song-taken-out]
+source = "{ $name } is on its own again"
+translation = "{ $name } vuelve a estar por separado"
+
+[messages.song-turn-down]
+source = "Leave out"
+translation = "Dejar fuera"
+
+[messages.song-ungroup]
+source = "Ungroup"
+translation = "Desagrupar"
+
+[messages.song-ungrouped]
+source = "{ $name } is separate sounds again"
+translation = "{ $name } vuelve a ser sonidos separados"
+
+[messages.song-version-placeholder]
+source = "e.g. instrumental"
+translation = "p. ej., instrumental"
 
 [messages.sprite-all-frames]
 source = "All frames"
@@ -14425,6 +14691,10 @@ translation = "Más como { $name }"
 [messages.tile-more-like-this]
 source = "More like this"
 translation = "Más como este"
+
+[messages.tile-parts]
+source = "{ $count } parts"
+translation = "{ $count } partes"
 
 [messages.tile-pause]
 source = "Pause { $name }"

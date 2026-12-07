@@ -101,7 +101,7 @@ but concurrent counters, histories, and dismissals benefit from database transac
    - Fonts (TTF, OTF, TTC, WOFF, WOFF2): family and style (used as the name), designer, license, weight, italic, monospace,
      variable axes, glyph count and the writing systems covered, with an "Aa" specimen as the thumbnail. Symbol
      fonts show their first glyphs. Tagged `weight:bold`, `script:cyrillic`, `monospace`, `variable-font`, `icons`.
-   - Audio: duration, sample rate, channels, embedded title/artist/genre, peak and RMS level (and clipping), plus a
+   - Audio: duration, sample rate, channels, embedded title/artist/genre, the program a WAV says it was made with, peak and RMS level (and clipping), plus a
      waveform thumbnail so a sharp hit and a sustained loop look different in the grid: mirrored bars with a solid
      core at the loudness and a halo to the peak, colored by how bright each moment sounds (azure bass, violet and
      orchid mids, orange hiss and cymbals). Formats Hoard doesn't decode
@@ -222,6 +222,11 @@ but concurrent counters, histories, and dismissals benefit from database transac
      surface's real size and height go with its material (see the "Real" repeat below). The file goes with the
      whole pack's download, not with a model's or a material's. More → "Read the pack's files again" reads them again,
      for example after the description was deleted.
+   - **Fab listings.** The `fab.json` JamFabSync writes into each pack it downloads has the whole Fab listing. The pack
+     takes its title (a folder's `Title [8f4e6f03]` becomes `Title`, unless someone typed a name), seller, license, store
+     page and description, so nothing is searched for or fetched. Its keywords and categories tag the pack. What its
+     license says tags every file too: `unreal-only`, `no-ai-training`, `ai-generated`, `mature`. Uploading the folder
+     again goes into the same pack, and a description nobody changed follows the listing's.
    - **Sketchfab files.** The `license.txt` in a Sketchfab download names the model, its author, its license and its
      page, which becomes the pack's store page without a search. Each store's file is described in TOML, not code, so
      reading another store's takes one file and a sample ([docs/store-formats.md](../docs/store-formats.md)). PRs for
@@ -351,6 +356,23 @@ An FBX, OBJ or 3DS model's material slots wear the Unity materials named after t
 `Crate.fbx`; the nearest one when several share a name), or the ones its `.meta` puts in them, each slot drawn in its
 own in the thumbnail and the 3D viewer.
 
+Textures converted from Unreal packages are drawn as Unreal reads them. Their normal maps are DirectX style (OpenGL
+where the texture has Flip Green Channel on), unless the name says which. Each map is read as sRGB or not as its own
+setting says, which the texture's details show as its color space: sRGB or Linear. Where every Unreal material using a
+set's color map is masked or translucent, the set is cut out or see-through by its opacity map or its color map's alpha.
+Those materials' own numbers are used too, as their nodes are wired: a roughness map times a parameter, Specular, a
+glow's color, how often the color map repeats and the light a Subsurface Color lets through. Only textures, constants,
+parameters, multiplying and simple blends are followed; an input made any other way is drawn from its map alone, as is
+one whose materials disagree. Textures whose names don't make them a set (`WaterTexture`, `WaterTexture_Normal`) are one
+when an Unreal material is wired to them, named after that material, and a set found by name also gets any kind of map
+it lacks that all its materials use. The converted image's pixels stay as they were imported.
+
+A model exported from Unreal wears the Unreal materials in its slots, in its thumbnail, its spinning tile, its measured
+views and the 3D viewers. Each slot is matched by name to a material the model's own package uses, and wears the set that
+material draws with, its own way: two materials can share maps and differ in tint, cutout or glow. Where a material's Base
+Color can't be followed, it's the set it samples the most maps of, and none when two tie. A slot whose material has no
+maps (a plain color) stays as the FBX has it. Vertex colors are left out, as Unreal materials mostly use them as masks.
+
 An OBJ's `.mtl` colors with no maps (as SketchUp exports them) become swatches too, worn by the OBJs whose `.mtl` names
 them. The same name and color in several `.mtl` files of a folder is one swatch. The `.mtl` itself shows its materials
 side by side as its thumbnail.
@@ -393,6 +415,26 @@ Zooming in past the preview's pixels, Full resolution or F loads the file itself
 of the textures they put on a model themselves (a material's maps, ones found by name); the full-screen viewer's
 Full-res switch (H) loads those files as they are. The detail panel
 shows the size of each linked file and of each download.
+
+### Songs in several parts
+
+Music often comes as several files: an intro, a loop and an ending, the same song with and without its singer, a
+60-second cut, or its drums and bass on their own. Hoard adds one song for them
+(`.dynamicmusic`, in a color of its own), named with its track number, if it has one. The files themselves stay in the
+library beside it.
+
+- **How they're found.** By their names: `Cave_Intro.wav` and `Cave_Loop.wav`, `Title (Instrumental)`, `Title_60s`,
+  `Title_noDrums`, `Part A`. Where names leave it open ("Title ACG ver"), Hoard listens for the one recording in the
+  other in the background. When it isn't clearly there, the file is only suggested. Numbered series (`Track 01`,
+  `Track 02`) and sound effects are left alone.
+- **Playing one.** The detail panel's graph shows the sections that play back to back, each over its button. They
+  follow each other without a gap; click the graph to play from there, or a button to play that section from its start. With **Keep looping** on, a loop repeats until you press **Next**,
+  which moves on when the current pass ends. Versions such as vocal and instrumental switch without losing your place; a
+  short cut that doesn't have that moment starts from its beginning. In the grid, a song plays its whole recording if it has one, or else its sections once through.
+- **Its parts** are listed in the detail panel with what each is, to play or open. Its download is a zip of them.
+- **Putting one right.** Edit parts says which section, version or layer each is; × takes one out; Ungroup takes the
+  song away and leaves its files. To make a song yourself, or add to one, pick the sounds (and the song) and choose Group as
+  a song under More. What you say stays when the pack is updated. Archiving a song archives its files with it.
 
 ## Model explorer
 
@@ -738,7 +780,8 @@ It polls `GET /api/unreal/pending`, lays each pack out as a throwaway project wi
 `/Game/...` path (inferring the mount when an upload lost the `Content/` folder), runs the bundled export script
 headless, uploads the FBX files (`POST /api/assets/{id}/replace`) and has the server re-analyze the pack.
 `--once` works through the queue and exits, `--keep-originals` keeps the packages, and `--dry-run` shows the
-layout without starting the editor. `cargo xtask unreal-export <pack>/Content --editor …` still exports a local
+layout without starting the editor. For an editor compiled for one project, `--project <name or .uproject>` uses that
+project's plugin choices (in the portal: Settings → Tools → Unreal Editor). `cargo xtask unreal-export <pack>/Content --editor …` still exports a local
 Content folder directly. Cooked packages from shipped games are recognized but carry no editor data to convert.
 
 Check the license before moving content between engines: Fab's Standard License allows use in other engines and

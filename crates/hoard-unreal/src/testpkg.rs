@@ -455,6 +455,34 @@ pub(crate) fn compressed_buffer_lz4(payload: &[u8], block_exp: u8) -> Vec<u8> {
     b
 }
 
+/// Bytes as `FArchive::SerializeCompressed` writes them with zlib, in chunks of `chunk` bytes.
+pub(crate) fn zlib_chunks(payload: &[u8], chunk: usize) -> Vec<u8> {
+    use std::io::Write as _;
+    let packed: Vec<(usize, Vec<u8>)> = payload
+        .chunks(chunk)
+        .map(|c| {
+            let mut z = flate2::write::ZlibEncoder::new(Vec::new(), flate2::Compression::default());
+            z.write_all(c).expect("written to memory");
+            (c.len(), z.finish().expect("written to memory"))
+        })
+        .collect();
+    let total: usize = packed.iter().map(|(_, z)| z.len()).sum();
+    let mut b = Vec::new();
+    let mut pair = |a: u64, c: u64| {
+        b.extend_from_slice(&a.to_le_bytes());
+        b.extend_from_slice(&c.to_le_bytes());
+    };
+    pair(u64::from(PACKAGE_TAG), chunk as u64);
+    pair(total as u64, payload.len() as u64);
+    for (raw, z) in &packed {
+        pair(z.len() as u64, *raw as u64);
+    }
+    for (_, z) in packed {
+        b.extend(z);
+    }
+    b
+}
+
 /// A version-2 package trailer holding local payloads, keyed by id.
 pub(crate) fn trailer(payloads: &[([u8; 20], Vec<u8>, u64)]) -> Vec<u8> {
     let entry_len = 20 + 8 + 8 + 8 + 2 + 2 + 1;

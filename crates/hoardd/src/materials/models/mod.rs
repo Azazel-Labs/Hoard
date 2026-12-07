@@ -1,5 +1,5 @@
 //! The models that wear a pack's materials: linked to them by what their files name, put in the slots Unity's
-//! `.meta` files say, their thumbnails drawn again wearing them, and a material only one object wears made part of it.
+//! `.meta` files or their Unreal packages say, their thumbnails drawn again wearing them, and a material only one object wears made part of it.
 
 use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
@@ -12,8 +12,10 @@ use super::replace_thumb;
 use crate::{AppState, db};
 
 mod linking;
+mod wear;
 
-pub(super) use linking::{link_models, mark_owned};
+pub(super) use linking::{Slotted, link_models, link_unreal_slots, mark_owned, unreal_slots};
+pub(crate) use wear::{Outfit, outfit};
 
 /// Models whose file names no textures but which wear a material (by name, or through its maps beside them) get a
 /// white thumbnail when they're read, before the material is found. Render them again with the material's color
@@ -145,7 +147,8 @@ pub(super) fn dress_models(state: &AppState, rt: &Handle, conn: &Connection, pac
 
 /// A model's thumbnail drawn with the material in each of its slots (`material_slots`, see [`link_unity_slots`]):
 /// a slot with a color map of its own keeps it, the others take their material's color map and color. `None` when
-/// that changes nothing.
+/// that changes nothing. A model exported from Unreal is drawn in all its materials have (see [`wear`]): the maps its
+/// file names are the ones the artist once imported.
 fn dress_slots(
     state: &AppState,
     rt: &Handle,
@@ -158,6 +161,10 @@ fn dress_slots(
     let slots: HashMap<String, String> = serde_json::from_str(slots)?;
     let file = fetch_model(state, rt, conn, id, dir)?;
     let (Some(mut mesh), _) = crate::meshes::load(&file, ext, dir)? else { return Ok(None) };
+    if let Some(mut outfit) = outfit(conn, id)? {
+        rt.block_on(outfit.fetch(state))?;
+        return crate::analyze::glb_thumb_bytes(&outfit.glb(mesh)?, &file);
+    }
     let mut paint = conn.prepare_cached(
         "SELECT (SELECT t.thumb_hash FROM material_maps m JOIN assets t ON t.id = m.texture_id
                   WHERE m.material_id = a.id AND m.role = 'base_color' AND t.thumb_hash IS NOT NULL

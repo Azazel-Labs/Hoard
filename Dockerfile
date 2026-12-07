@@ -55,7 +55,7 @@ RUN CGO_ENABLED=0 GOBIN=/out go install github.com/google/go-containerregistry/c
 FROM debian:trixie-slim
 RUN apt-get update \
  && apt-get install -y --no-install-recommends ca-certificates mesa-vulkan-drivers libvulkan1 fonts-dejavu-core timgm6mb-soundfont \
-    tar libc-bin libnss3 libasound2t64 libxrandr2 libxcursor1 libxinerama1 libglib2.0-0t64 \
+    tar tini libc-bin libnss3 libasound2t64 libxrandr2 libxcursor1 libxinerama1 libglib2.0-0t64 \
     libx11-6 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxext6 libxkbcommon0 libsm6 libice6 libgl1 libegl1 \
     libdbus-1-3 libatk1.0-0t64 libatk-bridge2.0-0t64 libxcomposite1 libxdamage1 libpango-1.0-0 libcairo2 libatspi2.0-0t64 \
  && rm -rf /var/lib/apt/lists/* \
@@ -92,5 +92,8 @@ VOLUME /config
 # http:// and https:// (Settings → Connection) share the TCP port; HTTP/3 uses UDP.
 EXPOSE 4627 4627/udp
 HEALTHCHECK CMD ["sh", "-c", "exec 3<>/dev/tcp/127.0.0.1/4627"]
-ENTRYPOINT ["hoard-entrypoint"]
+# tini runs first, as the container's process 1, and reaps what the tools' own helpers leave when they're stopped
+# (an Unreal Editor's shader compilers, Blender's children): a process 1 that doesn't kept them as zombies for good.
+# -s also reaps when something else is process 1 (`docker run --init`).
+ENTRYPOINT ["tini", "-s", "--", "hoard-entrypoint"]
 CMD ["hoardd"]

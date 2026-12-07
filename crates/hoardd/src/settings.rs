@@ -16,6 +16,9 @@ use crate::i18n::tr;
 
 /// Most background workers the Settings dialog can ask for .
 pub(crate) const MAX_WORKERS: usize = 16;
+/// Unreal conversions at once unless Settings says otherwise: one, since a single big pack can take gigabytes of
+/// memory and scratch space.
+pub(crate) const DEFAULT_UNREAL_WORKERS: usize = 1;
 
 /// How much space converted downloads (a texture as PNG, a model as FBX) may take before the least recently used go.
 pub(crate) const DEFAULT_CONVERSION_CACHE_MB: u64 = 10 << 10;
@@ -89,6 +92,9 @@ pub(crate) struct Saved {
     pub(crate) unreal: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub(crate) unreal_image: Option<String>,
+    /// The project the installed Unreal Editor was built for: a `.uproject`, or its name beside the engine. Empty: none.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub(crate) unreal_project: Option<String>,
     /// The GitHub account Epic's private Unreal Editor images are downloaded as, and its token (with
     /// `read:packages`). Empty: none (`GHCR_USER` / `GHCR_TOKEN_FILE`, or crane's own sign-in, if set).
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -149,6 +155,10 @@ pub(crate) struct Saved {
     pub(crate) retired_max_files: (),
     #[serde(skip_serializing_if = "Option::is_none")]
     pub(crate) workers: Option<usize>,
+    /// How many of the workers may convert Unreal packages at once. Reading a big Unreal pack takes far more memory
+    /// and disk than unzipping one, so it has its own, smaller limit.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub(crate) unreal_workers: Option<usize>,
     /// Let people who aren't signed in look around (search, preview, download). Changes still need an account.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub(crate) guest_browsing: Option<bool>,
@@ -246,6 +256,7 @@ pub(crate) struct Effective {
     pub(crate) blender: String,
     pub(crate) unreal: String,
     pub(crate) unreal_image: String,
+    pub(crate) unreal_project: Option<String>,
     /// Who Unreal Editor is downloaded as, when both a user and a token are saved.
     pub(crate) ghcr: Option<crate::unreal_editor::Ghcr>,
     pub(crate) ffmpeg: String,
@@ -267,6 +278,8 @@ pub(crate) struct Effective {
     pub(crate) max_upload_mb: u64,
     pub(crate) max_expand_mb: u64,
     pub(crate) workers: usize,
+    /// Unreal conversions at once, out of [`Self::workers`].
+    pub(crate) unreal_workers: usize,
     pub(crate) guest_browsing: bool,
     pub(crate) store_lookup: bool,
     pub(crate) clip: bool,
@@ -333,6 +346,7 @@ impl Saved {
             blender: self.blender.clone().unwrap_or_else(|| cfg.blender.clone()),
             unreal: self.unreal.clone().unwrap_or_else(|| cfg.unreal.clone()),
             unreal_image: self.unreal_image.clone().unwrap_or_else(|| cfg.unreal_image.clone()),
+            unreal_project: self.unreal_project.as_deref().and_then(non_empty),
             ghcr: match (self.ghcr_user.as_deref().and_then(non_empty), self.ghcr_token.as_deref().and_then(non_empty))
             {
                 (Some(user), Some(token)) => Some(crate::unreal_editor::Ghcr { user, token }),
@@ -359,6 +373,7 @@ impl Saved {
             max_upload_mb: self.max_upload_mb.unwrap_or(cfg.max_upload_mb),
             max_expand_mb: self.max_expand_mb.unwrap_or(cfg.max_expand_mb),
             workers: self.workers.unwrap_or(cfg.workers).clamp(1, MAX_WORKERS),
+            unreal_workers: self.unreal_workers.unwrap_or(DEFAULT_UNREAL_WORKERS).clamp(1, MAX_WORKERS),
             guest_browsing: self.guest_browsing.unwrap_or(false),
             store_lookup: self.store_lookup.unwrap_or(true),
             clip: self.clip.unwrap_or(false),
@@ -462,6 +477,9 @@ impl Saved {
         }
         if self.workers.is_some_and(|n| !(1..=MAX_WORKERS).contains(&n)) {
             return Err(tr!("error-workers", max = MAX_WORKERS));
+        }
+        if self.unreal_workers.is_some_and(|n| !(1..=MAX_WORKERS).contains(&n)) {
+            return Err(tr!("error-unreal-workers", max = MAX_WORKERS));
         }
         if self.llm_batch.is_some_and(|n| !(1..=200).contains(&n)) {
             return Err(tr!("error-ai-batch"));

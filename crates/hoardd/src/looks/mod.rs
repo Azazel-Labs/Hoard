@@ -29,7 +29,7 @@ use hoard_core::SearchQuery;
 use rusqlite::{OptionalExtension, params};
 
 use crate::{AppState, db};
-pub(crate) use features::{analyze, prints, same_print};
+pub(crate) use features::{analyze, print_distance, prints, same_print};
 pub(crate) use index::Index;
 
 /// Bump when the features change; rows from another version are recomputed by the next looks job.
@@ -265,10 +265,10 @@ async fn rank(state: &AppState, q: &SearchQuery) -> Result<Option<db::LookRank>>
     if let Some(id) = &similar {
         let id = id.clone();
         let asset: Option<(String, String, Option<String>)> = db::call(&state.pool, move |c| {
-            Ok(c.query_row("SELECT kind, blob_hash, thumb_hash FROM assets WHERE id = ?1", [id], |r| {
-                Ok((r.get(0)?, r.get(1)?, r.get(2)?))
-            })
-            .optional()?)
+            // A song sounds like the part that stands for it.
+            let sql = "SELECT a.kind, COALESCE(l.blob_hash, a.blob_hash), a.thumb_hash FROM assets a
+                         LEFT JOIN assets l ON l.id = json_extract(a.meta, '$.song_lead.id') WHERE a.id = ?1";
+            Ok(c.query_row(sql, [id], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?))).optional()?)
         })
         .await?;
         let (kind, file, thumb) = asset.unwrap_or_default();

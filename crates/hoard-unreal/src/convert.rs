@@ -24,7 +24,7 @@ const UE5_MAIN_STREAM: [u8; 16] = guid(0x697D_D581, 0xE64F_41AB, 0xAA4A_51EC, 0x
 /// UE5 main-stream version from which texture sources use `FEditorBulkData`.
 const TEXTURE_SOURCE_VIRTUALIZATION: i32 = 42;
 
-const fn guid(a: u32, b: u32, c: u32, d: u32) -> [u8; 16] {
+pub(crate) const fn guid(a: u32, b: u32, c: u32, d: u32) -> [u8; 16] {
     let (a, b, c, d) = (a.to_le_bytes(), b.to_le_bytes(), c.to_le_bytes(), d.to_le_bytes());
     [a[0], a[1], a[2], a[3], b[0], b[1], b[2], b[3], c[0], c[1], c[2], c[3], d[0], d[1], d[2], d[3]]
 }
@@ -145,7 +145,7 @@ fn source_payload(data: &[u8], pkg: &Package, p: &Properties) -> Result<Vec<u8>>
         let trailer = trailer(data, pkg);
         ebd.load(data, &trailer)
     } else {
-        Ok(bulk::read_byte_bulk_data(&mut r, data, pkg)?.to_vec())
+        Ok(bulk::read_byte_bulk_data(&mut r, data, pkg)?.into_owned())
     }
 }
 
@@ -171,6 +171,36 @@ const TEXTURE_FORMATS: &[&str] = &[
     "TSF_R16F",
     "TSF_R32F",
 ];
+
+/// How Unreal reads a texture's pixels, which the image itself doesn't say.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+pub struct TextureSettings {
+    /// The values are sRGB, turned linear as they're read; otherwise they're used as they are.
+    pub srgb: bool,
+    /// Green is turned over for the engine, whose normal maps are DirectX style: the source is OpenGL style.
+    pub flip_green: bool,
+}
+
+/// `ETextureCompressionSettings` Unreal never reads as sRGB, by name and by the byte older files have: normal maps,
+/// masks, HDR, alpha and compressed HDR.
+const NEVER_SRGB: [(&str, &str); 5] =
+    [("TC_Normalmap", "1"), ("TC_Masks", "2"), ("TC_HDR", "6"), ("TC_Alpha", "8"), ("TC_HDR_Compressed", "10")];
+
+/// A `Texture2D` package's settings. Unreal only saves the ones that aren't at their default. None for another class,
+/// or when its properties can't be read.
+pub fn texture_settings(data: &[u8], pkg: &Package) -> Option<TextureSettings> {
+    if pkg.cooked || pkg.class.as_deref() != Some("Texture2D") {
+        return None;
+    }
+    let p = main_props(data, pkg).ok()?;
+    let flag = |k: &str| p.values.get(k).and_then(Value::as_bool);
+    let compression = str_or_num(p.values.get("CompressionSettings")).unwrap_or_default();
+    let never = NEVER_SRGB.iter().any(|(name, byte)| compression == *name || compression == *byte);
+    Some(TextureSettings {
+        srgb: flag("SRGB").unwrap_or(true) && !never,
+        flip_green: flag("bFlipGreenChannel").unwrap_or(false),
+    })
+}
 
 /// Texture source → PNG/JPEG passthrough, or raw pixels → PNG/EXR.
 fn texture(data: &[u8], pkg: &Package) -> Converted {
@@ -432,7 +462,7 @@ fn material(data: &[u8], pkg: &Package) -> Converted {
 }
 
 /// Class name of an export (`MaterialExpressionTextureSample`, …).
-fn export_class<'a>(pkg: &'a Package, e: &crate::package::Export) -> &'a str {
+pub(crate) fn export_class<'a>(pkg: &'a Package, e: &crate::package::Export) -> &'a str {
     usize::try_from(-i64::from(e.class_index) - 1)
         .ok()
         .and_then(|i| pkg.imports.get(i))
@@ -556,6 +586,35 @@ mod tests {
     }
 
     #[test]
+    fn texture_settings_are_read_with_unreals_defaults() {
+        let settings = |set: &dyn Fn(&mut crate::testpkg::Props<'_>)| {
+            let mut p = Synth::new("Texture2D", "T_Test", 1009);
+            let mut w = p.props();
+            set(&mut w);
+            w.end();
+            p.export = w.out;
+            let bytes = p.build();
+            let s = texture_settings(&bytes, &crate::parse(&bytes).unwrap()).unwrap();
+            (s.srgb, s.flip_green)
+        };
+        assert_eq!(settings(&|_| {}), (true, false));
+        assert_eq!(
+            settings(&|w| {
+                w.boolean("SRGB", false).boolean("bFlipGreenChannel", true);
+            }),
+            (false, true)
+        );
+        assert_eq!(
+            settings(&|w| {
+                w.enumeration("CompressionSettings", "TextureCompressionSettings", "TC_Normalmap");
+            }),
+            (false, false)
+        );
+        let mesh = Synth::new("StaticMesh", "SM_Rock", 1009).build();
+        assert_eq!(texture_settings(&mesh, &crate::parse(&mesh).unwrap()), None);
+    }
+
+    #[test]
     fn ue54_hdr_texture_to_exr() {
         let px: Vec<u8> = [0x3c00u16, 0x4000, 0x3800, 0x3c00].repeat(4).iter().flat_map(|h| h.to_le_bytes()).collect();
         let mut p = texture_package(1012, 2, 2, "TSF_RGBA16F", None, &editor_bulk(px.len()));
@@ -581,6 +640,21 @@ mod tests {
         let (file, _) = converted(convert(&bytes, &pkg));
         let img = image::load_from_memory(&file.bytes).unwrap().to_luma16();
         assert_eq!(img.as_raw(), &[0, 1000, 40_000, 65_535]);
+    }
+
+    /// UE4 compresses raw source pixels with zlib, a chunk at a time, in line or at the end of the file.
+    #[test]
+    fn ue4_texture_zlib_bulk() {
+        let bgra: Vec<u8> = (0..16u8).flat_map(|i| [10, 20, i * 10, 255]).collect();
+        let packed = crate::testpkg::zlib_chunks(&bgra, 24);
+        let mut bulk = 2u32.to_le_bytes().to_vec(); // zlib, inline
+        bulk.extend_from_slice(&(bgra.len() as i32).to_le_bytes());
+        bulk.extend_from_slice(&(packed.len() as i32).to_le_bytes());
+        bulk.extend_from_slice(&(-1i64).to_le_bytes());
+        bulk.extend_from_slice(&packed);
+        let (file, _) = converted(convert_bytes(&texture_package(0, 4, 4, "TSF_BGRA8", None, &bulk).build()));
+        assert_eq!(file.ext, "png");
+        assert_eq!(pixels(&file.bytes).to_rgba8().get_pixel(3, 2).0, [110, 20, 10, 255]);
     }
 
     fn pixels(png: &[u8]) -> image::DynamicImage {

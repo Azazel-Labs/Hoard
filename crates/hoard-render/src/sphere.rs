@@ -73,9 +73,19 @@ pub struct Factors {
     pub metallic: Option<f32>,
     /// Used where no map says how rough it is.
     pub roughness: Option<f32>,
+    /// Multiplied into the roughness map.
+    pub roughness_scale: f32,
+    /// How much a surface that isn't metal reflects, on Unreal's scale: 0.5 is the usual 4%.
+    pub specular: f32,
+    /// Linear color of the light coming through (a leaf), and how solid it is to it: 0 glows evenly, 1 only where it
+    /// faces the light.
+    pub subsurface: Option<[f32; 3]>,
+    pub subsurface_opacity: f32,
     /// Linear, multiplying the emissive map, or the glow itself without one.
     pub emissive: Option<[f32; 3]>,
     pub alpha: Alpha,
+    /// The far side's inside shows where the near side is cut out or see-through.
+    pub double_sided: bool,
     /// Tiling and offset of the texture coordinates.
     pub uv_scale: [f32; 2],
     pub uv_offset: [f32; 2],
@@ -91,8 +101,13 @@ impl Default for Factors {
             base_color: None,
             metallic: None,
             roughness: None,
+            roughness_scale: 1.0,
+            specular: 0.5,
+            subsurface: None,
+            subsurface_opacity: 1.0,
             emissive: None,
             alpha: Alpha::Opaque,
+            double_sided: false,
             uv_scale: [1.0, 1.0],
             uv_offset: [0.0, 0.0],
             normal_scale: 1.0,
@@ -103,9 +118,31 @@ impl Default for Factors {
 
 /// Times the texture wraps around the sphere: twice around and once top to bottom keeps square texels square.
 const TILE_U: f32 = 2.0;
+/// How bright the key light is.
+const KEY: f32 = 2.6;
 /// The sphere fills this much of the picture.
 const FILL: f32 = 0.92;
 const SUPERSAMPLE: u32 = 2;
+/// The key light's size, as the least spread of its highlight (GGX alpha): a point of light on a mirror would be too small
+/// to see.
+const KEY_SIZE: f32 = 0.02;
+/// Surfaces smoother than this reflect the [`room`] rather than only the [`sky`].
+const CLEAR: f32 = 0.4;
+
+/// A map's values rewritten from sRGB to linear, or back (`to_srgb`), alpha left alone: for one whose engine reads it
+/// the other way from how its kind is read here.
+pub fn recode(map: &mut RgbaImage, to_srgb: bool) {
+    let lut = srgb_lut();
+    let table: [u8; 256] = std::array::from_fn(|i| {
+        let v = if to_srgb { linear_to_srgb(i as f32 / 255.0) } else { lut[i] };
+        (v * 255.0).round() as u8
+    });
+    for p in map.pixels_mut() {
+        for c in &mut p.0[..3] {
+            *c = table[usize::from(*c)];
+        }
+    }
+}
 
 /// Render the swatch as a `size` x `size` image with a transparent background.
 pub fn render_sphere(maps: &Maps, size: u32) -> RgbaImage {
@@ -162,13 +199,15 @@ fn render_turned(maps: &Maps, size: u32, turn: f32) -> RgbaImage {
     out
 }
 
-/// One texture, sampled with bilinear filtering, wrapping across and clamped top to bottom.
-struct Tex<'a>(&'a RgbaImage);
+/// One texture, sampled with bilinear filtering, wrapping across. Top to bottom it wraps when it's tiled that way, and is
+/// otherwise clamped, so the poles don't mix its two ends.
+struct Tex<'a>(&'a RgbaImage, bool);
 
 impl Tex<'_> {
     fn texel(&self, x: i64, y: i64) -> [f32; 4] {
         let (w, h) = (i64::from(self.0.width()), i64::from(self.0.height()));
-        let p = self.0.get_pixel(x.rem_euclid(w) as u32, y.clamp(0, h - 1) as u32).0;
+        let y = if self.1 { y.rem_euclid(h) } else { y.clamp(0, h - 1) };
+        let p = self.0.get_pixel(x.rem_euclid(w) as u32, y as u32).0;
         [f32::from(p[0]), f32::from(p[1]), f32::from(p[2]), f32::from(p[3])]
     }
 
@@ -211,8 +250,10 @@ impl<'a> Shader<'a> {
         Self { maps, lut, light: Vec3::new(-0.55, 0.65, 0.75).normalize(), turn: 0.0 }
     }
 
-    fn tex(img: Option<&'a RgbaImage>) -> Option<Tex<'a>> {
-        img.filter(|i| i.width() > 0 && i.height() > 0).map(Tex)
+    fn tex(&self, img: Option<&'a RgbaImage>) -> Option<Tex<'a>> {
+        let f = &self.maps.factors;
+        let tiled = (f.uv_scale[1] - 1.0).abs() > 1e-4 || f.uv_offset[1].abs() > 1e-4;
+        img.filter(|i| i.width() > 0 && i.height() > 0).map(|i| Tex(i, tiled))
     }
 
     fn srgb(&self, s: [f32; 4]) -> Vec3 {
@@ -226,9 +267,23 @@ impl<'a> Shader<'a> {
         if r2 > 1.0 {
             return None;
         }
-        let n = Vec3::new(x, y, (1.0 - r2).sqrt());
+        let z = (1.0 - r2).sqrt();
+        let (near, a) = self.shade_side(Vec3::new(x, y, z));
+        if a >= 1.0 || !self.maps.factors.double_sided {
+            return Some((near, a));
+        }
+        let (far, b) = self.shade_side(Vec3::new(x, y, -z));
+        let b = b * (1.0 - a);
+        let both = a + b;
+        Some((if both > 0.0 { (near * a + far * b) / both } else { near }, both))
+    }
+
+    /// [`Self::shade`] for the point of the sphere at `n`. One facing away is seen, and lit, from inside.
+    fn shade_side(&self, n: Vec3) -> (Vec3, f32) {
         let fac = &self.maps.factors;
-        let u = (n.x.atan2(n.z) / (2.0 * PI) + 0.5 + self.turn) * TILE_U * fac.uv_scale[0] + fac.uv_offset[0];
+        // The middle of the texture faces front, as in the 3D viewer and Unreal, and the seams between tiles are at the
+        // sides: a cutout's picture (a spray of leaves, a decal) is in the middle with nothing around it.
+        let u = (n.x.atan2(n.z) / (2.0 * PI) + 0.5 / TILE_U + self.turn) * TILE_U * fac.uv_scale[0] + fac.uv_offset[0];
         // Offsets are given with v up; the sphere's v runs down from the top.
         let v = n.y.clamp(-1.0, 1.0).acos() / PI * fac.uv_scale[1] - fac.uv_offset[1];
         // Along increasing u, and toward the top of the texture (the north pole).
@@ -237,7 +292,7 @@ impl<'a> Shader<'a> {
         let m = self.maps;
 
         let tint = fac.base_color.unwrap_or([1.0; 4]);
-        let (base, base_alpha) = match Self::tex(m.base_color.as_ref()) {
+        let (base, base_alpha) = match self.tex(m.base_color.as_ref()) {
             Some(t) => {
                 let s = t.sample(u, v);
                 (self.srgb(s) * Vec3::new(tint[0], tint[1], tint[2]), s[3] / 255.0 * tint[3])
@@ -245,8 +300,7 @@ impl<'a> Shader<'a> {
             None if fac.base_color.is_some() => (Vec3::new(tint[0], tint[1], tint[2]), tint[3]),
             None => (Vec3::splat(0.6), 1.0),
         };
-        let packed =
-            m.packed.as_ref().and_then(|(img, layout)| Self::tex(Some(img)).map(|t| (t.sample(u, v), *layout)));
+        let packed = m.packed.as_ref().and_then(|(img, layout)| self.tex(Some(img)).map(|t| (t.sample(u, v), *layout)));
         let (mut ao, mut rough, mut metal) = (1.0, fac.roughness.unwrap_or(0.6), fac.metallic.unwrap_or(0.0));
         if let Some((s, layout)) = packed {
             let c = |i: usize| s[i] / 255.0;
@@ -256,23 +310,23 @@ impl<'a> Shader<'a> {
                 Packed::Rma => (c(2), c(0), c(1)),
             };
         }
-        if let Some(t) = Self::tex(m.roughness.as_ref()) {
+        if let Some(t) = self.tex(m.roughness.as_ref()) {
             let r = t.value(u, v);
-            rough = if m.gloss { 1.0 - r } else { r };
+            rough = if m.gloss { 1.0 - r } else { r } * fac.roughness_scale;
         }
-        if let Some(t) = Self::tex(m.metalness.as_ref()) {
+        if let Some(t) = self.tex(m.metalness.as_ref()) {
             metal = t.value(u, v);
         }
-        if let Some(t) = Self::tex(m.ao.as_ref()) {
+        if let Some(t) = self.tex(m.ao.as_ref()) {
             ao = t.value(u, v);
         }
-        if let Some(t) = Self::tex(m.cavity.as_ref()) {
+        if let Some(t) = self.tex(m.cavity.as_ref()) {
             ao *= 0.5 + 0.5 * t.value(u, v);
         }
         let ao = 1.0 + fac.occlusion_strength * (ao - 1.0);
         let rough = rough.clamp(0.045, 1.0);
 
-        let shading_normal = if let Some(t) = Self::tex(m.normal.as_ref()) {
+        let shading_normal = if let Some(t) = self.tex(m.normal.as_ref()) {
             let s = t.sample(u, v);
             let mut tn = Vec3::new(s[0] / 127.5 - 1.0, s[1] / 127.5 - 1.0, s[2] / 127.5 - 1.0);
             if m.normal_dx {
@@ -281,7 +335,7 @@ impl<'a> Shader<'a> {
             tn.x *= fac.normal_scale;
             tn.y *= fac.normal_scale;
             (tangent * tn.x + bitangent * tn.y + n * tn.z.max(0.05)).try_normalize().unwrap_or(n)
-        } else if let Some(t) = Self::tex(m.height.as_ref()) {
+        } else if let Some(t) = self.tex(m.height.as_ref()) {
             let (du, dv) = t.texel_size();
             let dhdu = t.value(u + du, v) - t.value(u - du, v);
             let dhdv = t.value(u, v + dv) - t.value(u, v - dv);
@@ -290,10 +344,14 @@ impl<'a> Shader<'a> {
         } else {
             n
         };
+        let shading_normal = if n.z < 0.0 { -shading_normal } else { shading_normal };
 
         let view = Vec3::Z;
         let nv = shading_normal.dot(view).max(1e-3);
-        let f0 = Vec3::splat(0.04).lerp(base, metal);
+        let f0 = Vec3::splat(0.08 * fac.specular).lerp(base, metal);
+        // Something that reflects next to nothing face on doesn't at its edges either.
+        let f90 = (50.0 * f0.max_element()).min(1.0);
+        let through = fac.subsurface.map_or(Vec3::ZERO, Vec3::from_array);
         let diffuse = base * (1.0 - metal);
 
         // Key light: GGX with Smith-Schlick visibility.
@@ -304,36 +362,44 @@ impl<'a> Shader<'a> {
             let h = (l + view).normalize();
             let nh = shading_normal.dot(h).max(0.0);
             let vh = view.dot(h).max(0.0);
-            let a2 = (rough * rough) * (rough * rough);
+            let a2 = (rough * rough).max(KEY_SIZE).powi(2);
             let d = a2 / (PI * (nh * nh * (a2 - 1.0) + 1.0).powi(2));
             let k = (rough + 1.0) * (rough + 1.0) / 8.0;
             let g = (nl / (nl * (1.0 - k) + k)) * (nv / (nv * (1.0 - k) + k));
-            let f = f0 + (Vec3::ONE - f0) * (1.0 - vh).powi(5);
+            let f = f0 + (Vec3::splat(f90) - f0) * (1.0 - vh).powi(5);
             let spec = f * (d * g / (4.0 * nl * nv + 1e-4));
             let kd = Vec3::ONE - f;
-            color += (kd * diffuse / PI + spec) * nl * 2.6;
+            color += (kd * diffuse / PI + spec) * nl * KEY;
+        }
+        // Light coming through, as Unreal's Subsurface model has it: half as strong as light off the surface, and on the
+        // side facing away as well.
+        if fac.subsurface.is_some() {
+            let solid = fac.subsurface_opacity.clamp(0.0, 1.0);
+            let facing = shading_normal.dot((l + view).normalize());
+            color += through * ((facing * solid + 1.0 - solid).clamp(0.0, 1.0) / (2.0 * PI) * ao * KEY);
         }
 
         // Sky and ground: diffuse from the hemisphere, specular from the reflected direction, blurred with roughness.
         let irradiance = sky_irradiance(shading_normal);
         let reflected = (shading_normal * 2.0 * nv - view).normalize();
         let env = sky(reflected).lerp(sky_irradiance(reflected), rough.sqrt());
+        let env = env.lerp(room(reflected, l, rough), (1.0 - rough / CLEAR).max(0.0).sqrt());
         let (scale, bias) = env_brdf(rough, nv);
         let spec_occlusion = ao.powf(0.5 + rough);
-        color += diffuse * irradiance * ao + env * (f0 * scale + Vec3::splat(bias)) * spec_occlusion;
+        color += (diffuse + through) * irradiance * ao + env * (f0 * scale + Vec3::splat(bias * f90)) * spec_occlusion;
 
         let glow = fac.emissive.map(Vec3::from_array);
-        match Self::tex(m.emissive.as_ref()) {
+        match self.tex(m.emissive.as_ref()) {
             Some(t) => color += self.srgb(t.sample(u, v)) * glow.unwrap_or(Vec3::ONE) * 1.5,
             None => color += glow.unwrap_or(Vec3::ZERO) * 1.5,
         }
-        let opacity = Self::tex(m.opacity.as_ref()).map(|t| t.value(u, v));
+        let opacity = self.tex(m.opacity.as_ref()).map(|t| t.value(u, v));
         let alpha = match fac.alpha {
             Alpha::Opaque => opacity.unwrap_or(1.0),
             Alpha::Blend => opacity.unwrap_or(base_alpha),
             Alpha::Mask(cutoff) => f32::from(u8::from(opacity.unwrap_or(base_alpha) >= cutoff)),
         };
-        Some((aces(color), alpha))
+        (aces(color), alpha)
     }
 }
 
@@ -343,6 +409,29 @@ fn sky(d: Vec3) -> Vec3 {
     let zenith = Vec3::new(0.45, 0.55, 0.75);
     let ground = Vec3::new(0.16, 0.14, 0.12);
     if d.y >= 0.0 { horizon.lerp(zenith, d.y.powf(0.6)) } else { horizon.lerp(ground, (-d.y).powf(0.35)) }
+}
+
+/// What a smooth surface reflects: a dark room with a pale band at eye level, a blue sky above and a large soft light where
+/// the key light is. Metal only looks like metal with something dark and something bright to mirror; the even [`sky`]
+/// makes it look like gray paint. Edges blur with roughness.
+fn room(d: Vec3, light: Vec3, rough: f32) -> Vec3 {
+    let soft = 0.04 + rough;
+    let step = |edge: f32, v: f32| {
+        let t = ((v - edge) / soft * 0.5 + 0.5).clamp(0.0, 1.0);
+        t * t * (3.0 - 2.0 * t)
+    };
+    let floor = Vec3::new(0.035, 0.033, 0.032);
+    let wall = Vec3::new(0.10, 0.12, 0.16);
+    let above = Vec3::new(0.30, 0.42, 0.62);
+    let band = Vec3::new(0.85, 0.87, 0.90);
+    let mut c = floor.lerp(wall, step(-0.1, d.y)).lerp(above, step(0.55, d.y));
+    c = c.lerp(band, step(0.0, d.y) * (1.0 - step(0.28, d.y)) * 0.8);
+    // A square softbox, seen in the light's own frame.
+    let across = Vec3::Y.cross(light).normalize();
+    let up = light.cross(across);
+    let (x, y, z) = (d.dot(across), d.dot(up), d.dot(light));
+    let in_box = step(-0.38, -x.abs()) * step(-0.28, -y.abs()) * step(0.0, z);
+    c.lerp(Vec3::splat(2.2), in_box)
 }
 
 /// Light arriving at a surface facing `n`, averaged over its hemisphere.
@@ -436,6 +525,115 @@ mod tests {
         let hole = Factors { base_color: Some([1.0, 1.0, 1.0, 0.2]), alpha: Alpha::Mask(0.5), ..Factors::default() };
         let img = render_sphere(&Maps { base_color: Some(flat([90, 90, 90])), factors: hole, ..Maps::default() }, 32);
         assert_eq!(img.get_pixel(16, 16)[3], 0, "under the cutoff it's cut away");
+    }
+
+    /// The average of a swatch's pixels, 0 to 255 a channel.
+    fn mean(maps: &Maps) -> [f32; 3] {
+        let img = render_sphere(maps, 32);
+        let on: Vec<_> = img.pixels().filter(|p| p[3] == 255).collect();
+        std::array::from_fn(|c| on.iter().map(|p| f32::from(p[c])).sum::<f32>() / on.len() as f32)
+    }
+
+    #[test]
+    fn a_roughness_map_is_scaled() {
+        let scaled = |v: u8, roughness_scale| {
+            let factors = Factors { roughness_scale, ..Factors::default() };
+            render_sphere(&Maps { roughness: Some(flat([v; 3])), factors, ..Maps::default() }, 32)
+        };
+        assert_eq!(scaled(60, 2.0), scaled(120, 1.0));
+        assert_eq!(scaled(200, 2.0), scaled(255, 1.0), "no rougher than rough");
+    }
+
+    #[test]
+    fn less_specular_reflects_less() {
+        let black = |specular| {
+            let factors = Factors { roughness: Some(0.3), specular, ..Factors::default() };
+            mean(&Maps { base_color: Some(flat([0; 3])), factors, ..Maps::default() })[1]
+        };
+        assert!(black(0.5) > black(0.05) && black(0.05) > black(0.0));
+        assert!(black(0.0) < 1.0, "none at all");
+    }
+
+    #[test]
+    fn light_comes_through_in_its_color() {
+        let leaf = |subsurface| {
+            let factors = Factors { subsurface, subsurface_opacity: 0.2, ..Factors::default() };
+            mean(&Maps { base_color: Some(flat([60, 90, 40])), factors, ..Maps::default() })
+        };
+        let (plain, lit) = (leaf(None), leaf(Some([0.0, 0.5, 0.0])));
+        assert!(lit[1] > plain[1] + 30.0, "{plain:?} {lit:?}");
+        assert!((lit[2] - plain[2]).abs() < 1.0, "no blue comes through");
+    }
+
+    #[test]
+    fn smooth_metal_mirrors_light_and_dark() {
+        // The darkest and brightest of a ball of gray metal.
+        let range = |rough: u8| {
+            let maps = Maps {
+                base_color: Some(flat([180; 3])),
+                metalness: Some(flat([255; 3])),
+                roughness: Some(flat([rough; 3])),
+                ..Maps::default()
+            };
+            let img = render_sphere(&maps, 64);
+            let on = || img.pixels().filter(|p| p[3] == 255).map(|p| p[1]);
+            (on().min().unwrap(), on().max().unwrap())
+        };
+        let (smooth, rough) = (range(10), range(200));
+        assert!(smooth.0 < 60 && smooth.1 > 240, "{smooth:?}");
+        assert!(rough.0 > smooth.0 + 30 && rough.1 < smooth.1, "{rough:?}");
+    }
+
+    #[test]
+    fn tiles_down_as_well_as_across() {
+        // Red over green, four times: both show in the lower half.
+        let mut img = flat([200, 20, 20]);
+        for (x, y) in (4..8).flat_map(|y| (0..8).map(move |x| (x, y))) {
+            img.put_pixel(x, y, Rgba([20, 200, 20, 255]));
+        }
+        let factors = Factors { uv_scale: [1.0, 4.0], ..Factors::default() };
+        let out = render_sphere(&Maps { base_color: Some(img), factors, ..Maps::default() }, 64);
+        let low = || (34..60).map(|y| out.get_pixel(32, y));
+        assert!(low().any(|p| p[0] > p[1]) && low().any(|p| p[1] > p[0]));
+    }
+
+    #[test]
+    fn a_cutout_faces_front() {
+        // Clear but for its middle, as a leaf's or a decal's texture is.
+        let mut leaf = RgbaImage::new(64, 64);
+        for (x, y) in (24..40).flat_map(|y| (24..40).map(move |x| (x, y))) {
+            leaf.put_pixel(x, y, Rgba([60, 180, 60, 255]));
+        }
+        let factors = Factors { alpha: Alpha::Mask(0.5), ..Factors::default() };
+        let img = render_sphere(&Maps { base_color: Some(leaf), factors, ..Maps::default() }, 64);
+        assert_eq!(img.get_pixel(32, 32)[3], 255);
+        assert_eq!(img.get_pixel(32, 8)[3], 0);
+    }
+
+    #[test]
+    fn the_inside_shows_through_when_double_sided() {
+        // Clear but for a stripe off to one side, so the far side's doesn't hide behind the near one's.
+        let mut leaf = RgbaImage::new(64, 8);
+        for y in 0..8 {
+            for x in 36..48 {
+                leaf.put_pixel(x, y, Rgba([60, 180, 60, 255]));
+            }
+        }
+        let covered = |double_sided| {
+            let factors = Factors { alpha: Alpha::Mask(0.5), double_sided, ..Factors::default() };
+            let img = render_sphere(&Maps { base_color: Some(leaf.clone()), factors, ..Maps::default() }, 64);
+            img.pixels().filter(|p| p[3] > 0).count()
+        };
+        assert!(covered(true) > covered(false) && covered(false) > 0);
+    }
+
+    #[test]
+    fn recoding_moves_values_and_leaves_alpha() {
+        let mut img = RgbaImage::from_pixel(1, 1, Rgba([188, 0, 255, 100]));
+        recode(&mut img, false);
+        assert_eq!(img.get_pixel(0, 0).0, [128, 0, 255, 100]);
+        recode(&mut img, true);
+        assert_eq!(img.get_pixel(0, 0).0, [188, 0, 255, 100]);
     }
 
     #[test]

@@ -1175,6 +1175,14 @@ translation = "资源库"
 source = "Loading more"
 translation = "正在加载更多"
 
+[messages.app-make-song]
+source = "Group as a song"
+translation = "组合为乐曲"
+
+[messages.app-make-song-title]
+source = "One song from these sounds, each a part of it; pick a song too and the rest go into it"
+translation = "把这些声音合成一首乐曲，每个声音是其中一部分；如果同时选中一首乐曲，其余声音会加入其中"
+
 [messages.app-make-unit]
 source = "Make a unit from selection"
 translation = "用所选项创建实体"
@@ -2353,6 +2361,10 @@ translation = "仅此文件"
 source = "Just this file, without the files it uses"
 translation = "只下载此文件，不包括它使用的文件"
 
+[messages.asset-download-parts]
+source = "Download all { $count } parts"
+translation = "下载全部 { $count } 个部分"
+
 [messages.asset-favorite]
 source = "Favorite"
 translation = "收藏"
@@ -2601,6 +2613,10 @@ translation = "声道"
 source = "Color mode"
 translation = "颜色模式"
 
+[messages.asset-meta-color-space]
+source = "Color space"
+translation = "色彩空间"
+
 [messages.asset-meta-compression]
 source = "Compression"
 translation = "压缩"
@@ -2697,6 +2713,10 @@ translation = "峰值 { $peak } dBFS，RMS { $rms } dBFS"
 source = "Library"
 translation = "音效库"
 
+[messages.asset-meta-linear]
+source = "Linear"
+translation = "线性"
+
 [messages.asset-meta-loop]
 source = "Loop"
 translation = "循环"
@@ -2708,6 +2728,10 @@ translation = "{ $start } 至 { $end }"
 [messages.asset-meta-loops-cleanly]
 source = "Loops cleanly"
 translation = "可无缝循环"
+
+[messages.asset-meta-made-with]
+source = "Made with"
+translation = "制作软件"
 
 [messages.asset-meta-maps]
 source = "Maps"
@@ -5077,6 +5101,10 @@ translation = "转换后的文件与资源包中已有的文件重复；已将�
 source = "ext must be a short file extension"
 translation = "ext 必须是简短的文件扩展名"
 
+[messages.error-resume-low-disk]
+source = "Only { $free } is free. Make at least { $need } of room, then resume."
+translation = "仅剩 { $free } 可用空间。请腾出至少 { $need } 的空间，然后继续。"
+
 [messages.error-role]
 source = "A role is view, edit or admin"
 translation = "角色只能是 view、edit 或 admin"
@@ -5148,6 +5176,26 @@ translation = "此页面的地址已过期，请从 Hoard 重新打开该页面"
 [messages.error-site-not-a-page]
 source = "only web pages open as pages"
 translation = "只有网页才能以页面方式打开"
+
+[messages.error-song-not-a-part]
+source = "{ $id } isn't a sound that can be part of this song"
+translation = "{ $id } 不是可以加入这首乐曲的声音"
+
+[messages.error-song-not-found]
+source = "song { $id } not found"
+translation = "未找到乐曲 { $id }"
+
+[messages.error-song-section]
+source = "{ $section } isn't a section of a song: use one of { $sections }"
+translation = "{ $section } 不是乐曲的段落：请使用 { $sections } 之一"
+
+[messages.error-song-too-few]
+source = "a song needs at least two sounds"
+translation = "一首乐曲至少需要两个声音"
+
+[messages.error-song-two-packs]
+source = "a song's parts must all be in one pack"
+translation = "一首乐曲的所有部分必须在同一个资源包中"
 
 [messages.error-soundfont-bad]
 source = "{ $name } isn’t a SoundFont MIDI can play with: { $reason }"
@@ -5300,6 +5348,10 @@ translation = "未知的资源类型 { $kind }"
 [messages.error-unreal-image]
 source = "Enter an Unreal 5 version, an Epic dev/dev-slim version tag, or an Epic SHA-256 image reference."
 translation = "请输入 Unreal 5 版本、Epic dev/dev-slim 版本标签或 Epic SHA-256 镜像引用。"
+
+[messages.error-unreal-workers]
+source = "Unreal conversions at once: between 1 and { $max }"
+translation = "Unreal 同时转换数：1 到 { $max } 之间"
 
 [messages.error-update-hook-address]
 source = "The address to call for updates should start with http:// or https://"
@@ -7746,9 +7798,17 @@ translation = "金属"
 source = "Paper"
 translation = "纸"
 
+[messages.measured-material-plant]
+source = "Plants"
+translation = "植物"
+
 [messages.measured-material-plastic]
 source = "Plastic"
 translation = "塑料"
+
+[messages.measured-material-produce]
+source = "Fruit and vegetables"
+translation = "果蔬"
 
 [messages.measured-material-rubber]
 source = "Rubber"
@@ -8396,6 +8456,14 @@ translation = """
 # reference explorer-title
 网格浏览器"""
 
+[messages.news-fab-listings-body]
+source = "A pack downloaded with JamFabSync takes its name, seller, license, store page and tags from the Fab listing saved with it. Add its folder again after an update and it goes into the same pack."
+translation = "用 JamFabSync 下载的资源包会从随附保存的 Fab 商品信息中获取名称、卖家、许可证、商店页面和标签。更新后再次添加其文件夹，内容会进入同一个资源包。"
+
+[messages.news-fab-listings-title]
+source = "Fab packs that explain themselves"
+translation = "会自我介绍的 Fab 资源包"
+
 [messages.news-got-it]
 source = "Got it"
 translation = "知道了"
@@ -8519,6 +8587,14 @@ translation = "附带预览图或截图的资源包会将其用作封面：在�
 source = "Packs show their own pictures"
 translation = "资源包显示自己的图片"
 
+[messages.news-pause-body]
+source = "When the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Make room, then press Resume above the packs. Unreal conversions also have their own limit in Performance, one at a time to start with."
+translation = "当磁盘或内存耗尽时，Hoard 会停止开始新工作，并让所有任务留在队列中，而不是让资源包一个接一个地失败。腾出空间后，点按资源包上方的“继续”。Unreal 转换在“性能”中还有自己的上限，初始为一次一个。"
+
+[messages.news-pause-title]
+source = "Imports wait when the disk fills"
+translation = "磁盘满时导入会等待"
+
 [messages.news-pieces-body]
 source = "A model file of separate named pieces, such as a kit of props, now shows each piece as a model of its own: found, drawn, measured and downloaded alone, and cut again whenever the file changes."
 translation = "由多个已命名的独立部件组成的模型文件（例如一套道具）现在会把每个部件显示为独立的模型：可单独查找、绘制、测量和下载，文件一有改动就会重新切出。"
@@ -8586,6 +8662,14 @@ translation = "只留下能缩小范围的标签"
 [messages.news-seen-lately]
 source = "Seen lately"
 translation = "最近看过"
+
+[messages.news-songs-body]
+source = "Music that comes as an intro, a loop, an instrumental version or separate layers shows as one song. Play its sections without gaps, keep the loop going, and switch versions mid-song. Put a wrong part right in its details, or pick sounds and group them yourself."
+translation = "分成前奏、循环、纯音乐版本或单独音轨层的音乐会显示为一首乐曲。可以无缝播放各个段落、让循环持续播放，并在乐曲中途切换版本。如有部分归错，可在其详细信息中更正，也可以自己选择声音进行组合。"
+
+[messages.news-songs-title]
+source = "Songs in several parts"
+translation = "由多个部分组成的乐曲"
 
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"
@@ -8714,9 +8798,20 @@ translation = """
        *[other] 还有 { $count } 项待发现
     }"""
 
-[messages.news-unreal-epic-install-body]
+[messages.news-unreal-materials-body]
+source = "Models exported from Unreal packages show their materials, in thumbnails and in the 3D viewer. Each part wears its own, with leaves cut out and smoke see-through. Models already in your library are redrawn by themselves."
+translation = "从 Unreal 包导出的模型会在缩略图和 3D 查看器中显示其材质。每个部分都用自己的材质，树叶按形状镂空，烟雾半透明。库中已有的模型会自动重新绘制。"
+
+[messages.news-unreal-materials-title]
+source = "Unreal models in their own materials"
+translation = "Unreal 模型穿上自己的材质"
+
+[messages.news-unreal-project-body]
 source = """
-{ unreal-epic } { unreal-browser-help }
+{ unreal-epic } { unreal-browser-help } { settings-unreal-project-what }
+
+# reference settings-unreal-project-what
+If your editor was compiled for one project, give that project’s name or .uproject file. Exports then use its plugin choices. The project itself isn’t opened or changed.
 
 # reference unreal-browser-help
 If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved.
@@ -8724,7 +8819,10 @@ If Epic requires a browser check, copy the Linux ZIP download link from its webs
 # reference unreal-epic
 Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
 translation = """
-{ unreal-epic } { unreal-browser-help }
+{ unreal-epic } { unreal-browser-help } { settings-unreal-project-what }
+
+# reference settings-unreal-project-what
+如果您的编辑器是为某个项目编译的，请填写该项目的名称或 .uproject 文件。导出时将采用该项目的插件设置。项目本身不会被打开或更改。
 
 # reference unreal-browser-help
 如果 Epic 要求浏览器验证，请从其网站复制 Linux ZIP 下载链接。此链接不会被保存。
@@ -8732,7 +8830,7 @@ translation = """
 # reference unreal-epic
 在“添加资源包 → Fab”中连接Epic。自动模式会下载Linux编辑器并执行待处理的导出。"""
 
-[messages.news-unreal-epic-install-title]
+[messages.news-unreal-project-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
 
@@ -8839,6 +8937,10 @@ translation = "包含内容"
 [messages.pack-panel-label]
 source = "About this pack"
 translation = "关于此资源包"
+
+[messages.packs-about-named]
+source = "About { $name }"
+translation = "关于 { $name }"
 
 [messages.packs-added]
 source = "Added { $date }"
@@ -9118,6 +9220,22 @@ translation = "资源包名称"
 [messages.packs-packs]
 source = "Packs"
 translation = "资源包"
+
+[messages.packs-paused-disk]
+source = "Imports are paused: the disk is full"
+translation = "导入已暂停：磁盘已满"
+
+[messages.packs-paused-memory]
+source = "Imports are paused: the server ran out of memory"
+translation = "导入已暂停：服务器内存不足"
+
+[messages.packs-paused-resume]
+source = "Resume"
+translation = "继续"
+
+[messages.packs-paused-what]
+source = "What was waiting stays queued and carries on where it left off. Make room, then resume."
+translation = "等待中的任务仍在队列中，会从中断处继续。请腾出空间，然后继续。"
 
 [messages.packs-read-files]
 source = "Read the pack's files again"
@@ -10483,6 +10601,10 @@ translation = "正在重新为 { $pack } 打标签"
 [messages.server-job-scan]
 source = "Scanning a watched folder"
 translation = "正在扫描监视文件夹"
+
+[messages.server-job-songs]
+source = "Finding songs in { $pack }"
+translation = "正在 { $pack } 中查找乐曲"
 
 [messages.server-job-sounds]
 source = "Listening to sounds"
@@ -12248,6 +12370,14 @@ translation = "保持原样"
 source = "Convert from a pack’s page when you want to."
 translation = "需要时可在资源包页面中转换。"
 
+[messages.settings-unreal-project]
+source = "Unreal project (optional)"
+translation = "Unreal 项目（可选）"
+
+[messages.settings-unreal-project-what]
+source = "If your editor was compiled for one project, give that project’s name or .uproject file. Exports then use its plugin choices. The project itself isn’t opened or changed."
+translation = "如果您的编辑器是为某个项目编译的，请填写该项目的名称或 .uproject 文件。导出时将采用该项目的插件设置。项目本身不会被打开或更改。"
+
 [messages.settings-unreal-replace]
 source = "Convert, drop originals"
 translation = "转换并丢弃原始文件"
@@ -12263,6 +12393,14 @@ translation = "Unreal 包：恢复默认值"
 [messages.settings-unreal-what]
 source = "What to do with .uasset files."
 translation = "如何处理 .uasset 文件。"
+
+[messages.settings-unreal-workers]
+source = "Unreal conversions"
+translation = "Unreal 转换"
+
+[messages.settings-unreal-workers-unit]
+source = "at once, out of the workers (each takes far more memory and disk)"
+translation = "个同时进行，占用后台工作线程名额（每个都要占用多得多的内存和磁盘）"
 
 [messages.settings-update-check]
 source = "Check GitHub once a day for a new release"
@@ -12664,6 +12802,134 @@ translation = "请输入大小，例如 100 GB、512 MB 或 1.5 TB；纯数字�
 [messages.size-invalid]
 source = "A size like 100 GB, 512 MB or 1.5 TB"
 translation = "请输入大小，例如 100 GB、512 MB 或 1.5 TB"
+
+[messages.song-add]
+source = "Add"
+translation = "添加"
+
+[messages.song-change-failed]
+source = "The song couldn't be changed: { $error }"
+translation = "无法更改乐曲：{ $error }"
+
+[messages.song-edit]
+source = "Edit parts"
+translation = "编辑各部分"
+
+[messages.song-field-layer]
+source = "Layer"
+translation = "音轨层"
+
+[messages.song-field-number]
+source = "Number"
+translation = "编号"
+
+[messages.song-field-section]
+source = "Section"
+translation = "段落"
+
+[messages.song-field-version]
+source = "Version"
+translation = "版本"
+
+[messages.song-keep-looping]
+source = "Keep looping"
+translation = "持续循环"
+
+[messages.song-layer-placeholder]
+source = "e.g. drums"
+translation = "例如：鼓"
+
+[messages.song-made]
+source = "{ $name } is one song now"
+translation = "{ $name } 现在是一首乐曲"
+
+[messages.song-maybe]
+source = "May belong to this song"
+translation = "可能属于这首乐曲"
+
+[messages.song-maybe-note]
+source = "The names match, but the recordings don't clearly sound the same."
+translation = "名称相符，但录音听起来并不明显相同。"
+
+[messages.song-maybe-with]
+source = "May be one song with"
+translation = "可能与以下声音同属一首乐曲"
+
+[messages.song-next]
+source = "Next: { $part }"
+translation = "接下来：{ $part }"
+
+[messages.song-next-title]
+source = "Moves on when this pass of the loop ends"
+translation = "本次循环结束后继续"
+
+[messages.song-original]
+source = "Original"
+translation = "原版"
+
+[messages.song-part-of]
+source = "Part of"
+translation = "属于"
+
+[messages.song-parts]
+source = "Parts"
+translation = "组成部分"
+
+[messages.song-section-ending]
+source = "Ending"
+translation = "结尾"
+
+[messages.song-section-intro]
+source = "Intro"
+translation = "前奏"
+
+[messages.song-section-loop]
+source = "Loop"
+translation = "循环"
+
+[messages.song-section-outro]
+source = "Outro"
+translation = "尾奏"
+
+[messages.song-section-part]
+source = "Part"
+translation = "部分"
+
+[messages.song-section-stinger]
+source = "Stinger"
+translation = "短促音效句"
+
+[messages.song-section-transition]
+source = "Transition"
+translation = "过渡"
+
+[messages.song-section-whole]
+source = "Whole song"
+translation = "整首乐曲"
+
+[messages.song-take-out]
+source = "Take { $name } out of the song"
+translation = "将 { $name } 移出乐曲"
+
+[messages.song-taken-out]
+source = "{ $name } is on its own again"
+translation = "{ $name } 已恢复为单独显示"
+
+[messages.song-turn-down]
+source = "Leave out"
+translation = "排除"
+
+[messages.song-ungroup]
+source = "Ungroup"
+translation = "取消组合"
+
+[messages.song-ungrouped]
+source = "{ $name } is separate sounds again"
+translation = "{ $name } 已恢复为单独的声音"
+
+[messages.song-version-placeholder]
+source = "e.g. instrumental"
+translation = "例如：纯音乐"
 
 [messages.sprite-all-frames]
 source = "All frames"
@@ -14092,6 +14358,10 @@ translation = "更多类似 { $name } 的内容"
 [messages.tile-more-like-this]
 source = "More like this"
 translation = "更多类似内容"
+
+[messages.tile-parts]
+source = "{ $count } parts"
+translation = "{ $count } 个部分"
 
 [messages.tile-pause]
 source = "Pause { $name }"

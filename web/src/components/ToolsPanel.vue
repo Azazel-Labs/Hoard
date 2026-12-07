@@ -48,6 +48,7 @@ function toolChanged(tool: ToolSetting): boolean {
 
 const unrealImage = ref('latest')
 const unrealLink = ref('')
+const unrealProject = ref('')
 async function downloadUnreal() {
   busy.value = true
   try {
@@ -59,6 +60,7 @@ async function downloadUnreal() {
 const connecting = ref(false)
 onTake((next) => {
   unrealImage.value = next.unreal_image.value
+  unrealProject.value = next.unreal_project.value
   for (const k of ['blender', 'ffmpeg', 'unreal'] as const) {
     chosen[k] = k !== 'ffmpeg' && !next[k].can_download && modeOf(next[k].value) === 'auto' ? 'path' : modeOf(next[k].value)
     paths[k] = modeOf(next[k].value) === 'path' ? next[k].value : ''
@@ -77,7 +79,8 @@ function forgetGithub() {
 
 function usePath(k: ToolKey) {
   const p = paths[k].trim()
-  if (p) void save({ [k]: p })
+  // The project beside it goes along, so the editor isn't first started without it.
+  if (p) void save({ [k]: p, ...(k === 'unreal' ? { unreal_project: unrealProject.value.trim() || null } : {}) })
 }
 
 // What each tool does and how it's found are getters, so they're in the language of the moment.
@@ -189,6 +192,14 @@ const defaultText = (v: string) => (modeOf(v) === 'off' ? t('settings-default-of
       />
       <button class="btn" type="submit" :disabled="busy || !paths[tool.key].trim() || paths[tool.key].trim() === s[tool.key].value">{{ t('settings-use') }}</button>
     </form>
+    <template v-if="tool.key === 'unreal' && chosen.unreal === 'path'">
+      <form class="path project" @submit.prevent="save({ unreal_project: unrealProject.trim() || null })">
+        <label for="unreal-project">{{ t('settings-unreal-project') }}</label>
+        <input id="unreal-project" v-model="unrealProject" class="field mono" type="text" spellcheck="false" aria-describedby="unreal-project-what" placeholder="MyGame" :disabled="busy" />
+        <button class="btn" type="submit" :disabled="busy || modeOf(s.unreal.value) !== 'path' || unrealProject.trim() === s.unreal_project.value">{{ t('settings-use') }}</button>
+      </form>
+      <p id="unreal-project-what" class="hint">{{ t('settings-unreal-project-what') }}</p>
+    </template>
     <p class="status" :data-state="s[tool.key].state" role="status">
       <span class="dot" aria-hidden="true" />
       <span class="text">{{ statusText(s[tool.key]) }}</span>
@@ -227,6 +238,8 @@ const defaultText = (v: string) => (modeOf(v) === 'off' ? t('settings-default-of
 <style scoped>
 .path { display: flex; gap: 0.5rem; margin-top: 0.7rem; }
 .path .field { flex: 1; min-width: 0; }
+.project { flex-wrap: wrap; }
+.project label { flex-basis: 100%; font-size: 0.85rem; }
 /* Who Unreal Editor is downloaded as: a row with what to do about it. */
 .github {
   display: flex; align-items: center; gap: 0.7rem; margin: 0.7rem 0; padding: 0.7rem 0.8rem;

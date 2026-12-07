@@ -280,6 +280,13 @@ impl Config {
     pub(crate) fn tmp_dir(&self) -> PathBuf {
         self.cache_root().join("tmp")
     }
+    /// A work folder of its own in [`Self::tmp_dir`], named from `prefix`, that's removed when it's dropped: when the
+    /// work fails partway, and when it's stopped (a job's future dropped at its next wait), not only when it's done.
+    pub(crate) fn scratch(&self, prefix: &str) -> std::io::Result<tempfile::TempDir> {
+        let tmp = self.tmp_dir();
+        std::fs::create_dir_all(&tmp)?;
+        tempfile::Builder::new().prefix(prefix).tempdir_in(tmp)
+    }
     pub(crate) fn models_dir(&self) -> PathBuf {
         self.cache_root().join("models")
     }

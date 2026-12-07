@@ -1175,6 +1175,14 @@ translation = "Thư viện"
 source = "Loading more"
 translation = "Đang tải thêm"
 
+[messages.app-make-song]
+source = "Group as a song"
+translation = "Nhóm thành bài nhạc"
+
+[messages.app-make-song-title]
+source = "One song from these sounds, each a part of it; pick a song too and the rest go into it"
+translation = "Một bài nhạc từ các âm thanh này, mỗi âm thanh là một phần; nếu chọn cả một bài nhạc, phần còn lại sẽ vào bài đó"
+
 [messages.app-make-unit]
 source = "Make a unit from selection"
 translation = "Tạo thực thể từ lựa chọn"
@@ -2353,6 +2361,10 @@ translation = "Chỉ tệp này"
 source = "Just this file, without the files it uses"
 translation = "Chỉ tệp này, không kèm các tệp nó dùng"
 
+[messages.asset-download-parts]
+source = "Download all { $count } parts"
+translation = "Tải xuống cả { $count } phần"
+
 [messages.asset-favorite]
 source = "Favorite"
 translation = "Yêu thích"
@@ -2601,6 +2613,10 @@ translation = "Kênh"
 source = "Color mode"
 translation = "Chế độ màu"
 
+[messages.asset-meta-color-space]
+source = "Color space"
+translation = "Không gian màu"
+
 [messages.asset-meta-compression]
 source = "Compression"
 translation = "Nén"
@@ -2697,6 +2713,10 @@ translation = "đỉnh { $peak } dBFS, RMS { $rms } dBFS"
 source = "Library"
 translation = "Thư viện"
 
+[messages.asset-meta-linear]
+source = "Linear"
+translation = "Tuyến tính"
+
 [messages.asset-meta-loop]
 source = "Loop"
 translation = "Vòng lặp"
@@ -2708,6 +2728,10 @@ translation = "{ $start } đến { $end }"
 [messages.asset-meta-loops-cleanly]
 source = "Loops cleanly"
 translation = "Lặp liền mạch"
+
+[messages.asset-meta-made-with]
+source = "Made with"
+translation = "Tạo bằng"
 
 [messages.asset-meta-maps]
 source = "Maps"
@@ -5074,6 +5098,10 @@ translation = "tệp đã chuyển đổi trùng với một tệp đã có tron
 source = "ext must be a short file extension"
 translation = "ext phải là một phần mở rộng tệp ngắn"
 
+[messages.error-resume-low-disk]
+source = "Only { $free } is free. Make at least { $need } of room, then resume."
+translation = "Chỉ còn trống { $free }. Hãy giải phóng ít nhất { $need } rồi tiếp tục."
+
 [messages.error-role]
 source = "A role is view, edit or admin"
 translation = "Vai trò là view, edit hoặc admin"
@@ -5145,6 +5173,26 @@ translation = "địa chỉ của trang này đã hết hạn; hãy mở lại t
 [messages.error-site-not-a-page]
 source = "only web pages open as pages"
 translation = "chỉ trang web mới mở dưới dạng trang"
+
+[messages.error-song-not-a-part]
+source = "{ $id } isn't a sound that can be part of this song"
+translation = "{ $id } không phải là âm thanh có thể thuộc bài nhạc này"
+
+[messages.error-song-not-found]
+source = "song { $id } not found"
+translation = "không tìm thấy bài nhạc { $id }"
+
+[messages.error-song-section]
+source = "{ $section } isn't a section of a song: use one of { $sections }"
+translation = "{ $section } không phải là một đoạn của bài nhạc: hãy dùng một trong { $sections }"
+
+[messages.error-song-too-few]
+source = "a song needs at least two sounds"
+translation = "một bài nhạc cần ít nhất hai âm thanh"
+
+[messages.error-song-two-packs]
+source = "a song's parts must all be in one pack"
+translation = "mọi phần của một bài nhạc phải nằm trong cùng một gói"
 
 [messages.error-soundfont-bad]
 source = "{ $name } isn’t a SoundFont MIDI can play with: { $reason }"
@@ -5297,6 +5345,10 @@ translation = "loại tài nguyên không xác định { $kind }"
 [messages.error-unreal-image]
 source = "Enter an Unreal 5 version, an Epic dev/dev-slim version tag, or an Epic SHA-256 image reference."
 translation = "Nhập phiên bản Unreal 5, thẻ phiên bản Epic dev/dev-slim hoặc tham chiếu image Epic SHA-256."
+
+[messages.error-unreal-workers]
+source = "Unreal conversions at once: between 1 and { $max }"
+translation = "Số lượt chuyển đổi Unreal cùng lúc: từ 1 đến { $max }"
 
 [messages.error-update-hook-address]
 source = "The address to call for updates should start with http:// or https://"
@@ -7732,9 +7784,17 @@ translation = "Kim loại"
 source = "Paper"
 translation = "Giấy"
 
+[messages.measured-material-plant]
+source = "Plants"
+translation = "Cây cối"
+
 [messages.measured-material-plastic]
 source = "Plastic"
 translation = "Nhựa"
+
+[messages.measured-material-produce]
+source = "Fruit and vegetables"
+translation = "Rau củ quả"
 
 [messages.measured-material-rubber]
 source = "Rubber"
@@ -8382,6 +8442,14 @@ translation = """
 # reference explorer-title
 Trình khám phá lưới"""
 
+[messages.news-fab-listings-body]
+source = "A pack downloaded with JamFabSync takes its name, seller, license, store page and tags from the Fab listing saved with it. Add its folder again after an update and it goes into the same pack."
+translation = "Gói tải về bằng JamFabSync lấy tên, người bán, giấy phép, trang cửa hàng và thẻ từ mục Fab được lưu kèm. Thêm lại thư mục của gói sau khi cập nhật thì nó vào đúng gói cũ."
+
+[messages.news-fab-listings-title]
+source = "Fab packs that explain themselves"
+translation = "Gói Fab tự giới thiệu"
+
 [messages.news-got-it]
 source = "Got it"
 translation = "Đã hiểu"
@@ -8505,6 +8573,14 @@ translation = "Gói đi kèm ảnh xem trước hoặc ảnh chụp màn hình s
 source = "Packs show their own pictures"
 translation = "Gói hiển thị hình ảnh của chính nó"
 
+[messages.news-pause-body]
+source = "When the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Make room, then press Resume above the packs. Unreal conversions also have their own limit in Performance, one at a time to start with."
+translation = "Khi ổ đĩa hoặc bộ nhớ cạn, Hoard ngừng bắt đầu việc mới và giữ mọi thứ trong hàng đợi, thay vì để hết gói này đến gói khác thất bại. Hãy giải phóng dung lượng rồi nhấn Tiếp tục phía trên danh sách gói. Chuyển đổi Unreal cũng có giới hạn riêng trong Hiệu năng, ban đầu là từng cái một."
+
+[messages.news-pause-title]
+source = "Imports wait when the disk fills"
+translation = "Việc nhập sẽ chờ khi ổ đĩa đầy"
+
 [messages.news-pieces-body]
 source = "A model file of separate named pieces, such as a kit of props, now shows each piece as a model of its own: found, drawn, measured and downloaded alone, and cut again whenever the file changes."
 translation = "Tệp mô hình gồm các mảnh riêng có tên, như một bộ đạo cụ, giờ hiển thị mỗi mảnh là một mô hình riêng: được tìm, vẽ, đo và tải xuống riêng, và được cắt lại mỗi khi tệp thay đổi."
@@ -8572,6 +8648,14 @@ translation = "Chỉ những thẻ giúp thu hẹp"
 [messages.news-seen-lately]
 source = "Seen lately"
 translation = "Đã xem gần đây"
+
+[messages.news-songs-body]
+source = "Music that comes as an intro, a loop, an instrumental version or separate layers shows as one song. Play its sections without gaps, keep the loop going, and switch versions mid-song. Put a wrong part right in its details, or pick sounds and group them yourself."
+translation = "Nhạc được chia thành đoạn mở đầu, vòng lặp, bản không lời hoặc các lớp riêng hiện thành một bài. Phát các phần liền mạch, giữ vòng lặp tiếp tục và đổi phiên bản giữa bài. Sửa chỗ sai trong phần chi tiết của bài, hoặc chọn các âm thanh rồi tự nhóm lại."
+
+[messages.news-songs-title]
+source = "Songs in several parts"
+translation = "Bài nhạc gồm nhiều phần"
 
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"
@@ -8700,9 +8784,20 @@ translation = """
        *[other] Còn { $count } điều để khám phá
     }"""
 
-[messages.news-unreal-epic-install-body]
+[messages.news-unreal-materials-body]
+source = "Models exported from Unreal packages show their materials, in thumbnails and in the 3D viewer. Each part wears its own, with leaves cut out and smoke see-through. Models already in your library are redrawn by themselves."
+translation = "Mô hình xuất từ các gói Unreal hiển thị vật liệu của chúng, trong ảnh thu nhỏ và trong trình xem 3D. Mỗi phần mang vật liệu riêng, lá được cắt theo hình và khói trong mờ. Những mô hình đã có trong thư viện của bạn sẽ tự được vẽ lại."
+
+[messages.news-unreal-materials-title]
+source = "Unreal models in their own materials"
+translation = "Mô hình Unreal với vật liệu của chính nó"
+
+[messages.news-unreal-project-body]
 source = """
-{ unreal-epic } { unreal-browser-help }
+{ unreal-epic } { unreal-browser-help } { settings-unreal-project-what }
+
+# reference settings-unreal-project-what
+If your editor was compiled for one project, give that project’s name or .uproject file. Exports then use its plugin choices. The project itself isn’t opened or changed.
 
 # reference unreal-browser-help
 If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved.
@@ -8710,7 +8805,10 @@ If Epic requires a browser check, copy the Linux ZIP download link from its webs
 # reference unreal-epic
 Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
 translation = """
-{ unreal-epic } { unreal-browser-help }
+{ unreal-epic } { unreal-browser-help } { settings-unreal-project-what }
+
+# reference settings-unreal-project-what
+Nếu trình chỉnh sửa của bạn được biên dịch cho một dự án, hãy nhập tên hoặc tệp .uproject của dự án đó. Khi xuất, Hoard sẽ dùng các lựa chọn plugin của dự án. Bản thân dự án không bị mở hay thay đổi.
 
 # reference unreal-browser-help
 Nếu Epic yêu cầu kiểm tra trình duyệt, hãy sao chép liên kết tải ZIP cho Linux từ trang web của Epic. Liên kết không được lưu.
@@ -8718,7 +8816,7 @@ Nếu Epic yêu cầu kiểm tra trình duyệt, hãy sao chép liên kết tả
 # reference unreal-epic
 Kết nối Epic tại Thêm gói → Fab. Chế độ tự động tải trình biên tập Linux và chạy các tác vụ xuất đang chờ."""
 
-[messages.news-unreal-epic-install-title]
+[messages.news-unreal-project-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
 
@@ -8825,6 +8923,10 @@ translation = "Có gì bên trong"
 [messages.pack-panel-label]
 source = "About this pack"
 translation = "Về gói này"
+
+[messages.packs-about-named]
+source = "About { $name }"
+translation = "Về { $name }"
 
 [messages.packs-added]
 source = "Added { $date }"
@@ -9104,6 +9206,22 @@ translation = "Tên gói"
 [messages.packs-packs]
 source = "Packs"
 translation = "Gói"
+
+[messages.packs-paused-disk]
+source = "Imports are paused: the disk is full"
+translation = "Đã tạm dừng nhập: ổ đĩa đã đầy"
+
+[messages.packs-paused-memory]
+source = "Imports are paused: the server ran out of memory"
+translation = "Đã tạm dừng nhập: máy chủ đã hết bộ nhớ"
+
+[messages.packs-paused-resume]
+source = "Resume"
+translation = "Tiếp tục"
+
+[messages.packs-paused-what]
+source = "What was waiting stays queued and carries on where it left off. Make room, then resume."
+translation = "Những gì đang chờ vẫn nằm trong hàng đợi và sẽ tiếp tục từ chỗ đã dừng. Hãy giải phóng dung lượng rồi tiếp tục."
 
 [messages.packs-read-files]
 source = "Read the pack's files again"
@@ -10469,6 +10587,10 @@ translation = "Đang gắn thẻ lại { $pack }"
 [messages.server-job-scan]
 source = "Scanning a watched folder"
 translation = "Đang quét một thư mục theo dõi"
+
+[messages.server-job-songs]
+source = "Finding songs in { $pack }"
+translation = "Đang tìm bài nhạc trong { $pack }"
 
 [messages.server-job-sounds]
 source = "Listening to sounds"
@@ -12234,6 +12356,14 @@ translation = "Giữ nguyên"
 source = "Convert from a pack’s page when you want to."
 translation = "Chuyển đổi từ trang của gói khi bạn muốn."
 
+[messages.settings-unreal-project]
+source = "Unreal project (optional)"
+translation = "Dự án Unreal (không bắt buộc)"
+
+[messages.settings-unreal-project-what]
+source = "If your editor was compiled for one project, give that project’s name or .uproject file. Exports then use its plugin choices. The project itself isn’t opened or changed."
+translation = "Nếu trình chỉnh sửa của bạn được biên dịch cho một dự án, hãy nhập tên hoặc tệp .uproject của dự án đó. Khi xuất, Hoard sẽ dùng các lựa chọn plugin của dự án. Bản thân dự án không bị mở hay thay đổi."
+
 [messages.settings-unreal-replace]
 source = "Convert, drop originals"
 translation = "Chuyển đổi, bỏ tệp gốc"
@@ -12249,6 +12379,14 @@ translation = "Package Unreal: về mặc định"
 [messages.settings-unreal-what]
 source = "What to do with .uasset files."
 translation = "Làm gì với tệp .uasset."
+
+[messages.settings-unreal-workers]
+source = "Unreal conversions"
+translation = "Chuyển đổi Unreal"
+
+[messages.settings-unreal-workers-unit]
+source = "at once, out of the workers (each takes far more memory and disk)"
+translation = "cùng lúc, tính trong số tiến trình nền (mỗi lượt tốn nhiều bộ nhớ và ổ đĩa hơn hẳn)"
 
 [messages.settings-update-check]
 source = "Check GitHub once a day for a new release"
@@ -12650,6 +12788,134 @@ translation = "Một kích thước như 100 GB, 512 MB hoặc 1.5 TB; số khô
 [messages.size-invalid]
 source = "A size like 100 GB, 512 MB or 1.5 TB"
 translation = "Một kích thước như 100 GB, 512 MB hoặc 1.5 TB"
+
+[messages.song-add]
+source = "Add"
+translation = "Thêm"
+
+[messages.song-change-failed]
+source = "The song couldn't be changed: { $error }"
+translation = "Không thể thay đổi bài nhạc: { $error }"
+
+[messages.song-edit]
+source = "Edit parts"
+translation = "Sửa các phần"
+
+[messages.song-field-layer]
+source = "Layer"
+translation = "Lớp"
+
+[messages.song-field-number]
+source = "Number"
+translation = "Số"
+
+[messages.song-field-section]
+source = "Section"
+translation = "Đoạn"
+
+[messages.song-field-version]
+source = "Version"
+translation = "Phiên bản"
+
+[messages.song-keep-looping]
+source = "Keep looping"
+translation = "Tiếp tục lặp"
+
+[messages.song-layer-placeholder]
+source = "e.g. drums"
+translation = "vd. trống"
+
+[messages.song-made]
+source = "{ $name } is one song now"
+translation = "{ $name } giờ là một bài nhạc"
+
+[messages.song-maybe]
+source = "May belong to this song"
+translation = "Có thể thuộc bài nhạc này"
+
+[messages.song-maybe-note]
+source = "The names match, but the recordings don't clearly sound the same."
+translation = "Tên khớp nhau, nhưng các bản thu nghe không rõ là giống nhau."
+
+[messages.song-maybe-with]
+source = "May be one song with"
+translation = "Có thể cùng một bài nhạc với"
+
+[messages.song-next]
+source = "Next: { $part }"
+translation = "Tiếp theo: { $part }"
+
+[messages.song-next-title]
+source = "Moves on when this pass of the loop ends"
+translation = "Chuyển tiếp khi lượt lặp này kết thúc"
+
+[messages.song-original]
+source = "Original"
+translation = "Bản gốc"
+
+[messages.song-part-of]
+source = "Part of"
+translation = "Thuộc bài"
+
+[messages.song-parts]
+source = "Parts"
+translation = "Các phần"
+
+[messages.song-section-ending]
+source = "Ending"
+translation = "Kết thúc"
+
+[messages.song-section-intro]
+source = "Intro"
+translation = "Mở đầu"
+
+[messages.song-section-loop]
+source = "Loop"
+translation = "Vòng lặp"
+
+[messages.song-section-outro]
+source = "Outro"
+translation = "Đoạn kết"
+
+[messages.song-section-part]
+source = "Part"
+translation = "Phần"
+
+[messages.song-section-stinger]
+source = "Stinger"
+translation = "Stinger"
+
+[messages.song-section-transition]
+source = "Transition"
+translation = "Chuyển tiếp"
+
+[messages.song-section-whole]
+source = "Whole song"
+translation = "Cả bài"
+
+[messages.song-take-out]
+source = "Take { $name } out of the song"
+translation = "Lấy { $name } ra khỏi bài nhạc"
+
+[messages.song-taken-out]
+source = "{ $name } is on its own again"
+translation = "{ $name } lại đứng riêng"
+
+[messages.song-turn-down]
+source = "Leave out"
+translation = "Bỏ qua"
+
+[messages.song-ungroup]
+source = "Ungroup"
+translation = "Bỏ nhóm"
+
+[messages.song-ungrouped]
+source = "{ $name } is separate sounds again"
+translation = "{ $name } lại là các âm thanh riêng"
+
+[messages.song-version-placeholder]
+source = "e.g. instrumental"
+translation = "vd. không lời"
 
 [messages.sprite-all-frames]
 source = "All frames"
@@ -14078,6 +14344,10 @@ translation = "Thêm nữa giống { $name }"
 [messages.tile-more-like-this]
 source = "More like this"
 translation = "Thêm nữa giống thế này"
+
+[messages.tile-parts]
+source = "{ $count } parts"
+translation = "{ $count } phần"
 
 [messages.tile-pause]
 source = "Pause { $name }"

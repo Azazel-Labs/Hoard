@@ -694,7 +694,7 @@ export class ExplorerStage {
       disposeObject(object)
       return null
     }
-    const made = standardize(object)
+    const made = standardize(object, full)
     if (!made.meshes.length) {
       disposeObject(object)
       return 'empty'

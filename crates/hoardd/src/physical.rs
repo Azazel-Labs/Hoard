@@ -21,6 +21,9 @@ pub(crate) struct Material {
     pub(crate) density: f64,
     /// Meters: a typical wall or sheet of it, as a model draws it (often both faces of the wall, so about half).
     pub(crate) wall: f64,
+    /// Words that say a name means something else when they're beside one of `words`: a `power_plant` is no plant,
+    /// and a `soda_bottle_lemon` no lemon.
+    unless: &'static [&'static str],
     words: &'static [&'static str],
 }
 
@@ -30,6 +33,7 @@ pub(crate) const MATERIALS: &[Material] = &[
         name: "wood",
         density: 600.0,
         wall: 0.015,
+        unless: &[],
         words: &[
             "wood", "wooden", "oak", "pine", "walnut", "birch", "maple", "plank", "planks", "timber", "plywood", "mdf",
         ],
@@ -38,27 +42,43 @@ pub(crate) const MATERIALS: &[Material] = &[
         name: "metal",
         density: 7850.0,
         wall: 0.0005,
+        unless: &[],
         words: &["metal", "steel", "iron", "chrome", "brass", "copper", "aluminium", "aluminum", "tin", "zinc"], // spelling: allow (a file named the British way)
     },
-    Material { name: "plastic", density: 950.0, wall: 0.002, words: &["plastic", "pvc", "vinyl", "acrylic", "nylon"] },
-    Material { name: "glass", density: 2500.0, wall: 0.002, words: &["glass", "mirror", "window", "pane"] },
+    Material {
+        name: "plastic",
+        density: 950.0,
+        wall: 0.002,
+        unless: &[],
+        words: &["plastic", "pvc", "vinyl", "acrylic", "nylon"],
+    },
+    Material {
+        name: "glass",
+        density: 2500.0,
+        wall: 0.002,
+        unless: &[],
+        words: &["glass", "mirror", "window", "pane"],
+    },
     Material {
         name: "ceramic",
         density: 2300.0,
         wall: 0.004,
+        unless: &[],
         words: &["ceramic", "porcelain", "pottery", "clay", "terracotta", "tile", "tiles"],
     },
     Material {
         name: "stone",
         density: 2600.0,
         wall: 0.025,
+        unless: &[],
         words: &["stone", "marble", "granite", "rock", "brick", "slate"],
     },
-    Material { name: "concrete", density: 2400.0, wall: 0.025, words: &["concrete", "cement"] },
+    Material { name: "concrete", density: 2400.0, wall: 0.025, unless: &[], words: &["concrete", "cement"] },
     Material {
         name: "fabric",
         density: 300.0,
         wall: 0.003,
+        unless: &[],
         words: &[
             "fabric",
             "cloth",
@@ -80,10 +100,137 @@ pub(crate) const MATERIALS: &[Material] = &[
         name: "paper",
         density: 700.0,
         wall: 0.0005,
+        unless: &[],
         words: &["paper", "cardboard", "carton", "card", "newspaper"],
     },
-    Material { name: "rubber", density: 1200.0, wall: 0.005, words: &["rubber", "tyre", "tire", "tires", "tyres"] }, // spelling: allow (a file named the British way)
-    Material { name: "leather", density: 900.0, wall: 0.002, words: &["leather"] },
+    // Living plants: leaves and the stems that hold them. Fresh leaves are mostly water with air between their cells,
+    // so a little lighter than water. A leaf is about 0.3 mm thick (BioNumbers 105588); a model draws one as a single
+    // card, so 0.5 mm of wall covers the leaf and its share of stems. It comes after the things a plant may be made
+    // of instead (`plastic_plant`, `ceramic_pot_plant`, where the pot weighs more) and before rubber, for the
+    // `rubber_plant`. "leaf" alone, "tree", "grass" and "palm" say too many other things (`leaf_blower`, a terrain
+    // tile, a hand) to be counted.
+    Material {
+        name: "plant",
+        density: 900.0,
+        wall: 0.0005,
+        unless: &[
+            "power",
+            "nuclear",
+            "factory",
+            "industrial",
+            "chemical",
+            "treatment",
+            "processing",
+            "refinery",
+            "sewage",
+            "manufacturing",
+            "bomb",
+        ],
+        words: &[
+            "plant",
+            "plants",
+            "houseplant",
+            "houseplants",
+            "foliage",
+            "leaves",
+            "fern",
+            "ferns",
+            "succulent",
+            "succulents",
+            "cactus",
+            "cacti",
+            "aloe",
+            "bonsai",
+            "ficus",
+            "monstera",
+            "pothos",
+            "philodendron",
+            "ivy",
+            "vine",
+            "vines",
+            "shrub",
+            "shrubs",
+            "bush",
+            "bushes",
+            "flower",
+            "flowers",
+            "bouquet",
+            "herb",
+            "herbs",
+            "moss",
+            "seedling",
+            "sapling",
+        ],
+    },
+    // Fruit and vegetables, weighed whole. Their densities run from about 810 kg/m³ (apples and oranges, which float)
+    // to 1078 (potatoes, which sink). Most are solid, but a big one may be hollow (a pumpkin): a 30 mm wall keeps
+    // anything up to about 18 cm across solid, and weighs a pumpkin as its rind and flesh. Names that are as often a
+    // color or a flavor (orange, lime, peach, cherry, which is also a wood) aren't counted, and a drink, a tool or a
+    // box beside a fruit's name says the thing isn't the fruit (`potato_masher`, `juice_jug_lemon`).
+    Material {
+        name: "produce",
+        density: 950.0,
+        wall: 0.03,
+        unless: &[
+            "juice", "soda", "drink", "smoothie", "flavor", "flavored", "scented", "candle", "soap", "shampoo",
+            "candy", "chips", "soup", "sauce", "seeds", "packet", "sticker", "logo", "sign", "poster", "label",
+            "print", "pattern", "plush", "toy", "bottle", "jug", "jar", "can", "carton", "box", "crate", "bag",
+            "board", "knife", "peeler", "slicer", "cutter", "grater", "masher", "corer", "press", "juicer", "baller",
+        ],
+        words: &[
+            "fruit",
+            "fruits",
+            "vegetable",
+            "vegetables",
+            "veggie",
+            "veggies",
+            "apple",
+            "apples",
+            "banana",
+            "bananas",
+            "pear",
+            "pears",
+            "grapes",
+            "mango",
+            "mangoes",
+            "pineapple",
+            "lemon",
+            "lemons",
+            "strawberry",
+            "strawberries",
+            "watermelon",
+            "melon",
+            "pumpkin",
+            "pumpkins",
+            "coconut",
+            "tomato",
+            "tomatoes",
+            "potato",
+            "potatoes",
+            "carrot",
+            "carrots",
+            "onion",
+            "onions",
+            "garlic",
+            "cabbage",
+            "lettuce",
+            "cucumber",
+            "eggplant",
+            "zucchini",
+            "broccoli",
+            "cauliflower",
+            "radish",
+            "turnip",
+        ],
+    },
+    Material {
+        name: "rubber",
+        density: 1200.0,
+        wall: 0.005,
+        unless: &[],
+        words: &["rubber", "tyre", "tire", "tires", "tyres"], // spelling: allow (a file named the British way)
+    },
+    Material { name: "leather", density: 900.0, wall: 0.002, unless: &[], words: &["leather"] },
 ];
 
 /// The material of this name (any case), or none.
@@ -93,10 +240,14 @@ pub(crate) fn material(name: &str) -> Option<&'static Material> {
 }
 
 /// The material the words name, and the word that named it. Words are split at anything not a letter and at a
-/// lower-to-upper case change (`T_WoodPlanks_BC` says wood), and each is matched whole.
+/// lower-to-upper case change (`T_WoodPlanks_BC` says wood), and each is matched whole. A material isn't guessed
+/// when a word that says the name means something else is there too (`power_plant`).
 pub(crate) fn guess(texts: &[&str]) -> Option<(&'static str, String)> {
     let words: Vec<String> = texts.iter().flat_map(|t| split_words(t)).collect();
-    MATERIALS.iter().find_map(|m| words.iter().find(|w| m.words.contains(&w.as_str())).map(|w| (m.name, w.clone())))
+    MATERIALS
+        .iter()
+        .filter(|m| !words.iter().any(|w| m.unless.contains(&w.as_str())))
+        .find_map(|m| words.iter().find(|w| m.words.contains(&w.as_str())).map(|w| (m.name, w.clone())))
 }
 
 fn split_words(text: &str) -> Vec<String> {
@@ -256,6 +407,58 @@ mod tests {
         // A word inside another isn't the material: "tin" in "tinted", "card" in "cardigan".
         assert_eq!(guess(&["tinted_cardigan"]), None);
         assert_eq!(guess(&["MI_Dumpster", "dumpster"]), None);
+    }
+
+    #[test]
+    fn plants_and_produce_are_guessed_only_where_the_name_means_them() {
+        let g = |t: &[&str]| guess(t).map(|g| g.0);
+        // From a real library: a houseplant, and the fruit whose only clue is its material's name.
+        assert_eq!(g(&["apartment/apartment_pieces.glb/potted_fern.glb"]), Some("plant"));
+        assert_eq!(g(&["succulent"]), Some("plant"));
+        assert_eq!(g(&["orange", "m_orange_fruit"]), Some("produce"));
+        assert_eq!(g(&["polyhaven/food_apple_01/food_apple_01.gltf"]), Some("produce"));
+        // A plant named for what it's made of is that, and a rubber plant is a plant.
+        assert_eq!(g(&["plastic_plant"]), Some("plastic"));
+        assert_eq!(g(&["ceramic_pot_plant"]), Some("ceramic"));
+        assert_eq!(g(&["RubberPlant"]), Some("plant"));
+        assert_eq!(g(&["tomato_plant"]), Some("plant"));
+        // Words beside it that say it's something else.
+        assert_eq!(g(&["power_plant"]), None);
+        assert_eq!(g(&["NuclearPlant_Cooling"]), None);
+        assert_eq!(g(&["potato_masher"]), None);
+        assert_eq!(g(&["soda_bottle_lemon"]), None);
+        assert_eq!(g(&["juice_jug_orange"]), None);
+        assert_eq!(g(&["carton_orange_juice"]), Some("paper"));
+        // Words that are as often a color, a tool or a hedge's shears aren't counted.
+        assert_eq!(g(&["cushion_orange"]), Some("fabric"));
+        assert_eq!(g(&["leaf_blower"]), None);
+        assert_eq!(g(&["hedge_shears"]), None);
+        assert_eq!(g(&["produce_tray"]), None);
+    }
+
+    #[test]
+    fn fruit_weighs_solid_and_leaves_weigh_as_thin_cards() {
+        let none = std::collections::BTreeMap::new();
+        // An 8 cm apple (measured from a real model): 0.000258 m³ at 950 kg/m³ is 0.25 kg, lighter than 0.0205 m²
+        // of 30 mm walls, so it's weighed whole.
+        let apple = json!({ "measured": {
+            "volume_m3": 0.000_258, "area_m2": 0.0205, "material_guess": { "material": "produce" }
+        }});
+        let w = &facts(&apple, &none)["weight_kg"];
+        assert_eq!(w["value"], 0.25);
+        assert_eq!(w["basis"], "solid");
+        // Open leaf cards (a fern's 1.6 m²): 1.6 × 0.5 mm × 900 kg/m³ ≈ 0.72 kg.
+        let fern = json!({ "measured": { "area_m2": 1.596, "material_guess": { "material": "plant" } } });
+        let w = &facts(&fern, &none)["weight_kg"];
+        assert_eq!(w["value"], 0.72);
+        assert_eq!(w["basis"], "walls");
+        // A pumpkin 30 cm across is hollow: 0.28 m² of 30 mm walls (8 kg) is lighter than solid (13 kg).
+        let pumpkin = json!({ "measured": {
+            "volume_m3": 0.01414, "area_m2": 0.2827, "material_guess": { "material": "produce" }
+        }});
+        let w = &facts(&pumpkin, &none)["weight_kg"];
+        assert_eq!(w["value"], 8.1);
+        assert_eq!(w["basis"], "walls");
     }
 
     #[test]

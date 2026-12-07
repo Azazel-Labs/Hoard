@@ -97,6 +97,20 @@ pub struct Stats {
     /// elsewhere they are found where they are installed.
     #[serde(default)]
     pub editor_downloads: Vec<String>,
+    /// Background work stopped because the disk or memory ran out: nothing new starts until an admin resumes it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub paused: Option<Paused>,
+}
+
+/// Why background work is paused (see [`Stats::paused`]).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, schemars::JsonSchema)]
+pub struct Paused {
+    /// What ran out: `disk` or `memory`.
+    pub short: String,
+    /// What the server was told, or saw, in its own words: the error, or how much space was left where.
+    pub detail: String,
+    /// When it paused (RFC 3339).
+    pub since: String,
 }
 
 /// A Hoard release newer than the running server.

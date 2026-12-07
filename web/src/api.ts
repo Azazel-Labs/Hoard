@@ -5,7 +5,7 @@ import type {
   ArchiveCount, ArchiveItems, Asset, AssetKind, AssetPatch, BulkEdit, Change, Collection, Observation, ObservationSummary, Placement, ConversionPreview, ConversionRules,
   ConversionStatus, CopyGroups, CreditsRequest, Facet, Facing, FolderListing, LibraryStats, Pack, PackContext,
   Project, ProjectUse, SavedSearch, SearchParams, SearchResult, SheetData, Stats, StoreMatches, TagInfo, TagSuggestions, ThumbSource,
-  ThumbUpload, Unit, UnitRole, UnrealPackStatus, UsageItems,
+  ThumbUpload, Unit, UnitRole, UnrealPackStatus, UsageItems, SongPart,
 } from './types/library'
 import type {
   AccessToken, Account, AccountSource, ActivityItem, AuthConfig, AuthSettings, AuthStatus, CertCheck, ChatGptStatus,
@@ -272,6 +272,19 @@ export const api = {
   /** Put assets in a unit (or change their role), or take them out; those taken out go first. */
   unitMembers: (id: string, change: { add?: { asset: string; role: UnitRole; label?: string | null }[]; remove?: string[] }) =>
     post<Unit>(`/api/units/${id}/assets`, change),
+  /** Make one song of these sounds, or put them in the song among them. */
+  groupSong: (assets: string[], name?: string) => post<Asset>('/api/songs', { assets, name }),
+  /** Say which parts of a song these are. */
+  songParts: (id: string, parts: Pick<SongPart, 'id' | 'section' | 'number' | 'version' | 'layer'>[]) =>
+    request<Asset>(`/api/songs/${id}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        parts: parts.map(({ id: asset, section, number, version, layer }) => ({ asset, section, number, version, layer })),
+      }),
+    }),
+  /** These sounds (or these songs' parts) are in no song. */
+  songApart: (assets: string[]) => post<void>('/api/songs/apart', { assets }),
   unrealStatus: (packId: string) => request<UnrealPackStatus>(`/api/packs/${packId}/unreal`),
   unrealConvert: (packId: string, opts: { discard_originals: boolean; drop_unsupported: boolean }) =>
     request<void>(`/api/packs/${packId}/unreal/convert`, {
@@ -319,6 +332,8 @@ export const api = {
   stopActivity: (path: string) => request<void>(path, { method: 'POST' }),
   /** Stop every job of a kind, waiting or running. */
   stopJobs: (kind: string) => post<{ stopped: number }>('/api/admin/jobs/stop', { kind }),
+  /** Hand out background work again after it paused because the disk or memory ran out. */
+  resumeJobs: () => request<void>('/api/admin/jobs/resume', { method: 'POST' }),
   settings: () => request<Settings>('/api/admin/settings'),
   profile: (after: number) => request<Profile>(`/api/admin/profile?after=${after}`),
   /** What an issue on GitHub needs for a problem to be looked into, with nothing private in it. */

@@ -34,8 +34,8 @@ use listening::{Hearing, MAX_BYTES};
 
 /// Bump when the features change; rows from another version are worked out again by the next sounds job.
 pub(crate) const VERSION: i64 = 3;
-/// The assets this covers.
-pub(crate) const KINDS_SQL: &str = "a.kind = 'audio'";
+/// The assets this covers: a song is heard through its parts (see [`crate::songs`]).
+pub(crate) const KINDS_SQL: &str = "a.kind = 'audio' AND a.ext <> 'dynamicmusic'";
 
 const SIMILAR_MAX: usize = 1000;
 const SIMILAR_FLOOR: f32 = 0.6;
@@ -249,6 +249,7 @@ async fn save(state: &AppState, computed: &[Heard]) -> Result<()> {
                 }
             }
         }
+        crate::songs::heard(&tx, &rows.into_iter().map(|(hash, _)| hash).collect::<Vec<_>>())?;
         tx.commit()?;
         Ok(())
     })

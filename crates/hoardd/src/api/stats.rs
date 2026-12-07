@@ -88,6 +88,7 @@ pub(super) async fn stats(State(state): State<AppState>) -> ApiResult<Json<Stats
             preview_bytes: sizes.preview_bytes,
             sizes_refreshing,
             editor_downloads,
+            paused: crate::pause::current(),
         })
     })
     .await?;

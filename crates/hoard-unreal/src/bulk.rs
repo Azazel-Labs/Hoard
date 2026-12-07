@@ -6,9 +6,12 @@
 //!   Objects point at payloads with an `FEditorBulkData` record carrying the payload's content id.
 //! - UE4 packages use `FByteBulkData`: a small header, then the payload inline or at an offset in the file.
 
+use std::borrow::Cow;
+use std::io::Read as _;
+
 use anyhow::{Context, Result, bail, ensure};
 
-use crate::package::Package;
+use crate::package::{PACKAGE_TAG, Package};
 use crate::reader::Reader;
 
 const TRAILER_HEADER_TAG: u64 = 0xD1C4_3B2E_80A5_F697;
@@ -221,7 +224,7 @@ const BULKDATA_SIZE_64BIT: u32 = 0x2000;
 const BULKDATA_NO_OFFSET_FIXUP: u32 = 0x0001_0000;
 
 /// A UE4 `FByteBulkData` at the reader's position: header, then the payload inline or elsewhere in the file.
-pub(crate) fn read_byte_bulk_data<'a>(r: &mut Reader<'a>, data: &'a [u8], pkg: &Package) -> Result<&'a [u8]> {
+pub(crate) fn read_byte_bulk_data<'a>(r: &mut Reader<'a>, data: &'a [u8], pkg: &Package) -> Result<Cow<'a, [u8]>> {
     let flags = r.u32()?;
     let (count, size) = if flags & BULKDATA_SIZE_64BIT != 0 {
         (r.i64()?, r.i64()?)
@@ -231,14 +234,68 @@ pub(crate) fn read_byte_bulk_data<'a>(r: &mut Reader<'a>, data: &'a [u8], pkg: &
     let mut offset = r.i64()?;
     ensure!(flags & BULKDATA_UNUSED == 0 && count >= 0 && size >= 0, "bulk data is unused");
     ensure!(flags & BULKDATA_PAYLOAD_IN_SEPARATE_FILE == 0, "bulk data is in a separate .ubulk file");
-    ensure!(flags & BULKDATA_SERIALIZE_COMPRESSED_ZLIB == 0, "zlib-compressed bulk data isn't supported yet");
     let size = usize::try_from(size)?;
-    if flags & BULKDATA_PAYLOAD_AT_END_OF_FILE == 0 {
-        return r.take(size);
+    let stored = if flags & BULKDATA_PAYLOAD_AT_END_OF_FILE == 0 {
+        r.take(size)?
+    } else {
+        if flags & BULKDATA_NO_OFFSET_FIXUP == 0 {
+            offset += pkg.bulk_data_start;
+        }
+        let start = usize::try_from(offset)?;
+        let end = start.checked_add(size).context("bulk data size overflow")?;
+        data.get(start..end).context("bulk data runs past the end of the file")?
+    };
+    if flags & BULKDATA_SERIALIZE_COMPRESSED_ZLIB == 0 {
+        return Ok(Cow::Borrowed(stored));
     }
-    if flags & BULKDATA_NO_OFFSET_FIXUP == 0 {
-        offset += pkg.bulk_data_start;
+    // The payloads read here are bytes, so the element count is the size once decompressed.
+    inflate_chunks(stored, usize::try_from(count)?).map(Cow::Owned)
+}
+
+/// Undo `FArchive::SerializeCompressed`: pairs of sizes (compressed, uncompressed), then zlib streams. The first pair is
+/// the package tag and the size of a chunk, the second the totals, and then there's one for each chunk.
+fn inflate_chunks(stored: &[u8], want: usize) -> Result<Vec<u8>> {
+    let mut r = Reader::new(stored);
+    ensure!(r.u64()? == u64::from(PACKAGE_TAG), "unknown compressed bulk data layout");
+    let chunk = r.u64()?;
+    let (packed, total) = (r.u64()?, r.u64()?);
+    ensure!(total == want as u64 && total <= MAX_PAYLOAD, "compressed bulk data holds {total} bytes, not {want}");
+    ensure!(chunk > 0 && packed <= stored.len() as u64, "implausible compressed bulk data");
+    // Each chunk's sizes take 16 bytes, so there can't be more of them than that.
+    let n = total.div_ceil(chunk);
+    ensure!(n <= stored.len() as u64 / 16, "implausible compressed chunk count {n}");
+    let mut sizes = Vec::new();
+    for _ in 0..n {
+        sizes.push((usize::try_from(r.u64()?)?, r.u64()?));
     }
-    let start = usize::try_from(offset)?;
-    data.get(start..start + size).context("bulk data runs past the end of the file")
+    let mut out = Vec::new();
+    for (packed, raw) in sizes {
+        ensure!(raw <= chunk, "a compressed chunk is larger than it may be");
+        let before = out.len();
+        flate2::read::ZlibDecoder::new(r.take(packed)?).take(raw).read_to_end(&mut out).context("zlib chunk")?;
+        ensure!((out.len() - before) as u64 == raw, "a compressed chunk ends early");
+    }
+    ensure!(out.len() == want, "bulk data decompressed to {} bytes, expected {want}", out.len());
+    Ok(out)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::testpkg::zlib_chunks;
+
+    #[test]
+    fn zlib_chunks_decompress_or_say_why_not() {
+        let raw: Vec<u8> = (0..1000u32).map(|i| (i % 251) as u8).collect();
+        for chunk in [64, 1000, 4096] {
+            assert_eq!(inflate_chunks(&zlib_chunks(&raw, chunk), raw.len()).unwrap(), raw, "{chunk}");
+        }
+        let good = zlib_chunks(&raw, 256);
+        assert!(inflate_chunks(&good, 999).is_err(), "not the size the header gives");
+        assert!(inflate_chunks(&good[..good.len() - 5], raw.len()).is_err(), "cut short");
+        assert!(inflate_chunks(&good[8..], raw.len()).is_err(), "not the layout");
+        let mut tiny_chunks = good.clone();
+        tiny_chunks[8..16].copy_from_slice(&1u64.to_le_bytes());
+        assert!(inflate_chunks(&tiny_chunks, raw.len()).is_err(), "more chunks than fit");
+    }
 }

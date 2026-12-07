@@ -1208,6 +1208,14 @@ translation = "Biblioteek"
 source = "Loading more"
 translation = "Laai meer"
 
+[messages.app-make-song]
+source = "Group as a song"
+translation = "Groepeer as 'n liedjie"
+
+[messages.app-make-song-title]
+source = "One song from these sounds, each a part of it; pick a song too and the rest go into it"
+translation = "Een liedjie uit hierdie klanke, elk 'n deel daarvan; kies ook 'n liedjie en die res gaan daarin"
+
 [messages.app-make-unit]
 source = "Make a unit from selection"
 translation = "Skep 'n eenheid uit die keuse"
@@ -2446,6 +2454,10 @@ translation = "Net hierdie lêer"
 source = "Just this file, without the files it uses"
 translation = "Net hierdie lêer, sonder die lêers wat dit gebruik"
 
+[messages.asset-download-parts]
+source = "Download all { $count } parts"
+translation = "Laai al { $count } dele af"
+
 [messages.asset-favorite]
 source = "Favorite"
 translation = "Gunsteling"
@@ -2702,6 +2714,10 @@ translation = "Kanale"
 source = "Color mode"
 translation = "Kleurmodus"
 
+[messages.asset-meta-color-space]
+source = "Color space"
+translation = "Kleurruimte"
+
 [messages.asset-meta-compression]
 source = "Compression"
 translation = "Kompressie"
@@ -2798,6 +2814,10 @@ translation = "piek { $peak } dBFS, RMS { $rms } dBFS"
 source = "Library"
 translation = "Biblioteek"
 
+[messages.asset-meta-linear]
+source = "Linear"
+translation = "Lineêr"
+
 [messages.asset-meta-loop]
 source = "Loop"
 translation = "Lus"
@@ -2809,6 +2829,10 @@ translation = "{ $start } tot { $end }"
 [messages.asset-meta-loops-cleanly]
 source = "Loops cleanly"
 translation = "Herhaal naatloos"
+
+[messages.asset-meta-made-with]
+source = "Made with"
+translation = "Gemaak met"
 
 [messages.asset-meta-maps]
 source = "Maps"
@@ -5220,6 +5244,10 @@ translation = "die omgeskakelde lêer is 'n duplikaat van een wat reeds in die p
 source = "ext must be a short file extension"
 translation = "ext moet 'n kort lêeruitbreiding wees"
 
+[messages.error-resume-low-disk]
+source = "Only { $free } is free. Make at least { $need } of room, then resume."
+translation = "Net { $free } is vry. Maak minstens { $need } plek, en hervat dan."
+
 [messages.error-role]
 source = "A role is view, edit or admin"
 translation = "'n Rol is view, edit of admin"
@@ -5291,6 +5319,26 @@ translation = "hierdie bladsy se adres het verval; maak die bladsy weer vanuit H
 [messages.error-site-not-a-page]
 source = "only web pages open as pages"
 translation = "net webbladsye maak as bladsye oop"
+
+[messages.error-song-not-a-part]
+source = "{ $id } isn't a sound that can be part of this song"
+translation = "{ $id } is nie 'n klank wat deel van hierdie liedjie kan wees nie"
+
+[messages.error-song-not-found]
+source = "song { $id } not found"
+translation = "liedjie { $id } nie gevind nie"
+
+[messages.error-song-section]
+source = "{ $section } isn't a section of a song: use one of { $sections }"
+translation = "{ $section } is nie 'n afdeling van 'n liedjie nie: gebruik een van { $sections }"
+
+[messages.error-song-too-few]
+source = "a song needs at least two sounds"
+translation = "'n liedjie het ten minste twee klanke nodig"
+
+[messages.error-song-two-packs]
+source = "a song's parts must all be in one pack"
+translation = "'n liedjie se dele moet almal in een pak wees"
 
 [messages.error-soundfont-bad]
 source = "{ $name } isn’t a SoundFont MIDI can play with: { $reason }"
@@ -5443,6 +5491,10 @@ translation = "onbekende soort bate { $kind }"
 [messages.error-unreal-image]
 source = "Enter an Unreal 5 version, an Epic dev/dev-slim version tag, or an Epic SHA-256 image reference."
 translation = "Voer ’n Unreal 5-weergawe, ’n Epic dev/dev-slim-weergawe-etiket of ’n Epic SHA-256-beeldverwysing in."
+
+[messages.error-unreal-workers]
+source = "Unreal conversions at once: between 1 and { $max }"
+translation = "Unreal-omskakelings gelyktydig: tussen 1 en { $max }"
 
 [messages.error-update-hook-address]
 source = "The address to call for updates should start with http:// or https://"
@@ -7922,9 +7974,17 @@ translation = "Metaal"
 source = "Paper"
 translation = "Papier"
 
+[messages.measured-material-plant]
+source = "Plants"
+translation = "Plante"
+
 [messages.measured-material-plastic]
 source = "Plastic"
 translation = "Plastiek"
+
+[messages.measured-material-produce]
+source = "Fruit and vegetables"
+translation = "Vrugte en groente"
 
 [messages.measured-material-rubber]
 source = "Rubber"
@@ -8588,6 +8648,14 @@ translation = """
 # reference explorer-title
 Maasverkenner"""
 
+[messages.news-fab-listings-body]
+source = "A pack downloaded with JamFabSync takes its name, seller, license, store page and tags from the Fab listing saved with it. Add its folder again after an update and it goes into the same pack."
+translation = "’n Pak wat met JamFabSync afgelaai is, kry sy naam, verkoper, lisensie, winkelbladsy en etikette uit die Fab-inskrywing wat saam daarmee gestoor is. Voeg sy vouer ná ’n opdatering weer by en dit gaan in dieselfde pak."
+
+[messages.news-fab-listings-title]
+source = "Fab packs that explain themselves"
+translation = "Fab-pakke wat hulself verduidelik"
+
 [messages.news-got-it]
 source = "Got it"
 translation = "Reg so"
@@ -8712,6 +8780,14 @@ translation = "’n Pak wat met voorskoue of skermkiekies kom, gebruik hulle as 
 source = "Packs show their own pictures"
 translation = "Pakke wys hul eie prente"
 
+[messages.news-pause-body]
+source = "When the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Make room, then press Resume above the packs. Unreal conversions also have their own limit in Performance, one at a time to start with."
+translation = "Wanneer die skyf of geheue opraak, begin Hoard nie meer nuwe werk nie en hou alles in die tou, in plaas daarvan om pak na pak te laat misluk. Maak plek en druk dan Hervat bo die pakke. Unreal-omskakelings het ook hul eie limiet in Werkverrigting, aanvanklik een op 'n slag."
+
+[messages.news-pause-title]
+source = "Imports wait when the disk fills"
+translation = "Invoere wag wanneer die skyf vol raak"
+
 [messages.news-pieces-body]
 source = "A model file of separate named pieces, such as a kit of props, now shows each piece as a model of its own: found, drawn, measured and downloaded alone, and cut again whenever the file changes."
 translation = "’n Modellêer van aparte, benoemde stukke, soos ’n stel rekwisiete, wys nou elke stuk as ’n model op sy eie: alleen gevind, geteken, gemeet en afgelaai, en weer uitgesny wanneer die lêer verander."
@@ -8779,6 +8855,14 @@ translation = "Net etikette wat iets vernou"
 [messages.news-seen-lately]
 source = "Seen lately"
 translation = "Onlangs gesien"
+
+[messages.news-songs-body]
+source = "Music that comes as an intro, a loop, an instrumental version or separate layers shows as one song. Play its sections without gaps, keep the loop going, and switch versions mid-song. Put a wrong part right in its details, or pick sounds and group them yourself."
+translation = "Musiek wat as 'n intro, 'n lus, 'n instrumentale weergawe of aparte lae kom, wys as een liedjie. Speel die afdelings sonder gapings, hou die lus aan die gang en wissel midde-in die liedjie van weergawe. Maak 'n verkeerde een reg in sy besonderhede, of kies klanke en groepeer hulle self."
+
+[messages.news-songs-title]
+source = "Songs in several parts"
+translation = "Liedjies in verskeie dele"
 
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"
@@ -8908,9 +8992,20 @@ translation = """
        *[other] { $count } om te vind
     }"""
 
-[messages.news-unreal-epic-install-body]
+[messages.news-unreal-materials-body]
+source = "Models exported from Unreal packages show their materials, in thumbnails and in the 3D viewer. Each part wears its own, with leaves cut out and smoke see-through. Models already in your library are redrawn by themselves."
+translation = "Modelle wat uit Unreal-pakkette uitgevoer is, wys hul materiale, in duimnaels en in die 3D-kyker. Elke deel dra sy eie, met blare uitgesny en rook deursigtig. Modelle wat reeds in jou biblioteek is, word vanself oorgeteken."
+
+[messages.news-unreal-materials-title]
+source = "Unreal models in their own materials"
+translation = "Unreal-modelle in hul eie materiale"
+
+[messages.news-unreal-project-body]
 source = """
-{ unreal-epic } { unreal-browser-help }
+{ unreal-epic } { unreal-browser-help } { settings-unreal-project-what }
+
+# reference settings-unreal-project-what
+If your editor was compiled for one project, give that project’s name or .uproject file. Exports then use its plugin choices. The project itself isn’t opened or changed.
 
 # reference unreal-browser-help
 If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved.
@@ -8918,7 +9013,10 @@ If Epic requires a browser check, copy the Linux ZIP download link from its webs
 # reference unreal-epic
 Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
 translation = """
-{ unreal-epic } { unreal-browser-help }
+{ unreal-epic } { unreal-browser-help } { settings-unreal-project-what }
+
+# reference settings-unreal-project-what
+As jou redigeerder vir een projek saamgestel is, gee daardie projek se naam of .uproject-lêer. Uitvoere gebruik dan die projek se inpropkeuses. Die projek self word nie oopgemaak of verander nie.
 
 # reference unreal-browser-help
 As Epic ’n blaaierkontrole vereis, kopieer die Linux ZIP-aflaaiskakel vanaf sy webwerf. Die skakel word nie gestoor nie.
@@ -8926,7 +9024,7 @@ As Epic ’n blaaierkontrole vereis, kopieer die Linux ZIP-aflaaiskakel vanaf sy
 # reference unreal-epic
 Koppel Epic onder Pakke byvoeg → Fab. Outomaties laai die Linux-redigeerder af en voer hangende uitvoere uit."""
 
-[messages.news-unreal-epic-install-title]
+[messages.news-unreal-project-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
 
@@ -9045,6 +9143,10 @@ translation = "Wat is daarin"
 [messages.pack-panel-label]
 source = "About this pack"
 translation = "Oor hierdie pak"
+
+[messages.packs-about-named]
+source = "About { $name }"
+translation = "Oor { $name }"
 
 [messages.packs-added]
 source = "Added { $date }"
@@ -9333,6 +9435,22 @@ translation = "Paknaam"
 [messages.packs-packs]
 source = "Packs"
 translation = "Pakke"
+
+[messages.packs-paused-disk]
+source = "Imports are paused: the disk is full"
+translation = "Invoere is onderbreek: die skyf is vol"
+
+[messages.packs-paused-memory]
+source = "Imports are paused: the server ran out of memory"
+translation = "Invoere is onderbreek: die bediener se geheue is op"
+
+[messages.packs-paused-resume]
+source = "Resume"
+translation = "Hervat"
+
+[messages.packs-paused-what]
+source = "What was waiting stays queued and carries on where it left off. Make room, then resume."
+translation = "Wat gewag het, bly in die tou en gaan voort waar dit opgehou het. Maak plek, en hervat dan."
 
 [messages.packs-read-files]
 source = "Read the pack's files again"
@@ -10725,6 +10843,10 @@ translation = "Her-etiketteer { $pack }"
 [messages.server-job-scan]
 source = "Scanning a watched folder"
 translation = "Skandeer 'n gemonitorde vouer"
+
+[messages.server-job-songs]
+source = "Finding songs in { $pack }"
+translation = "Soek liedjies in { $pack }"
 
 [messages.server-job-sounds]
 source = "Listening to sounds"
@@ -12506,6 +12628,14 @@ translation = "Los soos dit is"
 source = "Convert from a pack’s page when you want to."
 translation = "Skakel om vanaf 'n pak se bladsy wanneer jy wil."
 
+[messages.settings-unreal-project]
+source = "Unreal project (optional)"
+translation = "Unreal-projek (opsioneel)"
+
+[messages.settings-unreal-project-what]
+source = "If your editor was compiled for one project, give that project’s name or .uproject file. Exports then use its plugin choices. The project itself isn’t opened or changed."
+translation = "As jou redigeerder vir een projek saamgestel is, gee daardie projek se naam of .uproject-lêer. Uitvoere gebruik dan die projek se inpropkeuses. Die projek self word nie oopgemaak of verander nie."
+
 [messages.settings-unreal-replace]
 source = "Convert, drop originals"
 translation = "Skakel om, gooi oorspronklikes weg"
@@ -12521,6 +12651,14 @@ translation = "Unreal-pakkette: terug na die verstek"
 [messages.settings-unreal-what]
 source = "What to do with .uasset files."
 translation = "Wat om met .uasset-lêers te doen."
+
+[messages.settings-unreal-workers]
+source = "Unreal conversions"
+translation = "Unreal-omskakelings"
+
+[messages.settings-unreal-workers-unit]
+source = "at once, out of the workers (each takes far more memory and disk)"
+translation = "gelyktydig, uit die werkers (elkeen gebruik baie meer geheue en skyfspasie)"
 
 [messages.settings-update-check]
 source = "Check GitHub once a day for a new release"
@@ -12925,6 +13063,134 @@ translation = "'n Grootte soos 100 GB, 512 MB of 1,5 TB; 'n gewone getal is GB"
 [messages.size-invalid]
 source = "A size like 100 GB, 512 MB or 1.5 TB"
 translation = "'n Grootte soos 100 GB, 512 MB of 1,5 TB"
+
+[messages.song-add]
+source = "Add"
+translation = "Voeg by"
+
+[messages.song-change-failed]
+source = "The song couldn't be changed: { $error }"
+translation = "Kon nie die liedjie verander nie: { $error }"
+
+[messages.song-edit]
+source = "Edit parts"
+translation = "Wysig dele"
+
+[messages.song-field-layer]
+source = "Layer"
+translation = "Laag"
+
+[messages.song-field-number]
+source = "Number"
+translation = "Nommer"
+
+[messages.song-field-section]
+source = "Section"
+translation = "Afdeling"
+
+[messages.song-field-version]
+source = "Version"
+translation = "Weergawe"
+
+[messages.song-keep-looping]
+source = "Keep looping"
+translation = "Hou aan herhaal"
+
+[messages.song-layer-placeholder]
+source = "e.g. drums"
+translation = "bv. tromme"
+
+[messages.song-made]
+source = "{ $name } is one song now"
+translation = "{ $name } is nou een liedjie"
+
+[messages.song-maybe]
+source = "May belong to this song"
+translation = "Hoort dalk by hierdie liedjie"
+
+[messages.song-maybe-note]
+source = "The names match, but the recordings don't clearly sound the same."
+translation = "Die name stem ooreen, maar die opnames klink nie duidelik dieselfde nie."
+
+[messages.song-maybe-with]
+source = "May be one song with"
+translation = "Is dalk een liedjie saam met"
+
+[messages.song-next]
+source = "Next: { $part }"
+translation = "Volgende: { $part }"
+
+[messages.song-next-title]
+source = "Moves on when this pass of the loop ends"
+translation = "Gaan aan wanneer hierdie herhaling van die lus klaar is"
+
+[messages.song-original]
+source = "Original"
+translation = "Oorspronklik"
+
+[messages.song-part-of]
+source = "Part of"
+translation = "Deel van"
+
+[messages.song-parts]
+source = "Parts"
+translation = "Dele"
+
+[messages.song-section-ending]
+source = "Ending"
+translation = "Einde"
+
+[messages.song-section-intro]
+source = "Intro"
+translation = "Intro"
+
+[messages.song-section-loop]
+source = "Loop"
+translation = "Lus"
+
+[messages.song-section-outro]
+source = "Outro"
+translation = "Outro"
+
+[messages.song-section-part]
+source = "Part"
+translation = "Deel"
+
+[messages.song-section-stinger]
+source = "Stinger"
+translation = "Stinger"
+
+[messages.song-section-transition]
+source = "Transition"
+translation = "Oorgang"
+
+[messages.song-section-whole]
+source = "Whole song"
+translation = "Hele liedjie"
+
+[messages.song-take-out]
+source = "Take { $name } out of the song"
+translation = "Haal { $name } uit die liedjie"
+
+[messages.song-taken-out]
+source = "{ $name } is on its own again"
+translation = "{ $name } staan weer op sy eie"
+
+[messages.song-turn-down]
+source = "Leave out"
+translation = "Laat uit"
+
+[messages.song-ungroup]
+source = "Ungroup"
+translation = "Ontgroepeer"
+
+[messages.song-ungrouped]
+source = "{ $name } is separate sounds again"
+translation = "{ $name } is weer aparte klanke"
+
+[messages.song-version-placeholder]
+source = "e.g. instrumental"
+translation = "bv. instrumentaal"
 
 [messages.sprite-all-frames]
 source = "All frames"
@@ -14375,6 +14641,10 @@ translation = "Meer soos { $name }"
 [messages.tile-more-like-this]
 source = "More like this"
 translation = "Meer soos hierdie"
+
+[messages.tile-parts]
+source = "{ $count } parts"
+translation = "{ $count } dele"
 
 [messages.tile-pause]
 source = "Pause { $name }"

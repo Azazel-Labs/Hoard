@@ -272,8 +272,10 @@ but concurrent counters, histories, and dismissals benefit from database transac
    its own, `hero@Run.glb` beside it, named for the take, found by it, drawn mid-take and downloaded alone; a file of
    clips with no mesh is shown by its takes, and a character keeps its clips as well. A model file of many separate
    pieces (a kit of props, a dumpster with its lids) has each piece as a model of its own too, `kit.glb/Chair.glb`
-   inside it, with only its meshes, materials and textures: found, drawn, measured and downloaded alone, and made
-   again whenever the file changes. The file itself is then shown by its pieces, each linking back to it. One modeled
+   inside it, with only its meshes and materials: found, drawn, measured and downloaded alone, and made again whenever
+   the file changes. The images its pieces draw with are kept once beside them, `kit.glb/textures/Atlas.png`, shown
+   with the pieces, linked from each that uses them and downloaded with it, rather than copied into every piece. The
+   file itself is then shown by its pieces, each linking back to it. One modeled
    from parts left with a tool's default names (`Cube.001`) stays whole. With Settings →
    Performance → Thumbnails → "Moving thumbnails for animations" on (it's off: they take space and time to make), each
    animation also gets a three-second looping WebP of it playing on its character, at 12, 24 or 30 frames a second

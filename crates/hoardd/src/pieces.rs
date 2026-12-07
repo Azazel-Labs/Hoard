@@ -1119,6 +1119,40 @@ mod tests {
     }
 
     #[test]
+    fn the_viewer_finds_a_shared_texture_beside_its_piece() {
+        let (mut json, mut bin) = crate::formats::read_glb(&kit(2)).unwrap();
+        let mut png = Vec::new();
+        image::RgbaImage::from_pixel(4, 4, image::Rgba([200, 30, 30, 255]))
+            .write_to(&mut std::io::Cursor::new(&mut png), image::ImageFormat::Png)
+            .unwrap();
+        bin.resize(bin.len().next_multiple_of(4), 0);
+        json["bufferViews"]
+            .as_array_mut()
+            .unwrap()
+            .push(json!({ "buffer": 0, "byteOffset": bin.len(), "byteLength": png.len() }));
+        bin.extend_from_slice(&png);
+        json["buffers"][0]["byteLength"] = bin.len().into();
+        let view = json["bufferViews"].as_array().unwrap().len() - 1;
+        json["images"] = json!([{ "name": "Red paint #1.png", "bufferView": view, "mimeType": "image/png" }]);
+        json["textures"] = json!([{ "source": 0 }]);
+        for m in 0..2 {
+            json["materials"][m]["pbrMetallicRoughness"] = json!({ "baseColorTexture": { "index": 0 } });
+        }
+        let cut = split(&crate::webglb::write_glb(&json, &bin).unwrap()).unwrap();
+        // Laid out as a download or the viewer's conversion lays out a piece and what it links to.
+        let dir = tempfile::tempdir().unwrap();
+        let file = dir.path().join("kit.glb");
+        std::fs::create_dir_all(file.join(TEXTURES)).unwrap();
+        std::fs::write(file.join(TEXTURES).join(&cut.textures[0].file), &cut.textures[0].bytes).unwrap();
+        let piece = file.join("a.glb");
+        std::fs::write(&piece, &cut.pieces[0].glb).unwrap();
+        let (json, _) = crate::formats::read_glb(&crate::meshes::view_glb(&piece, "glb", dir.path()).unwrap()).unwrap();
+        let image = &json["images"][0];
+        assert!(image.get("bufferView").is_some() && image.get("uri").is_none(), "taken in: {image}");
+        assert_eq!(json["asset"]["extras"].get("missing_textures"), None);
+    }
+
+    #[test]
     fn pieces_share_one_copy_of_the_textures_they_use() {
         let (mut json, mut bin) = crate::formats::read_glb(&kit(3)).unwrap();
         // One atlas, in the file twice over (byte for byte), used by pieces 0 and 1; piece 2 has no texture.

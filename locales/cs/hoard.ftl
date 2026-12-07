@@ -261,6 +261,9 @@ error-no-soundfont = Na serveru není na { $path } žádný SoundFont
 error-no-soundfont-desktop = Na { $path } není žádný SoundFont
 error-soundfont-bad = { $name } není SoundFont, se kterým může MIDI hrát: { $reason }
 error-workers = Úlohy na pozadí: 1 až { $max }
+error-unreal-workers = Převody z Unrealu najednou: 1 až { $max }
+# Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
+error-resume-low-disk = Volné je jen { $free }. Uvolněte alespoň { $need } místa a pak pokračujte.
 error-ai-batch = Assetů na jeden požadavek AI: 1 až 200
 error-conversion-cache = Převedená stahování: alespoň 100 MB
 error-motion-fps = pohyblivé náhledy běží rychlostí 12, 24 nebo 30 snímků za sekundu
@@ -1649,6 +1652,14 @@ packs-download = Stáhnout balíček (.zip)
 packs-store-details = Údaje z obchodu
 packs-more-named = Další akce pro { $name }
 packs-more = Další
+# The small button on a pack's card that opens its details beside the cards. $name is the pack's name.
+packs-about-named = Informace o balíčku { $name }
+# A notice above the packs when background work stopped because the server's disk filled up.
+packs-paused-disk = Importy jsou pozastavené: disk je plný
+# The same notice when the server ran out of memory.
+packs-paused-memory = Importy jsou pozastavené: serveru došla paměť
+packs-paused-what = Co čekalo, zůstává ve frontě a bude pokračovat tam, kde skončilo. Uvolněte místo a pak pokračujte.
+packs-paused-resume = Pokračovat
 packs-rename-more = Přejmenovat…
 packs-retag-rules = Znovu spustit offline štítkovač
 packs-retag-llm = Znovu spustit štítkovač LLM
@@ -3229,6 +3240,8 @@ experiment-far-copies = Vzdálené kopie v průzkumníku sítí
 experiment-far-copies-what = Podrobné modely přicházejí jako jednodušší kopie, které server vytváří za běhu, takže se z hledání ukáže víc a dřív. Vybraný model se načte celý, pokud je dost malý; větší má na to tlačítko.
 experiment-tile-spin = Otáčet dlaždice pod ukazatelem
 experiment-tile-spin-what = Nech ukazatel chvíli na dlaždici modelu nebo materiálu a pak s ním přejeď: model nebo koule se otáčí s ním.
+news-pause-title = Když se zaplní disk, importy počkají
+news-pause-body = Když dojde místo na disku nebo paměť, Hoard přestane spouštět novou práci a nechá vše ve frontě, místo aby selhával jeden balíček za druhým. Uvolněte místo a pak klikněte na Pokračovat nad balíčky. Převody z Unrealu mají navíc vlastní limit v části Výkon, pro začátek jeden po druhém.
 news-songs-title = Skladby z několika částí
 news-songs-body = Hudba, která se skládá z intra, smyčky, instrumentální verze nebo samostatných vrstev, se zobrazí jako jedna skladba. Přehrajte její části bez mezer, nechte smyčku běžet a přepínejte verze uprostřed skladby. Chybu opravíte v podrobnostech skladby, nebo vyberte zvuky a seskupte je sami.
 news-unreal-materials-title = Modely z Unrealu ve vlastních materiálech
@@ -3700,6 +3713,8 @@ settings-limits = Práce a limity
 settings-limits-what = Každé pole se uloží, když ho opustíte nebo stisknete Enter. Velikosti berou jednotky: 100 GB, 512 MB, 1,5 TB; samotné číslo znamená GB.
 settings-workers = Úlohy na pozadí
 settings-workers-unit = úloh najednou (přidávání, štítkování, převody)
+settings-unreal-workers = Převody z Unrealu
+settings-unreal-workers-unit = najednou, z úloh na pozadí (každý zabere mnohem víc paměti i místa na disku)
 settings-max-upload = Největší nahrávaný soubor
 settings-max-upload-unit = na soubor
 settings-max-expand = Největší balíček

@@ -5232,6 +5232,10 @@ translation = "het geconverteerde bestand is gelijk aan een bestand dat al in he
 source = "ext must be a short file extension"
 translation = "ext moet een korte bestandsextensie zijn"
 
+[messages.error-resume-low-disk]
+source = "Only { $free } is free. Make at least { $need } of room, then resume."
+translation = "Er is maar { $free } vrij. Maak minstens { $need } ruimte vrij en hervat dan."
+
 [messages.error-role]
 source = "A role is view, edit or admin"
 translation = "Een rol is view, edit of admin"
@@ -5475,6 +5479,10 @@ translation = "onbekende assetsoort { $kind }"
 [messages.error-unreal-image]
 source = "Enter an Unreal 5 version, an Epic dev/dev-slim version tag, or an Epic SHA-256 image reference."
 translation = "Voer een Unreal 5-versie, een Epic dev/dev-slim-versietag of een Epic SHA-256-imagereferentie in."
+
+[messages.error-unreal-workers]
+source = "Unreal conversions at once: between 1 and { $max }"
+translation = "Unreal-conversies tegelijk: tussen 1 en { $max }"
 
 [messages.error-update-hook-address]
 source = "The address to call for updates should start with http:// or https://"
@@ -8763,6 +8771,14 @@ translation = "Een pakket met voorbeelden of schermafbeeldingen gebruikt die als
 source = "Packs show their own pictures"
 translation = "Pakketten tonen hun eigen afbeeldingen"
 
+[messages.news-pause-body]
+source = "When the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Make room, then press Resume above the packs. Unreal conversions also have their own limit in Performance, one at a time to start with."
+translation = "Als de schijf of het geheugen opraakt, start Hoard geen nieuw werk meer en houdt alles in de wachtrij, in plaats van pakket na pakket te laten mislukken. Maak ruimte vrij en druk dan op Hervatten boven de pakketten. Unreal-conversies hebben ook hun eigen limiet onder Prestaties, om te beginnen één tegelijk."
+
+[messages.news-pause-title]
+source = "Imports wait when the disk fills"
+translation = "Imports wachten als de schijf volloopt"
+
 [messages.news-pip]
 source = """
 { $count ->
@@ -9111,6 +9127,10 @@ translation = "Wat erin zit"
 source = "About this pack"
 translation = "Over dit pakket"
 
+[messages.packs-about-named]
+source = "About { $name }"
+translation = "Over { $name }"
+
 [messages.packs-added]
 source = "Added { $date }"
 translation = "Toegevoegd op { $date }"
@@ -9398,6 +9418,22 @@ translation = "Naam van het pakket"
 [messages.packs-packs]
 source = "Packs"
 translation = "Pakketten"
+
+[messages.packs-paused-disk]
+source = "Imports are paused: the disk is full"
+translation = "Imports zijn gepauzeerd: de schijf is vol"
+
+[messages.packs-paused-memory]
+source = "Imports are paused: the server ran out of memory"
+translation = "Imports zijn gepauzeerd: de server heeft geen geheugen meer"
+
+[messages.packs-paused-resume]
+source = "Resume"
+translation = "Hervatten"
+
+[messages.packs-paused-what]
+source = "What was waiting stays queued and carries on where it left off. Make room, then resume."
+translation = "Wat wachtte, blijft in de wachtrij en gaat verder waar het gebleven was. Maak ruimte vrij en hervat dan."
 
 [messages.packs-read-files]
 source = "Read the pack's files again"
@@ -12600,6 +12636,14 @@ translation = "Unreal-packages: terug naar de standaardwaarde"
 [messages.settings-unreal-what]
 source = "What to do with .uasset files."
 translation = "Wat er met .uasset-bestanden moet gebeuren."
+
+[messages.settings-unreal-workers]
+source = "Unreal conversions"
+translation = "Unreal-conversies"
+
+[messages.settings-unreal-workers-unit]
+source = "at once, out of the workers (each takes far more memory and disk)"
+translation = "tegelijk, van de achtergrondprocessen (elk kost veel meer geheugen en schijfruimte)"
 
 [messages.settings-update-check]
 source = "Check GitHub once a day for a new release"

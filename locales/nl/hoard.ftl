@@ -261,6 +261,9 @@ error-no-soundfont = Er staat geen SoundFont op { $path } op de server
 error-no-soundfont-desktop = Er staat geen SoundFont op { $path }
 error-soundfont-bad = { $name } is geen SoundFont waarmee MIDI kan spelen: { $reason }
 error-workers = Achtergrondprocessen: tussen 1 en { $max }
+error-unreal-workers = Unreal-conversies tegelijk: tussen 1 en { $max }
+# Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
+error-resume-low-disk = Er is maar { $free } vrij. Maak minstens { $need } ruimte vrij en hervat dan.
 error-ai-batch = Assets per AI-verzoek: tussen 1 en 200
 error-conversion-cache = Geconverteerde downloads: minstens 100 MB
 error-motion-fps = bewegende miniaturen spelen af met 12, 24 of 30 beelden per seconde
@@ -1536,6 +1539,14 @@ packs-download = Pakket downloaden (.zip)
 packs-store-details = Storegegevens
 packs-more-named = Meer acties voor { $name }
 packs-more = Meer
+# The small button on a pack's card that opens its details beside the cards. $name is the pack's name.
+packs-about-named = Over { $name }
+# A notice above the packs when background work stopped because the server's disk filled up.
+packs-paused-disk = Imports zijn gepauzeerd: de schijf is vol
+# The same notice when the server ran out of memory.
+packs-paused-memory = Imports zijn gepauzeerd: de server heeft geen geheugen meer
+packs-paused-what = Wat wachtte, blijft in de wachtrij en gaat verder waar het gebleven was. Maak ruimte vrij en hervat dan.
+packs-paused-resume = Hervatten
 packs-rename-more = Naam wijzigen…
 packs-retag-rules = Offline tagger opnieuw uitvoeren
 packs-retag-llm = LLM-tagger opnieuw uitvoeren
@@ -2985,6 +2996,8 @@ experiment-far-copies = Verre kopieën in de mesh-verkenner
 experiment-far-copies-what = Gedetailleerde modellen komen als eenvoudigere kopieën die de server ter plekke maakt, zodat meer van een zoekopdracht eerder verschijnt. Een gekozen model laadt volledig als het klein genoeg is; een groter model heeft daar een knop voor.
 experiment-tile-spin = Tegels onder de aanwijzer draaien
 experiment-tile-spin-what = Laat de aanwijzer even op de tegel van een model of materiaal rusten en beweeg hem dan opzij: het model of de bol draait mee.
+news-pause-title = Imports wachten als de schijf volloopt
+news-pause-body = Als de schijf of het geheugen opraakt, start Hoard geen nieuw werk meer en houdt alles in de wachtrij, in plaats van pakket na pakket te laten mislukken. Maak ruimte vrij en druk dan op Hervatten boven de pakketten. Unreal-conversies hebben ook hun eigen limiet onder Prestaties, om te beginnen één tegelijk.
 news-songs-title = Nummers in meerdere delen
 news-songs-body = Muziek die als intro, loop, instrumentale versie of losse lagen komt, verschijnt als één nummer. Speel de delen zonder onderbreking af, houd de loop gaande en wissel midden in het nummer van versie. Verbeter een fout in de details, of kies geluiden en groepeer ze zelf.
 news-unreal-materials-title = Unreal-modellen in hun eigen materialen
@@ -3425,6 +3438,8 @@ settings-limits = Werk en limieten
 settings-limits-what = Elke waarde wordt opgeslagen als je het veld verlaat of op Enter drukt. Groottes nemen eenheden: 100 GB, 512 MB, 1.5 TB; een los getal is GB.
 settings-workers = Achtergrondprocessen
 settings-workers-unit = taken tegelijk (verwerken, taggen, conversies)
+settings-unreal-workers = Unreal-conversies
+settings-unreal-workers-unit = tegelijk, van de achtergrondprocessen (elk kost veel meer geheugen en schijfruimte)
 settings-max-upload = Grootste upload
 settings-max-upload-unit = per bestand
 settings-max-expand = Grootste pakket

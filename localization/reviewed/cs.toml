@@ -5307,6 +5307,10 @@ translation = "převedený soubor je stejný jako jiný, který už v balíčku 
 source = "ext must be a short file extension"
 translation = "ext musí být krátká přípona souboru"
 
+[messages.error-resume-low-disk]
+source = "Only { $free } is free. Make at least { $need } of room, then resume."
+translation = "Volné je jen { $free }. Uvolněte alespoň { $need } místa a pak pokračujte."
+
 [messages.error-role]
 source = "A role is view, edit or admin"
 translation = "Role je view, edit nebo admin"
@@ -5550,6 +5554,10 @@ translation = "neznámý druh assetu { $kind }"
 [messages.error-unreal-image]
 source = "Enter an Unreal 5 version, an Epic dev/dev-slim version tag, or an Epic SHA-256 image reference."
 translation = "Zadejte verzi Unreal 5, značku verze Epic dev/dev-slim nebo odkaz na obraz Epic se SHA-256."
+
+[messages.error-unreal-workers]
+source = "Unreal conversions at once: between 1 and { $max }"
+translation = "Převody z Unrealu najednou: 1 až { $max }"
 
 [messages.error-update-hook-address]
 source = "The address to call for updates should start with http:// or https://"
@@ -8901,6 +8909,14 @@ translation = "Balíček, který obsahuje náhledy nebo snímky obrazovky, je po
 source = "Packs show their own pictures"
 translation = "Balíčky ukazují vlastní obrázky"
 
+[messages.news-pause-body]
+source = "When the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Make room, then press Resume above the packs. Unreal conversions also have their own limit in Performance, one at a time to start with."
+translation = "Když dojde místo na disku nebo paměť, Hoard přestane spouštět novou práci a nechá vše ve frontě, místo aby selhával jeden balíček za druhým. Uvolněte místo a pak klikněte na Pokračovat nad balíčky. Převody z Unrealu mají navíc vlastní limit v části Výkon, pro začátek jeden po druhém."
+
+[messages.news-pause-title]
+source = "Imports wait when the disk fills"
+translation = "Když se zaplní disk, importy počkají"
+
 [messages.news-pip]
 source = """
 { $count ->
@@ -9253,6 +9269,10 @@ translation = "Co obsahuje"
 source = "About this pack"
 translation = "O tomto balíčku"
 
+[messages.packs-about-named]
+source = "About { $name }"
+translation = "Informace o balíčku { $name }"
+
 [messages.packs-added]
 source = "Added { $date }"
 translation = "Přidáno { $date }"
@@ -9554,6 +9574,22 @@ translation = "Název balíčku"
 [messages.packs-packs]
 source = "Packs"
 translation = "Balíčky"
+
+[messages.packs-paused-disk]
+source = "Imports are paused: the disk is full"
+translation = "Importy jsou pozastavené: disk je plný"
+
+[messages.packs-paused-memory]
+source = "Imports are paused: the server ran out of memory"
+translation = "Importy jsou pozastavené: serveru došla paměť"
+
+[messages.packs-paused-resume]
+source = "Resume"
+translation = "Pokračovat"
+
+[messages.packs-paused-what]
+source = "What was waiting stays queued and carries on where it left off. Make room, then resume."
+translation = "Co čekalo, zůstává ve frontě a bude pokračovat tam, kde skončilo. Uvolněte místo a pak pokračujte."
 
 [messages.packs-read-files]
 source = "Read the pack's files again"
@@ -12816,6 +12852,14 @@ translation = "Soubory Unrealu: zpět na výchozí"
 [messages.settings-unreal-what]
 source = "What to do with .uasset files."
 translation = "Co dělat se soubory .uasset."
+
+[messages.settings-unreal-workers]
+source = "Unreal conversions"
+translation = "Převody z Unrealu"
+
+[messages.settings-unreal-workers-unit]
+source = "at once, out of the workers (each takes far more memory and disk)"
+translation = "najednou, z úloh na pozadí (každý zabere mnohem víc paměti i místa na disku)"
 
 [messages.settings-update-check]
 source = "Check GitHub once a day for a new release"

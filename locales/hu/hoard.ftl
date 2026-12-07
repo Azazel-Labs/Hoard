@@ -261,6 +261,9 @@ error-no-soundfont = Nincs SoundFont a szerveren ezen az útvonalon: { $path }
 error-no-soundfont-desktop = Nincs SoundFont ezen az útvonalon: { $path }
 error-soundfont-bad = A(z) { $name } nem olyan SoundFont, amellyel a MIDI szólni tud: { $reason }
 error-workers = Háttérfolyamatok: 1 és { $max } között
+error-unreal-workers = Egyszerre futó Unreal-átalakítások: 1 és { $max } között
+# Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
+error-resume-low-disk = Csak { $free } szabad. Szabadítson fel legalább { $need } helyet, majd folytassa.
 error-ai-batch = Assetek MI-kérésenként: 1 és 200 között
 error-conversion-cache = Átalakított letöltések: legalább 100 MB
 error-motion-fps = a mozgó bélyegképek 12, 24 vagy 30 képkocka/másodperc sebességgel futnak
@@ -1446,6 +1449,14 @@ packs-download = Csomag letöltése (.zip)
 packs-store-details = Áruházi adatok
 packs-more-named = További műveletek: { $name }
 packs-more = Továbbiak
+# The small button on a pack's card that opens its details beside the cards. $name is the pack's name.
+packs-about-named = A csomagról: { $name }
+# A notice above the packs when background work stopped because the server's disk filled up.
+packs-paused-disk = Az importálás szünetel: megtelt a lemez
+# The same notice when the server ran out of memory.
+packs-paused-memory = Az importálás szünetel: elfogyott a szerver memóriája
+packs-paused-what = Ami várakozott, a sorban marad, és ott folytatódik, ahol abbamaradt. Szabadítson fel helyet, majd folytassa.
+packs-paused-resume = Folytatás
 packs-rename-more = Átnevezés…
 packs-retag-rules = Offline címkéző újrafuttatása
 packs-retag-llm = LLM-címkéző újrafuttatása
@@ -2808,6 +2819,8 @@ experiment-far-copies = Távoli másolatok a hálóböngészőben
 experiment-far-copies-what = A részletes modellek egyszerűbb másolatokként érkeznek, amelyeket a szerver menet közben készít, így egy keresésből több látszik hamarabb. A kiválasztott modell teljesen betöltődik, ha elég kicsi; egy nagyobbnál erre gomb van.
 experiment-tile-spin = Csempék forgatása a mutató alatt
 experiment-tile-spin-what = Hagyd a mutatót egy pillanatig egy modell vagy anyag csempéjén, majd húzd át rajta: a modell vagy a gömb vele forog.
+news-pause-title = Az importálás vár, ha megtelik a lemez
+news-pause-body = Ha elfogy a lemezterület vagy a memória, a Hoard nem kezd új munkába, és mindent a sorban tart, ahelyett hogy csomagról csomagra hibát jelezne. Szabadíts fel helyet, majd nyomd meg a csomagok fölötti Folytatás gombot. Az Unreal-átalakításoknak saját korlátjuk is van a Teljesítmény részben, kezdetben egyszerre egy.
 news-songs-title = Több részből álló dalok
 news-songs-body = Az introként, hurokként, instrumentális változatként vagy külön sávokban érkező zene egyetlen dalként jelenik meg. Játszd le a részeit szünet nélkül, hagyd futni a hurkot, és válts változatot a dal közben. A hibás részt a részleteknél javíthatod, vagy válassz ki hangokat, és csoportosítsd őket te.
 news-unreal-materials-title = Unreal-modellek a saját anyagaikban
@@ -3242,6 +3255,8 @@ settings-limits = Munka és korlátok
 settings-limits-what = Mindegyik mentődik, amikor elhagyja a mezőt vagy Entert nyom. A méretekhez mértékegység kell: 100 GB, 512 MB, 1,5 TB; a puszta szám GB-ot jelent.
 settings-workers = Háttérfeldolgozók
 settings-workers-unit = feladat egyszerre (beolvasás, címkézés, átalakítás)
+settings-unreal-workers = Unreal-átalakítások
+settings-unreal-workers-unit = egyszerre, a háttérfeldolgozók közül (mindegyik sokkal több memóriát és lemezt foglal)
 settings-max-upload = Legnagyobb feltöltés
 settings-max-upload-unit = fájlonként
 settings-max-expand = Legnagyobb csomag

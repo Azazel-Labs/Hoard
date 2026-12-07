@@ -261,6 +261,9 @@ error-no-soundfont = Không có SoundFont tại { $path } trên máy chủ
 error-no-soundfont-desktop = Không có SoundFont tại { $path }
 error-soundfont-bad = { $name } không phải SoundFont mà MIDI có thể dùng để phát: { $reason }
 error-workers = Tiến trình nền: từ 1 đến { $max }
+error-unreal-workers = Số lượt chuyển đổi Unreal cùng lúc: từ 1 đến { $max }
+# Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
+error-resume-low-disk = Chỉ còn trống { $free }. Hãy giải phóng ít nhất { $need } rồi tiếp tục.
 error-ai-batch = Số tài nguyên mỗi yêu cầu AI: từ 1 đến 200
 error-conversion-cache = Bản tải xuống đã chuyển đổi: ít nhất 100 MB
 error-motion-fps = hình thu nhỏ động phát ở 12, 24 hoặc 30 khung hình mỗi giây
@@ -1400,6 +1403,14 @@ packs-download = Tải gói xuống (.zip)
 packs-store-details = Thông tin cửa hàng
 packs-more-named = Thêm thao tác cho { $name }
 packs-more = Thêm
+# The small button on a pack's card that opens its details beside the cards. $name is the pack's name.
+packs-about-named = Về { $name }
+# A notice above the packs when background work stopped because the server's disk filled up.
+packs-paused-disk = Đã tạm dừng nhập: ổ đĩa đã đầy
+# The same notice when the server ran out of memory.
+packs-paused-memory = Đã tạm dừng nhập: máy chủ đã hết bộ nhớ
+packs-paused-what = Những gì đang chờ vẫn nằm trong hàng đợi và sẽ tiếp tục từ chỗ đã dừng. Hãy giải phóng dung lượng rồi tiếp tục.
+packs-paused-resume = Tiếp tục
 packs-rename-more = Đổi tên…
 packs-retag-rules = Chạy lại bộ gắn thẻ ngoại tuyến
 packs-retag-llm = Chạy lại bộ gắn thẻ LLM
@@ -2730,6 +2741,8 @@ experiment-far-copies = Bản sao xa trong trình khám phá lưới
 experiment-far-copies-what = Mô hình chi tiết đến dưới dạng bản sao đơn giản hơn do máy chủ tạo ngay lúc đó, nên nhiều kết quả tìm kiếm hiện ra sớm hơn. Mô hình được chọn sẽ tải đầy đủ nếu đủ nhỏ; mô hình lớn hơn có nút để làm việc đó.
 experiment-tile-spin = Xoay ô dưới con trỏ
 experiment-tile-spin-what = Đặt con trỏ lên ô của một mô hình hoặc chất liệu một lúc rồi kéo ngang: mô hình hoặc quả cầu sẽ xoay theo.
+news-pause-title = Việc nhập sẽ chờ khi ổ đĩa đầy
+news-pause-body = Khi ổ đĩa hoặc bộ nhớ cạn, Hoard ngừng bắt đầu việc mới và giữ mọi thứ trong hàng đợi, thay vì để hết gói này đến gói khác thất bại. Hãy giải phóng dung lượng rồi nhấn Tiếp tục phía trên danh sách gói. Chuyển đổi Unreal cũng có giới hạn riêng trong Hiệu năng, ban đầu là từng cái một.
 news-songs-title = Bài nhạc gồm nhiều phần
 news-songs-body = Nhạc được chia thành đoạn mở đầu, vòng lặp, bản không lời hoặc các lớp riêng hiện thành một bài. Phát các phần liền mạch, giữ vòng lặp tiếp tục và đổi phiên bản giữa bài. Sửa chỗ sai trong phần chi tiết của bài, hoặc chọn các âm thanh rồi tự nhóm lại.
 news-unreal-materials-title = Mô hình Unreal với vật liệu của chính nó
@@ -3150,6 +3163,8 @@ settings-limits = Công việc và giới hạn
 settings-limits-what = Mỗi mục được lưu khi bạn rời ô hoặc nhấn Enter. Kích thước nhận đơn vị: 100 GB, 512 MB, 1.5 TB; số không có đơn vị là GB.
 settings-workers = Tiến trình nền
 settings-workers-unit = tác vụ cùng lúc (nhập, gắn thẻ, chuyển đổi)
+settings-unreal-workers = Chuyển đổi Unreal
+settings-unreal-workers-unit = cùng lúc, tính trong số tiến trình nền (mỗi lượt tốn nhiều bộ nhớ và ổ đĩa hơn hẳn)
 settings-max-upload = Tải lên lớn nhất
 settings-max-upload-unit = mỗi tệp
 settings-max-expand = Gói lớn nhất

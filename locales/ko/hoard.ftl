@@ -261,6 +261,9 @@ error-no-soundfont = 서버의 { $path }에 SoundFont가 없습니다
 error-no-soundfont-desktop = { $path }에 SoundFont가 없습니다
 error-soundfont-bad = { $name }은(는) MIDI 재생에 쓸 수 있는 SoundFont가 아닙니다: { $reason }
 error-workers = 백그라운드 작업자: 1에서 { $max } 사이
+error-unreal-workers = 동시 Unreal 변환: 1에서 { $max } 사이
+# Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
+error-resume-low-disk = 남은 공간이 { $free }뿐입니다. { $need } 이상 공간을 확보한 다음 이어서 하세요.
 error-ai-batch = AI 요청당 에셋 수: 1에서 200 사이
 error-conversion-cache = 변환된 다운로드: 100 MB 이상
 error-motion-fps = 움직이는 썸네일은 초당 12, 24 또는 30 프레임으로 재생됩니다
@@ -1394,6 +1397,14 @@ packs-download = 팩 다운로드(.zip)
 packs-store-details = 스토어 정보
 packs-more-named = { $name } 추가 작업
 packs-more = 더 보기
+# The small button on a pack's card that opens its details beside the cards. $name is the pack's name.
+packs-about-named = { $name } 정보
+# A notice above the packs when background work stopped because the server's disk filled up.
+packs-paused-disk = 가져오기 일시 중지됨: 디스크가 가득 찼습니다
+# The same notice when the server ran out of memory.
+packs-paused-memory = 가져오기 일시 중지됨: 서버 메모리가 부족합니다
+packs-paused-what = 대기 중이던 작업은 대기열에 남아 있다가 멈춘 곳부터 이어집니다. 공간을 확보한 다음 이어서 하세요.
+packs-paused-resume = 이어서 하기
 packs-rename-more = 이름 바꾸기…
 packs-retag-rules = 오프라인 태거 다시 실행
 packs-retag-llm = LLM 태거 다시 실행
@@ -2703,6 +2714,8 @@ experiment-far-copies = 메시 탐색기의 원거리 사본
 experiment-far-copies-what = 세밀한 모델은 서버가 즉석에서 만든 더 단순한 사본으로 오므로 검색 결과가 더 많이, 더 빨리 보입니다. 선택한 모델은 충분히 작으면 전체가 로드되고, 더 큰 모델에는 이를 위한 버튼이 있습니다.
 experiment-tile-spin = 포인터 아래 타일 돌리기
 experiment-tile-spin-what = 모델이나 재질 타일에 포인터를 잠시 올려 둔 뒤 가로로 움직이면 모델이나 구가 따라 돕니다.
+news-pause-title = 디스크가 가득 차면 가져오기가 기다립니다
+news-pause-body = 디스크나 메모리가 부족해지면 Hoard는 팩을 줄줄이 실패시키는 대신 새 작업을 시작하지 않고 모두 대기열에 남겨 둡니다. 공간을 확보한 다음 팩 위의 이어서 하기를 누르세요. Unreal 변환은 성능에 별도 한도도 있으며, 처음에는 한 번에 하나씩입니다.
 news-songs-title = 여러 파트로 된 곡
 news-songs-body = 인트로, 루프, 연주 버전, 개별 레이어로 나뉜 음악이 곡 하나로 표시됩니다. 각 구간을 끊김 없이 재생하고, 루프를 계속 돌리고, 곡 중간에 버전을 바꿔 보세요. 잘못된 파트는 세부 정보에서 바로잡거나, 사운드를 골라 직접 묶으세요.
 news-unreal-materials-title = 제 머티리얼을 입은 Unreal 모델
@@ -3117,6 +3130,8 @@ settings-limits = 작업 및 한도
 settings-limits-what = 각 항목은 필드를 벗어나거나 Enter를 누르면 저장됩니다. 크기에는 단위를 씁니다: 100 GB, 512 MB, 1.5 TB. 숫자만 쓰면 GB입니다.
 settings-workers = 백그라운드 작업자
 settings-workers-unit = 동시 작업 수(가져오기, 태깅, 변환)
+settings-unreal-workers = Unreal 변환
+settings-unreal-workers-unit = 동시 작업 수, 작업자 수 안에서(하나하나가 메모리와 디스크를 훨씬 많이 사용)
 settings-max-upload = 최대 업로드
 settings-max-upload-unit = 파일당
 settings-max-expand = 최대 팩

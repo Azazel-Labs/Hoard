@@ -5353,6 +5353,10 @@ translation = "преобразованный файл повторяет фай
 source = "ext must be a short file extension"
 translation = "ext должен быть коротким расширением файла"
 
+[messages.error-resume-low-disk]
+source = "Only { $free } is free. Make at least { $need } of room, then resume."
+translation = "Свободно только { $free }. Освободите не меньше { $need } и продолжите."
+
 [messages.error-role]
 source = "A role is view, edit or admin"
 translation = "Роль — это view, edit или admin"
@@ -5596,6 +5600,10 @@ translation = "неизвестный вид ассета { $kind }"
 [messages.error-unreal-image]
 source = "Enter an Unreal 5 version, an Epic dev/dev-slim version tag, or an Epic SHA-256 image reference."
 translation = "Укажите версию Unreal 5, тег версии Epic dev/dev-slim или ссылку на образ Epic с SHA-256."
+
+[messages.error-unreal-workers]
+source = "Unreal conversions at once: between 1 and { $max }"
+translation = "Одновременные преобразования Unreal: от 1 до { $max }"
 
 [messages.error-update-hook-address]
 source = "The address to call for updates should start with http:// or https://"
@@ -8941,6 +8949,14 @@ translation = "Пак с превью или скриншотами исполь
 source = "Packs show their own pictures"
 translation = "Паки показывают свои картинки"
 
+[messages.news-pause-body]
+source = "When the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Make room, then press Resume above the packs. Unreal conversions also have their own limit in Performance, one at a time to start with."
+translation = "Когда заканчивается место на диске или память, Hoard перестаёт запускать новую работу и держит всё в очереди, вместо того чтобы проваливать пак за паком. Освободите место и нажмите «Продолжить» над паками. У преобразований Unreal есть и свой лимит в разделе «Производительность»: для начала по одному."
+
+[messages.news-pause-title]
+source = "Imports wait when the disk fills"
+translation = "Импорт ждёт, когда диск заполнен"
+
 [messages.news-pip]
 source = """
 { $count ->
@@ -9294,6 +9310,10 @@ translation = "Что внутри"
 source = "About this pack"
 translation = "Об этом паке"
 
+[messages.packs-about-named]
+source = "About { $name }"
+translation = "О паке { $name }"
+
 [messages.packs-added]
 source = "Added { $date }"
 translation = "Добавлен { $date }"
@@ -9599,6 +9619,22 @@ translation = "Название пака"
 [messages.packs-packs]
 source = "Packs"
 translation = "Паки"
+
+[messages.packs-paused-disk]
+source = "Imports are paused: the disk is full"
+translation = "Импорт приостановлен: диск заполнен"
+
+[messages.packs-paused-memory]
+source = "Imports are paused: the server ran out of memory"
+translation = "Импорт приостановлен: на сервере закончилась память"
+
+[messages.packs-paused-resume]
+source = "Resume"
+translation = "Продолжить"
+
+[messages.packs-paused-what]
+source = "What was waiting stays queued and carries on where it left off. Make room, then resume."
+translation = "То, что ждало, остаётся в очереди и продолжится с того места, где остановилось. Освободите место и продолжите."
 
 [messages.packs-read-files]
 source = "Read the pack's files again"
@@ -12876,6 +12912,14 @@ translation = "Пакеты Unreal: вернуть по умолчанию"
 [messages.settings-unreal-what]
 source = "What to do with .uasset files."
 translation = "Что делать с файлами .uasset."
+
+[messages.settings-unreal-workers]
+source = "Unreal conversions"
+translation = "Преобразования Unreal"
+
+[messages.settings-unreal-workers-unit]
+source = "at once, out of the workers (each takes far more memory and disk)"
+translation = "одновременно, из числа обработчиков (каждое занимает намного больше памяти и места на диске)"
 
 [messages.settings-update-check]
 source = "Check GitHub once a day for a new release"

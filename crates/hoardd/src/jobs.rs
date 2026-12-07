@@ -100,9 +100,16 @@ pub(crate) fn spawn_workers(state: &AppState) {
 }
 
 async fn next_job(state: &AppState) -> Result<Option<db::JobRow>> {
+    // Out of disk or memory: what's queued waits, rather than failing one pack after another (see `pause`).
+    crate::pause::look_at_disk(&state.cfg).await;
+    if crate::pause::is_paused() {
+        return Ok(None);
+    }
+    let now = state.settings.get();
     // With more than one worker, one is kept from background work.
-    let slots = state.settings.get().workers.saturating_sub(1).max(1);
-    db::call(&state.pool, move |c| db::claim_job(c, slots)).await
+    let slots = now.workers.saturating_sub(1).max(1);
+    let unreal = now.unreal_workers;
+    db::call(&state.pool, move |c| db::claim_job_limited(c, slots, unreal)).await
 }
 
 /// How a job reads in the activity list.
@@ -247,25 +254,7 @@ async fn run(state: &AppState, job: db::JobRow) {
         return;
     };
 
-    let (error, retry, pack_update) = match &result {
-        Ok(()) => (None, None, None),
-        Err(e) => {
-            let msg = format!("{e:#}");
-            tracing::error!(issue_scope = "library", id = job.id, kind = %job.kind, error = %msg, "job failed");
-            match job.kind.as_str() {
-                // LLM endpoints flake (rate limits, cold or still-downloading local models): back off (30 s, 2 min,
-                // 4.5 min, 8 min) and retry, and if it keeps failing, the pack is still usable with rule tags, so
-                // mark it ready with a note.
-                LLM_TAG if job.attempts < MAX_LLM_ATTEMPTS => (Some(msg), Some(30 * job.attempts * job.attempts), None),
-                LLM_TAG => (Some(msg.clone()), None, Some((PackStatus::Ready, format!("LLM tagging gave up: {msg}")))),
-                // Ingest moves files out of staging as it goes, so it isn't safely re-runnable.
-                INGEST | RETAG => (Some(msg.clone()), None, Some((PackStatus::Failed, msg))),
-                // A hosted service that said no (a wrong key, an outage past its retries) is asked again in an hour.
-                EMBED if crate::clip::is_hosted() => (Some(msg), Some(3600), None),
-                _ => (Some(msg), None, None),
-            }
-        }
-    };
+    let (error, retry, pack_update) = outcome(&job, &result);
     let id = job.id;
     let pack_id = job.pack_id.clone();
     let kind = job.kind.clone();
@@ -292,6 +281,39 @@ async fn run(state: &AppState, job: db::JobRow) {
     // New or changed thumbnails get their colors and look worked out.
     if result.is_ok() && matches!(job.kind.as_str(), INGEST | RETAG | CONVERT | UNREAL | REFORMAT | SCAN | MATERIALS) {
         crate::looks::schedule(state).await;
+    }
+}
+
+/// What a job's end is recorded as: its error, how long until it's tried again (if it is), and what its pack becomes.
+fn outcome(job: &db::JobRow, result: &Result<()>) -> (Option<String>, Option<i64>, Option<(PackStatus, String)>) {
+    let short = result.as_ref().err().and_then(crate::pause::ran_out);
+    match (result, short) {
+        (Ok(()), _) => (None, None, None),
+        // The disk or memory ran out: that's the machine, not the pack. The job goes back in the queue, and the queue
+        // stops until someone makes room and resumes it. It picks up where it was: an ingest keeps its staging folder
+        // until it's done and skips the files it has already read (`db::known_paths`).
+        (Err(e), Some(short)) => {
+            let msg = format!("{e:#}");
+            crate::pause::pause(short, msg.clone());
+            tracing::warn!(issue_scope = "library", id = job.id, kind = %job.kind, error = %msg, "job waits for room");
+            (Some(msg), Some(0), None)
+        }
+        (Err(e), None) => {
+            let msg = format!("{e:#}");
+            tracing::error!(issue_scope = "library", id = job.id, kind = %job.kind, error = %msg, "job failed");
+            match job.kind.as_str() {
+                // LLM endpoints flake (rate limits, cold or still-downloading local models): back off (30 s, 2 min,
+                // 4.5 min, 8 min) and retry, and if it keeps failing, the pack is still usable with rule tags, so
+                // mark it ready with a note.
+                LLM_TAG if job.attempts < MAX_LLM_ATTEMPTS => (Some(msg), Some(30 * job.attempts * job.attempts), None),
+                LLM_TAG => (Some(msg.clone()), None, Some((PackStatus::Ready, format!("LLM tagging gave up: {msg}")))),
+                // Ingest moves files out of staging as it goes, so it isn't safely re-runnable.
+                INGEST | RETAG => (Some(msg.clone()), None, Some((PackStatus::Failed, msg))),
+                // A hosted service that said no (a wrong key, an outage past its retries) is asked again in an hour.
+                EMBED if crate::clip::is_hosted() => (Some(msg), Some(3600), None),
+                _ => (Some(msg), None, None),
+            }
+        }
     }
 }
 
@@ -351,6 +373,10 @@ pub(crate) fn operations() -> Vec<crate::catalog::Operation> {
         Admin.post("/api/admin/jobs/{id}/stop", stop_route).named(
             "stop_job",
             "Stop one job: one waiting is taken off the queue (204), one running is asked to stop at its next wait (202).",
+        ),
+        Admin.post("/api/admin/jobs/resume", resume_route).named(
+            "resume_jobs",
+            "Hand out background work again after it paused because the disk or memory ran out (`paused` in the              stats). Refused (409) while free space is still too low.",
         ),
         Admin.post("/api/admin/maintenance/{task}/stop", crate::maintenance::stop_route).named(
             "stop_maintenance",
@@ -443,6 +469,24 @@ pub(crate) async fn stop_kind_route(
     let stopped = stop_kind(&state, body.kind).await?;
     state.wake.notify_waiters();
     Ok(axum::Json(serde_json::json!({ "stopped": stopped })))
+}
+
+/// `POST /api/admin/jobs/resume`: background work starts again, unless the disk is still nearly full.
+pub(crate) async fn resume_route(axum::extract::State(state): axum::extract::State<AppState>) -> ApiResult<StatusCode> {
+    let dirs = crate::pause::work_dirs(&state.cfg);
+    let least = tokio::task::spawn_blocking(move || crate::pause::least_free(&dirs)).await.ok().flatten();
+    if let Some((free, _)) = least
+        && free < crate::pause::LOW_DISK
+    {
+        return Err(AppError::conflict(tr!(
+            "error-resume-low-disk",
+            free = crate::maintenance::human_bytes(free),
+            need = crate::maintenance::human_bytes(crate::pause::LOW_DISK)
+        )));
+    }
+    crate::pause::resume();
+    state.wake.notify_waiters();
+    Ok(StatusCode::NO_CONTENT)
 }
 
 /// Read the store's files in a pack again. What they say may find its store page now, so a pack without one is

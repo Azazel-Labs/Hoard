@@ -261,6 +261,9 @@ error-no-soundfont = 服务器上的 { $path } 处没有 SoundFont
 error-no-soundfont-desktop = { $path } 处没有 SoundFont
 error-soundfont-bad = { $name } 不是 MIDI 能用来播放的 SoundFont：{ $reason }
 error-workers = 后台工作线程：1 到 { $max } 之间
+error-unreal-workers = Unreal 同时转换数：1 到 { $max } 之间
+# Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
+error-resume-low-disk = 仅剩 { $free } 可用空间。请腾出至少 { $need } 的空间，然后继续。
 error-ai-batch = 每次 AI 请求的资源数：1 到 200 之间
 error-conversion-cache = 转换后的下载：至少 100 MB
 error-motion-fps = 动态缩略图的帧率只能是每秒 12、24 或 30 帧
@@ -1400,6 +1403,14 @@ packs-download = 下载资源包（.zip）
 packs-store-details = 商店详情
 packs-more-named = { $name } 的更多操作
 packs-more = 更多
+# The small button on a pack's card that opens its details beside the cards. $name is the pack's name.
+packs-about-named = 关于 { $name }
+# A notice above the packs when background work stopped because the server's disk filled up.
+packs-paused-disk = 导入已暂停：磁盘已满
+# The same notice when the server ran out of memory.
+packs-paused-memory = 导入已暂停：服务器内存不足
+packs-paused-what = 等待中的任务仍在队列中，会从中断处继续。请腾出空间，然后继续。
+packs-paused-resume = 继续
 packs-rename-more = 重命名…
 packs-retag-rules = 重新运行离线标注器
 packs-retag-llm = 重新运行 LLM 标注器
@@ -2730,6 +2741,8 @@ experiment-far-copies = 网格浏览器中的远景副本
 experiment-far-copies-what = 细节丰富的模型会以服务器即时生成的简化副本送达，让搜索结果更多、更快地显示。选中的模型如果足够小会完整加载；较大的模型则提供按钮来加载。
 experiment-tile-spin = 指针下的图块会转动
 experiment-tile-spin-what = 把指针在模型或材质的图块上停一下，再横向移动：模型或球体会随之转动。
+news-pause-title = 磁盘满时导入会等待
+news-pause-body = 当磁盘或内存耗尽时，Hoard 会停止开始新工作，并让所有任务留在队列中，而不是让资源包一个接一个地失败。腾出空间后，点按资源包上方的“继续”。Unreal 转换在“性能”中还有自己的上限，初始为一次一个。
 news-songs-title = 由多个部分组成的乐曲
 news-songs-body = 分成前奏、循环、纯音乐版本或单独音轨层的音乐会显示为一首乐曲。可以无缝播放各个段落、让循环持续播放，并在乐曲中途切换版本。如有部分归错，可在其详细信息中更正，也可以自己选择声音进行组合。
 news-unreal-materials-title = Unreal 模型穿上自己的材质
@@ -3150,6 +3163,8 @@ settings-limits = 工作量与限制
 settings-limits-what = 每项在你离开输入框或按 Enter 时保存。大小需带单位：100 GB、512 MB、1.5 TB；纯数字按 GB 计。
 settings-workers = 后台工作线程
 settings-workers-unit = 个任务同时进行（导入、打标签、转换）
+settings-unreal-workers = Unreal 转换
+settings-unreal-workers-unit = 个同时进行，占用后台工作线程名额（每个都要占用多得多的内存和磁盘）
 settings-max-upload = 最大上传
 settings-max-upload-unit = 每个文件
 settings-max-expand = 最大资源包

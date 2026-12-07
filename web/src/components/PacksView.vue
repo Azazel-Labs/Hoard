@@ -7,11 +7,12 @@ import { humanBytes } from '../format'
 import { KIND_LABEL } from '../kinds'
 import { confirmDialog, undoable } from '../ui'
 import { archiveWithUndo } from '../archive'
-import { mayEdit } from '../auth'
+import { may, mayEdit } from '../auth'
 import { canDrawThumbs, cancelThumbRun, makePackThumbs, thumbRun } from '../browserThumbs'
-import { formatDate, t } from '../i18n'
+import { t } from '../i18n'
 import { lazy } from '../lazy'
 import ShowcaseCover from './ShowcaseCover.vue'
+import PackPanel from './PackPanel.vue'
 // Only an editor opening a pack's store details needs the form.
 const PackContextForm = lazy(() => import('./PackContextForm.vue'), () => t('app-lazy-pack-details'))
 
@@ -314,6 +315,20 @@ async function archive(p: Pack) {
   if (!ok) hidden.delete(p.id)
 }
 
+// ---- background work paused because the disk or memory ran out
+const resuming = ref(false)
+async function resume() {
+  resuming.value = true
+  try {
+    await api.resumeJobs()
+    emit('changed')
+  } catch (e) {
+    emit('error', (e as Error).message)
+  } finally {
+    resuming.value = false
+  }
+}
+
 // ---- the cards
 /** A phone shows the kind, status and store filters only once asked (Filters, with how many are set). */
 const filtersOpen = ref(false)
@@ -334,10 +349,17 @@ function kindsOf(p: Pack): { kind: AssetKind; count: number; label: string }[] {
     .map(([k, n]) => ({ kind: k as AssetKind, count: n as number, label: `${KIND_LABEL[k as AssetKind] ?? k} ${n}` }))
     .sort((a, b) => b.count - a.count)
 }
-/** The date the list is in order of, on each card: when it was added, or last changed. */
-function dateOf(p: Pack): string {
-  if (sort.value === 'updated') return t('packs-updated', { date: formatDate(p.updated_at || p.created_at) })
-  return t('packs-added', { date: formatDate(p.created_at) })
+/** The pack whose details are open beside the cards, without going into it. */
+const aboutId = ref<string | null>(null)
+const about = computed(() => (aboutId.value ? props.packs.find((p) => p.id === aboutId.value) ?? null : null))
+function escAbout(e: KeyboardEvent) {
+  if (e.key === 'Escape' && aboutId.value) aboutId.value = null
+}
+onMounted(() => document.addEventListener('keydown', escAbout))
+onBeforeUnmount(() => document.removeEventListener('keydown', escAbout))
+function browseFromAbout(p: Pack) {
+  aboutId.value = null
+  emit('browse', p)
 }
 /** A card with something open in it (store details, the Unreal form, thumbnails being drawn) takes the whole row. */
 const wide = (p: Pack) => editing.value === p.id || unrealOpen.value === p.id || thumbRun.packId === p.id
@@ -349,6 +371,14 @@ function licenseText(p: Pack): string {
 
 <template>
   <div class="packs">
+    <div v-if="stats?.paused" class="paused" role="alert">
+      <div>
+        <strong>{{ stats.paused.short === 'memory' ? t('packs-paused-memory') : t('packs-paused-disk') }}</strong>
+        <span>{{ t('packs-paused-what') }}</span>
+        <small :title="stats.paused.detail">{{ stats.paused.detail }}</small>
+      </div>
+      <button v-if="may('admin')" class="btn" type="button" :disabled="resuming" :aria-busy="resuming" @click="resume">{{ t('packs-paused-resume') }}</button>
+    </div>
     <p v-if="stats?.blobs_bad" class="summary">
       <strong class="bad">{{ t('packs-blobs-bad', { count: stats.blobs_bad }) }}</strong>
     </p>
@@ -376,11 +406,8 @@ function licenseText(p: Pack): string {
               <button class="btn ghost" type="button" @click="renaming = null">{{ t('packs-cancel') }}</button>
             </form>
             <button v-else type="button" class="name" @click="$emit('browseCollection', c)">{{ c.name }}</button>
-            <p v-if="c.description" class="desc" :title="c.description">{{ c.description }}</p>
-            <p class="facts">
-              {{ t('packs-assets', { count: c.asset_count }) }} · {{ humanBytes(c.total_bytes) }}
-              <span class="date">{{ t('packs-updated', { date: formatDate(c.updated_at) }) }}</span>
-            </p>
+            <p class="note" :title="c.description || undefined">{{ c.description }}</p>
+            <p class="facts">{{ t('packs-assets', { count: c.asset_count }) }} · {{ humanBytes(c.total_bytes) }}</p>
             <div class="actions">
               <a v-if="c.asset_count" class="btn ghost small" :href="collectionZipUrl(c.id)">{{ t('packs-collection-download') }}</a>
               <a v-if="c.asset_count" class="btn ghost small" :href="collectionCreditsUrl(c.id)" download="CREDITS.md" :title="t('packs-collection-credits-title')">{{ t('packs-collection-credits') }}</a>
@@ -484,15 +511,13 @@ function licenseText(p: Pack): string {
           <div v-else class="head">
             <button type="button" class="name" :title="p.name" @click="$emit('browse', p)">{{ p.name }}</button>
           </div>
-          <p class="facts">
-            {{ t('packs-assets', { count: p.asset_count }) }} · {{ humanBytes(p.total_bytes) }}
-            <span class="date">{{ dateOf(p) }}</span>
-          </p>
+          <p class="facts">{{ t('packs-assets', { count: p.asset_count }) }} · {{ humanBytes(p.total_bytes) }}</p>
           <div v-if="kindsOf(p).length" class="kinds" role="img" :aria-label="kindsOf(p).map((k) => k.label).join(', ')">
             <span v-for="k in kindsOf(p)" :key="k.kind" :style="{ flexGrow: k.count, background: `var(--k-${k.kind})` }" :title="k.label" />
           </div>
-          <p v-if="p.description" class="desc" :title="p.description">{{ p.description }}</p>
-          <p v-if="p.error" class="error">{{ p.error }}</p>
+          <div v-else class="kinds" aria-hidden="true" />
+          <!-- One line, always there, so every card is the same size: what went wrong, or what the pack is. -->
+          <p class="note" :class="{ error: p.error }" :title="p.error || p.description || undefined">{{ p.error || p.description }}</p>
           <div v-if="thumbRun.packId === p.id" class="thumbrun" role="status">
             <template v-if="thumbRun.running">
               <span>
@@ -520,6 +545,11 @@ function licenseText(p: Pack): string {
               </span>
               <span v-if="p.unreal_packages || p.unreal_converted">{{ unrealFact(p) }}</span>
             </span>
+            <button type="button" class="btn ghost icon" :aria-label="t('packs-about-named', { name: p.name })" :title="t('pack-panel-label')" :aria-pressed="aboutId === p.id" @click="aboutId = aboutId === p.id ? null : p.id">
+              <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                <circle cx="8" cy="8" r="6" /><path d="M8 7.2v3.8" /><circle cx="8" cy="5" r="0.5" fill="currentColor" />
+              </svg>
+            </button>
             <a class="btn ghost icon" :href="packZipUrl(p.id)" :aria-label="t('packs-download')" :title="t('packs-download')">
               <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10" />
@@ -604,19 +634,35 @@ function licenseText(p: Pack): string {
       </li>
     </ul>
     <div v-if="rendered.length < shown.length" ref="moreEl" class="loading-more" aria-hidden="true" />
+    <Transition name="sheet">
+      <div v-if="about" class="sheet" @click.self="aboutId = null">
+        <PackPanel :pack="about" kind="" :tags="[]" browsable @close="aboutId = null" @kind="browseFromAbout(about)" @tag="browseFromAbout(about)" @browse="browseFromAbout(about)" />
+      </div>
+    </Transition>
   </div>
 </template>
 
 <style scoped>
-.packs { padding: 1.25rem 1.5rem 3rem; max-width: 1600px; }
+.packs { padding: 1.25rem 1.5rem 3rem; }
+.paused {
+  display: flex; align-items: center; gap: 1rem; margin: 0 0 1rem; padding: 0.7rem 0.9rem;
+  border: 1px solid color-mix(in srgb, var(--danger) 55%, var(--line)); border-radius: var(--r-tile);
+  background: color-mix(in srgb, var(--danger) 10%, var(--panel)); font-size: var(--step--1);
+}
+.paused > div { display: flex; flex-direction: column; gap: 0.15rem; flex: 1; min-width: 0; }
+.paused strong { color: var(--danger); }
+.paused small { color: var(--faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.paused .btn { flex: none; }
 .summary { margin: 0 0 1.25rem; color: var(--muted); font-size: var(--step--1); max-width: 75ch; }
 .bad { color: var(--danger); }
 .empty { color: var(--muted); }
 ul { list-style: none; margin: 0; padding: 0; }
 
-/* ---- Finding: one row on a wide screen; on a phone the filters wait behind their button. */
-.finder { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 0.6rem; }
-.finder .field { width: auto; }
+/* ---- Finding: one row on a wide screen; on a phone the filters wait behind their button. Every control in it is
+   the same compact height. */
+.finder { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 0.6rem; --row: 2rem; }
+.finder .field, .finder .btn { width: auto; height: var(--row); padding-block: 0; font-size: var(--step--1); }
+.finder select.field { padding-inline-end: 1.8rem; }
 .finder .q { flex: 1 1 16rem; min-width: 0; max-width: 32rem; }
 .filters, .order { display: flex; gap: 0.5rem; align-items: center; }
 .order { margin-left: auto; }
@@ -625,7 +671,7 @@ ul { list-style: none; margin: 0; padding: 0; }
   display: inline-grid; place-items: center; min-width: 1.2rem; height: 1.2rem; margin-left: 0.4rem; padding: 0 0.3rem;
   border-radius: 999px; background: var(--text); color: var(--bg); font-size: 0.7rem; font-weight: 700;
 }
-.sort-way { flex: none; padding: 0.4em; color: var(--muted); }
+.finder .sort-way { flex: none; width: var(--row); padding: 0; display: inline-grid; place-items: center; color: var(--muted); }
 .tally { margin: 0 0 1rem; color: var(--muted); font-size: var(--step--1); }
 .tally .linkish { margin-left: 0.4rem; }
 
@@ -661,20 +707,21 @@ ul { list-style: none; margin: 0; padding: 0; }
 .name {
   min-width: 0; border: 0; background: none; padding: 0; cursor: pointer; text-align: left; color: var(--text);
   font-size: var(--step-0); font-weight: 650; font-variation-settings: 'CASL' 0.4; line-height: 1.25;
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 .name:hover { text-decoration: underline; }
-.facts { margin: 0; font-size: var(--step--1); color: var(--muted); font-variant-numeric: tabular-nums; }
-.facts .date { color: var(--faint); white-space: nowrap; }
-.facts .date::before { content: '· '; }
-/* What's in the pack, by kind, as one bar. */
-.kinds { display: flex; gap: 2px; height: 5px; border-radius: 3px; overflow: hidden; }
-.kinds span { flex-basis: 0; min-width: 4px; }
-.desc {
-  margin: 0; color: var(--muted); font-size: var(--step--1);
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+.facts {
+  margin: 0; font-size: var(--step--1); color: var(--muted); font-variant-numeric: tabular-nums;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
-.error { margin: 0; color: var(--danger); font-size: var(--step--1); }
+/* What's in the pack, by kind, as one bar. */
+.kinds { display: flex; flex: none; gap: 2px; height: 5px; border-radius: 3px; overflow: hidden; }
+.kinds span { flex-basis: 0; min-width: 4px; }
+.note {
+  margin: 0; min-height: 1lh; color: var(--muted); font-size: var(--step--1);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.note.error { color: var(--danger); }
 .foot { display: flex; align-items: center; gap: 0.15rem; margin-top: auto; }
 .where {
   flex: 1; min-width: 0; font-size: var(--step--1); color: var(--muted);
@@ -683,7 +730,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 .where > span + span::before { content: ' · '; }
 .where a { color: inherit; }
 .btn.icon { flex: none; display: inline-grid; place-items: center; width: 2rem; height: 2rem; padding: 0; border-color: transparent; color: var(--muted); }
-.btn.icon:hover, .menu[open] > .btn.icon { border-color: var(--line); color: var(--text); }
+.btn.icon:hover, .menu[open] > .btn.icon, .btn.icon[aria-pressed='true'] { border-color: var(--line); color: var(--text); }
 .btn.small { padding: 0.2rem 0.55rem; font-size: var(--step--1); }
 
 /* A card with something open in it spans the row: its cover beside what's open. */
@@ -715,6 +762,13 @@ ul { list-style: none; margin: 0; padding: 0; }
 .menu-items .danger { color: var(--danger); }
 .linkish { border: 0; background: none; padding: 0; color: var(--accent); cursor: pointer; text-decoration: underline; font: inherit; }
 .loading-more { height: 1px; }
+/* A pack's details, over the right edge of the cards. */
+.sheet { position: fixed; inset: 0; z-index: 30; display: flex; justify-content: flex-end; background: color-mix(in srgb, black 25%, transparent); }
+.sheet > .pack-panel { width: min(26rem, 100%); box-shadow: var(--elev-3); }
+.sheet-enter-active, .sheet-leave-active { transition: opacity var(--dur-2); }
+.sheet-enter-active > .pack-panel, .sheet-leave-active > .pack-panel { transition: translate var(--dur-2) var(--ease-out); }
+.sheet-enter-from, .sheet-leave-to { opacity: 0; }
+.sheet-enter-from > .pack-panel, .sheet-leave-to > .pack-panel { translate: 2rem 0; }
 
 .bar { display: block; height: 4px; background: var(--raised); border-radius: 2px; overflow: hidden; }
 .bar span {
@@ -768,7 +822,5 @@ ul { list-style: none; margin: 0; padding: 0; }
   .filters .field { flex: 1 1 9rem; }
   .cards, .cols { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1.25rem 0.75rem; }
   .card.wide { display: flex; }
-  .facts .date { display: none; }
-  .where { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 }
 </style>

@@ -5319,6 +5319,10 @@ translation = "fișierul convertit dublează unul care există deja în pachet; 
 source = "ext must be a short file extension"
 translation = "ext trebuie să fie o extensie scurtă de fișier"
 
+[messages.error-resume-low-disk]
+source = "Only { $free } is free. Make at least { $need } of room, then resume."
+translation = "Sunt libere doar { $free }. Eliberați cel puțin { $need } de spațiu, apoi reluați."
+
 [messages.error-role]
 source = "A role is view, edit or admin"
 translation = "Un rol este view, edit sau admin"
@@ -5562,6 +5566,10 @@ translation = "tip de resursă necunoscut { $kind }"
 [messages.error-unreal-image]
 source = "Enter an Unreal 5 version, an Epic dev/dev-slim version tag, or an Epic SHA-256 image reference."
 translation = "Introdu o versiune Unreal 5, o etichetă de versiune Epic dev/dev-slim sau o referință de imagine Epic SHA-256."
+
+[messages.error-unreal-workers]
+source = "Unreal conversions at once: between 1 and { $max }"
+translation = "Conversii Unreal simultane: între 1 și { $max }"
 
 [messages.error-update-hook-address]
 source = "The address to call for updates should start with http:// or https://"
@@ -8895,6 +8903,14 @@ translation = "Un pachet care vine cu previzualizări sau capturi de ecran le fo
 source = "Packs show their own pictures"
 translation = "Pachetele își arată propriile imagini"
 
+[messages.news-pause-body]
+source = "When the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Make room, then press Resume above the packs. Unreal conversions also have their own limit in Performance, one at a time to start with."
+translation = "Când se termină spațiul pe disc sau memoria, Hoard nu mai pornește lucru nou și păstrează totul în coadă, în loc să eșueze pachet după pachet. Fă loc, apoi apasă Reia deasupra pachetelor. Conversiile Unreal au și o limită proprie în Performanță, la început câte una."
+
+[messages.news-pause-title]
+source = "Imports wait when the disk fills"
+translation = "Importurile așteaptă când discul se umple"
+
 [messages.news-pip]
 source = """
 { $count ->
@@ -9245,6 +9261,10 @@ translation = "Ce conține"
 source = "About this pack"
 translation = "Despre acest pachet"
 
+[messages.packs-about-named]
+source = "About { $name }"
+translation = "Despre { $name }"
+
 [messages.packs-added]
 source = "Added { $date }"
 translation = "Adăugat { $date }"
@@ -9545,6 +9565,22 @@ translation = "Numele pachetului"
 [messages.packs-packs]
 source = "Packs"
 translation = "Pachete"
+
+[messages.packs-paused-disk]
+source = "Imports are paused: the disk is full"
+translation = "Importurile sunt în pauză: discul este plin"
+
+[messages.packs-paused-memory]
+source = "Imports are paused: the server ran out of memory"
+translation = "Importurile sunt în pauză: serverul a rămas fără memorie"
+
+[messages.packs-paused-resume]
+source = "Resume"
+translation = "Reia"
+
+[messages.packs-paused-what]
+source = "What was waiting stays queued and carries on where it left off. Make room, then resume."
+translation = "Ce aștepta rămâne în coadă și continuă de unde a rămas. Eliberați spațiu, apoi reluați."
 
 [messages.packs-read-files]
 source = "Read the pack's files again"
@@ -12791,6 +12827,14 @@ translation = "Pachete Unreal: înapoi la valoarea implicită"
 [messages.settings-unreal-what]
 source = "What to do with .uasset files."
 translation = "Ce să se facă cu fișierele .uasset."
+
+[messages.settings-unreal-workers]
+source = "Unreal conversions"
+translation = "Conversii Unreal"
+
+[messages.settings-unreal-workers-unit]
+source = "at once, out of the workers (each takes far more memory and disk)"
+translation = "simultan, din procesele de fundal (fiecare ia mult mai multă memorie și spațiu pe disc)"
 
 [messages.settings-update-check]
 source = "Check GitHub once a day for a new release"

@@ -5155,6 +5155,10 @@ translation = "az átalakított fájl megegyezik egy, a csomagban már meglévő
 source = "ext must be a short file extension"
 translation = "az ext értéke rövid fájlkiterjesztés legyen"
 
+[messages.error-resume-low-disk]
+source = "Only { $free } is free. Make at least { $need } of room, then resume."
+translation = "Csak { $free } szabad. Szabadítson fel legalább { $need } helyet, majd folytassa."
+
 [messages.error-role]
 source = "A role is view, edit or admin"
 translation = "A szerepkör lehet view, edit vagy admin"
@@ -5398,6 +5402,10 @@ translation = "ismeretlen assettípus: { $kind }"
 [messages.error-unreal-image]
 source = "Enter an Unreal 5 version, an Epic dev/dev-slim version tag, or an Epic SHA-256 image reference."
 translation = "Adjon meg Unreal 5-verziót, Epic dev/dev-slim verziócímkét vagy Epic SHA-256 képhivatkozást."
+
+[messages.error-unreal-workers]
+source = "Unreal conversions at once: between 1 and { $max }"
+translation = "Egyszerre futó Unreal-átalakítások: 1 és { $max } között"
 
 [messages.error-update-hook-address]
 source = "The address to call for updates should start with http:// or https://"
@@ -8625,6 +8633,14 @@ translation = "Az előnézeti képekkel vagy képernyőképekkel érkező csomag
 source = "Packs show their own pictures"
 translation = "A csomagok a saját képeiket mutatják"
 
+[messages.news-pause-body]
+source = "When the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Make room, then press Resume above the packs. Unreal conversions also have their own limit in Performance, one at a time to start with."
+translation = "Ha elfogy a lemezterület vagy a memória, a Hoard nem kezd új munkába, és mindent a sorban tart, ahelyett hogy csomagról csomagra hibát jelezne. Szabadíts fel helyet, majd nyomd meg a csomagok fölötti Folytatás gombot. Az Unreal-átalakításoknak saját korlátjuk is van a Teljesítmény részben, kezdetben egyszerre egy."
+
+[messages.news-pause-title]
+source = "Imports wait when the disk fills"
+translation = "Az importálás vár, ha megtelik a lemez"
+
 [messages.news-pip]
 source = """
 { $count ->
@@ -8973,6 +8989,10 @@ translation = "Mi van benne"
 source = "About this pack"
 translation = "A csomagról"
 
+[messages.packs-about-named]
+source = "About { $name }"
+translation = "A csomagról: { $name }"
+
 [messages.packs-added]
 source = "Added { $date }"
 translation = "Hozzáadva: { $date }"
@@ -9251,6 +9271,22 @@ translation = "Csomag neve"
 [messages.packs-packs]
 source = "Packs"
 translation = "Csomagok"
+
+[messages.packs-paused-disk]
+source = "Imports are paused: the disk is full"
+translation = "Az importálás szünetel: megtelt a lemez"
+
+[messages.packs-paused-memory]
+source = "Imports are paused: the server ran out of memory"
+translation = "Az importálás szünetel: elfogyott a szerver memóriája"
+
+[messages.packs-paused-resume]
+source = "Resume"
+translation = "Folytatás"
+
+[messages.packs-paused-what]
+source = "What was waiting stays queued and carries on where it left off. Make room, then resume."
+translation = "Ami várakozott, a sorban marad, és ott folytatódik, ahol abbamaradt. Szabadítson fel helyet, majd folytassa."
 
 [messages.packs-read-files]
 source = "Read the pack's files again"
@@ -12426,6 +12462,14 @@ translation = "Unreal-csomagfájlok: vissza az alapértelmezéshez"
 [messages.settings-unreal-what]
 source = "What to do with .uasset files."
 translation = "Mi történjen a .uasset fájlokkal."
+
+[messages.settings-unreal-workers]
+source = "Unreal conversions"
+translation = "Unreal-átalakítások"
+
+[messages.settings-unreal-workers-unit]
+source = "at once, out of the workers (each takes far more memory and disk)"
+translation = "egyszerre, a háttérfeldolgozók közül (mindegyik sokkal több memóriát és lemezt foglal)"
 
 [messages.settings-update-check]
 source = "Check GitHub once a day for a new release"

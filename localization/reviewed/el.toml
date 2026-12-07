@@ -5244,6 +5244,10 @@ translation = "το αρχείο που μετατράπηκε είναι ίδι
 source = "ext must be a short file extension"
 translation = "το ext πρέπει να είναι σύντομη επέκταση αρχείου"
 
+[messages.error-resume-low-disk]
+source = "Only { $free } is free. Make at least { $need } of room, then resume."
+translation = "Μόνο { $free } είναι ελεύθερα. Ελευθερώστε τουλάχιστον { $need } χώρο και μετά συνεχίστε."
+
 [messages.error-role]
 source = "A role is view, edit or admin"
 translation = "Ένας ρόλος είναι view, edit ή admin"
@@ -5487,6 +5491,10 @@ translation = "άγνωστος τύπος στοιχείου { $kind }"
 [messages.error-unreal-image]
 source = "Enter an Unreal 5 version, an Epic dev/dev-slim version tag, or an Epic SHA-256 image reference."
 translation = "Εισαγάγετε έκδοση Unreal 5, ετικέτα έκδοσης Epic dev/dev-slim ή αναφορά εικόνας Epic SHA-256."
+
+[messages.error-unreal-workers]
+source = "Unreal conversions at once: between 1 and { $max }"
+translation = "Ταυτόχρονες μετατροπές Unreal: από 1 έως { $max }"
 
 [messages.error-update-hook-address]
 source = "The address to call for updates should start with http:// or https://"
@@ -8805,6 +8813,14 @@ translation = "Ένα πακέτο που έρχεται με προεπισκο
 source = "Packs show their own pictures"
 translation = "Τα πακέτα δείχνουν τις δικές τους εικόνες"
 
+[messages.news-pause-body]
+source = "When the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Make room, then press Resume above the packs. Unreal conversions also have their own limit in Performance, one at a time to start with."
+translation = "Όταν τελειώσει ο δίσκος ή η μνήμη, το Hoard σταματά να ξεκινά νέα δουλειά και κρατά τα πάντα σε αναμονή, αντί να αποτυγχάνει το ένα πακέτο μετά το άλλο. Ελευθερώστε χώρο και πατήστε Συνέχεια πάνω από τα πακέτα. Οι μετατροπές Unreal έχουν επίσης δικό τους όριο στις Επιδόσεις, μία κάθε φορά στην αρχή."
+
+[messages.news-pause-title]
+source = "Imports wait when the disk fills"
+translation = "Οι εισαγωγές περιμένουν όταν γεμίσει ο δίσκος"
+
 [messages.news-pip]
 source = """
 { $count ->
@@ -9153,6 +9169,10 @@ translation = "Τι περιέχει"
 source = "About this pack"
 translation = "Σχετικά με αυτό το πακέτο"
 
+[messages.packs-about-named]
+source = "About { $name }"
+translation = "Σχετικά με το πακέτο { $name }"
+
 [messages.packs-added]
 source = "Added { $date }"
 translation = "Προστέθηκε { $date }"
@@ -9448,6 +9468,22 @@ translation = "Όνομα πακέτου"
 [messages.packs-packs]
 source = "Packs"
 translation = "Πακέτα"
+
+[messages.packs-paused-disk]
+source = "Imports are paused: the disk is full"
+translation = "Οι εισαγωγές είναι σε παύση: ο δίσκος γέμισε"
+
+[messages.packs-paused-memory]
+source = "Imports are paused: the server ran out of memory"
+translation = "Οι εισαγωγές είναι σε παύση: ο διακομιστής έμεινε χωρίς μνήμη"
+
+[messages.packs-paused-resume]
+source = "Resume"
+translation = "Συνέχεια"
+
+[messages.packs-paused-what]
+source = "What was waiting stays queued and carries on where it left off. Make room, then resume."
+translation = "Ό,τι περίμενε μένει στην ουρά και συνεχίζει από εκεί που σταμάτησε. Ελευθερώστε χώρο και μετά συνεχίστε."
 
 [messages.packs-read-files]
 source = "Read the pack's files again"
@@ -12660,6 +12696,14 @@ translation = "Πακέτα Unreal: επαναφορά στην προεπιλο
 [messages.settings-unreal-what]
 source = "What to do with .uasset files."
 translation = "Τι να γίνεται με τα αρχεία .uasset."
+
+[messages.settings-unreal-workers]
+source = "Unreal conversions"
+translation = "Μετατροπές Unreal"
+
+[messages.settings-unreal-workers-unit]
+source = "at once, out of the workers (each takes far more memory and disk)"
+translation = "ταυτόχρονα, από τους εργάτες (η καθεμία θέλει πολύ περισσότερη μνήμη και δίσκο)"
 
 [messages.settings-update-check]
 source = "Check GitHub once a day for a new release"

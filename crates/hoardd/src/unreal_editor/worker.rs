@@ -37,7 +37,8 @@ async fn work(state: &crate::AppState, tool: Tool, generation: u64) -> Result<()
                 })?)
             })
             .await?;
-            if pending {
+            // Out of disk or memory, the editor waits with everything else (see `pause`).
+            if pending && !crate::pause::is_paused() {
                 let activity =
                     crate::activity::start("unreal", format!("Exporting with Unreal Editor {}", tool.version), None);
                 if let Err(error) = hoard::unreal_worker::run(&client, &args).await {

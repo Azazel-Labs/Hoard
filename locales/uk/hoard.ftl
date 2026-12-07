@@ -261,6 +261,9 @@ error-no-soundfont = На сервері немає SoundFont за шляхом 
 error-no-soundfont-desktop = Немає SoundFont за шляхом { $path }
 error-soundfont-bad = { $name } — не SoundFont, з яким може грати MIDI: { $reason }
 error-workers = Фонові обробники: від 1 до { $max }
+error-unreal-workers = Одночасні перетворення Unreal: від 1 до { $max }
+# Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
+error-resume-low-disk = Вільно лише { $free }. Звільніть щонайменше { $need } і продовжте.
 error-ai-batch = Ресурсів на запит до ШІ: від 1 до 200
 error-conversion-cache = Перетворені завантаження: щонайменше 100 МБ
 error-motion-fps = анімовані мініатюри відтворюються з частотою 12, 24 або 30 кадрів на секунду
@@ -1710,6 +1713,14 @@ packs-download = Завантажити пакет (.zip)
 packs-store-details = Відомості з магазину
 packs-more-named = Інші дії з { $name }
 packs-more = Більше
+# The small button on a pack's card that opens its details beside the cards. $name is the pack's name.
+packs-about-named = Про пакет { $name }
+# A notice above the packs when background work stopped because the server's disk filled up.
+packs-paused-disk = Імпорт призупинено: диск заповнений
+# The same notice when the server ran out of memory.
+packs-paused-memory = Імпорт призупинено: на сервері скінчилася пам’ять
+packs-paused-what = Те, що чекало, лишається в черзі й продовжиться з того місця, де зупинилося. Звільніть місце і продовжте.
+packs-paused-resume = Продовжити
 packs-rename-more = Перейменувати…
 packs-retag-rules = Знову запустити офлайн-тегувальник
 packs-retag-llm = Знову запустити LLM-тегувальник
@@ -3340,6 +3351,8 @@ experiment-far-copies = Далекі копії в оглядачі мешів
 experiment-far-copies-what = Детальні моделі надходять як простіші копії, які сервер робить на льоту, тож більше результатів пошуку з’являється швидше. Вибрана модель завантажується повністю, якщо вона досить мала; для більшої є кнопка.
 experiment-tile-spin = Обертати плитки під вказівником
 experiment-tile-spin-what = Затримайте вказівник на плитці моделі чи матеріалу, а потім проведіть по ній: модель або куля повертається слідом.
+news-pause-title = Імпорт чекає, коли диск заповнюється
+news-pause-body = Коли закінчується місце на диску чи пам’ять, Hoard перестає запускати нову роботу й тримає все в черзі, замість того щоб пакет за пакетом завершувалися помилкою. Звільніть місце й натисніть «Продовжити» над пакетами. Перетворення Unreal також мають власний ліміт у розділі «Продуктивність»: для початку по одному.
 news-songs-title = Композиції з кількох частин
 news-songs-body = Музика, розбита на вступ, луп, інструментальну версію чи окремі шари, показується як одна композиція. Слухайте її частини без пауз, залишайте луп грати й змінюйте версію посеред композиції. Помилку виправте в подробицях композиції або виберіть звуки й об’єднайте їх самі.
 news-unreal-materials-title = Моделі Unreal у власних матеріалах
@@ -3814,6 +3827,8 @@ settings-limits = Робота й обмеження
 settings-limits-what = Кожне значення зберігається, коли ви залишаєте поле або натискаєте Enter. Розміри вказуються з одиницями: 100 GB, 512 MB, 1.5 TB; просте число означає ГБ.
 settings-workers = Фонові обробники
 settings-workers-unit = завдань одночасно (імпорт, тегування, перетворення)
+settings-unreal-workers = Перетворення Unreal
+settings-unreal-workers-unit = одночасно, з числа обробників (кожне займає значно більше пам’яті й місця на диску)
 settings-max-upload = Найбільше вивантаження
 settings-max-upload-unit = на файл
 settings-max-expand = Найбільший пакет

@@ -5232,6 +5232,10 @@ translation = "die omgeskakelde lêer is 'n duplikaat van een wat reeds in die p
 source = "ext must be a short file extension"
 translation = "ext moet 'n kort lêeruitbreiding wees"
 
+[messages.error-resume-low-disk]
+source = "Only { $free } is free. Make at least { $need } of room, then resume."
+translation = "Net { $free } is vry. Maak minstens { $need } plek, en hervat dan."
+
 [messages.error-role]
 source = "A role is view, edit or admin"
 translation = "'n Rol is view, edit of admin"
@@ -5475,6 +5479,10 @@ translation = "onbekende soort bate { $kind }"
 [messages.error-unreal-image]
 source = "Enter an Unreal 5 version, an Epic dev/dev-slim version tag, or an Epic SHA-256 image reference."
 translation = "Voer ’n Unreal 5-weergawe, ’n Epic dev/dev-slim-weergawe-etiket of ’n Epic SHA-256-beeldverwysing in."
+
+[messages.error-unreal-workers]
+source = "Unreal conversions at once: between 1 and { $max }"
+translation = "Unreal-omskakelings gelyktydig: tussen 1 en { $max }"
 
 [messages.error-update-hook-address]
 source = "The address to call for updates should start with http:// or https://"
@@ -8760,6 +8768,14 @@ translation = "’n Pak wat met voorskoue of skermkiekies kom, gebruik hulle as 
 source = "Packs show their own pictures"
 translation = "Pakke wys hul eie prente"
 
+[messages.news-pause-body]
+source = "When the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Make room, then press Resume above the packs. Unreal conversions also have their own limit in Performance, one at a time to start with."
+translation = "Wanneer die skyf of geheue opraak, begin Hoard nie meer nuwe werk nie en hou alles in die tou, in plaas daarvan om pak na pak te laat misluk. Maak plek en druk dan Hervat bo die pakke. Unreal-omskakelings het ook hul eie limiet in Werkverrigting, aanvanklik een op 'n slag."
+
+[messages.news-pause-title]
+source = "Imports wait when the disk fills"
+translation = "Invoere wag wanneer die skyf vol raak"
+
 [messages.news-pip]
 source = """
 { $count ->
@@ -9108,6 +9124,10 @@ translation = "Wat is daarin"
 source = "About this pack"
 translation = "Oor hierdie pak"
 
+[messages.packs-about-named]
+source = "About { $name }"
+translation = "Oor { $name }"
+
 [messages.packs-added]
 source = "Added { $date }"
 translation = "Bygevoeg { $date }"
@@ -9395,6 +9415,22 @@ translation = "Paknaam"
 [messages.packs-packs]
 source = "Packs"
 translation = "Pakke"
+
+[messages.packs-paused-disk]
+source = "Imports are paused: the disk is full"
+translation = "Invoere is onderbreek: die skyf is vol"
+
+[messages.packs-paused-memory]
+source = "Imports are paused: the server ran out of memory"
+translation = "Invoere is onderbreek: die bediener se geheue is op"
+
+[messages.packs-paused-resume]
+source = "Resume"
+translation = "Hervat"
+
+[messages.packs-paused-what]
+source = "What was waiting stays queued and carries on where it left off. Make room, then resume."
+translation = "Wat gewag het, bly in die tou en gaan voort waar dit opgehou het. Maak plek, en hervat dan."
 
 [messages.packs-read-files]
 source = "Read the pack's files again"
@@ -12595,6 +12631,14 @@ translation = "Unreal-pakkette: terug na die verstek"
 [messages.settings-unreal-what]
 source = "What to do with .uasset files."
 translation = "Wat om met .uasset-lêers te doen."
+
+[messages.settings-unreal-workers]
+source = "Unreal conversions"
+translation = "Unreal-omskakelings"
+
+[messages.settings-unreal-workers-unit]
+source = "at once, out of the workers (each takes far more memory and disk)"
+translation = "gelyktydig, uit die werkers (elkeen gebruik baie meer geheue en skyfspasie)"
 
 [messages.settings-update-check]
 source = "Check GitHub once a day for a new release"

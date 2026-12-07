@@ -5089,6 +5089,10 @@ translation = "ไฟล์ที่แปลงแล้วซ้ำกับ�
 source = "ext must be a short file extension"
 translation = "ext ต้องเป็นนามสกุลไฟล์แบบสั้น"
 
+[messages.error-resume-low-disk]
+source = "Only { $free } is free. Make at least { $need } of room, then resume."
+translation = "เหลือที่ว่างเพียง { $free } ทำให้มีที่ว่างอย่างน้อย { $need } แล้วจึงทำต่อ"
+
 [messages.error-role]
 source = "A role is view, edit or admin"
 translation = "บทบาทต้องเป็น view, edit หรือ admin"
@@ -5332,6 +5336,10 @@ translation = "ไม่รู้จักประเภทแอสเซ็�
 [messages.error-unreal-image]
 source = "Enter an Unreal 5 version, an Epic dev/dev-slim version tag, or an Epic SHA-256 image reference."
 translation = "ป้อนเวอร์ชัน Unreal 5 แท็กเวอร์ชัน Epic dev/dev-slim หรือการอ้างอิงอิมเมจ Epic แบบ SHA-256"
+
+[messages.error-unreal-workers]
+source = "Unreal conversions at once: between 1 and { $max }"
+translation = "การแปลง Unreal พร้อมกัน: ตั้งแต่ 1 ถึง { $max }"
 
 [messages.error-update-hook-address]
 source = "The address to call for updates should start with http:// or https://"
@@ -8556,6 +8564,14 @@ translation = "แพ็กที่มีภาพตัวอย่างห�
 source = "Packs show their own pictures"
 translation = "แพ็กแสดงภาพของตัวเอง"
 
+[messages.news-pause-body]
+source = "When the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Make room, then press Resume above the packs. Unreal conversions also have their own limit in Performance, one at a time to start with."
+translation = "เมื่อดิสก์หรือหน่วยความจำหมด Hoard จะหยุดเริ่มงานใหม่และเก็บทุกอย่างไว้ในคิว แทนที่จะล้มเหลวทีละแพ็ก ทำให้มีที่ว่างแล้วกด “ทำต่อ” เหนือรายการแพ็ก การแปลง Unreal ยังมีขีดจำกัดของตัวเองใน “ประสิทธิภาพ” โดยเริ่มต้นที่ทีละรายการ"
+
+[messages.news-pause-title]
+source = "Imports wait when the disk fills"
+translation = "การนำเข้าจะรอเมื่อดิสก์เต็ม"
+
 [messages.news-pip]
 source = """
 { $count ->
@@ -8891,6 +8907,10 @@ translation = "มีอะไรอยู่ข้างใน"
 source = "About this pack"
 translation = "เกี่ยวกับแพ็กนี้"
 
+[messages.packs-about-named]
+source = "About { $name }"
+translation = "เกี่ยวกับ { $name }"
+
 [messages.packs-added]
 source = "Added { $date }"
 translation = "เพิ่มเมื่อ { $date }"
@@ -9169,6 +9189,22 @@ translation = "ชื่อแพ็ก"
 [messages.packs-packs]
 source = "Packs"
 translation = "แพ็ก"
+
+[messages.packs-paused-disk]
+source = "Imports are paused: the disk is full"
+translation = "หยุดการนำเข้าชั่วคราว: ดิสก์เต็ม"
+
+[messages.packs-paused-memory]
+source = "Imports are paused: the server ran out of memory"
+translation = "หยุดการนำเข้าชั่วคราว: หน่วยความจำของเซิร์ฟเวอร์หมด"
+
+[messages.packs-paused-resume]
+source = "Resume"
+translation = "ทำต่อ"
+
+[messages.packs-paused-what]
+source = "What was waiting stays queued and carries on where it left off. Make room, then resume."
+translation = "งานที่รออยู่จะยังอยู่ในคิวและทำต่อจากจุดที่ค้างไว้ ทำให้มีที่ว่างแล้วจึงทำต่อ"
 
 [messages.packs-read-files]
 source = "Read the pack's files again"
@@ -12326,6 +12362,14 @@ translation = "แพ็กเกจ Unreal: กลับเป็นค่า�
 [messages.settings-unreal-what]
 source = "What to do with .uasset files."
 translation = "สิ่งที่จะทำกับไฟล์ .uasset"
+
+[messages.settings-unreal-workers]
+source = "Unreal conversions"
+translation = "การแปลง Unreal"
+
+[messages.settings-unreal-workers-unit]
+source = "at once, out of the workers (each takes far more memory and disk)"
+translation = "พร้อมกัน นับรวมในตัวทำงาน (แต่ละงานใช้หน่วยความจำและดิสก์มากกว่ามาก)"
 
 [messages.settings-update-check]
 source = "Check GitHub once a day for a new release"

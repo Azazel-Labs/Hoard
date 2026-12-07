@@ -140,6 +140,11 @@ fn settings_json_sync(state: &AppState) -> Value {
         // Server options that used to need a restart. `default` is what the flags (or env) give.
         "options": {
             "workers": option(now.workers, cfg.workers, saved.workers.is_some()),
+            "unreal_workers": option(
+                now.unreal_workers,
+                crate::settings::DEFAULT_UNREAL_WORKERS,
+                saved.unreal_workers.is_some(),
+            ),
             "max_upload_mb": option(now.max_upload_mb, cfg.max_upload_mb, saved.max_upload_mb.is_some()),
             "max_expand_mb": option(now.max_expand_mb, cfg.max_expand_mb, saved.max_expand_mb.is_some()),
             "render": option(now.render, cfg.render, saved.render.is_some()),
@@ -452,7 +457,7 @@ pub(super) async fn put_settings(State(state): State<AppState>, Json(patch): Jso
     {
         tracing::warn!(error = %format!("{e:#}"), "couldn't open the library locations again");
     }
-    if after.workers > before.workers {
+    if after.workers > before.workers || after.unreal_workers > before.unreal_workers {
         state.wake.notify_waiters();
     }
     if (after.backup_every, after.backup_keep, &after.backup_copy_to)

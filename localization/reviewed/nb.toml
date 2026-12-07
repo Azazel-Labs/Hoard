@@ -5232,6 +5232,10 @@ translation = "den konverterte filen er lik en som allerede finnes i pakken; den
 source = "ext must be a short file extension"
 translation = "ext må være en kort filendelse"
 
+[messages.error-resume-low-disk]
+source = "Only { $free } is free. Make at least { $need } of room, then resume."
+translation = "Bare { $free } er ledig. Frigjør minst { $need } plass, og fortsett så."
+
 [messages.error-role]
 source = "A role is view, edit or admin"
 translation = "En rolle er view, edit eller admin"
@@ -5475,6 +5479,10 @@ translation = "ukjent ressurstype { $kind }"
 [messages.error-unreal-image]
 source = "Enter an Unreal 5 version, an Epic dev/dev-slim version tag, or an Epic SHA-256 image reference."
 translation = "Oppgi en Unreal 5-versjon, en Epic dev/dev-slim-versjonstagg eller en Epic SHA-256-imagereferanse."
+
+[messages.error-unreal-workers]
+source = "Unreal conversions at once: between 1 and { $max }"
+translation = "Unreal-konverteringer samtidig: mellom 1 og { $max }"
 
 [messages.error-update-hook-address]
 source = "The address to call for updates should start with http:// or https://"
@@ -8764,6 +8772,14 @@ translation = "En pakke med forhåndsvisninger eller skjermbilder bruker dem som
 source = "Packs show their own pictures"
 translation = "Pakker viser sine egne bilder"
 
+[messages.news-pause-body]
+source = "When the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Make room, then press Resume above the packs. Unreal conversions also have their own limit in Performance, one at a time to start with."
+translation = "Når disken eller minnet går tomt, slutter Hoard å starte nytt arbeid og holder alt i kø, i stedet for å feile pakke etter pakke. Frigjør plass, og trykk så Fortsett over pakkene. Unreal-konverteringer har også sin egen grense under Ytelse, én om gangen til å begynne med."
+
+[messages.news-pause-title]
+source = "Imports wait when the disk fills"
+translation = "Importer venter når disken blir full"
+
 [messages.news-pip]
 source = """
 { $count ->
@@ -9112,6 +9128,10 @@ translation = "Hva den inneholder"
 source = "About this pack"
 translation = "Om denne pakken"
 
+[messages.packs-about-named]
+source = "About { $name }"
+translation = "Om { $name }"
+
 [messages.packs-added]
 source = "Added { $date }"
 translation = "Lagt til { $date }"
@@ -9399,6 +9419,22 @@ translation = "Navn på pakken"
 [messages.packs-packs]
 source = "Packs"
 translation = "Pakker"
+
+[messages.packs-paused-disk]
+source = "Imports are paused: the disk is full"
+translation = "Importer er satt på pause: disken er full"
+
+[messages.packs-paused-memory]
+source = "Imports are paused: the server ran out of memory"
+translation = "Importer er satt på pause: serveren gikk tom for minne"
+
+[messages.packs-paused-resume]
+source = "Resume"
+translation = "Fortsett"
+
+[messages.packs-paused-what]
+source = "What was waiting stays queued and carries on where it left off. Make room, then resume."
+translation = "Det som ventet, blir stående i køen og fortsetter der det slapp. Frigjør plass, og fortsett så."
 
 [messages.packs-read-files]
 source = "Read the pack's files again"
@@ -12603,6 +12639,14 @@ translation = "Unreal-pakkefiler: tilbake til standard"
 [messages.settings-unreal-what]
 source = "What to do with .uasset files."
 translation = "Hva som skal gjøres med .uasset-filer."
+
+[messages.settings-unreal-workers]
+source = "Unreal conversions"
+translation = "Unreal-konverteringer"
+
+[messages.settings-unreal-workers-unit]
+source = "at once, out of the workers (each takes far more memory and disk)"
+translation = "samtidig, av arbeiderne (hver bruker langt mer minne og disk)"
 
 [messages.settings-update-check]
 source = "Check GitHub once a day for a new release"

@@ -577,6 +577,8 @@ export interface Stats {
   sizes_refreshing?: boolean
   /** The editors this build fetches when a conversion needs one: `blender`, `unreal`. */
   editor_downloads?: string[]
+  /** Background work stopped because the disk or memory ran out; nothing new starts until an admin resumes it. */
+  paused?: { short: 'disk' | 'memory'; detail: string; since: string } | null
 }
 
 /** An app (Claude, another MCP client) someone let sign in over OAuth. */

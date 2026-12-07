@@ -5244,6 +5244,10 @@ translation = "muunnettu tiedosto on sama kuin paketissa jo oleva tiedosto; pake
 source = "ext must be a short file extension"
 translation = "ext-arvon on oltava lyhyt tiedostopääte"
 
+[messages.error-resume-low-disk]
+source = "Only { $free } is free. Make at least { $need } of room, then resume."
+translation = "Vapaana on vain { $free }. Vapauta vähintään { $need } tilaa ja jatka sitten."
+
 [messages.error-role]
 source = "A role is view, edit or admin"
 translation = "Rooli on view, edit tai admin"
@@ -5487,6 +5491,10 @@ translation = "tuntematon resurssityyppi { $kind }"
 [messages.error-unreal-image]
 source = "Enter an Unreal 5 version, an Epic dev/dev-slim version tag, or an Epic SHA-256 image reference."
 translation = "Anna Unreal 5 -versio, Epicin dev/dev-slim-versiotunniste tai Epicin SHA-256-kuvaviite."
+
+[messages.error-unreal-workers]
+source = "Unreal conversions at once: between 1 and { $max }"
+translation = "Unreal-muunnoksia kerrallaan: 1–{ $max }"
 
 [messages.error-update-hook-address]
 source = "The address to call for updates should start with http:// or https://"
@@ -8787,6 +8795,14 @@ translation = "Paketti, jonka mukana tulee esikatselukuvia tai kuvakaappauksia, 
 source = "Packs show their own pictures"
 translation = "Paketit näyttävät omat kuvansa"
 
+[messages.news-pause-body]
+source = "When the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Make room, then press Resume above the packs. Unreal conversions also have their own limit in Performance, one at a time to start with."
+translation = "Kun levytila tai muisti loppuu, Hoard lakkaa aloittamasta uusia töitä ja pitää kaiken jonossa sen sijaan, että paketti toisensa jälkeen epäonnistuisi. Vapauta tilaa ja paina sitten pakettien yläpuolella olevaa Jatka-painiketta. Unreal-muunnoksilla on myös oma rajansa Suorituskyky-kohdassa, aluksi yksi kerrallaan."
+
+[messages.news-pause-title]
+source = "Imports wait when the disk fills"
+translation = "Tuonnit odottavat, kun levy täyttyy"
+
 [messages.news-pip]
 source = """
 { $count ->
@@ -9135,6 +9151,10 @@ translation = "Mitä siinä on"
 source = "About this pack"
 translation = "Tietoja tästä paketista"
 
+[messages.packs-about-named]
+source = "About { $name }"
+translation = "Tietoja: { $name }"
+
 [messages.packs-added]
 source = "Added { $date }"
 translation = "Lisätty { $date }"
@@ -9430,6 +9450,22 @@ translation = "Paketin nimi"
 [messages.packs-packs]
 source = "Packs"
 translation = "Paketit"
+
+[messages.packs-paused-disk]
+source = "Imports are paused: the disk is full"
+translation = "Tuonnit on keskeytetty: levy on täynnä"
+
+[messages.packs-paused-memory]
+source = "Imports are paused: the server ran out of memory"
+translation = "Tuonnit on keskeytetty: palvelimen muisti loppui"
+
+[messages.packs-paused-resume]
+source = "Resume"
+translation = "Jatka"
+
+[messages.packs-paused-what]
+source = "What was waiting stays queued and carries on where it left off. Make room, then resume."
+translation = "Odottaneet työt pysyvät jonossa ja jatkuvat siitä, mihin jäivät. Vapauta tilaa ja jatka sitten."
 
 [messages.packs-read-files]
 source = "Read the pack's files again"
@@ -12650,6 +12686,14 @@ translation = "Unreal-paketit: palauta oletus"
 [messages.settings-unreal-what]
 source = "What to do with .uasset files."
 translation = "Mitä .uasset-tiedostoille tehdään."
+
+[messages.settings-unreal-workers]
+source = "Unreal conversions"
+translation = "Unreal-muunnokset"
+
+[messages.settings-unreal-workers-unit]
+source = "at once, out of the workers (each takes far more memory and disk)"
+translation = "kerrallaan, taustatyöntekijöistä (jokainen vie paljon enemmän muistia ja levytilaa)"
 
 [messages.settings-update-check]
 source = "Check GitHub once a day for a new release"

@@ -5117,6 +5117,10 @@ translation = "berkas hasil konversi sama dengan berkas yang sudah ada di paket;
 source = "ext must be a short file extension"
 translation = "ext harus ekstensi berkas yang pendek"
 
+[messages.error-resume-low-disk]
+source = "Only { $free } is free. Make at least { $need } of room, then resume."
+translation = "Hanya tersisa { $free }. Kosongkan setidaknya { $need }, lalu lanjutkan."
+
 [messages.error-role]
 source = "A role is view, edit or admin"
 translation = "Peran berupa view, edit atau admin"
@@ -5360,6 +5364,10 @@ translation = "jenis aset { $kind } tidak dikenal"
 [messages.error-unreal-image]
 source = "Enter an Unreal 5 version, an Epic dev/dev-slim version tag, or an Epic SHA-256 image reference."
 translation = "Masukkan versi Unreal 5, tag versi Epic dev/dev-slim, atau referensi image SHA-256 Epic."
+
+[messages.error-unreal-workers]
+source = "Unreal conversions at once: between 1 and { $max }"
+translation = "Konversi Unreal sekaligus: antara 1 dan { $max }"
 
 [messages.error-update-hook-address]
 source = "The address to call for updates should start with http:// or https://"
@@ -8585,6 +8593,14 @@ translation = "Paket yang disertai pratinjau atau tangkapan layar memakainya seb
 source = "Packs show their own pictures"
 translation = "Paket menampilkan gambarnya sendiri"
 
+[messages.news-pause-body]
+source = "When the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Make room, then press Resume above the packs. Unreal conversions also have their own limit in Performance, one at a time to start with."
+translation = "Saat disk atau memori habis, Hoard berhenti memulai pekerjaan baru dan menyimpan semuanya dalam antrean, alih-alih gagal di paket demi paket. Kosongkan ruang, lalu tekan Lanjutkan di atas daftar paket. Konversi Unreal juga punya batasnya sendiri di Performa, satu per satu untuk awalnya."
+
+[messages.news-pause-title]
+source = "Imports wait when the disk fills"
+translation = "Impor menunggu saat disk penuh"
+
 [messages.news-pip]
 source = """
 { $count ->
@@ -8932,6 +8948,10 @@ translation = "Isinya"
 source = "About this pack"
 translation = "Tentang paket ini"
 
+[messages.packs-about-named]
+source = "About { $name }"
+translation = "Tentang { $name }"
+
 [messages.packs-added]
 source = "Added { $date }"
 translation = "Ditambahkan { $date }"
@@ -9210,6 +9230,22 @@ translation = "Nama paket"
 [messages.packs-packs]
 source = "Packs"
 translation = "Paket"
+
+[messages.packs-paused-disk]
+source = "Imports are paused: the disk is full"
+translation = "Impor dijeda: disk penuh"
+
+[messages.packs-paused-memory]
+source = "Imports are paused: the server ran out of memory"
+translation = "Impor dijeda: memori server habis"
+
+[messages.packs-paused-resume]
+source = "Resume"
+translation = "Lanjutkan"
+
+[messages.packs-paused-what]
+source = "What was waiting stays queued and carries on where it left off. Make room, then resume."
+translation = "Yang sedang menunggu tetap dalam antrean dan berlanjut dari titik terakhirnya. Kosongkan ruang, lalu lanjutkan."
 
 [messages.packs-read-files]
 source = "Read the pack's files again"
@@ -12367,6 +12403,14 @@ translation = "Paket Unreal: kembali ke bawaan"
 [messages.settings-unreal-what]
 source = "What to do with .uasset files."
 translation = "Apa yang dilakukan dengan berkas .uasset."
+
+[messages.settings-unreal-workers]
+source = "Unreal conversions"
+translation = "Konversi Unreal"
+
+[messages.settings-unreal-workers-unit]
+source = "at once, out of the workers (each takes far more memory and disk)"
+translation = "sekaligus, dari jumlah pekerja (masing-masing memakai jauh lebih banyak memori dan disk)"
 
 [messages.settings-update-check]
 source = "Check GitHub once a day for a new release"

@@ -5086,6 +5086,10 @@ translation = "tệp đã chuyển đổi trùng với một tệp đã có tron
 source = "ext must be a short file extension"
 translation = "ext phải là một phần mở rộng tệp ngắn"
 
+[messages.error-resume-low-disk]
+source = "Only { $free } is free. Make at least { $need } of room, then resume."
+translation = "Chỉ còn trống { $free }. Hãy giải phóng ít nhất { $need } rồi tiếp tục."
+
 [messages.error-role]
 source = "A role is view, edit or admin"
 translation = "Vai trò là view, edit hoặc admin"
@@ -5329,6 +5333,10 @@ translation = "loại tài nguyên không xác định { $kind }"
 [messages.error-unreal-image]
 source = "Enter an Unreal 5 version, an Epic dev/dev-slim version tag, or an Epic SHA-256 image reference."
 translation = "Nhập phiên bản Unreal 5, thẻ phiên bản Epic dev/dev-slim hoặc tham chiếu image Epic SHA-256."
+
+[messages.error-unreal-workers]
+source = "Unreal conversions at once: between 1 and { $max }"
+translation = "Số lượt chuyển đổi Unreal cùng lúc: từ 1 đến { $max }"
 
 [messages.error-update-hook-address]
 source = "The address to call for updates should start with http:// or https://"
@@ -8553,6 +8561,14 @@ translation = "Gói đi kèm ảnh xem trước hoặc ảnh chụp màn hình s
 source = "Packs show their own pictures"
 translation = "Gói hiển thị hình ảnh của chính nó"
 
+[messages.news-pause-body]
+source = "When the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Make room, then press Resume above the packs. Unreal conversions also have their own limit in Performance, one at a time to start with."
+translation = "Khi ổ đĩa hoặc bộ nhớ cạn, Hoard ngừng bắt đầu việc mới và giữ mọi thứ trong hàng đợi, thay vì để hết gói này đến gói khác thất bại. Hãy giải phóng dung lượng rồi nhấn Tiếp tục phía trên danh sách gói. Chuyển đổi Unreal cũng có giới hạn riêng trong Hiệu năng, ban đầu là từng cái một."
+
+[messages.news-pause-title]
+source = "Imports wait when the disk fills"
+translation = "Việc nhập sẽ chờ khi ổ đĩa đầy"
+
 [messages.news-pip]
 source = """
 { $count ->
@@ -8888,6 +8904,10 @@ translation = "Có gì bên trong"
 source = "About this pack"
 translation = "Về gói này"
 
+[messages.packs-about-named]
+source = "About { $name }"
+translation = "Về { $name }"
+
 [messages.packs-added]
 source = "Added { $date }"
 translation = "Đã thêm { $date }"
@@ -9166,6 +9186,22 @@ translation = "Tên gói"
 [messages.packs-packs]
 source = "Packs"
 translation = "Gói"
+
+[messages.packs-paused-disk]
+source = "Imports are paused: the disk is full"
+translation = "Đã tạm dừng nhập: ổ đĩa đã đầy"
+
+[messages.packs-paused-memory]
+source = "Imports are paused: the server ran out of memory"
+translation = "Đã tạm dừng nhập: máy chủ đã hết bộ nhớ"
+
+[messages.packs-paused-resume]
+source = "Resume"
+translation = "Tiếp tục"
+
+[messages.packs-paused-what]
+source = "What was waiting stays queued and carries on where it left off. Make room, then resume."
+translation = "Những gì đang chờ vẫn nằm trong hàng đợi và sẽ tiếp tục từ chỗ đã dừng. Hãy giải phóng dung lượng rồi tiếp tục."
 
 [messages.packs-read-files]
 source = "Read the pack's files again"
@@ -12323,6 +12359,14 @@ translation = "Package Unreal: về mặc định"
 [messages.settings-unreal-what]
 source = "What to do with .uasset files."
 translation = "Làm gì với tệp .uasset."
+
+[messages.settings-unreal-workers]
+source = "Unreal conversions"
+translation = "Chuyển đổi Unreal"
+
+[messages.settings-unreal-workers-unit]
+source = "at once, out of the workers (each takes far more memory and disk)"
+translation = "cùng lúc, tính trong số tiến trình nền (mỗi lượt tốn nhiều bộ nhớ và ổ đĩa hơn hẳn)"
 
 [messages.settings-update-check]
 source = "Check GitHub once a day for a new release"

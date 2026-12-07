@@ -79,6 +79,7 @@ mod naming;
 mod nearcopies;
 mod oauth;
 mod observations;
+mod pause;
 mod physical;
 mod previews;
 mod profiler;

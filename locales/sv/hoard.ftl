@@ -261,6 +261,9 @@ error-no-soundfont = Det finns ingen SoundFont på { $path } på servern
 error-no-soundfont-desktop = Det finns ingen SoundFont på { $path }
 error-soundfont-bad = { $name } är inte en SoundFont som MIDI kan spela med: { $reason }
 error-workers = Bakgrundsarbetare: mellan 1 och { $max }
+error-unreal-workers = Unreal-konverteringar samtidigt: mellan 1 och { $max }
+# Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
+error-resume-low-disk = Bara { $free } är ledigt. Frigör minst { $need } utrymme och återuppta sedan.
 error-ai-batch = Resurser per AI-begäran: mellan 1 och 200
 error-conversion-cache = Konverterade nedladdningar: minst 100 MB
 error-motion-fps = rörliga miniatyrer spelas upp med 12, 24 eller 30 bilder per sekund
@@ -1536,6 +1539,14 @@ packs-download = Ladda ner paketet (.zip)
 packs-store-details = Butiksuppgifter
 packs-more-named = Fler åtgärder för { $name }
 packs-more = Mer
+# The small button on a pack's card that opens its details beside the cards. $name is the pack's name.
+packs-about-named = Om { $name }
+# A notice above the packs when background work stopped because the server's disk filled up.
+packs-paused-disk = Importer är pausade: disken är full
+# The same notice when the server ran out of memory.
+packs-paused-memory = Importer är pausade: servern fick slut på minne
+packs-paused-what = Det som väntade ligger kvar i kön och fortsätter där det slutade. Frigör utrymme och återuppta sedan.
+packs-paused-resume = Återuppta
 packs-rename-more = Byt namn…
 packs-retag-rules = Kör offlinetaggaren igen
 packs-retag-llm = Kör LLM-taggaren igen
@@ -2989,6 +3000,8 @@ experiment-far-copies = Fjärrkopior i mesh-utforskaren
 experiment-far-copies-what = Detaljerade modeller kommer som enklare kopior som servern gör i farten, så mer av en sökning visas snabbare. Väljer du en läses den in helt om den är liten nog; en större har en knapp för det.
 experiment-tile-spin = Vrid rutor under pekaren
 experiment-tile-spin-what = Låt pekaren vila ett ögonblick på en modells eller ett materials ruta och dra den sedan i sidled: modellen eller klotet vrider sig med.
+news-pause-title = Importer väntar när disken blir full
+news-pause-body = När disken eller minnet tar slut slutar Hoard starta nytt arbete och håller allt i kö, i stället för att misslyckas med paket efter paket. Frigör utrymme och tryck sedan på Återuppta ovanför paketen. Unreal-konverteringar har också en egen gräns under Prestanda, en i taget till att börja med.
 news-songs-title = Låtar i flera delar
 news-songs-body = Musik som kommer som intro, loop, instrumentalversion eller separata lager visas som en låt. Spela delarna utan glapp, håll loopen igång och byt version mitt i låten. Rätta en felaktig del i låtens detaljer, eller välj ljud och gruppera dem själv.
 news-unreal-materials-title = Unreal-modeller i sina egna material
@@ -3429,6 +3442,8 @@ settings-limits = Arbete och gränser
 settings-limits-what = Varje värde sparas när du lämnar fältet eller trycker på Enter. Storlekar anges med enhet: 100 GB, 512 MB, 1,5 TB; ett tal utan enhet är GB.
 settings-workers = Bakgrundsarbetare
 settings-workers-unit = jobb samtidigt (intag, taggning, konverteringar)
+settings-unreal-workers = Unreal-konverteringar
+settings-unreal-workers-unit = samtidigt, av arbetarna (var och en tar mycket mer minne och disk)
 settings-max-upload = Största uppladdning
 settings-max-upload-unit = per fil
 settings-max-expand = Största paket

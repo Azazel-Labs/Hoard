@@ -261,6 +261,9 @@ error-no-soundfont = На серверу нема SoundFont-а на { $path }
 error-no-soundfont-desktop = Нема SoundFont-а на { $path }
 error-soundfont-bad = { $name } није SoundFont са којим MIDI може да свира: { $reason }
 error-workers = Позадински радници: између 1 и { $max }
+error-unreal-workers = Истовремена Unreal претварања: између 1 и { $max }
+# Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
+error-resume-low-disk = Слободно је само { $free }. Ослободите бар { $need } простора, па наставите.
 error-ai-batch = Ресурса по ВИ захтеву: између 1 и 200
 error-conversion-cache = Претворена преузимања: најмање 100 MB
 error-motion-fps = покретне сличице се приказују брзином од 12, 24 или 30 кадрова у секунди
@@ -1597,6 +1600,14 @@ packs-download = Преузми пакет (.zip)
 packs-store-details = Подаци из продавнице
 packs-more-named = Још радњи за { $name }
 packs-more = Још
+# The small button on a pack's card that opens its details beside the cards. $name is the pack's name.
+packs-about-named = О пакету { $name }
+# A notice above the packs when background work stopped because the server's disk filled up.
+packs-paused-disk = Увози су паузирани: диск је пун
+# The same notice when the server ran out of memory.
+packs-paused-memory = Увози су паузирани: серверу је понестало меморије
+packs-paused-what = Оно што је чекало остаје у реду и наставља тамо где је стало. Ослободите простор, па наставите.
+packs-paused-resume = Настави
 packs-rename-more = Преименуј…
 packs-retag-rules = Поново покрени офлајн означивач
 packs-retag-llm = Поново покрени LLM означивач
@@ -3125,6 +3136,8 @@ experiment-far-copies = Удаљене копије у истраживачу м
 experiment-far-copies-what = Детаљни модели стижу као једноставније копије које сервер прави у ходу, па се више резултата претраге појави раније. Изабрани модел се учита цео ако је довољно мали; већи има дугме за то.
 experiment-tile-spin = Окрећи плочице испод показивача
 experiment-tile-spin-what = Задржи показивач тренутак на плочици модела или материјала, па га помери преко ње: модел или кугла се окреће за њим.
+news-pause-title = Увози чекају кад се диск напуни
+news-pause-body = Кад понестане диска или меморије, Hoard престаје да покреће нове послове и све држи у реду, уместо да пакет за пакетом не успева. Ослободите простор, па притисните Настави изнад пакета. Unreal претварања имају и своје ограничење у одељку Перформансе, за почетак једно по једно.
 news-songs-title = Песме у више делова
 news-songs-body = Музика која долази као увод, петља, инструментална верзија или засебни слојеви приказује се као једна песма. Пуштајте њене делове без прекида, оставите петљу да свира и мењајте верзију усред песме. Грешку исправите у детаљима песме или сами изаберите звукове и групишите их.
 news-unreal-materials-title = Unreal модели у сопственим материјалима
@@ -3586,6 +3599,8 @@ settings-limits = Рад и ограничења
 settings-limits-what = Свако се чува кад напустите поље или притиснете Enter. Величине прихватају јединице: 100 GB, 512 MB, 1.5 TB; број без јединице је GB.
 settings-workers = Позадински радници
 settings-workers-unit = послова истовремено (увоз, означавање, претварања)
+settings-unreal-workers = Unreal претварања
+settings-unreal-workers-unit = истовремено, од позадинских радника (свако заузима много више меморије и диска)
 settings-max-upload = Највеће отпремање
 settings-max-upload-unit = по датотеци
 settings-max-expand = Највећи пакет

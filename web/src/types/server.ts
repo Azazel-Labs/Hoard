@@ -445,6 +445,8 @@ export interface Settings {
   }
   options: {
     workers: OptionSetting<number>
+    /** Unreal conversions at once, out of the workers: each takes far more memory and scratch space. */
+    unreal_workers: OptionSetting<number>
     max_upload_mb: OptionSetting<number>
     max_expand_mb: OptionSetting<number>
     render: OptionSetting<boolean>
@@ -616,6 +618,7 @@ export interface SettingsPatch {
   llm_chatgpt?: boolean | null
   llm_batch?: number | null
   workers?: number | null
+  unreal_workers?: number | null
   max_upload_mb?: number | null
   max_expand_mb?: number | null
   render?: boolean | null

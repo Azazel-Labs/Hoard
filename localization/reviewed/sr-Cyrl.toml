@@ -5284,6 +5284,10 @@ translation = "претворена датотека је дупликат је�
 source = "ext must be a short file extension"
 translation = "ext мора бити кратка екстензија датотеке"
 
+[messages.error-resume-low-disk]
+source = "Only { $free } is free. Make at least { $need } of room, then resume."
+translation = "Слободно је само { $free }. Ослободите бар { $need } простора, па наставите."
+
 [messages.error-role]
 source = "A role is view, edit or admin"
 translation = "Улога је view, edit или admin"
@@ -5527,6 +5531,10 @@ translation = "непозната врста ресурса { $kind }"
 [messages.error-unreal-image]
 source = "Enter an Unreal 5 version, an Epic dev/dev-slim version tag, or an Epic SHA-256 image reference."
 translation = "Унесите Unreal 5 верзију, Epic dev/dev-slim ознаку верзије или Epic SHA-256 референцу слике."
+
+[messages.error-unreal-workers]
+source = "Unreal conversions at once: between 1 and { $max }"
+translation = "Истовремена Unreal претварања: између 1 и { $max }"
 
 [messages.error-update-hook-address]
 source = "The address to call for updates should start with http:// or https://"
@@ -8830,6 +8838,14 @@ translation = "Пакет који долази са прегледима или
 source = "Packs show their own pictures"
 translation = "Пакети приказују своје слике"
 
+[messages.news-pause-body]
+source = "When the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Make room, then press Resume above the packs. Unreal conversions also have their own limit in Performance, one at a time to start with."
+translation = "Кад понестане диска или меморије, Hoard престаје да покреће нове послове и све држи у реду, уместо да пакет за пакетом не успева. Ослободите простор, па притисните Настави изнад пакета. Unreal претварања имају и своје ограничење у одељку Перформансе, за почетак једно по једно."
+
+[messages.news-pause-title]
+source = "Imports wait when the disk fills"
+translation = "Увози чекају кад се диск напуни"
+
 [messages.news-pip]
 source = """
 { $count ->
@@ -9181,6 +9197,10 @@ translation = "Шта садржи"
 source = "About this pack"
 translation = "О овом пакету"
 
+[messages.packs-about-named]
+source = "About { $name }"
+translation = "О пакету { $name }"
+
 [messages.packs-added]
 source = "Added { $date }"
 translation = "Додато { $date }"
@@ -9476,6 +9496,22 @@ translation = "Назив пакета"
 [messages.packs-packs]
 source = "Packs"
 translation = "Пакети"
+
+[messages.packs-paused-disk]
+source = "Imports are paused: the disk is full"
+translation = "Увози су паузирани: диск је пун"
+
+[messages.packs-paused-memory]
+source = "Imports are paused: the server ran out of memory"
+translation = "Увози су паузирани: серверу је понестало меморије"
+
+[messages.packs-paused-resume]
+source = "Resume"
+translation = "Настави"
+
+[messages.packs-paused-what]
+source = "What was waiting stays queued and carries on where it left off. Make room, then resume."
+translation = "Оно што је чекало остаје у реду и наставља тамо где је стало. Ослободите простор, па наставите."
 
 [messages.packs-read-files]
 source = "Read the pack's files again"
@@ -12722,6 +12758,14 @@ translation = "Unreal пакети: врати на подразумевано"
 [messages.settings-unreal-what]
 source = "What to do with .uasset files."
 translation = "Шта радити с .uasset датотекама."
+
+[messages.settings-unreal-workers]
+source = "Unreal conversions"
+translation = "Unreal претварања"
+
+[messages.settings-unreal-workers-unit]
+source = "at once, out of the workers (each takes far more memory and disk)"
+translation = "истовремено, од позадинских радника (свако заузима много више меморије и диска)"
 
 [messages.settings-update-check]
 source = "Check GitHub once a day for a new release"

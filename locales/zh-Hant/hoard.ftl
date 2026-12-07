@@ -261,6 +261,9 @@ error-no-soundfont = 伺服器上的 { $path } 沒有 SoundFont
 error-no-soundfont-desktop = { $path } 沒有 SoundFont
 error-soundfont-bad = { $name } 不是 MIDI 能用來播放的 SoundFont：{ $reason }
 error-workers = 背景工作程序：1 到 { $max } 個
+error-unreal-workers = Unreal 同時轉換數：1 到 { $max } 個
+# Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
+error-resume-low-disk = 只剩 { $free } 可用空間。請騰出至少 { $need } 的空間，然後繼續。
 error-ai-batch = 每次 AI 請求的素材數：1 到 200 個
 error-conversion-cache = 轉換後的下載檔案：至少 100 MB
 error-motion-fps = 動態縮圖的影格速率只能是每秒 12、24 或 30 格
@@ -1400,6 +1403,14 @@ packs-download = 下載素材包（.zip）
 packs-store-details = 商店詳細資訊
 packs-more-named = { $name } 的更多動作
 packs-more = 更多
+# The small button on a pack's card that opens its details beside the cards. $name is the pack's name.
+packs-about-named = 關於 { $name }
+# A notice above the packs when background work stopped because the server's disk filled up.
+packs-paused-disk = 匯入已暫停：磁碟已滿
+# The same notice when the server ran out of memory.
+packs-paused-memory = 匯入已暫停：伺服器記憶體不足
+packs-paused-what = 等待中的工作會留在佇列中，並從中斷處繼續。請騰出空間，然後繼續。
+packs-paused-resume = 繼續
 packs-rename-more = 重新命名…
 packs-retag-rules = 重新執行離線標記器
 packs-retag-llm = 重新執行 LLM 標記器
@@ -2736,6 +2747,8 @@ experiment-far-copies = 網格瀏覽器中的遠景副本
 experiment-far-copies-what = 細節豐富的模型會以伺服器即時產生的簡化副本送達，讓搜尋結果更多、更快地顯示。選取的模型若夠小會完整載入；較大的模型則提供按鈕來載入。
 experiment-tile-spin = 指標下的圖塊會轉動
 experiment-tile-spin-what = 把指標在模型或材質的圖塊上停一下，再橫向移動：模型或球體會隨之轉動。
+news-pause-title = 磁碟滿了時匯入會等待
+news-pause-body = 當磁碟或記憶體用盡時，Hoard 會停止開始新工作，並把所有工作留在佇列中，而不是讓素材包一個接一個失敗。騰出空間後，按下素材包上方的「繼續」。Unreal 轉換在「效能」中也有自己的上限，一開始為一次一個。
 news-songs-title = 由多個部分組成的樂曲
 news-songs-body = 分成前奏、循環、純音樂版本或個別音軌層的音樂會顯示為一首樂曲。可以無縫播放各個段落、讓循環持續播放，並在樂曲中途切換版本。如有部分歸錯，可在其詳細資料中更正，也可以自己選取聲音加以群組。
 news-unreal-materials-title = Unreal 模型穿上自己的材質
@@ -3156,6 +3169,8 @@ settings-limits = 工作量與上限
 settings-limits-what = 每個欄位在你離開欄位或按下 Enter 時儲存。大小需加上單位：100 GB、512 MB、1.5 TB；只輸入數字則為 GB。
 settings-workers = 背景工作程序
 settings-workers-unit = 個同時進行的工作（匯入、標記、轉換）
+settings-unreal-workers = Unreal 轉換
+settings-unreal-workers-unit = 個同時進行，佔用背景工作程序的名額（每個都會佔用多得多的記憶體與磁碟）
 settings-max-upload = 最大上傳大小
 settings-max-upload-unit = 每個檔案
 settings-max-expand = 最大素材包大小

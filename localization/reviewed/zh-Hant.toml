@@ -5092,6 +5092,10 @@ translation = "轉換後的檔案與素材包中既有的檔案重複；已將�
 source = "ext must be a short file extension"
 translation = "ext 必須是簡短的副檔名"
 
+[messages.error-resume-low-disk]
+source = "Only { $free } is free. Make at least { $need } of room, then resume."
+translation = "只剩 { $free } 可用空間。請騰出至少 { $need } 的空間，然後繼續。"
+
 [messages.error-role]
 source = "A role is view, edit or admin"
 translation = "角色必須是 view（檢視）、edit（編輯）或 admin（管理）"
@@ -5335,6 +5339,10 @@ translation = "未知的素材類型 { $kind }"
 [messages.error-unreal-image]
 source = "Enter an Unreal 5 version, an Epic dev/dev-slim version tag, or an Epic SHA-256 image reference."
 translation = "請輸入 Unreal 5 版本、Epic dev/dev-slim 版本標籤或 Epic SHA-256 映像檔參照。"
+
+[messages.error-unreal-workers]
+source = "Unreal conversions at once: between 1 and { $max }"
+translation = "Unreal 同時轉換數：1 到 { $max } 個"
 
 [messages.error-update-hook-address]
 source = "The address to call for updates should start with http:// or https://"
@@ -8559,6 +8567,14 @@ translation = "附有預覽圖或螢幕截圖的素材包會以它們作為封�
 source = "Packs show their own pictures"
 translation = "素材包顯示自己的圖片"
 
+[messages.news-pause-body]
+source = "When the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Make room, then press Resume above the packs. Unreal conversions also have their own limit in Performance, one at a time to start with."
+translation = "當磁碟或記憶體用盡時，Hoard 會停止開始新工作，並把所有工作留在佇列中，而不是讓素材包一個接一個失敗。騰出空間後，按下素材包上方的「繼續」。Unreal 轉換在「效能」中也有自己的上限，一開始為一次一個。"
+
+[messages.news-pause-title]
+source = "Imports wait when the disk fills"
+translation = "磁碟滿了時匯入會等待"
+
 [messages.news-pip]
 source = """
 { $count ->
@@ -8894,6 +8910,10 @@ translation = "包含內容"
 source = "About this pack"
 translation = "關於此素材包"
 
+[messages.packs-about-named]
+source = "About { $name }"
+translation = "關於 { $name }"
+
 [messages.packs-added]
 source = "Added { $date }"
 translation = "{ $date } 新增"
@@ -9172,6 +9192,22 @@ translation = "素材包名稱"
 [messages.packs-packs]
 source = "Packs"
 translation = "素材包"
+
+[messages.packs-paused-disk]
+source = "Imports are paused: the disk is full"
+translation = "匯入已暫停：磁碟已滿"
+
+[messages.packs-paused-memory]
+source = "Imports are paused: the server ran out of memory"
+translation = "匯入已暫停：伺服器記憶體不足"
+
+[messages.packs-paused-resume]
+source = "Resume"
+translation = "繼續"
+
+[messages.packs-paused-what]
+source = "What was waiting stays queued and carries on where it left off. Make room, then resume."
+translation = "等待中的工作會留在佇列中，並從中斷處繼續。請騰出空間，然後繼續。"
 
 [messages.packs-read-files]
 source = "Read the pack's files again"
@@ -12329,6 +12365,14 @@ translation = "Unreal 套件：恢復預設值"
 [messages.settings-unreal-what]
 source = "What to do with .uasset files."
 translation = "如何處理 .uasset 檔案。"
+
+[messages.settings-unreal-workers]
+source = "Unreal conversions"
+translation = "Unreal 轉換"
+
+[messages.settings-unreal-workers-unit]
+source = "at once, out of the workers (each takes far more memory and disk)"
+translation = "個同時進行，佔用背景工作程序的名額（每個都會佔用多得多的記憶體與磁碟）"
 
 [messages.settings-update-check]
 source = "Check GitHub once a day for a new release"

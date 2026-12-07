@@ -261,6 +261,9 @@ error-no-soundfont = Nu există niciun SoundFont la { $path } pe server
 error-no-soundfont-desktop = Nu există niciun SoundFont la { $path }
 error-soundfont-bad = { $name } nu e un SoundFont cu care MIDI poate cânta: { $reason }
 error-workers = Procese de fundal: între 1 și { $max }
+error-unreal-workers = Conversii Unreal simultane: între 1 și { $max }
+# Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
+error-resume-low-disk = Sunt libere doar { $free }. Eliberați cel puțin { $need } de spațiu, apoi reluați.
 error-ai-batch = Resurse per cerere AI: între 1 și 200
 error-conversion-cache = Descărcări convertite: cel puțin 100 MB
 error-motion-fps = miniaturile animate rulează la 12, 24 sau 30 de cadre pe secundă
@@ -1647,6 +1650,14 @@ packs-download = Descărcați pachetul (.zip)
 packs-store-details = Detalii de magazin
 packs-more-named = Mai multe acțiuni pentru { $name }
 packs-more = Mai multe
+# The small button on a pack's card that opens its details beside the cards. $name is the pack's name.
+packs-about-named = Despre { $name }
+# A notice above the packs when background work stopped because the server's disk filled up.
+packs-paused-disk = Importurile sunt în pauză: discul este plin
+# The same notice when the server ran out of memory.
+packs-paused-memory = Importurile sunt în pauză: serverul a rămas fără memorie
+packs-paused-what = Ce aștepta rămâne în coadă și continuă de unde a rămas. Eliberați spațiu, apoi reluați.
+packs-paused-resume = Reia
 packs-rename-more = Redenumiți…
 packs-retag-rules = Rulați din nou etichetatorul offline
 packs-retag-llm = Rulați din nou etichetatorul LLM
@@ -3220,6 +3231,8 @@ experiment-far-copies = Copii îndepărtate în exploratorul de mesh-uri
 experiment-far-copies-what = Modelele detaliate vin ca copii mai simple pe care serverul le face pe loc, ca mai mult dintr-o căutare să apară mai repede. Un model ales se încarcă în întregime dacă e destul de mic; unul mai mare are un buton pentru asta.
 experiment-tile-spin = Rotește dalele de sub cursor
 experiment-tile-spin-what = Lasă cursorul o clipă pe dala unui model sau material, apoi mișcă-l peste ea: modelul sau sfera se rotește odată cu el.
+news-pause-title = Importurile așteaptă când discul se umple
+news-pause-body = Când se termină spațiul pe disc sau memoria, Hoard nu mai pornește lucru nou și păstrează totul în coadă, în loc să eșueze pachet după pachet. Fă loc, apoi apasă Reia deasupra pachetelor. Conversiile Unreal au și o limită proprie în Performanță, la început câte una.
 news-songs-title = Melodii în mai multe părți
 news-songs-body = Muzica livrată ca intro, buclă, versiune instrumentală sau straturi separate apare ca o singură melodie. Ascultă-i secțiunile fără pauze, lasă bucla să continue și schimbă versiunea în mijlocul melodiei. Corectează o greșeală în detaliile ei sau alege sunete și grupează-le chiar tu.
 news-unreal-materials-title = Modele Unreal în propriile materiale
@@ -3681,6 +3694,8 @@ settings-limits = Lucru și limite
 settings-limits-what = Fiecare se salvează când părăsiți câmpul sau apăsați Enter. Mărimile au unități: 100 GB, 512 MB, 1,5 TB; un număr simplu înseamnă GB.
 settings-workers = Procese de fundal
 settings-workers-unit = sarcini simultan (preluare, etichetare, conversii)
+settings-unreal-workers = Conversii Unreal
+settings-unreal-workers-unit = simultan, din procesele de fundal (fiecare ia mult mai multă memorie și spațiu pe disc)
 settings-max-upload = Cea mai mare încărcare
 settings-max-upload-unit = per fișier
 settings-max-expand = Cel mai mare pachet

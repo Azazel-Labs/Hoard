@@ -261,6 +261,9 @@ error-no-soundfont = Sunucuda şu yolda SoundFont yok: { $path }
 error-no-soundfont-desktop = Şu yolda SoundFont yok: { $path }
 error-soundfont-bad = { $name }, MIDI’nin çalabileceği bir SoundFont değil: { $reason }
 error-workers = Arka plan çalışanları: 1 ile { $max } arası
+error-unreal-workers = Aynı anda Unreal dönüştürmeleri: 1 ile { $max } arası
+# Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
+error-resume-low-disk = Yalnızca { $free } boş. En az { $need } yer açın, sonra sürdürün.
 error-ai-batch = Yapay zekâ isteği başına varlık: 1 ile 200 arası
 error-conversion-cache = Dönüştürülmüş indirmeler: en az 100 MB
 error-motion-fps = hareketli küçük resimler saniyede 12, 24 veya 30 karede oynatılır
@@ -1437,6 +1440,14 @@ packs-download = Paketi indir (.zip)
 packs-store-details = Mağaza ayrıntıları
 packs-more-named = { $name } için diğer eylemler
 packs-more = Diğer
+# The small button on a pack's card that opens its details beside the cards. $name is the pack's name.
+packs-about-named = { $name } hakkında
+# A notice above the packs when background work stopped because the server's disk filled up.
+packs-paused-disk = İçe aktarmalar duraklatıldı: disk dolu
+# The same notice when the server ran out of memory.
+packs-paused-memory = İçe aktarmalar duraklatıldı: sunucunun belleği tükendi
+packs-paused-what = Bekleyenler sırada kalır ve kaldıkları yerden devam eder. Yer açın, sonra sürdürün.
+packs-paused-resume = Sürdür
 packs-rename-more = Yeniden adlandır…
 packs-retag-rules = Çevrim dışı etiketleyiciyi yeniden çalıştır
 packs-retag-llm = LLM etiketleyiciyi yeniden çalıştır
@@ -2783,6 +2794,8 @@ experiment-far-copies = Örgü gezgininde uzak kopyalar
 experiment-far-copies-what = Ayrıntılı modeller, sunucunun anında yaptığı daha basit kopyalar olarak gelir; böylece bir aramanın daha fazlası daha erken görünür. Seçtiğiniz model yeterince küçükse tamamen yüklenir; daha büyüğünde bunun için bir düğme vardır.
 experiment-tile-spin = İmlecin altındaki kutucukları döndür
 experiment-tile-spin-what = İmleci bir modelin ya da malzemenin kutucuğunda bir an beklet, sonra yana kaydır: model ya da küre onunla birlikte döner.
+news-pause-title = Disk dolunca içe aktarmalar bekler
+news-pause-body = Disk ya da bellek tükendiğinde Hoard, paket paket başarısız olmak yerine yeni iş başlatmayı bırakır ve her şeyi sırada tutar. Yer açın, sonra paketlerin üstündeki Sürdür düğmesine basın. Unreal dönüştürmelerinin Performans bölümünde kendi sınırı da vardır; başlangıçta birer birer.
 news-songs-title = Birkaç parçalı şarkılar
 news-songs-body = Giriş, döngü, enstrümantal sürüm veya ayrı katmanlar hâlinde gelen müzik tek bir şarkı olarak görünür. Bölümlerini kesintisiz çalın, döngüyü sürdürün ve şarkının ortasında sürüm değiştirin. Yanlış bir parçayı ayrıntılarda düzeltin ya da sesleri seçip kendiniz gruplayın.
 news-unreal-materials-title = Unreal modelleri kendi malzemeleriyle
@@ -3217,6 +3230,8 @@ settings-limits = İş ve sınırlar
 settings-limits-what = Her biri alandan ayrıldığınızda ya da Enter’a bastığınızda kaydedilir. Boyutlar birim alır: 100 GB, 512 MB, 1.5 TB; birimsiz bir sayı GB’dir.
 settings-workers = Arka plan çalışanları
 settings-workers-unit = aynı anda iş (içe alma, etiketleme, dönüştürmeler)
+settings-unreal-workers = Unreal dönüştürmeleri
+settings-unreal-workers-unit = aynı anda, çalışanların içinden (her biri çok daha fazla bellek ve disk kullanır)
 settings-max-upload = En büyük yükleme
 settings-max-upload-unit = dosya başına
 settings-max-expand = En büyük paket

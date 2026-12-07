@@ -261,6 +261,9 @@ error-no-soundfont = Unter { $path } gibt es auf dem Server keinen SoundFont
 error-no-soundfont-desktop = Unter { $path } gibt es keinen SoundFont
 error-soundfont-bad = { $name } ist kein SoundFont, mit dem MIDI spielen kann: { $reason }
 error-workers = Hintergrund-Worker: zwischen 1 und { $max }
+error-unreal-workers = Unreal-Umwandlungen gleichzeitig: zwischen 1 und { $max }
+# Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
+error-resume-low-disk = Nur { $free } sind frei. Schaffen Sie mindestens { $need } Platz und setzen Sie dann fort.
 error-ai-batch = Assets pro KI-Anfrage: zwischen 1 und 200
 error-conversion-cache = Umgewandelte Downloads: mindestens 100 MB
 error-motion-fps = bewegte Vorschaubilder laufen mit 12, 24 oder 30 Bildern pro Sekunde
@@ -1536,6 +1539,14 @@ packs-download = Paket herunterladen (.zip)
 packs-store-details = Store-Details
 packs-more-named = Weitere Aktionen für { $name }
 packs-more = Mehr
+# The small button on a pack's card that opens its details beside the cards. $name is the pack's name.
+packs-about-named = Über { $name }
+# A notice above the packs when background work stopped because the server's disk filled up.
+packs-paused-disk = Importe sind pausiert: Die Festplatte ist voll
+# The same notice when the server ran out of memory.
+packs-paused-memory = Importe sind pausiert: Dem Server ist der Arbeitsspeicher ausgegangen
+packs-paused-what = Was gewartet hat, bleibt in der Warteschlange und macht dort weiter, wo es aufgehört hat. Schaffen Sie Platz und setzen Sie dann fort.
+packs-paused-resume = Fortsetzen
 packs-rename-more = Umbenennen…
 packs-retag-rules = Offline-Tagger erneut ausführen
 packs-retag-llm = LLM-Tagger erneut ausführen
@@ -2985,6 +2996,8 @@ experiment-far-copies = Fernkopien im Mesh-Explorer
 experiment-far-copies-what = Detailreiche Modelle kommen als einfachere Kopien, die der Server im Moment erstellt, damit mehr von einer Suche schneller erscheint. Ein ausgewähltes lädt vollständig, wenn es klein genug ist; ein größeres hat dafür eine Schaltfläche.
 experiment-tile-spin = Kacheln unter dem Zeiger drehen
 experiment-tile-spin-what = Lass den Zeiger kurz auf der Kachel eines Modells oder Materials ruhen und bewege ihn dann darüber: Das Modell oder die Kugel dreht sich mit.
+news-pause-title = Importe warten, wenn die Festplatte voll ist
+news-pause-body = Wenn Festplatte oder Arbeitsspeicher ausgehen, startet Hoard keine neue Arbeit mehr und behält alles in der Warteschlange, statt ein Paket nach dem anderen scheitern zu lassen. Ist wieder Platz, genügt ein Klick auf „Fortsetzen“ über den Paketen. Unreal-Umwandlungen haben außerdem ein eigenes Limit unter „Leistung“, anfangs eine nach der anderen.
 news-songs-title = Songs aus mehreren Teilen
 news-songs-body = Musik, die als Intro, Loop, Instrumentalversion oder in einzelnen Spuren kommt, erscheint als ein Song. Spiele seine Abschnitte ohne Lücken ab, lass den Loop weiterlaufen und wechsle mitten im Song die Version. Korrigiere einen falschen Teil in den Details oder wähle Sounds aus und gruppiere sie selbst.
 news-unreal-materials-title = Unreal-Modelle in ihren eigenen Materialien
@@ -3425,6 +3438,8 @@ settings-limits = Arbeit und Limits
 settings-limits-what = Jeder Wert wird gespeichert, wenn Sie das Feld verlassen oder Enter drücken. Größen nehmen Einheiten an: 100 GB, 512 MB, 1,5 TB; eine bloße Zahl bedeutet GB.
 settings-workers = Hintergrund-Worker
 settings-workers-unit = Aufträge gleichzeitig (Aufnahme, Tagging, Umwandlungen)
+settings-unreal-workers = Unreal-Umwandlungen
+settings-unreal-workers-unit = gleichzeitig, von den Workern (jede braucht weit mehr Arbeitsspeicher und Festplattenplatz)
 settings-max-upload = Größter Upload
 settings-max-upload-unit = pro Datei
 settings-max-expand = Größtes Paket

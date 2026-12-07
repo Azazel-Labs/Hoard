@@ -78,7 +78,7 @@ h3-quinn = { version = "0.0.10", optional = true }
 http = "1"
 http-body-util = "0.1"
 http-body = "1"
-sysinfo = { version = "0.40", default-features = false, features = ["system"] }
+sysinfo = { version = "0.40", default-features = false, features = ["system", "disk"] }
 lofty = "0.25"
 flacenc = { version = "0.5", default-features = false }
 rusty_mp3 = "1"

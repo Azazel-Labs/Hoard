@@ -5092,6 +5092,10 @@ translation = "変換したファイルはパック内の既存のファイル�
 source = "ext must be a short file extension"
 translation = "ext は短いファイル拡張子でなければなりません"
 
+[messages.error-resume-low-disk]
+source = "Only { $free } is free. Make at least { $need } of room, then resume."
+translation = "空き容量は { $free } しかありません。{ $need } 以上空けてから再開してください。"
+
 [messages.error-role]
 source = "A role is view, edit or admin"
 translation = "ロールは view、edit、admin のいずれかです"
@@ -5335,6 +5339,10 @@ translation = "不明なアセットの種類 { $kind }"
 [messages.error-unreal-image]
 source = "Enter an Unreal 5 version, an Epic dev/dev-slim version tag, or an Epic SHA-256 image reference."
 translation = "Unreal 5 のバージョン、Epic の dev/dev-slim バージョンタグ、または Epic の SHA-256 イメージ参照を入力してください。"
+
+[messages.error-unreal-workers]
+source = "Unreal conversions at once: between 1 and { $max }"
+translation = "Unreal の同時変換数: 1～{ $max }"
 
 [messages.error-update-hook-address]
 source = "The address to call for updates should start with http:// or https://"
@@ -8567,6 +8575,14 @@ translation = "プレビューやスクリーンショットが付いたパッ�
 source = "Packs show their own pictures"
 translation = "パックが自身の画像を表示"
 
+[messages.news-pause-body]
+source = "When the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Make room, then press Resume above the packs. Unreal conversions also have their own limit in Performance, one at a time to start with."
+translation = "ディスクやメモリが足りなくなると、Hoard はパックを次々に失敗させる代わりに、新しい処理を始めるのをやめてすべてをキューに残します。容量を空けてから、パック一覧の上にある「再開」を押してください。Unreal の変換には「パフォーマンス」に専用の上限もあり、最初は 1 件ずつです。"
+
+[messages.news-pause-title]
+source = "Imports wait when the disk fills"
+translation = "ディスクがいっぱいになるとインポートは待機します"
+
 [messages.news-pip]
 source = """
 { $count ->
@@ -8902,6 +8918,10 @@ translation = "中身"
 source = "About this pack"
 translation = "このパックについて"
 
+[messages.packs-about-named]
+source = "About { $name }"
+translation = "{ $name } について"
+
 [messages.packs-added]
 source = "Added { $date }"
 translation = "{ $date }に追加"
@@ -9180,6 +9200,22 @@ translation = "パック名"
 [messages.packs-packs]
 source = "Packs"
 translation = "パック"
+
+[messages.packs-paused-disk]
+source = "Imports are paused: the disk is full"
+translation = "インポートを一時停止中: ディスクがいっぱいです"
+
+[messages.packs-paused-memory]
+source = "Imports are paused: the server ran out of memory"
+translation = "インポートを一時停止中: サーバーのメモリが足りなくなりました"
+
+[messages.packs-paused-resume]
+source = "Resume"
+translation = "再開"
+
+[messages.packs-paused-what]
+source = "What was waiting stays queued and carries on where it left off. Make room, then resume."
+translation = "待機中の処理はキューに残り、中断したところから続きます。容量を空けてから再開してください。"
 
 [messages.packs-read-files]
 source = "Read the pack's files again"
@@ -12337,6 +12373,14 @@ translation = "Unreal パッケージ: 既定値に戻す"
 [messages.settings-unreal-what]
 source = "What to do with .uasset files."
 translation = ".uasset ファイルの扱い方です。"
+
+[messages.settings-unreal-workers]
+source = "Unreal conversions"
+translation = "Unreal の変換"
+
+[messages.settings-unreal-workers-unit]
+source = "at once, out of the workers (each takes far more memory and disk)"
+translation = "件を同時に実行（ワーカー数の範囲内。1 件ごとにメモリとディスクを大量に使います）"
 
 [messages.settings-update-check]
 source = "Check GitHub once a day for a new release"

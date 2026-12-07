@@ -261,6 +261,9 @@ error-no-soundfont = ไม่มี SoundFont ที่ { $path } บนเซ�
 error-no-soundfont-desktop = ไม่มี SoundFont ที่ { $path }
 error-soundfont-bad = { $name } ไม่ใช่ SoundFont ที่ MIDI ใช้เล่นได้: { $reason }
 error-workers = ตัวทำงานเบื้องหลัง: ตั้งแต่ 1 ถึง { $max }
+error-unreal-workers = การแปลง Unreal พร้อมกัน: ตั้งแต่ 1 ถึง { $max }
+# Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
+error-resume-low-disk = เหลือที่ว่างเพียง { $free } ทำให้มีที่ว่างอย่างน้อย { $need } แล้วจึงทำต่อ
 error-ai-batch = แอสเซ็ตต่อคำขอ AI: ตั้งแต่ 1 ถึง 200
 error-conversion-cache = การดาวน์โหลดที่แปลงแล้ว: อย่างน้อย 100 MB
 error-motion-fps = ภาพขนาดย่อแบบเคลื่อนไหวเล่นที่ 12, 24 หรือ 30 เฟรมต่อวินาที
@@ -1394,6 +1397,14 @@ packs-download = ดาวน์โหลดแพ็ก (.zip)
 packs-store-details = รายละเอียดร้านค้า
 packs-more-named = การทำงานเพิ่มเติมสำหรับ { $name }
 packs-more = เพิ่มเติม
+# The small button on a pack's card that opens its details beside the cards. $name is the pack's name.
+packs-about-named = เกี่ยวกับ { $name }
+# A notice above the packs when background work stopped because the server's disk filled up.
+packs-paused-disk = หยุดการนำเข้าชั่วคราว: ดิสก์เต็ม
+# The same notice when the server ran out of memory.
+packs-paused-memory = หยุดการนำเข้าชั่วคราว: หน่วยความจำของเซิร์ฟเวอร์หมด
+packs-paused-what = งานที่รออยู่จะยังอยู่ในคิวและทำต่อจากจุดที่ค้างไว้ ทำให้มีที่ว่างแล้วจึงทำต่อ
+packs-paused-resume = ทำต่อ
 packs-rename-more = เปลี่ยนชื่อ…
 packs-retag-rules = เรียกใช้ตัวติดแท็กออฟไลน์อีกครั้ง
 packs-retag-llm = เรียกใช้ตัวติดแท็ก LLM อีกครั้ง
@@ -2733,6 +2744,8 @@ experiment-far-copies = สำเนาระยะไกลในตัวส�
 experiment-far-copies-what = โมเดลที่มีรายละเอียดสูงจะมาเป็นสำเนาที่เรียบง่ายกว่าซึ่งเซิร์ฟเวอร์สร้างขึ้นทันที ผลการค้นหาจึงแสดงได้มากขึ้นและเร็วขึ้น โมเดลที่เลือกจะโหลดเต็มถ้าเล็กพอ ส่วนโมเดลที่ใหญ่กว่าจะมีปุ่มสำหรับโหลด
 experiment-tile-spin = หมุนไทล์ใต้ตัวชี้
 experiment-tile-spin-what = วางตัวชี้บนไทล์ของโมเดลหรือวัสดุสักครู่ แล้วเลื่อนผ่าน โมเดลหรือทรงกลมจะหมุนตามไป
+news-pause-title = การนำเข้าจะรอเมื่อดิสก์เต็ม
+news-pause-body = เมื่อดิสก์หรือหน่วยความจำหมด Hoard จะหยุดเริ่มงานใหม่และเก็บทุกอย่างไว้ในคิว แทนที่จะล้มเหลวทีละแพ็ก ทำให้มีที่ว่างแล้วกด “ทำต่อ” เหนือรายการแพ็ก การแปลง Unreal ยังมีขีดจำกัดของตัวเองใน “ประสิทธิภาพ” โดยเริ่มต้นที่ทีละรายการ
 news-songs-title = เพลงที่มีหลายส่วน
 news-songs-body = เพลงที่มาเป็นอินโทร ลูป เวอร์ชันบรรเลง หรือเลเยอร์แยกกัน จะแสดงเป็นเพลงเดียว เล่นแต่ละส่วนต่อกันแบบไม่มีช่วงเงียบ ให้ลูปเล่นวนต่อไป และสลับเวอร์ชันกลางเพลงได้ หากจัดกลุ่มผิด แก้ไขได้ในรายละเอียดของเพลง หรือเลือกเสียงแล้วจัดกลุ่มเอง
 news-unreal-materials-title = โมเดล Unreal ในวัสดุของตัวเอง
@@ -3153,6 +3166,8 @@ settings-limits = งานและขีดจำกัด
 settings-limits-what = แต่ละค่าจะบันทึกเมื่อคุณออกจากช่องหรือกด Enter ขนาดต้องมีหน่วย: 100 GB, 512 MB, 1.5 TB ตัวเลขเปล่า ๆ หมายถึง GB
 settings-workers = ตัวทำงานเบื้องหลัง
 settings-workers-unit = งานพร้อมกัน (นำเข้า ติดแท็ก แปลง)
+settings-unreal-workers = การแปลง Unreal
+settings-unreal-workers-unit = พร้อมกัน นับรวมในตัวทำงาน (แต่ละงานใช้หน่วยความจำและดิสก์มากกว่ามาก)
 settings-max-upload = อัปโหลดใหญ่สุด
 settings-max-upload-unit = ต่อไฟล์
 settings-max-expand = แพ็กใหญ่สุด

@@ -298,6 +298,9 @@ error-no-soundfont = There's no SoundFont at { $path } on the server
 error-no-soundfont-desktop = There's no SoundFont at { $path }
 error-soundfont-bad = { $name } isn’t a SoundFont MIDI can play with: { $reason }
 error-workers = Background workers: between 1 and { $max }
+error-unreal-workers = Unreal conversions at once: between 1 and { $max }
+# Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
+error-resume-low-disk = Only { $free } is free. Make at least { $need } of room, then resume.
 error-ai-batch = Assets per AI request: between 1 and 200
 error-conversion-cache = Converted downloads: at least 100 MB
 error-motion-fps = moving thumbnails play at 12, 24 or 30 frames a second
@@ -1725,6 +1728,14 @@ packs-download = Download pack (.zip)
 packs-store-details = Store details
 packs-more-named = More actions for { $name }
 packs-more = More
+# The small button on a pack's card that opens its details beside the cards. $name is the pack's name.
+packs-about-named = About { $name }
+# A notice above the packs when background work stopped because the server's disk filled up.
+packs-paused-disk = Imports are paused: the disk is full
+# The same notice when the server ran out of memory.
+packs-paused-memory = Imports are paused: the server ran out of memory
+packs-paused-what = What was waiting stays queued and carries on where it left off. Make room, then resume.
+packs-paused-resume = Resume
 packs-rename-more = Rename…
 packs-retag-rules = Re-run offline tagger
 packs-retag-llm = Re-run LLM tagger
@@ -3377,6 +3388,8 @@ experiment-far-copies = Far copies in the mesh explorer
 experiment-far-copies-what = Detailed models come as simpler copies the server makes on the fly, so more of a search shows sooner. Picking one loads it in full if it’s small enough; a bigger one has a button for that.
 experiment-tile-spin = Turn tiles under the pointer
 experiment-tile-spin-what = Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes.
+news-pause-title = Imports wait when the disk fills
+news-pause-body = When the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Make room, then press Resume above the packs. Unreal conversions also have their own limit in Performance, one at a time to start with.
 news-songs-title = Songs in several parts
 news-songs-body = Music that comes as an intro, a loop, an instrumental version or separate layers shows as one song. Play its sections without gaps, keep the loop going, and switch versions mid-song. Put a wrong part right in its details, or pick sounds and group them yourself.
 news-unreal-materials-title = Unreal models in their own materials
@@ -3858,6 +3871,8 @@ settings-limits = Work and limits
 settings-limits-what = Each one saves when you leave the field or press Enter. Sizes take units: 100 GB, 512 MB, 1.5 TB; a plain number is GB.
 settings-workers = Background workers
 settings-workers-unit = jobs at once (ingest, tagging, conversions)
+settings-unreal-workers = Unreal conversions
+settings-unreal-workers-unit = at once, out of the workers (each takes far more memory and disk)
 settings-max-upload = Largest upload
 settings-max-upload-unit = per file
 settings-max-expand = Largest pack

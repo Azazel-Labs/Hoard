@@ -261,6 +261,9 @@ error-no-soundfont = Daar is geen SoundFont by { $path } op die bediener nie
 error-no-soundfont-desktop = Daar is geen SoundFont by { $path } nie
 error-soundfont-bad = { $name } is nie ’n SoundFont waarmee MIDI kan speel nie: { $reason }
 error-workers = Agtergrondwerkers: tussen 1 en { $max }
+error-unreal-workers = Unreal-omskakelings gelyktydig: tussen 1 en { $max }
+# Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
+error-resume-low-disk = Net { $free } is vry. Maak minstens { $need } plek, en hervat dan.
 error-ai-batch = Bates per KI-versoek: tussen 1 en 200
 error-conversion-cache = Omgeskakelde aflaaie: minstens 100 MB
 error-motion-fps = bewegende duimnaels speel teen 12, 24 of 30 rame per sekonde
@@ -1536,6 +1539,14 @@ packs-download = Laai pak af (.zip)
 packs-store-details = Winkelbesonderhede
 packs-more-named = Meer aksies vir { $name }
 packs-more = Meer
+# The small button on a pack's card that opens its details beside the cards. $name is the pack's name.
+packs-about-named = Oor { $name }
+# A notice above the packs when background work stopped because the server's disk filled up.
+packs-paused-disk = Invoere is onderbreek: die skyf is vol
+# The same notice when the server ran out of memory.
+packs-paused-memory = Invoere is onderbreek: die bediener se geheue is op
+packs-paused-what = Wat gewag het, bly in die tou en gaan voort waar dit opgehou het. Maak plek, en hervat dan.
+packs-paused-resume = Hervat
 packs-rename-more = Hernoem…
 packs-retag-rules = Laat vanlyn etiketteerder weer loop
 packs-retag-llm = Laat LLM-etiketteerder weer loop
@@ -2985,6 +2996,8 @@ experiment-far-copies = Ver kopieë in die maasverkenner
 experiment-far-copies-what = Gedetailleerde modelle kom as eenvoudiger kopieë wat die bediener dadelik maak, sodat meer van ’n soektog gouer wys. As jy een kies, laai dit volledig as dit klein genoeg is; ’n groter een het ’n knoppie daarvoor.
 experiment-tile-spin = Draai teëls onder die wyser
 experiment-tile-spin-what = Laat die wyser ’n oomblik op ’n model of materiaal se teël rus en skuif dit dan oor: die model of bol draai saam.
+news-pause-title = Invoere wag wanneer die skyf vol raak
+news-pause-body = Wanneer die skyf of geheue opraak, begin Hoard nie meer nuwe werk nie en hou alles in die tou, in plaas daarvan om pak na pak te laat misluk. Maak plek en druk dan Hervat bo die pakke. Unreal-omskakelings het ook hul eie limiet in Werkverrigting, aanvanklik een op 'n slag.
 news-songs-title = Liedjies in verskeie dele
 news-songs-body = Musiek wat as 'n intro, 'n lus, 'n instrumentale weergawe of aparte lae kom, wys as een liedjie. Speel die afdelings sonder gapings, hou die lus aan die gang en wissel midde-in die liedjie van weergawe. Maak 'n verkeerde een reg in sy besonderhede, of kies klanke en groepeer hulle self.
 news-unreal-materials-title = Unreal-modelle in hul eie materiale
@@ -3423,6 +3436,8 @@ settings-limits = Werk en limiete
 settings-limits-what = Elkeen stoor wanneer jy die veld verlaat of Enter druk. Groottes neem eenhede: 100 GB, 512 MB, 1,5 TB; 'n gewone getal is GB.
 settings-workers = Agtergrondwerkers
 settings-workers-unit = take gelyktydig (invoer, etikettering, omskakelings)
+settings-unreal-workers = Unreal-omskakelings
+settings-unreal-workers-unit = gelyktydig, uit die werkers (elkeen gebruik baie meer geheue en skyfspasie)
 settings-max-upload = Grootste oplaai
 settings-max-upload-unit = per lêer
 settings-max-expand = Grootste pak

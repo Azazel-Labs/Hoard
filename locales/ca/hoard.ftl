@@ -261,6 +261,9 @@ error-no-soundfont = No hi ha cap SoundFont a { $path } al servidor
 error-no-soundfont-desktop = No hi ha cap SoundFont a { $path }
 error-soundfont-bad = { $name } no és un SoundFont amb què el MIDI pugui sonar: { $reason }
 error-workers = Processos en segon pla: entre 1 i { $max }
+error-unreal-workers = Conversions d'Unreal alhora: entre 1 i { $max }
+# Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
+error-resume-low-disk = Només hi ha { $free } lliures. Allibereu almenys { $need } d'espai i després reprengueu.
 error-ai-batch = Recursos per sol·licitud d'IA: entre 1 i 200
 error-conversion-cache = Baixades convertides: almenys 100 MB
 error-motion-fps = les miniatures animades van a 12, 24 o 30 fotogrames per segon
@@ -1536,6 +1539,14 @@ packs-download = Baixa el paquet (.zip)
 packs-store-details = Detalls de botiga
 packs-more-named = Més accions per a { $name }
 packs-more = Més
+# The small button on a pack's card that opens its details beside the cards. $name is the pack's name.
+packs-about-named = Sobre { $name }
+# A notice above the packs when background work stopped because the server's disk filled up.
+packs-paused-disk = Les importacions estan en pausa: el disc és ple
+# The same notice when the server ran out of memory.
+packs-paused-memory = Les importacions estan en pausa: el servidor s'ha quedat sense memòria
+packs-paused-what = El que esperava continua a la cua i seguirà on s'havia quedat. Allibereu espai i després reprengueu.
+packs-paused-resume = Reprèn
 packs-rename-more = Canvia el nom…
 packs-retag-rules = Torna a executar l'etiquetador fora de línia
 packs-retag-llm = Torna a executar l'etiquetador LLM
@@ -2992,6 +3003,8 @@ experiment-far-copies = Còpies llunyanes a l’explorador de malles
 experiment-far-copies-what = Els models detallats arriben com a còpies més simples que el servidor fa al moment, perquè es vegi abans més part d’una cerca. Si en trieu un, es carrega sencer si és prou petit; un de més gran té un botó per fer-ho.
 experiment-tile-spin = Girar les fitxes sota el punter
 experiment-tile-spin-what = Deixa el punter un moment sobre la fitxa d’un model o material i mou-lo d’un costat a l’altre: el model o l’esfera gira mentre avança.
+news-pause-title = Les importacions esperen quan el disc s'omple
+news-pause-body = Quan s'acaba el disc o la memòria, Hoard deixa de començar feina nova i ho manté tot a la cua, en lloc de fallar paquet rere paquet. Fes espai i després prem Reprèn a sobre dels paquets. Les conversions d'Unreal també tenen el seu propi límit a Rendiment, d'una en una per començar.
 news-songs-title = Cançons en diverses parts
 news-songs-body = La música que ve com a introducció, bucle, versió instrumental o capes separades es mostra com una sola cançó. Escolta'n les seccions sense talls, deixa el bucle en marxa i canvia de versió a mitja cançó. Corregeix-ne una d'equivocada als seus detalls, o tria sons i agrupa'ls tu mateix.
 news-unreal-materials-title = Models d’Unreal amb els seus materials
@@ -3430,6 +3443,8 @@ settings-limits = Feina i límits
 settings-limits-what = Cadascun es desa quan sortiu del camp o premeu Enter. Les mides accepten unitats: 100 GB, 512 MB, 1,5 TB; un número sol són GB.
 settings-workers = Processos en segon pla
 settings-workers-unit = tasques alhora (importació, etiquetatge, conversions)
+settings-unreal-workers = Conversions d'Unreal
+settings-unreal-workers-unit = alhora, d'entre els processos (cadascuna ocupa molta més memòria i disc)
 settings-max-upload = Pujada més gran
 settings-max-upload-unit = per fitxer
 settings-max-expand = Paquet més gran

@@ -5129,6 +5129,10 @@ translation = "dönüştürülen dosya pakette zaten bulunan bir dosyanın kopya
 source = "ext must be a short file extension"
 translation = "ext kısa bir dosya uzantısı olmalı"
 
+[messages.error-resume-low-disk]
+source = "Only { $free } is free. Make at least { $need } of room, then resume."
+translation = "Yalnızca { $free } boş. En az { $need } yer açın, sonra sürdürün."
+
 [messages.error-role]
 source = "A role is view, edit or admin"
 translation = "Rol view, edit ya da admin olur"
@@ -5372,6 +5376,10 @@ translation = "bilinmeyen varlık türü: { $kind }"
 [messages.error-unreal-image]
 source = "Enter an Unreal 5 version, an Epic dev/dev-slim version tag, or an Epic SHA-256 image reference."
 translation = "Bir Unreal 5 sürümü, Epic dev/dev-slim sürüm etiketi veya Epic SHA-256 imaj başvurusu girin."
+
+[messages.error-unreal-workers]
+source = "Unreal conversions at once: between 1 and { $max }"
+translation = "Aynı anda Unreal dönüştürmeleri: 1 ile { $max } arası"
 
 [messages.error-update-hook-address]
 source = "The address to call for updates should start with http:// or https://"
@@ -8599,6 +8607,14 @@ translation = "Önizleme veya ekran görüntüsüyle gelen bir paket bunları ka
 source = "Packs show their own pictures"
 translation = "Paketler kendi resimlerini gösteriyor"
 
+[messages.news-pause-body]
+source = "When the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Make room, then press Resume above the packs. Unreal conversions also have their own limit in Performance, one at a time to start with."
+translation = "Disk ya da bellek tükendiğinde Hoard, paket paket başarısız olmak yerine yeni iş başlatmayı bırakır ve her şeyi sırada tutar. Yer açın, sonra paketlerin üstündeki Sürdür düğmesine basın. Unreal dönüştürmelerinin Performans bölümünde kendi sınırı da vardır; başlangıçta birer birer."
+
+[messages.news-pause-title]
+source = "Imports wait when the disk fills"
+translation = "Disk dolunca içe aktarmalar bekler"
+
 [messages.news-pip]
 source = """
 { $count ->
@@ -8947,6 +8963,10 @@ translation = "İçinde neler var"
 source = "About this pack"
 translation = "Bu paket hakkında"
 
+[messages.packs-about-named]
+source = "About { $name }"
+translation = "{ $name } hakkında"
+
 [messages.packs-added]
 source = "Added { $date }"
 translation = "Eklendi: { $date }"
@@ -9225,6 +9245,22 @@ translation = "Paket adı"
 [messages.packs-packs]
 source = "Packs"
 translation = "Paketler"
+
+[messages.packs-paused-disk]
+source = "Imports are paused: the disk is full"
+translation = "İçe aktarmalar duraklatıldı: disk dolu"
+
+[messages.packs-paused-memory]
+source = "Imports are paused: the server ran out of memory"
+translation = "İçe aktarmalar duraklatıldı: sunucunun belleği tükendi"
+
+[messages.packs-paused-resume]
+source = "Resume"
+translation = "Sürdür"
+
+[messages.packs-paused-what]
+source = "What was waiting stays queued and carries on where it left off. Make room, then resume."
+translation = "Bekleyenler sırada kalır ve kaldıkları yerden devam eder. Yer açın, sonra sürdürün."
 
 [messages.packs-read-files]
 source = "Read the pack's files again"
@@ -12400,6 +12436,14 @@ translation = "Unreal paketleri: varsayılana dön"
 [messages.settings-unreal-what]
 source = "What to do with .uasset files."
 translation = ".uasset dosyalarıyla ne yapılacağı."
+
+[messages.settings-unreal-workers]
+source = "Unreal conversions"
+translation = "Unreal dönüştürmeleri"
+
+[messages.settings-unreal-workers-unit]
+source = "at once, out of the workers (each takes far more memory and disk)"
+translation = "aynı anda, çalışanların içinden (her biri çok daha fazla bellek ve disk kullanır)"
 
 [messages.settings-update-check]
 source = "Check GitHub once a day for a new release"

@@ -261,6 +261,9 @@ error-no-soundfont = Palvelimella ei ole SoundFontia polussa { $path }
 error-no-soundfont-desktop = Polussa { $path } ei ole SoundFontia
 error-soundfont-bad = { $name } ei ole SoundFont, jolla MIDI voi soida: { $reason }
 error-workers = Taustatyöntekijät: 1–{ $max }
+error-unreal-workers = Unreal-muunnoksia kerrallaan: 1–{ $max }
+# Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
+error-resume-low-disk = Vapaana on vain { $free }. Vapauta vähintään { $need } tilaa ja jatka sitten.
 error-ai-batch = Resursseja tekoälypyyntöä kohden: 1–200
 error-conversion-cache = Muunnetut lataukset: vähintään 100 Mt
 error-motion-fps = liikkuvat pikkukuvat toistuvat 12, 24 tai 30 kuvan sekuntinopeudella
@@ -1580,6 +1583,14 @@ packs-download = Lataa paketti (.zip)
 packs-store-details = Kauppatiedot
 packs-more-named = Lisää toimintoja: { $name }
 packs-more = Lisää
+# The small button on a pack's card that opens its details beside the cards. $name is the pack's name.
+packs-about-named = Tietoja: { $name }
+# A notice above the packs when background work stopped because the server's disk filled up.
+packs-paused-disk = Tuonnit on keskeytetty: levy on täynnä
+# The same notice when the server ran out of memory.
+packs-paused-memory = Tuonnit on keskeytetty: palvelimen muisti loppui
+packs-paused-what = Odottaneet työt pysyvät jonossa ja jatkuvat siitä, mihin jäivät. Vapauta tilaa ja jatka sitten.
+packs-paused-resume = Jatka
 packs-rename-more = Nimeä uudelleen…
 packs-retag-rules = Aja sääntöpohjainen tunnistelija uudelleen
 packs-retag-llm = Aja LLM-tunnistelija uudelleen
@@ -3071,6 +3082,8 @@ experiment-far-copies = Kaukokopiot mesh-tutkijassa
 experiment-far-copies-what = Yksityiskohtaiset mallit tulevat yksinkertaisempina kopioina, jotka palvelin tekee lennossa, joten hausta näkyy enemmän nopeammin. Valittu malli latautuu kokonaan, jos se on tarpeeksi pieni; isommassa on sitä varten painike.
 experiment-tile-spin = Käännä ruutuja osoittimen alla
 experiment-tile-spin-what = Pidä osoitinta hetki mallin tai materiaalin ruudun päällä ja liikuta sitä sitten sivulle: malli tai pallo kääntyy mukana.
+news-pause-title = Tuonnit odottavat, kun levy täyttyy
+news-pause-body = Kun levytila tai muisti loppuu, Hoard lakkaa aloittamasta uusia töitä ja pitää kaiken jonossa sen sijaan, että paketti toisensa jälkeen epäonnistuisi. Vapauta tilaa ja paina sitten pakettien yläpuolella olevaa Jatka-painiketta. Unreal-muunnoksilla on myös oma rajansa Suorituskyky-kohdassa, aluksi yksi kerrallaan.
 news-songs-title = Moniosaiset kappaleet
 news-songs-body = Musiikki, joka tulee introna, luuppina, instrumentaaliversiona tai erillisinä raitoina, näkyy yhtenä kappaleena. Soita sen osat ilman taukoja, pidä luuppi käynnissä ja vaihda versiota kesken kappaleen. Korjaa väärä ryhmittely kappaleen tiedoissa tai valitse ääniä ja ryhmitä ne itse.
 news-unreal-materials-title = Unreal-mallit omissa materiaaleissaan
@@ -3511,6 +3524,8 @@ settings-limits = Työ ja rajat
 settings-limits-what = Kukin tallentuu, kun poistut kentästä tai painat Enter. Koot ottavat yksiköt: 100 GB, 512 MB, 1.5 TB; pelkkä luku tarkoittaa gigatavuja.
 settings-workers = Taustatyöntekijät
 settings-workers-unit = työtä kerrallaan (tuonti, tunnisteet, muunnokset)
+settings-unreal-workers = Unreal-muunnokset
+settings-unreal-workers-unit = kerrallaan, taustatyöntekijöistä (jokainen vie paljon enemmän muistia ja levytilaa)
 settings-max-upload = Suurin lähetys
 settings-max-upload-unit = tiedostoa kohden
 settings-max-expand = Suurin paketti

@@ -14,8 +14,15 @@ const props = defineProps<{
   kind: string
   /** The tags the grid is narrowed to. */
   tags: string[]
+  /** Opened from the packs list, beside the cards: offer to go into the pack, not back to the list. */
+  browsable?: boolean
 }>()
-const emit = defineEmits<{ close: []; kind: [AssetKind]; tag: [string]; packs: [] }>()
+const emit = defineEmits<{ close: []; kind: [AssetKind]; tag: [string]; packs: []; browse: [] }>()
+/** When it last changed, if that's another day from when it was added. */
+const updated = computed(() => {
+  const p = props.pack
+  return p.updated_at && p.updated_at.slice(0, 10) !== p.created_at.slice(0, 10) ? p.updated_at : null
+})
 
 const kinds = computed(() =>
   (Object.entries(props.pack.kinds ?? {}) as [AssetKind, number][]).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]),
@@ -53,6 +60,7 @@ const license = computed(() => {
       <span>{{ t('packs-assets', { count: pack.asset_count }) }}</span>
       <span class="mono">{{ humanBytes(pack.total_bytes) }}</span>
       <span>{{ t('packs-added', { date: formatDate(pack.created_at) }) }}</span>
+      <span v-if="updated">{{ t('packs-updated', { date: formatDate(updated) }) }}</span>
     </p>
     <p class="facts">
       <span>{{ license }}</span>
@@ -94,7 +102,8 @@ const license = computed(() => {
       <a class="btn" :href="packZipUrl(pack.id)">{{ t('packs-download') }}</a>
       <a class="btn ghost" :href="packCreditsUrl(pack.id)" download="CREDITS.md" :title="t('packs-credits-title')">{{ t('packs-credits') }}</a>
     </div>
-    <button type="button" class="linkbtn all" @click="emit('packs')">{{ t('pack-panel-all') }}</button>
+    <button v-if="browsable" type="button" class="btn primary browse" @click="emit('browse')">{{ t('packs-browse-named', { name: pack.name }) }}</button>
+    <button v-else type="button" class="linkbtn all" @click="emit('packs')">{{ t('pack-panel-all') }}</button>
   </aside>
 </template>
 
@@ -130,4 +139,5 @@ h3 { margin: 0 0 0.4rem; font-size: 0.8rem; font-weight: 600; color: var(--muted
 .chip .mono { color: var(--muted); }
 .row { display: flex; gap: 0.4rem; flex-wrap: wrap; }
 .all { align-self: flex-start; padding-inline: 0; }
+.browse { align-self: flex-start; max-width: 100%; }
 </style>

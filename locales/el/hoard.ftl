@@ -261,6 +261,9 @@ error-no-soundfont = Δεν υπάρχει SoundFont στο { $path } στον �
 error-no-soundfont-desktop = Δεν υπάρχει SoundFont στο { $path }
 error-soundfont-bad = Το { $name } δεν είναι SoundFont με το οποίο μπορεί να παίξει το MIDI: { $reason }
 error-workers = Εργάτες παρασκηνίου: από 1 έως { $max }
+error-unreal-workers = Ταυτόχρονες μετατροπές Unreal: από 1 έως { $max }
+# Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
+error-resume-low-disk = Μόνο { $free } είναι ελεύθερα. Ελευθερώστε τουλάχιστον { $need } χώρο και μετά συνεχίστε.
 error-ai-batch = Στοιχεία ανά αίτημα AI: από 1 έως 200
 error-conversion-cache = Λήψεις που μετατράπηκαν: τουλάχιστον 100 MB
 error-motion-fps = οι κινούμενες μικρογραφίες παίζουν με 12, 24 ή 30 καρέ το δευτερόλεπτο
@@ -1580,6 +1583,14 @@ packs-download = Λήψη πακέτου (.zip)
 packs-store-details = Στοιχεία καταστήματος
 packs-more-named = Περισσότερες ενέργειες για { $name }
 packs-more = Περισσότερα
+# The small button on a pack's card that opens its details beside the cards. $name is the pack's name.
+packs-about-named = Σχετικά με το πακέτο { $name }
+# A notice above the packs when background work stopped because the server's disk filled up.
+packs-paused-disk = Οι εισαγωγές είναι σε παύση: ο δίσκος γέμισε
+# The same notice when the server ran out of memory.
+packs-paused-memory = Οι εισαγωγές είναι σε παύση: ο διακομιστής έμεινε χωρίς μνήμη
+packs-paused-what = Ό,τι περίμενε μένει στην ουρά και συνεχίζει από εκεί που σταμάτησε. Ελευθερώστε χώρο και μετά συνεχίστε.
+packs-paused-resume = Συνέχεια
 packs-rename-more = Μετονομασία…
 packs-retag-rules = Νέα εκτέλεση του εκτός σύνδεσης μηχανισμού ετικετών
 packs-retag-llm = Νέα εκτέλεση του μηχανισμού ετικετών LLM
@@ -3068,6 +3079,8 @@ experiment-far-copies = Μακρινά αντίγραφα στον εξερευ�
 experiment-far-copies-what = Τα λεπτομερή μοντέλα έρχονται ως απλούστερα αντίγραφα που φτιάχνει ο διακομιστής επιτόπου, ώστε να εμφανίζεται νωρίτερα περισσότερο από μια αναζήτηση. Αν επιλέξετε ένα, φορτώνεται ολόκληρο αν είναι αρκετά μικρό· ένα μεγαλύτερο έχει κουμπί γι’ αυτό.
 experiment-tile-spin = Περιστροφή πλακιδίων κάτω από τον δείκτη
 experiment-tile-spin-what = Αφήστε τον δείκτη λίγο πάνω στο πλακίδιο ενός μοντέλου ή υλικού και μετά σύρετέ τον κατά μήκος: το μοντέλο ή η σφαίρα γυρίζει μαζί του.
+news-pause-title = Οι εισαγωγές περιμένουν όταν γεμίσει ο δίσκος
+news-pause-body = Όταν τελειώσει ο δίσκος ή η μνήμη, το Hoard σταματά να ξεκινά νέα δουλειά και κρατά τα πάντα σε αναμονή, αντί να αποτυγχάνει το ένα πακέτο μετά το άλλο. Ελευθερώστε χώρο και πατήστε Συνέχεια πάνω από τα πακέτα. Οι μετατροπές Unreal έχουν επίσης δικό τους όριο στις Επιδόσεις, μία κάθε φορά στην αρχή.
 news-songs-title = Τραγούδια σε πολλά μέρη
 news-songs-body = Η μουσική που έρχεται ως εισαγωγή, λούπα, ορχηστρική εκδοχή ή ξεχωριστά επίπεδα εμφανίζεται ως ένα τραγούδι. Παίξτε τα μέρη του χωρίς κενά, κρατήστε τη λούπα να παίζει και αλλάξτε εκδοχή στη μέση του τραγουδιού. Διορθώστε ένα λάθος στις λεπτομέρειές του ή επιλέξτε ήχους και ομαδοποιήστε τους εσείς.
 news-unreal-materials-title = Μοντέλα Unreal με τα δικά τους υλικά
@@ -3508,6 +3521,8 @@ settings-limits = Εργασία και όρια
 settings-limits-what = Το καθένα αποθηκεύεται όταν φύγετε από το πεδίο ή πατήσετε Enter. Τα μεγέθη δέχονται μονάδες: 100 GB, 512 MB, 1,5 TB· ένας σκέτος αριθμός σημαίνει GB.
 settings-workers = Εργάτες παρασκηνίου
 settings-workers-unit = εργασίες ταυτόχρονα (εισαγωγή, ετικέτες, μετατροπές)
+settings-unreal-workers = Μετατροπές Unreal
+settings-unreal-workers-unit = ταυτόχρονα, από τους εργάτες (η καθεμία θέλει πολύ περισσότερη μνήμη και δίσκο)
 settings-max-upload = Μεγαλύτερη μεταφόρτωση
 settings-max-upload-unit = ανά αρχείο
 settings-max-expand = Μεγαλύτερο πακέτο

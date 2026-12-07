@@ -261,6 +261,9 @@ error-no-soundfont = Il n’y a pas de SoundFont à { $path } sur le serveur
 error-no-soundfont-desktop = Il n’y a pas de SoundFont à { $path }
 error-soundfont-bad = { $name } n’est pas un SoundFont avec lequel le MIDI peut jouer : { $reason }
 error-workers = Tâches de fond : entre 1 et { $max }
+error-unreal-workers = Conversions Unreal simultanées : entre 1 et { $max }
+# Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
+error-resume-low-disk = Il ne reste que { $free } de libre. Libérez au moins { $need }, puis reprenez.
 error-ai-batch = Ressources par requête d’IA : entre 1 et 200
 error-conversion-cache = Téléchargements convertis : au moins 100 Mo
 error-motion-fps = les miniatures animées sont lues à 12, 24 ou 30 images par seconde
@@ -1560,6 +1563,14 @@ packs-download = Télécharger le pack (.zip)
 packs-store-details = Informations de boutique
 packs-more-named = Plus d’actions pour { $name }
 packs-more = Plus
+# The small button on a pack's card that opens its details beside the cards. $name is the pack's name.
+packs-about-named = À propos du pack { $name }
+# A notice above the packs when background work stopped because the server's disk filled up.
+packs-paused-disk = Les importations sont en pause : le disque est plein
+# The same notice when the server ran out of memory.
+packs-paused-memory = Les importations sont en pause : le serveur n’a plus de mémoire
+packs-paused-what = Ce qui attendait reste dans la file et reprendra là où il s’était arrêté. Faites de la place, puis reprenez.
+packs-paused-resume = Reprendre
 packs-rename-more = Renommer…
 packs-retag-rules = Relancer l’étiqueteur hors ligne
 packs-retag-llm = Relancer l’étiqueteur LLM
@@ -3028,6 +3039,8 @@ experiment-far-copies = Copies lointaines dans l’explorateur de maillages
 experiment-far-copies-what = Les modèles détaillés arrivent sous forme de copies plus simples que le serveur crée à la volée, pour qu’une plus grande partie d’une recherche s’affiche plus tôt. Un modèle sélectionné se charge en entier s’il est assez petit ; un plus gros a un bouton pour cela.
 experiment-tile-spin = Faire tourner les vignettes sous le pointeur
 experiment-tile-spin-what = Laissez le pointeur un instant sur la vignette d’un modèle ou d’une matière, puis déplacez-le : le modèle ou la sphère tourne avec lui.
+news-pause-title = Les importations attendent quand le disque est plein
+news-pause-body = Quand le disque ou la mémoire vient à manquer, Hoard arrête de lancer de nouvelles tâches et garde tout en file d’attente, au lieu d’échouer pack après pack. Faites de la place, puis appuyez sur Reprendre au-dessus des packs. Les conversions Unreal ont aussi leur propre limite dans Performances : une à la fois pour commencer.
 news-songs-title = Morceaux en plusieurs parties
 news-songs-body = La musique livrée en intro, boucle, version instrumentale ou pistes séparées s’affiche comme un seul morceau. Écoutez ses sections sans coupure, laissez tourner la boucle et changez de version en plein morceau. Corrigez une erreur dans ses détails, ou choisissez des sons et regroupez-les vous-même.
 news-unreal-materials-title = Les modèles Unreal dans leurs propres matériaux
@@ -3468,6 +3481,8 @@ settings-limits = Travail et limites
 settings-limits-what = Chaque valeur s’enregistre quand vous quittez le champ ou appuyez sur Entrée. Les tailles prennent une unité : 100 GB, 512 MB, 1,5 TB ; un nombre seul compte en GB.
 settings-workers = Workers en arrière-plan
 settings-workers-unit = tâches à la fois (ingestion, étiquetage, conversions)
+settings-unreal-workers = Conversions Unreal
+settings-unreal-workers-unit = à la fois, parmi les workers (chacune prend bien plus de mémoire et de disque)
 settings-max-upload = Envoi le plus gros
 settings-max-upload-unit = par fichier
 settings-max-expand = Pack le plus gros

@@ -261,6 +261,9 @@ error-no-soundfont = Tidak ada SoundFont di { $path } pada server
 error-no-soundfont-desktop = Tidak ada SoundFont di { $path }
 error-soundfont-bad = { $name } bukan SoundFont yang bisa dipakai MIDI: { $reason }
 error-workers = Pekerja latar belakang: antara 1 dan { $max }
+error-unreal-workers = Konversi Unreal sekaligus: antara 1 dan { $max }
+# Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
+error-resume-low-disk = Hanya tersisa { $free }. Kosongkan setidaknya { $need }, lalu lanjutkan.
 error-ai-batch = Aset per permintaan AI: antara 1 dan 200
 error-conversion-cache = Unduhan hasil konversi: minimal 100 MB
 error-motion-fps = gambar mini bergerak diputar pada 12, 24, atau 30 bingkai per detik
@@ -1410,6 +1413,14 @@ packs-download = Unduh paket (.zip)
 packs-store-details = Detail toko
 packs-more-named = Tindakan lain untuk { $name }
 packs-more = Lainnya
+# The small button on a pack's card that opens its details beside the cards. $name is the pack's name.
+packs-about-named = Tentang { $name }
+# A notice above the packs when background work stopped because the server's disk filled up.
+packs-paused-disk = Impor dijeda: disk penuh
+# The same notice when the server ran out of memory.
+packs-paused-memory = Impor dijeda: memori server habis
+packs-paused-what = Yang sedang menunggu tetap dalam antrean dan berlanjut dari titik terakhirnya. Kosongkan ruang, lalu lanjutkan.
+packs-paused-resume = Lanjutkan
 packs-rename-more = Ganti nama…
 packs-retag-rules = Jalankan ulang pemberi tag offline
 packs-retag-llm = Jalankan ulang pemberi tag LLM
@@ -2762,6 +2773,8 @@ experiment-far-copies = Salinan jauh di penjelajah mesh
 experiment-far-copies-what = Model yang detail datang sebagai salinan lebih sederhana yang dibuat server saat itu juga, agar lebih banyak hasil pencarian tampil lebih cepat. Model yang dipilih dimuat penuh jika cukup kecil; yang lebih besar punya tombol untuk itu.
 experiment-tile-spin = Putar ubin di bawah penunjuk
 experiment-tile-spin-what = Diamkan penunjuk sebentar di ubin model atau material, lalu gerakkan melintang: model atau bolanya berputar mengikutinya.
+news-pause-title = Impor menunggu saat disk penuh
+news-pause-body = Saat disk atau memori habis, Hoard berhenti memulai pekerjaan baru dan menyimpan semuanya dalam antrean, alih-alih gagal di paket demi paket. Kosongkan ruang, lalu tekan Lanjutkan di atas daftar paket. Konversi Unreal juga punya batasnya sendiri di Performa, satu per satu untuk awalnya.
 news-songs-title = Lagu dalam beberapa bagian
 news-songs-body = Musik yang datang sebagai intro, loop, versi instrumental, atau layer terpisah tampil sebagai satu lagu. Putar bagian-bagiannya tanpa jeda, biarkan loop terus berjalan, dan ganti versi di tengah lagu. Perbaiki yang keliru di detailnya, atau pilih suara dan kelompokkan sendiri.
 news-unreal-materials-title = Model Unreal dengan materialnya sendiri
@@ -3182,6 +3195,8 @@ settings-limits = Kerja dan batas
 settings-limits-what = Masing-masing tersimpan saat Anda meninggalkan kolom atau menekan Enter. Ukuran memakai satuan: 100 GB, 512 MB, 1.5 TB; angka tanpa satuan berarti GB.
 settings-workers = Pekerja latar belakang
 settings-workers-unit = pekerjaan sekaligus (memasukkan, memberi tag, konversi)
+settings-unreal-workers = Konversi Unreal
+settings-unreal-workers-unit = sekaligus, dari jumlah pekerja (masing-masing memakai jauh lebih banyak memori dan disk)
 settings-max-upload = Unggahan terbesar
 settings-max-upload-unit = per berkas
 settings-max-expand = Paket terbesar

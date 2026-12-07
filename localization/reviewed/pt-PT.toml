@@ -5232,6 +5232,10 @@ translation = "o ficheiro convertido duplica um que já está no pacote; o pacot
 source = "ext must be a short file extension"
 translation = "ext tem de ser uma extensão de ficheiro curta"
 
+[messages.error-resume-low-disk]
+source = "Only { $free } is free. Make at least { $need } of room, then resume."
+translation = "Só há { $free } livres. Liberte pelo menos { $need } de espaço e depois retome."
+
 [messages.error-role]
 source = "A role is view, edit or admin"
 translation = "Uma função é view, edit ou admin"
@@ -5475,6 +5479,10 @@ translation = "tipo de recurso desconhecido { $kind }"
 [messages.error-unreal-image]
 source = "Enter an Unreal 5 version, an Epic dev/dev-slim version tag, or an Epic SHA-256 image reference."
 translation = "Introduza uma versão do Unreal 5, uma etiqueta de versão dev/dev-slim da Epic ou uma referência de imagem SHA-256 da Epic."
+
+[messages.error-unreal-workers]
+source = "Unreal conversions at once: between 1 and { $max }"
+translation = "Conversões do Unreal em simultâneo: entre 1 e { $max }"
 
 [messages.error-update-hook-address]
 source = "The address to call for updates should start with http:// or https://"
@@ -8767,6 +8775,14 @@ translation = "Um pacote que inclui pré-visualizações ou capturas de ecrã us
 source = "Packs show their own pictures"
 translation = "Os pacotes mostram as suas próprias imagens"
 
+[messages.news-pause-body]
+source = "When the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Make room, then press Resume above the packs. Unreal conversions also have their own limit in Performance, one at a time to start with."
+translation = "Quando o disco ou a memória se esgotam, o Hoard deixa de iniciar trabalho novo e mantém tudo na fila, em vez de falhar pacote após pacote. Liberte espaço e depois carregue em Retomar por cima dos pacotes. As conversões do Unreal também têm o seu próprio limite em Desempenho, uma de cada vez para começar."
+
+[messages.news-pause-title]
+source = "Imports wait when the disk fills"
+translation = "As importações esperam quando o disco enche"
+
 [messages.news-pip]
 source = """
 { $count ->
@@ -9115,6 +9131,10 @@ translation = "O que contém"
 source = "About this pack"
 translation = "Sobre este pacote"
 
+[messages.packs-about-named]
+source = "About { $name }"
+translation = "Sobre { $name }"
+
 [messages.packs-added]
 source = "Added { $date }"
 translation = "Adicionado a { $date }"
@@ -9402,6 +9422,22 @@ translation = "Nome do pacote"
 [messages.packs-packs]
 source = "Packs"
 translation = "Pacotes"
+
+[messages.packs-paused-disk]
+source = "Imports are paused: the disk is full"
+translation = "As importações estão em pausa: o disco está cheio"
+
+[messages.packs-paused-memory]
+source = "Imports are paused: the server ran out of memory"
+translation = "As importações estão em pausa: o servidor ficou sem memória"
+
+[messages.packs-paused-resume]
+source = "Resume"
+translation = "Retomar"
+
+[messages.packs-paused-what]
+source = "What was waiting stays queued and carries on where it left off. Make room, then resume."
+translation = "O que estava à espera continua na fila e segue de onde parou. Liberte espaço e depois retome."
 
 [messages.packs-read-files]
 source = "Read the pack's files again"
@@ -12610,6 +12646,14 @@ translation = "Packages do Unreal: repor a predefinição"
 [messages.settings-unreal-what]
 source = "What to do with .uasset files."
 translation = "O que fazer com os ficheiros .uasset."
+
+[messages.settings-unreal-workers]
+source = "Unreal conversions"
+translation = "Conversões do Unreal"
+
+[messages.settings-unreal-workers-unit]
+source = "at once, out of the workers (each takes far more memory and disk)"
+translation = "em simultâneo, de entre os processos (cada uma usa muito mais memória e disco)"
 
 [messages.settings-update-check]
 source = "Check GitHub once a day for a new release"

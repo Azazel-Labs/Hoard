@@ -422,7 +422,8 @@ library beside it.
 - **How they're found.** By their names: `Cave_Intro.wav` and `Cave_Loop.wav`, `Title (Instrumental)`, `Title_60s`,
   `Title_noDrums`, `Part A`. Where names leave it open ("Title ACG ver"), Hoard listens for the one recording in the
   other in the background. When it isn't clearly there, the file is only suggested. Numbered series (`Track 01`,
-  `Track 02`) and sound effects are left alone.
+  `Track 02`) and sound effects are left alone. An `End` as long as its loop is the whole song, played once; a shorter
+  one, or an `End Stinger`, goes after the loop.
 - **Playing one.** The detail panel's graph shows the sections that play back to back, each over its button. They
   follow each other without a gap; click the graph to play from there, or a button to play that section from its start. With **Keep looping** on, a loop repeats until you press **Next**,
   which moves on when the current pass ends. Versions such as vocal and instrumental switch without losing your place; a

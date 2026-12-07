@@ -106,6 +106,30 @@ fn files_of_a_song_are_one_and_still_shown() {
 }
 
 #[test]
+fn long_sounds_are_music_unless_something_says_otherwise() {
+    // Too short to be filed as music, and nothing in their names says they are.
+    let l = Library::new(&[("Cave_Loop.wav", 32.0), ("Cave_Intro.wav", 2.0)]);
+    l.c.execute("UPDATE assets SET category = 'sfx'", []).unwrap();
+    assert_eq!(l.regroup().0, 1);
+    l.c.execute(
+        "INSERT INTO asset_tags (asset_id, tag, source, confidence) VALUES ('Cave_Loop.wav', 'sfx', 'rule', 0.6)",
+        [],
+    )
+    .unwrap();
+    assert_eq!(l.regroup().0, 0);
+    // Filed as music, but only for its length, among effects.
+    l.c.execute_batch(
+        "UPDATE assets SET category = 'music', meta = json_object('duration_secs', 50) WHERE id = 'Cave_Loop.wav';
+         UPDATE asset_tags SET tag = 'music', confidence = 0.55;",
+    )
+    .unwrap();
+    assert_eq!(l.regroup().0, 1);
+    add(&l.c, "p", "Drill.wav", 900.0);
+    l.c.execute("UPDATE assets SET category = 'sfx/weapon' WHERE id = 'Drill.wav'", []).unwrap();
+    assert_eq!(l.regroup().0, 0);
+}
+
+#[test]
 fn a_song_has_its_leads_track_number() {
     let l = Library::new(&[("wav/14 bravery.wav", 228.0), ("wav/17 Bravery_inst.wav", 229.0)]);
     l.regroup();

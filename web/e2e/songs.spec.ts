@@ -132,3 +132,36 @@ test('a song plays section by section with no gap, and changes version where it 
     await api.post('/api/archive/purge', { data: { packs: [pack.id] } })
   }
 })
+
+test('the whole song, its loop with what ends it, and the loop in pieces each play by themselves', async ({ page, api }) => {
+  const name = `E2E Song order ${unique()}`
+  const pack = await uploadPack(api, name, [
+    { relpath: 'Music/Sea_FULL_Loop.wav', data: chords(120, 32) },
+    { relpath: 'Music/Sea_FULL_End.wav', data: chords(120, 34) },
+    { relpath: 'Music/Sea_End_Stinger.wav', data: chords(120, 2) },
+    { relpath: 'Music/Sea_Part_A_Loop.wav', data: chords(120, 14) },
+    { relpath: 'Music/Sea_Part_B_Loop.wav', data: chords(120, 18) },
+  ])
+  try {
+    await waitReady(api, [pack.id])
+    await openPack(page, pack.id, name, '&sort=name')
+    await tile(page, 'Sea').click()
+    const song = page.getByTestId('song-player')
+    const sections = song.getByRole('group', { name: 'Section' }).getByRole('button')
+    await expect(sections).toHaveText([/Whole song/, /Loop/, /Outro/, /Part 1/, /Part 2/])
+    const pieces = song.getByRole('slider').locator('.piece')
+    await expect(pieces).toHaveCount(1)
+
+    // The loop, then what ends it, though its pieces are there too.
+    await sections.nth(1).click()
+    await expect(sections.nth(1)).toHaveAttribute('aria-current', 'true')
+    await expect(pieces).toHaveCount(2)
+    await song.getByRole('button', { name: 'Next: Outro' }).click()
+    const loop = (await pieces.nth(0).boundingBox())!
+    await page.mouse.click(loop.x + loop.width - 2, loop.y + loop.height / 2)
+    await expect(sections.nth(2)).toHaveAttribute('aria-current', 'true')
+  } finally {
+    await api.post('/api/archive', { data: { packs: [pack.id] } })
+    await api.post('/api/archive/purge', { data: { packs: [pack.id] } })
+  }
+})

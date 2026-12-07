@@ -123,10 +123,11 @@ export class SongPlayback {
     this.parts = new Map(playable.map((p) => [p.id, p]))
     const first = this.sections[0]?.parts[0]
     this.state = reactive({ part: first?.id ?? '', loading: '', playing: false, pos: 0, keep, leaving: false, flavor: [] })
-    for (const s of this.sections) {
-      const last = this.runs.at(-1)?.at(-1)
-      if (last && this.after(last) === s) this.runs.at(-1)!.push(s)
-      else this.runs.push([s])
+    const left = new Set(this.sections)
+    for (const first of this.sections) {
+      const run: Section[] = []
+      for (let s: Section | undefined = first; s && left.delete(s); s = this.after(s)) run.push(s)
+      if (run.length) this.runs.push(run)
     }
   }
 
@@ -155,7 +156,11 @@ export class SongPlayback {
   }
   private after(s: Section): Section | undefined {
     if (!s.section || s.section === 'stinger' || ends(s)) return undefined
-    const n = this.sections[this.sections.indexOf(s) + 1]
+    const later = this.sections.slice(this.sections.indexOf(s) + 1)
+    // The parts of a song that has its loop whole are that loop in pieces: they play by themselves, not after it.
+    const pieces = this.sections.some((o) => o.section === 'loop') && this.sections.some((o) => o.section === 'part')
+    const n = pieces && s.section !== 'part' ? later.find((o) => o.section !== 'part') : later[0]
+    if (pieces && s.section === 'part' && n?.section !== 'part') return undefined
     return n?.section === 'stinger' ? undefined : n
   }
   /** What sounds when `p` is over. */

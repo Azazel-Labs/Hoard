@@ -52,21 +52,31 @@ fn pack_rows(c: &Connection, pack_id: &str) -> Result<Vec<Row>> {
                 CAST(COALESCE(json_extract(a.meta, '$.duration_secs'), 0) AS REAL),
                 COALESCE(a.category, '') LIKE 'music%',
                 COALESCE(json_extract(a.meta, '$.tempo_bpm'), json_extract(a.meta, '$.measured_bpm')),
-                json_extract(a.meta, '$.measured_bpm_alt')
+                json_extract(a.meta, '$.measured_bpm_alt'),
+                EXISTS (SELECT 1 FROM asset_tags t WHERE t.asset_id = a.id AND t.tag = 'music' AND t.source = 'rule'
+                           AND t.confidence < ?2),
+                COALESCE(a.category, 'sfx') = 'sfx'
+                  AND NOT EXISTS (SELECT 1 FROM asset_tags t WHERE t.asset_id = a.id AND t.tag = 'sfx')
            FROM assets a
           WHERE a.pack_id = ?1 AND a.kind = 'audio' AND a.archived_at IS NULL AND a.ext <> 'uasset' AND NOT {IS_SONG}
             AND NOT EXISTS (SELECT 1 FROM asset_links l WHERE l.to_id = a.id AND l.rel = 'format')
           ORDER BY a.path"
     ))?;
-    let rows = stmt.query_map([pack_id], |r| {
+    // Between what its length alone gives it and what a word in its path does.
+    let guess = f64::from(crate::tagger::LONG_IS_MUSIC) + 0.01;
+    let rows = stmt.query_map(params![pack_id, guess], |r| {
+        let (secs, filed): (f64, bool) = (r.get(4)?, r.get(5)?);
+        // Long, and nothing says what it is.
+        let maybe = !filed && secs >= names::MUSIC_SECS && r.get(9)?;
         Ok(Row {
             id: r.get(0)?,
             hash: r.get(3)?,
             sound: names::Sound {
                 path: r.get(1)?,
                 ext: r.get(2)?,
-                secs: r.get(4)?,
-                music: r.get(5)?,
+                secs,
+                music: filed || maybe,
+                guessed: maybe || r.get(8)?,
                 bpm: [r.get(6)?, r.get(7)?],
             },
         })

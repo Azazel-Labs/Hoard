@@ -4,6 +4,9 @@
 use super::{TagSet, ucs_from_rules};
 use hoard_core::{AssetKind, TagSource};
 
+/// How sure it is that a sound is music when only its length says so. Lower than any word in its path.
+pub(crate) const LONG_IS_MUSIC: f32 = 0.55;
+
 /// MIDI, tracker modules and chiptunes are music by nature; game audio banks are named for their middleware.
 fn music_tags(ext: &str, tags: &mut TagSet) {
     match ext {
@@ -278,7 +281,7 @@ pub(crate) fn meta_tags(
                 if d < 8.0 && !musicish {
                     tags.add("sfx", TagSource::Rule, 0.7);
                 } else if d > 45.0 && !musicish && !tags.has("sfx") {
-                    tags.add("music", TagSource::Rule, 0.55);
+                    tags.add("music", TagSource::Rule, LONG_IS_MUSIC);
                 }
             }
             match num("channels").map(|c| c as u32) {

@@ -1526,4 +1526,13 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
          AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.pack_id = a.pack_id AND j.kind = k.value AND j.status = 'queued'
                             AND (k.value = 'songs' OR json_extract(j.payload, '$.assets') IS NULL))
        GROUP BY k.value, a.pack_id ORDER BY k.value;",
+    // 128: a song's `END` was played after its loop, though it's the whole piece once more, and long sound effects were
+    // taken for songs. Packs with songs, or sounds that may be, are gone through again in the background.
+    "INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
+       SELECT 'songs', p.id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
+              strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+       FROM packs p WHERE p.status = 'ready' AND p.archived_at IS NULL
+         AND p.id IN (SELECT a.pack_id FROM assets a WHERE a.id IN (SELECT song_id FROM song_parts
+                                                                    UNION SELECT asset_id FROM song_suggestions))
+         AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'songs' AND j.pack_id = p.id AND j.status = 'queued');",
 ];

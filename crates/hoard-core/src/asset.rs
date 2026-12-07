@@ -389,7 +389,7 @@ pub struct SongPart {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub source_ext: Option<String>,
     pub has_thumb: bool,
-    /// `intro`, `loop`, `part` (one of several to put together), `transition`, `ending` (the song played to a close),
+    /// `intro`, `loop`, `part` (one of several to put together), `transition`, `ending` (played after the loop),
     /// `outro` or `stinger`. None for the whole song.
     pub section: Option<String>,
     /// Which of several.

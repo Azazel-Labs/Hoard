@@ -1113,6 +1113,36 @@ fn wavs_with_an_artist_are_read_again() {
     assert_eq!(jobs, [r#"retag ["storm"]"#, "songs -"]);
 }
 
+/// Packs with songs are gone through again, and so are those with a sound that may be part of one.
+#[test]
+fn packs_with_songs_are_gone_through_again() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut conn = baseline_db(dir.path());
+    let step = MIGRATIONS.iter().position(|m| m.contains("UNION SELECT asset_id FROM song_suggestions")).unwrap();
+    migrate(&mut conn, &dir.path().join("backups"), &MIGRATIONS[..step]).unwrap();
+    conn.execute_batch(
+        "INSERT INTO blobs (hash, size, created_at) VALUES ('h', 1, 'x');
+         INSERT INTO packs (id, name, status, created_at) VALUES
+           ('songs', 'S', 'ready', 'x'), ('maybe', 'M', 'ready', 'x'), ('none', 'N', 'ready', 'x');
+         INSERT INTO assets (id, pack_id, blob_hash, path, name, ext, kind, meta, created_at, updated_at)
+           SELECT p.id || n.value, p.id, 'h', n.value, n.value, 'wav', 'audio', '{}', 'x', 'x'
+             FROM packs p, json_each('[\"a\",\"b\"]') n WHERE p.id IN ('songs', 'maybe', 'none');
+         INSERT INTO song_parts (asset_id, song_id, n) VALUES ('songsa', 'songsb', 0);
+         INSERT INTO song_suggestions (asset_id, with_id, part) VALUES ('maybea', 'maybeb', '{}');
+         DELETE FROM jobs;",
+    )
+    .unwrap();
+    migrate(&mut conn, &dir.path().join("backups"), &MIGRATIONS[..=step]).unwrap();
+    let packs: Vec<String> = conn
+        .prepare("SELECT kind || ' ' || pack_id FROM jobs ORDER BY pack_id")
+        .unwrap()
+        .query_map([], |r| r.get(0))
+        .unwrap()
+        .map(Result::unwrap)
+        .collect();
+    assert_eq!(packs, ["songs maybe", "songs songs"]);
+}
+
 #[test]
 fn models_hoard_reads_now_are_analyzed_again() {
     let dir = tempfile::tempdir().unwrap();

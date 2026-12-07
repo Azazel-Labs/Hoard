@@ -11,7 +11,7 @@ mod vocab;
 use std::collections::{BTreeSet, HashMap};
 
 use hoard_core::{AssetKind, TagSource};
-pub(crate) use meta::{MEASURED_SOUND_TAGS, MUSIC_TAG_PREFIXES, measured_sound_tags, meta_tags};
+pub(crate) use meta::{LONG_IS_MUSIC, MEASURED_SOUND_TAGS, MUSIC_TAG_PREFIXES, measured_sound_tags, meta_tags};
 use names::singular;
 pub(crate) use names::{
     MapHit, asset_name, could_be_map, display_name, fts_words, lettered_series, map_suffix, name_stem, series_key,

@@ -517,6 +517,14 @@ fn license_of<'a>(
     Ok(found)
 }
 
+/// Whether an asset still has the file that was read. If it was swapped since (or the asset is gone), what was read
+/// isn't about the new one, which is read by itself.
+fn still_has(conn: &rusqlite::Connection, id: &str, hash: &str) -> Result<bool> {
+    Ok(conn
+        .prepare_cached("SELECT EXISTS (SELECT 1 FROM assets WHERE id = ?1 AND blob_hash = ?2)")?
+        .query_row([id, hash], |r| r.get(0))?)
+}
+
 /// Analyze a pack's files again and redo their rule tags. `only`: just these assets (files changed where they sit in a
 /// watched folder), with the rest of the pack still read for its license and its texture sets.
 pub(crate) fn retag_pack(state: &AppState, rt: &Handle, pack_id: &str, only: Option<&HashSet<String>>) -> Result<()> {
@@ -605,12 +613,7 @@ pub(crate) fn retag_pack(state: &AppState, rt: &Handle, pack_id: &str, only: Opt
             let tx = db::transaction(&conn, "ingest::mod::retag_pack")?;
             for (item, Previews { thumb, views, source, preview, lite }) in batch.into_iter().zip(previews) {
                 let id = item.asset_id.clone().unwrap_or_default();
-                // Its file was swapped (or it's gone) since it was read: what was read isn't about the new one, which
-                // is read by itself.
-                let current: bool = tx
-                    .prepare_cached("SELECT EXISTS (SELECT 1 FROM assets WHERE id = ?1 AND blob_hash = ?2)")?
-                    .query_row([&id, &item.blob.hash], |r| r.get(0))?;
-                if !current {
+                if !still_has(&tx, &id, &item.blob.hash)? {
                     continue;
                 }
                 if let Some(t) = &thumb {

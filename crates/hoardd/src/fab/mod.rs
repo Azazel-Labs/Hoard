@@ -656,7 +656,7 @@ mod tests {
                 .collect()
         };
         assert!(!crate::extract::reread_replaced(&c, "p").unwrap());
-        assert!(queued().is_empty());
+        assert_eq!(queued(), [] as [Value; 0]);
         replace("skeleton", "sound", "wav");
         assert!(crate::extract::reread_replaced(&c, "p").unwrap());
         assert_eq!(queued(), [json!({ "assets": ["skeleton"], "then_llm": false })]);

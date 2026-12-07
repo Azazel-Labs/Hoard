@@ -259,7 +259,7 @@ mod tests {
         assert_eq!(job.payload, serde_json::json!({ "assets": ["a", "b", "c"], "then_llm": false }));
         // One running doesn't take more, and one of the whole pack needs no list.
         let whole = enqueue_retag(&conn, "p", false).unwrap();
-        assert!(whole != some);
+        assert_ne!(whole, some);
         assert_eq!(enqueue_retag_some(&conn, "p", &ids(&["d"])).unwrap(), whole);
         finish_job(&conn, some, None, None).unwrap();
         assert_eq!(claim_job(&conn, 1).unwrap().unwrap().payload, serde_json::json!({ "then_llm": false }));

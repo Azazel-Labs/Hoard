@@ -259,7 +259,7 @@ enum Role {
 /// A word in a name that says what a texture is for, not what it's of.
 fn role_word(word: &str) -> Option<Role> {
     Some(match word {
-        "diff" | "diffuse" | "albedo" | "alb" | "basecolor" | "color" | "colour" | "col" | "bc" => Role::Color,
+        "diff" | "diffuse" | "albedo" | "alb" | "basecolor" | "color" | "colour" | "col" | "bc" => Role::Color, // spelling: allow (file names use it)
         "nrm" | "nor" | "norm" | "normal" | "normals" | "nml" | "normalmap" => Role::Normal,
         "rough" | "roughness" | "rgh" => Role::Roughness,
         "ao" | "occlusion" => Role::Occlusion,

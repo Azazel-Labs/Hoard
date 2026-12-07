@@ -8121,21 +8121,17 @@ translation = "Кожа"
 source = "Metal"
 translation = "Металл"
 
+[messages.measured-material-organic]
+source = "Organic matter"
+translation = "Органика"
+
 [messages.measured-material-paper]
 source = "Paper"
 translation = "Бумага"
 
-[messages.measured-material-plant]
-source = "Plants"
-translation = "Растения"
-
 [messages.measured-material-plastic]
 source = "Plastic"
 translation = "Пластик"
-
-[messages.measured-material-produce]
-source = "Fruit and vegetables"
-translation = "Фрукты и овощи"
 
 [messages.measured-material-rubber]
 source = "Rubber"

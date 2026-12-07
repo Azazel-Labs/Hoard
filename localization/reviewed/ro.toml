@@ -8079,21 +8079,17 @@ translation = "Piele"
 source = "Metal"
 translation = "Metal"
 
+[messages.measured-material-organic]
+source = "Organic matter"
+translation = "Materie organică"
+
 [messages.measured-material-paper]
 source = "Paper"
 translation = "Hârtie"
 
-[messages.measured-material-plant]
-source = "Plants"
-translation = "Plante"
-
 [messages.measured-material-plastic]
 source = "Plastic"
 translation = "Plastic"
-
-[messages.measured-material-produce]
-source = "Fruit and vegetables"
-translation = "Fructe și legume"
 
 [messages.measured-material-rubber]
 source = "Rubber"

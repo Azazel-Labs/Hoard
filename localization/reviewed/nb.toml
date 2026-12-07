@@ -7970,21 +7970,17 @@ translation = "Lær"
 source = "Metal"
 translation = "Metall"
 
+[messages.measured-material-organic]
+source = "Organic matter"
+translation = "Organisk materiale"
+
 [messages.measured-material-paper]
 source = "Paper"
 translation = "Papir"
 
-[messages.measured-material-plant]
-source = "Plants"
-translation = "Planter"
-
 [messages.measured-material-plastic]
 source = "Plastic"
 translation = "Plast"
-
-[messages.measured-material-produce]
-source = "Fruit and vegetables"
-translation = "Frukt og grønnsaker"
 
 [messages.measured-material-rubber]
 source = "Rubber"

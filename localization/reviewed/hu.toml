@@ -7850,21 +7850,17 @@ translation = "Bőr"
 source = "Metal"
 translation = "Fém"
 
+[messages.measured-material-organic]
+source = "Organic matter"
+translation = "Szerves anyag"
+
 [messages.measured-material-paper]
 source = "Paper"
 translation = "Papír"
 
-[messages.measured-material-plant]
-source = "Plants"
-translation = "Növények"
-
 [messages.measured-material-plastic]
 source = "Plastic"
 translation = "Műanyag"
-
-[messages.measured-material-produce]
-source = "Fruit and vegetables"
-translation = "Gyümölcs és zöldség"
 
 [messages.measured-material-rubber]
 source = "Rubber"

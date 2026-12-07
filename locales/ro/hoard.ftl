@@ -1812,6 +1812,9 @@ asset-meta-bits =
         [few] { $bits } biți
        *[other] { $bits } de biți
     }
+asset-meta-color-space = Spațiu de culoare
+# How a texture's engine reads its values: "sRGB" (not translated), or this: used as they are, as for roughness.
+asset-meta-linear = Liniar
 asset-meta-level = Nivel
 asset-meta-level-value = vârf { $peak } dBFS, RMS { $rms } dBFS
 asset-meta-level-clips = vârf { $peak } dBFS, RMS { $rms } dBFS, saturează

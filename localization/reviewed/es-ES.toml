@@ -2710,6 +2710,10 @@ translation = "Canales"
 source = "Color mode"
 translation = "Modo de color"
 
+[messages.asset-meta-color-space]
+source = "Color space"
+translation = "Espacio de color"
+
 [messages.asset-meta-compression]
 source = "Compression"
 translation = "Compresión"
@@ -2805,6 +2809,10 @@ translation = "pico { $peak } dBFS, RMS { $rms } dBFS"
 [messages.asset-meta-library]
 source = "Library"
 translation = "Biblioteca"
+
+[messages.asset-meta-linear]
+source = "Linear"
+translation = "Lineal"
 
 [messages.asset-meta-loop]
 source = "Loop"

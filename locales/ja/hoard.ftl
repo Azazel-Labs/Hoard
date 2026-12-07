@@ -1533,6 +1533,9 @@ asset-meta-mono = モノラル
 asset-meta-stereo = ステレオ
 asset-meta-bit-depth = ビット深度
 asset-meta-bits = { $bits } ビット
+asset-meta-color-space = 色空間
+# How a texture's engine reads its values: "sRGB" (not translated), or this: used as they are, as for roughness.
+asset-meta-linear = リニア
 asset-meta-level = レベル
 asset-meta-level-value = ピーク { $peak } dBFS、RMS { $rms } dBFS
 asset-meta-level-clips = ピーク { $peak } dBFS、RMS { $rms } dBFS、クリップあり

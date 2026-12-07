@@ -1576,6 +1576,9 @@ asset-meta-mono = Mono
 asset-meta-stereo = Stereo
 asset-meta-bit-depth = Bit derinliği
 asset-meta-bits = { $bits } bit
+asset-meta-color-space = Renk uzayı
+# How a texture's engine reads its values: "sRGB" (not translated), or this: used as they are, as for roughness.
+asset-meta-linear = Doğrusal
 asset-meta-level = Seviye
 asset-meta-level-value = tepe { $peak } dBFS, RMS { $rms } dBFS
 asset-meta-level-clips = tepe { $peak } dBFS, RMS { $rms } dBFS, kırpılıyor

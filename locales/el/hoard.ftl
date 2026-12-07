@@ -1731,6 +1731,9 @@ asset-meta-mono = Μονοφωνικό
 asset-meta-stereo = Στερεοφωνικό
 asset-meta-bit-depth = Βάθος bit
 asset-meta-bits = { $bits }-bit
+asset-meta-color-space = Χρωματικός χώρος
+# How a texture's engine reads its values: "sRGB" (not translated), or this: used as they are, as for roughness.
+asset-meta-linear = Γραμμικός
 asset-meta-level = Στάθμη
 asset-meta-level-value = κορυφή { $peak } dBFS, RMS { $rms } dBFS
 asset-meta-level-clips = κορυφή { $peak } dBFS, RMS { $rms } dBFS, ψαλιδίζει

@@ -1757,6 +1757,9 @@ asset-meta-mono = Моно
 asset-meta-stereo = Стерео
 asset-meta-bit-depth = Дубина бита
 asset-meta-bits = { $bits } бита
+asset-meta-color-space = Простор боја
+# How a texture's engine reads its values: "sRGB" (not translated), or this: used as they are, as for roughness.
+asset-meta-linear = Линеаран
 asset-meta-level = Ниво
 asset-meta-level-value = врх { $peak } dBFS, RMS { $rms } dBFS
 asset-meta-level-clips = врх { $peak } dBFS, RMS { $rms } dBFS, клипује

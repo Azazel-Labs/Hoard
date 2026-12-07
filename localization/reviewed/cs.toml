@@ -2750,6 +2750,10 @@ translation = "Kanály"
 source = "Color mode"
 translation = "Barevný režim"
 
+[messages.asset-meta-color-space]
+source = "Color space"
+translation = "Barevný prostor"
+
 [messages.asset-meta-compression]
 source = "Compression"
 translation = "Komprese"
@@ -2845,6 +2849,10 @@ translation = "špička { $peak } dBFS, RMS { $rms } dBFS"
 [messages.asset-meta-library]
 source = "Library"
 translation = "Knihovna"
+
+[messages.asset-meta-linear]
+source = "Linear"
+translation = "Lineární"
 
 [messages.asset-meta-loop]
 source = "Loop"

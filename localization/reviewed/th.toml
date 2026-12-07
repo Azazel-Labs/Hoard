@@ -2601,6 +2601,10 @@ translation = "ช่องสัญญาณ"
 source = "Color mode"
 translation = "โหมดสี"
 
+[messages.asset-meta-color-space]
+source = "Color space"
+translation = "ปริภูมิสี"
+
 [messages.asset-meta-compression]
 source = "Compression"
 translation = "การบีบอัด"
@@ -2696,6 +2700,10 @@ translation = "พีก { $peak } dBFS, RMS { $rms } dBFS"
 [messages.asset-meta-library]
 source = "Library"
 translation = "ไลบรารี"
+
+[messages.asset-meta-linear]
+source = "Linear"
+translation = "เชิงเส้น"
 
 [messages.asset-meta-loop]
 source = "Loop"

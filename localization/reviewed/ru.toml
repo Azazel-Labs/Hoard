@@ -2782,6 +2782,10 @@ translation = "Каналы"
 source = "Color mode"
 translation = "Цветовой режим"
 
+[messages.asset-meta-color-space]
+source = "Color space"
+translation = "Цветовое пространство"
+
 [messages.asset-meta-compression]
 source = "Compression"
 translation = "Сжатие"
@@ -2877,6 +2881,10 @@ translation = "пик { $peak } dBFS, RMS { $rms } dBFS"
 [messages.asset-meta-library]
 source = "Library"
 translation = "Библиотека"
+
+[messages.asset-meta-linear]
+source = "Linear"
+translation = "Линейное"
 
 [messages.asset-meta-loop]
 source = "Loop"

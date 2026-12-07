@@ -1539,6 +1539,9 @@ asset-meta-mono = Mono
 asset-meta-stereo = Stereo
 asset-meta-bit-depth = Độ sâu bit
 asset-meta-bits = { $bits }-bit
+asset-meta-color-space = Không gian màu
+# How a texture's engine reads its values: "sRGB" (not translated), or this: used as they are, as for roughness.
+asset-meta-linear = Tuyến tính
 asset-meta-level = Mức âm lượng
 asset-meta-level-value = đỉnh { $peak } dBFS, RMS { $rms } dBFS
 asset-meta-level-clips = đỉnh { $peak } dBFS, RMS { $rms } dBFS, bị clip

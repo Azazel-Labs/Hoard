@@ -2702,6 +2702,10 @@ translation = "Kanaler"
 source = "Color mode"
 translation = "Fargemodus"
 
+[messages.asset-meta-color-space]
+source = "Color space"
+translation = "Fargerom"
+
 [messages.asset-meta-compression]
 source = "Compression"
 translation = "Komprimering"
@@ -2797,6 +2801,10 @@ translation = "topp { $peak } dBFS, RMS { $rms } dBFS"
 [messages.asset-meta-library]
 source = "Library"
 translation = "Bibliotek"
+
+[messages.asset-meta-linear]
+source = "Linear"
+translation = "Lineært"
 
 [messages.asset-meta-loop]
 source = "Loop"

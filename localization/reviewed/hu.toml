@@ -2641,6 +2641,10 @@ translation = "Csatornák"
 source = "Color mode"
 translation = "Színmód"
 
+[messages.asset-meta-color-space]
+source = "Color space"
+translation = "Színtér"
+
 [messages.asset-meta-compression]
 source = "Compression"
 translation = "Tömörítés"
@@ -2736,6 +2740,10 @@ translation = "csúcs { $peak } dBFS, RMS { $rms } dBFS"
 [messages.asset-meta-library]
 source = "Library"
 translation = "Könyvtár"
+
+[messages.asset-meta-linear]
+source = "Linear"
+translation = "Lineáris"
 
 [messages.asset-meta-loop]
 source = "Loop"

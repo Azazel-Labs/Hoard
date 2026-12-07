@@ -2598,6 +2598,10 @@ translation = "채널"
 source = "Color mode"
 translation = "색상 모드"
 
+[messages.asset-meta-color-space]
+source = "Color space"
+translation = "색 공간"
+
 [messages.asset-meta-compression]
 source = "Compression"
 translation = "압축"
@@ -2693,6 +2697,10 @@ translation = "피크 { $peak } dBFS, RMS { $rms } dBFS"
 [messages.asset-meta-library]
 source = "Library"
 translation = "라이브러리"
+
+[messages.asset-meta-linear]
+source = "Linear"
+translation = "선형"
 
 [messages.asset-meta-loop]
 source = "Loop"

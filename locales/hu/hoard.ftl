@@ -1585,6 +1585,9 @@ asset-meta-mono = Mono
 asset-meta-stereo = Sztereó
 asset-meta-bit-depth = Bitmélység
 asset-meta-bits = { $bits } bites
+asset-meta-color-space = Színtér
+# How a texture's engine reads its values: "sRGB" (not translated), or this: used as they are, as for roughness.
+asset-meta-linear = Lineáris
 asset-meta-level = Szint
 asset-meta-level-value = csúcs { $peak } dBFS, RMS { $rms } dBFS
 asset-meta-level-clips = csúcs { $peak } dBFS, RMS { $rms } dBFS, túlvezérelt

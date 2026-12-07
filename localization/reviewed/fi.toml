@@ -2706,6 +2706,10 @@ translation = "Kanavat"
 source = "Color mode"
 translation = "Väritila"
 
+[messages.asset-meta-color-space]
+source = "Color space"
+translation = "Väriavaruus"
+
 [messages.asset-meta-compression]
 source = "Compression"
 translation = "Pakkaus"
@@ -2801,6 +2805,10 @@ translation = "huippu { $peak } dBFS, RMS { $rms } dBFS"
 [messages.asset-meta-library]
 source = "Library"
 translation = "Kirjasto"
+
+[messages.asset-meta-linear]
+source = "Linear"
+translation = "Lineaarinen"
 
 [messages.asset-meta-loop]
 source = "Loop"

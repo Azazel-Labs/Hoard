@@ -1838,6 +1838,9 @@ asset-meta-bits =
         [many] { $bits } bitów
        *[other] { $bits } bitu
     }
+asset-meta-color-space = Przestrzeń kolorów
+# How a texture's engine reads its values: "sRGB" (not translated), or this: used as they are, as for roughness.
+asset-meta-linear = Liniowa
 asset-meta-level = Poziom
 asset-meta-level-value = szczyt { $peak } dBFS, RMS { $rms } dBFS
 asset-meta-level-clips = szczyt { $peak } dBFS, RMS { $rms } dBFS, przesterowanie

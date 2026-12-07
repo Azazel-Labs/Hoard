@@ -1549,6 +1549,9 @@ asset-meta-mono = Mono
 asset-meta-stereo = Stereo
 asset-meta-bit-depth = Kedalaman bit
 asset-meta-bits = { $bits }-bit
+asset-meta-color-space = Ruang warna
+# How a texture's engine reads its values: "sRGB" (not translated), or this: used as they are, as for roughness.
+asset-meta-linear = Linear
 asset-meta-level = Level
 asset-meta-level-value = puncak { $peak } dBFS, RMS { $rms } dBFS
 asset-meta-level-clips = puncak { $peak } dBFS, RMS { $rms } dBFS, terpotong (clipping)

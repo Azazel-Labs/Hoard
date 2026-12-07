@@ -1533,6 +1533,9 @@ asset-meta-mono = โมโน
 asset-meta-stereo = สเตอริโอ
 asset-meta-bit-depth = ความลึกบิต
 asset-meta-bits = { $bits } บิต
+asset-meta-color-space = ปริภูมิสี
+# How a texture's engine reads its values: "sRGB" (not translated), or this: used as they are, as for roughness.
+asset-meta-linear = เชิงเส้น
 asset-meta-level = ระดับเสียง
 asset-meta-level-value = พีก { $peak } dBFS, RMS { $rms } dBFS
 asset-meta-level-clips = พีก { $peak } dBFS, RMS { $rms } dBFS, มีการคลิป

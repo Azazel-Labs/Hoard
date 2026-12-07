@@ -1539,6 +1539,9 @@ asset-meta-mono = 單聲道
 asset-meta-stereo = 立體聲
 asset-meta-bit-depth = 位元深度
 asset-meta-bits = { $bits } 位元
+asset-meta-color-space = 色彩空間
+# How a texture's engine reads its values: "sRGB" (not translated), or this: used as they are, as for roughness.
+asset-meta-linear = 線性
 asset-meta-level = 音量
 asset-meta-level-value = 峰值 { $peak } dBFS，RMS { $rms } dBFS
 asset-meta-level-clips = 峰值 { $peak } dBFS，RMS { $rms } dBFS，有削波

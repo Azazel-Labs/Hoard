@@ -1687,6 +1687,9 @@ asset-meta-mono = Mono
 asset-meta-stereo = Estèreo
 asset-meta-bit-depth = Profunditat de bits
 asset-meta-bits = { $bits } bits
+asset-meta-color-space = Espai de color
+# How a texture's engine reads its values: "sRGB" (not translated), or this: used as they are, as for roughness.
+asset-meta-linear = Lineal
 asset-meta-level = Nivell
 asset-meta-level-value = pic { $peak } dBFS, RMS { $rms } dBFS
 asset-meta-level-clips = pic { $peak } dBFS, RMS { $rms } dBFS, satura

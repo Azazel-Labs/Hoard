@@ -2714,6 +2714,10 @@ translation = "Canaux"
 source = "Color mode"
 translation = "Mode colorimétrique"
 
+[messages.asset-meta-color-space]
+source = "Color space"
+translation = "Espace colorimétrique"
+
 [messages.asset-meta-compression]
 source = "Compression"
 translation = "Compression"
@@ -2809,6 +2813,10 @@ translation = "crête { $peak } dBFS, RMS { $rms } dBFS"
 [messages.asset-meta-library]
 source = "Library"
 translation = "Bibliothèque"
+
+[messages.asset-meta-linear]
+source = "Linear"
+translation = "Linéaire"
 
 [messages.asset-meta-loop]
 source = "Loop"

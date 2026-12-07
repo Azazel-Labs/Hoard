@@ -2760,6 +2760,10 @@ translation = "Canale"
 source = "Color mode"
 translation = "Mod de culoare"
 
+[messages.asset-meta-color-space]
+source = "Color space"
+translation = "Spațiu de culoare"
+
 [messages.asset-meta-compression]
 source = "Compression"
 translation = "Compresie"
@@ -2855,6 +2859,10 @@ translation = "vârf { $peak } dBFS, RMS { $rms } dBFS"
 [messages.asset-meta-library]
 source = "Library"
 translation = "Bibliotecă"
+
+[messages.asset-meta-linear]
+source = "Linear"
+translation = "Liniar"
 
 [messages.asset-meta-loop]
 source = "Loop"

@@ -1811,6 +1811,9 @@ asset-meta-mono = Mono
 asset-meta-stereo = Stereo
 asset-meta-bit-depth = Bitová hloubka
 asset-meta-bits = { $bits } bitů
+asset-meta-color-space = Barevný prostor
+# How a texture's engine reads its values: "sRGB" (not translated), or this: used as they are, as for roughness.
+asset-meta-linear = Lineární
 asset-meta-level = Úroveň
 asset-meta-level-value = špička { $peak } dBFS, RMS { $rms } dBFS
 asset-meta-level-clips = špička { $peak } dBFS, RMS { $rms } dBFS, přebuzení

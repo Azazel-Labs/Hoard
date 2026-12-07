@@ -2635,6 +2635,10 @@ translation = "Kanallar"
 source = "Color mode"
 translation = "Renk modu"
 
+[messages.asset-meta-color-space]
+source = "Color space"
+translation = "Renk uzayı"
+
 [messages.asset-meta-compression]
 source = "Compression"
 translation = "Sıkıştırma"
@@ -2730,6 +2734,10 @@ translation = "tepe { $peak } dBFS, RMS { $rms } dBFS"
 [messages.asset-meta-library]
 source = "Library"
 translation = "Kütüphane"
+
+[messages.asset-meta-linear]
+source = "Linear"
+translation = "Doğrusal"
 
 [messages.asset-meta-loop]
 source = "Loop"

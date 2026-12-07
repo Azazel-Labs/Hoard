@@ -45,6 +45,8 @@ export function fileFacts(asset: Asset): [string, string, string?][] {
     rows.push([t('asset-meta-channels'), ch])
   }
   if (num('bit_depth') !== undefined) rows.push([t('asset-meta-bit-depth'), t('asset-meta-bits', { bits: num('bit_depth')! })])
+  // Only an Unreal texture's own setting says; the file itself doesn't.
+  if (typeof m.ue_srgb === 'boolean') rows.push([t('asset-meta-color-space'), m.ue_srgb ? 'sRGB' : t('asset-meta-linear')])
   if (num('peak_dbfs') !== undefined) {
     const peak = oneDecimal(num('peak_dbfs')!)
     const rms = oneDecimal(num('rms_dbfs')!)

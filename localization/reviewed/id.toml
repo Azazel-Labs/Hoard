@@ -2613,6 +2613,10 @@ translation = "Kanal"
 source = "Color mode"
 translation = "Mode warna"
 
+[messages.asset-meta-color-space]
+source = "Color space"
+translation = "Ruang warna"
+
 [messages.asset-meta-compression]
 source = "Compression"
 translation = "Kompresi"
@@ -2708,6 +2712,10 @@ translation = "puncak { $peak } dBFS, RMS { $rms } dBFS"
 [messages.asset-meta-library]
 source = "Library"
 translation = "Pustaka"
+
+[messages.asset-meta-linear]
+source = "Linear"
+translation = "Linear"
 
 [messages.asset-meta-loop]
 source = "Loop"

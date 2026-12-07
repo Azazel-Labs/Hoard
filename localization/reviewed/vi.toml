@@ -2601,6 +2601,10 @@ translation = "Kênh"
 source = "Color mode"
 translation = "Chế độ màu"
 
+[messages.asset-meta-color-space]
+source = "Color space"
+translation = "Không gian màu"
+
 [messages.asset-meta-compression]
 source = "Compression"
 translation = "Nén"
@@ -2696,6 +2700,10 @@ translation = "đỉnh { $peak } dBFS, RMS { $rms } dBFS"
 [messages.asset-meta-library]
 source = "Library"
 translation = "Thư viện"
+
+[messages.asset-meta-linear]
+source = "Linear"
+translation = "Tuyến tính"
 
 [messages.asset-meta-loop]
 source = "Loop"

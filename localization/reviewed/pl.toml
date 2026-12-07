@@ -2770,6 +2770,10 @@ translation = "Kanały"
 source = "Color mode"
 translation = "Tryb kolorów"
 
+[messages.asset-meta-color-space]
+source = "Color space"
+translation = "Przestrzeń kolorów"
+
 [messages.asset-meta-compression]
 source = "Compression"
 translation = "Kompresja"
@@ -2865,6 +2869,10 @@ translation = "szczyt { $peak } dBFS, RMS { $rms } dBFS"
 [messages.asset-meta-library]
 source = "Library"
 translation = "Biblioteka"
+
+[messages.asset-meta-linear]
+source = "Linear"
+translation = "Liniowa"
 
 [messages.asset-meta-loop]
 source = "Loop"

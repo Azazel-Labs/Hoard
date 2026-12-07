@@ -1681,6 +1681,9 @@ asset-meta-mono = Mono
 asset-meta-stereo = Stereo
 asset-meta-bit-depth = Bittiefe
 asset-meta-bits = { $bits } Bit
+asset-meta-color-space = Farbraum
+# How a texture's engine reads its values: "sRGB" (not translated), or this: used as they are, as for roughness.
+asset-meta-linear = Linear
 asset-meta-level = Pegel
 asset-meta-level-value = Spitze { $peak } dBFS, RMS { $rms } dBFS
 asset-meta-level-clips = Spitze { $peak } dBFS, RMS { $rms } dBFS, übersteuert

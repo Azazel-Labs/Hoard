@@ -2601,6 +2601,10 @@ translation = "声道"
 source = "Color mode"
 translation = "颜色模式"
 
+[messages.asset-meta-color-space]
+source = "Color space"
+translation = "色彩空间"
+
 [messages.asset-meta-compression]
 source = "Compression"
 translation = "压缩"
@@ -2696,6 +2700,10 @@ translation = "峰值 { $peak } dBFS，RMS { $rms } dBFS"
 [messages.asset-meta-library]
 source = "Library"
 translation = "音效库"
+
+[messages.asset-meta-linear]
+source = "Linear"
+translation = "线性"
 
 [messages.asset-meta-loop]
 source = "Loop"

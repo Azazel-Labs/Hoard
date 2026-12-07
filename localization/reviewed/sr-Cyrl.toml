@@ -2729,6 +2729,10 @@ translation = "Канали"
 source = "Color mode"
 translation = "Режим боја"
 
+[messages.asset-meta-color-space]
+source = "Color space"
+translation = "Простор боја"
+
 [messages.asset-meta-compression]
 source = "Compression"
 translation = "Компресија"
@@ -2824,6 +2828,10 @@ translation = "врх { $peak } dBFS, RMS { $rms } dBFS"
 [messages.asset-meta-library]
 source = "Library"
 translation = "Библиотека"
+
+[messages.asset-meta-linear]
+source = "Linear"
+translation = "Линеаран"
 
 [messages.asset-meta-loop]
 source = "Loop"

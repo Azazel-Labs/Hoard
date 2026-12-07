@@ -300,7 +300,8 @@ test.describe('account', () => {
           await expect(page.getByRole('heading', { name: 'People' })).toHaveCount(0)
           const tokenForm = page.locator('form').filter({ has: page.getByRole('button', { name: 'Make a token' }) })
           await expect(tokenForm.getByLabel('What it can do').locator('option')).toHaveText(['Can look'])
-          const quicky = page.locator('section').filter({ has: page.getByRole('heading', { name: 'Quicky', exact: true }) })
+          const quicky = page.locator('form').filter({ has: page.getByRole('button', { name: 'Make a quick link' }) })
+          await quicky.getByRole('button', { name: 'Options' }).click()
           await expect(quicky.getByLabel('What it can do').locator('option')).toHaveText(['Can look'])
 
           // Dragon is everyone's: their own hoard. The server's name, at the top of Appearance, is only an admin's to set.

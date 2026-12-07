@@ -1874,6 +1874,9 @@ asset-near-copies-note = サイズ、サンプルレート、形式だけが違�
 asset-near-copies-best = サイズ、サンプルレート、形式だけが違う同じものです。これが最良のコピーです。
 asset-near-best = 最良
 asset-unreal-converted = Unreal から変換
+asset-piece-heading = ファイルの一部
+asset-piece-before = Hoard が次のファイルから切り出しました:
+asset-piece-after = ({ $date })。ファイルはほかの部分とともにそのまま残ります。
 asset-rule-converted = ルールで変換
 # Followed by the original file's name: "A conversion rule made this GLB on 3 May 2026 from tree.obj".
 asset-rule-was = { $date } に変換ルールがこの { $format } を作成しました。元のファイル:
@@ -3977,3 +3980,5 @@ news-placement-title = モデルが何の上に立ち、何がその上に立つ
 news-placement-body = Hoard はシーンを組むエージェントのために、モデルの接地面積と、小さな物を置ける平らな面（高さ、使える大きさ、上の空き）を割り出します。MCP の get_placement と、モデルのページの「配置」で見られます。エージェントは観察として修正し、モデルに必要な空きも書き残します。
 news-download-fold-title = ダウンロードボタンは最後に、折りたためるように
 news-download-fold-body = アセットの詳細で、ダウンロードボタンはほかのすべての後、リストの最後に並ぶようになり、見出しまで折りたためます。折りたたんだままにしたかどうかは、このブラウザーが覚えています。
+news-pieces-title = キットの各パーツが独立したモデルに
+news-pieces-body = 小道具キットのように名前の付いた別々のパーツでできたモデルファイルは、各パーツを独立したモデルとして表示するようになりました。パーツごとに検索、描画、計測、ダウンロードができ、ファイルが変わるたびに切り出し直されます。

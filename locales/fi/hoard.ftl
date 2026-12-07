@@ -2107,6 +2107,9 @@ asset-near-copies-note = Sama asia eri koossa, näytteenottotaajuudella tai muod
 asset-near-copies-best = Sama asia eri koossa, näytteenottotaajuudella tai muodossa. Tämä on paras kopio.
 asset-near-best = paras
 asset-unreal-converted = Muunnettu Unrealista
+asset-piece-heading = Yksi tiedoston osa
+asset-piece-before = Hoard leikkasi sen tiedostosta
+asset-piece-after = { $date }. Tiedosto pysyy ennallaan muine osineen.
 asset-rule-converted = Muunnettu säännöllä
 # Followed by the original file's name: "A conversion rule made this GLB on 3 May 2026 from tree.obj".
 asset-rule-was = Muunnossääntö teki tämän { $format }-tiedoston { $date } tiedostosta
@@ -4363,3 +4366,5 @@ news-placement-title = Mihin malli asettuu ja mitä sen päälle mahtuu
 news-placement-body = Hoard laskee mallin pohjan alan ja tasaiset kohdat, joille pienempiä esineitä voi laskea (niiden korkeuden, käyttökelpoisen koon ja tilan yläpuolella), kohtauksia rakentaville agenteille: MCP:n kautta get_placement-työkalulla ja mallin sivulla kohdassa Sijoittelu. Agentit korjaavat sitä ja kirjaavat, paljonko tilaa malli tarvitsee, havaintoina.
 news-download-fold-title = Latauspainikkeet ovat viimeisinä ja ne voi taittaa piiloon
 news-download-fold-body = Kohteen tiedoissa latauspainikkeet ovat nyt luettelon lopussa kaiken muun jälkeen, ja ne voi taittaa otsikkonsa alle. Tämä selain muistaa, jätitkö ne taitetuiksi.
+news-pieces-title = Sarjan jokainen osa on oma mallinsa
+news-pieces-body = Mallitiedosto, jossa on erillisiä nimettyjä osia, kuten rekvisiittasarja, näyttää nyt jokaisen osan omana mallinaan: sen voi löytää, piirtää, mitata ja ladata erikseen, ja se leikataan uudelleen aina, kun tiedosto muuttuu.

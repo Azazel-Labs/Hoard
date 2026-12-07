@@ -1526,4 +1526,8 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
          AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.pack_id = a.pack_id AND j.kind = k.value AND j.status = 'queued'
                             AND (k.value = 'songs' OR json_extract(j.payload, '$.assets') IS NULL))
        GROUP BY k.value, a.pack_id ORDER BY k.value;",
+    // 128: a model file cut into pieces of its own is shown by them (see `db::SUPPORTING`), as a file of clips is by
+    // its takes: what a piece is of is looked up as quickly as what a take is of. (Libraries that ran a build of this
+    // before it was released have the index already.)
+    "CREATE INDEX IF NOT EXISTS assets_piece_of ON assets (json_extract(meta, '$.piece_of'));",
 ];

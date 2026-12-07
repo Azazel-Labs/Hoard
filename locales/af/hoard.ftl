@@ -2053,6 +2053,9 @@ asset-near-copies-note = Dieselfde ding in ’n ander grootte, monstertempo of f
 asset-near-copies-best = Dieselfde ding in ’n ander grootte, monstertempo of formaat. Hierdie een is die beste kopie.
 asset-near-best = beste
 asset-unreal-converted = Uit Unreal omgeskakel
+asset-piece-heading = Een stuk van ’n lêer
+asset-piece-before = Hoard het dit uitgesny uit
+asset-piece-after = op { $date }. Die lêer bly soos dit is, met sy ander stukke.
 asset-rule-converted = Deur 'n reël omgeskakel
 # Followed by the original file's name: "A conversion rule made this GLB on 3 May 2026 from tree.obj".
 asset-rule-was = 'n Omskakelreël het hierdie { $format } op { $date } gemaak uit
@@ -4271,3 +4274,5 @@ news-placement-title = Waarop ’n model staan, en wat daarop staan
 news-placement-body = Hoard werk ’n model se voetspoor uit en die plat plekke wat kleiner goed kan hou (hul hoogte, bruikbare grootte en die ruimte bo) vir agente wat tonele uitlê, oor MCP met get_placement en op ’n model se blad onder Plasing. Agente korrigeer dit, en skryf neer hoeveel ruimte ’n model nodig het, as waarnemings.
 news-download-fold-title = Die aflaaiknoppies kom laaste en vou weg
 news-download-fold-body = In ’n bate se besonderhede staan die aflaaiknoppies nou aan die einde van die lys, ná alles anders, en vou tot by hul opskrif toe. Hierdie blaaier onthou of jy hulle toegevou gelaat het.
+news-pieces-title = Elke stuk van ’n stel is ’n model op sy eie
+news-pieces-body = ’n Modellêer van aparte, benoemde stukke, soos ’n stel rekwisiete, wys nou elke stuk as ’n model op sy eie: alleen gevind, geteken, gemeet en afgelaai, en weer uitgesny wanneer die lêer verander.

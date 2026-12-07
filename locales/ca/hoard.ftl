@@ -2059,6 +2059,9 @@ asset-near-copies-note = El mateix en una altra mida, freqüència de mostreig o
 asset-near-copies-best = El mateix en una altra mida, freqüència de mostreig o format. Aquesta és la millor còpia.
 asset-near-best = la millor
 asset-unreal-converted = Convertit des d'Unreal
+asset-piece-heading = Una peça d’un fitxer
+asset-piece-before = Hoard l’ha retallada de
+asset-piece-after = el { $date }. El fitxer queda tal com és, amb les altres peces.
 asset-rule-converted = Convertit per una regla
 # Followed by the original file's name: "A conversion rule made this GLB on 3 May 2026 from tree.obj".
 asset-rule-was = Una regla de conversió va crear aquest { $format } el { $date } a partir de
@@ -4282,3 +4285,5 @@ news-placement-title = On s’aguanta un model, i què s’hi aguanta
 news-placement-body = Hoard calcula l’empremta d’un model i els llocs plans que podrien aguantar coses més petites (la seva alçada, la mida útil i l’espai a sobre) per als agents que munten escenes, per MCP amb get_placement i a la pàgina del model sota Col·locació. Els agents ho corregeixen, i anoten quant espai necessita un model, com a observacions.
 news-download-fold-title = Els botons de baixada van al final i es poden plegar
 news-download-fold-body = Als detalls d’un recurs, els botons de baixada ara són al final de la llista, després de tot, i es pleguen fins al seu títol. Aquest navegador recorda si els vas deixar plegats.
+news-pieces-title = Cada peça d’un kit és un model propi
+news-pieces-body = Un fitxer de model de peces separades i amb nom, com un kit d’atrezzo, ara mostra cada peça com un model propi: es troba, es dibuixa, es mesura i es baixa per separat, i es torna a retallar sempre que el fitxer canvia.

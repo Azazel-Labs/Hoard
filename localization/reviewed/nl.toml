@@ -3086,6 +3086,18 @@ translation = "Bekijken wat er nog meer in { $folder } staat"
 source = "Pause"
 translation = "Pauzeren"
 
+[messages.asset-piece-after]
+source = "on { $date }. The file stays as it is, with its other pieces."
+translation = "op { $date }. Het bestand blijft zoals het is, met de andere onderdelen."
+
+[messages.asset-piece-before]
+source = "Hoard cut it out of"
+translation = "Hoard heeft het uitgesneden uit"
+
+[messages.asset-piece-heading]
+source = "One piece of a file"
+translation = "Eén onderdeel van een bestand"
+
 [messages.asset-play]
 source = "Play"
 translation = "Afspelen"
@@ -8774,6 +8786,14 @@ translation = "Als de schijf of het geheugen opraakt, start Hoard geen nieuw wer
 [messages.news-pause-title]
 source = "Imports wait when the disk fills"
 translation = "Imports wachten als de schijf volloopt"
+
+[messages.news-pieces-body]
+source = "A model file of separate named pieces, such as a kit of props, now shows each piece as a model of its own: found, drawn, measured and downloaded alone, and cut again whenever the file changes."
+translation = "Een modelbestand met losse, benoemde onderdelen, zoals een kit met rekwisieten, toont nu elk onderdeel als een eigen model: apart gevonden, getekend, gemeten en gedownload, en opnieuw uitgesneden zodra het bestand verandert."
+
+[messages.news-pieces-title]
+source = "Each piece of a kit is a model of its own"
+translation = "Elk onderdeel van een kit is een eigen model"
 
 [messages.news-pip]
 source = """

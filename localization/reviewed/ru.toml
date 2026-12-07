@@ -3177,6 +3177,18 @@ translation = "Что ещё лежит в { $folder }"
 source = "Pause"
 translation = "Пауза"
 
+[messages.asset-piece-after]
+source = "on { $date }. The file stays as it is, with its other pieces."
+translation = "{ $date }. Файл остаётся как есть, с остальными частями."
+
+[messages.asset-piece-before]
+source = "Hoard cut it out of"
+translation = "Hoard вырезал её из"
+
+[messages.asset-piece-heading]
+source = "One piece of a file"
+translation = "Одна часть файла"
+
 [messages.asset-play]
 source = "Play"
 translation = "Воспроизвести"
@@ -8952,6 +8964,14 @@ translation = "Когда заканчивается место на диске 
 [messages.news-pause-title]
 source = "Imports wait when the disk fills"
 translation = "Импорт ждёт, когда диск заполнен"
+
+[messages.news-pieces-body]
+source = "A model file of separate named pieces, such as a kit of props, now shows each piece as a model of its own: found, drawn, measured and downloaded alone, and cut again whenever the file changes."
+translation = "Файл модели из отдельных именованных деталей, например набор реквизита, теперь показывает каждую деталь как отдельную модель: её можно найти, отрисовать, измерить и скачать отдельно, и она вырезается заново при каждом изменении файла."
+
+[messages.news-pieces-title]
+source = "Each piece of a kit is a model of its own"
+translation = "Каждая деталь набора — отдельная модель"
 
 [messages.news-pip]
 source = """

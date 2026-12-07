@@ -2973,6 +2973,18 @@ translation = "Xem còn gì khác trong { $folder }"
 source = "Pause"
 translation = "Tạm dừng"
 
+[messages.asset-piece-after]
+source = "on { $date }. The file stays as it is, with its other pieces."
+translation = "vào { $date }. Tệp vẫn giữ nguyên, cùng các phần khác."
+
+[messages.asset-piece-before]
+source = "Hoard cut it out of"
+translation = "Hoard đã cắt nó ra từ"
+
+[messages.asset-piece-heading]
+source = "One piece of a file"
+translation = "Một phần của một tệp"
+
 [messages.asset-play]
 source = "Play"
 translation = "Phát"
@@ -8564,6 +8576,14 @@ translation = "Khi ổ đĩa hoặc bộ nhớ cạn, Hoard ngừng bắt đầu
 [messages.news-pause-title]
 source = "Imports wait when the disk fills"
 translation = "Việc nhập sẽ chờ khi ổ đĩa đầy"
+
+[messages.news-pieces-body]
+source = "A model file of separate named pieces, such as a kit of props, now shows each piece as a model of its own: found, drawn, measured and downloaded alone, and cut again whenever the file changes."
+translation = "Tệp mô hình gồm các mảnh riêng có tên, như một bộ đạo cụ, giờ hiển thị mỗi mảnh là một mô hình riêng: được tìm, vẽ, đo và tải xuống riêng, và được cắt lại mỗi khi tệp thay đổi."
+
+[messages.news-pieces-title]
+source = "Each piece of a kit is a model of its own"
+translation = "Mỗi mảnh của một bộ là một mô hình riêng"
 
 [messages.news-pip]
 source = """

@@ -2204,6 +2204,9 @@ asset-near-copies-note = Același lucru la altă dimensiune, frecvență de eșa
 asset-near-copies-best = Același lucru la altă dimensiune, frecvență de eșantionare sau în alt format. Aceasta este cea mai bună copie.
 asset-near-best = cea mai bună
 asset-unreal-converted = Convertit din Unreal
+asset-piece-heading = O piesă dintr-un fișier
+asset-piece-before = Hoard a decupat-o din
+asset-piece-after = pe { $date }. Fișierul rămâne așa cum e, cu celelalte piese.
 asset-rule-converted = Convertit de o regulă
 # Followed by the original file's name: "A conversion rule made this GLB on 3 May 2026 from tree.obj".
 asset-rule-was = O regulă de conversie a creat acest { $format } pe { $date } din
@@ -4544,3 +4547,5 @@ news-placement-title = Pe ce stă un model și ce stă pe el
 news-placement-body = Hoard calculează amprenta la sol a unui model și locurile plate care ar putea ține lucruri mai mici (înălțimea, dimensiunea utilă și spațiul de deasupra) pentru agenții care compun scene, prin MCP cu get_placement și pe pagina modelului la Amplasare. Agenții îl corectează și notează cât spațiu îi trebuie unui model, ca observații.
 news-download-fold-title = Butoanele de descărcare vin la final și se pot restrânge
 news-download-fold-body = În detaliile unui element, butoanele de descărcare sunt acum la sfârșitul listei, după tot restul, și se restrâng până la titlul lor. Acest browser ține minte dacă le-ai lăsat restrânse.
+news-pieces-title = Fiecare piesă a unui kit este un model separat
+news-pieces-body = Un fișier de model alcătuit din piese separate, cu nume, cum ar fi un kit de recuzită, arată acum fiecare piesă ca model separat: găsită, desenată, măsurată și descărcată singură și decupată din nou ori de câte ori se schimbă fișierul.

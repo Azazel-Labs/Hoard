@@ -721,6 +721,14 @@ fn supporting_follows_links_and_maps() {
     assert_eq!(supporting(), ["page"]);
     conn.execute("DELETE FROM assets WHERE id = 'sheet'", []).unwrap();
     assert_eq!(supporting(), Vec::<String>::new(), "the links of an asset that's gone go with it");
+    conn.execute_batch(
+        "INSERT INTO assets (id, pack_id, blob_hash, path, name, ext, kind, meta, created_at, updated_at) VALUES
+           ('chair', 'p', 'h', 'a.gltf/Chair.glb', 'Chair', 'glb', 'model', '{\"piece_of\":\"gltf\"}', 'x', 'x');",
+    )
+    .unwrap();
+    assert_eq!(supporting(), ["gltf"], "a model cut into pieces is shown by them");
+    conn.execute("DELETE FROM assets WHERE id = 'chair'", []).unwrap();
+    assert_eq!(supporting(), Vec::<String>::new());
 }
 
 #[test]
@@ -1021,6 +1029,8 @@ fn what_is_kept_of_every_asset_finds_what_the_library_has() {
         ),
         ("an animation", "UPDATE assets SET kind = 'animation' WHERE id = 'a63'"),
         ("a take of it", "UPDATE assets SET meta = json_object('take_of', 'a63') WHERE id = 'a61'"),
+        ("a model", "UPDATE assets SET kind = 'model' WHERE id = 'a66'"),
+        ("a piece of it", "UPDATE assets SET kind = 'model', meta = json_object('piece_of', 'a66') WHERE id = 'a67'"),
         (
             "a material of an asset that isn't there",
             "UPDATE assets SET ext = 'material', meta = json_object('owned_by', 'owner') WHERE id = 'a70'",
@@ -1033,6 +1043,7 @@ fn what_is_kept_of_every_asset_finds_what_the_library_has() {
         ("an asset moved", "UPDATE assets SET created_at = '1999' WHERE id = 'a80'"),
         ("many moved", "UPDATE assets SET created_at = '1998' WHERE rowid % 40 = 0"),
         ("the take removed", "DELETE FROM assets WHERE id = 'a61'"),
+        ("the piece removed", "DELETE FROM assets WHERE id = 'a67'"),
         ("the asset the material is of removed", "DELETE FROM assets WHERE id = 'owner'"),
     ] {
         let mut kept = Facts::clone(&facts(&conn).unwrap().unwrap());

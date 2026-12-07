@@ -3011,6 +3011,18 @@ translation = "{ $folder } içinde başka neler olduğunu gör"
 source = "Pause"
 translation = "Duraklat"
 
+[messages.asset-piece-after]
+source = "on { $date }. The file stays as it is, with its other pieces."
+translation = "({ $date }). Dosya, diğer parçalarıyla birlikte olduğu gibi kalır."
+
+[messages.asset-piece-before]
+source = "Hoard cut it out of"
+translation = "Hoard bunu şu dosyadan kesip çıkardı:"
+
+[messages.asset-piece-heading]
+source = "One piece of a file"
+translation = "Bir dosyanın bir parçası"
+
 [messages.asset-play]
 source = "Play"
 translation = "Oynat"
@@ -8610,6 +8622,14 @@ translation = "Disk ya da bellek tükendiğinde Hoard, paket paket başarısız 
 [messages.news-pause-title]
 source = "Imports wait when the disk fills"
 translation = "Disk dolunca içe aktarmalar bekler"
+
+[messages.news-pieces-body]
+source = "A model file of separate named pieces, such as a kit of props, now shows each piece as a model of its own: found, drawn, measured and downloaded alone, and cut again whenever the file changes."
+translation = "Ad verilmiş ayrı parçalardan oluşan bir model dosyası, örneğin bir dekor seti, artık her parçayı kendi başına bir model olarak gösteriyor: tek başına bulunur, çizilir, ölçülür ve indirilir; dosya her değiştiğinde yeniden kesilir."
+
+[messages.news-pieces-title]
+source = "Each piece of a kit is a model of its own"
+translation = "Bir setin her parçası kendi başına bir model"
 
 [messages.news-pip]
 source = """

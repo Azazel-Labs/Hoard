@@ -2196,6 +2196,9 @@ asset-near-copies-note = Totéž v jiné velikosti, vzorkovací frekvenci nebo f
 asset-near-copies-best = Totéž v jiné velikosti, vzorkovací frekvenci nebo formátu. Tahle je nejlepší kopie.
 asset-near-best = nejlepší
 asset-unreal-converted = Převedeno z Unrealu
+asset-piece-heading = Jeden díl souboru
+asset-piece-before = Hoard ho vyřízl ze souboru
+asset-piece-after = dne { $date }. Soubor zůstává, jak je, i s ostatními díly.
 asset-rule-converted = Převedeno pravidlem
 # Followed by the original file's name: "A conversion rule made this GLB on 3 May 2026 from tree.obj".
 asset-rule-was = Toto { $format } vytvořilo pravidlo převodu { $date } ze souboru
@@ -4572,3 +4575,5 @@ news-placement-title = Na čem model stojí a co stojí na něm
 news-placement-body = Hoard zjistí půdorys modelu a rovná místa, na která se vejdou menší věci (jejich výšku, použitelnou velikost a místo nad nimi), pro agenty, kteří skládají scény: přes MCP pomocí get_placement a na stránce modelu v části Umístění. Agenti to opravují a zapisují, kolik místa model potřebuje, jako zjištění.
 news-download-fold-title = Tlačítka pro stažení jsou na konci a dají se sbalit
 news-download-fold-body = V podrobnostech položky jsou tlačítka pro stažení nyní na konci seznamu, za vším ostatním, a dají se sbalit pod svůj nadpis. Tento prohlížeč si pamatuje, zda jste je nechali sbalená.
+news-pieces-title = Každý díl sady je samostatný model
+news-pieces-body = Soubor modelu ze samostatných pojmenovaných dílů, například sada rekvizit, teď ukazuje každý díl jako samostatný model: najdete ho, vykreslíte, změříte a stáhnete zvlášť a znovu se vyřízne, kdykoli se soubor změní.

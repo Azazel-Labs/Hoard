@@ -3143,6 +3143,18 @@ translation = "Co dalšího je ve složce { $folder }"
 source = "Pause"
 translation = "Pozastavit"
 
+[messages.asset-piece-after]
+source = "on { $date }. The file stays as it is, with its other pieces."
+translation = "dne { $date }. Soubor zůstává, jak je, i s ostatními díly."
+
+[messages.asset-piece-before]
+source = "Hoard cut it out of"
+translation = "Hoard ho vyřízl ze souboru"
+
+[messages.asset-piece-heading]
+source = "One piece of a file"
+translation = "Jeden díl souboru"
+
 [messages.asset-play]
 source = "Play"
 translation = "Přehrát"
@@ -8912,6 +8924,14 @@ translation = "Když dojde místo na disku nebo paměť, Hoard přestane spoušt
 [messages.news-pause-title]
 source = "Imports wait when the disk fills"
 translation = "Když se zaplní disk, importy počkají"
+
+[messages.news-pieces-body]
+source = "A model file of separate named pieces, such as a kit of props, now shows each piece as a model of its own: found, drawn, measured and downloaded alone, and cut again whenever the file changes."
+translation = "Soubor modelu ze samostatných pojmenovaných dílů, například sada rekvizit, teď ukazuje každý díl jako samostatný model: najdete ho, vykreslíte, změříte a stáhnete zvlášť a znovu se vyřízne, kdykoli se soubor změní."
+
+[messages.news-pieces-title]
+source = "Each piece of a kit is a model of its own"
+translation = "Každý díl sady je samostatný model"
 
 [messages.news-pip]
 source = """

@@ -2976,6 +2976,18 @@ translation = "ดูว่ามีอะไรอีกใน { $folder }"
 source = "Pause"
 translation = "หยุดชั่วคราว"
 
+[messages.asset-piece-after]
+source = "on { $date }. The file stays as it is, with its other pieces."
+translation = "เมื่อ { $date } ไฟล์ยังคงเหมือนเดิมพร้อมชิ้นส่วนอื่น"
+
+[messages.asset-piece-before]
+source = "Hoard cut it out of"
+translation = "Hoard ตัดออกมาจาก"
+
+[messages.asset-piece-heading]
+source = "One piece of a file"
+translation = "ชิ้นส่วนหนึ่งของไฟล์"
+
 [messages.asset-play]
 source = "Play"
 translation = "เล่น"
@@ -8567,6 +8579,14 @@ translation = "เมื่อดิสก์หรือหน่วยคว�
 [messages.news-pause-title]
 source = "Imports wait when the disk fills"
 translation = "การนำเข้าจะรอเมื่อดิสก์เต็ม"
+
+[messages.news-pieces-body]
+source = "A model file of separate named pieces, such as a kit of props, now shows each piece as a model of its own: found, drawn, measured and downloaded alone, and cut again whenever the file changes."
+translation = "ไฟล์โมเดลที่ประกอบด้วยชิ้นส่วนแยกกันที่มีชื่อ เช่น ชุดพร็อพ ตอนนี้แสดงแต่ละชิ้นเป็นโมเดลของตัวเอง ค้นหา วาด วัด และดาวน์โหลดแยกได้ และจะถูกตัดออกมาใหม่ทุกครั้งที่ไฟล์เปลี่ยน"
+
+[messages.news-pieces-title]
+source = "Each piece of a kit is a model of its own"
+translation = "ชิ้นส่วนแต่ละชิ้นของชุดเป็นโมเดลของตัวเอง"
 
 [messages.news-pip]
 source = """

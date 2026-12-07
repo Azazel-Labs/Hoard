@@ -1850,6 +1850,9 @@ asset-near-copies-note = 크기, 샘플 레이트 또는 형식만 다른 같은
 asset-near-copies-best = 크기, 샘플 레이트 또는 형식만 다른 같은 것입니다. 이것이 가장 좋은 사본입니다.
 asset-near-best = 최상
 asset-unreal-converted = Unreal에서 변환됨
+asset-piece-heading = 파일의 한 부품
+asset-piece-before = Hoard가 다음 파일에서 잘라냈습니다:
+asset-piece-after = ({ $date }). 파일은 다른 부품과 함께 그대로 남습니다.
 asset-rule-converted = 규칙으로 변환됨
 # Followed by the original file's name: "A conversion rule made this GLB on 3 May 2026 from tree.obj".
 asset-rule-was = { $date }에 변환 규칙이 이 { $format } 파일을 만들었습니다. 원본:
@@ -3927,3 +3930,5 @@ news-placement-title = 모델이 무엇 위에 서고, 무엇이 그 위에 서�
 news-placement-body = Hoard는 장면을 꾸미는 에이전트를 위해 모델의 바닥 면적과 작은 물건을 올릴 수 있는 평평한 곳(높이, 쓸 수 있는 크기, 위쪽 공간)을 계산합니다. MCP의 get_placement와 모델 페이지의 배치에서 볼 수 있습니다. 에이전트는 관찰로 이를 고치고 모델에 필요한 공간도 기록합니다.
 news-download-fold-title = 다운로드 버튼이 맨 끝으로 가고 접을 수 있습니다
 news-download-fold-body = 에셋 세부 정보에서 다운로드 버튼이 이제 다른 모든 항목 뒤, 목록의 맨 끝에 있으며 제목만 남기고 접을 수 있습니다. 접어 둔 상태인지는 이 브라우저가 기억합니다.
+news-pieces-title = 키트의 각 조각이 독립된 모델이 됩니다
+news-pieces-body = 소품 키트처럼 이름이 붙은 별도 조각으로 이루어진 모델 파일은 이제 각 조각을 독립된 모델로 보여 줍니다. 조각마다 따로 찾고, 그리고, 측정하고, 내려받을 수 있으며 파일이 바뀔 때마다 다시 잘라 냅니다.

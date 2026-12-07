@@ -3120,6 +3120,18 @@ translation = "Погледај шта још има у { $folder }"
 source = "Pause"
 translation = "Паузирај"
 
+[messages.asset-piece-after]
+source = "on { $date }. The file stays as it is, with its other pieces."
+translation = "{ $date }. Датотека остаје каква јесте, са осталим деловима."
+
+[messages.asset-piece-before]
+source = "Hoard cut it out of"
+translation = "Hoard га је исекао из"
+
+[messages.asset-piece-heading]
+source = "One piece of a file"
+translation = "Један део датотеке"
+
 [messages.asset-play]
 source = "Play"
 translation = "Пусти"
@@ -8841,6 +8853,14 @@ translation = "Кад понестане диска или меморије, Hoa
 [messages.news-pause-title]
 source = "Imports wait when the disk fills"
 translation = "Увози чекају кад се диск напуни"
+
+[messages.news-pieces-body]
+source = "A model file of separate named pieces, such as a kit of props, now shows each piece as a model of its own: found, drawn, measured and downloaded alone, and cut again whenever the file changes."
+translation = "Датотека модела од засебних именованих делова, на пример комплет реквизита, сада приказује сваки део као засебан модел: проналази се, исцртава, мери и преузима засебно, и поново се исеца кад год се датотека промени."
+
+[messages.news-pieces-title]
+source = "Each piece of a kit is a model of its own"
+translation = "Сваки део комплета је засебан модел"
 
 [messages.news-pip]
 source = """

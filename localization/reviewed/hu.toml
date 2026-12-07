@@ -3017,6 +3017,18 @@ translation = "Mi van még ebben: { $folder }"
 source = "Pause"
 translation = "Szünet"
 
+[messages.asset-piece-after]
+source = "on { $date }. The file stays as it is, with its other pieces."
+translation = "({ $date }). A fájl változatlan marad, a többi darabjával együtt."
+
+[messages.asset-piece-before]
+source = "Hoard cut it out of"
+translation = "A Hoard kivágta ebből:"
+
+[messages.asset-piece-heading]
+source = "One piece of a file"
+translation = "Egy fájl egyik darabja"
+
 [messages.asset-play]
 source = "Play"
 translation = "Lejátszás"
@@ -8636,6 +8648,14 @@ translation = "Ha elfogy a lemezterület vagy a memória, a Hoard nem kezd új m
 [messages.news-pause-title]
 source = "Imports wait when the disk fills"
 translation = "Az importálás vár, ha megtelik a lemez"
+
+[messages.news-pieces-body]
+source = "A model file of separate named pieces, such as a kit of props, now shows each piece as a model of its own: found, drawn, measured and downloaded alone, and cut again whenever the file changes."
+translation = "A különálló, elnevezett darabokból álló modellfájl, például egy kelléskészlet, most minden darabot önálló modellként mutat: külön megtalálható, megrajzolható, lemérhető és letölthető, és újra kivágódik, valahányszor a fájl megváltozik."
+
+[messages.news-pieces-title]
+source = "Each piece of a kit is a model of its own"
+translation = "Egy készlet minden darabja önálló modell"
 
 [messages.news-pip]
 source = """

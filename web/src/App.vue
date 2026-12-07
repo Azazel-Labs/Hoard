@@ -635,14 +635,18 @@ function showDetail(a: Asset) {
 async function openAsset(idOrAsset: string | Asset) {
   const id = typeof idOrAsset === 'string' ? idOrAsset : idOrAsset.id
   opening = id
+  // From another page (near copies in Settings, say) with only an id, stay there until the asset arrives, then go to
+  // it in one step: one history entry, not one for the library and a second for the asset.
+  const elsewhere = view.value !== 'library' && typeof idOrAsset === 'string'
   if (typeof idOrAsset !== 'string') showDetail(idOrAsset)
-  view.value = 'library'
+  if (!elsewhere) view.value = 'library'
   try {
     const full = await api.asset(id)
     if (opening === id) {
       fullId.value = id
       if (selected.value) selected.value = full
       else showDetail(full)
+      view.value = 'library'
     }
   } catch (e) {
     showError(t('app-open-failed', { error: (e as Error).message }))

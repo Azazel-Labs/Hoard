@@ -4,6 +4,11 @@
 //! a sound stays a variant. Byte-identical files are identical copies, not near ones; archived assets, and other
 //! formats of the same asset (see `alternates`), don't count.
 //!
+//! A print is a coarse grid of mean colors, so pictures that are much the same color all over (normal maps, roughness
+//! and mask maps, flat fills) all have about the same print. Pictures are copies only when they're as good as the same
+//! picture, or close and named alike (a shared word in their names, the texture's role words aside) for the same role;
+//! a flat picture needs both.
+//!
 //! Of a set of copies one is marked the best: the biggest, lossless, most complete. Nothing here changes or deletes
 //! anything, least of all in a watched folder.
 
@@ -19,9 +24,18 @@ use rusqlite::{Connection, OptionalExtension, params_from_iter};
 use crate::{AppState, db, looks, sounds};
 
 /// Pictures whose perceptual hashes are at most this many bits apart...
-const PICTURE_BITS: u32 = 6;
-/// ...and whose descriptors are this alike may be copies; their prints decide.
-const PICTURE_LOOK: f32 = 0.9;
+const PICTURE_BITS: u32 = 4;
+/// ...and whose descriptors are this alike may be copies; their prints and names decide.
+const PICTURE_LOOK: f32 = 0.95;
+/// Pictures this close in hash and descriptor...
+const SAME_BITS: u32 = 2;
+const SAME_LOOK: f32 = 0.97;
+/// ...whose prints are at most this far apart, on average and in any one cell, are as good as the same picture.
+const SAME_MEAN: f32 = 0.008;
+const SAME_MAX: f32 = 0.035;
+/// A print whose cells are on average less than this far from its mean color is of a flat picture, which a print
+/// can't tell from another of about the same color.
+const FLAT: f32 = 0.04;
 /// The same for models' renders, looser: another loader can light and shade a model a little differently.
 const MODEL_BITS: u32 = 12;
 const MODEL_LOOK: f32 = 0.8;
@@ -159,9 +173,7 @@ impl Judge<'_> {
             return false;
         }
         match (sort_of(&a.kind), sort_of(&b.kind)) {
-            (Some(Sort::Picture), Some(Sort::Picture)) => {
-                same_shape(a, b) && self.look_alike(a, b, PICTURE_BITS, PICTURE_LOOK, false)
-            }
+            (Some(Sort::Picture), Some(Sort::Picture)) => same_shape(a, b) && self.same_picture(a, b),
             (Some(Sort::Model), Some(Sort::Model)) => {
                 a.triangles.is_some_and(|t| t > 0)
                     && a.triangles == b.triangles
@@ -179,6 +191,21 @@ impl Judge<'_> {
         }
     }
 
+    /// Two pictures are copies: as good as the same picture, or close and named alike for the same role. A flat picture
+    /// needs both, since its print looks like any other of about its color.
+    fn same_picture(&self, a: &Item, b: &Item) -> bool {
+        let (Some(ta), Some(tb)) = (&a.thumb, &b.thumb) else { return false };
+        let (Some(pa), Some(pb)) = (self.pictures.get(ta), self.pictures.get(tb)) else { return false };
+        let Some((mean, max)) = looks::print_distance(pa, pb) else { return false };
+        let flat = spread(pa) < FLAT || spread(pb) < FLAT;
+        let same = ta == tb || (self.looks.close(ta, tb, SAME_BITS, SAME_LOOK) && mean <= SAME_MEAN && max <= SAME_MAX);
+        let named = Name::of(a).alike(&Name::of(b));
+        if flat {
+            return same && named;
+        }
+        same || named && self.looks.close(ta, tb, PICTURE_BITS, PICTURE_LOOK) && looks::same_print(pa, pb, false)
+    }
+
     /// Their thumbnails are the same, or as good as.
     fn look_alike(&self, a: &Item, b: &Item, bits: u32, look: f32, loose: bool) -> bool {
         let (Some(ta), Some(tb)) = (&a.thumb, &b.thumb) else { return false };
@@ -188,6 +215,186 @@ impl Judge<'_> {
                     (Some(pa), Some(pb)) => looks::same_print(pa, pb, loose),
                     _ => false,
                 }
+    }
+}
+
+/// How much a print varies: the mean distance of its cells from its mean color, measured as
+/// [`looks::print_distance`] measures (`OKLab`, opacity counted half). Near 0 for a picture much the same color all over.
+fn spread(print: &[u8]) -> f32 {
+    let cells = print.as_chunks::<4>().0;
+    if cells.is_empty() {
+        return 0.0;
+    }
+    let n = cells.len() as f32;
+    let mut mean = [0f32; 4];
+    for c in cells {
+        for (m, &v) in mean.iter_mut().zip(c) {
+            *m += f32::from(v) / n;
+        }
+    }
+    let scale = [255.0, 400.0, 400.0];
+    let far = |c: &[u8; 4]| {
+        let lab: f32 = (0..3).map(|i| ((f32::from(c[i]) - mean[i]) / scale[i]).powi(2)).sum();
+        lab.sqrt() + 0.5 * ((f32::from(c[3]) - mean[3]) / 255.0).abs()
+    };
+    cells.iter().map(far).sum::<f32>() / n
+}
+
+/// What a texture is for, as its name says: two maps for different things aren't copies of each other.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Role {
+    Color,
+    Normal,
+    Roughness,
+    Occlusion,
+    Metal,
+    /// Several maps in one picture's channels.
+    Packed,
+    Height,
+    Emissive,
+    Opacity,
+    Specular,
+}
+
+/// A word in a name that says what a texture is for, not what it's of.
+fn role_word(word: &str) -> Option<Role> {
+    Some(match word {
+        "diff" | "diffuse" | "albedo" | "alb" | "basecolor" | "color" | "colour" | "col" | "bc" => Role::Color,
+        "nrm" | "nor" | "norm" | "normal" | "normals" | "nml" | "normalmap" => Role::Normal,
+        "rough" | "roughness" | "rgh" => Role::Roughness,
+        "ao" | "occlusion" => Role::Occlusion,
+        "metal" | "metallic" | "metalness" | "mtl" => Role::Metal,
+        "mask" | "msk" | "orm" | "arm" | "rma" | "mra" => Role::Packed,
+        "height" | "disp" | "displacement" | "bump" => Role::Height,
+        "emissive" | "emission" | "emit" => Role::Emissive,
+        "alpha" | "opacity" => Role::Opacity,
+        "spec" | "specular" | "gloss" | "glossiness" => Role::Specular,
+        _ => return None,
+    })
+}
+
+/// A one-letter suffix that says what a texture is for (`T_Rock_N`).
+fn role_letter(word: &str) -> Option<Role> {
+    Some(match word {
+        "d" | "c" => Role::Color,
+        "n" => Role::Normal,
+        "r" => Role::Roughness,
+        "m" => Role::Packed,
+        "h" => Role::Height,
+        "e" => Role::Emissive,
+        _ => return None,
+    })
+}
+
+/// Words that say nothing about what a picture is of: kinds of asset, versions, levels of detail, formats.
+fn plain_word(word: &str) -> bool {
+    matches!(
+        word,
+        "base"
+            | "ambient"
+            | "map"
+            | "maps"
+            | "tex"
+            | "texture"
+            | "textures"
+            | "sm"
+            | "mi"
+            | "mat"
+            | "material"
+            | "materials"
+            | "img"
+            | "image"
+            | "lod"
+            | "final"
+            | "copy"
+            | "new"
+            | "old"
+            | "ue"
+            | "png"
+            | "jpg"
+            | "jpeg"
+            | "tga"
+            | "tif"
+            | "tiff"
+            | "exr"
+            | "psd"
+            | "bmp"
+            | "webp"
+            | "dds"
+            | "hdr"
+            | "ktx"
+    )
+}
+
+/// The words of a name: split at anything not a letter or digit, where lower case turns upper (`RockWall`), at the
+/// end of a run of capitals (`HDRSky`), and between letters and digits (`Rock02`); lower-cased.
+fn words(name: &str) -> Vec<String> {
+    let chars: Vec<char> = name.chars().collect();
+    let mut out = Vec::new();
+    let mut word = String::new();
+    for (i, &c) in chars.iter().enumerate() {
+        if !c.is_alphanumeric() {
+            if !word.is_empty() {
+                out.push(std::mem::take(&mut word));
+            }
+            continue;
+        }
+        if let Some(&p) = i.checked_sub(1).and_then(|j| chars.get(j))
+            && !word.is_empty()
+        {
+            let next_lower = chars.get(i + 1).is_some_and(|n| n.is_lowercase());
+            if (p.is_lowercase() && c.is_uppercase())
+                || (p.is_alphabetic() != c.is_alphabetic())
+                || (p.is_uppercase() && c.is_uppercase() && next_lower)
+            {
+                out.push(std::mem::take(&mut word));
+            }
+        }
+        word.extend(c.to_lowercase());
+    }
+    if !word.is_empty() {
+        out.push(word);
+    }
+    out
+}
+
+/// What a picture's names say: the words of what it's of, and what it's for.
+#[derive(Debug, Default)]
+struct Name {
+    words: HashSet<String>,
+    role: Option<Role>,
+}
+
+impl Name {
+    /// From its name and its file's name, without the extension.
+    fn of(i: &Item) -> Self {
+        let file = i.path.rsplit(['/', '\\']).next().unwrap_or(&i.path);
+        let stem = |s: &str| s.rsplit_once('.').map_or(s, |(s, _)| s).to_owned();
+        let mut out = Self::default();
+        for text in [stem(&i.name), stem(file)] {
+            let ws = words(&text);
+            let last = ws.last().cloned();
+            for w in ws {
+                if let Some(r) = role_word(&w) {
+                    out.role.get_or_insert(r);
+                } else if w.chars().count() >= 2 && !w.chars().all(|c| c.is_ascii_digit()) && !plain_word(&w) {
+                    out.words.insert(w);
+                }
+            }
+            if let Some(r) = last.as_deref().and_then(role_letter) {
+                out.role.get_or_insert(r);
+            }
+        }
+        out
+    }
+
+    /// Named alike: a word of what they're of in common, and not for different things.
+    fn alike(&self, other: &Self) -> bool {
+        let roles = match (self.role, other.role) {
+            (Some(a), Some(b)) => a == b,
+            _ => true,
+        };
+        roles && self.words.intersection(&other.words).next().is_some()
     }
 }
 
@@ -466,7 +673,7 @@ struct Kept {
 }
 
 /// The file the sets are saved in for the next start, so the Near copies page after a restart is answered at once.
-const SAVED_AS: &str = "near-copies";
+const SAVED_AS: &str = "near-copies-2";
 
 /// What would change the library's sets: its live assets and packs, the last change to an asset, and how many
 /// pictures have been looked at and sounds listened to. Cheap to read, unlike the sets.
@@ -766,6 +973,117 @@ mod tests {
             [(vec!["ship-fbx", "ship", "ship-obj"], 800), (vec!["big", "small"], 100), (vec!["ding-22k", "ding"], 50)]
         );
         assert!(groups.iter().all(|g| g.copies[0].best && g.copies[1..].iter().all(|n| !n.best)));
+    }
+
+    /// A normal map: lavender, tilted a little by bumps that differ with each seed.
+    fn normal_map(seed: u32, w: u32) -> image::RgbaImage {
+        image::RgbaImage::from_fn(w, w, |x, y| {
+            let (fx, fy, s) = (x as f32 / w as f32 * 40.0, y as f32 / w as f32 * 40.0, seed as f32);
+            let dx = ((fx + s * 1.7).sin() * (fy * 0.7 + s).cos()) * 22.0;
+            let dy = ((fy + s * 2.3).cos() * (fx * 1.3 - s).sin()) * 22.0;
+            image::Rgba([(128.0 + dx) as u8, (128.0 + dy) as u8, 250, 255])
+        })
+    }
+
+    #[test]
+    fn flat_maps_and_maps_named_apart_are_not_copies() {
+        let c = db::test_library();
+        let (looks, sounds) = (looks::Index::loaded(), sounds::Index::loaded());
+        c.execute_batch(
+            "PRAGMA foreign_keys = OFF;
+             INSERT INTO packs (id, name, status, created_at) VALUES ('p', 'Pack', 'ready', 'x'), ('q', 'Other', 'ready', 'x');",
+        )
+        .unwrap();
+        let add = |id: &str, pack: &str, ext: &str, size: i64, side: i64| {
+            c.execute(
+                "INSERT INTO blobs (hash, size, created_at) VALUES (?1, ?2, 'x') ON CONFLICT DO NOTHING",
+                rusqlite::params![format!("b-{id}"), size],
+            )
+            .unwrap();
+            c.execute(
+                "INSERT INTO assets (id, pack_id, blob_hash, path, name, ext, kind, meta, thumb_hash, created_at, updated_at)
+                 VALUES (?1, ?2, ?3, ?4, ?1, ?5, 'texture', ?6, ?7, 'x', 'x')",
+                rusqlite::params![
+                    id,
+                    pack,
+                    format!("b-{id}"),
+                    format!("Textures/{id}.{ext}"),
+                    ext,
+                    format!(r#"{{"width":{side},"height":{side}}}"#),
+                    format!("t-{id}")
+                ],
+            )
+            .unwrap();
+        };
+        let look = |id: &str, img: &image::RgbaImage| {
+            let f = looks::analyze(&png(img)).unwrap();
+            c.execute(
+                "INSERT INTO looks (thumb_hash, version, palette, descriptor, phash, print) VALUES (?1, 1, x'', x'', 0, ?2)",
+                rusqlite::params![format!("t-{id}"), f.print],
+            )
+            .unwrap();
+            looks.insert(format!("t-{id}"), f);
+        };
+        let small =
+            |img: &image::RgbaImage| image::imageops::resize(img, 128, 128, image::imageops::FilterType::Triangle);
+
+        // Normal maps of different things, and one of them again smaller in another pack.
+        let rock = normal_map(1, 256);
+        look("T_Rock_N", &rock);
+        look("T_Bark_N", &normal_map(5, 256));
+        look("Rock_Normal_small", &small(&rock));
+        add("T_Rock_N", "p", "png", 900, 1024);
+        add("T_Bark_N", "p", "png", 900, 1024);
+        add("Rock_Normal_small", "q", "jpg", 100, 512);
+        // Grainy grays, much the same all over, named for different things; and one named for the same thing.
+        let gray = |seed: u32| {
+            image::RgbaImage::from_fn(64, 64, |x, y| {
+                let v = 126 + ((x * 7 + y * 13 + seed * 31) % 5) as u8;
+                image::Rgba([v, v, v, 255])
+            })
+        };
+        look("Wood_Floor_R", &gray(1));
+        look("Steel_Plate_R", &gray(2));
+        look("Wood_Floor_Roughness_2k", &gray(1));
+        add("Wood_Floor_R", "p", "png", 50, 1024);
+        add("Steel_Plate_R", "p", "png", 50, 1024);
+        add("Wood_Floor_Roughness_2k", "q", "png", 40, 2048);
+        // A picture and its color map are for different things, however alike they look.
+        let art = blotches(2, 256, 256);
+        look("Crate_D", &art);
+        look("Crate_Mask", &small(&blotches(3, 256, 256)));
+        add("Crate_D", "p", "png", 900, 1024);
+        add("Crate_Mask", "q", "png", 900, 1024);
+
+        let near = |id: &str| -> Vec<String> {
+            of_asset(&c, &looks, &sounds, id).unwrap().into_iter().map(|n| n.id).collect()
+        };
+        assert_eq!(near("T_Rock_N"), ["Rock_Normal_small"], "the same normal map smaller, named for the same rock");
+        assert!(!near("T_Bark_N").contains(&"T_Rock_N".to_owned()), "another normal map is not a copy");
+        assert_eq!(near("Steel_Plate_R"), Vec::<String>::new(), "flat fills named for different things");
+        assert_eq!(near("Wood_Floor_R"), ["Wood_Floor_Roughness_2k"]);
+        assert_eq!(near("Crate_D"), Vec::<String>::new());
+
+        let groups = all(&c, &looks, &sounds).unwrap();
+        let ids: Vec<Vec<&str>> = groups.iter().map(|g| g.copies.iter().map(|n| n.id.as_str()).collect()).collect();
+        assert!(ids.iter().all(|g| !(g.contains(&"T_Rock_N") && g.contains(&"T_Bark_N"))), "{ids:?}");
+        assert!(ids.iter().all(|g| !g.contains(&"Steel_Plate_R")), "{ids:?}");
+    }
+
+    #[test]
+    fn names_say_what_a_texture_is_of_and_for() {
+        assert_eq!(words("T_RockWall02_N"), ["t", "rock", "wall", "02", "n"]);
+        assert_eq!(words("HDRSky-4k.final"), ["hdr", "sky", "4", "k", "final"]);
+        let name =
+            |n: &str| Name::of(&Item { name: n.into(), path: format!("x/{n}.png"), ..item("texture", "png", 1) });
+        let rock = name("T_RockWall02_N");
+        assert_eq!(rock.role, Some(Role::Normal));
+        assert_eq!(rock.words, HashSet::from(["rock".to_owned(), "wall".to_owned()]));
+        assert!(rock.alike(&name("RockWall_Normal_4k")));
+        assert!(!rock.alike(&name("T_RockWall02_D")), "for something else");
+        assert!(!rock.alike(&name("T_Bark_N")), "of something else");
+        assert!(!name("T_01_N").alike(&name("T_02_N")), "nothing but numbers and roles");
+        assert_eq!(name("Floor_BaseColor").role, Some(Role::Color));
     }
 
     #[test]

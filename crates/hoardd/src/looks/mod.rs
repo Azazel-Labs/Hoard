@@ -29,7 +29,7 @@ use hoard_core::SearchQuery;
 use rusqlite::{OptionalExtension, params};
 
 use crate::{AppState, db};
-pub(crate) use features::{analyze, prints, same_print};
+pub(crate) use features::{analyze, print_distance, prints, same_print};
 pub(crate) use index::Index;
 
 /// Bump when the features change; rows from another version are recomputed by the next looks job.

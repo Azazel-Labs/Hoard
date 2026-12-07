@@ -72,12 +72,18 @@ export function materialSummary(a: Asset): string {
 export const mapPx = (m: MaterialMap) => Math.max(m.width ?? 0, m.height ?? 0)
 
 /** One map per role: of a set that comes in several sizes, the smallest that's at least `want` pixels across
- *  (else the largest there is). A file the browser reads itself wins a tie. */
+ *  (else the largest there is). A file the browser reads itself wins a tie. A map painted for the material goes before
+ *  its own. */
 export function pickMaps(info: MaterialInfo, want: number): Map<MapRole, MaterialMap> {
   const out = new Map<MapRole, MaterialMap>()
   for (const m of info.maps) {
     const prev = out.get(m.role)
     if (!prev || better(m, prev, want)) out.set(m.role, m)
+  }
+  for (const { role, rev } of info.painted ?? []) {
+    const url = `/api/assets/${info.id}/derivative/painted-${role}?v=${rev}`
+    const file = { id: `${info.id}/${role}`, name: info.name, path: info.path, ext: 'png' }
+    out.set(role, { ...file, role, resolution: null, width: null, height: null, has_thumb: false, size: 0, url })
   }
   return out
 }

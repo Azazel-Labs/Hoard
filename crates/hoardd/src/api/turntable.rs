@@ -100,6 +100,9 @@ async fn draw_sphere(state: &AppState, id: &str, kind: &str) -> ApiResult<String
                 Ok((role, r.get::<_, String>(if whole { 3 } else { 1 })?, r.get::<_, Option<bool>>(2)?))
             })?
             .collect::<rusqlite::Result<Vec<_>>>()?;
+        let painted = crate::materials::painted(c, &id2)?;
+        let painted = painted.into_iter().map(|(role, hash)| (role.as_str().to_owned(), hash, None));
+        let maps: Vec<_> = painted.chain(maps).collect();
         Ok((look, maps))
     })
     .await?;

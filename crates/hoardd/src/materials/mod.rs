@@ -18,7 +18,8 @@
 //!
 //! A set of textures converted from Unreal packages is drawn as Unreal reads them: sRGB or not, its normal map DirectX
 //! style, and cut out or see-through where the Unreal materials using its color map are. Textures not named as a set are one
-//! when an Unreal material is wired to them (see [`unreal`]). A model exported from Unreal wears them, each slot drawn
+//! when an Unreal material is wired to them (see [`unreal`]). One that mixes its color from several textures gets maps
+//! painted for it (see [`paint`]). A model exported from Unreal wears them, each slot drawn
 //! the way the Unreal material in it draws them.
 //!
 //! A Wavefront material (`newmtl` in an OBJ's `.mtl`) with a color and no maps (as SketchUp exports them) is one too, a
@@ -30,15 +31,17 @@
 mod engines;
 mod models;
 mod names;
+mod paint;
 mod unreal;
 
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 
 use anyhow::Result;
-use hoard_core::{AssetKind, MaterialInfo, MaterialLook, MaterialMap, TagSource};
+use hoard_core::{AssetKind, MaterialInfo, MaterialLook, MaterialMap, PaintedMap, TagSource};
 use rusqlite::{Connection, OptionalExtension, params};
 use tokio::runtime::Handle;
 
+use crate::blobs::StoredBlob;
 use crate::sidecar::Sidecar;
 use crate::tagger::{self, TagSet};
 use crate::{AppState, db, links};
@@ -51,15 +54,21 @@ use models::{
 };
 pub(crate) use names::{ALL_ROLES, Role, parse_map};
 use names::{Candidate, Found, dir_of, find, role_of_word};
+pub(crate) use paint::painted;
 
 /// A material made from texture maps, as SQL over an asset `a`.
 pub(crate) const IS_MATERIAL: &str = "(a.ext = 'material' AND json_extract(a.meta, '$.material_maps') IS NOT NULL)";
 
+/// A map painted for a material.
+type PaintedBlob = (Role, StoredBlob);
+
 /// A material ready to write: its file and thumbnail are stored.
 struct Made {
     found: Found,
-    descriptor: crate::blobs::StoredBlob,
-    thumb: Option<crate::blobs::StoredBlob>,
+    descriptor: StoredBlob,
+    thumb: Option<StoredBlob>,
+    /// The maps painted for it, when they're new.
+    painted: Vec<PaintedBlob>,
     physical_size: Option<[f32; 2]>,
     displacement: Option<f32>,
 }
@@ -165,11 +174,17 @@ impl Made {
     /// The material's facts, as its asset's `meta`.
     fn meta(&self) -> serde_json::Value {
         let f = &self.found;
-        let roles: BTreeSet<&str> = f.maps.iter().map(|(_, r, _)| r.as_str()).collect();
+        let mut roles: BTreeSet<&str> = f.maps.iter().map(|(_, r, _)| r.as_str()).collect();
+        if f.coat.is_some() {
+            roles.extend([Role::BaseColor, Role::Orm].map(Role::as_str));
+        }
         let mut resolutions: Vec<&str> = f.maps.iter().filter_map(|(_, _, r)| r.as_deref()).collect();
         resolutions.sort_by_key(|r| std::cmp::Reverse(res_px(r)));
         resolutions.dedup();
         let mut meta = serde_json::json!({ "material_maps": f.maps.len(), "roles": roles, "resolutions": resolutions });
+        if f.coat.is_some() {
+            meta["painted"] = true.into();
+        }
         if let Some(look) = &f.look {
             meta["look"] = serde_json::to_value(look).unwrap_or_default();
         }
@@ -215,18 +230,24 @@ fn descriptor(
     if let Some(look) = &f.look {
         descriptor["look"] = serde_json::to_value(look).unwrap_or_default();
     }
+    if let Some(coat) = &f.coat {
+        descriptor["painted"] = coat.json(textures, dir);
+    }
     if let Some((_, source)) = f.sources.first() {
         descriptor["source"] = serde_json::json!(db::strip_dir(source, dir));
     }
     descriptor
 }
 
-/// The pack's `.material` assets by path: the ID, the descriptor's hash, whether it has a thumbnail, and whether Hoard
-/// made it.
+/// The pack's `.material` assets by path: the ID, the descriptor's hash, whether it has a thumbnail (and the maps painted for
+/// it, if it's to have any), and whether Hoard made it.
 fn existing_materials(conn: &Connection, pack_id: &str) -> Result<HashMap<String, (String, String, bool, bool)>> {
     let mut stmt = conn.prepare(&format!(
-        "SELECT a.path, a.id, a.blob_hash, a.thumb_hash IS NOT NULL, {IS_MATERIAL} FROM assets a WHERE a.pack_id = ?1
-           AND a.ext = 'material'"
+        "SELECT a.path, a.id, a.blob_hash,
+                a.thumb_hash IS NOT NULL AND (NOT COALESCE(json_extract(a.meta, '$.painted'), 0)
+                  OR EXISTS (SELECT 1 FROM derivatives d WHERE d.asset_id = a.id AND d.kind LIKE 'painted-%')),
+                {IS_MATERIAL}
+           FROM assets a WHERE a.pack_id = ?1 AND a.ext = 'material'"
     ))?;
     let rows = stmt.query_map([pack_id], |r| Ok((r.get(0)?, (r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?))))?;
     Ok(rows.collect::<rusqlite::Result<_>>()?)
@@ -281,8 +302,9 @@ fn find_materials(state: &AppState, rt: &Handle, conn: &mut Connection, pack_id:
             Some((_, old, true, true)) if *old == hash => {
                 made.push(Made {
                     found: f,
-                    descriptor: crate::blobs::StoredBlob { hash, size: bytes.len() as u64 },
+                    descriptor: StoredBlob { hash, size: bytes.len() as u64 },
                     thumb: None,
+                    painted: Vec::new(),
                     physical_size,
                     displacement,
                 });
@@ -291,17 +313,8 @@ fn find_materials(state: &AppState, rt: &Handle, conn: &mut Connection, pack_id:
             _ => {}
         }
         let descriptor = rt.block_on(state.blobs.put_bytes(bytes, AssetKind::Material))?;
-        let thumb = match render_thumb(state, rt, &textures, &f) {
-            Ok(Some(png)) => Some(rt.block_on(state.blobs.put_cache_bytes(png))?),
-            Ok(None) => None,
-            Err(e) => {
-                tracing::warn!(material = %f.path, error = %format!("{e:#}"), "no material thumbnail");
-                let at = crate::issues::At::file(pack_id, &f.path);
-                crate::issues::note(conn, crate::issues::MATERIAL_THUMB, at, &format!("{e:#}"));
-                None
-            }
-        };
-        made.push(Made { found: f, descriptor, thumb, physical_size, displacement });
+        let (thumb, painted) = draw(state, rt, conn, pack_id, &textures, &f)?;
+        made.push(Made { found: f, descriptor, thumb, painted, physical_size, displacement });
     }
 
     let now = db::now();
@@ -310,6 +323,7 @@ fn find_materials(state: &AppState, rt: &Handle, conn: &mut Connection, pack_id:
     let mut slices = db::Slices::new(conn, "materials::mod::find_materials");
     let mut kept = HashSet::new();
     let mut ids: HashMap<&str, String> = HashMap::new();
+    let mut repainted: HashSet<String> = HashSet::new();
     // Its statements are cached, as they run for each material and compiling the ones on the assets table costs more
     // than running them.
     for m in &made {
@@ -318,7 +332,7 @@ fn find_materials(state: &AppState, rt: &Handle, conn: &mut Connection, pack_id:
         let id = existing.get(&f.path).map_or_else(|| uuid::Uuid::now_v7().to_string(), |(id, ..)| id.clone());
         kept.insert(id.clone());
         ids.insert(&f.path, id.clone());
-        for b in [Some(&m.descriptor), m.thumb.as_ref()].into_iter().flatten() {
+        for b in [Some(&m.descriptor), m.thumb.as_ref()].into_iter().flatten().chain(m.painted.iter().map(|(_, b)| b)) {
             tx.prepare_cached(
                 "INSERT INTO blobs (hash, size, created_at) VALUES (?1, ?2, ?3) ON CONFLICT (hash) DO NOTHING",
             )?
@@ -354,6 +368,17 @@ fn find_materials(state: &AppState, rt: &Handle, conn: &mut Connection, pack_id:
             tx.prepare_cached("DELETE FROM derivatives WHERE asset_id = ?1 AND kind LIKE 'as:turntable-sphere.%'")?
                 .execute([&id])?;
         }
+        if !m.painted.is_empty() || f.coat.is_none() {
+            tx.prepare_cached("DELETE FROM derivatives WHERE asset_id = ?1 AND kind LIKE 'painted-%'")?
+                .execute([&id])?;
+        }
+        for (role, b) in &m.painted {
+            tx.prepare_cached(
+                "INSERT INTO derivatives (asset_id, kind, blob_hash, created_at) VALUES (?1, ?2, ?3, ?4)",
+            )?
+            .execute(params![id, paint::kind(*role), b.hash, now])?;
+            repainted.insert(id.clone());
+        }
         // A reviewed asset keeps the rule tags it was reviewed with.
         tx.prepare_cached(
             "DELETE FROM asset_tags WHERE asset_id = ?1 AND (source = 'meta' OR source = 'rule' AND NOT EXISTS
@@ -364,20 +389,7 @@ fn find_materials(state: &AppState, rt: &Handle, conn: &mut Connection, pack_id:
             db::upsert_tag(tx, &id, &s.tag, s.source, s.confidence)?;
         }
         db::reindex_asset(tx, &id)?;
-        tx.prepare_cached("DELETE FROM material_maps WHERE material_id = ?1")?.execute([&id])?;
-        tx.prepare_cached("DELETE FROM asset_links WHERE from_id = ?1 AND rel = 'texture'")?.execute([&id])?;
-        for (i, role, res) in &f.maps {
-            let t = &textures[*i].id;
-            tx.prepare_cached(
-                "INSERT INTO material_maps (material_id, texture_id, role, resolution) VALUES (?1, ?2, ?3, ?4)
-                 ON CONFLICT DO NOTHING",
-            )?
-            .execute(params![id, t, role.as_str(), res])?;
-            tx.prepare_cached(
-                "INSERT INTO asset_links (from_id, to_id, rel) VALUES (?1, ?2, 'texture') ON CONFLICT DO NOTHING",
-            )?
-            .execute(params![id, t])?;
-        }
+        link_textures(tx, &id, &textures, f)?;
         link_source(tx, &id, f)?;
     }
     // Materials whose maps are gone (or no longer form a set).
@@ -386,10 +398,73 @@ fn find_materials(state: &AppState, rt: &Handle, conn: &mut Connection, pack_id:
             slices.tx()?.execute("DELETE FROM assets WHERE id = ?1", [id])?;
         }
     }
-    tie_up(&mut slices, pack_id, &were_maps, &slotted, &ids)?;
+    tie_up(&mut slices, pack_id, &were_maps, &slotted, &ids, &repainted)?;
     slices.commit()?;
     links::assign_families(conn, pack_id)?;
     Ok(made.len())
+}
+
+/// A material's thumbnail and the maps painted for it, kept in the cache. One that can't be made is an issue.
+fn draw(
+    state: &AppState,
+    rt: &Handle,
+    conn: &Connection,
+    pack_id: &str,
+    textures: &[Texture],
+    f: &Found,
+) -> Result<(Option<StoredBlob>, Vec<PaintedBlob>)> {
+    let failed = |e: &anyhow::Error, what: &str| {
+        tracing::warn!(material = %f.path, error = %format!("{e:#}"), "{what}");
+        let at = crate::issues::At::file(pack_id, &f.path);
+        crate::issues::note(conn, crate::issues::MATERIAL_THUMB, at, &format!("{e:#}"));
+    };
+    let coat = match &f.coat {
+        Some(c) => c.paint(state, rt, textures).unwrap_or_else(|e| {
+            failed(&e, "material not painted");
+            Vec::new()
+        }),
+        None => Vec::new(),
+    };
+    let mut painted = Vec::new();
+    for (role, img) in &coat {
+        let mut png = std::io::Cursor::new(Vec::new());
+        img.write_to(&mut png, image::ImageFormat::Png)?;
+        painted.push((*role, rt.block_on(state.blobs.put_cache_bytes(png.into_inner()))?));
+    }
+    let thumb = match render_thumb(state, rt, textures, f, coat) {
+        Ok(png) => png.map(|png| rt.block_on(state.blobs.put_cache_bytes(png))).transpose()?,
+        Err(e) => {
+            failed(&e, "no material thumbnail");
+            None
+        }
+    };
+    Ok((thumb, painted))
+}
+
+/// A material's maps, by role, and the textures that come with it.
+fn link_textures(tx: &Connection, id: &str, textures: &[Texture], f: &Found) -> Result<()> {
+    tx.prepare_cached("DELETE FROM material_maps WHERE material_id = ?1")?.execute([id])?;
+    tx.prepare_cached("DELETE FROM asset_links WHERE from_id = ?1 AND rel = 'texture'")?.execute([id])?;
+    for (i, role, res) in &f.maps {
+        let t = &textures[*i].id;
+        tx.prepare_cached(
+            "INSERT INTO material_maps (material_id, texture_id, role, resolution) VALUES (?1, ?2, ?3, ?4)
+             ON CONFLICT DO NOTHING",
+        )?
+        .execute(params![id, t, role.as_str(), res])?;
+        tx.prepare_cached(
+            "INSERT INTO asset_links (from_id, to_id, rel) VALUES (?1, ?2, 'texture') ON CONFLICT DO NOTHING",
+        )?
+        .execute(params![id, t])?;
+    }
+    // What it's painted from comes with it too.
+    for i in f.coat.iter().flat_map(paint::Coat::textures) {
+        tx.prepare_cached(
+            "INSERT INTO asset_links (from_id, to_id, rel) VALUES (?1, ?2, 'texture') ON CONFLICT DO NOTHING",
+        )?
+        .execute(params![id, textures[i].id])?;
+    }
+    Ok(())
 }
 
 /// The pack's textures, by path.
@@ -457,13 +532,14 @@ fn tie_up(
     were_maps: &[(String, String)],
     slotted: &Slotted,
     ids: &HashMap<&str, String>,
+    repainted: &HashSet<String>,
 ) -> Result<()> {
     slices.turn()?;
     crate::naming::rename_maps(slices.tx()?, pack_id, were_maps)?;
     slices.turn()?;
     link_models(slices.tx()?, pack_id, slotted)?;
     slices.turn()?;
-    link_unreal_slots(slices, pack_id, slotted, ids)?;
+    link_unreal_slots(slices, pack_id, slotted, ids, repainted)?;
     slices.turn()?;
     mark_owned(slices.tx()?, pack_id)?;
     Ok(())
@@ -548,9 +624,16 @@ fn material_tags(tx: &Connection, textures: &[Texture], f: &Found) -> Result<Tag
     Ok(tags)
 }
 
-/// Shade a sphere from the maps (see [`reads_whole`]). None when there's nothing to shade it with.
-fn render_thumb(state: &AppState, rt: &Handle, textures: &[Texture], f: &Found) -> Result<Option<Vec<u8>>> {
-    sphere(state, rt, textures, f, crate::analyze::thumb_size())?
+/// Shade a sphere from the maps (see [`reads_whole`]), those `painted` for it first. None when there's nothing to shade it
+/// with.
+fn render_thumb(
+    state: &AppState,
+    rt: &Handle,
+    textures: &[Texture],
+    f: &Found,
+    painted: Vec<(Role, image::RgbaImage)>,
+) -> Result<Option<Vec<u8>>> {
+    sphere(state, rt, textures, f, painted, crate::analyze::thumb_size())?
         .map(|img| crate::analyze::thumb_bytes(&img, false))
         .transpose()
 }
@@ -561,11 +644,13 @@ fn sphere(
     rt: &Handle,
     textures: &[Texture],
     f: &Found,
+    painted: Vec<(Role, image::RgbaImage)>,
     size: u32,
 ) -> Result<Option<image::RgbaImage>> {
     use hoard_render::sphere::render_sphere;
     // The first map of each role that has a thumbnail (they're ordered largest first).
-    let mut by_role: HashMap<Role, image::RgbaImage> = HashMap::new();
+    let mut by_role: HashMap<Role, image::RgbaImage> =
+        painted.into_iter().map(|(role, img)| (role, as_read(img, role, None))).collect();
     for (i, role, _) in &f.maps {
         if by_role.contains_key(role) {
             continue;
@@ -735,6 +820,10 @@ fn info(conn: &Connection, id: &str) -> Result<Option<MaterialInfo>> {
         path,
         has_thumb,
         maps,
+        painted: painted(conn, id)?
+            .into_iter()
+            .map(|(role, hash)| PaintedMap { role: role.as_str().to_owned(), rev: hash.chars().take(12).collect() })
+            .collect(),
         physical_size,
         displacement,
         look,
@@ -800,6 +889,7 @@ pub(crate) fn detect_logged(state: &AppState, rt: &Handle, conn: &mut Connection
 /// Run detection over one pack, as the `materials` job does.
 pub(crate) fn run_job(state: &AppState, rt: &Handle, pack_id: &str) -> Result<()> {
     let mut conn = state.pool.get()?;
+    crate::extract::read_unreal_settings(state, rt, &conn, pack_id)?;
     let n = detect_pack(state, rt, &mut conn, pack_id)?;
     tracing::info!(pack = pack_id, materials = n, "materials found");
     Ok(())
@@ -880,6 +970,7 @@ mod tests {
                 key: String::new(),
                 maps: Vec::new(),
                 look: None,
+                coat: None,
                 sources: Vec::new(),
             })
             .collect();

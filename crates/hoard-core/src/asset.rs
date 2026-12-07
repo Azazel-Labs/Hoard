@@ -271,6 +271,10 @@ pub struct MaterialInfo {
     pub has_thumb: bool,
     /// By role (color first), each role's largest first.
     pub maps: Vec<MaterialMap>,
+    /// Maps Hoard painted for it, used before its own: an Unreal material can mix its color from several textures, each where
+    /// a mask says. Each is at `GET /api/assets/{id}/derivative/painted-{role}`, a PNG.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub painted: Vec<PaintedMap>,
     /// How much ground one repeat of a tiling material covers, width and height in meters, when the store says
     /// (a Megascans surface's `<id>.json`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -337,6 +341,15 @@ pub struct MaterialLook {
     pub uv_scale: Option<[f32; 2]>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub uv_offset: Option<[f32; 2]>,
+}
+
+/// A map painted for a material.
+#[derive(Debug, Clone, Serialize, Deserialize, schemars::JsonSchema)]
+pub struct PaintedMap {
+    /// `base_color` (sRGB, with what it's cut out by in alpha) or `orm` (occlusion, roughness, metalness in R, G, B).
+    pub role: String,
+    /// Changes when it's painted again.
+    pub rev: String,
 }
 
 /// One texture of a material and what it's for.

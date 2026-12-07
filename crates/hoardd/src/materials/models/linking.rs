@@ -142,12 +142,13 @@ pub(in crate::materials) fn unreal_slots(conn: &Connection, pack_id: &str, wears
 
 /// Put what [`unreal_slots`] found on the models: each is linked to the materials it wears, `material_slots` in its meta
 /// says which slot wears which (`ids` has each material's, by path), as for Unity's, and `slot_looks` how. A model
-/// whose slots changed is drawn again, whoever drew it last: a browser drew it without them too.
+/// whose slots changed, or wear a material in `repainted`, is drawn again, whoever drew it last: a browser drew it without them too.
 pub(in crate::materials) fn link_unreal_slots(
     slices: &mut db::Slices<'_>,
     pack_id: &str,
     slotted: &Slotted,
     ids: &HashMap<&str, String>,
+    repainted: &HashSet<String>,
 ) -> Result<()> {
     let worn: HashMap<String, (serde_json::Value, serde_json::Value)> = slices
         .tx()?
@@ -199,8 +200,9 @@ pub(in crate::materials) fn link_unreal_slots(
             )?
             .execute(params![model, id])?;
         }
+        let fresh = wears.values().filter_map(serde_json::Value::as_str).any(|id| repainted.contains(id));
         let now = (serde_json::Value::Object(wears), serde_json::Value::Object(looks));
-        if worn.get(model) == Some(&now) {
+        if worn.get(model) == Some(&now) && !fresh {
             continue;
         }
         redraw(tx, model)?;

@@ -1543,4 +1543,17 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
        FROM packs p WHERE p.status = 'ready' AND p.archived_at IS NULL
          AND EXISTS (SELECT 1 FROM assets a WHERE a.pack_id = p.id AND a.kind = 'audio' AND a.category LIKE 'music%')
          AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.pack_id = p.id AND j.kind = 'songs' AND j.status = 'queued');",
+    // 130: Unreal materials made of layers (the UE4 mannequin's) are read, with the functions their layers come from and the
+    // switches their instances set, and the models wearing them are drawn in their colors. Materials that couldn't be followed
+    // all the way are read again in the background, from the packages still kept.
+    "UPDATE asset_origin SET material = NULL
+       WHERE class = 'Material' AND blob_hash IS NOT NULL AND (material IN ('false', '{}') OR material LIKE '%\"other\"%');
+     INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
+       SELECT 'materials', p.id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
+              strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+       FROM packs p WHERE p.status = 'ready' AND p.archived_at IS NULL
+         AND EXISTS (SELECT 1 FROM assets a JOIN asset_origin o ON o.asset_id = a.id WHERE a.pack_id = p.id
+                      AND o.class IN ('Material', 'MaterialInstanceConstant') AND o.material IS NULL)
+         AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind IN ('materials', 'retag') AND j.pack_id = p.id
+                           AND j.status = 'queued');",
 ];

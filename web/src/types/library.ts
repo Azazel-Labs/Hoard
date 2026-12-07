@@ -160,6 +160,9 @@ export interface MaterialInfo {
   has_thumb: boolean
   /** By role (color first), each role's largest first. */
   maps: MaterialMap[]
+  /** Maps painted for it, used before its own: an Unreal material can mix its color from several textures. `rev` changes when
+   *  one is painted again. */
+  painted?: { role: MapRole; rev: string }[]
   /** How much ground one repeat of a tiling material covers, [width, height] in meters, when the store says. */
   physical_size?: [number, number]
   /** How far its height map reaches, in meters, when the store says. */
@@ -216,6 +219,8 @@ export interface MaterialMap {
   size: number
   /** Whether the engine it came from reads its values as sRGB, when known; else color and emissive maps are. */
   srgb?: boolean
+  /** Where its pixels are, when it isn't a texture of the pack's but painted for the material (see `pickMaps`). */
+  url?: string
 }
 
 export interface Swatch { hex: string; share: number }

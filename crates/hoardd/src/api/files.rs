@@ -265,6 +265,7 @@ pub(super) async fn asset_derivative(
         "source" => source_ext.unwrap_or_else(|| "bin".to_owned()),
         "preview" => "mp3".to_owned(),
         "sheet" => "json".to_owned(),
+        k if k.starts_with("painted-") => "png".to_owned(),
         _ => "bin".to_owned(),
     };
     let mime = match ext.as_str() {

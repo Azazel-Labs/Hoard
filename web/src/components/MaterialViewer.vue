@@ -61,7 +61,7 @@ let stage: MaterialStage | null = null
 const roles = computed(() => {
   const seen = new Set<MapRole>()
   const out: { role: MapRole; used: boolean }[] = []
-  for (const m of props.material.maps) {
+  for (const m of [...(props.material.painted ?? []), ...props.material.maps]) {
     if (seen.has(m.role)) continue
     seen.add(m.role)
     out.push({ role: m.role, used: !UNUSED_ROLES.has(m.role) })

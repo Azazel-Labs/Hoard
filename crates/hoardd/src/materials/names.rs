@@ -5,6 +5,7 @@ use std::collections::{BTreeMap, BTreeSet, HashSet};
 
 use hoard_core::MaterialLook;
 
+use super::paint::Coat;
 use crate::db;
 use crate::tagger;
 
@@ -377,6 +378,8 @@ pub(crate) struct Found {
     pub(crate) maps: Vec<(usize, Role, Option<String>)>,
     /// How an engine's material says to draw the maps.
     pub(crate) look: Option<MaterialLook>,
+    /// The maps to paint for it, when it mixes its color from several textures.
+    pub(crate) coat: Option<Coat>,
     /// The engine's materials it was read from (a Unity `.mat`, or the `.mtl` files defining it): asset id and path.
     pub(crate) sources: Vec<(String, String)>,
 }
@@ -476,7 +479,7 @@ pub(crate) fn find(textures: &[Candidate<'_>]) -> Vec<Found> {
             .collect();
         maps.sort_by(|a, b| a.1.cmp(&b.1).then(b.3.cmp(&a.3)).then(textures[a.0].path.cmp(textures[b.0].path)));
         let maps = maps.into_iter().map(|(i, r, res, _)| (i, r, res)).collect();
-        out.push(Found { path, name, key, maps, look: None, sources: Vec::new() });
+        out.push(Found { path, name, key, maps, look: None, coat: None, sources: Vec::new() });
     }
     out
 }

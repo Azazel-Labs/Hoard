@@ -6,6 +6,8 @@
 //! exactly and can't desynchronize the stream. Covers the UE4 tag layout, UE 5.0-5.3 additions (property
 //! extensions) and UE 5.4+ complete type names.
 
+use std::collections::BTreeMap;
+
 use anyhow::{Context, Result, bail, ensure};
 use serde_json::{Map, Value, json};
 
@@ -352,6 +354,10 @@ fn read_text(r: &mut Reader<'_>) -> Result<Value> {
 const CORE_OBJECT: [u8; 16] = crate::convert::guid(0x375E_C13C, 0x06E4_48FB, 0xB500_84F0, 0x262A_717E);
 /// Core object version from which links between a material's nodes have their own layout.
 const MATERIAL_INPUT_NATIVE_SERIALIZE: i32 = 1;
+/// `FFrameworkObjectVersion` GUID (CFFC743F-43B0-4480-9391-14DF171D2073), and its version from which a link's name is in the
+/// package's name table.
+const FRAMEWORK_OBJECT: [u8; 16] = crate::convert::guid(0xCFFC_743F, 0x43B0_4480, 0x9391_14DF, 0x171D_2073);
+const PINS_STORE_FNAME: i32 = 31;
 
 /// Structs linking a material's node, or one of the material's own inputs, to the node that feeds it.
 fn is_link(name: &str) -> bool {
@@ -362,6 +368,7 @@ fn is_link(name: &str) -> bool {
             | "ScalarMaterialInput"
             | "VectorMaterialInput"
             | "Vector2MaterialInput"
+            | "MaterialAttributesInput"
     )
 }
 
@@ -370,7 +377,12 @@ fn is_link(name: &str) -> bool {
 fn read_link(r: &mut Reader<'_>, ctx: &Ctx<'_>, name: &str) -> Result<Value> {
     let node = r.i32()?;
     let output = r.i32()?;
-    fname(r, ctx)?; // input name
+    // Input name. A package only says which version it has if something in it depends on it, as links do from then on.
+    if ctx.pkg.custom_version(FRAMEWORK_OBJECT).is_none_or(|v| v < PINS_STORE_FNAME) {
+        r.fstring()?;
+    } else {
+        fname(r, ctx)?;
+    }
     let masked = r.i32()? != 0;
     let mut mask = String::new();
     for c in ['r', 'g', 'b', 'a'] {
@@ -382,7 +394,7 @@ fn read_link(r: &mut Reader<'_>, ctx: &Ctx<'_>, name: &str) -> Result<Value> {
     if masked {
         v["mask"] = json!(mask);
     }
-    if name != "ExpressionInput" {
+    if !matches!(name, "ExpressionInput" | "MaterialAttributesInput") {
         let constant = r.i32()? != 0;
         let value = match name {
             "ColorMaterialInput" => read_struct(r, ctx, "Color", usize::MAX, 0)?,
@@ -395,6 +407,38 @@ fn read_link(r: &mut Reader<'_>, ctx: &Ctx<'_>, name: &str) -> Result<Value> {
         }
     }
     Ok(v)
+}
+
+/// The static switches a material instance sets, from before they were properties (`FStaticParameterSet::SerializeLegacy`):
+/// they follow those, from `at`. A parameter was first just its name, then also which layer it's in.
+pub(crate) fn legacy_switches(
+    data: &[u8],
+    pkg: &Package,
+    export: &Export,
+    at: usize,
+) -> Result<BTreeMap<String, bool>> {
+    let end = usize::try_from(export.serial_offset + export.serial_size)?;
+    let data = data.get(..end).context("export runs past the end of the file")?;
+    let read = |layered: bool| {
+        let mut r = Reader::at(data, at)?;
+        ensure!(r.i32()? == 0, "an object GUID isn't expected");
+        let mut out = BTreeMap::new();
+        for _ in 0..r.count(1024)? {
+            let name = fname(&mut r, &Ctx { pkg })?;
+            if layered {
+                r.u8()?;
+                r.i32()?;
+            }
+            let (value, set) = (r.i32()?, r.i32()?);
+            ensure!((0..=1).contains(&value) && (0..=1).contains(&set), "not a switch");
+            r.guid()?;
+            if set == 1 {
+                out.insert(name, value == 1);
+            }
+        }
+        Ok(out)
+    };
+    read(false).or_else(|_: anyhow::Error| read(true))
 }
 
 /// Structs with their own binary layout instead of tagged properties.

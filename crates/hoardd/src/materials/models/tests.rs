@@ -184,7 +184,7 @@ fn unreal_materials_go_in_the_slots_named_for_them() {
     let put = |c: &mut Connection, wears: &[Wear]| {
         let slotted = unreal_slots(c, "p", wears).unwrap();
         let mut slices = db::Slices::new(c, "materials::models::tests");
-        link_unreal_slots(&mut slices, "p", &slotted, &ids).unwrap();
+        link_unreal_slots(&mut slices, "p", &slotted, &ids, &HashSet::new()).unwrap();
         slices.commit().unwrap();
     };
     let wears = [wear("leaf", Some(0.3)), wear("bark", None), wear("rock", None)];

@@ -38,7 +38,7 @@ operation tools are built from, so it can't fall behind them.
 | GET | `/api/assets/{id}/front` | a model's flat front view alone (WebP, nothing behind it), from the side set as its front |
 | GET | `/api/assets/{id}/turntable` | a model turning once about its up axis, or a material's sphere (WebP: 24 square frames, 6 to a row), for spinning its tile without a 3D viewer |
 | GET | `/api/assets/{id}/original` | the file as it came in, when it was converted on ingest |
-| GET | `/api/assets/{id}/derivative/{kind}` | `glb`, `views`, or `source` (a recovered WAV/PNG) |
+| GET | `/api/assets/{id}/derivative/{kind}` | `glb`, `views`, `source` (a recovered WAV/PNG), or a map painted for a material that mixes several textures: `painted-base_color`, `painted-orm` |
 | GET | `/api/assets/{id}/as/{format}` | download converted (`?max=` size, `?wait=` seconds); `/status` to follow a slow one |
 | GET | `/api/assets/{id}/bundle.zip` | the asset and everything it needs (`?animations=1`) |
 | POST 🔒 | `/api/assets/{id}/replace?ext=` | swap in a new file (body is the file) |

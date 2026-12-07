@@ -67,6 +67,7 @@ pub(super) fn unity_materials(
             key,
             maps,
             look: Some(look).filter(|l| *l != MaterialLook::default()),
+            coat: None,
             sources: vec![(id, path.clone())],
         });
     }
@@ -108,6 +109,7 @@ pub(super) fn mtl_materials(state: &AppState, rt: &Handle, conn: &Connection, pa
                 key: words(&base).join("_"),
                 maps: Vec::new(),
                 look,
+                coat: None,
                 sources: vec![(id.clone(), path.clone())],
             });
         }
@@ -159,6 +161,7 @@ pub(super) fn draw_mtls(
                     })
                     .collect(),
                 look: Some(m.look),
+                coat: None,
                 sources: Vec::new(),
             })
             .collect();
@@ -173,7 +176,7 @@ pub(super) fn draw_mtls(
         let mut sheet = image::RgbaImage::new(size, size);
         let top = (size - rows * cell) / 2;
         for (n, f) in found.iter().enumerate() {
-            let Some(img) = sphere(state, rt, textures, f, cell)? else { continue };
+            let Some(img) = sphere(state, rt, textures, f, Vec::new(), cell)? else { continue };
             let (c, r) = (n as u32 % cols, n as u32 / cols);
             // A last row that's short is centered.
             let in_row = if r + 1 == rows { found.len() as u32 - r * cols } else { cols };

@@ -14,10 +14,9 @@ use std::path::Path;
 use anyhow::{Context, Result};
 use hoard_core::{AssetKind, AssetOrigin, PendingPackage, UnrealPackStatus, UnrealStatus};
 use hoard_unreal::convert::{self, Outcome, TextureSettings};
-use hoard_unreal::graph::Inputs;
 use rusqlite::{Connection, OptionalExtension, Transaction, params};
 use serde::{Deserialize, Serialize};
-use serde_json::json;
+use serde_json::{Value, json};
 
 use crate::blobs::StoredBlob;
 use crate::config::UnrealConvert;
@@ -102,8 +101,8 @@ pub(crate) struct Origin {
     pub(crate) converter: String,
     /// How Unreal reads a texture's pixels.
     pub(crate) texture: Option<TextureSettings>,
-    /// What an Unreal material's inputs are fed.
-    pub(crate) material: Option<Inputs>,
+    /// What an Unreal material's inputs are fed, or the switches an instance of one sets (see [`wiring`]).
+    pub(crate) material: Option<Value>,
 }
 
 /// What [`Origin::converter`] says for a file made by `hoard-unreal` the way `how` says.
@@ -156,7 +155,7 @@ pub(crate) fn replace_asset(
         origin.converter.clone()
     };
     let texture = origin.texture.map(|t| json!(t).to_string());
-    let material = origin.material.as_ref().map(|m| json!(m).to_string());
+    let material = origin.material.as_ref().map(Value::to_string);
     // A second conversion adds to the record of the first rather than replacing it.
     let record = |target_id: &str| -> rusqlite::Result<usize> {
         tx.execute(
@@ -307,7 +306,7 @@ fn convert_file(local: &Path) -> (Outcome, Origin) {
         notes: Vec::new(),
         converter: String::new(),
         texture: convert::texture_settings(&data, &pkg),
-        material: hoard_unreal::graph::material_inputs(&data, &pkg),
+        material: wiring(&data, &pkg),
     };
     (convert::convert(&data, &pkg), origin)
 }
@@ -581,6 +580,13 @@ pub(crate) struct OriginFacts {
     pub(crate) texture: Option<TextureSettings>,
 }
 
+/// What's kept of how a material's package is wired: what feeds each of a `Material`'s inputs
+/// ([`hoard_unreal::graph::Inputs`]), or the switches a `MaterialInstanceConstant` sets, by name.
+fn wiring(data: &[u8], pkg: &hoard_unreal::Package) -> Option<Value> {
+    use hoard_unreal::graph::{instance_switches, material_inputs};
+    material_inputs(data, pkg).map(|i| json!(i)).or_else(|| instance_switches(data, pkg).map(|s| json!(s)))
+}
+
 /// Read the settings of the pack's textures and the wiring of its materials, where they were converted before Hoard kept
 /// those, or by Unreal Editor, from the packages they came from, where those are kept. One that can't be read is marked
 /// so, and not read again.
@@ -592,10 +598,11 @@ pub(crate) fn read_unreal_settings(
 ) -> Result<()> {
     let todo: Vec<(String, String, bool)> = conn
         .prepare(
-            "SELECT o.asset_id, o.blob_hash, o.class = 'Material' FROM asset_origin o JOIN assets a ON a.id = o.asset_id
+            "SELECT o.asset_id, o.blob_hash, o.class <> 'Texture2D' FROM asset_origin o JOIN assets a ON a.id = o.asset_id
                JOIN blobs b ON b.hash = o.blob_hash
               WHERE a.pack_id = ?1 AND o.ext = 'uasset' AND b.size <= ?2
-                AND (o.class = 'Texture2D' AND o.texture IS NULL OR o.class = 'Material' AND o.material IS NULL)",
+                AND (o.class = 'Texture2D' AND o.texture IS NULL
+                     OR o.class IN ('Material', 'MaterialInstanceConstant') AND o.material IS NULL)",
         )?
         .query_map(params![pack_id, MAX_READ as i64], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)))?
         .collect::<rusqlite::Result<_>>()?;
@@ -610,8 +617,8 @@ pub(crate) fn read_unreal_settings(
         };
         let pkg = hoard_unreal::parse(&data).ok();
         let (sql, read) = if material {
-            let inputs = pkg.and_then(|pkg| hoard_unreal::graph::material_inputs(&data, &pkg));
-            ("UPDATE asset_origin SET material = ?2 WHERE asset_id = ?1", inputs.map_or(json!(false), |i| json!(i)))
+            let read = pkg.and_then(|pkg| wiring(&data, &pkg)).unwrap_or(json!(false));
+            ("UPDATE asset_origin SET material = ?2 WHERE asset_id = ?1", read)
         } else {
             let settings = pkg.and_then(|pkg| convert::texture_settings(&data, &pkg));
             ("UPDATE asset_origin SET texture = ?2 WHERE asset_id = ?1", settings.map_or(json!({}), |s| json!(s)))

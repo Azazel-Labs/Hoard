@@ -42,6 +42,7 @@ const BROWSER = new Set(['png', 'jpg', 'jpeg', 'webp', 'gif', 'bmp', 'avif'])
 /** Where a map's pixels come from at about `max` pixels across: the file itself when the browser reads it and it's
  *  no bigger, else a copy the server scales (or converts to PNG) and caches. */
 export function mapUrl(m: MaterialMap, packId: string, max: number): string {
+  if (m.url) return m.url
   const ext = m.ext.toLowerCase()
   const px = mapPx(m)
   if (BROWSER.has(ext) && px && px <= max) return packFileUrl(packId, m.path)

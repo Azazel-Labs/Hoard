@@ -1261,6 +1261,36 @@ fn unreal_materials_are_read_again_for_their_wiring() {
     assert_eq!(jobs, [r#"p1 ["leaf"]"#, "p2 -"]);
 }
 
+/// Unreal materials that couldn't be followed are read again; those that could keep what was read.
+#[test]
+fn layered_unreal_materials_are_read_again() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut conn = baseline_db(dir.path());
+    let step = MIGRATIONS.iter().position(|m| m.contains("material IN ('false', '{}')")).unwrap();
+    migrate(&mut conn, &dir.path().join("backups"), &MIGRATIONS[..step]).unwrap();
+    conn.execute_batch(
+        r#"INSERT INTO packs (id, name, status, created_at) VALUES ('p2', 'Plain', 'ready', 'x');
+         INSERT INTO blobs (hash, size, created_at) VALUES ('h', 1, 'x');
+         INSERT INTO assets (id, pack_id, blob_hash, path, name, ext, kind, created_at, updated_at)
+           SELECT value, iif(value = 'plain', 'p2', 'p1'), 'h', value, value, 'json', 'material', 'x', 'x'
+             FROM json_each('["body", "part", "gone", "plain"]');
+         INSERT INTO asset_origin (asset_id, path, ext, blob_hash, class, method, converted_at, material) VALUES
+           ('body', 'a', 'uasset', 'h', 'Material', 'native', 'x', 'false'),
+           ('part', 'b', 'uasset', 'h', 'Material', 'native', 'x', '{"BaseColor":"other"}'),
+           ('gone', 'c', 'uasset', NULL, 'Material', 'native', 'x', '{"BaseColor":"other"}'),
+           ('plain', 'd', 'uasset', 'h', 'Material', 'native', 'x', '{"Metallic":{"value":[1,1,1,1]}}');
+         DELETE FROM jobs;"#,
+    )
+    .unwrap();
+    migrate(&mut conn, &dir.path().join("backups"), &MIGRATIONS[..=step]).unwrap();
+    let all = |sql: &str| -> String { conn.query_row(sql, [], |r| r.get(0)).unwrap() };
+    assert_eq!(
+        all("SELECT group_concat(asset_id ORDER BY asset_id) FROM asset_origin WHERE material IS NULL"),
+        "body,part"
+    );
+    assert_eq!(all("SELECT group_concat(kind || ' ' || pack_id) FROM jobs"), "materials p1");
+}
+
 /// Packs with models exported from Unreal look for their materials again, unless about to.
 #[test]
 fn unreal_models_look_for_their_materials() {

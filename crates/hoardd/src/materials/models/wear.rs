@@ -61,7 +61,8 @@ pub(crate) fn outfit(conn: &Connection, id: &str) -> Result<Option<Outfit>> {
     let mut slots = BTreeMap::new();
     for (slot, look) in looks {
         let Some(material) = materials.get(&slot) else { continue };
-        let mut maps: Vec<Map> = Vec::new();
+        let painted = crate::materials::painted(conn, material)?;
+        let mut maps: Vec<Map> = painted.into_iter().map(|(role, hash)| Map { role, hash, srgb: None }).collect();
         let mut rows = stmt.query([material])?;
         while let Some(r) = rows.next()? {
             let Some(role) = Role::parse(&r.get::<_, String>(0)?) else { continue };

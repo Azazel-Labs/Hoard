@@ -3,16 +3,19 @@
 use std::collections::{BTreeMap, HashMap, HashSet};
 
 use anyhow::Result;
+use hoard_core::MaterialLook;
 use rusqlite::{Connection, params};
 
+use crate::db;
 use crate::materials::IS_MATERIAL;
 use crate::materials::names::{dir_key, dir_of, stem_of, words};
+use crate::materials::unreal::Wear;
 
 /// Link the pack's models to the materials made for them: an OBJ to the swatches its `.mtl` defines, and by name,
 /// `Barrel.fbx` or `vlkhcbxia_LOD0.fbx` in the material's folder (or above it) to the `Barrel` or `vlkhcbxia`
 /// material. A model that links to a material's maps shows the material already; naming is for the models that name
-/// no textures.
-pub(in crate::materials) fn link_models(tx: &Connection, pack_id: &str) -> Result<()> {
+/// no textures, and whose slots `unreal` has nothing for.
+pub(in crate::materials) fn link_models(tx: &Connection, pack_id: &str, unreal: &Slotted) -> Result<()> {
     tx.execute(
         &format!(
             "DELETE FROM asset_links WHERE rel = 'material'
@@ -63,7 +66,7 @@ pub(in crate::materials) fn link_models(tx: &Connection, pack_id: &str) -> Resul
     let keyed: Vec<(Vec<String>, String)> =
         materials.iter().map(|(_, path, ..)| (words(stem_of(path)), dir_key(dir_of(path)))).collect();
     for (model_id, model_path) in &models {
-        if stem_of(model_path).contains('@') {
+        if stem_of(model_path).contains('@') || unreal.contains_key(model_id) {
             continue;
         }
         let model_words = words(stem_of(model_path));
@@ -88,23 +91,155 @@ pub(in crate::materials) fn link_models(tx: &Connection, pack_id: &str) -> Resul
     Ok(())
 }
 
+/// For each model (by id) exported from Unreal, the set (by path) each of its slots wears, and how it's drawn.
+pub(in crate::materials) type Slotted = BTreeMap<String, BTreeMap<String, (String, MaterialLook)>>;
+
+/// What the slots of the pack's models wear, by the converted Unreal materials in them. Unreal names an FBX's materials
+/// after its own (`MI_Rock`) and their textures after the files they were once imported from, which the pack doesn't
+/// have. So each slot is matched to the material of that name among the ones the model's package uses, which it's
+/// linked to, and takes the set that material draws with.
+pub(in crate::materials) fn unreal_slots(conn: &Connection, pack_id: &str, wears: &[Wear]) -> Result<Slotted> {
+    let mut out = Slotted::new();
+    if wears.is_empty() {
+        return Ok(out);
+    }
+    let by_material: HashMap<&str, &Wear> = wears.iter().map(|w| (w.material.as_str(), w)).collect();
+    let mut models: BTreeMap<String, (String, HashMap<String, &Wear>)> = BTreeMap::new();
+    let mut stmt = conn.prepare(
+        "SELECT a.id, json_extract(a.meta, '$.material_names'), l.to_id, o.path FROM assets a
+           JOIN asset_links l ON l.from_id = a.id AND l.rel = 'material'
+           JOIN asset_origin o ON o.asset_id = l.to_id
+          WHERE a.pack_id = ?1 AND a.kind = 'model' AND json_array_length(a.meta, '$.material_names') > 0
+          ORDER BY o.path",
+    )?;
+    let mut rows = stmt.query([pack_id])?;
+    while let Some(r) = rows.next()? {
+        let Some(wear) = by_material.get(r.get::<_, String>(2)?.as_str()) else { continue };
+        let (_, has) = models.entry(r.get(0)?).or_insert((r.get(1)?, HashMap::new()));
+        has.entry(stem_of(&r.get::<_, String>(3)?).to_lowercase()).or_insert(wear);
+    }
+    for (model, (names, has)) in models {
+        let names: Vec<String> = serde_json::from_str(&names).unwrap_or_default();
+        let slots: BTreeMap<String, (String, MaterialLook)> = names
+            .into_iter()
+            .filter_map(|name| {
+                let key = name.to_lowercase();
+                // A material in several slots is numbered from the second on: `MI_Leaves`, `MI_Leaves_2`.
+                let numbered = || {
+                    let (base, n) = key.rsplit_once('_')?;
+                    has.get(base).filter(|_| !n.is_empty() && n.bytes().all(|b| b.is_ascii_digit()))
+                };
+                let wear = has.get(&key).or_else(numbered)?;
+                Some((name, (wear.set.clone(), wear.look.clone())))
+            })
+            .collect();
+        if !slots.is_empty() {
+            out.insert(model, slots);
+        }
+    }
+    Ok(out)
+}
+
+/// Put what [`unreal_slots`] found on the models: each is linked to the materials it wears, `material_slots` in its meta
+/// says which slot wears which (`ids` has each material's, by path), as for Unity's, and `slot_looks` how. A model
+/// whose slots changed is drawn again, whoever drew it last: a browser drew it without them too.
+pub(in crate::materials) fn link_unreal_slots(
+    slices: &mut db::Slices<'_>,
+    pack_id: &str,
+    slotted: &Slotted,
+    ids: &HashMap<&str, String>,
+) -> Result<()> {
+    let worn: HashMap<String, (serde_json::Value, serde_json::Value)> = slices
+        .tx()?
+        .prepare(
+            "SELECT id, json_extract(meta, '$.material_slots'), json_extract(meta, '$.slot_looks') FROM assets
+              WHERE pack_id = ?1 AND kind = 'model' AND json_type(meta, '$.slot_looks') IS NOT NULL",
+        )?
+        .query_map([pack_id], |r| {
+            let json = |s: Option<String>| s.and_then(|s| serde_json::from_str(&s).ok()).unwrap_or_default();
+            Ok((r.get(0)?, (json(r.get(1)?), json(r.get(2)?))))
+        })?
+        .collect::<rusqlite::Result<_>>()?;
+    let redraw = |tx: &Connection, model: &str| -> Result<()> {
+        // Dressed ones are undressed first, in case it wears nothing now (see `dress_models`).
+        tx.prepare_cached(
+            "UPDATE assets SET meta = json_set(json_remove(meta, '$.thumb_dressed'), '$.redress', 1)
+              WHERE id = ?1 AND json_type(meta, '$.thumb_dressed') IS NOT NULL",
+        )?
+        .execute([model])?;
+        tx.prepare_cached(
+            "UPDATE assets SET thumb_source = NULL WHERE id = ?1 AND thumb_source IN ('browser', 'browser-partial')",
+        )?
+        .execute([model])?;
+        // Its turntable, front view and measured strip are drawn when next asked for.
+        tx.prepare_cached(
+            "DELETE FROM derivatives WHERE asset_id = ?1
+               AND (kind LIKE 'as:turntable.%' OR kind LIKE 'as:front.%' OR kind LIKE 'as:measured.%')",
+        )?
+        .execute([model])?;
+        Ok(())
+    };
+    let mut dressed = HashSet::new();
+    for (model, slots) in slotted {
+        let mut wears = serde_json::Map::new();
+        let mut looks = serde_json::Map::new();
+        for (slot, (set, look)) in slots {
+            let Some(id) = ids.get(set.as_str()) else { continue };
+            wears.insert(slot.clone(), id.as_str().into());
+            looks.insert(slot.clone(), serde_json::to_value(look)?);
+        }
+        if wears.is_empty() {
+            continue;
+        }
+        dressed.insert(model);
+        let tx = slices.tx()?;
+        for id in wears.values().filter_map(serde_json::Value::as_str) {
+            tx.prepare_cached(
+                "INSERT INTO asset_links (from_id, to_id, rel) VALUES (?1, ?2, 'material') ON CONFLICT DO NOTHING",
+            )?
+            .execute(params![model, id])?;
+        }
+        let now = (serde_json::Value::Object(wears), serde_json::Value::Object(looks));
+        if worn.get(model) == Some(&now) {
+            continue;
+        }
+        redraw(tx, model)?;
+        tx.prepare_cached(
+            "UPDATE assets SET meta = json_set(meta, '$.material_slots', json(?2), '$.slot_looks', json(?3))
+              WHERE id = ?1",
+        )?
+        .execute(params![model, now.0.to_string(), now.1.to_string()])?;
+    }
+    for model in worn.keys().filter(|m| !dressed.contains(m)) {
+        let tx = slices.tx()?;
+        redraw(tx, model)?;
+        tx.prepare_cached(
+            "UPDATE assets SET meta = json_remove(meta, '$.material_slots', '$.slot_looks') WHERE id = ?1",
+        )?
+        .execute([model])?;
+    }
+    Ok(())
+}
+
 /// Unity puts a `.mat` in each of a model's material slots: the one its importer's `.meta` names for the slot
 /// (`unity_remaps`), or else one named after the slot (or after the model and the slot, `Crate-Paint`) within the
 /// model's reach (see [`slot_reach`]), the nearest to the model where several are. Each model wearing them is linked
 /// to them, and `material_slots` in its meta says which slot wears which (by material id), for drawing it. Returns
-/// the models that wear any.
+/// the models that wear any. Models exported from Unreal (with `slot_looks`) are left to [`link_unreal_slots`].
 pub(super) fn link_unity_slots(tx: &Connection, pack_id: &str) -> Result<HashSet<String>> {
     let worn: HashMap<String, serde_json::Value> = tx
         .prepare(
             "SELECT id, json_extract(meta, '$.material_slots') FROM assets
-              WHERE pack_id = ?1 AND kind = 'model' AND json_extract(meta, '$.material_slots') IS NOT NULL",
+              WHERE pack_id = ?1 AND kind = 'model' AND json_extract(meta, '$.material_slots') IS NOT NULL
+                AND json_type(meta, '$.slot_looks') IS NULL",
         )?
         .query_map([pack_id], |r| Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?)))?
         .filter_map(|r| r.map(|(id, s)| serde_json::from_str(&s).ok().map(|v| (id, v))).transpose())
         .collect::<rusqlite::Result<_>>()?;
     tx.execute(
         "UPDATE assets SET meta = json_remove(meta, '$.material_slots')
-          WHERE pack_id = ?1 AND kind = 'model' AND json_extract(meta, '$.material_slots') IS NOT NULL",
+          WHERE pack_id = ?1 AND kind = 'model' AND json_extract(meta, '$.material_slots') IS NOT NULL
+            AND json_type(meta, '$.slot_looks') IS NULL",
         [pack_id],
     )?;
     let unity: Vec<(String, String)> = tx
@@ -141,7 +276,8 @@ pub(super) fn link_unity_slots(tx: &Connection, pack_id: &str) -> Result<HashSet
     let models: Vec<(String, String, String)> = tx
         .prepare(
             "SELECT id, path, json_extract(meta, '$.material_names') FROM assets
-              WHERE pack_id = ?1 AND kind = 'model' AND json_array_length(meta, '$.material_names') > 0",
+              WHERE pack_id = ?1 AND kind = 'model' AND json_array_length(meta, '$.material_names') > 0
+                AND json_type(meta, '$.slot_looks') IS NULL",
         )?
         .query_map([pack_id], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)))?
         .collect::<rusqlite::Result<_>>()?;

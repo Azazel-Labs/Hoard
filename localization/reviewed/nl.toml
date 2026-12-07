@@ -1208,6 +1208,14 @@ translation = "Bibliotheek"
 source = "Loading more"
 translation = "Meer laden"
 
+[messages.app-make-song]
+source = "Group as a song"
+translation = "Groeperen als nummer"
+
+[messages.app-make-song-title]
+source = "One song from these sounds, each a part of it; pick a song too and the rest go into it"
+translation = "Eén nummer van deze geluiden, elk als deel ervan; kies je ook een nummer, dan gaat de rest daarin"
+
 [messages.app-make-unit]
 source = "Make a unit from selection"
 translation = "Entiteit maken van selectie"
@@ -2446,6 +2454,10 @@ translation = "Alleen dit bestand"
 source = "Just this file, without the files it uses"
 translation = "Alleen dit bestand, zonder de bestanden die het gebruikt"
 
+[messages.asset-download-parts]
+source = "Download all { $count } parts"
+translation = "Alle { $count } delen downloaden"
+
 [messages.asset-favorite]
 source = "Favorite"
 translation = "Favoriet"
@@ -2817,6 +2829,10 @@ translation = "{ $start } tot { $end }"
 [messages.asset-meta-loops-cleanly]
 source = "Loops cleanly"
 translation = "Loopt naadloos rond"
+
+[messages.asset-meta-made-with]
+source = "Made with"
+translation = "Gemaakt met"
 
 [messages.asset-meta-maps]
 source = "Maps"
@@ -5287,6 +5303,26 @@ translation = "het adres van deze pagina is verlopen; open de pagina opnieuw van
 [messages.error-site-not-a-page]
 source = "only web pages open as pages"
 translation = "alleen webpagina’s openen als pagina"
+
+[messages.error-song-not-a-part]
+source = "{ $id } isn't a sound that can be part of this song"
+translation = "{ $id } is geen geluid dat deel kan zijn van dit nummer"
+
+[messages.error-song-not-found]
+source = "song { $id } not found"
+translation = "nummer { $id } niet gevonden"
+
+[messages.error-song-section]
+source = "{ $section } isn't a section of a song: use one of { $sections }"
+translation = "{ $section } is geen sectie van een nummer: gebruik een van { $sections }"
+
+[messages.error-song-too-few]
+source = "a song needs at least two sounds"
+translation = "een nummer heeft minstens twee geluiden nodig"
+
+[messages.error-song-two-packs]
+source = "a song's parts must all be in one pack"
+translation = "alle delen van een nummer moeten in één pakket zitten"
 
 [messages.error-soundfont-bad]
 source = "{ $name } isn’t a SoundFont MIDI can play with: { $reason }"
@@ -8787,6 +8823,14 @@ translation = "Alleen tags die iets inperken"
 source = "Seen lately"
 translation = "Onlangs gezien"
 
+[messages.news-songs-body]
+source = "Music that comes as an intro, a loop, an instrumental version or separate layers shows as one song. Play its sections without gaps, keep the loop going, and switch versions mid-song. Put a wrong part right in its details, or pick sounds and group them yourself."
+translation = "Muziek die als intro, loop, instrumentale versie of losse lagen komt, verschijnt als één nummer. Speel de delen zonder onderbreking af, houd de loop gaande en wissel midden in het nummer van versie. Verbeter een fout in de details, of kies geluiden en groepeer ze zelf."
+
+[messages.news-songs-title]
+source = "Songs in several parts"
+translation = "Nummers in meerdere delen"
+
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"
 translation = "Nieuwe dingen niet meer aanwijzen"
@@ -8915,9 +8959,20 @@ translation = """
        *[other] { $count } te ontdekken
     }"""
 
-[messages.news-unreal-epic-install-body]
+[messages.news-unreal-materials-body]
+source = "Models exported from Unreal packages show their materials, in thumbnails and in the 3D viewer. Each part wears its own, with leaves cut out and smoke see-through. Models already in your library are redrawn by themselves."
+translation = "Modellen die uit Unreal-pakketten zijn geëxporteerd, tonen hun materialen, in miniaturen en in de 3D-weergave. Elk deel draagt zijn eigen materiaal, met uitgesneden bladeren en doorzichtige rook. Modellen die al in je bibliotheek staan, worden vanzelf opnieuw getekend."
+
+[messages.news-unreal-materials-title]
+source = "Unreal models in their own materials"
+translation = "Unreal-modellen in hun eigen materialen"
+
+[messages.news-unreal-project-body]
 source = """
-{ unreal-epic } { unreal-browser-help }
+{ unreal-epic } { unreal-browser-help } { settings-unreal-project-what }
+
+# reference settings-unreal-project-what
+If your editor was compiled for one project, give that project’s name or .uproject file. Exports then use its plugin choices. The project itself isn’t opened or changed.
 
 # reference unreal-browser-help
 If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved.
@@ -8925,7 +8980,10 @@ If Epic requires a browser check, copy the Linux ZIP download link from its webs
 # reference unreal-epic
 Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
 translation = """
-{ unreal-epic } { unreal-browser-help }
+{ unreal-epic } { unreal-browser-help } { settings-unreal-project-what }
+
+# reference settings-unreal-project-what
+Als je editor voor één project is gecompileerd, geef dan de naam of het .uproject-bestand van dat project op. Exports gebruiken dan de pluginkeuzes van dat project. Het project zelf wordt niet geopend of gewijzigd.
 
 # reference unreal-browser-help
 Als Epic een browsercontrole vereist, kopieer dan de downloadlink voor het Linux ZIP-bestand van de website. De link wordt niet opgeslagen.
@@ -8933,7 +8991,7 @@ Als Epic een browsercontrole vereist, kopieer dan de downloadlink voor het Linux
 # reference unreal-epic
 Verbind Epic onder Pakketten toevoegen → Fab. Automatisch downloadt de Linux-editor en voert wachtende exports uit."""
 
-[messages.news-unreal-epic-install-title]
+[messages.news-unreal-project-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
 
@@ -10733,6 +10791,10 @@ translation = "{ $pack } opnieuw taggen"
 source = "Scanning a watched folder"
 translation = "Een bewaakte map scannen"
 
+[messages.server-job-songs]
+source = "Finding songs in { $pack }"
+translation = "Nummers zoeken in { $pack }"
+
 [messages.server-job-sounds]
 source = "Listening to sounds"
 translation = "Naar geluiden luisteren"
@@ -12515,6 +12577,14 @@ translation = "Laten zoals ze zijn"
 source = "Convert from a pack’s page when you want to."
 translation = "Converteer vanaf de pagina van een pakket wanneer je wilt."
 
+[messages.settings-unreal-project]
+source = "Unreal project (optional)"
+translation = "Unreal-project (optioneel)"
+
+[messages.settings-unreal-project-what]
+source = "If your editor was compiled for one project, give that project’s name or .uproject file. Exports then use its plugin choices. The project itself isn’t opened or changed."
+translation = "Als je editor voor één project is gecompileerd, geef dan de naam of het .uproject-bestand van dat project op. Exports gebruiken dan de pluginkeuzes van dat project. Het project zelf wordt niet geopend of gewijzigd."
+
 [messages.settings-unreal-replace]
 source = "Convert, drop originals"
 translation = "Converteren, originelen weggooien"
@@ -12934,6 +13004,134 @@ translation = "Een grootte zoals 100 GB, 512 MB of 1.5 TB; een los getal is GB"
 [messages.size-invalid]
 source = "A size like 100 GB, 512 MB or 1.5 TB"
 translation = "Een grootte zoals 100 GB, 512 MB of 1.5 TB"
+
+[messages.song-add]
+source = "Add"
+translation = "Toevoegen"
+
+[messages.song-change-failed]
+source = "The song couldn't be changed: { $error }"
+translation = "Kon het nummer niet wijzigen: { $error }"
+
+[messages.song-edit]
+source = "Edit parts"
+translation = "Delen bewerken"
+
+[messages.song-field-layer]
+source = "Layer"
+translation = "Laag"
+
+[messages.song-field-number]
+source = "Number"
+translation = "Volgnummer"
+
+[messages.song-field-section]
+source = "Section"
+translation = "Sectie"
+
+[messages.song-field-version]
+source = "Version"
+translation = "Versie"
+
+[messages.song-keep-looping]
+source = "Keep looping"
+translation = "Blijven loopen"
+
+[messages.song-layer-placeholder]
+source = "e.g. drums"
+translation = "bijv. drums"
+
+[messages.song-made]
+source = "{ $name } is one song now"
+translation = "{ $name } is nu één nummer"
+
+[messages.song-maybe]
+source = "May belong to this song"
+translation = "Hoort misschien bij dit nummer"
+
+[messages.song-maybe-note]
+source = "The names match, but the recordings don't clearly sound the same."
+translation = "De namen komen overeen, maar de opnames klinken niet duidelijk hetzelfde."
+
+[messages.song-maybe-with]
+source = "May be one song with"
+translation = "Is misschien één nummer met"
+
+[messages.song-next]
+source = "Next: { $part }"
+translation = "Volgende: { $part }"
+
+[messages.song-next-title]
+source = "Moves on when this pass of the loop ends"
+translation = "Gaat verder als deze ronde van de loop klaar is"
+
+[messages.song-original]
+source = "Original"
+translation = "Origineel"
+
+[messages.song-part-of]
+source = "Part of"
+translation = "Deel van"
+
+[messages.song-parts]
+source = "Parts"
+translation = "Delen"
+
+[messages.song-section-ending]
+source = "Ending"
+translation = "Slot"
+
+[messages.song-section-intro]
+source = "Intro"
+translation = "Intro"
+
+[messages.song-section-loop]
+source = "Loop"
+translation = "Loop"
+
+[messages.song-section-outro]
+source = "Outro"
+translation = "Outro"
+
+[messages.song-section-part]
+source = "Part"
+translation = "Deel"
+
+[messages.song-section-stinger]
+source = "Stinger"
+translation = "Stinger"
+
+[messages.song-section-transition]
+source = "Transition"
+translation = "Overgang"
+
+[messages.song-section-whole]
+source = "Whole song"
+translation = "Hele nummer"
+
+[messages.song-take-out]
+source = "Take { $name } out of the song"
+translation = "{ $name } uit het nummer halen"
+
+[messages.song-taken-out]
+source = "{ $name } is on its own again"
+translation = "{ $name } staat weer op zichzelf"
+
+[messages.song-turn-down]
+source = "Leave out"
+translation = "Weglaten"
+
+[messages.song-ungroup]
+source = "Ungroup"
+translation = "Groep opheffen"
+
+[messages.song-ungrouped]
+source = "{ $name } is separate sounds again"
+translation = "{ $name } is weer losse geluiden"
+
+[messages.song-version-placeholder]
+source = "e.g. instrumental"
+translation = "bijv. instrumentaal"
 
 [messages.sprite-all-frames]
 source = "All frames"
@@ -14384,6 +14582,10 @@ translation = "Meer zoals { $name }"
 [messages.tile-more-like-this]
 source = "More like this"
 translation = "Meer zoals dit"
+
+[messages.tile-parts]
+source = "{ $count } parts"
+translation = "{ $count } delen"
 
 [messages.tile-pause]
 source = "Pause { $name }"

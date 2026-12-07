@@ -129,6 +129,8 @@
   --k-vector: light-dark(#5157b8, #a3a7f0);
   --k-sheet: light-dark(#a0457f, #e59bcb);
   --k-audio: light-dark(#8549b8, #c792ea);
+  /* A song in several parts: audio, but told from the sounds it's made of. */
+  --k-song: light-dark(#b02aa8, #f27de6);
   --k-model: light-dark(#9a6c0c, #e6b450);
   --k-animation: light-dark(#9c6230, #d9a679);
   --k-font: light-dark(#2f6fae, #7fb4e6);

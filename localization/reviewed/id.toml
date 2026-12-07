@@ -1184,6 +1184,14 @@ translation = "Pustaka"
 source = "Loading more"
 translation = "Memuat lebih banyak"
 
+[messages.app-make-song]
+source = "Group as a song"
+translation = "Kelompokkan sebagai lagu"
+
+[messages.app-make-song-title]
+source = "One song from these sounds, each a part of it; pick a song too and the rest go into it"
+translation = "Satu lagu dari suara-suara ini, masing-masing menjadi bagiannya; pilih juga sebuah lagu dan sisanya masuk ke dalamnya"
+
 [messages.app-make-unit]
 source = "Make a unit from selection"
 translation = "Buat entitas dari pilihan"
@@ -2362,6 +2370,10 @@ translation = "Hanya berkas ini"
 source = "Just this file, without the files it uses"
 translation = "Hanya berkas ini, tanpa berkas yang dipakainya"
 
+[messages.asset-download-parts]
+source = "Download all { $count } parts"
+translation = "Unduh semua { $count } bagian"
+
 [messages.asset-favorite]
 source = "Favorite"
 translation = "Favorit"
@@ -2728,6 +2740,10 @@ translation = "{ $start } sampai { $end }"
 [messages.asset-meta-loops-cleanly]
 source = "Loops cleanly"
 translation = "Berulang mulus"
+
+[messages.asset-meta-made-with]
+source = "Made with"
+translation = "Dibuat dengan"
 
 [messages.asset-meta-maps]
 source = "Maps"
@@ -5172,6 +5188,26 @@ translation = "alamat halaman ini sudah kedaluwarsa; buka lagi halamannya dari H
 [messages.error-site-not-a-page]
 source = "only web pages open as pages"
 translation = "hanya halaman web yang dibuka sebagai halaman"
+
+[messages.error-song-not-a-part]
+source = "{ $id } isn't a sound that can be part of this song"
+translation = "{ $id } bukan suara yang bisa menjadi bagian lagu ini"
+
+[messages.error-song-not-found]
+source = "song { $id } not found"
+translation = "lagu { $id } tidak ditemukan"
+
+[messages.error-song-section]
+source = "{ $section } isn't a section of a song: use one of { $sections }"
+translation = "{ $section } bukan bagian dari susunan lagu: gunakan salah satu dari { $sections }"
+
+[messages.error-song-too-few]
+source = "a song needs at least two sounds"
+translation = "sebuah lagu memerlukan setidaknya dua suara"
+
+[messages.error-song-two-packs]
+source = "a song's parts must all be in one pack"
+translation = "semua bagian lagu harus ada dalam satu paket"
 
 [messages.error-soundfont-bad]
 source = "{ $name } isn’t a SoundFont MIDI can play with: { $reason }"
@@ -8609,6 +8645,14 @@ translation = "Hanya tag yang mempersempit"
 source = "Seen lately"
 translation = "Dilihat baru-baru ini"
 
+[messages.news-songs-body]
+source = "Music that comes as an intro, a loop, an instrumental version or separate layers shows as one song. Play its sections without gaps, keep the loop going, and switch versions mid-song. Put a wrong part right in its details, or pick sounds and group them yourself."
+translation = "Musik yang datang sebagai intro, loop, versi instrumental, atau layer terpisah tampil sebagai satu lagu. Putar bagian-bagiannya tanpa jeda, biarkan loop terus berjalan, dan ganti versi di tengah lagu. Perbaiki yang keliru di detailnya, atau pilih suara dan kelompokkan sendiri."
+
+[messages.news-songs-title]
+source = "Songs in several parts"
+translation = "Lagu dalam beberapa bagian"
+
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"
 translation = "Berhenti menandai hal baru"
@@ -8736,9 +8780,20 @@ translation = """
        *[other] { $count } menunggu ditemukan
     }"""
 
-[messages.news-unreal-epic-install-body]
+[messages.news-unreal-materials-body]
+source = "Models exported from Unreal packages show their materials, in thumbnails and in the 3D viewer. Each part wears its own, with leaves cut out and smoke see-through. Models already in your library are redrawn by themselves."
+translation = "Model yang diekspor dari paket Unreal menampilkan materialnya, di gambar mini dan di penampil 3D. Tiap bagian memakai materialnya sendiri, dengan daun yang terpotong rapi dan asap yang tembus pandang. Model yang sudah ada di pustaka Anda digambar ulang dengan sendirinya."
+
+[messages.news-unreal-materials-title]
+source = "Unreal models in their own materials"
+translation = "Model Unreal dengan materialnya sendiri"
+
+[messages.news-unreal-project-body]
 source = """
-{ unreal-epic } { unreal-browser-help }
+{ unreal-epic } { unreal-browser-help } { settings-unreal-project-what }
+
+# reference settings-unreal-project-what
+If your editor was compiled for one project, give that project’s name or .uproject file. Exports then use its plugin choices. The project itself isn’t opened or changed.
 
 # reference unreal-browser-help
 If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved.
@@ -8746,7 +8801,10 @@ If Epic requires a browser check, copy the Linux ZIP download link from its webs
 # reference unreal-epic
 Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
 translation = """
-{ unreal-epic } { unreal-browser-help }
+{ unreal-epic } { unreal-browser-help } { settings-unreal-project-what }
+
+# reference settings-unreal-project-what
+Jika editor Anda dikompilasi untuk satu proyek, masukkan nama atau file .uproject proyek tersebut. Ekspor akan memakai pilihan plugin proyek itu. Proyeknya sendiri tidak dibuka atau diubah.
 
 # reference unreal-browser-help
 Jika Epic meminta pemeriksaan browser, salin tautan unduhan ZIP Linux dari situsnya. Tautan tidak disimpan.
@@ -8754,7 +8812,7 @@ Jika Epic meminta pemeriksaan browser, salin tautan unduhan ZIP Linux dari situs
 # reference unreal-epic
 Hubungkan Epic di Menambahkan paket → Fab. Mode otomatis mengunduh editor Linux dan menjalankan ekspor tertunda."""
 
-[messages.news-unreal-epic-install-title]
+[messages.news-unreal-project-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
 
@@ -10517,6 +10575,10 @@ translation = "Memberi tag ulang { $pack }"
 [messages.server-job-scan]
 source = "Scanning a watched folder"
 translation = "Memindai folder pantauan"
+
+[messages.server-job-songs]
+source = "Finding songs in { $pack }"
+translation = "Mencari lagu di { $pack }"
 
 [messages.server-job-sounds]
 source = "Listening to sounds"
@@ -12282,6 +12344,14 @@ translation = "Biarkan apa adanya"
 source = "Convert from a pack’s page when you want to."
 translation = "Konversi dari halaman paket kapan pun Anda mau."
 
+[messages.settings-unreal-project]
+source = "Unreal project (optional)"
+translation = "Proyek Unreal (opsional)"
+
+[messages.settings-unreal-project-what]
+source = "If your editor was compiled for one project, give that project’s name or .uproject file. Exports then use its plugin choices. The project itself isn’t opened or changed."
+translation = "Jika editor Anda dikompilasi untuk satu proyek, masukkan nama atau file .uproject proyek tersebut. Ekspor akan memakai pilihan plugin proyek itu. Proyeknya sendiri tidak dibuka atau diubah."
+
 [messages.settings-unreal-replace]
 source = "Convert, drop originals"
 translation = "Konversi, buang aslinya"
@@ -12698,6 +12768,134 @@ translation = "Ukuran seperti 100 GB, 512 MB, atau 1.5 TB; angka saja berarti GB
 [messages.size-invalid]
 source = "A size like 100 GB, 512 MB or 1.5 TB"
 translation = "Ukuran seperti 100 GB, 512 MB, atau 1.5 TB"
+
+[messages.song-add]
+source = "Add"
+translation = "Tambahkan"
+
+[messages.song-change-failed]
+source = "The song couldn't be changed: { $error }"
+translation = "Tidak dapat mengubah lagu: { $error }"
+
+[messages.song-edit]
+source = "Edit parts"
+translation = "Edit bagian"
+
+[messages.song-field-layer]
+source = "Layer"
+translation = "Layer"
+
+[messages.song-field-number]
+source = "Number"
+translation = "Nomor"
+
+[messages.song-field-section]
+source = "Section"
+translation = "Segmen"
+
+[messages.song-field-version]
+source = "Version"
+translation = "Versi"
+
+[messages.song-keep-looping]
+source = "Keep looping"
+translation = "Terus ulangi loop"
+
+[messages.song-layer-placeholder]
+source = "e.g. drums"
+translation = "mis. drum"
+
+[messages.song-made]
+source = "{ $name } is one song now"
+translation = "{ $name } sekarang menjadi satu lagu"
+
+[messages.song-maybe]
+source = "May belong to this song"
+translation = "Mungkin termasuk lagu ini"
+
+[messages.song-maybe-note]
+source = "The names match, but the recordings don't clearly sound the same."
+translation = "Namanya cocok, tetapi rekamannya tidak jelas terdengar sama."
+
+[messages.song-maybe-with]
+source = "May be one song with"
+translation = "Mungkin satu lagu dengan"
+
+[messages.song-next]
+source = "Next: { $part }"
+translation = "Berikutnya: { $part }"
+
+[messages.song-next-title]
+source = "Moves on when this pass of the loop ends"
+translation = "Berlanjut saat putaran loop ini selesai"
+
+[messages.song-original]
+source = "Original"
+translation = "Asli"
+
+[messages.song-part-of]
+source = "Part of"
+translation = "Bagian dari"
+
+[messages.song-parts]
+source = "Parts"
+translation = "Bagian"
+
+[messages.song-section-ending]
+source = "Ending"
+translation = "Akhir"
+
+[messages.song-section-intro]
+source = "Intro"
+translation = "Intro"
+
+[messages.song-section-loop]
+source = "Loop"
+translation = "Loop"
+
+[messages.song-section-outro]
+source = "Outro"
+translation = "Outro"
+
+[messages.song-section-part]
+source = "Part"
+translation = "Bagian"
+
+[messages.song-section-stinger]
+source = "Stinger"
+translation = "Stinger"
+
+[messages.song-section-transition]
+source = "Transition"
+translation = "Transisi"
+
+[messages.song-section-whole]
+source = "Whole song"
+translation = "Lagu utuh"
+
+[messages.song-take-out]
+source = "Take { $name } out of the song"
+translation = "Keluarkan { $name } dari lagu"
+
+[messages.song-taken-out]
+source = "{ $name } is on its own again"
+translation = "{ $name } berdiri sendiri lagi"
+
+[messages.song-turn-down]
+source = "Leave out"
+translation = "Jangan sertakan"
+
+[messages.song-ungroup]
+source = "Ungroup"
+translation = "Pisahkan"
+
+[messages.song-ungrouped]
+source = "{ $name } is separate sounds again"
+translation = "{ $name } menjadi suara terpisah lagi"
+
+[messages.song-version-placeholder]
+source = "e.g. instrumental"
+translation = "mis. instrumental"
 
 [messages.sprite-all-frames]
 source = "All frames"
@@ -14126,6 +14324,10 @@ translation = "Lainnya yang mirip { $name }"
 [messages.tile-more-like-this]
 source = "More like this"
 translation = "Lainnya yang mirip ini"
+
+[messages.tile-parts]
+source = "{ $count } parts"
+translation = "{ $count } bagian"
 
 [messages.tile-pause]
 source = "Pause { $name }"

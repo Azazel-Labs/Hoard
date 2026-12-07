@@ -85,6 +85,7 @@ fn settings_json_sync(state: &AppState) -> Value {
             &now.unreal, &cfg.unreal, saved.unreal.is_some(), &crate::unreal_editor::describe(), crate::unreal_editor::can_download() && crate::tools::editor_downloads(cfg),
         ),
         "unreal_image": option(&now.unreal_image, &cfg.unreal_image, saved.unreal_image.is_some()),
+        "unreal_project": option(now.unreal_project.as_deref().unwrap_or(""), "", saved.unreal_project.is_some()),
         // Who Epic's images are downloaded as. The token is never sent back, only whether there is one.
         "unreal_github": {
             "user": saved.ghcr_user.as_deref().unwrap_or(""),
@@ -383,7 +384,11 @@ pub(super) async fn put_settings(State(state): State<AppState>, Json(patch): Jso
     if before.blender != after.blender {
         crate::convert::start_blender(&state, true);
     }
-    if before.unreal != after.unreal || before.unreal_image != after.unreal_image || before.ghcr != after.ghcr {
+    if before.unreal != after.unreal
+        || before.unreal_image != after.unreal_image
+        || before.unreal_project != after.unreal_project
+        || before.ghcr != after.ghcr
+    {
         crate::unreal_editor::start(&state);
     }
     if before.ffmpeg != after.ffmpeg {

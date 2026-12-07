@@ -293,6 +293,7 @@ fn extract_zip<R: Read + Seek + Send>(open: impl Fn() -> Result<R>, target: &Pat
     let open = || zip::ZipArchive::new(open()?).context("read zip");
     let first = open()?;
     let count = first.len();
+    let names = crate::zip_names::Names::of(first.file_names().flatten());
     let threads = workers().min(count.div_ceil(256)).max(1);
     let mut archives = vec![first];
     for _ in 1..threads {
@@ -318,10 +319,13 @@ fn extract_zip<R: Read + Seek + Send>(open: impl Fn() -> Result<R>, target: &Pat
                                 return Ok(());
                             }
                             // `enclosed_name` is the zip crate's zip-slip guard; `safe_rel_path` normalizes on top.
-                            let Some(rel) = entry.enclosed_name().and_then(|p| safe_rel_path(&p.to_string_lossy()))
-                            else {
-                                return Ok(());
+                            let rel = match entry.name().ok().and_then(|n| names.meant(&n)) {
+                                Some(name) => safe_rel_path(&name).filter(|r| {
+                                    Path::new(r).components().all(|c| matches!(c, std::path::Component::Normal(_)))
+                                }),
+                                None => entry.enclosed_name().and_then(|p| safe_rel_path(&p.to_string_lossy())),
                             };
+                            let Some(rel) = rel else { return Ok(()) };
                             if !is_junk(&rel) {
                                 budget.copy_limited(&mut entry, &target.join(rel))?;
                             }
@@ -429,6 +433,24 @@ mod tests {
         assert_eq!(safe_rel_path("/abs/file.png"), Some("abs/file.png".into()));
         assert_eq!(safe_rel_path("C:\\Users\\x\\file.png"), Some("Users/x/file.png".into()));
         assert_eq!(safe_rel_path("./ok/./file.wav"), Some("ok/file.wav".into()));
+    }
+
+    /// A zip from Japanese Windows, whose names are in Shift-JIS and don't say so.
+    #[test]
+    fn japanese_zip_names() {
+        use zip::write::SimpleFileOptions;
+        let mut zip = zip::ZipWriter::new(io::Cursor::new(Vec::new()));
+        zip.start_file("AAAAAAAA.txt", SimpleFileOptions::default()).unwrap();
+        zip.write_all(b"hi").unwrap();
+        let mut bytes = zip.finish().unwrap().into_inner();
+        let name = encoding_rs::SHIFT_JIS.encode("あとがき").0.into_owned();
+        while let Some(i) = bytes.windows(8).position(|w| w == b"AAAAAAAA") {
+            bytes[i..i + 8].copy_from_slice(&name);
+        }
+        let dir = tempfile::tempdir().unwrap();
+        let budget = Budget::new(1 << 20, "p");
+        extract_zip(|| Ok(io::Cursor::new(bytes.clone())), dir.path(), &budget).unwrap();
+        assert_eq!(fs::read_to_string(dir.path().join("あとがき.txt")).unwrap(), "hi");
     }
 
     #[test]

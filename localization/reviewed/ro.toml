@@ -1232,6 +1232,14 @@ translation = "Bibliotecă"
 source = "Loading more"
 translation = "Se încarcă mai multe"
 
+[messages.app-make-song]
+source = "Group as a song"
+translation = "Grupați ca melodie"
+
+[messages.app-make-song-title]
+source = "One song from these sounds, each a part of it; pick a song too and the rest go into it"
+translation = "O singură melodie din aceste sunete, fiecare ca parte a ei; dacă alegeți și o melodie, restul intră în ea"
+
 [messages.app-make-unit]
 source = "Make a unit from selection"
 translation = "Creați o entitate din selecție"
@@ -2497,6 +2505,14 @@ translation = "Doar acest fișier"
 source = "Just this file, without the files it uses"
 translation = "Doar acest fișier, fără fișierele pe care le folosește"
 
+[messages.asset-download-parts]
+source = "Download all { $count } parts"
+translation = """
+{ $count ->
+        [few] Descărcați toate cele { $count } părți
+       *[other] Descărcați toate cele { $count } de părți
+    }"""
+
 [messages.asset-favorite]
 source = "Favorite"
 translation = "Favorit"
@@ -2875,6 +2891,10 @@ translation = "de la { $start } la { $end }"
 [messages.asset-meta-loops-cleanly]
 source = "Loops cleanly"
 translation = "Se repetă fără întrerupere"
+
+[messages.asset-meta-made-with]
+source = "Made with"
+translation = "Creat cu"
 
 [messages.asset-meta-maps]
 source = "Maps"
@@ -5370,6 +5390,26 @@ translation = "adresa acestei pagini a expirat; deschideți din nou pagina din H
 [messages.error-site-not-a-page]
 source = "only web pages open as pages"
 translation = "doar paginile web se deschid ca pagini"
+
+[messages.error-song-not-a-part]
+source = "{ $id } isn't a sound that can be part of this song"
+translation = "{ $id } nu este un sunet care poate face parte din această melodie"
+
+[messages.error-song-not-found]
+source = "song { $id } not found"
+translation = "melodia { $id } nu a fost găsită"
+
+[messages.error-song-section]
+source = "{ $section } isn't a section of a song: use one of { $sections }"
+translation = "{ $section } nu este o secțiune a unei melodii: folosiți una dintre acestea: { $sections }"
+
+[messages.error-song-too-few]
+source = "a song needs at least two sounds"
+translation = "o melodie are nevoie de cel puțin două sunete"
+
+[messages.error-song-two-packs]
+source = "a song's parts must all be in one pack"
+translation = "toate părțile unei melodii trebuie să fie în același pachet"
 
 [messages.error-soundfont-bad]
 source = "{ $name } isn’t a SoundFont MIDI can play with: { $reason }"
@@ -8916,6 +8956,14 @@ translation = "Doar etichetele care restrâng"
 source = "Seen lately"
 translation = "Văzute recent"
 
+[messages.news-songs-body]
+source = "Music that comes as an intro, a loop, an instrumental version or separate layers shows as one song. Play its sections without gaps, keep the loop going, and switch versions mid-song. Put a wrong part right in its details, or pick sounds and group them yourself."
+translation = "Muzica livrată ca intro, buclă, versiune instrumentală sau straturi separate apare ca o singură melodie. Ascultă-i secțiunile fără pauze, lasă bucla să continue și schimbă versiunea în mijlocul melodiei. Corectează o greșeală în detaliile ei sau alege sunete și grupează-le chiar tu."
+
+[messages.news-songs-title]
+source = "Songs in several parts"
+translation = "Melodii în mai multe părți"
+
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"
 translation = "Nu mai semnalați noutățile"
@@ -9045,9 +9093,20 @@ translation = """
        *[other] { $count } de descoperit
     }"""
 
-[messages.news-unreal-epic-install-body]
+[messages.news-unreal-materials-body]
+source = "Models exported from Unreal packages show their materials, in thumbnails and in the 3D viewer. Each part wears its own, with leaves cut out and smoke see-through. Models already in your library are redrawn by themselves."
+translation = "Modelele exportate din pachete Unreal își arată materialele, în miniaturi și în vizualizatorul 3D. Fiecare parte îl poartă pe al ei, cu frunzele decupate și fumul transparent. Modelele aflate deja în bibliotecă sunt redesenate singure."
+
+[messages.news-unreal-materials-title]
+source = "Unreal models in their own materials"
+translation = "Modele Unreal în propriile materiale"
+
+[messages.news-unreal-project-body]
 source = """
-{ unreal-epic } { unreal-browser-help }
+{ unreal-epic } { unreal-browser-help } { settings-unreal-project-what }
+
+# reference settings-unreal-project-what
+If your editor was compiled for one project, give that project’s name or .uproject file. Exports then use its plugin choices. The project itself isn’t opened or changed.
 
 # reference unreal-browser-help
 If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved.
@@ -9055,7 +9114,10 @@ If Epic requires a browser check, copy the Linux ZIP download link from its webs
 # reference unreal-epic
 Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
 translation = """
-{ unreal-epic } { unreal-browser-help }
+{ unreal-epic } { unreal-browser-help } { settings-unreal-project-what }
+
+# reference settings-unreal-project-what
+Dacă editorul tău a fost compilat pentru un singur proiect, indică numele sau fișierul .uproject al acelui proiect. Exporturile vor folosi alegerile lui de pluginuri. Proiectul în sine nu este deschis și nici modificat.
 
 # reference unreal-browser-help
 Dacă Epic solicită o verificare în browser, copiază linkul de descărcare ZIP pentru Linux de pe site-ul său. Linkul nu este salvat.
@@ -9063,7 +9125,7 @@ Dacă Epic solicită o verificare în browser, copiază linkul de descărcare ZI
 # reference unreal-epic
 Conectează Epic în Adăugare pachete → Fab. Modul automat descarcă editorul Linux și execută exporturile în așteptare."""
 
-[messages.news-unreal-epic-install-title]
+[messages.news-unreal-project-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
 
@@ -10901,6 +10963,10 @@ translation = "Se reetichetează { $pack }"
 source = "Scanning a watched folder"
 translation = "Se scanează un dosar urmărit"
 
+[messages.server-job-songs]
+source = "Finding songs in { $pack }"
+translation = "Se caută melodii în { $pack }"
+
 [messages.server-job-sounds]
 source = "Listening to sounds"
 translation = "Se ascultă sunetele"
@@ -12702,6 +12768,14 @@ translation = "Lăsați-le așa"
 source = "Convert from a pack’s page when you want to."
 translation = "Convertiți din pagina unui pachet când doriți."
 
+[messages.settings-unreal-project]
+source = "Unreal project (optional)"
+translation = "Proiect Unreal (opțional)"
+
+[messages.settings-unreal-project-what]
+source = "If your editor was compiled for one project, give that project’s name or .uproject file. Exports then use its plugin choices. The project itself isn’t opened or changed."
+translation = "Dacă editorul tău a fost compilat pentru un singur proiect, indică numele sau fișierul .uproject al acelui proiect. Exporturile vor folosi alegerile lui de pluginuri. Proiectul în sine nu este deschis și nici modificat."
+
 [messages.settings-unreal-replace]
 source = "Convert, drop originals"
 translation = "Convertiți, renunțați la originale"
@@ -13124,6 +13198,134 @@ translation = "O mărime precum 100 GB, 512 MB sau 1,5 TB; un număr simplu îns
 [messages.size-invalid]
 source = "A size like 100 GB, 512 MB or 1.5 TB"
 translation = "O mărime precum 100 GB, 512 MB sau 1,5 TB"
+
+[messages.song-add]
+source = "Add"
+translation = "Adăugați"
+
+[messages.song-change-failed]
+source = "The song couldn't be changed: { $error }"
+translation = "Melodia nu a putut fi modificată: { $error }"
+
+[messages.song-edit]
+source = "Edit parts"
+translation = "Editați părțile"
+
+[messages.song-field-layer]
+source = "Layer"
+translation = "Strat"
+
+[messages.song-field-number]
+source = "Number"
+translation = "Număr"
+
+[messages.song-field-section]
+source = "Section"
+translation = "Secțiune"
+
+[messages.song-field-version]
+source = "Version"
+translation = "Versiune"
+
+[messages.song-keep-looping]
+source = "Keep looping"
+translation = "Continuă bucla"
+
+[messages.song-layer-placeholder]
+source = "e.g. drums"
+translation = "de ex. tobe"
+
+[messages.song-made]
+source = "{ $name } is one song now"
+translation = "{ $name }: acum o singură melodie"
+
+[messages.song-maybe]
+source = "May belong to this song"
+translation = "Poate fac parte din această melodie"
+
+[messages.song-maybe-note]
+source = "The names match, but the recordings don't clearly sound the same."
+translation = "Numele se potrivesc, dar înregistrările nu sună clar la fel."
+
+[messages.song-maybe-with]
+source = "May be one song with"
+translation = "Poate fi o singură melodie cu"
+
+[messages.song-next]
+source = "Next: { $part }"
+translation = "Urmează: { $part }"
+
+[messages.song-next-title]
+source = "Moves on when this pass of the loop ends"
+translation = "Trece mai departe când se termină această repetare a buclei"
+
+[messages.song-original]
+source = "Original"
+translation = "Original"
+
+[messages.song-part-of]
+source = "Part of"
+translation = "Parte din"
+
+[messages.song-parts]
+source = "Parts"
+translation = "Părți"
+
+[messages.song-section-ending]
+source = "Ending"
+translation = "Final"
+
+[messages.song-section-intro]
+source = "Intro"
+translation = "Intro"
+
+[messages.song-section-loop]
+source = "Loop"
+translation = "Buclă"
+
+[messages.song-section-outro]
+source = "Outro"
+translation = "Outro"
+
+[messages.song-section-part]
+source = "Part"
+translation = "Parte"
+
+[messages.song-section-stinger]
+source = "Stinger"
+translation = "Stinger"
+
+[messages.song-section-transition]
+source = "Transition"
+translation = "Tranziție"
+
+[messages.song-section-whole]
+source = "Whole song"
+translation = "Melodia întreagă"
+
+[messages.song-take-out]
+source = "Take { $name } out of the song"
+translation = "Scoateți { $name } din melodie"
+
+[messages.song-taken-out]
+source = "{ $name } is on its own again"
+translation = "{ $name }: din nou separat"
+
+[messages.song-turn-down]
+source = "Leave out"
+translation = "Lăsați deoparte"
+
+[messages.song-ungroup]
+source = "Ungroup"
+translation = "Anulați gruparea"
+
+[messages.song-ungrouped]
+source = "{ $name } is separate sounds again"
+translation = "{ $name }: din nou sunete separate"
+
+[messages.song-version-placeholder]
+source = "e.g. instrumental"
+translation = "de ex. instrumental"
 
 [messages.sprite-all-frames]
 source = "All frames"
@@ -14627,6 +14829,10 @@ translation = "Mai multe ca { $name }"
 [messages.tile-more-like-this]
 source = "More like this"
 translation = "Mai multe ca aceasta"
+
+[messages.tile-parts]
+source = "{ $count } parts"
+translation = "Părți: { $count }"
 
 [messages.tile-pause]
 source = "Pause { $name }"

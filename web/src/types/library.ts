@@ -9,7 +9,7 @@ export type TagSource = 'meta' | 'rule' | 'ai' | 'human'
 
 export interface Tag { tag: string; source: TagSource; confidence: number }
 
-export type LinkRel = 'texture' | 'buffer' | 'material' | 'animation' | 'library' | 'guess' | 'sidecar' | 'variant' | 'sprite' | 'format' | 'sample'
+export type LinkRel = 'texture' | 'buffer' | 'material' | 'animation' | 'library' | 'guess' | 'sidecar' | 'variant' | 'sprite' | 'format' | 'sample' | 'part'
 
 export interface AssetLink {
   id: string
@@ -108,8 +108,48 @@ export interface Asset {
   material?: MaterialInfo | null
   /** Materials made from texture maps that this texture is one of, or this model uses. */
   materials?: MaterialInfo[]
+  /** For a song or one of its parts: the song and all its parts (detail view only, like the next two). */
+  song?: SongInfo | null
+  /** Sounds named like more of this song (or like one with this sound) that don't sound it. */
+  song_suggestions?: SongPart[]
+  /** On one of those: the sound it may go with. */
+  song_suggested_with?: SongPart | null
   /** Detail view of a model only: how its pack's models are turned, when they are. */
   facing?: Facing
+}
+
+/** Music that comes in several files, as one asset (see `songs.ts`). */
+export interface SongInfo {
+  id: string
+  name: string
+  /** The one that stands for the song first, then its versions, sections and layers. */
+  parts: SongPart[]
+}
+
+export type SongSection = 'intro' | 'loop' | 'part' | 'transition' | 'ending' | 'outro' | 'stinger'
+
+/** One file of a song and which part it is. */
+export interface SongPart {
+  id: string
+  name: string
+  path: string
+  ext: string
+  secs: number | null
+  preview?: string
+  source_ext?: string
+  has_thumb: boolean
+  /** None for the whole song. */
+  section: SongSection | null
+  /** Which of several. */
+  number: number | null
+  /** What sets it apart from the song as it is: `instrumental`, `short`. */
+  version: string | null
+  /** The instruments it has, when it's one layer of the mix: `drums`. */
+  layer: string | null
+  /** Seconds into the first part that it starts (before it when negative), when it's the same recording. */
+  offset_secs: number | null
+  /** A person put it there. */
+  by_hand: boolean
 }
 
 /** A material made from texture maps that share a name (Rock_BaseColor.png, Rock_Normal.png, …). */
@@ -126,8 +166,11 @@ export interface MaterialInfo {
   displacement?: number
   /** The settings its maps are drawn with, when it was read from an engine's material (a Unity .mat). */
   look?: MaterialLook
-  /** On a model's materials: the model's material slots it goes in (a Unity .mat in an FBX's slot). */
+  /** On a model's materials: the model's material slots it goes in (a Unity .mat in an FBX's slot, or the maps of the
+   *  Unreal material in it). */
   slots?: string[]
+  /** How the slots of a model exported from Unreal draw it, by slot, in place of `look`. */
+  slot_looks?: Record<string, MaterialLook>
 }
 
 /** An engine material's settings: colors are linear, factors 0..1. */

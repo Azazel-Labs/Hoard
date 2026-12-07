@@ -7,10 +7,11 @@ import { attribute, sRGBTransferEOTF, texture, vec3 } from 'three/tsl'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import { TGALoader } from 'three/addons/loaders/TGALoader.js'
-import { api, asUrl, packFacings, type Asset, type AssetLink, type Facing } from './api'
-import { applyToModel } from './materialMaps'
+import { api, asUrl, packFacings, type Asset, type AssetLink, type Facing, type MaterialLook } from './api'
+import { putGlow, type Lights } from './materialLook'
+import { applyToModel, wearLook } from './materialMaps'
 import { BLANK_PNG, BROWSER_IMAGES, IMAGE_EXTS, TgaOrImageLoader, extOf, loadModel, nameOf, sourceFor, stemOf, textureLinks, textureUrl } from './modelFiles'
-import { MAP_SLOTS, roleOf, sanitize, toStandard, type AnyMaterial, type MapSlot } from './modelMaterials'
+import { MAP_SLOTS, roleOf, sanitize, toDress, toStandard, type AnyMaterial, type MapSlot } from './modelMaterials'
 import { PART_COLOR, bindClip, disposeObject, mergeStill, snapshotView } from './modelScene'
 
 export type Background = 'checker' | 'dark' | 'gray' | 'light' | 'env'
@@ -156,6 +157,8 @@ export class ModelStage {
   private meshCount = 0
   /** Frames are drawn only when something changed, and for a moment after, until this time (`redraw`). */
   private redrawUntil = 0
+  /** Frames still to draw, however long they take. */
+  private redrawFrames = 0
   private counts = { triangles: 0, vertices: 0 }
   private size = new THREE.Vector3()
   private unit: number | null = null
@@ -297,7 +300,7 @@ export class ModelStage {
       throw new Error('closed')
     }
 
-    const made = standardize(object)
+    const made = standardize(object, full)
     const { triangles, vertices, textured } = made
     this.meshes = made.meshes
     this.materials = made.materials
@@ -324,12 +327,21 @@ export class ModelStage {
         this.checkSettled()
       }
     }
-    const dressed = dressModel(full, guesses, this.materials, textured, { fullTextures: this.fullTextures, manager, onMaps, track })
+    const dressed = dressModel(full, guesses, this.materials, textured, {
+      fullTextures: this.fullTextures,
+      manager,
+      onMaps,
+      track,
+      lights: () => this.lights(),
+    })
     const guessed = dressed.guessed
     this.stopMaps = dressed.stop
 
-    for (const name of missing ?? []) if (!this.missing.includes(name)) this.missing.push(name)
-    if (missing?.length) this.onMissing?.([...this.missing])
+    // What the file names doesn't matter when every slot wears a material of its own.
+    if (missing?.length && !dressed.whole) {
+      for (const name of missing) if (!this.missing.includes(name)) this.missing.push(name)
+      this.onMissing?.([...this.missing])
+    }
 
     const turner = new THREE.Group()
     turner.add(object)
@@ -712,7 +724,15 @@ export class ModelStage {
     this.hemi.groundColor.set(raw ? 0xa8a8a8 : 0x3a3226)
     this.hemi.intensity = raw ? 2.4 : studio ? 0.35 : 1.6
     this.key.intensity = raw ? 0.9 : studio ? 1.6 : 2.4
+    for (const m of this.materials.keys()) {
+      const worn = m.userData.look as { look: MaterialLook; glows: boolean } | undefined
+      if (worn) putGlow(m as unknown as THREE.MeshPhysicalMaterial, worn.look, worn.glows, this.lights())
+    }
     this.redraw()
+  }
+
+  private lights(): Lights {
+    return { key: this.key.intensity, hemi: this.hemi.intensity, room: !!this.scene.environment }
   }
 
   /** CSS backgrounds show through the transparent canvas; `env` draws the environment itself, blurred. */
@@ -951,9 +971,10 @@ export class ModelStage {
   }
 
   /** Draw the frames from now until `ms` from now. A change is drawn for a moment longer than it takes: a texture or
-   *  material reaches the GPU a frame or two after it's asked for. */
+   *  material reaches the GPU a frame or two after it's asked for. In a window that's covered up, that can take longer than `ms`. */
   private redraw(ms = 500) {
     this.redrawUntil = Math.max(this.redrawUntil, performance.now() + ms)
+    this.redrawFrames = 6
   }
 
   /** Each frame moves what moves; it's drawn only if something did, or changed a moment ago. A still model costs
@@ -976,7 +997,10 @@ export class ModelStage {
       if (g.t >= 1) this.glide = null
     }
     this.controls?.update(dt)
-    if (animating || this.pending || performance.now() < this.redrawUntil) this.renderer?.render(this.scene, this.camera)
+    if (animating || this.pending || performance.now() < this.redrawUntil || this.redrawFrames > 0) {
+      this.redrawFrames--
+      this.renderer?.render(this.scene, this.camera)
+    }
   }
 
   private renderOnce() {
@@ -1115,9 +1139,13 @@ export interface Standardized {
   textured: { any: boolean }
 }
 
+/** The slots of a model that wear an Unreal material, each drawn its own way. */
+const lookSlots = (full: Asset) => new Set((full.materials ?? []).flatMap((m) => Object.keys(m.slot_looks ?? {})))
+
 /** Put a loaded model on PBR materials (each converted once, so meshes that shared one still do) made safe for its
- *  geometry, and count what it draws. */
-export function standardize(object: THREE.Object3D): Standardized {
+ *  geometry, and count what it draws. The slots of `full` that wear an Unreal material start bare. */
+export function standardize(object: THREE.Object3D, full: Asset): Standardized {
+  const bare = lookSlots(full)
   const meshes: THREE.Mesh[] = []
   const materials: MaterialMaps = new Map()
   let triangles = 0
@@ -1137,7 +1165,7 @@ export function standardize(object: THREE.Object3D): Standardized {
       // Meshes share materials: convert each once, so they stay shared.
       let s = converted.get(m)
       if (!s) {
-        s = toStandard(m) as AnyMaterial
+        s = (bare.has(m.name) ? toDress(m) : toStandard(m)) as AnyMaterial
         converted.set(m, s)
       }
       sanitize(s, mesh.geometry)
@@ -1163,17 +1191,20 @@ export interface DressOptions {
   onMaps: () => void
   /** A material's map starts loading; the returned function hears whether it did. */
   track: (name: string) => (ok: boolean) => void
+  /** How the model is lit; the studio when not given. */
+  lights?: () => Lights
 }
 
 /** Give a model the textures it doesn't name: a pack's materials put in its slots, a material made from maps that
- *  share its name, or textures named after it. Returns how many maps it took and what stops the late ones. */
+ *  share its name, or textures named after it. Returns how many maps it guessed, what stops the late ones, and whether every
+ *  slot wears an Unreal material. */
 export function dressModel(
   full: Asset,
   guesses: AssetLink[],
   materials: MaterialMaps,
   textured: { any: boolean },
-  { fullTextures, manager, onMaps, track }: DressOptions,
-): { guessed: number; stop: (() => void) | null } {
+  { fullTextures, manager, onMaps, track, lights }: DressOptions,
+): { guessed: number; stop: (() => void) | null; whole?: boolean } {
   // Materials that go in the model's slots (Unity's, by an FBX's material names): each on the slots it names
   // that have no color map of their own.
   const slotted = (full.materials ?? []).filter((m) => m.slots?.length)
@@ -1183,6 +1214,21 @@ export function dressModel(
     const stops: (() => void)[] = []
     let guessed = 0
     for (const info of slotted) {
+      if (info.slot_looks) {
+        // Slots drawn the same way share its maps.
+        const ways = new Map<string, MaterialMaps>()
+        for (const [m, maps] of materials) {
+          const look = info.slot_looks[m.name]
+          if (!look) continue
+          const way = JSON.stringify(look)
+          ways.set(way, (ways.get(way) ?? new Map()).set(m, maps))
+        }
+        for (const [way, wear] of ways) {
+          // Not a guess: the model's own package says which material is in the slot.
+          stops.push(wearLook(info, JSON.parse(way) as MaterialLook, full.pack_id, wear, lights, onMaps, track))
+        }
+        continue
+      }
       const wear = new Map([...materials].filter(([m]) => info.slots!.includes(m.name) && !(m as THREE.MeshStandardMaterial).map))
       if (!wear.size) continue
       const tint = info.look?.base_color
@@ -1195,7 +1241,8 @@ export function dressModel(
       stops.push(applied.stop)
       guessed = Math.max(guessed, applied.count)
     }
-    return { guessed, stop: () => stops.forEach((stop) => stop()) }
+    const looks = lookSlots(full)
+    return { guessed, stop: () => stops.forEach((stop) => stop()), whole: [...materials.keys()].every((m) => looks.has(m.name)) }
   }
   if (material) {
     const applied = applyToModel(material, full.pack_id, false, materials, onMaps, track)

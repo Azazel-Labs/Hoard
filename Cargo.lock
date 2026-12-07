@@ -3392,6 +3392,7 @@ dependencies = [
  "reqwest",
  "serde",
  "serde_json",
+ "tempfile",
  "tokio",
  "toml 1.2.1+spec-1.1.0",
  "walkdir",
@@ -3436,6 +3437,7 @@ dependencies = [
  "gltf",
  "image 0.25.10",
  "pollster",
+ "serde",
  "serde_json",
  "wgpu",
 ]
@@ -3474,6 +3476,7 @@ dependencies = [
  "clap",
  "ddsfile",
  "egs-api",
+ "encoding_rs",
  "farthing",
  "flacenc",
  "flate2",

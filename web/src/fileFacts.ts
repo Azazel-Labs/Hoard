@@ -13,6 +13,7 @@ const TEXT_FIELD_LABEL: Record<string, () => string> = {
   artist: () => t('asset-meta-artist'),
   album: () => t('asset-meta-album'),
   genre: () => t('asset-meta-genre'),
+  made_with: () => t('asset-meta-made-with'),
   generator: () => t('asset-meta-generator'),
 }
 const COUNT_LABEL: Record<string, () => string> = {
@@ -90,7 +91,7 @@ export function fileFacts(asset: Asset): [string, string, string?][] {
   }
   if (typeof m.library === 'string') rows.push([t('asset-meta-library'), m.library as string])
   if (Array.isArray(m.keywords) && m.keywords.length) rows.push([t('asset-meta-keywords'), (m.keywords as string[]).join(', ')])
-  for (const k of ['title', 'artist', 'album', 'genre', 'generator']) {
+  for (const k of ['title', 'artist', 'album', 'genre', 'made_with', 'generator']) {
     if (typeof m[k] === 'string') rows.push([TEXT_FIELD_LABEL[k](), m[k] as string, factTag(k)])
   }
   if (typeof m.blender_version === 'string') rows.push([t('asset-meta-saved-with'), `Blender ${m.blender_version}`])

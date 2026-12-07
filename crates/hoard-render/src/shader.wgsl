@@ -3,7 +3,18 @@ struct Globals { view_proj: mat4x4<f32>, light_dir: vec4<f32>, eye: vec4<f32> };
 // (0 all of it; of glass, 1 what lets no light through, 2 what does; of a see-through surface, 3 what isn't solid).
 // glass: x = transmission (0 to 1), y = roughness, z = metalness (both times the metallic-roughness texture),
 // w = how strongly the normal map bends the surface (0 when it has none).
-struct Material { color: vec4<f32>, flags: vec4<f32>, glass: vec4<f32> };
+// finish: x = how much what isn't metal reflects (0.5 is the usual 4%), y = how much of the occlusion in the
+// metallic-roughness texture's red shows, z = how solid the surface is to light coming through it, w = unused.
+// through: the color of light coming through (a leaf). glow: light given off, times the glow map. Only a material with a
+// `Finish` has any of these.
+struct Material {
+    color: vec4<f32>,
+    flags: vec4<f32>,
+    glass: vec4<f32>,
+    finish: vec4<f32>,
+    through: vec4<f32>,
+    glow: vec4<f32>,
+};
 
 @group(0) @binding(0) var<uniform> g: Globals;
 @group(1) @binding(0) var<uniform> m: Material;
@@ -13,6 +24,7 @@ struct Material { color: vec4<f32>, flags: vec4<f32>, glass: vec4<f32> };
 @group(1) @binding(4) var normal_tex: texture_2d<f32>;
 @group(1) @binding(5) var mr_samp: sampler;
 @group(1) @binding(6) var normal_samp: sampler;
+@group(1) @binding(7) var glow_tex: texture_2d<f32>;
 
 // Each texture has its own coordinates (its own set and KHR_texture_transform, applied when the model was baked).
 struct VOut {
@@ -84,6 +96,7 @@ fn bumped(n: vec3<f32>, world: vec3<f32>, uv: vec2<f32>, scale: f32) -> vec3<f32
 fn fs(i: VOut, @builtin(front_facing) front: bool) -> @location(0) vec4<f32> {
     let sampled = textureSample(tex, samp, i.uv);
     let mr = textureSample(mr_tex, mr_samp, i.uv_mr);
+    let glow = m.glow.rgb * textureSample(glow_tex, samp, i.uv).rgb;
     let base = m.color * select(vec4<f32>(1.0), sampled, m.flags.x > 0.5);
     if (m.flags.y > 0.0 && base.a < m.flags.y) { discard; }
     // The see-through part of a surface whose solid part was drawn already.
@@ -109,15 +122,23 @@ fn fs(i: VOut, @builtin(front_facing) front: bool) -> @location(0) vec4<f32> {
     let to_eye = normalize(g.eye.xyz - i.world);
     let rough = clamp(m.glass.y * mr.g, 0.08, 1.0);
     let nv = max(dot(n, to_eye), 0.0);
-    let f0 = mix(vec3<f32>(0.04), base.rgb, metal);
-    let fresnel = f0 + (max(vec3<f32>(1.0 - rough), f0) - f0) * pow(1.0 - nv, 5.0);
+    let f0 = mix(vec3<f32>(0.08 * m.finish.x), base.rgb, metal);
+    // Something that reflects next to nothing face on doesn't at its edges either.
+    let f90 = mix(min(4.0 * m.finish.x, 1.0), 1.0, metal);
+    let fresnel = f0 + (max(vec3<f32>((1.0 - rough) * f90), f0) - f0) * pow(1.0 - nv, 5.0);
     let r = reflect(-to_eye, n);
     let seen = mix(0.5, 0.95, 0.5 + 0.5 * r.y);
     let mid = normalize(to_eye + g.light_dir.xyz);
     let power = 2.0 / (rough * rough * rough * rough) - 2.0;
     let highlight = pow(max(dot(n, mid), 0.0), max(power, 1.0)) * (power + 8.0) / 8.0 * key;
-    let sheen = fresnel * (seen + 0.6 * min(highlight, 16.0));
-    var rgb = neutral(base.rgb * (1.0 - metal) * (room + 0.6 * key) * (1.0 - fresnel) + sheen);
+    let open = mix(1.0, mr.r, m.finish.y);
+    let sheen = fresnel * (seen * open + 0.6 * min(highlight, 16.0));
+    // Light coming through is half as strong as light off the surface, and there on the side facing away as well.
+    let facing = max(dot(n, mid), 0.0);
+    let through = m.through.rgb * open * (room + 0.3 * mix(1.0, facing, m.finish.z));
+    var rgb = neutral(
+        base.rgb * (1.0 - metal) * (room * open + 0.6 * key) * (1.0 - fresnel) + sheen + through + glow
+    );
     var a = select(1.0, base.a, m.flags.z > 0.5);
     // Glass: light passes through, so the surface shows what's behind it, as much as its color lets through (dark
     // glass hides more, as the browser's viewer tints what's behind by it) and less the rougher (frosted) it is.

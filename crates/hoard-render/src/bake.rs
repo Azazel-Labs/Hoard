@@ -4,6 +4,37 @@ use glam::{Mat3, Mat4, Vec3};
 
 use super::{Alpha, Draw, Sampling, Vertex, Wrap};
 
+/// What glTF's core material has no room for, or this renderer leaves out of other models: read from a material's
+/// extras, under [`Finish::KEY`], where the server puts it when it dresses a model in one of an engine's materials.
+#[derive(Debug, Clone, Copy, PartialEq, serde::Serialize, serde::Deserialize)]
+pub struct Finish {
+    /// How much a surface that isn't metal reflects, on Unreal's scale: 0.5 is the usual 4%.
+    pub specular: f32,
+    /// How much of the occlusion in the metallic-roughness texture's red channel shows.
+    pub occlusion: f32,
+    /// Linear color of the light coming through (a leaf), and how solid it is to it: 0 glows evenly, 1 only where it
+    /// faces the light.
+    pub through: [f32; 3],
+    pub solid: f32,
+    /// Linear light given off, multiplying the emissive texture.
+    pub glow: [f32; 3],
+}
+
+impl Finish {
+    pub const KEY: &str = "hoard_finish";
+
+    fn of(material: &gltf::Material<'_>) -> Option<Self> {
+        let extras: serde_json::Value = serde_json::from_str(material.extras().as_ref()?.get()).ok()?;
+        serde_json::from_value(extras.get(Self::KEY)?.clone()).ok()
+    }
+}
+
+impl Default for Finish {
+    fn default() -> Self {
+        Self { specular: 0.5, occlusion: 0.0, through: [0.0; 3], solid: 1.0, glow: [0.0; 3] }
+    }
+}
+
 /// An image as the `gltf` crate decoded it, as RGBA.
 pub(super) fn gltf_image(i: &gltf::image::Data) -> Option<image::RgbaImage> {
     to_rgba8(i).and_then(|px| image::RgbaImage::from_raw(i.width, i.height, px))
@@ -150,6 +181,7 @@ fn bake_mesh(mesh: &gltf::Mesh<'_>, world: Mat4, buffers: &[gltf::buffer::Data],
                 uv: places.map(|place| uv(place, i)),
             })
             .collect();
+        let finish = Finish::of(&material);
         out.push(Draw {
             vertices,
             indices,
@@ -172,6 +204,8 @@ fn bake_mesh(mesh: &gltf::Mesh<'_>, world: Mat4, buffers: &[gltf::buffer::Data],
                 normal.as_ref().map(|t| sampling(&t.texture())),
             ]
             .map(Option::unwrap_or_default),
+            glow_map: finish.and(material.emissive_texture()).map(|t| t.texture().source().index()),
+            finish: finish.unwrap_or_default(),
         });
     }
 }

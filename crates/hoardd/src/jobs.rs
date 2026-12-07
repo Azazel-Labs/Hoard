@@ -31,6 +31,8 @@ pub(crate) const LOOKS: &str = "looks";
 /// "More like this" for sounds: listen to sounds that haven't been (see [`crate::sounds`]).
 pub(crate) const SOUNDS: &str = "sounds";
 pub(crate) const MATERIALS: &str = "materials";
+/// Find a pack's songs that come in several files, listening to what their names leave open (see [`crate::songs`]).
+pub(crate) const SONGS: &str = "songs";
 /// Image search: embed thumbnails that have no embedding yet (see [`crate::clip`]).
 pub(crate) const EMBED: &str = "embed";
 /// Sound search: embed sounds that have no embedding yet (see [`crate::clap`]).
@@ -46,10 +48,10 @@ pub(crate) const MEASURE: &str = "measure_models";
 /// Work someone is waiting on, run before anything else: a pack being read, a watched folder looked over, the library
 /// moved.
 pub(crate) const URGENT: &[&str] = &[INGEST, SCAN, RELOCATE];
-/// Work nobody is waiting on, run after everything else: the AI's tags, search, "more like this", store pages, models'
+/// Work nobody is waiting on, run after everything else: the AI's tags, search, "more like this", songs, store pages, models'
 /// sizes. It never has every worker at once, and stops partway when asked (see [`stop`]).
 pub(crate) const BACKGROUND: &[&str] =
-    &[LLM_TAG, LOOKS, SOUNDS, EMBED, HEAR, STORE_LOOKUP, MEASURE, crate::api::placement::JOB];
+    &[LLM_TAG, LOOKS, SOUNDS, SONGS, EMBED, HEAR, STORE_LOOKUP, MEASURE, crate::api::placement::JOB];
 
 /// The running background jobs, by id, with what stops each.
 static STOPPERS: LazyLock<Mutex<HashMap<i64, Arc<tokio::sync::Notify>>>> = LazyLock::new(Default::default);
@@ -121,6 +123,7 @@ pub(crate) fn job_label(kind: &str, pack: Option<&str>) -> String {
         EMBED => tr!("server-job-embed"),
         HEAR => tr!("server-job-hear"),
         MATERIALS => tr!("server-job-materials", pack = pack),
+        SONGS => tr!("server-job-songs", pack = pack),
         READ_FILES => tr!("server-job-read-files", pack = pack),
         STORE_LOOKUP => tr!("server-job-store-lookup"),
         MEASURE => tr!("server-job-measure", pack = pack),
@@ -216,6 +219,7 @@ async fn run(state: &AppState, job: db::JobRow) {
             EMBED => crate::clip::run_job(state).await,
             HEAR => crate::clap::run_job(state).await,
             MATERIALS => blocking(state, move |s, rt| crate::materials::run_job(s, rt, &pack_id)).await,
+            SONGS => crate::songs::run_job(state, &pack_id).await,
             READ_FILES => read_files(state, &pack_id).await,
             STORE_LOOKUP => crate::store_lookup::run(state, &activity).await,
             MEASURE => measure_models(state, &pack_id, &job.payload).await,
@@ -307,6 +311,7 @@ fn static_kind(kind: &str) -> &'static str {
         EMBED,
         HEAR,
         MATERIALS,
+        SONGS,
         READ_FILES,
         STORE_LOOKUP,
         MEASURE,

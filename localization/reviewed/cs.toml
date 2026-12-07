@@ -1227,6 +1227,14 @@ translation = "Knihovna"
 source = "Loading more"
 translation = "Načítám další"
 
+[messages.app-make-song]
+source = "Group as a song"
+translation = "Seskupit jako skladbu"
+
+[messages.app-make-song-title]
+source = "One song from these sounds, each a part of it; pick a song too and the rest go into it"
+translation = "Jedna skladba z těchto zvuků, každý jako její část; vyberete-li i skladbu, ostatní se zařadí do ní"
+
 [messages.app-make-unit]
 source = "Make a unit from selection"
 translation = "Vytvořit jednotku z výběru"
@@ -2492,6 +2500,14 @@ translation = "Jen tento soubor"
 source = "Just this file, without the files it uses"
 translation = "Jen tento soubor, bez souborů, které používá"
 
+[messages.asset-download-parts]
+source = "Download all { $count } parts"
+translation = """
+{ $count ->
+        [few] Stáhnout všechny { $count } části
+       *[other] Stáhnout všech { $count } částí
+    }"""
+
 [messages.asset-favorite]
 source = "Favorite"
 translation = "Oblíbené"
@@ -2865,6 +2881,10 @@ translation = "{ $start } až { $end }"
 [messages.asset-meta-loops-cleanly]
 source = "Loops cleanly"
 translation = "Plynule se opakuje"
+
+[messages.asset-meta-made-with]
+source = "Made with"
+translation = "Vytvořeno v"
 
 [messages.asset-meta-maps]
 source = "Maps"
@@ -5358,6 +5378,26 @@ translation = "adresa této stránky vypršela; otevřete stránku znovu z Hoard
 [messages.error-site-not-a-page]
 source = "only web pages open as pages"
 translation = "jako stránky se otevírají jen webové stránky"
+
+[messages.error-song-not-a-part]
+source = "{ $id } isn't a sound that can be part of this song"
+translation = "{ $id } není zvuk, který může být částí této skladby"
+
+[messages.error-song-not-found]
+source = "song { $id } not found"
+translation = "skladba { $id } nebyla nalezena"
+
+[messages.error-song-section]
+source = "{ $section } isn't a section of a song: use one of { $sections }"
+translation = "{ $section } není oddíl skladby: použijte některý z těchto: { $sections }"
+
+[messages.error-song-too-few]
+source = "a song needs at least two sounds"
+translation = "skladba potřebuje aspoň dva zvuky"
+
+[messages.error-song-two-packs]
+source = "a song's parts must all be in one pack"
+translation = "všechny části skladby musí být v jednom balíčku"
 
 [messages.error-soundfont-bad]
 source = "{ $name } isn’t a SoundFont MIDI can play with: { $reason }"
@@ -8923,6 +8963,14 @@ translation = "Jen štítky, které něco zúží"
 source = "Seen lately"
 translation = "Nedávno zobrazené"
 
+[messages.news-songs-body]
+source = "Music that comes as an intro, a loop, an instrumental version or separate layers shows as one song. Play its sections without gaps, keep the loop going, and switch versions mid-song. Put a wrong part right in its details, or pick sounds and group them yourself."
+translation = "Hudba, která se skládá z intra, smyčky, instrumentální verze nebo samostatných vrstev, se zobrazí jako jedna skladba. Přehrajte její části bez mezer, nechte smyčku běžet a přepínejte verze uprostřed skladby. Chybu opravíte v podrobnostech skladby, nebo vyberte zvuky a seskupte je sami."
+
+[messages.news-songs-title]
+source = "Songs in several parts"
+translation = "Skladby z několika částí"
+
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"
 translation = "Přestat upozorňovat na novinky"
@@ -9053,9 +9101,20 @@ translation = """
        *[other] { $count } k objevení
     }"""
 
-[messages.news-unreal-epic-install-body]
+[messages.news-unreal-materials-body]
+source = "Models exported from Unreal packages show their materials, in thumbnails and in the 3D viewer. Each part wears its own, with leaves cut out and smoke see-through. Models already in your library are redrawn by themselves."
+translation = "Modely exportované z balíčků Unrealu ukazují své materiály v náhledech i ve 3D prohlížeči. Každá část má svůj vlastní, listy jsou vyříznuté a kouř průhledný. Modely, které už v knihovně máte, se překreslí samy."
+
+[messages.news-unreal-materials-title]
+source = "Unreal models in their own materials"
+translation = "Modely z Unrealu ve vlastních materiálech"
+
+[messages.news-unreal-project-body]
 source = """
-{ unreal-epic } { unreal-browser-help }
+{ unreal-epic } { unreal-browser-help } { settings-unreal-project-what }
+
+# reference settings-unreal-project-what
+If your editor was compiled for one project, give that project’s name or .uproject file. Exports then use its plugin choices. The project itself isn’t opened or changed.
 
 # reference unreal-browser-help
 If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved.
@@ -9063,7 +9122,10 @@ If Epic requires a browser check, copy the Linux ZIP download link from its webs
 # reference unreal-epic
 Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
 translation = """
-{ unreal-epic } { unreal-browser-help }
+{ unreal-epic } { unreal-browser-help } { settings-unreal-project-what }
+
+# reference settings-unreal-project-what
+Pokud byl váš editor zkompilován pro jeden projekt, zadejte jeho název nebo soubor .uproject. Exporty pak použijí jeho nastavení pluginů. Samotný projekt se neotevře ani nezmění.
 
 # reference unreal-browser-help
 Pokud Epic vyžaduje kontrolu v prohlížeči, zkopírujte z jeho webu odkaz ke stažení ZIP pro Linux. Odkaz se neukládá.
@@ -9071,7 +9133,7 @@ Pokud Epic vyžaduje kontrolu v prohlížeči, zkopírujte z jeho webu odkaz ke 
 # reference unreal-epic
 Připojte Epic v Přidávání balíčků → Fab. Automatický režim stáhne editor pro Linux a spustí čekající exporty."""
 
-[messages.news-unreal-epic-install-title]
+[messages.news-unreal-project-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
 
@@ -10918,6 +10980,10 @@ translation = "Nové štítkování: { $pack }"
 source = "Scanning a watched folder"
 translation = "Prohledávání sledované složky"
 
+[messages.server-job-songs]
+source = "Finding songs in { $pack }"
+translation = "Hledání skladeb: { $pack }"
+
 [messages.server-job-sounds]
 source = "Listening to sounds"
 translation = "Poslech zvuků"
@@ -12727,6 +12793,14 @@ translation = "Nechat, jak jsou"
 source = "Convert from a pack’s page when you want to."
 translation = "Převeďte je ze stránky balíčku, až budete chtít."
 
+[messages.settings-unreal-project]
+source = "Unreal project (optional)"
+translation = "Projekt Unreal (volitelné)"
+
+[messages.settings-unreal-project-what]
+source = "If your editor was compiled for one project, give that project’s name or .uproject file. Exports then use its plugin choices. The project itself isn’t opened or changed."
+translation = "Pokud byl váš editor zkompilován pro jeden projekt, zadejte jeho název nebo soubor .uproject. Exporty pak použijí jeho nastavení pluginů. Samotný projekt se neotevře ani nezmění."
+
 [messages.settings-unreal-replace]
 source = "Convert, drop originals"
 translation = "Převést, zahodit originály"
@@ -13152,6 +13226,134 @@ translation = "Velikost jako 100 GB, 512 MB nebo 1,5 TB; samotné číslo znamen
 [messages.size-invalid]
 source = "A size like 100 GB, 512 MB or 1.5 TB"
 translation = "Velikost jako 100 GB, 512 MB nebo 1,5 TB"
+
+[messages.song-add]
+source = "Add"
+translation = "Přidat"
+
+[messages.song-change-failed]
+source = "The song couldn't be changed: { $error }"
+translation = "Skladbu se nepodařilo změnit: { $error }"
+
+[messages.song-edit]
+source = "Edit parts"
+translation = "Upravit části"
+
+[messages.song-field-layer]
+source = "Layer"
+translation = "Vrstva"
+
+[messages.song-field-number]
+source = "Number"
+translation = "Číslo"
+
+[messages.song-field-section]
+source = "Section"
+translation = "Oddíl"
+
+[messages.song-field-version]
+source = "Version"
+translation = "Verze"
+
+[messages.song-keep-looping]
+source = "Keep looping"
+translation = "Opakovat smyčku"
+
+[messages.song-layer-placeholder]
+source = "e.g. drums"
+translation = "např. bicí"
+
+[messages.song-made]
+source = "{ $name } is one song now"
+translation = "{ $name }: teď jedna skladba"
+
+[messages.song-maybe]
+source = "May belong to this song"
+translation = "Možná patří k této skladbě"
+
+[messages.song-maybe-note]
+source = "The names match, but the recordings don't clearly sound the same."
+translation = "Názvy si odpovídají, ale nahrávky nezní zřetelně stejně."
+
+[messages.song-maybe-with]
+source = "May be one song with"
+translation = "Možná jedna skladba s"
+
+[messages.song-next]
+source = "Next: { $part }"
+translation = "Další: { $part }"
+
+[messages.song-next-title]
+source = "Moves on when this pass of the loop ends"
+translation = "Pokračuje, až tento průchod smyčkou skončí"
+
+[messages.song-original]
+source = "Original"
+translation = "Originál"
+
+[messages.song-part-of]
+source = "Part of"
+translation = "Část skladby"
+
+[messages.song-parts]
+source = "Parts"
+translation = "Části"
+
+[messages.song-section-ending]
+source = "Ending"
+translation = "Závěr"
+
+[messages.song-section-intro]
+source = "Intro"
+translation = "Intro"
+
+[messages.song-section-loop]
+source = "Loop"
+translation = "Smyčka"
+
+[messages.song-section-outro]
+source = "Outro"
+translation = "Outro"
+
+[messages.song-section-part]
+source = "Part"
+translation = "Část"
+
+[messages.song-section-stinger]
+source = "Stinger"
+translation = "Stinger"
+
+[messages.song-section-transition]
+source = "Transition"
+translation = "Přechod"
+
+[messages.song-section-whole]
+source = "Whole song"
+translation = "Celá skladba"
+
+[messages.song-take-out]
+source = "Take { $name } out of the song"
+translation = "Vyjmout { $name } ze skladby"
+
+[messages.song-taken-out]
+source = "{ $name } is on its own again"
+translation = "{ $name }: znovu samostatně"
+
+[messages.song-turn-down]
+source = "Leave out"
+translation = "Vynechat"
+
+[messages.song-ungroup]
+source = "Ungroup"
+translation = "Zrušit seskupení"
+
+[messages.song-ungrouped]
+source = "{ $name } is separate sounds again"
+translation = "{ $name }: znovu samostatné zvuky"
+
+[messages.song-version-placeholder]
+source = "e.g. instrumental"
+translation = "např. instrumentální"
 
 [messages.sprite-all-frames]
 source = "All frames"
@@ -14649,6 +14851,10 @@ translation = "Další podobné jako { $name }"
 [messages.tile-more-like-this]
 source = "More like this"
 translation = "Další podobné"
+
+[messages.tile-parts]
+source = "{ $count } parts"
+translation = "Částí: { $count }"
 
 [messages.tile-pause]
 source = "Pause { $name }"

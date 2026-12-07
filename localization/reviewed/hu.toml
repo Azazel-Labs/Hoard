@@ -1188,6 +1188,14 @@ translation = "Könyvtár"
 source = "Loading more"
 translation = "További találatok betöltése"
 
+[messages.app-make-song]
+source = "Group as a song"
+translation = "Csoportosítás dallá"
+
+[messages.app-make-song-title]
+source = "One song from these sounds, each a part of it; pick a song too and the rest go into it"
+translation = "Egyetlen dal ezekből a hangokból, mindegyik a dal egy része; ha egy dalt is kiválasztasz, a többi abba kerül"
+
 [messages.app-make-unit]
 source = "Make a unit from selection"
 translation = "Entitás létrehozása a kijelölésből"
@@ -2389,6 +2397,10 @@ translation = "Csak ez a fájl"
 source = "Just this file, without the files it uses"
 translation = "Csak ez a fájl, az általa használt fájlok nélkül"
 
+[messages.asset-download-parts]
+source = "Download all { $count } parts"
+translation = "Mind a(z) { $count } rész letöltése"
+
 [messages.asset-favorite]
 source = "Favorite"
 translation = "Kedvenc"
@@ -2756,6 +2768,10 @@ translation = "{ $start } – { $end }"
 [messages.asset-meta-loops-cleanly]
 source = "Loops cleanly"
 translation = "Hézagmentesen ismételhető"
+
+[messages.asset-meta-made-with]
+source = "Made with"
+translation = "Ezzel készült"
 
 [messages.asset-meta-maps]
 source = "Maps"
@@ -5210,6 +5226,26 @@ translation = "az oldal címe lejárt; nyissa meg újra a Hoardból"
 [messages.error-site-not-a-page]
 source = "only web pages open as pages"
 translation = "csak weboldalak nyílnak meg oldalként"
+
+[messages.error-song-not-a-part]
+source = "{ $id } isn't a sound that can be part of this song"
+translation = "{ $id } nem olyan hang, amely ennek a dalnak a része lehet"
+
+[messages.error-song-not-found]
+source = "song { $id } not found"
+translation = "nem található dal: { $id }"
+
+[messages.error-song-section]
+source = "{ $section } isn't a section of a song: use one of { $sections }"
+translation = "{ $section } nem egy dal szakasza; ezek használhatók: { $sections }"
+
+[messages.error-song-too-few]
+source = "a song needs at least two sounds"
+translation = "egy dalhoz legalább két hang kell"
+
+[messages.error-song-two-packs]
+source = "a song's parts must all be in one pack"
+translation = "egy dal minden részének ugyanabban a csomagban kell lennie"
 
 [messages.error-soundfont-bad]
 source = "{ $name } isn’t a SoundFont MIDI can play with: { $reason }"
@@ -8649,6 +8685,14 @@ translation = "Csak a szűkítő címkék"
 source = "Seen lately"
 translation = "Nemrég látott"
 
+[messages.news-songs-body]
+source = "Music that comes as an intro, a loop, an instrumental version or separate layers shows as one song. Play its sections without gaps, keep the loop going, and switch versions mid-song. Put a wrong part right in its details, or pick sounds and group them yourself."
+translation = "Az introként, hurokként, instrumentális változatként vagy külön sávokban érkező zene egyetlen dalként jelenik meg. Játszd le a részeit szünet nélkül, hagyd futni a hurkot, és válts változatot a dal közben. A hibás részt a részleteknél javíthatod, vagy válassz ki hangokat, és csoportosítsd őket te."
+
+[messages.news-songs-title]
+source = "Songs in several parts"
+translation = "Több részből álló dalok"
+
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"
 translation = "Újdonságok jelzésének kikapcsolása"
@@ -8777,9 +8821,20 @@ translation = """
        *[other] { $count } felfedezésre vár
     }"""
 
-[messages.news-unreal-epic-install-body]
+[messages.news-unreal-materials-body]
+source = "Models exported from Unreal packages show their materials, in thumbnails and in the 3D viewer. Each part wears its own, with leaves cut out and smoke see-through. Models already in your library are redrawn by themselves."
+translation = "Az Unreal-csomagokból exportált modellek a bélyegképeken és a 3D-nézőben is mutatják az anyagaikat. Minden rész a sajátját viseli, a levelek körbevágva, a füst áttetszően. A könyvtáradban már meglévő modellek maguktól újrarajzolódnak."
+
+[messages.news-unreal-materials-title]
+source = "Unreal models in their own materials"
+translation = "Unreal-modellek a saját anyagaikban"
+
+[messages.news-unreal-project-body]
 source = """
-{ unreal-epic } { unreal-browser-help }
+{ unreal-epic } { unreal-browser-help } { settings-unreal-project-what }
+
+# reference settings-unreal-project-what
+If your editor was compiled for one project, give that project’s name or .uproject file. Exports then use its plugin choices. The project itself isn’t opened or changed.
 
 # reference unreal-browser-help
 If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved.
@@ -8787,7 +8842,10 @@ If Epic requires a browser check, copy the Linux ZIP download link from its webs
 # reference unreal-epic
 Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
 translation = """
-{ unreal-epic } { unreal-browser-help }
+{ unreal-epic } { unreal-browser-help } { settings-unreal-project-what }
+
+# reference settings-unreal-project-what
+Ha a szerkesztőt egyetlen projekthez fordították, adja meg a projekt nevét vagy .uproject fájlját. Az exportálás ekkor annak bővítménybeállításait használja. Magát a projektet a Hoard nem nyitja meg és nem módosítja.
 
 # reference unreal-browser-help
 Ha az Epic böngészős ellenőrzést kér, másold ki a Linux ZIP-letöltési hivatkozását a webhelyéről. A hivatkozást nem mentjük.
@@ -8795,7 +8853,7 @@ Ha az Epic böngészős ellenőrzést kér, másold ki a Linux ZIP-letöltési h
 # reference unreal-epic
 Csatlakoztasd az Epic-fiókot a Csomagok hozzáadása → Fab alatt. Az automatikus mód letölti a Linux-szerkesztőt és futtatja a várakozó exportokat."""
 
-[messages.news-unreal-epic-install-title]
+[messages.news-unreal-project-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
 
@@ -10564,6 +10622,10 @@ translation = "Újracímkézés: { $pack }"
 [messages.server-job-scan]
 source = "Scanning a watched folder"
 translation = "Figyelt mappa vizsgálata"
+
+[messages.server-job-songs]
+source = "Finding songs in { $pack }"
+translation = "Dalok keresése: { $pack }"
 
 [messages.server-job-sounds]
 source = "Listening to sounds"
@@ -12341,6 +12403,14 @@ translation = "Maradjanak, ahogy vannak"
 source = "Convert from a pack’s page when you want to."
 translation = "Átalakítás a csomag oldaláról, amikor szeretné."
 
+[messages.settings-unreal-project]
+source = "Unreal project (optional)"
+translation = "Unreal-projekt (nem kötelező)"
+
+[messages.settings-unreal-project-what]
+source = "If your editor was compiled for one project, give that project’s name or .uproject file. Exports then use its plugin choices. The project itself isn’t opened or changed."
+translation = "Ha a szerkesztőt egyetlen projekthez fordították, adja meg a projekt nevét vagy .uproject fájlját. Az exportálás ekkor annak bővítménybeállításait használja. Magát a projektet a Hoard nem nyitja meg és nem módosítja."
+
 [messages.settings-unreal-replace]
 source = "Convert, drop originals"
 translation = "Átalakítás, az eredetiek elvetésével"
@@ -12760,6 +12830,134 @@ translation = "Egy méret, például 100 GB, 512 MB vagy 1,5 TB; a puszta szám 
 [messages.size-invalid]
 source = "A size like 100 GB, 512 MB or 1.5 TB"
 translation = "Egy méret, például 100 GB, 512 MB vagy 1,5 TB"
+
+[messages.song-add]
+source = "Add"
+translation = "Hozzáadás"
+
+[messages.song-change-failed]
+source = "The song couldn't be changed: { $error }"
+translation = "Nem sikerült módosítani a dalt: { $error }"
+
+[messages.song-edit]
+source = "Edit parts"
+translation = "Részek szerkesztése"
+
+[messages.song-field-layer]
+source = "Layer"
+translation = "Sáv"
+
+[messages.song-field-number]
+source = "Number"
+translation = "Szám"
+
+[messages.song-field-section]
+source = "Section"
+translation = "Szakasz"
+
+[messages.song-field-version]
+source = "Version"
+translation = "Változat"
+
+[messages.song-keep-looping]
+source = "Keep looping"
+translation = "Ismétlés folytatása"
+
+[messages.song-layer-placeholder]
+source = "e.g. drums"
+translation = "pl. dob"
+
+[messages.song-made]
+source = "{ $name } is one song now"
+translation = "{ $name }: mostantól egy dal"
+
+[messages.song-maybe]
+source = "May belong to this song"
+translation = "Talán ehhez a dalhoz tartozik"
+
+[messages.song-maybe-note]
+source = "The names match, but the recordings don't clearly sound the same."
+translation = "A nevek egyeznek, de a felvételek nem szólnak egyértelműen ugyanúgy."
+
+[messages.song-maybe-with]
+source = "May be one song with"
+translation = "Talán egy dal ezzel:"
+
+[messages.song-next]
+source = "Next: { $part }"
+translation = "Következő: { $part }"
+
+[messages.song-next-title]
+source = "Moves on when this pass of the loop ends"
+translation = "Továbblép, amikor a hurok mostani köre véget ér"
+
+[messages.song-original]
+source = "Original"
+translation = "Eredeti"
+
+[messages.song-part-of]
+source = "Part of"
+translation = "Ennek része:"
+
+[messages.song-parts]
+source = "Parts"
+translation = "Részek"
+
+[messages.song-section-ending]
+source = "Ending"
+translation = "Befejezés"
+
+[messages.song-section-intro]
+source = "Intro"
+translation = "Intro"
+
+[messages.song-section-loop]
+source = "Loop"
+translation = "Hurok"
+
+[messages.song-section-outro]
+source = "Outro"
+translation = "Outro"
+
+[messages.song-section-part]
+source = "Part"
+translation = "Rész"
+
+[messages.song-section-stinger]
+source = "Stinger"
+translation = "Stinger"
+
+[messages.song-section-transition]
+source = "Transition"
+translation = "Átmenet"
+
+[messages.song-section-whole]
+source = "Whole song"
+translation = "Teljes dal"
+
+[messages.song-take-out]
+source = "Take { $name } out of the song"
+translation = "{ $name } kivétele a dalból"
+
+[messages.song-taken-out]
+source = "{ $name } is on its own again"
+translation = "{ $name }: újra önálló"
+
+[messages.song-turn-down]
+source = "Leave out"
+translation = "Kihagyás"
+
+[messages.song-ungroup]
+source = "Ungroup"
+translation = "Szétbontás"
+
+[messages.song-ungrouped]
+source = "{ $name } is separate sounds again"
+translation = "{ $name }: újra külön hangok"
+
+[messages.song-version-placeholder]
+source = "e.g. instrumental"
+translation = "pl. instrumentális"
 
 [messages.sprite-all-frames]
 source = "All frames"
@@ -14188,6 +14386,10 @@ translation = "Több ehhez hasonló: { $name }"
 [messages.tile-more-like-this]
 source = "More like this"
 translation = "Több ilyen"
+
+[messages.tile-parts]
+source = "{ $count } parts"
+translation = "{ $count } rész"
 
 [messages.tile-pause]
 source = "Pause { $name }"

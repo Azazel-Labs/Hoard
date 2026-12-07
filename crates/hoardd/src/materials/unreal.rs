@@ -6,6 +6,9 @@
 //!
 //! Textures whose names don't make them a set (`WaterTexture`, `WaterTexture_Normal`) are one when a material is wired to
 //! them, named after it. One found by name gets the maps its materials add to it.
+//!
+//! A model exported from Unreal names the materials in its slots, not their textures, so which set each material draws
+//! with, and how, is worked out too (see [`Wear`]).
 
 use std::collections::{HashMap, HashSet};
 
@@ -27,10 +30,24 @@ const MAX_PARENTS: usize = 16;
 
 /// A converted material: the package it came from, and its JSON.
 struct Material {
+    /// The converted material's asset.
+    id: String,
     package: String,
     json: Value,
     /// What a base material's inputs are fed, where that could be read.
     inputs: Option<Inputs>,
+}
+
+/// The set of maps an Unreal material draws with, and how: what a model's slot holding that material wears.
+#[derive(Debug, Clone, PartialEq)]
+pub(super) struct Wear {
+    /// The converted material's asset.
+    pub(super) material: String,
+    /// The set's path.
+    pub(super) set: String,
+    /// How this material draws the set, which can differ from how the set is drawn on its own: that's what all the
+    /// materials using it agree on.
+    pub(super) look: MaterialLook,
 }
 
 /// How a material ends up drawn, with what it takes from its parents.
@@ -282,7 +299,7 @@ impl Packages {
 
 /// How material `i` is drawn. An instance only has its own say on what it overrides.
 fn drawn(materials: &[Material], packages: &Packages, i: usize, depth: usize) -> Drawn {
-    let Material { package, json, inputs } = &materials[i];
+    let Material { package, json, inputs, .. } = &materials[i];
     let textures = |into: &mut HashMap<String, String>| {
         let own = json["textures"].as_object().into_iter().flatten();
         into.extend(own.filter_map(|(k, v)| Some((k.clone(), v.as_str()?.to_owned()))));
@@ -429,19 +446,36 @@ fn fill_in(f: &mut Found, users: &[Drawn], textures: &[Texture], texture: &dyn F
     f.maps.sort_by_key(|(_, role, _)| *role);
 }
 
-/// Sets made of the maps a material is wired to (see [`Drawn::maps`]), for color maps that aren't in one already. A material with instances in the pack is there to be their parent.
-fn wired(materials: &[Material], textures: &[Texture], packages: &Packages, found: &[Found]) -> Vec<Found> {
+/// Sets made of the maps a material is wired to (see [`Drawn::maps`]), for color maps that aren't in one already. A
+/// material with instances in the pack is there to be their parent, unless it's `worn` (by asset id) by a model itself.
+fn wired(
+    materials: &[Material],
+    textures: &[Texture],
+    packages: &Packages,
+    found: &[Found],
+    worn: &HashSet<String>,
+) -> Vec<Found> {
     let by_package = Packages::new(materials.iter().enumerate().map(|(i, m)| (i, m.package.as_str())));
     let parents: HashSet<usize> =
         materials.iter().filter_map(|m| by_package.find(m.json["parent"].as_str()?, &m.package)).collect();
     let mut taken: HashSet<usize> = found.iter().flat_map(|f| f.maps.iter().map(|(i, ..)| *i)).collect();
     let mut names: HashSet<String> = found.iter().map(|f| f.name.to_lowercase()).collect();
     let mut out = Vec::new();
-    for (i, m) in materials.iter().enumerate().filter(|(i, _)| !parents.contains(i)) {
-        let d = drawn(materials, &by_package, i, 0);
-        let maps = d.maps(textures, &|path| packages.find(path, &m.package));
-        // As for a set found by name: a color map alone is just a picture.
-        if maps.len() < 2 || taken.contains(&maps[0].0) {
+    let mut wired: Vec<(&Material, Vec<(usize, Role)>)> = materials
+        .iter()
+        .enumerate()
+        .filter(|(i, m)| !parents.contains(i) || worn.contains(&m.id))
+        .map(|(i, m)| {
+            let d = drawn(materials, &by_package, i, 0);
+            (m, d.maps(textures, &|path| packages.find(path, &m.package)))
+        })
+        // As for a set found by name: a color map alone is just a picture, unless it's what a model wears.
+        .filter(|(m, maps)| maps.len() > 1 || maps.len() == 1 && worn.contains(&m.id))
+        .collect();
+    // One with more maps to a color map goes before one with that map alone.
+    wired.sort_by_key(|(_, maps)| maps.len() == 1);
+    for (m, maps) in wired {
+        if taken.contains(&maps[0].0) {
             continue;
         }
         let mut maps: Vec<_> =
@@ -466,9 +500,72 @@ fn wired(materials: &[Material], textures: &[Texture], packages: &Packages, foun
     out
 }
 
+/// How `users` draw a set of maps. It's only cut out where it has something to be cut out by: an opacity map, or alpha in
+/// its color map.
+fn set_look(
+    f: &Found,
+    color: usize,
+    users: &[Drawn],
+    textures: &[Texture],
+    find: &dyn Fn(&str) -> Option<usize>,
+) -> MaterialLook {
+    let map = |role: Role| f.maps.iter().find(|(_, r, _)| *r == role).map(|(i, ..)| *i);
+    let mut drawn = MaterialLook::default();
+    let mut solid = None;
+    if textures[color].alpha || map(Role::Opacity).is_some() {
+        drawn = look(users).unwrap_or_default();
+    } else if let Some(l) = look(users).filter(|l| l.alpha_mode.as_deref() == Some("blend")) {
+        solid = solidity(users, find).filter(|s| *s > 0.0 && *s < 1.0);
+        drawn = solid.map_or_default(|_| l);
+    }
+    if let Some(n) = numbers(users, &map, find) {
+        n.put(&mut drawn);
+    }
+    if let Some(s) = solid {
+        drawn.base_color.get_or_insert([1.0; 4])[3] = s;
+    }
+    drawn
+}
+
+/// A set's color map.
+fn color_of(f: &Found) -> Option<usize> {
+    f.maps.iter().find(|(_, role, _)| *role == Role::BaseColor).map(|(i, ..)| *i)
+}
+
+/// What each material draws with (see [`Wear`]): the set whose color map its Base Color comes to. Where that's made in a
+/// way that isn't followed, it's the set with a color map it samples, and of several the one it samples the most maps of; a
+/// material mixing sets evenly has none.
+fn wears(materials: &[Material], textures: &[Texture], packages: &Packages, found: &[Found]) -> Vec<Wear> {
+    let by_package = Packages::new(materials.iter().enumerate().map(|(i, m)| (i, m.package.as_str())));
+    let sets: HashMap<usize, &Found> = found.iter().rev().filter_map(|f| Some((color_of(f)?, f))).collect();
+    let mut out = Vec::new();
+    for (i, m) in materials.iter().enumerate() {
+        let d = drawn(materials, &by_package, i, 0);
+        let find = |path: &str| packages.find(path, &m.package);
+        let base = d.inputs.as_ref().map(|inputs| inputs.get("BaseColor").map(|e| d.term(e, &find)));
+        let color = if let Some(Some(Some(term))) = base {
+            // Followed to a texture, or to a plain color.
+            term.texture
+        } else {
+            let sampled: HashSet<usize> = d.textures.values().filter_map(|t| find(t)).collect();
+            let uses = |f: &Found| f.maps.iter().filter(|(t, ..)| sampled.contains(t)).count();
+            let mut fits: Vec<(usize, usize)> = sampled.iter().filter_map(|t| Some((uses(sets.get(t)?), *t))).collect();
+            fits.sort_unstable_by(|a, b| b.cmp(a));
+            match fits[..] {
+                [(_, t)] => Some(t),
+                [(most, t), (next, _), ..] if most > next => Some(t),
+                _ => None,
+            }
+        };
+        let Some((color, set)) = color.and_then(|c| Some((c, *sets.get(&c)?))) else { continue };
+        let look = set_look(set, color, &[d], textures, &find);
+        out.push(Wear { material: m.id.clone(), set: set.path.clone(), look });
+    }
+    out
+}
+
 /// Add the sets only the pack's Unreal materials tell of (see [`wired`]), and give the sets the look of the materials that
-/// use their color map. They're only cut out where the set has something to be cut out by: an opacity map, or alpha in its
-/// color map.
+/// use their color map. Returns what each material draws with, for the models wearing them.
 pub(super) fn add_looks(
     state: &AppState,
     rt: &Handle,
@@ -476,60 +573,50 @@ pub(super) fn add_looks(
     pack_id: &str,
     textures: &[Texture],
     found: &mut Vec<Found>,
-) -> Result<()> {
+) -> Result<Vec<Wear>> {
     if textures.iter().all(|t| t.package.is_none()) {
-        return Ok(());
+        return Ok(Vec::new());
     }
-    let files: Vec<(String, String, Option<String>)> = conn
+    let files: Vec<(String, String, String, Option<String>)> = conn
         .prepare(
-            "SELECT o.path, a.blob_hash, o.material FROM asset_origin o JOIN assets a ON a.id = o.asset_id
+            "SELECT a.id, o.path, a.blob_hash, o.material FROM asset_origin o JOIN assets a ON a.id = o.asset_id
               WHERE a.pack_id = ?1 AND a.ext = 'json' AND o.class IN ('Material', 'MaterialInstanceConstant')
               ORDER BY o.path",
         )?
-        .query_map([pack_id], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)))?
+        .query_map([pack_id], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?)))?
+        .collect::<rusqlite::Result<_>>()?;
+    let worn: HashSet<String> = conn
+        .prepare(
+            "SELECT DISTINCT l.to_id FROM assets o JOIN asset_links l ON l.from_id = o.id AND l.rel = 'material'
+              WHERE o.pack_id = ?1 AND o.kind = 'model'",
+        )?
+        .query_map([pack_id], |r| r.get(0))?
         .collect::<rusqlite::Result<_>>()?;
     let mut materials = Vec::new();
-    for (package, hash, inputs) in files {
+    for (id, package, hash, inputs) in files {
         let bytes = rt.block_on(state.blobs.read_all(&hash))?;
         match serde_json::from_slice(&bytes) {
             Ok(json) => {
                 let inputs = inputs.and_then(|i| serde_json::from_str(&i).ok());
-                materials.push(Material { package, json, inputs });
+                materials.push(Material { id, package, json, inputs });
             }
             Err(e) => tracing::debug!(file = %package, error = %e, "unreadable converted material"),
         }
     }
     let packages = Packages::new(textures.iter().enumerate().filter_map(|(i, t)| Some((i, t.package.as_deref()?))));
-    let more = wired(&materials, textures, &packages, found);
+    let more = wired(&materials, textures, &packages, found, &worn);
     let paths: HashSet<String> = found.iter().map(|f| f.path.to_lowercase()).collect();
     found.extend(more.into_iter().filter(|f| !paths.contains(&f.path.to_lowercase())));
     let users = users(&materials, &packages);
     for f in found.iter_mut().filter(|f| f.look.is_none()) {
-        let Some(color) = f.maps.iter().find(|(_, role, _)| *role == Role::BaseColor).map(|(i, ..)| *i) else {
-            continue;
-        };
+        let Some(color) = color_of(f) else { continue };
         let Some(users) = users.get(&color) else { continue };
         let from = textures[color].package.as_deref().unwrap_or_default();
         let find = |path: &str| packages.find(path, from);
         fill_in(f, users, textures, &find);
-        let map = |role: Role| f.maps.iter().find(|(_, r, _)| *r == role).map(|(i, ..)| *i);
-        let mut drawn = MaterialLook::default();
-        let mut solid = None;
-        if textures[color].alpha || map(Role::Opacity).is_some() {
-            drawn = look(users).unwrap_or_default();
-        } else if let Some(l) = look(users).filter(|l| l.alpha_mode.as_deref() == Some("blend")) {
-            solid = solidity(users, &find).filter(|s| *s > 0.0 && *s < 1.0);
-            drawn = solid.map_or_default(|_| l);
-        }
-        if let Some(n) = numbers(users, &map, &find) {
-            n.put(&mut drawn);
-        }
-        if let Some(s) = solid {
-            drawn.base_color.get_or_insert([1.0; 4])[3] = s;
-        }
-        f.look = Some(drawn).filter(|l| *l != MaterialLook::default());
+        f.look = Some(set_look(f, color, users, textures, &find)).filter(|l| *l != MaterialLook::default());
     }
-    Ok(())
+    Ok(wears(&materials, textures, &packages, found))
 }
 
 #[cfg(test)]
@@ -538,7 +625,7 @@ mod tests {
     use serde_json::json;
 
     fn material(name: &str, json: Value) -> Material {
-        Material { package: format!("UE_5.6/Content/Pack/{name}.uasset"), json, inputs: None }
+        Material { id: name.to_owned(), package: format!("UE_5.6/Content/Pack/{name}.uasset"), json, inputs: None }
     }
 
     fn base(name: &str, blend: &str, texture: &str) -> Material {
@@ -695,7 +782,7 @@ mod tests {
         let textures = ["Water", "Water_Normal", "Fade"].map(texture);
         let packages = Packages::new(textures.iter().enumerate().map(|(i, t)| (i, t.package.as_deref().unwrap())));
 
-        let made = wired(&materials, &textures, &packages, &[]);
+        let made = wired(&materials, &textures, &packages, &[], &HashSet::new());
         assert_eq!(made.len(), 1, "the instance's, not its parent's: {made:?}");
         let f = &made[0];
         assert_eq!((f.path.as_str(), f.name.as_str()), ("UE_5.6/Content/Pack/MI_Falls.material", "Falls"));
@@ -719,8 +806,61 @@ mod tests {
 
         // With a set of that name already, it's named after its color map; with one of its color map, there's no need.
         let set = |name: &str, maps| Found { name: name.to_owned(), maps, ..f.clone() };
-        assert_eq!(wired(&materials, &textures, &packages, &[set("Falls", Vec::new())])[0].name, "Water");
-        assert_eq!(wired(&materials, &textures, &packages, &[set("Other", f.maps.clone())]).len(), 0);
+        let wired = |found: &[Found]| wired(&materials, &textures, &packages, found, &HashSet::new());
+        assert_eq!(wired(&[set("Falls", Vec::new())])[0].name, "Water");
+        assert_eq!(wired(&[set("Other", f.maps.clone())]).len(), 0);
+    }
+
+    /// What a model's slot wears is the set its material draws with, as that material draws it.
+    #[test]
+    fn each_material_wears_its_set_its_own_way() {
+        let tex = |name: &str| Expr::Texture { name: None, path: format!("/Game/Pack/{name}.{name}"), tiling: None };
+        let wired_to = |name: &str, blend: &str, texture: &str| {
+            let mut m = base(name, blend, texture);
+            m.inputs = Some([("BaseColor".to_owned(), tex(texture))].into());
+            m
+        };
+        let sampling = |name: &str, textures: &[&str]| {
+            let textures: Map<String, Value> =
+                textures.iter().map(|t| ((*t).to_owned(), json!(format!("/Game/Pack/{t}.{t}")))).collect();
+            material(name, json!({ "unreal_class": "Material", "BlendMode": "BLEND_Opaque", "textures": textures }))
+        };
+        let materials = [
+            wired_to("M_Logs", "BLEND_Opaque", "Fire"),
+            wired_to("M_Smoke", "BLEND_Translucent", "Fire"),
+            wired_to("M_Sky", "BLEND_Opaque", "Sky"),
+            // Their wiring isn't known: the set most of whose maps it samples, or none if two tie.
+            sampling("M_Bark", &["Fire", "Bark", "Bark_Normal"]),
+            sampling("M_Mix", &["Fire", "Sky"]),
+        ];
+        let mut textures = ["Fire", "Bark", "Bark_Normal", "Sky"].map(texture);
+        textures[0].alpha = true;
+        let packages = Packages::new(textures.iter().enumerate().map(|(i, t)| (i, t.package.as_deref().unwrap())));
+        let set = |name: &str, maps| Found {
+            path: format!("{name}.material"),
+            name: name.to_owned(),
+            key: String::new(),
+            maps,
+            look: None,
+            sources: Vec::new(),
+        };
+        let mut found = vec![
+            set("Fire", vec![(0, Role::BaseColor, None)]),
+            set("Bark", vec![(1, Role::BaseColor, None), (2, Role::NormalDx, None)]),
+        ];
+        assert_eq!(wired(&materials, &textures, &packages, &found, &HashSet::new()).len(), 0, "just a picture");
+        let worn = HashSet::from(["M_Sky".to_owned()]);
+        found.extend(wired(&materials, &textures, &packages, &found, &worn));
+        assert_eq!(found.len(), 3, "a lone color map a model wears");
+
+        let wears = wears(&materials, &textures, &packages, &found);
+        let of = |name: &str| wears.iter().find(|w| w.material == name);
+        let (logs, smoke) = (of("M_Logs").unwrap(), of("M_Smoke").unwrap());
+        assert_eq!((logs.set.as_str(), smoke.set.as_str()), ("Fire.material", "Fire.material"));
+        assert_eq!((logs.look.alpha_mode.as_deref(), smoke.look.alpha_mode.as_deref()), (None, Some("blend")));
+        assert_eq!(of("M_Sky").unwrap().set, found[2].path);
+        assert_eq!(of("M_Bark").unwrap().set, "Bark.material");
+        assert!(of("M_Mix").is_none());
     }
 
     #[test]

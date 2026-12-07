@@ -9,6 +9,7 @@ use anyhow::Context as _;
 use serde_json::{Map, Value, json};
 
 use super::{Analysis, VIEWS_ENABLED, renderer, thumb_bytes, thumb_size};
+use crate::materials::Outfit;
 
 /// A glTF/GLB the renderer can read: one using meshopt, Draco or quantization (which the renderer's glTF reader
 /// rejects) is rewritten by polysmelt as a plain GLB (its images taken in) in a temporary folder, anything else is read
@@ -121,8 +122,10 @@ pub(crate) fn measured_strip(
     root: &Path,
     object: Option<&str>,
     turn: f32,
+    outfit: Option<&Outfit>,
 ) -> anyhow::Result<Option<(Vec<u8>, hoard_render::Measured)>> {
-    let Some((img, measured)) = draw_any(path, ext, root, |r, model| r.render_measured_file(model, object, turn))?
+    let Some((img, measured)) =
+        draw_any(path, ext, root, outfit, |r, model| r.render_measured_file(model, object, turn))?
     else {
         return Ok(None);
     };
@@ -137,8 +140,9 @@ pub(crate) fn turntable_sheet(
     root: &Path,
     cell: u32,
     turn: f32,
+    outfit: Option<&Outfit>,
 ) -> anyhow::Result<Option<Vec<u8>>> {
-    let Some(sheet) = draw_any(path, ext, root, |r, model| r.render_turntable_file(model, cell, turn))? else {
+    let Some(sheet) = draw_any(path, ext, root, outfit, |r, model| r.render_turntable_file(model, cell, turn))? else {
         return Ok(None);
     };
     Ok(Some(thumb_bytes(&sheet, true)?))
@@ -146,8 +150,14 @@ pub(crate) fn turntable_sheet(
 
 /// A model's flat front view alone on a clear background, as a WebP (see
 /// [`hoard_render::Renderer::render_front_file`]). `turn` brings its real front to glTF's +Z first.
-pub(crate) fn front_view(path: &Path, ext: &str, root: &Path, turn: f32) -> anyhow::Result<Option<Vec<u8>>> {
-    let Some(img) = draw_any(path, ext, root, |r, model| r.render_front_file(model, turn))? else {
+pub(crate) fn front_view(
+    path: &Path,
+    ext: &str,
+    root: &Path,
+    turn: f32,
+    outfit: Option<&Outfit>,
+) -> anyhow::Result<Option<Vec<u8>>> {
+    let Some(img) = draw_any(path, ext, root, outfit, |r, model| r.render_front_file(model, turn))? else {
         return Ok(None);
     };
     Ok(Some(thumb_bytes(&img, false)?))
@@ -167,11 +177,13 @@ pub(crate) fn geometry_glb(path: &Path, ext: &str, root: &Path) -> anyhow::Resul
 }
 
 /// Draw any model Hoard reads with `draw`: a glTF or GLB as it is, anything else from a GLB made on the spot. `root`
-/// is the folder laid out like the pack. `None` when no renderer is running.
+/// is the folder laid out like the pack, and `outfit` the Unreal materials it wears, if any. `None` when no renderer is
+/// running.
 fn draw_any<T>(
     path: &Path,
     ext: &str,
     root: &Path,
+    outfit: Option<&Outfit>,
     draw: impl FnOnce(&hoard_render::Renderer, &Path) -> anyhow::Result<T>,
 ) -> anyhow::Result<Option<T>> {
     if !super::can_render() {
@@ -184,7 +196,11 @@ fn draw_any<T>(
         let (mesh, _) = crate::meshes::load(path, ext, root)?;
         let mesh = mesh.context("the model has no surfaces to draw")?;
         made = tempfile::Builder::new().suffix(".glb").tempfile_in(root)?;
-        std::fs::write(made.path(), mesh.to_glb()?)?;
+        let glb = match outfit {
+            Some(outfit) => outfit.glb(mesh)?,
+            None => mesh.to_glb()?,
+        };
+        std::fs::write(made.path(), glb)?;
         made.path().to_owned()
     };
     let model = drawable(&path)?;
@@ -226,8 +242,18 @@ pub(crate) fn mesh_thumb_bytes(mesh: &crate::meshes::Mesh, path: &Path) -> anyho
     Ok(a.thumb)
 }
 
+/// [`mesh_thumb_bytes`] for a mesh already made into a GLB.
+pub(crate) fn glb_thumb_bytes(glb: &[u8], path: &Path) -> anyhow::Result<Option<Vec<u8>>> {
+    let mut a = Analysis::default();
+    render_glb(glb, path, "mesh", &mut a)?;
+    Ok(a.thumb)
+}
+
 fn render_mesh(mesh: &crate::meshes::Mesh, path: &Path, ext: &str, a: &mut Analysis) -> anyhow::Result<()> {
-    let glb = mesh.to_glb()?;
+    render_glb(&mesh.to_glb()?, path, ext, a)
+}
+
+fn render_glb(glb: &[u8], path: &Path, ext: &str, a: &mut Analysis) -> anyhow::Result<()> {
     let tmp = path.with_extension(format!("{ext}.hoard-preview.glb"));
     std::fs::write(&tmp, glb)?;
     render_model_thumb(&tmp, a);

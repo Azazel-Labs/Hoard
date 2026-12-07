@@ -57,12 +57,14 @@ pub(super) async fn asset_turntable(
 /// Draw model `id`'s turntable with `front` brought round to the front, and keep it as `kind`.
 async fn draw(state: &AppState, id: &str, front: &str, kind: &str) -> ApiResult<String> {
     let _slot = SLOTS.acquire().await.map_err(anyhow::Error::from)?;
-    let Ready { dir, model, ext, facing, .. } = ready(state, id, "turntable").await?;
+    let Ready { dir, model, ext, facing, outfit, .. } = ready(state, id, "turntable").await?;
     let root = dir.path().to_owned();
     let turn = crate::physical::turn_for(front);
     let cell = crate::analyze::thumb_size();
     let drawn = crate::heavy::run("turntable", move || {
-        crate::meshes::facing(facing, || crate::analyze::turntable_sheet(&model, &ext, &root, cell, turn))
+        crate::meshes::facing(facing, || {
+            crate::analyze::turntable_sheet(&model, &ext, &root, cell, turn, outfit.as_ref())
+        })
     })
     .await??;
     drop(dir);

@@ -1025,6 +1025,94 @@ fn models_without_a_size_are_measured() {
     assert_eq!(crate::jobs::MEASURE, "measure_models", "the migration queues the job by this name, so it can't change");
 }
 
+/// Songs are looked for in the packs there already, in the background: those ready, with two sounds or more.
+#[test]
+fn packs_with_sounds_are_gone_through_for_songs() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut conn = baseline_db(dir.path());
+    let step = MIGRATIONS.iter().position(|m| m.contains("CREATE TABLE song_parts")).unwrap();
+    migrate(&mut conn, &dir.path().join("backups"), &MIGRATIONS[..step]).unwrap();
+    conn.execute_batch(
+        "INSERT INTO blobs (hash, size, created_at) VALUES ('h', 1, 'x');
+         INSERT INTO packs (id, name, status, created_at) VALUES
+           ('music', 'Music', 'ready', 'x'), ('one', 'One', 'ready', 'x'), ('busy', 'Busy', 'ingesting', 'x'),
+           ('old', 'Old', 'ready', 'x');
+         UPDATE packs SET archived_at = 'x' WHERE id = 'old';
+         INSERT INTO assets (id, pack_id, blob_hash, path, name, ext, kind, meta, created_at, updated_at)
+           SELECT p.id || n.value, p.id, 'h', n.value || '.wav', n.value, 'wav',
+                  CASE WHEN p.id = 'one' AND n.value = 'b' THEN 'texture' ELSE 'audio' END, '{}', 'x', 'x'
+             FROM packs p, json_each('[\"a\",\"b\"]') n WHERE p.id IN ('music', 'one', 'busy', 'old');",
+    )
+    .unwrap();
+    migrate(&mut conn, &dir.path().join("backups"), &MIGRATIONS[..=step]).unwrap();
+    let packs: Vec<String> = conn
+        .prepare("SELECT pack_id FROM jobs WHERE kind = 'songs' ORDER BY pack_id")
+        .unwrap()
+        .query_map([], |r| r.get(0))
+        .unwrap()
+        .map(Result::unwrap)
+        .collect();
+    assert_eq!(packs, ["music"]);
+    assert_eq!(crate::jobs::SONGS, "songs", "the migration queues the job by this name, so it can't change");
+}
+
+/// Sounds whose text was read past its end lose it and are read again, and their packs' songs after them.
+#[test]
+fn sounds_with_garbled_text_are_read_again() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut conn = baseline_db(dir.path());
+    let step = MIGRATIONS.iter().position(|m| m.contains("TABLE garbled")).unwrap();
+    migrate(&mut conn, &dir.path().join("backups"), &MIGRATIONS[..step]).unwrap();
+    conn.execute_batch(
+        "INSERT INTO blobs (hash, size, created_at) VALUES ('h', 1, 'x');
+         INSERT INTO assets (id, pack_id, blob_hash, path, name, ext, kind, meta, source_description, created_at,
+                             updated_at) VALUES
+           ('storm', 'p1', 'h', 'storm.wav', 's', 'wav', 'audio', '{}', 'O' || char(18) || '  x', 'x', 'x'),
+           ('mint', 'p1', 'h', 'mint.wav', 'm', 'wav', 'audio', json_object('artist', 'Logic ' || char(65533)), NULL, 'x', 'x'),
+           ('song', 'p1', 'h', 'storm.dynamicmusic', 's', 'dynamicmusic', 'audio', '{}', 'O' || char(18), 'x', 'x'),
+           ('rain', 'p1', 'h', 'rain.wav', 'r', 'wav', 'audio', '{\"artist\":\"ヒデ\"}', '雨 – café' || char(10) || '2', 'x', 'x');
+         DELETE FROM jobs;",
+    )
+    .unwrap();
+    migrate(&mut conn, &dir.path().join("backups"), &MIGRATIONS[..=step]).unwrap();
+    let list = |sql: &str| -> Vec<String> {
+        conn.prepare(sql).unwrap().query_map([], |r| r.get(0)).unwrap().map(Result::unwrap).collect()
+    };
+    assert_eq!(list("SELECT id FROM assets WHERE source_description IS NOT NULL"), ["rain"]);
+    assert_eq!(
+        list("SELECT kind || ' ' || COALESCE(json_extract(payload, '$.assets'), '-') FROM jobs ORDER BY id"),
+        [r#"retag ["mint","storm"]"#, "songs -"]
+    );
+}
+
+/// WAVs whose artist may be the program they were made with are read again, and no others.
+#[test]
+fn wavs_with_an_artist_are_read_again() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut conn = baseline_db(dir.path());
+    let step =
+        MIGRATIONS.iter().position(|m| m.contains("a.ext IN ('wav', 'wave', 'bwf')\n         AND json_ex")).unwrap();
+    migrate(&mut conn, &dir.path().join("backups"), &MIGRATIONS[..step]).unwrap();
+    conn.execute_batch(
+        "INSERT INTO blobs (hash, size, created_at) VALUES ('h', 1, 'x');
+         INSERT INTO assets (id, pack_id, blob_hash, path, name, ext, kind, meta, created_at, updated_at) VALUES
+           ('storm', 'p1', 'h', 'storm.wav', 's', 'wav', 'audio', '{\"artist\":\"Logic Pro X\"}', 'x', 'x'),
+           ('rain', 'p1', 'h', 'rain.wav', 'r', 'wav', 'audio', '{}', 'x', 'x'),
+           ('tune', 'p1', 'h', 'tune.mp3', 't', 'mp3', 'audio', '{\"artist\":\"Mara Quill\"}', 'x', 'x');
+         DELETE FROM jobs;",
+    )
+    .unwrap();
+    migrate(&mut conn, &dir.path().join("backups"), &MIGRATIONS[..=step]).unwrap();
+    let jobs: Vec<String> = conn
+        .prepare("SELECT kind || ' ' || COALESCE(json_extract(payload, '$.assets'), '-') FROM jobs ORDER BY id")
+        .unwrap()
+        .query_map([], |r| r.get(0))
+        .unwrap()
+        .map(Result::unwrap)
+        .collect();
+    assert_eq!(jobs, [r#"retag ["storm"]"#, "songs -"]);
+}
+
 #[test]
 fn models_hoard_reads_now_are_analyzed_again() {
     let dir = tempfile::tempdir().unwrap();
@@ -1111,4 +1199,36 @@ fn unreal_materials_are_read_again_for_their_wiring() {
         .collect::<rusqlite::Result<_>>()
         .unwrap();
     assert_eq!(jobs, [r#"p1 ["leaf"]"#, "p2 -"]);
+}
+
+/// Packs with models exported from Unreal look for their materials again, unless about to.
+#[test]
+fn unreal_models_look_for_their_materials() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut conn = baseline_db(dir.path());
+    let step = MIGRATIONS.iter().position(|m| m.contains("('StaticMesh', 'SkeletalMesh')")).unwrap();
+    migrate(&mut conn, &dir.path().join("backups"), &MIGRATIONS[..step]).unwrap();
+    conn.execute_batch(
+        "INSERT INTO packs (id, name, status, created_at) VALUES ('p2', 'Queued', 'ready', 'x'), ('p3', 'Other', 'ready', 'x');
+         INSERT INTO blobs (hash, size, created_at) VALUES ('h', 1, 'x');
+         INSERT INTO assets (id, pack_id, blob_hash, path, name, ext, kind, created_at, updated_at) VALUES
+           ('rock', 'p1', 'h', 'SM_Rock.fbx', 'rock', 'fbx', 'model', 'x', 'x'),
+           ('man', 'p2', 'h', 'SK_Man.fbx', 'man', 'fbx', 'model', 'x', 'x'),
+           ('tree', 'p3', 'h', 'Tree.fbx', 'tree', 'fbx', 'model', 'x', 'x');
+         INSERT INTO asset_origin (asset_id, path, ext, blob_hash, class, method, converted_at) VALUES
+           ('rock', 'SM_Rock.uasset', 'uasset', 'h', 'StaticMesh', 'editor', 'x'),
+           ('man', 'SK_Man.uasset', 'uasset', 'h', 'SkeletalMesh', 'editor', 'x');
+         DELETE FROM jobs;
+         INSERT INTO jobs (kind, pack_id, run_after, created_at, updated_at) VALUES ('retag', 'p2', 'x', 'x', 'x');",
+    )
+    .unwrap();
+    migrate(&mut conn, &dir.path().join("backups"), &MIGRATIONS[..=step]).unwrap();
+    let jobs: Vec<String> = conn
+        .prepare("SELECT kind || ' ' || pack_id FROM jobs ORDER BY pack_id")
+        .unwrap()
+        .query_map([], |r| r.get(0))
+        .unwrap()
+        .collect::<rusqlite::Result<_>>()
+        .unwrap();
+    assert_eq!(jobs, ["materials p1", "retag p2"]);
 }

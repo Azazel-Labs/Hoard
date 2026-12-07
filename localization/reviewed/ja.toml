@@ -1172,6 +1172,14 @@ translation = "ライブラリ"
 source = "Loading more"
 translation = "さらに読み込み中"
 
+[messages.app-make-song]
+source = "Group as a song"
+translation = "曲としてまとめる"
+
+[messages.app-make-song-title]
+source = "One song from these sounds, each a part of it; pick a song too and the rest go into it"
+translation = "選んだサウンドをそれぞれパートとして 1 つの曲にします。曲も一緒に選ぶと、残りはその曲に入ります"
+
 [messages.app-make-unit]
 source = "Make a unit from selection"
 translation = "選択からユニットを作成"
@@ -2350,6 +2358,10 @@ translation = "このファイルだけ"
 source = "Just this file, without the files it uses"
 translation = "使っているファイルを含めず、このファイルだけ"
 
+[messages.asset-download-parts]
+source = "Download all { $count } parts"
+translation = "{ $count } 個のパートをすべてダウンロード"
+
 [messages.asset-favorite]
 source = "Favorite"
 translation = "お気に入り"
@@ -2716,6 +2728,10 @@ translation = "{ $start }～{ $end }"
 [messages.asset-meta-loops-cleanly]
 source = "Loops cleanly"
 translation = "継ぎ目なくループ"
+
+[messages.asset-meta-made-with]
+source = "Made with"
+translation = "作成ソフト"
 
 [messages.asset-meta-maps]
 source = "Maps"
@@ -5147,6 +5163,26 @@ translation = "このページのアドレスは期限切れです。Hoard か�
 [messages.error-site-not-a-page]
 source = "only web pages open as pages"
 translation = "ページとして開けるのはウェブページだけです"
+
+[messages.error-song-not-a-part]
+source = "{ $id } isn't a sound that can be part of this song"
+translation = "{ $id } はこの曲のパートにできるサウンドではありません"
+
+[messages.error-song-not-found]
+source = "song { $id } not found"
+translation = "曲 { $id } が見つかりません"
+
+[messages.error-song-section]
+source = "{ $section } isn't a section of a song: use one of { $sections }"
+translation = "{ $section } は曲のセクションではありません。次のいずれかを使ってください: { $sections }"
+
+[messages.error-song-too-few]
+source = "a song needs at least two sounds"
+translation = "曲には少なくとも 2 つのサウンドが必要です"
+
+[messages.error-song-two-packs]
+source = "a song's parts must all be in one pack"
+translation = "曲のパートはすべて同じパックにある必要があります"
 
 [messages.error-soundfont-bad]
 source = "{ $name } isn’t a SoundFont MIDI can play with: { $reason }"
@@ -8591,6 +8627,14 @@ translation = "絞り込めるタグだけ"
 source = "Seen lately"
 translation = "最近確認したもの"
 
+[messages.news-songs-body]
+source = "Music that comes as an intro, a loop, an instrumental version or separate layers shows as one song. Play its sections without gaps, keep the loop going, and switch versions mid-song. Put a wrong part right in its details, or pick sounds and group them yourself."
+translation = "イントロ、ループ、インストゥルメンタル版、レイヤー別などに分かれた音楽が 1 つの曲として表示されます。各セクションを途切れなく再生し、ループを続けたり、曲の途中でバージョンを切り替えたりできます。パートの間違いは曲の詳細で直せます。サウンドを選んで自分でまとめることもできます。"
+
+[messages.news-songs-title]
+source = "Songs in several parts"
+translation = "複数のパートに分かれた曲"
+
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"
 translation = "新着を知らせない"
@@ -8718,9 +8762,20 @@ translation = """
        *[other] 未確認 { $count } 件
     }"""
 
-[messages.news-unreal-epic-install-body]
+[messages.news-unreal-materials-body]
+source = "Models exported from Unreal packages show their materials, in thumbnails and in the 3D viewer. Each part wears its own, with leaves cut out and smoke see-through. Models already in your library are redrawn by themselves."
+translation = "Unreal パッケージから書き出したモデルが、サムネイルでも 3D ビューアーでもマテリアル付きで表示されます。部分ごとにそれぞれのマテリアルが付き、葉は形どおりに切り抜かれ、煙は透けて見えます。すでにライブラリにあるモデルは自動で描き直されます。"
+
+[messages.news-unreal-materials-title]
+source = "Unreal models in their own materials"
+translation = "Unreal のモデルが本来のマテリアルで"
+
+[messages.news-unreal-project-body]
 source = """
-{ unreal-epic } { unreal-browser-help }
+{ unreal-epic } { unreal-browser-help } { settings-unreal-project-what }
+
+# reference settings-unreal-project-what
+If your editor was compiled for one project, give that project’s name or .uproject file. Exports then use its plugin choices. The project itself isn’t opened or changed.
 
 # reference unreal-browser-help
 If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved.
@@ -8728,7 +8783,10 @@ If Epic requires a browser check, copy the Linux ZIP download link from its webs
 # reference unreal-epic
 Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
 translation = """
-{ unreal-epic } { unreal-browser-help }
+{ unreal-epic } { unreal-browser-help } { settings-unreal-project-what }
+
+# reference settings-unreal-project-what
+エディターが特定のプロジェクト向けにコンパイルされている場合は、そのプロジェクトの名前か .uproject ファイルを指定してください。書き出しでは、そのプロジェクトのプラグイン設定が使われます。プロジェクト自体が開かれたり変更されたりすることはありません。
 
 # reference unreal-browser-help
 Epic がブラウザーでの確認を求めた場合は、Epic のサイトから Linux 用 ZIP のダウンロードリンクをコピーしてください。リンクは保存されません。
@@ -8736,7 +8794,7 @@ Epic がブラウザーでの確認を求めた場合は、Epic のサイトか�
 # reference unreal-epic
 「パックの追加 → Fab」でEpicに接続してください。自動モードではLinuxエディターをダウンロードし、保留中のエクスポートを実行します。"""
 
-[messages.news-unreal-epic-install-title]
+[messages.news-unreal-project-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
 
@@ -10487,6 +10545,10 @@ translation = "{ $pack } のタグを付け直し中"
 [messages.server-job-scan]
 source = "Scanning a watched folder"
 translation = "監視フォルダーをスキャン中"
+
+[messages.server-job-songs]
+source = "Finding songs in { $pack }"
+translation = "{ $pack } の曲を検索中"
 
 [messages.server-job-sounds]
 source = "Listening to sounds"
@@ -12252,6 +12314,14 @@ translation = "そのままにする"
 source = "Convert from a pack’s page when you want to."
 translation = "必要なときにパックのページから変換します。"
 
+[messages.settings-unreal-project]
+source = "Unreal project (optional)"
+translation = "Unreal プロジェクト（任意）"
+
+[messages.settings-unreal-project-what]
+source = "If your editor was compiled for one project, give that project’s name or .uproject file. Exports then use its plugin choices. The project itself isn’t opened or changed."
+translation = "エディターが特定のプロジェクト向けにコンパイルされている場合は、そのプロジェクトの名前か .uproject ファイルを指定してください。書き出しでは、そのプロジェクトのプラグイン設定が使われます。プロジェクト自体が開かれたり変更されたりすることはありません。"
+
 [messages.settings-unreal-replace]
 source = "Convert, drop originals"
 translation = "変換して元のファイルを破棄"
@@ -12668,6 +12738,134 @@ translation = "100 GB、512 MB、1.5 TB のようなサイズ。数字だけな�
 [messages.size-invalid]
 source = "A size like 100 GB, 512 MB or 1.5 TB"
 translation = "100 GB、512 MB、1.5 TB のようなサイズ"
+
+[messages.song-add]
+source = "Add"
+translation = "追加"
+
+[messages.song-change-failed]
+source = "The song couldn't be changed: { $error }"
+translation = "曲を変更できませんでした: { $error }"
+
+[messages.song-edit]
+source = "Edit parts"
+translation = "パートを編集"
+
+[messages.song-field-layer]
+source = "Layer"
+translation = "レイヤー"
+
+[messages.song-field-number]
+source = "Number"
+translation = "番号"
+
+[messages.song-field-section]
+source = "Section"
+translation = "セクション"
+
+[messages.song-field-version]
+source = "Version"
+translation = "バージョン"
+
+[messages.song-keep-looping]
+source = "Keep looping"
+translation = "ループを続ける"
+
+[messages.song-layer-placeholder]
+source = "e.g. drums"
+translation = "例: ドラム"
+
+[messages.song-made]
+source = "{ $name } is one song now"
+translation = "{ $name } を 1 つの曲にしました"
+
+[messages.song-maybe]
+source = "May belong to this song"
+translation = "この曲のパートかもしれないもの"
+
+[messages.song-maybe-note]
+source = "The names match, but the recordings don't clearly sound the same."
+translation = "名前は一致していますが、録音が同じものとははっきり聞き取れません。"
+
+[messages.song-maybe-with]
+source = "May be one song with"
+translation = "次と 1 つの曲かもしれません:"
+
+[messages.song-next]
+source = "Next: { $part }"
+translation = "次: { $part }"
+
+[messages.song-next-title]
+source = "Moves on when this pass of the loop ends"
+translation = "今のループが終わると次へ進みます"
+
+[messages.song-original]
+source = "Original"
+translation = "オリジナル"
+
+[messages.song-part-of]
+source = "Part of"
+translation = "次の曲のパート:"
+
+[messages.song-parts]
+source = "Parts"
+translation = "パート"
+
+[messages.song-section-ending]
+source = "Ending"
+translation = "エンディング"
+
+[messages.song-section-intro]
+source = "Intro"
+translation = "イントロ"
+
+[messages.song-section-loop]
+source = "Loop"
+translation = "ループ"
+
+[messages.song-section-outro]
+source = "Outro"
+translation = "アウトロ"
+
+[messages.song-section-part]
+source = "Part"
+translation = "パート"
+
+[messages.song-section-stinger]
+source = "Stinger"
+translation = "スティンガー"
+
+[messages.song-section-transition]
+source = "Transition"
+translation = "つなぎ"
+
+[messages.song-section-whole]
+source = "Whole song"
+translation = "曲全体"
+
+[messages.song-take-out]
+source = "Take { $name } out of the song"
+translation = "{ $name } を曲から外す"
+
+[messages.song-taken-out]
+source = "{ $name } is on its own again"
+translation = "{ $name } を単独に戻しました"
+
+[messages.song-turn-down]
+source = "Leave out"
+translation = "除外"
+
+[messages.song-ungroup]
+source = "Ungroup"
+translation = "グループ解除"
+
+[messages.song-ungrouped]
+source = "{ $name } is separate sounds again"
+translation = "{ $name } を別々のサウンドに戻しました"
+
+[messages.song-version-placeholder]
+source = "e.g. instrumental"
+translation = "例: インストゥルメンタル"
 
 [messages.sprite-all-frames]
 source = "All frames"
@@ -14096,6 +14294,10 @@ translation = "{ $name } に似たもの"
 [messages.tile-more-like-this]
 source = "More like this"
 translation = "これに似たもの"
+
+[messages.tile-parts]
+source = "{ $count } parts"
+translation = "{ $count } パート"
 
 [messages.tile-pause]
 source = "Pause { $name }"

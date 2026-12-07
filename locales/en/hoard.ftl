@@ -53,6 +53,11 @@ error-selection-size = give between 1 and { $max } asset ids
 error-collection-needs-name = a collection needs a name
 error-collection-exists = there's already a collection called { $name }
 error-collection-empty = collection { $name } is empty
+error-song-not-found = song { $id } not found
+error-song-not-a-part = { $id } isn't a sound that can be part of this song
+error-song-two-packs = a song's parts must all be in one pack
+error-song-too-few = a song needs at least two sounds
+error-song-section = { $section } isn't a section of a song: use one of { $sections }
 error-unit-not-found = unit { $id } not found
 error-unit-gone = that unit no longer exists
 error-unit-needs-name = a unit needs a name
@@ -478,6 +483,7 @@ server-job-sounds = Listening to sounds
 server-job-embed = Learning what pictures show
 server-job-hear = Learning what sounds sound like
 server-job-materials = Finding materials in { $pack }
+server-job-songs = Finding songs in { $pack }
 server-job-read-files = Reading the files of { $pack }
 server-job-measure = Measuring the models in { $pack }
 server-job-placement = Working out where models stand
@@ -960,6 +966,8 @@ app-bulk-tag-add = Add
 app-bulk-tag-remove-title = Take this tag off every selected asset
 app-bulk-tag-remove = Remove
 app-remove-from-collection = Remove from { $name }
+app-make-song = Group as a song
+app-make-song-title = One song from these sounds, each a part of it; pick a song too and the rest go into it
 app-make-unit = Make a unit from selection
 app-make-unit-title = A unit named after the first model picked, which is its main asset; the rest go in by kind
 app-remove-from-unit = Take out of { $name }
@@ -1194,6 +1202,8 @@ tile-takes = { $count } clips
 # Screen-reader name of a tile: the asset's name, its category (or kind) and, in the next one, its size or length.
 tile-label = { $name }, { $category }
 tile-label-detail = { $name }, { $category }, { $detail }
+# A song that comes in several files (always two or more): how many, under its tile.
+tile-parts = { $count } parts
 tile-play = Play { $name }
 tile-pause = Pause { $name }
 tile-favorite = Favorite { $name }
@@ -1950,6 +1960,8 @@ asset-meta-title = Title
 asset-meta-artist = Artist
 asset-meta-album = Album
 asset-meta-genre = Genre
+# The program a sound was made with, as the file says ("Logic Pro X").
+asset-meta-made-with = Made with
 asset-meta-generator = Generator
 # The hint on a value that's also a tag (an artist, a genre); clicking it shows everything with the tag.
 asset-meta-everything-with = Show everything tagged { $tag }
@@ -2226,6 +2238,42 @@ asset-unit-add-another = Add to another
 asset-unit-make = Make a unit from this
 # $name is a unit's name.
 asset-unit-remove = Take it out of { $name }
+# A song that comes in several files (an intro, a loop, an instrumental version), in its details and its parts'.
+song-parts = Parts
+# Followed by the song's name, which opens it.
+song-part-of = Part of
+song-edit = Edit parts
+song-ungroup = Ungroup
+song-ungrouped = { $name } is separate sounds again
+song-take-out = Take { $name } out of the song
+song-taken-out = { $name } is on its own again
+song-made = { $name } is one song now
+song-change-failed = The song couldn't be changed: { $error }
+song-maybe = May belong to this song
+# Heading over one or more sounds that may make a song with the one shown.
+song-maybe-with = May be one song with
+song-maybe-note = The names match, but the recordings don't clearly sound the same.
+song-add = Add
+song-turn-down = Leave out
+song-field-section = Section
+song-field-number = Number
+song-field-version = Version
+song-field-layer = Layer
+song-version-placeholder = e.g. instrumental
+song-layer-placeholder = e.g. drums
+# Which section of a song a file is. A stinger is a short musical phrase played over something that happens.
+song-original = Original
+song-keep-looping = Keep looping
+song-next = Next: { $part }
+song-next-title = Moves on when this pass of the loop ends
+song-section-whole = Whole song
+song-section-intro = Intro
+song-section-loop = Loop
+song-section-part = Part
+song-section-transition = Transition
+song-section-ending = Ending
+song-section-outro = Outro
+song-section-stinger = Stinger
 asset-used-in = Used in
 # $name is a project's name.
 asset-used-in-title = Show what { $name } has
@@ -2292,6 +2340,7 @@ asset-take-of = One of { $count } clips from { $file }
 asset-take-show-all = Show all
 # The tooltip of a folder in the asset's path, which opens that folder of its pack.
 asset-path-open-folder = See what else is in { $folder }
+asset-download-parts = Download all { $count } parts
 asset-download-maps =
     { $count ->
         [one] Download all { $count } map
@@ -3328,6 +3377,10 @@ experiment-far-copies = Far copies in the mesh explorer
 experiment-far-copies-what = Detailed models come as simpler copies the server makes on the fly, so more of a search shows sooner. Picking one loads it in full if it’s small enough; a bigger one has a button for that.
 experiment-tile-spin = Turn tiles under the pointer
 experiment-tile-spin-what = Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes.
+news-songs-title = Songs in several parts
+news-songs-body = Music that comes as an intro, a loop, an instrumental version or separate layers shows as one song. Play its sections without gaps, keep the loop going, and switch versions mid-song. Put a wrong part right in its details, or pick sounds and group them yourself.
+news-unreal-materials-title = Unreal models in their own materials
+news-unreal-materials-body = Models exported from Unreal packages show their materials, in thumbnails and in the 3D viewer. Each part wears its own, with leaves cut out and smoke see-through. Models already in your library are redrawn by themselves.
 news-fab-listings-title = Fab packs that explain themselves
 news-fab-listings-body = A pack downloaded with JamFabSync takes its name, seller, license, store page and tags from the Fab listing saved with it. Add its folder again after an update and it goes into the same pack.
 news-tile-spin-title = { experiment-tile-spin }
@@ -4582,6 +4635,8 @@ settings-unreal-github-none = GitHub isn’t connected
 settings-unreal-github-none-what = Needed to download the editor.
 settings-unreal-github-change = Change…
 settings-unreal-image = Unreal version or image
+settings-unreal-project = Unreal project (optional)
+settings-unreal-project-what = If your editor was compiled for one project, give that project’s name or .uproject file. Exports then use its plugin choices. The project itself isn’t opened or changed.
 settings-editor-path = Enter the executable path of your installed { $tool }. Automatic installation is available only in Docker.
 error-unreal-image = Enter an Unreal 5 version, an Epic dev/dev-slim version tag, or an Epic SHA-256 image reference.
 error-github-no-app = This server has no GitHub app to sign in through; use a token instead.
@@ -4650,8 +4705,8 @@ quicky-link = Quicky
 quicky-api = API
 news-quicky-access-title = { quicky-title }
 news-quicky-access-body = { quicky-intro }
-news-unreal-epic-install-title = Unreal Editor
-news-unreal-epic-install-body = { unreal-epic } { unreal-browser-help }
+news-unreal-project-title = Unreal Editor
+news-unreal-project-body = { unreal-epic } { unreal-browser-help } { settings-unreal-project-what }
 https-browser-http = This browser is connected over HTTP.
 https-proxy = A proxy or tunnel provides HTTPS for this browser.
 https-server = Hoard’s HTTPS

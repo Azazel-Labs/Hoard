@@ -1216,6 +1216,14 @@ translation = "Βιβλιοθήκη"
 source = "Loading more"
 translation = "Φόρτωση περισσότερων"
 
+[messages.app-make-song]
+source = "Group as a song"
+translation = "Ομαδοποίηση ως τραγούδι"
+
+[messages.app-make-song-title]
+source = "One song from these sounds, each a part of it; pick a song too and the rest go into it"
+translation = "Ένα τραγούδι από αυτούς τους ήχους, ο καθένας ως μέρος του· αν επιλέξετε και ένα τραγούδι, οι υπόλοιποι μπαίνουν σε αυτό"
+
 [messages.app-make-unit]
 source = "Make a unit from selection"
 translation = "Δημιουργία οντότητας από την επιλογή"
@@ -2458,6 +2466,10 @@ translation = "Μόνο αυτό το αρχείο"
 source = "Just this file, without the files it uses"
 translation = "Μόνο αυτό το αρχείο, χωρίς τα αρχεία που χρησιμοποιεί"
 
+[messages.asset-download-parts]
+source = "Download all { $count } parts"
+translation = "Λήψη και των { $count } μερών"
+
 [messages.asset-favorite]
 source = "Favorite"
 translation = "Αγαπημένο"
@@ -2829,6 +2841,10 @@ translation = "{ $start } έως { $end }"
 [messages.asset-meta-loops-cleanly]
 source = "Loops cleanly"
 translation = "Κάνει βρόχο ομαλά"
+
+[messages.asset-meta-made-with]
+source = "Made with"
+translation = "Φτιάχτηκε με"
 
 [messages.asset-meta-maps]
 source = "Maps"
@@ -5299,6 +5315,26 @@ translation = "η διεύθυνση αυτής της σελίδας έληξε
 [messages.error-site-not-a-page]
 source = "only web pages open as pages"
 translation = "μόνο οι ιστοσελίδες ανοίγουν ως σελίδες"
+
+[messages.error-song-not-a-part]
+source = "{ $id } isn't a sound that can be part of this song"
+translation = "το { $id } δεν είναι ήχος που μπορεί να ανήκει σε αυτό το τραγούδι"
+
+[messages.error-song-not-found]
+source = "song { $id } not found"
+translation = "το τραγούδι { $id } δεν βρέθηκε"
+
+[messages.error-song-section]
+source = "{ $section } isn't a section of a song: use one of { $sections }"
+translation = "το { $section } δεν είναι ενότητα τραγουδιού: χρησιμοποιήστε ένα από τα { $sections }"
+
+[messages.error-song-too-few]
+source = "a song needs at least two sounds"
+translation = "ένα τραγούδι χρειάζεται τουλάχιστον δύο ήχους"
+
+[messages.error-song-two-packs]
+source = "a song's parts must all be in one pack"
+translation = "όλα τα μέρη ενός τραγουδιού πρέπει να είναι στο ίδιο πακέτο"
 
 [messages.error-soundfont-bad]
 source = "{ $name } isn’t a SoundFont MIDI can play with: { $reason }"
@@ -8829,6 +8865,14 @@ translation = "Μόνο ετικέτες που περιορίζουν"
 source = "Seen lately"
 translation = "Πρόσφατα ειδωμένα"
 
+[messages.news-songs-body]
+source = "Music that comes as an intro, a loop, an instrumental version or separate layers shows as one song. Play its sections without gaps, keep the loop going, and switch versions mid-song. Put a wrong part right in its details, or pick sounds and group them yourself."
+translation = "Η μουσική που έρχεται ως εισαγωγή, λούπα, ορχηστρική εκδοχή ή ξεχωριστά επίπεδα εμφανίζεται ως ένα τραγούδι. Παίξτε τα μέρη του χωρίς κενά, κρατήστε τη λούπα να παίζει και αλλάξτε εκδοχή στη μέση του τραγουδιού. Διορθώστε ένα λάθος στις λεπτομέρειές του ή επιλέξτε ήχους και ομαδοποιήστε τους εσείς."
+
+[messages.news-songs-title]
+source = "Songs in several parts"
+translation = "Τραγούδια σε πολλά μέρη"
+
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"
 translation = "Διακοπή επισήμανσης νέων πραγμάτων"
@@ -8957,9 +9001,20 @@ translation = """
        *[other] { $count } για ανακάλυψη
     }"""
 
-[messages.news-unreal-epic-install-body]
+[messages.news-unreal-materials-body]
+source = "Models exported from Unreal packages show their materials, in thumbnails and in the 3D viewer. Each part wears its own, with leaves cut out and smoke see-through. Models already in your library are redrawn by themselves."
+translation = "Τα μοντέλα που εξάγονται από πακέτα Unreal δείχνουν τα υλικά τους, στις μικρογραφίες και στην τρισδιάστατη προβολή. Κάθε μέρος φοράει το δικό του, με τα φύλλα κομμένα στο περίγραμμά τους και τον καπνό διάφανο. Όσα μοντέλα είναι ήδη στη βιβλιοθήκη σας ξανασχεδιάζονται μόνα τους."
+
+[messages.news-unreal-materials-title]
+source = "Unreal models in their own materials"
+translation = "Μοντέλα Unreal με τα δικά τους υλικά"
+
+[messages.news-unreal-project-body]
 source = """
-{ unreal-epic } { unreal-browser-help }
+{ unreal-epic } { unreal-browser-help } { settings-unreal-project-what }
+
+# reference settings-unreal-project-what
+If your editor was compiled for one project, give that project’s name or .uproject file. Exports then use its plugin choices. The project itself isn’t opened or changed.
 
 # reference unreal-browser-help
 If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved.
@@ -8967,7 +9022,10 @@ If Epic requires a browser check, copy the Linux ZIP download link from its webs
 # reference unreal-epic
 Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
 translation = """
-{ unreal-epic } { unreal-browser-help }
+{ unreal-epic } { unreal-browser-help } { settings-unreal-project-what }
+
+# reference settings-unreal-project-what
+Αν ο επεξεργαστής σας μεταγλωττίστηκε για ένα έργο, δώστε το όνομα ή το αρχείο .uproject του έργου. Οι εξαγωγές θα χρησιμοποιούν τις επιλογές προσθέτων του. Το ίδιο το έργο δεν ανοίγει ούτε αλλάζει.
 
 # reference unreal-browser-help
 Αν η Epic απαιτεί έλεγχο στο πρόγραμμα περιήγησης, αντιγράψτε τον σύνδεσμο λήψης του ZIP για Linux από τον ιστότοπό της. Ο σύνδεσμος δεν αποθηκεύεται.
@@ -8975,7 +9033,7 @@ translation = """
 # reference unreal-epic
 Συνδέστε το Epic στην Προσθήκη πακέτων → Fab. Η αυτόματη λειτουργία κατεβάζει τον επεξεργαστή Linux και εκτελεί εκκρεμείς εξαγωγές."""
 
-[messages.news-unreal-epic-install-title]
+[messages.news-unreal-project-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
 
@@ -10793,6 +10851,10 @@ translation = "Νέες ετικέτες: { $pack }"
 source = "Scanning a watched folder"
 translation = "Σάρωση παρακολουθούμενου φακέλου"
 
+[messages.server-job-songs]
+source = "Finding songs in { $pack }"
+translation = "Αναζήτηση τραγουδιών: { $pack }"
+
 [messages.server-job-sounds]
 source = "Listening to sounds"
 translation = "Ακρόαση ήχων"
@@ -12575,6 +12637,14 @@ translation = "Να μένουν ως έχουν"
 source = "Convert from a pack’s page when you want to."
 translation = "Μετατρέψτε τα από τη σελίδα ενός πακέτου όταν θέλετε."
 
+[messages.settings-unreal-project]
+source = "Unreal project (optional)"
+translation = "Έργο Unreal (προαιρετικό)"
+
+[messages.settings-unreal-project-what]
+source = "If your editor was compiled for one project, give that project’s name or .uproject file. Exports then use its plugin choices. The project itself isn’t opened or changed."
+translation = "Αν ο επεξεργαστής σας μεταγλωττίστηκε για ένα έργο, δώστε το όνομα ή το αρχείο .uproject του έργου. Οι εξαγωγές θα χρησιμοποιούν τις επιλογές προσθέτων του. Το ίδιο το έργο δεν ανοίγει ούτε αλλάζει."
+
 [messages.settings-unreal-replace]
 source = "Convert, drop originals"
 translation = "Μετατροπή, απόρριψη πρωτοτύπων"
@@ -12994,6 +13064,134 @@ translation = "Ένα μέγεθος όπως 100 GB, 512 MB ή 1,5 TB· ένα�
 [messages.size-invalid]
 source = "A size like 100 GB, 512 MB or 1.5 TB"
 translation = "Ένα μέγεθος όπως 100 GB, 512 MB ή 1,5 TB"
+
+[messages.song-add]
+source = "Add"
+translation = "Προσθήκη"
+
+[messages.song-change-failed]
+source = "The song couldn't be changed: { $error }"
+translation = "Δεν ήταν δυνατή η αλλαγή του τραγουδιού: { $error }"
+
+[messages.song-edit]
+source = "Edit parts"
+translation = "Επεξεργασία μερών"
+
+[messages.song-field-layer]
+source = "Layer"
+translation = "Επίπεδο"
+
+[messages.song-field-number]
+source = "Number"
+translation = "Αριθμός"
+
+[messages.song-field-section]
+source = "Section"
+translation = "Ενότητα"
+
+[messages.song-field-version]
+source = "Version"
+translation = "Εκδοχή"
+
+[messages.song-keep-looping]
+source = "Keep looping"
+translation = "Συνέχιση λούπας"
+
+[messages.song-layer-placeholder]
+source = "e.g. drums"
+translation = "π.χ. ντραμς"
+
+[messages.song-made]
+source = "{ $name } is one song now"
+translation = "{ $name }: τώρα ένα τραγούδι"
+
+[messages.song-maybe]
+source = "May belong to this song"
+translation = "Ίσως ανήκουν σε αυτό το τραγούδι"
+
+[messages.song-maybe-note]
+source = "The names match, but the recordings don't clearly sound the same."
+translation = "Τα ονόματα ταιριάζουν, αλλά οι ηχογραφήσεις δεν ακούγονται σαφώς ίδιες."
+
+[messages.song-maybe-with]
+source = "May be one song with"
+translation = "Ίσως είναι ένα τραγούδι μαζί με"
+
+[messages.song-next]
+source = "Next: { $part }"
+translation = "Επόμενο: { $part }"
+
+[messages.song-next-title]
+source = "Moves on when this pass of the loop ends"
+translation = "Προχωρά όταν τελειώσει αυτή η επανάληψη της λούπας"
+
+[messages.song-original]
+source = "Original"
+translation = "Αρχική"
+
+[messages.song-part-of]
+source = "Part of"
+translation = "Μέρος του"
+
+[messages.song-parts]
+source = "Parts"
+translation = "Μέρη"
+
+[messages.song-section-ending]
+source = "Ending"
+translation = "Τέλος"
+
+[messages.song-section-intro]
+source = "Intro"
+translation = "Εισαγωγή"
+
+[messages.song-section-loop]
+source = "Loop"
+translation = "Λούπα"
+
+[messages.song-section-outro]
+source = "Outro"
+translation = "Κλείσιμο"
+
+[messages.song-section-part]
+source = "Part"
+translation = "Μέρος"
+
+[messages.song-section-stinger]
+source = "Stinger"
+translation = "Stinger"
+
+[messages.song-section-transition]
+source = "Transition"
+translation = "Μετάβαση"
+
+[messages.song-section-whole]
+source = "Whole song"
+translation = "Ολόκληρο το τραγούδι"
+
+[messages.song-take-out]
+source = "Take { $name } out of the song"
+translation = "Αφαίρεση του { $name } από το τραγούδι"
+
+[messages.song-taken-out]
+source = "{ $name } is on its own again"
+translation = "{ $name }: ξανά μόνο του"
+
+[messages.song-turn-down]
+source = "Leave out"
+translation = "Παράλειψη"
+
+[messages.song-ungroup]
+source = "Ungroup"
+translation = "Κατάργηση ομαδοποίησης"
+
+[messages.song-ungrouped]
+source = "{ $name } is separate sounds again"
+translation = "{ $name }: ξανά ξεχωριστοί ήχοι"
+
+[messages.song-version-placeholder]
+source = "e.g. instrumental"
+translation = "π.χ. ορχηστρικό"
 
 [messages.sprite-all-frames]
 source = "All frames"
@@ -14465,6 +14663,10 @@ translation = "Περισσότερα σαν το { $name }"
 [messages.tile-more-like-this]
 source = "More like this"
 translation = "Περισσότερα σαν αυτό"
+
+[messages.tile-parts]
+source = "{ $count } parts"
+translation = "{ $count } μέρη"
 
 [messages.tile-pause]
 source = "Pause { $name }"

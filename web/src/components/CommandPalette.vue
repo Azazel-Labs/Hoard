@@ -2,6 +2,7 @@
 // Ctrl/Cmd-K: jump anywhere, run anything, or find an asset by name without leaving the keyboard.
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { api, thumbUrl, type Asset } from '../api'
+import { kindColor } from '../kinds'
 import KindGlyph from './KindGlyph.vue'
 import { t } from '../i18n'
 import type { Command } from '../ui'
@@ -210,7 +211,7 @@ onMounted(() => {
             @pointermove="active = r.i"
             @click="run(r)"
           >
-            <span v-if="r.asset" class="thumb checker" :style="{ '--kind': `var(--k-${r.asset.kind})` }">
+            <span v-if="r.asset" class="thumb checker" :style="{ '--kind': kindColor(r.asset) }">
               <img v-if="r.asset.has_thumb" :src="thumbUrl(r.asset)" :class="{ glyphs: r.asset.kind === 'font' }" alt="" />
               <KindGlyph v-else :kind="r.asset.kind" :size="16" />
             </span>

@@ -36,6 +36,9 @@ export const KIND_NAME: Record<AssetKind, string> = {
   get other() { return t('api-kind-other-name') },
 }
 
+/** The color an asset goes by: its kind's, but for songs, which are told from the sounds they're made of. */
+export const kindColor = (a: { kind: AssetKind; ext?: string }) => `var(--k-${a.ext === 'dynamicmusic' ? 'song' : a.kind})`
+
 /** Kinds whose thumbnails are pictures of the thing itself, so "looks like" means something (mirrors the server). */
 const LOOK_KINDS = new Set<AssetKind>(['texture', 'vector', 'model', 'material', 'animation', 'video', 'other'])
 /** Sound files the server listens to, for "more like this" by how they sound (mirrors the server's decoders). */

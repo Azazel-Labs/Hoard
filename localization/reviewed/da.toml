@@ -1208,6 +1208,14 @@ translation = "Bibliotek"
 source = "Loading more"
 translation = "Indlæser flere"
 
+[messages.app-make-song]
+source = "Group as a song"
+translation = "Gruppér som sang"
+
+[messages.app-make-song-title]
+source = "One song from these sounds, each a part of it; pick a song too and the rest go into it"
+translation = "Én sang af disse lyde, hver som en del af den; vælg også en sang, så kommer resten med i den"
+
 [messages.app-make-unit]
 source = "Make a unit from selection"
 translation = "Opret en enhed ud fra markeringen"
@@ -2446,6 +2454,10 @@ translation = "Kun denne fil"
 source = "Just this file, without the files it uses"
 translation = "Kun denne fil, uden de filer, den bruger"
 
+[messages.asset-download-parts]
+source = "Download all { $count } parts"
+translation = "Download alle { $count } dele"
+
 [messages.asset-favorite]
 source = "Favorite"
 translation = "Favorit"
@@ -2817,6 +2829,10 @@ translation = "{ $start } til { $end }"
 [messages.asset-meta-loops-cleanly]
 source = "Loops cleanly"
 translation = "Looper sømløst"
+
+[messages.asset-meta-made-with]
+source = "Made with"
+translation = "Lavet med"
 
 [messages.asset-meta-maps]
 source = "Maps"
@@ -5287,6 +5303,26 @@ translation = "denne sides adresse er udløbet; åbn siden igen fra Hoard"
 [messages.error-site-not-a-page]
 source = "only web pages open as pages"
 translation = "kun websider åbnes som sider"
+
+[messages.error-song-not-a-part]
+source = "{ $id } isn't a sound that can be part of this song"
+translation = "{ $id } er ikke en lyd, der kan være en del af denne sang"
+
+[messages.error-song-not-found]
+source = "song { $id } not found"
+translation = "sangen { $id } blev ikke fundet"
+
+[messages.error-song-section]
+source = "{ $section } isn't a section of a song: use one of { $sections }"
+translation = "{ $section } er ikke et afsnit af en sang: brug et af { $sections }"
+
+[messages.error-song-too-few]
+source = "a song needs at least two sounds"
+translation = "en sang kræver mindst to lyde"
+
+[messages.error-song-two-packs]
+source = "a song's parts must all be in one pack"
+translation = "alle dele af en sang skal være i samme pakke"
 
 [messages.error-soundfont-bad]
 source = "{ $name } isn’t a SoundFont MIDI can play with: { $reason }"
@@ -8788,6 +8824,14 @@ translation = "Kun tags der indsnævrer"
 source = "Seen lately"
 translation = "Set for nylig"
 
+[messages.news-songs-body]
+source = "Music that comes as an intro, a loop, an instrumental version or separate layers shows as one song. Play its sections without gaps, keep the loop going, and switch versions mid-song. Put a wrong part right in its details, or pick sounds and group them yourself."
+translation = "Musik, der kommer som en intro, et loop, en instrumental version eller separate lag, vises som én sang. Afspil dens dele uden pauser, hold loopet kørende, og skift version midt i sangen. Ret en forkert i dens detaljer, eller vælg lyde og gruppér dem selv."
+
+[messages.news-songs-title]
+source = "Songs in several parts"
+translation = "Sange i flere dele"
+
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"
 translation = "Stop med at gøre opmærksom på nye ting"
@@ -8916,9 +8960,20 @@ translation = """
        *[other] { $count } at finde
     }"""
 
-[messages.news-unreal-epic-install-body]
+[messages.news-unreal-materials-body]
+source = "Models exported from Unreal packages show their materials, in thumbnails and in the 3D viewer. Each part wears its own, with leaves cut out and smoke see-through. Models already in your library are redrawn by themselves."
+translation = "Modeller eksporteret fra Unreal-pakker viser deres materialer, både i miniaturer og i 3D-fremviseren. Hver del har sit eget, med blade skåret ud og gennemsigtig røg. Modeller, der allerede er i dit bibliotek, tegnes om af sig selv."
+
+[messages.news-unreal-materials-title]
+source = "Unreal models in their own materials"
+translation = "Unreal-modeller i deres egne materialer"
+
+[messages.news-unreal-project-body]
 source = """
-{ unreal-epic } { unreal-browser-help }
+{ unreal-epic } { unreal-browser-help } { settings-unreal-project-what }
+
+# reference settings-unreal-project-what
+If your editor was compiled for one project, give that project’s name or .uproject file. Exports then use its plugin choices. The project itself isn’t opened or changed.
 
 # reference unreal-browser-help
 If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved.
@@ -8926,7 +8981,10 @@ If Epic requires a browser check, copy the Linux ZIP download link from its webs
 # reference unreal-epic
 Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
 translation = """
-{ unreal-epic } { unreal-browser-help }
+{ unreal-epic } { unreal-browser-help } { settings-unreal-project-what }
+
+# reference settings-unreal-project-what
+Hvis din editor er kompileret til ét projekt, så angiv projektets navn eller .uproject-fil. Eksporter bruger så projektets valg af plugins. Selve projektet bliver hverken åbnet eller ændret.
 
 # reference unreal-browser-help
 Hvis Epic kræver en browserkontrol, skal du kopiere linket til Linux ZIP-filen fra deres websted. Linket gemmes ikke.
@@ -8934,7 +8992,7 @@ Hvis Epic kræver en browserkontrol, skal du kopiere linket til Linux ZIP-filen 
 # reference unreal-epic
 Forbind Epic under Tilføj pakker → Fab. Automatisk henter Linux-editoren og kører ventende eksporter."""
 
-[messages.news-unreal-epic-install-title]
+[messages.news-unreal-project-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
 
@@ -10736,6 +10794,10 @@ translation = "Tagger { $pack } igen"
 source = "Scanning a watched folder"
 translation = "Scanner en overvåget mappe"
 
+[messages.server-job-songs]
+source = "Finding songs in { $pack }"
+translation = "Finder sange i { $pack }"
+
 [messages.server-job-sounds]
 source = "Listening to sounds"
 translation = "Lytter til lyde"
@@ -12516,6 +12578,14 @@ translation = "Lad dem være"
 source = "Convert from a pack’s page when you want to."
 translation = "Konvertér fra en pakkes side, når du vil."
 
+[messages.settings-unreal-project]
+source = "Unreal project (optional)"
+translation = "Unreal-projekt (valgfrit)"
+
+[messages.settings-unreal-project-what]
+source = "If your editor was compiled for one project, give that project’s name or .uproject file. Exports then use its plugin choices. The project itself isn’t opened or changed."
+translation = "Hvis din editor er kompileret til ét projekt, så angiv projektets navn eller .uproject-fil. Eksporter bruger så projektets valg af plugins. Selve projektet bliver hverken åbnet eller ændret."
+
 [messages.settings-unreal-replace]
 source = "Convert, drop originals"
 translation = "Konvertér, kassér originaler"
@@ -12935,6 +13005,134 @@ translation = "En størrelse som 100 GB, 512 MB eller 1,5 TB; et tal alene er GB
 [messages.size-invalid]
 source = "A size like 100 GB, 512 MB or 1.5 TB"
 translation = "En størrelse som 100 GB, 512 MB eller 1,5 TB"
+
+[messages.song-add]
+source = "Add"
+translation = "Tilføj"
+
+[messages.song-change-failed]
+source = "The song couldn't be changed: { $error }"
+translation = "Kunne ikke ændre sangen: { $error }"
+
+[messages.song-edit]
+source = "Edit parts"
+translation = "Rediger dele"
+
+[messages.song-field-layer]
+source = "Layer"
+translation = "Lag"
+
+[messages.song-field-number]
+source = "Number"
+translation = "Nummer"
+
+[messages.song-field-section]
+source = "Section"
+translation = "Afsnit"
+
+[messages.song-field-version]
+source = "Version"
+translation = "Version"
+
+[messages.song-keep-looping]
+source = "Keep looping"
+translation = "Bliv ved med at loope"
+
+[messages.song-layer-placeholder]
+source = "e.g. drums"
+translation = "f.eks. trommer"
+
+[messages.song-made]
+source = "{ $name } is one song now"
+translation = "{ $name } er nu én sang"
+
+[messages.song-maybe]
+source = "May belong to this song"
+translation = "Hører måske til denne sang"
+
+[messages.song-maybe-note]
+source = "The names match, but the recordings don't clearly sound the same."
+translation = "Navnene passer sammen, men optagelserne lyder ikke tydeligt ens."
+
+[messages.song-maybe-with]
+source = "May be one song with"
+translation = "Er måske én sang sammen med"
+
+[messages.song-next]
+source = "Next: { $part }"
+translation = "Næste: { $part }"
+
+[messages.song-next-title]
+source = "Moves on when this pass of the loop ends"
+translation = "Går videre, når denne omgang af loopet slutter"
+
+[messages.song-original]
+source = "Original"
+translation = "Original"
+
+[messages.song-part-of]
+source = "Part of"
+translation = "Del af"
+
+[messages.song-parts]
+source = "Parts"
+translation = "Dele"
+
+[messages.song-section-ending]
+source = "Ending"
+translation = "Slutning"
+
+[messages.song-section-intro]
+source = "Intro"
+translation = "Intro"
+
+[messages.song-section-loop]
+source = "Loop"
+translation = "Loop"
+
+[messages.song-section-outro]
+source = "Outro"
+translation = "Outro"
+
+[messages.song-section-part]
+source = "Part"
+translation = "Del"
+
+[messages.song-section-stinger]
+source = "Stinger"
+translation = "Stinger"
+
+[messages.song-section-transition]
+source = "Transition"
+translation = "Overgang"
+
+[messages.song-section-whole]
+source = "Whole song"
+translation = "Hele sangen"
+
+[messages.song-take-out]
+source = "Take { $name } out of the song"
+translation = "Tag { $name } ud af sangen"
+
+[messages.song-taken-out]
+source = "{ $name } is on its own again"
+translation = "{ $name } står alene igen"
+
+[messages.song-turn-down]
+source = "Leave out"
+translation = "Udelad"
+
+[messages.song-ungroup]
+source = "Ungroup"
+translation = "Opdel"
+
+[messages.song-ungrouped]
+source = "{ $name } is separate sounds again"
+translation = "{ $name } er separate lyde igen"
+
+[messages.song-version-placeholder]
+source = "e.g. instrumental"
+translation = "f.eks. instrumental"
 
 [messages.sprite-all-frames]
 source = "All frames"
@@ -14385,6 +14583,10 @@ translation = "Mere som { $name }"
 [messages.tile-more-like-this]
 source = "More like this"
 translation = "Mere som dette"
+
+[messages.tile-parts]
+source = "{ $count } parts"
+translation = "{ $count } dele"
 
 [messages.tile-pause]
 source = "Pause { $name }"

@@ -140,3 +140,87 @@ fn a_kit_doesnt_wear_another_kits_material_of_the_same_name() {
         .unwrap();
     assert_eq!(redress, ["bundle", "zombie"], "drawn again: their materials changed, the loose one's didn't");
 }
+
+/// Unreal's slots: matched by name among the materials the model's package uses, kept apart from Unity's, and the model
+/// drawn again only when they change.
+#[test]
+fn unreal_materials_go_in_the_slots_named_for_them() {
+    use crate::materials::unreal::Wear;
+    use hoard_core::MaterialLook;
+    let mut c = db::test_library();
+    c.execute_batch(
+        r#"INSERT INTO packs (id, name, status, created_at) VALUES ('p', 'Pack', 'ready', 'x');
+           INSERT INTO blobs (hash, size, created_at) VALUES ('h', 1, 'x');
+           INSERT INTO assets (id, pack_id, blob_hash, path, name, ext, kind, meta, thumb_hash, thumb_source, created_at,
+                               updated_at)
+             SELECT value ->> 0, 'p', 'h', value ->> 1, value ->> 0, value ->> 2, value ->> 3,
+                    json_object('material_names', json(COALESCE(value -> 4, '[]'))), 'h',
+                    iif(value ->> 3 = 'model', 'browser', NULL), 'x', 'x'
+               FROM json_each('[["leaf.json", "MI_Leaf.json", "json", "material"],
+                                ["bark.json", "MI_Bark.json", "json", "material"],
+                                ["rock.json", "MI_Rock.json", "json", "material"],
+                                ["leaf", "T_Leaf.material", "material", "material"],
+                                ["bark", "T_Bark.material", "material", "material"],
+                                ["tree", "SM_Tree.fbx", "fbx", "model", ["mi_leaf", "MI_Leaf_2", "MI_Bark", "MI_Rock"]],
+                                ["plain", "SM_Plain.fbx", "fbx", "model", ["WorldGridMaterial"]]]');
+           INSERT INTO asset_origin (asset_id, path, ext, class, method, converted_at)
+             SELECT id, 'C/' || replace(path, '.json', '.uasset'), 'uasset', 'MaterialInstanceConstant', 'native', 'x'
+               FROM assets WHERE ext = 'json';
+           INSERT INTO asset_links (from_id, to_id, rel) VALUES
+             ('tree', 'leaf.json', 'material'), ('tree', 'bark.json', 'material'), ('plain', 'leaf.json', 'material');
+           INSERT INTO derivatives (asset_id, kind, blob_hash, created_at) VALUES
+             ('tree', 'as:turntable.1~0~0', 'h', 'x'), ('tree', 'as:obj', 'h', 'x'), ('plain', 'as:front.1~0~0', 'h', 'x');"#,
+    )
+    .unwrap();
+    let wear = |m: &str, cutoff| Wear {
+        material: format!("{m}.json"),
+        set: format!("{m}.material"),
+        look: MaterialLook { alpha_cutoff: cutoff, ..MaterialLook::default() },
+    };
+    let ids = HashMap::from([("leaf.material", "leaf".to_owned()), ("bark.material", "bark".to_owned())]);
+    let meta = |c: &Connection, id: &str, key: &str| -> Option<String> {
+        c.query_row("SELECT json_extract(meta, ?2) FROM assets WHERE id = ?1", [id, key], |r| r.get(0)).unwrap()
+    };
+    let put = |c: &mut Connection, wears: &[Wear]| {
+        let slotted = unreal_slots(c, "p", wears).unwrap();
+        let mut slices = db::Slices::new(c, "materials::models::tests");
+        link_unreal_slots(&mut slices, "p", &slotted, &ids).unwrap();
+        slices.commit().unwrap();
+    };
+    let wears = [wear("leaf", Some(0.3)), wear("bark", None), wear("rock", None)];
+    put(&mut c, &wears);
+    assert_eq!(
+        meta(&c, "tree", "$.material_slots").as_deref(),
+        Some(r#"{"MI_Bark":"bark","MI_Leaf_2":"leaf","mi_leaf":"leaf"}"#),
+        "whatever its case or copy number, but not a rock the tree's package doesn't use"
+    );
+    assert_eq!(meta(&c, "tree", "$.slot_looks.MI_Bark").as_deref(), Some("{}"));
+    assert!(meta(&c, "tree", "$.slot_looks.MI_Leaf_2").unwrap().contains("0.3"));
+    assert_eq!(meta(&c, "plain", "$.material_slots"), None);
+    let rows = |c: &Connection, sql: &str| -> Vec<String> {
+        c.prepare(sql).unwrap().query_map([], |r| r.get(0)).unwrap().collect::<rusqlite::Result<_>>().unwrap()
+    };
+    let by_browser = "SELECT id FROM assets WHERE thumb_source = 'browser'";
+    assert_eq!(rows(&c, by_browser), ["plain"], "the browser drew the tree bare");
+    assert_eq!(rows(&c, "SELECT kind FROM derivatives ORDER BY 1"), ["as:front.1~0~0", "as:obj"]);
+    assert_eq!(rows(&c, "SELECT to_id FROM asset_links WHERE from_id = 'tree' AND to_id NOT LIKE '%.json'").len(), 2);
+
+    // Unity's linking leaves them alone.
+    link_unity_slots(&c, "p").unwrap();
+    assert!(meta(&c, "tree", "$.material_slots").is_some());
+
+    // The same again changes nothing: a thumbnail a browser has drawn since stays.
+    c.execute_batch(
+        "UPDATE assets SET thumb_source = 'browser', meta = json_set(meta, '$.thumb_dressed', 'h') WHERE id = 'tree'",
+    )
+    .unwrap();
+    put(&mut c, &wears);
+    assert_eq!(rows(&c, by_browser).len(), 2);
+    assert_eq!(meta(&c, "tree", "$.thumb_dressed").as_deref(), Some("h"));
+
+    // Its materials gone, it's drawn plain again.
+    put(&mut c, &[]);
+    assert_eq!(meta(&c, "tree", "$.slot_looks"), None);
+    assert_eq!(meta(&c, "tree", "$.material_slots"), None);
+    assert_eq!(rows(&c, "SELECT id FROM assets WHERE json_extract(meta, '$.redress')"), ["tree"]);
+}

@@ -3,7 +3,8 @@
 // first (the 256 px thumbnails) and then at the size asked for, each on its own, so a slow one holds up no other.
 // Gloss is turned into roughness, and packed maps into the occlusion/roughness/metal layout three reads (R, G, B).
 import * as THREE from 'three/webgpu'
-import { asUrl, packFileUrl, RESIZABLE_AS_ITSELF, thumbUrl, type MapRole, type MaterialInfo, type MaterialMap } from './api'
+import { asUrl, packFileUrl, RESIZABLE_AS_ITSELF, thumbUrl, type MapRole, type MaterialInfo, type MaterialLook, type MaterialMap } from './api'
+import { putLook, STUDIO, type Lights } from './materialLook'
 import { mapPx, pickMaps } from './materials'
 
 /** The slots a material preview fills. `ao`, `roughness` and `metalness` share one texture when the set is packed. */
@@ -254,4 +255,51 @@ export function applyToModel(
   })
   for (const j of plan(pickMaps(info, 2048))) for (const s of j.slots) if (s !== 'height' && s !== 'bump') roles.add(s)
   return { count: roles.size, stop }
+}
+
+/** Dress a model's materials in one of an Unreal material's sets, drawn as that material draws it (`look`): all its
+ *  maps and numbers, in place of whatever the file said. The rest is as `applyToModel`. Returns what stops loading. */
+export function wearLook(
+  info: MaterialInfo,
+  look: MaterialLook,
+  packId: string,
+  tracked: Map<THREE.Material, Partial<Record<string, THREE.Texture | null>>>,
+  lights: () => Lights = () => STUDIO,
+  onChange?: () => void,
+  track?: Want['track'],
+): () => void {
+  const roles = new Set<Slot>()
+  const jobs = plan(pickMaps(info, 2048))
+  for (const j of jobs) for (const s of j.slots) if (s !== 'height' && s !== 'bump') roles.add(s)
+  const has = { roughness: roles.has('roughness'), metalness: roles.has('metalness'), emissive: roles.has('emissive'), opacity: roles.has('opacity') }
+  const normalDx = jobs.some((j) => j.role === 'normal_dx')
+  for (const m of tracked.keys()) {
+    const mat = m as THREE.MeshPhysicalMaterial
+    putLook(mat, look, has, normalDx, lights())
+    mat.depthWrite = !mat.transparent
+    if (has.opacity || look.double_sided) mat.side = THREE.DoubleSide
+    mat.userData.look = { look, glows: has.emissive }
+    mat.needsUpdate = true
+  }
+  const [sx, sy] = look.uv_scale ?? [1, 1]
+  const [ox, oy] = look.uv_offset ?? [0, 0]
+  return loadMaps(info, packId, { max: 2048, flipY: false, track }, (set, replaced) => {
+    for (const [slot, tex] of Object.entries(set.textures) as [Slot, THREE.Texture][]) {
+      if (slot === 'height' || slot === 'bump') continue // A model's own shape, not the swatch's.
+      // Offsets are given with v up, and a glTF's runs down.
+      tex.repeat.set(sx, sy)
+      tex.offset.set(ox, -oy)
+      const prop = SLOT_PROP[slot]
+      for (const [m, maps] of tracked) {
+        const mat = m as THREE.MeshPhysicalMaterial & Record<string, unknown>
+        const shown = mat[prop] === (maps[prop] ?? null)
+        maps[prop] = tex
+        if (!shown) continue
+        if (!mat[prop]) mat.needsUpdate = true
+        mat[prop] = tex
+      }
+    }
+    for (const t of replaced) t.dispose()
+    onChange?.()
+  })
 }

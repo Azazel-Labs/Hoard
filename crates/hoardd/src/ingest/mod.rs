@@ -423,10 +423,11 @@ fn replace_changed(
     let assets: Vec<(String, String, String)> = {
         let mut stmt = conn.prepare(&format!(
             "SELECT a.id, a.path, a.blob_hash FROM assets a
-              WHERE a.pack_id = ?1 AND NOT {} AND NOT {}
+              WHERE a.pack_id = ?1 AND NOT {} AND NOT {} AND NOT {}
                 AND NOT EXISTS (SELECT 1 FROM asset_origin o WHERE o.asset_id = a.id)",
             crate::materials::IS_MATERIAL,
-            crate::takes::IS_TAKE
+            crate::takes::IS_TAKE,
+            crate::songs::IS_SONG
         ))?;
         stmt.query_map([pack_id], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)))?.collect::<rusqlite::Result<_>>()?
     };
@@ -534,10 +535,11 @@ pub(crate) fn retag_pack(state: &AppState, rt: &Handle, pack_id: &str, only: Opt
     let upright = db::upright_models(&conn, pack_id)?;
     let rows: Vec<Row> = {
         let mut stmt = conn.prepare(&format!(
-            "SELECT id, path, blob_hash, human_edited, kind FROM assets a WHERE pack_id = ?1 AND NOT {} AND NOT {}
-                 ORDER BY path",
+            "SELECT id, path, blob_hash, human_edited, kind FROM assets a
+              WHERE pack_id = ?1 AND NOT {} AND NOT {} AND NOT {} ORDER BY path",
             crate::materials::IS_MATERIAL,
-            crate::takes::IS_TAKE
+            crate::takes::IS_TAKE,
+            crate::songs::IS_SONG
         ))?;
         stmt.query_map([pack_id], |r| {
             Ok(Row { id: r.get(0)?, rel: r.get(1)?, hash: r.get(2)?, human: r.get::<_, i64>(3)? != 0, kind: r.get(4)? })
@@ -623,7 +625,7 @@ pub(crate) fn retag_pack(state: &AppState, rt: &Handle, pack_id: &str, only: Opt
                                               ELSE COALESCE(?4, thumb_hash) END,
                             thumb_drawn = CASE WHEN thumb_source IS NULL AND ?4 IS NOT NULL
                                                THEN MAX(thumb_drawn, ?9) ELSE thumb_drawn END,
-                            words = ?5,
+                            words = ?5, source_description = COALESCE(?10, source_description),
                             category = CASE WHEN ?6 THEN category ELSE ?7 END, updated_at = ?8
                      WHERE id = ?1",
                 )?
@@ -637,6 +639,7 @@ pub(crate) fn retag_pack(state: &AppState, rt: &Handle, pack_id: &str, only: Opt
                     item.category,
                     now,
                     crate::thumbs::drawn(item.kind.as_str()),
+                    item.analysis.description,
                 ])?;
                 write_tags(&tx, &id, item.tags)?;
                 db::reindex_asset(&tx, &id)?;

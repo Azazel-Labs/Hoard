@@ -23,7 +23,7 @@ async fn work(state: &crate::AppState, tool: Tool, generation: u64) -> Result<()
     let client = hoard::Client::new(&base, Some(key))?;
     std::fs::create_dir_all(state.cfg.tools_dir())?;
     let scratch = tempfile::Builder::new().prefix("unreal-worker-").tempdir_in(state.cfg.tools_dir())?;
-    let args = hoard::unreal_worker::WorkerArgs::managed(tool.path, scratch.path().to_owned());
+    let args = hoard::unreal_worker::WorkerArgs::managed(tool.path, tool.project, scratch.path().to_owned());
     let stopped = async {
         while SLOT.current(generation) {
             tokio::time::sleep(Duration::from_millis(200)).await;

@@ -290,6 +290,9 @@ pub(crate) fn set_archived(
     let from = if archived { "IS NULL" } else { "IS NOT NULL" };
     let tx = crate::db::transaction(conn, "db::packs::set_archived")?;
     let mut n = ArchiveCount::default();
+    // A song goes with its parts; a part that goes alone leaves its song.
+    let assets = &crate::songs::with_parts(conn, assets)?;
+    let packs_heard = crate::songs::packs_of(conn, assets)?;
     {
         let mut pack =
             tx.prepare(&format!("UPDATE packs SET archived_at = ?2 WHERE id = ?1 AND archived_at {from}"))?;
@@ -302,6 +305,7 @@ pub(crate) fn set_archived(
             n.assets += asset.execute(params![id, stamp])? as u64;
         }
     }
+    crate::songs::queue(&tx, packs_heard)?;
     tx.commit()?;
     Ok(n)
 }
@@ -325,7 +329,7 @@ pub(crate) fn purge_archived(
             ids("SELECT id FROM assets WHERE archived_at IS NOT NULL")?,
         )
     } else {
-        (packs.to_vec(), assets.to_vec())
+        (packs.to_vec(), crate::songs::with_parts(conn, assets)?)
     };
     let mut n = ArchiveCount::default();
     let mut gone = Vec::new();

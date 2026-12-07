@@ -411,6 +411,26 @@ async function makeUnit(assets: Asset[]) {
     showError(t('unit-change-failed', { error: (e as Error).message }))
   }
 }
+
+// ------------------------------------------------------------------ songs
+
+/** A song was made, changed or taken apart: it joins the results, or leaves them. */
+function songChanged(open: string) {
+  runSearch({ keep: true })
+  void openAsset(open)
+}
+async function makeSong(ids: string[]) {
+  try {
+    const s = await api.groupSong(ids)
+    showOk(t('song-made', { name: s.name }))
+    checked.value = []
+    selectMode.value = false
+    songChanged(s.id)
+  } catch (e) {
+    showError(t('song-change-failed', { error: (e as Error).message }))
+  }
+}
+
 function unitRenamed(u: Named) {
   if (filters.unit?.id === u.id) filters.unit = { id: u.id, name: u.name }
   void refreshUnits()
@@ -1632,6 +1652,7 @@ const commands = computed<Command[]>(() => {
         @teach="teachFile(selected!)"
         @folder="(path) => openFolderOf(selected!, path)"
         @clips="showTakes"
+        @song-changed="songChanged"
       />
       <PackPanel
         v-else-if="packShown && browsedPack"
@@ -1661,6 +1682,7 @@ const commands = computed<Command[]>(() => {
         :total="total"
         :all-matching="allMatching"
         :can-match-all="canMatchAll"
+        :songable="bagAssets.length > 1 && bagAssets.every((a) => a.kind === 'audio')"
         :narrow="isNarrow"
         @patched="patchLoaded"
         @edit="openBulkEdit()"
@@ -1669,6 +1691,7 @@ const commands = computed<Command[]>(() => {
         @collect="(target) => addToCollection(checked, target)"
         @uncollect="(id) => removeFromCollection(checked, id)"
         @make-unit="makeUnit(bagAssets)"
+        @make-song="makeSong(checked)"
         @ununit="(id) => leaveUnit(checked, id)"
         @favorite="(on) => setFavorite(checked, on)"
         @all="checked = items.map((a) => a.id)"

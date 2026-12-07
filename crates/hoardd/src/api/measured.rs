@@ -65,6 +65,7 @@ struct Plan {
     facing: hoard_core::Facing,
     files: Vec<db::BundleFile>,
     glb: Option<String>,
+    outfit: Option<crate::materials::Outfit>,
     /// Its name, path and tags, for guessing its material.
     words: Vec<String>,
 }
@@ -215,11 +216,11 @@ pub(super) async fn asset_front(
 /// Draw model `id`'s front view alone, with `front` brought round to the front, and keep it as `kind`.
 async fn draw_front(state: &AppState, id: &str, front: &str, kind: &str) -> ApiResult<String> {
     let _slot = SLOTS.acquire().await.map_err(anyhow::Error::from)?;
-    let Ready { dir, model, ext, facing, .. } = ready(state, id, "front").await?;
+    let Ready { dir, model, ext, facing, outfit, .. } = ready(state, id, "front").await?;
     let root = dir.path().to_owned();
     let turn = crate::physical::turn_for(front);
     let drawn = crate::heavy::run("measured", move || {
-        crate::meshes::facing(facing, || crate::analyze::front_view(&model, &ext, &root, turn))
+        crate::meshes::facing(facing, || crate::analyze::front_view(&model, &ext, &root, turn, outfit.as_ref()))
     })
     .await??;
     drop(dir);
@@ -265,6 +266,8 @@ pub(super) struct Ready {
     pub(super) model: std::path::PathBuf,
     pub(super) ext: String,
     pub(super) facing: hoard_core::Facing,
+    /// The Unreal materials it wears.
+    pub(super) outfit: Option<crate::materials::Outfit>,
     /// Its name, path and tags, for guessing its material.
     pub(super) words: Vec<String>,
 }
@@ -285,6 +288,8 @@ pub(super) async fn ready(state: &AppState, id: &str, what: &'static str) -> Api
         let facing = db::asset_facing(c, &id2, &pack)?;
         let files = db::bundle_files(c, &db::dependency_closure(c, &id2, false)?)?;
         let glb = db::derivative(c, &id2, "glb")?;
+        // A converted GLB is drawn as it is.
+        let outfit = if glb.is_none() { crate::materials::outfit(c, &id2)? } else { None };
         // What its material might be guessed from: its name and path and its tags (and below, its materials' names).
         // Not its textures' names: their map kinds (`_Metallic`, `_Metal`) aren't what it's made of.
         let (name, path): (String, String) =
@@ -292,11 +297,14 @@ pub(super) async fn ready(state: &AppState, id: &str, what: &'static str) -> Api
         let mut words = vec![name, path];
         let mut tags = c.prepare("SELECT tag FROM asset_tags WHERE asset_id = ?1")?;
         words.extend(tags.query_map([&id2], |r| r.get::<_, String>(0))?.collect::<rusqlite::Result<Vec<_>>>()?);
-        Ok(Some(Plan { ext: ext.to_lowercase(), facing, files, glb, words }))
+        Ok(Some(Plan { ext: ext.to_lowercase(), facing, files, glb, outfit, words }))
     })
     .await?;
     let not_drawn = || AppError::not_found(tr!("error-derivative-not-found", kind = what, id = id.to_owned()));
-    let Some(plan) = plan else { return Err(not_drawn()) };
+    let Some(mut plan) = plan else { return Err(not_drawn()) };
+    if let Some(outfit) = &mut plan.outfit {
+        outfit.fetch(state).await?;
+    }
 
     // The files laid out as in the pack, so a glTF finds its buffers and an OBJ its MTL and textures.
     let tmp = state.cfg.tmp_dir();
@@ -326,13 +334,13 @@ pub(super) async fn ready(state: &AppState, id: &str, what: &'static str) -> Api
         }
         (model.ok_or_else(not_drawn)?, plan.ext.clone())
     };
-    Ok(Ready { dir, model, ext, facing: plan.facing, words: plan.words })
+    Ok(Ready { dir, model, ext, facing: plan.facing, outfit: plan.outfit, words: plan.words })
 }
 
 /// Draw model `id`'s strip (or one object's) turned to `front`, keep it as `kind`, and record the whole file's facts.
 async fn draw(state: &AppState, id: &str, object: Option<&str>, look: Look, kind: &str) -> ApiResult<String> {
     let _slot = SLOTS.acquire().await.map_err(anyhow::Error::from)?;
-    let Ready { dir, model, ext, facing, mut words } = ready(state, id, "measured").await?;
+    let Ready { dir, model, ext, facing, outfit, mut words } = ready(state, id, "measured").await?;
     let root = dir.path().to_owned();
     let wanted = object.map(str::to_owned);
     let front = look.front;
@@ -343,7 +351,7 @@ async fn draw(state: &AppState, id: &str, object: Option<&str>, look: Look, kind
         let refs: Vec<&str> = words.iter().map(String::as_str).collect();
         let guess = crate::physical::guess(&refs);
         let drawn = crate::meshes::facing(facing, || {
-            crate::analyze::measured_strip(&model, &ext, &root, wanted.as_deref(), turn)
+            crate::analyze::measured_strip(&model, &ext, &root, wanted.as_deref(), turn, outfit.as_ref())
         });
         drawn.map(|d| d.map(|(bytes, m)| (bytes, m, guess)))
     })

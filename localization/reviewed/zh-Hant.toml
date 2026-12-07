@@ -1175,6 +1175,14 @@ translation = "素材庫"
 source = "Loading more"
 translation = "正在載入更多"
 
+[messages.app-make-song]
+source = "Group as a song"
+translation = "群組為樂曲"
+
+[messages.app-make-song-title]
+source = "One song from these sounds, each a part of it; pick a song too and the rest go into it"
+translation = "把這些聲音合成一首樂曲，每個聲音是其中一部分；如果同時選取一首樂曲，其餘聲音會加入其中"
+
 [messages.app-make-unit]
 source = "Make a unit from selection"
 translation = "用選取項目建立實體"
@@ -2353,6 +2361,10 @@ translation = "只下載這個檔案"
 source = "Just this file, without the files it uses"
 translation = "只下載這個檔案，不含它使用的檔案"
 
+[messages.asset-download-parts]
+source = "Download all { $count } parts"
+translation = "下載全部 { $count } 個部分"
+
 [messages.asset-favorite]
 source = "Favorite"
 translation = "最愛"
@@ -2719,6 +2731,10 @@ translation = "{ $start } 到 { $end }"
 [messages.asset-meta-loops-cleanly]
 source = "Loops cleanly"
 translation = "可無縫循環"
+
+[messages.asset-meta-made-with]
+source = "Made with"
+translation = "製作軟體"
 
 [messages.asset-meta-maps]
 source = "Maps"
@@ -5147,6 +5163,26 @@ translation = "此頁面的網址已過期，請從 Hoard 重新開啟該頁面"
 [messages.error-site-not-a-page]
 source = "only web pages open as pages"
 translation = "只有網頁才能以頁面方式開啟"
+
+[messages.error-song-not-a-part]
+source = "{ $id } isn't a sound that can be part of this song"
+translation = "{ $id } 不是可以加入這首樂曲的聲音"
+
+[messages.error-song-not-found]
+source = "song { $id } not found"
+translation = "找不到樂曲 { $id }"
+
+[messages.error-song-section]
+source = "{ $section } isn't a section of a song: use one of { $sections }"
+translation = "{ $section } 不是樂曲的段落：請使用 { $sections } 其中之一"
+
+[messages.error-song-too-few]
+source = "a song needs at least two sounds"
+translation = "一首樂曲至少需要兩個聲音"
+
+[messages.error-song-two-packs]
+source = "a song's parts must all be in one pack"
+translation = "一首樂曲的所有部分必須在同一個素材包中"
 
 [messages.error-soundfont-bad]
 source = "{ $name } isn’t a SoundFont MIDI can play with: { $reason }"
@@ -8583,6 +8619,14 @@ translation = "只留下能縮小範圍的標籤"
 source = "Seen lately"
 translation = "最近看過"
 
+[messages.news-songs-body]
+source = "Music that comes as an intro, a loop, an instrumental version or separate layers shows as one song. Play its sections without gaps, keep the loop going, and switch versions mid-song. Put a wrong part right in its details, or pick sounds and group them yourself."
+translation = "分成前奏、循環、純音樂版本或個別音軌層的音樂會顯示為一首樂曲。可以無縫播放各個段落、讓循環持續播放，並在樂曲中途切換版本。如有部分歸錯，可在其詳細資料中更正，也可以自己選取聲音加以群組。"
+
+[messages.news-songs-title]
+source = "Songs in several parts"
+translation = "由多個部分組成的樂曲"
+
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"
 translation = "不再提示新功能"
@@ -8710,9 +8754,20 @@ translation = """
        *[other] 還有 { $count } 項待發現
     }"""
 
-[messages.news-unreal-epic-install-body]
+[messages.news-unreal-materials-body]
+source = "Models exported from Unreal packages show their materials, in thumbnails and in the 3D viewer. Each part wears its own, with leaves cut out and smoke see-through. Models already in your library are redrawn by themselves."
+translation = "從 Unreal 套件匯出的模型會在縮圖和 3D 檢視器中顯示其材質。每個部分都用自己的材質，樹葉依形狀鏤空，煙霧半透明。資料庫中已有的模型會自動重新繪製。"
+
+[messages.news-unreal-materials-title]
+source = "Unreal models in their own materials"
+translation = "Unreal 模型穿上自己的材質"
+
+[messages.news-unreal-project-body]
 source = """
-{ unreal-epic } { unreal-browser-help }
+{ unreal-epic } { unreal-browser-help } { settings-unreal-project-what }
+
+# reference settings-unreal-project-what
+If your editor was compiled for one project, give that project’s name or .uproject file. Exports then use its plugin choices. The project itself isn’t opened or changed.
 
 # reference unreal-browser-help
 If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved.
@@ -8720,7 +8775,10 @@ If Epic requires a browser check, copy the Linux ZIP download link from its webs
 # reference unreal-epic
 Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
 translation = """
-{ unreal-epic } { unreal-browser-help }
+{ unreal-epic } { unreal-browser-help } { settings-unreal-project-what }
+
+# reference settings-unreal-project-what
+如果您的編輯器是為某個專案編譯的，請填寫該專案的名稱或 .uproject 檔案。匯出時會採用該專案的外掛程式設定。專案本身不會被開啟或變更。
 
 # reference unreal-browser-help
 如果 Epic 要求瀏覽器驗證，請從其網站複製 Linux ZIP 下載連結。此連結不會被儲存。
@@ -8728,7 +8786,7 @@ translation = """
 # reference unreal-epic
 在「新增資源包 → Fab」中連接Epic。自動模式會下載Linux編輯器並執行待處理的匯出。"""
 
-[messages.news-unreal-epic-install-title]
+[messages.news-unreal-project-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
 
@@ -10479,6 +10537,10 @@ translation = "正在重新為 { $pack } 加上標籤"
 [messages.server-job-scan]
 source = "Scanning a watched folder"
 translation = "正在掃描監看資料夾"
+
+[messages.server-job-songs]
+source = "Finding songs in { $pack }"
+translation = "正在 { $pack } 中尋找樂曲"
 
 [messages.server-job-sounds]
 source = "Listening to sounds"
@@ -12244,6 +12306,14 @@ translation = "維持原樣"
 source = "Convert from a pack’s page when you want to."
 translation = "需要時再從素材包頁面轉換。"
 
+[messages.settings-unreal-project]
+source = "Unreal project (optional)"
+translation = "Unreal 專案（選填）"
+
+[messages.settings-unreal-project-what]
+source = "If your editor was compiled for one project, give that project’s name or .uproject file. Exports then use its plugin choices. The project itself isn’t opened or changed."
+translation = "如果您的編輯器是為某個專案編譯的，請填寫該專案的名稱或 .uproject 檔案。匯出時會採用該專案的外掛程式設定。專案本身不會被開啟或變更。"
+
 [messages.settings-unreal-replace]
 source = "Convert, drop originals"
 translation = "轉換，捨棄原始檔案"
@@ -12660,6 +12730,134 @@ translation = "像 100 GB、512 MB 或 1.5 TB 這樣的大小；只輸入數字�
 [messages.size-invalid]
 source = "A size like 100 GB, 512 MB or 1.5 TB"
 translation = "請輸入像 100 GB、512 MB 或 1.5 TB 這樣的大小"
+
+[messages.song-add]
+source = "Add"
+translation = "新增"
+
+[messages.song-change-failed]
+source = "The song couldn't be changed: { $error }"
+translation = "無法變更樂曲：{ $error }"
+
+[messages.song-edit]
+source = "Edit parts"
+translation = "編輯各部分"
+
+[messages.song-field-layer]
+source = "Layer"
+translation = "音軌層"
+
+[messages.song-field-number]
+source = "Number"
+translation = "編號"
+
+[messages.song-field-section]
+source = "Section"
+translation = "段落"
+
+[messages.song-field-version]
+source = "Version"
+translation = "版本"
+
+[messages.song-keep-looping]
+source = "Keep looping"
+translation = "持續循環"
+
+[messages.song-layer-placeholder]
+source = "e.g. drums"
+translation = "例如：鼓"
+
+[messages.song-made]
+source = "{ $name } is one song now"
+translation = "{ $name } 現在是一首樂曲"
+
+[messages.song-maybe]
+source = "May belong to this song"
+translation = "可能屬於這首樂曲"
+
+[messages.song-maybe-note]
+source = "The names match, but the recordings don't clearly sound the same."
+translation = "名稱相符，但錄音聽起來並不明顯相同。"
+
+[messages.song-maybe-with]
+source = "May be one song with"
+translation = "可能與以下聲音同屬一首樂曲"
+
+[messages.song-next]
+source = "Next: { $part }"
+translation = "接下來：{ $part }"
+
+[messages.song-next-title]
+source = "Moves on when this pass of the loop ends"
+translation = "本次循環結束後繼續"
+
+[messages.song-original]
+source = "Original"
+translation = "原版"
+
+[messages.song-part-of]
+source = "Part of"
+translation = "屬於"
+
+[messages.song-parts]
+source = "Parts"
+translation = "組成部分"
+
+[messages.song-section-ending]
+source = "Ending"
+translation = "結尾"
+
+[messages.song-section-intro]
+source = "Intro"
+translation = "前奏"
+
+[messages.song-section-loop]
+source = "Loop"
+translation = "循環"
+
+[messages.song-section-outro]
+source = "Outro"
+translation = "尾奏"
+
+[messages.song-section-part]
+source = "Part"
+translation = "部分"
+
+[messages.song-section-stinger]
+source = "Stinger"
+translation = "短促音效句"
+
+[messages.song-section-transition]
+source = "Transition"
+translation = "過渡"
+
+[messages.song-section-whole]
+source = "Whole song"
+translation = "整首樂曲"
+
+[messages.song-take-out]
+source = "Take { $name } out of the song"
+translation = "將 { $name } 移出樂曲"
+
+[messages.song-taken-out]
+source = "{ $name } is on its own again"
+translation = "{ $name } 已恢復為單獨顯示"
+
+[messages.song-turn-down]
+source = "Leave out"
+translation = "排除"
+
+[messages.song-ungroup]
+source = "Ungroup"
+translation = "取消群組"
+
+[messages.song-ungrouped]
+source = "{ $name } is separate sounds again"
+translation = "{ $name } 已恢復為個別的聲音"
+
+[messages.song-version-placeholder]
+source = "e.g. instrumental"
+translation = "例如：純音樂"
 
 [messages.sprite-all-frames]
 source = "All frames"
@@ -14088,6 +14286,10 @@ translation = "更多類似 { $name } 的項目"
 [messages.tile-more-like-this]
 source = "More like this"
 translation = "更多類似項目"
+
+[messages.tile-parts]
+source = "{ $count } parts"
+translation = "{ $count } 個部分"
 
 [messages.tile-pause]
 source = "Pause { $name }"

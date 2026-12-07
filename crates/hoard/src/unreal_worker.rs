@@ -26,6 +26,10 @@ pub struct WorkerArgs {
     /// Unreal Editor command-line executable (`UnrealEditor-Cmd.exe`, `UnrealEditor-Cmd`).
     #[arg(long, env = "HOARD_UNREAL_EDITOR")]
     editor: PathBuf,
+    /// The project the editor was built for, if it was built for one: its `.uproject`, or its name when it's beside
+    /// the engine. Exports load the plugins it uses; the project itself isn't opened.
+    #[arg(long, env = "HOARD_UNREAL_PROJECT")]
+    project: Option<String>,
     /// Keep each original package on the server after its export is uploaded (default: discard it).
     #[arg(long)]
     keep_originals: bool,
@@ -48,9 +52,10 @@ pub struct WorkerArgs {
 
 impl WorkerArgs {
     /// One sweep, managed and canceled by the server. Keep originals; pack completion applies its own policy.
-    pub fn managed(editor: PathBuf, work_dir: PathBuf) -> Self {
+    pub fn managed(editor: PathBuf, project: Option<String>, work_dir: PathBuf) -> Self {
         Self {
             editor,
+            project,
             work_dir: Some(work_dir),
             keep_originals: true,
             once: true,
@@ -65,6 +70,8 @@ pub async fn run(client: &Client, args: &WorkerArgs) -> Result<()> {
     if !args.dry_run && !args.editor.is_file() {
         bail!("{} isn't a file; point --editor at UnrealEditor-Cmd", args.editor.display());
     }
+    // A project that can't be read fails here, before any pack is downloaded.
+    descriptor(&args.editor, args.project.as_deref())?;
     // Try every pending item once per sweep, including pages behind unresolved network/upload failures.
     let mut tried: HashSet<String> = HashSet::new();
     let mut failures = 0usize;
@@ -274,11 +281,7 @@ async fn convert_pack(client: &Client, args: &WorkerArgs, pack_id: &str, items: 
     let script = base.join("hoard_unreal_export.py");
     tokio::fs::write(&script, EXPORT_SCRIPT).await?;
     let project = base.join("project/HoardWorker.uproject");
-    tokio::fs::write(
-        &project,
-        r#"{ "FileVersion": 3, "EngineAssociation": "", "Plugins": [ { "Name": "PythonScriptPlugin", "Enabled": true } ] }"#,
-    )
-    .await?;
+    tokio::fs::write(&project, descriptor(&args.editor, args.project.as_deref())?.to_string()).await?;
     let mount = if layout.prefix.is_empty() { "(as uploaded)".to_owned() } else { format!("/Game/{}", layout.prefix) };
     println!("  laid out {fetched} package(s) in {} (mount {mount})", content.display());
     if args.dry_run {
@@ -316,7 +319,7 @@ async fn convert_pack(client: &Client, args: &WorkerArgs, pack_id: &str, items: 
     let report: Report = serde_json::from_slice(&tokio::fs::read(&report_path).await?)?;
     println!("  editor finished in {:.0}s", started.elapsed().as_secs_f32());
 
-    let converter = converter(&args.editor);
+    let converter = converter(&args.editor, args.project.as_deref());
     let mut uploaded = 0usize;
     for e in &report.exported {
         let (Some(id), Some(file)) = (by_package.get(&e.package), &e.file) else { continue };
@@ -365,8 +368,70 @@ async fn convert_pack(client: &Client, args: &WorkerArgs, pack_id: &str, items: 
     Ok(())
 }
 
+/// The `.uproject` that `project` names: a path to one, or the name of a project beside the engine (in the engine's
+/// root, or a folder its `.uprojectdirs` files list), as Unreal's own command line takes it.
+fn find_project(editor: &Path, project: &str) -> Result<PathBuf> {
+    // Explorer's "Copy as path" puts quotes around it.
+    let project = project.trim().trim_matches('"');
+    let path = Path::new(project);
+    if path.extension().is_some_and(|e| e.eq_ignore_ascii_case("uproject")) {
+        if !path.is_absolute() || !path.is_file() {
+            bail!("Unreal project not found: {project} (give its full path)");
+        }
+        return Ok(path.to_owned());
+    }
+    if project.is_empty() || project.contains(['/', '\\', ':']) || project.starts_with('.') {
+        bail!("Give the Unreal project's .uproject file, or just its name if it's beside the engine");
+    }
+    let root = editor
+        .ancestors()
+        .find(|p| p.file_name().is_some_and(|n| n == "Engine"))
+        .and_then(Path::parent)
+        .context("Expected an editor inside an Unreal Engine directory")?;
+    let mut dirs = vec![root.to_owned()];
+    for entry in std::fs::read_dir(root)?.flatten() {
+        if entry.path().extension().is_some_and(|e| e == "uprojectdirs") {
+            let list = std::fs::read_to_string(entry.path())?;
+            let lines = list.lines().map(str::trim).filter(|l| !l.is_empty() && !l.starts_with(';'));
+            dirs.extend(lines.map(|l| root.join(l)));
+        }
+    }
+    dirs.iter()
+        .map(|d| d.join(project).join(format!("{project}.uproject")))
+        .find(|p| p.is_file())
+        .with_context(|| format!("No Unreal project named {project} beside {}", root.join("Engine").display()))
+}
+
+/// The throwaway project's `.uproject`. An editor built for one project has only the plugins that project uses, so
+/// given that project, its choices of plugins are taken over: others would stop the editor as it starts. Its own code
+/// and plugins stay behind (optional plugins that aren't found are passed over), so nothing of the game runs.
+pub fn descriptor(editor: &Path, project: Option<&str>) -> Result<serde_json::Value> {
+    use serde_json::{Value, json};
+    let mut plugins = Vec::new();
+    let mut out = json!({ "FileVersion": 3, "EngineAssociation": "" });
+    if let Some(project) = project {
+        let path = find_project(editor, project)?;
+        let text = std::fs::read_to_string(&path).with_context(|| format!("Can't read {}", path.display()))?;
+        let theirs: Value = serde_json::from_str(text.trim_start_matches('\u{feff}'))
+            .with_context(|| format!("Can't read {} as an Unreal project", path.display()))?;
+        if let Some(only_listed) = theirs.get("DisableEnginePluginsByDefault") {
+            out["DisableEnginePluginsByDefault"] = only_listed.clone();
+        }
+        plugins = theirs.get("Plugins").and_then(Value::as_array).cloned().unwrap_or_default();
+        plugins.retain(|p| p.get("Name").and_then(Value::as_str).is_some_and(|n| n != "PythonScriptPlugin"));
+        for plugin in &mut plugins {
+            if plugin.get("Enabled").and_then(Value::as_bool) == Some(true) {
+                plugin["Optional"] = json!(true);
+            }
+        }
+    }
+    plugins.push(json!({ "Name": "PythonScriptPlugin", "Enabled": true }));
+    out["Plugins"] = Value::Array(plugins);
+    Ok(out)
+}
+
 /// The cache may be named "latest": retain the actual engine version in permanent provenance.
-fn converter(editor: &Path) -> String {
+fn converter(editor: &Path, project: Option<&str>) -> String {
     let engine_version = editor
         .ancestors()
         .find(|p| p.file_name().is_some_and(|n| n == "Engine"))
@@ -381,8 +446,9 @@ fn converter(editor: &Path) -> String {
             ))
         })
         .unwrap_or_else(|| "unknown".into());
+    let plugins = project.map_or_default(|p| format!(", with the plugins of {}", p.trim().trim_matches('"')));
     format!(
-        "hoard unreal-worker {}: Unreal Engine {engine_version}; exported by {}",
+        "hoard unreal-worker {}: Unreal Engine {engine_version}; exported by {}{plugins}",
         env!("CARGO_PKG_VERSION"),
         editor.display()
     )
@@ -452,6 +518,45 @@ mod tests {
         assert_eq!(fresh.len(), 1);
         assert_eq!(fresh[0].asset_id, "500");
         server.await.unwrap();
+    }
+
+    #[test]
+    fn a_project_lends_its_plugins_but_not_its_code() {
+        let root = tempfile::tempdir().unwrap();
+        let editor = root.path().join("Engine/Binaries/Win64/UnrealEditor-Cmd.exe");
+        let game = root.path().join("Games/Kart/Kart.uproject");
+        std::fs::create_dir_all(editor.parent().unwrap()).unwrap();
+        std::fs::create_dir_all(game.parent().unwrap()).unwrap();
+        std::fs::write(root.path().join("Default.uprojectdirs"), "; where projects are\n./\nGames/\n").unwrap();
+        std::fs::write(
+            &game,
+            "\u{feff}{ \"FileVersion\": 3, \"Modules\": [ { \"Name\": \"KartGame\" } ],
+                \"DisableEnginePluginsByDefault\": true, \"AdditionalPluginDirectories\": [ \"../Shared\" ],
+                \"Plugins\": [ { \"Name\": \"Water\", \"Enabled\": true, \"TargetAllowList\": [ \"Editor\" ] },
+                    { \"Name\": \"ResonanceAudio\", \"Enabled\": false },
+                    { \"Name\": \"PythonScriptPlugin\", \"Enabled\": false } ] }",
+        )
+        .unwrap();
+        let quoted = format!("\"{}\"", game.display());
+        for project in ["Kart", " Kart ", quoted.as_str()] {
+            assert_eq!(
+                descriptor(&editor, Some(project)).unwrap(),
+                serde_json::json!({
+                    "FileVersion": 3, "EngineAssociation": "", "DisableEnginePluginsByDefault": true,
+                    "Plugins": [
+                        { "Name": "Water", "Enabled": true, "TargetAllowList": ["Editor"], "Optional": true },
+                        { "Name": "ResonanceAudio", "Enabled": false },
+                        { "Name": "PythonScriptPlugin", "Enabled": true },
+                    ],
+                })
+            );
+        }
+        for wrong in ["", "Boat", "../Kart", "Kart.uproject"] {
+            assert!(descriptor(&editor, Some(wrong)).is_err(), "{wrong}");
+        }
+        let plain = descriptor(&editor, None).unwrap();
+        assert_eq!(plain["Plugins"], serde_json::json!([{ "Name": "PythonScriptPlugin", "Enabled": true }]));
+        assert!(converter(&editor, Some("Kart")).ends_with(", with the plugins of Kart"));
     }
 
     #[test]

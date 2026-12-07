@@ -423,6 +423,8 @@ export interface Settings {
   blender: ToolSetting
   unreal: ToolSetting
   unreal_image: OptionSetting<string>
+  /** The project an installed editor was built for (its .uproject, or its name beside the engine); empty: none. */
+  unreal_project: OptionSetting<string>
   /** Who Epic's private Unreal Editor images are downloaded as; the token itself is never sent back. */
   unreal_github: { user: string; has_token: boolean; from_server: boolean; /** "Sign in with GitHub" can be offered. */ device: boolean }
   ffmpeg: ToolSetting
@@ -602,6 +604,7 @@ export interface SettingsPatch {
   blender?: string | null
   unreal?: string | null
   unreal_image?: string | null
+  unreal_project?: string | null
   ghcr_user?: string | null
   ghcr_token?: string | null
   ffmpeg?: string | null

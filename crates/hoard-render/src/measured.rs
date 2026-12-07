@@ -531,6 +531,8 @@ mod tests {
             normal_map: Some(0),
             normal_scale: 1.0,
             sampling: Default::default(),
+            finish: crate::Finish::default(),
+            glow_map: None,
         };
         let draws = [quad];
         let (lo, hi) = extent(&draws).unwrap();
@@ -591,6 +593,8 @@ mod tests {
             normal_map: None,
             normal_scale: 1.0,
             sampling: Default::default(),
+            finish: crate::Finish::default(),
+            glow_map: None,
         }
     }
 

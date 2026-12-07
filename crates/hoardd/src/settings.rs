@@ -89,6 +89,9 @@ pub(crate) struct Saved {
     pub(crate) unreal: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub(crate) unreal_image: Option<String>,
+    /// The project the installed Unreal Editor was built for: a `.uproject`, or its name beside the engine. Empty: none.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub(crate) unreal_project: Option<String>,
     /// The GitHub account Epic's private Unreal Editor images are downloaded as, and its token (with
     /// `read:packages`). Empty: none (`GHCR_USER` / `GHCR_TOKEN_FILE`, or crane's own sign-in, if set).
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -246,6 +249,7 @@ pub(crate) struct Effective {
     pub(crate) blender: String,
     pub(crate) unreal: String,
     pub(crate) unreal_image: String,
+    pub(crate) unreal_project: Option<String>,
     /// Who Unreal Editor is downloaded as, when both a user and a token are saved.
     pub(crate) ghcr: Option<crate::unreal_editor::Ghcr>,
     pub(crate) ffmpeg: String,
@@ -333,6 +337,7 @@ impl Saved {
             blender: self.blender.clone().unwrap_or_else(|| cfg.blender.clone()),
             unreal: self.unreal.clone().unwrap_or_else(|| cfg.unreal.clone()),
             unreal_image: self.unreal_image.clone().unwrap_or_else(|| cfg.unreal_image.clone()),
+            unreal_project: self.unreal_project.as_deref().and_then(non_empty),
             ghcr: match (self.ghcr_user.as_deref().and_then(non_empty), self.ghcr_token.as_deref().and_then(non_empty))
             {
                 (Some(user), Some(token)) => Some(crate::unreal_editor::Ghcr { user, token }),

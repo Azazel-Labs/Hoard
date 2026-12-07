@@ -27,6 +27,8 @@ static SLOT: Slot<Tool> = Slot::new();
 struct Tool {
     path: PathBuf,
     version: String,
+    /// The project this editor was built for, if it was built for one: exports load its plugins.
+    project: Option<String>,
 }
 
 pub(crate) fn describe() -> String {
@@ -112,6 +114,7 @@ fn start_with_link(state: &crate::AppState, download_link: Option<String>) {
     let generation = SLOT.restart(Status::Looking);
     let setting = setting.trim().to_owned();
     let image = image.to_owned();
+    let project = now.unreal_project.clone();
     let state = std::sync::Arc::clone(state);
     tokio::spawn(async move {
         let canceled = || !SLOT.current(generation);
@@ -125,7 +128,11 @@ fn start_with_link(state: &crate::AppState, download_link: Option<String>) {
                 epic::install(&state, &tools_dir.join("unreal"), &image, generation, download_link).await
             }
         } else {
-            probe(Path::new(&setting), &canceled).await
+            probe(Path::new(&setting), &canceled).await.and_then(|tool| {
+                // Say now that the project can't be read, not when a pack is exported.
+                hoard::unreal_worker::descriptor(&tool.path, project.as_deref())?;
+                Ok(Tool { project, ..tool })
+            })
         };
         match result {
             Ok(tool) => {
@@ -222,7 +229,11 @@ async fn probe(path: &Path, canceled: &(dyn Fn() -> bool + Sync)) -> Result<Tool
             missing.join(", ")
         );
     }
-    Ok(Tool { path: path.to_owned(), version: format!("{}.{}.{}", build.major, build.minor, build.patch) })
+    Ok(Tool {
+        path: path.to_owned(),
+        version: format!("{}.{}.{}", build.major, build.minor, build.patch),
+        project: None,
+    })
 }
 
 /// Nonblocking, cross-process lock. A canceled waiter never touches another install's files.

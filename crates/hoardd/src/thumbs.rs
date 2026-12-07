@@ -233,7 +233,7 @@ fn stale(c: &Connection, px: u32, q: u8) -> rusqlite::Result<Vec<Stale>> {
                 COALESCE(json_extract(a.meta, '$.\"pixel-art-likely\"'), 0),
                 json_extract(a.meta, '$.width'), json_extract(a.meta, '$.height'),
                 json_extract(a.meta, '$.frames') IS NULL AND json_extract(a.meta, '$.hdr') IS NULL,
-                a.kind <> 'animation' AND a.ext <> 'blend' AND NOT {} AND NOT {} AND p.status = 'ready',
+                a.kind <> 'animation' AND a.ext <> 'blend' AND NOT {} AND NOT {} AND NOT {} AND p.status = 'ready',
                 a.kind IN ('document', 'data', 'shader', 'other') AND a.ext <> 'pdf'
            FROM assets a JOIN packs p ON p.id = a.pack_id
            LEFT JOIN blobs tb ON tb.hash = a.thumb_hash LEFT JOIN blobs ob ON ob.hash = a.blob_hash
@@ -242,6 +242,7 @@ fn stale(c: &Connection, px: u32, q: u8) -> rusqlite::Result<Vec<Stale>> {
           ORDER BY a.pack_id, a.path",
         crate::materials::IS_MATERIAL,
         crate::takes::IS_TAKE,
+        crate::songs::IS_SONG,
     );
     c.prepare(&sql)?
         .query_map(params![px, q], |r| {

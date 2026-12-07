@@ -30,6 +30,7 @@ mod packs;
 pub(crate) mod placement;
 mod settings;
 mod site;
+mod songs;
 mod stats;
 mod turntable;
 mod units;
@@ -347,6 +348,24 @@ pub(crate) fn operations() -> Vec<Operation> {
         Editor.post("/api/units/{id}/assets", units::unit_members).named(
             "change_unit_assets",
             "Put assets in a unit, each with its role (and a `label` for a skin or variant, such as `red`), change              the role of one already in it, or take them out (`remove`, first). A unit has one `main` member at              most. Each asset's history records it, for `revert_change`.",
+        ),
+        // Songs.
+        Editor.post("/api/songs", songs::group).named(
+            "group_song",
+            "Make one song of sounds in one pack that are its parts (an intro and a loop, an instrumental version). With \
+             a song among `assets`, the rest go into it. Which part each is comes from its name; `change_song_parts` \
+             puts it right.",
+        ),
+        Editor.patch("/api/songs/{id}", songs::change_parts).named(
+            "change_song_parts",
+            "Say what parts of a song are: each one's `section` (`intro`, `loop`, `part`, `transition`, `ending`, \
+             `outro`, `stinger`; none for the whole song), `number`, `version` (`instrumental`, `short`) and `layer` \
+             (`drums`). `get_asset` lists a song's parts.",
+        ),
+        Editor.post("/api/songs/apart", songs::apart).named(
+            "take_out_of_song",
+            "Take sounds out of the song they're in, or take whole songs apart. They're kept apart from then on, unless \
+             grouped by hand.",
         ),
         // The archive.
         Editor.post("/api/archive", assets::archive).named(

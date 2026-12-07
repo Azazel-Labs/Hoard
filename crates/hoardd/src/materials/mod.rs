@@ -18,7 +18,8 @@
 //!
 //! A set of textures converted from Unreal packages is drawn as Unreal reads them: sRGB or not, its normal map DirectX
 //! style, and cut out or see-through where the Unreal materials using its color map are. Textures not named as a set are one
-//! when an Unreal material is wired to them (see [`unreal`]).
+//! when an Unreal material is wired to them (see [`unreal`]). A model exported from Unreal wears them, each slot drawn
+//! the way the Unreal material in it draws them.
 //!
 //! A Wavefront material (`newmtl` in an OBJ's `.mtl`) with a color and no maps (as SketchUp exports them) is one too, a
 //! swatch, worn by the OBJs whose `.mtl` defines it; the same name and color in several `.mtl` files of a folder is
@@ -43,7 +44,11 @@ use crate::tagger::{self, TagSet};
 use crate::{AppState, db, links};
 use engines::{draw_mtls, mtl_materials, prefer_engines, unity_materials};
 pub(crate) use models::fetch_model;
-use models::{dress_models, link_models, mark_owned, read_material_names, recolor_stls, redraw_glass};
+pub(crate) use models::{Outfit, outfit};
+use models::{
+    Slotted, dress_models, link_models, link_unreal_slots, mark_owned, read_material_names, recolor_stls, redraw_glass,
+    unreal_slots,
+};
 pub(crate) use names::{ALL_ROLES, Role, parse_map};
 use names::{Candidate, Found, dir_of, find, role_of_word};
 
@@ -141,6 +146,8 @@ fn detect_turned(state: &AppState, rt: &Handle, conn: &mut Connection, pack_id: 
         Ok(assets) => tracing::info!(pack = pack_id, assets, "assets in several formats found"),
         Err(e) => tracing::warn!(pack = pack_id, error = %format!("{e:#}"), "could not find assets in several formats"),
     }
+    // After the formats, so a song has each recording once.
+    crate::songs::detect_logged(state, rt, conn, pack_id);
     // Before dressing, which then redraws the dressed ones among them.
     if let Err(e) = redraw_glass(state, rt, conn, pack_id) {
         tracing::warn!(pack = pack_id, error = %format!("{e:#}"), "could not redraw thumbnails of models with glass");
@@ -214,6 +221,17 @@ fn descriptor(
     descriptor
 }
 
+/// The pack's `.material` assets by path: the ID, the descriptor's hash, whether it has a thumbnail, and whether Hoard
+/// made it.
+fn existing_materials(conn: &Connection, pack_id: &str) -> Result<HashMap<String, (String, String, bool, bool)>> {
+    let mut stmt = conn.prepare(&format!(
+        "SELECT a.path, a.id, a.blob_hash, a.thumb_hash IS NOT NULL, {IS_MATERIAL} FROM assets a WHERE a.pack_id = ?1
+           AND a.ext = 'material'"
+    ))?;
+    let rows = stmt.query_map([pack_id], |r| Ok((r.get(0)?, (r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?))))?;
+    Ok(rows.collect::<rusqlite::Result<_>>()?)
+}
+
 /// The materials in a pack's textures, made into assets, and the models that use them linked.
 fn find_materials(state: &AppState, rt: &Handle, conn: &mut Connection, pack_id: &str) -> Result<usize> {
     crate::issues::clear(
@@ -231,9 +249,9 @@ fn find_materials(state: &AppState, rt: &Handle, conn: &mut Connection, pack_id:
         .collect();
     let mut found = find(&candidates);
     name_from_sidecars(&sidecars, &mut found);
-    unreal::add_looks(state, rt, conn, pack_id, &textures, &mut found)?;
+    let wears = unreal::add_looks(state, rt, conn, pack_id, &textures, &mut found)?;
     let unity = unity_materials(state, rt, conn, pack_id, &textures)?;
-    if !unity.is_empty()
+    if (!unity.is_empty() || !wears.is_empty())
         && let Err(e) = read_material_names(state, rt, conn, pack_id)
     {
         tracing::warn!(pack = pack_id, error = %format!("{e:#}"), "could not read models' material names");
@@ -242,14 +260,9 @@ fn find_materials(state: &AppState, rt: &Handle, conn: &mut Connection, pack_id:
     if let Err(e) = draw_mtls(state, rt, conn, pack_id, &textures) {
         tracing::warn!(pack = pack_id, error = %format!("{e:#}"), "could not draw MTL files");
     }
-    let existing: HashMap<String, (String, String, bool, bool)> = {
-        let mut stmt = conn.prepare(&format!(
-            "SELECT a.path, a.id, a.blob_hash, a.thumb_hash IS NOT NULL, {IS_MATERIAL} FROM assets a WHERE a.pack_id = ?1
-               AND a.ext = 'material'"
-        ))?;
-        stmt.query_map([pack_id], |r| Ok((r.get(0)?, (r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?))))?
-            .collect::<rusqlite::Result<_>>()?
-    };
+    // Matched before anything is written.
+    let slotted = unreal_slots(conn, pack_id, &wears)?;
+    let existing = existing_materials(conn, pack_id)?;
 
     // Files and thumbnails first, outside any transaction.
     let mut made = Vec::new();
@@ -296,6 +309,7 @@ fn find_materials(state: &AppState, rt: &Handle, conn: &mut Connection, pack_id:
     // A big pack has thousands: in slices, so nobody else waits seconds to write meanwhile.
     let mut slices = db::Slices::new(conn, "materials::mod::find_materials");
     let mut kept = HashSet::new();
+    let mut ids: HashMap<&str, String> = HashMap::new();
     // Its statements are cached, as they run for each material and compiling the ones on the assets table costs more
     // than running them.
     for m in &made {
@@ -303,6 +317,7 @@ fn find_materials(state: &AppState, rt: &Handle, conn: &mut Connection, pack_id:
         let f = &m.found;
         let id = existing.get(&f.path).map_or_else(|| uuid::Uuid::now_v7().to_string(), |(id, ..)| id.clone());
         kept.insert(id.clone());
+        ids.insert(&f.path, id.clone());
         for b in [Some(&m.descriptor), m.thumb.as_ref()].into_iter().flatten() {
             tx.prepare_cached(
                 "INSERT INTO blobs (hash, size, created_at) VALUES (?1, ?2, ?3) ON CONFLICT (hash) DO NOTHING",
@@ -371,7 +386,7 @@ fn find_materials(state: &AppState, rt: &Handle, conn: &mut Connection, pack_id:
             slices.tx()?.execute("DELETE FROM assets WHERE id = ?1", [id])?;
         }
     }
-    tie_up(&mut slices, pack_id, &were_maps)?;
+    tie_up(&mut slices, pack_id, &were_maps, &slotted, &ids)?;
     slices.commit()?;
     links::assign_families(conn, pack_id)?;
     Ok(made.len())
@@ -436,11 +451,19 @@ fn link_source(tx: &Connection, id: &str, f: &Found) -> Result<()> {
 
 /// Once a pack's materials are in: name their maps, put the materials on the models, and group the pack's files.
 /// Each step is its own transaction.
-fn tie_up(slices: &mut db::Slices<'_>, pack_id: &str, were_maps: &[(String, String)]) -> Result<()> {
+fn tie_up(
+    slices: &mut db::Slices<'_>,
+    pack_id: &str,
+    were_maps: &[(String, String)],
+    slotted: &Slotted,
+    ids: &HashMap<&str, String>,
+) -> Result<()> {
     slices.turn()?;
     crate::naming::rename_maps(slices.tx()?, pack_id, were_maps)?;
     slices.turn()?;
-    link_models(slices.tx()?, pack_id)?;
+    link_models(slices.tx()?, pack_id, slotted)?;
+    slices.turn()?;
+    link_unreal_slots(slices, pack_id, slotted, ids)?;
     slices.turn()?;
     mark_owned(slices.tx()?, pack_id)?;
     Ok(())
@@ -564,6 +587,8 @@ fn sphere(
 
 /// The size a map read whole is drawn at: about a pixel of it for each the sphere is worked out at.
 const DETAIL_PX: u32 = 512;
+/// The same for a map on a model, which shows more of it at once: as big as the renderer takes one.
+const MODEL_PX: u32 = 1024;
 
 /// Whether a sphere is drawn from a map's own file rather than its thumbnail, which is too small for fine detail (a
 /// weave, a carving, the grain of wood): the color and normal maps are, as that's where it shows. The other maps do well
@@ -576,10 +601,15 @@ pub(crate) fn reads_whole(role: Role, ext: &str, px: Option<u32>) -> bool {
 
 /// A map as [`hoard_render::sphere`] takes one of its role (color as sRGB, the rest linear), where the engine it came
 /// from reads it the other way. Normal maps are never sRGB.
-fn as_read(mut img: image::RgbaImage, role: Role, srgb: Option<bool>) -> image::RgbaImage {
+fn as_read(img: image::RgbaImage, role: Role, srgb: Option<bool>) -> image::RgbaImage {
+    as_read_at(img, role, srgb, DETAIL_PX)
+}
+
+/// [`as_read`], at most `most` pixels across.
+fn as_read_at(mut img: image::RgbaImage, role: Role, srgb: Option<bool>, most: u32) -> image::RgbaImage {
     let (w, h) = img.dimensions();
-    if w.max(h) > DETAIL_PX {
-        let to = |v: u32| (v * DETAIL_PX / w.max(h)).max(1);
+    if w.max(h) > most {
+        let to = |v: u32| (v * most / w.max(h)).max(1);
         img = image::imageops::resize(&img, to(w), to(h), image::imageops::FilterType::Triangle);
     }
     let color = matches!(role, Role::BaseColor | Role::Emissive);
@@ -709,6 +739,7 @@ fn info(conn: &Connection, id: &str) -> Result<Option<MaterialInfo>> {
         displacement,
         look,
         slots: Vec::new(),
+        slot_looks: BTreeMap::new(),
     }))
 }
 
@@ -732,12 +763,21 @@ pub(crate) fn attach(conn: &Connection, asset: &mut hoard_core::Asset) -> Result
              WHERE l.from_id = ?1 AND l.rel = 'material' AND {IS_MATERIAL}
          ) LIMIT 16"
     ))?;
-    let ids: Vec<String> = stmt.query_map([&asset.id], |r| r.get(0))?.collect::<rusqlite::Result<_>>()?;
+    let mut ids: Vec<String> = stmt.query_map([&asset.id], |r| r.get(0))?.collect::<rusqlite::Result<_>>()?;
     let slots: BTreeMap<String, String> =
         asset.meta.get("material_slots").and_then(|s| serde_json::from_value(s.clone()).ok()).unwrap_or_default();
+    let looks: BTreeMap<String, MaterialLook> =
+        asset.meta.get("slot_looks").and_then(|s| serde_json::from_value(s.clone()).ok()).unwrap_or_default();
+    // However many slots it has, each is drawn.
+    for id in slots.values() {
+        if !ids.contains(id) {
+            ids.push(id.clone());
+        }
+    }
     for id in ids {
         if let Some(mut m) = info(conn, &id)? {
             m.slots = slots.iter().filter(|(_, mat)| **mat == id).map(|(slot, _)| slot.clone()).collect();
+            m.slot_looks = m.slots.iter().filter_map(|s| Some((s.clone(), looks.get(s)?.clone()))).collect();
             asset.materials.push(m);
         }
     }

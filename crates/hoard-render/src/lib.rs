@@ -31,6 +31,7 @@ pub mod placement;
 pub mod sphere;
 pub mod turntable;
 
+pub use bake::Finish;
 pub use measured::{Measured, NoSuchObject, Object};
 
 const RENDER_SIZE: u32 = 512;
@@ -110,6 +111,9 @@ struct MaterialUniform {
     color: [f32; 4],
     flags: [f32; 4],
     glass: [f32; 4],
+    finish: [f32; 4],
+    through: [f32; 4],
+    glow: [f32; 4],
 }
 
 /// How a surface's alpha counts, as glTF's `alphaMode` says.
@@ -143,6 +147,10 @@ struct Draw {
     normal_scale: f32,
     /// How each texture is read, by role ([`COLOR`], [`METAL_ROUGH`], [`NORMAL`]).
     sampling: [Sampling; 3],
+    /// What the server adds to a material it dresses a model in.
+    finish: Finish,
+    /// The glow map, as an image index, read where the color texture is. Only with a [`Finish`] of its own.
+    glow_map: Option<usize>,
 }
 
 /// How a surface is drawn. One marked see-through (`BLEND`) whose color is solid and whose texture, if it has one,
@@ -291,6 +299,7 @@ impl Renderer {
                 texture_entry(4),
                 sampler_entry(5),
                 sampler_entry(6),
+                texture_entry(7),
             ],
         });
         let layout = device.create_pipeline_layout(&wgpu::PipelineLayoutDescriptor {
@@ -493,7 +502,12 @@ impl Renderer {
         let mut textures: Vec<Option<wgpu::TextureView>> = (0..images.len()).map(|_| None).collect();
         let mut data_textures: Vec<Option<wgpu::TextureView>> = (0..images.len()).map(|_| None).collect();
         let uses = draws.iter().flat_map(|d| {
-            [d.texture.map(|i| (i, true)), d.metallic_roughness.map(|i| (i, false)), d.normal_map.map(|i| (i, false))]
+            [
+                d.texture.map(|i| (i, true)),
+                d.glow_map.map(|i| (i, true)),
+                d.metallic_roughness.map(|i| (i, false)),
+                d.normal_map.map(|i| (i, false)),
+            ]
         });
         for (i, srgb) in uses.flatten() {
             let slot = if srgb { &mut textures } else { &mut data_textures };
@@ -529,6 +543,9 @@ impl Renderer {
                 let tex = draw.texture.and_then(|i| textures[i].as_ref());
                 let mr = draw.metallic_roughness.and_then(|i| data_textures[i].as_ref());
                 let bumps = draw.normal_map.and_then(|i| data_textures[i].as_ref());
+                let glow = draw.glow_map.and_then(|i| textures[i].as_ref());
+                let finish = &draw.finish;
+                let rgb = |[r, g, b]: [f32; 3]| [r, g, b, 0.0];
                 let (cutoff, blend) = match alpha {
                     Alpha::Opaque => (0.0, 0.0),
                     Alpha::Mask(c) => (c.max(0.001), 0.0),
@@ -551,6 +568,9 @@ impl Renderer {
                             draw.metallic,
                             if bumps.is_some() { draw.normal_scale } else { 0.0 },
                         ],
+                        finish: [finish.specular, finish.occlusion, finish.solid.clamp(0.0, 1.0), 0.0],
+                        through: rgb(finish.through),
+                        glow: rgb(finish.glow),
                     };
                     let mat_buf = d.create_buffer_init(&wgpu::util::BufferInitDescriptor {
                         label: Some("material"),
@@ -577,6 +597,10 @@ impl Renderer {
                             },
                             wgpu::BindGroupEntry { binding: 5, resource: sampler(METAL_ROUGH) },
                             wgpu::BindGroupEntry { binding: 6, resource: sampler(NORMAL) },
+                            wgpu::BindGroupEntry {
+                                binding: 7,
+                                resource: wgpu::BindingResource::TextureView(glow.unwrap_or(&self.white)),
+                            },
                         ],
                     })
                 };
@@ -810,6 +834,8 @@ mod tests {
             normal_map: None,
             normal_scale: 1.0,
             sampling: Default::default(),
+            finish: Finish::default(),
+            glow_map: None,
         }]
     }
 
@@ -900,6 +926,8 @@ mod tests {
             normal_map: None,
             normal_scale: 1.0,
             sampling: Default::default(),
+            finish: Finish::default(),
+            glow_map: None,
         };
         assert_eq!(back_to_front(&draw, Vec3::new(0.0, 0.0, 5.0)), [3, 4, 5, 0, 1, 2]);
         assert_eq!(back_to_front(&draw, Vec3::new(0.0, 0.0, -5.0)), [0, 1, 2, 3, 4, 5]);
@@ -929,6 +957,31 @@ mod tests {
         assert_eq!(d.alpha, Alpha::Opaque, "the alpha mode stays; the renderer splits off the clear part");
     }
 
+    /// A material with no finish of its own draws as it always did; one with it glows, lets light through and is
+    /// darkened by its occlusion.
+    #[test]
+    fn a_finish_adds_to_the_light() {
+        let Ok(r) = Renderer::new() else { return };
+        let level = |finish: Finish| {
+            let mut quad = figure(0.0);
+            quad[0].color = [0.1, 0.1, 0.1, 1.0];
+            quad[0].finish = finish;
+            // Occlusion in red: none of the room's light gets here.
+            quad[0].metallic_roughness = Some(0);
+            let dark = image::RgbaImage::from_pixel(1, 1, image::Rgba([0, 255, 0, 255]));
+            let img = r.render(&quad, &[Some(dark)], 64, THREE_QUARTER).unwrap();
+            let solid: Vec<_> = img.pixels().filter(|p| p.0[3] == 255).collect();
+            assert_ne!(solid.len(), 0, "nothing drawn");
+            [0, 1].map(|c| solid.iter().map(|p| f32::from(p.0[c])).sum::<f32>() / solid.len() as f32)
+        };
+        let plain = level(Finish::default());
+        let glowing = level(Finish { glow: [0.0, 0.5, 0.0], ..Finish::default() });
+        assert!(glowing[1] > plain[1] + 50.0 && glowing[0] < plain[0] + 5.0, "{glowing:?} {plain:?}");
+        let leaf = level(Finish { through: [0.0, 0.3, 0.0], solid: 0.0, ..Finish::default() });
+        assert!(leaf[1] > plain[1] + 30.0, "{leaf:?} {plain:?}");
+        assert!(level(Finish { occlusion: 1.0, ..Finish::default() })[0] < plain[0] - 10.0);
+    }
+
     /// Red metal reflects the room in red, with no white sheen; red plastic reflects a little of it in white, so
     /// its green shows. Skipped where no GPU or software renderer can be made.
     #[test]
@@ -949,6 +1002,8 @@ mod tests {
             normal_map: None,
             normal_scale: 1.0,
             sampling: Default::default(),
+            finish: Finish::default(),
+            glow_map: None,
         };
         let green = |metallic: f32| {
             let img = r.render(&[quad(metallic)], &[], 64, THREE_QUARTER).unwrap();

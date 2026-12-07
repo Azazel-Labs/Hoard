@@ -1176,6 +1176,14 @@ translation = "Kütüphane"
 source = "Loading more"
 translation = "Daha fazlası yükleniyor"
 
+[messages.app-make-song]
+source = "Group as a song"
+translation = "Şarkı olarak grupla"
+
+[messages.app-make-song-title]
+source = "One song from these sounds, each a part of it; pick a song too and the rest go into it"
+translation = "Bu seslerden, her biri bir parçası olacak şekilde tek bir şarkı; bir şarkı da seçerseniz diğerleri ona eklenir"
+
 [messages.app-make-unit]
 source = "Make a unit from selection"
 translation = "Seçimden nesne oluştur"
@@ -2383,6 +2391,10 @@ translation = "Yalnızca bu dosya"
 source = "Just this file, without the files it uses"
 translation = "Yalnızca bu dosya, kullandığı dosyalar olmadan"
 
+[messages.asset-download-parts]
+source = "Download all { $count } parts"
+translation = "{ $count } parçanın tümünü indir"
+
 [messages.asset-favorite]
 source = "Favorite"
 translation = "Favori"
@@ -2750,6 +2762,10 @@ translation = "{ $start } – { $end }"
 [messages.asset-meta-loops-cleanly]
 source = "Loops cleanly"
 translation = "Kesintisiz döngü yapar"
+
+[messages.asset-meta-made-with]
+source = "Made with"
+translation = "Yapıldığı program"
 
 [messages.asset-meta-maps]
 source = "Maps"
@@ -5184,6 +5200,26 @@ translation = "bu sayfanın adresinin süresi doldu; sayfayı Hoard’dan yenide
 [messages.error-site-not-a-page]
 source = "only web pages open as pages"
 translation = "yalnızca web sayfaları sayfa olarak açılır"
+
+[messages.error-song-not-a-part]
+source = "{ $id } isn't a sound that can be part of this song"
+translation = "{ $id }, bu şarkının parçası olabilecek bir ses değil"
+
+[messages.error-song-not-found]
+source = "song { $id } not found"
+translation = "şarkı bulunamadı: { $id }"
+
+[messages.error-song-section]
+source = "{ $section } isn't a section of a song: use one of { $sections }"
+translation = "{ $section } bir şarkı bölümü değil; şunlardan birini kullanın: { $sections }"
+
+[messages.error-song-too-few]
+source = "a song needs at least two sounds"
+translation = "bir şarkı için en az iki ses gerekir"
+
+[messages.error-song-two-packs]
+source = "a song's parts must all be in one pack"
+translation = "bir şarkının tüm parçaları aynı pakette olmalı"
 
 [messages.error-soundfont-bad]
 source = "{ $name } isn’t a SoundFont MIDI can play with: { $reason }"
@@ -8623,6 +8659,14 @@ translation = "Yalnızca daraltan etiketler"
 source = "Seen lately"
 translation = "Son görülenler"
 
+[messages.news-songs-body]
+source = "Music that comes as an intro, a loop, an instrumental version or separate layers shows as one song. Play its sections without gaps, keep the loop going, and switch versions mid-song. Put a wrong part right in its details, or pick sounds and group them yourself."
+translation = "Giriş, döngü, enstrümantal sürüm veya ayrı katmanlar hâlinde gelen müzik tek bir şarkı olarak görünür. Bölümlerini kesintisiz çalın, döngüyü sürdürün ve şarkının ortasında sürüm değiştirin. Yanlış bir parçayı ayrıntılarda düzeltin ya da sesleri seçip kendiniz gruplayın."
+
+[messages.news-songs-title]
+source = "Songs in several parts"
+translation = "Birkaç parçalı şarkılar"
+
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"
 translation = "Yeni şeyleri işaretlemeyi bırak"
@@ -8751,9 +8795,20 @@ translation = """
        *[other] Keşfedilecek { $count } şey
     }"""
 
-[messages.news-unreal-epic-install-body]
+[messages.news-unreal-materials-body]
+source = "Models exported from Unreal packages show their materials, in thumbnails and in the 3D viewer. Each part wears its own, with leaves cut out and smoke see-through. Models already in your library are redrawn by themselves."
+translation = "Unreal paketlerinden dışa aktarılan modeller, küçük resimlerde ve 3B görüntüleyicide malzemeleriyle görünür. Her parça kendi malzemesini giyer; yapraklar biçimine göre kesilir, duman saydamdır. Kitaplığınızda zaten bulunan modeller kendiliğinden yeniden çizilir."
+
+[messages.news-unreal-materials-title]
+source = "Unreal models in their own materials"
+translation = "Unreal modelleri kendi malzemeleriyle"
+
+[messages.news-unreal-project-body]
 source = """
-{ unreal-epic } { unreal-browser-help }
+{ unreal-epic } { unreal-browser-help } { settings-unreal-project-what }
+
+# reference settings-unreal-project-what
+If your editor was compiled for one project, give that project’s name or .uproject file. Exports then use its plugin choices. The project itself isn’t opened or changed.
 
 # reference unreal-browser-help
 If Epic requires a browser check, copy the Linux ZIP download link from its website. The link is not saved.
@@ -8761,7 +8816,10 @@ If Epic requires a browser check, copy the Linux ZIP download link from its webs
 # reference unreal-epic
 Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
 translation = """
-{ unreal-epic } { unreal-browser-help }
+{ unreal-epic } { unreal-browser-help } { settings-unreal-project-what }
+
+# reference settings-unreal-project-what
+Düzenleyiciniz tek bir proje için derlendiyse o projenin adını veya .uproject dosyasını girin. Dışa aktarmalar o projenin eklenti seçimlerini kullanır. Projenin kendisi açılmaz veya değiştirilmez.
 
 # reference unreal-browser-help
 Epic tarayıcı kontrolü isterse web sitesinden Linux ZIP indirme bağlantısını kopyalayın. Bağlantı kaydedilmez.
@@ -8769,7 +8827,7 @@ Epic tarayıcı kontrolü isterse web sitesinden Linux ZIP indirme bağlantısı
 # reference unreal-epic
 Paket ekleme → Fab altında Epic hesabını bağlayın. Otomatik mod Linux düzenleyicisini indirir ve bekleyen dışa aktarmaları çalıştırır."""
 
-[messages.news-unreal-epic-install-title]
+[messages.news-unreal-project-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
 
@@ -10538,6 +10596,10 @@ translation = "Yeniden etiketleniyor: { $pack }"
 [messages.server-job-scan]
 source = "Scanning a watched folder"
 translation = "İzlenen bir klasör taranıyor"
+
+[messages.server-job-songs]
+source = "Finding songs in { $pack }"
+translation = "Şarkılar aranıyor: { $pack }"
 
 [messages.server-job-sounds]
 source = "Listening to sounds"
@@ -12315,6 +12377,14 @@ translation = "Olduğu gibi bırak"
 source = "Convert from a pack’s page when you want to."
 translation = "İstediğinizde bir paketin sayfasından dönüştürün."
 
+[messages.settings-unreal-project]
+source = "Unreal project (optional)"
+translation = "Unreal projesi (isteğe bağlı)"
+
+[messages.settings-unreal-project-what]
+source = "If your editor was compiled for one project, give that project’s name or .uproject file. Exports then use its plugin choices. The project itself isn’t opened or changed."
+translation = "Düzenleyiciniz tek bir proje için derlendiyse o projenin adını veya .uproject dosyasını girin. Dışa aktarmalar o projenin eklenti seçimlerini kullanır. Projenin kendisi açılmaz veya değiştirilmez."
+
 [messages.settings-unreal-replace]
 source = "Convert, drop originals"
 translation = "Dönüştür, özgünleri sil"
@@ -12734,6 +12804,134 @@ translation = "100 GB, 512 MB ya da 1.5 TB gibi bir boyut; birimsiz bir sayı GB
 [messages.size-invalid]
 source = "A size like 100 GB, 512 MB or 1.5 TB"
 translation = "100 GB, 512 MB ya da 1.5 TB gibi bir boyut"
+
+[messages.song-add]
+source = "Add"
+translation = "Ekle"
+
+[messages.song-change-failed]
+source = "The song couldn't be changed: { $error }"
+translation = "Şarkı değiştirilemedi: { $error }"
+
+[messages.song-edit]
+source = "Edit parts"
+translation = "Parçaları düzenle"
+
+[messages.song-field-layer]
+source = "Layer"
+translation = "Katman"
+
+[messages.song-field-number]
+source = "Number"
+translation = "Numara"
+
+[messages.song-field-section]
+source = "Section"
+translation = "Bölüm"
+
+[messages.song-field-version]
+source = "Version"
+translation = "Sürüm"
+
+[messages.song-keep-looping]
+source = "Keep looping"
+translation = "Döngüyü sürdür"
+
+[messages.song-layer-placeholder]
+source = "e.g. drums"
+translation = "örn. davul"
+
+[messages.song-made]
+source = "{ $name } is one song now"
+translation = "{ $name } artık tek bir şarkı"
+
+[messages.song-maybe]
+source = "May belong to this song"
+translation = "Bu şarkıya ait olabilir"
+
+[messages.song-maybe-note]
+source = "The names match, but the recordings don't clearly sound the same."
+translation = "Adlar eşleşiyor ama kayıtlar açıkça aynı duyulmuyor."
+
+[messages.song-maybe-with]
+source = "May be one song with"
+translation = "Şununla tek bir şarkı olabilir:"
+
+[messages.song-next]
+source = "Next: { $part }"
+translation = "Sıradaki: { $part }"
+
+[messages.song-next-title]
+source = "Moves on when this pass of the loop ends"
+translation = "Döngünün bu turu bitince devam eder"
+
+[messages.song-original]
+source = "Original"
+translation = "Orijinal"
+
+[messages.song-part-of]
+source = "Part of"
+translation = "Parçası olduğu şarkı:"
+
+[messages.song-parts]
+source = "Parts"
+translation = "Parçalar"
+
+[messages.song-section-ending]
+source = "Ending"
+translation = "Bitiş"
+
+[messages.song-section-intro]
+source = "Intro"
+translation = "Giriş"
+
+[messages.song-section-loop]
+source = "Loop"
+translation = "Döngü"
+
+[messages.song-section-outro]
+source = "Outro"
+translation = "Çıkış"
+
+[messages.song-section-part]
+source = "Part"
+translation = "Parça"
+
+[messages.song-section-stinger]
+source = "Stinger"
+translation = "Stinger"
+
+[messages.song-section-transition]
+source = "Transition"
+translation = "Geçiş"
+
+[messages.song-section-whole]
+source = "Whole song"
+translation = "Şarkının tamamı"
+
+[messages.song-take-out]
+source = "Take { $name } out of the song"
+translation = "{ $name } parçasını şarkıdan çıkar"
+
+[messages.song-taken-out]
+source = "{ $name } is on its own again"
+translation = "{ $name } yeniden tek başına"
+
+[messages.song-turn-down]
+source = "Leave out"
+translation = "Dışarıda bırak"
+
+[messages.song-ungroup]
+source = "Ungroup"
+translation = "Grubu çöz"
+
+[messages.song-ungrouped]
+source = "{ $name } is separate sounds again"
+translation = "{ $name } yeniden ayrı sesler oldu"
+
+[messages.song-version-placeholder]
+source = "e.g. instrumental"
+translation = "örn. enstrümantal"
 
 [messages.sprite-all-frames]
 source = "All frames"
@@ -14162,6 +14360,10 @@ translation = "{ $name } benzerleri"
 [messages.tile-more-like-this]
 source = "More like this"
 translation = "Buna benzerler"
+
+[messages.tile-parts]
+source = "{ $count } parts"
+translation = "{ $count } parça"
 
 [messages.tile-pause]
 source = "Pause { $name }"

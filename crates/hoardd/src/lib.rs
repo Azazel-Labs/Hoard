@@ -100,6 +100,7 @@ mod siglip;
 #[cfg(any(feature = "ldap", feature = "https"))]
 mod signature_only;
 mod signin;
+mod songs;
 mod sounds;
 mod sources;
 mod spine;
@@ -120,6 +121,7 @@ mod unreal_recolor;
 mod updates;
 mod uploads;
 mod webglb;
+mod zip_names;
 
 use std::sync::Arc;
 use std::time::Duration;
@@ -192,6 +194,12 @@ fn log_build(cfg: &Config) {
         "Hoard {}",
         hoard_core::VERSION
     );
+}
+
+/// Files earlier versions of Hoard read wrongly, each looked at once, in the background.
+fn put_old_files_right(state: &AppState) {
+    tokio::spawn(unreal_recolor::run(Arc::clone(state)));
+    tokio::spawn(zip_names::run(Arc::clone(state)));
 }
 
 /// Serves the library `cfg` describes until the process is told to stop (Ctrl+C, or SIGTERM on Unix).
@@ -292,7 +300,7 @@ pub async fn run(cfg: Config) -> Result<()> {
     thumbs::kick(&state);
     let st = Arc::clone(&state);
     tokio::spawn(async move { takes::backfill(&st).await });
-    tokio::spawn(unreal_recolor::run(Arc::clone(&state)));
+    put_old_files_right(&state);
     let st = Arc::clone(&state);
     tokio::spawn(async move { looks::schedule(&st).await });
     {

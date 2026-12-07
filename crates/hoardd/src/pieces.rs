@@ -810,7 +810,39 @@ pub(crate) async fn backfill(state: &AppState) {
         }
     };
     for p in &packs {
-        make_logged(state, p).await;
+        loop {
+            wait_for_room(state).await;
+            match make(state, p).await {
+                Ok(_) => break,
+                // Out of disk or memory is the machine, not the pack: the sweep stops with everything else, and this
+                // pack is cut again once someone has made room and resumed.
+                Err(e) => {
+                    let msg = format!("{e:#}");
+                    if let Some(short) = crate::pause::ran_out(&e) {
+                        crate::pause::pause(short, msg.clone());
+                        tracing::warn!(pack = %p, error = %msg, "pieces wait for room");
+                    } else {
+                        tracing::warn!(pack = %p, error = %msg, "couldn't make the pack's pieces");
+                        break;
+                    }
+                }
+            }
+        }
+    }
+}
+
+/// How often the sweep looks again while background work is paused.
+const PAUSED_LOOK: std::time::Duration = std::time::Duration::from_secs(30);
+
+/// Until background work may go on: the sweep over the whole library is background work, so it waits while the disk
+/// or memory has run out (see `pause`), as queued jobs do, and a nearly full disk pauses it before it starts a pack.
+async fn wait_for_room(state: &AppState) {
+    loop {
+        crate::pause::look_at_disk(&state.cfg).await;
+        if !crate::pause::is_paused() {
+            return;
+        }
+        tokio::time::sleep(PAUSED_LOOK).await;
     }
 }
 

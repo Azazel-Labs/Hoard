@@ -116,8 +116,11 @@ async function mount() {
 }
 
 // The pile follows what's shown: it grows when loot is collected (or, for a guest, added), and shrinks at once when
-// the library does.
-watch(shown, (next) => hoard?.setCounts(treasure(next)))
+// the library does. Loot collected before that comes back (a pack being read again) is put back at once too: only
+// what's newly collected pours in.
+watch([shown, seen], ([next, now], [, before]) =>
+  hoard?.setCounts(treasure(next), { animate: !signedIn.value || now !== before }),
+)
 watch(() => prefs.hoardArcade, (on) => hoard?.setRetro(on))
 
 /** Whether this browser lets the cave fill the screen (iPhones don't), and whether it does now. */

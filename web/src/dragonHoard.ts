@@ -81,8 +81,8 @@
  * Domains
  *   The hoard lives in a domain of fixed size (ledge, den, cavern, great hall,
  *   mountain vault, then generated ones). When the pile fills it, the pour
- *   pauses, the dragon moves to a bigger domain, and the whole hoard streams
- *   into the new one.
+ *   pauses, the dragon moves to one that holds everything owed, and the whole
+ *   hoard streams into it.
  *
  * Arcade tube
  *   `retro: true` (or `handle.setRetro(true)`) shows everything through an
@@ -2725,7 +2725,8 @@ export class DragonHoard extends THREE.Group {
   private changeDomain(): void {
     this.switched = true;
     this.carry = Math.max(this.carry, this.volume);
-    this.setDomain(this.domainIndex + 1); // one domain at a time, so none is skipped on the way up
+    // Straight to the one that holds it all: each stop on the way would stream the whole hoard in again.
+    this.setDomain(Math.max(this.domainIndex + 1, this.domainFor(this.volumeOf(this.kindCounts))));
     this.volume = 0;
     this.away = 0;
     this.portal.open = 0;

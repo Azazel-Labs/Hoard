@@ -13,7 +13,7 @@ The output mirrors the content tree (/Game/ForestKit/Meshes/SM_Rock -> <out>/Mes
 package started but not answered is the one it crashed on.
 
 Unreal 5.8 can't export skeletal meshes with -NullRHI (it crashes); give it `-AllowCommandletRendering
--RenderOffscreen` instead for those.
+-RenderOffscreen` instead for those. Both of the above do, and start the editor again for the rest if it crashes.
 
 Needs the Python Editor Script Plugin (on by default in recent engines). Hoard reads .uasset files without Unreal,
 but only Unreal can turn its mesh and animation data back into FBX.
@@ -26,7 +26,8 @@ import sys
 
 import unreal
 
-# Class -> file types to try, best first. The exporter is picked from the extension.
+# Class -> file types to try, best first. The exporter is picked from the extension. `exports` in
+# crates/hoard-unreal/src/editor.rs lists the same classes.
 EXPORTS = {
     "StaticMesh": ["fbx", "obj"],
     "SkeletalMesh": ["fbx"],

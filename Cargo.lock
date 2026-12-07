@@ -3389,6 +3389,7 @@ dependencies = [
  "clap",
  "futures-util",
  "hoard-core",
+ "hoard-unreal",
  "reqwest",
  "serde",
  "serde_json",
@@ -3453,6 +3454,7 @@ dependencies = [
  "lz4_flex",
  "serde",
  "serde_json",
+ "tempfile",
 ]
 
 [[package]]
@@ -10452,10 +10454,12 @@ dependencies = [
  "anyhow",
  "clap",
  "fluent-syntax",
+ "hoard-unreal",
  "proc-macro2",
  "serde_json",
  "sha2 0.11.1",
  "syn 3.0.10",
+ "tempfile",
  "toml_edit 0.25.19+spec-1.1.0",
  "unic-langid",
  "ureq",

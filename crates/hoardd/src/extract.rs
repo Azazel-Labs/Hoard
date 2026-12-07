@@ -260,7 +260,7 @@ pub(crate) fn set_status(
 
 /// Classes the bundled Unreal worker actually exports (`tools/unreal_export.py`).
 pub(crate) fn editor_can_export(class: Option<&str>) -> bool {
-    matches!(class, Some("StaticMesh" | "SkeletalMesh" | "AnimSequence" | "Texture2D" | "TextureCube" | "SoundWave"))
+    class.is_some_and(hoard_unreal::editor::exports)
 }
 
 /// The largest package read into memory.

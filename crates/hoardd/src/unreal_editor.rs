@@ -130,7 +130,7 @@ fn start_with_link(state: &crate::AppState, download_link: Option<String>) {
         } else {
             probe(Path::new(&setting), &canceled).await.and_then(|tool| {
                 // Say now that the project can't be read, not when a pack is exported.
-                hoard::unreal_worker::descriptor(&tool.path, project.as_deref())?;
+                hoard_unreal::editor::descriptor(&tool.path, project.as_deref())?;
                 Ok(Tool { project, ..tool })
             })
         };

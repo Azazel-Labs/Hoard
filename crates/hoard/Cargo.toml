@@ -12,6 +12,7 @@ workspace = true
 
 [dependencies]
 hoard-core.workspace = true
+hoard-unreal.workspace = true
 anyhow.workspace = true
 blake3.workspace = true
 clap.workspace = true

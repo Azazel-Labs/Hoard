@@ -782,8 +782,10 @@ several minutes while Unreal builds its shaders. If the editor crashes, what it 
 for the rest. The file it crashed on gets one more try the other way (with rendering on, or off), then counts as failed.
 `--once` works through the queue and exits, `--keep-originals` keeps the packages, and `--dry-run` shows the
 layout without starting the editor. For an editor compiled for one project, `--project <name or .uproject>` uses that
-project's plugin choices (in the portal: Settings → Tools → Unreal Editor). `cargo xtask unreal-export <pack>/Content --editor …` still exports a local
-Content folder directly. Cooked packages from shipped games are recognized but carry no editor data to convert.
+project's plugin choices (in the portal: Settings → Tools → Unreal Editor).
+`cargo xtask unreal-export <pack>/Content --editor …` still exports a local Content folder directly, with the same
+separate runs, the same recovery from crashes and the same `--project`. Cooked packages from shipped games are recognized but carry no
+editor data to convert.
 
 Check the license before moving content between engines: Fab's Standard License allows use in other engines and
 tools, but some Epic-made content is licensed for Unreal Engine only.

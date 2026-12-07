@@ -637,7 +637,7 @@ mod tests {
             let sounds: Vec<Sound> = names.iter().flat_map(both).collect();
             found(&sounds).into_iter().map(|(t, _)| t).collect()
         };
-        assert_eq!(named(&["RNR_Town", "RNR_Harbour", "RNR_Cave"]), ["Cave", "Harbour", "Town"]);
+        assert_eq!(named(&["RNR_Town", "RNR_Harbor", "RNR_Cave"]), ["Cave", "Harbor", "Town"]);
         assert_eq!(named(&["Battle_1", "Battle_2", "Battle_3", "Battle_4", "Battle_5"])[0], "Battle 1");
         assert_eq!(named(&["Dark Cave", "Dark Wood"]), ["Dark Cave", "Dark Wood"]);
     }

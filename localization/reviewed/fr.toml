@@ -137,12 +137,16 @@ source = "Claude and other AI apps"
 translation = "Claude et autres applications d’IA"
 
 [messages.account-ai-apps-hint]
-source = "Connect Claude (or any MCP app) and it can search and fetch assets for you, and describe and tag what Hoard hasn’t yet. It signs in to Hoard the first time; you allow it here in the browser."
-translation = "Connectez Claude (ou toute application MCP) et il peut chercher et récupérer des ressources pour vous, et décrire et étiqueter ce que Hoard n’a pas encore traité. Il se connecte à Hoard la première fois ; vous l’autorisez ici, dans le navigateur."
+source = "Add this address to Claude or any MCP app. The first time, you allow it here in the browser; then it can search, fetch, describe and tag assets as you."
+translation = "Ajoutez cette adresse à Claude ou à toute application MCP. La première fois, vous l’autorisez ici, dans le navigateur ; ensuite, il peut chercher, récupérer, décrire et étiqueter des ressources en votre nom."
 
 [messages.account-app-signin]
 source = "The Hoard app signs you in by itself, so there’s no password. Make an access token below for the engine plugins and the hoard command."
 translation = "L’application Hoard vous connecte elle-même, il n’y a donc pas de mot de passe. Créez ci-dessous un jeton d’accès pour les extensions des moteurs et la commande hoard."
+
+[messages.account-bearer]
+source = "MCP clients and other programs send it in a header:"
+translation = "Les clients MCP et les autres programmes l’envoient dans un en-tête :"
 
 [messages.account-change-password]
 source = "Change password"
@@ -171,6 +175,10 @@ translation = '{ " " }pour vous connecter.{ " " }'
 [messages.account-claude-code-4]
 source = '{ " " }describes a pack.'
 translation = '{ " " }décrit un pack.'
+
+[messages.account-claude-setup]
+source = "How to add it to Claude"
+translation = "Comment l’ajouter à Claude"
 
 [messages.account-cli-1]
 source = 'For the CLI:{ " " }'
@@ -252,6 +260,14 @@ translation = "Les invités peuvent chercher, prévisualiser et télécharger, m
 source = "How they sign in"
 translation = "Comment cette personne se connecte"
 
+[messages.account-lasting]
+source = "Long-lived token"
+translation = "Jeton durable"
+
+[messages.account-lasting-intro]
+source = "For the command line, scripts and the Unreal worker. Shown once, then it works until you revoke it."
+translation = "Pour la ligne de commande, les scripts et le worker Unreal. Affiché une seule fois, il fonctionne jusqu’à ce que vous le révoquiez."
+
 [messages.account-live]
 source = "Using Hoard now"
 translation = "Utilisent Hoard en ce moment"
@@ -263,10 +279,6 @@ translation = "Les applications qui ont demandé quelque chose à Hoard ces 10 d
 [messages.account-live-last]
 source = "last: { $what } · { $when } · requests: { $calls }"
 translation = "dernier : { $what } · { $when } · requêtes : { $calls }"
-
-[messages.account-live-none]
-source = "Nothing has asked Hoard for anything in the last 10 minutes."
-translation = "Rien n’a rien demandé à Hoard ces 10 dernières minutes."
 
 [messages.account-load-failed]
 source = "Couldn't load accounts: { $error }"
@@ -496,17 +508,9 @@ translation = "Jetons d’accès"
 source = "You see everyone’s tokens and connected apps; others see their own."
 translation = "Vous voyez les jetons et applications connectées de tout le monde ; les autres voient les leurs."
 
-[messages.account-tokens-hint-1]
-source = 'For the{ " " }'
-translation = 'Pour l’outil en ligne de commande{ " " }'
-
-[messages.account-tokens-hint-2]
-source = '{ " " }command line tool, scripts, MCP clients and the Unreal worker: they send it as{ " " }'
-translation = ', les scripts, les clients MCP et le worker Unreal : ils l’envoient sous la forme{ " " }'
-
-[messages.account-tokens-hint-3]
-source = ". A token can do what you choose, up to what you can, but never manage accounts or tokens. One that only looks is enough to search and download, and to sync a project."
-translation = ". Un jeton peut faire ce que vous choisissez, dans la limite de vos propres droits, mais jamais gérer les comptes ni les jetons. Un jeton qui peut seulement consulter suffit pour chercher, télécharger et synchroniser un projet."
+[messages.account-tokens-intro]
+source = "For what can’t sign in through the browser: scripts, the command line, MCP clients and the Unreal worker. Each can do what you choose, up to what you can, but never manage accounts or tokens."
+translation = "Pour ce qui ne peut pas se connecter par le navigateur : scripts, ligne de commande, clients MCP et worker Unreal. Chacun peut faire ce que vous choisissez, dans la limite de ce que vous pouvez faire, mais jamais gérer les comptes ni les jetons."
 
 [messages.account-what-can-do]
 source = "What { $name } can do"
@@ -8820,24 +8824,24 @@ source = """
 { quicky-intro }
 
 # reference quicky-intro
-Share a single-use link. A token is created only when claimed and is removed after inactivity."""
+A single-use link to hand to an assistant or a teammate. Whoever claims it gets their own token, which goes away once it’s left unused."""
 translation = """
 { quicky-intro }
 
 # reference quicky-intro
-Partagez un lien à usage unique. Le jeton est créé uniquement lors de sa récupération et supprimé après une période d’inactivité."""
+Un lien à usage unique à donner à un assistant ou à un collègue. Celui qui le récupère obtient son propre jeton, qui disparaît s’il reste inutilisé."""
 
 [messages.news-quicky-access-title]
 source = """
 { quicky-title }
 
 # reference quicky-title
-Quicky"""
+Quick link"""
 translation = """
 { quicky-title }
 
 # reference quicky-title
-Quicky"""
+Lien rapide"""
 
 [messages.news-quiet-tags-body]
 source = "The sidebar leaves out a tag every result already has, like sfx while you look at sounds; one you picked stays. Above the grid, clips stacked on their file’s tile are counted apart from supporting files."
@@ -10498,16 +10502,16 @@ source = "Days without use"
 translation = "Jours sans utilisation"
 
 [messages.quicky-expires]
-source = "Claim before { $at }"
-translation = "À récupérer avant { $at }"
+source = "Waiting to be claimed, until { $at }"
+translation = "En attente de récupération, jusqu’au { $at }"
 
 [messages.quicky-idle-note]
 source = "Removed after { $days } days without use."
 translation = "Supprimé après { $days } jours sans utilisation."
 
 [messages.quicky-intro]
-source = "Share a single-use link. A token is created only when claimed and is removed after inactivity."
-translation = "Partagez un lien à usage unique. Le jeton est créé uniquement lors de sa récupération et supprimé après une période d’inactivité."
+source = "A single-use link to hand to an assistant or a teammate. Whoever claims it gets their own token, which goes away once it’s left unused."
+translation = "Un lien à usage unique à donner à un assistant ou à un collègue. Celui qui le récupère obtient son propre jeton, qui disparaît s’il reste inutilisé."
 
 [messages.quicky-invalid]
 source = "This link has expired, was revoked, or has already been claimed."
@@ -10518,20 +10522,32 @@ source = "Use 1–1440 minutes to claim and 1–365 days of inactivity."
 translation = "Choisissez 1–1440 minutes pour la récupération et 1–365 jours d’inactivité."
 
 [messages.quicky-link]
-source = "Quicky"
-translation = "Quicky"
+source = "The quick link"
+translation = "Le lien rapide"
+
+[messages.quicky-made]
+source = "{ $name }: send this link to whoever should have access. It works once, until { $at }."
+translation = "{ $name } : envoyez ce lien à la personne qui doit avoir accès. Il fonctionne une fois, jusqu’au { $at }."
 
 [messages.quicky-make]
-source = "Make quicky link"
-translation = "Créer un lien quicky"
+source = "Make a quick link"
+translation = "Créer un lien rapide"
 
 [messages.quicky-minutes]
 source = "Minutes to claim"
 translation = "Minutes pour récupérer"
 
+[messages.quicky-options]
+source = "Options"
+translation = "Options"
+
+[messages.quicky-summary]
+source = "{ $role } · claim within { $minutes } · removed after { $days } without use"
+translation = "{ $role } · à récupérer sous { $minutes } · supprimé après { $days } sans utilisation"
+
 [messages.quicky-title]
-source = "Quicky"
-translation = "Quicky"
+source = "Quick link"
+translation = "Lien rapide"
 
 [messages.report-close]
 source = "Close"

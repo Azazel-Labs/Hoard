@@ -4400,7 +4400,9 @@ account-password-placeholder = Password (8+ characters)
 account-what-they-can-do = What they can do
 account-add = Add
 account-ai-apps = Claude and other AI apps
-account-ai-apps-hint = Connect Claude (or any MCP app) and it can search and fetch assets for you, and describe and tag what Hoard hasn’t yet. It signs in to Hoard the first time; you allow it here in the browser.
+account-ai-apps-hint = Add this address to Claude or any MCP app. The first time, you allow it here in the browser; then it can search, fetch, describe and tag assets as you.
+# A fold that opens to the steps for Claude Code, claude.ai, Claude Desktop and Cowork.
+account-claude-setup = How to add it to Claude
 account-mcp-address = Hoard's MCP address
 account-copy = Copy
 # After "Claude Code:", in four parts around a command, a Copy button, "/mcp" and "/mcp__hoard__tag_pack".
@@ -4416,14 +4418,15 @@ account-connection-meta = for { $user } since { $since } · last used { $used }
 account-no-apps = No apps connected yet.
 account-live = Using Hoard now
 account-live-hint = Apps that have asked Hoard for something in the last 10 minutes. This keeps itself up to date.
-account-live-none = Nothing has asked Hoard for anything in the last 10 minutes.
 # $what is the name of what the app asked for (like search_assets), as it is; $when is like "12 seconds ago".
 account-live-last = last: { $what } · { $when } · requests: { $calls }
 account-tokens = Access tokens
-# In three parts around "hoard" and "Authorization: Bearer <token>", which stay as they are.
-account-tokens-hint-1 = For the{ " " }
-account-tokens-hint-2 = { " " }command line tool, scripts, MCP clients and the Unreal worker: they send it as{ " " }
-account-tokens-hint-3 = . A token can do what you choose, up to what you can, but never manage accounts or tokens. One that only looks is enough to search and download, and to sync a project.
+account-tokens-intro = For what can’t sign in through the browser: scripts, the command line, MCP clients and the Unreal worker. Each can do what you choose, up to what you can, but never manage accounts or tokens.
+# The second of the two ways to make a token, beside the quick link: one that lasts until it's revoked.
+account-lasting = Long-lived token
+account-lasting-intro = For the command line, scripts and the Unreal worker. Shown once, then it works until you revoke it.
+# Followed by "Authorization: Bearer <token>", which stays as it is.
+account-bearer = MCP clients and other programs send it in a header:
 account-tokens-admin = You see everyone’s tokens and connected apps; others see their own.
 # "<name>: copy it now. …" around the new token's name.
 account-made-before = { "" }
@@ -4703,19 +4706,27 @@ news-store-import-title = More stores in Hoard
 news-store-import-body = Import Fab and itch.io purchases, Poly Haven and ambientCG catalogs, and BlenderKit bookmarks from Settings → Adding. { store-wizard-help }
 store-wizard-progress = { $bytes } · { $seconds } · { upload-files-of }
 store-import-items = Items: { $done } / { $total }
-quicky-intro = Share a single-use link. A token is created only when claimed and is removed after inactivity.
+quicky-intro = A single-use link to hand to an assistant or a teammate. Whoever claims it gets their own token, which goes away once it’s left unused.
+# What a quick link will be, before it's made. $role is what it can do ("Can look"); $minutes and $days are already
+# written out with their units ("15 minutes", "7 days").
+quicky-summary = { $role } · claim within { $minutes } · removed after { $days } without use
+# Shows the quick link's name, permissions, claim window and inactivity limit.
+quicky-options = Options
+# $name is the link's name; $at is the date and time after which it can't be claimed.
+quicky-made = { $name }: send this link to whoever should have access. It works once, until { $at }.
 quicky-limits = Use 1–1440 minutes to claim and 1–365 days of inactivity.
 quicky-invalid = This link has expired, was revoked, or has already been claimed.
 quicky-minutes = Minutes to claim
 quicky-days = Days without use
-quicky-make = Make quicky link
-quicky-expires = Claim before { $at }
+quicky-make = Make a quick link
+# In the list of tokens, for a quick link nobody has claimed yet.
+quicky-expires = Waiting to be claimed, until { $at }
 quicky-idle-note = Removed after { $days } days without use.
 quicky-claim-hint = Claim once to receive your access token. Copy it before leaving this page.
 quicky-claim = Claim token
 unreal-epic = Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports.
-quicky-title = Quicky
-quicky-link = Quicky
+quicky-title = Quick link
+quicky-link = The quick link
 quicky-api = API
 news-quicky-access-title = { quicky-title }
 news-quicky-access-body = { quicky-intro }

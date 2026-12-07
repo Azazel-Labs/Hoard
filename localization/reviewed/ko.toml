@@ -137,12 +137,16 @@ source = "Claude and other AI apps"
 translation = "Claude 및 다른 AI 앱"
 
 [messages.account-ai-apps-hint]
-source = "Connect Claude (or any MCP app) and it can search and fetch assets for you, and describe and tag what Hoard hasn’t yet. It signs in to Hoard the first time; you allow it here in the browser."
-translation = "Claude(또는 MCP 앱)를 연결하면 대신 에셋을 검색하고 가져오며, Hoard가 아직 설명하거나 태그하지 않은 것을 설명하고 태그할 수 있습니다. 처음에 Hoard에 로그인하며, 여기 브라우저에서 허용하면 됩니다."
+source = "Add this address to Claude or any MCP app. The first time, you allow it here in the browser; then it can search, fetch, describe and tag assets as you."
+translation = "이 주소를 Claude 또는 MCP 앱에 추가하세요. 처음에는 여기 브라우저에서 허용하고, 그다음부터는 사용자로서 에셋을 검색하고 가져오고 설명하고 태그할 수 있습니다."
 
 [messages.account-app-signin]
 source = "The Hoard app signs you in by itself, so there’s no password. Make an access token below for the engine plugins and the hoard command."
 translation = "Hoard 앱이 알아서 로그인하므로 비밀번호가 없습니다. 엔진 플러그인과 hoard 명령에 쓸 액세스 토큰은 아래에서 만드세요."
+
+[messages.account-bearer]
+source = "MCP clients and other programs send it in a header:"
+translation = "MCP 클라이언트와 다른 프로그램은 다음 헤더로 보냅니다:"
 
 [messages.account-change-password]
 source = "Change password"
@@ -171,6 +175,10 @@ translation = '{ " " }명령으로 로그인합니다.{ " " }'
 [messages.account-claude-code-4]
 source = '{ " " }describes a pack.'
 translation = '{ " " }명령은 팩을 설명합니다.'
+
+[messages.account-claude-setup]
+source = "How to add it to Claude"
+translation = "Claude에 추가하는 방법"
 
 [messages.account-cli-1]
 source = 'For the CLI:{ " " }'
@@ -252,6 +260,14 @@ translation = "검색, 미리보기, 다운로드는 할 수 있지만, 무엇�
 source = "How they sign in"
 translation = "로그인 방식"
 
+[messages.account-lasting]
+source = "Long-lived token"
+translation = "장기 토큰"
+
+[messages.account-lasting-intro]
+source = "For the command line, scripts and the Unreal worker. Shown once, then it works until you revoke it."
+translation = "명령줄, 스크립트, Unreal 워커용입니다. 한 번만 표시되며 취소할 때까지 작동합니다."
+
 [messages.account-live]
 source = "Using Hoard now"
 translation = "지금 Hoard를 사용 중"
@@ -263,10 +279,6 @@ translation = "최근 10분 안에 Hoard에 무언가를 요청한 앱입니다.
 [messages.account-live-last]
 source = "last: { $what } · { $when } · requests: { $calls }"
 translation = "마지막: { $what } · { $when } · 요청: { $calls }"
-
-[messages.account-live-none]
-source = "Nothing has asked Hoard for anything in the last 10 minutes."
-translation = "최근 10분 안에 Hoard에 무언가를 요청한 것이 없습니다."
 
 [messages.account-load-failed]
 source = "Couldn't load accounts: { $error }"
@@ -496,17 +508,9 @@ translation = "액세스 토큰"
 source = "You see everyone’s tokens and connected apps; others see their own."
 translation = "모든 사람의 토큰과 연결된 앱이 보입니다. 다른 사람에게는 자기 것만 보입니다."
 
-[messages.account-tokens-hint-1]
-source = 'For the{ " " }'
-translation = '{ "" }'
-
-[messages.account-tokens-hint-2]
-source = '{ " " }command line tool, scripts, MCP clients and the Unreal worker: they send it as{ " " }'
-translation = '{ " " }명령줄 도구, 스크립트, MCP 클라이언트, Unreal 워커용입니다. 토큰은 다음과 같이 보냅니다:{ " " }'
-
-[messages.account-tokens-hint-3]
-source = ". A token can do what you choose, up to what you can, but never manage accounts or tokens. One that only looks is enough to search and download, and to sync a project."
-translation = ". 토큰은 내가 할 수 있는 범위 안에서 고른 일을 할 수 있지만, 계정이나 토큰은 절대 관리할 수 없습니다. 보기만 하는 토큰으로도 검색, 다운로드, 프로젝트 동기화를 할 수 있습니다."
+[messages.account-tokens-intro]
+source = "For what can’t sign in through the browser: scripts, the command line, MCP clients and the Unreal worker. Each can do what you choose, up to what you can, but never manage accounts or tokens."
+translation = "브라우저로 로그인할 수 없는 것을 위한 토큰입니다: 스크립트, 명령줄, MCP 클라이언트, Unreal 워커. 각각 사용자가 할 수 있는 범위 안에서 선택한 일을 할 수 있지만, 계정이나 토큰은 관리할 수 없습니다."
 
 [messages.account-what-can-do]
 source = "What { $name } can do"
@@ -8588,24 +8592,24 @@ source = """
 { quicky-intro }
 
 # reference quicky-intro
-Share a single-use link. A token is created only when claimed and is removed after inactivity."""
+A single-use link to hand to an assistant or a teammate. Whoever claims it gets their own token, which goes away once it’s left unused."""
 translation = """
 { quicky-intro }
 
 # reference quicky-intro
-일회용 링크를 공유하세요. 토큰은 수령할 때만 생성되며 사용하지 않으면 삭제됩니다."""
+어시스턴트나 팀원에게 건넬 일회용 링크입니다. 링크를 수령한 사람은 자신의 토큰을 받으며, 사용하지 않으면 사라집니다."""
 
 [messages.news-quicky-access-title]
 source = """
 { quicky-title }
 
 # reference quicky-title
-Quicky"""
+Quick link"""
 translation = """
 { quicky-title }
 
 # reference quicky-title
-Quicky"""
+빠른 링크"""
 
 [messages.news-quiet-tags-body]
 source = "The sidebar leaves out a tag every result already has, like sfx while you look at sounds; one you picked stays. Above the grid, clips stacked on their file’s tile are counted apart from supporting files."
@@ -10185,16 +10189,16 @@ source = "Days without use"
 translation = "미사용 기간(일)"
 
 [messages.quicky-expires]
-source = "Claim before { $at }"
-translation = "{ $at } 전에 수령"
+source = "Waiting to be claimed, until { $at }"
+translation = "수령 대기 중, { $at }까지"
 
 [messages.quicky-idle-note]
 source = "Removed after { $days } days without use."
 translation = "{ $days }일 동안 사용하지 않으면 삭제됩니다."
 
 [messages.quicky-intro]
-source = "Share a single-use link. A token is created only when claimed and is removed after inactivity."
-translation = "일회용 링크를 공유하세요. 토큰은 수령할 때만 생성되며 사용하지 않으면 삭제됩니다."
+source = "A single-use link to hand to an assistant or a teammate. Whoever claims it gets their own token, which goes away once it’s left unused."
+translation = "어시스턴트나 팀원에게 건넬 일회용 링크입니다. 링크를 수령한 사람은 자신의 토큰을 받으며, 사용하지 않으면 사라집니다."
 
 [messages.quicky-invalid]
 source = "This link has expired, was revoked, or has already been claimed."
@@ -10205,20 +10209,32 @@ source = "Use 1–1440 minutes to claim and 1–365 days of inactivity."
 translation = "수령 기한은 1~1440분, 미사용 기간은 1~365일로 설정하세요."
 
 [messages.quicky-link]
-source = "Quicky"
-translation = "Quicky"
+source = "The quick link"
+translation = "만든 빠른 링크"
+
+[messages.quicky-made]
+source = "{ $name }: send this link to whoever should have access. It works once, until { $at }."
+translation = "{ $name }: 접근 권한을 줄 사람에게 이 링크를 보내세요. { $at }까지 한 번만 작동합니다."
 
 [messages.quicky-make]
-source = "Make quicky link"
-translation = "quicky 링크 만들기"
+source = "Make a quick link"
+translation = "빠른 링크 만들기"
 
 [messages.quicky-minutes]
 source = "Minutes to claim"
 translation = "수령 기한(분)"
 
+[messages.quicky-options]
+source = "Options"
+translation = "옵션"
+
+[messages.quicky-summary]
+source = "{ $role } · claim within { $minutes } · removed after { $days } without use"
+translation = "{ $role } · { $minutes } 안에 수령 · { $days } 동안 사용하지 않으면 삭제"
+
 [messages.quicky-title]
-source = "Quicky"
-translation = "Quicky"
+source = "Quick link"
+translation = "빠른 링크"
 
 [messages.report-close]
 source = "Close"

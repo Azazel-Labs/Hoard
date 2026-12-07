@@ -137,12 +137,16 @@ source = "Claude and other AI apps"
 translation = "Claude ve diğer yapay zekâ uygulamaları"
 
 [messages.account-ai-apps-hint]
-source = "Connect Claude (or any MCP app) and it can search and fetch assets for you, and describe and tag what Hoard hasn’t yet. It signs in to Hoard the first time; you allow it here in the browser."
-translation = "Claude’u (ya da herhangi bir MCP uygulamasını) bağlayın; sizin için varlık arayıp getirebilir, Hoard’un henüz tanımlamadıklarını tanımlayıp etiketleyebilir. İlk seferde Hoard’da oturum açar; buna burada, tarayıcıda izin verirsiniz."
+source = "Add this address to Claude or any MCP app. The first time, you allow it here in the browser; then it can search, fetch, describe and tag assets as you."
+translation = "Bu adresi Claude’a ya da herhangi bir MCP uygulamasına ekleyin. İlk seferde buna burada, tarayıcıda izin verirsiniz; sonra sizin adınıza varlık arayabilir, getirebilir, tanımlayabilir ve etiketleyebilir."
 
 [messages.account-app-signin]
 source = "The Hoard app signs you in by itself, so there’s no password. Make an access token below for the engine plugins and the hoard command."
 translation = "Hoard uygulaması oturumunuzu kendisi açar, bu yüzden parola yoktur. Motor eklentileri ve hoard komutu için aşağıdan bir erişim belirteci oluşturun."
+
+[messages.account-bearer]
+source = "MCP clients and other programs send it in a header:"
+translation = "MCP istemcileri ve diğer programlar bunu bir başlıkta gönderir:"
 
 [messages.account-change-password]
 source = "Change password"
@@ -171,6 +175,10 @@ translation = '{ " " }komutunu kullanın.{ " " }'
 [messages.account-claude-code-4]
 source = '{ " " }describes a pack.'
 translation = '{ " " }bir paketi tanımlar.'
+
+[messages.account-claude-setup]
+source = "How to add it to Claude"
+translation = "Claude’a nasıl eklenir"
 
 [messages.account-cli-1]
 source = 'For the CLI:{ " " }'
@@ -252,6 +260,14 @@ translation = "Arayabilir, önizleyebilir ve indirebilirler ama hiçbir şey ekl
 source = "How they sign in"
 translation = "Nasıl oturum açacağı"
 
+[messages.account-lasting]
+source = "Long-lived token"
+translation = "Uzun ömürlü belirteç"
+
+[messages.account-lasting-intro]
+source = "For the command line, scripts and the Unreal worker. Shown once, then it works until you revoke it."
+translation = "Komut satırı, betikler ve Unreal çalışanı için. Bir kez gösterilir ve iptal edene kadar çalışır."
+
 [messages.account-live]
 source = "Using Hoard now"
 translation = "Şu an Hoard’u kullananlar"
@@ -263,10 +279,6 @@ translation = "Son 10 dakikada Hoard’dan bir şey isteyen uygulamalar. Kendili
 [messages.account-live-last]
 source = "last: { $what } · { $when } · requests: { $calls }"
 translation = "son: { $what } · { $when } · istek: { $calls }"
-
-[messages.account-live-none]
-source = "Nothing has asked Hoard for anything in the last 10 minutes."
-translation = "Son 10 dakikada Hoard’dan hiçbir şey istenmedi."
 
 [messages.account-load-failed]
 source = "Couldn't load accounts: { $error }"
@@ -496,17 +508,9 @@ translation = "Erişim belirteçleri"
 source = "You see everyone’s tokens and connected apps; others see their own."
 translation = "Herkesin belirteçlerini ve bağlı uygulamalarını görürsünüz; diğerleri yalnızca kendilerininkini görür."
 
-[messages.account-tokens-hint-1]
-source = 'For the{ " " }'
-translation = '{ "" }'
-
-[messages.account-tokens-hint-2]
-source = '{ " " }command line tool, scripts, MCP clients and the Unreal worker: they send it as{ " " }'
-translation = '{ " " }komut satırı aracı, betikler, MCP istemcileri ve Unreal çalışanı için: bunu şu şekilde gönderirler:{ " " }'
-
-[messages.account-tokens-hint-3]
-source = ". A token can do what you choose, up to what you can, but never manage accounts or tokens. One that only looks is enough to search and download, and to sync a project."
-translation = ". Bir belirteç, sizin yapabileceklerinizi aşmamak üzere seçtiğiniz şeyleri yapabilir, ama hesapları ya da belirteçleri asla yönetemez. Yalnızca bakabilen bir belirteç arama, indirme ve bir projeyi eşitleme için yeterlidir."
+[messages.account-tokens-intro]
+source = "For what can’t sign in through the browser: scripts, the command line, MCP clients and the Unreal worker. Each can do what you choose, up to what you can, but never manage accounts or tokens."
+translation = "Tarayıcıdan oturum açamayanlar için: betikler, komut satırı, MCP istemcileri ve Unreal çalışanı. Her biri, sizin yapabildiğiniz kadarıyla seçtiğinizi yapabilir, ama hesapları ya da belirteçleri asla yönetemez."
 
 [messages.account-what-can-do]
 source = "What { $name } can do"
@@ -8640,24 +8644,24 @@ source = """
 { quicky-intro }
 
 # reference quicky-intro
-Share a single-use link. A token is created only when claimed and is removed after inactivity."""
+A single-use link to hand to an assistant or a teammate. Whoever claims it gets their own token, which goes away once it’s left unused."""
 translation = """
 { quicky-intro }
 
 # reference quicky-intro
-Tek kullanımlık bir bağlantı paylaşın. Belirteç yalnızca talep edildiğinde oluşturulur ve kullanılmadığında kaldırılır."""
+Bir asistana ya da ekip arkadaşına verilecek tek kullanımlık bir bağlantı. Onu alan kendi belirtecine sahip olur; belirteç kullanılmadığında kaldırılır."""
 
 [messages.news-quicky-access-title]
 source = """
 { quicky-title }
 
 # reference quicky-title
-Quicky"""
+Quick link"""
 translation = """
 { quicky-title }
 
 # reference quicky-title
-Quicky"""
+Hızlı bağlantı"""
 
 [messages.news-quiet-tags-body]
 source = "The sidebar leaves out a tag every result already has, like sfx while you look at sounds; one you picked stays. Above the grid, clips stacked on their file’s tile are counted apart from supporting files."
@@ -10274,16 +10278,16 @@ source = "Days without use"
 translation = "Kullanılmayan gün sayısı"
 
 [messages.quicky-expires]
-source = "Claim before { $at }"
-translation = "{ $at } öncesinde talep edin"
+source = "Waiting to be claimed, until { $at }"
+translation = "Alınmayı bekliyor, { $at } tarihine kadar"
 
 [messages.quicky-idle-note]
 source = "Removed after { $days } days without use."
 translation = "{ $days } gün kullanılmazsa kaldırılır."
 
 [messages.quicky-intro]
-source = "Share a single-use link. A token is created only when claimed and is removed after inactivity."
-translation = "Tek kullanımlık bir bağlantı paylaşın. Belirteç yalnızca talep edildiğinde oluşturulur ve kullanılmadığında kaldırılır."
+source = "A single-use link to hand to an assistant or a teammate. Whoever claims it gets their own token, which goes away once it’s left unused."
+translation = "Bir asistana ya da ekip arkadaşına verilecek tek kullanımlık bir bağlantı. Onu alan kendi belirtecine sahip olur; belirteç kullanılmadığında kaldırılır."
 
 [messages.quicky-invalid]
 source = "This link has expired, was revoked, or has already been claimed."
@@ -10294,20 +10298,32 @@ source = "Use 1–1440 minutes to claim and 1–365 days of inactivity."
 translation = "Talep için 1–1440 dakika, kullanılmama süresi için 1–365 gün seçin."
 
 [messages.quicky-link]
-source = "Quicky"
-translation = "Quicky"
+source = "The quick link"
+translation = "Oluşturulan hızlı bağlantı"
+
+[messages.quicky-made]
+source = "{ $name }: send this link to whoever should have access. It works once, until { $at }."
+translation = "{ $name }: bu bağlantıyı erişim vermek istediğiniz kişiye gönderin. { $at } tarihine kadar bir kez çalışır."
 
 [messages.quicky-make]
-source = "Make quicky link"
-translation = "Quicky bağlantısı oluştur"
+source = "Make a quick link"
+translation = "Hızlı bağlantı oluştur"
 
 [messages.quicky-minutes]
 source = "Minutes to claim"
 translation = "Talep süresi (dakika)"
 
+[messages.quicky-options]
+source = "Options"
+translation = "Seçenekler"
+
+[messages.quicky-summary]
+source = "{ $role } · claim within { $minutes } · removed after { $days } without use"
+translation = "{ $role } · { $minutes } içinde alın · { $days } kullanılmazsa kaldırılır"
+
 [messages.quicky-title]
-source = "Quicky"
-translation = "Quicky"
+source = "Quick link"
+translation = "Hızlı bağlantı"
 
 [messages.report-close]
 source = "Close"

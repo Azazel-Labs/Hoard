@@ -7958,21 +7958,17 @@ translation = "Cuir"
 source = "Metal"
 translation = "Metall"
 
+[messages.measured-material-organic]
+source = "Organic matter"
+translation = "Matèria orgànica"
+
 [messages.measured-material-paper]
 source = "Paper"
 translation = "Paper"
 
-[messages.measured-material-plant]
-source = "Plants"
-translation = "Plantes"
-
 [messages.measured-material-plastic]
 source = "Plastic"
 translation = "Plàstic"
-
-[messages.measured-material-produce]
-source = "Fruit and vegetables"
-translation = "Fruita i verdura"
 
 [messages.measured-material-rubber]
 source = "Rubber"

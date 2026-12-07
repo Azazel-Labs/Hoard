@@ -8018,21 +8018,17 @@ translation = "Кожа"
 source = "Metal"
 translation = "Метал"
 
+[messages.measured-material-organic]
+source = "Organic matter"
+translation = "Органска материја"
+
 [messages.measured-material-paper]
 source = "Paper"
 translation = "Папир"
 
-[messages.measured-material-plant]
-source = "Plants"
-translation = "Биљке"
-
 [messages.measured-material-plastic]
 source = "Plastic"
 translation = "Пластика"
-
-[messages.measured-material-produce]
-source = "Fruit and vegetables"
-translation = "Воће и поврће"
 
 [messages.measured-material-rubber]
 source = "Rubber"

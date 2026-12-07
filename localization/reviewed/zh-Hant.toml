@@ -7774,21 +7774,17 @@ translation = "皮革"
 source = "Metal"
 translation = "金屬"
 
+[messages.measured-material-organic]
+source = "Organic matter"
+translation = "有機物"
+
 [messages.measured-material-paper]
 source = "Paper"
 translation = "紙"
 
-[messages.measured-material-plant]
-source = "Plants"
-translation = "植物"
-
 [messages.measured-material-plastic]
 source = "Plastic"
 translation = "塑膠"
-
-[messages.measured-material-produce]
-source = "Fruit and vegetables"
-translation = "蔬果"
 
 [messages.measured-material-rubber]
 source = "Rubber"

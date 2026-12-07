@@ -103,16 +103,21 @@ pub(crate) const MATERIALS: &[Material] = &[
         unless: &[],
         words: &["paper", "cardboard", "carton", "card", "newspaper"],
     },
-    // Living plants: leaves and the stems that hold them. Fresh leaves are mostly water with air between their cells,
-    // so a little lighter than water. A leaf is about 0.3 mm thick (BioNumbers 105588); a model draws one as a single
-    // card, so 0.5 mm of wall covers the leaf and its share of stems. It comes after the things a plant may be made
-    // of instead (`plastic_plant`, `ceramic_pot_plant`, where the pot weighs more) and before rubber, for the
-    // `rubber_plant`. "leaf" alone, "tree", "grass" and "palm" say too many other things (`leaf_blower`, a terrain
-    // tile, a hand) to be counted.
+    // Organic matter: houseplants, fruit and vegetables, as one material; a game that needs them apart sets its own.
+    // Fresh plant tissue is mostly water: whole fruit runs from about 810 kg/m³ (apples and oranges, which float) to
+    // 1078 (potatoes, which sink). No one wall suits both a leaf and an apple. A leaf is about 0.3 mm thick
+    // (BioNumbers 105588) and is drawn as an open card, so it's weighed as walls; a fruit is closed, and taken as
+    // hollow when walls are lighter than solid. A 5 mm wall is the middle way: an apple weighs about 100 g (a real
+    // one 200 to 250), and a houseplant's leaves weigh about what the whole plant does in its pot, which a model
+    // rarely says is anything else. It comes after the things a plant may be made of instead (`plastic_plant`,
+    // `ceramic_pot_plant`) and before rubber, for the `rubber_plant`. Words that are as often something else aren't
+    // counted: "leaf" (`leaf_blower`), "tree", "grass", "palm", and fruit that are as often a color or a flavor
+    // (orange, lime, peach, cherry, which is also a wood). A word beside one that says the thing is something else
+    // (`power_plant`, `potato_masher`, `juice_jug_lemon`) keeps it from being guessed.
     Material {
-        name: "plant",
-        density: 900.0,
-        wall: 0.0005,
+        name: "organic",
+        density: 950.0,
+        wall: 0.005,
         unless: &[
             "power",
             "nuclear",
@@ -125,8 +130,53 @@ pub(crate) const MATERIALS: &[Material] = &[
             "sewage",
             "manufacturing",
             "bomb",
+            "juice",
+            "soda",
+            "drink",
+            "smoothie",
+            "flavor",
+            "flavored",
+            "scented",
+            "candle",
+            "soap",
+            "shampoo",
+            "candy",
+            "chips",
+            "soup",
+            "sauce",
+            "seeds",
+            "packet",
+            "sticker",
+            "logo",
+            "sign",
+            "poster",
+            "label",
+            "print",
+            "pattern",
+            "plush",
+            "toy",
+            "bottle",
+            "jug",
+            "jar",
+            "can",
+            "carton",
+            "box",
+            "crate",
+            "bag",
+            "board",
+            "knife",
+            "peeler",
+            "slicer",
+            "cutter",
+            "grater",
+            "masher",
+            "corer",
+            "press",
+            "juicer",
+            "baller",
         ],
         words: &[
+            "organic",
             "plant",
             "plants",
             "houseplant",
@@ -160,24 +210,6 @@ pub(crate) const MATERIALS: &[Material] = &[
             "moss",
             "seedling",
             "sapling",
-        ],
-    },
-    // Fruit and vegetables, weighed whole. Their densities run from about 810 kg/m³ (apples and oranges, which float)
-    // to 1078 (potatoes, which sink). Most are solid, but a big one may be hollow (a pumpkin): a 30 mm wall keeps
-    // anything up to about 18 cm across solid, and weighs a pumpkin as its rind and flesh. Names that are as often a
-    // color or a flavor (orange, lime, peach, cherry, which is also a wood) aren't counted, and a drink, a tool or a
-    // box beside a fruit's name says the thing isn't the fruit (`potato_masher`, `juice_jug_lemon`).
-    Material {
-        name: "produce",
-        density: 950.0,
-        wall: 0.03,
-        unless: &[
-            "juice", "soda", "drink", "smoothie", "flavor", "flavored", "scented", "candle", "soap", "shampoo",
-            "candy", "chips", "soup", "sauce", "seeds", "packet", "sticker", "logo", "sign", "poster", "label",
-            "print", "pattern", "plush", "toy", "bottle", "jug", "jar", "can", "carton", "box", "crate", "bag",
-            "board", "knife", "peeler", "slicer", "cutter", "grater", "masher", "corer", "press", "juicer", "baller",
-        ],
-        words: &[
             "fruit",
             "fruits",
             "vegetable",
@@ -410,18 +442,18 @@ mod tests {
     }
 
     #[test]
-    fn plants_and_produce_are_guessed_only_where_the_name_means_them() {
+    fn organic_things_are_guessed_only_where_the_name_means_them() {
         let g = |t: &[&str]| guess(t).map(|g| g.0);
         // From a real library: a houseplant, and the fruit whose only clue is its material's name.
-        assert_eq!(g(&["apartment/apartment_pieces.glb/potted_fern.glb"]), Some("plant"));
-        assert_eq!(g(&["succulent"]), Some("plant"));
-        assert_eq!(g(&["orange", "m_orange_fruit"]), Some("produce"));
-        assert_eq!(g(&["polyhaven/food_apple_01/food_apple_01.gltf"]), Some("produce"));
+        assert_eq!(g(&["apartment/apartment_pieces.glb/potted_fern.glb"]), Some("organic"));
+        assert_eq!(g(&["succulent"]), Some("organic"));
+        assert_eq!(g(&["orange", "m_orange_fruit"]), Some("organic"));
+        assert_eq!(g(&["polyhaven/food_apple_01/food_apple_01.gltf"]), Some("organic"));
         // A plant named for what it's made of is that, and a rubber plant is a plant.
         assert_eq!(g(&["plastic_plant"]), Some("plastic"));
         assert_eq!(g(&["ceramic_pot_plant"]), Some("ceramic"));
-        assert_eq!(g(&["RubberPlant"]), Some("plant"));
-        assert_eq!(g(&["tomato_plant"]), Some("plant"));
+        assert_eq!(g(&["RubberPlant"]), Some("organic"));
+        assert_eq!(g(&["tomato_plant"]), Some("organic"));
         // Words beside it that say it's something else.
         assert_eq!(g(&["power_plant"]), None);
         assert_eq!(g(&["NuclearPlant_Cooling"]), None);
@@ -437,28 +469,23 @@ mod tests {
     }
 
     #[test]
-    fn fruit_weighs_solid_and_leaves_weigh_as_thin_cards() {
+    fn organic_things_are_weighed_with_one_wall_for_leaves_and_fruit_alike() {
         let none = std::collections::BTreeMap::new();
-        // An 8 cm apple (measured from a real model): 0.000258 m³ at 950 kg/m³ is 0.25 kg, lighter than 0.0205 m²
-        // of 30 mm walls, so it's weighed whole.
-        let apple = json!({ "measured": {
-            "volume_m3": 0.000_258, "area_m2": 0.0205, "material_guess": { "material": "produce" }
-        }});
-        let w = &facts(&apple, &none)["weight_kg"];
-        assert_eq!(w["value"], 0.25);
-        assert_eq!(w["basis"], "solid");
-        // Open leaf cards (a fern's 1.6 m²): 1.6 × 0.5 mm × 900 kg/m³ ≈ 0.72 kg.
-        let fern = json!({ "measured": { "area_m2": 1.596, "material_guess": { "material": "plant" } } });
-        let w = &facts(&fern, &none)["weight_kg"];
-        assert_eq!(w["value"], 0.72);
-        assert_eq!(w["basis"], "walls");
-        // A pumpkin 30 cm across is hollow: 0.28 m² of 30 mm walls (8 kg) is lighter than solid (13 kg).
-        let pumpkin = json!({ "measured": {
-            "volume_m3": 0.01414, "area_m2": 0.2827, "material_guess": { "material": "produce" }
-        }});
-        let w = &facts(&pumpkin, &none)["weight_kg"];
-        assert_eq!(w["value"], 8.1);
-        assert_eq!(w["basis"], "walls");
+        let weigh = |measured: Value| {
+            let w = facts(&json!({ "measured": measured }), &none)["weight_kg"].clone();
+            (w["value"].as_f64().unwrap(), w["basis"].as_str().unwrap().to_owned())
+        };
+        let organic = json!({ "material": "organic" });
+        // An 8 cm apple (measured from a real model): 0.0205 m² of 5 mm walls at 950 kg/m³ (97 g) is lighter than
+        // 0.000258 m³ solid (250 g), so it's weighed as hollow, about half a real apple.
+        let apple = json!({ "volume_m3": 0.000_258, "area_m2": 0.0205, "material_guess": organic });
+        assert_eq!(weigh(apple), (0.097, "walls".to_owned()));
+        // A potted fern 91 cm across, open leaf cards: 1.6 m² × 5 mm ≈ 7.6 kg, about the plant in its pot.
+        let fern = json!({ "area_m2": 1.596, "material_guess": organic });
+        assert_eq!(weigh(fern), (7.6, "walls".to_owned()));
+        // A pumpkin 30 cm across: 0.28 m² of 5 mm walls, 1.3 kg, where a real one is 5 or more.
+        let pumpkin = json!({ "volume_m3": 0.01414, "area_m2": 0.2827, "material_guess": organic });
+        assert_eq!(weigh(pumpkin), (1.3, "walls".to_owned()));
     }
 
     #[test]

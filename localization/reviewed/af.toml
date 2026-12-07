@@ -7958,21 +7958,17 @@ translation = "Leer"
 source = "Metal"
 translation = "Metaal"
 
+[messages.measured-material-organic]
+source = "Organic matter"
+translation = "Organiese materiaal"
+
 [messages.measured-material-paper]
 source = "Paper"
 translation = "Papier"
 
-[messages.measured-material-plant]
-source = "Plants"
-translation = "Plante"
-
 [messages.measured-material-plastic]
 source = "Plastic"
 translation = "Plastiek"
-
-[messages.measured-material-produce]
-source = "Fruit and vegetables"
-translation = "Vrugte en groente"
 
 [messages.measured-material-rubber]
 source = "Rubber"

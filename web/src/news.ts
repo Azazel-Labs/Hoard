@@ -34,6 +34,11 @@ const settingsCrumb = (page: () => string) => () => [t('settings-title'), page()
  *  Take things off the end once they're well past NEW_FOR_DAYS. */
 export const NEWS: NewThing[] = [
   {
+    id: 'fab-licenses', date: '2026-12-07', where: { packs: true },
+    title: () => t('news-fab-licenses-title'), body: () => t('news-fab-licenses-body'),
+    crumb: () => [t('app-packs')],
+  },
+  {
     id: 'unreal-materials', date: '2026-12-06', where: { library: { kind: 'model' } },
     title: () => t('news-unreal-materials-title'), body: () => t('news-unreal-materials-body'),
     crumb: () => [t('app-library')],
@@ -47,11 +52,6 @@ export const NEWS: NewThing[] = [
     id: 'songs', date: '2026-12-06', where: { library: { kind: 'audio' } },
     title: () => t('news-songs-title'), body: () => t('news-songs-body'),
     crumb: () => [t('app-library')],
-  },
-  {
-    id: 'fab-listings', date: '2026-12-06', where: { packs: true },
-    title: () => t('news-fab-listings-title'), body: () => t('news-fab-listings-body'),
-    crumb: () => [t('app-packs')],
   },
   {
     id: 'download-fold', date: '2026-12-06', where: { library: {} },

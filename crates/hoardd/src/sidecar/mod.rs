@@ -15,6 +15,7 @@ use hoard_core::AssetKind;
 use serde::Serialize;
 
 use crate::context;
+use crate::credits::UnrealOnly;
 use crate::store_formats::{self, Format};
 use crate::tagger::{self, TagSet};
 
@@ -48,6 +49,8 @@ pub(crate) struct Sidecar {
     pub(crate) seller: Option<String>,
     /// The license it's sold under, as the file writes it ("CC-BY-4.0").
     pub(crate) license: Option<String>,
+    /// Whether its license is for Unreal Engine only, where the file answers that.
+    pub(crate) unreal_only: Option<UnrealOnly>,
     /// The store page.
     pub(crate) url: Option<String>,
     /// The listing's description, as plain text.
@@ -274,6 +277,7 @@ pub(crate) fn read_as(f: &Format, path: &str, text: &str) -> Option<Sidecar> {
             .map(|s| tidy(&s))
             .filter(|s| !s.is_empty() && s.len() <= 120)
             .and_then(|s| f.license_called(s)),
+        unreal_only: x.unreal_only.first(at).and_then(|s| UnrealOnly::parse(&s)),
         url: x.url.first(at).filter(|u| u.starts_with("https://") || u.starts_with("http://")),
         text: x
             .text

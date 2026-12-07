@@ -198,6 +198,14 @@ fn write(
         serde_json::to_string(&file_tags)?
     ])?;
     credit(&tx, pack_id, lead.map_or(sidecars, std::slice::from_ref))?;
+    // One kit of several that's for Unreal only is reason enough to look.
+    if let Some(u) = sidecars.iter().filter_map(|s| s.unreal_only).max() {
+        tx.prepare_cached(
+            "INSERT INTO pack_context (pack_id, unreal_only) VALUES (?1, ?2)
+             ON CONFLICT (pack_id) DO UPDATE SET unreal_only = excluded.unreal_only",
+        )?
+        .execute(params![pack_id, u.as_str()])?;
+    }
     if let Some(s) = lead.filter(|s| s.whole_pack) {
         store_page(&tx, pack_id, s)?;
     }
@@ -319,6 +327,7 @@ fn name_and_link(tx: &rusqlite::Connection, s: &Sidecar, mine: &[&(String, Strin
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::credits::UnrealOnly;
 
     #[test]
     fn a_bundle_of_kits_is_credited_to_their_maker_and_its_models_keep_their_names() {
@@ -429,6 +438,37 @@ mod tests {
         c.execute("UPDATE pack_context SET store_text = 'mine', store_text_read = NULL", []).unwrap();
         write(&mut c, "p", &files, false, None).unwrap();
         assert_eq!(page(&c).2.as_deref(), Some("mine"));
+    }
+
+    #[test]
+    fn credits_know_which_packs_are_for_unreal_only() {
+        let mut c = fab_pack("Pickaxe Mining Sounds [8f4e6f03]");
+        let mut read_as = |says: &str, sql: &str| {
+            c.execute_batch("DELETE FROM asset_tags").unwrap();
+            let text = FAB.replace(r#""unrealEngineOnly": "no""#, &format!(r#""unrealEngineOnly": "{says}""#));
+            write(&mut c, "p", &[read("fab.json", &text).unwrap()], false, None).unwrap();
+            c.execute_batch(sql).unwrap();
+            crate::credits::for_packs(&c, &BTreeSet::from(["p".to_owned()]), None).unwrap().packs[0].unreal_only
+        };
+        for (says, is) in [
+            ("yes", UnrealOnly::Yes),
+            ("likely", UnrealOnly::Likely),
+            ("unknown", UnrealOnly::Unknown),
+            ("no", UnrealOnly::No),
+        ] {
+            assert_eq!(read_as(says, ""), Some(is), "{says}");
+        }
+        // Someone who found out tags its files, or takes the tag off them.
+        let tag = "INSERT INTO asset_tags (asset_id, tag, source) VALUES ('hit', 'unreal-only', 'human')";
+        assert_eq!(read_as("unknown", &format!("DELETE FROM asset_tags; {tag}")), Some(UnrealOnly::Yes));
+        assert_eq!(read_as("likely", "DELETE FROM asset_tags"), Some(UnrealOnly::No));
+        // A Fab pack nothing was read about.
+        let unread = "DELETE FROM asset_tags; UPDATE pack_context SET unreal_only = NULL";
+        assert_eq!(read_as("no", unread), Some(UnrealOnly::Unknown));
+        // The tag merged into another is still the tag.
+        let merged = "INSERT INTO tag_aliases (tag, into_tag) VALUES ('unreal-only', 'ue-only')";
+        assert_eq!(read_as("no", merged), Some(UnrealOnly::No));
+        assert_eq!(read_as("yes", ""), Some(UnrealOnly::Yes));
     }
 
     #[test]

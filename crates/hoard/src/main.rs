@@ -95,6 +95,10 @@ enum Cmd {
         /// Credit this collection (id or name) instead of what hoard.toml selects. Repeatable.
         #[arg(long = "collection")]
         collections: Vec<String>,
+        /// What the project is made with (unreal, unity, godot or any other name), to be warned of packs licensed for
+        /// Unreal Engine only. If not given: `engine` in hoard.toml, or what the files beside it say.
+        #[arg(long)]
+        engine: Option<String>,
         /// JSON instead of Markdown.
         #[arg(long)]
         json: bool,
@@ -117,6 +121,8 @@ struct ProjectConfig {
     /// What the server calls this project when a sync reports what it has (so an asset's details list the projects
     /// using it); the project folder's name if not set.
     project: Option<String>,
+    /// What the project is made with, for `hoard credits`; worked out from the project's files if not set.
+    engine: Option<String>,
     /// Root folder for synced assets, relative to hoard.toml.
     out_dir: PathBuf,
     /// `category` (out/sfx/footsteps/file.wav), `pack` (out/Pack Name/original/path.wav) or `flat`.
@@ -226,6 +232,7 @@ const STARTER: &str = r#"# Hoard project config. `hoard sync` makes `out_dir` ma
 
 server = "http://127.0.0.1:4627"
 # project = "My Game"           # what the server calls this project (each sync tells it what's used); the folder's name if not set
+# engine = "bevy"               # for `hoard credits`, which warns of packs for Unreal Engine only; Unreal, Unity and Godot projects are recognized
 out_dir = "assets/hoard"        # Godot: a folder under res://, Unity: "Assets/Hoard", Bevy: "assets/hoard"
 layout = "category"             # category | pack | flat
 sidecars = true                 # write <file>.hoard.json with tags/provenance for import scripts
@@ -454,8 +461,8 @@ async fn main() -> Result<()> {
             println!("wrote hoard.toml — edit the selections, then run `hoard sync`");
         }
         Cmd::Sync { config, dry_run, verify } => sync(cli.server, cli.token, &config, dry_run, verify).await?,
-        Cmd::Credits { config, packs, collections, json, out } => {
-            let mut req = CreditsRequest { packs, collections, ..Default::default() };
+        Cmd::Credits { config, packs, collections, engine, json, out } => {
+            let mut req = CreditsRequest { packs, collections, engine, ..Default::default() };
             let mut server = cli.server;
             // hoard.toml says which server, even when the packs are named here.
             let named = !req.packs.is_empty() || !req.collections.is_empty();
@@ -468,12 +475,15 @@ async fn main() -> Result<()> {
                     req.selections = cfg.selects.iter().map(Select::request).collect();
                 }
                 server = server.or(cfg.server);
+                req.engine = req.engine.or(cfg.engine);
             }
+            req.engine =
+                req.engine.or_else(|| project_engine(config.parent().unwrap_or(Path::new(""))).map(str::to_owned));
             let client = Client::new(server.as_deref().unwrap_or("http://127.0.0.1:4627"), cli.token)?;
-            let format = if json { "json" } else { "md" };
-            let text = client
-                .text(client.http.post(client.url("/api/credits")).query(&[("format", format)]).json(&req))
-                .await?;
+            let ask = |format| {
+                client.text(client.http.post(client.url("/api/credits")).query(&[("format", format)]).json(&req))
+            };
+            let text = ask(if json { "json" } else { "md" }).await?;
             let text = if json {
                 serde_json::to_string_pretty(&serde_json::from_str::<serde_json::Value>(&text)?)? + "\n"
             } else {
@@ -483,6 +493,11 @@ async fn main() -> Result<()> {
                 Some(path) => {
                     std::fs::write(&path, &text).with_context(|| format!("write {}", path.display()))?;
                     println!("wrote {}", path.display());
+                    // The file says these too, but nobody has read it yet.
+                    let answer = if json { text } else { ask("json").await? };
+                    for line in notices(&serde_json::from_str(&answer)?) {
+                        eprintln!("{line}");
+                    }
                 }
                 None => print!("{text}"),
             }
@@ -700,6 +715,30 @@ async fn sync(server: Option<String>, token: Option<String>, config: &Path, dry_
     Ok(())
 }
 
+/// What the credits warn of and note, a line each.
+fn notices(credits: &serde_json::Value) -> Vec<String> {
+    [("warnings", "warning"), ("notes", "note")]
+        .into_iter()
+        .flat_map(|(key, word)| {
+            let list = credits[key].as_array().into_iter().flatten();
+            list.filter_map(move |n| Some(format!("{word}: {}", n["message"].as_str()?)))
+        })
+        .collect()
+}
+
+/// The engine a project is made with, from the files in its folder.
+fn project_engine(dir: &Path) -> Option<&'static str> {
+    if dir.join("project.godot").is_file() {
+        return Some("godot");
+    }
+    if dir.join("ProjectSettings/ProjectVersion.txt").is_file() {
+        return Some("unity");
+    }
+    let dir = if dir.as_os_str().is_empty() { Path::new(".") } else { dir };
+    let mut files = std::fs::read_dir(dir).ok()?.flatten();
+    files.any(|f| f.path().extension().is_some_and(|e| e.eq_ignore_ascii_case("uproject"))).then_some("unreal")
+}
+
 /// The name of the folder holding hoard.toml.
 fn project_folder_name(project: &Path) -> Option<String> {
     let dir = std::fs::canonicalize(project).ok()?;
@@ -754,5 +793,30 @@ mod tests {
     fn starter_config_parses() {
         let cfg: ProjectConfig = toml::from_str(STARTER).unwrap();
         assert_eq!(cfg.selects.len(), 2);
+        let cfg: ProjectConfig = toml::from_str(&STARTER.replace("# engine", "engine")).unwrap();
+        assert_eq!(cfg.engine.as_deref(), Some("bevy"));
+    }
+
+    #[test]
+    fn knows_a_projects_engine_by_its_files() {
+        let engine = |file: &str| {
+            let dir = tempfile::tempdir().unwrap();
+            let path = dir.path().join(file);
+            std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+            std::fs::write(path, "").unwrap();
+            project_engine(dir.path())
+        };
+        assert_eq!(engine("Kart.uproject"), Some("unreal"));
+        assert_eq!(engine("ProjectSettings/ProjectVersion.txt"), Some("unity"));
+        assert_eq!(engine("project.godot"), Some("godot"));
+        assert_eq!(engine("Cargo.toml"), None);
+    }
+
+    #[test]
+    fn says_what_the_credits_warn_of() {
+        let credits =
+            serde_json::json!({ "packs": [], "warnings": [{ "message": "A" }], "notes": [{ "message": "B" }] });
+        assert_eq!(notices(&credits), ["warning: A", "note: B"]);
+        assert_eq!(notices(&serde_json::json!({ "packs": [] })), Vec::<String>::new());
     }
 }

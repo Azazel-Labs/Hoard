@@ -8428,11 +8428,11 @@ translation = """
 # reference explorer-title
 網格瀏覽器"""
 
-[messages.news-fab-listings-body]
-source = "A pack downloaded with JamFabSync takes its name, seller, license, store page and tags from the Fab listing saved with it. Add its folder again after an update and it goes into the same pack."
-translation = "用 JamFabSync 下載的素材包會從隨附儲存的 Fab 商品資訊取得名稱、賣家、授權、商店頁面和標籤。更新後再次加入其資料夾，內容會進入同一個素材包。"
+[messages.news-fab-licenses-body]
+source = "A pack downloaded with JamFabSync takes its name, seller, license, store page and tags from the Fab listing saved with it. Add its folder again after an update and it goes into the same pack. In a project that isn’t made with Unreal, the “hoard credits” command warns about packs licensed for Unreal Engine only."
+translation = "用 JamFabSync 下載的素材包會從隨附儲存的 Fab 商品資訊取得名稱、賣家、授權、商店頁面和標籤。更新後再次加入其資料夾，內容會進入同一個素材包。在不使用 Unreal 製作的專案中，「hoard credits」指令會針對僅限 Unreal Engine 使用的素材包發出警告。"
 
-[messages.news-fab-listings-title]
+[messages.news-fab-licenses-title]
 source = "Fab packs that explain themselves"
 translation = "會自我介紹的 Fab 素材包"
 

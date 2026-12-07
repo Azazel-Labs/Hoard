@@ -45,7 +45,7 @@ operation tools are built from, so it can't fall behind them.
 | POST 🔒 | `/api/assets/{id}/unconvert` | put back the original a conversion rule replaced |
 | GET | `/api/bundle.zip?ids=a,b,c` | a selection as one zip (`&deps=0`, `&sources=1`, `&glb=1` for models as GLBs) |
 | POST | `/api/manifest` | a flat file list (hash, path, URL) for `ids` or a search, with `include_deps`; what engine tools pull from |
-| POST | `/api/credits` | credits for `packs` (ids or names), `collections`, asset `ids` and `selections` (manifest requests); `?format=md` for `CREDITS.md` |
+| POST | `/api/credits` | credits for `packs` (ids or names), `collections`, asset `ids` and `selections` (manifest requests), for a project made with `engine`; `?format=md` for `CREDITS.md` |
 | GET | `/api/blobs/{hash}` | raw content by BLAKE3 hash |
 | GET | `/api/tags?prefix=` | tag autocomplete (`anywhere=true` matches inside names, for Settings → Tags) |
 | GET | `/api/tags/suggest?q=` | what the tag box offers for what's typed: matches (an old, merged name leads to the tag it became), whether it's a tag in use, and tags in use a new one looks like |

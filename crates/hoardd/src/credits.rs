@@ -35,6 +35,116 @@ pub(crate) enum Attribution {
     Unknown,
 }
 
+/// Is the license for Unreal Engine only? Later ones are more reason to look.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize)]
+#[serde(rename_all = "lowercase")]
+pub(crate) enum UnrealOnly {
+    No,
+    /// Nothing says either way.
+    Unknown,
+    /// Epic's own, which often is, where its store page couldn't be read.
+    Likely,
+    Yes,
+}
+
+/// SQL for the tag files licensed for Unreal Engine only have, or the one it was merged into.
+pub(crate) const UNREAL_ONLY_TAG: &str =
+    "COALESCE((SELECT into_tag FROM tag_aliases WHERE tag = 'unreal-only'), 'unreal-only')";
+
+impl UnrealOnly {
+    pub(crate) fn parse(s: &str) -> Option<Self> {
+        match s.trim().to_ascii_lowercase().as_str() {
+            "yes" | "true" => Some(Self::Yes),
+            "likely" => Some(Self::Likely),
+            "no" | "false" => Some(Self::No),
+            "unknown" => Some(Self::Unknown),
+            _ => None,
+        }
+    }
+
+    pub(crate) fn as_str(self) -> &'static str {
+        match self {
+            Self::No => "no",
+            Self::Unknown => "unknown",
+            Self::Likely => "likely",
+            Self::Yes => "yes",
+        }
+    }
+
+    /// What's known of a pack: what its store's file said, and whether any of its files has the tag, which people put
+    /// on and take off.
+    fn of(said: Option<Self>, tagged: bool) -> Option<Self> {
+        match (tagged, said) {
+            (true, Some(Self::Likely)) => Some(Self::Likely),
+            (true, _) => Some(Self::Yes),
+            (false, Some(Self::Yes | Self::Likely)) => Some(Self::No),
+            (false, said) => said,
+        }
+    }
+}
+
+/// Something to know about a pack before it's used in the project asked about.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub(crate) struct Notice {
+    pub(crate) pack_id: String,
+    /// `unreal_only`, `unreal_only_likely`, `unreal_only_unknown`.
+    pub(crate) code: &'static str,
+    pub(crate) message: String,
+}
+
+/// An engine as a request names it, on one line; none for an empty name.
+fn engine_name(engine: &str) -> Option<String> {
+    let name = engine.split_whitespace().collect::<Vec<_>>().join(" ");
+    let name = match name.to_ascii_lowercase().as_str() {
+        "" => return None,
+        "unity" => "Unity".to_owned(),
+        "godot" => "Godot".to_owned(),
+        _ => name.chars().take(60).collect(),
+    };
+    Some(name)
+}
+
+/// Unreal Engine, however it's written: `unreal`, `Unreal Engine 5.4`, `UE5`, `ue-5.4`, `UEFN`.
+fn is_unreal(engine: &str) -> bool {
+    let key: String = engine.chars().filter(char::is_ascii_alphanumeric).collect::<String>().to_ascii_lowercase();
+    key.starts_with("unreal")
+        || key == "uefn"
+        || key.strip_prefix("ue").is_some_and(|v| v.chars().all(|c| c.is_ascii_digit()))
+}
+
+/// What a pack's license means for a project made with `engine`: a warning (true) or a note.
+fn unreal_notice(e: &Entry, engine: Option<&str>) -> Option<(bool, Notice)> {
+    if engine.is_some_and(is_unreal) {
+        return None;
+    }
+    let pack = &e.pack;
+    let (code, message) = match (e.unreal_only?, engine) {
+        (UnrealOnly::Yes, Some(engine)) => (
+            "unreal_only",
+            format!("\"{pack}\" is licensed for use with Unreal Engine only, and this project is made with {engine}."),
+        ),
+        (UnrealOnly::Yes, None) => ("unreal_only", format!("\"{pack}\" is licensed for use with Unreal Engine only.")),
+        (UnrealOnly::Likely, engine) => (
+            "unreal_only_likely",
+            format!(
+                "\"{pack}\" is probably licensed for use with Unreal Engine only, as Epic's own packs often are: check its \
+                 store page before using it with {}.",
+                engine.unwrap_or("another engine")
+            ),
+        ),
+        (UnrealOnly::Unknown, Some(engine)) => (
+            "unreal_only_unknown",
+            format!(
+                "Hoard doesn't know whether \"{pack}\" is licensed for use with Unreal Engine only: its store page says \
+                 whether it can be used with {engine}."
+            ),
+        ),
+        (UnrealOnly::Unknown, None) | (UnrealOnly::No, _) => return None,
+    };
+    let warn = engine.is_some() && e.unreal_only != Some(UnrealOnly::Unknown);
+    Some((warn, Notice { pack_id: e.pack_id.clone(), code, message }))
+}
+
 /// One pack's entry.
 #[derive(Debug, Clone, Serialize)]
 pub(crate) struct Entry {
@@ -55,6 +165,9 @@ pub(crate) struct Entry {
     /// The license tier it was bought under, where the store has tiers (Fab: Personal, Professional).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub(crate) license_tier: Option<String>,
+    /// Whether the license is for Unreal Engine only, where anything answers that.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub(crate) unreal_only: Option<UnrealOnly>,
     /// What the license keeps you from doing, for ship checks.
     #[serde(skip)]
     pub(crate) limit: Option<Limit>,
@@ -72,7 +185,27 @@ pub(crate) enum Limit {
 #[derive(Debug, Serialize)]
 pub(crate) struct Credits {
     pub(crate) generated_at: String,
+    /// The engine the project is made with, where the request said.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub(crate) engine: Option<String>,
     pub(crate) packs: Vec<Entry>,
+    /// Packs whose license is, or probably is, for another engine than the project's.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub(crate) warnings: Vec<Notice>,
+    /// Worth knowing, but nothing known to be wrong.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub(crate) notes: Vec<Notice>,
+}
+
+impl Credits {
+    fn new(generated_at: String, packs: Vec<Entry>, engine: Option<&str>) -> Self {
+        let engine = engine.and_then(engine_name);
+        let (mut warnings, mut notes) = (Vec::new(), Vec::new());
+        for (warn, n) in packs.iter().filter_map(|e| unreal_notice(e, engine.as_deref())) {
+            if warn { &mut warnings } else { &mut notes }.push(n);
+        }
+        Self { generated_at, engine, packs, warnings, notes }
+    }
 }
 
 /// What's known about a license: its name, where its terms are, whether it asks for credit, and anything else.
@@ -151,6 +284,7 @@ struct Row {
     store_url: Option<String>,
     store_license: Option<String>,
     license_tier: Option<String>,
+    unreal_only: Option<UnrealOnly>,
 }
 
 fn credit(r: Row) -> Entry {
@@ -184,6 +318,9 @@ fn credit(r: Row) -> Entry {
         }
         s
     });
+    // Fab sells packs for Unreal Engine only under its Standard License too, so that alone doesn't answer it.
+    let fab = r.store.as_deref() == Some("Fab") && matches!(attribution, Attribution::No | Attribution::Unknown);
+    let fab = fab && lic.as_ref().is_none_or(|l| l.name != CC0);
     Entry {
         pack_id: r.id,
         pack: r.name,
@@ -196,19 +333,23 @@ fn credit(r: Row) -> Entry {
         credit_line,
         note: lic.as_ref().and_then(|l| l.note).map(str::to_owned),
         license_tier: r.license_tier,
+        unreal_only: r.unreal_only.or(fab.then_some(UnrealOnly::Unknown)),
         limit: lic.and_then(|l| l.limit),
     }
 }
 
-/// Credits for these packs, by name.
-pub(crate) fn for_packs(c: &Connection, ids: &BTreeSet<String>) -> Result<Credits> {
-    let mut stmt = c.prepare_cached(
-        "SELECT p.id, p.name, p.license, c.seller, c.store, c.store_url, c.store_license, c.license_tier
-         FROM packs p LEFT JOIN pack_context c ON c.pack_id = p.id WHERE p.id = ?1",
-    )?;
+/// Credits for these packs, by name, for a project made with `engine`.
+pub(crate) fn for_packs(c: &Connection, ids: &BTreeSet<String>, engine: Option<&str>) -> Result<Credits> {
+    let mut stmt = c.prepare_cached(&format!(
+        "SELECT p.id, p.name, p.license, c.seller, c.store, c.store_url, c.store_license, c.license_tier, c.unreal_only,
+                EXISTS (SELECT 1 FROM assets a JOIN asset_tags t ON t.asset_id = a.id AND t.tag = {UNREAL_ONLY_TAG}
+                         WHERE a.pack_id = p.id)
+         FROM packs p LEFT JOIN pack_context c ON c.pack_id = p.id WHERE p.id = ?1"
+    ))?;
     let mut packs = Vec::new();
     for id in ids {
         let row = stmt.query_row([id], |r| {
+            let said: Option<String> = r.get(8)?;
             Ok(Row {
                 id: r.get(0)?,
                 name: r.get(1)?,
@@ -218,6 +359,7 @@ pub(crate) fn for_packs(c: &Connection, ids: &BTreeSet<String>) -> Result<Credit
                 store_url: r.get(5)?,
                 store_license: r.get(6)?,
                 license_tier: r.get(7)?,
+                unreal_only: UnrealOnly::of(said.as_deref().and_then(UnrealOnly::parse), r.get(9)?),
             })
         });
         match row {
@@ -227,7 +369,7 @@ pub(crate) fn for_packs(c: &Connection, ids: &BTreeSet<String>) -> Result<Credit
         }
     }
     packs.sort_by_key(|p| p.pack.to_lowercase());
-    Ok(Credits { generated_at: db::now(), packs })
+    Ok(Credits::new(db::now(), packs, engine))
 }
 
 /// The packs these assets are in, and with `deps` the packs of what they need (a mesh's textures), as a zip of them
@@ -340,7 +482,7 @@ pub(crate) async fn pack_credits(
     let key = id.clone();
     let credits = db::call(&state.pool, move |c| {
         let Some(id) = pack_id(c, &key)? else { return Ok(None) };
-        Ok(Some(for_packs(c, &BTreeSet::from([id]))?))
+        Ok(Some(for_packs(c, &BTreeSet::from([id]), None)?))
     })
     .await?
     .ok_or_else(|| AppError::not_found(tr!("error-pack-not-found", id = id)))?;
@@ -356,7 +498,7 @@ pub(crate) async fn collection_credits(
     let key = id.clone();
     let credits = db::call(&state.pool, move |c| {
         let Some((_, packs)) = packs_of_collection(c, &key)? else { return Ok(None) };
-        Ok(Some(for_packs(c, &packs)?))
+        Ok(Some(for_packs(c, &packs, None)?))
     })
     .await?
     .ok_or_else(|| AppError::not_found(tr!("error-collection-not-found", id = id)))?;
@@ -376,7 +518,7 @@ pub(crate) async fn credits(
 pub(crate) async fn for_request(state: &AppState, req: CreditsRequest) -> ApiResult<Credits> {
     db::call(&state.pool, move |c| {
         Ok(match resolve(c, &req)? {
-            Ok(packs) => Ok(for_packs(c, &packs)?),
+            Ok(packs) => Ok(for_packs(c, &packs, req.engine.as_deref())?),
             Err(missing) => Err(missing),
         })
     })
@@ -424,6 +566,12 @@ pub(crate) fn markdown(credits: &Credits) -> String {
             p.seller.as_deref().map_or_default(cell)
         );
     }
+    if !credits.warnings.is_empty() {
+        md.push_str("\n## Licensed for another engine\n\n");
+        for w in &credits.warnings {
+            let _ = writeln!(md, "- {}", w.message);
+        }
+    }
     let lines: Vec<&Entry> = credits.packs.iter().filter(|p| p.credit_line.is_some()).collect();
     if !lines.is_empty() {
         md.push_str("\n## Credit lines\n\nThese licenses ask for credit. Put these lines where your project lists its credits.\n\n");
@@ -432,10 +580,13 @@ pub(crate) fn markdown(credits: &Credits) -> String {
         }
     }
     let notes: Vec<&Entry> = credits.packs.iter().filter(|p| p.note.is_some()).collect();
-    if !notes.is_empty() {
+    if !notes.is_empty() || !credits.notes.is_empty() {
         md.push_str("\n## Also\n\n");
         for p in notes {
             let _ = writeln!(md, "- {}: {}", p.pack, p.note.as_deref().unwrap_or_default());
+        }
+        for n in &credits.notes {
+            let _ = writeln!(md, "- {}", n.message);
         }
     }
     let unknown = credits.packs.iter().filter(|p| p.attribution == Attribution::Unknown).count();
@@ -468,6 +619,7 @@ mod tests {
             store_url: None,
             store_license: None,
             license_tier: None,
+            unreal_only: None,
         }
     }
 
@@ -510,8 +662,7 @@ mod tests {
         let unknown = credit(row("Mystery | Pack"));
         assert_eq!((unknown.attribution, unknown.license.as_deref()), (Attribution::Unknown, None));
 
-        let md =
-            markdown(&Credits { generated_at: "2026-11-12T10:00:00Z".into(), packs: vec![stand, rocks, nc, unknown] });
+        let md = markdown(&Credits::new("2026-11-12T10:00:00Z".into(), vec![stand, rocks, nc, unknown], None));
         assert!(md.starts_with("# Credits\n\nAssets from these packs, as Hoard knew them on 2026-11-12."));
         assert!(md.contains(
             "| Historic Miscellaneous Stand Wood Old 05 | Quixel | [Fab](https://www.fab.com/listings/abc) | \
@@ -529,5 +680,64 @@ mod tests {
             (other.attribution, other.license.as_deref()),
             (Attribution::Unknown, Some("Unity Asset Store EULA"))
         );
+    }
+
+    #[test]
+    fn warns_of_packs_for_unreal_only_in_other_engines() {
+        let pack = |name: &str, u| credit(Row { unreal_only: Some(u), ..row(name) });
+        let packs = || {
+            vec![
+                pack("City", UnrealOnly::Yes),
+                pack("Blades", UnrealOnly::Likely),
+                pack("Trucks", UnrealOnly::Unknown),
+                pack("Rocks", UnrealOnly::No),
+                credit(row("Mine")),
+            ]
+        };
+        let with = |engine| Credits::new("2026-11-12T10:00:00Z".into(), packs(), engine);
+        let codes = |n: &[Notice]| n.iter().map(|n| (n.pack_id.clone(), n.code)).collect::<Vec<_>>();
+        let (city, blades, trucks) = (
+            ("city".to_owned(), "unreal_only"),
+            ("blades".to_owned(), "unreal_only_likely"),
+            ("trucks".to_owned(), "unreal_only_unknown"),
+        );
+
+        let godot = with(Some("godot"));
+        assert_eq!(codes(&godot.warnings), [city.clone(), blades.clone()]);
+        assert_eq!(codes(&godot.notes), [trucks]);
+        let md = markdown(&godot);
+        let (warned, also) = md.split_once("## Licensed for another engine").unwrap().1.split_once("## Also").unwrap();
+        assert!(
+            warned
+                .contains("\"City\" is licensed for use with Unreal Engine only, and this project is made with Godot.")
+        );
+        assert!(warned.contains("\"Blades\" is probably") && !warned.contains("Trucks"), "{md}");
+        assert!(also.contains("Hoard doesn't know whether \"Trucks\""), "{md}");
+
+        for unreal in ["unreal", "Unreal Engine 5.4", "UE5", "ue-5.4", "UE", "UEFN"] {
+            let c = with(Some(unreal));
+            assert!(c.warnings.is_empty() && c.notes.is_empty(), "{unreal}");
+        }
+        for other in ["unity", "my own", "Bevy", "uengine"] {
+            assert_eq!(with(Some(other)).warnings.len(), 2, "{other}");
+        }
+        // Nobody said which engine: what's known of the license, and no warning.
+        for unsaid in [None, Some(" ")] {
+            let c = with(unsaid);
+            assert_eq!(c.warnings, []);
+            assert_eq!(codes(&c.notes), [city.clone(), blades.clone()]);
+        }
+    }
+
+    #[test]
+    fn a_fab_pack_nothing_was_read_about_may_be_for_unreal_only() {
+        let fab = |license: Option<&str>| {
+            let r = Row { store: Some("Fab".into()), store_license: license.map(str::to_owned), ..row("Pack") };
+            credit(r).unreal_only
+        };
+        assert_eq!(fab(None), Some(UnrealOnly::Unknown));
+        assert_eq!(fab(Some(FAB_STANDARD)), Some(UnrealOnly::Unknown));
+        assert_eq!((fab(Some(CC_BY_4)), fab(Some(CC0))), (None, None));
+        assert_eq!(credit(row("Pack")).unreal_only, None);
     }
 }

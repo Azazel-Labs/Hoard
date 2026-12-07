@@ -100,6 +100,7 @@ the first that finds something, so put the best place first. A field with many v
 | `origin` | many | where it was made or scanned, for the description |
 | `seller` | one | who made or sells it; beats the format's `seller` |
 | `license` | one | the license as the file writes it ("CC-BY-4.0"); one the credits know becomes the pack's |
+| `unreal_only` | one | whether the license is for Unreal Engine only: `yes`, `likely`, `no` or `unknown` (or true, false). [Credits](REFERENCE.md#credits) and ship checks warn about it, for files that also have the `unreal-only` tag (give it with `flags`) |
 | `url` | one | the store page; it must start with `http://` or `https://` |
 | `text` | one | the listing's description, plain or HTML; kept as the store page's text with `describes = "pack"` |
 | `size_min`, `size_max`, `size` | one | its size in words ("1 m to 2 m"), from a range or else `size` |

@@ -162,6 +162,7 @@ pub(crate) struct Fields {
     pub(crate) displacement: Sels,
     pub(crate) seller: Sels,
     pub(crate) license: Sels,
+    pub(crate) unreal_only: Sels,
     pub(crate) url: Sels,
     pub(crate) text: Sels,
     pub(crate) dims: Vec<Dims>,
@@ -309,6 +310,7 @@ impl Format {
             displacement: sels(&f.displacement, "fields.displacement")?,
             seller: sels(&f.seller, "fields.seller")?,
             license: sels(&f.license, "fields.license")?,
+            unreal_only: sels(&f.unreal_only, "fields.unreal_only")?,
             url: sels(&f.url, "fields.url")?,
             text: sels(&f.text, "fields.text")?,
             dims: f
@@ -432,6 +434,7 @@ struct FieldSpec {
     displacement: OneOrMany,
     seller: OneOrMany,
     license: OneOrMany,
+    unreal_only: OneOrMany,
     url: OneOrMany,
     text: OneOrMany,
     dims: Vec<DimsSpec>,

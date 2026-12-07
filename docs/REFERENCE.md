@@ -630,6 +630,7 @@ hoard sync        # downloads, verifies BLAKE3, writes hoard.lock; run again and
 ```toml
 server = "http://nas.local:4627"
 project = "My Game"             # what the server calls this project; the folder's name if not set
+engine = "bevy"                 # for hoard credits; Unreal, Unity and Godot projects are recognized without it
 out_dir = "assets/hoard"        # Godot: a folder under res://, Unity: Assets/Hoard, Bevy: assets/hoard
 layout = "category"             # category | pack | flat
 sidecars = true                 # <file>.hoard.json with tags, category, provenance for import scripts
@@ -996,11 +997,27 @@ when Hoard doesn't know a license, the file says how many packs to check by hand
   instead, `--json` for JSON, `--out CREDITS.md` to write a file).
 - **Agents:** the `get_credits` MCP tool.
 
+**Packs for Unreal Engine only.** Some packs on Fab, mostly Epic's own, may only be used with Unreal Engine, even under
+Fab's Standard License. JamFabSync's `fab.json` says whether a pack is one, and the credits of a project made with
+another engine say so:
+
+| `unrealEngineOnly` | The credits |
+|---|---|
+| `yes`, or `likely` (Epic's own, when its store page couldn't be read) | a warning, under "Licensed for another engine" |
+| `unknown`, or a Fab pack without a `fab.json` | a note, under "Also" |
+| `no` | nothing |
+
+`hoard credits` takes the engine from `--engine`, then `engine` in `hoard.toml`, then the files beside it (a `.uproject`,
+Unity's `ProjectSettings`, `project.godot`). Over the API and MCP it's `engine`, any name; the JSON has `warnings` and
+`notes`. Where nobody says which engine, as in a zip's `CREDITS.md`, a pack known or likely to be for Unreal Engine only
+gets a note. If you've found out yourself, put the `unreal-only` tag on the pack's files, or take it off them: the tag
+decides, file by file in a ship check.
+
 ### Ship check
 
 Hoard doesn't track your projects. Whatever builds them asks instead: send the BLAKE3 hashes of the files you ship
-(`b3sum`, or the `blake3` library) to `POST /api/check` (`{"hashes": [...]}`, up to 20,000; `?format=md` for
-Markdown) or the `check_files` MCP tool. A hash matches a file as Hoard keeps it, as it was uploaded before Hoard
+(`b3sum`, or the `blake3` library) to `POST /api/check` (`{"hashes": [...], "engine": "godot"}`, up to 20,000 hashes,
+with the engine the project is made with; `?format=md` for Markdown) or the `check_files` MCP tool. A hash matches a file as Hoard keeps it, as it was uploaded before Hoard
 converted it, or a format Hoard made from it. The answer lists each file Hoard knows with its asset, path and pack,
 the credits for those packs, the hashes Hoard doesn't know, and which files need a look before shipping:
 
@@ -1011,9 +1028,14 @@ the credits for those packs, the hashes Hoard doesn't know, and which files need
 | `share_alike` | CC BY-SA or GPL: what's made from it shares the license |
 | `keep_notice` | MIT, OFL, GPL: ship the license notice with it |
 | `fab_personal` | bought under Fab's Personal tier, which has a revenue cap |
+| `unreal_only`, `unreal_only_likely` | licensed for Unreal Engine only, or probably, and `engine` is another ([which packs](#credits)) |
 | `ai_generated`, `ai_edited` | the image says it was made or edited with generative AI; stores such as Steam ask you to disclose it |
 
 A file is clear when any pack it's in covers it: the same bytes in a CC0 pack and an unknown one are fine.
+
+A file can also have `notes`, which are worth knowing but don't make it need a look: `unreal_only_unknown` when Hoard
+doesn't know whether its license is for Unreal Engine only, and `unreal_only` or `unreal_only_likely` when no `engine` was
+given.
 
 ## MCP for agents
 

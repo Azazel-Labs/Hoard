@@ -8635,11 +8635,11 @@ translation = """
 # reference explorer-title
 Explorador de mallas"""
 
-[messages.news-fab-listings-body]
-source = "A pack downloaded with JamFabSync takes its name, seller, license, store page and tags from the Fab listing saved with it. Add its folder again after an update and it goes into the same pack."
-translation = "Un paquete descargado con JamFabSync toma su nombre, vendedor, licencia, página de la tienda y etiquetas de la ficha de Fab guardada con él. Agrega su carpeta otra vez después de una actualización y va al mismo paquete."
+[messages.news-fab-licenses-body]
+source = "A pack downloaded with JamFabSync takes its name, seller, license, store page and tags from the Fab listing saved with it. Add its folder again after an update and it goes into the same pack. In a project that isn’t made with Unreal, the “hoard credits” command warns about packs licensed for Unreal Engine only."
+translation = "Un paquete descargado con JamFabSync toma su nombre, vendedor, licencia, página de la tienda y etiquetas de la ficha de Fab guardada con él. Agrega su carpeta otra vez después de una actualización y va al mismo paquete. En un proyecto que no está hecho con Unreal, el comando “hoard credits” avisa de los paquetes con licencia solo para Unreal Engine."
 
-[messages.news-fab-listings-title]
+[messages.news-fab-licenses-title]
 source = "Fab packs that explain themselves"
 translation = "Paquetes de Fab que se explican solos"
 

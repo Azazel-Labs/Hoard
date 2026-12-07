@@ -8673,11 +8673,11 @@ translation = """
 # reference explorer-title
 Εξερευνητής πλεγμάτων"""
 
-[messages.news-fab-listings-body]
-source = "A pack downloaded with JamFabSync takes its name, seller, license, store page and tags from the Fab listing saved with it. Add its folder again after an update and it goes into the same pack."
-translation = "Ένα πακέτο που κατέβηκε με το JamFabSync παίρνει όνομα, πωλητή, άδεια, σελίδα καταστήματος και ετικέτες από την καταχώριση Fab που είναι αποθηκευμένη μαζί του. Προσθέστε ξανά τον φάκελό του μετά από ενημέρωση και θα μπει στο ίδιο πακέτο."
+[messages.news-fab-licenses-body]
+source = "A pack downloaded with JamFabSync takes its name, seller, license, store page and tags from the Fab listing saved with it. Add its folder again after an update and it goes into the same pack. In a project that isn’t made with Unreal, the “hoard credits” command warns about packs licensed for Unreal Engine only."
+translation = "Ένα πακέτο που κατέβηκε με το JamFabSync παίρνει όνομα, πωλητή, άδεια, σελίδα καταστήματος και ετικέτες από την καταχώριση Fab που είναι αποθηκευμένη μαζί του. Προσθέστε ξανά τον φάκελό του μετά από ενημέρωση και θα μπει στο ίδιο πακέτο. Σε έργο που δεν φτιάχνεται με Unreal, η εντολή «hoard credits» προειδοποιεί για πακέτα με άδεια μόνο για Unreal Engine."
 
-[messages.news-fab-listings-title]
+[messages.news-fab-licenses-title]
 source = "Fab packs that explain themselves"
 translation = "Πακέτα Fab που εξηγούνται μόνα τους"
 

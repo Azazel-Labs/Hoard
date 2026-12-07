@@ -807,4 +807,6 @@ export interface CreditsRequest {
   collections?: string[]
   ids?: string[]
   selections?: { ids?: string[]; query?: Record<string, unknown>; include_deps?: boolean }[]
+  /** What the project is made with, to be warned of packs licensed for Unreal Engine only. */
+  engine?: string
 }

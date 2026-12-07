@@ -35,6 +35,10 @@ pub struct CreditsRequest {
     /// Selections, as for a manifest.
     #[serde(default)]
     pub selections: Vec<ManifestRequest>,
+    /// The engine the project is made with (`unreal`, `unity`, `godot`, any name): packs licensed for Unreal Engine only
+    /// are warned about for any other.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub engine: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, schemars::JsonSchema)]

@@ -118,7 +118,8 @@ pub(super) async fn check_call(state: &AppState, args: &Value) -> Result<Value, 
     if hashes.len() > crate::check::MAX_HASHES {
         return Err(ToolError::Failed(format!("at most {} hashes at a time", crate::check::MAX_HASHES)));
     }
-    let result = db::call(&state.pool, move |c| crate::check::check(c, &hashes))
+    let engine = str_arg(args, "engine");
+    let result = db::call(&state.pool, move |c| crate::check::check(c, &hashes, engine.as_deref()))
         .await
         .map_err(|e| ToolError::Failed(format!("{e:#}")))?;
     if args.get("markdown").and_then(Value::as_bool) == Some(true) {
@@ -147,6 +148,7 @@ pub(super) async fn credits_call(state: &AppState, args: &Value) -> Result<Value
             .map(|q| hoard_core::ManifestRequest { query: Some(q), include_deps: true, ..Default::default() })
             .into_iter()
             .collect(),
+        engine: str_arg(args, "engine"),
     };
     let credits =
         crate::credits::for_request(state, req).await.map_err(|e| ToolError::Failed(format!("{:#}", e.err)))?;

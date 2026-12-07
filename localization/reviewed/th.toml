@@ -8425,11 +8425,11 @@ translation = """
 # reference explorer-title
 ตัวสำรวจเมช"""
 
-[messages.news-fab-listings-body]
-source = "A pack downloaded with JamFabSync takes its name, seller, license, store page and tags from the Fab listing saved with it. Add its folder again after an update and it goes into the same pack."
-translation = "แพ็กที่ดาวน์โหลดด้วย JamFabSync จะใช้ชื่อ ผู้ขาย สัญญาอนุญาต หน้าร้านค้า และแท็กจากรายการ Fab ที่บันทึกมาพร้อมกัน เพิ่มโฟลเดอร์เดิมอีกครั้งหลังอัปเดต แล้วไฟล์จะเข้าไปอยู่ในแพ็กเดิม"
+[messages.news-fab-licenses-body]
+source = "A pack downloaded with JamFabSync takes its name, seller, license, store page and tags from the Fab listing saved with it. Add its folder again after an update and it goes into the same pack. In a project that isn’t made with Unreal, the “hoard credits” command warns about packs licensed for Unreal Engine only."
+translation = "แพ็กที่ดาวน์โหลดด้วย JamFabSync จะใช้ชื่อ ผู้ขาย สัญญาอนุญาต หน้าร้านค้า และแท็กจากรายการ Fab ที่บันทึกมาพร้อมกัน เพิ่มโฟลเดอร์เดิมอีกครั้งหลังอัปเดต แล้วไฟล์จะเข้าไปอยู่ในแพ็กเดิม ในโปรเจกต์ที่ไม่ได้สร้างด้วย Unreal คำสั่ง “hoard credits” จะเตือนเกี่ยวกับแพ็กที่มีสัญญาอนุญาตให้ใช้กับ Unreal Engine เท่านั้น"
 
-[messages.news-fab-listings-title]
+[messages.news-fab-licenses-title]
 source = "Fab packs that explain themselves"
 translation = "แพ็ก Fab ที่อธิบายตัวเองได้"
 

@@ -21,6 +21,7 @@ type = "listingType"
 words = ["categories.name", "tags"]
 seller = "seller"
 license = "license.type"
+unreal_only = "license.unrealEngineOnly"
 url = "fabUrl"
 text = "description"
 

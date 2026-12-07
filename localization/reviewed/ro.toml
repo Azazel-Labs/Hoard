@@ -8762,11 +8762,11 @@ translation = """
 # reference explorer-title
 Explorator de mesh-uri"""
 
-[messages.news-fab-listings-body]
-source = "A pack downloaded with JamFabSync takes its name, seller, license, store page and tags from the Fab listing saved with it. Add its folder again after an update and it goes into the same pack."
-translation = "Un pachet descărcat cu JamFabSync își ia numele, vânzătorul, licența, pagina din magazin și etichetele din fișa Fab salvată împreună cu el. Adaugă-i din nou dosarul după o actualizare și ajunge în același pachet."
+[messages.news-fab-licenses-body]
+source = "A pack downloaded with JamFabSync takes its name, seller, license, store page and tags from the Fab listing saved with it. Add its folder again after an update and it goes into the same pack. In a project that isn’t made with Unreal, the “hoard credits” command warns about packs licensed for Unreal Engine only."
+translation = "Un pachet descărcat cu JamFabSync își ia numele, vânzătorul, licența, pagina din magazin și etichetele din fișa Fab salvată împreună cu el. Adaugă-i din nou dosarul după o actualizare și ajunge în același pachet. Într-un proiect care nu este făcut cu Unreal, comanda „hoard credits” avertizează despre pachetele licențiate doar pentru Unreal Engine."
 
-[messages.news-fab-listings-title]
+[messages.news-fab-licenses-title]
 source = "Fab packs that explain themselves"
 translation = "Pachete Fab care se explică singure"
 

@@ -57,7 +57,7 @@ pub(super) fn tool_list(may_change: bool) -> Value {
         {
             "name": "get_credits",
             "title": "Get credits",
-            "description": "Who made the packs a project uses, where each is sold, its license and whether the license asks for attribution (yes, no, or 'terms': keep the license notice with the files; 'unknown' where the license isn't known). Give any mix of packs, collections, asset ids and a search; everything is put together. `markdown` returns a ready CREDITS.md.",
+            "description": "Who made the packs a project uses, where each is sold, its license and whether the license asks for attribution (yes, no, or 'terms': keep the license notice with the files; 'unknown' where the license isn't known). Give any mix of packs, collections, asset ids and a search; everything is put together. Give the project's `engine` to be warned of packs licensed for Unreal Engine only (`warnings`; `notes` lists the ones it isn't known for). `markdown` returns a ready CREDITS.md.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -67,6 +67,7 @@ pub(super) fn tool_list(may_change: bool) -> Value {
                     "query": { "type": "string", "description": "Also credit the packs of what this search finds." },
                     "kind": { "type": "string", "description": "With `query`: only this kind." },
                     "tags": { "type": "array", "items": { "type": "string" }, "description": "With `query`: all must match." },
+                    "engine": { "type": "string", "description": "What the project is made with: unreal, unity, godot or any other name." },
                     "markdown": { "type": "boolean", "default": false, "description": "Return CREDITS.md text instead of JSON." }
                 }
             },
@@ -75,11 +76,12 @@ pub(super) fn tool_list(may_change: bool) -> Value {
         {
             "name": "check_files",
             "title": "Check files before shipping",
-            "description": "Given the BLAKE3 hashes of the files a project ships (b3sum), says which came from Hoard (the asset, its path and pack; a hash matches a file as Hoard keeps it, as it was uploaded before conversion, or a format Hoard made from it), the credits they need, and which files need a look first, with warnings: license_unknown, non_commercial, share_alike, keep_notice (ship the license notice), fab_personal (Fab's Personal tier), ai_generated / ai_edited (the image says so in its C2PA Content Credentials, IPTC metadata or generator settings). A file is ok when one pack it's in covers it. Hashes Hoard doesn't know are listed as not_found. `markdown` returns CREDITS.md with a ship-check section.",
+            "description": "Given the BLAKE3 hashes of the files a project ships (b3sum), says which came from Hoard (the asset, its path and pack; a hash matches a file as Hoard keeps it, as it was uploaded before conversion, or a format Hoard made from it), the credits they need, and which files need a look first, with warnings: license_unknown, non_commercial, share_alike, keep_notice (ship the license notice), fab_personal (Fab's Personal tier), unreal_only / unreal_only_likely (licensed for Unreal Engine only, when `engine` is another), ai_generated / ai_edited (the image says so in its C2PA Content Credentials, IPTC metadata or generator settings). A file is ok when one pack it's in covers it. `notes` are worth passing on but don't hold a file back: unreal_only_unknown (Hoard doesn't know whether it's for Unreal Engine only), or unreal_only when no `engine` was given. Hashes Hoard doesn't know are listed as not_found. `markdown` returns CREDITS.md with a ship-check section.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
                     "hashes": { "type": "array", "items": { "type": "string" }, "description": "BLAKE3 hashes, 64 hex digits each." },
+                    "engine": { "type": "string", "description": "What the project is made with: unreal, unity, godot or any other name. Give it whenever you know it." },
                     "markdown": { "type": "boolean", "default": false, "description": "Return CREDITS.md text with the ship check instead of JSON." }
                 },
                 "required": ["hashes"]

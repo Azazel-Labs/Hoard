@@ -1,6 +1,6 @@
 //! A ship check: given the BLAKE3 hashes of the files a project ships, which ones came from Hoard, what to credit,
 //! and which files need a look before shipping (an unknown or non-commercial license, share alike, an image that says
-//! it was made with AI). Hoard isn't told about projects: whatever builds them asks, with the hashes of what it ships
+//! it was made with AI, a license for Unreal Engine only in a project made with another). Hoard isn't told about projects: whatever builds them asks, with the hashes of what it ships
 //! (`b3sum`, or the `blake3` library).
 //!
 //! A hash matches a file Hoard keeps as it is, the original of a file Hoard converted on upload (an FBX's GLB), or a
@@ -18,7 +18,7 @@ use rusqlite::Connection;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
-use crate::credits::{Attribution, Credits, Entry, FormatQuery, Limit};
+use crate::credits::{Attribution, Credits, Entry, FormatQuery, Limit, Notice, UNREAL_ONLY_TAG};
 use crate::error::{ApiResult, AppError};
 use crate::i18n::tr;
 use crate::{AppState, db};
@@ -29,6 +29,10 @@ pub(crate) const MAX_HASHES: usize = 20_000;
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 pub(crate) struct CheckRequest {
     pub(crate) hashes: Vec<String>,
+    /// The engine the project is made with (`unreal`, `unity`, `godot`, any name): files licensed for Unreal Engine only
+    /// need a look in any other.
+    #[serde(default)]
+    pub(crate) engine: Option<String>,
 }
 
 /// How a hash matched an asset.
@@ -45,8 +49,8 @@ pub(crate) enum Match {
 
 #[derive(Debug, Clone, Serialize)]
 pub(crate) struct Warning {
-    /// `license_unknown`, `non_commercial`, `share_alike`, `keep_notice`, `fab_personal`, `ai_generated`,
-    /// `ai_edited`.
+    /// `license_unknown`, `non_commercial`, `share_alike`, `keep_notice`, `fab_personal`, `unreal_only`,
+    /// `unreal_only_likely`, `ai_generated`, `ai_edited`; a note's can be `unreal_only_unknown`.
     pub(crate) code: &'static str,
     pub(crate) message: String,
 }
@@ -64,6 +68,9 @@ pub(crate) struct Found {
     /// Whether its pack's license asks for credit (the line is in `credits`).
     pub(crate) attribution: Attribution,
     pub(crate) warnings: Vec<Warning>,
+    /// Worth knowing, but no reason to hold the file back.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub(crate) notes: Vec<Warning>,
 }
 
 #[derive(Debug, Serialize)]
@@ -83,6 +90,9 @@ pub(crate) struct Summary {
     pub(crate) need_a_look: usize,
     /// How many files have each warning.
     pub(crate) warnings: BTreeMap<&'static str, usize>,
+    /// How many files have each note.
+    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+    pub(crate) notes: BTreeMap<&'static str, usize>,
 }
 
 #[derive(Debug, Serialize)]
@@ -101,11 +111,11 @@ pub(crate) struct Check {
     pub(crate) credits: Credits,
 }
 
-/// An asset's name, path, kind, pack id, pack name and AI facts.
-type Info = (String, String, String, String, String, Option<String>);
+/// An asset's name, path, kind, pack id, pack name, AI facts and whether it's tagged as for Unreal Engine only.
+type Info = (String, String, String, String, String, Option<String>, bool);
 
-/// Check these hashes (any case, duplicates ignored).
-pub(crate) fn check(c: &Connection, hashes: &[String]) -> Result<Check> {
+/// Check these hashes (any case, duplicates ignored), for a project made with `engine`.
+pub(crate) fn check(c: &Connection, hashes: &[String], engine: Option<&str>) -> Result<Check> {
     let mut wanted = BTreeSet::new();
     let mut invalid = Vec::new();
     for h in hashes {
@@ -141,28 +151,31 @@ pub(crate) fn check(c: &Connection, hashes: &[String]) -> Result<Check> {
     matches.sort_by(|a, b| (&a.0, &a.1, a.2 as u8).cmp(&(&b.0, &b.1, b.2 as u8)));
     matches.dedup_by(|a, b| a.0 == b.0 && a.1 == b.1);
 
-    let mut info = c.prepare_cached(
-        "SELECT a.name, a.path, a.kind, a.pack_id, p.name, json_extract(a.meta, '$.ai')
-           FROM assets a JOIN packs p ON p.id = a.pack_id WHERE a.id = ?1",
-    )?;
+    let mut info = c.prepare_cached(&format!(
+        "SELECT a.name, a.path, a.kind, a.pack_id, p.name, json_extract(a.meta, '$.ai'),
+                EXISTS (SELECT 1 FROM asset_tags t WHERE t.asset_id = a.id AND t.tag = {UNREAL_ONLY_TAG})
+           FROM assets a JOIN packs p ON p.id = a.pack_id WHERE a.id = ?1"
+    ))?;
     let mut assets: Vec<(String, String, Match, Info)> = Vec::new();
     for (h, id, how) in matches {
-        let i: Info =
-            info.query_row([&id], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?, r.get(5)?)))?;
+        let i: Info = info
+            .query_row([&id], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?, r.get(5)?, r.get(6)?)))?;
         assets.push((h, id, how, i));
     }
     let packs: BTreeSet<String> = assets.iter().map(|a| a.3.3.clone()).collect();
-    let credits = crate::credits::for_packs(c, &packs)?;
+    let credits = crate::credits::for_packs(c, &packs, engine)?;
     let entries: BTreeMap<&str, &Entry> = credits.packs.iter().map(|e| (e.pack_id.as_str(), e)).collect();
 
     let mut files: BTreeMap<String, File> = BTreeMap::new();
-    for (hash, id, matched, (name, path, kind, pack_id, pack, ai)) in assets {
+    for (hash, id, matched, (name, path, kind, pack_id, pack, ai, for_unreal)) in assets {
         let entry = entries.get(pack_id.as_str()).copied();
         let mut warnings = entry.map_or_default(license_warnings);
+        warnings.extend(about(&credits.warnings, &pack_id, for_unreal));
         if let Some(w) = ai.as_deref().and_then(ai_warning) {
             warnings.push(w);
         }
         let found = Found {
+            notes: about(&credits.notes, &pack_id, for_unreal).collect(),
             id,
             name,
             path,
@@ -187,12 +200,27 @@ pub(crate) fn check(c: &Connection, hashes: &[String]) -> Result<Check> {
                 *summary.warnings.entry(code).or_default() += 1;
             }
         }
+        if !f.assets.iter().any(|a| a.warnings.is_empty() && a.notes.is_empty()) {
+            let codes: BTreeSet<&'static str> = f.assets.iter().flat_map(|a| a.notes.iter().map(|n| n.code)).collect();
+            for code in codes {
+                *summary.notes.entry(code).or_default() += 1;
+            }
+        }
     }
     let not_found: Vec<String> = wanted.iter().filter(|h| !files.contains_key(*h)).cloned().collect();
     summary.not_found = not_found.len();
     let mut files: Vec<File> = files.into_values().collect();
     files.sort_by_key(|f| f.ok);
     Ok(Check { ok: summary.need_a_look == 0, summary, files, not_found, invalid, credits })
+}
+
+/// What the credits say about a file of this pack. Its pack may be for Unreal Engine only because of other files: only
+/// those with the tag are (`for_unreal`).
+fn about(notices: &[Notice], pack_id: &str, for_unreal: bool) -> impl Iterator<Item = Warning> {
+    notices
+        .iter()
+        .filter(move |n| n.pack_id == pack_id && (for_unreal || n.code == "unreal_only_unknown"))
+        .map(|n| Warning { code: n.code, message: n.message.clone() })
 }
 
 fn license_warnings(e: &Entry) -> Vec<Warning> {
@@ -272,7 +300,7 @@ pub(crate) async fn check_handler(
     if req.hashes.len() > MAX_HASHES {
         return Err(AppError::bad_request(tr!("error-too-many-hashes", max = MAX_HASHES)));
     }
-    let result = db::call(&state.pool, move |c| check(c, &req.hashes)).await?;
+    let result = db::call(&state.pool, move |c| check(c, &req.hashes, req.engine.as_deref())).await?;
     Ok(if f.markdown() {
         ([(header::CONTENT_TYPE, "text/markdown; charset=utf-8")], markdown(&result)).into_response()
     } else {
@@ -346,7 +374,7 @@ mod tests {
     fn finds_files_credits_and_what_needs_a_look() {
         let (_dir, c) = library();
         let hashes = vec![h(1).to_uppercase(), h(2), h(3), h(5), h(9), "nope".into()];
-        let r = check(&c, &hashes).unwrap();
+        let r = check(&c, &hashes, None).unwrap();
         assert!(!r.ok);
         assert_eq!(r.invalid, vec!["nope".to_owned()]);
         assert_eq!(r.not_found, vec![h(9)]);
@@ -367,5 +395,55 @@ mod tests {
         assert_eq!(r.credits.packs.len(), 3);
         let md = markdown(&r);
         assert!(md.contains("## Ship check") && md.contains("`tree.png`"), "{md}");
+    }
+
+    #[test]
+    fn files_for_unreal_only_need_a_look_in_another_engine() {
+        let (_dir, c) = library();
+        c.execute_batch("UPDATE pack_context SET license_tier = NULL, store_license = 'Fab Standard License'").unwrap();
+        let says = |said: &str, tagged: bool| {
+            c.execute("UPDATE pack_context SET unreal_only = ?1", [said]).unwrap();
+            c.execute_batch(if tagged {
+                "INSERT OR IGNORE INTO asset_tags (asset_id, tag, source) VALUES ('a5', 'unreal-only', 'meta')"
+            } else {
+                "DELETE FROM asset_tags"
+            })
+            .unwrap();
+        };
+        let codes = |w: &[Warning]| w.iter().map(|w| w.code).collect::<Vec<_>>();
+        let ask = |engine| {
+            let r = check(&c, &[h(4)], engine).unwrap();
+            let a = &r.files[0].assets[0];
+            (r.ok, codes(&a.warnings), codes(&a.notes))
+        };
+        says("yes", true);
+        assert_eq!(ask(Some("godot")), (false, vec!["unreal_only"], vec![]));
+        assert_eq!(ask(Some("UE5")), (true, vec![], vec![]));
+        assert_eq!(ask(None), (true, vec![], vec!["unreal_only"]));
+        says("likely", true);
+        assert_eq!(ask(Some("unity")), (false, vec!["unreal_only_likely"], vec![]));
+        // Someone found out it isn't, and took the tag off.
+        says("likely", false);
+        assert_eq!(ask(Some("unity")), (true, vec![], vec![]));
+        // Not known: said, but the file is clear.
+        says("unknown", false);
+        assert_eq!(ask(Some("unity")), (true, vec![], vec!["unreal_only_unknown"]));
+        let r = check(&c, &[h(4)], Some("unity")).unwrap();
+        assert_eq!((r.summary.need_a_look, r.summary.notes["unreal_only_unknown"]), (0, 1));
+        let md = markdown(&r);
+        assert!(md.contains("Hoard doesn't know whether \"Paid Rocks\""), "{md}");
+        assert!(md.contains("Nothing from Hoard needs a look."), "{md}");
+        says("no", false);
+        assert_eq!(ask(Some("unity")), (true, vec![], vec![]));
+
+        // One file of a pack tagged by hand: the pack's other files are clear.
+        c.execute_batch("INSERT INTO asset_tags (asset_id, tag, source) VALUES ('a1', 'unreal-only', 'human')")
+            .unwrap();
+        let r = check(&c, &[h(1), h(3)], Some("unity")).unwrap();
+        let of = |id: &str| {
+            let a = r.files.iter().flat_map(|f| &f.assets).find(|a| a.id == id).unwrap();
+            codes(&a.warnings)
+        };
+        assert_eq!((of("a1"), of("a4")), (vec!["unreal_only"], vec!["ai_generated"]));
     }
 }

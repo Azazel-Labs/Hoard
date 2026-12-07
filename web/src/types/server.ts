@@ -506,6 +506,8 @@ export interface StoreFileRead {
   source: string
   seller: string | null
   license: string | null
+  /** Whether its license is for Unreal Engine only, where the file answers that. */
+  unreal_only: 'yes' | 'likely' | 'no' | 'unknown' | null
   url: string | null
   /** The listing's description, as plain text. */
   text: string | null

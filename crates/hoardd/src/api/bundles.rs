@@ -220,7 +220,7 @@ async fn zip_assets(state: &AppState, ids: Vec<String>, opts: ZipOptions, name: 
                 by_pack.entry(pack).or_default().push(id);
             }
         }
-        let credits = crate::credits::markdown(&crate::credits::for_packs(c, &pack_ids)?);
+        let credits = crate::credits::markdown(&crate::credits::for_packs(c, &pack_ids, None)?);
         let groups = by_pack
             .into_iter()
             .map(|(pack, ids)| {
@@ -310,7 +310,7 @@ async fn glb_bundle(state: &AppState, ids: Vec<String>) -> ApiResult<Response> {
             packs.insert(pack);
             items.push(GlbItem { id, file, hash, size: u64::try_from(size).unwrap_or(0), glb });
         }
-        let credits = crate::credits::markdown(&crate::credits::for_packs(c, &packs)?);
+        let credits = crate::credits::markdown(&crate::credits::for_packs(c, &packs, None)?);
         Ok((items, credits))
     })
     .await?;
@@ -452,7 +452,7 @@ pub(super) async fn pack_bundle(State(state): State<AppState>, Path(id): Path<St
         let Some(pack) = db::get_pack(c, &id2)? else { return Ok(None) };
         let mut stmt = c.prepare("SELECT id FROM assets WHERE pack_id = ?1 ORDER BY path")?;
         let ids: Vec<String> = stmt.query_map([&id2], |r| r.get(0))?.collect::<rusqlite::Result<_>>()?;
-        let credits = crate::credits::markdown(&crate::credits::for_packs(c, &BTreeSet::from([pack.id]))?);
+        let credits = crate::credits::markdown(&crate::credits::for_packs(c, &BTreeSet::from([pack.id]), None)?);
         let mut files = db::bundle_files(c, &ids)?;
         crate::naming::apply(c, &names.texture_names, &mut files)?;
         Ok(Some((pack.name, files, credits)))

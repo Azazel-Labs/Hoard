@@ -6,12 +6,13 @@
 // All need the hoard CLI built (`cargo build -p hoard`, or HOARD_CLI).
 import { createHash } from 'node:crypto'
 import { spawnSync, type SpawnSyncReturns } from 'node:child_process'
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { basename, dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { APIRequestContext } from '@playwright/test'
 import { assetsOf, uploadPack, waitReady } from './support/api'
+import { hoardCli } from './support/cli'
 import { checker, crate, sound } from './support/files'
 import { expect, test, unique } from './support/test'
 
@@ -27,17 +28,6 @@ interface Outcome {
   thumbnails: number
   /** Unreal: the assets it imported. */
   imported?: string[]
-}
-
-/** HOARD_CLI, the hoard CLI beside HOARD_BIN, or the newest one built in the usual places. */
-function hoardCli(): string | undefined {
-  if (process.env.HOARD_CLI) return process.env.HOARD_CLI
-  const exe = process.platform === 'win32' ? 'hoard.exe' : 'hoard'
-  const dirs = [...(process.env.HOARD_BIN ? [dirname(resolve(process.env.HOARD_BIN))] : []), ...['target/debug', 'target/agent/debug', 'target/release'].map((d) => join(repo, d))]
-  return dirs
-    .map((d) => join(d, exe))
-    .filter((p) => existsSync(p))
-    .sort((a, b) => statSync(b).mtimeMs - statSync(a).mtimeMs)[0]
 }
 
 function outcome(out: SpawnSyncReturns<string>, engine: string): Outcome {

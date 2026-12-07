@@ -1,5 +1,9 @@
-import { readFileSync } from 'node:fs'
+import { spawnSync } from 'node:child_process'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { MEGASCANS, ZIPPED } from './support/seed'
+import { hoardCli } from './support/cli'
 import { checker, withText } from './support/files'
 import { type Asset, assetsOf, uploadPack, waitReady } from './support/api'
 import { expect, test } from './support/test'
@@ -85,6 +89,63 @@ test.describe("what a pack's own files say", () => {
     expect(md).toContain('## Ship check')
     expect(md).toContain('Stable Diffusion')
     await api.delete(`/api/packs/${pack.id}`)
+  })
+
+  // The real `hoard credits`, in a Godot project and an Unreal one.
+  test('credits warn of packs for Unreal Engine only in a project made with another engine', async ({ api, baseURL }) => {
+    const cli = hoardCli()
+    test.skip(!cli, 'needs the hoard CLI: cargo build -p hoard')
+    const listing = JSON.parse(readFileSync('../crates/hoardd/formats/samples/fab/fab.json', 'utf8')) as { title: string; fabId: string; license: Record<string, unknown> }
+    const says = { yes: 'E2E City', likely: 'E2E Blades', unknown: 'E2E Trucks', no: 'E2E Rocks' }
+    const packs: string[] = []
+    const dir = mkdtempSync(join(tmpdir(), 'hoard-credits-'))
+    try {
+      for (const [i, [answer, title]] of Object.entries(says).entries()) {
+        const json = { ...listing, title, fabId: `${i}`.repeat(32), license: { ...listing.license, unrealEngineOnly: answer } }
+        const pack = await uploadPack(api, title, [
+          { relpath: 'fab.json', data: Buffer.from(JSON.stringify(json)) },
+          { relpath: `Tile${i}.png`, data: checker(32, [40 * i, 90, 30], [240, 240, 10 * i]) },
+        ])
+        packs.push(pack.id)
+      }
+      await waitReady(api, packs)
+
+      const { token } = (await (await api.post('/api/admin/tokens', { data: { name: 'credits', role: 'view' } })).json()) as { token: string }
+      const credits = (project: string, ...more: string[]) => {
+        const folder = join(dir, project.replace('.', '-'))
+        mkdirSync(folder, { recursive: true })
+        writeFileSync(join(folder, project), '')
+        const args = ['--server', baseURL!, 'credits', '--config', join(folder, 'hoard.toml'), ...packs.flatMap((p) => ['--pack', p]), ...more]
+        const run = spawnSync(cli!, args, { env: { ...process.env, HOARD_TOKEN: token }, encoding: 'utf8' })
+        expect(run.status, run.stderr).toBe(0)
+        return run
+      }
+      const md = credits('project.godot').stdout
+      const [warned, also] = md.split('## Licensed for another engine')[1]!.split('## Also')
+      expect(warned).toContain('"E2E City" is licensed for use with Unreal Engine only, and this project is made with Godot.')
+      expect(warned).toContain('"E2E Blades" is probably licensed')
+      expect(warned).not.toContain('E2E Trucks')
+      expect(also).toContain('Hoard doesn\'t know whether "E2E Trucks"')
+      expect(also).not.toContain('E2E Rocks')
+      expect(credits('Game.uproject').stdout).not.toMatch(/Unreal Engine only/)
+
+      // Written to a file, it says what's in there to see to.
+      const out = join(dir, 'CREDITS.md')
+      const lines = credits('project.godot', '--out', out).stderr.trim().split(/\r?\n/)
+      expect(lines.map((l) => l.split(':')[0])).toEqual(['warning', 'warning', 'note'])
+      expect(readFileSync(out, 'utf8')).toContain('## Licensed for another engine')
+
+      const tile = async (n: number) => {
+        const id = (await assetsOf(api, packs[n]!)).find((a) => a.name.startsWith('Tile'))!.id
+        return ((await (await api.get(`/api/assets/${id}`)).json()) as { hash: string }).hash
+      }
+      const hashes = await Promise.all([0, 1, 2, 3].map(tile))
+      const check = (await (await api.post('/api/check', { data: { hashes, engine: 'unity' } })).json()) as { summary: object }
+      expect(check.summary).toMatchObject({ need_a_look: 2, warnings: { unreal_only: 1, unreal_only_likely: 1 }, notes: { unreal_only_unknown: 1 } })
+    } finally {
+      rmSync(dir, { recursive: true, force: true })
+      for (const p of packs) await api.delete(`/api/packs/${p}`)
+    }
   })
 
   test("Read the pack's files again asks the server to", async ({ page }) => {

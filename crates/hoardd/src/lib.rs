@@ -61,6 +61,7 @@ mod ingest;
 mod instruments;
 mod issues;
 mod jobs;
+mod leftovers;
 mod links;
 mod llm;
 mod local_llm;
@@ -246,7 +247,6 @@ pub async fn run(cfg: Config) -> Result<()> {
     let blobs = BlobStore::open(&cfg, pool.clone(), effective.s3.clone())?;
     let requeued = db::requeue_stale_jobs(&*pool.get()?)?;
     db::settle_packs(&*pool.get()?, None, None)?;
-    maintenance::mark_interrupted(&*pool.get()?)?;
     analyze::set_render_enabled(effective.render, effective.llm_vision && effective.llm_enabled());
     analyze::set_thumbs(effective.thumb_quality, effective.thumb_size);
     music::configure(effective.soundfont.clone());
@@ -279,6 +279,7 @@ pub async fn run(cfg: Config) -> Result<()> {
         near_copies: nearcopies::Cache::default(),
         skeletons: animations::Skeletons::default(),
     });
+    leftovers::put_right(&state).await?;
     achievements::start(&state).await;
     tokio::spawn(signin::recheck_loop(Arc::clone(&state)));
     tokio::spawn(auth::sweep_loop(Arc::clone(&state)));

@@ -42,7 +42,11 @@ async fn work(state: &crate::AppState, tool: Tool, generation: u64) -> Result<()
                 let activity =
                     crate::activity::start("unreal", format!("Exporting with Unreal Editor {}", tool.version), None);
                 if let Err(error) = hoard::unreal_worker::run(&client, &args).await {
-                    tracing::warn!(server_issue = true, %error, "Unreal exports will retry");
+                    // An editor that ran out of room waits for it with everything else; it isn't the pack's fault.
+                    if let Some(short) = crate::pause::ran_out(&error) {
+                        crate::pause::pause(short, format!("{error:#}"));
+                    }
+                    tracing::warn!(server_issue = true, error = %format!("{error:#}"), "Unreal exports will retry");
                 }
                 drop(activity);
             }

@@ -65,7 +65,22 @@ pub(crate) fn resume() {
 
 /// What an error says ran out, if it says the disk or memory did.
 pub(crate) fn ran_out(error: &anyhow::Error) -> Option<Short> {
-    // Errors that come through as text (the library's store, another program) say it in the system's words.
+    for cause in error.chain() {
+        if let Some(io) = cause.downcast_ref::<std::io::Error>() {
+            match io.kind() {
+                std::io::ErrorKind::StorageFull | std::io::ErrorKind::QuotaExceeded => return Some(Short::Disk),
+                std::io::ErrorKind::OutOfMemory => return Some(Short::Memory),
+                _ => {}
+            }
+        }
+    }
+    said_ran_out(&format!("{error:#}"))
+}
+
+/// What a message says ran out, if it says the disk or memory did: for errors kept as text, such as a failed job's.
+pub(crate) fn said_ran_out(message: &str) -> Option<Short> {
+    // Errors that come through as text (the library's store, another program, Unreal Editor's output) say it in the
+    // system's words.
     const DISK: &[&str] = &[
         "no space left on device",
         "os error 28)",
@@ -80,16 +95,7 @@ pub(crate) fn ran_out(error: &anyhow::Error) -> Option<Short> {
         "not enough memory resources",
         "not enough memory",
     ];
-    for cause in error.chain() {
-        if let Some(io) = cause.downcast_ref::<std::io::Error>() {
-            match io.kind() {
-                std::io::ErrorKind::StorageFull | std::io::ErrorKind::QuotaExceeded => return Some(Short::Disk),
-                std::io::ErrorKind::OutOfMemory => return Some(Short::Memory),
-                _ => {}
-            }
-        }
-    }
-    let text = format!("{error:#}").to_ascii_lowercase();
+    let text = message.to_ascii_lowercase();
     if DISK.iter().any(|s| text.contains(s)) {
         Some(Short::Disk)
     } else if MEMORY.iter().any(|s| text.contains(s)) {

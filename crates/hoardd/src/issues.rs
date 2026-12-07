@@ -564,6 +564,8 @@ enum Redo {
     Retag(String),
     Queue(&'static str, String),
     Convert(String),
+    /// Convert a pack's Unreal packages again.
+    Unreal(String),
 }
 
 /// What retrying a recorded issue does, if anything.
@@ -643,35 +645,7 @@ pub(crate) async fn retry(State(state): State<AppState>, Json(chosen): Json<Pick
                 todo.push(r);
             }
         }
-        let now = db::now();
-        for r in &todo {
-            match r {
-                Redo::Job(id) => {
-                    c.prepare_cached(
-                        "UPDATE jobs SET status = 'queued', attempts = 0, error = NULL, run_after = ?2, updated_at = ?2
-                         WHERE id = ?1 AND status = 'failed'",
-                    )?
-                    .execute(params![id, now])?;
-                }
-                Redo::Scan(loc) => crate::scan::enqueue(c, &st, *loc, true)?,
-                Redo::Retag(pack) => {
-                    if !db::job_pending(c, jobs::RETAG, Some(pack), None)? {
-                        db::set_pack_status(c, pack, hoard_core::PackStatus::Ingesting, None)?;
-                        db::enqueue(c, jobs::RETAG, Some(pack), &json!({ "then_llm": false }))?;
-                    }
-                }
-                Redo::Queue(kind, pack) => {
-                    if !db::job_pending(c, kind, Some(pack), None)? {
-                        db::enqueue(c, kind, Some(pack), &json!({}))?;
-                    }
-                }
-                Redo::Convert(pack) => crate::convert::maybe_enqueue(&st, c, pack)?,
-            }
-        }
-        let forget: HashSet<String> = forget.into_iter().collect();
-        for i in &forget {
-            c.prepare_cached("DELETE FROM issues WHERE id = ?1")?.execute([i])?;
-        }
+        redo(c, &st, &todo, &forget)?;
         Ok(todo.len())
     })
     .await?;
@@ -682,6 +656,138 @@ pub(crate) async fn retry(State(state): State<AppState>, Json(chosen): Json<Pick
     Ok(Json(json!({ "started": n })))
 }
 
+/// Do what retrying calls for, and forget the recorded issues it answers.
+fn redo(c: &Connection, st: &AppState, todo: &[Redo], forget: &[String]) -> Result<()> {
+    let now = db::now();
+    for r in todo {
+        match r {
+            Redo::Job(id) => {
+                c.prepare_cached(
+                    "UPDATE jobs SET status = 'queued', attempts = 0, error = NULL, run_after = ?2, updated_at = ?2
+                     WHERE id = ?1 AND status = 'failed'",
+                )?
+                .execute(params![id, now])?;
+            }
+            Redo::Scan(loc) => crate::scan::enqueue(c, st, *loc, true)?,
+            Redo::Retag(pack) => {
+                if !db::job_pending(c, jobs::RETAG, Some(pack), None)? {
+                    db::set_pack_status(c, pack, hoard_core::PackStatus::Ingesting, None)?;
+                    db::enqueue(c, jobs::RETAG, Some(pack), &json!({ "then_llm": false }))?;
+                }
+            }
+            Redo::Queue(kind, pack) => {
+                if !db::job_pending(c, kind, Some(pack), None)? {
+                    db::enqueue(c, kind, Some(pack), &json!({}))?;
+                }
+            }
+            Redo::Convert(pack) => crate::convert::maybe_enqueue(st, c, pack)?,
+            Redo::Unreal(pack) => {
+                if !db::job_pending(c, jobs::UNREAL, Some(pack), None)? {
+                    crate::extract::enqueue_with(st, c, pack, None)?;
+                }
+            }
+        }
+    }
+    let forget: HashSet<&String> = forget.iter().collect();
+    for i in forget {
+        c.prepare_cached("DELETE FROM issues WHERE id = ?1")?.execute([i])?;
+    }
+    Ok(())
+}
+
+/// Run again what failed only because the disk or memory ran out, as the issues page would: work like that waits for
+/// room now, but failed outright before. Called when the server starts; returns how much it started again.
+pub(crate) fn retry_what_ran_out(c: &Connection, st: &AppState) -> Result<usize> {
+    let (todo, forget) = what_ran_out(c, &st.cfg.staging_dir())?;
+    redo(c, st, &todo, &forget)?;
+    Ok(todo.len())
+}
+
+/// What [`retry_what_ran_out`] does again, and the recorded issues that answers. A failed pack it starts again is
+/// marked busy here.
+fn what_ran_out(c: &Connection, staging: &std::path::Path) -> Result<(Vec<Redo>, Vec<String>)> {
+    let ran_out = |message: &str| crate::pause::said_ran_out(message).is_some();
+    let mut todo: Vec<Redo> = Vec::new();
+    let mut add = |r: Redo| {
+        if !todo.contains(&r) {
+            todo.push(r);
+        }
+    };
+
+    // Failed jobs. A failed import or re-analysis failed its pack too; the pack is busy again once it's queued.
+    let failed: Vec<(i64, String, Option<String>, String, String)> = c
+        .prepare("SELECT id, kind, pack_id, error, payload FROM jobs WHERE status = 'failed' AND error IS NOT NULL")?
+        .query_map([], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?)))?
+        .collect::<rusqlite::Result<_>>()?;
+    for (id, kind, pack, error, payload) in failed {
+        if !ran_out(&error) {
+            continue;
+        }
+        if kind == jobs::INGEST
+            && let Some(pack) = &pack
+            && crate::locations::watched_root(c, pack)?.is_none()
+        {
+            // An upload's files wait in staging until its import is done; with them gone there's nothing to read.
+            let from = serde_json::from_str::<Value>(&payload).ok().and_then(|p| p["from"].as_str().map(str::to_owned));
+            if !staging.join(from.as_deref().unwrap_or(pack)).is_dir() {
+                continue;
+            }
+        }
+        if (kind == jobs::INGEST || kind == jobs::RETAG)
+            && let Some(pack) = &pack
+            && db::get_pack(c, pack)?.is_some_and(|p| p.status == hoard_core::PackStatus::Failed)
+        {
+            db::set_pack_status(c, pack, hoard_core::PackStatus::Ingesting, None)?;
+        }
+        add(Redo::Job(id));
+    }
+
+    // Files that couldn't be read or drawn: their pack is read again.
+    let unreadable: Vec<(String, String)> = c
+        .prepare(
+            "SELECT pack_id, COALESCE(json_extract(meta, '$.analysis_error'), json_extract(meta, '$.thumb_error'))
+               FROM assets
+              WHERE json_extract(meta, '$.analysis_error') IS NOT NULL OR json_extract(meta, '$.thumb_error') IS NOT NULL",
+        )?
+        .query_map([], |r| Ok((r.get(0)?, r.get(1)?)))?
+        .collect::<rusqlite::Result<_>>()?;
+    for (pack, error) in unreadable {
+        if ran_out(&error) {
+            add(Redo::Retag(pack));
+        }
+    }
+
+    // Unreal packages that failed to convert: the pack's conversion runs again.
+    let conversions: Vec<(String, String)> = c
+        .prepare(
+            "SELECT a.pack_id, u.reason FROM unreal_status u JOIN assets a ON a.id = u.asset_id
+              WHERE u.status = 'failed' AND u.reason IS NOT NULL",
+        )?
+        .query_map([], |r| Ok((r.get(0)?, r.get(1)?)))?
+        .collect::<rusqlite::Result<_>>()?;
+    for (pack, reason) in conversions {
+        if ran_out(&reason) {
+            add(Redo::Unreal(pack));
+        }
+    }
+
+    // Recorded issues, as retrying them would.
+    let recorded: Vec<(String, String)> = c
+        .prepare("SELECT CAST(id AS TEXT), COALESCE(message, '') FROM issues")?
+        .query_map([], |r| Ok((r.get(0)?, r.get(1)?)))?
+        .collect::<rusqlite::Result<_>>()?;
+    let mut forget = Vec::new();
+    for (id, message) in recorded {
+        if ran_out(&message)
+            && let Some(r) = redo_recorded(c, &id)?
+        {
+            forget.push(id);
+            add(r);
+        }
+    }
+    Ok((todo, forget))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -690,6 +796,55 @@ mod tests {
         let dir = tempfile::tempdir().unwrap();
         let pool = db::open(&dir.path().join("hoard.db"), dir.path()).unwrap();
         (dir, pool)
+    }
+
+    #[test]
+    fn what_ran_out_of_room_is_done_again_and_nothing_else() {
+        let (dir, pool) = pool();
+        let c = pool.get().unwrap();
+        let now = db::now();
+        for (id, status) in [("p1", "failed"), ("p2", "failed"), ("p3", "ready")] {
+            c.execute(
+                "INSERT INTO packs (id, name, status, error, created_at) VALUES (?1, ?1, ?2, 'x', ?3)",
+                params![id, status, now],
+            )
+            .unwrap();
+        }
+        let staging = dir.path().join("staging");
+        std::fs::create_dir_all(staging.join("p1")).unwrap();
+        let job = |kind: &str, pack: &str, error: &str| {
+            db::enqueue(&c, kind, Some(pack), &json!({})).unwrap();
+            let id = c.last_insert_rowid();
+            c.execute("UPDATE jobs SET status = 'failed', error = ?2 WHERE id = ?1", params![id, error]).unwrap();
+            id
+        };
+        let full = job(jobs::INGEST, "p1", "write: No space left on device (os error 28)");
+        // Its upload's files are gone: nothing to import again.
+        let gone = job(jobs::INGEST, "p2", "No space left on device (os error 28)");
+        let broken = job(jobs::REFORMAT, "p3", "not a PNG");
+        let memory = job(jobs::REFORMAT, "p3", "memory allocation of 1 bytes failed: Cannot allocate memory");
+        c.execute_batch(
+            "INSERT INTO blobs (hash, size, created_at, status) VALUES ('h', 1, 'x', 'ok');
+             INSERT INTO assets (id, pack_id, blob_hash, path, name, ext, kind, created_at, updated_at) VALUES
+               ('a1', 'p3', 'h', 'A.uasset', 'A', 'uasset', 'other', 'x', 'x'),
+               ('a2', 'p3', 'h', 'B.uasset', 'B', 'uasset', 'other', 'x', 'x');
+             INSERT INTO unreal_status (asset_id, status, reason, updated_at) VALUES
+               ('a1', 'failed', 'Ran out of memory allocating 512 bytes', 'x'),
+               ('a2', 'failed', 'no editor', 'x');",
+        )
+        .unwrap();
+
+        let (todo, forget) = what_ran_out(&c, &staging).unwrap();
+        assert_eq!(forget, Vec::<String>::new());
+        assert!(todo.contains(&Redo::Job(full)));
+        assert!(todo.contains(&Redo::Job(memory)));
+        assert!(todo.contains(&Redo::Unreal("p3".into())));
+        assert!(!todo.contains(&Redo::Job(gone)));
+        assert!(!todo.contains(&Redo::Job(broken)));
+        let status =
+            |p: &str| c.query_row("SELECT status FROM packs WHERE id = ?1", [p], |r| r.get::<_, String>(0)).unwrap();
+        assert_eq!(status("p1"), "ingesting");
+        assert_eq!(status("p2"), "failed");
     }
 
     #[test]

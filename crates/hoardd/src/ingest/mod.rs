@@ -547,8 +547,9 @@ pub(crate) fn retag_pack(state: &AppState, rt: &Handle, pack_id: &str, only: Opt
         .collect::<rusqlite::Result<_>>()?
     };
     let todo: Vec<&Row> = rows.iter().filter(|r| only.is_none_or(|o| o.contains(&r.id))).collect();
-    let work = state.cfg.tmp_dir().join(format!("retag-{pack_id}"));
-    fs::create_dir_all(&work)?;
+    // Removed however this ends: an error partway left every file fetched for it behind.
+    let scratch = state.cfg.scratch(&format!("retag-{pack_id}-"))?;
+    let work = scratch.path().to_owned();
     conn.execute(
         "UPDATE packs SET files_total = ?2, files_done = 0 WHERE id = ?1",
         params![pack_id, todo.len() as i64],
@@ -675,7 +676,7 @@ pub(crate) fn retag_pack(state: &AppState, rt: &Handle, pack_id: &str, only: Opt
     tx.commit()?;
     links::link_pack(&conn, pack_id, &refs)?;
     links::assign_families(&conn, pack_id)?;
-    fs::remove_dir_all(&work).ok();
+    drop(scratch);
     convert::thumbs_from_conversions(state, rt, pack_id)?;
     crate::animations::rigs_from_conversions(state, rt, pack_id)?;
     // Materials first: they say which characters are dressed, and so which its animations are drawn on.

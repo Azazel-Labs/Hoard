@@ -16,6 +16,8 @@ hoard-core = { path = "crates/hoard-core" }
 hoard-render = { path = "crates/hoard-render" }
 hoard-unreal = { path = "crates/hoard-unreal" }
 anyhow = "1"
+# The servers' allocator: it hands freed memory back to the system, where glibc's kept it for good.
+mimalloc = "0.1.52"
 blake3 = "1.8"
 clap = { version = "4.6", features = ["derive", "env"] }
 serde = { version = "1", features = ["derive"] }

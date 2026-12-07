@@ -244,8 +244,8 @@ pub(crate) fn thumbs_from_conversions(state: &AppState, rt: &tokio::runtime::Han
 }
 
 async fn convert_one(state: &AppState, blender: &crate::blender::Tool, t: &Todo) -> Result<()> {
-    let work = state.cfg.tmp_dir().join(format!("convert-{}", t.id));
-    tokio::fs::create_dir_all(&work).await?;
+    let scratch = state.cfg.scratch(&format!("convert-{}-", t.id))?;
+    let work = scratch.path().to_owned();
     let result = async {
         // Recreate the files' original layout so relative texture paths resolve inside Blender.
         for f in &t.deps {
@@ -267,6 +267,8 @@ async fn convert_one(state: &AppState, blender: &crate::blender::Tool, t: &Todo)
             .arg("--")
             .arg(&src)
             .arg(&out)
+            // What it prints as it goes isn't read; only what it says went wrong is.
+            .stdout(std::process::Stdio::null())
             .kill_on_drop(true);
         let version = &blender.version;
         let output = tokio::time::timeout(TIMEOUT, cmd.output())
@@ -323,7 +325,7 @@ async fn convert_one(state: &AppState, blender: &crate::blender::Tool, t: &Todo)
         .await
     }
     .await;
-    tokio::fs::remove_dir_all(&work).await.ok();
+    drop(scratch);
     result
 }
 

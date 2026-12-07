@@ -24,7 +24,7 @@ use anyhow::{Context, Result};
 use axum::Router;
 use axum::body::Body;
 use axum::http::{HeaderValue, Request, Response, StatusCode, header};
-use hyper_util::rt::{TokioExecutor, TokioIo};
+use hyper_util::rt::{TokioExecutor, TokioIo, TokioTimer};
 use hyper_util::server::graceful::{GracefulShutdown, Watcher};
 use tokio::io::{AsyncRead, AsyncWrite};
 use tokio::net::TcpStream;
@@ -45,6 +45,11 @@ pub(crate) struct ConnectionTransport {
 const FIRST_BYTE: Duration = Duration::from_secs(30);
 #[cfg(feature = "https")]
 const HANDSHAKE: Duration = Duration::from_secs(15);
+/// A connection quiet this long is asked whether the other end is still there (TCP keepalive, and an HTTP/2 ping),
+/// and closed if nothing answers. A laptop shut or a phone gone off the network never says goodbye: without asking,
+/// its connection, and a download it was in the middle of, stayed open for as long as the server ran.
+const QUIET: Duration = Duration::from_secs(60);
+const ANSWER: Duration = Duration::from_secs(20);
 
 pub(crate) async fn serve(cfg: &Config, app: Router) -> Result<()> {
     let addr = cfg.listen;
@@ -84,6 +89,8 @@ pub(crate) async fn serve(cfg: &Config, app: Router) -> Result<()> {
 /// One TCP connection: TLS or plain, by its first byte.
 async fn connection(stream: TcpStream, remote: SocketAddr, app: Router, watcher: Watcher) {
     stream.set_nodelay(true).ok();
+    let keepalive = socket2::TcpKeepalive::new().with_time(QUIET).with_interval(ANSWER);
+    socket2::SockRef::from(&stream).set_tcp_keepalive(&keepalive).ok();
     let mut first = [0u8; 1];
     let tls = match tokio::time::timeout(FIRST_BYTE, stream.peek(&mut first)).await {
         Ok(Ok(1)) => first[0] == 0x16,
@@ -122,7 +129,10 @@ where
         let app = app.clone();
         async move { Ok::<_, Infallible>(handle(app, req.map(Body::new), remote, secure).await) }
     });
-    let builder = hyper_util::server::conn::auto::Builder::new(TokioExecutor::new());
+    let mut builder = hyper_util::server::conn::auto::Builder::new(TokioExecutor::new());
+    // With a timer, a request's headers must arrive within hyper's 30 seconds; without one there was no limit.
+    builder.http1().timer(TokioTimer::new());
+    builder.http2().timer(TokioTimer::new()).keep_alive_interval(Some(QUIET)).keep_alive_timeout(ANSWER);
     if let Err(e) = watcher.watch(builder.serve_connection_with_upgrades(io, service)).await {
         tracing::debug!(%remote, error = %e, "connection ended with an error");
     }

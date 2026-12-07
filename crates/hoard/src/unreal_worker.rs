@@ -490,25 +490,24 @@ async fn export_share(
         .env("HOARD_EXPORT_ONLY", &only_file)
         .stdin(Stdio::null())
         .kill_on_drop(true);
+    // The editor's log, which runs to many megabytes, goes to a file in the scratch, of which only the end is read.
+    let log_path = base.join("editor.log");
+    let log = std::fs::File::create(&log_path)?;
+    cmd.stdout(log.try_clone()?).stderr(log);
     if args.isolated {
         isolate(&mut cmd, base);
     }
     script_arg(&mut cmd, script);
     let started = Instant::now();
-    let output = tokio::time::timeout(Duration::from_secs(args.timeout), cmd.output())
+    let mut child = cmd.spawn().with_context(|| format!("couldn't start {}", args.editor.display()))?;
+    let status = tokio::time::timeout(Duration::from_secs(args.timeout), child.wait())
         .await
-        .context("Unreal Editor timed out")?
-        .with_context(|| format!("couldn't start {}", args.editor.display()))?;
+        .context("Unreal Editor timed out")??;
     let report_path = out.join("hoard-export.json");
     if !report_path.is_file() {
-        let tail: Vec<String> =
-            String::from_utf8_lossy(&output.stdout).lines().rev().take(15).map(str::to_owned).collect();
-        bail!(
-            "the editor exited with {} and wrote no report; last lines:\n{}",
-            output.status,
-            tail.into_iter().rev().collect::<Vec<_>>().join("\n")
-        );
+        bail!("the editor exited with {status} and wrote no report; last lines:\n{}", last_lines(&log_path, 15));
     }
+    tokio::fs::remove_file(&log_path).await.ok();
     let report: Report = serde_json::from_slice(&tokio::fs::read(&report_path).await?)?;
     println!("  editor finished in {:.0}s", started.elapsed().as_secs_f32());
     // The packages are read; their room goes to the exports. One a straggling editor process still holds goes with
@@ -553,6 +552,21 @@ async fn export_share(
         .filter_map(|entry| by_package.get(&entry.package).cloned())
         .collect();
     Ok(done)
+}
+
+/// The last `n` lines of the log at `path`, read from its last 64 KB.
+fn last_lines(path: &Path, n: usize) -> String {
+    use std::io::{Read as _, Seek as _, SeekFrom};
+    let mut bytes = Vec::new();
+    if let Ok(mut f) = std::fs::File::open(path) {
+        let start = f.metadata().map_or(0, |m| m.len().saturating_sub(64 * 1024));
+        if f.seek(SeekFrom::Start(start)).is_ok() {
+            std::io::Read::take(&mut f, 64 * 1024).read_to_end(&mut bytes).ok();
+        }
+    }
+    let text = String::from_utf8_lossy(&bytes);
+    let lines: Vec<&str> = text.lines().rev().take(n).collect();
+    lines.into_iter().rev().collect::<Vec<_>>().join("\n")
 }
 
 /// Point everything the editor would keep between runs into `base`, which goes when the pack is done: its derived

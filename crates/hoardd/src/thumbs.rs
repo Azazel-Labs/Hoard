@@ -154,7 +154,10 @@ async fn fill(state: &AppState) -> Result<()> {
     }
     let found = db::call(&state.pool, move |c| Ok(stale(c, px, q)?)).await?;
     let due: Vec<Stale> = {
-        let tried = TRIED.lock().unwrap_or_else(PoisonError::into_inner);
+        let mut tried = TRIED.lock().unwrap_or_else(PoisonError::into_inner);
+        // Only what's still out of date is remembered, so a library redrawn from end to end isn't kept by name.
+        let out_of_date: HashSet<&str> = found.iter().map(|s| s.id.as_str()).collect();
+        tried.retain(|id| out_of_date.contains(id.as_str()));
         found.into_iter().filter(|s| !tried.contains(&s.id)).collect()
     };
     if due.is_empty() {

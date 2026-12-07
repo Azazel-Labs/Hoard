@@ -131,13 +131,14 @@ pub(crate) async fn make(state: &AppState, pack_id: &str) -> Result<bool> {
             keep.extend(wanted);
             continue;
         }
-        let work = state.cfg.tmp_dir().join(format!("takes-{}", uuid::Uuid::now_v7()));
+        let scratch = state.cfg.scratch("takes-")?;
+        let work = scratch.path().to_owned();
         let glbs = async {
             let local = crate::motion::fetch(state, &f.id, &work).await?;
             crate::heavy::run("takes", move || crate::meshes::take_glbs(&local.path, &local.ext, &local.root)).await?
         }
         .await;
-        tokio::fs::remove_dir_all(&work).await.ok();
+        drop(scratch);
         let glbs = match glbs {
             Ok(g) => g,
             Err(e) => {

@@ -16,7 +16,7 @@ use tokio::process::{Child, Command};
 use crate::tools::{self, Slot, Status};
 
 const REPO: &str = "ghcr.io/epicgames/unreal-engine";
-const TREE: &str = "home/ue4/UnrealEngine";
+pub(crate) const TREE: &str = "home/ue4/UnrealEngine";
 const EDITOR: &str = "Engine/Binaries/Linux/UnrealEditor";
 pub(crate) const DEFAULT_IMAGE: &str = "latest";
 /// Hoard's GitHub OAuth app, for signing in to GitHub by its device flow (no secret: the device flow needs none).
@@ -119,14 +119,19 @@ fn start_with_link(state: &crate::AppState, download_link: Option<String>) {
     tokio::spawn(async move {
         let canceled = || !SLOT.current(generation);
         let result = if tools::is_auto(&setting) {
-            if image.starts_with(REPO) {
+            let root = tools_dir.join("unreal");
+            let installed = if image.starts_with(REPO) {
                 match image_ref(&image) {
-                    Ok(image) => install(&tools_dir.join("unreal"), &image, ghcr.as_ref(), generation, &canceled).await,
+                    Ok(image) => install(&root, &image, ghcr.as_ref(), generation, &canceled).await,
                     Err(e) => Err(e),
                 }
             } else {
-                epic::install(&state, &tools_dir.join("unreal"), &image, generation, download_link).await
+                epic::install(&state, &root, &image, generation, download_link).await
+            };
+            if let Ok(tool) = &installed {
+                let_go_of_others(&root, &tool.path);
             }
+            installed
         } else {
             probe(Path::new(&setting), &canceled).await.and_then(|tool| {
                 // Say now that the project can't be read, not when a pack is exported.
@@ -369,6 +374,37 @@ async fn install(
     std::io::Write::write_all(&mut file, digest.as_bytes())?;
     file.persist(&ref_file)?;
     Ok(tool)
+}
+
+/// Remove the editors installed in `root` other than the one at `editor`: tens of GB each, they stayed for good once
+/// another version was chosen. Only finished installations (with their completion marker) go, on a thread of their
+/// own, as removing one takes a while.
+fn let_go_of_others(root: &Path, editor: &Path) {
+    // Both as the installer names them (it resolves links in the root), so the editor in use is told apart.
+    let (Ok(root), Ok(editor)) = (std::fs::canonicalize(root), std::fs::canonicalize(editor)) else { return };
+    let Ok(entries) = std::fs::read_dir(&root) else { return };
+    let others: Vec<PathBuf> = entries
+        .flatten()
+        .map(|e| e.path())
+        .filter(|dir| !editor.starts_with(dir) && dir.is_dir())
+        .filter(|dir| dir.join(".complete").is_file() || dir.join(".complete.json").is_file())
+        .collect();
+    if others.is_empty() {
+        return;
+    }
+    std::thread::spawn(move || {
+        for dir in others {
+            let size = crate::maintenance::dir_size(&dir);
+            match std::fs::remove_dir_all(&dir) {
+                Ok(()) => {
+                    tracing::info!(path = %dir.display(), gb = size >> 30, "removed an Unreal Editor no longer used");
+                }
+                Err(error) => {
+                    tracing::warn!(path = %dir.display(), %error, "could not remove an Unreal Editor no longer used");
+                }
+            }
+        }
+    });
 }
 
 /// Why an Unreal image couldn't be looked up, in terms of what to do about it. Epic's images are private: most often

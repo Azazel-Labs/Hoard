@@ -257,7 +257,8 @@ impl Job {
         activity.queued(false);
         tx.send_replace(Stage::Working(0.0));
         let state = &self.state;
-        let work = state.cfg.tmp_dir().join(format!("as-{}", uuid::Uuid::now_v7()));
+        let scratch = state.cfg.scratch("as-")?;
+        let work = scratch.path().to_owned();
         let result = async {
             // A model needs the buffers, materials and images it points at beside it, at their pack-relative paths: a
             // .gltf, .obj or .fbx, and also a .glb whose images are files of their own, as a .gltf packed at import is,
@@ -365,7 +366,7 @@ impl Job {
             anyhow::Ok(Ready { hash: blob.hash, ext: out_ext.to_owned(), stem: self.stem.clone() })
         }
         .await;
-        tokio::fs::remove_dir_all(&work).await.ok();
+        drop(scratch);
         result
     }
 }

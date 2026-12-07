@@ -416,7 +416,8 @@ shows the size of each linked file and of each download.
 
 Music often comes as several files: an intro, a loop and an ending, the same song with and without its singer, a
 60-second cut, or its drums and bass on their own. Hoard adds one song for them
-(`.dynamicmusic`, in a color of its own), named with its track number, if it has one. The files themselves stay in the
+(`.dynamicmusic`, in a color of its own), named with its track number, if it has one (in an
+album whose files are numbered `MC01_05 - Rabbit`, that's `MC01`). The files themselves stay in the
 library beside it.
 
 - **How they're found.** By their names: `Cave_Intro.wav` and `Cave_Loop.wav`, `Title (Instrumental)`, `Title_60s`,

@@ -7,7 +7,8 @@
 //!
 //! The words are those packs use, WOW Sound's guide to its own among them: `RNR_Town_Atarah_Lite_Loop` is a lighter mix
 //! that loops, `_END` the whole piece brought to an end (what's played after the loop is its `_End_Stinger`), `_noMel` a
-//! mix without the melody and `_Part_B` one of several sections to put together.
+//! mix without the melody and `_Part_B` one of several sections to put together. In an album numbered `MC01_05 - Rabbit`,
+//! `MC01` is the song and `05` the file.
 
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -85,7 +86,7 @@ const VERSIONS: &[(&str, &[&str])] = &[
     ("ambient", &["amb", "ambient", "drone"]),
     ("underscore", &["underscore"]),
     ("fast", &["fast"]),
-    ("", &["full", "long", "complete", "main", "intensity"]),
+    ("", &["full", "long", "complete", "main", "intensity", "seamless"]),
 ];
 /// Words for a layer of the mix, when a song has two or more; a song's only `piano` is a piano version.
 const LAYERS: &[(&str, &[&str])] = &[
@@ -102,6 +103,7 @@ const LAYERS: &[(&str, &[&str])] = &[
     ("synth", &["synth", "synths", "arp"]),
     ("brass", &["brass", "horns"]),
     ("woodwinds", &["ww", "woodwind", "woodwinds"]),
+    ("flute", &["flute", "flutes"]),
     ("choir", &["choir"]),
     ("effects", &["fx", "sfx"]),
 ];
@@ -119,6 +121,9 @@ const SONG_SECS: f64 = 10.0;
 /// An `END` at least this much of its loop's length is the whole piece, played once, when the loop is long enough to tell.
 const PLAYED_THROUGH: f64 = 0.9;
 const LOOP_SECS: f64 = 20.0;
+/// Long recordings nothing else says are music make a pack one of music if they're at least one in this many of its files:
+/// a few long ones of rain outlast hundreds of footsteps.
+const LONG_ONE_IN: usize = 4;
 /// A name without a part that's this much shorter than the song is a short version of it.
 const SHORT: f64 = 0.7;
 
@@ -163,11 +168,45 @@ fn measure(w: &str) -> bool {
         || w.strip_prefix("bpm").is_some_and(digits)
 }
 
+/// `MC01`, of `MC01_05 - Rabbit`: the song's number in its album, before the file's in the song.
+fn album_code<'a>(words: &[&'a str]) -> Option<&'a str> {
+    let [code, file, _, ..] = words else { return None };
+    let number = code.trim_start_matches(|c: char| c.is_ascii_uppercase());
+    let letters = code.len() - number.len();
+    ((2..=4).contains(&letters) && (2..=3).contains(&number.len()) && digits(number) && digits(file) && file.len() <= 3)
+        .then_some(*code)
+}
+
+/// A song cut to a length, at the end of a name (`60sec`, `30sec edit`, `A 15sec`, `60sec v2`): how many words that takes,
+/// and the version it is.
+fn cut(words: &[String]) -> Option<(usize, String)> {
+    let mut left: Vec<&str> = words.iter().map(String::as_str).collect();
+    left.pop_if(|w| *w == "edit");
+    let mut which = None;
+    if let [.., "v", n] = left[..]
+        && digits(n)
+    {
+        which = Some(n);
+        left.truncate(left.len() - 2);
+    } else if let Some(n) = left.last().and_then(|w| w.strip_prefix('v')).filter(|n| digits(n)) {
+        which = Some(n);
+        left.pop();
+    }
+    let secs = left.pop()?.trim_end_matches('s').strip_suffix("sec").filter(|n| digits(n))?;
+    if which.is_none() && left.len() > 1 {
+        which = left.pop_if(|w| matches!(*w, "a" | "b"));
+    }
+    let version = which.map_or_else(|| format!("{secs}s"), |which| format!("{secs}s {which}"));
+    (!left.is_empty()).then(|| (words.len() - left.len(), version))
+}
+
 /// A name read: its title and part.
 #[derive(Debug, Clone, PartialEq)]
 struct Named {
     key: String,
     title: String,
+    /// Its [`album_code`], which its key starts with: two albums can each have a song of one title.
+    album: String,
     /// The track's number, as written (`07`).
     track: Option<String>,
     part: Part,
@@ -203,23 +242,28 @@ fn read(path: &str) -> Option<Named> {
     let lower: Vec<String> = all.iter().map(|w| w.to_lowercase()).collect();
     // `148 bpm`, `60 sec`: the number goes with the word after it.
     let unit = |i: usize| lower.get(i).is_some_and(|w| ["bpm", "sec", "secs"].contains(&w.as_str()));
+    let code = album_code(&all);
+    let from = if code.is_some() { 2 } else { 0 };
+    let cut = code.and_then(|_| cut(&lower[from..]));
+    let to = lower.len() - cut.as_ref().map_or(0, |(took, _)| *took);
     let mut short = false;
     let mut kept: Vec<usize> = Vec::new();
-    for (i, w) in lower.iter().enumerate() {
+    for (i, w) in lower.iter().enumerate().take(to).skip(from) {
         // A length before the title is a cut that long (`30sec too late urban night`); after it, it's only its length.
         short |= measure(w) && !w.contains("bpm") && kept.is_empty() && i + 1 < lower.len();
         if !(NOISE.contains(&w.as_str()) || measure(w) || unit(i) || (digits(w) && unit(i + 1))) {
             kept.push(i);
         }
     }
-    let mut track = None;
-    if kept.len() > 1 && digits(&lower[kept[0]]) && lower[kept[0]].len() <= 3 {
+    let mut track = code.map(str::to_owned);
+    if track.is_none() && kept.len() > 1 && digits(&lower[kept[0]]) && lower[kept[0]].len() <= 3 {
         track = Some(lower[kept.remove(0)].clone());
     }
 
     let mut part = Part::default();
     let mut versions: BTreeSet<String> = short.then(|| "short".to_owned()).into_iter().collect();
-    let (mut layers, mut layer_words, mut told) = (Vec::new(), Vec::new(), short);
+    let (mut layers, mut layer_words, mut told) = (Vec::new(), Vec::new(), short || cut.is_some());
+    versions.extend(cut.map(|(_, version)| version));
     while let Some(&last) = kept.last() {
         let word = lower[last].as_str();
         let back = |n: usize| kept.len().checked_sub(n).map(|i| lower[kept[i]].as_str());
@@ -235,6 +279,12 @@ fn read(path: &str) -> Option<Named> {
             part.number = Some(n);
             kept.truncate(kept.len() - took);
             told = true;
+            continue;
+        }
+        // `looped version`, `soft version`. (`Slow Ambient Version` is an arrangement with its own loop.)
+        let known = |w: &str| word_of(SECTIONS, w).is_some() || word_of(VERSIONS, w).is_some_and(|v| v != "ambient");
+        if ["version", "ver"].contains(&word) && kept.len() > 2 && back(2).is_some_and(known) {
+            kept.pop();
             continue;
         }
         // `60s`, as a cut that long.
@@ -277,6 +327,9 @@ fn read(path: &str) -> Option<Named> {
             if let Some(of) = without {
                 versions.insert(of.map_or_else(|| format!("no {l}"), |of| format!("no {of} {l}")));
                 took += 1 + usize::from(of.is_some());
+            } else if back(took + 1) == Some("solo") {
+                versions.insert(format!("solo {l}"));
+                took += 1;
             } else {
                 layers.push(l);
                 layer_words.push(all[kept[kept.len() - took]].to_owned());
@@ -301,13 +354,15 @@ fn read(path: &str) -> Option<Named> {
     if key.is_empty() {
         return None;
     }
+    let album = code.unwrap_or_default().to_lowercase();
+    let key = format!("{album}{key}");
     let folder = folder_part(dir);
     part.section = part.section.or(folder.section);
     if let Some(v) = &folder.version {
         versions.insert(v.clone());
     }
     part.version = (!versions.is_empty()).then(|| versions.into_iter().collect::<Vec<_>>().join(", "));
-    Some(Named { key, title: title.join(" "), track, part, layers, layer_words, told })
+    Some(Named { key, title: title.join(" "), album, track, part, layers, layer_words, told })
 }
 
 /// Whether two tempos can be of one song, taking one for half, double, or three beats for two.
@@ -403,7 +458,10 @@ pub(crate) fn find(sounds: &[Sound]) -> Vec<Found> {
     let lone: Vec<(String, String, String)> = groups
         .iter()
         .filter(|(_, files)| files.len() == 1)
-        .filter_map(|(key, files)| arranged(&files[0].1.title).map(|(of, how)| (key.clone(), of, how)))
+        .filter_map(|(key, files)| {
+            let n = &files[0].1;
+            arranged(&n.title).map(|(of, how)| (key.clone(), format!("{}{of}", n.album), how))
+        })
         .filter(|(_, of, _)| groups.contains_key(of))
         .collect();
     for (key, of, how) in lone {
@@ -415,8 +473,10 @@ pub(crate) fn find(sounds: &[Sound]) -> Vec<Found> {
     let titles: BTreeMap<&str, &str> =
         groups.iter().map(|(k, files)| (k.as_str(), files[0].1.title.as_str())).collect();
     let prefix = prefix(&titles.into_values().collect::<Vec<_>>());
-    let secs = |music: bool| sounds.iter().filter(|s| s.music || !music).map(|s| s.secs).sum::<f64>();
-    let of_music = secs(true) * 2.0 >= secs(false);
+    let lengthy = sounds.iter().filter(|s| s.secs >= MUSIC_SECS).count();
+    let guess = lengthy * LONG_ONE_IN >= sounds.len();
+    let secs = |is: &dyn Fn(&Sound) -> bool| sounds.iter().filter(|s| is(s)).map(|s| s.secs).sum::<f64>();
+    let of_music = secs(&|s| s.music && (guess || !s.guessed)) * 2.0 >= secs(&|_| true);
     let is_music = |s: &Sound| {
         if of_music { s.music || s.secs >= MUSIC_SECS } else { s.music && !s.guessed && s.secs >= SONG_SECS }
     };
@@ -438,10 +498,13 @@ pub(crate) fn find(sounds: &[Sound]) -> Vec<Found> {
 fn compare(sounds: &[Sound], files: &mut [(usize, Named)]) {
     let is = |p: &Part, section: &str| p.section.as_deref() == Some(section);
     // Beside the loop itself, `Short Loop 1` and `Short Loop 2` are two short ones to choose from, not its next sections.
+    // So are `Loop1` and `Loop2`, if they're that much shorter.
     let whole_loop = Part { section: Some("loop".to_owned()), ..Part::default() };
-    if files.iter().any(|(_, n)| n.part == whole_loop) {
-        for (_, n) in files.iter_mut().filter(|(_, n)| is(&n.part, "loop")) {
-            if let (Some(version), Some(number)) = (&n.part.version, n.part.number) {
+    let whole = files.iter().filter(|(_, n)| n.part == whole_loop).map(|(i, _)| sounds[*i].secs).reduce(f64::max);
+    if let Some(whole) = whole {
+        for (i, n) in files.iter_mut().filter(|(_, n)| is(&n.part, "loop")) {
+            let short = (sounds[*i].secs < whole * SHORT).then(|| "short".to_owned());
+            if let (Some(version), Some(number)) = (n.part.version.clone().or(short), n.part.number) {
                 n.part = Part { version: Some(format!("{version} {number}")), number: None, ..n.part.clone() };
             }
         }
@@ -478,6 +541,15 @@ fn song(sounds: &[Sound], key: String, mut files: Vec<(usize, Named)>) -> Option
             n.layers.clear();
         }
     }
+    // Nor is it a version when they're all in `Instrumental HipHop`.
+    let instrumental = |n: &Named| n.part.version.iter().flat_map(|v| v.split(", ")).any(|v| v == "instrumental");
+    if files.iter().all(|(_, n)| instrumental(n)) {
+        for (_, n) in &mut files {
+            let left: Vec<&str> =
+                n.part.version.iter().flat_map(|v| v.split(", ")).filter(|v| *v != "instrumental").collect();
+            n.part.version = (!left.is_empty()).then(|| left.join(", "));
+        }
+    }
     let layers: BTreeSet<&str> = files.iter().flat_map(|(_, n)| n.layers.iter().copied()).collect();
     for (_, n) in &mut files {
         if n.layers.is_empty() {
@@ -501,7 +573,13 @@ fn song(sounds: &[Sound], key: String, mut files: Vec<(usize, Named)>) -> Option
 
     // One recording in several formats is one part.
     let mut parts: Vec<(FoundPart, Named)> = Vec::new();
+    let name = |at: usize| sounds[at].path.rsplit('/').next();
     for (at, n) in files {
+        // The same file in another folder (a pack for two engines) is a copy, though what's written in it may differ.
+        let again = |p: &FoundPart| name(p.at) == name(at) && (sounds[p.at].secs - sounds[at].secs).abs() < 0.15;
+        if parts.iter().any(|(p, m)| m.part == n.part && again(p)) {
+            continue;
+        }
         let copy = parts.iter_mut().find(|(p, m)| {
             m.part == n.part
                 && sounds[p.at].ext != sounds[at].ext
@@ -514,9 +592,13 @@ fn song(sounds: &[Sound], key: String, mut files: Vec<(usize, Named)>) -> Option
         }
     }
 
-    // Stingers alone, or loops told apart only by number, are sounds that go by one name rather than a song's parts.
+    // Stingers alone, or loops told apart only by number (each with its fast version, even), are sounds that go by one name
+    // rather than a song's parts.
     let body = |p: &Part| !matches!(p.section.as_deref(), Some("stinger" | "transition" | "outro"));
-    let unnumbered = |p: &Part| Part { number: None, ..p.clone() };
+    let unnumbered = |p: &Part| {
+        let version = p.version.clone().filter(|v| v != "fast");
+        Part { number: None, version, ..p.clone() }
+    };
     let one = unnumbered(&parts[0].1.part);
     let series = parts.len() > 1
         && one.section.as_deref() != Some("part")
@@ -592,6 +674,20 @@ mod tests {
             ("wav/14 Constructionwav.wav", "Construction", ""),
             ("06 Reminisce II.ogg", "Reminisce II", ""),
             ("Boss Theme/intro.wav", "Boss Theme", "intro"),
+            ("Drive_Angry__looped_version_.wav", "Drive Angry", "loop"),
+            ("MC01_01_-_Rabbit.wav", "Rabbit", ""),
+            ("MC01_02_-_Rabbit__60s_.wav", "Rabbit", "60s"),
+            ("MC01_05_-_Rabbit__Loop1_.wav", "Rabbit", "loop 1"),
+            ("MC01_07_-_Rabbit__LoopFull_.wav", "Rabbit", "loop"),
+            ("WN01_02_-_Dale_of_Cactus__60sec__edit_.wav", "Dale of Cactus", "60s"),
+            ("WN01_09_-_Dale_of_Cactus__Full_Seamless_Loop_.wav", "Dale of Cactus", "loop"),
+            ("LB01_05_-_I_G_L_O_O__B_60sec_.wav", "I G L O O", "60s b"),
+            ("LB09_02_-_B_I_C_H_O__60sec_.wav", "B I C H O", "60s"),
+            ("EA01_04_-_Saanjh__60sec_v_2__.wav", "Saanjh", "60s 2"),
+            ("HH09_07_-_Porcelain_Heart__15sec_v2__.wav", "Porcelain Heart", "15s 2"),
+            ("EA05_02_-_Shavasana__No_Flute__.wav", "Shavasana", "no flute"),
+            ("EA05_03_-_Shavasana__Solo_Flute__.wav", "Shavasana", "solo flute"),
+            ("CG05_02_-_Collect_Gems__Soft_Version_.wav", "Collect Gems", "low"),
         ] {
             assert_eq!(part(path), (title.to_owned(), says.to_owned()), "{path}");
         }
@@ -606,6 +702,7 @@ mod tests {
             ("30sec too late urban night.wav", None),
             ("Boss Theme/01 drums.wav", None),
             ("1999.wav", None),
+            ("MC01_05_-_Rabbit__Loop1_.wav", Some("MC01")),
         ] {
             assert_eq!(track_of(path).as_deref(), track, "{path}");
         }
@@ -645,6 +742,45 @@ mod tests {
                 ]
             )]
         );
+    }
+
+    #[test]
+    fn an_album_with_numbered_songs_and_files_is_sorted_out() {
+        let sounds = [
+            sound("VG/VG09_01_-_Mushroom_Forest.wav", 139.9),
+            sound("VG/VG09_02_-_Mushroom_Forest__60s_.wav", 60.0),
+            sound("VG/VG09_05_-_Mushroom_Forest__Loop1_.wav", 23.2),
+            sound("VG/VG09_09_-_Mushroom_Forest__LoopFull_.wav", 135.5),
+            // Another recording, for another album.
+            sound("FM/FM03_01_-_Mushroom_Forest.wav", 150.0),
+            sound("FM/FM03_09_-_Mushroom_Forest__LoopFull_.wav", 135.5),
+        ];
+        let songs = find(&sounds);
+        let said = |f: &Found| -> Vec<String> {
+            f.parts.iter().map(|p| format!("{:?} {:?}", p.part.section, p.part.version)).collect()
+        };
+        assert_eq!(
+            songs.iter().map(|s| (s.title.as_str(), s.parts.len())).collect::<Vec<_>>(),
+            [("Mushroom Forest", 2), ("Mushroom Forest", 4)]
+        );
+        assert_eq!(
+            said(&songs[1]),
+            ["None None", "None Some(\"60s\")", "Some(\"loop\") None", "Some(\"loop\") Some(\"short 1\")"]
+        );
+    }
+
+    #[test]
+    fn a_folder_of_instrumentals_makes_none_of_them_a_version() {
+        let hiphop = ["", "__60sec_", "__Full_Loop_"].map(|p| format!("Instrumental_HipHop/HH07_01_-_Toucans{p}.wav"));
+        let songs = find(&hiphop.map(|p| sound(&p, 60.0)));
+        let versions: Vec<Option<&str>> = songs[0].parts.iter().map(|p| p.part.version.as_deref()).collect();
+        assert_eq!(versions, [None, Some("60s"), None]);
+    }
+
+    #[test]
+    fn the_same_file_for_two_engines_is_one() {
+        let jug = ["unreal/Jug_04.wav", "unity/Jug_04.wav"].map(|p| sound(p, 99.5));
+        assert_eq!(find(&jug), []);
     }
 
     #[test]
@@ -690,6 +826,10 @@ mod tests {
         assert_eq!(with(["Rain.wav", "Rain_Hard.wav"].map(|p| filed(p, 60.0, true, true))), 0);
         assert_eq!(with(["Keys Jingle.wav", "Keys Jingle_Short.wav"].map(|p| filed(p, 3.0, true, false))), 0);
         assert_eq!(with(["Music/Cave_Loop.wav", "Music/Cave_Intro.wav"].map(|p| filed(p, 60.0, true, false))), 1);
+        // Nor are they when a few long ones outlast many short ones.
+        let mut steps: Vec<Sound> = (0..20).map(|n| filed(&format!("Step{n}.wav"), 1.0, false, false)).collect();
+        steps.extend(["Rain.wav", "Rain_Hard.wav"].map(|p| filed(p, 60.0, true, true)));
+        assert_eq!(found(&steps), []);
         // One of a pack of music is a song, filed as a voice or not.
         let vo = ["QD_Vo00.wav", "QD_Vo00_inst.wav"].map(|p| filed(p, 364.0, false, false));
         assert_eq!(found(&[vo[0].clone(), vo[1].clone(), filed("Prism.wav", 1800.0, true, true)]).len(), 1);
@@ -744,6 +884,8 @@ mod tests {
     fn a_series_is_not_a_song() {
         assert_eq!(found(&[sound("Positive_Stinger_1.wav", 3.0), sound("Positive_Stinger_2.wav", 4.0)]), []);
         assert_eq!(found(&[sound("Battle_Loop_01.wav", 40.0), sound("Battle_Loop_02.wav", 50.0)]), []);
+        let drums = ["Drums_Loop_1.wav", "Drums_Loop_2.wav", "Drums_Loop_2_fast_version.wav"];
+        assert_eq!(found(&drums.map(|p| sound(p, 40.0))), []);
         assert_eq!(found(&[sound("Fever_Part_A.wav", 40.0), sound("Fever_Part_B.wav", 50.0)]).len(), 1);
         let detroit = [sound("Detroit Drums.wav", 200.0), sound("Detroit Drums_loop01.wav", 8.0)];
         assert_eq!(found(&detroit)[0].0, "Detroit Drums");

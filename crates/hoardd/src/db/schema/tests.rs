@@ -1143,6 +1143,36 @@ fn packs_with_songs_are_gone_through_again() {
     assert_eq!(packs, ["songs maybe", "songs songs"]);
 }
 
+/// Packs with music are gone through again, whether songs were found in them or not.
+#[test]
+fn packs_with_music_are_gone_through_again() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut conn = baseline_db(dir.path());
+    let step = MIGRATIONS.iter().position(|m| m.contains("AND a.category LIKE 'music%')\n         AND NOT")).unwrap();
+    migrate(&mut conn, &dir.path().join("backups"), &MIGRATIONS[..step]).unwrap();
+    conn.execute_batch(
+        "INSERT INTO blobs (hash, size, created_at) VALUES ('h', 1, 'x');
+         INSERT INTO packs (id, name, status, created_at) VALUES
+           ('music', 'M', 'ready', 'x'), ('waiting', 'W', 'ready', 'x'), ('steps', 'S', 'ready', 'x');
+         INSERT INTO assets (id, pack_id, blob_hash, path, name, ext, kind, category, meta, created_at, updated_at)
+           SELECT p.id, p.id, 'h', 'a', 'a', 'wav', 'audio', iif(p.id = 'steps', 'sfx', 'music/loop'), '{}', 'x', 'x'
+             FROM packs p WHERE p.id IN ('music', 'waiting', 'steps');
+         DELETE FROM jobs;
+         INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
+           VALUES ('songs', 'waiting', '{}', 'x', 'x', 'x');",
+    )
+    .unwrap();
+    migrate(&mut conn, &dir.path().join("backups"), &MIGRATIONS[..=step]).unwrap();
+    let packs: Vec<String> = conn
+        .prepare("SELECT pack_id FROM jobs WHERE kind = 'songs' ORDER BY pack_id")
+        .unwrap()
+        .query_map([], |r| r.get(0))
+        .unwrap()
+        .map(Result::unwrap)
+        .collect();
+    assert_eq!(packs, ["music", "waiting"]);
+}
+
 #[test]
 fn models_hoard_reads_now_are_analyzed_again() {
     let dir = tempfile::tempdir().unwrap();

@@ -311,7 +311,7 @@ pub(super) async fn retag_pack(
         }
         if body.rules {
             db::set_pack_status(c, &id2, hoard_core::PackStatus::Ingesting, None)?;
-            db::enqueue(c, jobs::RETAG, Some(&id2), &json!({ "then_llm": llm }))?;
+            db::enqueue_retag(c, &id2, llm)?;
         } else {
             db::set_pack_status(c, &id2, hoard_core::PackStatus::Analyzing, None)?;
             db::enqueue(c, jobs::LLM_TAG, Some(&id2), &json!({}))?;

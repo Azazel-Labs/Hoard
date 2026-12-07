@@ -411,7 +411,8 @@ pub(crate) fn operations() -> Vec<Operation> {
         ),
         Editor.post("/api/packs/{id}/unreal/finish", convert::unreal_finish).named(
             "finish_unreal_pack",
-            "After a batch of converted files: retag the pack, draw previews again and free the replaced originals.",
+            "After a batch of converted files: read them again (sounds by themselves, anything else with its whole pack), \
+             draw previews again and free the replaced originals.",
         ),
         Editor.post("/api/packs/{id}/unreal/report", convert::unreal_report).named(
             "report_unreal_exports", "Report assets the Unreal worker could not export. Fab imports discard failed packages once all exports have finished; other packs keep their originals.",

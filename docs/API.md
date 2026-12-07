@@ -152,7 +152,7 @@ on one of those is the sound it may go with. What a person says is kept when the
 |---|---|---|
 | GET | `/api/packs/{id}/unreal` | what's converted and what's waiting |
 | POST 🔒 | `/api/packs/{id}/unreal/convert` | convert (`discard_originals`, `drop_unsupported`) |
-| POST 🔒 | `/api/packs/{id}/unreal/finish` | after a worker's replacements: retag, queue previews, free discarded originals |
+| POST 🔒 | `/api/packs/{id}/unreal/finish` | after a worker's replacements: read them again (sounds by themselves, anything else with its whole pack), queue previews, free discarded originals |
 | GET | `/api/unreal/pending?limit=` | Unreal packages still waiting for the Unreal worker |
 
 **Server**

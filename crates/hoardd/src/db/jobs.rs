@@ -42,6 +42,52 @@ pub(crate) fn enqueue(
     Ok(conn.last_insert_rowid())
 }
 
+/// Queue reading all of a pack again, or leave it to one still waiting, which will see what changed: an Unreal pack
+/// comes back from the editor in dozens of batches, each asking for this. One already running may have passed what
+/// changed, and one for just some files (`assets`) isn't enough, so neither counts. `then_llm` holds if anyone asked.
+pub(crate) fn enqueue_retag(conn: &Connection, pack_id: &str, then_llm: bool) -> Result<i64> {
+    let waiting = conn
+        .prepare_cached(
+            "UPDATE jobs SET payload = CASE WHEN ?3 THEN json_set(payload, '$.then_llm', json('true')) ELSE payload END
+              WHERE id = (SELECT MIN(id) FROM jobs WHERE kind = ?1 AND pack_id = ?2 AND status = 'queued'
+                             AND json_type(payload, '$.assets') IS NULL)
+             RETURNING id",
+        )?
+        .query_row(params![crate::jobs::RETAG, pack_id, then_llm], |r| r.get(0))
+        .optional()?;
+    match waiting {
+        Some(id) => Ok(id),
+        None => enqueue(conn, crate::jobs::RETAG, Some(pack_id), &serde_json::json!({ "then_llm": then_llm })),
+    }
+}
+
+/// Queue reading just these of a pack's files again. A read of the whole pack still waiting covers them, and they join
+/// one of some files still waiting.
+pub(crate) fn enqueue_retag_some(conn: &Connection, pack_id: &str, assets: &[String]) -> Result<i64> {
+    let ids = serde_json::json!(assets);
+    let waiting = conn
+        .prepare_cached(
+            "UPDATE jobs SET payload = CASE WHEN json_type(payload, '$.assets') IS NULL THEN payload
+                    ELSE json_set(payload, '$.assets', json((SELECT json_group_array(value) FROM
+                           (SELECT value FROM json_each(jobs.payload, '$.assets') UNION SELECT value FROM json_each(?3)))))
+                    END
+              WHERE id = (SELECT id FROM jobs WHERE kind = ?1 AND pack_id = ?2 AND status = 'queued'
+                           ORDER BY json_type(payload, '$.assets') IS NOT NULL, id LIMIT 1)
+             RETURNING id",
+        )?
+        .query_row(params![crate::jobs::RETAG, pack_id, ids.to_string()], |r| r.get(0))
+        .optional()?;
+    match waiting {
+        Some(id) => Ok(id),
+        None => enqueue(
+            conn,
+            crate::jobs::RETAG,
+            Some(pack_id),
+            &serde_json::json!({ "assets": assets, "then_llm": false }),
+        ),
+    }
+}
+
 #[derive(Debug)]
 pub(crate) struct JobRow {
     pub(crate) id: i64,
@@ -75,7 +121,8 @@ pub(crate) fn claim_job(conn: &Connection, background_slots: usize) -> Result<Op
         return Ok(None);
     }
     // An upload going into a pack the library had already waits for whatever's working on that pack to finish, so
-    // two jobs never add to one pack at once.
+    // two jobs never add to one pack at once. Reading a pack again waits for the same going on already: the two would
+    // share a scratch folder, and the first done would delete the other's files.
     let slots = i64::try_from(background_slots).unwrap_or(i64::MAX);
     Ok(conn
         .prepare_cached(&CLAIM)?
@@ -100,12 +147,15 @@ static CLAIM: std::sync::LazyLock<String> = std::sync::LazyLock::new(|| {
          WHERE id = (SELECT q.id FROM jobs q WHERE q.status = 'queued' AND q.run_after <= ?1
                        AND NOT (q.kind = ?2 AND json_extract(q.payload, '$.from') IS NOT NULL
                                 AND EXISTS (SELECT 1 FROM jobs r WHERE r.pack_id = q.pack_id AND r.status = 'running'))
+                       AND NOT (q.kind = '{retag}' AND EXISTS (SELECT 1 FROM jobs r WHERE r.pack_id = q.pack_id
+                                                                 AND r.kind = '{retag}' AND r.status = 'running'))
                        AND NOT EXISTS (SELECT 1 FROM jobs replacement WHERE replacement.pack_id=q.pack_id AND replacement.id != q.id AND replacement.status IN ('queued','running') AND json_type(replacement.payload,'$.store_replace') IS NOT NULL AND q.kind != ?2)
                        AND (q.kind NOT IN ({background})
                             OR (SELECT COUNT(*) FROM jobs r WHERE r.status = 'running' AND r.kind IN ({background})) < ?3)
                       ORDER BY {}, q.id LIMIT 1)
          RETURNING id, kind, pack_id, payload, attempts",
-        rank_sql("q.kind")
+        rank_sql("q.kind"),
+        retag = crate::jobs::RETAG
     )
 });
 
@@ -172,6 +222,47 @@ mod tests {
         conn.execute("UPDATE jobs SET status = 'done' WHERE pack_id = 'p' AND kind = 'llm_tag'", []).unwrap();
         let job = claim_job(&conn, 1).unwrap().unwrap();
         assert_eq!((job.kind.as_str(), job.pack_id.as_deref()), ("ingest", Some("p")));
+    }
+
+    /// Each batch back from Unreal Editor asks for its pack to be read again: one waiting does for them all, and it
+    /// never runs beside another for the same pack.
+    #[test]
+    fn a_pack_is_read_again_once_at_a_time() {
+        let conn = crate::db::test_library();
+        let first = enqueue_retag(&conn, "p", false).unwrap();
+        assert_eq!(enqueue_retag(&conn, "p", true).unwrap(), first);
+        assert_eq!(enqueue_retag(&conn, "p", false).unwrap(), first);
+        let job = claim_job(&conn, 1).unwrap().unwrap();
+        assert_eq!((job.id, &job.payload["then_llm"]), (first, &serde_json::Value::Bool(true)));
+
+        // What changes while it runs needs another, which waits for it. Another pack's doesn't wait.
+        let some = enqueue(&conn, crate::jobs::RETAG, Some("p"), &serde_json::json!({ "assets": ["a"] })).unwrap();
+        let second = enqueue_retag(&conn, "p", false).unwrap();
+        assert!(second != first && second != some);
+        let other = enqueue_retag(&conn, "q", false).unwrap();
+        assert_eq!(claim_job(&conn, 1).unwrap().unwrap().id, other);
+        assert!(claim_job(&conn, 1).unwrap().is_none());
+        finish_job(&conn, first, None, None).unwrap();
+        assert_eq!(claim_job(&conn, 1).unwrap().unwrap().id, some);
+        assert!(claim_job(&conn, 1).unwrap().is_none());
+        finish_job(&conn, some, None, None).unwrap();
+        assert_eq!(claim_job(&conn, 1).unwrap().unwrap().id, second);
+    }
+
+    #[test]
+    fn files_to_read_again_join_what_is_waiting() {
+        let conn = crate::db::test_library();
+        let ids = |list: &[&str]| list.iter().map(|s| (*s).to_owned()).collect::<Vec<_>>();
+        let some = enqueue_retag_some(&conn, "p", &ids(&["a", "b"])).unwrap();
+        assert_eq!(enqueue_retag_some(&conn, "p", &ids(&["b", "c"])).unwrap(), some);
+        let job = claim_job(&conn, 1).unwrap().unwrap();
+        assert_eq!(job.payload, serde_json::json!({ "assets": ["a", "b", "c"], "then_llm": false }));
+        // One running doesn't take more, and one of the whole pack needs no list.
+        let whole = enqueue_retag(&conn, "p", false).unwrap();
+        assert!(whole != some);
+        assert_eq!(enqueue_retag_some(&conn, "p", &ids(&["d"])).unwrap(), whole);
+        finish_job(&conn, some, None, None).unwrap();
+        assert_eq!(claim_job(&conn, 1).unwrap().unwrap().payload, serde_json::json!({ "then_llm": false }));
     }
 
     /// An upload queued behind a library's worth of AI tagging runs first, and the tagging never takes the last

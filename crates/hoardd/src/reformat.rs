@@ -578,7 +578,7 @@ pub(crate) fn put_back(conn: &mut Connection, asset_id: &str) -> Result<String, 
             [asset_id],
         )?;
         tx.execute("INSERT INTO kept_formats (asset_id) VALUES (?1) ON CONFLICT DO NOTHING", [asset_id])?;
-        db::enqueue(&tx, jobs::RETAG, Some(&pack_id), &json!({ "then_llm": false }))?;
+        db::enqueue_retag(&tx, &pack_id, false)?;
         tx.commit()?;
         Ok(())
     };

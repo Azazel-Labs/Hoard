@@ -275,7 +275,7 @@ pub(super) async fn replace_asset(
     Ok(Json(asset))
 }
 
-/// After a batch of replacements: retag the pack, queue previews (Blender) and free discarded originals.
+/// After a batch of replacements: read what was replaced again, queue previews (Blender) and free discarded originals.
 pub(super) async fn unreal_finish(State(state): State<AppState>, Path(id): Path<String>) -> ApiResult<StatusCode> {
     let id2 = id.clone();
     let st = std::sync::Arc::clone(&state);
@@ -295,7 +295,12 @@ pub(super) async fn unreal_finish(State(state): State<AppState>, Path(id): Path<
         jobs::gc(&state).await?;
         return Ok(StatusCode::ACCEPTED);
     }
-    crate::extract::after_changes(&state, &id, true, None).await?;
+    db::call(&state.pool, move |c| crate::extract::reread_replaced(c, &id)).await?;
+    state.wake.notify_one();
+    let (n, bytes) = jobs::gc(&state).await?;
+    if n > 0 {
+        tracing::info!(blobs = n, bytes, "freed discarded originals");
+    }
     Ok(StatusCode::ACCEPTED)
 }
 

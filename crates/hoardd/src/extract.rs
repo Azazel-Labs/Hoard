@@ -195,6 +195,7 @@ pub(crate) fn replace_asset(
                 tx.query_row("SELECT EXISTS (SELECT 1 FROM asset_origin WHERE asset_id = ?1)", [&twin], |r| r.get(0))?;
             if !has_origin {
                 record(&twin)?;
+                tx.execute(MARK_REREAD, [&twin])?;
             }
             tx.execute("DELETE FROM assets WHERE id = ?1", [asset_id])?;
             return Ok(false);
@@ -212,6 +213,32 @@ pub(crate) fn replace_asset(
     )?;
     tx.execute("DELETE FROM unreal_status WHERE asset_id = ?1", [asset_id])?;
     record(asset_id)?;
+    tx.execute(MARK_REREAD, [asset_id])?;
+    Ok(true)
+}
+
+/// Marks an asset whose file was swapped and hasn't been read since. Reading it writes its meta anew, without the mark.
+const MARK_REREAD: &str = "UPDATE assets SET meta = json_set(COALESCE(meta, '{}'), '$.reread', 1) WHERE id = ?1";
+
+/// Queue reading again what came back from Unreal Editor, which sends a big pack in dozens of batches. Sounds are read
+/// by themselves. Anything else is read with its whole pack: models are drawn with their textures, and materials are
+/// made of several files. Returns whether there was anything to read.
+pub(crate) fn reread_replaced(conn: &Connection, pack_id: &str) -> Result<bool> {
+    let replaced: Vec<(String, bool)> = conn
+        .prepare_cached(
+            "SELECT id, kind = ?2 FROM assets WHERE pack_id = ?1 AND json_extract(meta, '$.reread') = 1 ORDER BY id",
+        )?
+        .query_map(params![pack_id, AssetKind::Audio.as_str()], |r| Ok((r.get(0)?, r.get(1)?)))?
+        .collect::<rusqlite::Result<_>>()?;
+    if replaced.is_empty() {
+        return Ok(false);
+    }
+    if replaced.iter().all(|(_, sound)| *sound) {
+        let ids: Vec<String> = replaced.into_iter().map(|(id, _)| id).collect();
+        db::enqueue_retag_some(conn, pack_id, &ids)?;
+    } else {
+        db::enqueue_retag(conn, pack_id, false)?;
+    }
     Ok(true)
 }
 
@@ -440,7 +467,7 @@ pub(crate) async fn after_changes(
         return Ok(());
     }
     db::call(&state.pool, move |c| {
-        db::enqueue(c, jobs::RETAG, Some(&pid), &json!({ "then_llm": then_llm.unwrap_or(false) }))?;
+        db::enqueue_retag(c, &pid, then_llm.unwrap_or(false))?;
         Ok(())
     })
     .await?;

@@ -605,6 +605,14 @@ pub(crate) fn retag_pack(state: &AppState, rt: &Handle, pack_id: &str, only: Opt
             let tx = db::transaction(&conn, "ingest::mod::retag_pack")?;
             for (item, Previews { thumb, views, source, preview, lite }) in batch.into_iter().zip(previews) {
                 let id = item.asset_id.clone().unwrap_or_default();
+                // Its file was swapped (or it's gone) since it was read: what was read isn't about the new one, which
+                // is read by itself.
+                let current: bool = tx
+                    .prepare_cached("SELECT EXISTS (SELECT 1 FROM assets WHERE id = ?1 AND blob_hash = ?2)")?
+                    .query_row([&id, &item.blob.hash], |r| r.get(0))?;
+                if !current {
+                    continue;
+                }
                 if let Some(t) = &thumb {
                     insert_blob(&tx, t, &now)?;
                 }

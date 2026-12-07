@@ -635,6 +635,36 @@ mod tests {
         assert_eq!(kept.as_deref(), Some("source"));
     }
 
+    /// Sounds back from the editor are read by themselves, not with the thousands of files around them. A model is
+    /// read with its pack.
+    #[test]
+    fn only_the_sounds_that_came_back_are_read_again() {
+        let c = library();
+        let replace = |id: &str, hash: &str, ext: &str| {
+            let tx = db::transaction(&c, "fab::mod::only_the_sounds_that_came_back_are_read_again").unwrap();
+            let blob = crate::blobs::StoredBlob { hash: hash.into(), size: 1 };
+            let origin = crate::extract::Origin { method: "editor", ..crate::extract::Origin::default() };
+            assert!(crate::extract::replace_asset(&tx, id, &blob, ext, &origin, true).unwrap());
+            tx.commit().unwrap();
+        };
+        let queued = || -> Vec<Value> {
+            c.prepare("SELECT payload FROM jobs WHERE kind = 'retag' AND status = 'queued' ORDER BY id")
+                .unwrap()
+                .query_map([], |r| r.get::<_, String>(0))
+                .unwrap()
+                .map(|p| serde_json::from_str(&p.unwrap()).unwrap())
+                .collect()
+        };
+        assert!(!crate::extract::reread_replaced(&c, "p").unwrap());
+        assert!(queued().is_empty());
+        replace("skeleton", "sound", "wav");
+        assert!(crate::extract::reread_replaced(&c, "p").unwrap());
+        assert_eq!(queued(), [json!({ "assets": ["skeleton"], "then_llm": false })]);
+        replace("mesh", "model", "fbx");
+        assert!(crate::extract::reread_replaced(&c, "p").unwrap());
+        assert_eq!(queued()[1..], [json!({ "then_llm": false })]);
+    }
+
     #[test]
     fn worker_queue_pages_past_unresolved_exports_and_waits_for_native_conversion() {
         let c = library();

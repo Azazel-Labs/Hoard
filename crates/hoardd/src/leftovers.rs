@@ -1,7 +1,7 @@
 //! What work cut short leaves behind, put right when the server starts, before any work is handed out: maintenance
 //! runs the stop interrupted, the scratch folders that a crash or a stop left (all of the cache's `tmp`, the Unreal
 //! worker's, and an editor installation cut off partway), the caches Hoard's own Unreal Editor kept between runs
-//! before each run got its own, and work that failed only because the disk or memory ran out.
+//! before they went in the worker's scratch, and work that failed only because the disk or memory ran out.
 
 use std::path::{Path, PathBuf};
 
@@ -30,7 +30,7 @@ fn clear_scratch(cfg: &Config) {
     scratch.extend(entries(&unreal, |name| {
         name.starts_with(".install-") || (name.starts_with(".epic-") && !name.ends_with("-download"))
     }));
-    // Each run keeps its caches in its own scratch now, so the ones these held aren't written again.
+    // The worker keeps the editor's caches in its own scratch now, so the ones these held aren't written again.
     let editor =
         crate::tools::editor_downloads(cfg).then(|| (engines(&unreal), std::env::var_os("HOME").map(PathBuf::from)));
     if scratch.is_empty() && editor.is_none() {
@@ -73,7 +73,7 @@ async fn retry_what_ran_out(state: &crate::AppState) {
 }
 
 /// The caches the editor Hoard installed kept in its user folder and its own folders: its derived data cache, Unreal
-/// Zen's store, saved logs and settings. Each run now keeps these in its throwaway project, so they only ever grew
+/// Zen's store, saved logs and settings. The worker now keeps these in its scratch, so they only ever grew
 /// before that. The engine's shipped cache files (`.ddp`) stay.
 fn clear_editor_caches(engines: &[PathBuf], home: Option<PathBuf>) -> u64 {
     let mut freed = 0;

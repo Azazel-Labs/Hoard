@@ -55,8 +55,8 @@ pub struct WorkerArgs {
     /// Seconds before an editor run is given up on.
     #[arg(long, default_value_t = 3600)]
     timeout: u64,
-    /// Give each pack's editor runs their own caches and user folder inside the throwaway project, so the editor is
-    /// left as it was found. The server's own editor does; one run by hand shares its caches with the person's work.
+    /// Keep the editor's caches and user folder in the scratch folder, so the editor is left as it was found. The
+    /// server's own editor does; one run by hand shares its caches with the person's work.
     #[arg(skip)]
     isolated: bool,
     /// Asked between steps, and every few seconds while the editor runs: an error stops the pack there, the editor
@@ -331,6 +331,10 @@ async fn convert_pack(client: &Client, args: &WorkerArgs, pack_id: &str, items: 
 
     let root = args.work_dir.clone().unwrap_or_else(std::env::temp_dir);
     tokio::fs::create_dir_all(&root).await?;
+    if args.isolated {
+        let root = root.clone();
+        tokio::task::spawn_blocking(move || trim_cache(&root, CACHE_MAX)).await?;
+    }
     // Removed when this returns, whatever happened: an editor that crashed or a disk that filled leaves nothing.
     let scratch = tempfile::Builder::new().prefix(&format!("hoard-unreal-{pack_id}-")).tempdir_in(&root)?;
     let base = scratch.path();
@@ -347,6 +351,7 @@ async fn convert_pack(client: &Client, args: &WorkerArgs, pack_id: &str, items: 
         client,
         args,
         base,
+        cache: cache_dir(&root),
         packages: &packages,
         classes: items.iter().map(|p| (p.asset_id.as_str(), p.class.as_deref())).collect(),
         by_package: HashMap::new(),
@@ -452,12 +457,44 @@ fn last_lines(path: &Path, n: usize) -> String {
     lines.into_iter().rev().collect::<Vec<_>>().join("\n")
 }
 
-/// Point everything the editor would keep between runs into `base`, which goes when the pack is done: its derived
-/// data cache (`UE-LocalDataCachePath` also moves Unreal Zen's data, if it starts at all), no shared cache, a cache
-/// graph without a Zen server, and on Linux and macOS its user folder (saved settings, logs, shader caches).
-fn isolate(cmd: &mut tokio::process::Command, base: &Path) {
+/// The most the derived data cache may hold when a pack starts; over this, it starts again empty.
+const CACHE_MAX: u64 = 8 << 30;
+
+/// The editor's derived data cache, in the scratch folder `root`. Packs share it, as it holds the engine's own shaders,
+/// which take minutes to build; it goes with the scratch folder when the worker stops.
+fn cache_dir(root: &Path) -> PathBuf {
+    root.join("ddc")
+}
+
+/// Empty the cache if it holds more than `max`: what packs already exported left there is never used again.
+fn trim_cache(root: &Path, max: u64) {
+    fn size(dir: &Path) -> u64 {
+        std::fs::read_dir(dir).map_or(0, |entries| {
+            entries
+                .flatten()
+                .map(|e| match e.metadata() {
+                    Ok(m) if m.is_dir() => size(&e.path()),
+                    Ok(m) => m.len(),
+                    Err(_) => 0,
+                })
+                .sum()
+        })
+    }
+    let cache = cache_dir(root);
+    if size(&cache) > max
+        && let Err(error) = std::fs::remove_dir_all(&cache)
+    {
+        eprintln!("couldn't empty {}: {error}", cache.display());
+    }
+}
+
+/// Keep what the editor would keep between runs out of its own folders: its derived data cache goes to `cache`
+/// (`UE-LocalDataCachePath` also moves Unreal Zen's data, if it starts at all), with no shared cache and a cache graph
+/// without a Zen server. On Linux and macOS its user folder (saved settings, logs) goes to `base`, which goes when the
+/// pack is done.
+fn isolate(cmd: &mut tokio::process::Command, base: &Path, cache: &Path) {
     cmd.arg("-ddc=NoZenLocalFallback")
-        .env("UE-LocalDataCachePath", base.join("ddc"))
+        .env("UE-LocalDataCachePath", cache)
         .env("UE-SharedDataCachePath", "None")
         .env_remove("UE-ZenSharedDataCacheHost");
     if cfg!(unix) {
@@ -472,6 +509,8 @@ struct Export<'a> {
     args: &'a WorkerArgs,
     /// Where the project is laid out.
     base: &'a Path,
+    /// The derived data cache, when the editor is `isolated`.
+    cache: PathBuf,
     packages: &'a [Package<'a>],
     /// Waiting asset's ID -> its class.
     classes: HashMap<&'a str, Option<&'a str>>,
@@ -588,7 +627,7 @@ impl Export<'_> {
         let log = std::fs::File::create(&log_path)?;
         cmd.stdout(log.try_clone()?).stderr(log);
         if self.args.isolated {
-            isolate(&mut cmd, self.base);
+            isolate(&mut cmd, self.base, &self.cache);
         }
         script_arg(&mut cmd, &self.base.join(SCRIPT_NAME));
         self.args.room()?;
@@ -752,6 +791,18 @@ mod tests {
             .collect();
         let laid: Vec<&str> = loads(&packages, &[0]).into_iter().map(|i| packages[i].asset.id.as_str()).collect();
         assert_eq!(laid, ["mesh", "mesh-bulk", "mi", "m", "t"]);
+    }
+
+    #[test]
+    fn packs_share_the_editor_cache_until_it_is_too_big() {
+        let root = tempfile::tempdir().unwrap();
+        let file = cache_dir(root.path()).join("0/1/x.udd");
+        std::fs::create_dir_all(file.parent().unwrap()).unwrap();
+        std::fs::write(&file, [0u8; 100]).unwrap();
+        trim_cache(root.path(), 100);
+        assert!(file.is_file());
+        trim_cache(root.path(), 99);
+        assert!(!cache_dir(root.path()).exists());
     }
 
     #[test]

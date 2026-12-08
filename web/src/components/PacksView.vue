@@ -373,8 +373,8 @@ function licenseText(p: Pack): string {
   <div class="packs">
     <div v-if="stats?.paused" class="paused" role="alert">
       <div>
-        <strong>{{ stats.paused.short === 'memory' ? t('packs-paused-memory') : t('packs-paused-disk') }}</strong>
-        <span>{{ t('packs-paused-what') }}</span>
+        <strong>{{ stats.paused.short === 'memory' ? t('packs-paused-memory') : stats.paused.short === 'cache' ? t('packs-paused-cache') : t('packs-paused-disk') }}</strong>
+        <span>{{ stats.paused.short === 'cache' ? t('packs-paused-cache-what') : t('packs-paused-what') }}</span>
         <small :title="stats.paused.detail">{{ stats.paused.detail }}</small>
       </div>
       <button v-if="may('admin')" class="btn" type="button" :disabled="resuming" :aria-busy="resuming" @click="resume">{{ t('packs-paused-resume') }}</button>

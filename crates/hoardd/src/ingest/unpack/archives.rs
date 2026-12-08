@@ -484,6 +484,7 @@ pub(super) fn extract_rar(first: &Path, target: &Path, budget: &super::Budget) -
         archive = match rel {
             Some(rel) if entry.is_file() => {
                 let size = entry.unpacked_size;
+                crate::room::check()?;
                 budget.reserve(size)?;
                 let dest = target.join(rel);
                 if let Some(parent) = dest.parent() {

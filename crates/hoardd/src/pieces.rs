@@ -1001,7 +1001,7 @@ pub(crate) async fn backfill(state: &AppState) {
     };
     for p in &packs {
         loop {
-            wait_for_room(state).await;
+            wait_for_room().await;
             match make(state, p).await {
                 Ok(_) => break,
                 // Out of disk or memory is the machine, not the pack: the sweep stops with everything else, and this
@@ -1025,10 +1025,11 @@ pub(crate) async fn backfill(state: &AppState) {
 const PAUSED_LOOK: std::time::Duration = std::time::Duration::from_secs(30);
 
 /// Until background work may go on: the sweep over the whole library is background work, so it waits while the disk
-/// or memory has run out (see `pause`), as queued jobs do, and a nearly full disk pauses it before it starts a pack.
-async fn wait_for_room(state: &AppState) {
+/// or memory has run out (see `pause`), as queued jobs do, and a nearly full disk or a full cache pauses it before it
+/// starts a pack.
+async fn wait_for_room() {
     loop {
-        crate::pause::look_at_disk(&state.cfg).await;
+        crate::pause::look_at_disk();
         if !crate::pause::is_paused() {
             return;
         }

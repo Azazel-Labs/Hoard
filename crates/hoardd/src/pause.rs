@@ -1,23 +1,25 @@
 //! When the disk or memory runs out, background work stops taking jobs instead of failing pack after pack. The job
 //! that ran out goes back in the queue as it was, and nothing new starts until an admin resumes, having made room.
-//! Free space is also looked at before work is handed out, so a nearly full disk pauses before anything breaks.
+//! Free space is also looked at before work is handed out, so a nearly full disk pauses before anything breaks, and
+//! so is Hoard's cache limit (see `room`): at the limit nothing new starts, and the queue starts again by itself once
+//! the cache is back under it.
 
 use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Mutex, PoisonError};
-use std::time::{Duration, Instant};
 
 use hoard_core::Paused;
 
 /// Below this much free space where Hoard writes (staging, scratch, the library), no new work starts.
 pub(crate) const LOW_DISK: u64 = 2 << 30;
-/// How often free space is looked at while work is being handed out.
-const EVERY: Duration = Duration::from_secs(30);
 
 /// What ran out.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum Short {
     Disk,
     Memory,
+    /// Hoard's cache reached its limit (Settings → Performance).
+    Cache,
 }
 
 impl Short {
@@ -25,12 +27,15 @@ impl Short {
         match self {
             Self::Disk => "disk",
             Self::Memory => "memory",
+            Self::Cache => "cache",
         }
     }
 }
 
 static PAUSED: Mutex<Option<Paused>> = Mutex::new(None);
-static LAST_LOOK: Mutex<Option<Instant>> = Mutex::new(None);
+/// The pause came from looking before work started, not from work that stopped: it ends by itself once there's room
+/// again. Work stopped partway would only stop at the same place if it ran again as it was, so that waits for an admin.
+static CLEARS_ITSELF: AtomicBool = AtomicBool::new(false);
 
 fn paused_slot<R>(f: impl FnOnce(&mut Option<Paused>) -> R) -> R {
     f(&mut PAUSED.lock().unwrap_or_else(PoisonError::into_inner))
@@ -47,26 +52,52 @@ pub(crate) fn is_paused() -> bool {
 
 /// Stop handing out work. The first reason stands until it's resumed.
 pub(crate) fn pause(short: Short, detail: String) {
+    pause_as(short, detail, false);
+}
+
+fn pause_as(short: Short, detail: String, clears_itself: bool) {
     paused_slot(|p| {
-        if p.is_some() {
+        if let Some(was) = p {
+            // Work that stopped for want of room makes a pause that clears itself one that waits.
+            if !clears_itself && CLEARS_ITSELF.load(Ordering::Relaxed) {
+                CLEARS_ITSELF.store(false, Ordering::Relaxed);
+                *was = Paused { short: short.as_str().to_owned(), detail, since: crate::db::now() };
+            }
             return;
         }
-        tracing::error!(server_issue = true, short = short.as_str(), %detail, "background work paused: out of {}", short.as_str());
+        CLEARS_ITSELF.store(clears_itself, Ordering::Relaxed);
+        if short == Short::Cache {
+            tracing::warn!(server_issue = true, short = short.as_str(), %detail, "background work paused: Hoard's cache is at its limit");
+        } else {
+            tracing::error!(server_issue = true, short = short.as_str(), %detail, "background work paused: out of {}", short.as_str());
+        }
         *p = Some(Paused { short: short.as_str().to_owned(), detail, since: crate::db::now() });
     });
 }
 
-/// Hand out work again. Free space is looked at again at once, so a disk still nearly full pauses again.
+/// Hand out work again. Free space and the cache are looked at again before the next job, so a disk still nearly
+/// full, or a cache still at its limit, pauses again.
 pub(crate) fn resume() {
     paused_slot(|p| *p = None);
-    *LAST_LOOK.lock().unwrap_or_else(PoisonError::into_inner) = None;
+    CLEARS_ITSELF.store(false, Ordering::Relaxed);
     tracing::info!("background work resumed");
+}
+
+/// Whether work is paused only because the cache is at its limit.
+pub(crate) fn paused_for_cache() -> bool {
+    paused_slot(|p| p.as_ref().is_some_and(|p| p.short == Short::Cache.as_str()))
 }
 
 /// What an error says ran out, if it says the disk or memory did.
 pub(crate) fn ran_out(error: &anyhow::Error) -> Option<Short> {
     for cause in error.chain() {
+        if cause.is::<crate::room::CacheFull>() {
+            return Some(Short::Cache);
+        }
         if let Some(io) = cause.downcast_ref::<std::io::Error>() {
+            if io.get_ref().is_some_and(<dyn std::error::Error + Send + Sync>::is::<crate::room::CacheFull>) {
+                return Some(Short::Cache);
+            }
             match io.kind() {
                 std::io::ErrorKind::StorageFull | std::io::ErrorKind::QuotaExceeded => return Some(Short::Disk),
                 std::io::ErrorKind::OutOfMemory => return Some(Short::Memory),
@@ -96,7 +127,10 @@ pub(crate) fn said_ran_out(message: &str) -> Option<Short> {
         "not enough memory",
     ];
     let text = message.to_ascii_lowercase();
-    if DISK.iter().any(|s| text.contains(s)) {
+    // `room::CacheFull`'s words.
+    if text.contains("hoard's cache is at its limit") {
+        Some(Short::Cache)
+    } else if DISK.iter().any(|s| text.contains(s)) {
         Some(Short::Disk)
     } else if MEMORY.iter().any(|s| text.contains(s)) {
         Some(Short::Memory)
@@ -105,7 +139,7 @@ pub(crate) fn said_ran_out(message: &str) -> Option<Short> {
     }
 }
 
-/// Where Hoard writes while it works: what a full disk stops.
+/// Where Hoard writes while it works: what a full disk stops. `room` adds the library's folders on this machine.
 pub(crate) fn work_dirs(cfg: &crate::config::Config) -> Vec<PathBuf> {
     vec![cfg.staging_dir(), cfg.tmp_dir(), cfg.blobs_dir()]
 }
@@ -151,22 +185,26 @@ fn dunce_canonical(p: &Path) -> std::io::Result<PathBuf> {
     Ok(real)
 }
 
-/// Pause when free space where Hoard writes is below [`LOW_DISK`]; looked at once every [`EVERY`] at most.
-pub(crate) async fn look_at_disk(cfg: &crate::config::Config) {
+/// Before work is handed out: pause when free space where Hoard writes is below [`LOW_DISK`], or when Hoard's cache is
+/// at its limit; and end a pause for the cache that came from here once the cache is back under its limit. Reads what
+/// `room` last measured, so it's cheap.
+pub(crate) fn look_at_disk() {
+    if let Some((free, dir)) = crate::room::least_free()
+        && free < LOW_DISK
     {
-        let mut last = LAST_LOOK.lock().unwrap_or_else(PoisonError::into_inner);
-        if last.is_some_and(|t| t.elapsed() < EVERY) {
-            return;
-        }
-        *last = Some(Instant::now());
-    }
-    let dirs = work_dirs(cfg);
-    let Ok(Some((free, dir))) = tokio::task::spawn_blocking(move || least_free(&dirs)).await else { return };
-    if free < LOW_DISK {
         pause(
             Short::Disk,
             format!("only {} free on the disk holding {}", crate::maintenance::human_bytes(free), dir.display()),
         );
+        return;
+    }
+    match crate::room::over() {
+        Some(detail) => pause_as(Short::Cache, detail, true),
+        None if CLEARS_ITSELF.load(Ordering::Relaxed) && paused_for_cache() => {
+            resume();
+            tracing::info!("the cache is back under its limit");
+        }
+        None => {}
     }
 }
 

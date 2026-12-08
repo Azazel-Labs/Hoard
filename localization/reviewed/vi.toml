@@ -4166,6 +4166,10 @@ translation = "không tìm thấy blob { $hash }"
 source = "a search by look can't be edited all at once: select the assets instead"
 translation = "không thể sửa cùng lúc kết quả tìm theo hình thức: hãy chọn các tài nguyên"
 
+[messages.error-cache-limit]
+source = "Cache limit: at least { $min }"
+translation = "Giới hạn bộ nhớ đệm: ít nhất { $min }"
+
 [messages.error-cant-create]
 source = "can't create { $path }"
 translation = "không thể tạo { $path }"
@@ -5097,6 +5101,10 @@ translation = "tệp đã chuyển đổi trùng với một tệp đã có tron
 [messages.error-replace-ext]
 source = "ext must be a short file extension"
 translation = "ext phải là một phần mở rộng tệp ngắn"
+
+[messages.error-resume-cache-full]
+source = "Hoard's cache is still at its limit: { $used } of { $limit }. Raise the limit in Settings → Performance, or make room, then resume."
+translation = "Bộ nhớ đệm của Hoard vẫn đang ở mức giới hạn: { $used } trên { $limit }. Hãy tăng giới hạn trong Cài đặt → Hiệu năng, hoặc dọn chỗ, rồi tiếp tục."
 
 [messages.error-resume-low-disk]
 source = "Only { $free } is free. Make at least { $need } of room, then resume."
@@ -8394,6 +8402,14 @@ translation = """
        *[other] { $count } điều mới trong Hoard
     }"""
 
+[messages.news-cache-limit-body]
+source = "Hoard's cache, Unreal Editor included, stays under a limit you set in Performance: 100 GB to start with. At the limit, or when the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Unreal conversions also have their own limit there, one at a time to start with."
+translation = "Bộ nhớ đệm của Hoard, kể cả Unreal Editor, luôn ở dưới giới hạn bạn đặt trong Hiệu năng: ban đầu là 100 GB. Khi chạm giới hạn, hoặc khi hết ổ đĩa hay bộ nhớ, Hoard ngừng bắt đầu việc mới và giữ mọi thứ trong hàng đợi, thay vì để hết gói này đến gói khác thất bại. Các lần chuyển đổi Unreal cũng có giới hạn riêng ở đó, ban đầu từng lần một."
+
+[messages.news-cache-limit-title]
+source = "A limit on Hoard's cache"
+translation = "Giới hạn cho bộ nhớ đệm của Hoard"
+
 [messages.news-close]
 source = "Close"
 translation = "Đóng"
@@ -8568,14 +8584,6 @@ translation = "Gói đi kèm ảnh xem trước hoặc ảnh chụp màn hình s
 [messages.news-pack-covers-title]
 source = "Packs show their own pictures"
 translation = "Gói hiển thị hình ảnh của chính nó"
-
-[messages.news-pause-body]
-source = "When the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Make room, then press Resume above the packs. Unreal conversions also have their own limit in Performance, one at a time to start with."
-translation = "Khi ổ đĩa hoặc bộ nhớ cạn, Hoard ngừng bắt đầu việc mới và giữ mọi thứ trong hàng đợi, thay vì để hết gói này đến gói khác thất bại. Hãy giải phóng dung lượng rồi nhấn Tiếp tục phía trên danh sách gói. Chuyển đổi Unreal cũng có giới hạn riêng trong Hiệu năng, ban đầu là từng cái một."
-
-[messages.news-pause-title]
-source = "Imports wait when the disk fills"
-translation = "Việc nhập sẽ chờ khi ổ đĩa đầy"
 
 [messages.news-pieces-body]
 source = "A model file of separate named pieces, such as a kit of props, now shows each piece as a model of its own: found, drawn, measured and downloaded alone, and cut again whenever the file changes."
@@ -9202,6 +9210,14 @@ translation = "Tên gói"
 [messages.packs-packs]
 source = "Packs"
 translation = "Gói"
+
+[messages.packs-paused-cache]
+source = "Imports are paused: Hoard's cache reached its limit"
+translation = "Việc nhập đang tạm dừng: bộ nhớ đệm của Hoard đã chạm giới hạn"
+
+[messages.packs-paused-cache-what]
+source = "What was waiting stays queued, and starts again by itself once the cache is back under its limit. If work was stopped partway, raise the limit in Settings → Performance, or make room, then resume."
+translation = "Những gì đang chờ vẫn nằm trong hàng đợi, và tự chạy lại khi bộ nhớ đệm xuống dưới giới hạn. Nếu có việc bị dừng giữa chừng, hãy tăng giới hạn trong Cài đặt → Hiệu năng, hoặc dọn chỗ, rồi tiếp tục."
 
 [messages.packs-paused-disk]
 source = "Imports are paused: the disk is full"
@@ -10963,6 +10979,26 @@ translation = "Dùng Blender đã cài, hoặc tải Blender 4.5 LTS (khoảng 4
 [messages.settings-blender-what]
 source = "Converts .blend and .abc models to glTF in the background, so they get thumbnails and a 3D preview. Packs added while it was off are converted once it’s ready."
 translation = "Chuyển đổi mô hình .blend và .abc sang glTF trong nền, để chúng có ảnh thu nhỏ và bản xem trước 3D. Các gói được thêm khi công cụ đang tắt sẽ được chuyển đổi khi nó sẵn sàng."
+
+[messages.settings-cache-full]
+source = "The cache is at its limit, so background work is waiting. Raise the limit, or make room."
+translation = "Bộ nhớ đệm đang ở mức giới hạn, nên việc chạy nền đang chờ. Hãy tăng giới hạn, hoặc dọn chỗ."
+
+[messages.settings-cache-limit]
+source = "Cache limit"
+translation = "Giới hạn bộ nhớ đệm"
+
+[messages.settings-cache-limit-now]
+source = "{ $used } used now ({ $pct }%): Unreal Editor { $unreal }, work under way { $work }, previews { $previews }, tools and models { $tools }"
+translation = "Hiện dùng { $used } ({ $pct }%): Unreal Editor { $unreal }, việc đang chạy { $work }, bản xem trước { $previews }, công cụ và mô hình { $tools }"
+
+[messages.settings-cache-limit-unit]
+source = "at most, Unreal Editor included"
+translation = "tối đa, kể cả Unreal Editor"
+
+[messages.settings-cache-limit-what]
+source = "The cache is everything Hoard keeps besides your library and its database: thumbnails and previews, imports being unpacked, conversions' scratch, and the programs and models it downloads, Unreal Editor included. At the limit, new work waits, and work under way stops and goes back in the queue. Work also stops when a disk Hoard writes to is nearly full."
+translation = "Bộ nhớ đệm là mọi thứ Hoard lưu ngoài thư viện của bạn và cơ sở dữ liệu của nó: ảnh thu nhỏ và bản xem trước, các lần nhập đang được giải nén, vùng làm việc của các lần chuyển đổi, cùng các chương trình và mô hình nó tải về, kể cả Unreal Editor. Khi chạm giới hạn, việc mới phải chờ, còn việc đang chạy sẽ dừng và quay lại hàng đợi. Việc cũng dừng khi một ổ đĩa mà Hoard ghi vào gần đầy."
 
 [messages.settings-chatgpt-account]
 source = "Account"

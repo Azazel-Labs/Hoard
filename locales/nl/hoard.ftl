@@ -264,8 +264,10 @@ error-workers = Achtergrondprocessen: tussen 1 en { $max }
 error-unreal-workers = Unreal-conversies tegelijk: tussen 1 en { $max }
 # Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
 error-resume-low-disk = Er is maar { $free } vrij. Maak minstens { $need } ruimte vrij en hervat dan.
+error-resume-cache-full = De cache van Hoard zit nog aan zijn limiet: { $used } van { $limit }. Verhoog de limiet bij Instellingen → Prestaties, of maak ruimte, en ga dan verder.
 error-ai-batch = Assets per AI-verzoek: tussen 1 en 200
 error-conversion-cache = Geconverteerde downloads: minstens 100 MB
+error-cache-limit = Cachelimiet: minstens { $min }
 error-motion-fps = bewegende miniaturen spelen af met 12, 24 of 30 beelden per seconde
 error-thumb-size = miniaturen zijn 128 of 256 pixels breed
 error-backup-keep = Geplande back-ups: bewaar 1 tot { $max }
@@ -1545,6 +1547,8 @@ packs-about-named = Over { $name }
 packs-paused-disk = Imports zijn gepauzeerd: de schijf is vol
 # The same notice when the server ran out of memory.
 packs-paused-memory = Imports zijn gepauzeerd: de server heeft geen geheugen meer
+packs-paused-cache = Imports zijn gepauzeerd: de cache van Hoard heeft zijn limiet bereikt
+packs-paused-cache-what = Wat wachtte, blijft in de wachtrij en start vanzelf weer zodra de cache weer onder zijn limiet zit. Is er werk halverwege gestopt, verhoog dan de limiet bij Instellingen → Prestaties, of maak ruimte, en ga dan verder.
 packs-paused-what = Wat wachtte, blijft in de wachtrij en gaat verder waar het gebleven was. Maak ruimte vrij en hervat dan.
 packs-paused-resume = Hervatten
 packs-rename-more = Naam wijzigen…
@@ -2998,8 +3002,8 @@ experiment-far-copies = Verre kopieën in de mesh-verkenner
 experiment-far-copies-what = Gedetailleerde modellen komen als eenvoudigere kopieën die de server ter plekke maakt, zodat meer van een zoekopdracht eerder verschijnt. Een gekozen model laadt volledig als het klein genoeg is; een groter model heeft daar een knop voor.
 experiment-tile-spin = Tegels onder de aanwijzer draaien
 experiment-tile-spin-what = Laat de aanwijzer even op de tegel van een model of materiaal rusten en beweeg hem dan opzij: het model of de bol draait mee.
-news-pause-title = Imports wachten als de schijf volloopt
-news-pause-body = Als de schijf of het geheugen opraakt, start Hoard geen nieuw werk meer en houdt alles in de wachtrij, in plaats van pakket na pakket te laten mislukken. Maak ruimte vrij en druk dan op Hervatten boven de pakketten. Unreal-conversies hebben ook hun eigen limiet onder Prestaties, om te beginnen één tegelijk.
+news-cache-limit-title = Een limiet voor de cache van Hoard
+news-cache-limit-body = De cache van Hoard, Unreal Editor inbegrepen, blijft onder een limiet die je instelt bij Prestaties: 100 GB om mee te beginnen. Bij de limiet, of als de schijf of het geheugen op is, start Hoard geen nieuw werk meer en houdt alles in de wachtrij, in plaats van pakket na pakket te laten mislukken. Unreal-conversies hebben daar ook hun eigen limiet, om te beginnen één tegelijk.
 news-songs-title = Nummers in meerdere delen
 news-songs-body = Muziek die als intro, loop, instrumentale versie of losse lagen komt, verschijnt als één nummer. Speel de delen zonder onderbreking af, houd de loop gaande en wissel midden in het nummer van versie. Verbeter een fout in de details, of kies geluiden en groepeer ze zelf.
 news-unreal-materials-title = Unreal-modellen in hun eigen materialen
@@ -3449,6 +3453,11 @@ settings-max-expand-unit = na uitpakken
 settings-conversion-cache = Geconverteerde downloads
 settings-conversion-cache-unit-now = maximaal bewaard, nu { $size }; de minst recent gebruikte gaan eerst
 settings-conversion-cache-unit = maximaal bewaard; de minst recent gebruikte gaan eerst
+settings-cache-limit = Cachelimiet
+settings-cache-limit-unit = hooguit, Unreal Editor inbegrepen
+settings-cache-limit-what = De cache is alles wat Hoard bewaart naast je bibliotheek en de database ervan: miniaturen en voorbeelden, imports die worden uitgepakt, de werkruimte van conversies, en de programma's en modellen die Hoard downloadt, Unreal Editor inbegrepen. Bij de limiet wacht nieuw werk, en werk dat bezig is, stopt en gaat terug in de wachtrij. Werk stopt ook wanneer een schijf waar Hoard naar schrijft bijna vol is.
+settings-cache-limit-now = Nu { $used } in gebruik ({ $pct }%): Unreal Editor { $unreal }, lopend werk { $work }, voorbeelden { $previews }, hulpmiddelen en modellen { $tools }
+settings-cache-full = De cache zit aan zijn limiet, dus het achtergrondwerk wacht. Verhoog de limiet, of maak ruimte.
 
 ## SettingsPage.vue: Onderhoud
 

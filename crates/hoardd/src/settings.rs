@@ -199,6 +199,10 @@ pub(crate) struct Saved {
     pub(crate) motion_fps: Option<u32>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub(crate) conversion_cache_mb: Option<u64>,
+    /// The most room Hoard's cache may take, in MiB: thumbnails, scratch, imports being unpacked, and the programs it
+    /// downloads, Unreal Editor included (see `room`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub(crate) cache_limit_mb: Option<u64>,
     /// Back the database up on a schedule, as `hoard-auto-<time>.db` in the backups folder.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub(crate) backup_every: Option<BackupEvery>,
@@ -291,6 +295,7 @@ pub(crate) struct Effective {
     pub(crate) thumb_quality: ThumbQuality,
     pub(crate) thumb_size: u32,
     pub(crate) conversion_cache_mb: u64,
+    pub(crate) cache_limit_mb: u64,
     pub(crate) backup_every: BackupEvery,
     pub(crate) backup_keep: u32,
     pub(crate) backup_copy_to: Option<PathBuf>,
@@ -399,6 +404,7 @@ impl Saved {
             thumb_quality: self.thumb_quality.unwrap_or_default(),
             thumb_size: self.thumb_size.filter(|n| THUMB_SIZES.contains(n)).unwrap_or(DEFAULT_THUMB_SIZE),
             conversion_cache_mb: self.conversion_cache_mb.unwrap_or(DEFAULT_CONVERSION_CACHE_MB),
+            cache_limit_mb: self.cache_limit_mb.unwrap_or(crate::room::DEFAULT_LIMIT_MB).max(crate::room::MIN_LIMIT_MB),
             backup_every: self.backup_every.unwrap_or_default(),
             backup_keep: self.backup_keep.unwrap_or(DEFAULT_BACKUP_KEEP).clamp(1, MAX_BACKUP_KEEP),
             backup_copy_to: self.backup_copy_to.as_deref().and_then(non_empty).map(PathBuf::from),
@@ -486,6 +492,12 @@ impl Saved {
         }
         if self.conversion_cache_mb.is_some_and(|n| n < 100) {
             return Err(tr!("error-conversion-cache"));
+        }
+        if self.cache_limit_mb.is_some_and(|n| n < crate::room::MIN_LIMIT_MB) {
+            return Err(tr!(
+                "error-cache-limit",
+                min = crate::maintenance::human_bytes(crate::room::MIN_LIMIT_MB << 20)
+            ));
         }
         if self.motion_fps.is_some_and(|f| !MOTION_FPS.contains(&f)) {
             return Err(tr!("error-motion-fps"));

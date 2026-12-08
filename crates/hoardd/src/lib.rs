@@ -93,6 +93,7 @@ mod relocate;
 mod resident;
 mod rhythm;
 mod rive;
+mod room;
 mod scan;
 mod secrets;
 mod server;
@@ -288,6 +289,7 @@ pub async fn run(cfg: Config) -> Result<()> {
         skeletons: animations::Skeletons::default(),
     });
     leftovers::put_right(&state).await?;
+    room::start(&state);
     achievements::start(&state).await;
     tokio::spawn(signin::recheck_loop(Arc::clone(&state)));
     tokio::spawn(auth::sweep_loop(Arc::clone(&state)));

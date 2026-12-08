@@ -264,8 +264,10 @@ error-workers = Úlohy na pozadí: 1 až { $max }
 error-unreal-workers = Převody z Unrealu najednou: 1 až { $max }
 # Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
 error-resume-low-disk = Volné je jen { $free }. Uvolněte alespoň { $need } místa a pak pokračujte.
+error-resume-cache-full = Mezipaměť Hoardu je stále na svém limitu: { $used } z { $limit }. Zvyšte limit v Nastavení → Výkon nebo uvolněte místo a pak pokračujte.
 error-ai-batch = Assetů na jeden požadavek AI: 1 až 200
 error-conversion-cache = Převedená stahování: alespoň 100 MB
+error-cache-limit = Limit mezipaměti: alespoň { $min }
 error-motion-fps = pohyblivé náhledy běží rychlostí 12, 24 nebo 30 snímků za sekundu
 error-thumb-size = miniatury mají šířku 128 nebo 256 pixelů
 error-backup-keep = Plánované zálohy: ponechat 1 až { $max }
@@ -1658,6 +1660,8 @@ packs-about-named = Informace o balíčku { $name }
 packs-paused-disk = Importy jsou pozastavené: disk je plný
 # The same notice when the server ran out of memory.
 packs-paused-memory = Importy jsou pozastavené: serveru došla paměť
+packs-paused-cache = Importy jsou pozastavené: mezipaměť Hoardu dosáhla svého limitu
+packs-paused-cache-what = Co čekalo, zůstává ve frontě a samo se znovu spustí, jakmile bude mezipaměť zase pod limitem. Pokud se práce zastavila v půlce, zvyšte limit v Nastavení → Výkon nebo uvolněte místo a pak pokračujte.
 packs-paused-what = Co čekalo, zůstává ve frontě a bude pokračovat tam, kde skončilo. Uvolněte místo a pak pokračujte.
 packs-paused-resume = Pokračovat
 packs-rename-more = Přejmenovat…
@@ -3242,8 +3246,8 @@ experiment-far-copies = Vzdálené kopie v průzkumníku sítí
 experiment-far-copies-what = Podrobné modely přicházejí jako jednodušší kopie, které server vytváří za běhu, takže se z hledání ukáže víc a dřív. Vybraný model se načte celý, pokud je dost malý; větší má na to tlačítko.
 experiment-tile-spin = Otáčet dlaždice pod ukazatelem
 experiment-tile-spin-what = Nech ukazatel chvíli na dlaždici modelu nebo materiálu a pak s ním přejeď: model nebo koule se otáčí s ním.
-news-pause-title = Když se zaplní disk, importy počkají
-news-pause-body = Když dojde místo na disku nebo paměť, Hoard přestane spouštět novou práci a nechá vše ve frontě, místo aby selhával jeden balíček za druhým. Uvolněte místo a pak klikněte na Pokračovat nad balíčky. Převody z Unrealu mají navíc vlastní limit v části Výkon, pro začátek jeden po druhém.
+news-cache-limit-title = Limit mezipaměti Hoardu
+news-cache-limit-body = Mezipaměť Hoardu včetně Unreal Editoru zůstává pod limitem, který nastavíte v sekci Výkon: na začátek 100 GB. Na limitu, nebo když dojde disk či paměť, Hoard přestane spouštět novou práci a vše nechá ve frontě, místo aby selhal balíček za balíčkem. Převody z Unrealu tam mají i vlastní limit, na začátek jeden po druhém.
 news-songs-title = Skladby z několika částí
 news-songs-body = Hudba, která se skládá z intra, smyčky, instrumentální verze nebo samostatných vrstev, se zobrazí jako jedna skladba. Přehrajte její části bez mezer, nechte smyčku běžet a přepínejte verze uprostřed skladby. Chybu opravíte v podrobnostech skladby, nebo vyberte zvuky a seskupte je sami.
 news-unreal-materials-title = Modely z Unrealu ve vlastních materiálech
@@ -3724,6 +3728,11 @@ settings-max-expand-unit = po rozbalení
 settings-conversion-cache = Převedená stahování
 settings-conversion-cache-unit-now = uchovává se nejvýše, teď { $size }; nejdéle nepoužívané jdou první
 settings-conversion-cache-unit = uchovává se nejvýše; nejdéle nepoužívané jdou první
+settings-cache-limit = Limit mezipaměti
+settings-cache-limit-unit = nejvýše, včetně Unreal Editoru
+settings-cache-limit-what = Mezipaměť je vše, co Hoard uchovává kromě vaší knihovny a její databáze: náhledy, importy, které se rozbalují, pracovní prostor převodů a programy a modely, které stahuje, včetně Unreal Editoru. Na limitu nová práce čeká a rozběhnutá práce se zastaví a vrátí do fronty. Práce se zastaví také tehdy, když je disk, na který Hoard zapisuje, téměř plný.
+settings-cache-limit-now = Nyní využito { $used } ({ $pct } %): Unreal Editor { $unreal }, rozběhnutá práce { $work }, náhledy { $previews }, nástroje a modely { $tools }
+settings-cache-full = Mezipaměť je na svém limitu, takže práce na pozadí čeká. Zvyšte limit nebo uvolněte místo.
 
 ## SettingsPage.vue: Údržba
 

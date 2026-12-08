@@ -264,8 +264,10 @@ error-workers = 백그라운드 작업자: 1에서 { $max } 사이
 error-unreal-workers = 동시 Unreal 변환: 1에서 { $max } 사이
 # Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
 error-resume-low-disk = 남은 공간이 { $free }뿐입니다. { $need } 이상 공간을 확보한 다음 이어서 하세요.
+error-resume-cache-full = Hoard 캐시가 아직 한도에 있습니다: { $limit } 중 { $used }. 설정 → 성능에서 한도를 높이거나 공간을 확보한 뒤 다시 시작하세요.
 error-ai-batch = AI 요청당 에셋 수: 1에서 200 사이
 error-conversion-cache = 변환된 다운로드: 100 MB 이상
+error-cache-limit = 캐시 한도: { $min } 이상
 error-motion-fps = 움직이는 썸네일은 초당 12, 24 또는 30 프레임으로 재생됩니다
 error-thumb-size = 썸네일 크기는 128 또는 256픽셀입니다
 error-backup-keep = 예약 백업: 1~{ $max }개를 보관할 수 있습니다
@@ -1403,6 +1405,8 @@ packs-about-named = { $name } 정보
 packs-paused-disk = 가져오기 일시 중지됨: 디스크가 가득 찼습니다
 # The same notice when the server ran out of memory.
 packs-paused-memory = 가져오기 일시 중지됨: 서버 메모리가 부족합니다
+packs-paused-cache = 가져오기가 일시 중지됨: Hoard 캐시가 한도에 도달했습니다
+packs-paused-cache-what = 기다리던 작업은 대기열에 남아 있고, 캐시가 다시 한도 아래로 내려가면 저절로 다시 시작됩니다. 중간에 멈춘 작업이 있다면 설정 → 성능에서 한도를 높이거나 공간을 확보한 뒤 다시 시작하세요.
 packs-paused-what = 대기 중이던 작업은 대기열에 남아 있다가 멈춘 곳부터 이어집니다. 공간을 확보한 다음 이어서 하세요.
 packs-paused-resume = 이어서 하기
 packs-rename-more = 이름 바꾸기…
@@ -2716,8 +2720,8 @@ experiment-far-copies = 메시 탐색기의 원거리 사본
 experiment-far-copies-what = 세밀한 모델은 서버가 즉석에서 만든 더 단순한 사본으로 오므로 검색 결과가 더 많이, 더 빨리 보입니다. 선택한 모델은 충분히 작으면 전체가 로드되고, 더 큰 모델에는 이를 위한 버튼이 있습니다.
 experiment-tile-spin = 포인터 아래 타일 돌리기
 experiment-tile-spin-what = 모델이나 재질 타일에 포인터를 잠시 올려 둔 뒤 가로로 움직이면 모델이나 구가 따라 돕니다.
-news-pause-title = 디스크가 가득 차면 가져오기가 기다립니다
-news-pause-body = 디스크나 메모리가 부족해지면 Hoard는 팩을 줄줄이 실패시키는 대신 새 작업을 시작하지 않고 모두 대기열에 남겨 둡니다. 공간을 확보한 다음 팩 위의 이어서 하기를 누르세요. Unreal 변환은 성능에 별도 한도도 있으며, 처음에는 한 번에 하나씩입니다.
+news-cache-limit-title = Hoard 캐시 한도
+news-cache-limit-body = Hoard 캐시는 Unreal Editor를 포함해 성능에서 정하는 한도 아래로 유지됩니다. 처음에는 100 GB입니다. 한도에 이르거나 디스크나 메모리가 부족해지면, Hoard는 팩을 하나씩 실패시키는 대신 새 작업을 시작하지 않고 모두 대기열에 둡니다. Unreal 변환도 그곳에 별도 한도가 있으며, 처음에는 한 번에 하나씩입니다.
 news-songs-title = 여러 파트로 된 곡
 news-songs-body = 인트로, 루프, 연주 버전, 개별 레이어로 나뉜 음악이 곡 하나로 표시됩니다. 각 구간을 끊김 없이 재생하고, 루프를 계속 돌리고, 곡 중간에 버전을 바꿔 보세요. 잘못된 파트는 세부 정보에서 바로잡거나, 사운드를 골라 직접 묶으세요.
 news-unreal-materials-title = 제 머티리얼을 입은 Unreal 모델
@@ -3141,6 +3145,11 @@ settings-max-expand-unit = 압축을 푼 크기
 settings-conversion-cache = 변환된 다운로드
 settings-conversion-cache-unit-now = 까지 보관, 현재 { $size }. 가장 오래 쓰지 않은 것부터 지웁니다
 settings-conversion-cache-unit = 까지 보관. 가장 오래 쓰지 않은 것부터 지웁니다
+settings-cache-limit = 캐시 한도
+settings-cache-limit-unit = 까지, Unreal Editor 포함
+settings-cache-limit-what = 캐시는 라이브러리와 그 데이터베이스 말고 Hoard가 보관하는 모든 것입니다: 썸네일과 미리 보기, 압축을 푸는 중인 가져오기, 변환 작업 공간, 그리고 내려받은 프로그램과 모델(Unreal Editor 포함). 한도에 이르면 새 작업은 기다리고, 진행 중인 작업은 멈춰 대기열로 돌아갑니다. Hoard가 쓰는 디스크가 거의 가득 차도 작업이 멈춥니다.
+settings-cache-limit-now = 현재 { $used } 사용 중({ $pct }%): Unreal Editor { $unreal }, 진행 중인 작업 { $work }, 미리 보기 { $previews }, 도구와 모델 { $tools }
+settings-cache-full = 캐시가 한도에 이르러 백그라운드 작업이 기다리고 있습니다. 한도를 높이거나 공간을 확보하세요.
 
 ## SettingsPage.vue: 유지 관리
 

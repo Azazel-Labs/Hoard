@@ -100,8 +100,9 @@ pub(crate) fn spawn_workers(state: &AppState) {
 }
 
 async fn next_job(state: &AppState) -> Result<Option<db::JobRow>> {
-    // Out of disk or memory: what's queued waits, rather than failing one pack after another (see `pause`).
-    crate::pause::look_at_disk(&state.cfg).await;
+    // Out of disk or memory, or the cache at its limit: what's queued waits, rather than failing one pack after
+    // another (see `pause`).
+    crate::pause::look_at_disk();
     if crate::pause::is_paused() {
         return Ok(None);
     }
@@ -471,17 +472,25 @@ pub(crate) async fn stop_kind_route(
     Ok(axum::Json(serde_json::json!({ "stopped": stopped })))
 }
 
-/// `POST /api/admin/jobs/resume`: background work starts again, unless the disk is still nearly full.
+/// `POST /api/admin/jobs/resume`: background work starts again, unless the disk is still nearly full or the cache is
+/// still at its limit.
 pub(crate) async fn resume_route(axum::extract::State(state): axum::extract::State<AppState>) -> ApiResult<StatusCode> {
-    let dirs = crate::pause::work_dirs(&state.cfg);
-    let least = tokio::task::spawn_blocking(move || crate::pause::least_free(&dirs)).await.ok().flatten();
-    if let Some((free, _)) = least
+    if let Some((free, _)) = crate::room::least_free()
         && free < crate::pause::LOW_DISK
     {
         return Err(AppError::conflict(tr!(
             "error-resume-low-disk",
             free = crate::maintenance::human_bytes(free),
             need = crate::maintenance::human_bytes(crate::pause::LOW_DISK)
+        )));
+    }
+    if let Some(cache) = crate::room::usage()
+        && cache.used >= cache.limit
+    {
+        return Err(AppError::conflict(tr!(
+            "error-resume-cache-full",
+            used = crate::maintenance::human_bytes(cache.used),
+            limit = crate::maintenance::human_bytes(cache.limit)
         )));
     }
     crate::pause::resume();

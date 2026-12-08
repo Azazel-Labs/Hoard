@@ -4172,6 +4172,10 @@ translation = "找不到 blob { $hash }"
 source = "a search by look can't be edited all at once: select the assets instead"
 translation = "依外觀搜尋的結果無法一次全部編輯：請改為選取資源"
 
+[messages.error-cache-limit]
+source = "Cache limit: at least { $min }"
+translation = "快取上限：至少 { $min }"
+
 [messages.error-cant-create]
 source = "can't create { $path }"
 translation = "無法建立 { $path }"
@@ -5103,6 +5107,10 @@ translation = "轉換後的檔案與素材包中既有的檔案重複；已將�
 [messages.error-replace-ext]
 source = "ext must be a short file extension"
 translation = "ext 必須是簡短的副檔名"
+
+[messages.error-resume-cache-full]
+source = "Hoard's cache is still at its limit: { $used } of { $limit }. Raise the limit in Settings → Performance, or make room, then resume."
+translation = "Hoard 的快取仍處於上限：已用 { $used }，上限 { $limit }。請在 設定 → 效能 中提高上限，或騰出空間，然後繼續。"
 
 [messages.error-resume-low-disk]
 source = "Only { $free } is free. Make at least { $need } of room, then resume."
@@ -8400,6 +8408,14 @@ translation = """
        *[other] Hoard 有 { $count } 項新功能
     }"""
 
+[messages.news-cache-limit-body]
+source = "Hoard's cache, Unreal Editor included, stays under a limit you set in Performance: 100 GB to start with. At the limit, or when the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Unreal conversions also have their own limit there, one at a time to start with."
+translation = "Hoard 的快取（包含 Unreal Editor）會保持在你在 效能 中設定的上限以下：初始為 100 GB。達到上限，或磁碟、記憶體不足時，Hoard 不再開始新工作，而是把一切留在佇列中，而不是讓素材包一個接一個失敗。Unreal 轉換在那裡也有自己的上限，初始為一次一個。"
+
+[messages.news-cache-limit-title]
+source = "A limit on Hoard's cache"
+translation = "Hoard 快取的上限"
+
 [messages.news-close]
 source = "Close"
 translation = "關閉"
@@ -8574,14 +8590,6 @@ translation = "附有預覽圖或螢幕截圖的素材包會以它們作為封�
 [messages.news-pack-covers-title]
 source = "Packs show their own pictures"
 translation = "素材包顯示自己的圖片"
-
-[messages.news-pause-body]
-source = "When the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Make room, then press Resume above the packs. Unreal conversions also have their own limit in Performance, one at a time to start with."
-translation = "當磁碟或記憶體用盡時，Hoard 會停止開始新工作，並把所有工作留在佇列中，而不是讓素材包一個接一個失敗。騰出空間後，按下素材包上方的「繼續」。Unreal 轉換在「效能」中也有自己的上限，一開始為一次一個。"
-
-[messages.news-pause-title]
-source = "Imports wait when the disk fills"
-translation = "磁碟滿了時匯入會等待"
 
 [messages.news-pieces-body]
 source = "A model file of separate named pieces, such as a kit of props, now shows each piece as a model of its own: found, drawn, measured and downloaded alone, and cut again whenever the file changes."
@@ -9208,6 +9216,14 @@ translation = "素材包名稱"
 [messages.packs-packs]
 source = "Packs"
 translation = "素材包"
+
+[messages.packs-paused-cache]
+source = "Imports are paused: Hoard's cache reached its limit"
+translation = "匯入已暫停：Hoard 的快取已達到上限"
+
+[messages.packs-paused-cache-what]
+source = "What was waiting stays queued, and starts again by itself once the cache is back under its limit. If work was stopped partway, raise the limit in Settings → Performance, or make room, then resume."
+translation = "等待中的工作仍在佇列中，快取回到上限以下後會自動重新開始。如果有工作中途停止，請在 設定 → 效能 中提高上限，或騰出空間，然後繼續。"
 
 [messages.packs-paused-disk]
 source = "Imports are paused: the disk is full"
@@ -10969,6 +10985,26 @@ translation = "使用已安裝的 Blender，或從 blender.org 的鏡像站下�
 [messages.settings-blender-what]
 source = "Converts .blend and .abc models to glTF in the background, so they get thumbnails and a 3D preview. Packs added while it was off are converted once it’s ready."
 translation = "在背景將 .blend 與 .abc 模型轉換為 glTF，讓它們有縮圖與 3D 預覽。在它關閉期間新增的素材包，會在它就緒後轉換。"
+
+[messages.settings-cache-full]
+source = "The cache is at its limit, so background work is waiting. Raise the limit, or make room."
+translation = "快取已達上限，背景工作正在等待。請提高上限，或騰出空間。"
+
+[messages.settings-cache-limit]
+source = "Cache limit"
+translation = "快取上限"
+
+[messages.settings-cache-limit-now]
+source = "{ $used } used now ({ $pct }%): Unreal Editor { $unreal }, work under way { $work }, previews { $previews }, tools and models { $tools }"
+translation = "目前已用 { $used }（{ $pct }%）：Unreal Editor { $unreal }，進行中的工作 { $work }，預覽 { $previews }，工具和模型 { $tools }"
+
+[messages.settings-cache-limit-unit]
+source = "at most, Unreal Editor included"
+translation = "以內，包含 Unreal Editor"
+
+[messages.settings-cache-limit-what]
+source = "The cache is everything Hoard keeps besides your library and its database: thumbnails and previews, imports being unpacked, conversions' scratch, and the programs and models it downloads, Unreal Editor included. At the limit, new work waits, and work under way stops and goes back in the queue. Work also stops when a disk Hoard writes to is nearly full."
+translation = "快取是 Hoard 在你的素材庫及其資料庫之外保存的一切：縮圖和預覽、正在解壓縮的匯入、轉換的工作空間，以及它下載的程式和模型，包含 Unreal Editor。達到上限時，新工作會等待，進行中的工作會停止並回到佇列。Hoard 寫入的磁碟快滿時，工作也會停止。"
 
 [messages.settings-chatgpt-account]
 source = "Account"

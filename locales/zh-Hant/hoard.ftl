@@ -264,8 +264,10 @@ error-workers = 背景工作程序：1 到 { $max } 個
 error-unreal-workers = Unreal 同時轉換數：1 到 { $max } 個
 # Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
 error-resume-low-disk = 只剩 { $free } 可用空間。請騰出至少 { $need } 的空間，然後繼續。
+error-resume-cache-full = Hoard 的快取仍處於上限：已用 { $used }，上限 { $limit }。請在 設定 → 效能 中提高上限，或騰出空間，然後繼續。
 error-ai-batch = 每次 AI 請求的素材數：1 到 200 個
 error-conversion-cache = 轉換後的下載檔案：至少 100 MB
+error-cache-limit = 快取上限：至少 { $min }
 error-motion-fps = 動態縮圖的影格速率只能是每秒 12、24 或 30 格
 error-thumb-size = 縮圖的尺寸只能是 128 或 256 像素
 error-backup-keep = 排程備份：可保留 1 到 { $max } 份
@@ -1409,6 +1411,8 @@ packs-about-named = 關於 { $name }
 packs-paused-disk = 匯入已暫停：磁碟已滿
 # The same notice when the server ran out of memory.
 packs-paused-memory = 匯入已暫停：伺服器記憶體不足
+packs-paused-cache = 匯入已暫停：Hoard 的快取已達到上限
+packs-paused-cache-what = 等待中的工作仍在佇列中，快取回到上限以下後會自動重新開始。如果有工作中途停止，請在 設定 → 效能 中提高上限，或騰出空間，然後繼續。
 packs-paused-what = 等待中的工作會留在佇列中，並從中斷處繼續。請騰出空間，然後繼續。
 packs-paused-resume = 繼續
 packs-rename-more = 重新命名…
@@ -2749,8 +2753,8 @@ experiment-far-copies = 網格瀏覽器中的遠景副本
 experiment-far-copies-what = 細節豐富的模型會以伺服器即時產生的簡化副本送達，讓搜尋結果更多、更快地顯示。選取的模型若夠小會完整載入；較大的模型則提供按鈕來載入。
 experiment-tile-spin = 指標下的圖塊會轉動
 experiment-tile-spin-what = 把指標在模型或材質的圖塊上停一下，再橫向移動：模型或球體會隨之轉動。
-news-pause-title = 磁碟滿了時匯入會等待
-news-pause-body = 當磁碟或記憶體用盡時，Hoard 會停止開始新工作，並把所有工作留在佇列中，而不是讓素材包一個接一個失敗。騰出空間後，按下素材包上方的「繼續」。Unreal 轉換在「效能」中也有自己的上限，一開始為一次一個。
+news-cache-limit-title = Hoard 快取的上限
+news-cache-limit-body = Hoard 的快取（包含 Unreal Editor）會保持在你在 效能 中設定的上限以下：初始為 100 GB。達到上限，或磁碟、記憶體不足時，Hoard 不再開始新工作，而是把一切留在佇列中，而不是讓素材包一個接一個失敗。Unreal 轉換在那裡也有自己的上限，初始為一次一個。
 news-songs-title = 由多個部分組成的樂曲
 news-songs-body = 分成前奏、循環、純音樂版本或個別音軌層的音樂會顯示為一首樂曲。可以無縫播放各個段落、讓循環持續播放，並在樂曲中途切換版本。如有部分歸錯，可在其詳細資料中更正，也可以自己選取聲音加以群組。
 news-unreal-materials-title = Unreal 模型穿上自己的材質
@@ -3180,6 +3184,11 @@ settings-max-expand-unit = 解壓縮後
 settings-conversion-cache = 轉換後的下載檔案
 settings-conversion-cache-unit-now = 最多保留的量，目前為 { $size }；最久未使用的會先刪除
 settings-conversion-cache-unit = 最多保留的量；最久未使用的會先刪除
+settings-cache-limit = 快取上限
+settings-cache-limit-unit = 以內，包含 Unreal Editor
+settings-cache-limit-what = 快取是 Hoard 在你的素材庫及其資料庫之外保存的一切：縮圖和預覽、正在解壓縮的匯入、轉換的工作空間，以及它下載的程式和模型，包含 Unreal Editor。達到上限時，新工作會等待，進行中的工作會停止並回到佇列。Hoard 寫入的磁碟快滿時，工作也會停止。
+settings-cache-limit-now = 目前已用 { $used }（{ $pct }%）：Unreal Editor { $unreal }，進行中的工作 { $work }，預覽 { $previews }，工具和模型 { $tools }
+settings-cache-full = 快取已達上限，背景工作正在等待。請提高上限，或騰出空間。
 
 ## 設定：維護
 

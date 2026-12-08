@@ -264,8 +264,10 @@ error-workers = Arka plan çalışanları: 1 ile { $max } arası
 error-unreal-workers = Aynı anda Unreal dönüştürmeleri: 1 ile { $max } arası
 # Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
 error-resume-low-disk = Yalnızca { $free } boş. En az { $need } yer açın, sonra sürdürün.
+error-resume-cache-full = Hoard önbelleği hâlâ sınırında: { $limit } içinden { $used }. Sınırı Ayarlar → Performans bölümünde yükseltin veya yer açın, sonra devam edin.
 error-ai-batch = Yapay zekâ isteği başına varlık: 1 ile 200 arası
 error-conversion-cache = Dönüştürülmüş indirmeler: en az 100 MB
+error-cache-limit = Önbellek sınırı: en az { $min }
 error-motion-fps = hareketli küçük resimler saniyede 12, 24 veya 30 karede oynatılır
 error-thumb-size = küçük resimler 128 veya 256 piksel genişliğindedir
 error-backup-keep = Zamanlanmış yedekler: 1 ile { $max } arası saklanır
@@ -1446,6 +1448,8 @@ packs-about-named = { $name } hakkında
 packs-paused-disk = İçe aktarmalar duraklatıldı: disk dolu
 # The same notice when the server ran out of memory.
 packs-paused-memory = İçe aktarmalar duraklatıldı: sunucunun belleği tükendi
+packs-paused-cache = İçe aktarmalar duraklatıldı: Hoard önbelleği sınırına ulaştı
+packs-paused-cache-what = Bekleyenler kuyrukta kalır ve önbellek yeniden sınırın altına indiğinde kendiliğinden yeniden başlar. Yarıda duran bir iş varsa, sınırı Ayarlar → Performans bölümünde yükseltin veya yer açın, sonra devam edin.
 packs-paused-what = Bekleyenler sırada kalır ve kaldıkları yerden devam eder. Yer açın, sonra sürdürün.
 packs-paused-resume = Sürdür
 packs-rename-more = Yeniden adlandır…
@@ -2796,8 +2800,8 @@ experiment-far-copies = Örgü gezgininde uzak kopyalar
 experiment-far-copies-what = Ayrıntılı modeller, sunucunun anında yaptığı daha basit kopyalar olarak gelir; böylece bir aramanın daha fazlası daha erken görünür. Seçtiğiniz model yeterince küçükse tamamen yüklenir; daha büyüğünde bunun için bir düğme vardır.
 experiment-tile-spin = İmlecin altındaki kutucukları döndür
 experiment-tile-spin-what = İmleci bir modelin ya da malzemenin kutucuğunda bir an beklet, sonra yana kaydır: model ya da küre onunla birlikte döner.
-news-pause-title = Disk dolunca içe aktarmalar bekler
-news-pause-body = Disk ya da bellek tükendiğinde Hoard, paket paket başarısız olmak yerine yeni iş başlatmayı bırakır ve her şeyi sırada tutar. Yer açın, sonra paketlerin üstündeki Sürdür düğmesine basın. Unreal dönüştürmelerinin Performans bölümünde kendi sınırı da vardır; başlangıçta birer birer.
+news-cache-limit-title = Hoard önbelleği için bir sınır
+news-cache-limit-body = Hoard önbelleği, Unreal Editor dahil, Performans bölümünde belirlediğiniz bir sınırın altında kalır: başlangıçta 100 GB. Sınırda, ya da disk veya bellek bittiğinde, Hoard paket paket başarısız olmak yerine yeni iş başlatmayı bırakır ve her şeyi kuyrukta tutar. Unreal dönüştürmelerinin de orada kendi sınırı vardır, başlangıçta birer birer.
 news-songs-title = Birkaç parçalı şarkılar
 news-songs-body = Giriş, döngü, enstrümantal sürüm veya ayrı katmanlar hâlinde gelen müzik tek bir şarkı olarak görünür. Bölümlerini kesintisiz çalın, döngüyü sürdürün ve şarkının ortasında sürüm değiştirin. Yanlış bir parçayı ayrıntılarda düzeltin ya da sesleri seçip kendiniz gruplayın.
 news-unreal-materials-title = Unreal modelleri kendi malzemeleriyle
@@ -3241,6 +3245,11 @@ settings-max-expand-unit = açıldıktan sonra
 settings-conversion-cache = Dönüştürülmüş indirmeler
 settings-conversion-cache-unit-now = en fazla bu kadar saklanır, şu anda { $size }; en uzun süredir kullanılmayanlar önce gider
 settings-conversion-cache-unit = en fazla bu kadar saklanır; en uzun süredir kullanılmayanlar önce gider
+settings-cache-limit = Önbellek sınırı
+settings-cache-limit-unit = en fazla, Unreal Editor dahil
+settings-cache-limit-what = Önbellek, Hoard'un kitaplığınız ve onun veritabanı dışında tuttuğu her şeydir: küçük resimler ve önizlemeler, açılmakta olan içe aktarmalar, dönüştürmelerin çalışma alanı ve indirdiği programlar ve modeller, Unreal Editor dahil. Sınırda yeni iş bekler, süren iş durur ve kuyruğa geri döner. Hoard'un yazdığı bir disk neredeyse dolduğunda da iş durur.
+settings-cache-limit-now = Şu an { $used } kullanılıyor (%{ $pct }): Unreal Editor { $unreal }, süren iş { $work }, önizlemeler { $previews }, araçlar ve modeller { $tools }
+settings-cache-full = Önbellek sınırında, bu yüzden arka plan işleri bekliyor. Sınırı yükseltin veya yer açın.
 
 ## SettingsPage.vue: Maintenance
 

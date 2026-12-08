@@ -264,8 +264,10 @@ error-workers = 后台工作线程：1 到 { $max } 之间
 error-unreal-workers = Unreal 同时转换数：1 到 { $max } 之间
 # Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
 error-resume-low-disk = 仅剩 { $free } 可用空间。请腾出至少 { $need } 的空间，然后继续。
+error-resume-cache-full = Hoard 的缓存仍处于上限：已用 { $used }，上限 { $limit }。请在 设置 → 性能 中提高上限，或腾出空间，然后继续。
 error-ai-batch = 每次 AI 请求的资源数：1 到 200 之间
 error-conversion-cache = 转换后的下载：至少 100 MB
+error-cache-limit = 缓存上限：至少 { $min }
 error-motion-fps = 动态缩略图的帧率只能是每秒 12、24 或 30 帧
 error-thumb-size = 缩略图的尺寸只能是 128 或 256 像素
 error-backup-keep = 定时备份：可保留 1 到 { $max } 份
@@ -1409,6 +1411,8 @@ packs-about-named = 关于 { $name }
 packs-paused-disk = 导入已暂停：磁盘已满
 # The same notice when the server ran out of memory.
 packs-paused-memory = 导入已暂停：服务器内存不足
+packs-paused-cache = 导入已暂停：Hoard 的缓存已达到上限
+packs-paused-cache-what = 等待中的任务仍在队列中，缓存回到上限以下后会自动重新开始。如果有任务中途停止，请在 设置 → 性能 中提高上限，或腾出空间，然后继续。
 packs-paused-what = 等待中的任务仍在队列中，会从中断处继续。请腾出空间，然后继续。
 packs-paused-resume = 继续
 packs-rename-more = 重命名…
@@ -2743,8 +2747,8 @@ experiment-far-copies = 网格浏览器中的远景副本
 experiment-far-copies-what = 细节丰富的模型会以服务器即时生成的简化副本送达，让搜索结果更多、更快地显示。选中的模型如果足够小会完整加载；较大的模型则提供按钮来加载。
 experiment-tile-spin = 指针下的图块会转动
 experiment-tile-spin-what = 把指针在模型或材质的图块上停一下，再横向移动：模型或球体会随之转动。
-news-pause-title = 磁盘满时导入会等待
-news-pause-body = 当磁盘或内存耗尽时，Hoard 会停止开始新工作，并让所有任务留在队列中，而不是让资源包一个接一个地失败。腾出空间后，点按资源包上方的“继续”。Unreal 转换在“性能”中还有自己的上限，初始为一次一个。
+news-cache-limit-title = Hoard 缓存的上限
+news-cache-limit-body = Hoard 的缓存（包括 Unreal Editor）会保持在你在 性能 中设置的上限以下：初始为 100 GB。达到上限，或磁盘、内存不足时，Hoard 不再开始新任务，而是把一切留在队列中，而不是让资源包一个接一个失败。Unreal 转换在那里也有自己的上限，初始为一次一个。
 news-songs-title = 由多个部分组成的乐曲
 news-songs-body = 分成前奏、循环、纯音乐版本或单独音轨层的音乐会显示为一首乐曲。可以无缝播放各个段落、让循环持续播放，并在乐曲中途切换版本。如有部分归错，可在其详细信息中更正，也可以自己选择声音进行组合。
 news-unreal-materials-title = Unreal 模型穿上自己的材质
@@ -3174,6 +3178,11 @@ settings-max-expand-unit = 解压后
 settings-conversion-cache = 转换后的下载
 settings-conversion-cache-unit-now = 最多保留，目前为 { $size }；最久未使用的先删除
 settings-conversion-cache-unit = 最多保留；最久未使用的先删除
+settings-cache-limit = 缓存上限
+settings-cache-limit-unit = 以内，包括 Unreal Editor
+settings-cache-limit-what = 缓存是 Hoard 在你的资源库及其数据库之外保存的一切：缩略图和预览、正在解压的导入、转换的工作空间，以及它下载的程序和模型，包括 Unreal Editor。达到上限时，新任务会等待，进行中的任务会停止并回到队列。Hoard 写入的磁盘快满时，任务也会停止。
+settings-cache-limit-now = 当前已用 { $used }（{ $pct }%）：Unreal Editor { $unreal }，进行中的任务 { $work }，预览 { $previews }，工具和模型 { $tools }
+settings-cache-full = 缓存已达上限，后台任务正在等待。请提高上限，或腾出空间。
 
 ## SettingsPage.vue: 维护
 

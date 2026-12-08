@@ -56,6 +56,10 @@ pub struct WorkerArgs {
     /// left as it was found. The server's own editor does; one run by hand shares its caches with the person's work.
     #[arg(skip)]
     isolated: bool,
+    /// Asked between steps, and every few seconds while the editor runs: an error stops the pack there, the editor
+    /// with it. The server's own editor stops this way when its cache reaches its limit.
+    #[arg(skip)]
+    room: Option<fn() -> std::io::Result<()>>,
 }
 
 impl WorkerArgs {
@@ -71,6 +75,31 @@ impl WorkerArgs {
             dry_run: false,
             timeout: 3600,
             isolated: true,
+            room: None,
+        }
+    }
+
+    /// Stop when `room` says there's no room left to carry on.
+    #[must_use]
+    pub fn with_room(self, room: fn() -> std::io::Result<()>) -> Self {
+        Self { room: Some(room), ..self }
+    }
+
+    fn room(&self) -> std::io::Result<()> {
+        self.room.map_or(Ok(()), |room| room())
+    }
+}
+
+/// How often the room is asked while the editor runs.
+const ROOM_EVERY: Duration = Duration::from_secs(5);
+
+/// Until `room` says there's no room left, its error then; forever without one.
+async fn out_of_room(room: Option<fn() -> std::io::Result<()>>) -> std::io::Error {
+    let Some(room) = room else { return std::future::pending().await };
+    loop {
+        tokio::time::sleep(ROOM_EVERY).await;
+        if let Err(e) = room() {
+            return e;
         }
     }
 }
@@ -448,6 +477,7 @@ async fn export_share(
     }
     let mut fetched = 0usize;
     for &i in lay {
+        args.room()?;
         let p = &packages[i];
         let ext = p.path.rsplit_once('.').map_or("uasset", |(_, e)| e);
         let dest = content.join(format!("{}.{ext}", p.placed));
@@ -498,11 +528,18 @@ async fn export_share(
         isolate(&mut cmd, base);
     }
     script_arg(&mut cmd, script);
+    args.room()?;
     let started = Instant::now();
     let mut child = cmd.spawn().with_context(|| format!("couldn't start {}", args.editor.display()))?;
-    let status = tokio::time::timeout(Duration::from_secs(args.timeout), child.wait())
-        .await
-        .context("Unreal Editor timed out")??;
+    let status = tokio::select! {
+        status = tokio::time::timeout(Duration::from_secs(args.timeout), child.wait()) => {
+            status.context("Unreal Editor timed out")??
+        }
+        full = out_of_room(args.room) => {
+            child.kill().await.ok();
+            return Err(anyhow::Error::from(full).context("stopped Unreal Editor"));
+        }
+    };
     let report_path = out.join("hoard-export.json");
     if !report_path.is_file() {
         bail!("the editor exited with {status} and wrote no report; last lines:\n{}", last_lines(&log_path, 15));

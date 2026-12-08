@@ -264,8 +264,10 @@ error-workers = Háttérfolyamatok: 1 és { $max } között
 error-unreal-workers = Egyszerre futó Unreal-átalakítások: 1 és { $max } között
 # Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
 error-resume-low-disk = Csak { $free } szabad. Szabadítson fel legalább { $need } helyet, majd folytassa.
+error-resume-cache-full = A Hoard gyorsítótára még mindig a korlátján van: { $used } / { $limit }. Emeld a korlátot itt: Beállítások → Teljesítmény, vagy szabadíts fel helyet, majd folytasd.
 error-ai-batch = Assetek MI-kérésenként: 1 és 200 között
 error-conversion-cache = Átalakított letöltések: legalább 100 MB
+error-cache-limit = Gyorsítótár-korlát: legalább { $min }
 error-motion-fps = a mozgó bélyegképek 12, 24 vagy 30 képkocka/másodperc sebességgel futnak
 error-thumb-size = a bélyegképek 128 vagy 256 képpont szélesek
 error-backup-keep = Ütemezett biztonsági mentések: 1–{ $max } megtartása
@@ -1455,6 +1457,8 @@ packs-about-named = A csomagról: { $name }
 packs-paused-disk = Az importálás szünetel: megtelt a lemez
 # The same notice when the server ran out of memory.
 packs-paused-memory = Az importálás szünetel: elfogyott a szerver memóriája
+packs-paused-cache = Az importálás szünetel: a Hoard gyorsítótára elérte a korlátját
+packs-paused-cache-what = Ami várakozott, a sorban marad, és magától újraindul, amint a gyorsítótár ismét a korlátja alá kerül. Ha egy munka félúton leállt, emeld a korlátot itt: Beállítások → Teljesítmény, vagy szabadíts fel helyet, majd folytasd.
 packs-paused-what = Ami várakozott, a sorban marad, és ott folytatódik, ahol abbamaradt. Szabadítson fel helyet, majd folytassa.
 packs-paused-resume = Folytatás
 packs-rename-more = Átnevezés…
@@ -2821,8 +2825,8 @@ experiment-far-copies = Távoli másolatok a hálóböngészőben
 experiment-far-copies-what = A részletes modellek egyszerűbb másolatokként érkeznek, amelyeket a szerver menet közben készít, így egy keresésből több látszik hamarabb. A kiválasztott modell teljesen betöltődik, ha elég kicsi; egy nagyobbnál erre gomb van.
 experiment-tile-spin = Csempék forgatása a mutató alatt
 experiment-tile-spin-what = Hagyd a mutatót egy pillanatig egy modell vagy anyag csempéjén, majd húzd át rajta: a modell vagy a gömb vele forog.
-news-pause-title = Az importálás vár, ha megtelik a lemez
-news-pause-body = Ha elfogy a lemezterület vagy a memória, a Hoard nem kezd új munkába, és mindent a sorban tart, ahelyett hogy csomagról csomagra hibát jelezne. Szabadíts fel helyet, majd nyomd meg a csomagok fölötti Folytatás gombot. Az Unreal-átalakításoknak saját korlátjuk is van a Teljesítmény részben, kezdetben egyszerre egy.
+news-cache-limit-title = Korlát a Hoard gyorsítótárára
+news-cache-limit-body = A Hoard gyorsítótára az Unreal Editorral együtt egy korlát alatt marad, amelyet a(z) Teljesítmény oldalon állítasz be: kezdetben 100 GB. A korlátnál, vagy ha elfogy a lemez vagy a memória, a Hoard nem indít új munkát, és mindent a sorban tart, ahelyett hogy csomagról csomagra hibát adna. Az Unreal-átalakításoknak ott saját korlátjuk is van, kezdetben egyszerre egy.
 news-songs-title = Több részből álló dalok
 news-songs-body = Az introként, hurokként, instrumentális változatként vagy külön sávokban érkező zene egyetlen dalként jelenik meg. Játszd le a részeit szünet nélkül, hagyd futni a hurkot, és válts változatot a dal közben. A hibás részt a részleteknél javíthatod, vagy válassz ki hangokat, és csoportosítsd őket te.
 news-unreal-materials-title = Unreal-modellek a saját anyagaikban
@@ -3266,6 +3270,11 @@ settings-max-expand-unit = kicsomagolva
 settings-conversion-cache = Átalakított letöltések
 settings-conversion-cache-unit-now = legfeljebb ennyi marad meg, jelenleg { $size }; a legrégebben használtak törlődnek először
 settings-conversion-cache-unit = legfeljebb ennyi marad meg; a legrégebben használtak törlődnek először
+settings-cache-limit = Gyorsítótár-korlát
+settings-cache-limit-unit = legfeljebb, az Unreal Editorral együtt
+settings-cache-limit-what = A gyorsítótár minden, amit a Hoard a könyvtáradon és annak adatbázisán kívül tárol: bélyegképek és előnézetek, kicsomagolás alatt álló importok, az átalakítások munkaterülete, valamint a letöltött programok és modellek, az Unreal Editorral együtt. A korlátnál az új munka vár, a folyamatban lévő pedig leáll, és visszakerül a sorba. A munka akkor is leáll, ha egy lemez, amelyre a Hoard ír, majdnem megtelt.
+settings-cache-limit-now = Most { $used } foglalt ({ $pct }%): Unreal Editor { $unreal }, folyamatban lévő munka { $work }, előnézetek { $previews }, eszközök és modellek { $tools }
+settings-cache-full = A gyorsítótár a korlátján van, ezért a háttérmunka vár. Emeld a korlátot, vagy szabadíts fel helyet.
 
 ## SettingsPage.vue: Karbantartás
 

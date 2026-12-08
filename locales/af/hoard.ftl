@@ -264,8 +264,10 @@ error-workers = Agtergrondwerkers: tussen 1 en { $max }
 error-unreal-workers = Unreal-omskakelings gelyktydig: tussen 1 en { $max }
 # Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
 error-resume-low-disk = Net { $free } is vry. Maak minstens { $need } plek, en hervat dan.
+error-resume-cache-full = Hoard se kas is steeds by sy limiet: { $used } van { $limit }. Verhoog die limiet in Instellings → Werkverrigting, of maak plek, en hervat dan.
 error-ai-batch = Bates per KI-versoek: tussen 1 en 200
 error-conversion-cache = Omgeskakelde aflaaie: minstens 100 MB
+error-cache-limit = Kaslimiet: minstens { $min }
 error-motion-fps = bewegende duimnaels speel teen 12, 24 of 30 rame per sekonde
 error-thumb-size = duimnaels is 128 of 256 pixels breed
 error-backup-keep = Geskeduleerde rugsteun: hou 1 tot { $max }
@@ -1545,6 +1547,8 @@ packs-about-named = Oor { $name }
 packs-paused-disk = Invoere is onderbreek: die skyf is vol
 # The same notice when the server ran out of memory.
 packs-paused-memory = Invoere is onderbreek: die bediener se geheue is op
+packs-paused-cache = Invoere is onderbreek: Hoard se kas het sy limiet bereik
+packs-paused-cache-what = Wat gewag het, bly in die tou en begin vanself weer sodra die kas weer onder sy limiet is. As werk halfpad gestop is, verhoog die limiet in Instellings → Werkverrigting, of maak plek, en hervat dan.
 packs-paused-what = Wat gewag het, bly in die tou en gaan voort waar dit opgehou het. Maak plek, en hervat dan.
 packs-paused-resume = Hervat
 packs-rename-more = Hernoem…
@@ -2998,8 +3002,8 @@ experiment-far-copies = Ver kopieë in die maasverkenner
 experiment-far-copies-what = Gedetailleerde modelle kom as eenvoudiger kopieë wat die bediener dadelik maak, sodat meer van ’n soektog gouer wys. As jy een kies, laai dit volledig as dit klein genoeg is; ’n groter een het ’n knoppie daarvoor.
 experiment-tile-spin = Draai teëls onder die wyser
 experiment-tile-spin-what = Laat die wyser ’n oomblik op ’n model of materiaal se teël rus en skuif dit dan oor: die model of bol draai saam.
-news-pause-title = Invoere wag wanneer die skyf vol raak
-news-pause-body = Wanneer die skyf of geheue opraak, begin Hoard nie meer nuwe werk nie en hou alles in die tou, in plaas daarvan om pak na pak te laat misluk. Maak plek en druk dan Hervat bo die pakke. Unreal-omskakelings het ook hul eie limiet in Werkverrigting, aanvanklik een op 'n slag.
+news-cache-limit-title = 'n Limiet op Hoard se kas
+news-cache-limit-body = Hoard se kas, Unreal Editor ingesluit, bly onder 'n limiet wat jy in Werkverrigting stel: 100 GB om mee te begin. By die limiet, of wanneer die skyf of geheue opraak, begin Hoard geen nuwe werk nie en hou alles in die tou, in plaas daarvan om pak na pak te laat misluk. Unreal-omskakelings het ook hul eie limiet daar, een op 'n slag om mee te begin.
 news-songs-title = Liedjies in verskeie dele
 news-songs-body = Musiek wat as 'n intro, 'n lus, 'n instrumentale weergawe of aparte lae kom, wys as een liedjie. Speel die afdelings sonder gapings, hou die lus aan die gang en wissel midde-in die liedjie van weergawe. Maak 'n verkeerde een reg in sy besonderhede, of kies klanke en groepeer hulle self.
 news-unreal-materials-title = Unreal-modelle in hul eie materiale
@@ -3447,6 +3451,11 @@ settings-max-expand-unit = sodra uitgepak
 settings-conversion-cache = Omgeskakelde aflaaie
 settings-conversion-cache-unit-now = hoogstens gehou, nou { $size }; die minste onlangs gebruikte gaan eerste
 settings-conversion-cache-unit = hoogstens gehou; die minste onlangs gebruikte gaan eerste
+settings-cache-limit = Kaslimiet
+settings-cache-limit-unit = hoogstens, Unreal Editor ingesluit
+settings-cache-limit-what = Die kas is alles wat Hoard hou behalwe jou biblioteek en sy databasis: duimnaels en voorskoue, invoere wat uitgepak word, omskakelings se kladruimte, en die programme en modelle wat dit aflaai, Unreal Editor ingesluit. By die limiet wag nuwe werk, en werk wat aan die gang is, stop en gaan terug in die tou. Werk stop ook wanneer 'n skyf waarop Hoard skryf amper vol is.
+settings-cache-limit-now = { $used } nou gebruik ({ $pct }%): Unreal Editor { $unreal }, werk aan die gang { $work }, voorskoue { $previews }, gereedskap en modelle { $tools }
+settings-cache-full = Die kas is by sy limiet, so agtergrondwerk wag. Verhoog die limiet, of maak plek.
 
 ## SettingsPage.vue: Instandhouding
 

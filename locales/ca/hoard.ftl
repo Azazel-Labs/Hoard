@@ -264,8 +264,10 @@ error-workers = Processos en segon pla: entre 1 i { $max }
 error-unreal-workers = Conversions d'Unreal alhora: entre 1 i { $max }
 # Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
 error-resume-low-disk = Només hi ha { $free } lliures. Allibereu almenys { $need } d'espai i després reprengueu.
+error-resume-cache-full = La memòria cau de Hoard encara és al límit: { $used } de { $limit }. Augmenta el límit a Configuració → Rendiment, o fes espai, i després reprèn.
 error-ai-batch = Recursos per sol·licitud d'IA: entre 1 i 200
 error-conversion-cache = Baixades convertides: almenys 100 MB
+error-cache-limit = Límit de la memòria cau: com a mínim { $min }
 error-motion-fps = les miniatures animades van a 12, 24 o 30 fotogrames per segon
 error-thumb-size = les miniatures fan 128 o 256 píxels d’amplada
 error-backup-keep = Còpies de seguretat programades: conserva’n d’1 a { $max }
@@ -1545,6 +1547,8 @@ packs-about-named = Sobre { $name }
 packs-paused-disk = Les importacions estan en pausa: el disc és ple
 # The same notice when the server ran out of memory.
 packs-paused-memory = Les importacions estan en pausa: el servidor s'ha quedat sense memòria
+packs-paused-cache = Les importacions estan en pausa: la memòria cau de Hoard ha arribat al límit
+packs-paused-cache-what = El que esperava es queda a la cua i torna a començar sol quan la memòria cau torna a estar per sota del límit. Si alguna feina s'ha aturat a mitges, augmenta el límit a Configuració → Rendiment, o fes espai, i després reprèn.
 packs-paused-what = El que esperava continua a la cua i seguirà on s'havia quedat. Allibereu espai i després reprengueu.
 packs-paused-resume = Reprèn
 packs-rename-more = Canvia el nom…
@@ -3005,8 +3009,8 @@ experiment-far-copies = Còpies llunyanes a l’explorador de malles
 experiment-far-copies-what = Els models detallats arriben com a còpies més simples que el servidor fa al moment, perquè es vegi abans més part d’una cerca. Si en trieu un, es carrega sencer si és prou petit; un de més gran té un botó per fer-ho.
 experiment-tile-spin = Girar les fitxes sota el punter
 experiment-tile-spin-what = Deixa el punter un moment sobre la fitxa d’un model o material i mou-lo d’un costat a l’altre: el model o l’esfera gira mentre avança.
-news-pause-title = Les importacions esperen quan el disc s'omple
-news-pause-body = Quan s'acaba el disc o la memòria, Hoard deixa de començar feina nova i ho manté tot a la cua, en lloc de fallar paquet rere paquet. Fes espai i després prem Reprèn a sobre dels paquets. Les conversions d'Unreal també tenen el seu propi límit a Rendiment, d'una en una per començar.
+news-cache-limit-title = Un límit per a la memòria cau de Hoard
+news-cache-limit-body = La memòria cau de Hoard, Unreal Editor inclòs, es manté per sota d'un límit que tries a Rendiment: 100 GB per començar. Al límit, o quan s'acaba el disc o la memòria, Hoard deixa de començar feina nova i ho manté tot a la cua, en lloc de fallar paquet rere paquet. Les conversions d'Unreal també hi tenen el seu propi límit, d'una en una per començar.
 news-songs-title = Cançons en diverses parts
 news-songs-body = La música que ve com a introducció, bucle, versió instrumental o capes separades es mostra com una sola cançó. Escolta'n les seccions sense talls, deixa el bucle en marxa i canvia de versió a mitja cançó. Corregeix-ne una d'equivocada als seus detalls, o tria sons i agrupa'ls tu mateix.
 news-unreal-materials-title = Models d’Unreal amb els seus materials
@@ -3454,6 +3458,11 @@ settings-max-expand-unit = un cop descomprimit
 settings-conversion-cache = Baixades convertides
 settings-conversion-cache-unit-now = com a màxim, ara { $size }; primer se'n van les que fa més temps que no es fan servir
 settings-conversion-cache-unit = com a màxim; primer se'n van les que fa més temps que no es fan servir
+settings-cache-limit = Límit de la memòria cau
+settings-cache-limit-unit = com a màxim, Unreal Editor inclòs
+settings-cache-limit-what = La memòria cau és tot el que Hoard guarda a part de la teva biblioteca i la seva base de dades: miniatures i previsualitzacions, importacions que s'estan desempaquetant, l'espai de treball de les conversions, i els programes i models que baixa, Unreal Editor inclòs. Al límit, la feina nova espera, i la que està en curs s'atura i torna a la cua. La feina també s'atura quan un disc on escriu Hoard és gairebé ple.
+settings-cache-limit-now = { $used } en ús ara ({ $pct }%): Unreal Editor { $unreal }, feina en curs { $work }, previsualitzacions { $previews }, eines i models { $tools }
+settings-cache-full = La memòria cau és al límit, així que la feina en segon pla espera. Augmenta el límit, o fes espai.
 
 ## SettingsPage.vue: Manteniment
 

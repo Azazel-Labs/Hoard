@@ -264,8 +264,10 @@ error-workers = Taustatyöntekijät: 1–{ $max }
 error-unreal-workers = Unreal-muunnoksia kerrallaan: 1–{ $max }
 # Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
 error-resume-low-disk = Vapaana on vain { $free }. Vapauta vähintään { $need } tilaa ja jatka sitten.
+error-resume-cache-full = Hoardin välimuisti on yhä rajassaan: { $used } / { $limit }. Nosta rajaa kohdassa Asetukset → Suorituskyky tai vapauta tilaa ja jatka sitten.
 error-ai-batch = Resursseja tekoälypyyntöä kohden: 1–200
 error-conversion-cache = Muunnetut lataukset: vähintään 100 Mt
+error-cache-limit = Välimuistin raja: vähintään { $min }
 error-motion-fps = liikkuvat pikkukuvat toistuvat 12, 24 tai 30 kuvan sekuntinopeudella
 error-thumb-size = pikkukuvat ovat 128 tai 256 pikseliä leveitä
 error-backup-keep = Ajastetut varmuuskopiot: säilytä 1–{ $max }
@@ -1589,6 +1591,8 @@ packs-about-named = Tietoja: { $name }
 packs-paused-disk = Tuonnit on keskeytetty: levy on täynnä
 # The same notice when the server ran out of memory.
 packs-paused-memory = Tuonnit on keskeytetty: palvelimen muisti loppui
+packs-paused-cache = Tuonnit on keskeytetty: Hoardin välimuisti on saavuttanut rajansa
+packs-paused-cache-what = Odottanut työ pysyy jonossa ja alkaa itsestään uudelleen, kun välimuisti on taas rajansa alla. Jos työ pysähtyi kesken, nosta rajaa kohdassa Asetukset → Suorituskyky tai vapauta tilaa ja jatka sitten.
 packs-paused-what = Odottaneet työt pysyvät jonossa ja jatkuvat siitä, mihin jäivät. Vapauta tilaa ja jatka sitten.
 packs-paused-resume = Jatka
 packs-rename-more = Nimeä uudelleen…
@@ -3084,8 +3088,8 @@ experiment-far-copies = Kaukokopiot mesh-tutkijassa
 experiment-far-copies-what = Yksityiskohtaiset mallit tulevat yksinkertaisempina kopioina, jotka palvelin tekee lennossa, joten hausta näkyy enemmän nopeammin. Valittu malli latautuu kokonaan, jos se on tarpeeksi pieni; isommassa on sitä varten painike.
 experiment-tile-spin = Käännä ruutuja osoittimen alla
 experiment-tile-spin-what = Pidä osoitinta hetki mallin tai materiaalin ruudun päällä ja liikuta sitä sitten sivulle: malli tai pallo kääntyy mukana.
-news-pause-title = Tuonnit odottavat, kun levy täyttyy
-news-pause-body = Kun levytila tai muisti loppuu, Hoard lakkaa aloittamasta uusia töitä ja pitää kaiken jonossa sen sijaan, että paketti toisensa jälkeen epäonnistuisi. Vapauta tilaa ja paina sitten pakettien yläpuolella olevaa Jatka-painiketta. Unreal-muunnoksilla on myös oma rajansa Suorituskyky-kohdassa, aluksi yksi kerrallaan.
+news-cache-limit-title = Raja Hoardin välimuistille
+news-cache-limit-body = Hoardin välimuisti, Unreal Editor mukaan lukien, pysyy rajan alla, jonka asetat kohdassa Suorituskyky: aluksi 100 GB. Rajalla, tai kun levy tai muisti loppuu, Hoard lakkaa aloittamasta uutta työtä ja pitää kaiken jonossa sen sijaan, että paketti toisensa jälkeen epäonnistuisi. Unreal-muunnoksilla on siellä myös oma rajansa, aluksi yksi kerrallaan.
 news-songs-title = Moniosaiset kappaleet
 news-songs-body = Musiikki, joka tulee introna, luuppina, instrumentaaliversiona tai erillisinä raitoina, näkyy yhtenä kappaleena. Soita sen osat ilman taukoja, pidä luuppi käynnissä ja vaihda versiota kesken kappaleen. Korjaa väärä ryhmittely kappaleen tiedoissa tai valitse ääniä ja ryhmitä ne itse.
 news-unreal-materials-title = Unreal-mallit omissa materiaaleissaan
@@ -3535,6 +3539,11 @@ settings-max-expand-unit = purettuna
 settings-conversion-cache = Muunnetut lataukset
 settings-conversion-cache-unit-now = säilytetään enintään, nyt { $size }; vähiten käytetyt poistetaan ensin
 settings-conversion-cache-unit = säilytetään enintään; vähiten käytetyt poistetaan ensin
+settings-cache-limit = Välimuistin raja
+settings-cache-limit-unit = enintään, Unreal Editor mukaan lukien
+settings-cache-limit-what = Välimuisti on kaikki, mitä Hoard säilyttää kirjastosi ja sen tietokannan lisäksi: pikkukuvat ja esikatselut, purettavana olevat tuonnit, muunnosten työtila sekä sen lataamat ohjelmat ja mallit, Unreal Editor mukaan lukien. Rajalla uusi työ odottaa, ja käynnissä oleva työ pysähtyy ja palaa jonoon. Työ pysähtyy myös, kun levy, jolle Hoard kirjoittaa, on lähes täynnä.
+settings-cache-limit-now = { $used } käytössä nyt ({ $pct } %): Unreal Editor { $unreal }, käynnissä oleva työ { $work }, esikatselut { $previews }, työkalut ja mallit { $tools }
+settings-cache-full = Välimuisti on rajassaan, joten taustatyö odottaa. Nosta rajaa tai vapauta tilaa.
 
 ## Asetukset: Ylläpito
 

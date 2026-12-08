@@ -55,6 +55,11 @@ impl<T: Clone> Slot<T> {
         true
     }
 
+    /// Whether it's being looked for or downloaded.
+    pub(crate) fn busy(&self) -> bool {
+        matches!(self.inner.read().unwrap_or_else(PoisonError::into_inner).1, Status::Looking | Status::Downloading)
+    }
+
     pub(crate) fn ready(&self) -> Option<T> {
         match &self.inner.read().unwrap_or_else(PoisonError::into_inner).1 {
             Status::Ready(t) => Some(t.clone()),

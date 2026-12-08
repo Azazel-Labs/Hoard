@@ -264,8 +264,10 @@ error-workers = Processi in background: da 1 a { $max }
 error-unreal-workers = Conversioni Unreal simultanee: da 1 a { $max }
 # Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
 error-resume-low-disk = Sono liberi solo { $free }. Libera almeno { $need } di spazio, poi riprendi.
+error-resume-cache-full = La cache di Hoard è ancora al suo limite: { $used } su { $limit }. Alza il limite in Impostazioni → Prestazioni, o fai spazio, poi riprendi.
 error-ai-batch = Asset per richiesta all'IA: da 1 a 200
 error-conversion-cache = Download convertiti: almeno 100 MB
+error-cache-limit = Limite della cache: almeno { $min }
 error-motion-fps = le miniature animate vanno a 12, 24 o 30 fotogrammi al secondo
 error-thumb-size = le miniature sono larghe 128 o 256 pixel
 error-backup-keep = Backup pianificati: conserva da 1 a { $max }
@@ -1553,6 +1555,8 @@ packs-about-named = Informazioni su { $name }
 packs-paused-disk = Importazioni in pausa: il disco è pieno
 # The same notice when the server ran out of memory.
 packs-paused-memory = Importazioni in pausa: il server ha esaurito la memoria
+packs-paused-cache = Le importazioni sono in pausa: la cache di Hoard ha raggiunto il suo limite
+packs-paused-cache-what = Ciò che era in attesa resta in coda e riparte da solo appena la cache torna sotto il suo limite. Se un lavoro si è fermato a metà, alza il limite in Impostazioni → Prestazioni, o fai spazio, poi riprendi.
 packs-paused-what = Ciò che era in attesa resta in coda e riparte da dove si era fermato. Libera spazio, poi riprendi.
 packs-paused-resume = Riprendi
 packs-rename-more = Rinomina…
@@ -3012,8 +3016,8 @@ experiment-far-copies = Copie lontane nell’esploratore di mesh
 experiment-far-copies-what = I modelli dettagliati arrivano come copie più semplici che il server crea al volo, così una parte maggiore di una ricerca appare prima. Un modello selezionato si carica per intero se è abbastanza piccolo; uno più grande ha un pulsante apposito.
 experiment-tile-spin = Ruotare i riquadri sotto il puntatore
 experiment-tile-spin-what = Lascia il puntatore per un attimo sul riquadro di un modello o materiale, poi spostalo: il modello o la sfera ruota insieme.
-news-pause-title = Le importazioni aspettano quando il disco si riempie
-news-pause-body = Quando il disco o la memoria si esauriscono, Hoard smette di avviare nuovo lavoro e tiene tutto in coda, invece di far fallire un pacchetto dopo l'altro. Libera spazio, poi premi Riprendi sopra i pacchetti. Anche le conversioni Unreal hanno un loro limite in Prestazioni, una alla volta per cominciare.
+news-cache-limit-title = Un limite per la cache di Hoard
+news-cache-limit-body = La cache di Hoard, Unreal Editor compreso, resta sotto un limite che imposti in Prestazioni: 100 GB per cominciare. Al limite, o quando finiscono il disco o la memoria, Hoard smette di avviare nuovo lavoro e tiene tutto in coda, invece di fallire un pacchetto dopo l'altro. Anche le conversioni Unreal hanno lì il loro limite, una alla volta per cominciare.
 news-songs-title = Brani in più parti
 news-songs-body = La musica che arriva come intro, loop, versione strumentale o livelli separati appare come un solo brano. Ascolta le sue sezioni senza interruzioni, lascia andare il loop e cambia versione a metà brano. Correggi un errore nei suoi dettagli, oppure scegli dei suoni e raggruppali tu.
 news-unreal-materials-title = Modelli Unreal con i loro materiali
@@ -3463,6 +3467,11 @@ settings-max-expand-unit = una volta estratto
 settings-conversion-cache = Download convertiti
 settings-conversion-cache-unit-now = conservati al massimo, { $size } ora; i meno usati di recente vanno via per primi
 settings-conversion-cache-unit = conservati al massimo; i meno usati di recente vanno via per primi
+settings-cache-limit = Limite della cache
+settings-cache-limit-unit = al massimo, Unreal Editor compreso
+settings-cache-limit-what = La cache è tutto ciò che Hoard conserva oltre alla tua libreria e al suo database: miniature e anteprime, importazioni in fase di estrazione, lo spazio di lavoro delle conversioni, e i programmi e i modelli che scarica, Unreal Editor compreso. Al limite, il nuovo lavoro aspetta, e quello in corso si ferma e torna in coda. Il lavoro si ferma anche quando un disco su cui Hoard scrive è quasi pieno.
+settings-cache-limit-now = { $used } usati ora ({ $pct }%): Unreal Editor { $unreal }, lavoro in corso { $work }, anteprime { $previews }, strumenti e modelli { $tools }
+settings-cache-full = La cache è al suo limite, quindi il lavoro in background aspetta. Alza il limite, o fai spazio.
 
 ## SettingsPage.vue: Manutenzione
 

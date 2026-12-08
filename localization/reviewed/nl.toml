@@ -4312,6 +4312,10 @@ translation = "blob { $hash } niet gevonden"
 source = "a search by look can't be edited all at once: select the assets instead"
 translation = "een zoekopdracht op uiterlijk kan niet in één keer worden bewerkt: selecteer de assets"
 
+[messages.error-cache-limit]
+source = "Cache limit: at least { $min }"
+translation = "Cachelimiet: minstens { $min }"
+
 [messages.error-cant-create]
 source = "can't create { $path }"
 translation = "kan { $path } niet aanmaken"
@@ -5243,6 +5247,10 @@ translation = "het geconverteerde bestand is gelijk aan een bestand dat al in he
 [messages.error-replace-ext]
 source = "ext must be a short file extension"
 translation = "ext moet een korte bestandsextensie zijn"
+
+[messages.error-resume-cache-full]
+source = "Hoard's cache is still at its limit: { $used } of { $limit }. Raise the limit in Settings → Performance, or make room, then resume."
+translation = "De cache van Hoard zit nog aan zijn limiet: { $used } van { $limit }. Verhoog de limiet bij Instellingen → Prestaties, of maak ruimte, en ga dan verder."
 
 [messages.error-resume-low-disk]
 source = "Only { $free } is free. Make at least { $need } of room, then resume."
@@ -8603,6 +8611,14 @@ translation = """
        *[other] { $count } nieuwe dingen in Hoard
     }"""
 
+[messages.news-cache-limit-body]
+source = "Hoard's cache, Unreal Editor included, stays under a limit you set in Performance: 100 GB to start with. At the limit, or when the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Unreal conversions also have their own limit there, one at a time to start with."
+translation = "De cache van Hoard, Unreal Editor inbegrepen, blijft onder een limiet die je instelt bij Prestaties: 100 GB om mee te beginnen. Bij de limiet, of als de schijf of het geheugen op is, start Hoard geen nieuw werk meer en houdt alles in de wachtrij, in plaats van pakket na pakket te laten mislukken. Unreal-conversies hebben daar ook hun eigen limiet, om te beginnen één tegelijk."
+
+[messages.news-cache-limit-title]
+source = "A limit on Hoard's cache"
+translation = "Een limiet voor de cache van Hoard"
+
 [messages.news-close]
 source = "Close"
 translation = "Sluiten"
@@ -8778,14 +8794,6 @@ translation = "Een pakket met voorbeelden of schermafbeeldingen gebruikt die als
 [messages.news-pack-covers-title]
 source = "Packs show their own pictures"
 translation = "Pakketten tonen hun eigen afbeeldingen"
-
-[messages.news-pause-body]
-source = "When the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Make room, then press Resume above the packs. Unreal conversions also have their own limit in Performance, one at a time to start with."
-translation = "Als de schijf of het geheugen opraakt, start Hoard geen nieuw werk meer en houdt alles in de wachtrij, in plaats van pakket na pakket te laten mislukken. Maak ruimte vrij en druk dan op Hervatten boven de pakketten. Unreal-conversies hebben ook hun eigen limiet onder Prestaties, om te beginnen één tegelijk."
-
-[messages.news-pause-title]
-source = "Imports wait when the disk fills"
-translation = "Imports wachten als de schijf volloopt"
 
 [messages.news-pieces-body]
 source = "A model file of separate named pieces, such as a kit of props, now shows each piece as a model of its own: found, drawn, measured and downloaded alone, and cut again whenever the file changes."
@@ -9434,6 +9442,14 @@ translation = "Naam van het pakket"
 [messages.packs-packs]
 source = "Packs"
 translation = "Pakketten"
+
+[messages.packs-paused-cache]
+source = "Imports are paused: Hoard's cache reached its limit"
+translation = "Imports zijn gepauzeerd: de cache van Hoard heeft zijn limiet bereikt"
+
+[messages.packs-paused-cache-what]
+source = "What was waiting stays queued, and starts again by itself once the cache is back under its limit. If work was stopped partway, raise the limit in Settings → Performance, or make room, then resume."
+translation = "Wat wachtte, blijft in de wachtrij en start vanzelf weer zodra de cache weer onder zijn limiet zit. Is er werk halverwege gestopt, verhoog dan de limiet bij Instellingen → Prestaties, of maak ruimte, en ga dan verder."
 
 [messages.packs-paused-disk]
 source = "Imports are paused: the disk is full"
@@ -11226,6 +11242,26 @@ translation = "Gebruikt een geïnstalleerde Blender, of downloadt Blender 4.5 LT
 [messages.settings-blender-what]
 source = "Converts .blend and .abc models to glTF in the background, so they get thumbnails and a 3D preview. Packs added while it was off are converted once it’s ready."
 translation = "Converteert .blend- en .abc-modellen op de achtergrond naar glTF, zodat ze miniaturen en een 3D-voorbeeld krijgen. Pakketten die zijn toegevoegd terwijl het uit stond, worden geconverteerd zodra het klaar is."
+
+[messages.settings-cache-full]
+source = "The cache is at its limit, so background work is waiting. Raise the limit, or make room."
+translation = "De cache zit aan zijn limiet, dus het achtergrondwerk wacht. Verhoog de limiet, of maak ruimte."
+
+[messages.settings-cache-limit]
+source = "Cache limit"
+translation = "Cachelimiet"
+
+[messages.settings-cache-limit-now]
+source = "{ $used } used now ({ $pct }%): Unreal Editor { $unreal }, work under way { $work }, previews { $previews }, tools and models { $tools }"
+translation = "Nu { $used } in gebruik ({ $pct }%): Unreal Editor { $unreal }, lopend werk { $work }, voorbeelden { $previews }, hulpmiddelen en modellen { $tools }"
+
+[messages.settings-cache-limit-unit]
+source = "at most, Unreal Editor included"
+translation = "hooguit, Unreal Editor inbegrepen"
+
+[messages.settings-cache-limit-what]
+source = "The cache is everything Hoard keeps besides your library and its database: thumbnails and previews, imports being unpacked, conversions' scratch, and the programs and models it downloads, Unreal Editor included. At the limit, new work waits, and work under way stops and goes back in the queue. Work also stops when a disk Hoard writes to is nearly full."
+translation = "De cache is alles wat Hoard bewaart naast je bibliotheek en de database ervan: miniaturen en voorbeelden, imports die worden uitgepakt, de werkruimte van conversies, en de programma's en modellen die Hoard downloadt, Unreal Editor inbegrepen. Bij de limiet wacht nieuw werk, en werk dat bezig is, stopt en gaat terug in de wachtrij. Werk stopt ook wanneer een schijf waar Hoard naar schrijft bijna vol is."
 
 [messages.settings-chatgpt-account]
 source = "Account"

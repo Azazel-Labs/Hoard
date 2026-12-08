@@ -577,8 +577,28 @@ export interface Stats {
   sizes_refreshing?: boolean
   /** The editors this build fetches when a conversion needs one: `blender`, `unreal`. */
   editor_downloads?: string[]
-  /** Background work stopped because the disk or memory ran out; nothing new starts until an admin resumes it. */
-  paused?: { short: 'disk' | 'memory'; detail: string; since: string } | null
+  /** Background work stopped because the disk or memory ran out, or Hoard's cache reached its limit; nothing new
+   *  starts until it's resumed (a full cache's pause ends by itself once the cache is back under its limit). */
+  paused?: { short: 'disk' | 'memory' | 'cache'; detail: string; since: string } | null
+  /** How much room Hoard's cache takes and may take, in bytes, as last measured; missing until it has been. */
+  cache?: CacheUsage | null
+}
+
+/** The room Hoard's cache takes: everything besides the library and the database. */
+export interface CacheUsage {
+  used: number
+  limit: number
+  /** The Unreal Editor Hoard installed itself, with any download of it. */
+  unreal_editor: number
+  /** Imports being unpacked, and conversions' and the Unreal export's scratch. */
+  work: number
+  /** Thumbnails, model views and audio previews. */
+  previews: number
+  /** Other downloaded programs and models. */
+  tools: number
+  /** Free space on the fullest disk Hoard writes to, and the least it leaves free. */
+  free: number
+  free_floor: number
 }
 
 /** An app (Claude, another MCP client) someone let sign in over OAuth. */

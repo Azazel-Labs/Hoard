@@ -264,8 +264,10 @@ error-workers = バックグラウンドワーカー: 1～{ $max }
 error-unreal-workers = Unreal の同時変換数: 1～{ $max }
 # Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
 error-resume-low-disk = 空き容量は { $free } しかありません。{ $need } 以上空けてから再開してください。
+error-resume-cache-full = Hoard のキャッシュはまだ上限に達しています: { $limit } 中 { $used }。設定 → パフォーマンス で上限を上げるか、容量を空けてから再開してください。
 error-ai-batch = AI リクエストあたりのアセット数: 1～200
 error-conversion-cache = 変換済みダウンロード: 100 MB 以上
+error-cache-limit = キャッシュの上限: { $min } 以上
 error-motion-fps = 動くサムネイルのフレームレートは 12、24、30 fps のいずれかです
 error-thumb-size = サムネイルのサイズは 128 または 256 ピクセルです
 error-backup-keep = 定期バックアップ：保持数は 1〜{ $max } です
@@ -1403,6 +1405,8 @@ packs-about-named = { $name } について
 packs-paused-disk = インポートを一時停止中: ディスクがいっぱいです
 # The same notice when the server ran out of memory.
 packs-paused-memory = インポートを一時停止中: サーバーのメモリが足りなくなりました
+packs-paused-cache = インポートを一時停止中: Hoard のキャッシュが上限に達しました
+packs-paused-cache-what = 待機中の処理はキューに残り、キャッシュが上限を下回ると自動で再開します。途中で止まった処理がある場合は、設定 → パフォーマンス で上限を上げるか、容量を空けてから再開してください。
 packs-paused-what = 待機中の処理はキューに残り、中断したところから続きます。容量を空けてから再開してください。
 packs-paused-resume = 再開
 packs-rename-more = 名前を変更…
@@ -2743,8 +2747,8 @@ experiment-far-copies = メッシュエクスプローラーの遠景コピー
 experiment-far-copies-what = 詳細なモデルは、サーバーがその場で作る簡略なコピーとして届くので、検索結果がより多く、より早く表示されます。選んだモデルは十分に小さければ完全に読み込まれ、大きいモデルにはそのためのボタンが出ます。
 experiment-tile-spin = ポインターの下でタイルを回す
 experiment-tile-spin-what = モデルやマテリアルのタイルにポインターを少し置いてから横に動かすと、モデルや球がそれに合わせて回ります。
-news-pause-title = ディスクがいっぱいになるとインポートは待機します
-news-pause-body = ディスクやメモリが足りなくなると、Hoard はパックを次々に失敗させる代わりに、新しい処理を始めるのをやめてすべてをキューに残します。容量を空けてから、パック一覧の上にある「再開」を押してください。Unreal の変換には「パフォーマンス」に専用の上限もあり、最初は 1 件ずつです。
+news-cache-limit-title = Hoard のキャッシュに上限
+news-cache-limit-body = Hoard のキャッシュは、Unreal Editor も含めて、パフォーマンス で設定する上限（最初は 100 GB）を超えません。上限に達したときや、ディスクやメモリが足りなくなったときは、パックを次々に失敗させる代わりに、新しい処理を始めずにすべてをキューに残します。Unreal の変換にもそこで専用の上限があり、最初は 1 件ずつです。
 news-songs-title = 複数のパートに分かれた曲
 news-songs-body = イントロ、ループ、インストゥルメンタル版、レイヤー別などに分かれた音楽が 1 つの曲として表示されます。各セクションを途切れなく再生し、ループを続けたり、曲の途中でバージョンを切り替えたりできます。パートの間違いは曲の詳細で直せます。サウンドを選んで自分でまとめることもできます。
 news-unreal-materials-title = Unreal のモデルが本来のマテリアルで
@@ -3174,6 +3178,11 @@ settings-max-expand-unit = 展開後
 settings-conversion-cache = 変換済みダウンロード
 settings-conversion-cache-unit-now = まで保持（現在 { $size }）。最も長く使われていないものから削除します
 settings-conversion-cache-unit = まで保持。最も長く使われていないものから削除します
+settings-cache-limit = キャッシュの上限
+settings-cache-limit-unit = まで（Unreal Editor を含む）
+settings-cache-limit-what = キャッシュとは、ライブラリとそのデータベース以外に Hoard が保存するすべてです。サムネイルとプレビュー、展開中のインポート、変換の作業領域、そしてダウンロードしたプログラムとモデル（Unreal Editor を含む）が含まれます。上限に達すると、新しい処理は待機し、実行中の処理は止まってキューに戻ります。Hoard が書き込むディスクの空きがほとんどなくなった場合も処理は止まります。
+settings-cache-limit-now = 現在 { $used } 使用中（{ $pct }%）: Unreal Editor { $unreal }、実行中の処理 { $work }、プレビュー { $previews }、ツールとモデル { $tools }
+settings-cache-full = キャッシュが上限に達しているため、バックグラウンドの処理は待機しています。上限を上げるか、容量を空けてください。
 
 ## SettingsPage.vue: メンテナンス
 

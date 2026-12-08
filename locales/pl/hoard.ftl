@@ -264,8 +264,10 @@ error-workers = Procesy w tle: od 1 do { $max }
 error-unreal-workers = Konwersje Unreal naraz: od 1 do { $max }
 # Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
 error-resume-low-disk = Wolne jest tylko { $free }. Trzeba zwolnić co najmniej { $need } miejsca, a potem wznowić.
+error-resume-cache-full = Pamięć podręczna Hoard nadal jest na swoim limicie: { $used } z { $limit }. Podnieś limit w Ustawienia → Wydajność albo zwolnij miejsce, a potem wznów.
 error-ai-batch = Zasoby na jedno żądanie AI: od 1 do 200
 error-conversion-cache = Przekonwertowane pliki do pobrania: co najmniej 100 MB
+error-cache-limit = Limit pamięci podręcznej: co najmniej { $min }
 error-motion-fps = ruchome miniatury odtwarzają się z szybkością 12, 24 lub 30 klatek na sekundę
 error-thumb-size = miniatury mają 128 lub 256 pikseli szerokości
 error-backup-keep = Zaplanowane kopie zapasowe: zachowaj od 1 do { $max }
@@ -1675,6 +1677,8 @@ packs-about-named = O paczce { $name }
 packs-paused-disk = Importy wstrzymane: dysk jest pełny
 # The same notice when the server ran out of memory.
 packs-paused-memory = Importy wstrzymane: na serwerze zabrakło pamięci
+packs-paused-cache = Importy są wstrzymane: pamięć podręczna Hoard osiągnęła swój limit
+packs-paused-cache-what = To, co czekało, zostaje w kolejce i samo rusza znowu, gdy pamięć podręczna wróci poniżej limitu. Jeśli praca zatrzymała się w połowie, podnieś limit w Ustawienia → Wydajność albo zwolnij miejsce, a potem wznów.
 packs-paused-what = To, co czekało, zostaje w kolejce i ruszy od miejsca, w którym stanęło. Trzeba zwolnić miejsce, a potem wznowić.
 packs-paused-resume = Wznów
 packs-rename-more = Zmień nazwę…
@@ -3265,8 +3269,8 @@ experiment-far-copies = Dalekie kopie w eksploratorze siatek
 experiment-far-copies-what = Szczegółowe modele przychodzą jako prostsze kopie, które serwer tworzy na bieżąco, dzięki czemu więcej wyników wyszukiwania pojawia się szybciej. Wybrany model wczytuje się w całości, jeśli jest dość mały; większy ma do tego przycisk.
 experiment-tile-spin = Obracanie kafelków pod wskaźnikiem
 experiment-tile-spin-what = Przytrzymaj chwilę wskaźnik na kafelku modelu lub materiału, a potem przesuń go w bok: model lub kula obraca się razem z nim.
-news-pause-title = Importy czekają, gdy dysk się zapełni
-news-pause-body = Gdy zabraknie miejsca na dysku lub pamięci, Hoard przestaje zaczynać nową pracę i trzyma wszystko w kolejce, zamiast zgłaszać błąd przy kolejnych paczkach. Zwolnij miejsce, a potem naciśnij Wznów nad paczkami. Konwersje Unreal mają też własny limit w sekcji Wydajność, na początek jedna naraz.
+news-cache-limit-title = Limit pamięci podręcznej Hoard
+news-cache-limit-body = Pamięć podręczna Hoard, razem z Unreal Editorem, mieści się w limicie ustawianym w sekcji Wydajność: na początek 100 GB. Na limicie, albo gdy kończy się dysk lub pamięć, Hoard przestaje zaczynać nową pracę i trzyma wszystko w kolejce, zamiast zawodzić paczka za paczką. Konwersje z Unreala mają tam też własny limit, na początek po jednej naraz.
 news-songs-title = Utwory w kilku częściach
 news-songs-body = Muzyka podzielona na intro, pętlę, wersję instrumentalną lub osobne warstwy pokazuje się jako jeden utwór. Odtwarzaj jego części bez przerw, pozwól pętli grać dalej i zmieniaj wersję w trakcie utworu. Błąd poprawisz w szczegółach utworu; możesz też wybrać dźwięki i zgrupować je samodzielnie.
 news-unreal-materials-title = Modele z Unreala we własnych materiałach
@@ -3755,6 +3759,11 @@ settings-max-expand-unit = po rozpakowaniu
 settings-conversion-cache = Przekonwertowane pobrania
 settings-conversion-cache-unit-now = przechowywane maksymalnie, teraz { $size }; najdawniej używane są usuwane jako pierwsze
 settings-conversion-cache-unit = przechowywane maksymalnie; najdawniej używane są usuwane jako pierwsze
+settings-cache-limit = Limit pamięci podręcznej
+settings-cache-limit-unit = najwyżej, razem z Unreal Editorem
+settings-cache-limit-what = Pamięć podręczna to wszystko, co Hoard przechowuje poza Twoją biblioteką i jej bazą danych: miniatury i podglądy, rozpakowywane importy, przestrzeń roboczą konwersji oraz pobrane programy i modele, razem z Unreal Editorem. Na limicie nowa praca czeka, a trwająca zatrzymuje się i wraca do kolejki. Praca zatrzymuje się też, gdy dysk, na który Hoard zapisuje, jest prawie pełny.
+settings-cache-limit-now = Teraz zajęte { $used } ({ $pct }%): Unreal Editor { $unreal }, trwająca praca { $work }, podglądy { $previews }, narzędzia i modele { $tools }
+settings-cache-full = Pamięć podręczna jest na swoim limicie, więc praca w tle czeka. Podnieś limit albo zwolnij miejsce.
 
 ## SettingsPage.vue: Maintenance
 

@@ -264,8 +264,10 @@ error-workers = Tiến trình nền: từ 1 đến { $max }
 error-unreal-workers = Số lượt chuyển đổi Unreal cùng lúc: từ 1 đến { $max }
 # Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
 error-resume-low-disk = Chỉ còn trống { $free }. Hãy giải phóng ít nhất { $need } rồi tiếp tục.
+error-resume-cache-full = Bộ nhớ đệm của Hoard vẫn đang ở mức giới hạn: { $used } trên { $limit }. Hãy tăng giới hạn trong Cài đặt → Hiệu năng, hoặc dọn chỗ, rồi tiếp tục.
 error-ai-batch = Số tài nguyên mỗi yêu cầu AI: từ 1 đến 200
 error-conversion-cache = Bản tải xuống đã chuyển đổi: ít nhất 100 MB
+error-cache-limit = Giới hạn bộ nhớ đệm: ít nhất { $min }
 error-motion-fps = hình thu nhỏ động phát ở 12, 24 hoặc 30 khung hình mỗi giây
 error-thumb-size = ảnh thu nhỏ rộng 128 hoặc 256 điểm ảnh
 error-backup-keep = Sao lưu theo lịch: giữ từ 1 đến { $max }
@@ -1409,6 +1411,8 @@ packs-about-named = Về { $name }
 packs-paused-disk = Đã tạm dừng nhập: ổ đĩa đã đầy
 # The same notice when the server ran out of memory.
 packs-paused-memory = Đã tạm dừng nhập: máy chủ đã hết bộ nhớ
+packs-paused-cache = Việc nhập đang tạm dừng: bộ nhớ đệm của Hoard đã chạm giới hạn
+packs-paused-cache-what = Những gì đang chờ vẫn nằm trong hàng đợi, và tự chạy lại khi bộ nhớ đệm xuống dưới giới hạn. Nếu có việc bị dừng giữa chừng, hãy tăng giới hạn trong Cài đặt → Hiệu năng, hoặc dọn chỗ, rồi tiếp tục.
 packs-paused-what = Những gì đang chờ vẫn nằm trong hàng đợi và sẽ tiếp tục từ chỗ đã dừng. Hãy giải phóng dung lượng rồi tiếp tục.
 packs-paused-resume = Tiếp tục
 packs-rename-more = Đổi tên…
@@ -2743,8 +2747,8 @@ experiment-far-copies = Bản sao xa trong trình khám phá lưới
 experiment-far-copies-what = Mô hình chi tiết đến dưới dạng bản sao đơn giản hơn do máy chủ tạo ngay lúc đó, nên nhiều kết quả tìm kiếm hiện ra sớm hơn. Mô hình được chọn sẽ tải đầy đủ nếu đủ nhỏ; mô hình lớn hơn có nút để làm việc đó.
 experiment-tile-spin = Xoay ô dưới con trỏ
 experiment-tile-spin-what = Đặt con trỏ lên ô của một mô hình hoặc chất liệu một lúc rồi kéo ngang: mô hình hoặc quả cầu sẽ xoay theo.
-news-pause-title = Việc nhập sẽ chờ khi ổ đĩa đầy
-news-pause-body = Khi ổ đĩa hoặc bộ nhớ cạn, Hoard ngừng bắt đầu việc mới và giữ mọi thứ trong hàng đợi, thay vì để hết gói này đến gói khác thất bại. Hãy giải phóng dung lượng rồi nhấn Tiếp tục phía trên danh sách gói. Chuyển đổi Unreal cũng có giới hạn riêng trong Hiệu năng, ban đầu là từng cái một.
+news-cache-limit-title = Giới hạn cho bộ nhớ đệm của Hoard
+news-cache-limit-body = Bộ nhớ đệm của Hoard, kể cả Unreal Editor, luôn ở dưới giới hạn bạn đặt trong Hiệu năng: ban đầu là 100 GB. Khi chạm giới hạn, hoặc khi hết ổ đĩa hay bộ nhớ, Hoard ngừng bắt đầu việc mới và giữ mọi thứ trong hàng đợi, thay vì để hết gói này đến gói khác thất bại. Các lần chuyển đổi Unreal cũng có giới hạn riêng ở đó, ban đầu từng lần một.
 news-songs-title = Bài nhạc gồm nhiều phần
 news-songs-body = Nhạc được chia thành đoạn mở đầu, vòng lặp, bản không lời hoặc các lớp riêng hiện thành một bài. Phát các phần liền mạch, giữ vòng lặp tiếp tục và đổi phiên bản giữa bài. Sửa chỗ sai trong phần chi tiết của bài, hoặc chọn các âm thanh rồi tự nhóm lại.
 news-unreal-materials-title = Mô hình Unreal với vật liệu của chính nó
@@ -3174,6 +3178,11 @@ settings-max-expand-unit = sau khi giải nén
 settings-conversion-cache = Bản tải xuống đã chuyển đổi
 settings-conversion-cache-unit-now = giữ tối đa, hiện { $size }; thứ ít được dùng gần đây nhất sẽ bị xóa trước
 settings-conversion-cache-unit = giữ tối đa; thứ ít được dùng gần đây nhất sẽ bị xóa trước
+settings-cache-limit = Giới hạn bộ nhớ đệm
+settings-cache-limit-unit = tối đa, kể cả Unreal Editor
+settings-cache-limit-what = Bộ nhớ đệm là mọi thứ Hoard lưu ngoài thư viện của bạn và cơ sở dữ liệu của nó: ảnh thu nhỏ và bản xem trước, các lần nhập đang được giải nén, vùng làm việc của các lần chuyển đổi, cùng các chương trình và mô hình nó tải về, kể cả Unreal Editor. Khi chạm giới hạn, việc mới phải chờ, còn việc đang chạy sẽ dừng và quay lại hàng đợi. Việc cũng dừng khi một ổ đĩa mà Hoard ghi vào gần đầy.
+settings-cache-limit-now = Hiện dùng { $used } ({ $pct }%): Unreal Editor { $unreal }, việc đang chạy { $work }, bản xem trước { $previews }, công cụ và mô hình { $tools }
+settings-cache-full = Bộ nhớ đệm đang ở mức giới hạn, nên việc chạy nền đang chờ. Hãy tăng giới hạn, hoặc dọn chỗ.
 
 ## Cài đặt: Bảo trì
 

@@ -100,12 +100,38 @@ pub struct Stats {
     /// Background work stopped because the disk or memory ran out: nothing new starts until an admin resumes it.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub paused: Option<Paused>,
+    /// How much of the disk Hoard's cache takes, and the most it may take (Settings → Performance). None until it has
+    /// been measured once, soon after the server starts.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub cache: Option<CacheUsage>,
+}
+
+/// The room Hoard's cache takes (see [`Stats::cache`]): everything it keeps besides the library and the database, in
+/// bytes, as last measured.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize, schemars::JsonSchema)]
+pub struct CacheUsage {
+    /// All of it: the parts below added up.
+    pub used: u64,
+    /// The most it may take.
+    pub limit: u64,
+    /// The Unreal Editor Hoard installed itself, with a download of it kept to install again or one in progress.
+    pub unreal_editor: u64,
+    /// Work under way: imports being unpacked, conversions' and the Unreal export's scratch.
+    pub work: u64,
+    /// Thumbnails, model views, audio previews and converted downloads.
+    pub previews: u64,
+    /// The other programs and models Hoard downloaded (Blender, ffmpeg, image and sound search), and what it keeps
+    /// between starts.
+    pub tools: u64,
+    /// Free space on the fullest disk Hoard writes to, and work stops below `free_floor` of it.
+    pub free: u64,
+    pub free_floor: u64,
 }
 
 /// Why background work is paused (see [`Stats::paused`]).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, schemars::JsonSchema)]
 pub struct Paused {
-    /// What ran out: `disk` or `memory`.
+    /// What ran out: `disk`, `memory`, or `cache` (Hoard's cache reached its limit, Settings → Performance).
     pub short: String,
     /// What the server was told, or saw, in its own words: the error, or how much space was left where.
     pub detail: String,

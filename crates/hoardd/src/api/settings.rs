@@ -164,6 +164,7 @@ fn settings_json_sync(state: &AppState) -> Value {
                 crate::settings::DEFAULT_CONVERSION_CACHE_MB,
                 saved.conversion_cache_mb.is_some(),
             ),
+            "cache_limit_mb": option(now.cache_limit_mb, crate::room::DEFAULT_LIMIT_MB, saved.cache_limit_mb.is_some()),
             "backup_every": option(now.backup_every, crate::settings::BackupEvery::Off, saved.backup_every.is_some()),
             "backup_keep": option(now.backup_keep, crate::settings::DEFAULT_BACKUP_KEEP, saved.backup_keep.is_some()),
             "backup_copy_to": option(
@@ -407,6 +408,18 @@ pub(super) async fn put_settings(State(state): State<AppState>, Json(patch): Jso
     if after.conversion_cache_mb < before.conversion_cache_mb {
         let st = std::sync::Arc::clone(&state);
         tokio::spawn(async move { crate::formats::log_trim(&st).await });
+    }
+    if after.cache_limit_mb != before.cache_limit_mb {
+        crate::room::set_limit_mb(after.cache_limit_mb);
+        if after.cache_limit_mb > before.cache_limit_mb {
+            // More room: work stopped at the old limit starts again (and pauses again if the cache is still over), and
+            // an Unreal Editor that couldn't fit is tried again.
+            if crate::pause::paused_for_cache() {
+                crate::pause::resume();
+                state.wake.notify_waiters();
+            }
+            crate::unreal_editor::start_if_short_of_room(&state);
+        }
     }
     crate::updates::set_enabled(after.update_check);
     if before.clip != after.clip || before.clip_hosted != after.clip_hosted {

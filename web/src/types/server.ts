@@ -461,6 +461,8 @@ export interface Settings {
     motion_fps: OptionSetting<number>
     /** Most space cached "Download as" conversions may take, in MiB. */
     conversion_cache_mb: OptionSetting<number>
+    /** The most room Hoard's cache may take, Unreal Editor included, in MiB. */
+    cache_limit_mb: OptionSetting<number>
     /** How often the database backs itself up. */
     backup_every: OptionSetting<BackupEvery>
     /** How many scheduled backups are kept. */
@@ -632,6 +634,7 @@ export interface SettingsPatch {
   motion_thumbs?: boolean | null
   motion_fps?: number | null
   conversion_cache_mb?: number | null
+  cache_limit_mb?: number | null
   backup_every?: BackupEvery | null
   backup_keep?: number | null
   backup_copy_to?: string | null

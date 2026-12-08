@@ -340,6 +340,8 @@ pub(crate) async fn convert_pack(state: &AppState, pack_id: &str, mut req: Reque
     let mut sum = Summary::default();
     for (n, (id, path, hash)) in todo.iter().enumerate() {
         crate::activity::job_progress(jobs::UNREAL, Some(pack_id), n, todo.len(), "packages");
+        // At the cache's limit, or with a disk nearly full, the job stops here and waits in the queue (see `room`).
+        crate::room::check()?;
         let local = work.join(format!("{n}.uasset"));
         // A package whose file is missing, or that the reader trips over, is that one package failed: the rest of the
         // pack is still converted, and the pack carries on to its tagging.

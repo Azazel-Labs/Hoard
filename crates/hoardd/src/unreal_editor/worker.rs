@@ -23,7 +23,9 @@ async fn work(state: &crate::AppState, tool: Tool, generation: u64) -> Result<()
     let client = hoard::Client::new(&base, Some(key))?;
     std::fs::create_dir_all(state.cfg.tools_dir())?;
     let scratch = tempfile::Builder::new().prefix("unreal-worker-").tempdir_in(state.cfg.tools_dir())?;
-    let args = hoard::unreal_worker::WorkerArgs::managed(tool.path, tool.project, scratch.path().to_owned());
+    // The export stops between steps, and its editor is stopped, when the cache reaches its limit (see `room`).
+    let args = hoard::unreal_worker::WorkerArgs::managed(tool.path, tool.project, scratch.path().to_owned())
+        .with_room(crate::room::check);
     let stopped = async {
         while SLOT.current(generation) {
             tokio::time::sleep(Duration::from_millis(200)).await;
@@ -37,7 +39,8 @@ async fn work(state: &crate::AppState, tool: Tool, generation: u64) -> Result<()
                 })?)
             })
             .await?;
-            // Out of disk or memory, the editor waits with everything else (see `pause`).
+            // Out of disk or memory, or with the cache at its limit, the editor waits with everything else (see `pause`).
+            crate::pause::look_at_disk();
             if pending && !crate::pause::is_paused() {
                 let activity =
                     crate::activity::start("unreal", format!("Exporting with Unreal Editor {}", tool.version), None);
@@ -49,6 +52,8 @@ async fn work(state: &crate::AppState, tool: Tool, generation: u64) -> Result<()
                     tracing::warn!(server_issue = true, error = %format!("{error:#}"), "Unreal exports will retry");
                 }
                 drop(activity);
+                // Its throwaway project is gone: the room it took counts again at once.
+                crate::room::measure_soon();
             }
             tokio::time::sleep(Duration::from_secs(60)).await;
         }

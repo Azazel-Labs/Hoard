@@ -4320,6 +4320,10 @@ translation = "blobia { $hash } ei löydy"
 source = "a search by look can't be edited all at once: select the assets instead"
 translation = "ulkonäköhakua ei voi muokata kerralla: valitse assetit sen sijaan"
 
+[messages.error-cache-limit]
+source = "Cache limit: at least { $min }"
+translation = "Välimuistin raja: vähintään { $min }"
+
 [messages.error-cant-create]
 source = "can't create { $path }"
 translation = "ei voi luoda: { $path }"
@@ -5255,6 +5259,10 @@ translation = "muunnettu tiedosto on sama kuin paketissa jo oleva tiedosto; pake
 [messages.error-replace-ext]
 source = "ext must be a short file extension"
 translation = "ext-arvon on oltava lyhyt tiedostopääte"
+
+[messages.error-resume-cache-full]
+source = "Hoard's cache is still at its limit: { $used } of { $limit }. Raise the limit in Settings → Performance, or make room, then resume."
+translation = "Hoardin välimuisti on yhä rajassaan: { $used } / { $limit }. Nosta rajaa kohdassa Asetukset → Suorituskyky tai vapauta tilaa ja jatka sitten."
 
 [messages.error-resume-low-disk]
 source = "Only { $free } is free. Make at least { $need } of room, then resume."
@@ -8627,6 +8635,14 @@ translation = """
        *[other] { $count } uutta asiaa Hoardissa
     }"""
 
+[messages.news-cache-limit-body]
+source = "Hoard's cache, Unreal Editor included, stays under a limit you set in Performance: 100 GB to start with. At the limit, or when the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Unreal conversions also have their own limit there, one at a time to start with."
+translation = "Hoardin välimuisti, Unreal Editor mukaan lukien, pysyy rajan alla, jonka asetat kohdassa Suorituskyky: aluksi 100 GB. Rajalla, tai kun levy tai muisti loppuu, Hoard lakkaa aloittamasta uutta työtä ja pitää kaiken jonossa sen sijaan, että paketti toisensa jälkeen epäonnistuisi. Unreal-muunnoksilla on siellä myös oma rajansa, aluksi yksi kerrallaan."
+
+[messages.news-cache-limit-title]
+source = "A limit on Hoard's cache"
+translation = "Raja Hoardin välimuistille"
+
 [messages.news-close]
 source = "Close"
 translation = "Sulje"
@@ -8802,14 +8818,6 @@ translation = "Paketti, jonka mukana tulee esikatselukuvia tai kuvakaappauksia, 
 [messages.news-pack-covers-title]
 source = "Packs show their own pictures"
 translation = "Paketit näyttävät omat kuvansa"
-
-[messages.news-pause-body]
-source = "When the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Make room, then press Resume above the packs. Unreal conversions also have their own limit in Performance, one at a time to start with."
-translation = "Kun levytila tai muisti loppuu, Hoard lakkaa aloittamasta uusia töitä ja pitää kaiken jonossa sen sijaan, että paketti toisensa jälkeen epäonnistuisi. Vapauta tilaa ja paina sitten pakettien yläpuolella olevaa Jatka-painiketta. Unreal-muunnoksilla on myös oma rajansa Suorituskyky-kohdassa, aluksi yksi kerrallaan."
-
-[messages.news-pause-title]
-source = "Imports wait when the disk fills"
-translation = "Tuonnit odottavat, kun levy täyttyy"
 
 [messages.news-pieces-body]
 source = "A model file of separate named pieces, such as a kit of props, now shows each piece as a model of its own: found, drawn, measured and downloaded alone, and cut again whenever the file changes."
@@ -9466,6 +9474,14 @@ translation = "Paketin nimi"
 [messages.packs-packs]
 source = "Packs"
 translation = "Paketit"
+
+[messages.packs-paused-cache]
+source = "Imports are paused: Hoard's cache reached its limit"
+translation = "Tuonnit on keskeytetty: Hoardin välimuisti on saavuttanut rajansa"
+
+[messages.packs-paused-cache-what]
+source = "What was waiting stays queued, and starts again by itself once the cache is back under its limit. If work was stopped partway, raise the limit in Settings → Performance, or make room, then resume."
+translation = "Odottanut työ pysyy jonossa ja alkaa itsestään uudelleen, kun välimuisti on taas rajansa alla. Jos työ pysähtyi kesken, nosta rajaa kohdassa Asetukset → Suorituskyky tai vapauta tilaa ja jatka sitten."
 
 [messages.packs-paused-disk]
 source = "Imports are paused: the disk is full"
@@ -11276,6 +11292,26 @@ translation = "Käyttää asennettua Blenderiä tai lataa Blender 4.5 LTS:n (noi
 [messages.settings-blender-what]
 source = "Converts .blend and .abc models to glTF in the background, so they get thumbnails and a 3D preview. Packs added while it was off are converted once it’s ready."
 translation = "Muuntaa .blend- ja .abc-mallit taustalla glTF-muotoon, jotta ne saavat pikkukuvat ja 3D-esikatselun. Kun se oli pois päältä lisätyt paketit muunnetaan, kun se on valmis."
+
+[messages.settings-cache-full]
+source = "The cache is at its limit, so background work is waiting. Raise the limit, or make room."
+translation = "Välimuisti on rajassaan, joten taustatyö odottaa. Nosta rajaa tai vapauta tilaa."
+
+[messages.settings-cache-limit]
+source = "Cache limit"
+translation = "Välimuistin raja"
+
+[messages.settings-cache-limit-now]
+source = "{ $used } used now ({ $pct }%): Unreal Editor { $unreal }, work under way { $work }, previews { $previews }, tools and models { $tools }"
+translation = "{ $used } käytössä nyt ({ $pct } %): Unreal Editor { $unreal }, käynnissä oleva työ { $work }, esikatselut { $previews }, työkalut ja mallit { $tools }"
+
+[messages.settings-cache-limit-unit]
+source = "at most, Unreal Editor included"
+translation = "enintään, Unreal Editor mukaan lukien"
+
+[messages.settings-cache-limit-what]
+source = "The cache is everything Hoard keeps besides your library and its database: thumbnails and previews, imports being unpacked, conversions' scratch, and the programs and models it downloads, Unreal Editor included. At the limit, new work waits, and work under way stops and goes back in the queue. Work also stops when a disk Hoard writes to is nearly full."
+translation = "Välimuisti on kaikki, mitä Hoard säilyttää kirjastosi ja sen tietokannan lisäksi: pikkukuvat ja esikatselut, purettavana olevat tuonnit, muunnosten työtila sekä sen lataamat ohjelmat ja mallit, Unreal Editor mukaan lukien. Rajalla uusi työ odottaa, ja käynnissä oleva työ pysähtyy ja palaa jonoon. Työ pysähtyy myös, kun levy, jolle Hoard kirjoittaa, on lähes täynnä."
 
 [messages.settings-chatgpt-account]
 source = "Account"

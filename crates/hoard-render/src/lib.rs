@@ -390,8 +390,11 @@ impl Renderer {
         let (doc, buffers, images) = load::file(path)?;
         let draws = bake(&doc, &buffers);
         let mut sheet = image::RgbaImage::new(cell * 2, cell * 2);
+        let all: Vec<&Draw> = draws.iter().collect();
+        let shrunk = Shrunk::new(&images);
         for (i, dir) in VIEWS.iter().enumerate() {
-            let tile = self.render(&draws, &images, cell, *dir)?;
+            let (globals, eye) = camera(&all, *dir).context("model has no vertices")?;
+            let tile = self.render_shrunk(&draws, &shrunk, cell, globals, eye)?;
             let (x, y) = ((i as u32 % 2) * cell, (i as u32 / 2) * cell);
             image::imageops::overlay(&mut sheet, &tile, i64::from(x), i64::from(y));
         }
@@ -443,13 +446,14 @@ impl Renderer {
         images.push(Some(tiles()));
         let cameras = clip_cameras(&posed, &room, THREE_QUARTER).context("model has no vertices")?;
         let path = trail(&posed);
+        let shrunk = Shrunk::new(&images);
         posed
             .into_iter()
             .zip(cameras)
             .enumerate()
             .map(|(at, (mut draws, (globals, eye)))| {
                 draws.extend(room.iter().cloned());
-                let mut img = self.render_from(&draws, &images, size, globals, eye)?;
+                let mut img = self.render_shrunk(&draws, &shrunk, size, globals, eye)?;
                 if let Some(path) = &path {
                     draw_trail(&mut img, path, at);
                 }
@@ -470,7 +474,7 @@ impl Renderer {
         self.render_from(draws, images, size, globals, eye)
     }
 
-    #[expect(clippy::too_many_lines, reason = "one linear setup of the frame, its passes and the readback")]
+    /// One view of `draws` (see [`Renderer::render_shrunk`]), its big textures scaled down for it alone.
     fn render_from(
         &self,
         draws: &[Draw],
@@ -479,6 +483,21 @@ impl Renderer {
         globals: Globals,
         eye: Vec3,
     ) -> Result<image::RgbaImage> {
+        self.render_shrunk(draws, &Shrunk::new(images), size, globals, eye)
+    }
+
+    /// One view of `draws` with the camera `globals` at `eye`, `size` pixels across. Several views of one model share
+    /// `images`, so each big texture is scaled down once for all of them rather than once a view.
+    #[expect(clippy::too_many_lines, reason = "one linear setup of the frame, its passes and the readback")]
+    fn render_shrunk(
+        &self,
+        draws: &[Draw],
+        shrunk: &Shrunk<'_>,
+        size: u32,
+        globals: Globals,
+        eye: Vec3,
+    ) -> Result<image::RgbaImage> {
+        let images = shrunk.full;
         if draws.is_empty() {
             bail!("model has no triangle geometry");
         }
@@ -512,19 +531,8 @@ impl Renderer {
         for (i, srgb) in uses.flatten() {
             let slot = if srgb { &mut textures } else { &mut data_textures };
             if slot.get(i).is_some_and(Option::is_none)
-                && let Some(Some(img)) = images.get(i)
+                && let Some(img) = shrunk.uploaded(i)
             {
-                // No mipmaps here, and the GPU may take no more than 2048 px: a big texture is scaled down first, which
-                // also keeps it from shimmering into noise at thumbnail size.
-                let small;
-                let img = if img.width().max(img.height()) > MAX_TEXTURE {
-                    let k = f64::from(MAX_TEXTURE) / f64::from(img.width().max(img.height()));
-                    let (w, h) = (scaled(img.width(), k), scaled(img.height(), k));
-                    small = image::imageops::resize(img, w, h, image::imageops::FilterType::Triangle);
-                    &small
-                } else {
-                    img
-                };
                 slot[i] = Some(upload_rgba(d, &self.queue, img.width(), img.height(), img.as_raw(), srgb));
             }
         }
@@ -738,6 +746,35 @@ impl Renderer {
 
 /// The largest texture side uploaded for a render.
 const MAX_TEXTURE: u32 = 1024;
+
+/// A model's images as a render uploads them. There are no mipmaps, and the GPU may take no more than 2048 px, so a
+/// texture larger than [`MAX_TEXTURE`] is scaled down first, which also keeps it from shimmering into noise at
+/// thumbnail size. It's scaled down the first time a view uses it and kept for the next, so the views of one model
+/// (a turntable's frames, a measured strip's sides, a clip's frames) scale each one down once.
+pub(crate) struct Shrunk<'a> {
+    /// The images as read, which also say what of a surface is see-through.
+    full: &'a [Option<image::RgbaImage>],
+    small: Vec<std::cell::OnceCell<image::RgbaImage>>,
+}
+
+impl<'a> Shrunk<'a> {
+    pub(crate) fn new(full: &'a [Option<image::RgbaImage>]) -> Self {
+        Self { full, small: full.iter().map(|_| std::cell::OnceCell::new()).collect() }
+    }
+
+    /// Image `i` as uploaded: as read, or scaled down to [`MAX_TEXTURE`].
+    fn uploaded(&self, i: usize) -> Option<&image::RgbaImage> {
+        let img = self.full.get(i)?.as_ref()?;
+        if img.width().max(img.height()) <= MAX_TEXTURE {
+            return Some(img);
+        }
+        Some(self.small[i].get_or_init(|| {
+            let k = f64::from(MAX_TEXTURE) / f64::from(img.width().max(img.height()));
+            let (w, h) = (scaled(img.width(), k), scaled(img.height(), k));
+            image::imageops::resize(img, w, h, image::imageops::FilterType::Triangle)
+        }))
+    }
+}
 
 #[expect(clippy::cast_possible_truncation, clippy::cast_sign_loss, reason = "a scaled-down side, between 1 and 1024")]
 fn scaled(side: u32, k: f64) -> u32 {
@@ -1014,5 +1051,46 @@ mod tests {
         let (metal, plastic) = (green(1.0), green(0.0));
         assert!(metal < 8.0, "metal's reflection isn't tinted: green {metal}");
         assert!(plastic > metal + 15.0, "plastic {plastic}, metal {metal}");
+    }
+
+    /// Views drawn with one [`Shrunk`] are the views each would be alone: a texture too big to upload is scaled
+    /// down once for all of them, the same way. Skipped where no GPU or software renderer can be made.
+    #[test]
+    fn views_sharing_shrunk_textures_draw_as_they_would_alone() {
+        let Ok(r) = Renderer::new() else { return };
+        let quad = Draw {
+            vertices: [[-1.0, -1.0], [1.0, -1.0], [1.0, 1.0], [-1.0, 1.0]]
+                .map(|[x, y]| Vertex::new([x, y, 0.0], [0.0, 0.0, 1.0], [(x + 1.0) / 2.0, (1.0 - y) / 2.0]))
+                .to_vec(),
+            indices: vec![0, 1, 2, 0, 2, 3],
+            color: [1.0, 1.0, 1.0, 1.0],
+            texture: Some(0),
+            alpha: Alpha::Opaque,
+            transmission: 0.0,
+            metallic: 0.0,
+            roughness: 1.0,
+            metallic_roughness: Some(1),
+            normal_map: None,
+            normal_scale: 1.0,
+            sampling: Default::default(),
+            finish: Finish::default(),
+            glow_map: None,
+        };
+        // Bigger than MAX_TEXTURE, with detail finer than a texel of the scaled-down copy, and one small enough as is.
+        let stripes = image::RgbaImage::from_fn(2048, 1536, |x, y| {
+            image::Rgba([(x % 7 * 36) as u8, (y % 5 * 50) as u8, 90, 255])
+        });
+        let flat = image::RgbaImage::from_pixel(8, 8, image::Rgba([0, 128, 0, 255]));
+        let images = [Some(stripes), Some(flat)];
+        let draws = [quad];
+        let shrunk = Shrunk::new(&images);
+        for dir in VIEWS {
+            let (g, eye) = camera(&draws.iter().collect::<Vec<_>>(), dir).unwrap();
+            let alone = r.render_from(&draws, &images, 128, g, eye).unwrap();
+            let shared = r.render_shrunk(&draws, &shrunk, 128, g, eye).unwrap();
+            assert!(alone == shared, "a view drawn with the shared textures differs from it drawn alone");
+        }
+        assert_eq!(shrunk.small[0].get().map(image::RgbaImage::dimensions), Some((1024, 768)));
+        assert!(shrunk.small[1].get().is_none(), "a texture small enough is uploaded as it is");
     }
 }

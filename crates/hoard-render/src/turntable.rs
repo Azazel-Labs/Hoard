@@ -30,8 +30,9 @@ impl Renderer {
         let cameras = framing::turntable(&all, &dirs).context("model has no vertices")?;
         let rows = FRAMES.div_ceil(ACROSS);
         let mut sheet = RgbaImage::new(cell * ACROSS, cell * rows);
+        let shrunk = super::Shrunk::new(&images);
         for (i, (globals, eye)) in (0u32..).zip(cameras) {
-            let frame = self.render_from(&draws, &images, cell, globals, eye)?;
+            let frame = self.render_shrunk(&draws, &shrunk, cell, globals, eye)?;
             image::imageops::overlay(&mut sheet, &frame, i64::from(i % ACROSS * cell), i64::from(i / ACROSS * cell));
         }
         Ok(sheet)

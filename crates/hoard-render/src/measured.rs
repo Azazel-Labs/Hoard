@@ -198,7 +198,8 @@ impl Renderer {
 
         let all: Vec<&Draw> = draws.iter().collect();
         let (globals, eye) = super::framing::camera(&all, THREE_QUARTER).context("model has no vertices")?;
-        let three_quarter = self.render_from(draws, images, CELL, globals, eye)?;
+        let shrunk = super::Shrunk::new(images);
+        let three_quarter = self.render_shrunk(draws, &shrunk, CELL, globals, eye)?;
         image::imageops::overlay(&mut strip, &three_quarter, 0, 0);
         text(&mut strip, 10, 10, "3/4");
         let dims = format!("W {} x H {} x D {}", length(size.x), length(size.y), length(size.z));
@@ -210,7 +211,7 @@ impl Renderer {
             let right = side.up.cross(side.from).normalize();
             let half = span / 2.0;
             let (g, eye) = side.camera(middle, radius, half);
-            let picture = self.render_from(draws, images, CELL, g, eye)?;
+            let picture = self.render_shrunk(draws, &shrunk, CELL, g, eye)?;
             // Where the middle of the panel is on the grid, across and up.
             let at = middle - origin;
             let plane = Plane { x0, across: at.dot(right), up: at.dot(side.up), half, px };

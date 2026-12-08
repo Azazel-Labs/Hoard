@@ -145,7 +145,9 @@ pub(crate) fn turntable_sheet(
     let Some(sheet) = draw_any(path, ext, root, outfit, |r, model| r.render_turntable_file(model, cell, turn))? else {
         return Ok(None);
     };
-    Ok(Some(thumb_bytes(&sheet, true)?))
+    // Lossy, like a model's thumbnail: a render keeps no hard edges worth the bytes (lossless was 3.4 times the size
+    // and took 3 times as long), and the frames are a multiple of WebP's 16-pixel blocks, so none bleeds into the next.
+    Ok(Some(thumb_bytes(&sheet, false)?))
 }
 
 /// A model's flat front view alone on a clear background, as a WebP (see

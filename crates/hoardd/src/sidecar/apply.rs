@@ -60,42 +60,34 @@ pub(crate) async fn apply(state: &AppState, pack_id: &str, auto_name: bool, fold
 }
 
 fn write(
-    c: &mut rusqlite::Connection,
+    c: &rusqlite::Connection,
     pack_id: &str,
     sidecars: &[Sidecar],
     auto_name: bool,
     folder: Option<&str>,
 ) -> Result<Applied> {
-    let now = db::now();
-    let tx = db::transaction(c, "sidecar::apply::write")?;
-    let Some((name, description, tags, old_file_tags)) = tx
-        .query_row("SELECT name, description, tags, file_tags FROM packs WHERE id = ?1", [pack_id], |r| {
-            Ok((
-                r.get::<_, String>(0)?,
-                r.get::<_, Option<String>>(1)?,
-                r.get::<_, String>(2)?,
-                r.get::<_, Option<String>>(3)?,
-            ))
-        })
-        .optional()?
-    else {
-        return Ok(Applied::default());
-    };
-    tx.execute("UPDATE packs SET files_read_at = ?2 WHERE id = ?1", params![pack_id, now])?;
+    let (file_tags, descriptions) = write_files(c, pack_id, sidecars)?;
+    write_pack(c, pack_id, sidecars, auto_name, folder, &file_tags, &descriptions)
+}
+
+/// Tag, name and link the files each store file describes. Returns what the store files say of the pack: its tags, and
+/// a description from each.
+///
+/// In slices, as a store file can describe thousands of files. Cut short, it's all done again with the job.
+fn write_files(c: &rusqlite::Connection, pack_id: &str, sidecars: &[Sidecar]) -> Result<(Vec<String>, Vec<String>)> {
+    let mut file_tags: Vec<String> = Vec::new();
+    let mut descriptions = Vec::new();
     if sidecars.is_empty() {
-        tx.commit()?;
-        return Ok(Applied::default());
+        return Ok((file_tags, descriptions));
     }
     let assets: Vec<(String, String, String)> = {
-        let mut stmt = tx.prepare("SELECT id, path, kind FROM assets WHERE pack_id = ?1")?;
+        let mut stmt = c.prepare("SELECT id, path, kind FROM assets WHERE pack_id = ?1")?;
         stmt.query_map([pack_id], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)))?.collect::<rusqlite::Result<_>>()?
     };
     let alias = |t: String| -> rusqlite::Result<String> {
-        Ok(tx.query_row("SELECT into_tag FROM tag_aliases WHERE tag = ?1", [&t], |r| r.get(0)).optional()?.unwrap_or(t))
+        Ok(c.query_row("SELECT into_tag FROM tag_aliases WHERE tag = ?1", [&t], |r| r.get(0)).optional()?.unwrap_or(t))
     };
-
-    let mut file_tags: Vec<String> = Vec::new();
-    let mut descriptions = Vec::new();
+    let mut slices = db::Slices::new(c, "sidecar::apply::write_files");
     let mut touched = BTreeSet::new();
     for s in sidecars {
         let dir = s.path.rsplit_once('/').map_or("", |(d, _)| d);
@@ -124,29 +116,34 @@ fn write(
         descriptions.push(s.describe(&words));
         let tags: Vec<String> = s.all_tags().into_iter().map(&alias).collect::<rusqlite::Result<_>>()?;
         let on_files: Vec<String> = s.all_file_tags().into_iter().map(&alias).collect::<rusqlite::Result<_>>()?;
-        for (asset, _, kind) in &mine {
+        // One for the whole pack with nothing to say of its files leaves them, and their search entries, as they are.
+        let says = !s.whole_pack || !on_files.is_empty();
+        for (asset, _, kind) in mine.iter().filter(|_| says) {
+            let tx = slices.tx()?;
             for t in &on_files {
                 // A color is the model's, not its normal map's.
                 if t.starts_with("color:") && kind != AssetKind::Model.as_str() {
                     continue;
                 }
-                db::upsert_tag(&tx, asset, t, TagSource::Meta, 0.9)?;
+                db::upsert_tag(tx, asset, t, TagSource::Meta, 0.9)?;
             }
             touched.insert(asset.clone());
         }
         if !s.whole_pack {
-            name_and_link(&tx, s, &mine)?;
+            name_and_link(slices.tx()?, s, &mine)?;
         }
         // A model whose file couldn't be read for its triangles takes the count the store gives.
         for (asset, path, kind) in &mine {
             if kind == AssetKind::Model.as_str()
                 && let Some(tris) = s.lod_tris(path)
             {
-                tx.prepare_cached(
-                    "UPDATE assets SET meta = json_set(COALESCE(meta, '{}'), '$.triangles', ?2)
-                     WHERE id = ?1 AND json_extract(meta, '$.triangles') IS NULL",
-                )?
-                .execute(params![asset, i64::try_from(tris).unwrap_or(i64::MAX)])?;
+                slices
+                    .tx()?
+                    .prepare_cached(
+                        "UPDATE assets SET meta = json_set(COALESCE(meta, '{}'), '$.triangles', ?2)
+                         WHERE id = ?1 AND json_extract(meta, '$.triangles') IS NULL",
+                    )?
+                    .execute(params![asset, i64::try_from(tris).unwrap_or(i64::MAX)])?;
             }
         }
         for t in tags {
@@ -156,9 +153,41 @@ fn write(
         }
     }
     for a in &touched {
-        db::reindex_asset(&tx, a)?;
+        db::reindex_asset(slices.tx()?, a)?;
     }
+    slices.commit()?;
+    Ok((file_tags, descriptions))
+}
 
+/// Name, tag, describe and credit the pack itself.
+fn write_pack(
+    c: &rusqlite::Connection,
+    pack_id: &str,
+    sidecars: &[Sidecar],
+    auto_name: bool,
+    folder: Option<&str>,
+    file_tags: &[String],
+    descriptions: &[String],
+) -> Result<Applied> {
+    let tx = db::transaction(c, "sidecar::apply::write_pack")?;
+    let Some((name, description, tags, old_file_tags)) = tx
+        .query_row("SELECT name, description, tags, file_tags FROM packs WHERE id = ?1", [pack_id], |r| {
+            Ok((
+                r.get::<_, String>(0)?,
+                r.get::<_, Option<String>>(1)?,
+                r.get::<_, String>(2)?,
+                r.get::<_, Option<String>>(3)?,
+            ))
+        })
+        .optional()?
+    else {
+        return Ok(Applied::default());
+    };
+    tx.execute("UPDATE packs SET files_read_at = ?2 WHERE id = ?1", params![pack_id, db::now()])?;
+    if sidecars.is_empty() {
+        tx.commit()?;
+        return Ok(Applied::default());
+    }
     // Pack tags: what the files said last time makes way for what they say now; other tags stay.
     let old: Vec<String> = old_file_tags.and_then(|t| serde_json::from_str(&t).ok()).unwrap_or_default();
     let mut pack_tags: Vec<String> = serde_json::from_str::<Vec<String>>(&tags)
@@ -166,7 +195,7 @@ fn write(
         .into_iter()
         .filter(|t| !old.contains(t))
         .collect();
-    for t in &file_tags {
+    for t in file_tags {
         if !pack_tags.contains(t) {
             pack_tags.push(t.clone());
         }
@@ -183,7 +212,7 @@ fn write(
             uploads::known_as(&tx, pack_id, &name)?;
         }
     }
-    let for_all = lead.and_then(|l| sidecars.iter().zip(&descriptions).find(|(s, _)| s.path == l.path));
+    let for_all = lead.and_then(|l| sidecars.iter().zip(descriptions).find(|(s, _)| s.path == l.path));
     let new_description = if let Some((_, one)) = for_all { one.clone() } else { describe_several(sidecars) };
     applied.described = description.is_none();
     tx.prepare_cached(
@@ -195,7 +224,7 @@ fn write(
         applied.renamed,
         new_description,
         serde_json::to_string(&pack_tags)?,
-        serde_json::to_string(&file_tags)?
+        serde_json::to_string(file_tags)?
     ])?;
     credit(&tx, pack_id, lead.map_or(sidecars, std::slice::from_ref))?;
     // One kit of several that's for Unreal only is reason enough to look.
@@ -331,7 +360,7 @@ mod tests {
 
     #[test]
     fn a_bundle_of_kits_is_credited_to_their_maker_and_its_models_keep_their_names() {
-        let mut conn = db::test_library();
+        let conn = db::test_library();
         conn.execute_batch(
             "PRAGMA foreign_keys = OFF;
              INSERT INTO packs (id, name, status, created_at) VALUES ('p', 'Kenney All-in-1', 'ready', 'x');
@@ -352,7 +381,7 @@ mod tests {
             .into_iter()
             .map(|(kit, path)| read(path, &license(kit)).expect("read as Kenney's"))
             .collect();
-        let applied = write(&mut conn, "p", &sidecars, false, None).unwrap();
+        let applied = write(&conn, "p", &sidecars, false, None).unwrap();
         assert_eq!(applied.renamed, None);
 
         let names: Vec<String> = conn
@@ -402,9 +431,9 @@ mod tests {
 
     #[test]
     fn a_fab_listing_names_credits_and_explains_its_pack() {
-        let mut c = fab_pack("Pickaxe Mining Sounds [8f4e6f03]");
+        let c = fab_pack("Pickaxe Mining Sounds [8f4e6f03]");
         let files = [read("fab.json", FAB).unwrap()];
-        let applied = write(&mut c, "p", &files, false, None).unwrap();
+        let applied = write(&c, "p", &files, false, None).unwrap();
         assert_eq!(applied.renamed.as_deref(), Some("Pickaxe Mining Sounds"));
         let one = |c: &rusqlite::Connection, sql: &str| -> String { c.query_row(sql, [], |r| r.get(0)).unwrap() };
         assert_eq!(
@@ -433,20 +462,20 @@ mod tests {
 
         // The listing changed: its text does too, until someone writes their own.
         let newer = [read("fab.json", &FAB.replace("50 sounds", "60 sounds")).unwrap()];
-        write(&mut c, "p", &newer, false, None).unwrap();
+        write(&c, "p", &newer, false, None).unwrap();
         assert_eq!(page(&c).2, newer[0].text);
         c.execute("UPDATE pack_context SET store_text = 'mine', store_text_read = NULL", []).unwrap();
-        write(&mut c, "p", &files, false, None).unwrap();
+        write(&c, "p", &files, false, None).unwrap();
         assert_eq!(page(&c).2.as_deref(), Some("mine"));
     }
 
     #[test]
     fn credits_know_which_packs_are_for_unreal_only() {
-        let mut c = fab_pack("Pickaxe Mining Sounds [8f4e6f03]");
-        let mut read_as = |says: &str, sql: &str| {
+        let c = fab_pack("Pickaxe Mining Sounds [8f4e6f03]");
+        let read_as = |says: &str, sql: &str| {
             c.execute_batch("DELETE FROM asset_tags").unwrap();
             let text = FAB.replace(r#""unrealEngineOnly": "no""#, &format!(r#""unrealEngineOnly": "{says}""#));
-            write(&mut c, "p", &[read("fab.json", &text).unwrap()], false, None).unwrap();
+            write(&c, "p", &[read("fab.json", &text).unwrap()], false, None).unwrap();
             c.execute_batch(sql).unwrap();
             crate::credits::for_packs(&c, &BTreeSet::from(["p".to_owned()]), None).unwrap().packs[0].unreal_only
         };
@@ -476,14 +505,14 @@ mod tests {
         let files = [read("fab.json", FAB).unwrap()];
         let other = "https://www.artstation.com/someone";
         let with = |readme: &str| {
-            let mut c = fab_pack("My pickaxes");
+            let c = fab_pack("My pickaxes");
             c.execute(
                 "INSERT INTO pack_context (pack_id, readme, store, store_url, store_text, store_text_read)
                  VALUES ('p', ?1, 'ArtStation', ?2, 'Art', 1)",
                 [readme, other],
             )
             .unwrap();
-            assert_eq!(write(&mut c, "p", &files, false, None).unwrap().renamed, None);
+            assert_eq!(write(&c, "p", &files, false, None).unwrap().renamed, None);
             page(&c)
         };
         assert_eq!(with(&format!("See {other}.")).1.as_deref(), Some(PAGE));
@@ -492,10 +521,10 @@ mod tests {
 
     #[test]
     fn a_listing_speaks_for_the_files_under_it() {
-        let mut c = fab_pack("Pickaxe Mining Sounds [8f4e6f03]");
+        let c = fab_pack("Pickaxe Mining Sounds [8f4e6f03]");
         let stand = read("UE_5.4/stand/xeokah0.json", crate::sidecar::tests::STAND).unwrap();
         let files = [read("fab.json", FAB).unwrap(), stand];
-        assert_eq!(write(&mut c, "p", &files, false, None).unwrap().renamed.as_deref(), Some("Pickaxe Mining Sounds"));
+        assert_eq!(write(&c, "p", &files, false, None).unwrap().renamed.as_deref(), Some("Pickaxe Mining Sounds"));
         assert!(lead(&files[1..]).is_some());
         // Two packs side by side: neither speaks for both.
         assert!(lead(&[read("a/fab.json", FAB).unwrap(), read("b/fab.json", FAB).unwrap()]).is_none());

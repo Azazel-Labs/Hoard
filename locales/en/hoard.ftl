@@ -298,8 +298,15 @@ error-no-soundfont = There's no SoundFont at { $path } on the server
 error-no-soundfont-desktop = There's no SoundFont at { $path }
 error-soundfont-bad = { $name } isn’t a SoundFont MIDI can play with: { $reason }
 error-workers = Background workers: between 1 and { $max }
+error-unreal-workers = Unreal conversions at once: between 1 and { $max }
+# Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
+error-resume-low-disk = Only { $free } is free. Make at least { $need } of room, then resume.
+# Refusing to resume because Hoard's cache is still at its limit. $used and $limit are sizes such as "101.2 GB".
+error-resume-cache-full = Hoard's cache is still at its limit: { $used } of { $limit }. Raise the limit in Settings → Performance, or make room, then resume.
 error-ai-batch = Assets per AI request: between 1 and 200
 error-conversion-cache = Converted downloads: at least 100 MB
+# $min is a size such as "5.0 GB".
+error-cache-limit = Cache limit: at least { $min }
 error-motion-fps = moving thumbnails play at 12, 24 or 30 frames a second
 error-thumb-size = thumbnails are 128 or 256 pixels across
 error-backup-keep = Scheduled backups: keep 1 to { $max }
@@ -1725,6 +1732,17 @@ packs-download = Download pack (.zip)
 packs-store-details = Store details
 packs-more-named = More actions for { $name }
 packs-more = More
+# The small button on a pack's card that opens its details beside the cards. $name is the pack's name.
+packs-about-named = About { $name }
+# A notice above the packs when background work stopped because the server's disk filled up.
+packs-paused-disk = Imports are paused: the disk is full
+# The same notice when the server ran out of memory.
+packs-paused-memory = Imports are paused: the server ran out of memory
+# The same notice when Hoard's cache (thumbnails, scratch, downloaded programs) reached the limit set in Settings.
+packs-paused-cache = Imports are paused: Hoard's cache reached its limit
+packs-paused-cache-what = What was waiting stays queued, and starts again by itself once the cache is back under its limit. If work was stopped partway, raise the limit in Settings → Performance, or make room, then resume.
+packs-paused-what = What was waiting stays queued and carries on where it left off. Make room, then resume.
+packs-paused-resume = Resume
 packs-rename-more = Rename…
 packs-retag-rules = Re-run offline tagger
 packs-retag-llm = Re-run LLM tagger
@@ -2137,8 +2155,7 @@ measured-material-stone = Stone
 measured-material-concrete = Concrete
 measured-material-fabric = Fabric
 measured-material-paper = Paper
-measured-material-plant = Plants
-measured-material-produce = Fruit and vegetables
+measured-material-organic = Organic matter
 measured-material-rubber = Rubber
 measured-material-leather = Leather
 measured-weight-after-views = Worked out once the measured views are drawn
@@ -2301,6 +2318,10 @@ asset-near-copies-note = The same thing at another size, rate or format. The bes
 asset-near-copies-best = The same thing at another size, rate or format. This one is the best copy.
 asset-near-best = best
 asset-unreal-converted = Converted from Unreal
+# A model that is one piece of a file of many (a kit), cut out of it: the file's name goes between before and after, a link to it.
+asset-piece-heading = One piece of a file
+asset-piece-before = Hoard cut it out of
+asset-piece-after = on { $date }. The file stays as it is, with its other pieces.
 asset-rule-converted = Converted by a rule
 # Followed by the original file's name: "A conversion rule made this GLB on 3 May 2026 from tree.obj".
 asset-rule-was = A conversion rule made this { $format } on { $date } from
@@ -3377,6 +3398,8 @@ experiment-far-copies = Far copies in the mesh explorer
 experiment-far-copies-what = Detailed models come as simpler copies the server makes on the fly, so more of a search shows sooner. Picking one loads it in full if it’s small enough; a bigger one has a button for that.
 experiment-tile-spin = Turn tiles under the pointer
 experiment-tile-spin-what = Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes.
+news-cache-limit-title = A limit on Hoard's cache
+news-cache-limit-body = Hoard's cache, Unreal Editor included, stays under a limit you set in Performance: 100 GB to start with. At the limit, or when the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Unreal conversions also have their own limit there, one at a time to start with.
 news-songs-title = Songs in several parts
 news-songs-body = Music that comes as an intro, a loop, an instrumental version or separate layers shows as one song. Play its sections without gaps, keep the loop going, and switch versions mid-song. Put a wrong part right in its details, or pick sounds and group them yourself.
 news-unreal-materials-title = Unreal models in their own materials
@@ -3858,6 +3881,8 @@ settings-limits = Work and limits
 settings-limits-what = Each one saves when you leave the field or press Enter. Sizes take units: 100 GB, 512 MB, 1.5 TB; a plain number is GB.
 settings-workers = Background workers
 settings-workers-unit = jobs at once (ingest, tagging, conversions)
+settings-unreal-workers = Unreal conversions
+settings-unreal-workers-unit = at once, out of the workers (each takes far more memory and disk)
 settings-max-upload = Largest upload
 settings-max-upload-unit = per file
 settings-max-expand = Largest pack
@@ -3866,6 +3891,13 @@ settings-conversion-cache = Converted downloads
 # After the size box; $size is how much is kept now, like 1.2 GB.
 settings-conversion-cache-unit-now = kept at most, { $size } now; the least recently used go first
 settings-conversion-cache-unit = kept at most; the least recently used go first
+settings-cache-limit = Cache limit
+# After the size box of the cache limit.
+settings-cache-limit-unit = at most, Unreal Editor included
+settings-cache-limit-what = The cache is everything Hoard keeps besides your library and its database: thumbnails and previews, imports being unpacked, conversions' scratch, and the programs and models it downloads, Unreal Editor included. At the limit, new work waits, and work under way stops and goes back in the queue. Work also stops when a disk Hoard writes to is nearly full.
+# Under the cache limit. Every variable but $pct (a whole number) is a size such as "1.2 GB".
+settings-cache-limit-now = { $used } used now ({ $pct }%): Unreal Editor { $unreal }, work under way { $work }, previews { $previews }, tools and models { $tools }
+settings-cache-full = The cache is at its limit, so background work is waiting. Raise the limit, or make room.
 
 ## SettingsPage.vue: Maintenance
 
@@ -4784,3 +4816,5 @@ news-placement-title = What a model stands on, and what stands on it
 news-placement-body = Hoard works out a model’s footprint and the flat places that could hold smaller things (their height, usable size and the room above) for agents laying out scenes, over MCP with get_placement and on a model’s page under Placement. Agents correct it, and write down how much room a model needs, as observations.
 news-download-fold-title = The download buttons come last and fold away
 news-download-fold-body = In an asset’s details, the download buttons now sit at the end of the list, after everything else, and fold down to their heading. This browser remembers whether you left them folded.
+news-pieces-title = Each piece of a kit is a model of its own
+news-pieces-body = A model file of separate named pieces, such as a kit of props, now shows each piece as a model of its own: found, drawn, measured and downloaded alone, and cut again whenever the file changes.

@@ -61,6 +61,7 @@ mod ingest;
 mod instruments;
 mod issues;
 mod jobs;
+mod leftovers;
 mod links;
 mod llm;
 mod local_llm;
@@ -79,7 +80,9 @@ mod naming;
 mod nearcopies;
 mod oauth;
 mod observations;
+mod pause;
 mod physical;
+mod pieces;
 mod previews;
 mod profiler;
 mod projects;
@@ -90,6 +93,7 @@ mod relocate;
 mod resident;
 mod rhythm;
 mod rive;
+mod room;
 mod scan;
 mod secrets;
 mod server;
@@ -202,6 +206,13 @@ fn put_old_files_right(state: &AppState) {
     tokio::spawn(zip_names::run(Arc::clone(state)));
 }
 
+/// Make, in the background, what a library from before them is missing of the files Hoard splits: each take of a file
+/// of many as an animation, and each piece of a file of many as a model.
+async fn split_files_backfill(state: AppState) {
+    takes::backfill(&state).await;
+    pieces::backfill(&state).await;
+}
+
 /// Serves the library `cfg` describes until the process is told to stop (Ctrl+C, or SIGTERM on Unix).
 ///
 /// `--reset-password` and `--https-off` do their one thing and return instead.
@@ -245,7 +256,6 @@ pub async fn run(cfg: Config) -> Result<()> {
     let blobs = BlobStore::open(&cfg, pool.clone(), effective.s3.clone())?;
     let requeued = db::requeue_stale_jobs(&*pool.get()?)?;
     db::settle_packs(&*pool.get()?, None, None)?;
-    maintenance::mark_interrupted(&*pool.get()?)?;
     analyze::set_render_enabled(effective.render, effective.llm_vision && effective.llm_enabled());
     analyze::set_thumbs(effective.thumb_quality, effective.thumb_size);
     music::configure(effective.soundfont.clone());
@@ -278,6 +288,8 @@ pub async fn run(cfg: Config) -> Result<()> {
         near_copies: nearcopies::Cache::default(),
         skeletons: animations::Skeletons::default(),
     });
+    leftovers::put_right(&state).await?;
+    room::start(&state);
     achievements::start(&state).await;
     tokio::spawn(signin::recheck_loop(Arc::clone(&state)));
     tokio::spawn(auth::sweep_loop(Arc::clone(&state)));
@@ -298,8 +310,7 @@ pub async fn run(cfg: Config) -> Result<()> {
     stores::keep_synced(&state);
     motion::kick(&state);
     thumbs::kick(&state);
-    let st = Arc::clone(&state);
-    tokio::spawn(async move { takes::backfill(&st).await });
+    tokio::spawn(split_files_backfill(Arc::clone(&state)));
     put_old_files_right(&state);
     let st = Arc::clone(&state);
     tokio::spawn(async move { looks::schedule(&st).await });

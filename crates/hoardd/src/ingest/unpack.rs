@@ -94,6 +94,8 @@ impl Budget {
     /// Stream `src` to `dest`, a buffer at a time, charging every byte before it's written: a zip bomb stops at
     /// the limit, however many threads are unpacking.
     fn copy_limited(&self, src: &mut (impl Read + ?Sized), dest: &Path) -> Result<()> {
+        // Unpacking is in the cache's staging: it stops at the cache's limit, or with a disk nearly full.
+        crate::room::check()?;
         if let Some(parent) = dest.parent() {
             fs::create_dir_all(parent)?;
         }
@@ -248,8 +250,13 @@ pub(super) fn expand_archives(dir: &Path, budget: &Budget, depth: u32) -> Result
                 expand_archives(&target, budget, depth + 1)?;
             }
             // A corrupt nested archive is kept as a plain file instead of failing the whole pack,
-            // but limit violations must abort.
+            // but limit violations must abort, and so must running out of room: the import waits for it, and unpacks
+            // this archive again from the start then.
             Err(e) if e.to_string().contains("size limit") => return Err(e),
+            Err(e) if crate::pause::ran_out(&e).is_some() => {
+                fs::remove_dir_all(&target).ok();
+                return Err(e);
+            }
             Err(e) => {
                 tracing::warn!(archive = %first.display(), error = %e, "could not unpack; keeping as a file");
                 fs::remove_dir_all(&target).ok();

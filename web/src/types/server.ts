@@ -445,6 +445,8 @@ export interface Settings {
   }
   options: {
     workers: OptionSetting<number>
+    /** Unreal conversions at once, out of the workers: each takes far more memory and scratch space. */
+    unreal_workers: OptionSetting<number>
     max_upload_mb: OptionSetting<number>
     max_expand_mb: OptionSetting<number>
     render: OptionSetting<boolean>
@@ -459,6 +461,8 @@ export interface Settings {
     motion_fps: OptionSetting<number>
     /** Most space cached "Download as" conversions may take, in MiB. */
     conversion_cache_mb: OptionSetting<number>
+    /** The most room Hoard's cache may take, Unreal Editor included, in MiB. */
+    cache_limit_mb: OptionSetting<number>
     /** How often the database backs itself up. */
     backup_every: OptionSetting<BackupEvery>
     /** How many scheduled backups are kept. */
@@ -618,6 +622,7 @@ export interface SettingsPatch {
   llm_chatgpt?: boolean | null
   llm_batch?: number | null
   workers?: number | null
+  unreal_workers?: number | null
   max_upload_mb?: number | null
   max_expand_mb?: number | null
   render?: boolean | null
@@ -631,6 +636,7 @@ export interface SettingsPatch {
   motion_thumbs?: boolean | null
   motion_fps?: number | null
   conversion_cache_mb?: number | null
+  cache_limit_mb?: number | null
   backup_every?: BackupEvery | null
   backup_keep?: number | null
   backup_copy_to?: string | null

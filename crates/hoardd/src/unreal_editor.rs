@@ -16,12 +16,14 @@ use tokio::process::{Child, Command};
 use crate::tools::{self, Slot, Status};
 
 const REPO: &str = "ghcr.io/epicgames/unreal-engine";
-const TREE: &str = "home/ue4/UnrealEngine";
+pub(crate) const TREE: &str = "home/ue4/UnrealEngine";
 const EDITOR: &str = "Engine/Binaries/Linux/UnrealEditor";
 pub(crate) const DEFAULT_IMAGE: &str = "latest";
 /// Hoard's GitHub OAuth app, for signing in to GitHub by its device flow (no secret: the device flow needs none).
 pub(crate) const GITHUB_CLIENT_ID: &str = "Ov23lijmQuu0zfqGeZUn";
 static SLOT: Slot<Tool> = Slot::new();
+/// The last installation stopped, or wasn't started, for want of room: raising the cache limit tries it again.
+static SHORT_OF_ROOM: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 
 #[derive(Clone, Debug)]
 struct Tool {
@@ -33,6 +35,11 @@ struct Tool {
 
 pub(crate) fn describe() -> String {
     SLOT.describe(|t| format!("Unreal Engine {} — {}", t.version, t.path.display()))
+}
+
+/// Whether Unreal Editor is being looked for or installed: its download and unpacking are in the cache's folders.
+pub(crate) fn busy() -> bool {
+    SLOT.busy()
 }
 
 pub(crate) fn can_download() -> bool {
@@ -104,6 +111,13 @@ pub(crate) fn start(state: &crate::AppState) {
     start_with_link(state, None);
 }
 
+/// Try the installation again if the last one stopped for want of room: for when there's more of it.
+pub(crate) fn start_if_short_of_room(state: &crate::AppState) {
+    if SHORT_OF_ROOM.swap(false, std::sync::atomic::Ordering::Relaxed) {
+        start(state);
+    }
+}
+
 fn start_with_link(state: &crate::AppState, download_link: Option<String>) {
     let now = state.settings.get();
     let (setting, image, ghcr) = (&now.unreal, &now.unreal_image, now.ghcr.clone());
@@ -119,14 +133,19 @@ fn start_with_link(state: &crate::AppState, download_link: Option<String>) {
     tokio::spawn(async move {
         let canceled = || !SLOT.current(generation);
         let result = if tools::is_auto(&setting) {
-            if image.starts_with(REPO) {
+            let root = tools_dir.join("unreal");
+            let installed = if image.starts_with(REPO) {
                 match image_ref(&image) {
-                    Ok(image) => install(&tools_dir.join("unreal"), &image, ghcr.as_ref(), generation, &canceled).await,
+                    Ok(image) => install(&root, &image, ghcr.as_ref(), generation, &canceled).await,
                     Err(e) => Err(e),
                 }
             } else {
-                epic::install(&state, &tools_dir.join("unreal"), &image, generation, download_link).await
+                epic::install(&state, &root, &image, generation, download_link).await
+            };
+            if let Ok(tool) = &installed {
+                let_go_of_others(&root, &tool.path);
             }
+            installed
         } else {
             probe(Path::new(&setting), &canceled).await.and_then(|tool| {
                 // Say now that the project can't be read, not when a pack is exported.
@@ -141,6 +160,7 @@ fn start_with_link(state: &crate::AppState, download_link: Option<String>) {
                 }
             }
             Err(e) => {
+                SHORT_OF_ROOM.store(crate::room::short_of_room(&e), std::sync::atomic::Ordering::Relaxed);
                 if SLOT.set(generation, Status::Unavailable(format!("{e:#}"))) {
                     tracing::warn!(server_issue = true, error = %format!("{e:#}"), "Unreal Editor installation unavailable");
                 }
@@ -371,6 +391,37 @@ async fn install(
     Ok(tool)
 }
 
+/// Remove the editors installed in `root` other than the one at `editor`: tens of GB each, they stayed for good once
+/// another version was chosen. Only finished installations (with their completion marker) go, on a thread of their
+/// own, as removing one takes a while.
+fn let_go_of_others(root: &Path, editor: &Path) {
+    // Both as the installer names them (it resolves links in the root), so the editor in use is told apart.
+    let (Ok(root), Ok(editor)) = (std::fs::canonicalize(root), std::fs::canonicalize(editor)) else { return };
+    let Ok(entries) = std::fs::read_dir(&root) else { return };
+    let others: Vec<PathBuf> = entries
+        .flatten()
+        .map(|e| e.path())
+        .filter(|dir| !editor.starts_with(dir) && dir.is_dir())
+        .filter(|dir| dir.join(".complete").is_file() || dir.join(".complete.json").is_file())
+        .collect();
+    if others.is_empty() {
+        return;
+    }
+    std::thread::spawn(move || {
+        for dir in others {
+            let size = crate::maintenance::dir_size(&dir);
+            match std::fs::remove_dir_all(&dir) {
+                Ok(()) => {
+                    tracing::info!(path = %dir.display(), gb = size >> 30, "removed an Unreal Editor no longer used");
+                }
+                Err(error) => {
+                    tracing::warn!(path = %dir.display(), %error, "could not remove an Unreal Editor no longer used");
+                }
+            }
+        }
+    });
+}
+
 /// Why an Unreal image couldn't be looked up, in terms of what to do about it. Epic's images are private: most often
 /// the server has no GitHub sign-in for ghcr.io at all, or has one that Epic hasn't let in.
 fn unresolved(e: anyhow::Error) -> anyhow::Error {
@@ -401,6 +452,8 @@ async fn export(image: &str, stage: &Path, auth: Option<&Path>, canceled: &(dyn 
 }
 
 async fn extract(cmd: &mut Command, stage: &Path, canceled: &(dyn Fn() -> bool + Sync)) -> Result<()> {
+    // Extracting stops at the cache's limit, or when a disk is nearly full (see `room`), saying so.
+    let full: std::sync::Mutex<Option<std::io::Error>> = std::sync::Mutex::new(None);
     let mut log = tempfile::tempfile()?;
     cmd.stdin(Stdio::null()).stdout(Stdio::piped()).stderr(log.try_clone()?);
     let mut producer = cmd.spawn().context("Install crane to download Unreal Editor")?;
@@ -413,7 +466,15 @@ async fn extract(cmd: &mut Command, stage: &Path, canceled: &(dyn Fn() -> bool +
             .args(["--wildcards", "--no-anchored", "home/ue4/UnrealEngine/*"])
             .stdin(stream).stdout(Stdio::null()).stderr(log.try_clone()?);
         let mut consumer = tar.spawn().context("GNU tar is required to extract Unreal Editor")?;
-        let outcome = wait_children(&mut [&mut producer, &mut consumer], canceled, Duration::from_hours(24)).await;
+        let canceled_or_full = || {
+            if let Err(e) = crate::room::check() {
+                *full.lock().unwrap_or_else(std::sync::PoisonError::into_inner) = Some(e);
+                return true;
+            }
+            canceled()
+        };
+        let outcome =
+            wait_children(&mut [&mut producer, &mut consumer], &canceled_or_full, Duration::from_hours(24)).await;
         if outcome.is_err() {
             consumer.kill().await.ok();
         }
@@ -422,6 +483,9 @@ async fn extract(cmd: &mut Command, stage: &Path, canceled: &(dyn Fn() -> bool +
     .await;
     if result.is_err() {
         producer.kill().await.ok();
+    }
+    if let Some(full) = full.into_inner().unwrap_or_else(std::sync::PoisonError::into_inner) {
+        return Err(anyhow::Error::from(full).context("Stopped extracting Unreal Editor"));
     }
     result.with_context(|| format!("Could not extract Unreal Editor: {}", tail(&mut log).unwrap_or_default()))
 }

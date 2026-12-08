@@ -3098,6 +3098,18 @@ translation = "Voir ce qu’il y a d’autre dans { $folder }"
 source = "Pause"
 translation = "Pause"
 
+[messages.asset-piece-after]
+source = "on { $date }. The file stays as it is, with its other pieces."
+translation = "le { $date }. Le fichier reste tel quel, avec ses autres pièces."
+
+[messages.asset-piece-before]
+source = "Hoard cut it out of"
+translation = "Hoard l’a découpée dans"
+
+[messages.asset-piece-heading]
+source = "One piece of a file"
+translation = "Une pièce d’un fichier"
+
 [messages.asset-play]
 source = "Play"
 translation = "Lire"
@@ -4312,6 +4324,10 @@ translation = "blob { $hash } introuvable"
 source = "a search by look can't be edited all at once: select the assets instead"
 translation = "une recherche par apparence ne peut pas être modifiée d'un coup : sélectionnez plutôt les assets"
 
+[messages.error-cache-limit]
+source = "Cache limit: at least { $min }"
+translation = "Limite du cache : au moins { $min }"
+
 [messages.error-cant-create]
 source = "can't create { $path }"
 translation = "impossible de créer { $path }"
@@ -5244,6 +5260,14 @@ translation = "le fichier converti fait doublon avec un fichier déjà présent 
 source = "ext must be a short file extension"
 translation = "ext doit être une courte extension de fichier"
 
+[messages.error-resume-cache-full]
+source = "Hoard's cache is still at its limit: { $used } of { $limit }. Raise the limit in Settings → Performance, or make room, then resume."
+translation = "Le cache de Hoard est toujours à sa limite : { $used } sur { $limit }. Relevez la limite dans Paramètres → Performances, ou faites de la place, puis reprenez."
+
+[messages.error-resume-low-disk]
+source = "Only { $free } is free. Make at least { $need } of room, then resume."
+translation = "Il ne reste que { $free } de libre. Libérez au moins { $need }, puis reprenez."
+
 [messages.error-role]
 source = "A role is view, edit or admin"
 translation = "Un rôle vaut view, edit ou admin"
@@ -5487,6 +5511,10 @@ translation = "type de ressource inconnu { $kind }"
 [messages.error-unreal-image]
 source = "Enter an Unreal 5 version, an Epic dev/dev-slim version tag, or an Epic SHA-256 image reference."
 translation = "Indiquez une version d’Unreal 5, une étiquette de version dev/dev-slim d’Epic ou une référence d’image Epic SHA-256."
+
+[messages.error-unreal-workers]
+source = "Unreal conversions at once: between 1 and { $max }"
+translation = "Conversions Unreal simultanées : entre 1 et { $max }"
 
 [messages.error-update-hook-address]
 source = "The address to call for updates should start with http:// or https://"
@@ -7965,21 +7993,17 @@ translation = "Cuir"
 source = "Metal"
 translation = "Métal"
 
+[messages.measured-material-organic]
+source = "Organic matter"
+translation = "Matière organique"
+
 [messages.measured-material-paper]
 source = "Paper"
 translation = "Papier"
 
-[messages.measured-material-plant]
-source = "Plants"
-translation = "Plantes"
-
 [messages.measured-material-plastic]
 source = "Plastic"
 translation = "Plastique"
-
-[messages.measured-material-produce]
-source = "Fruit and vegetables"
-translation = "Fruits et légumes"
 
 [messages.measured-material-rubber]
 source = "Rubber"
@@ -8603,6 +8627,14 @@ translation = """
        *[other] { $count } nouveautés dans Hoard
     }"""
 
+[messages.news-cache-limit-body]
+source = "Hoard's cache, Unreal Editor included, stays under a limit you set in Performance: 100 GB to start with. At the limit, or when the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Unreal conversions also have their own limit there, one at a time to start with."
+translation = "Le cache de Hoard, Unreal Editor compris, reste sous une limite que vous fixez dans Performances : 100 GB pour commencer. À la limite, ou quand le disque ou la mémoire viennent à manquer, Hoard ne démarre plus de nouveau travail et garde tout dans la file, au lieu d’échouer pack après pack. Les conversions Unreal y ont aussi leur propre limite, une à la fois pour commencer."
+
+[messages.news-cache-limit-title]
+source = "A limit on Hoard's cache"
+translation = "Une limite pour le cache de Hoard"
+
 [messages.news-close]
 source = "Close"
 translation = "Fermer"
@@ -8778,6 +8810,14 @@ translation = "Un pack livré avec des aperçus ou des captures d’écran s’e
 [messages.news-pack-covers-title]
 source = "Packs show their own pictures"
 translation = "Les packs montrent leurs propres images"
+
+[messages.news-pieces-body]
+source = "A model file of separate named pieces, such as a kit of props, now shows each piece as a model of its own: found, drawn, measured and downloaded alone, and cut again whenever the file changes."
+translation = "Un fichier de modèle fait de pièces séparées et nommées, comme un kit d’accessoires, montre désormais chaque pièce comme un modèle à part entière : trouvée, dessinée, mesurée et téléchargée seule, et découpée à nouveau dès que le fichier change."
+
+[messages.news-pieces-title]
+source = "Each piece of a kit is a model of its own"
+translation = "Chaque pièce d’un kit est un modèle à part entière"
 
 [messages.news-pip]
 source = """
@@ -9127,6 +9167,10 @@ translation = "Ce qu’il contient"
 source = "About this pack"
 translation = "À propos de ce pack"
 
+[messages.packs-about-named]
+source = "About { $name }"
+translation = "À propos du pack { $name }"
+
 [messages.packs-added]
 source = "Added { $date }"
 translation = "Ajouté le { $date }"
@@ -9418,6 +9462,30 @@ translation = "Nom du pack"
 [messages.packs-packs]
 source = "Packs"
 translation = "Packs"
+
+[messages.packs-paused-cache]
+source = "Imports are paused: Hoard's cache reached its limit"
+translation = "Les importations sont en pause : le cache de Hoard a atteint sa limite"
+
+[messages.packs-paused-cache-what]
+source = "What was waiting stays queued, and starts again by itself once the cache is back under its limit. If work was stopped partway, raise the limit in Settings → Performance, or make room, then resume."
+translation = "Ce qui attendait reste dans la file et repart tout seul dès que le cache repasse sous sa limite. Si un travail s’est arrêté en cours de route, relevez la limite dans Paramètres → Performances, ou faites de la place, puis reprenez."
+
+[messages.packs-paused-disk]
+source = "Imports are paused: the disk is full"
+translation = "Les importations sont en pause : le disque est plein"
+
+[messages.packs-paused-memory]
+source = "Imports are paused: the server ran out of memory"
+translation = "Les importations sont en pause : le serveur n’a plus de mémoire"
+
+[messages.packs-paused-resume]
+source = "Resume"
+translation = "Reprendre"
+
+[messages.packs-paused-what]
+source = "What was waiting stays queued and carries on where it left off. Make room, then resume."
+translation = "Ce qui attendait reste dans la file et reprendra là où il s’était arrêté. Faites de la place, puis reprenez."
 
 [messages.packs-read-files]
 source = "Read the pack's files again"
@@ -11205,6 +11273,26 @@ translation = "Utilise un Blender installé, ou télécharge Blender 4.5 LTS (en
 source = "Converts .blend and .abc models to glTF in the background, so they get thumbnails and a 3D preview. Packs added while it was off are converted once it’s ready."
 translation = "Convertit en arrière-plan les modèles .blend et .abc en glTF, pour qu’ils aient des miniatures et un aperçu 3D. Les packs ajoutés pendant qu’il était désactivé sont convertis dès qu’il est prêt."
 
+[messages.settings-cache-full]
+source = "The cache is at its limit, so background work is waiting. Raise the limit, or make room."
+translation = "Le cache est à sa limite, donc le travail en arrière-plan attend. Relevez la limite, ou faites de la place."
+
+[messages.settings-cache-limit]
+source = "Cache limit"
+translation = "Limite du cache"
+
+[messages.settings-cache-limit-now]
+source = "{ $used } used now ({ $pct }%): Unreal Editor { $unreal }, work under way { $work }, previews { $previews }, tools and models { $tools }"
+translation = "{ $used } utilisés actuellement ({ $pct } %) : Unreal Editor { $unreal }, travail en cours { $work }, aperçus { $previews }, outils et modèles { $tools }"
+
+[messages.settings-cache-limit-unit]
+source = "at most, Unreal Editor included"
+translation = "au plus, Unreal Editor compris"
+
+[messages.settings-cache-limit-what]
+source = "The cache is everything Hoard keeps besides your library and its database: thumbnails and previews, imports being unpacked, conversions' scratch, and the programs and models it downloads, Unreal Editor included. At the limit, new work waits, and work under way stops and goes back in the queue. Work also stops when a disk Hoard writes to is nearly full."
+translation = "Le cache, c’est tout ce que Hoard garde en dehors de votre bibliothèque et de sa base de données : miniatures et aperçus, importations en cours de décompression, espace de travail des conversions, et les programmes et modèles qu’il télécharge, Unreal Editor compris. À la limite, le nouveau travail attend, et celui en cours s’arrête et retourne dans la file. Le travail s’arrête aussi quand un disque sur lequel Hoard écrit est presque plein."
+
 [messages.settings-chatgpt-account]
 source = "Account"
 translation = "Compte"
@@ -12630,6 +12718,14 @@ translation = "Paquets Unreal : retour à la valeur par défaut"
 [messages.settings-unreal-what]
 source = "What to do with .uasset files."
 translation = "Que faire des fichiers .uasset."
+
+[messages.settings-unreal-workers]
+source = "Unreal conversions"
+translation = "Conversions Unreal"
+
+[messages.settings-unreal-workers-unit]
+source = "at once, out of the workers (each takes far more memory and disk)"
+translation = "à la fois, parmi les workers (chacune prend bien plus de mémoire et de disque)"
 
 [messages.settings-update-check]
 source = "Check GitHub once a day for a new release"

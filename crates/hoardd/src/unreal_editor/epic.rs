@@ -257,13 +257,18 @@ pub(super) async fn install(
     // Keep a completed download through extraction/loader failures. It can be retried without Epic access.
     let cached = root.join(format!(".epic-{requested}-download"));
     let receipt = if cached.exists() && download_link.is_none() {
-        cached_download(&cached)?
+        let receipt = cached_download(&cached)?;
+        crate::room::editor_fits(receipt.size, true)?;
+        receipt
     } else {
         let blob = if let Some(link) = download_link {
             browser_blob(link)?
         } else {
             choose(available(state).await?, requested)?
         };
+        // Epic lists each archive's size: one that can't fit isn't downloaded at all. A browser link's isn't known
+        // until the download starts, and is looked at then.
+        crate::room::editor_fits(blob.size, false)?;
         download(&root, &cached, blob, generation).await?
     };
     ensure!(!canceled(), "Canceled");
@@ -337,6 +342,11 @@ async fn download(root: &Path, cached: &Path, blob: Blob, generation: u64) -> Re
     let mut response = response(http.get(url), "Linux ZIP download").await?;
     let expected = response.content_length();
     ensure!(expected.is_none_or(|n| n <= MAX_ZIP), "Unreal archive is unexpectedly large");
+    if blob.size == 0
+        && let Some(n) = expected
+    {
+        crate::room::editor_fits(n, false)?;
+    }
     let mut file = tokio::fs::File::create(&archive).await?;
     let mut sha = sha2::Sha256::new();
     let mut size = 0u64;
@@ -344,6 +354,7 @@ async fn download(root: &Path, cached: &Path, blob: Blob, generation: u64) -> Re
         response.chunk().await.map_err(|_| anyhow::anyhow!("Unreal download interrupted; retry Automatic"))?
     {
         ensure!(!canceled(), "Canceled");
+        crate::room::check()?;
         size += chunk.len() as u64;
         ensure!(size <= MAX_ZIP, "Unreal archive is unexpectedly large");
         sha.update(&chunk);
@@ -389,6 +400,8 @@ fn extract_zip(archive: &Path, out: &Path, canceled: &dyn Fn() -> bool) -> Resul
     let mut buffer = vec![0u8; 128 * 1024];
     for i in 0..zip.len() {
         ensure!(!canceled(), "Canceled");
+        // Unpacking stops at the cache's limit; the archive stays to try again once there's room.
+        crate::room::check()?;
         let mut item = zip.by_index(i)?;
         let rel = item.enclosed_name().context("Unsafe path in Unreal archive")?;
         let name = item.name()?;

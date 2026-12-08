@@ -261,8 +261,13 @@ error-no-soundfont = 서버의 { $path }에 SoundFont가 없습니다
 error-no-soundfont-desktop = { $path }에 SoundFont가 없습니다
 error-soundfont-bad = { $name }은(는) MIDI 재생에 쓸 수 있는 SoundFont가 아닙니다: { $reason }
 error-workers = 백그라운드 작업자: 1에서 { $max } 사이
+error-unreal-workers = 동시 Unreal 변환: 1에서 { $max } 사이
+# Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
+error-resume-low-disk = 남은 공간이 { $free }뿐입니다. { $need } 이상 공간을 확보한 다음 이어서 하세요.
+error-resume-cache-full = Hoard 캐시가 아직 한도에 있습니다: { $limit } 중 { $used }. 설정 → 성능에서 한도를 높이거나 공간을 확보한 뒤 다시 시작하세요.
 error-ai-batch = AI 요청당 에셋 수: 1에서 200 사이
 error-conversion-cache = 변환된 다운로드: 100 MB 이상
+error-cache-limit = 캐시 한도: { $min } 이상
 error-motion-fps = 움직이는 썸네일은 초당 12, 24 또는 30 프레임으로 재생됩니다
 error-thumb-size = 썸네일 크기는 128 또는 256픽셀입니다
 error-backup-keep = 예약 백업: 1~{ $max }개를 보관할 수 있습니다
@@ -1394,6 +1399,16 @@ packs-download = 팩 다운로드(.zip)
 packs-store-details = 스토어 정보
 packs-more-named = { $name } 추가 작업
 packs-more = 더 보기
+# The small button on a pack's card that opens its details beside the cards. $name is the pack's name.
+packs-about-named = { $name } 정보
+# A notice above the packs when background work stopped because the server's disk filled up.
+packs-paused-disk = 가져오기 일시 중지됨: 디스크가 가득 찼습니다
+# The same notice when the server ran out of memory.
+packs-paused-memory = 가져오기 일시 중지됨: 서버 메모리가 부족합니다
+packs-paused-cache = 가져오기가 일시 중지됨: Hoard 캐시가 한도에 도달했습니다
+packs-paused-cache-what = 기다리던 작업은 대기열에 남아 있고, 캐시가 다시 한도 아래로 내려가면 저절로 다시 시작됩니다. 중간에 멈춘 작업이 있다면 설정 → 성능에서 한도를 높이거나 공간을 확보한 뒤 다시 시작하세요.
+packs-paused-what = 대기 중이던 작업은 대기열에 남아 있다가 멈춘 곳부터 이어집니다. 공간을 확보한 다음 이어서 하세요.
+packs-paused-resume = 이어서 하기
 packs-rename-more = 이름 바꾸기…
 packs-retag-rules = 오프라인 태거 다시 실행
 packs-retag-llm = LLM 태거 다시 실행
@@ -1709,8 +1724,7 @@ measured-material-stone = 돌
 measured-material-concrete = 콘크리트
 measured-material-fabric = 천
 measured-material-paper = 종이
-measured-material-plant = 식물
-measured-material-produce = 과일과 채소
+measured-material-organic = 유기물
 measured-material-rubber = 고무
 measured-material-leather = 가죽
 measured-weight-after-views = 측정 뷰를 그리면 계산됩니다
@@ -1840,6 +1854,9 @@ asset-near-copies-note = 크기, 샘플 레이트 또는 형식만 다른 같은
 asset-near-copies-best = 크기, 샘플 레이트 또는 형식만 다른 같은 것입니다. 이것이 가장 좋은 사본입니다.
 asset-near-best = 최상
 asset-unreal-converted = Unreal에서 변환됨
+asset-piece-heading = 파일의 한 부품
+asset-piece-before = Hoard가 다음 파일에서 잘라냈습니다:
+asset-piece-after = ({ $date }). 파일은 다른 부품과 함께 그대로 남습니다.
 asset-rule-converted = 규칙으로 변환됨
 # Followed by the original file's name: "A conversion rule made this GLB on 3 May 2026 from tree.obj".
 asset-rule-was = { $date }에 변환 규칙이 이 { $format } 파일을 만들었습니다. 원본:
@@ -2703,6 +2720,8 @@ experiment-far-copies = 메시 탐색기의 원거리 사본
 experiment-far-copies-what = 세밀한 모델은 서버가 즉석에서 만든 더 단순한 사본으로 오므로 검색 결과가 더 많이, 더 빨리 보입니다. 선택한 모델은 충분히 작으면 전체가 로드되고, 더 큰 모델에는 이를 위한 버튼이 있습니다.
 experiment-tile-spin = 포인터 아래 타일 돌리기
 experiment-tile-spin-what = 모델이나 재질 타일에 포인터를 잠시 올려 둔 뒤 가로로 움직이면 모델이나 구가 따라 돕니다.
+news-cache-limit-title = Hoard 캐시 한도
+news-cache-limit-body = Hoard 캐시는 Unreal Editor를 포함해 성능에서 정하는 한도 아래로 유지됩니다. 처음에는 100 GB입니다. 한도에 이르거나 디스크나 메모리가 부족해지면, Hoard는 팩을 하나씩 실패시키는 대신 새 작업을 시작하지 않고 모두 대기열에 둡니다. Unreal 변환도 그곳에 별도 한도가 있으며, 처음에는 한 번에 하나씩입니다.
 news-songs-title = 여러 파트로 된 곡
 news-songs-body = 인트로, 루프, 연주 버전, 개별 레이어로 나뉜 음악이 곡 하나로 표시됩니다. 각 구간을 끊김 없이 재생하고, 루프를 계속 돌리고, 곡 중간에 버전을 바꿔 보세요. 잘못된 파트는 세부 정보에서 바로잡거나, 사운드를 골라 직접 묶으세요.
 news-unreal-materials-title = 제 머티리얼을 입은 Unreal 모델
@@ -3117,6 +3136,8 @@ settings-limits = 작업 및 한도
 settings-limits-what = 각 항목은 필드를 벗어나거나 Enter를 누르면 저장됩니다. 크기에는 단위를 씁니다: 100 GB, 512 MB, 1.5 TB. 숫자만 쓰면 GB입니다.
 settings-workers = 백그라운드 작업자
 settings-workers-unit = 동시 작업 수(가져오기, 태깅, 변환)
+settings-unreal-workers = Unreal 변환
+settings-unreal-workers-unit = 동시 작업 수, 작업자 수 안에서(하나하나가 메모리와 디스크를 훨씬 많이 사용)
 settings-max-upload = 최대 업로드
 settings-max-upload-unit = 파일당
 settings-max-expand = 최대 팩
@@ -3124,6 +3145,11 @@ settings-max-expand-unit = 압축을 푼 크기
 settings-conversion-cache = 변환된 다운로드
 settings-conversion-cache-unit-now = 까지 보관, 현재 { $size }. 가장 오래 쓰지 않은 것부터 지웁니다
 settings-conversion-cache-unit = 까지 보관. 가장 오래 쓰지 않은 것부터 지웁니다
+settings-cache-limit = 캐시 한도
+settings-cache-limit-unit = 까지, Unreal Editor 포함
+settings-cache-limit-what = 캐시는 라이브러리와 그 데이터베이스 말고 Hoard가 보관하는 모든 것입니다: 썸네일과 미리 보기, 압축을 푸는 중인 가져오기, 변환 작업 공간, 그리고 내려받은 프로그램과 모델(Unreal Editor 포함). 한도에 이르면 새 작업은 기다리고, 진행 중인 작업은 멈춰 대기열로 돌아갑니다. Hoard가 쓰는 디스크가 거의 가득 차도 작업이 멈춥니다.
+settings-cache-limit-now = 현재 { $used } 사용 중({ $pct }%): Unreal Editor { $unreal }, 진행 중인 작업 { $work }, 미리 보기 { $previews }, 도구와 모델 { $tools }
+settings-cache-full = 캐시가 한도에 이르러 백그라운드 작업이 기다리고 있습니다. 한도를 높이거나 공간을 확보하세요.
 
 ## SettingsPage.vue: 유지 관리
 
@@ -3913,3 +3939,5 @@ news-placement-title = 모델이 무엇 위에 서고, 무엇이 그 위에 서�
 news-placement-body = Hoard는 장면을 꾸미는 에이전트를 위해 모델의 바닥 면적과 작은 물건을 올릴 수 있는 평평한 곳(높이, 쓸 수 있는 크기, 위쪽 공간)을 계산합니다. MCP의 get_placement와 모델 페이지의 배치에서 볼 수 있습니다. 에이전트는 관찰로 이를 고치고 모델에 필요한 공간도 기록합니다.
 news-download-fold-title = 다운로드 버튼이 맨 끝으로 가고 접을 수 있습니다
 news-download-fold-body = 에셋 세부 정보에서 다운로드 버튼이 이제 다른 모든 항목 뒤, 목록의 맨 끝에 있으며 제목만 남기고 접을 수 있습니다. 접어 둔 상태인지는 이 브라우저가 기억합니다.
+news-pieces-title = 키트의 각 조각이 독립된 모델이 됩니다
+news-pieces-body = 소품 키트처럼 이름이 붙은 별도 조각으로 이루어진 모델 파일은 이제 각 조각을 독립된 모델로 보여 줍니다. 조각마다 따로 찾고, 그리고, 측정하고, 내려받을 수 있으며 파일이 바뀔 때마다 다시 잘라 냅니다.

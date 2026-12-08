@@ -3011,6 +3011,18 @@ translation = "{ $folder } içinde başka neler olduğunu gör"
 source = "Pause"
 translation = "Duraklat"
 
+[messages.asset-piece-after]
+source = "on { $date }. The file stays as it is, with its other pieces."
+translation = "({ $date }). Dosya, diğer parçalarıyla birlikte olduğu gibi kalır."
+
+[messages.asset-piece-before]
+source = "Hoard cut it out of"
+translation = "Hoard bunu şu dosyadan kesip çıkardı:"
+
+[messages.asset-piece-heading]
+source = "One piece of a file"
+translation = "Bir dosyanın bir parçası"
+
 [messages.asset-play]
 source = "Play"
 translation = "Oynat"
@@ -4197,6 +4209,10 @@ translation = "blob bulunamadı: { $hash }"
 source = "a search by look can't be edited all at once: select the assets instead"
 translation = "görünüme göre arama tek seferde düzenlenemez: bunun yerine varlıkları seçin"
 
+[messages.error-cache-limit]
+source = "Cache limit: at least { $min }"
+translation = "Önbellek sınırı: en az { $min }"
+
 [messages.error-cant-create]
 source = "can't create { $path }"
 translation = "oluşturulamıyor: { $path }"
@@ -5129,6 +5145,14 @@ translation = "dönüştürülen dosya pakette zaten bulunan bir dosyanın kopya
 source = "ext must be a short file extension"
 translation = "ext kısa bir dosya uzantısı olmalı"
 
+[messages.error-resume-cache-full]
+source = "Hoard's cache is still at its limit: { $used } of { $limit }. Raise the limit in Settings → Performance, or make room, then resume."
+translation = "Hoard önbelleği hâlâ sınırında: { $limit } içinden { $used }. Sınırı Ayarlar → Performans bölümünde yükseltin veya yer açın, sonra devam edin."
+
+[messages.error-resume-low-disk]
+source = "Only { $free } is free. Make at least { $need } of room, then resume."
+translation = "Yalnızca { $free } boş. En az { $need } yer açın, sonra sürdürün."
+
 [messages.error-role]
 source = "A role is view, edit or admin"
 translation = "Rol view, edit ya da admin olur"
@@ -5372,6 +5396,10 @@ translation = "bilinmeyen varlık türü: { $kind }"
 [messages.error-unreal-image]
 source = "Enter an Unreal 5 version, an Epic dev/dev-slim version tag, or an Epic SHA-256 image reference."
 translation = "Bir Unreal 5 sürümü, Epic dev/dev-slim sürüm etiketi veya Epic SHA-256 imaj başvurusu girin."
+
+[messages.error-unreal-workers]
+source = "Unreal conversions at once: between 1 and { $max }"
+translation = "Aynı anda Unreal dönüştürmeleri: 1 ile { $max } arası"
 
 [messages.error-update-hook-address]
 source = "The address to call for updates should start with http:// or https://"
@@ -7804,21 +7832,17 @@ translation = "Deri"
 source = "Metal"
 translation = "Metal"
 
+[messages.measured-material-organic]
+source = "Organic matter"
+translation = "Organik madde"
+
 [messages.measured-material-paper]
 source = "Paper"
 translation = "Kâğıt"
 
-[messages.measured-material-plant]
-source = "Plants"
-translation = "Bitki"
-
 [messages.measured-material-plastic]
 source = "Plastic"
 translation = "Plastik"
-
-[messages.measured-material-produce]
-source = "Fruit and vegetables"
-translation = "Meyve ve sebze"
 
 [messages.measured-material-rubber]
 source = "Rubber"
@@ -8423,6 +8447,14 @@ translation = """
        *[other] Hoard’da { $count } yenilik
     }"""
 
+[messages.news-cache-limit-body]
+source = "Hoard's cache, Unreal Editor included, stays under a limit you set in Performance: 100 GB to start with. At the limit, or when the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Unreal conversions also have their own limit there, one at a time to start with."
+translation = "Hoard önbelleği, Unreal Editor dahil, Performans bölümünde belirlediğiniz bir sınırın altında kalır: başlangıçta 100 GB. Sınırda, ya da disk veya bellek bittiğinde, Hoard paket paket başarısız olmak yerine yeni iş başlatmayı bırakır ve her şeyi kuyrukta tutar. Unreal dönüştürmelerinin de orada kendi sınırı vardır, başlangıçta birer birer."
+
+[messages.news-cache-limit-title]
+source = "A limit on Hoard's cache"
+translation = "Hoard önbelleği için bir sınır"
+
 [messages.news-close]
 source = "Close"
 translation = "Kapat"
@@ -8598,6 +8630,14 @@ translation = "Önizleme veya ekran görüntüsüyle gelen bir paket bunları ka
 [messages.news-pack-covers-title]
 source = "Packs show their own pictures"
 translation = "Paketler kendi resimlerini gösteriyor"
+
+[messages.news-pieces-body]
+source = "A model file of separate named pieces, such as a kit of props, now shows each piece as a model of its own: found, drawn, measured and downloaded alone, and cut again whenever the file changes."
+translation = "Ad verilmiş ayrı parçalardan oluşan bir model dosyası, örneğin bir dekor seti, artık her parçayı kendi başına bir model olarak gösteriyor: tek başına bulunur, çizilir, ölçülür ve indirilir; dosya her değiştiğinde yeniden kesilir."
+
+[messages.news-pieces-title]
+source = "Each piece of a kit is a model of its own"
+translation = "Bir setin her parçası kendi başına bir model"
 
 [messages.news-pip]
 source = """
@@ -8947,6 +8987,10 @@ translation = "İçinde neler var"
 source = "About this pack"
 translation = "Bu paket hakkında"
 
+[messages.packs-about-named]
+source = "About { $name }"
+translation = "{ $name } hakkında"
+
 [messages.packs-added]
 source = "Added { $date }"
 translation = "Eklendi: { $date }"
@@ -9225,6 +9269,30 @@ translation = "Paket adı"
 [messages.packs-packs]
 source = "Packs"
 translation = "Paketler"
+
+[messages.packs-paused-cache]
+source = "Imports are paused: Hoard's cache reached its limit"
+translation = "İçe aktarmalar duraklatıldı: Hoard önbelleği sınırına ulaştı"
+
+[messages.packs-paused-cache-what]
+source = "What was waiting stays queued, and starts again by itself once the cache is back under its limit. If work was stopped partway, raise the limit in Settings → Performance, or make room, then resume."
+translation = "Bekleyenler kuyrukta kalır ve önbellek yeniden sınırın altına indiğinde kendiliğinden yeniden başlar. Yarıda duran bir iş varsa, sınırı Ayarlar → Performans bölümünde yükseltin veya yer açın, sonra devam edin."
+
+[messages.packs-paused-disk]
+source = "Imports are paused: the disk is full"
+translation = "İçe aktarmalar duraklatıldı: disk dolu"
+
+[messages.packs-paused-memory]
+source = "Imports are paused: the server ran out of memory"
+translation = "İçe aktarmalar duraklatıldı: sunucunun belleği tükendi"
+
+[messages.packs-paused-resume]
+source = "Resume"
+translation = "Sürdür"
+
+[messages.packs-paused-what]
+source = "What was waiting stays queued and carries on where it left off. Make room, then resume."
+translation = "Bekleyenler sırada kalır ve kaldıkları yerden devam eder. Yer açın, sonra sürdürün."
 
 [messages.packs-read-files]
 source = "Read the pack's files again"
@@ -10977,6 +11045,26 @@ translation = "Kurulu bir Blender kullanır ya da bir blender.org yansısından 
 source = "Converts .blend and .abc models to glTF in the background, so they get thumbnails and a 3D preview. Packs added while it was off are converted once it’s ready."
 translation = ".blend ve .abc modellerini arka planda glTF’ye dönüştürür; böylece küçük resim ve 3B önizleme alırlar. Kapalıyken eklenen paketler, hazır olduğunda dönüştürülür."
 
+[messages.settings-cache-full]
+source = "The cache is at its limit, so background work is waiting. Raise the limit, or make room."
+translation = "Önbellek sınırında, bu yüzden arka plan işleri bekliyor. Sınırı yükseltin veya yer açın."
+
+[messages.settings-cache-limit]
+source = "Cache limit"
+translation = "Önbellek sınırı"
+
+[messages.settings-cache-limit-now]
+source = "{ $used } used now ({ $pct }%): Unreal Editor { $unreal }, work under way { $work }, previews { $previews }, tools and models { $tools }"
+translation = "Şu an { $used } kullanılıyor (%{ $pct }): Unreal Editor { $unreal }, süren iş { $work }, önizlemeler { $previews }, araçlar ve modeller { $tools }"
+
+[messages.settings-cache-limit-unit]
+source = "at most, Unreal Editor included"
+translation = "en fazla, Unreal Editor dahil"
+
+[messages.settings-cache-limit-what]
+source = "The cache is everything Hoard keeps besides your library and its database: thumbnails and previews, imports being unpacked, conversions' scratch, and the programs and models it downloads, Unreal Editor included. At the limit, new work waits, and work under way stops and goes back in the queue. Work also stops when a disk Hoard writes to is nearly full."
+translation = "Önbellek, Hoard'un kitaplığınız ve onun veritabanı dışında tuttuğu her şeydir: küçük resimler ve önizlemeler, açılmakta olan içe aktarmalar, dönüştürmelerin çalışma alanı ve indirdiği programlar ve modeller, Unreal Editor dahil. Sınırda yeni iş bekler, süren iş durur ve kuyruğa geri döner. Hoard'un yazdığı bir disk neredeyse dolduğunda da iş durur."
+
 [messages.settings-chatgpt-account]
 source = "Account"
 translation = "Hesap"
@@ -12400,6 +12488,14 @@ translation = "Unreal paketleri: varsayılana dön"
 [messages.settings-unreal-what]
 source = "What to do with .uasset files."
 translation = ".uasset dosyalarıyla ne yapılacağı."
+
+[messages.settings-unreal-workers]
+source = "Unreal conversions"
+translation = "Unreal dönüştürmeleri"
+
+[messages.settings-unreal-workers-unit]
+source = "at once, out of the workers (each takes far more memory and disk)"
+translation = "aynı anda, çalışanların içinden (her biri çok daha fazla bellek ve disk kullanır)"
 
 [messages.settings-update-check]
 source = "Check GitHub once a day for a new release"

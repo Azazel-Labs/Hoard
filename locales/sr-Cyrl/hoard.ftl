@@ -261,8 +261,13 @@ error-no-soundfont = На серверу нема SoundFont-а на { $path }
 error-no-soundfont-desktop = Нема SoundFont-а на { $path }
 error-soundfont-bad = { $name } није SoundFont са којим MIDI може да свира: { $reason }
 error-workers = Позадински радници: између 1 и { $max }
+error-unreal-workers = Истовремена Unreal претварања: између 1 и { $max }
+# Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
+error-resume-low-disk = Слободно је само { $free }. Ослободите бар { $need } простора, па наставите.
+error-resume-cache-full = Кеш програма Hoard је и даље на граници: { $used } од { $limit }. Повећајте границу у Подешавања → Перформансе или ослободите простор, па наставите.
 error-ai-batch = Ресурса по ВИ захтеву: између 1 и 200
 error-conversion-cache = Претворена преузимања: најмање 100 MB
+error-cache-limit = Граница кеша: најмање { $min }
 error-motion-fps = покретне сличице се приказују брзином од 12, 24 или 30 кадрова у секунди
 error-thumb-size = сличице су широке 128 или 256 пиксела
 error-backup-keep = Заказане резервне копије: чувај од 1 до { $max }
@@ -1597,6 +1602,16 @@ packs-download = Преузми пакет (.zip)
 packs-store-details = Подаци из продавнице
 packs-more-named = Још радњи за { $name }
 packs-more = Још
+# The small button on a pack's card that opens its details beside the cards. $name is the pack's name.
+packs-about-named = О пакету { $name }
+# A notice above the packs when background work stopped because the server's disk filled up.
+packs-paused-disk = Увози су паузирани: диск је пун
+# The same notice when the server ran out of memory.
+packs-paused-memory = Увози су паузирани: серверу је понестало меморије
+packs-paused-cache = Увози су паузирани: кеш програма Hoard је достигао границу
+packs-paused-cache-what = Оно што је чекало остаје у реду и само поново креће чим кеш поново буде испод границе. Ако је неки посао стао на пола пута, повећајте границу у Подешавања → Перформансе или ослободите простор, па наставите.
+packs-paused-what = Оно што је чекало остаје у реду и наставља тамо где је стало. Ослободите простор, па наставите.
+packs-paused-resume = Настави
 packs-rename-more = Преименуј…
 packs-retag-rules = Поново покрени офлајн означивач
 packs-retag-llm = Поново покрени LLM означивач
@@ -1976,8 +1991,7 @@ measured-material-stone = Камен
 measured-material-concrete = Бетон
 measured-material-fabric = Тканина
 measured-material-paper = Папир
-measured-material-plant = Биљке
-measured-material-produce = Воће и поврће
+measured-material-organic = Органска материја
 measured-material-rubber = Гума
 measured-material-leather = Кожа
 measured-weight-after-views = Израчунава се кад се измерени погледи нацртају
@@ -2130,6 +2144,9 @@ asset-near-copies-note = Исто у другој величини, фрекве
 asset-near-copies-best = Исто у другој величини, фреквенцији узорковања или формату. Ово је најбоља копија.
 asset-near-best = најбоља
 asset-unreal-converted = Претворено из Unreal-а
+asset-piece-heading = Један део датотеке
+asset-piece-before = Hoard га је исекао из
+asset-piece-after = { $date }. Датотека остаје каква јесте, са осталим деловима.
 asset-rule-converted = Претворено правилом
 # Followed by the original file's name: "A conversion rule made this GLB on 3 May 2026 from tree.obj".
 asset-rule-was = Правило претварања направило је ову датотеку { $format } { $date } од
@@ -3125,6 +3142,8 @@ experiment-far-copies = Удаљене копије у истраживачу м
 experiment-far-copies-what = Детаљни модели стижу као једноставније копије које сервер прави у ходу, па се више резултата претраге појави раније. Изабрани модел се учита цео ако је довољно мали; већи има дугме за то.
 experiment-tile-spin = Окрећи плочице испод показивача
 experiment-tile-spin-what = Задржи показивач тренутак на плочици модела или материјала, па га помери преко ње: модел или кугла се окреће за њим.
+news-cache-limit-title = Граница за кеш програма Hoard
+news-cache-limit-body = Кеш програма Hoard, укључујући Unreal Editor, остаје испод границе коју подешавате у одељку Перформансе: за почетак 100 GB. На граници, или када понестане диска или меморије, Hoard престаје да започиње нови посао и све држи у реду, уместо да пакет за пакетом не успева. Unreal конверзије ту имају и сопствену границу, за почетак једну по једну.
 news-songs-title = Песме у више делова
 news-songs-body = Музика која долази као увод, петља, инструментална верзија или засебни слојеви приказује се као једна песма. Пуштајте њене делове без прекида, оставите петљу да свира и мењајте верзију усред песме. Грешку исправите у детаљима песме или сами изаберите звукове и групишите их.
 news-unreal-materials-title = Unreal модели у сопственим материјалима
@@ -3586,6 +3605,8 @@ settings-limits = Рад и ограничења
 settings-limits-what = Свако се чува кад напустите поље или притиснете Enter. Величине прихватају јединице: 100 GB, 512 MB, 1.5 TB; број без јединице је GB.
 settings-workers = Позадински радници
 settings-workers-unit = послова истовремено (увоз, означавање, претварања)
+settings-unreal-workers = Unreal претварања
+settings-unreal-workers-unit = истовремено, од позадинских радника (свако заузима много више меморије и диска)
 settings-max-upload = Највеће отпремање
 settings-max-upload-unit = по датотеци
 settings-max-expand = Највећи пакет
@@ -3593,6 +3614,11 @@ settings-max-expand-unit = кад се распакује
 settings-conversion-cache = Претворена преузимања
 settings-conversion-cache-unit-now = чува се највише, сада { $size }; најдуже некоришћена иду прва
 settings-conversion-cache-unit = чува се највише; најдуже некоришћена иду прва
+settings-cache-limit = Граница кеша
+settings-cache-limit-unit = највише, укључујући Unreal Editor
+settings-cache-limit-what = Кеш је све што Hoard чува осим ваше библиотеке и њене базе података: сличице и прегледи, увози који се распакују, радни простор конверзија, као и програми и модели које преузима, укључујући Unreal Editor. На граници нови посао чека, а посао у току стаје и враћа се у ред. Посао стаје и када је диск на који Hoard пише скоро пун.
+settings-cache-limit-now = Сада заузето { $used } ({ $pct } %): Unreal Editor { $unreal }, посао у току { $work }, прегледи { $previews }, алати и модели { $tools }
+settings-cache-full = Кеш је на граници, па позадински посао чека. Повећајте границу или ослободите простор.
 
 ## SettingsPage.vue: Одржавање
 
@@ -4431,3 +4457,5 @@ news-placement-title = На чему модел стоји и шта стоји 
 news-placement-body = Hoard израчунава отисак модела и равна места која могу да држе мање ствари (њихову висину, употребљиву величину и простор изнад) за агенте који слажу сцене, преко MCP-а алатом get_placement и на страници модела под Постављање. Агенти то исправљају и записују колико простора моделу треба, као запажања.
 news-download-fold-title = Дугмад за преузимање су на крају и могу да се скупе
 news-download-fold-body = У детаљима ресурса дугмад за преузимање сада су на крају листе, после свега осталог, и скупљају се до свог наслова. Овај прегледач памти да ли сте их оставили скупљене.
+news-pieces-title = Сваки део комплета је засебан модел
+news-pieces-body = Датотека модела од засебних именованих делова, на пример комплет реквизита, сада приказује сваки део као засебан модел: проналази се, исцртава, мери и преузима засебно, и поново се исеца кад год се датотека промени.

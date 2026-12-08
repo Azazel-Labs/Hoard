@@ -261,8 +261,13 @@ error-no-soundfont = サーバーの { $path } に SoundFont がありません
 error-no-soundfont-desktop = { $path } に SoundFont がありません
 error-soundfont-bad = { $name } は MIDI の再生に使える SoundFont ではありません: { $reason }
 error-workers = バックグラウンドワーカー: 1～{ $max }
+error-unreal-workers = Unreal の同時変換数: 1～{ $max }
+# Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
+error-resume-low-disk = 空き容量は { $free } しかありません。{ $need } 以上空けてから再開してください。
+error-resume-cache-full = Hoard のキャッシュはまだ上限に達しています: { $limit } 中 { $used }。設定 → パフォーマンス で上限を上げるか、容量を空けてから再開してください。
 error-ai-batch = AI リクエストあたりのアセット数: 1～200
 error-conversion-cache = 変換済みダウンロード: 100 MB 以上
+error-cache-limit = キャッシュの上限: { $min } 以上
 error-motion-fps = 動くサムネイルのフレームレートは 12、24、30 fps のいずれかです
 error-thumb-size = サムネイルのサイズは 128 または 256 ピクセルです
 error-backup-keep = 定期バックアップ：保持数は 1〜{ $max } です
@@ -1394,6 +1399,16 @@ packs-download = パックをダウンロード（.zip）
 packs-store-details = ストア情報
 packs-more-named = { $name } のその他の操作
 packs-more = その他
+# The small button on a pack's card that opens its details beside the cards. $name is the pack's name.
+packs-about-named = { $name } について
+# A notice above the packs when background work stopped because the server's disk filled up.
+packs-paused-disk = インポートを一時停止中: ディスクがいっぱいです
+# The same notice when the server ran out of memory.
+packs-paused-memory = インポートを一時停止中: サーバーのメモリが足りなくなりました
+packs-paused-cache = インポートを一時停止中: Hoard のキャッシュが上限に達しました
+packs-paused-cache-what = 待機中の処理はキューに残り、キャッシュが上限を下回ると自動で再開します。途中で止まった処理がある場合は、設定 → パフォーマンス で上限を上げるか、容量を空けてから再開してください。
+packs-paused-what = 待機中の処理はキューに残り、中断したところから続きます。容量を空けてから再開してください。
+packs-paused-resume = 再開
 packs-rename-more = 名前を変更…
 packs-retag-rules = オフラインのタグ付けを再実行
 packs-retag-llm = LLM のタグ付けを再実行
@@ -1730,8 +1745,7 @@ measured-material-stone = 石
 measured-material-concrete = コンクリート
 measured-material-fabric = 布
 measured-material-paper = 紙
-measured-material-plant = 植物
-measured-material-produce = 果物・野菜
+measured-material-organic = 有機物
 measured-material-rubber = ゴム
 measured-material-leather = 革
 measured-weight-after-views = 計測ビューを描いた後に算出します
@@ -1864,6 +1878,9 @@ asset-near-copies-note = サイズ、サンプルレート、形式だけが違�
 asset-near-copies-best = サイズ、サンプルレート、形式だけが違う同じものです。これが最良のコピーです。
 asset-near-best = 最良
 asset-unreal-converted = Unreal から変換
+asset-piece-heading = ファイルの一部
+asset-piece-before = Hoard が次のファイルから切り出しました:
+asset-piece-after = ({ $date })。ファイルはほかの部分とともにそのまま残ります。
 asset-rule-converted = ルールで変換
 # Followed by the original file's name: "A conversion rule made this GLB on 3 May 2026 from tree.obj".
 asset-rule-was = { $date } に変換ルールがこの { $format } を作成しました。元のファイル:
@@ -2730,6 +2747,8 @@ experiment-far-copies = メッシュエクスプローラーの遠景コピー
 experiment-far-copies-what = 詳細なモデルは、サーバーがその場で作る簡略なコピーとして届くので、検索結果がより多く、より早く表示されます。選んだモデルは十分に小さければ完全に読み込まれ、大きいモデルにはそのためのボタンが出ます。
 experiment-tile-spin = ポインターの下でタイルを回す
 experiment-tile-spin-what = モデルやマテリアルのタイルにポインターを少し置いてから横に動かすと、モデルや球がそれに合わせて回ります。
+news-cache-limit-title = Hoard のキャッシュに上限
+news-cache-limit-body = Hoard のキャッシュは、Unreal Editor も含めて、パフォーマンス で設定する上限（最初は 100 GB）を超えません。上限に達したときや、ディスクやメモリが足りなくなったときは、パックを次々に失敗させる代わりに、新しい処理を始めずにすべてをキューに残します。Unreal の変換にもそこで専用の上限があり、最初は 1 件ずつです。
 news-songs-title = 複数のパートに分かれた曲
 news-songs-body = イントロ、ループ、インストゥルメンタル版、レイヤー別などに分かれた音楽が 1 つの曲として表示されます。各セクションを途切れなく再生し、ループを続けたり、曲の途中でバージョンを切り替えたりできます。パートの間違いは曲の詳細で直せます。サウンドを選んで自分でまとめることもできます。
 news-unreal-materials-title = Unreal のモデルが本来のマテリアルで
@@ -3150,6 +3169,8 @@ settings-limits = 処理と上限
 settings-limits-what = 各項目は、フィールドを離れるか Enter を押すと保存されます。サイズには単位を付けます（100 GB、512 MB、1.5 TB）。数字だけの場合は GB です。
 settings-workers = バックグラウンドワーカー
 settings-workers-unit = 件のジョブを同時に実行（取り込み、タグ付け、変換）
+settings-unreal-workers = Unreal の変換
+settings-unreal-workers-unit = 件を同時に実行（ワーカー数の範囲内。1 件ごとにメモリとディスクを大量に使います）
 settings-max-upload = アップロードの上限
 settings-max-upload-unit = ファイルごと
 settings-max-expand = パックの上限
@@ -3157,6 +3178,11 @@ settings-max-expand-unit = 展開後
 settings-conversion-cache = 変換済みダウンロード
 settings-conversion-cache-unit-now = まで保持（現在 { $size }）。最も長く使われていないものから削除します
 settings-conversion-cache-unit = まで保持。最も長く使われていないものから削除します
+settings-cache-limit = キャッシュの上限
+settings-cache-limit-unit = まで（Unreal Editor を含む）
+settings-cache-limit-what = キャッシュとは、ライブラリとそのデータベース以外に Hoard が保存するすべてです。サムネイルとプレビュー、展開中のインポート、変換の作業領域、そしてダウンロードしたプログラムとモデル（Unreal Editor を含む）が含まれます。上限に達すると、新しい処理は待機し、実行中の処理は止まってキューに戻ります。Hoard が書き込むディスクの空きがほとんどなくなった場合も処理は止まります。
+settings-cache-limit-now = 現在 { $used } 使用中（{ $pct }%）: Unreal Editor { $unreal }、実行中の処理 { $work }、プレビュー { $previews }、ツールとモデル { $tools }
+settings-cache-full = キャッシュが上限に達しているため、バックグラウンドの処理は待機しています。上限を上げるか、容量を空けてください。
 
 ## SettingsPage.vue: メンテナンス
 
@@ -3963,3 +3989,5 @@ news-placement-title = モデルが何の上に立ち、何がその上に立つ
 news-placement-body = Hoard はシーンを組むエージェントのために、モデルの接地面積と、小さな物を置ける平らな面（高さ、使える大きさ、上の空き）を割り出します。MCP の get_placement と、モデルのページの「配置」で見られます。エージェントは観察として修正し、モデルに必要な空きも書き残します。
 news-download-fold-title = ダウンロードボタンは最後に、折りたためるように
 news-download-fold-body = アセットの詳細で、ダウンロードボタンはほかのすべての後、リストの最後に並ぶようになり、見出しまで折りたためます。折りたたんだままにしたかどうかは、このブラウザーが覚えています。
+news-pieces-title = キットの各パーツが独立したモデルに
+news-pieces-body = 小道具キットのように名前の付いた別々のパーツでできたモデルファイルは、各パーツを独立したモデルとして表示するようになりました。パーツごとに検索、描画、計測、ダウンロードができ、ファイルが変わるたびに切り出し直されます。

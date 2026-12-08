@@ -140,6 +140,11 @@ fn settings_json_sync(state: &AppState) -> Value {
         // Server options that used to need a restart. `default` is what the flags (or env) give.
         "options": {
             "workers": option(now.workers, cfg.workers, saved.workers.is_some()),
+            "unreal_workers": option(
+                now.unreal_workers,
+                crate::settings::DEFAULT_UNREAL_WORKERS,
+                saved.unreal_workers.is_some(),
+            ),
             "max_upload_mb": option(now.max_upload_mb, cfg.max_upload_mb, saved.max_upload_mb.is_some()),
             "max_expand_mb": option(now.max_expand_mb, cfg.max_expand_mb, saved.max_expand_mb.is_some()),
             "render": option(now.render, cfg.render, saved.render.is_some()),
@@ -159,6 +164,7 @@ fn settings_json_sync(state: &AppState) -> Value {
                 crate::settings::DEFAULT_CONVERSION_CACHE_MB,
                 saved.conversion_cache_mb.is_some(),
             ),
+            "cache_limit_mb": option(now.cache_limit_mb, crate::room::DEFAULT_LIMIT_MB, saved.cache_limit_mb.is_some()),
             "backup_every": option(now.backup_every, crate::settings::BackupEvery::Off, saved.backup_every.is_some()),
             "backup_keep": option(now.backup_keep, crate::settings::DEFAULT_BACKUP_KEEP, saved.backup_keep.is_some()),
             "backup_copy_to": option(
@@ -403,6 +409,18 @@ pub(super) async fn put_settings(State(state): State<AppState>, Json(patch): Jso
         let st = std::sync::Arc::clone(&state);
         tokio::spawn(async move { crate::formats::log_trim(&st).await });
     }
+    if after.cache_limit_mb != before.cache_limit_mb {
+        crate::room::set_limit_mb(after.cache_limit_mb);
+        if after.cache_limit_mb > before.cache_limit_mb {
+            // More room: work stopped at the old limit starts again (and pauses again if the cache is still over), and
+            // an Unreal Editor that couldn't fit is tried again.
+            if crate::pause::paused_for_cache() {
+                crate::pause::resume();
+                state.wake.notify_waiters();
+            }
+            crate::unreal_editor::start_if_short_of_room(&state);
+        }
+    }
     crate::updates::set_enabled(after.update_check);
     if before.clip != after.clip || before.clip_hosted != after.clip_hosted {
         crate::clip::start(&state, after.clip, after.clip_hosted.clone());
@@ -452,7 +470,7 @@ pub(super) async fn put_settings(State(state): State<AppState>, Json(patch): Jso
     {
         tracing::warn!(error = %format!("{e:#}"), "couldn't open the library locations again");
     }
-    if after.workers > before.workers {
+    if after.workers > before.workers || after.unreal_workers > before.unreal_workers {
         state.wake.notify_waiters();
     }
     if (after.backup_every, after.backup_keep, &after.backup_copy_to)

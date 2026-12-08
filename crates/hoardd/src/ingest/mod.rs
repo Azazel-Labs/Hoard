@@ -525,6 +525,16 @@ fn still_has(conn: &rusqlite::Connection, id: &str, hash: &str) -> Result<bool> 
         .query_row([id, hash], |r| r.get(0))?)
 }
 
+/// Take off the tags that reading an asset's file gave it. A reviewed asset keeps the rule tags it was reviewed with.
+fn forget_read_tags(conn: &rusqlite::Connection, id: &str) -> Result<()> {
+    conn.prepare_cached(
+        "DELETE FROM asset_tags WHERE asset_id = ?1 AND (source = 'meta' OR source = 'rule' AND NOT EXISTS
+           (SELECT 1 FROM assets WHERE id = ?1 AND reviewed_at IS NOT NULL))",
+    )?
+    .execute([id])?;
+    Ok(())
+}
+
 /// Analyze a pack's files again and redo their rule tags. `only`: just these assets (files changed where they sit in a
 /// watched folder), with the rest of the pack still read for its license and its texture sets.
 pub(crate) fn retag_pack(state: &AppState, rt: &Handle, pack_id: &str, only: Option<&HashSet<String>>) -> Result<()> {
@@ -544,10 +554,11 @@ pub(crate) fn retag_pack(state: &AppState, rt: &Handle, pack_id: &str, only: Opt
     let rows: Vec<Row> = {
         let mut stmt = conn.prepare(&format!(
             "SELECT id, path, blob_hash, human_edited, kind FROM assets a
-              WHERE pack_id = ?1 AND NOT {} AND NOT {} AND NOT {} ORDER BY path",
+              WHERE pack_id = ?1 AND NOT {} AND NOT {} AND NOT {} AND NOT {} ORDER BY path",
             crate::materials::IS_MATERIAL,
             crate::takes::IS_TAKE,
-            crate::songs::IS_SONG
+            crate::songs::IS_SONG,
+            crate::pieces::IS_PIECE
         ))?;
         stmt.query_map([pack_id], |r| {
             Ok(Row { id: r.get(0)?, rel: r.get(1)?, hash: r.get(2)?, human: r.get::<_, i64>(3)? != 0, kind: r.get(4)? })
@@ -555,8 +566,9 @@ pub(crate) fn retag_pack(state: &AppState, rt: &Handle, pack_id: &str, only: Opt
         .collect::<rusqlite::Result<_>>()?
     };
     let todo: Vec<&Row> = rows.iter().filter(|r| only.is_none_or(|o| o.contains(&r.id))).collect();
-    let work = state.cfg.tmp_dir().join(format!("retag-{pack_id}"));
-    fs::create_dir_all(&work)?;
+    // Removed however this ends: an error partway left every file fetched for it behind.
+    let scratch = state.cfg.scratch(&format!("retag-{pack_id}-"))?;
+    let work = scratch.path().to_owned();
     conn.execute(
         "UPDATE packs SET files_total = ?2, files_done = 0 WHERE id = ?1",
         params![pack_id, todo.len() as i64],
@@ -619,13 +631,8 @@ pub(crate) fn retag_pack(state: &AppState, rt: &Handle, pack_id: &str, only: Opt
                 if let Some(t) = &thumb {
                     insert_blob(&tx, t, &now)?;
                 }
-                // A reviewed asset keeps the rule tags it was reviewed with.
                 // (Cached: the assets table's indexes and triggers make compiling these cost more than running them.)
-                tx.prepare_cached(
-                    "DELETE FROM asset_tags WHERE asset_id = ?1 AND (source = 'meta' OR source = 'rule' AND NOT EXISTS
-                       (SELECT 1 FROM assets WHERE id = ?1 AND reviewed_at IS NOT NULL))",
-                )?
-                .execute([&id])?;
+                forget_read_tags(&tx, &id)?;
                 tx.prepare_cached(
                     // A thumbnail a browser drew stays: it shows the model as the viewer does. A .blend's thumbnail is
                     // its own preview, or one drawn from its conversion (below); analysis that can't draw one
@@ -686,7 +693,7 @@ pub(crate) fn retag_pack(state: &AppState, rt: &Handle, pack_id: &str, only: Opt
     tx.commit()?;
     links::link_pack(&conn, pack_id, &refs)?;
     links::assign_families(&conn, pack_id)?;
-    fs::remove_dir_all(&work).ok();
+    drop(scratch);
     convert::thumbs_from_conversions(state, rt, pack_id)?;
     crate::animations::rigs_from_conversions(state, rt, pack_id)?;
     // Materials first: they say which characters are dressed, and so which its animations are drawn on.
@@ -699,6 +706,7 @@ pub(crate) fn retag_pack(state: &AppState, rt: &Handle, pack_id: &str, only: Opt
 /// With a pack read (again): its files of many takes made into an animation each, and its animations drawn.
 fn animations_in(state: &AppState, rt: &Handle, pack_id: &str) {
     rt.block_on(crate::takes::make_logged(state, pack_id));
+    rt.block_on(crate::pieces::make_logged(state, pack_id));
     let _in_runtime = rt.enter();
     crate::motion::pack_in(state);
 }

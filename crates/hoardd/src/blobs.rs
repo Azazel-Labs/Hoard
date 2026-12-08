@@ -325,6 +325,12 @@ impl BlobStore {
         Arc::clone(&self.libs.read().unwrap_or_else(PoisonError::into_inner))
     }
 
+    /// The folders of the library locations on this machine's own disks (not S3): where imports and conversions
+    /// write, so what a full disk stops.
+    pub(crate) fn local_dirs(&self) -> Vec<PathBuf> {
+        self.libs().managed.iter().filter_map(|m| m.dir.clone()).collect()
+    }
+
     /// Where the files are, for the log and the portal's About.
     pub(crate) fn label(&self) -> String {
         let libs = self.libs();

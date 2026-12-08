@@ -261,8 +261,13 @@ error-no-soundfont = Tidak ada SoundFont di { $path } pada server
 error-no-soundfont-desktop = Tidak ada SoundFont di { $path }
 error-soundfont-bad = { $name } bukan SoundFont yang bisa dipakai MIDI: { $reason }
 error-workers = Pekerja latar belakang: antara 1 dan { $max }
+error-unreal-workers = Konversi Unreal sekaligus: antara 1 dan { $max }
+# Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
+error-resume-low-disk = Hanya tersisa { $free }. Kosongkan setidaknya { $need }, lalu lanjutkan.
+error-resume-cache-full = Cache Hoard masih di batasnya: { $used } dari { $limit }. Naikkan batasnya di Pengaturan → Performa, atau kosongkan ruang, lalu lanjutkan.
 error-ai-batch = Aset per permintaan AI: antara 1 dan 200
 error-conversion-cache = Unduhan hasil konversi: minimal 100 MB
+error-cache-limit = Batas cache: minimal { $min }
 error-motion-fps = gambar mini bergerak diputar pada 12, 24, atau 30 bingkai per detik
 error-thumb-size = gambar mini berukuran 128 atau 256 piksel
 error-backup-keep = Cadangan terjadwal: simpan 1 sampai { $max }
@@ -1410,6 +1415,16 @@ packs-download = Unduh paket (.zip)
 packs-store-details = Detail toko
 packs-more-named = Tindakan lain untuk { $name }
 packs-more = Lainnya
+# The small button on a pack's card that opens its details beside the cards. $name is the pack's name.
+packs-about-named = Tentang { $name }
+# A notice above the packs when background work stopped because the server's disk filled up.
+packs-paused-disk = Impor dijeda: disk penuh
+# The same notice when the server ran out of memory.
+packs-paused-memory = Impor dijeda: memori server habis
+packs-paused-cache = Impor dijeda: cache Hoard sudah mencapai batasnya
+packs-paused-cache-what = Yang sedang menunggu tetap di antrean, dan mulai lagi dengan sendirinya begitu cache kembali di bawah batasnya. Jika ada pekerjaan yang berhenti di tengah jalan, naikkan batasnya di Pengaturan → Performa, atau kosongkan ruang, lalu lanjutkan.
+packs-paused-what = Yang sedang menunggu tetap dalam antrean dan berlanjut dari titik terakhirnya. Kosongkan ruang, lalu lanjutkan.
+packs-paused-resume = Lanjutkan
 packs-rename-more = Ganti nama…
 packs-retag-rules = Jalankan ulang pemberi tag offline
 packs-retag-llm = Jalankan ulang pemberi tag LLM
@@ -1750,8 +1765,7 @@ measured-material-stone = Batu
 measured-material-concrete = Beton
 measured-material-fabric = Kain
 measured-material-paper = Kertas
-measured-material-plant = Tanaman
-measured-material-produce = Buah dan sayur
+measured-material-organic = Bahan organik
 measured-material-rubber = Karet
 measured-material-leather = Kulit
 measured-weight-after-views = Dihitung setelah tampilan terukur digambar
@@ -1896,6 +1910,9 @@ asset-near-copies-note = Hal yang sama dalam ukuran, laju sampel, atau format la
 asset-near-copies-best = Hal yang sama dalam ukuran, laju sampel, atau format lain. Ini salinan terbaik.
 asset-near-best = terbaik
 asset-unreal-converted = Dikonversi dari Unreal
+asset-piece-heading = Satu bagian dari sebuah berkas
+asset-piece-before = Hoard memotongnya dari
+asset-piece-after = pada { $date }. Berkas itu tetap seperti semula, beserta bagian lainnya.
 asset-rule-converted = Dikonversi oleh aturan
 # Followed by the original file's name: "A conversion rule made this GLB on 3 May 2026 from tree.obj".
 asset-rule-was = Aturan konversi membuat { $format } ini pada { $date } dari
@@ -2762,6 +2779,8 @@ experiment-far-copies = Salinan jauh di penjelajah mesh
 experiment-far-copies-what = Model yang detail datang sebagai salinan lebih sederhana yang dibuat server saat itu juga, agar lebih banyak hasil pencarian tampil lebih cepat. Model yang dipilih dimuat penuh jika cukup kecil; yang lebih besar punya tombol untuk itu.
 experiment-tile-spin = Putar ubin di bawah penunjuk
 experiment-tile-spin-what = Diamkan penunjuk sebentar di ubin model atau material, lalu gerakkan melintang: model atau bolanya berputar mengikutinya.
+news-cache-limit-title = Batas untuk cache Hoard
+news-cache-limit-body = Cache Hoard, termasuk Unreal Editor, tetap di bawah batas yang Anda atur di Performa: 100 GB sebagai awal. Di batas itu, atau saat disk atau memori habis, Hoard berhenti memulai pekerjaan baru dan menyimpan semuanya di antrean, alih-alih menggagalkan paket demi paket. Konversi Unreal juga punya batasnya sendiri di sana, satu per satu sebagai awal.
 news-songs-title = Lagu dalam beberapa bagian
 news-songs-body = Musik yang datang sebagai intro, loop, versi instrumental, atau layer terpisah tampil sebagai satu lagu. Putar bagian-bagiannya tanpa jeda, biarkan loop terus berjalan, dan ganti versi di tengah lagu. Perbaiki yang keliru di detailnya, atau pilih suara dan kelompokkan sendiri.
 news-unreal-materials-title = Model Unreal dengan materialnya sendiri
@@ -3182,6 +3201,8 @@ settings-limits = Kerja dan batas
 settings-limits-what = Masing-masing tersimpan saat Anda meninggalkan kolom atau menekan Enter. Ukuran memakai satuan: 100 GB, 512 MB, 1.5 TB; angka tanpa satuan berarti GB.
 settings-workers = Pekerja latar belakang
 settings-workers-unit = pekerjaan sekaligus (memasukkan, memberi tag, konversi)
+settings-unreal-workers = Konversi Unreal
+settings-unreal-workers-unit = sekaligus, dari jumlah pekerja (masing-masing memakai jauh lebih banyak memori dan disk)
 settings-max-upload = Unggahan terbesar
 settings-max-upload-unit = per berkas
 settings-max-expand = Paket terbesar
@@ -3189,6 +3210,11 @@ settings-max-expand-unit = setelah dibongkar
 settings-conversion-cache = Unduhan hasil konversi
 settings-conversion-cache-unit-now = disimpan paling banyak, kini { $size }; yang paling lama tidak dipakai dibuang lebih dulu
 settings-conversion-cache-unit = disimpan paling banyak; yang paling lama tidak dipakai dibuang lebih dulu
+settings-cache-limit = Batas cache
+settings-cache-limit-unit = paling banyak, termasuk Unreal Editor
+settings-cache-limit-what = Cache adalah semua yang disimpan Hoard selain pustaka Anda dan basis datanya: thumbnail dan pratinjau, impor yang sedang dibongkar, ruang kerja konversi, serta program dan model yang diunduhnya, termasuk Unreal Editor. Di batas itu, pekerjaan baru menunggu, dan pekerjaan yang sedang berjalan berhenti lalu kembali ke antrean. Pekerjaan juga berhenti saat disk yang ditulisi Hoard hampir penuh.
+settings-cache-limit-now = { $used } terpakai sekarang ({ $pct }%): Unreal Editor { $unreal }, pekerjaan berjalan { $work }, pratinjau { $previews }, alat dan model { $tools }
+settings-cache-full = Cache sudah di batasnya, jadi pekerjaan latar belakang menunggu. Naikkan batasnya, atau kosongkan ruang.
 
 ## SettingsPage.vue: Pemeliharaan
 
@@ -3990,3 +4016,5 @@ news-placement-title = Di mana model berdiri, dan apa yang berdiri di atasnya
 news-placement-body = Hoard menghitung tapak sebuah model dan tempat datar yang bisa menampung barang lebih kecil (tingginya, ukuran yang bisa dipakai, dan ruang di atasnya) untuk agen yang menata adegan, lewat MCP dengan get_placement dan di halaman model pada bagian Penempatan. Agen mengoreksinya, dan mencatat berapa banyak ruang yang dibutuhkan model, sebagai observasi.
 news-download-fold-title = Tombol unduh kini di akhir dan bisa dilipat
 news-download-fold-body = Di detail aset, tombol unduh kini ada di akhir daftar, setelah semua yang lain, dan bisa dilipat hingga tinggal judulnya. Browser ini mengingat apakah kamu membiarkannya terlipat.
+news-pieces-title = Setiap bagian kit menjadi model tersendiri
+news-pieces-body = File model berisi bagian-bagian terpisah yang bernama, seperti kit properti, kini menampilkan setiap bagian sebagai model tersendiri: ditemukan, digambar, diukur, dan diunduh sendiri, serta dipotong ulang setiap kali file berubah.

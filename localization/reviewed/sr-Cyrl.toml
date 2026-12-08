@@ -3120,6 +3120,18 @@ translation = "Погледај шта још има у { $folder }"
 source = "Pause"
 translation = "Паузирај"
 
+[messages.asset-piece-after]
+source = "on { $date }. The file stays as it is, with its other pieces."
+translation = "{ $date }. Датотека остаје каква јесте, са осталим деловима."
+
+[messages.asset-piece-before]
+source = "Hoard cut it out of"
+translation = "Hoard га је исекао из"
+
+[messages.asset-piece-heading]
+source = "One piece of a file"
+translation = "Један део датотеке"
+
 [messages.asset-play]
 source = "Play"
 translation = "Пусти"
@@ -4347,6 +4359,10 @@ translation = "блоб { $hash } није пронађен"
 source = "a search by look can't be edited all at once: select the assets instead"
 translation = "претрага по изгледу не може се изменити одједном: изаберите ресурсе"
 
+[messages.error-cache-limit]
+source = "Cache limit: at least { $min }"
+translation = "Граница кеша: најмање { $min }"
+
 [messages.error-cant-create]
 source = "can't create { $path }"
 translation = "не може да се направи { $path }"
@@ -5284,6 +5300,14 @@ translation = "претворена датотека је дупликат је�
 source = "ext must be a short file extension"
 translation = "ext мора бити кратка екстензија датотеке"
 
+[messages.error-resume-cache-full]
+source = "Hoard's cache is still at its limit: { $used } of { $limit }. Raise the limit in Settings → Performance, or make room, then resume."
+translation = "Кеш програма Hoard је и даље на граници: { $used } од { $limit }. Повећајте границу у Подешавања → Перформансе или ослободите простор, па наставите."
+
+[messages.error-resume-low-disk]
+source = "Only { $free } is free. Make at least { $need } of room, then resume."
+translation = "Слободно је само { $free }. Ослободите бар { $need } простора, па наставите."
+
 [messages.error-role]
 source = "A role is view, edit or admin"
 translation = "Улога је view, edit или admin"
@@ -5527,6 +5551,10 @@ translation = "непозната врста ресурса { $kind }"
 [messages.error-unreal-image]
 source = "Enter an Unreal 5 version, an Epic dev/dev-slim version tag, or an Epic SHA-256 image reference."
 translation = "Унесите Unreal 5 верзију, Epic dev/dev-slim ознаку верзије или Epic SHA-256 референцу слике."
+
+[messages.error-unreal-workers]
+source = "Unreal conversions at once: between 1 and { $max }"
+translation = "Истовремена Unreal претварања: између 1 и { $max }"
 
 [messages.error-update-hook-address]
 source = "The address to call for updates should start with http:// or https://"
@@ -8010,21 +8038,17 @@ translation = "Кожа"
 source = "Metal"
 translation = "Метал"
 
+[messages.measured-material-organic]
+source = "Organic matter"
+translation = "Органска материја"
+
 [messages.measured-material-paper]
 source = "Paper"
 translation = "Папир"
 
-[messages.measured-material-plant]
-source = "Plants"
-translation = "Биљке"
-
 [messages.measured-material-plastic]
 source = "Plastic"
 translation = "Пластика"
-
-[messages.measured-material-produce]
-source = "Fruit and vegetables"
-translation = "Воће и поврће"
 
 [messages.measured-material-rubber]
 source = "Rubber"
@@ -8653,6 +8677,14 @@ translation = """
        *[other] { $count } новина у Hoard-у
     }"""
 
+[messages.news-cache-limit-body]
+source = "Hoard's cache, Unreal Editor included, stays under a limit you set in Performance: 100 GB to start with. At the limit, or when the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Unreal conversions also have their own limit there, one at a time to start with."
+translation = "Кеш програма Hoard, укључујући Unreal Editor, остаје испод границе коју подешавате у одељку Перформансе: за почетак 100 GB. На граници, или када понестане диска или меморије, Hoard престаје да започиње нови посао и све држи у реду, уместо да пакет за пакетом не успева. Unreal конверзије ту имају и сопствену границу, за почетак једну по једну."
+
+[messages.news-cache-limit-title]
+source = "A limit on Hoard's cache"
+translation = "Граница за кеш програма Hoard"
+
 [messages.news-close]
 source = "Close"
 translation = "Затвори"
@@ -8829,6 +8861,14 @@ translation = "Пакет који долази са прегледима или
 [messages.news-pack-covers-title]
 source = "Packs show their own pictures"
 translation = "Пакети приказују своје слике"
+
+[messages.news-pieces-body]
+source = "A model file of separate named pieces, such as a kit of props, now shows each piece as a model of its own: found, drawn, measured and downloaded alone, and cut again whenever the file changes."
+translation = "Датотека модела од засебних именованих делова, на пример комплет реквизита, сада приказује сваки део као засебан модел: проналази се, исцртава, мери и преузима засебно, и поново се исеца кад год се датотека промени."
+
+[messages.news-pieces-title]
+source = "Each piece of a kit is a model of its own"
+translation = "Сваки део комплета је засебан модел"
 
 [messages.news-pip]
 source = """
@@ -9181,6 +9221,10 @@ translation = "Шта садржи"
 source = "About this pack"
 translation = "О овом пакету"
 
+[messages.packs-about-named]
+source = "About { $name }"
+translation = "О пакету { $name }"
+
 [messages.packs-added]
 source = "Added { $date }"
 translation = "Додато { $date }"
@@ -9476,6 +9520,30 @@ translation = "Назив пакета"
 [messages.packs-packs]
 source = "Packs"
 translation = "Пакети"
+
+[messages.packs-paused-cache]
+source = "Imports are paused: Hoard's cache reached its limit"
+translation = "Увози су паузирани: кеш програма Hoard је достигао границу"
+
+[messages.packs-paused-cache-what]
+source = "What was waiting stays queued, and starts again by itself once the cache is back under its limit. If work was stopped partway, raise the limit in Settings → Performance, or make room, then resume."
+translation = "Оно што је чекало остаје у реду и само поново креће чим кеш поново буде испод границе. Ако је неки посао стао на пола пута, повећајте границу у Подешавања → Перформансе или ослободите простор, па наставите."
+
+[messages.packs-paused-disk]
+source = "Imports are paused: the disk is full"
+translation = "Увози су паузирани: диск је пун"
+
+[messages.packs-paused-memory]
+source = "Imports are paused: the server ran out of memory"
+translation = "Увози су паузирани: серверу је понестало меморије"
+
+[messages.packs-paused-resume]
+source = "Resume"
+translation = "Настави"
+
+[messages.packs-paused-what]
+source = "What was waiting stays queued and carries on where it left off. Make room, then resume."
+translation = "Оно што је чекало остаје у реду и наставља тамо где је стало. Ослободите простор, па наставите."
 
 [messages.packs-read-files]
 source = "Read the pack's files again"
@@ -11279,6 +11347,26 @@ translation = "Користи инсталирани Blender или преузи
 source = "Converts .blend and .abc models to glTF in the background, so they get thumbnails and a 3D preview. Packs added while it was off are converted once it’s ready."
 translation = "У позадини претвара моделе .blend и .abc у glTF, тако да добију сличице и 3D преглед. Пакети додати док је био искључен претварају се чим буде спреман."
 
+[messages.settings-cache-full]
+source = "The cache is at its limit, so background work is waiting. Raise the limit, or make room."
+translation = "Кеш је на граници, па позадински посао чека. Повећајте границу или ослободите простор."
+
+[messages.settings-cache-limit]
+source = "Cache limit"
+translation = "Граница кеша"
+
+[messages.settings-cache-limit-now]
+source = "{ $used } used now ({ $pct }%): Unreal Editor { $unreal }, work under way { $work }, previews { $previews }, tools and models { $tools }"
+translation = "Сада заузето { $used } ({ $pct } %): Unreal Editor { $unreal }, посао у току { $work }, прегледи { $previews }, алати и модели { $tools }"
+
+[messages.settings-cache-limit-unit]
+source = "at most, Unreal Editor included"
+translation = "највише, укључујући Unreal Editor"
+
+[messages.settings-cache-limit-what]
+source = "The cache is everything Hoard keeps besides your library and its database: thumbnails and previews, imports being unpacked, conversions' scratch, and the programs and models it downloads, Unreal Editor included. At the limit, new work waits, and work under way stops and goes back in the queue. Work also stops when a disk Hoard writes to is nearly full."
+translation = "Кеш је све што Hoard чува осим ваше библиотеке и њене базе података: сличице и прегледи, увози који се распакују, радни простор конверзија, као и програми и модели које преузима, укључујући Unreal Editor. На граници нови посао чека, а посао у току стаје и враћа се у ред. Посао стаје и када је диск на који Hoard пише скоро пун."
+
 [messages.settings-chatgpt-account]
 source = "Account"
 translation = "Налог"
@@ -12722,6 +12810,14 @@ translation = "Unreal пакети: врати на подразумевано"
 [messages.settings-unreal-what]
 source = "What to do with .uasset files."
 translation = "Шта радити с .uasset датотекама."
+
+[messages.settings-unreal-workers]
+source = "Unreal conversions"
+translation = "Unreal претварања"
+
+[messages.settings-unreal-workers-unit]
+source = "at once, out of the workers (each takes far more memory and disk)"
+translation = "истовремено, од позадинских радника (свако заузима много више меморије и диска)"
 
 [messages.settings-update-check]
 source = "Check GitHub once a day for a new release"

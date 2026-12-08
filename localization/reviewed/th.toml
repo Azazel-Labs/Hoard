@@ -2976,6 +2976,18 @@ translation = "ดูว่ามีอะไรอีกใน { $folder }"
 source = "Pause"
 translation = "หยุดชั่วคราว"
 
+[messages.asset-piece-after]
+source = "on { $date }. The file stays as it is, with its other pieces."
+translation = "เมื่อ { $date } ไฟล์ยังคงเหมือนเดิมพร้อมชิ้นส่วนอื่น"
+
+[messages.asset-piece-before]
+source = "Hoard cut it out of"
+translation = "Hoard ตัดออกมาจาก"
+
+[messages.asset-piece-heading]
+source = "One piece of a file"
+translation = "ชิ้นส่วนหนึ่งของไฟล์"
+
 [messages.asset-play]
 source = "Play"
 translation = "เล่น"
@@ -4157,6 +4169,10 @@ translation = "ไม่พบบล็อบ { $hash }"
 source = "a search by look can't be edited all at once: select the assets instead"
 translation = "การค้นหาตามลักษณะไม่สามารถแก้ไขทั้งหมดพร้อมกันได้ ให้เลือกแอสเซ็ตแทน"
 
+[messages.error-cache-limit]
+source = "Cache limit: at least { $min }"
+translation = "ขีดจำกัดแคช: อย่างน้อย { $min }"
+
 [messages.error-cant-create]
 source = "can't create { $path }"
 translation = "สร้าง { $path } ไม่ได้"
@@ -5089,6 +5105,14 @@ translation = "ไฟล์ที่แปลงแล้วซ้ำกับ�
 source = "ext must be a short file extension"
 translation = "ext ต้องเป็นนามสกุลไฟล์แบบสั้น"
 
+[messages.error-resume-cache-full]
+source = "Hoard's cache is still at its limit: { $used } of { $limit }. Raise the limit in Settings → Performance, or make room, then resume."
+translation = "แคชของ Hoard ยังเต็มขีดจำกัดอยู่: ใช้ไป { $used } จาก { $limit } เพิ่มขีดจำกัดใน การตั้งค่า → ประสิทธิภาพ หรือเพิ่มพื้นที่ว่าง แล้วทำต่อ"
+
+[messages.error-resume-low-disk]
+source = "Only { $free } is free. Make at least { $need } of room, then resume."
+translation = "เหลือที่ว่างเพียง { $free } ทำให้มีที่ว่างอย่างน้อย { $need } แล้วจึงทำต่อ"
+
 [messages.error-role]
 source = "A role is view, edit or admin"
 translation = "บทบาทต้องเป็น view, edit หรือ admin"
@@ -5332,6 +5356,10 @@ translation = "ไม่รู้จักประเภทแอสเซ็�
 [messages.error-unreal-image]
 source = "Enter an Unreal 5 version, an Epic dev/dev-slim version tag, or an Epic SHA-256 image reference."
 translation = "ป้อนเวอร์ชัน Unreal 5 แท็กเวอร์ชัน Epic dev/dev-slim หรือการอ้างอิงอิมเมจ Epic แบบ SHA-256"
+
+[messages.error-unreal-workers]
+source = "Unreal conversions at once: between 1 and { $max }"
+translation = "การแปลง Unreal พร้อมกัน: ตั้งแต่ 1 ถึง { $max }"
 
 [messages.error-update-hook-address]
 source = "The address to call for updates should start with http:// or https://"
@@ -7760,21 +7788,17 @@ translation = "หนัง"
 source = "Metal"
 translation = "โลหะ"
 
+[messages.measured-material-organic]
+source = "Organic matter"
+translation = "อินทรียวัตถุ"
+
 [messages.measured-material-paper]
 source = "Paper"
 translation = "กระดาษ"
 
-[messages.measured-material-plant]
-source = "Plants"
-translation = "พืช"
-
 [messages.measured-material-plastic]
 source = "Plastic"
 translation = "พลาสติก"
-
-[messages.measured-material-produce]
-source = "Fruit and vegetables"
-translation = "ผักและผลไม้"
 
 [messages.measured-material-rubber]
 source = "Rubber"
@@ -8381,6 +8405,14 @@ translation = """
        *[other] สิ่งใหม่ใน Hoard { $count } รายการ
     }"""
 
+[messages.news-cache-limit-body]
+source = "Hoard's cache, Unreal Editor included, stays under a limit you set in Performance: 100 GB to start with. At the limit, or when the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Unreal conversions also have their own limit there, one at a time to start with."
+translation = "แคชของ Hoard รวม Unreal Editor จะอยู่ต่ำกว่าขีดจำกัดที่คุณตั้งใน ประสิทธิภาพ เริ่มต้นที่ 100 GB เมื่อถึงขีดจำกัด หรือเมื่อดิสก์หรือหน่วยความจำหมด Hoard จะไม่เริ่มงานใหม่และเก็บทุกอย่างไว้ในคิว แทนที่จะล้มเหลวทีละแพ็ก การแปลง Unreal ก็มีขีดจำกัดของตัวเองอยู่ที่นั่นด้วย เริ่มต้นทีละหนึ่งงาน"
+
+[messages.news-cache-limit-title]
+source = "A limit on Hoard's cache"
+translation = "ขีดจำกัดสำหรับแคชของ Hoard"
+
 [messages.news-close]
 source = "Close"
 translation = "ปิด"
@@ -8555,6 +8587,14 @@ translation = "แพ็กที่มีภาพตัวอย่างห�
 [messages.news-pack-covers-title]
 source = "Packs show their own pictures"
 translation = "แพ็กแสดงภาพของตัวเอง"
+
+[messages.news-pieces-body]
+source = "A model file of separate named pieces, such as a kit of props, now shows each piece as a model of its own: found, drawn, measured and downloaded alone, and cut again whenever the file changes."
+translation = "ไฟล์โมเดลที่ประกอบด้วยชิ้นส่วนแยกกันที่มีชื่อ เช่น ชุดพร็อพ ตอนนี้แสดงแต่ละชิ้นเป็นโมเดลของตัวเอง ค้นหา วาด วัด และดาวน์โหลดแยกได้ และจะถูกตัดออกมาใหม่ทุกครั้งที่ไฟล์เปลี่ยน"
+
+[messages.news-pieces-title]
+source = "Each piece of a kit is a model of its own"
+translation = "ชิ้นส่วนแต่ละชิ้นของชุดเป็นโมเดลของตัวเอง"
 
 [messages.news-pip]
 source = """
@@ -8891,6 +8931,10 @@ translation = "มีอะไรอยู่ข้างใน"
 source = "About this pack"
 translation = "เกี่ยวกับแพ็กนี้"
 
+[messages.packs-about-named]
+source = "About { $name }"
+translation = "เกี่ยวกับ { $name }"
+
 [messages.packs-added]
 source = "Added { $date }"
 translation = "เพิ่มเมื่อ { $date }"
@@ -9169,6 +9213,30 @@ translation = "ชื่อแพ็ก"
 [messages.packs-packs]
 source = "Packs"
 translation = "แพ็ก"
+
+[messages.packs-paused-cache]
+source = "Imports are paused: Hoard's cache reached its limit"
+translation = "การนำเข้าหยุดชั่วคราว: แคชของ Hoard ถึงขีดจำกัดแล้ว"
+
+[messages.packs-paused-cache-what]
+source = "What was waiting stays queued, and starts again by itself once the cache is back under its limit. If work was stopped partway, raise the limit in Settings → Performance, or make room, then resume."
+translation = "งานที่รออยู่ยังอยู่ในคิว และจะเริ่มใหม่เองเมื่อแคชกลับมาต่ำกว่าขีดจำกัด ถ้ามีงานหยุดกลางคัน ให้เพิ่มขีดจำกัดใน การตั้งค่า → ประสิทธิภาพ หรือเพิ่มพื้นที่ว่าง แล้วทำต่อ"
+
+[messages.packs-paused-disk]
+source = "Imports are paused: the disk is full"
+translation = "หยุดการนำเข้าชั่วคราว: ดิสก์เต็ม"
+
+[messages.packs-paused-memory]
+source = "Imports are paused: the server ran out of memory"
+translation = "หยุดการนำเข้าชั่วคราว: หน่วยความจำของเซิร์ฟเวอร์หมด"
+
+[messages.packs-paused-resume]
+source = "Resume"
+translation = "ทำต่อ"
+
+[messages.packs-paused-what]
+source = "What was waiting stays queued and carries on where it left off. Make room, then resume."
+translation = "งานที่รออยู่จะยังอยู่ในคิวและทำต่อจากจุดที่ค้างไว้ ทำให้มีที่ว่างแล้วจึงทำต่อ"
 
 [messages.packs-read-files]
 source = "Read the pack's files again"
@@ -10915,6 +10983,26 @@ translation = "ใช้ Blender ที่ติดตั้งไว้ หร�
 source = "Converts .blend and .abc models to glTF in the background, so they get thumbnails and a 3D preview. Packs added while it was off are converted once it’s ready."
 translation = "แปลงโมเดล .blend และ .abc เป็น glTF ในเบื้องหลัง เพื่อให้มีภาพย่อและตัวอย่าง 3 มิติ แพ็กที่เพิ่มขณะที่ปิดอยู่จะถูกแปลงเมื่อพร้อม"
 
+[messages.settings-cache-full]
+source = "The cache is at its limit, so background work is waiting. Raise the limit, or make room."
+translation = "แคชถึงขีดจำกัดแล้ว งานเบื้องหลังจึงรออยู่ เพิ่มขีดจำกัด หรือเพิ่มพื้นที่ว่าง"
+
+[messages.settings-cache-limit]
+source = "Cache limit"
+translation = "ขีดจำกัดแคช"
+
+[messages.settings-cache-limit-now]
+source = "{ $used } used now ({ $pct }%): Unreal Editor { $unreal }, work under way { $work }, previews { $previews }, tools and models { $tools }"
+translation = "ตอนนี้ใช้ไป { $used } ({ $pct }%): Unreal Editor { $unreal }, งานที่กำลังทำ { $work }, ตัวอย่าง { $previews }, เครื่องมือและโมเดล { $tools }"
+
+[messages.settings-cache-limit-unit]
+source = "at most, Unreal Editor included"
+translation = "สูงสุด รวม Unreal Editor"
+
+[messages.settings-cache-limit-what]
+source = "The cache is everything Hoard keeps besides your library and its database: thumbnails and previews, imports being unpacked, conversions' scratch, and the programs and models it downloads, Unreal Editor included. At the limit, new work waits, and work under way stops and goes back in the queue. Work also stops when a disk Hoard writes to is nearly full."
+translation = "แคชคือทุกอย่างที่ Hoard เก็บไว้นอกเหนือจากคลังของคุณและฐานข้อมูลของคลัง ได้แก่ ภาพย่อและตัวอย่าง การนำเข้าที่กำลังแตกไฟล์ พื้นที่ทำงานของการแปลงไฟล์ และโปรแกรมกับโมเดลที่ดาวน์โหลดมา รวม Unreal Editor เมื่อถึงขีดจำกัด งานใหม่จะรอ ส่วนงานที่กำลังทำจะหยุดและกลับเข้าคิว งานจะหยุดด้วยเมื่อดิสก์ที่ Hoard เขียนข้อมูลใกล้เต็ม"
+
 [messages.settings-chatgpt-account]
 source = "Account"
 translation = "บัญชี"
@@ -12326,6 +12414,14 @@ translation = "แพ็กเกจ Unreal: กลับเป็นค่า�
 [messages.settings-unreal-what]
 source = "What to do with .uasset files."
 translation = "สิ่งที่จะทำกับไฟล์ .uasset"
+
+[messages.settings-unreal-workers]
+source = "Unreal conversions"
+translation = "การแปลง Unreal"
+
+[messages.settings-unreal-workers-unit]
+source = "at once, out of the workers (each takes far more memory and disk)"
+translation = "พร้อมกัน นับรวมในตัวทำงาน (แต่ละงานใช้หน่วยความจำและดิสก์มากกว่ามาก)"
 
 [messages.settings-update-check]
 source = "Check GitHub once a day for a new release"

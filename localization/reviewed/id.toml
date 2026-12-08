@@ -2988,6 +2988,18 @@ translation = "Lihat apa lagi yang ada di { $folder }"
 source = "Pause"
 translation = "Jeda"
 
+[messages.asset-piece-after]
+source = "on { $date }. The file stays as it is, with its other pieces."
+translation = "pada { $date }. Berkas itu tetap seperti semula, beserta bagian lainnya."
+
+[messages.asset-piece-before]
+source = "Hoard cut it out of"
+translation = "Hoard memotongnya dari"
+
+[messages.asset-piece-heading]
+source = "One piece of a file"
+translation = "Satu bagian dari sebuah berkas"
+
 [messages.asset-play]
 source = "Play"
 translation = "Putar"
@@ -4185,6 +4197,10 @@ translation = "blob { $hash } tidak ditemukan"
 source = "a search by look can't be edited all at once: select the assets instead"
 translation = "pencarian berdasarkan tampilan tidak bisa diedit sekaligus: pilih asetnya saja"
 
+[messages.error-cache-limit]
+source = "Cache limit: at least { $min }"
+translation = "Batas cache: minimal { $min }"
+
 [messages.error-cant-create]
 source = "can't create { $path }"
 translation = "tidak dapat membuat { $path }"
@@ -5117,6 +5133,14 @@ translation = "berkas hasil konversi sama dengan berkas yang sudah ada di paket;
 source = "ext must be a short file extension"
 translation = "ext harus ekstensi berkas yang pendek"
 
+[messages.error-resume-cache-full]
+source = "Hoard's cache is still at its limit: { $used } of { $limit }. Raise the limit in Settings → Performance, or make room, then resume."
+translation = "Cache Hoard masih di batasnya: { $used } dari { $limit }. Naikkan batasnya di Pengaturan → Performa, atau kosongkan ruang, lalu lanjutkan."
+
+[messages.error-resume-low-disk]
+source = "Only { $free } is free. Make at least { $need } of room, then resume."
+translation = "Hanya tersisa { $free }. Kosongkan setidaknya { $need }, lalu lanjutkan."
+
 [messages.error-role]
 source = "A role is view, edit or admin"
 translation = "Peran berupa view, edit atau admin"
@@ -5360,6 +5384,10 @@ translation = "jenis aset { $kind } tidak dikenal"
 [messages.error-unreal-image]
 source = "Enter an Unreal 5 version, an Epic dev/dev-slim version tag, or an Epic SHA-256 image reference."
 translation = "Masukkan versi Unreal 5, tag versi Epic dev/dev-slim, atau referensi image SHA-256 Epic."
+
+[messages.error-unreal-workers]
+source = "Unreal conversions at once: between 1 and { $max }"
+translation = "Konversi Unreal sekaligus: antara 1 dan { $max }"
 
 [messages.error-update-hook-address]
 source = "The address to call for updates should start with http:// or https://"
@@ -7792,21 +7820,17 @@ translation = "Kulit"
 source = "Metal"
 translation = "Logam"
 
+[messages.measured-material-organic]
+source = "Organic matter"
+translation = "Bahan organik"
+
 [messages.measured-material-paper]
 source = "Paper"
 translation = "Kertas"
 
-[messages.measured-material-plant]
-source = "Plants"
-translation = "Tanaman"
-
 [messages.measured-material-plastic]
 source = "Plastic"
 translation = "Plastik"
-
-[messages.measured-material-produce]
-source = "Fruit and vegetables"
-translation = "Buah dan sayur"
 
 [messages.measured-material-rubber]
 source = "Rubber"
@@ -8410,6 +8434,14 @@ translation = """
        *[other] { $count } hal baru di Hoard
     }"""
 
+[messages.news-cache-limit-body]
+source = "Hoard's cache, Unreal Editor included, stays under a limit you set in Performance: 100 GB to start with. At the limit, or when the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Unreal conversions also have their own limit there, one at a time to start with."
+translation = "Cache Hoard, termasuk Unreal Editor, tetap di bawah batas yang Anda atur di Performa: 100 GB sebagai awal. Di batas itu, atau saat disk atau memori habis, Hoard berhenti memulai pekerjaan baru dan menyimpan semuanya di antrean, alih-alih menggagalkan paket demi paket. Konversi Unreal juga punya batasnya sendiri di sana, satu per satu sebagai awal."
+
+[messages.news-cache-limit-title]
+source = "A limit on Hoard's cache"
+translation = "Batas untuk cache Hoard"
+
 [messages.news-close]
 source = "Close"
 translation = "Tutup"
@@ -8584,6 +8616,14 @@ translation = "Paket yang disertai pratinjau atau tangkapan layar memakainya seb
 [messages.news-pack-covers-title]
 source = "Packs show their own pictures"
 translation = "Paket menampilkan gambarnya sendiri"
+
+[messages.news-pieces-body]
+source = "A model file of separate named pieces, such as a kit of props, now shows each piece as a model of its own: found, drawn, measured and downloaded alone, and cut again whenever the file changes."
+translation = "File model berisi bagian-bagian terpisah yang bernama, seperti kit properti, kini menampilkan setiap bagian sebagai model tersendiri: ditemukan, digambar, diukur, dan diunduh sendiri, serta dipotong ulang setiap kali file berubah."
+
+[messages.news-pieces-title]
+source = "Each piece of a kit is a model of its own"
+translation = "Setiap bagian kit menjadi model tersendiri"
 
 [messages.news-pip]
 source = """
@@ -8932,6 +8972,10 @@ translation = "Isinya"
 source = "About this pack"
 translation = "Tentang paket ini"
 
+[messages.packs-about-named]
+source = "About { $name }"
+translation = "Tentang { $name }"
+
 [messages.packs-added]
 source = "Added { $date }"
 translation = "Ditambahkan { $date }"
@@ -9210,6 +9254,30 @@ translation = "Nama paket"
 [messages.packs-packs]
 source = "Packs"
 translation = "Paket"
+
+[messages.packs-paused-cache]
+source = "Imports are paused: Hoard's cache reached its limit"
+translation = "Impor dijeda: cache Hoard sudah mencapai batasnya"
+
+[messages.packs-paused-cache-what]
+source = "What was waiting stays queued, and starts again by itself once the cache is back under its limit. If work was stopped partway, raise the limit in Settings → Performance, or make room, then resume."
+translation = "Yang sedang menunggu tetap di antrean, dan mulai lagi dengan sendirinya begitu cache kembali di bawah batasnya. Jika ada pekerjaan yang berhenti di tengah jalan, naikkan batasnya di Pengaturan → Performa, atau kosongkan ruang, lalu lanjutkan."
+
+[messages.packs-paused-disk]
+source = "Imports are paused: the disk is full"
+translation = "Impor dijeda: disk penuh"
+
+[messages.packs-paused-memory]
+source = "Imports are paused: the server ran out of memory"
+translation = "Impor dijeda: memori server habis"
+
+[messages.packs-paused-resume]
+source = "Resume"
+translation = "Lanjutkan"
+
+[messages.packs-paused-what]
+source = "What was waiting stays queued and carries on where it left off. Make room, then resume."
+translation = "Yang sedang menunggu tetap dalam antrean dan berlanjut dari titik terakhirnya. Kosongkan ruang, lalu lanjutkan."
 
 [messages.packs-read-files]
 source = "Read the pack's files again"
@@ -10956,6 +11024,26 @@ translation = "Memakai Blender yang terpasang, atau mengunduh Blender 4.5 LTS (s
 source = "Converts .blend and .abc models to glTF in the background, so they get thumbnails and a 3D preview. Packs added while it was off are converted once it’s ready."
 translation = "Mengonversi model .blend dan .abc ke glTF di latar belakang, agar mendapat gambar mini dan pratinjau 3D. Paket yang ditambahkan selagi fitur ini mati dikonversi setelah siap."
 
+[messages.settings-cache-full]
+source = "The cache is at its limit, so background work is waiting. Raise the limit, or make room."
+translation = "Cache sudah di batasnya, jadi pekerjaan latar belakang menunggu. Naikkan batasnya, atau kosongkan ruang."
+
+[messages.settings-cache-limit]
+source = "Cache limit"
+translation = "Batas cache"
+
+[messages.settings-cache-limit-now]
+source = "{ $used } used now ({ $pct }%): Unreal Editor { $unreal }, work under way { $work }, previews { $previews }, tools and models { $tools }"
+translation = "{ $used } terpakai sekarang ({ $pct }%): Unreal Editor { $unreal }, pekerjaan berjalan { $work }, pratinjau { $previews }, alat dan model { $tools }"
+
+[messages.settings-cache-limit-unit]
+source = "at most, Unreal Editor included"
+translation = "paling banyak, termasuk Unreal Editor"
+
+[messages.settings-cache-limit-what]
+source = "The cache is everything Hoard keeps besides your library and its database: thumbnails and previews, imports being unpacked, conversions' scratch, and the programs and models it downloads, Unreal Editor included. At the limit, new work waits, and work under way stops and goes back in the queue. Work also stops when a disk Hoard writes to is nearly full."
+translation = "Cache adalah semua yang disimpan Hoard selain pustaka Anda dan basis datanya: thumbnail dan pratinjau, impor yang sedang dibongkar, ruang kerja konversi, serta program dan model yang diunduhnya, termasuk Unreal Editor. Di batas itu, pekerjaan baru menunggu, dan pekerjaan yang sedang berjalan berhenti lalu kembali ke antrean. Pekerjaan juga berhenti saat disk yang ditulisi Hoard hampir penuh."
+
 [messages.settings-chatgpt-account]
 source = "Account"
 translation = "Akun"
@@ -12367,6 +12455,14 @@ translation = "Paket Unreal: kembali ke bawaan"
 [messages.settings-unreal-what]
 source = "What to do with .uasset files."
 translation = "Apa yang dilakukan dengan berkas .uasset."
+
+[messages.settings-unreal-workers]
+source = "Unreal conversions"
+translation = "Konversi Unreal"
+
+[messages.settings-unreal-workers-unit]
+source = "at once, out of the workers (each takes far more memory and disk)"
+translation = "sekaligus, dari jumlah pekerja (masing-masing memakai jauh lebih banyak memori dan disk)"
 
 [messages.settings-update-check]
 source = "Check GitHub once a day for a new release"

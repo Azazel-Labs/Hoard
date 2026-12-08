@@ -14,6 +14,9 @@
 //! Steam.
 //!
 //! Built without the default `updater` feature, it leaves updating to whatever installed it.
+//!
+//! Built with the `steam` feature it's the app sold on Steam (docs/STEAM.md): Steam starts it, hears of the achievements
+//! it earns, and updates it, so it has no updater of its own.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
@@ -32,6 +35,11 @@ use tauri_plugin_opener::OpenerExt as _;
 #[cfg(feature = "updater")]
 use tauri_plugin_updater::{Update, UpdaterExt as _};
 
+#[cfg(feature = "steam")]
+mod steam;
+#[cfg(all(feature = "steam", feature = "updater"))]
+compile_error!("Steam updates the Steam build: build it with --no-default-features --features steam");
+
 /// The port the app asks for the first time: a server's, so the plugins' default address finds it.
 const FIRST_PORT: u16 = 4627;
 /// How long quitting waits for the server to finish what it's doing.
@@ -45,6 +53,11 @@ const TRAFFIC_LIGHTS: (f64, f64) = (18.0, 24.0);
 /// A log bigger than this starts over when the app does.
 const LOG_LIMIT: u64 = 16 * 1024 * 1024;
 
+/// glibc keeps what a thread freed for that thread, and seldom gives it back: after a big import or a day of
+/// thumbnails, the server held its busiest hour's memory for good. mimalloc returns it.
+#[global_allocator]
+static ALLOCATOR: mimalloc::MiMalloc = mimalloc::MiMalloc;
+
 /// The server's thread, joined when the app quits.
 static SERVER: Mutex<Option<JoinHandle<()>>> = Mutex::new(None);
 /// An update downloaded and waiting for the app to quit.
@@ -52,6 +65,10 @@ static SERVER: Mutex<Option<JoinHandle<()>>> = Mutex::new(None);
 static PENDING: Mutex<Option<(Update, Vec<u8>)>> = Mutex::new(None);
 
 fn main() {
+    #[cfg(feature = "steam")]
+    if steam::restart_through_steam() {
+        return;
+    }
     let app = tauri::Builder::default()
         .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| show(app)))
         .plugin(tauri_plugin_opener::init());
@@ -126,6 +143,8 @@ fn start(app: &AppHandle) -> Result<()> {
     let server = std::thread::Builder::new().name("hoardd".into()).spawn({
         let window = window.clone();
         let cfg = hoardd::Config::desktop(data, cache, web, listen);
+        #[cfg(feature = "steam")]
+        let cfg = cfg.on_steam(steam::start());
         move || serve(cfg, &window)
     })?;
     *SERVER.lock().unwrap_or_else(PoisonError::into_inner) = Some(server);

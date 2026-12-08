@@ -16,6 +16,9 @@ use crate::i18n::tr;
 
 /// Most background workers the Settings dialog can ask for .
 pub(crate) const MAX_WORKERS: usize = 16;
+/// Unreal conversions at once unless Settings says otherwise: one, since a single big pack can take gigabytes of
+/// memory and scratch space.
+pub(crate) const DEFAULT_UNREAL_WORKERS: usize = 1;
 
 /// How much space converted downloads (a texture as PNG, a model as FBX) may take before the least recently used go.
 pub(crate) const DEFAULT_CONVERSION_CACHE_MB: u64 = 10 << 10;
@@ -152,6 +155,10 @@ pub(crate) struct Saved {
     pub(crate) retired_max_files: (),
     #[serde(skip_serializing_if = "Option::is_none")]
     pub(crate) workers: Option<usize>,
+    /// How many of the workers may convert Unreal packages at once. Reading a big Unreal pack takes far more memory
+    /// and disk than unzipping one, so it has its own, smaller limit.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub(crate) unreal_workers: Option<usize>,
     /// Let people who aren't signed in look around (search, preview, download). Changes still need an account.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub(crate) guest_browsing: Option<bool>,
@@ -192,6 +199,10 @@ pub(crate) struct Saved {
     pub(crate) motion_fps: Option<u32>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub(crate) conversion_cache_mb: Option<u64>,
+    /// The most room Hoard's cache may take, in MiB: thumbnails, scratch, imports being unpacked, and the programs it
+    /// downloads, Unreal Editor included (see `room`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub(crate) cache_limit_mb: Option<u64>,
     /// Back the database up on a schedule, as `hoard-auto-<time>.db` in the backups folder.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub(crate) backup_every: Option<BackupEvery>,
@@ -271,6 +282,8 @@ pub(crate) struct Effective {
     pub(crate) max_upload_mb: u64,
     pub(crate) max_expand_mb: u64,
     pub(crate) workers: usize,
+    /// Unreal conversions at once, out of [`Self::workers`].
+    pub(crate) unreal_workers: usize,
     pub(crate) guest_browsing: bool,
     pub(crate) store_lookup: bool,
     pub(crate) clip: bool,
@@ -282,6 +295,7 @@ pub(crate) struct Effective {
     pub(crate) thumb_quality: ThumbQuality,
     pub(crate) thumb_size: u32,
     pub(crate) conversion_cache_mb: u64,
+    pub(crate) cache_limit_mb: u64,
     pub(crate) backup_every: BackupEvery,
     pub(crate) backup_keep: u32,
     pub(crate) backup_copy_to: Option<PathBuf>,
@@ -364,6 +378,7 @@ impl Saved {
             max_upload_mb: self.max_upload_mb.unwrap_or(cfg.max_upload_mb),
             max_expand_mb: self.max_expand_mb.unwrap_or(cfg.max_expand_mb),
             workers: self.workers.unwrap_or(cfg.workers).clamp(1, MAX_WORKERS),
+            unreal_workers: self.unreal_workers.unwrap_or(DEFAULT_UNREAL_WORKERS).clamp(1, MAX_WORKERS),
             guest_browsing: self.guest_browsing.unwrap_or(false),
             store_lookup: self.store_lookup.unwrap_or(true),
             clip: self.clip.unwrap_or(false),
@@ -389,6 +404,7 @@ impl Saved {
             thumb_quality: self.thumb_quality.unwrap_or_default(),
             thumb_size: self.thumb_size.filter(|n| THUMB_SIZES.contains(n)).unwrap_or(DEFAULT_THUMB_SIZE),
             conversion_cache_mb: self.conversion_cache_mb.unwrap_or(DEFAULT_CONVERSION_CACHE_MB),
+            cache_limit_mb: self.cache_limit_mb.unwrap_or(crate::room::DEFAULT_LIMIT_MB).max(crate::room::MIN_LIMIT_MB),
             backup_every: self.backup_every.unwrap_or_default(),
             backup_keep: self.backup_keep.unwrap_or(DEFAULT_BACKUP_KEEP).clamp(1, MAX_BACKUP_KEEP),
             backup_copy_to: self.backup_copy_to.as_deref().and_then(non_empty).map(PathBuf::from),
@@ -468,11 +484,20 @@ impl Saved {
         if self.workers.is_some_and(|n| !(1..=MAX_WORKERS).contains(&n)) {
             return Err(tr!("error-workers", max = MAX_WORKERS));
         }
+        if self.unreal_workers.is_some_and(|n| !(1..=MAX_WORKERS).contains(&n)) {
+            return Err(tr!("error-unreal-workers", max = MAX_WORKERS));
+        }
         if self.llm_batch.is_some_and(|n| !(1..=200).contains(&n)) {
             return Err(tr!("error-ai-batch"));
         }
         if self.conversion_cache_mb.is_some_and(|n| n < 100) {
             return Err(tr!("error-conversion-cache"));
+        }
+        if self.cache_limit_mb.is_some_and(|n| n < crate::room::MIN_LIMIT_MB) {
+            return Err(tr!(
+                "error-cache-limit",
+                min = crate::maintenance::human_bytes(crate::room::MIN_LIMIT_MB << 20)
+            ));
         }
         if self.motion_fps.is_some_and(|f| !MOTION_FPS.contains(&f)) {
             return Err(tr!("error-motion-fps"));

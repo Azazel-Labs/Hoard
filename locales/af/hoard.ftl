@@ -261,8 +261,13 @@ error-no-soundfont = Daar is geen SoundFont by { $path } op die bediener nie
 error-no-soundfont-desktop = Daar is geen SoundFont by { $path } nie
 error-soundfont-bad = { $name } is nie ’n SoundFont waarmee MIDI kan speel nie: { $reason }
 error-workers = Agtergrondwerkers: tussen 1 en { $max }
+error-unreal-workers = Unreal-omskakelings gelyktydig: tussen 1 en { $max }
+# Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
+error-resume-low-disk = Net { $free } is vry. Maak minstens { $need } plek, en hervat dan.
+error-resume-cache-full = Hoard se kas is steeds by sy limiet: { $used } van { $limit }. Verhoog die limiet in Instellings → Werkverrigting, of maak plek, en hervat dan.
 error-ai-batch = Bates per KI-versoek: tussen 1 en 200
 error-conversion-cache = Omgeskakelde aflaaie: minstens 100 MB
+error-cache-limit = Kaslimiet: minstens { $min }
 error-motion-fps = bewegende duimnaels speel teen 12, 24 of 30 rame per sekonde
 error-thumb-size = duimnaels is 128 of 256 pixels breed
 error-backup-keep = Geskeduleerde rugsteun: hou 1 tot { $max }
@@ -1536,6 +1541,16 @@ packs-download = Laai pak af (.zip)
 packs-store-details = Winkelbesonderhede
 packs-more-named = Meer aksies vir { $name }
 packs-more = Meer
+# The small button on a pack's card that opens its details beside the cards. $name is the pack's name.
+packs-about-named = Oor { $name }
+# A notice above the packs when background work stopped because the server's disk filled up.
+packs-paused-disk = Invoere is onderbreek: die skyf is vol
+# The same notice when the server ran out of memory.
+packs-paused-memory = Invoere is onderbreek: die bediener se geheue is op
+packs-paused-cache = Invoere is onderbreek: Hoard se kas het sy limiet bereik
+packs-paused-cache-what = Wat gewag het, bly in die tou en begin vanself weer sodra die kas weer onder sy limiet is. As werk halfpad gestop is, verhoog die limiet in Instellings → Werkverrigting, of maak plek, en hervat dan.
+packs-paused-what = Wat gewag het, bly in die tou en gaan voort waar dit opgehou het. Maak plek, en hervat dan.
+packs-paused-resume = Hervat
 packs-rename-more = Hernoem…
 packs-retag-rules = Laat vanlyn etiketteerder weer loop
 packs-retag-llm = Laat LLM-etiketteerder weer loop
@@ -1895,8 +1910,7 @@ measured-material-stone = Klip
 measured-material-concrete = Beton
 measured-material-fabric = Stof
 measured-material-paper = Papier
-measured-material-plant = Plante
-measured-material-produce = Vrugte en groente
+measured-material-organic = Organiese materiaal
 measured-material-rubber = Rubber
 measured-material-leather = Leer
 measured-weight-after-views = Word uitgewerk sodra die gemete aansigte geteken is
@@ -2043,6 +2057,9 @@ asset-near-copies-note = Dieselfde ding in ’n ander grootte, monstertempo of f
 asset-near-copies-best = Dieselfde ding in ’n ander grootte, monstertempo of formaat. Hierdie een is die beste kopie.
 asset-near-best = beste
 asset-unreal-converted = Uit Unreal omgeskakel
+asset-piece-heading = Een stuk van ’n lêer
+asset-piece-before = Hoard het dit uitgesny uit
+asset-piece-after = op { $date }. Die lêer bly soos dit is, met sy ander stukke.
 asset-rule-converted = Deur 'n reël omgeskakel
 # Followed by the original file's name: "A conversion rule made this GLB on 3 May 2026 from tree.obj".
 asset-rule-was = 'n Omskakelreël het hierdie { $format } op { $date } gemaak uit
@@ -2985,6 +3002,8 @@ experiment-far-copies = Ver kopieë in die maasverkenner
 experiment-far-copies-what = Gedetailleerde modelle kom as eenvoudiger kopieë wat die bediener dadelik maak, sodat meer van ’n soektog gouer wys. As jy een kies, laai dit volledig as dit klein genoeg is; ’n groter een het ’n knoppie daarvoor.
 experiment-tile-spin = Draai teëls onder die wyser
 experiment-tile-spin-what = Laat die wyser ’n oomblik op ’n model of materiaal se teël rus en skuif dit dan oor: die model of bol draai saam.
+news-cache-limit-title = 'n Limiet op Hoard se kas
+news-cache-limit-body = Hoard se kas, Unreal Editor ingesluit, bly onder 'n limiet wat jy in Werkverrigting stel: 100 GB om mee te begin. By die limiet, of wanneer die skyf of geheue opraak, begin Hoard geen nuwe werk nie en hou alles in die tou, in plaas daarvan om pak na pak te laat misluk. Unreal-omskakelings het ook hul eie limiet daar, een op 'n slag om mee te begin.
 news-songs-title = Liedjies in verskeie dele
 news-songs-body = Musiek wat as 'n intro, 'n lus, 'n instrumentale weergawe of aparte lae kom, wys as een liedjie. Speel die afdelings sonder gapings, hou die lus aan die gang en wissel midde-in die liedjie van weergawe. Maak 'n verkeerde een reg in sy besonderhede, of kies klanke en groepeer hulle self.
 news-unreal-materials-title = Unreal-modelle in hul eie materiale
@@ -3423,6 +3442,8 @@ settings-limits = Werk en limiete
 settings-limits-what = Elkeen stoor wanneer jy die veld verlaat of Enter druk. Groottes neem eenhede: 100 GB, 512 MB, 1,5 TB; 'n gewone getal is GB.
 settings-workers = Agtergrondwerkers
 settings-workers-unit = take gelyktydig (invoer, etikettering, omskakelings)
+settings-unreal-workers = Unreal-omskakelings
+settings-unreal-workers-unit = gelyktydig, uit die werkers (elkeen gebruik baie meer geheue en skyfspasie)
 settings-max-upload = Grootste oplaai
 settings-max-upload-unit = per lêer
 settings-max-expand = Grootste pak
@@ -3430,6 +3451,11 @@ settings-max-expand-unit = sodra uitgepak
 settings-conversion-cache = Omgeskakelde aflaaie
 settings-conversion-cache-unit-now = hoogstens gehou, nou { $size }; die minste onlangs gebruikte gaan eerste
 settings-conversion-cache-unit = hoogstens gehou; die minste onlangs gebruikte gaan eerste
+settings-cache-limit = Kaslimiet
+settings-cache-limit-unit = hoogstens, Unreal Editor ingesluit
+settings-cache-limit-what = Die kas is alles wat Hoard hou behalwe jou biblioteek en sy databasis: duimnaels en voorskoue, invoere wat uitgepak word, omskakelings se kladruimte, en die programme en modelle wat dit aflaai, Unreal Editor ingesluit. By die limiet wag nuwe werk, en werk wat aan die gang is, stop en gaan terug in die tou. Werk stop ook wanneer 'n skyf waarop Hoard skryf amper vol is.
+settings-cache-limit-now = { $used } nou gebruik ({ $pct }%): Unreal Editor { $unreal }, werk aan die gang { $work }, voorskoue { $previews }, gereedskap en modelle { $tools }
+settings-cache-full = Die kas is by sy limiet, so agtergrondwerk wag. Verhoog die limiet, of maak plek.
 
 ## SettingsPage.vue: Instandhouding
 
@@ -4257,3 +4283,5 @@ news-placement-title = Waarop ’n model staan, en wat daarop staan
 news-placement-body = Hoard werk ’n model se voetspoor uit en die plat plekke wat kleiner goed kan hou (hul hoogte, bruikbare grootte en die ruimte bo) vir agente wat tonele uitlê, oor MCP met get_placement en op ’n model se blad onder Plasing. Agente korrigeer dit, en skryf neer hoeveel ruimte ’n model nodig het, as waarnemings.
 news-download-fold-title = Die aflaaiknoppies kom laaste en vou weg
 news-download-fold-body = In ’n bate se besonderhede staan die aflaaiknoppies nou aan die einde van die lys, ná alles anders, en vou tot by hul opskrif toe. Hierdie blaaier onthou of jy hulle toegevou gelaat het.
+news-pieces-title = Elke stuk van ’n stel is ’n model op sy eie
+news-pieces-body = ’n Modellêer van aparte, benoemde stukke, soos ’n stel rekwisiete, wys nou elke stuk as ’n model op sy eie: alleen gevind, geteken, gemeet en afgelaai, en weer uitgesny wanneer die lêer verander.

@@ -3143,6 +3143,18 @@ translation = "Co dalšího je ve složce { $folder }"
 source = "Pause"
 translation = "Pozastavit"
 
+[messages.asset-piece-after]
+source = "on { $date }. The file stays as it is, with its other pieces."
+translation = "dne { $date }. Soubor zůstává, jak je, i s ostatními díly."
+
+[messages.asset-piece-before]
+source = "Hoard cut it out of"
+translation = "Hoard ho vyřízl ze souboru"
+
+[messages.asset-piece-heading]
+source = "One piece of a file"
+translation = "Jeden díl souboru"
+
 [messages.asset-play]
 source = "Play"
 translation = "Přehrát"
@@ -4370,6 +4382,10 @@ translation = "blob { $hash } nebyl nalezen"
 source = "a search by look can't be edited all at once: select the assets instead"
 translation = "hledání podle vzhledu nelze upravit najednou: vyberte assety ručně"
 
+[messages.error-cache-limit]
+source = "Cache limit: at least { $min }"
+translation = "Limit mezipaměti: alespoň { $min }"
+
 [messages.error-cant-create]
 source = "can't create { $path }"
 translation = "nelze vytvořit { $path }"
@@ -5307,6 +5323,14 @@ translation = "převedený soubor je stejný jako jiný, který už v balíčku 
 source = "ext must be a short file extension"
 translation = "ext musí být krátká přípona souboru"
 
+[messages.error-resume-cache-full]
+source = "Hoard's cache is still at its limit: { $used } of { $limit }. Raise the limit in Settings → Performance, or make room, then resume."
+translation = "Mezipaměť Hoardu je stále na svém limitu: { $used } z { $limit }. Zvyšte limit v Nastavení → Výkon nebo uvolněte místo a pak pokračujte."
+
+[messages.error-resume-low-disk]
+source = "Only { $free } is free. Make at least { $need } of room, then resume."
+translation = "Volné je jen { $free }. Uvolněte alespoň { $need } místa a pak pokračujte."
+
 [messages.error-role]
 source = "A role is view, edit or admin"
 translation = "Role je view, edit nebo admin"
@@ -5550,6 +5574,10 @@ translation = "neznámý druh assetu { $kind }"
 [messages.error-unreal-image]
 source = "Enter an Unreal 5 version, an Epic dev/dev-slim version tag, or an Epic SHA-256 image reference."
 translation = "Zadejte verzi Unreal 5, značku verze Epic dev/dev-slim nebo odkaz na obraz Epic se SHA-256."
+
+[messages.error-unreal-workers]
+source = "Unreal conversions at once: between 1 and { $max }"
+translation = "Převody z Unrealu najednou: 1 až { $max }"
 
 [messages.error-update-hook-address]
 source = "The address to call for updates should start with http:// or https://"
@@ -8061,21 +8089,17 @@ translation = "Kůže"
 source = "Metal"
 translation = "Kov"
 
+[messages.measured-material-organic]
+source = "Organic matter"
+translation = "Organický materiál"
+
 [messages.measured-material-paper]
 source = "Paper"
 translation = "Papír"
 
-[messages.measured-material-plant]
-source = "Plants"
-translation = "Rostliny"
-
 [messages.measured-material-plastic]
 source = "Plastic"
 translation = "Plast"
-
-[messages.measured-material-produce]
-source = "Fruit and vegetables"
-translation = "Ovoce a zelenina"
 
 [messages.measured-material-rubber]
 source = "Rubber"
@@ -8723,6 +8747,14 @@ translation = """
        *[other] { $count } novinek v Hoardu
     }"""
 
+[messages.news-cache-limit-body]
+source = "Hoard's cache, Unreal Editor included, stays under a limit you set in Performance: 100 GB to start with. At the limit, or when the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Unreal conversions also have their own limit there, one at a time to start with."
+translation = "Mezipaměť Hoardu včetně Unreal Editoru zůstává pod limitem, který nastavíte v sekci Výkon: na začátek 100 GB. Na limitu, nebo když dojde disk či paměť, Hoard přestane spouštět novou práci a vše nechá ve frontě, místo aby selhal balíček za balíčkem. Převody z Unrealu tam mají i vlastní limit, na začátek jeden po druhém."
+
+[messages.news-cache-limit-title]
+source = "A limit on Hoard's cache"
+translation = "Limit mezipaměti Hoardu"
+
 [messages.news-close]
 source = "Close"
 translation = "Zavřít"
@@ -8900,6 +8932,14 @@ translation = "Balíček, který obsahuje náhledy nebo snímky obrazovky, je po
 [messages.news-pack-covers-title]
 source = "Packs show their own pictures"
 translation = "Balíčky ukazují vlastní obrázky"
+
+[messages.news-pieces-body]
+source = "A model file of separate named pieces, such as a kit of props, now shows each piece as a model of its own: found, drawn, measured and downloaded alone, and cut again whenever the file changes."
+translation = "Soubor modelu ze samostatných pojmenovaných dílů, například sada rekvizit, teď ukazuje každý díl jako samostatný model: najdete ho, vykreslíte, změříte a stáhnete zvlášť a znovu se vyřízne, kdykoli se soubor změní."
+
+[messages.news-pieces-title]
+source = "Each piece of a kit is a model of its own"
+translation = "Každý díl sady je samostatný model"
 
 [messages.news-pip]
 source = """
@@ -9253,6 +9293,10 @@ translation = "Co obsahuje"
 source = "About this pack"
 translation = "O tomto balíčku"
 
+[messages.packs-about-named]
+source = "About { $name }"
+translation = "Informace o balíčku { $name }"
+
 [messages.packs-added]
 source = "Added { $date }"
 translation = "Přidáno { $date }"
@@ -9554,6 +9598,30 @@ translation = "Název balíčku"
 [messages.packs-packs]
 source = "Packs"
 translation = "Balíčky"
+
+[messages.packs-paused-cache]
+source = "Imports are paused: Hoard's cache reached its limit"
+translation = "Importy jsou pozastavené: mezipaměť Hoardu dosáhla svého limitu"
+
+[messages.packs-paused-cache-what]
+source = "What was waiting stays queued, and starts again by itself once the cache is back under its limit. If work was stopped partway, raise the limit in Settings → Performance, or make room, then resume."
+translation = "Co čekalo, zůstává ve frontě a samo se znovu spustí, jakmile bude mezipaměť zase pod limitem. Pokud se práce zastavila v půlce, zvyšte limit v Nastavení → Výkon nebo uvolněte místo a pak pokračujte."
+
+[messages.packs-paused-disk]
+source = "Imports are paused: the disk is full"
+translation = "Importy jsou pozastavené: disk je plný"
+
+[messages.packs-paused-memory]
+source = "Imports are paused: the server ran out of memory"
+translation = "Importy jsou pozastavené: serveru došla paměť"
+
+[messages.packs-paused-resume]
+source = "Resume"
+translation = "Pokračovat"
+
+[messages.packs-paused-what]
+source = "What was waiting stays queued and carries on where it left off. Make room, then resume."
+translation = "Co čekalo, zůstává ve frontě a bude pokračovat tam, kde skončilo. Uvolněte místo a pak pokračujte."
 
 [messages.packs-read-files]
 source = "Read the pack's files again"
@@ -11365,6 +11433,26 @@ translation = "Použije nainstalovaný Blender, nebo stáhne Blender 4.5 LTS (as
 source = "Converts .blend and .abc models to glTF in the background, so they get thumbnails and a 3D preview. Packs added while it was off are converted once it’s ready."
 translation = "Na pozadí převádí modely .blend a .abc do glTF, aby dostaly miniatury a 3D náhled. Balíčky přidané, když byl vypnutý, se převedou, jakmile bude připravený."
 
+[messages.settings-cache-full]
+source = "The cache is at its limit, so background work is waiting. Raise the limit, or make room."
+translation = "Mezipaměť je na svém limitu, takže práce na pozadí čeká. Zvyšte limit nebo uvolněte místo."
+
+[messages.settings-cache-limit]
+source = "Cache limit"
+translation = "Limit mezipaměti"
+
+[messages.settings-cache-limit-now]
+source = "{ $used } used now ({ $pct }%): Unreal Editor { $unreal }, work under way { $work }, previews { $previews }, tools and models { $tools }"
+translation = "Nyní využito { $used } ({ $pct } %): Unreal Editor { $unreal }, rozběhnutá práce { $work }, náhledy { $previews }, nástroje a modely { $tools }"
+
+[messages.settings-cache-limit-unit]
+source = "at most, Unreal Editor included"
+translation = "nejvýše, včetně Unreal Editoru"
+
+[messages.settings-cache-limit-what]
+source = "The cache is everything Hoard keeps besides your library and its database: thumbnails and previews, imports being unpacked, conversions' scratch, and the programs and models it downloads, Unreal Editor included. At the limit, new work waits, and work under way stops and goes back in the queue. Work also stops when a disk Hoard writes to is nearly full."
+translation = "Mezipaměť je vše, co Hoard uchovává kromě vaší knihovny a její databáze: náhledy, importy, které se rozbalují, pracovní prostor převodů a programy a modely, které stahuje, včetně Unreal Editoru. Na limitu nová práce čeká a rozběhnutá práce se zastaví a vrátí do fronty. Práce se zastaví také tehdy, když je disk, na který Hoard zapisuje, téměř plný."
+
 [messages.settings-chatgpt-account]
 source = "Account"
 translation = "Účet"
@@ -12816,6 +12904,14 @@ translation = "Soubory Unrealu: zpět na výchozí"
 [messages.settings-unreal-what]
 source = "What to do with .uasset files."
 translation = "Co dělat se soubory .uasset."
+
+[messages.settings-unreal-workers]
+source = "Unreal conversions"
+translation = "Převody z Unrealu"
+
+[messages.settings-unreal-workers-unit]
+source = "at once, out of the workers (each takes far more memory and disk)"
+translation = "najednou, z úloh na pozadí (každý zabere mnohem víc paměti i místa na disku)"
 
 [messages.settings-update-check]
 source = "Check GitHub once a day for a new release"

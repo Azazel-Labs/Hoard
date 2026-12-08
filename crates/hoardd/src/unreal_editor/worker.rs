@@ -61,7 +61,9 @@ async fn work(state: &crate::AppState, tool: Tool, generation: u64) -> Result<()
     let client = hoard::Client::new(&base, Some(key))?;
     std::fs::create_dir_all(state.cfg.tools_dir())?;
     let scratch = tempfile::Builder::new().prefix("unreal-worker-").tempdir_in(state.cfg.tools_dir())?;
-    let args = hoard::unreal_worker::WorkerArgs::managed(tool.path, tool.project, scratch.path().to_owned());
+    // The export stops between steps, and its editor is stopped, when the cache reaches its limit (see `room`).
+    let args = hoard::unreal_worker::WorkerArgs::managed(tool.path, tool.project, scratch.path().to_owned())
+        .with_room(crate::room::check);
     let stopped = async {
         while SLOT.current(generation) {
             tokio::time::sleep(Duration::from_millis(200)).await;
@@ -70,7 +72,9 @@ async fn work(state: &crate::AppState, tool: Tool, generation: u64) -> Result<()
     let export = async {
         while SLOT.current(generation) {
             let left = waiting(state).await?;
-            if left > 0 {
+            // Out of disk or memory, or with the cache at its limit, the editor waits with everything else (see `pause`).
+            crate::pause::look_at_disk();
+            if left > 0 && !crate::pause::is_paused() {
                 let activity =
                     crate::activity::start("unreal", format!("Exporting with Unreal Editor {}", tool.version), None);
                 let exported = tokio::select! {
@@ -78,9 +82,15 @@ async fn work(state: &crate::AppState, tool: Tool, generation: u64) -> Result<()
                     never = show_progress(state, Tally { done: 0, left }) => match never {},
                 };
                 if let Err(error) = exported {
-                    tracing::warn!(server_issue = true, %error, "Unreal exports will retry");
+                    // An editor that ran out of room waits for it with everything else; it isn't the pack's fault.
+                    if let Some(short) = crate::pause::ran_out(&error) {
+                        crate::pause::pause(short, format!("{error:#}"));
+                    }
+                    tracing::warn!(server_issue = true, error = %format!("{error:#}"), "Unreal exports will retry");
                 }
                 drop(activity);
+                // Its throwaway project is gone: the room it took counts again at once.
+                crate::room::measure_soon();
             }
             tokio::time::sleep(Duration::from_secs(60)).await;
         }

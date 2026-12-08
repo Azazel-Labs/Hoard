@@ -332,6 +332,8 @@ export const api = {
   stopActivity: (path: string) => request<void>(path, { method: 'POST' }),
   /** Stop every job of a kind, waiting or running. */
   stopJobs: (kind: string) => post<{ stopped: number }>('/api/admin/jobs/stop', { kind }),
+  /** Hand out background work again after it paused because the disk or memory ran out. */
+  resumeJobs: () => request<void>('/api/admin/jobs/resume', { method: 'POST' }),
   settings: () => request<Settings>('/api/admin/settings'),
   profile: (after: number) => request<Profile>(`/api/admin/profile?after=${after}`),
   /** What an issue on GitHub needs for a problem to be looked into, with nothing private in it. */

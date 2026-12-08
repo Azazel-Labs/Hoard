@@ -261,8 +261,13 @@ error-no-soundfont = Nu există niciun SoundFont la { $path } pe server
 error-no-soundfont-desktop = Nu există niciun SoundFont la { $path }
 error-soundfont-bad = { $name } nu e un SoundFont cu care MIDI poate cânta: { $reason }
 error-workers = Procese de fundal: între 1 și { $max }
+error-unreal-workers = Conversii Unreal simultane: între 1 și { $max }
+# Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
+error-resume-low-disk = Sunt libere doar { $free }. Eliberați cel puțin { $need } de spațiu, apoi reluați.
+error-resume-cache-full = Memoria cache a lui Hoard este încă la limită: { $used } din { $limit }. Mărește limita în Setări → Performanță sau fă loc, apoi reia.
 error-ai-batch = Resurse per cerere AI: între 1 și 200
 error-conversion-cache = Descărcări convertite: cel puțin 100 MB
+error-cache-limit = Limita memoriei cache: cel puțin { $min }
 error-motion-fps = miniaturile animate rulează la 12, 24 sau 30 de cadre pe secundă
 error-thumb-size = miniaturile au 128 sau 256 de pixeli lățime
 error-backup-keep = Copii de rezervă programate: păstrează între 1 și { $max }
@@ -1647,6 +1652,16 @@ packs-download = Descărcați pachetul (.zip)
 packs-store-details = Detalii de magazin
 packs-more-named = Mai multe acțiuni pentru { $name }
 packs-more = Mai multe
+# The small button on a pack's card that opens its details beside the cards. $name is the pack's name.
+packs-about-named = Despre { $name }
+# A notice above the packs when background work stopped because the server's disk filled up.
+packs-paused-disk = Importurile sunt în pauză: discul este plin
+# The same notice when the server ran out of memory.
+packs-paused-memory = Importurile sunt în pauză: serverul a rămas fără memorie
+packs-paused-cache = Importurile sunt în pauză: memoria cache a lui Hoard a atins limita
+packs-paused-cache-what = Ce aștepta rămâne în coadă și pornește din nou singur când memoria cache revine sub limită. Dacă o lucrare s-a oprit la jumătate, mărește limita în Setări → Performanță sau fă loc, apoi reia.
+packs-paused-what = Ce aștepta rămâne în coadă și continuă de unde a rămas. Eliberați spațiu, apoi reluați.
+packs-paused-resume = Reia
 packs-rename-more = Redenumiți…
 packs-retag-rules = Rulați din nou etichetatorul offline
 packs-retag-llm = Rulați din nou etichetatorul LLM
@@ -2031,8 +2046,7 @@ measured-material-stone = Piatră
 measured-material-concrete = Beton
 measured-material-fabric = Țesătură
 measured-material-paper = Hârtie
-measured-material-plant = Plante
-measured-material-produce = Fructe și legume
+measured-material-organic = Materie organică
 measured-material-rubber = Cauciuc
 measured-material-leather = Piele
 measured-weight-after-views = Se calculează după ce vederile măsurate sunt desenate
@@ -2194,6 +2208,9 @@ asset-near-copies-note = Același lucru la altă dimensiune, frecvență de eșa
 asset-near-copies-best = Același lucru la altă dimensiune, frecvență de eșantionare sau în alt format. Aceasta este cea mai bună copie.
 asset-near-best = cea mai bună
 asset-unreal-converted = Convertit din Unreal
+asset-piece-heading = O piesă dintr-un fișier
+asset-piece-before = Hoard a decupat-o din
+asset-piece-after = pe { $date }. Fișierul rămâne așa cum e, cu celelalte piese.
 asset-rule-converted = Convertit de o regulă
 # Followed by the original file's name: "A conversion rule made this GLB on 3 May 2026 from tree.obj".
 asset-rule-was = O regulă de conversie a creat acest { $format } pe { $date } din
@@ -3220,6 +3237,8 @@ experiment-far-copies = Copii îndepărtate în exploratorul de mesh-uri
 experiment-far-copies-what = Modelele detaliate vin ca copii mai simple pe care serverul le face pe loc, ca mai mult dintr-o căutare să apară mai repede. Un model ales se încarcă în întregime dacă e destul de mic; unul mai mare are un buton pentru asta.
 experiment-tile-spin = Rotește dalele de sub cursor
 experiment-tile-spin-what = Lasă cursorul o clipă pe dala unui model sau material, apoi mișcă-l peste ea: modelul sau sfera se rotește odată cu el.
+news-cache-limit-title = O limită pentru memoria cache a lui Hoard
+news-cache-limit-body = Memoria cache a lui Hoard, inclusiv Unreal Editor, rămâne sub o limită pe care o stabilești în Performanță: 100 GB la început. La limită, sau când se termină discul ori memoria, Hoard nu mai începe lucru nou și păstrează totul în coadă, în loc să eșueze pachet după pachet. Conversiile Unreal au acolo și limita lor proprie, câte una la început.
 news-songs-title = Melodii în mai multe părți
 news-songs-body = Muzica livrată ca intro, buclă, versiune instrumentală sau straturi separate apare ca o singură melodie. Ascultă-i secțiunile fără pauze, lasă bucla să continue și schimbă versiunea în mijlocul melodiei. Corectează o greșeală în detaliile ei sau alege sunete și grupează-le chiar tu.
 news-unreal-materials-title = Modele Unreal în propriile materiale
@@ -3681,6 +3700,8 @@ settings-limits = Lucru și limite
 settings-limits-what = Fiecare se salvează când părăsiți câmpul sau apăsați Enter. Mărimile au unități: 100 GB, 512 MB, 1,5 TB; un număr simplu înseamnă GB.
 settings-workers = Procese de fundal
 settings-workers-unit = sarcini simultan (preluare, etichetare, conversii)
+settings-unreal-workers = Conversii Unreal
+settings-unreal-workers-unit = simultan, din procesele de fundal (fiecare ia mult mai multă memorie și spațiu pe disc)
 settings-max-upload = Cea mai mare încărcare
 settings-max-upload-unit = per fișier
 settings-max-expand = Cel mai mare pachet
@@ -3688,6 +3709,11 @@ settings-max-expand-unit = după dezarhivare
 settings-conversion-cache = Descărcări convertite
 settings-conversion-cache-unit-now = păstrate cel mult, acum { $size }; cele folosite cel mai demult pleacă primele
 settings-conversion-cache-unit = păstrate cel mult; cele folosite cel mai demult pleacă primele
+settings-cache-limit = Limita memoriei cache
+settings-cache-limit-unit = cel mult, inclusiv Unreal Editor
+settings-cache-limit-what = Memoria cache este tot ce păstrează Hoard în afară de biblioteca ta și baza ei de date: miniaturi și previzualizări, importuri în curs de dezarhivare, spațiul de lucru al conversiilor, precum și programele și modelele pe care le descarcă, inclusiv Unreal Editor. La limită, lucrul nou așteaptă, iar cel în desfășurare se oprește și revine în coadă. Lucrul se oprește și când un disc pe care scrie Hoard este aproape plin.
+settings-cache-limit-now = { $used } folosiți acum ({ $pct }%): Unreal Editor { $unreal }, lucru în desfășurare { $work }, previzualizări { $previews }, instrumente și modele { $tools }
+settings-cache-full = Memoria cache este la limită, așa că lucrul în fundal așteaptă. Mărește limita sau fă loc.
 
 ## SettingsPage.vue: Întreținere
 
@@ -4530,3 +4556,5 @@ news-placement-title = Pe ce stă un model și ce stă pe el
 news-placement-body = Hoard calculează amprenta la sol a unui model și locurile plate care ar putea ține lucruri mai mici (înălțimea, dimensiunea utilă și spațiul de deasupra) pentru agenții care compun scene, prin MCP cu get_placement și pe pagina modelului la Amplasare. Agenții îl corectează și notează cât spațiu îi trebuie unui model, ca observații.
 news-download-fold-title = Butoanele de descărcare vin la final și se pot restrânge
 news-download-fold-body = În detaliile unui element, butoanele de descărcare sunt acum la sfârșitul listei, după tot restul, și se restrâng până la titlul lor. Acest browser ține minte dacă le-ai lăsat restrânse.
+news-pieces-title = Fiecare piesă a unui kit este un model separat
+news-pieces-body = Un fișier de model alcătuit din piese separate, cu nume, cum ar fi un kit de recuzită, arată acum fiecare piesă ca model separat: găsită, desenată, măsurată și descărcată singură și decupată din nou ori de câte ori se schimbă fișierul.

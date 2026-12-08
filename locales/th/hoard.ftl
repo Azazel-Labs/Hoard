@@ -261,8 +261,13 @@ error-no-soundfont = ไม่มี SoundFont ที่ { $path } บนเซ�
 error-no-soundfont-desktop = ไม่มี SoundFont ที่ { $path }
 error-soundfont-bad = { $name } ไม่ใช่ SoundFont ที่ MIDI ใช้เล่นได้: { $reason }
 error-workers = ตัวทำงานเบื้องหลัง: ตั้งแต่ 1 ถึง { $max }
+error-unreal-workers = การแปลง Unreal พร้อมกัน: ตั้งแต่ 1 ถึง { $max }
+# Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
+error-resume-low-disk = เหลือที่ว่างเพียง { $free } ทำให้มีที่ว่างอย่างน้อย { $need } แล้วจึงทำต่อ
+error-resume-cache-full = แคชของ Hoard ยังเต็มขีดจำกัดอยู่: ใช้ไป { $used } จาก { $limit } เพิ่มขีดจำกัดใน การตั้งค่า → ประสิทธิภาพ หรือเพิ่มพื้นที่ว่าง แล้วทำต่อ
 error-ai-batch = แอสเซ็ตต่อคำขอ AI: ตั้งแต่ 1 ถึง 200
 error-conversion-cache = การดาวน์โหลดที่แปลงแล้ว: อย่างน้อย 100 MB
+error-cache-limit = ขีดจำกัดแคช: อย่างน้อย { $min }
 error-motion-fps = ภาพขนาดย่อแบบเคลื่อนไหวเล่นที่ 12, 24 หรือ 30 เฟรมต่อวินาที
 error-thumb-size = ภาพย่อมีขนาด 128 หรือ 256 พิกเซล
 error-backup-keep = การสำรองข้อมูลตามกำหนดเวลา: เก็บได้ 1 ถึง { $max } ชุด
@@ -1394,6 +1399,16 @@ packs-download = ดาวน์โหลดแพ็ก (.zip)
 packs-store-details = รายละเอียดร้านค้า
 packs-more-named = การทำงานเพิ่มเติมสำหรับ { $name }
 packs-more = เพิ่มเติม
+# The small button on a pack's card that opens its details beside the cards. $name is the pack's name.
+packs-about-named = เกี่ยวกับ { $name }
+# A notice above the packs when background work stopped because the server's disk filled up.
+packs-paused-disk = หยุดการนำเข้าชั่วคราว: ดิสก์เต็ม
+# The same notice when the server ran out of memory.
+packs-paused-memory = หยุดการนำเข้าชั่วคราว: หน่วยความจำของเซิร์ฟเวอร์หมด
+packs-paused-cache = การนำเข้าหยุดชั่วคราว: แคชของ Hoard ถึงขีดจำกัดแล้ว
+packs-paused-cache-what = งานที่รออยู่ยังอยู่ในคิว และจะเริ่มใหม่เองเมื่อแคชกลับมาต่ำกว่าขีดจำกัด ถ้ามีงานหยุดกลางคัน ให้เพิ่มขีดจำกัดใน การตั้งค่า → ประสิทธิภาพ หรือเพิ่มพื้นที่ว่าง แล้วทำต่อ
+packs-paused-what = งานที่รออยู่จะยังอยู่ในคิวและทำต่อจากจุดที่ค้างไว้ ทำให้มีที่ว่างแล้วจึงทำต่อ
+packs-paused-resume = ทำต่อ
 packs-rename-more = เปลี่ยนชื่อ…
 packs-retag-rules = เรียกใช้ตัวติดแท็กออฟไลน์อีกครั้ง
 packs-retag-llm = เรียกใช้ตัวติดแท็ก LLM อีกครั้ง
@@ -1730,8 +1745,7 @@ measured-material-stone = หิน
 measured-material-concrete = คอนกรีต
 measured-material-fabric = ผ้า
 measured-material-paper = กระดาษ
-measured-material-plant = พืช
-measured-material-produce = ผักและผลไม้
+measured-material-organic = อินทรียวัตถุ
 measured-material-rubber = ยาง
 measured-material-leather = หนัง
 measured-weight-after-views = คำนวณเมื่อวาดมุมมองที่วัดขนาดแล้ว
@@ -1864,6 +1878,9 @@ asset-near-copies-note = สิ่งเดียวกันในขนาด 
 asset-near-copies-best = สิ่งเดียวกันในขนาด อัตราสุ่มตัวอย่าง หรือรูปแบบอื่น ไฟล์นี้คือสำเนาที่ดีที่สุด
 asset-near-best = ดีที่สุด
 asset-unreal-converted = แปลงจาก Unreal
+asset-piece-heading = ชิ้นส่วนหนึ่งของไฟล์
+asset-piece-before = Hoard ตัดออกมาจาก
+asset-piece-after = เมื่อ { $date } ไฟล์ยังคงเหมือนเดิมพร้อมชิ้นส่วนอื่น
 asset-rule-converted = แปลงโดยกฎ
 # Followed by the original file's name: "A conversion rule made this GLB on 3 May 2026 from tree.obj".
 asset-rule-was = กฎการแปลงสร้าง { $format } นี้เมื่อ { $date } จาก
@@ -2733,6 +2750,8 @@ experiment-far-copies = สำเนาระยะไกลในตัวส�
 experiment-far-copies-what = โมเดลที่มีรายละเอียดสูงจะมาเป็นสำเนาที่เรียบง่ายกว่าซึ่งเซิร์ฟเวอร์สร้างขึ้นทันที ผลการค้นหาจึงแสดงได้มากขึ้นและเร็วขึ้น โมเดลที่เลือกจะโหลดเต็มถ้าเล็กพอ ส่วนโมเดลที่ใหญ่กว่าจะมีปุ่มสำหรับโหลด
 experiment-tile-spin = หมุนไทล์ใต้ตัวชี้
 experiment-tile-spin-what = วางตัวชี้บนไทล์ของโมเดลหรือวัสดุสักครู่ แล้วเลื่อนผ่าน โมเดลหรือทรงกลมจะหมุนตามไป
+news-cache-limit-title = ขีดจำกัดสำหรับแคชของ Hoard
+news-cache-limit-body = แคชของ Hoard รวม Unreal Editor จะอยู่ต่ำกว่าขีดจำกัดที่คุณตั้งใน ประสิทธิภาพ เริ่มต้นที่ 100 GB เมื่อถึงขีดจำกัด หรือเมื่อดิสก์หรือหน่วยความจำหมด Hoard จะไม่เริ่มงานใหม่และเก็บทุกอย่างไว้ในคิว แทนที่จะล้มเหลวทีละแพ็ก การแปลง Unreal ก็มีขีดจำกัดของตัวเองอยู่ที่นั่นด้วย เริ่มต้นทีละหนึ่งงาน
 news-songs-title = เพลงที่มีหลายส่วน
 news-songs-body = เพลงที่มาเป็นอินโทร ลูป เวอร์ชันบรรเลง หรือเลเยอร์แยกกัน จะแสดงเป็นเพลงเดียว เล่นแต่ละส่วนต่อกันแบบไม่มีช่วงเงียบ ให้ลูปเล่นวนต่อไป และสลับเวอร์ชันกลางเพลงได้ หากจัดกลุ่มผิด แก้ไขได้ในรายละเอียดของเพลง หรือเลือกเสียงแล้วจัดกลุ่มเอง
 news-unreal-materials-title = โมเดล Unreal ในวัสดุของตัวเอง
@@ -3153,6 +3172,8 @@ settings-limits = งานและขีดจำกัด
 settings-limits-what = แต่ละค่าจะบันทึกเมื่อคุณออกจากช่องหรือกด Enter ขนาดต้องมีหน่วย: 100 GB, 512 MB, 1.5 TB ตัวเลขเปล่า ๆ หมายถึง GB
 settings-workers = ตัวทำงานเบื้องหลัง
 settings-workers-unit = งานพร้อมกัน (นำเข้า ติดแท็ก แปลง)
+settings-unreal-workers = การแปลง Unreal
+settings-unreal-workers-unit = พร้อมกัน นับรวมในตัวทำงาน (แต่ละงานใช้หน่วยความจำและดิสก์มากกว่ามาก)
 settings-max-upload = อัปโหลดใหญ่สุด
 settings-max-upload-unit = ต่อไฟล์
 settings-max-expand = แพ็กใหญ่สุด
@@ -3160,6 +3181,11 @@ settings-max-expand-unit = เมื่อแตกไฟล์แล้ว
 settings-conversion-cache = ไฟล์ดาวน์โหลดที่แปลงแล้ว
 settings-conversion-cache-unit-now = เก็บไว้ไม่เกินนี้ ตอนนี้ { $size } รายการที่ไม่ได้ใช้นานที่สุดจะถูกลบก่อน
 settings-conversion-cache-unit = เก็บไว้ไม่เกินนี้ รายการที่ไม่ได้ใช้นานที่สุดจะถูกลบก่อน
+settings-cache-limit = ขีดจำกัดแคช
+settings-cache-limit-unit = สูงสุด รวม Unreal Editor
+settings-cache-limit-what = แคชคือทุกอย่างที่ Hoard เก็บไว้นอกเหนือจากคลังของคุณและฐานข้อมูลของคลัง ได้แก่ ภาพย่อและตัวอย่าง การนำเข้าที่กำลังแตกไฟล์ พื้นที่ทำงานของการแปลงไฟล์ และโปรแกรมกับโมเดลที่ดาวน์โหลดมา รวม Unreal Editor เมื่อถึงขีดจำกัด งานใหม่จะรอ ส่วนงานที่กำลังทำจะหยุดและกลับเข้าคิว งานจะหยุดด้วยเมื่อดิสก์ที่ Hoard เขียนข้อมูลใกล้เต็ม
+settings-cache-limit-now = ตอนนี้ใช้ไป { $used } ({ $pct }%): Unreal Editor { $unreal }, งานที่กำลังทำ { $work }, ตัวอย่าง { $previews }, เครื่องมือและโมเดล { $tools }
+settings-cache-full = แคชถึงขีดจำกัดแล้ว งานเบื้องหลังจึงรออยู่ เพิ่มขีดจำกัด หรือเพิ่มพื้นที่ว่าง
 
 ## SettingsPage.vue: Maintenance
 
@@ -3949,3 +3975,5 @@ news-placement-title = โมเดลตั้งอยู่บนอะไร
 news-placement-body = Hoard คำนวณพื้นที่ฐานของโมเดลและพื้นผิวเรียบที่วางของชิ้นเล็กกว่าได้ (ความสูง ขนาดที่ใช้ได้ และพื้นที่ด้านบน) สำหรับเอเจนต์ที่จัดฉาก ผ่าน MCP ด้วย get_placement และในหน้าของโมเดลใต้หัวข้อการวาง เอเจนต์แก้ไขได้ และจดว่าโมเดลต้องการพื้นที่เท่าใด ในรูปของข้อสังเกต
 news-download-fold-title = ปุ่มดาวน์โหลดย้ายไปอยู่ท้ายสุดและพับเก็บได้
 news-download-fold-body = ในรายละเอียดของแอสเซ็ต ปุ่มดาวน์โหลดจะอยู่ท้ายรายการ ต่อจากทุกอย่าง และพับเก็บเหลือเพียงหัวข้อได้ เบราว์เซอร์นี้จะจำว่าคุณพับไว้หรือไม่
+news-pieces-title = ชิ้นส่วนแต่ละชิ้นของชุดเป็นโมเดลของตัวเอง
+news-pieces-body = ไฟล์โมเดลที่ประกอบด้วยชิ้นส่วนแยกกันที่มีชื่อ เช่น ชุดพร็อพ ตอนนี้แสดงแต่ละชิ้นเป็นโมเดลของตัวเอง ค้นหา วาด วัด และดาวน์โหลดแยกได้ และจะถูกตัดออกมาใหม่ทุกครั้งที่ไฟล์เปลี่ยน

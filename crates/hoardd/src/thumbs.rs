@@ -9,8 +9,10 @@
 //!   an icon) becomes its own thumbnail when that's smaller, kept in the local cache so showing it never wakes the
 //!   drive the library is on.
 //! - **Drawn again** from the asset's file, by analyzing it again: a fix to how its kind is drawn, or bigger or at a
-//!   higher quality, which the stored thumbnail hasn't the detail for. Animations are drawn again by `motion`, and
-//!   materials, takes and `.blend` files keep what they have (they're drawn otherwise), encoded again.
+//!   higher quality, which the stored thumbnail hasn't the detail for. Animations are drawn again by `motion`,
+//!   pieces by `pieces` (cut again from their file when how models are drawn changes; they're only encoded again
+//!   for a new size or quality), and materials, takes and `.blend` files keep what they have
+//!   (they're drawn otherwise), encoded again.
 //!
 //! What a thumbnail looks like to image search and to search by look is carried over to the one made from it, so the
 //! library isn't looked at all over again.
@@ -154,7 +156,10 @@ async fn fill(state: &AppState) -> Result<()> {
     }
     let found = db::call(&state.pool, move |c| Ok(stale(c, px, q)?)).await?;
     let due: Vec<Stale> = {
-        let tried = TRIED.lock().unwrap_or_else(PoisonError::into_inner);
+        let mut tried = TRIED.lock().unwrap_or_else(PoisonError::into_inner);
+        // Only what's still out of date is remembered, so a library redrawn from end to end isn't kept by name.
+        let out_of_date: HashSet<&str> = found.iter().map(|s| s.id.as_str()).collect();
+        tried.retain(|id| out_of_date.contains(id.as_str()));
         found.into_iter().filter(|s| !tried.contains(&s.id)).collect()
     };
     if due.is_empty() {
@@ -233,7 +238,8 @@ fn stale(c: &Connection, px: u32, q: u8) -> rusqlite::Result<Vec<Stale>> {
                 COALESCE(json_extract(a.meta, '$.\"pixel-art-likely\"'), 0),
                 json_extract(a.meta, '$.width'), json_extract(a.meta, '$.height'),
                 json_extract(a.meta, '$.frames') IS NULL AND json_extract(a.meta, '$.hdr') IS NULL,
-                a.kind <> 'animation' AND a.ext <> 'blend' AND NOT {} AND NOT {} AND NOT {} AND p.status = 'ready',
+                a.kind <> 'animation' AND a.ext <> 'blend' AND NOT {} AND NOT {} AND NOT {} AND NOT {}
+                    AND p.status = 'ready',
                 a.kind IN ('document', 'data', 'shader', 'other') AND a.ext <> 'pdf'
            FROM assets a JOIN packs p ON p.id = a.pack_id
            LEFT JOIN blobs tb ON tb.hash = a.thumb_hash LEFT JOIN blobs ob ON ob.hash = a.blob_hash
@@ -243,6 +249,7 @@ fn stale(c: &Connection, px: u32, q: u8) -> rusqlite::Result<Vec<Stale>> {
         crate::materials::IS_MATERIAL,
         crate::takes::IS_TAKE,
         crate::songs::IS_SONG,
+        crate::pieces::IS_PIECE,
     );
     c.prepare(&sql)?
         .query_map(params![px, q], |r| {

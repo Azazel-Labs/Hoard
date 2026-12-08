@@ -39,6 +39,12 @@ pub(crate) struct Request {
 /// After ingest: queue conversion if the pack has Unreal packages and conversion is on. Returns whether it did;
 /// the conversion job then finishes the ingest pipeline.
 pub(crate) fn maybe_enqueue(state: &AppState, conn: &Connection, pack_id: &str) -> Result<bool> {
+    enqueue_with(state, conn, pack_id, Some(true))
+}
+
+/// Queue conversion if the pack has Unreal packages and conversion is on, finishing the ingest pipeline after it
+/// when `then_llm` says to. Returns whether it did.
+pub(crate) fn enqueue_with(state: &AppState, conn: &Connection, pack_id: &str, then_llm: Option<bool>) -> Result<bool> {
     let mode = state.settings.get().unreal_convert;
     // Fab imports need native and worker exports, regardless of manual-import preferences.
     let fab = crate::fab::is_import(conn, pack_id)?;
@@ -47,7 +53,7 @@ pub(crate) fn maybe_enqueue(state: &AppState, conn: &Connection, pack_id: &str) 
     }
     // A watched folder's packages stay: they're files Hoard doesn't own, and a rescan would only find them again.
     let discard = !fab && mode == UnrealConvert::Replace && crate::locations::watched_root(conn, pack_id)?.is_none();
-    let req = Request { discard_originals: discard, drop_unsupported: false, then_llm: Some(true) };
+    let req = Request { discard_originals: discard, drop_unsupported: false, then_llm };
     db::enqueue(conn, jobs::UNREAL, Some(pack_id), &serde_json::to_value(req)?)?;
     state.wake.notify_one();
     Ok(true)
@@ -351,13 +357,17 @@ pub(crate) async fn convert_pack(state: &AppState, pack_id: &str, mut req: Reque
     } else {
         0
     };
-    let work = state.cfg.tmp_dir().join(format!("unreal-{pack_id}"));
-    tokio::fs::create_dir_all(&work).await?;
+    tokio::fs::create_dir_all(state.cfg.tmp_dir()).await?;
+    // Goes when this returns, however it ends; one a stopped server left is cleared when it starts (`leftovers`).
+    let scratch = tempfile::Builder::new().prefix(&format!("unreal-{pack_id}-")).tempdir_in(state.cfg.tmp_dir())?;
+    let work = scratch.path();
     let pid = pack_id.to_owned();
     let fab = db::call(&state.pool, move |c| crate::fab::is_import(c, &pid)).await?;
     let mut sum = Summary::default();
     for (n, (id, path, hash)) in todo.iter().enumerate() {
         crate::activity::job_progress(jobs::UNREAL, Some(pack_id), n, todo.len(), "packages");
+        // At the cache's limit, or with a disk nearly full, the job stops here and waits in the queue (see `room`).
+        crate::room::check()?;
         let local = work.join(format!("{n}.uasset"));
         // A package whose file is missing, or that the reader trips over, is that one package failed: the rest of the
         // pack is still converted, and the pack carries on to its tagging.
@@ -428,7 +438,7 @@ pub(crate) async fn convert_pack(state: &AppState, pack_id: &str, mut req: Reque
             }
         }
     }
-    tokio::fs::remove_dir_all(&work).await.ok();
+    drop(scratch);
     if released > 0 {
         let (n, bytes) = jobs::gc(state).await?;
         tracing::info!(released, blobs = n, bytes, "discarded kept originals");

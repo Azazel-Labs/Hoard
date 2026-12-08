@@ -261,8 +261,13 @@ error-no-soundfont = Δεν υπάρχει SoundFont στο { $path } στον �
 error-no-soundfont-desktop = Δεν υπάρχει SoundFont στο { $path }
 error-soundfont-bad = Το { $name } δεν είναι SoundFont με το οποίο μπορεί να παίξει το MIDI: { $reason }
 error-workers = Εργάτες παρασκηνίου: από 1 έως { $max }
+error-unreal-workers = Ταυτόχρονες μετατροπές Unreal: από 1 έως { $max }
+# Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
+error-resume-low-disk = Μόνο { $free } είναι ελεύθερα. Ελευθερώστε τουλάχιστον { $need } χώρο και μετά συνεχίστε.
+error-resume-cache-full = Η κρυφή μνήμη του Hoard είναι ακόμη στο όριό της: { $used } από { $limit }. Αυξήστε το όριο στις Ρυθμίσεις → Επιδόσεις ή ελευθερώστε χώρο και μετά συνεχίστε.
 error-ai-batch = Στοιχεία ανά αίτημα AI: από 1 έως 200
 error-conversion-cache = Λήψεις που μετατράπηκαν: τουλάχιστον 100 MB
+error-cache-limit = Όριο κρυφής μνήμης: τουλάχιστον { $min }
 error-motion-fps = οι κινούμενες μικρογραφίες παίζουν με 12, 24 ή 30 καρέ το δευτερόλεπτο
 error-thumb-size = οι μικρογραφίες έχουν πλάτος 128 ή 256 pixel
 error-backup-keep = Προγραμματισμένα αντίγραφα ασφαλείας: διατήρηση 1 έως { $max }
@@ -1580,6 +1585,16 @@ packs-download = Λήψη πακέτου (.zip)
 packs-store-details = Στοιχεία καταστήματος
 packs-more-named = Περισσότερες ενέργειες για { $name }
 packs-more = Περισσότερα
+# The small button on a pack's card that opens its details beside the cards. $name is the pack's name.
+packs-about-named = Σχετικά με το πακέτο { $name }
+# A notice above the packs when background work stopped because the server's disk filled up.
+packs-paused-disk = Οι εισαγωγές είναι σε παύση: ο δίσκος γέμισε
+# The same notice when the server ran out of memory.
+packs-paused-memory = Οι εισαγωγές είναι σε παύση: ο διακομιστής έμεινε χωρίς μνήμη
+packs-paused-cache = Οι εισαγωγές είναι σε παύση: η κρυφή μνήμη του Hoard έφτασε στο όριό της
+packs-paused-cache-what = Ό,τι περίμενε μένει στην ουρά και ξεκινά ξανά μόνο του μόλις η κρυφή μνήμη πέσει ξανά κάτω από το όριό της. Αν κάποια εργασία σταμάτησε στη μέση, αυξήστε το όριο στις Ρυθμίσεις → Επιδόσεις ή ελευθερώστε χώρο και μετά συνεχίστε.
+packs-paused-what = Ό,τι περίμενε μένει στην ουρά και συνεχίζει από εκεί που σταμάτησε. Ελευθερώστε χώρο και μετά συνεχίστε.
+packs-paused-resume = Συνέχεια
 packs-rename-more = Μετονομασία…
 packs-retag-rules = Νέα εκτέλεση του εκτός σύνδεσης μηχανισμού ετικετών
 packs-retag-llm = Νέα εκτέλεση του μηχανισμού ετικετών LLM
@@ -1945,8 +1960,7 @@ measured-material-stone = Πέτρα
 measured-material-concrete = Σκυρόδεμα
 measured-material-fabric = Ύφασμα
 measured-material-paper = Χαρτί
-measured-material-plant = Φυτά
-measured-material-produce = Φρούτα και λαχανικά
+measured-material-organic = Οργανική ύλη
 measured-material-rubber = Λάστιχο
 measured-material-leather = Δέρμα
 measured-weight-after-views = Υπολογίζεται μόλις σχεδιαστούν οι μετρημένες όψεις
@@ -2093,6 +2107,9 @@ asset-near-copies-note = Το ίδιο σε άλλο μέγεθος, ρυθμό 
 asset-near-copies-best = Το ίδιο σε άλλο μέγεθος, ρυθμό δειγματοληψίας ή μορφή. Αυτό είναι το καλύτερο αντίγραφο.
 asset-near-best = καλύτερο
 asset-unreal-converted = Μετατράπηκε από Unreal
+asset-piece-heading = Ένα κομμάτι αρχείου
+asset-piece-before = Το Hoard το έκοψε από το
+asset-piece-after = στις { $date }. Το αρχείο μένει ως έχει, με τα υπόλοιπα κομμάτια του.
 asset-rule-converted = Μετατράπηκε από κανόνα
 # Followed by the original file's name: "A conversion rule made this GLB on 3 May 2026 from tree.obj".
 asset-rule-was = Ένας κανόνας μετατροπής δημιούργησε αυτό το { $format } στις { $date } από το
@@ -3068,6 +3085,8 @@ experiment-far-copies = Μακρινά αντίγραφα στον εξερευ�
 experiment-far-copies-what = Τα λεπτομερή μοντέλα έρχονται ως απλούστερα αντίγραφα που φτιάχνει ο διακομιστής επιτόπου, ώστε να εμφανίζεται νωρίτερα περισσότερο από μια αναζήτηση. Αν επιλέξετε ένα, φορτώνεται ολόκληρο αν είναι αρκετά μικρό· ένα μεγαλύτερο έχει κουμπί γι’ αυτό.
 experiment-tile-spin = Περιστροφή πλακιδίων κάτω από τον δείκτη
 experiment-tile-spin-what = Αφήστε τον δείκτη λίγο πάνω στο πλακίδιο ενός μοντέλου ή υλικού και μετά σύρετέ τον κατά μήκος: το μοντέλο ή η σφαίρα γυρίζει μαζί του.
+news-cache-limit-title = Ένα όριο για την κρυφή μνήμη του Hoard
+news-cache-limit-body = Η κρυφή μνήμη του Hoard, μαζί με το Unreal Editor, μένει κάτω από ένα όριο που ορίζετε στις Επιδόσεις: 100 GB για αρχή. Στο όριο, ή όταν τελειώσει ο δίσκος ή η μνήμη, το Hoard σταματά να ξεκινά νέα εργασία και κρατά τα πάντα στην ουρά, αντί να αποτυγχάνει πακέτο μετά από πακέτο. Οι μετατροπές Unreal έχουν επίσης εκεί το δικό τους όριο, μία κάθε φορά για αρχή.
 news-songs-title = Τραγούδια σε πολλά μέρη
 news-songs-body = Η μουσική που έρχεται ως εισαγωγή, λούπα, ορχηστρική εκδοχή ή ξεχωριστά επίπεδα εμφανίζεται ως ένα τραγούδι. Παίξτε τα μέρη του χωρίς κενά, κρατήστε τη λούπα να παίζει και αλλάξτε εκδοχή στη μέση του τραγουδιού. Διορθώστε ένα λάθος στις λεπτομέρειές του ή επιλέξτε ήχους και ομαδοποιήστε τους εσείς.
 news-unreal-materials-title = Μοντέλα Unreal με τα δικά τους υλικά
@@ -3508,6 +3527,8 @@ settings-limits = Εργασία και όρια
 settings-limits-what = Το καθένα αποθηκεύεται όταν φύγετε από το πεδίο ή πατήσετε Enter. Τα μεγέθη δέχονται μονάδες: 100 GB, 512 MB, 1,5 TB· ένας σκέτος αριθμός σημαίνει GB.
 settings-workers = Εργάτες παρασκηνίου
 settings-workers-unit = εργασίες ταυτόχρονα (εισαγωγή, ετικέτες, μετατροπές)
+settings-unreal-workers = Μετατροπές Unreal
+settings-unreal-workers-unit = ταυτόχρονα, από τους εργάτες (η καθεμία θέλει πολύ περισσότερη μνήμη και δίσκο)
 settings-max-upload = Μεγαλύτερη μεταφόρτωση
 settings-max-upload-unit = ανά αρχείο
 settings-max-expand = Μεγαλύτερο πακέτο
@@ -3515,6 +3536,11 @@ settings-max-expand-unit = μετά την αποσυμπίεση
 settings-conversion-cache = Λήψεις μετά από μετατροπή
 settings-conversion-cache-unit-now = το πολύ, τώρα { $size }· τα λιγότερο πρόσφατα χρησιμοποιημένα φεύγουν πρώτα
 settings-conversion-cache-unit = το πολύ· τα λιγότερο πρόσφατα χρησιμοποιημένα φεύγουν πρώτα
+settings-cache-limit = Όριο κρυφής μνήμης
+settings-cache-limit-unit = το πολύ, μαζί με το Unreal Editor
+settings-cache-limit-what = Η κρυφή μνήμη είναι ό,τι κρατά το Hoard εκτός από τη βιβλιοθήκη σας και τη βάση δεδομένων της: μικρογραφίες και προεπισκοπήσεις, εισαγωγές που αποσυμπιέζονται, ο χώρος εργασίας των μετατροπών, και τα προγράμματα και τα μοντέλα που κατεβάζει, μαζί με το Unreal Editor. Στο όριο, η νέα εργασία περιμένει, και η εργασία σε εξέλιξη σταματά και επιστρέφει στην ουρά. Η εργασία σταματά επίσης όταν ένας δίσκος όπου γράφει το Hoard είναι σχεδόν γεμάτος.
+settings-cache-limit-now = { $used } σε χρήση τώρα ({ $pct }%): Unreal Editor { $unreal }, εργασία σε εξέλιξη { $work }, προεπισκοπήσεις { $previews }, εργαλεία και μοντέλα { $tools }
+settings-cache-full = Η κρυφή μνήμη είναι στο όριό της, οπότε η εργασία στο παρασκήνιο περιμένει. Αυξήστε το όριο ή ελευθερώστε χώρο.
 
 ## SettingsPage.vue: Maintenance
 
@@ -4351,3 +4377,5 @@ news-placement-title = Πού στέκεται ένα μοντέλο, και τ�
 news-placement-body = Το Hoard υπολογίζει το αποτύπωμα ενός μοντέλου και τα επίπεδα σημεία που μπορούν να κρατήσουν μικρότερα αντικείμενα (το ύψος τους, το ωφέλιμο μέγεθος και τον χώρο από πάνω) για πράκτορες που στήνουν σκηνές, μέσω MCP με το get_placement και στη σελίδα του μοντέλου στην Τοποθέτηση. Οι πράκτορες το διορθώνουν και σημειώνουν πόσο χώρο χρειάζεται ένα μοντέλο, ως παρατηρήσεις.
 news-download-fold-title = Τα κουμπιά λήψης έρχονται τελευταία και διπλώνουν
 news-download-fold-body = Στις λεπτομέρειες ενός στοιχείου, τα κουμπιά λήψης βρίσκονται πλέον στο τέλος της λίστας, μετά από όλα τα άλλα, και διπλώνουν ως την επικεφαλίδα τους. Αυτό το πρόγραμμα περιήγησης θυμάται αν τα άφησες διπλωμένα.
+news-pieces-title = Κάθε κομμάτι ενός κιτ είναι δικό του μοντέλο
+news-pieces-body = Ένα αρχείο μοντέλου με ξεχωριστά κομμάτια με ονόματα, όπως ένα κιτ αντικειμένων, δείχνει τώρα κάθε κομμάτι ως δικό του μοντέλο: βρίσκεται, σχεδιάζεται, μετριέται και κατεβαίνει μόνο του, και κόβεται ξανά όποτε αλλάζει το αρχείο.

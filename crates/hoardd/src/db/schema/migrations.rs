@@ -1526,7 +1526,11 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
          AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.pack_id = a.pack_id AND j.kind = k.value AND j.status = 'queued'
                             AND (k.value = 'songs' OR json_extract(j.payload, '$.assets') IS NULL))
        GROUP BY k.value, a.pack_id ORDER BY k.value;",
-    // 128: a song's `END` was played after its loop, though it's the whole piece once more, and long sound effects were
+    // 128: a model file cut into pieces of its own is shown by them (see `db::SUPPORTING`), as a file of clips is by
+    // its takes: what a piece is of is looked up as quickly as what a take is of. (Libraries that ran a build of this
+    // before it was released have the index already.)
+    "CREATE INDEX IF NOT EXISTS assets_piece_of ON assets (json_extract(meta, '$.piece_of'));",
+    // 129: a song's `END` was played after its loop, though it's the whole piece once more, and long sound effects were
     // taken for songs. Packs with songs, or sounds that may be, are gone through again in the background.
     "INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
        SELECT 'songs', p.id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
@@ -1535,7 +1539,7 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
          AND p.id IN (SELECT a.pack_id FROM assets a WHERE a.id IN (SELECT song_id FROM song_parts
                                                                     UNION SELECT asset_id FROM song_suggestions))
          AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'songs' AND j.pack_id = p.id AND j.status = 'queued');",
-    // 129: albums that number their songs and the files of each (`MC01_05 - Rabbit`) had no songs found, and some sound effects
+    // 130: albums that number their songs and the files of each (`MC01_05 - Rabbit`) had no songs found, and some sound effects
     // were still taken for them. Packs with music are gone through again in the background.
     "INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
        SELECT 'songs', p.id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
@@ -1543,7 +1547,7 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
        FROM packs p WHERE p.status = 'ready' AND p.archived_at IS NULL
          AND EXISTS (SELECT 1 FROM assets a WHERE a.pack_id = p.id AND a.kind = 'audio' AND a.category LIKE 'music%')
          AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.pack_id = p.id AND j.kind = 'songs' AND j.status = 'queued');",
-    // 130: Unreal materials made of layers (the UE4 mannequin's) are read, with the functions their layers come from and the
+    // 131: Unreal materials made of layers (the UE4 mannequin's) are read, with the functions their layers come from and the
     // switches their instances set, and the models wearing them are drawn in their colors. Materials that couldn't be followed
     // all the way are read again in the background, from the packages still kept.
     "UPDATE asset_origin SET material = NULL
@@ -1556,7 +1560,7 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
                       AND o.class IN ('Material', 'MaterialInstanceConstant') AND o.material IS NULL)
          AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind IN ('materials', 'retag') AND j.pack_id = p.id
                            AND j.status = 'queued');",
-    // 131: whether a pack's license is for Unreal Engine only, as its store's file says (yes, likely, no, unknown), which ship
+    // 132: whether a pack's license is for Unreal Engine only, as its store's file says (yes, likely, no, unknown), which ship
     // checks and credits warn about. Packs with a fab.json have it read again in the background.
     "ALTER TABLE pack_context ADD COLUMN unreal_only TEXT;
      INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)

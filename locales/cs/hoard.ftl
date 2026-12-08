@@ -261,8 +261,13 @@ error-no-soundfont = Na serveru není na { $path } žádný SoundFont
 error-no-soundfont-desktop = Na { $path } není žádný SoundFont
 error-soundfont-bad = { $name } není SoundFont, se kterým může MIDI hrát: { $reason }
 error-workers = Úlohy na pozadí: 1 až { $max }
+error-unreal-workers = Převody z Unrealu najednou: 1 až { $max }
+# Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
+error-resume-low-disk = Volné je jen { $free }. Uvolněte alespoň { $need } místa a pak pokračujte.
+error-resume-cache-full = Mezipaměť Hoardu je stále na svém limitu: { $used } z { $limit }. Zvyšte limit v Nastavení → Výkon nebo uvolněte místo a pak pokračujte.
 error-ai-batch = Assetů na jeden požadavek AI: 1 až 200
 error-conversion-cache = Převedená stahování: alespoň 100 MB
+error-cache-limit = Limit mezipaměti: alespoň { $min }
 error-motion-fps = pohyblivé náhledy běží rychlostí 12, 24 nebo 30 snímků za sekundu
 error-thumb-size = miniatury mají šířku 128 nebo 256 pixelů
 error-backup-keep = Plánované zálohy: ponechat 1 až { $max }
@@ -1649,6 +1654,16 @@ packs-download = Stáhnout balíček (.zip)
 packs-store-details = Údaje z obchodu
 packs-more-named = Další akce pro { $name }
 packs-more = Další
+# The small button on a pack's card that opens its details beside the cards. $name is the pack's name.
+packs-about-named = Informace o balíčku { $name }
+# A notice above the packs when background work stopped because the server's disk filled up.
+packs-paused-disk = Importy jsou pozastavené: disk je plný
+# The same notice when the server ran out of memory.
+packs-paused-memory = Importy jsou pozastavené: serveru došla paměť
+packs-paused-cache = Importy jsou pozastavené: mezipaměť Hoardu dosáhla svého limitu
+packs-paused-cache-what = Co čekalo, zůstává ve frontě a samo se znovu spustí, jakmile bude mezipaměť zase pod limitem. Pokud se práce zastavila v půlce, zvyšte limit v Nastavení → Výkon nebo uvolněte místo a pak pokračujte.
+packs-paused-what = Co čekalo, zůstává ve frontě a bude pokračovat tam, kde skončilo. Uvolněte místo a pak pokračujte.
+packs-paused-resume = Pokračovat
 packs-rename-more = Přejmenovat…
 packs-retag-rules = Znovu spustit offline štítkovač
 packs-retag-llm = Znovu spustit štítkovač LLM
@@ -2033,8 +2048,7 @@ measured-material-stone = Kámen
 measured-material-concrete = Beton
 measured-material-fabric = Látka
 measured-material-paper = Papír
-measured-material-plant = Rostliny
-measured-material-produce = Ovoce a zelenina
+measured-material-organic = Organický materiál
 measured-material-rubber = Guma
 measured-material-leather = Kůže
 measured-weight-after-views = Spočítá se, až se vykreslí změřené pohledy
@@ -2186,6 +2200,9 @@ asset-near-copies-note = Totéž v jiné velikosti, vzorkovací frekvenci nebo f
 asset-near-copies-best = Totéž v jiné velikosti, vzorkovací frekvenci nebo formátu. Tahle je nejlepší kopie.
 asset-near-best = nejlepší
 asset-unreal-converted = Převedeno z Unrealu
+asset-piece-heading = Jeden díl souboru
+asset-piece-before = Hoard ho vyřízl ze souboru
+asset-piece-after = dne { $date }. Soubor zůstává, jak je, i s ostatními díly.
 asset-rule-converted = Převedeno pravidlem
 # Followed by the original file's name: "A conversion rule made this GLB on 3 May 2026 from tree.obj".
 asset-rule-was = Toto { $format } vytvořilo pravidlo převodu { $date } ze souboru
@@ -3229,6 +3246,8 @@ experiment-far-copies = Vzdálené kopie v průzkumníku sítí
 experiment-far-copies-what = Podrobné modely přicházejí jako jednodušší kopie, které server vytváří za běhu, takže se z hledání ukáže víc a dřív. Vybraný model se načte celý, pokud je dost malý; větší má na to tlačítko.
 experiment-tile-spin = Otáčet dlaždice pod ukazatelem
 experiment-tile-spin-what = Nech ukazatel chvíli na dlaždici modelu nebo materiálu a pak s ním přejeď: model nebo koule se otáčí s ním.
+news-cache-limit-title = Limit mezipaměti Hoardu
+news-cache-limit-body = Mezipaměť Hoardu včetně Unreal Editoru zůstává pod limitem, který nastavíte v sekci Výkon: na začátek 100 GB. Na limitu, nebo když dojde disk či paměť, Hoard přestane spouštět novou práci a vše nechá ve frontě, místo aby selhal balíček za balíčkem. Převody z Unrealu tam mají i vlastní limit, na začátek jeden po druhém.
 news-songs-title = Skladby z několika částí
 news-songs-body = Hudba, která se skládá z intra, smyčky, instrumentální verze nebo samostatných vrstev, se zobrazí jako jedna skladba. Přehrajte její části bez mezer, nechte smyčku běžet a přepínejte verze uprostřed skladby. Chybu opravíte v podrobnostech skladby, nebo vyberte zvuky a seskupte je sami.
 news-unreal-materials-title = Modely z Unrealu ve vlastních materiálech
@@ -3700,6 +3719,8 @@ settings-limits = Práce a limity
 settings-limits-what = Každé pole se uloží, když ho opustíte nebo stisknete Enter. Velikosti berou jednotky: 100 GB, 512 MB, 1,5 TB; samotné číslo znamená GB.
 settings-workers = Úlohy na pozadí
 settings-workers-unit = úloh najednou (přidávání, štítkování, převody)
+settings-unreal-workers = Převody z Unrealu
+settings-unreal-workers-unit = najednou, z úloh na pozadí (každý zabere mnohem víc paměti i místa na disku)
 settings-max-upload = Největší nahrávaný soubor
 settings-max-upload-unit = na soubor
 settings-max-expand = Největší balíček
@@ -3707,6 +3728,11 @@ settings-max-expand-unit = po rozbalení
 settings-conversion-cache = Převedená stahování
 settings-conversion-cache-unit-now = uchovává se nejvýše, teď { $size }; nejdéle nepoužívané jdou první
 settings-conversion-cache-unit = uchovává se nejvýše; nejdéle nepoužívané jdou první
+settings-cache-limit = Limit mezipaměti
+settings-cache-limit-unit = nejvýše, včetně Unreal Editoru
+settings-cache-limit-what = Mezipaměť je vše, co Hoard uchovává kromě vaší knihovny a její databáze: náhledy, importy, které se rozbalují, pracovní prostor převodů a programy a modely, které stahuje, včetně Unreal Editoru. Na limitu nová práce čeká a rozběhnutá práce se zastaví a vrátí do fronty. Práce se zastaví také tehdy, když je disk, na který Hoard zapisuje, téměř plný.
+settings-cache-limit-now = Nyní využito { $used } ({ $pct } %): Unreal Editor { $unreal }, rozběhnutá práce { $work }, náhledy { $previews }, nástroje a modely { $tools }
+settings-cache-full = Mezipaměť je na svém limitu, takže práce na pozadí čeká. Zvyšte limit nebo uvolněte místo.
 
 ## SettingsPage.vue: Údržba
 
@@ -4558,3 +4584,5 @@ news-placement-title = Na čem model stojí a co stojí na něm
 news-placement-body = Hoard zjistí půdorys modelu a rovná místa, na která se vejdou menší věci (jejich výšku, použitelnou velikost a místo nad nimi), pro agenty, kteří skládají scény: přes MCP pomocí get_placement a na stránce modelu v části Umístění. Agenti to opravují a zapisují, kolik místa model potřebuje, jako zjištění.
 news-download-fold-title = Tlačítka pro stažení jsou na konci a dají se sbalit
 news-download-fold-body = V podrobnostech položky jsou tlačítka pro stažení nyní na konci seznamu, za vším ostatním, a dají se sbalit pod svůj nadpis. Tento prohlížeč si pamatuje, zda jste je nechali sbalená.
+news-pieces-title = Každý díl sady je samostatný model
+news-pieces-body = Soubor modelu ze samostatných pojmenovaných dílů, například sada rekvizit, teď ukazuje každý díl jako samostatný model: najdete ho, vykreslíte, změříte a stáhnete zvlášť a znovu se vyřízne, kdykoli se soubor změní.

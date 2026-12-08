@@ -261,8 +261,13 @@ error-no-soundfont = На сервере нет SoundFont по пути { $path 
 error-no-soundfont-desktop = Нет SoundFont по пути { $path }
 error-soundfont-bad = { $name } — не SoundFont, с которым может играть MIDI: { $reason }
 error-workers = Фоновые обработчики: от 1 до { $max }
+error-unreal-workers = Одновременные преобразования Unreal: от 1 до { $max }
+# Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
+error-resume-low-disk = Свободно только { $free }. Освободите не меньше { $need } и продолжите.
+error-resume-cache-full = Кеш Hoard всё ещё на пределе: { $used } из { $limit }. Поднимите предел в разделе Настройки → Производительность или освободите место, затем продолжите.
 error-ai-batch = Ассетов в одном запросе к ИИ: от 1 до 200
 error-conversion-cache = Преобразованные загрузки: не меньше 100 МБ
+error-cache-limit = Предел кеша: не меньше { $min }
 error-motion-fps = анимированные миниатюры воспроизводятся с частотой 12, 24 или 30 кадров в секунду
 error-thumb-size = миниатюры бывают 128 или 256 пикселей в ширину
 error-backup-keep = Резервные копии по расписанию: хранить от 1 до { $max }
@@ -1678,6 +1683,16 @@ packs-download = Скачать пак (.zip)
 packs-store-details = Сведения из магазина
 packs-more-named = Другие действия для { $name }
 packs-more = Ещё
+# The small button on a pack's card that opens its details beside the cards. $name is the pack's name.
+packs-about-named = О паке { $name }
+# A notice above the packs when background work stopped because the server's disk filled up.
+packs-paused-disk = Импорт приостановлен: диск заполнен
+# The same notice when the server ran out of memory.
+packs-paused-memory = Импорт приостановлен: на сервере закончилась память
+packs-paused-cache = Импорт приостановлен: кеш Hoard достиг своего предела
+packs-paused-cache-what = Ожидавшее остаётся в очереди и само запустится снова, как только кеш опустится ниже предела. Если работа остановилась на полпути, поднимите предел в разделе Настройки → Производительность или освободите место, затем продолжите.
+packs-paused-what = То, что ждало, остаётся в очереди и продолжится с того места, где остановилось. Освободите место и продолжите.
+packs-paused-resume = Продолжить
 packs-rename-more = Переименовать…
 packs-retag-rules = Перезапустить офлайн-разметчик
 packs-retag-llm = Перезапустить LLM-разметчик
@@ -2071,8 +2086,7 @@ measured-material-stone = Камень
 measured-material-concrete = Бетон
 measured-material-fabric = Ткань
 measured-material-paper = Бумага
-measured-material-plant = Растения
-measured-material-produce = Фрукты и овощи
+measured-material-organic = Органика
 measured-material-rubber = Резина
 measured-material-leather = Кожа
 measured-weight-after-views = Рассчитывается после отрисовки измеренных видов
@@ -2235,6 +2249,9 @@ asset-near-copies-note = То же самое в другом размере, ч
 asset-near-copies-best = То же самое в другом размере, частоте дискретизации или формате. Это лучшая копия.
 asset-near-best = лучшая
 asset-unreal-converted = Преобразован из Unreal
+asset-piece-heading = Одна часть файла
+asset-piece-before = Hoard вырезал её из
+asset-piece-after = { $date }. Файл остаётся как есть, с остальными частями.
 asset-rule-converted = Преобразован правилом
 # Followed by the original file's name: "A conversion rule made this GLB on 3 May 2026 from tree.obj".
 asset-rule-was = Правило преобразования создало этот файл { $format } { $date } из
@@ -3291,6 +3308,8 @@ experiment-far-copies = Дальние копии в обозревателе м
 experiment-far-copies-what = Детальные модели приходят как упрощённые копии, которые сервер делает на лету, поэтому больше результатов поиска появляется быстрее. Выбранная модель загружается целиком, если она достаточно мала; у большой для этого есть кнопка.
 experiment-tile-spin = Вращать плитки под указателем
 experiment-tile-spin-what = Задержите указатель на плитке модели или материала, а затем проведите по ней: модель или шар поворачивается следом.
+news-cache-limit-title = Предел для кеша Hoard
+news-cache-limit-body = Кеш Hoard, включая Unreal Editor, не выходит за предел, который вы задаёте в разделе Производительность: для начала 100 GB. На пределе, или когда кончается место на диске или память, Hoard перестаёт начинать новую работу и держит всё в очереди, вместо того чтобы проваливать пакет за пакетом. У конвертаций Unreal там же есть свой предел, для начала по одной за раз.
 news-songs-title = Композиции из нескольких частей
 news-songs-body = Музыка, разбитая на вступление, луп, инструментальную версию или отдельные слои, показывается как одна композиция. Слушайте её части без пауз, оставляйте луп играть и меняйте версию посреди композиции. Ошибку исправьте в сведениях о композиции или выберите звуки и объедините их сами.
 news-unreal-materials-title = Модели Unreal в своих материалах
@@ -3770,6 +3789,8 @@ settings-limits = Работа и ограничения
 settings-limits-what = Каждое значение сохраняется, когда вы уходите из поля или нажимаете Enter. Размеры указываются с единицами: 100 GB, 512 MB, 1.5 TB; число без единиц — это GB.
 settings-workers = Фоновые обработчики
 settings-workers-unit = задач одновременно (импорт, теги, преобразования)
+settings-unreal-workers = Преобразования Unreal
+settings-unreal-workers-unit = одновременно, из числа обработчиков (каждое занимает намного больше памяти и места на диске)
 settings-max-upload = Самая большая загрузка
 settings-max-upload-unit = на файл
 settings-max-expand = Самый большой пак
@@ -3777,6 +3798,11 @@ settings-max-expand-unit = после распаковки
 settings-conversion-cache = Преобразованные загрузки
 settings-conversion-cache-unit-now = храним не больше, сейчас { $size }; первыми удаляются давно не используемые
 settings-conversion-cache-unit = храним не больше; первыми удаляются давно не используемые
+settings-cache-limit = Предел кеша
+settings-cache-limit-unit = не больше, включая Unreal Editor
+settings-cache-limit-what = Кеш включает всё, что Hoard хранит помимо вашей библиотеки и её базы данных: миниатюры и превью, распаковываемые импорты, рабочее место конвертаций, а также скачанные программы и модели, включая Unreal Editor. На пределе новая работа ждёт, а текущая останавливается и возвращается в очередь. Работа также останавливается, когда диск, на который пишет Hoard, почти заполнен.
+settings-cache-limit-now = Сейчас занято { $used } ({ $pct } %): Unreal Editor { $unreal }, текущая работа { $work }, превью { $previews }, инструменты и модели { $tools }
+settings-cache-full = Кеш на пределе, поэтому фоновая работа ждёт. Поднимите предел или освободите место.
 
 ## SettingsPage.vue: обслуживание
 
@@ -4625,3 +4651,5 @@ news-placement-title = На чём стоит модель и что стоит 
 news-placement-body = Hoard вычисляет площадь опоры модели и ровные места, куда можно поставить вещи поменьше (их высоту, полезный размер и место над ними), для агентов, которые собирают сцены: через MCP инструментом get_placement и на странице модели в разделе «Размещение». Агенты исправляют это и записывают, сколько места нужно модели, в виде наблюдений.
 news-download-fold-title = Кнопки скачивания теперь в конце и сворачиваются
 news-download-fold-body = В сведениях о ресурсе кнопки скачивания теперь стоят в конце списка, после всего остального, и сворачиваются до заголовка. Этот браузер запоминает, оставили ли вы их свёрнутыми.
+news-pieces-title = Каждая деталь набора — отдельная модель
+news-pieces-body = Файл модели из отдельных именованных деталей, например набор реквизита, теперь показывает каждую деталь как отдельную модель: её можно найти, отрисовать, измерить и скачать отдельно, и она вырезается заново при каждом изменении файла.

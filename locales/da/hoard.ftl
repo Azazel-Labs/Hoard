@@ -261,8 +261,13 @@ error-no-soundfont = Der er ingen SoundFont på { $path } på serveren
 error-no-soundfont-desktop = Der er ingen SoundFont på { $path }
 error-soundfont-bad = { $name } er ikke en SoundFont, MIDI kan spille med: { $reason }
 error-workers = Baggrundsarbejdere: mellem 1 og { $max }
+error-unreal-workers = Unreal-konverteringer ad gangen: mellem 1 og { $max }
+# Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
+error-resume-low-disk = Der er kun { $free } ledigt. Frigør mindst { $need } plads, og genoptag så.
+error-resume-cache-full = Hoards cache er stadig ved sin grænse: { $used } af { $limit }. Hæv grænsen under Indstillinger → Ydeevne, eller skaf plads, og genoptag så.
 error-ai-batch = Assets pr. AI-forespørgsel: mellem 1 og 200
 error-conversion-cache = Konverterede downloads: mindst 100 MB
+error-cache-limit = Cachegrænse: mindst { $min }
 error-motion-fps = levende miniaturer afspilles med 12, 24 eller 30 billeder i sekundet
 error-thumb-size = miniaturer er 128 eller 256 pixel brede
 error-backup-keep = Planlagte sikkerhedskopier: behold 1 til { $max }
@@ -1536,6 +1541,16 @@ packs-download = Download pakke (.zip)
 packs-store-details = Butiksoplysninger
 packs-more-named = Flere handlinger for { $name }
 packs-more = Mere
+# The small button on a pack's card that opens its details beside the cards. $name is the pack's name.
+packs-about-named = Om { $name }
+# A notice above the packs when background work stopped because the server's disk filled up.
+packs-paused-disk = Importer er sat på pause: disken er fuld
+# The same notice when the server ran out of memory.
+packs-paused-memory = Importer er sat på pause: serveren løb tør for hukommelse
+packs-paused-cache = Importer er sat på pause: Hoards cache har nået sin grænse
+packs-paused-cache-what = Det, der ventede, bliver i køen og starter igen af sig selv, når cachen er under sin grænse igen. Hvis arbejde blev stoppet halvvejs, så hæv grænsen under Indstillinger → Ydeevne, eller skaf plads, og genoptag så.
+packs-paused-what = Det, der ventede, bliver i køen og fortsætter, hvor det slap. Frigør plads, og genoptag så.
+packs-paused-resume = Genoptag
 packs-rename-more = Omdøb…
 packs-retag-rules = Kør offline-taggeren igen
 packs-retag-llm = Kør LLM-taggeren igen
@@ -1897,8 +1912,7 @@ measured-material-stone = Sten
 measured-material-concrete = Beton
 measured-material-fabric = Stof
 measured-material-paper = Papir
-measured-material-plant = Planter
-measured-material-produce = Frugt og grønt
+measured-material-organic = Organisk materiale
 measured-material-rubber = Gummi
 measured-material-leather = Læder
 measured-weight-after-views = Regnes ud, når de målte visninger er tegnet
@@ -2045,6 +2059,9 @@ asset-near-copies-note = Det samme i en anden størrelse, samplingfrekvens eller
 asset-near-copies-best = Det samme i en anden størrelse, samplingfrekvens eller et andet format. Denne er den bedste kopi.
 asset-near-best = bedst
 asset-unreal-converted = Konverteret fra Unreal
+asset-piece-heading = Én del af en fil
+asset-piece-before = Hoard skar den ud af
+asset-piece-after = den { $date }. Filen forbliver som den er, med sine andre dele.
 asset-rule-converted = Konverteret af en regel
 # Followed by the original file's name: "A conversion rule made this GLB on 3 May 2026 from tree.obj".
 asset-rule-was = En konverteringsregel lavede denne { $format } den { $date } ud fra
@@ -2987,6 +3004,8 @@ experiment-far-copies = Fjernkopier i mesh-udforskeren
 experiment-far-copies-what = Detaljerede modeller kommer som enklere kopier, serveren laver i farten, så mere af en søgning vises hurtigere. Vælger du en, indlæses den helt, hvis den er lille nok; en større har en knap til det.
 experiment-tile-spin = Drej fliser under markøren
 experiment-tile-spin-what = Hold markøren et øjeblik på en models eller et materiales flise, og før den så hen over: modellen eller kuglen drejer med.
+news-cache-limit-title = En grænse for Hoards cache
+news-cache-limit-body = Hoards cache, Unreal Editor medregnet, holder sig under en grænse, du sætter under Ydeevne: 100 GB til at begynde med. Ved grænsen, eller når disken eller hukommelsen slipper op, starter Hoard ikke nyt arbejde og holder alt i køen i stedet for at lade pakke efter pakke fejle. Unreal-konverteringer har også deres egen grænse der, én ad gangen til at begynde med.
 news-songs-title = Sange i flere dele
 news-songs-body = Musik, der kommer som en intro, et loop, en instrumental version eller separate lag, vises som én sang. Afspil dens dele uden pauser, hold loopet kørende, og skift version midt i sangen. Ret en forkert i dens detaljer, eller vælg lyde og gruppér dem selv.
 news-unreal-materials-title = Unreal-modeller i deres egne materialer
@@ -3425,6 +3444,8 @@ settings-limits = Arbejde og grænser
 settings-limits-what = Hver af dem gemmes, når du forlader feltet eller trykker på Enter. Størrelser tager enheder: 100 GB, 512 MB, 1,5 TB; et tal alene er GB.
 settings-workers = Baggrundsarbejdere
 settings-workers-unit = job ad gangen (indlæsning, tagging, konverteringer)
+settings-unreal-workers = Unreal-konverteringer
+settings-unreal-workers-unit = ad gangen, ud af arbejderne (hver bruger langt mere hukommelse og disk)
 settings-max-upload = Største upload
 settings-max-upload-unit = pr. fil
 settings-max-expand = Største pakke
@@ -3432,6 +3453,11 @@ settings-max-expand-unit = når den er pakket ud
 settings-conversion-cache = Konverterede downloads
 settings-conversion-cache-unit-now = højst beholdt, { $size } nu; de mindst brugte ryger først
 settings-conversion-cache-unit = højst beholdt; de mindst brugte ryger først
+settings-cache-limit = Cachegrænse
+settings-cache-limit-unit = højst, Unreal Editor medregnet
+settings-cache-limit-what = Cachen er alt det, Hoard gemmer ud over dit bibliotek og dets database: miniaturer og forhåndsvisninger, importer, der er ved at blive pakket ud, konverteringers kladdeplads, og de programmer og modeller, den henter, Unreal Editor medregnet. Ved grænsen venter nyt arbejde, og igangværende arbejde stopper og kommer tilbage i køen. Arbejdet stopper også, når en disk, Hoard skriver til, er næsten fuld.
+settings-cache-limit-now = { $used } brugt nu ({ $pct } %): Unreal Editor { $unreal }, igangværende arbejde { $work }, forhåndsvisninger { $previews }, værktøjer og modeller { $tools }
+settings-cache-full = Cachen er ved sin grænse, så baggrundsarbejdet venter. Hæv grænsen, eller skaf plads.
 
 ## SettingsPage.vue: Vedligeholdelse
 
@@ -4263,3 +4289,5 @@ news-placement-title = Hvad en model står på, og hvad der står på den
 news-placement-body = Hoard regner en models fodaftryk ud og de flade steder, der kan bære mindre ting (deres højde, brugbare størrelse og pladsen over), til agenter, der sætter scener op, over MCP med get_placement og på modellens side under Placering. Agenter retter det og skriver ned, hvor meget plads en model skal have, som observationer.
 news-download-fold-title = Downloadknapperne kommer sidst og kan foldes sammen
 news-download-fold-body = I et aktivs detaljer står downloadknapperne nu sidst på listen, efter alt andet, og kan foldes sammen til deres overskrift. Denne browser husker, om du lod dem være foldet sammen.
+news-pieces-title = Hver del af et kit er sin egen model
+news-pieces-body = En modelfil med separate, navngivne dele, som et kit med rekvisitter, viser nu hver del som sin egen model: fundet, tegnet, målt og downloadet alene og skåret ud igen, når filen ændres.

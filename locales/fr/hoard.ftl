@@ -261,8 +261,13 @@ error-no-soundfont = Il n’y a pas de SoundFont à { $path } sur le serveur
 error-no-soundfont-desktop = Il n’y a pas de SoundFont à { $path }
 error-soundfont-bad = { $name } n’est pas un SoundFont avec lequel le MIDI peut jouer : { $reason }
 error-workers = Tâches de fond : entre 1 et { $max }
+error-unreal-workers = Conversions Unreal simultanées : entre 1 et { $max }
+# Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
+error-resume-low-disk = Il ne reste que { $free } de libre. Libérez au moins { $need }, puis reprenez.
+error-resume-cache-full = Le cache de Hoard est toujours à sa limite : { $used } sur { $limit }. Relevez la limite dans Paramètres → Performances, ou faites de la place, puis reprenez.
 error-ai-batch = Ressources par requête d’IA : entre 1 et 200
 error-conversion-cache = Téléchargements convertis : au moins 100 Mo
+error-cache-limit = Limite du cache : au moins { $min }
 error-motion-fps = les miniatures animées sont lues à 12, 24 ou 30 images par seconde
 error-thumb-size = les miniatures font 128 ou 256 pixels de large
 error-backup-keep = Sauvegardes planifiées : garder de 1 à { $max }
@@ -1560,6 +1565,16 @@ packs-download = Télécharger le pack (.zip)
 packs-store-details = Informations de boutique
 packs-more-named = Plus d’actions pour { $name }
 packs-more = Plus
+# The small button on a pack's card that opens its details beside the cards. $name is the pack's name.
+packs-about-named = À propos du pack { $name }
+# A notice above the packs when background work stopped because the server's disk filled up.
+packs-paused-disk = Les importations sont en pause : le disque est plein
+# The same notice when the server ran out of memory.
+packs-paused-memory = Les importations sont en pause : le serveur n’a plus de mémoire
+packs-paused-cache = Les importations sont en pause : le cache de Hoard a atteint sa limite
+packs-paused-cache-what = Ce qui attendait reste dans la file et repart tout seul dès que le cache repasse sous sa limite. Si un travail s’est arrêté en cours de route, relevez la limite dans Paramètres → Performances, ou faites de la place, puis reprenez.
+packs-paused-what = Ce qui attendait reste dans la file et reprendra là où il s’était arrêté. Faites de la place, puis reprenez.
+packs-paused-resume = Reprendre
 packs-rename-more = Renommer…
 packs-retag-rules = Relancer l’étiqueteur hors ligne
 packs-retag-llm = Relancer l’étiqueteur LLM
@@ -1925,8 +1940,7 @@ measured-material-stone = Pierre
 measured-material-concrete = Béton
 measured-material-fabric = Tissu
 measured-material-paper = Papier
-measured-material-plant = Plantes
-measured-material-produce = Fruits et légumes
+measured-material-organic = Matière organique
 measured-material-rubber = Caoutchouc
 measured-material-leather = Cuir
 measured-weight-after-views = Calculé une fois les vues mesurées dessinées
@@ -2073,6 +2087,9 @@ asset-near-copies-note = La même chose dans une autre taille, fréquence d’é
 asset-near-copies-best = La même chose dans une autre taille, fréquence d’échantillonnage ou un autre format. Celle-ci est la meilleure copie.
 asset-near-best = meilleure
 asset-unreal-converted = Converti depuis Unreal
+asset-piece-heading = Une pièce d’un fichier
+asset-piece-before = Hoard l’a découpée dans
+asset-piece-after = le { $date }. Le fichier reste tel quel, avec ses autres pièces.
 asset-rule-converted = Converti par une règle
 # Followed by the original file's name: "A conversion rule made this GLB on 3 May 2026 from tree.obj".
 asset-rule-was = Une règle de conversion a créé ce { $format } le { $date } à partir de
@@ -3028,6 +3045,8 @@ experiment-far-copies = Copies lointaines dans l’explorateur de maillages
 experiment-far-copies-what = Les modèles détaillés arrivent sous forme de copies plus simples que le serveur crée à la volée, pour qu’une plus grande partie d’une recherche s’affiche plus tôt. Un modèle sélectionné se charge en entier s’il est assez petit ; un plus gros a un bouton pour cela.
 experiment-tile-spin = Faire tourner les vignettes sous le pointeur
 experiment-tile-spin-what = Laissez le pointeur un instant sur la vignette d’un modèle ou d’une matière, puis déplacez-le : le modèle ou la sphère tourne avec lui.
+news-cache-limit-title = Une limite pour le cache de Hoard
+news-cache-limit-body = Le cache de Hoard, Unreal Editor compris, reste sous une limite que vous fixez dans Performances : 100 GB pour commencer. À la limite, ou quand le disque ou la mémoire viennent à manquer, Hoard ne démarre plus de nouveau travail et garde tout dans la file, au lieu d’échouer pack après pack. Les conversions Unreal y ont aussi leur propre limite, une à la fois pour commencer.
 news-songs-title = Morceaux en plusieurs parties
 news-songs-body = La musique livrée en intro, boucle, version instrumentale ou pistes séparées s’affiche comme un seul morceau. Écoutez ses sections sans coupure, laissez tourner la boucle et changez de version en plein morceau. Corrigez une erreur dans ses détails, ou choisissez des sons et regroupez-les vous-même.
 news-unreal-materials-title = Les modèles Unreal dans leurs propres matériaux
@@ -3468,6 +3487,8 @@ settings-limits = Travail et limites
 settings-limits-what = Chaque valeur s’enregistre quand vous quittez le champ ou appuyez sur Entrée. Les tailles prennent une unité : 100 GB, 512 MB, 1,5 TB ; un nombre seul compte en GB.
 settings-workers = Workers en arrière-plan
 settings-workers-unit = tâches à la fois (ingestion, étiquetage, conversions)
+settings-unreal-workers = Conversions Unreal
+settings-unreal-workers-unit = à la fois, parmi les workers (chacune prend bien plus de mémoire et de disque)
 settings-max-upload = Envoi le plus gros
 settings-max-upload-unit = par fichier
 settings-max-expand = Pack le plus gros
@@ -3475,6 +3496,11 @@ settings-max-expand-unit = une fois décompressé
 settings-conversion-cache = Téléchargements convertis
 settings-conversion-cache-unit-now = conservés au maximum, { $size } actuellement ; les moins récemment utilisés partent en premier
 settings-conversion-cache-unit = conservés au maximum ; les moins récemment utilisés partent en premier
+settings-cache-limit = Limite du cache
+settings-cache-limit-unit = au plus, Unreal Editor compris
+settings-cache-limit-what = Le cache, c’est tout ce que Hoard garde en dehors de votre bibliothèque et de sa base de données : miniatures et aperçus, importations en cours de décompression, espace de travail des conversions, et les programmes et modèles qu’il télécharge, Unreal Editor compris. À la limite, le nouveau travail attend, et celui en cours s’arrête et retourne dans la file. Le travail s’arrête aussi quand un disque sur lequel Hoard écrit est presque plein.
+settings-cache-limit-now = { $used } utilisés actuellement ({ $pct } %) : Unreal Editor { $unreal }, travail en cours { $work }, aperçus { $previews }, outils et modèles { $tools }
+settings-cache-full = Le cache est à sa limite, donc le travail en arrière-plan attend. Relevez la limite, ou faites de la place.
 
 ## SettingsPage.vue : Maintenance
 
@@ -4309,3 +4335,5 @@ news-placement-title = Sur quoi repose un modèle, et ce qui repose dessus
 news-placement-body = Hoard détermine l’emprise au sol d’un modèle et les surfaces planes qui pourraient accueillir de plus petits objets (leur hauteur, leur taille utile et la place au-dessus) pour les agents qui composent des scènes, via MCP avec get_placement et sur la page du modèle sous Placement. Les agents le corrigent, et notent la place qu’il faut à un modèle, sous forme d’observations.
 news-download-fold-title = Les boutons de téléchargement passent en dernier et se replient
 news-download-fold-body = Dans les détails d’une ressource, les boutons de téléchargement sont désormais à la fin de la liste, après tout le reste, et se replient sous leur titre. Ce navigateur se souvient si vous les avez laissés repliés.
+news-pieces-title = Chaque pièce d’un kit est un modèle à part entière
+news-pieces-body = Un fichier de modèle fait de pièces séparées et nommées, comme un kit d’accessoires, montre désormais chaque pièce comme un modèle à part entière : trouvée, dessinée, mesurée et téléchargée seule, et découpée à nouveau dès que le fichier change.

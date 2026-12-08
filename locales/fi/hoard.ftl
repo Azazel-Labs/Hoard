@@ -261,8 +261,13 @@ error-no-soundfont = Palvelimella ei ole SoundFontia polussa { $path }
 error-no-soundfont-desktop = Polussa { $path } ei ole SoundFontia
 error-soundfont-bad = { $name } ei ole SoundFont, jolla MIDI voi soida: { $reason }
 error-workers = Taustatyöntekijät: 1–{ $max }
+error-unreal-workers = Unreal-muunnoksia kerrallaan: 1–{ $max }
+# Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
+error-resume-low-disk = Vapaana on vain { $free }. Vapauta vähintään { $need } tilaa ja jatka sitten.
+error-resume-cache-full = Hoardin välimuisti on yhä rajassaan: { $used } / { $limit }. Nosta rajaa kohdassa Asetukset → Suorituskyky tai vapauta tilaa ja jatka sitten.
 error-ai-batch = Resursseja tekoälypyyntöä kohden: 1–200
 error-conversion-cache = Muunnetut lataukset: vähintään 100 Mt
+error-cache-limit = Välimuistin raja: vähintään { $min }
 error-motion-fps = liikkuvat pikkukuvat toistuvat 12, 24 tai 30 kuvan sekuntinopeudella
 error-thumb-size = pikkukuvat ovat 128 tai 256 pikseliä leveitä
 error-backup-keep = Ajastetut varmuuskopiot: säilytä 1–{ $max }
@@ -1580,6 +1585,16 @@ packs-download = Lataa paketti (.zip)
 packs-store-details = Kauppatiedot
 packs-more-named = Lisää toimintoja: { $name }
 packs-more = Lisää
+# The small button on a pack's card that opens its details beside the cards. $name is the pack's name.
+packs-about-named = Tietoja: { $name }
+# A notice above the packs when background work stopped because the server's disk filled up.
+packs-paused-disk = Tuonnit on keskeytetty: levy on täynnä
+# The same notice when the server ran out of memory.
+packs-paused-memory = Tuonnit on keskeytetty: palvelimen muisti loppui
+packs-paused-cache = Tuonnit on keskeytetty: Hoardin välimuisti on saavuttanut rajansa
+packs-paused-cache-what = Odottanut työ pysyy jonossa ja alkaa itsestään uudelleen, kun välimuisti on taas rajansa alla. Jos työ pysähtyi kesken, nosta rajaa kohdassa Asetukset → Suorituskyky tai vapauta tilaa ja jatka sitten.
+packs-paused-what = Odottaneet työt pysyvät jonossa ja jatkuvat siitä, mihin jäivät. Vapauta tilaa ja jatka sitten.
+packs-paused-resume = Jatka
 packs-rename-more = Nimeä uudelleen…
 packs-retag-rules = Aja sääntöpohjainen tunnistelija uudelleen
 packs-retag-llm = Aja LLM-tunnistelija uudelleen
@@ -1945,8 +1960,7 @@ measured-material-stone = Kivi
 measured-material-concrete = Betoni
 measured-material-fabric = Kangas
 measured-material-paper = Paperi
-measured-material-plant = Kasvit
-measured-material-produce = Hedelmät ja vihannekset
+measured-material-organic = Orgaaninen aines
 measured-material-rubber = Kumi
 measured-material-leather = Nahka
 measured-weight-after-views = Lasketaan, kun mitatut näkymät on piirretty
@@ -2097,6 +2111,9 @@ asset-near-copies-note = Sama asia eri koossa, näytteenottotaajuudella tai muod
 asset-near-copies-best = Sama asia eri koossa, näytteenottotaajuudella tai muodossa. Tämä on paras kopio.
 asset-near-best = paras
 asset-unreal-converted = Muunnettu Unrealista
+asset-piece-heading = Yksi tiedoston osa
+asset-piece-before = Hoard leikkasi sen tiedostosta
+asset-piece-after = { $date }. Tiedosto pysyy ennallaan muine osineen.
 asset-rule-converted = Muunnettu säännöllä
 # Followed by the original file's name: "A conversion rule made this GLB on 3 May 2026 from tree.obj".
 asset-rule-was = Muunnossääntö teki tämän { $format }-tiedoston { $date } tiedostosta
@@ -3071,6 +3088,8 @@ experiment-far-copies = Kaukokopiot mesh-tutkijassa
 experiment-far-copies-what = Yksityiskohtaiset mallit tulevat yksinkertaisempina kopioina, jotka palvelin tekee lennossa, joten hausta näkyy enemmän nopeammin. Valittu malli latautuu kokonaan, jos se on tarpeeksi pieni; isommassa on sitä varten painike.
 experiment-tile-spin = Käännä ruutuja osoittimen alla
 experiment-tile-spin-what = Pidä osoitinta hetki mallin tai materiaalin ruudun päällä ja liikuta sitä sitten sivulle: malli tai pallo kääntyy mukana.
+news-cache-limit-title = Raja Hoardin välimuistille
+news-cache-limit-body = Hoardin välimuisti, Unreal Editor mukaan lukien, pysyy rajan alla, jonka asetat kohdassa Suorituskyky: aluksi 100 GB. Rajalla, tai kun levy tai muisti loppuu, Hoard lakkaa aloittamasta uutta työtä ja pitää kaiken jonossa sen sijaan, että paketti toisensa jälkeen epäonnistuisi. Unreal-muunnoksilla on siellä myös oma rajansa, aluksi yksi kerrallaan.
 news-songs-title = Moniosaiset kappaleet
 news-songs-body = Musiikki, joka tulee introna, luuppina, instrumentaaliversiona tai erillisinä raitoina, näkyy yhtenä kappaleena. Soita sen osat ilman taukoja, pidä luuppi käynnissä ja vaihda versiota kesken kappaleen. Korjaa väärä ryhmittely kappaleen tiedoissa tai valitse ääniä ja ryhmitä ne itse.
 news-unreal-materials-title = Unreal-mallit omissa materiaaleissaan
@@ -3511,6 +3530,8 @@ settings-limits = Työ ja rajat
 settings-limits-what = Kukin tallentuu, kun poistut kentästä tai painat Enter. Koot ottavat yksiköt: 100 GB, 512 MB, 1.5 TB; pelkkä luku tarkoittaa gigatavuja.
 settings-workers = Taustatyöntekijät
 settings-workers-unit = työtä kerrallaan (tuonti, tunnisteet, muunnokset)
+settings-unreal-workers = Unreal-muunnokset
+settings-unreal-workers-unit = kerrallaan, taustatyöntekijöistä (jokainen vie paljon enemmän muistia ja levytilaa)
 settings-max-upload = Suurin lähetys
 settings-max-upload-unit = tiedostoa kohden
 settings-max-expand = Suurin paketti
@@ -3518,6 +3539,11 @@ settings-max-expand-unit = purettuna
 settings-conversion-cache = Muunnetut lataukset
 settings-conversion-cache-unit-now = säilytetään enintään, nyt { $size }; vähiten käytetyt poistetaan ensin
 settings-conversion-cache-unit = säilytetään enintään; vähiten käytetyt poistetaan ensin
+settings-cache-limit = Välimuistin raja
+settings-cache-limit-unit = enintään, Unreal Editor mukaan lukien
+settings-cache-limit-what = Välimuisti on kaikki, mitä Hoard säilyttää kirjastosi ja sen tietokannan lisäksi: pikkukuvat ja esikatselut, purettavana olevat tuonnit, muunnosten työtila sekä sen lataamat ohjelmat ja mallit, Unreal Editor mukaan lukien. Rajalla uusi työ odottaa, ja käynnissä oleva työ pysähtyy ja palaa jonoon. Työ pysähtyy myös, kun levy, jolle Hoard kirjoittaa, on lähes täynnä.
+settings-cache-limit-now = { $used } käytössä nyt ({ $pct } %): Unreal Editor { $unreal }, käynnissä oleva työ { $work }, esikatselut { $previews }, työkalut ja mallit { $tools }
+settings-cache-full = Välimuisti on rajassaan, joten taustatyö odottaa. Nosta rajaa tai vapauta tilaa.
 
 ## Asetukset: Ylläpito
 
@@ -4349,3 +4375,5 @@ news-placement-title = Mihin malli asettuu ja mitä sen päälle mahtuu
 news-placement-body = Hoard laskee mallin pohjan alan ja tasaiset kohdat, joille pienempiä esineitä voi laskea (niiden korkeuden, käyttökelpoisen koon ja tilan yläpuolella), kohtauksia rakentaville agenteille: MCP:n kautta get_placement-työkalulla ja mallin sivulla kohdassa Sijoittelu. Agentit korjaavat sitä ja kirjaavat, paljonko tilaa malli tarvitsee, havaintoina.
 news-download-fold-title = Latauspainikkeet ovat viimeisinä ja ne voi taittaa piiloon
 news-download-fold-body = Kohteen tiedoissa latauspainikkeet ovat nyt luettelon lopussa kaiken muun jälkeen, ja ne voi taittaa otsikkonsa alle. Tämä selain muistaa, jätitkö ne taitetuiksi.
+news-pieces-title = Sarjan jokainen osa on oma mallinsa
+news-pieces-body = Mallitiedosto, jossa on erillisiä nimettyjä osia, kuten rekvisiittasarja, näyttää nyt jokaisen osan omana mallinaan: sen voi löytää, piirtää, mitata ja ladata erikseen, ja se leikataan uudelleen aina, kun tiedosto muuttuu.

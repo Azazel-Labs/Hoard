@@ -2976,6 +2976,18 @@ translation = "{ $folder } にあるほかのものを見る"
 source = "Pause"
 translation = "一時停止"
 
+[messages.asset-piece-after]
+source = "on { $date }. The file stays as it is, with its other pieces."
+translation = "({ $date })。ファイルはほかの部分とともにそのまま残ります。"
+
+[messages.asset-piece-before]
+source = "Hoard cut it out of"
+translation = "Hoard が次のファイルから切り出しました:"
+
+[messages.asset-piece-heading]
+source = "One piece of a file"
+translation = "ファイルの一部"
+
 [messages.asset-play]
 source = "Play"
 translation = "再生"
@@ -4160,6 +4172,10 @@ translation = "blob { $hash } が見つかりません"
 source = "a search by look can't be edited all at once: select the assets instead"
 translation = "見た目による検索は一括で編集できません。アセットを選択してください"
 
+[messages.error-cache-limit]
+source = "Cache limit: at least { $min }"
+translation = "キャッシュの上限: { $min } 以上"
+
 [messages.error-cant-create]
 source = "can't create { $path }"
 translation = "{ $path } を作成できません"
@@ -5092,6 +5108,14 @@ translation = "変換したファイルはパック内の既存のファイル�
 source = "ext must be a short file extension"
 translation = "ext は短いファイル拡張子でなければなりません"
 
+[messages.error-resume-cache-full]
+source = "Hoard's cache is still at its limit: { $used } of { $limit }. Raise the limit in Settings → Performance, or make room, then resume."
+translation = "Hoard のキャッシュはまだ上限に達しています: { $limit } 中 { $used }。設定 → パフォーマンス で上限を上げるか、容量を空けてから再開してください。"
+
+[messages.error-resume-low-disk]
+source = "Only { $free } is free. Make at least { $need } of room, then resume."
+translation = "空き容量は { $free } しかありません。{ $need } 以上空けてから再開してください。"
+
 [messages.error-role]
 source = "A role is view, edit or admin"
 translation = "ロールは view、edit、admin のいずれかです"
@@ -5335,6 +5359,10 @@ translation = "不明なアセットの種類 { $kind }"
 [messages.error-unreal-image]
 source = "Enter an Unreal 5 version, an Epic dev/dev-slim version tag, or an Epic SHA-256 image reference."
 translation = "Unreal 5 のバージョン、Epic の dev/dev-slim バージョンタグ、または Epic の SHA-256 イメージ参照を入力してください。"
+
+[messages.error-unreal-workers]
+source = "Unreal conversions at once: between 1 and { $max }"
+translation = "Unreal の同時変換数: 1～{ $max }"
 
 [messages.error-update-hook-address]
 source = "The address to call for updates should start with http:// or https://"
@@ -7774,21 +7802,17 @@ translation = "革"
 source = "Metal"
 translation = "金属"
 
+[messages.measured-material-organic]
+source = "Organic matter"
+translation = "有機物"
+
 [messages.measured-material-paper]
 source = "Paper"
 translation = "紙"
 
-[messages.measured-material-plant]
-source = "Plants"
-translation = "植物"
-
 [messages.measured-material-plastic]
 source = "Plastic"
 translation = "プラスチック"
-
-[messages.measured-material-produce]
-source = "Fruit and vegetables"
-translation = "果物・野菜"
 
 [messages.measured-material-rubber]
 source = "Rubber"
@@ -8392,6 +8416,14 @@ translation = """
        *[other] Hoard の新着 { $count } 件
     }"""
 
+[messages.news-cache-limit-body]
+source = "Hoard's cache, Unreal Editor included, stays under a limit you set in Performance: 100 GB to start with. At the limit, or when the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Unreal conversions also have their own limit there, one at a time to start with."
+translation = "Hoard のキャッシュは、Unreal Editor も含めて、パフォーマンス で設定する上限（最初は 100 GB）を超えません。上限に達したときや、ディスクやメモリが足りなくなったときは、パックを次々に失敗させる代わりに、新しい処理を始めずにすべてをキューに残します。Unreal の変換にもそこで専用の上限があり、最初は 1 件ずつです。"
+
+[messages.news-cache-limit-title]
+source = "A limit on Hoard's cache"
+translation = "Hoard のキャッシュに上限"
+
 [messages.news-close]
 source = "Close"
 translation = "閉じる"
@@ -8566,6 +8598,14 @@ translation = "プレビューやスクリーンショットが付いたパッ�
 [messages.news-pack-covers-title]
 source = "Packs show their own pictures"
 translation = "パックが自身の画像を表示"
+
+[messages.news-pieces-body]
+source = "A model file of separate named pieces, such as a kit of props, now shows each piece as a model of its own: found, drawn, measured and downloaded alone, and cut again whenever the file changes."
+translation = "小道具キットのように名前の付いた別々のパーツでできたモデルファイルは、各パーツを独立したモデルとして表示するようになりました。パーツごとに検索、描画、計測、ダウンロードができ、ファイルが変わるたびに切り出し直されます。"
+
+[messages.news-pieces-title]
+source = "Each piece of a kit is a model of its own"
+translation = "キットの各パーツが独立したモデルに"
 
 [messages.news-pip]
 source = """
@@ -8902,6 +8942,10 @@ translation = "中身"
 source = "About this pack"
 translation = "このパックについて"
 
+[messages.packs-about-named]
+source = "About { $name }"
+translation = "{ $name } について"
+
 [messages.packs-added]
 source = "Added { $date }"
 translation = "{ $date }に追加"
@@ -9180,6 +9224,30 @@ translation = "パック名"
 [messages.packs-packs]
 source = "Packs"
 translation = "パック"
+
+[messages.packs-paused-cache]
+source = "Imports are paused: Hoard's cache reached its limit"
+translation = "インポートを一時停止中: Hoard のキャッシュが上限に達しました"
+
+[messages.packs-paused-cache-what]
+source = "What was waiting stays queued, and starts again by itself once the cache is back under its limit. If work was stopped partway, raise the limit in Settings → Performance, or make room, then resume."
+translation = "待機中の処理はキューに残り、キャッシュが上限を下回ると自動で再開します。途中で止まった処理がある場合は、設定 → パフォーマンス で上限を上げるか、容量を空けてから再開してください。"
+
+[messages.packs-paused-disk]
+source = "Imports are paused: the disk is full"
+translation = "インポートを一時停止中: ディスクがいっぱいです"
+
+[messages.packs-paused-memory]
+source = "Imports are paused: the server ran out of memory"
+translation = "インポートを一時停止中: サーバーのメモリが足りなくなりました"
+
+[messages.packs-paused-resume]
+source = "Resume"
+translation = "再開"
+
+[messages.packs-paused-what]
+source = "What was waiting stays queued and carries on where it left off. Make room, then resume."
+translation = "待機中の処理はキューに残り、中断したところから続きます。容量を空けてから再開してください。"
 
 [messages.packs-read-files]
 source = "Read the pack's files again"
@@ -10926,6 +10994,26 @@ translation = "インストール済みの Blender を使うか、blender.org �
 source = "Converts .blend and .abc models to glTF in the background, so they get thumbnails and a 3D preview. Packs added while it was off are converted once it’s ready."
 translation = ".blend、.abc のモデルをバックグラウンドで glTF に変換し、サムネイルと 3D プレビューを作れるようにします。オフの間に追加したパックは、準備ができしだい変換されます。"
 
+[messages.settings-cache-full]
+source = "The cache is at its limit, so background work is waiting. Raise the limit, or make room."
+translation = "キャッシュが上限に達しているため、バックグラウンドの処理は待機しています。上限を上げるか、容量を空けてください。"
+
+[messages.settings-cache-limit]
+source = "Cache limit"
+translation = "キャッシュの上限"
+
+[messages.settings-cache-limit-now]
+source = "{ $used } used now ({ $pct }%): Unreal Editor { $unreal }, work under way { $work }, previews { $previews }, tools and models { $tools }"
+translation = "現在 { $used } 使用中（{ $pct }%）: Unreal Editor { $unreal }、実行中の処理 { $work }、プレビュー { $previews }、ツールとモデル { $tools }"
+
+[messages.settings-cache-limit-unit]
+source = "at most, Unreal Editor included"
+translation = "まで（Unreal Editor を含む）"
+
+[messages.settings-cache-limit-what]
+source = "The cache is everything Hoard keeps besides your library and its database: thumbnails and previews, imports being unpacked, conversions' scratch, and the programs and models it downloads, Unreal Editor included. At the limit, new work waits, and work under way stops and goes back in the queue. Work also stops when a disk Hoard writes to is nearly full."
+translation = "キャッシュとは、ライブラリとそのデータベース以外に Hoard が保存するすべてです。サムネイルとプレビュー、展開中のインポート、変換の作業領域、そしてダウンロードしたプログラムとモデル（Unreal Editor を含む）が含まれます。上限に達すると、新しい処理は待機し、実行中の処理は止まってキューに戻ります。Hoard が書き込むディスクの空きがほとんどなくなった場合も処理は止まります。"
+
 [messages.settings-chatgpt-account]
 source = "Account"
 translation = "アカウント"
@@ -12337,6 +12425,14 @@ translation = "Unreal パッケージ: 既定値に戻す"
 [messages.settings-unreal-what]
 source = "What to do with .uasset files."
 translation = ".uasset ファイルの扱い方です。"
+
+[messages.settings-unreal-workers]
+source = "Unreal conversions"
+translation = "Unreal の変換"
+
+[messages.settings-unreal-workers-unit]
+source = "at once, out of the workers (each takes far more memory and disk)"
+translation = "件を同時に実行（ワーカー数の範囲内。1 件ごとにメモリとディスクを大量に使います）"
 
 [messages.settings-update-check]
 source = "Check GitHub once a day for a new release"

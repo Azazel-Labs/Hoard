@@ -261,8 +261,13 @@ error-no-soundfont = Không có SoundFont tại { $path } trên máy chủ
 error-no-soundfont-desktop = Không có SoundFont tại { $path }
 error-soundfont-bad = { $name } không phải SoundFont mà MIDI có thể dùng để phát: { $reason }
 error-workers = Tiến trình nền: từ 1 đến { $max }
+error-unreal-workers = Số lượt chuyển đổi Unreal cùng lúc: từ 1 đến { $max }
+# Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
+error-resume-low-disk = Chỉ còn trống { $free }. Hãy giải phóng ít nhất { $need } rồi tiếp tục.
+error-resume-cache-full = Bộ nhớ đệm của Hoard vẫn đang ở mức giới hạn: { $used } trên { $limit }. Hãy tăng giới hạn trong Cài đặt → Hiệu năng, hoặc dọn chỗ, rồi tiếp tục.
 error-ai-batch = Số tài nguyên mỗi yêu cầu AI: từ 1 đến 200
 error-conversion-cache = Bản tải xuống đã chuyển đổi: ít nhất 100 MB
+error-cache-limit = Giới hạn bộ nhớ đệm: ít nhất { $min }
 error-motion-fps = hình thu nhỏ động phát ở 12, 24 hoặc 30 khung hình mỗi giây
 error-thumb-size = ảnh thu nhỏ rộng 128 hoặc 256 điểm ảnh
 error-backup-keep = Sao lưu theo lịch: giữ từ 1 đến { $max }
@@ -1400,6 +1405,16 @@ packs-download = Tải gói xuống (.zip)
 packs-store-details = Thông tin cửa hàng
 packs-more-named = Thêm thao tác cho { $name }
 packs-more = Thêm
+# The small button on a pack's card that opens its details beside the cards. $name is the pack's name.
+packs-about-named = Về { $name }
+# A notice above the packs when background work stopped because the server's disk filled up.
+packs-paused-disk = Đã tạm dừng nhập: ổ đĩa đã đầy
+# The same notice when the server ran out of memory.
+packs-paused-memory = Đã tạm dừng nhập: máy chủ đã hết bộ nhớ
+packs-paused-cache = Việc nhập đang tạm dừng: bộ nhớ đệm của Hoard đã chạm giới hạn
+packs-paused-cache-what = Những gì đang chờ vẫn nằm trong hàng đợi, và tự chạy lại khi bộ nhớ đệm xuống dưới giới hạn. Nếu có việc bị dừng giữa chừng, hãy tăng giới hạn trong Cài đặt → Hiệu năng, hoặc dọn chỗ, rồi tiếp tục.
+packs-paused-what = Những gì đang chờ vẫn nằm trong hàng đợi và sẽ tiếp tục từ chỗ đã dừng. Hãy giải phóng dung lượng rồi tiếp tục.
+packs-paused-resume = Tiếp tục
 packs-rename-more = Đổi tên…
 packs-retag-rules = Chạy lại bộ gắn thẻ ngoại tuyến
 packs-retag-llm = Chạy lại bộ gắn thẻ LLM
@@ -1733,8 +1748,7 @@ measured-material-stone = Đá
 measured-material-concrete = Bê tông
 measured-material-fabric = Vải
 measured-material-paper = Giấy
-measured-material-plant = Cây cối
-measured-material-produce = Rau củ quả
+measured-material-organic = Chất hữu cơ
 measured-material-rubber = Cao su
 measured-material-leather = Da
 measured-weight-after-views = Được tính khi các hình chiếu có kích thước đã vẽ xong
@@ -1864,6 +1878,9 @@ asset-near-copies-note = Cùng một thứ ở kích thước, tần số lấy 
 asset-near-copies-best = Cùng một thứ ở kích thước, tần số lấy mẫu hoặc định dạng khác. Đây là bản tốt nhất.
 asset-near-best = tốt nhất
 asset-unreal-converted = Đã chuyển đổi từ Unreal
+asset-piece-heading = Một phần của một tệp
+asset-piece-before = Hoard đã cắt nó ra từ
+asset-piece-after = vào { $date }. Tệp vẫn giữ nguyên, cùng các phần khác.
 asset-rule-converted = Đã chuyển đổi bởi quy tắc
 # Followed by the original file's name: "A conversion rule made this GLB on 3 May 2026 from tree.obj".
 asset-rule-was = Một quy tắc chuyển đổi đã tạo tệp { $format } này vào { $date } từ
@@ -2730,6 +2747,8 @@ experiment-far-copies = Bản sao xa trong trình khám phá lưới
 experiment-far-copies-what = Mô hình chi tiết đến dưới dạng bản sao đơn giản hơn do máy chủ tạo ngay lúc đó, nên nhiều kết quả tìm kiếm hiện ra sớm hơn. Mô hình được chọn sẽ tải đầy đủ nếu đủ nhỏ; mô hình lớn hơn có nút để làm việc đó.
 experiment-tile-spin = Xoay ô dưới con trỏ
 experiment-tile-spin-what = Đặt con trỏ lên ô của một mô hình hoặc chất liệu một lúc rồi kéo ngang: mô hình hoặc quả cầu sẽ xoay theo.
+news-cache-limit-title = Giới hạn cho bộ nhớ đệm của Hoard
+news-cache-limit-body = Bộ nhớ đệm của Hoard, kể cả Unreal Editor, luôn ở dưới giới hạn bạn đặt trong Hiệu năng: ban đầu là 100 GB. Khi chạm giới hạn, hoặc khi hết ổ đĩa hay bộ nhớ, Hoard ngừng bắt đầu việc mới và giữ mọi thứ trong hàng đợi, thay vì để hết gói này đến gói khác thất bại. Các lần chuyển đổi Unreal cũng có giới hạn riêng ở đó, ban đầu từng lần một.
 news-songs-title = Bài nhạc gồm nhiều phần
 news-songs-body = Nhạc được chia thành đoạn mở đầu, vòng lặp, bản không lời hoặc các lớp riêng hiện thành một bài. Phát các phần liền mạch, giữ vòng lặp tiếp tục và đổi phiên bản giữa bài. Sửa chỗ sai trong phần chi tiết của bài, hoặc chọn các âm thanh rồi tự nhóm lại.
 news-unreal-materials-title = Mô hình Unreal với vật liệu của chính nó
@@ -3150,6 +3169,8 @@ settings-limits = Công việc và giới hạn
 settings-limits-what = Mỗi mục được lưu khi bạn rời ô hoặc nhấn Enter. Kích thước nhận đơn vị: 100 GB, 512 MB, 1.5 TB; số không có đơn vị là GB.
 settings-workers = Tiến trình nền
 settings-workers-unit = tác vụ cùng lúc (nhập, gắn thẻ, chuyển đổi)
+settings-unreal-workers = Chuyển đổi Unreal
+settings-unreal-workers-unit = cùng lúc, tính trong số tiến trình nền (mỗi lượt tốn nhiều bộ nhớ và ổ đĩa hơn hẳn)
 settings-max-upload = Tải lên lớn nhất
 settings-max-upload-unit = mỗi tệp
 settings-max-expand = Gói lớn nhất
@@ -3157,6 +3178,11 @@ settings-max-expand-unit = sau khi giải nén
 settings-conversion-cache = Bản tải xuống đã chuyển đổi
 settings-conversion-cache-unit-now = giữ tối đa, hiện { $size }; thứ ít được dùng gần đây nhất sẽ bị xóa trước
 settings-conversion-cache-unit = giữ tối đa; thứ ít được dùng gần đây nhất sẽ bị xóa trước
+settings-cache-limit = Giới hạn bộ nhớ đệm
+settings-cache-limit-unit = tối đa, kể cả Unreal Editor
+settings-cache-limit-what = Bộ nhớ đệm là mọi thứ Hoard lưu ngoài thư viện của bạn và cơ sở dữ liệu của nó: ảnh thu nhỏ và bản xem trước, các lần nhập đang được giải nén, vùng làm việc của các lần chuyển đổi, cùng các chương trình và mô hình nó tải về, kể cả Unreal Editor. Khi chạm giới hạn, việc mới phải chờ, còn việc đang chạy sẽ dừng và quay lại hàng đợi. Việc cũng dừng khi một ổ đĩa mà Hoard ghi vào gần đầy.
+settings-cache-limit-now = Hiện dùng { $used } ({ $pct }%): Unreal Editor { $unreal }, việc đang chạy { $work }, bản xem trước { $previews }, công cụ và mô hình { $tools }
+settings-cache-full = Bộ nhớ đệm đang ở mức giới hạn, nên việc chạy nền đang chờ. Hãy tăng giới hạn, hoặc dọn chỗ.
 
 ## Cài đặt: Bảo trì
 
@@ -3946,3 +3972,5 @@ news-placement-title = Mô hình đứng trên gì, và gì đứng trên nó
 news-placement-body = Hoard tính diện tích chân đế của mô hình và các chỗ phẳng có thể đặt đồ nhỏ hơn (độ cao, kích thước dùng được và khoảng trống phía trên) cho các tác tử dựng cảnh, qua MCP với get_placement và trên trang của mô hình ở mục Sắp đặt. Các tác tử sửa lại và ghi lại mô hình cần bao nhiêu chỗ trống, dưới dạng quan sát.
 news-download-fold-title = Các nút tải xuống nằm cuối cùng và có thể thu gọn
 news-download-fold-body = Trong chi tiết của một tài nguyên, các nút tải xuống giờ nằm ở cuối danh sách, sau mọi thứ khác, và thu gọn lại chỉ còn tiêu đề. Trình duyệt này nhớ bạn có để chúng thu gọn hay không.
+news-pieces-title = Mỗi mảnh của một bộ là một mô hình riêng
+news-pieces-body = Tệp mô hình gồm các mảnh riêng có tên, như một bộ đạo cụ, giờ hiển thị mỗi mảnh là một mô hình riêng: được tìm, vẽ, đo và tải xuống riêng, và được cắt lại mỗi khi tệp thay đổi.

@@ -3017,6 +3017,18 @@ translation = "Mi van még ebben: { $folder }"
 source = "Pause"
 translation = "Szünet"
 
+[messages.asset-piece-after]
+source = "on { $date }. The file stays as it is, with its other pieces."
+translation = "({ $date }). A fájl változatlan marad, a többi darabjával együtt."
+
+[messages.asset-piece-before]
+source = "Hoard cut it out of"
+translation = "A Hoard kivágta ebből:"
+
+[messages.asset-piece-heading]
+source = "One piece of a file"
+translation = "Egy fájl egyik darabja"
+
 [messages.asset-play]
 source = "Play"
 translation = "Lejátszás"
@@ -4223,6 +4235,10 @@ translation = "nem található blob: { $hash }"
 source = "a search by look can't be edited all at once: select the assets instead"
 translation = "a megjelenés szerinti keresés nem szerkeszthető egyszerre: inkább jelöld ki az asseteket"
 
+[messages.error-cache-limit]
+source = "Cache limit: at least { $min }"
+translation = "Gyorsítótár-korlát: legalább { $min }"
+
 [messages.error-cant-create]
 source = "can't create { $path }"
 translation = "nem hozható létre: { $path }"
@@ -5155,6 +5171,14 @@ translation = "az átalakított fájl megegyezik egy, a csomagban már meglévő
 source = "ext must be a short file extension"
 translation = "az ext értéke rövid fájlkiterjesztés legyen"
 
+[messages.error-resume-cache-full]
+source = "Hoard's cache is still at its limit: { $used } of { $limit }. Raise the limit in Settings → Performance, or make room, then resume."
+translation = "A Hoard gyorsítótára még mindig a korlátján van: { $used } / { $limit }. Emeld a korlátot itt: Beállítások → Teljesítmény, vagy szabadíts fel helyet, majd folytasd."
+
+[messages.error-resume-low-disk]
+source = "Only { $free } is free. Make at least { $need } of room, then resume."
+translation = "Csak { $free } szabad. Szabadítson fel legalább { $need } helyet, majd folytassa."
+
 [messages.error-role]
 source = "A role is view, edit or admin"
 translation = "A szerepkör lehet view, edit vagy admin"
@@ -5398,6 +5422,10 @@ translation = "ismeretlen assettípus: { $kind }"
 [messages.error-unreal-image]
 source = "Enter an Unreal 5 version, an Epic dev/dev-slim version tag, or an Epic SHA-256 image reference."
 translation = "Adjon meg Unreal 5-verziót, Epic dev/dev-slim verziócímkét vagy Epic SHA-256 képhivatkozást."
+
+[messages.error-unreal-workers]
+source = "Unreal conversions at once: between 1 and { $max }"
+translation = "Egyszerre futó Unreal-átalakítások: 1 és { $max } között"
 
 [messages.error-update-hook-address]
 source = "The address to call for updates should start with http:// or https://"
@@ -7830,21 +7858,17 @@ translation = "Bőr"
 source = "Metal"
 translation = "Fém"
 
+[messages.measured-material-organic]
+source = "Organic matter"
+translation = "Szerves anyag"
+
 [messages.measured-material-paper]
 source = "Paper"
 translation = "Papír"
 
-[messages.measured-material-plant]
-source = "Plants"
-translation = "Növények"
-
 [messages.measured-material-plastic]
 source = "Plastic"
 translation = "Műanyag"
-
-[messages.measured-material-produce]
-source = "Fruit and vegetables"
-translation = "Gyümölcs és zöldség"
 
 [messages.measured-material-rubber]
 source = "Rubber"
@@ -8449,6 +8473,14 @@ translation = """
        *[other] { $count } újdonság a Hoardban
     }"""
 
+[messages.news-cache-limit-body]
+source = "Hoard's cache, Unreal Editor included, stays under a limit you set in Performance: 100 GB to start with. At the limit, or when the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Unreal conversions also have their own limit there, one at a time to start with."
+translation = "A Hoard gyorsítótára az Unreal Editorral együtt egy korlát alatt marad, amelyet a(z) Teljesítmény oldalon állítasz be: kezdetben 100 GB. A korlátnál, vagy ha elfogy a lemez vagy a memória, a Hoard nem indít új munkát, és mindent a sorban tart, ahelyett hogy csomagról csomagra hibát adna. Az Unreal-átalakításoknak ott saját korlátjuk is van, kezdetben egyszerre egy."
+
+[messages.news-cache-limit-title]
+source = "A limit on Hoard's cache"
+translation = "Korlát a Hoard gyorsítótárára"
+
 [messages.news-close]
 source = "Close"
 translation = "Bezárás"
@@ -8624,6 +8656,14 @@ translation = "Az előnézeti képekkel vagy képernyőképekkel érkező csomag
 [messages.news-pack-covers-title]
 source = "Packs show their own pictures"
 translation = "A csomagok a saját képeiket mutatják"
+
+[messages.news-pieces-body]
+source = "A model file of separate named pieces, such as a kit of props, now shows each piece as a model of its own: found, drawn, measured and downloaded alone, and cut again whenever the file changes."
+translation = "A különálló, elnevezett darabokból álló modellfájl, például egy kelléskészlet, most minden darabot önálló modellként mutat: külön megtalálható, megrajzolható, lemérhető és letölthető, és újra kivágódik, valahányszor a fájl megváltozik."
+
+[messages.news-pieces-title]
+source = "Each piece of a kit is a model of its own"
+translation = "Egy készlet minden darabja önálló modell"
 
 [messages.news-pip]
 source = """
@@ -8973,6 +9013,10 @@ translation = "Mi van benne"
 source = "About this pack"
 translation = "A csomagról"
 
+[messages.packs-about-named]
+source = "About { $name }"
+translation = "A csomagról: { $name }"
+
 [messages.packs-added]
 source = "Added { $date }"
 translation = "Hozzáadva: { $date }"
@@ -9251,6 +9295,30 @@ translation = "Csomag neve"
 [messages.packs-packs]
 source = "Packs"
 translation = "Csomagok"
+
+[messages.packs-paused-cache]
+source = "Imports are paused: Hoard's cache reached its limit"
+translation = "Az importálás szünetel: a Hoard gyorsítótára elérte a korlátját"
+
+[messages.packs-paused-cache-what]
+source = "What was waiting stays queued, and starts again by itself once the cache is back under its limit. If work was stopped partway, raise the limit in Settings → Performance, or make room, then resume."
+translation = "Ami várakozott, a sorban marad, és magától újraindul, amint a gyorsítótár ismét a korlátja alá kerül. Ha egy munka félúton leállt, emeld a korlátot itt: Beállítások → Teljesítmény, vagy szabadíts fel helyet, majd folytasd."
+
+[messages.packs-paused-disk]
+source = "Imports are paused: the disk is full"
+translation = "Az importálás szünetel: megtelt a lemez"
+
+[messages.packs-paused-memory]
+source = "Imports are paused: the server ran out of memory"
+translation = "Az importálás szünetel: elfogyott a szerver memóriája"
+
+[messages.packs-paused-resume]
+source = "Resume"
+translation = "Folytatás"
+
+[messages.packs-paused-what]
+source = "What was waiting stays queued and carries on where it left off. Make room, then resume."
+translation = "Ami várakozott, a sorban marad, és ott folytatódik, ahol abbamaradt. Szabadítson fel helyet, majd folytassa."
 
 [messages.packs-read-files]
 source = "Read the pack's files again"
@@ -11003,6 +11071,26 @@ translation = "Telepített Blendert használ, vagy letölti a Blender 4.5 LTS-t 
 source = "Converts .blend and .abc models to glTF in the background, so they get thumbnails and a 3D preview. Packs added while it was off are converted once it’s ready."
 translation = "A .blend és .abc modelleket a háttérben glTF-re alakítja, így bélyegképet és 3D-előnézetet kapnak. A kikapcsolt állapotában hozzáadott csomagok átalakítása megtörténik, amint elkészül."
 
+[messages.settings-cache-full]
+source = "The cache is at its limit, so background work is waiting. Raise the limit, or make room."
+translation = "A gyorsítótár a korlátján van, ezért a háttérmunka vár. Emeld a korlátot, vagy szabadíts fel helyet."
+
+[messages.settings-cache-limit]
+source = "Cache limit"
+translation = "Gyorsítótár-korlát"
+
+[messages.settings-cache-limit-now]
+source = "{ $used } used now ({ $pct }%): Unreal Editor { $unreal }, work under way { $work }, previews { $previews }, tools and models { $tools }"
+translation = "Most { $used } foglalt ({ $pct }%): Unreal Editor { $unreal }, folyamatban lévő munka { $work }, előnézetek { $previews }, eszközök és modellek { $tools }"
+
+[messages.settings-cache-limit-unit]
+source = "at most, Unreal Editor included"
+translation = "legfeljebb, az Unreal Editorral együtt"
+
+[messages.settings-cache-limit-what]
+source = "The cache is everything Hoard keeps besides your library and its database: thumbnails and previews, imports being unpacked, conversions' scratch, and the programs and models it downloads, Unreal Editor included. At the limit, new work waits, and work under way stops and goes back in the queue. Work also stops when a disk Hoard writes to is nearly full."
+translation = "A gyorsítótár minden, amit a Hoard a könyvtáradon és annak adatbázisán kívül tárol: bélyegképek és előnézetek, kicsomagolás alatt álló importok, az átalakítások munkaterülete, valamint a letöltött programok és modellek, az Unreal Editorral együtt. A korlátnál az új munka vár, a folyamatban lévő pedig leáll, és visszakerül a sorba. A munka akkor is leáll, ha egy lemez, amelyre a Hoard ír, majdnem megtelt."
+
 [messages.settings-chatgpt-account]
 source = "Account"
 translation = "Fiók"
@@ -12426,6 +12514,14 @@ translation = "Unreal-csomagfájlok: vissza az alapértelmezéshez"
 [messages.settings-unreal-what]
 source = "What to do with .uasset files."
 translation = "Mi történjen a .uasset fájlokkal."
+
+[messages.settings-unreal-workers]
+source = "Unreal conversions"
+translation = "Unreal-átalakítások"
+
+[messages.settings-unreal-workers-unit]
+source = "at once, out of the workers (each takes far more memory and disk)"
+translation = "egyszerre, a háttérfeldolgozók közül (mindegyik sokkal több memóriát és lemezt foglal)"
 
 [messages.settings-update-check]
 source = "Check GitHub once a day for a new release"

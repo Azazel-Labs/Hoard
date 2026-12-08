@@ -110,8 +110,20 @@ pub(crate) fn rank_sql(col: &str) -> String {
 }
 
 /// The next job to run, most urgent first. Background jobs take at most `background_slots` workers between them, so
-/// one left free can take anything more urgent that comes along.
+/// one left free can take anything more urgent that comes along. Tests' shorthand: the queue claims with
+/// [`claim_job_limited`].
+#[cfg(test)]
 pub(crate) fn claim_job(conn: &Connection, background_slots: usize) -> Result<Option<JobRow>> {
+    claim_job_limited(conn, background_slots, usize::MAX)
+}
+
+/// [`claim_job`], with at most `unreal_slots` Unreal conversions running at once: one takes far more memory and scratch
+/// space than other jobs, so the worker count alone would let several run out the machine together.
+pub(crate) fn claim_job_limited(
+    conn: &Connection,
+    background_slots: usize,
+    unreal_slots: usize,
+) -> Result<Option<JobRow>> {
     let now = now();
     // Looked for first: an UPDATE waits its turn to write even when it finds nothing, and the workers ask often.
     let waiting: bool = conn
@@ -124,9 +136,10 @@ pub(crate) fn claim_job(conn: &Connection, background_slots: usize) -> Result<Op
     // two jobs never add to one pack at once. Reading a pack again waits for the same going on already: the two would
     // share a scratch folder, and the first done would delete the other's files.
     let slots = i64::try_from(background_slots).unwrap_or(i64::MAX);
+    let unreal = i64::try_from(unreal_slots).unwrap_or(i64::MAX);
     Ok(conn
         .prepare_cached(&CLAIM)?
-        .query_row(params![&now, crate::jobs::INGEST, slots], |r| {
+        .query_row(params![&now, crate::jobs::INGEST, slots, crate::jobs::UNREAL, unreal], |r| {
             let payload: String = r.get(3)?;
             Ok(JobRow {
                 id: r.get(0)?,
@@ -139,7 +152,8 @@ pub(crate) fn claim_job(conn: &Connection, background_slots: usize) -> Result<Op
         .optional()?)
 }
 
-/// The UPDATE that claims a job for [`claim_job`]: `?1` now, `?2` the ingest kind, `?3` the background slots.
+/// The UPDATE that claims a job for [`claim_job`]: `?1` now, `?2` the ingest kind, `?3` the background slots, `?4` the
+/// Unreal conversion kind, `?5` its slots.
 static CLAIM: std::sync::LazyLock<String> = std::sync::LazyLock::new(|| {
     let background = crate::jobs::BACKGROUND.iter().map(|k| format!("'{k}'")).collect::<Vec<_>>().join(", ");
     format!(
@@ -152,6 +166,7 @@ static CLAIM: std::sync::LazyLock<String> = std::sync::LazyLock::new(|| {
                        AND NOT EXISTS (SELECT 1 FROM jobs replacement WHERE replacement.pack_id=q.pack_id AND replacement.id != q.id AND replacement.status IN ('queued','running') AND json_type(replacement.payload,'$.store_replace') IS NOT NULL AND q.kind != ?2)
                        AND (q.kind NOT IN ({background})
                             OR (SELECT COUNT(*) FROM jobs r WHERE r.status = 'running' AND r.kind IN ({background})) < ?3)
+                       AND (q.kind != ?4 OR (SELECT COUNT(*) FROM jobs r WHERE r.status = 'running' AND r.kind = ?4) < ?5)
                       ORDER BY {}, q.id LIMIT 1)
          RETURNING id, kind, pack_id, payload, attempts",
         rank_sql("q.kind"),
@@ -285,6 +300,24 @@ mod tests {
         // One background job is running and that's all it may have.
         assert_eq!(next(1), None);
         assert_eq!(next(2).as_deref(), Some("embed"));
+    }
+
+    /// However many workers there are, Unreal conversions take only their own few, and the rest go on with other work.
+    #[test]
+    fn unreal_conversions_have_their_own_limit() {
+        let conn = crate::db::test_library();
+        conn.execute_batch(
+            "INSERT INTO jobs (kind, pack_id, payload, status, run_after, created_at, updated_at) VALUES
+               ('unreal_convert', 'a', '{}', 'queued', '0', 'x', 'x'),
+               ('unreal_convert', 'b', '{}', 'queued', '0', 'x', 'x'),
+               ('convert', 'c', '{}', 'queued', '0', 'x', 'x');",
+        )
+        .unwrap();
+        let next = |unreal| claim_job_limited(&conn, 8, unreal).unwrap().map(|j| j.kind);
+        assert_eq!(next(1).as_deref(), Some("unreal_convert"));
+        assert_eq!(next(1).as_deref(), Some("convert"), "the second conversion waits for the first");
+        assert_eq!(next(1), None);
+        assert_eq!(next(2).as_deref(), Some("unreal_convert"));
     }
 
     #[test]

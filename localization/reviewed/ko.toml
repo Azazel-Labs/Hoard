@@ -2970,6 +2970,18 @@ translation = "{ $folder }에 있는 다른 항목 보기"
 source = "Pause"
 translation = "일시 정지"
 
+[messages.asset-piece-after]
+source = "on { $date }. The file stays as it is, with its other pieces."
+translation = "({ $date }). 파일은 다른 부품과 함께 그대로 남습니다."
+
+[messages.asset-piece-before]
+source = "Hoard cut it out of"
+translation = "Hoard가 다음 파일에서 잘라냈습니다:"
+
+[messages.asset-piece-heading]
+source = "One piece of a file"
+translation = "파일의 한 부품"
+
 [messages.asset-play]
 source = "Play"
 translation = "재생"
@@ -4151,6 +4163,10 @@ translation = "blob { $hash }을(를) 찾을 수 없습니다"
 source = "a search by look can't be edited all at once: select the assets instead"
 translation = "모양으로 찾은 결과는 한꺼번에 편집할 수 없습니다. 대신 에셋을 선택하세요"
 
+[messages.error-cache-limit]
+source = "Cache limit: at least { $min }"
+translation = "캐시 한도: { $min } 이상"
+
 [messages.error-cant-create]
 source = "can't create { $path }"
 translation = "{ $path }을(를) 만들 수 없습니다"
@@ -5083,6 +5099,14 @@ translation = "변환된 파일이 팩에 이미 있는 파일과 같아서 패�
 source = "ext must be a short file extension"
 translation = "ext는 짧은 파일 확장자여야 합니다"
 
+[messages.error-resume-cache-full]
+source = "Hoard's cache is still at its limit: { $used } of { $limit }. Raise the limit in Settings → Performance, or make room, then resume."
+translation = "Hoard 캐시가 아직 한도에 있습니다: { $limit } 중 { $used }. 설정 → 성능에서 한도를 높이거나 공간을 확보한 뒤 다시 시작하세요."
+
+[messages.error-resume-low-disk]
+source = "Only { $free } is free. Make at least { $need } of room, then resume."
+translation = "남은 공간이 { $free }뿐입니다. { $need } 이상 공간을 확보한 다음 이어서 하세요."
+
 [messages.error-role]
 source = "A role is view, edit or admin"
 translation = "역할은 view, edit, admin 중 하나입니다"
@@ -5326,6 +5350,10 @@ translation = "알 수 없는 에셋 종류 { $kind }"
 [messages.error-unreal-image]
 source = "Enter an Unreal 5 version, an Epic dev/dev-slim version tag, or an Epic SHA-256 image reference."
 translation = "Unreal 5 버전, Epic dev/dev-slim 버전 태그 또는 Epic SHA-256 이미지 참조를 입력하세요."
+
+[messages.error-unreal-workers]
+source = "Unreal conversions at once: between 1 and { $max }"
+translation = "동시 Unreal 변환: 1에서 { $max } 사이"
 
 [messages.error-update-hook-address]
 source = "The address to call for updates should start with http:// or https://"
@@ -7754,21 +7782,17 @@ translation = "가죽"
 source = "Metal"
 translation = "금속"
 
+[messages.measured-material-organic]
+source = "Organic matter"
+translation = "유기물"
+
 [messages.measured-material-paper]
 source = "Paper"
 translation = "종이"
 
-[messages.measured-material-plant]
-source = "Plants"
-translation = "식물"
-
 [messages.measured-material-plastic]
 source = "Plastic"
 translation = "플라스틱"
-
-[messages.measured-material-produce]
-source = "Fruit and vegetables"
-translation = "과일과 채소"
 
 [messages.measured-material-rubber]
 source = "Rubber"
@@ -8372,6 +8396,14 @@ translation = """
        *[other] Hoard의 새 항목 { $count }개
     }"""
 
+[messages.news-cache-limit-body]
+source = "Hoard's cache, Unreal Editor included, stays under a limit you set in Performance: 100 GB to start with. At the limit, or when the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Unreal conversions also have their own limit there, one at a time to start with."
+translation = "Hoard 캐시는 Unreal Editor를 포함해 성능에서 정하는 한도 아래로 유지됩니다. 처음에는 100 GB입니다. 한도에 이르거나 디스크나 메모리가 부족해지면, Hoard는 팩을 하나씩 실패시키는 대신 새 작업을 시작하지 않고 모두 대기열에 둡니다. Unreal 변환도 그곳에 별도 한도가 있으며, 처음에는 한 번에 하나씩입니다."
+
+[messages.news-cache-limit-title]
+source = "A limit on Hoard's cache"
+translation = "Hoard 캐시 한도"
+
 [messages.news-close]
 source = "Close"
 translation = "닫기"
@@ -8546,6 +8578,14 @@ translation = "미리보기나 스크린샷이 들어 있는 팩은 이를 표�
 [messages.news-pack-covers-title]
 source = "Packs show their own pictures"
 translation = "팩이 자체 이미지를 보여 줍니다"
+
+[messages.news-pieces-body]
+source = "A model file of separate named pieces, such as a kit of props, now shows each piece as a model of its own: found, drawn, measured and downloaded alone, and cut again whenever the file changes."
+translation = "소품 키트처럼 이름이 붙은 별도 조각으로 이루어진 모델 파일은 이제 각 조각을 독립된 모델로 보여 줍니다. 조각마다 따로 찾고, 그리고, 측정하고, 내려받을 수 있으며 파일이 바뀔 때마다 다시 잘라 냅니다."
+
+[messages.news-pieces-title]
+source = "Each piece of a kit is a model of its own"
+translation = "키트의 각 조각이 독립된 모델이 됩니다"
 
 [messages.news-pip]
 source = """
@@ -8882,6 +8922,10 @@ translation = "포함된 항목"
 source = "About this pack"
 translation = "이 팩 정보"
 
+[messages.packs-about-named]
+source = "About { $name }"
+translation = "{ $name } 정보"
+
 [messages.packs-added]
 source = "Added { $date }"
 translation = "{ $date } 추가됨"
@@ -9160,6 +9204,30 @@ translation = "팩 이름"
 [messages.packs-packs]
 source = "Packs"
 translation = "팩"
+
+[messages.packs-paused-cache]
+source = "Imports are paused: Hoard's cache reached its limit"
+translation = "가져오기가 일시 중지됨: Hoard 캐시가 한도에 도달했습니다"
+
+[messages.packs-paused-cache-what]
+source = "What was waiting stays queued, and starts again by itself once the cache is back under its limit. If work was stopped partway, raise the limit in Settings → Performance, or make room, then resume."
+translation = "기다리던 작업은 대기열에 남아 있고, 캐시가 다시 한도 아래로 내려가면 저절로 다시 시작됩니다. 중간에 멈춘 작업이 있다면 설정 → 성능에서 한도를 높이거나 공간을 확보한 뒤 다시 시작하세요."
+
+[messages.packs-paused-disk]
+source = "Imports are paused: the disk is full"
+translation = "가져오기 일시 중지됨: 디스크가 가득 찼습니다"
+
+[messages.packs-paused-memory]
+source = "Imports are paused: the server ran out of memory"
+translation = "가져오기 일시 중지됨: 서버 메모리가 부족합니다"
+
+[messages.packs-paused-resume]
+source = "Resume"
+translation = "이어서 하기"
+
+[messages.packs-paused-what]
+source = "What was waiting stays queued and carries on where it left off. Make room, then resume."
+translation = "대기 중이던 작업은 대기열에 남아 있다가 멈춘 곳부터 이어집니다. 공간을 확보한 다음 이어서 하세요."
 
 [messages.packs-read-files]
 source = "Read the pack's files again"
@@ -10888,6 +10956,26 @@ translation = "설치된 Blender를 사용하거나, blender.org 미러에서 Bl
 source = "Converts .blend and .abc models to glTF in the background, so they get thumbnails and a 3D preview. Packs added while it was off are converted once it’s ready."
 translation = ".blend, .abc 모델을 백그라운드에서 glTF로 변환해서 썸네일과 3D 미리보기를 만듭니다. 꺼져 있을 때 추가된 팩은 준비되면 변환합니다."
 
+[messages.settings-cache-full]
+source = "The cache is at its limit, so background work is waiting. Raise the limit, or make room."
+translation = "캐시가 한도에 이르러 백그라운드 작업이 기다리고 있습니다. 한도를 높이거나 공간을 확보하세요."
+
+[messages.settings-cache-limit]
+source = "Cache limit"
+translation = "캐시 한도"
+
+[messages.settings-cache-limit-now]
+source = "{ $used } used now ({ $pct }%): Unreal Editor { $unreal }, work under way { $work }, previews { $previews }, tools and models { $tools }"
+translation = "현재 { $used } 사용 중({ $pct }%): Unreal Editor { $unreal }, 진행 중인 작업 { $work }, 미리 보기 { $previews }, 도구와 모델 { $tools }"
+
+[messages.settings-cache-limit-unit]
+source = "at most, Unreal Editor included"
+translation = "까지, Unreal Editor 포함"
+
+[messages.settings-cache-limit-what]
+source = "The cache is everything Hoard keeps besides your library and its database: thumbnails and previews, imports being unpacked, conversions' scratch, and the programs and models it downloads, Unreal Editor included. At the limit, new work waits, and work under way stops and goes back in the queue. Work also stops when a disk Hoard writes to is nearly full."
+translation = "캐시는 라이브러리와 그 데이터베이스 말고 Hoard가 보관하는 모든 것입니다: 썸네일과 미리 보기, 압축을 푸는 중인 가져오기, 변환 작업 공간, 그리고 내려받은 프로그램과 모델(Unreal Editor 포함). 한도에 이르면 새 작업은 기다리고, 진행 중인 작업은 멈춰 대기열로 돌아갑니다. Hoard가 쓰는 디스크가 거의 가득 차도 작업이 멈춥니다."
+
 [messages.settings-chatgpt-account]
 source = "Account"
 translation = "계정"
@@ -12293,6 +12381,14 @@ translation = "Unreal 패키지: 기본값으로"
 [messages.settings-unreal-what]
 source = "What to do with .uasset files."
 translation = ".uasset 파일을 어떻게 할지 정합니다."
+
+[messages.settings-unreal-workers]
+source = "Unreal conversions"
+translation = "Unreal 변환"
+
+[messages.settings-unreal-workers-unit]
+source = "at once, out of the workers (each takes far more memory and disk)"
+translation = "동시 작업 수, 작업자 수 안에서(하나하나가 메모리와 디스크를 훨씬 많이 사용)"
 
 [messages.settings-update-check]
 source = "Check GitHub once a day for a new release"

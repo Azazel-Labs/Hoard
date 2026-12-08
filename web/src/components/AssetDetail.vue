@@ -854,7 +854,7 @@ onBeforeUnmount(() => unswipe())
 
     <AssetLinks :asset="asset" @open="(id) => emit('open', id)" />
 
-    <AssetOrigin :asset="asset" @updated="(a) => emit('updated', a)" @error="(m) => emit('error', m)" />
+    <AssetOrigin :asset="asset" @updated="(a) => emit('updated', a)" @error="(m) => emit('error', m)" @open="(id) => emit('open', id)" />
 
     <section v-if="metaRows.length">
       <h3>{{ t('asset-file') }}</h3>

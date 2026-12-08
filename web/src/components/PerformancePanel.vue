@@ -1,6 +1,6 @@
 <script setup lang="ts">
-// Performance: the profiler, rendering model thumbnails, their quality, and the limits on work, uploads and
-// the conversion cache.
+// Performance: the profiler, rendering model thumbnails, their quality, and the limits on work, uploads, the
+// conversion cache and Hoard's cache as a whole.
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { api, type Stats, type ThumbQuality } from '../api'
 import { humanBytes } from '../format'
@@ -52,11 +52,30 @@ async function loadUsage(again = 6) {
 }
 onMounted(() => loadUsage())
 onUnmounted(() => clearTimeout(usageTimer))
-// A smaller cache limit trims in the background; show what's left once it has.
+// A smaller cache limit trims in the background; show what's left once it has. A new limit on the whole cache is
+// measured against again at once.
 watch(
-  () => s.value.options.conversion_cache_mb.value,
+  () => [s.value.options.conversion_cache_mb.value, s.value.options.cache_limit_mb.value],
   () => setTimeout(() => loadUsage(), 1500),
 )
+/** How full Hoard's cache is, and what takes it, for the lines under its limit. */
+const cache = computed(() => {
+  const c = usage.value?.cache
+  if (!c) return null
+  const pct = c.limit > 0 ? Math.min(100, Math.round((c.used / c.limit) * 100)) : 0
+  return {
+    full: c.used >= c.limit,
+    pct,
+    now: t('settings-cache-limit-now', {
+      used: humanBytes(c.used),
+      pct: formatNumber(pct),
+      unreal: humanBytes(c.unreal_editor),
+      work: humanBytes(c.work),
+      previews: humanBytes(c.previews),
+      tools: humanBytes(c.tools),
+    }),
+  }
+})
 </script>
 
 <template>
@@ -185,6 +204,22 @@ watch(
         <span class="unit">{{ t('settings-workers-unit') }}</span>
         <ResetButton v-if="changed('workers')" :to="formatNumber(s.options.workers.default)" :disabled="busy" @reset="resetOpt('workers')" />
       </div>
+      <label for="opt-unreal-workers">{{ t('settings-unreal-workers') }}</label>
+      <div class="key">
+        <input
+          id="opt-unreal-workers"
+          v-model.number="opts.unreal_workers"
+          class="field num"
+          type="number"
+          min="1"
+          :max="s.max_workers"
+          :disabled="busy"
+          @change="saveOpt('unreal_workers')"
+          @keydown.enter.prevent="saveOpt('unreal_workers')"
+        />
+        <span class="unit">{{ t('settings-unreal-workers-unit') }}</span>
+        <ResetButton v-if="changed('unreal_workers')" :to="formatNumber(s.options.unreal_workers.default)" :disabled="busy" @reset="resetOpt('unreal_workers')" />
+      </div>
       <label for="opt-upload">{{ t('settings-max-upload') }}</label>
       <div class="key">
         <SizeInput id="opt-upload" v-model="opts.max_upload_mb" class="num" :disabled="busy" @update:model-value="saveOpt('max_upload_mb')" />
@@ -205,6 +240,28 @@ watch(
         </span>
         <ResetButton v-if="changed('conversion_cache_mb')" :to="formatMiB(s.options.conversion_cache_mb.default)" :disabled="busy" @reset="resetOpt('conversion_cache_mb')" />
       </div>
+      <label for="opt-cache-limit">{{ t('settings-cache-limit') }}<NewPip id="cache-limit" /></label>
+      <div class="key">
+        <SizeInput id="opt-cache-limit" v-model="opts.cache_limit_mb" class="num" :disabled="busy" @update:model-value="saveOpt('cache_limit_mb')" />
+        <span class="unit">{{ t('settings-cache-limit-unit') }}</span>
+        <ResetButton v-if="changed('cache_limit_mb')" :to="formatMiB(s.options.cache_limit_mb.default)" :disabled="busy" @reset="resetOpt('cache_limit_mb')" />
+      </div>
+    </div>
+    <p class="what">{{ t('settings-cache-limit-what') }}</p>
+    <div v-if="cache" class="cache" data-testid="cache-usage">
+      <div
+        class="meter"
+        role="meter"
+        :aria-label="t('settings-cache-limit')"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        :aria-valuenow="cache.pct"
+        :data-full="cache.full || undefined"
+      >
+        <span :style="{ width: cache.pct + '%' }" />
+      </div>
+      <p class="what">{{ cache.now }}</p>
+      <p v-if="cache.full" class="hint" role="status">{{ t('settings-cache-full') }}</p>
     </div>
   </section>
 </template>
@@ -213,6 +270,11 @@ watch(
 
 <style scoped>
 .switches.motion { margin: 0.9rem 0 0.2rem; }
+/* How full Hoard's cache is against its limit. */
+.cache { margin-top: 0.4rem; }
+.meter { height: 0.4rem; border-radius: 999px; background: var(--raised); border: 1px solid var(--line); overflow: hidden; }
+.meter > span { display: block; height: 100%; background: var(--accent); }
+.meter[data-full] > span { background: var(--danger); }
 .format { margin-bottom: 0.5rem; font-size: var(--step--1); color: var(--muted); }
 /* How much space previews take, set apart from the text so it catches the eye. */
 .size {

@@ -3098,6 +3098,18 @@ translation = "Δείτε τι άλλο υπάρχει στο { $folder }"
 source = "Pause"
 translation = "Παύση"
 
+[messages.asset-piece-after]
+source = "on { $date }. The file stays as it is, with its other pieces."
+translation = "στις { $date }. Το αρχείο μένει ως έχει, με τα υπόλοιπα κομμάτια του."
+
+[messages.asset-piece-before]
+source = "Hoard cut it out of"
+translation = "Το Hoard το έκοψε από το"
+
+[messages.asset-piece-heading]
+source = "One piece of a file"
+translation = "Ένα κομμάτι αρχείου"
+
 [messages.asset-play]
 source = "Play"
 translation = "Αναπαραγωγή"
@@ -4312,6 +4324,10 @@ translation = "το blob { $hash } δεν βρέθηκε"
 source = "a search by look can't be edited all at once: select the assets instead"
 translation = "μια αναζήτηση κατά εμφάνιση δεν μπορεί να επεξεργαστεί όλη μαζί: επιλέξτε τα στοιχεία"
 
+[messages.error-cache-limit]
+source = "Cache limit: at least { $min }"
+translation = "Όριο κρυφής μνήμης: τουλάχιστον { $min }"
+
 [messages.error-cant-create]
 source = "can't create { $path }"
 translation = "δεν είναι δυνατή η δημιουργία του { $path }"
@@ -5244,6 +5260,14 @@ translation = "το αρχείο που μετατράπηκε είναι ίδι
 source = "ext must be a short file extension"
 translation = "το ext πρέπει να είναι σύντομη επέκταση αρχείου"
 
+[messages.error-resume-cache-full]
+source = "Hoard's cache is still at its limit: { $used } of { $limit }. Raise the limit in Settings → Performance, or make room, then resume."
+translation = "Η κρυφή μνήμη του Hoard είναι ακόμη στο όριό της: { $used } από { $limit }. Αυξήστε το όριο στις Ρυθμίσεις → Επιδόσεις ή ελευθερώστε χώρο και μετά συνεχίστε."
+
+[messages.error-resume-low-disk]
+source = "Only { $free } is free. Make at least { $need } of room, then resume."
+translation = "Μόνο { $free } είναι ελεύθερα. Ελευθερώστε τουλάχιστον { $need } χώρο και μετά συνεχίστε."
+
 [messages.error-role]
 source = "A role is view, edit or admin"
 translation = "Ένας ρόλος είναι view, edit ή admin"
@@ -5487,6 +5511,10 @@ translation = "άγνωστος τύπος στοιχείου { $kind }"
 [messages.error-unreal-image]
 source = "Enter an Unreal 5 version, an Epic dev/dev-slim version tag, or an Epic SHA-256 image reference."
 translation = "Εισαγάγετε έκδοση Unreal 5, ετικέτα έκδοσης Epic dev/dev-slim ή αναφορά εικόνας Epic SHA-256."
+
+[messages.error-unreal-workers]
+source = "Unreal conversions at once: between 1 and { $max }"
+translation = "Ταυτόχρονες μετατροπές Unreal: από 1 έως { $max }"
 
 [messages.error-update-hook-address]
 source = "The address to call for updates should start with http:// or https://"
@@ -7979,21 +8007,17 @@ translation = "Δέρμα"
 source = "Metal"
 translation = "Μέταλλο"
 
+[messages.measured-material-organic]
+source = "Organic matter"
+translation = "Οργανική ύλη"
+
 [messages.measured-material-paper]
 source = "Paper"
 translation = "Χαρτί"
 
-[messages.measured-material-plant]
-source = "Plants"
-translation = "Φυτά"
-
 [messages.measured-material-plastic]
 source = "Plastic"
 translation = "Πλαστικό"
-
-[messages.measured-material-produce]
-source = "Fruit and vegetables"
-translation = "Φρούτα και λαχανικά"
 
 [messages.measured-material-rubber]
 source = "Rubber"
@@ -8629,6 +8653,14 @@ translation = """
        *[other] { $count } νέα πράγματα στο Hoard
     }"""
 
+[messages.news-cache-limit-body]
+source = "Hoard's cache, Unreal Editor included, stays under a limit you set in Performance: 100 GB to start with. At the limit, or when the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Unreal conversions also have their own limit there, one at a time to start with."
+translation = "Η κρυφή μνήμη του Hoard, μαζί με το Unreal Editor, μένει κάτω από ένα όριο που ορίζετε στις Επιδόσεις: 100 GB για αρχή. Στο όριο, ή όταν τελειώσει ο δίσκος ή η μνήμη, το Hoard σταματά να ξεκινά νέα εργασία και κρατά τα πάντα στην ουρά, αντί να αποτυγχάνει πακέτο μετά από πακέτο. Οι μετατροπές Unreal έχουν επίσης εκεί το δικό τους όριο, μία κάθε φορά για αρχή."
+
+[messages.news-cache-limit-title]
+source = "A limit on Hoard's cache"
+translation = "Ένα όριο για την κρυφή μνήμη του Hoard"
+
 [messages.news-close]
 source = "Close"
 translation = "Κλείσιμο"
@@ -8804,6 +8836,14 @@ translation = "Ένα πακέτο που έρχεται με προεπισκο
 [messages.news-pack-covers-title]
 source = "Packs show their own pictures"
 translation = "Τα πακέτα δείχνουν τις δικές τους εικόνες"
+
+[messages.news-pieces-body]
+source = "A model file of separate named pieces, such as a kit of props, now shows each piece as a model of its own: found, drawn, measured and downloaded alone, and cut again whenever the file changes."
+translation = "Ένα αρχείο μοντέλου με ξεχωριστά κομμάτια με ονόματα, όπως ένα κιτ αντικειμένων, δείχνει τώρα κάθε κομμάτι ως δικό του μοντέλο: βρίσκεται, σχεδιάζεται, μετριέται και κατεβαίνει μόνο του, και κόβεται ξανά όποτε αλλάζει το αρχείο."
+
+[messages.news-pieces-title]
+source = "Each piece of a kit is a model of its own"
+translation = "Κάθε κομμάτι ενός κιτ είναι δικό του μοντέλο"
 
 [messages.news-pip]
 source = """
@@ -9153,6 +9193,10 @@ translation = "Τι περιέχει"
 source = "About this pack"
 translation = "Σχετικά με αυτό το πακέτο"
 
+[messages.packs-about-named]
+source = "About { $name }"
+translation = "Σχετικά με το πακέτο { $name }"
+
 [messages.packs-added]
 source = "Added { $date }"
 translation = "Προστέθηκε { $date }"
@@ -9448,6 +9492,30 @@ translation = "Όνομα πακέτου"
 [messages.packs-packs]
 source = "Packs"
 translation = "Πακέτα"
+
+[messages.packs-paused-cache]
+source = "Imports are paused: Hoard's cache reached its limit"
+translation = "Οι εισαγωγές είναι σε παύση: η κρυφή μνήμη του Hoard έφτασε στο όριό της"
+
+[messages.packs-paused-cache-what]
+source = "What was waiting stays queued, and starts again by itself once the cache is back under its limit. If work was stopped partway, raise the limit in Settings → Performance, or make room, then resume."
+translation = "Ό,τι περίμενε μένει στην ουρά και ξεκινά ξανά μόνο του μόλις η κρυφή μνήμη πέσει ξανά κάτω από το όριό της. Αν κάποια εργασία σταμάτησε στη μέση, αυξήστε το όριο στις Ρυθμίσεις → Επιδόσεις ή ελευθερώστε χώρο και μετά συνεχίστε."
+
+[messages.packs-paused-disk]
+source = "Imports are paused: the disk is full"
+translation = "Οι εισαγωγές είναι σε παύση: ο δίσκος γέμισε"
+
+[messages.packs-paused-memory]
+source = "Imports are paused: the server ran out of memory"
+translation = "Οι εισαγωγές είναι σε παύση: ο διακομιστής έμεινε χωρίς μνήμη"
+
+[messages.packs-paused-resume]
+source = "Resume"
+translation = "Συνέχεια"
+
+[messages.packs-paused-what]
+source = "What was waiting stays queued and carries on where it left off. Make room, then resume."
+translation = "Ό,τι περίμενε μένει στην ουρά και συνεχίζει από εκεί που σταμάτησε. Ελευθερώστε χώρο και μετά συνεχίστε."
 
 [messages.packs-read-files]
 source = "Read the pack's files again"
@@ -11235,6 +11303,26 @@ translation = "Χρησιμοποιεί ένα εγκατεστημένο Blende
 source = "Converts .blend and .abc models to glTF in the background, so they get thumbnails and a 3D preview. Packs added while it was off are converted once it’s ready."
 translation = "Μετατρέπει μοντέλα .blend και .abc σε glTF στο παρασκήνιο, ώστε να αποκτούν μικρογραφίες και προεπισκόπηση 3D. Τα πακέτα που προστέθηκαν όσο ήταν ανενεργό μετατρέπονται μόλις είναι έτοιμο."
 
+[messages.settings-cache-full]
+source = "The cache is at its limit, so background work is waiting. Raise the limit, or make room."
+translation = "Η κρυφή μνήμη είναι στο όριό της, οπότε η εργασία στο παρασκήνιο περιμένει. Αυξήστε το όριο ή ελευθερώστε χώρο."
+
+[messages.settings-cache-limit]
+source = "Cache limit"
+translation = "Όριο κρυφής μνήμης"
+
+[messages.settings-cache-limit-now]
+source = "{ $used } used now ({ $pct }%): Unreal Editor { $unreal }, work under way { $work }, previews { $previews }, tools and models { $tools }"
+translation = "{ $used } σε χρήση τώρα ({ $pct }%): Unreal Editor { $unreal }, εργασία σε εξέλιξη { $work }, προεπισκοπήσεις { $previews }, εργαλεία και μοντέλα { $tools }"
+
+[messages.settings-cache-limit-unit]
+source = "at most, Unreal Editor included"
+translation = "το πολύ, μαζί με το Unreal Editor"
+
+[messages.settings-cache-limit-what]
+source = "The cache is everything Hoard keeps besides your library and its database: thumbnails and previews, imports being unpacked, conversions' scratch, and the programs and models it downloads, Unreal Editor included. At the limit, new work waits, and work under way stops and goes back in the queue. Work also stops when a disk Hoard writes to is nearly full."
+translation = "Η κρυφή μνήμη είναι ό,τι κρατά το Hoard εκτός από τη βιβλιοθήκη σας και τη βάση δεδομένων της: μικρογραφίες και προεπισκοπήσεις, εισαγωγές που αποσυμπιέζονται, ο χώρος εργασίας των μετατροπών, και τα προγράμματα και τα μοντέλα που κατεβάζει, μαζί με το Unreal Editor. Στο όριο, η νέα εργασία περιμένει, και η εργασία σε εξέλιξη σταματά και επιστρέφει στην ουρά. Η εργασία σταματά επίσης όταν ένας δίσκος όπου γράφει το Hoard είναι σχεδόν γεμάτος."
+
 [messages.settings-chatgpt-account]
 source = "Account"
 translation = "Λογαριασμός"
@@ -12660,6 +12748,14 @@ translation = "Πακέτα Unreal: επαναφορά στην προεπιλο
 [messages.settings-unreal-what]
 source = "What to do with .uasset files."
 translation = "Τι να γίνεται με τα αρχεία .uasset."
+
+[messages.settings-unreal-workers]
+source = "Unreal conversions"
+translation = "Μετατροπές Unreal"
+
+[messages.settings-unreal-workers-unit]
+source = "at once, out of the workers (each takes far more memory and disk)"
+translation = "ταυτόχρονα, από τους εργάτες (η καθεμία θέλει πολύ περισσότερη μνήμη και δίσκο)"
 
 [messages.settings-update-check]
 source = "Check GitHub once a day for a new release"

@@ -288,9 +288,10 @@ export function partsGltf(n: number): Buffer {
   const gltf = {
     asset: { version: '2.0', generator: 'hoard e2e' },
     scene: 0,
+    // Parts with the names a modeling tool gives them are one model; named ones would each be a piece (see `pieces`).
     scenes: [{ nodes: parts }],
-    nodes: parts.map((i) => ({ mesh: i, name: `part ${i + 1}`, translation: [i * 1.2, 0, 0] })),
-    meshes: parts.map((i) => ({ name: `part ${i + 1}`, primitives: [{ attributes: { POSITION: 0 }, indices: 1, material: 0 }] })),
+    nodes: parts.map((i) => ({ mesh: i, name: `Cube.00${i + 1}`, translation: [i * 1.2, 0, 0] })),
+    meshes: parts.map((i) => ({ name: `Cube.00${i + 1}`, primitives: [{ attributes: { POSITION: 0 }, indices: 1, material: 0 }] })),
     materials: [{ name: 'gray', pbrMetallicRoughness: { baseColorFactor: [0.6, 0.6, 0.6, 1] } }],
     buffers: [{ uri: `data:application/octet-stream;base64,${bin.toString('base64')}`, byteLength: bin.length }],
     bufferViews: [

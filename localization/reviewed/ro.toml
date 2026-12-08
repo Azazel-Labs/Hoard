@@ -3151,6 +3151,18 @@ translation = "Vezi ce mai e în { $folder }"
 source = "Pause"
 translation = "Pauză"
 
+[messages.asset-piece-after]
+source = "on { $date }. The file stays as it is, with its other pieces."
+translation = "pe { $date }. Fișierul rămâne așa cum e, cu celelalte piese."
+
+[messages.asset-piece-before]
+source = "Hoard cut it out of"
+translation = "Hoard a decupat-o din"
+
+[messages.asset-piece-heading]
+source = "One piece of a file"
+translation = "O piesă dintr-un fișier"
+
 [messages.asset-play]
 source = "Play"
 translation = "Redare"
@@ -4382,6 +4394,10 @@ translation = "blobul { $hash } nu a fost găsit"
 source = "a search by look can't be edited all at once: select the assets instead"
 translation = "o căutare după aspect nu poate fi editată deodată: selectează asset-urile"
 
+[messages.error-cache-limit]
+source = "Cache limit: at least { $min }"
+translation = "Limita memoriei cache: cel puțin { $min }"
+
 [messages.error-cant-create]
 source = "can't create { $path }"
 translation = "{ $path } nu poate fi creat"
@@ -5319,6 +5335,14 @@ translation = "fișierul convertit dublează unul care există deja în pachet; 
 source = "ext must be a short file extension"
 translation = "ext trebuie să fie o extensie scurtă de fișier"
 
+[messages.error-resume-cache-full]
+source = "Hoard's cache is still at its limit: { $used } of { $limit }. Raise the limit in Settings → Performance, or make room, then resume."
+translation = "Memoria cache a lui Hoard este încă la limită: { $used } din { $limit }. Mărește limita în Setări → Performanță sau fă loc, apoi reia."
+
+[messages.error-resume-low-disk]
+source = "Only { $free } is free. Make at least { $need } of room, then resume."
+translation = "Sunt libere doar { $free }. Eliberați cel puțin { $need } de spațiu, apoi reluați."
+
 [messages.error-role]
 source = "A role is view, edit or admin"
 translation = "Un rol este view, edit sau admin"
@@ -5562,6 +5586,10 @@ translation = "tip de resursă necunoscut { $kind }"
 [messages.error-unreal-image]
 source = "Enter an Unreal 5 version, an Epic dev/dev-slim version tag, or an Epic SHA-256 image reference."
 translation = "Introdu o versiune Unreal 5, o etichetă de versiune Epic dev/dev-slim sau o referință de imagine Epic SHA-256."
+
+[messages.error-unreal-workers]
+source = "Unreal conversions at once: between 1 and { $max }"
+translation = "Conversii Unreal simultane: între 1 și { $max }"
 
 [messages.error-update-hook-address]
 source = "The address to call for updates should start with http:// or https://"
@@ -8059,21 +8087,17 @@ translation = "Piele"
 source = "Metal"
 translation = "Metal"
 
+[messages.measured-material-organic]
+source = "Organic matter"
+translation = "Materie organică"
+
 [messages.measured-material-paper]
 source = "Paper"
 translation = "Hârtie"
 
-[messages.measured-material-plant]
-source = "Plants"
-translation = "Plante"
-
 [messages.measured-material-plastic]
 source = "Plastic"
 translation = "Plastic"
-
-[messages.measured-material-produce]
-source = "Fruit and vegetables"
-translation = "Fructe și legume"
 
 [messages.measured-material-rubber]
 source = "Rubber"
@@ -8718,6 +8742,14 @@ translation = """
        *[other] { $count } de noutăți în Hoard
     }"""
 
+[messages.news-cache-limit-body]
+source = "Hoard's cache, Unreal Editor included, stays under a limit you set in Performance: 100 GB to start with. At the limit, or when the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Unreal conversions also have their own limit there, one at a time to start with."
+translation = "Memoria cache a lui Hoard, inclusiv Unreal Editor, rămâne sub o limită pe care o stabilești în Performanță: 100 GB la început. La limită, sau când se termină discul ori memoria, Hoard nu mai începe lucru nou și păstrează totul în coadă, în loc să eșueze pachet după pachet. Conversiile Unreal au acolo și limita lor proprie, câte una la început."
+
+[messages.news-cache-limit-title]
+source = "A limit on Hoard's cache"
+translation = "O limită pentru memoria cache a lui Hoard"
+
 [messages.news-close]
 source = "Close"
 translation = "Închide"
@@ -8894,6 +8926,14 @@ translation = "Un pachet care vine cu previzualizări sau capturi de ecran le fo
 [messages.news-pack-covers-title]
 source = "Packs show their own pictures"
 translation = "Pachetele își arată propriile imagini"
+
+[messages.news-pieces-body]
+source = "A model file of separate named pieces, such as a kit of props, now shows each piece as a model of its own: found, drawn, measured and downloaded alone, and cut again whenever the file changes."
+translation = "Un fișier de model alcătuit din piese separate, cu nume, cum ar fi un kit de recuzită, arată acum fiecare piesă ca model separat: găsită, desenată, măsurată și descărcată singură și decupată din nou ori de câte ori se schimbă fișierul."
+
+[messages.news-pieces-title]
+source = "Each piece of a kit is a model of its own"
+translation = "Fiecare piesă a unui kit este un model separat"
 
 [messages.news-pip]
 source = """
@@ -9245,6 +9285,10 @@ translation = "Ce conține"
 source = "About this pack"
 translation = "Despre acest pachet"
 
+[messages.packs-about-named]
+source = "About { $name }"
+translation = "Despre { $name }"
+
 [messages.packs-added]
 source = "Added { $date }"
 translation = "Adăugat { $date }"
@@ -9545,6 +9589,30 @@ translation = "Numele pachetului"
 [messages.packs-packs]
 source = "Packs"
 translation = "Pachete"
+
+[messages.packs-paused-cache]
+source = "Imports are paused: Hoard's cache reached its limit"
+translation = "Importurile sunt în pauză: memoria cache a lui Hoard a atins limita"
+
+[messages.packs-paused-cache-what]
+source = "What was waiting stays queued, and starts again by itself once the cache is back under its limit. If work was stopped partway, raise the limit in Settings → Performance, or make room, then resume."
+translation = "Ce aștepta rămâne în coadă și pornește din nou singur când memoria cache revine sub limită. Dacă o lucrare s-a oprit la jumătate, mărește limita în Setări → Performanță sau fă loc, apoi reia."
+
+[messages.packs-paused-disk]
+source = "Imports are paused: the disk is full"
+translation = "Importurile sunt în pauză: discul este plin"
+
+[messages.packs-paused-memory]
+source = "Imports are paused: the server ran out of memory"
+translation = "Importurile sunt în pauză: serverul a rămas fără memorie"
+
+[messages.packs-paused-resume]
+source = "Resume"
+translation = "Reia"
+
+[messages.packs-paused-what]
+source = "What was waiting stays queued and carries on where it left off. Make room, then resume."
+translation = "Ce aștepta rămâne în coadă și continuă de unde a rămas. Eliberați spațiu, apoi reluați."
 
 [messages.packs-read-files]
 source = "Read the pack's files again"
@@ -11348,6 +11416,26 @@ translation = "Folosește un Blender instalat sau descarcă Blender 4.5 LTS (apr
 source = "Converts .blend and .abc models to glTF in the background, so they get thumbnails and a 3D preview. Packs added while it was off are converted once it’s ready."
 translation = "Convertește în fundal modelele .blend și .abc în glTF, ca să primească miniaturi și o previzualizare 3D. Pachetele adăugate cât timp era dezactivat sunt convertite după ce este gata."
 
+[messages.settings-cache-full]
+source = "The cache is at its limit, so background work is waiting. Raise the limit, or make room."
+translation = "Memoria cache este la limită, așa că lucrul în fundal așteaptă. Mărește limita sau fă loc."
+
+[messages.settings-cache-limit]
+source = "Cache limit"
+translation = "Limita memoriei cache"
+
+[messages.settings-cache-limit-now]
+source = "{ $used } used now ({ $pct }%): Unreal Editor { $unreal }, work under way { $work }, previews { $previews }, tools and models { $tools }"
+translation = "{ $used } folosiți acum ({ $pct }%): Unreal Editor { $unreal }, lucru în desfășurare { $work }, previzualizări { $previews }, instrumente și modele { $tools }"
+
+[messages.settings-cache-limit-unit]
+source = "at most, Unreal Editor included"
+translation = "cel mult, inclusiv Unreal Editor"
+
+[messages.settings-cache-limit-what]
+source = "The cache is everything Hoard keeps besides your library and its database: thumbnails and previews, imports being unpacked, conversions' scratch, and the programs and models it downloads, Unreal Editor included. At the limit, new work waits, and work under way stops and goes back in the queue. Work also stops when a disk Hoard writes to is nearly full."
+translation = "Memoria cache este tot ce păstrează Hoard în afară de biblioteca ta și baza ei de date: miniaturi și previzualizări, importuri în curs de dezarhivare, spațiul de lucru al conversiilor, precum și programele și modelele pe care le descarcă, inclusiv Unreal Editor. La limită, lucrul nou așteaptă, iar cel în desfășurare se oprește și revine în coadă. Lucrul se oprește și când un disc pe care scrie Hoard este aproape plin."
+
 [messages.settings-chatgpt-account]
 source = "Account"
 translation = "Cont"
@@ -12791,6 +12879,14 @@ translation = "Pachete Unreal: înapoi la valoarea implicită"
 [messages.settings-unreal-what]
 source = "What to do with .uasset files."
 translation = "Ce să se facă cu fișierele .uasset."
+
+[messages.settings-unreal-workers]
+source = "Unreal conversions"
+translation = "Conversii Unreal"
+
+[messages.settings-unreal-workers-unit]
+source = "at once, out of the workers (each takes far more memory and disk)"
+translation = "simultan, din procesele de fundal (fiecare ia mult mai multă memorie și spațiu pe disc)"
 
 [messages.settings-update-check]
 source = "Check GitHub once a day for a new release"

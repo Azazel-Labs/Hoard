@@ -261,8 +261,13 @@ error-no-soundfont = Unter { $path } gibt es auf dem Server keinen SoundFont
 error-no-soundfont-desktop = Unter { $path } gibt es keinen SoundFont
 error-soundfont-bad = { $name } ist kein SoundFont, mit dem MIDI spielen kann: { $reason }
 error-workers = Hintergrund-Worker: zwischen 1 und { $max }
+error-unreal-workers = Unreal-Umwandlungen gleichzeitig: zwischen 1 und { $max }
+# Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
+error-resume-low-disk = Nur { $free } sind frei. Schaffen Sie mindestens { $need } Platz und setzen Sie dann fort.
+error-resume-cache-full = Hoards Cache ist noch an seinem Limit: { $used } von { $limit }. Erhöhe das Limit unter Einstellungen → Leistung oder schaffe Platz, dann setze fort.
 error-ai-batch = Assets pro KI-Anfrage: zwischen 1 und 200
 error-conversion-cache = Umgewandelte Downloads: mindestens 100 MB
+error-cache-limit = Cache-Limit: mindestens { $min }
 error-motion-fps = bewegte Vorschaubilder laufen mit 12, 24 oder 30 Bildern pro Sekunde
 error-thumb-size = Vorschaubilder sind 128 oder 256 Pixel groß
 error-backup-keep = Geplante Sicherungen: 1 bis { $max } behalten
@@ -1536,6 +1541,16 @@ packs-download = Paket herunterladen (.zip)
 packs-store-details = Store-Details
 packs-more-named = Weitere Aktionen für { $name }
 packs-more = Mehr
+# The small button on a pack's card that opens its details beside the cards. $name is the pack's name.
+packs-about-named = Über { $name }
+# A notice above the packs when background work stopped because the server's disk filled up.
+packs-paused-disk = Importe sind pausiert: Die Festplatte ist voll
+# The same notice when the server ran out of memory.
+packs-paused-memory = Importe sind pausiert: Dem Server ist der Arbeitsspeicher ausgegangen
+packs-paused-cache = Importe sind pausiert: Hoards Cache hat sein Limit erreicht
+packs-paused-cache-what = Was gewartet hat, bleibt in der Warteschlange und startet von selbst wieder, sobald der Cache wieder unter seinem Limit ist. Wurde Arbeit mittendrin angehalten, erhöhe das Limit unter Einstellungen → Leistung oder schaffe Platz, dann setze fort.
+packs-paused-what = Was gewartet hat, bleibt in der Warteschlange und macht dort weiter, wo es aufgehört hat. Schaffen Sie Platz und setzen Sie dann fort.
+packs-paused-resume = Fortsetzen
 packs-rename-more = Umbenennen…
 packs-retag-rules = Offline-Tagger erneut ausführen
 packs-retag-llm = LLM-Tagger erneut ausführen
@@ -1895,8 +1910,7 @@ measured-material-stone = Stein
 measured-material-concrete = Beton
 measured-material-fabric = Stoff
 measured-material-paper = Papier
-measured-material-plant = Pflanzen
-measured-material-produce = Obst und Gemüse
+measured-material-organic = Organisches Material
 measured-material-rubber = Gummi
 measured-material-leather = Leder
 measured-weight-after-views = Wird berechnet, sobald die vermessenen Ansichten gezeichnet sind
@@ -2043,6 +2057,9 @@ asset-near-copies-note = Dasselbe in anderer Größe, Abtastrate oder einem ande
 asset-near-copies-best = Dasselbe in anderer Größe, Abtastrate oder einem anderen Format. Diese hier ist die beste Kopie.
 asset-near-best = beste
 asset-unreal-converted = Aus Unreal umgewandelt
+asset-piece-heading = Ein Teil einer Datei
+asset-piece-before = Hoard hat ihn herausgelöst aus
+asset-piece-after = am { $date }. Die Datei bleibt, wie sie ist, mit ihren anderen Teilen.
 asset-rule-converted = Von einer Regel umgewandelt
 # Followed by the original file's name: "A conversion rule made this GLB on 3 May 2026 from tree.obj".
 asset-rule-was = Am { $date } von einer Umwandlungsregel als { $format } erstellt aus
@@ -2985,6 +3002,8 @@ experiment-far-copies = Fernkopien im Mesh-Explorer
 experiment-far-copies-what = Detailreiche Modelle kommen als einfachere Kopien, die der Server im Moment erstellt, damit mehr von einer Suche schneller erscheint. Ein ausgewähltes lädt vollständig, wenn es klein genug ist; ein größeres hat dafür eine Schaltfläche.
 experiment-tile-spin = Kacheln unter dem Zeiger drehen
 experiment-tile-spin-what = Lass den Zeiger kurz auf der Kachel eines Modells oder Materials ruhen und bewege ihn dann darüber: Das Modell oder die Kugel dreht sich mit.
+news-cache-limit-title = Ein Limit für Hoards Cache
+news-cache-limit-body = Hoards Cache, Unreal Editor eingeschlossen, bleibt unter einem Limit, das du unter „Leistung“ festlegst: anfangs 100 GB. Am Limit, oder wenn Festplatte oder Arbeitsspeicher ausgehen, startet Hoard keine neue Arbeit mehr und behält alles in der Warteschlange, statt ein Paket nach dem anderen scheitern zu lassen. Unreal-Umwandlungen haben dort außerdem ein eigenes Limit, anfangs eine nach der anderen.
 news-songs-title = Songs aus mehreren Teilen
 news-songs-body = Musik, die als Intro, Loop, Instrumentalversion oder in einzelnen Spuren kommt, erscheint als ein Song. Spiele seine Abschnitte ohne Lücken ab, lass den Loop weiterlaufen und wechsle mitten im Song die Version. Korrigiere einen falschen Teil in den Details oder wähle Sounds aus und gruppiere sie selbst.
 news-unreal-materials-title = Unreal-Modelle in ihren eigenen Materialien
@@ -3425,6 +3444,8 @@ settings-limits = Arbeit und Limits
 settings-limits-what = Jeder Wert wird gespeichert, wenn Sie das Feld verlassen oder Enter drücken. Größen nehmen Einheiten an: 100 GB, 512 MB, 1,5 TB; eine bloße Zahl bedeutet GB.
 settings-workers = Hintergrund-Worker
 settings-workers-unit = Aufträge gleichzeitig (Aufnahme, Tagging, Umwandlungen)
+settings-unreal-workers = Unreal-Umwandlungen
+settings-unreal-workers-unit = gleichzeitig, von den Workern (jede braucht weit mehr Arbeitsspeicher und Festplattenplatz)
 settings-max-upload = Größter Upload
 settings-max-upload-unit = pro Datei
 settings-max-expand = Größtes Paket
@@ -3432,6 +3453,11 @@ settings-max-expand-unit = nach dem Entpacken
 settings-conversion-cache = Umgewandelte Downloads
 settings-conversion-cache-unit-now = werden höchstens aufbewahrt, derzeit { $size }; die am längsten unbenutzten gehen zuerst
 settings-conversion-cache-unit = werden höchstens aufbewahrt; die am längsten unbenutzten gehen zuerst
+settings-cache-limit = Cache-Limit
+settings-cache-limit-unit = höchstens, Unreal Editor eingeschlossen
+settings-cache-limit-what = Der Cache ist alles, was Hoard außer deiner Bibliothek und ihrer Datenbank aufbewahrt: Vorschaubilder und Vorschauen, Importe, die gerade entpackt werden, der Arbeitsbereich von Umwandlungen und die Programme und Modelle, die Hoard herunterlädt, Unreal Editor eingeschlossen. Am Limit wartet neue Arbeit, und laufende Arbeit hält an und kommt zurück in die Warteschlange. Arbeit hält auch an, wenn eine Festplatte, auf die Hoard schreibt, fast voll ist.
+settings-cache-limit-now = { $used } jetzt belegt ({ $pct } %): Unreal Editor { $unreal }, laufende Arbeit { $work }, Vorschauen { $previews }, Werkzeuge und Modelle { $tools }
+settings-cache-full = Der Cache ist an seinem Limit, daher wartet die Hintergrundarbeit. Erhöhe das Limit oder schaffe Platz.
 
 ## SettingsPage.vue: Wartung
 
@@ -4259,3 +4285,5 @@ news-placement-title = Worauf ein Modell steht und was darauf steht
 news-placement-body = Hoard ermittelt die Grundfläche eines Modells und die ebenen Stellen, die kleinere Dinge tragen können (ihre Höhe, nutzbare Größe und den Platz darüber), für Agenten, die Szenen aufbauen: über MCP mit get_placement und auf der Seite des Modells unter Aufstellung. Agenten korrigieren es und halten fest, wie viel Platz ein Modell braucht, als Beobachtungen.
 news-download-fold-title = Die Download-Schaltflächen stehen am Ende und lassen sich einklappen
 news-download-fold-body = In den Details eines Assets stehen die Download-Schaltflächen jetzt am Ende der Liste, nach allem anderen, und lassen sich bis auf ihre Überschrift einklappen. Dieser Browser merkt sich, ob du sie eingeklappt gelassen hast.
+news-pieces-title = Jedes Teil eines Kits ist ein eigenes Modell
+news-pieces-body = Eine Modelldatei aus getrennten, benannten Teilen, etwa ein Requisiten-Kit, zeigt jetzt jedes Teil als eigenes Modell: einzeln gefunden, gezeichnet, vermessen und heruntergeladen und neu herausgelöst, sobald sich die Datei ändert.

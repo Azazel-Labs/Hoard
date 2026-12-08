@@ -275,7 +275,13 @@ but concurrent counters, histories, and dismissals benefit from database transac
    in the frame over a ground grid that scrolls the other way, so it looks different from one made to play in place,
    which gets no grid. A file of many takes (an FBX of a character's every clip) has each take as an animation of
    its own, `hero@Run.glb` beside it, named for the take, found by it, drawn mid-take and downloaded alone; a file of
-   clips with no mesh is shown by its takes, and a character keeps its clips as well. With Settings →
+   clips with no mesh is shown by its takes, and a character keeps its clips as well. A model file of many separate
+   pieces (a kit of props, a dumpster with its lids) has each piece as a model of its own too, `kit.glb/Chair.glb`
+   inside it, with only its meshes and materials: found, drawn, measured and downloaded alone, and made again whenever
+   the file changes. The images its pieces draw with are kept once beside them, `kit.glb/textures/Atlas.png`, shown
+   with the pieces, linked from each that uses them and downloaded with it, rather than copied into every piece. The
+   file itself is then shown by its pieces, each linking back to it. One modeled
+   from parts left with a tool's default names (`Cube.001`) stays whole. With Settings →
    Performance → Thumbnails → "Moving thumbnails for animations" on (it's off: they take space and time to make), each
    animation also gets a three-second looping WebP of it playing on its character, at 12, 24 or 30 frames a second
    (12 unless chosen; changing it makes them all again), which its tile plays while the pointer is over it; turning
@@ -1180,6 +1186,17 @@ for vector art and video, potions for sprite sheets, books for the rest). Each a
 added since you last looked is loot to collect, and **Collect** pours it in. The hoard is seen through an arcade screen
 (the button in its corner turns that off, for this browser) and can fill the screen. Under it are the library's totals.
 
+**The cache limit.** Settings → Performance → Cache limit (100 GB unless you change it) is the most room Hoard's
+cache may take: everything it keeps besides the library and the database, which is thumbnails and previews, imports
+being unpacked, conversions' scratch, the Unreal export's throwaway projects, and the programs and models it
+downloads, the Unreal Editor it installed included. It's measured in the background, and the page shows how full it
+is and what takes the room. At the limit no new work starts, and the queue starts again by itself once the cache is
+back under it. Work under way (unpacking, Unreal conversion and export, installing Unreal Editor) stops at the limit
+and goes back in the queue, which waits for an admin to raise the limit or make room; raising it resumes the queue
+and retries an editor installation that didn't fit. An Unreal Editor download that can't fit isn't started, and a
+downloaded editor archive kept to install again is removed when the cache is over. Work also stops, new or under
+way, when a disk Hoard writes to, the library's included, has less than 2 GiB free.
+
 Set before starting (these need a restart):
 
 | Env | Default | |
@@ -1187,7 +1204,7 @@ Set before starting (these need a restart):
 | `HOARD_LISTEN` | `127.0.0.1:4627` | bind address |
 | `HOARD_DATA_DIR` | `./hoard-data` | the database (with Settings), its backups, the HTTPS certificates |
 | `HOARD_FILES_DIR` | – | the folder the first-run setup suggests (`/library` in the image) |
-| `HOARD_CACHE_DIR` | `<data dir>` | thumbnails and previews, uploads in progress, scratch space, downloaded Blender/ffmpeg |
+| `HOARD_CACHE_DIR` | `<data dir>` | thumbnails and previews, uploads in progress, scratch space, downloaded Blender/ffmpeg/Unreal Editor (kept under the cache limit, below) |
 | `HOARD_WEB_DIR` | `./web/dist` | built portal |
 | `HOARD_LOCAL_LLM_URL` | `http://llm:8080/v1` | where the local model server listens (Settings → AI tagging → Local model) |
 | `HOARD_S3_ENDPOINT` / `_BUCKET` / `_REGION` / `_ACCESS_KEY` / `_SECRET_KEY` / `_HEADERS` | – | the S3 service for `s3://` library locations |

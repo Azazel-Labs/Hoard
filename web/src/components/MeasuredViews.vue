@@ -27,8 +27,7 @@ const MATERIAL_NAMES: Record<string, () => string> = {
   concrete: () => t('measured-material-concrete'),
   fabric: () => t('measured-material-fabric'),
   paper: () => t('measured-material-paper'),
-  plant: () => t('measured-material-plant'),
-  produce: () => t('measured-material-produce'),
+  organic: () => t('measured-material-organic'),
   rubber: () => t('measured-material-rubber'),
   leather: () => t('measured-material-leather'),
 }

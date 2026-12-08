@@ -261,8 +261,13 @@ error-no-soundfont = Sunucuda şu yolda SoundFont yok: { $path }
 error-no-soundfont-desktop = Şu yolda SoundFont yok: { $path }
 error-soundfont-bad = { $name }, MIDI’nin çalabileceği bir SoundFont değil: { $reason }
 error-workers = Arka plan çalışanları: 1 ile { $max } arası
+error-unreal-workers = Aynı anda Unreal dönüştürmeleri: 1 ile { $max } arası
+# Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
+error-resume-low-disk = Yalnızca { $free } boş. En az { $need } yer açın, sonra sürdürün.
+error-resume-cache-full = Hoard önbelleği hâlâ sınırında: { $limit } içinden { $used }. Sınırı Ayarlar → Performans bölümünde yükseltin veya yer açın, sonra devam edin.
 error-ai-batch = Yapay zekâ isteği başına varlık: 1 ile 200 arası
 error-conversion-cache = Dönüştürülmüş indirmeler: en az 100 MB
+error-cache-limit = Önbellek sınırı: en az { $min }
 error-motion-fps = hareketli küçük resimler saniyede 12, 24 veya 30 karede oynatılır
 error-thumb-size = küçük resimler 128 veya 256 piksel genişliğindedir
 error-backup-keep = Zamanlanmış yedekler: 1 ile { $max } arası saklanır
@@ -1437,6 +1442,16 @@ packs-download = Paketi indir (.zip)
 packs-store-details = Mağaza ayrıntıları
 packs-more-named = { $name } için diğer eylemler
 packs-more = Diğer
+# The small button on a pack's card that opens its details beside the cards. $name is the pack's name.
+packs-about-named = { $name } hakkında
+# A notice above the packs when background work stopped because the server's disk filled up.
+packs-paused-disk = İçe aktarmalar duraklatıldı: disk dolu
+# The same notice when the server ran out of memory.
+packs-paused-memory = İçe aktarmalar duraklatıldı: sunucunun belleği tükendi
+packs-paused-cache = İçe aktarmalar duraklatıldı: Hoard önbelleği sınırına ulaştı
+packs-paused-cache-what = Bekleyenler kuyrukta kalır ve önbellek yeniden sınırın altına indiğinde kendiliğinden yeniden başlar. Yarıda duran bir iş varsa, sınırı Ayarlar → Performans bölümünde yükseltin veya yer açın, sonra devam edin.
+packs-paused-what = Bekleyenler sırada kalır ve kaldıkları yerden devam eder. Yer açın, sonra sürdürün.
+packs-paused-resume = Sürdür
 packs-rename-more = Yeniden adlandır…
 packs-retag-rules = Çevrim dışı etiketleyiciyi yeniden çalıştır
 packs-retag-llm = LLM etiketleyiciyi yeniden çalıştır
@@ -1774,8 +1789,7 @@ measured-material-stone = Taş
 measured-material-concrete = Beton
 measured-material-fabric = Kumaş
 measured-material-paper = Kâğıt
-measured-material-plant = Bitki
-measured-material-produce = Meyve ve sebze
+measured-material-organic = Organik madde
 measured-material-rubber = Kauçuk
 measured-material-leather = Deri
 measured-weight-after-views = Ölçülü görünümler çizildiğinde hesaplanır
@@ -1910,6 +1924,9 @@ asset-near-copies-note = Başka bir boyutta, örnekleme hızında veya biçimde 
 asset-near-copies-best = Başka bir boyutta, örnekleme hızında veya biçimde aynı şey. En iyi kopya bu.
 asset-near-best = en iyi
 asset-unreal-converted = Unreal’dan dönüştürüldü
+asset-piece-heading = Bir dosyanın bir parçası
+asset-piece-before = Hoard bunu şu dosyadan kesip çıkardı:
+asset-piece-after = ({ $date }). Dosya, diğer parçalarıyla birlikte olduğu gibi kalır.
 asset-rule-converted = Bir kuralla dönüştürüldü
 # Followed by the original file's name: "A conversion rule made this GLB on 3 May 2026 from tree.obj".
 asset-rule-was = Bir dönüştürme kuralı bu { $format } dosyasını { $date } tarihinde şu dosyadan oluşturdu:
@@ -2783,6 +2800,8 @@ experiment-far-copies = Örgü gezgininde uzak kopyalar
 experiment-far-copies-what = Ayrıntılı modeller, sunucunun anında yaptığı daha basit kopyalar olarak gelir; böylece bir aramanın daha fazlası daha erken görünür. Seçtiğiniz model yeterince küçükse tamamen yüklenir; daha büyüğünde bunun için bir düğme vardır.
 experiment-tile-spin = İmlecin altındaki kutucukları döndür
 experiment-tile-spin-what = İmleci bir modelin ya da malzemenin kutucuğunda bir an beklet, sonra yana kaydır: model ya da küre onunla birlikte döner.
+news-cache-limit-title = Hoard önbelleği için bir sınır
+news-cache-limit-body = Hoard önbelleği, Unreal Editor dahil, Performans bölümünde belirlediğiniz bir sınırın altında kalır: başlangıçta 100 GB. Sınırda, ya da disk veya bellek bittiğinde, Hoard paket paket başarısız olmak yerine yeni iş başlatmayı bırakır ve her şeyi kuyrukta tutar. Unreal dönüştürmelerinin de orada kendi sınırı vardır, başlangıçta birer birer.
 news-songs-title = Birkaç parçalı şarkılar
 news-songs-body = Giriş, döngü, enstrümantal sürüm veya ayrı katmanlar hâlinde gelen müzik tek bir şarkı olarak görünür. Bölümlerini kesintisiz çalın, döngüyü sürdürün ve şarkının ortasında sürüm değiştirin. Yanlış bir parçayı ayrıntılarda düzeltin ya da sesleri seçip kendiniz gruplayın.
 news-unreal-materials-title = Unreal modelleri kendi malzemeleriyle
@@ -3217,6 +3236,8 @@ settings-limits = İş ve sınırlar
 settings-limits-what = Her biri alandan ayrıldığınızda ya da Enter’a bastığınızda kaydedilir. Boyutlar birim alır: 100 GB, 512 MB, 1.5 TB; birimsiz bir sayı GB’dir.
 settings-workers = Arka plan çalışanları
 settings-workers-unit = aynı anda iş (içe alma, etiketleme, dönüştürmeler)
+settings-unreal-workers = Unreal dönüştürmeleri
+settings-unreal-workers-unit = aynı anda, çalışanların içinden (her biri çok daha fazla bellek ve disk kullanır)
 settings-max-upload = En büyük yükleme
 settings-max-upload-unit = dosya başına
 settings-max-expand = En büyük paket
@@ -3224,6 +3245,11 @@ settings-max-expand-unit = açıldıktan sonra
 settings-conversion-cache = Dönüştürülmüş indirmeler
 settings-conversion-cache-unit-now = en fazla bu kadar saklanır, şu anda { $size }; en uzun süredir kullanılmayanlar önce gider
 settings-conversion-cache-unit = en fazla bu kadar saklanır; en uzun süredir kullanılmayanlar önce gider
+settings-cache-limit = Önbellek sınırı
+settings-cache-limit-unit = en fazla, Unreal Editor dahil
+settings-cache-limit-what = Önbellek, Hoard'un kitaplığınız ve onun veritabanı dışında tuttuğu her şeydir: küçük resimler ve önizlemeler, açılmakta olan içe aktarmalar, dönüştürmelerin çalışma alanı ve indirdiği programlar ve modeller, Unreal Editor dahil. Sınırda yeni iş bekler, süren iş durur ve kuyruğa geri döner. Hoard'un yazdığı bir disk neredeyse dolduğunda da iş durur.
+settings-cache-limit-now = Şu an { $used } kullanılıyor (%{ $pct }): Unreal Editor { $unreal }, süren iş { $work }, önizlemeler { $previews }, araçlar ve modeller { $tools }
+settings-cache-full = Önbellek sınırında, bu yüzden arka plan işleri bekliyor. Sınırı yükseltin veya yer açın.
 
 ## SettingsPage.vue: Maintenance
 
@@ -4028,3 +4054,5 @@ news-placement-title = Bir model neyin üstünde durur, üstünde ne durur
 news-placement-body = Hoard, sahne kuran ajanlar için bir modelin taban alanını ve daha küçük şeylerin konabileceği düz yerleri (yüksekliklerini, kullanılabilir boyutlarını ve üstlerindeki boşluğu) hesaplar: MCP üzerinden get_placement ile ve modelin sayfasında Yerleşim altında. Ajanlar bunu düzeltir ve bir modelin ne kadar yer gerektirdiğini gözlem olarak yazar.
 news-download-fold-title = İndirme düğmeleri en sonda ve katlanabiliyor
 news-download-fold-body = Bir varlığın ayrıntılarında indirme düğmeleri artık her şeyden sonra, listenin sonunda yer alıyor ve başlıklarına kadar katlanabiliyor. Bu tarayıcı onları katlı bırakıp bırakmadığınızı hatırlar.
+news-pieces-title = Bir setin her parçası kendi başına bir model
+news-pieces-body = Ad verilmiş ayrı parçalardan oluşan bir model dosyası, örneğin bir dekor seti, artık her parçayı kendi başına bir model olarak gösteriyor: tek başına bulunur, çizilir, ölçülür ve indirilir; dosya her değiştiğinde yeniden kesilir.

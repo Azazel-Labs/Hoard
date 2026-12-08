@@ -261,8 +261,13 @@ error-no-soundfont = 服务器上的 { $path } 处没有 SoundFont
 error-no-soundfont-desktop = { $path } 处没有 SoundFont
 error-soundfont-bad = { $name } 不是 MIDI 能用来播放的 SoundFont：{ $reason }
 error-workers = 后台工作线程：1 到 { $max } 之间
+error-unreal-workers = Unreal 同时转换数：1 到 { $max } 之间
+# Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
+error-resume-low-disk = 仅剩 { $free } 可用空间。请腾出至少 { $need } 的空间，然后继续。
+error-resume-cache-full = Hoard 的缓存仍处于上限：已用 { $used }，上限 { $limit }。请在 设置 → 性能 中提高上限，或腾出空间，然后继续。
 error-ai-batch = 每次 AI 请求的资源数：1 到 200 之间
 error-conversion-cache = 转换后的下载：至少 100 MB
+error-cache-limit = 缓存上限：至少 { $min }
 error-motion-fps = 动态缩略图的帧率只能是每秒 12、24 或 30 帧
 error-thumb-size = 缩略图的尺寸只能是 128 或 256 像素
 error-backup-keep = 定时备份：可保留 1 到 { $max } 份
@@ -1400,6 +1405,16 @@ packs-download = 下载资源包（.zip）
 packs-store-details = 商店详情
 packs-more-named = { $name } 的更多操作
 packs-more = 更多
+# The small button on a pack's card that opens its details beside the cards. $name is the pack's name.
+packs-about-named = 关于 { $name }
+# A notice above the packs when background work stopped because the server's disk filled up.
+packs-paused-disk = 导入已暂停：磁盘已满
+# The same notice when the server ran out of memory.
+packs-paused-memory = 导入已暂停：服务器内存不足
+packs-paused-cache = 导入已暂停：Hoard 的缓存已达到上限
+packs-paused-cache-what = 等待中的任务仍在队列中，缓存回到上限以下后会自动重新开始。如果有任务中途停止，请在 设置 → 性能 中提高上限，或腾出空间，然后继续。
+packs-paused-what = 等待中的任务仍在队列中，会从中断处继续。请腾出空间，然后继续。
+packs-paused-resume = 继续
 packs-rename-more = 重命名…
 packs-retag-rules = 重新运行离线标注器
 packs-retag-llm = 重新运行 LLM 标注器
@@ -1733,8 +1748,7 @@ measured-material-stone = 石材
 measured-material-concrete = 混凝土
 measured-material-fabric = 织物
 measured-material-paper = 纸
-measured-material-plant = 植物
-measured-material-produce = 果蔬
+measured-material-organic = 有机物
 measured-material-rubber = 橡胶
 measured-material-leather = 皮革
 measured-weight-after-views = 绘制测量视图后计算
@@ -1864,6 +1878,9 @@ asset-near-copies-note = 只是尺寸、采样率或格式不同的同一内容�
 asset-near-copies-best = 只是尺寸、采样率或格式不同的同一内容。这个就是最佳副本。
 asset-near-best = 最佳
 asset-unreal-converted = 从 Unreal 转换
+asset-piece-heading = 文件中的一个部件
+asset-piece-before = Hoard 从此文件中切出：
+asset-piece-after = （{ $date }）。该文件及其其他部件保持不变。
 asset-rule-converted = 由规则转换
 # Followed by the original file's name: "A conversion rule made this GLB on 3 May 2026 from tree.obj".
 asset-rule-was = 转换规则于 { $date } 生成了此 { $format }，来源：
@@ -2730,6 +2747,8 @@ experiment-far-copies = 网格浏览器中的远景副本
 experiment-far-copies-what = 细节丰富的模型会以服务器即时生成的简化副本送达，让搜索结果更多、更快地显示。选中的模型如果足够小会完整加载；较大的模型则提供按钮来加载。
 experiment-tile-spin = 指针下的图块会转动
 experiment-tile-spin-what = 把指针在模型或材质的图块上停一下，再横向移动：模型或球体会随之转动。
+news-cache-limit-title = Hoard 缓存的上限
+news-cache-limit-body = Hoard 的缓存（包括 Unreal Editor）会保持在你在 性能 中设置的上限以下：初始为 100 GB。达到上限，或磁盘、内存不足时，Hoard 不再开始新任务，而是把一切留在队列中，而不是让资源包一个接一个失败。Unreal 转换在那里也有自己的上限，初始为一次一个。
 news-songs-title = 由多个部分组成的乐曲
 news-songs-body = 分成前奏、循环、纯音乐版本或单独音轨层的音乐会显示为一首乐曲。可以无缝播放各个段落、让循环持续播放，并在乐曲中途切换版本。如有部分归错，可在其详细信息中更正，也可以自己选择声音进行组合。
 news-unreal-materials-title = Unreal 模型穿上自己的材质
@@ -3150,6 +3169,8 @@ settings-limits = 工作量与限制
 settings-limits-what = 每项在你离开输入框或按 Enter 时保存。大小需带单位：100 GB、512 MB、1.5 TB；纯数字按 GB 计。
 settings-workers = 后台工作线程
 settings-workers-unit = 个任务同时进行（导入、打标签、转换）
+settings-unreal-workers = Unreal 转换
+settings-unreal-workers-unit = 个同时进行，占用后台工作线程名额（每个都要占用多得多的内存和磁盘）
 settings-max-upload = 最大上传
 settings-max-upload-unit = 每个文件
 settings-max-expand = 最大资源包
@@ -3157,6 +3178,11 @@ settings-max-expand-unit = 解压后
 settings-conversion-cache = 转换后的下载
 settings-conversion-cache-unit-now = 最多保留，目前为 { $size }；最久未使用的先删除
 settings-conversion-cache-unit = 最多保留；最久未使用的先删除
+settings-cache-limit = 缓存上限
+settings-cache-limit-unit = 以内，包括 Unreal Editor
+settings-cache-limit-what = 缓存是 Hoard 在你的资源库及其数据库之外保存的一切：缩略图和预览、正在解压的导入、转换的工作空间，以及它下载的程序和模型，包括 Unreal Editor。达到上限时，新任务会等待，进行中的任务会停止并回到队列。Hoard 写入的磁盘快满时，任务也会停止。
+settings-cache-limit-now = 当前已用 { $used }（{ $pct }%）：Unreal Editor { $unreal }，进行中的任务 { $work }，预览 { $previews }，工具和模型 { $tools }
+settings-cache-full = 缓存已达上限，后台任务正在等待。请提高上限，或腾出空间。
 
 ## SettingsPage.vue: 维护
 
@@ -3963,3 +3989,5 @@ news-placement-title = 模型放在什么上，什么能放在它上面
 news-placement-body = Hoard 为布置场景的智能体算出模型的占地，以及能放较小物件的平面（高度、可用尺寸和上方空间），可通过 MCP 的 get_placement 获取，也显示在模型页面的“摆放”下。智能体会以观察记录的形式修正，并记下模型需要多少空间。
 news-download-fold-title = 下载按钮移到最后，并可折叠
 news-download-fold-body = 在资源详情中，下载按钮现在位于列表末尾、所有其他内容之后，并可折叠到只剩标题。此浏览器会记住你是否将其保持折叠。
+news-pieces-title = 套件中的每个部件都是独立的模型
+news-pieces-body = 由多个已命名的独立部件组成的模型文件（例如一套道具）现在会把每个部件显示为独立的模型：可单独查找、绘制、测量和下载，文件一有改动就会重新切出。

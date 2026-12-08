@@ -261,8 +261,13 @@ error-no-soundfont = Nincs SoundFont a szerveren ezen az útvonalon: { $path }
 error-no-soundfont-desktop = Nincs SoundFont ezen az útvonalon: { $path }
 error-soundfont-bad = A(z) { $name } nem olyan SoundFont, amellyel a MIDI szólni tud: { $reason }
 error-workers = Háttérfolyamatok: 1 és { $max } között
+error-unreal-workers = Egyszerre futó Unreal-átalakítások: 1 és { $max } között
+# Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
+error-resume-low-disk = Csak { $free } szabad. Szabadítson fel legalább { $need } helyet, majd folytassa.
+error-resume-cache-full = A Hoard gyorsítótára még mindig a korlátján van: { $used } / { $limit }. Emeld a korlátot itt: Beállítások → Teljesítmény, vagy szabadíts fel helyet, majd folytasd.
 error-ai-batch = Assetek MI-kérésenként: 1 és 200 között
 error-conversion-cache = Átalakított letöltések: legalább 100 MB
+error-cache-limit = Gyorsítótár-korlát: legalább { $min }
 error-motion-fps = a mozgó bélyegképek 12, 24 vagy 30 képkocka/másodperc sebességgel futnak
 error-thumb-size = a bélyegképek 128 vagy 256 képpont szélesek
 error-backup-keep = Ütemezett biztonsági mentések: 1–{ $max } megtartása
@@ -1446,6 +1451,16 @@ packs-download = Csomag letöltése (.zip)
 packs-store-details = Áruházi adatok
 packs-more-named = További műveletek: { $name }
 packs-more = Továbbiak
+# The small button on a pack's card that opens its details beside the cards. $name is the pack's name.
+packs-about-named = A csomagról: { $name }
+# A notice above the packs when background work stopped because the server's disk filled up.
+packs-paused-disk = Az importálás szünetel: megtelt a lemez
+# The same notice when the server ran out of memory.
+packs-paused-memory = Az importálás szünetel: elfogyott a szerver memóriája
+packs-paused-cache = Az importálás szünetel: a Hoard gyorsítótára elérte a korlátját
+packs-paused-cache-what = Ami várakozott, a sorban marad, és magától újraindul, amint a gyorsítótár ismét a korlátja alá kerül. Ha egy munka félúton leállt, emeld a korlátot itt: Beállítások → Teljesítmény, vagy szabadíts fel helyet, majd folytasd.
+packs-paused-what = Ami várakozott, a sorban marad, és ott folytatódik, ahol abbamaradt. Szabadítson fel helyet, majd folytassa.
+packs-paused-resume = Folytatás
 packs-rename-more = Átnevezés…
 packs-retag-rules = Offline címkéző újrafuttatása
 packs-retag-llm = LLM-címkéző újrafuttatása
@@ -1791,8 +1806,7 @@ measured-material-stone = Kő
 measured-material-concrete = Beton
 measured-material-fabric = Szövet
 measured-material-paper = Papír
-measured-material-plant = Növények
-measured-material-produce = Gyümölcs és zöldség
+measured-material-organic = Szerves anyag
 measured-material-rubber = Gumi
 measured-material-leather = Bőr
 measured-weight-after-views = Akkor számolódik ki, amikor a mért nézetek elkészülnek
@@ -1939,6 +1953,9 @@ asset-near-copies-note = Ugyanaz más méretben, mintavételezési frekvenciáva
 asset-near-copies-best = Ugyanaz más méretben, mintavételezési frekvenciával vagy formátumban. Ez a legjobb másolat.
 asset-near-best = legjobb
 asset-unreal-converted = Unrealből átalakítva
+asset-piece-heading = Egy fájl egyik darabja
+asset-piece-before = A Hoard kivágta ebből:
+asset-piece-after = ({ $date }). A fájl változatlan marad, a többi darabjával együtt.
 asset-rule-converted = Szabály alakította át
 # Followed by the original file's name: "A conversion rule made this GLB on 3 May 2026 from tree.obj".
 asset-rule-was = Egy átalakítási szabály készítette ezt a { $format } fájlt ({ $date }) ebből:
@@ -2808,6 +2825,8 @@ experiment-far-copies = Távoli másolatok a hálóböngészőben
 experiment-far-copies-what = A részletes modellek egyszerűbb másolatokként érkeznek, amelyeket a szerver menet közben készít, így egy keresésből több látszik hamarabb. A kiválasztott modell teljesen betöltődik, ha elég kicsi; egy nagyobbnál erre gomb van.
 experiment-tile-spin = Csempék forgatása a mutató alatt
 experiment-tile-spin-what = Hagyd a mutatót egy pillanatig egy modell vagy anyag csempéjén, majd húzd át rajta: a modell vagy a gömb vele forog.
+news-cache-limit-title = Korlát a Hoard gyorsítótárára
+news-cache-limit-body = A Hoard gyorsítótára az Unreal Editorral együtt egy korlát alatt marad, amelyet a(z) Teljesítmény oldalon állítasz be: kezdetben 100 GB. A korlátnál, vagy ha elfogy a lemez vagy a memória, a Hoard nem indít új munkát, és mindent a sorban tart, ahelyett hogy csomagról csomagra hibát adna. Az Unreal-átalakításoknak ott saját korlátjuk is van, kezdetben egyszerre egy.
 news-songs-title = Több részből álló dalok
 news-songs-body = Az introként, hurokként, instrumentális változatként vagy külön sávokban érkező zene egyetlen dalként jelenik meg. Játszd le a részeit szünet nélkül, hagyd futni a hurkot, és válts változatot a dal közben. A hibás részt a részleteknél javíthatod, vagy válassz ki hangokat, és csoportosítsd őket te.
 news-unreal-materials-title = Unreal-modellek a saját anyagaikban
@@ -3242,6 +3261,8 @@ settings-limits = Munka és korlátok
 settings-limits-what = Mindegyik mentődik, amikor elhagyja a mezőt vagy Entert nyom. A méretekhez mértékegység kell: 100 GB, 512 MB, 1,5 TB; a puszta szám GB-ot jelent.
 settings-workers = Háttérfeldolgozók
 settings-workers-unit = feladat egyszerre (beolvasás, címkézés, átalakítás)
+settings-unreal-workers = Unreal-átalakítások
+settings-unreal-workers-unit = egyszerre, a háttérfeldolgozók közül (mindegyik sokkal több memóriát és lemezt foglal)
 settings-max-upload = Legnagyobb feltöltés
 settings-max-upload-unit = fájlonként
 settings-max-expand = Legnagyobb csomag
@@ -3249,6 +3270,11 @@ settings-max-expand-unit = kicsomagolva
 settings-conversion-cache = Átalakított letöltések
 settings-conversion-cache-unit-now = legfeljebb ennyi marad meg, jelenleg { $size }; a legrégebben használtak törlődnek először
 settings-conversion-cache-unit = legfeljebb ennyi marad meg; a legrégebben használtak törlődnek először
+settings-cache-limit = Gyorsítótár-korlát
+settings-cache-limit-unit = legfeljebb, az Unreal Editorral együtt
+settings-cache-limit-what = A gyorsítótár minden, amit a Hoard a könyvtáradon és annak adatbázisán kívül tárol: bélyegképek és előnézetek, kicsomagolás alatt álló importok, az átalakítások munkaterülete, valamint a letöltött programok és modellek, az Unreal Editorral együtt. A korlátnál az új munka vár, a folyamatban lévő pedig leáll, és visszakerül a sorba. A munka akkor is leáll, ha egy lemez, amelyre a Hoard ír, majdnem megtelt.
+settings-cache-limit-now = Most { $used } foglalt ({ $pct }%): Unreal Editor { $unreal }, folyamatban lévő munka { $work }, előnézetek { $previews }, eszközök és modellek { $tools }
+settings-cache-full = A gyorsítótár a korlátján van, ezért a háttérmunka vár. Emeld a korlátot, vagy szabadíts fel helyet.
 
 ## SettingsPage.vue: Karbantartás
 
@@ -4053,3 +4079,5 @@ news-placement-title = Min áll egy modell, és mi áll rajta
 news-placement-body = A Hoard kiszámítja egy modell alapterületét és azokat a sík felületeket, amelyekre kisebb tárgyak tehetők (magasságukat, hasznos méretüket és a fölöttük lévő helyet) a jeleneteket összeállító ügynököknek: MCP-n a get_placement eszközzel, és a modell oldalán az Elhelyezés részben. Az ügynökök javítják, és megfigyelésként feljegyzik, mennyi hely kell egy modellnek.
 news-download-fold-title = A letöltőgombok a végére kerültek, és összecsukhatók
 news-download-fold-body = Egy elem részleteiben a letöltőgombok mostantól a lista végén vannak, minden más után, és a címsorukig összecsukhatók. Ez a böngésző megjegyzi, hogy összecsukva hagytad-e őket.
+news-pieces-title = Egy készlet minden darabja önálló modell
+news-pieces-body = A különálló, elnevezett darabokból álló modellfájl, például egy kelléskészlet, most minden darabot önálló modellként mutat: külön megtalálható, megrajzolható, lemérhető és letölthető, és újra kivágódik, valahányszor a fájl megváltozik.

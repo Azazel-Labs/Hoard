@@ -3086,6 +3086,18 @@ translation = "Mostra què més hi ha a { $folder }"
 source = "Pause"
 translation = "Pausa"
 
+[messages.asset-piece-after]
+source = "on { $date }. The file stays as it is, with its other pieces."
+translation = "el { $date }. El fitxer queda tal com és, amb les altres peces."
+
+[messages.asset-piece-before]
+source = "Hoard cut it out of"
+translation = "Hoard l’ha retallada de"
+
+[messages.asset-piece-heading]
+source = "One piece of a file"
+translation = "Una peça d’un fitxer"
+
 [messages.asset-play]
 source = "Play"
 translation = "Reprodueix"
@@ -4300,6 +4312,10 @@ translation = "no s'ha trobat el blob { $hash }"
 source = "a search by look can't be edited all at once: select the assets instead"
 translation = "una cerca per aspecte no es pot editar tota alhora: selecciona els recursos"
 
+[messages.error-cache-limit]
+source = "Cache limit: at least { $min }"
+translation = "Límit de la memòria cau: com a mínim { $min }"
+
 [messages.error-cant-create]
 source = "can't create { $path }"
 translation = "no es pot crear { $path }"
@@ -5232,6 +5248,14 @@ translation = "el fitxer convertit duplica un que ja és al paquet; el paquet s'
 source = "ext must be a short file extension"
 translation = "ext ha de ser una extensió de fitxer curta"
 
+[messages.error-resume-cache-full]
+source = "Hoard's cache is still at its limit: { $used } of { $limit }. Raise the limit in Settings → Performance, or make room, then resume."
+translation = "La memòria cau de Hoard encara és al límit: { $used } de { $limit }. Augmenta el límit a Configuració → Rendiment, o fes espai, i després reprèn."
+
+[messages.error-resume-low-disk]
+source = "Only { $free } is free. Make at least { $need } of room, then resume."
+translation = "Només hi ha { $free } lliures. Allibereu almenys { $need } d'espai i després reprengueu."
+
 [messages.error-role]
 source = "A role is view, edit or admin"
 translation = "Un rol és view, edit o admin"
@@ -5475,6 +5499,10 @@ translation = "tipus de recurs desconegut { $kind }"
 [messages.error-unreal-image]
 source = "Enter an Unreal 5 version, an Epic dev/dev-slim version tag, or an Epic SHA-256 image reference."
 translation = "Introduïu una versió d’Unreal 5, una etiqueta de versió dev/dev-slim d’Epic o una referència d’imatge SHA-256 d’Epic."
+
+[messages.error-unreal-workers]
+source = "Unreal conversions at once: between 1 and { $max }"
+translation = "Conversions d'Unreal alhora: entre 1 i { $max }"
 
 [messages.error-update-hook-address]
 source = "The address to call for updates should start with http:// or https://"
@@ -7950,21 +7978,17 @@ translation = "Cuir"
 source = "Metal"
 translation = "Metall"
 
+[messages.measured-material-organic]
+source = "Organic matter"
+translation = "Matèria orgànica"
+
 [messages.measured-material-paper]
 source = "Paper"
 translation = "Paper"
 
-[messages.measured-material-plant]
-source = "Plants"
-translation = "Plantes"
-
 [messages.measured-material-plastic]
 source = "Plastic"
 translation = "Plàstic"
-
-[messages.measured-material-produce]
-source = "Fruit and vegetables"
-translation = "Fruita i verdura"
 
 [messages.measured-material-rubber]
 source = "Rubber"
@@ -8588,6 +8612,14 @@ translation = """
        *[other] { $count } novetats al Hoard
     }"""
 
+[messages.news-cache-limit-body]
+source = "Hoard's cache, Unreal Editor included, stays under a limit you set in Performance: 100 GB to start with. At the limit, or when the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Unreal conversions also have their own limit there, one at a time to start with."
+translation = "La memòria cau de Hoard, Unreal Editor inclòs, es manté per sota d'un límit que tries a Rendiment: 100 GB per començar. Al límit, o quan s'acaba el disc o la memòria, Hoard deixa de començar feina nova i ho manté tot a la cua, en lloc de fallar paquet rere paquet. Les conversions d'Unreal també hi tenen el seu propi límit, d'una en una per començar."
+
+[messages.news-cache-limit-title]
+source = "A limit on Hoard's cache"
+translation = "Un límit per a la memòria cau de Hoard"
+
 [messages.news-close]
 source = "Close"
 translation = "Tanca"
@@ -8763,6 +8795,14 @@ translation = "Un paquet que inclou previsualitzacions o captures de pantalla le
 [messages.news-pack-covers-title]
 source = "Packs show their own pictures"
 translation = "Els paquets mostren les seves pròpies imatges"
+
+[messages.news-pieces-body]
+source = "A model file of separate named pieces, such as a kit of props, now shows each piece as a model of its own: found, drawn, measured and downloaded alone, and cut again whenever the file changes."
+translation = "Un fitxer de model de peces separades i amb nom, com un kit d’atrezzo, ara mostra cada peça com un model propi: es troba, es dibuixa, es mesura i es baixa per separat, i es torna a retallar sempre que el fitxer canvia."
+
+[messages.news-pieces-title]
+source = "Each piece of a kit is a model of its own"
+translation = "Cada peça d’un kit és un model propi"
 
 [messages.news-pip]
 source = """
@@ -9112,6 +9152,10 @@ translation = "Què conté"
 source = "About this pack"
 translation = "Sobre aquest paquet"
 
+[messages.packs-about-named]
+source = "About { $name }"
+translation = "Sobre { $name }"
+
 [messages.packs-added]
 source = "Added { $date }"
 translation = "Afegit el { $date }"
@@ -9399,6 +9443,30 @@ translation = "Nom del paquet"
 [messages.packs-packs]
 source = "Packs"
 translation = "Paquets"
+
+[messages.packs-paused-cache]
+source = "Imports are paused: Hoard's cache reached its limit"
+translation = "Les importacions estan en pausa: la memòria cau de Hoard ha arribat al límit"
+
+[messages.packs-paused-cache-what]
+source = "What was waiting stays queued, and starts again by itself once the cache is back under its limit. If work was stopped partway, raise the limit in Settings → Performance, or make room, then resume."
+translation = "El que esperava es queda a la cua i torna a començar sol quan la memòria cau torna a estar per sota del límit. Si alguna feina s'ha aturat a mitges, augmenta el límit a Configuració → Rendiment, o fes espai, i després reprèn."
+
+[messages.packs-paused-disk]
+source = "Imports are paused: the disk is full"
+translation = "Les importacions estan en pausa: el disc és ple"
+
+[messages.packs-paused-memory]
+source = "Imports are paused: the server ran out of memory"
+translation = "Les importacions estan en pausa: el servidor s'ha quedat sense memòria"
+
+[messages.packs-paused-resume]
+source = "Resume"
+translation = "Reprèn"
+
+[messages.packs-paused-what]
+source = "What was waiting stays queued and carries on where it left off. Make room, then resume."
+translation = "El que esperava continua a la cua i seguirà on s'havia quedat. Allibereu espai i després reprengueu."
 
 [messages.packs-read-files]
 source = "Read the pack's files again"
@@ -11182,6 +11250,26 @@ translation = "Fa servir un Blender instal·lat, o baixa Blender 4.5 LTS (uns 40
 source = "Converts .blend and .abc models to glTF in the background, so they get thumbnails and a 3D preview. Packs added while it was off are converted once it’s ready."
 translation = "Converteix models .blend i .abc a glTF en segon pla, perquè tinguin miniatures i previsualització 3D. Els paquets afegits mentre estava desactivat es converteixen quan estigui a punt."
 
+[messages.settings-cache-full]
+source = "The cache is at its limit, so background work is waiting. Raise the limit, or make room."
+translation = "La memòria cau és al límit, així que la feina en segon pla espera. Augmenta el límit, o fes espai."
+
+[messages.settings-cache-limit]
+source = "Cache limit"
+translation = "Límit de la memòria cau"
+
+[messages.settings-cache-limit-now]
+source = "{ $used } used now ({ $pct }%): Unreal Editor { $unreal }, work under way { $work }, previews { $previews }, tools and models { $tools }"
+translation = "{ $used } en ús ara ({ $pct }%): Unreal Editor { $unreal }, feina en curs { $work }, previsualitzacions { $previews }, eines i models { $tools }"
+
+[messages.settings-cache-limit-unit]
+source = "at most, Unreal Editor included"
+translation = "com a màxim, Unreal Editor inclòs"
+
+[messages.settings-cache-limit-what]
+source = "The cache is everything Hoard keeps besides your library and its database: thumbnails and previews, imports being unpacked, conversions' scratch, and the programs and models it downloads, Unreal Editor included. At the limit, new work waits, and work under way stops and goes back in the queue. Work also stops when a disk Hoard writes to is nearly full."
+translation = "La memòria cau és tot el que Hoard guarda a part de la teva biblioteca i la seva base de dades: miniatures i previsualitzacions, importacions que s'estan desempaquetant, l'espai de treball de les conversions, i els programes i models que baixa, Unreal Editor inclòs. Al límit, la feina nova espera, i la que està en curs s'atura i torna a la cua. La feina també s'atura quan un disc on escriu Hoard és gairebé ple."
+
 [messages.settings-chatgpt-account]
 source = "Account"
 translation = "Compte"
@@ -12605,6 +12693,14 @@ translation = "Paquets d'Unreal: torna al valor per defecte"
 [messages.settings-unreal-what]
 source = "What to do with .uasset files."
 translation = "Què s'ha de fer amb els fitxers .uasset."
+
+[messages.settings-unreal-workers]
+source = "Unreal conversions"
+translation = "Conversions d'Unreal"
+
+[messages.settings-unreal-workers-unit]
+source = "at once, out of the workers (each takes far more memory and disk)"
+translation = "alhora, d'entre els processos (cadascuna ocupa molta més memòria i disc)"
 
 [messages.settings-update-check]
 source = "Check GitHub once a day for a new release"

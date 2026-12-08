@@ -5,13 +5,16 @@
 //! For each pack with waiting packages it rebuilds a throwaway project, putting every package back at the
 //! `/Game/...` path its references expect, runs the bundled export script, uploads the FBX/PNG/WAV results as
 //! replacements as they're made, and asks the server to re-analyze the pack. If the editor crashes, it's started again
-//! for the rest.
+//! for the rest. A big pack is done a share at a time, each share with only the packages it loads, so the scratch it
+//! takes stays bounded; each result is deleted once it's uploaded, and the throwaway project goes when the pack is done,
+//! however it ended.
 #![expect(clippy::print_stdout, reason = "the CLI worker reports its progress; the managed worker shares that output")]
 
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::path::{Path, PathBuf};
 use std::process::Stdio;
-use std::time::Duration;
+use std::sync::{Mutex, PoisonError};
+use std::time::{Duration, Instant};
 
 use anyhow::{Context, Result, bail};
 use hoard_core::{Asset, PendingPackage, SearchQuery};
@@ -22,8 +25,10 @@ use crate::Client;
 /// The editor-side export script, shipped inside the binary.
 const EXPORT_SCRIPT: &str = include_str!("../../../tools/unreal_export.py");
 const SCRIPT_NAME: &str = "hoard_unreal_export.py";
+const PROJECT: &str = "project/HoardWorker.uproject";
 
 #[derive(Debug, Clone, clap::Args)]
+#[expect(clippy::struct_excessive_bools, reason = "command-line switches")]
 pub struct WorkerArgs {
     /// Unreal Editor command-line executable (`UnrealEditor-Cmd.exe`, `UnrealEditor-Cmd`).
     #[arg(long, env = "HOARD_UNREAL_EDITOR")]
@@ -50,6 +55,14 @@ pub struct WorkerArgs {
     /// Seconds before an editor run is given up on.
     #[arg(long, default_value_t = 3600)]
     timeout: u64,
+    /// Give each pack's editor runs their own caches and user folder inside the throwaway project, so the editor is
+    /// left as it was found. The server's own editor does; one run by hand shares its caches with the person's work.
+    #[arg(skip)]
+    isolated: bool,
+    /// Asked between steps, and every few seconds while the editor runs: an error stops the pack there, the editor
+    /// with it. The server's own editor stops this way when its cache reaches its limit.
+    #[arg(skip)]
+    room: Option<fn() -> std::io::Result<()>>,
 }
 
 impl WorkerArgs {
@@ -64,6 +77,32 @@ impl WorkerArgs {
             poll: 60,
             dry_run: false,
             timeout: 3600,
+            isolated: true,
+            room: None,
+        }
+    }
+
+    /// Stop when `room` says there's no room left to carry on.
+    #[must_use]
+    pub fn with_room(self, room: fn() -> std::io::Result<()>) -> Self {
+        Self { room: Some(room), ..self }
+    }
+
+    fn room(&self) -> std::io::Result<()> {
+        self.room.map_or(Ok(()), |room| room())
+    }
+}
+
+/// How often the room is asked while the editor runs.
+const ROOM_EVERY: Duration = Duration::from_secs(5);
+
+/// Until `room` says there's no room left, its error then; forever without one.
+async fn out_of_room(room: Option<fn() -> std::io::Result<()>>) -> std::io::Error {
+    let Some(room) = room else { return std::future::pending().await };
+    loop {
+        tokio::time::sleep(ROOM_EVERY).await;
+        if let Err(e) = room() {
+            return e;
         }
     }
 }
@@ -77,6 +116,7 @@ pub async fn run(client: &Client, args: &WorkerArgs) -> Result<()> {
     // Try every pending item once per sweep, including pages behind unresolved network/upload failures.
     let mut tried: HashSet<String> = HashSet::new();
     let mut failures = 0usize;
+    let mut first: Option<anyhow::Error> = None;
     loop {
         let fresh = match fresh_pending(client, &tried).await {
             Ok(fresh) => fresh,
@@ -89,8 +129,11 @@ pub async fn run(client: &Client, args: &WorkerArgs) -> Result<()> {
         };
         if fresh.is_empty() {
             if args.once {
-                if failures > 0 {
-                    bail!("{failures} pack export(s) failed; see the editor output for details");
+                if let Some(e) = first {
+                    // The first failure's own words, so whoever runs this can tell a full disk from a broken pack.
+                    return Err(
+                        e.context(format!("{failures} pack export(s) failed; see the editor output for details"))
+                    );
                 }
                 println!("No unattempted packages remain in this sweep.");
                 return Ok(());
@@ -107,12 +150,44 @@ pub async fn run(client: &Client, args: &WorkerArgs) -> Result<()> {
             by_pack.entry(p.pack_id.clone()).or_default().push(p);
         }
         for (pack_id, items) in &by_pack {
-            if let Err(e) = convert_pack(client, args, pack_id, items).await {
-                failures += 1;
-                eprintln!("pack {pack_id}: {e:#}");
+            if held(pack_id).is_some() {
+                continue;
+            }
+            match convert_pack(client, args, pack_id, items).await {
+                Ok(()) => hold(pack_id, false),
+                Err(e) => {
+                    if !args.dry_run {
+                        hold(pack_id, true);
+                    }
+                    eprintln!("pack {pack_id}: {e:#}");
+                    first.get_or_insert(e);
+                    failures += 1;
+                }
             }
         }
     }
+}
+
+/// Packs whose last export failed, with how many times in a row and when they're tried again. An editor that
+/// crashes on a pack would otherwise download all of it again every sweep.
+static HELD: Mutex<BTreeMap<String, (u32, Instant)>> = Mutex::new(BTreeMap::new());
+
+/// When a pack that failed is tried again, if it's still waiting for that.
+fn held(pack_id: &str) -> Option<Instant> {
+    let held = HELD.lock().unwrap_or_else(PoisonError::into_inner);
+    held.get(pack_id).map(|(_, until)| *until).filter(|until| *until > Instant::now())
+}
+
+/// Wait longer after each failure in a row (10 min, 20, 40, ... a day at most); forget it after a success.
+fn hold(pack_id: &str, failed: bool) {
+    let mut held = HELD.lock().unwrap_or_else(PoisonError::into_inner);
+    if !failed {
+        held.remove(pack_id);
+        return;
+    }
+    let n = held.get(pack_id).map_or(0, |(n, _)| *n);
+    let wait = Duration::from_mins(10).saturating_mul(1 << n.min(8)).min(Duration::from_hours(24));
+    held.insert(pack_id.to_owned(), (n + 1, Instant::now() + wait));
 }
 
 /// Page past unresolved assets already attempted in this sweep, so they cannot starve later packs.
@@ -199,6 +274,22 @@ fn package_name(placed: &str) -> String {
     format!("/Game/{placed}")
 }
 
+/// Packages exported by one editor run in a big pack.
+const SHARE: usize = 200;
+/// Packs with up to this many packages are laid out whole, so nothing a package loads can be missed.
+const WHOLE: usize = 1000;
+
+/// A package as the pack has it, and where it goes.
+struct Package<'a> {
+    /// Its path in the pack.
+    path: String,
+    asset: &'a Asset,
+    /// Whether it's the original of an asset already converted.
+    original: bool,
+    /// Where it goes under `Content/`, without extension.
+    placed: String,
+}
+
 async fn convert_pack(client: &Client, args: &WorkerArgs, pack_id: &str, items: &[PendingPackage]) -> Result<()> {
     let assets = pack_assets(client, pack_id).await?;
     let pack_name = assets.first().map_or_else(|| pack_id.to_owned(), |a| a.pack_name.clone());
@@ -206,102 +297,191 @@ async fn convert_pack(client: &Client, args: &WorkerArgs, pack_id: &str, items: 
 
     // Package paths as the pack had them: current packages, and the originals of converted assets.
     let original = |a: &Asset| a.meta.get("converted_from").and_then(|v| v.as_str()).map(str::to_owned);
-    let mut packages: Vec<(String, &Asset, bool)> = Vec::new(); // (pack path, asset, is the original of a conversion)
+    let mut found: Vec<(String, &Asset, bool)> = Vec::new();
     let mut deps: Vec<String> = Vec::new();
     for a in &assets {
-        if let Some(d) = a.meta.get("ue_dependencies").and_then(|v| v.as_array()) {
-            deps.extend(d.iter().filter_map(|x| x.as_str().map(str::to_owned)));
-        }
+        deps.extend(dependencies(a));
         if matches!(a.ext.as_str(), "uasset" | "umap" | "uexp" | "ubulk" | "uptnl") {
-            packages.push((a.path.clone(), a, false));
+            found.push((a.path.clone(), a, false));
         } else if let Some(p) = original(a) {
-            packages.push((p, a, true));
+            found.push((p, a, true));
         }
     }
     let paths: Vec<String> =
-        packages.iter().map(|(p, ..)| p.rsplit_once('.').map_or(p.as_str(), |(s, _)| s).to_owned()).collect();
+        found.iter().map(|(p, ..)| p.rsplit_once('.').map_or(p.as_str(), |(s, _)| s).to_owned()).collect();
     let path_refs: Vec<&str> = paths.iter().map(String::as_str).collect();
     let layout = Layout::infer(&path_refs, &deps);
+    let packages: Vec<Package<'_>> = found
+        .into_iter()
+        .map(|(path, asset, original)| Package { placed: layout.place(&path), path, asset, original })
+        .collect();
 
-    let base = args.work_dir.clone().unwrap_or_else(std::env::temp_dir).join(format!("hoard-unreal-{pack_id}"));
-    if base.exists() {
-        tokio::fs::remove_dir_all(&base).await?;
-    }
-    let content = base.join("project/Content");
-    tokio::fs::create_dir_all(&content).await?;
-
-    // Lay out every package we can get, so the waiting ones load with their materials, skeletons and textures.
-    let wanted: HashMap<&str, Option<&str>> = items.iter().map(|p| (p.asset_id.as_str(), p.class.as_deref())).collect();
-    let mut by_package: BTreeMap<String, String> = BTreeMap::new(); // package name -> asset id to replace
-    let mut fetched = 0usize;
-    for (path, asset, is_original) in &packages {
-        let placed = layout.place(path);
-        let ext = path.rsplit_once('.').map_or("uasset", |(_, e)| e);
-        let dest = content.join(format!("{placed}.{ext}"));
-        if let Some(parent) = dest.parent() {
-            tokio::fs::create_dir_all(parent).await?;
-        }
-        let url = if *is_original {
-            format!("/api/assets/{}/original", asset.id)
-        } else {
-            format!("/api/assets/{}/file", asset.id)
-        };
-        let resp = client.auth(client.http.get(client.url(&url))).send().await?;
-        if resp.status() == reqwest::StatusCode::NOT_FOUND && *is_original {
-            continue; // the original was discarded; the editor will do without it
-        }
-        let bytes = resp.error_for_status()?.bytes().await?;
-        tokio::fs::write(&dest, &bytes).await?;
-        fetched += 1;
-        if wanted.contains_key(asset.id.as_str()) && !is_original {
-            by_package.insert(package_name(&placed), asset.id.clone());
-        }
-    }
-    tokio::fs::write(base.join(SCRIPT_NAME), EXPORT_SCRIPT).await?;
-    let project = base.join("project/HoardWorker.uproject");
-    tokio::fs::write(&project, descriptor(&args.editor, args.project.as_deref())?.to_string()).await?;
-    let mount = if layout.prefix.is_empty() { "(as uploaded)".to_owned() } else { format!("/Game/{}", layout.prefix) };
-    println!("  laid out {fetched} package(s) in {} (mount {mount})", content.display());
-    if args.dry_run {
-        for p in by_package.keys() {
-            println!("  would export {p}");
-        }
+    // What's waiting, in folder order so a share's packages tend to load the same things.
+    let wanted: HashSet<&str> = items.iter().map(|p| p.asset_id.as_str()).collect();
+    let mut todo: Vec<usize> = (0..packages.len())
+        .filter(|&i| !packages[i].original && wanted.contains(packages[i].asset.id.as_str()))
+        .collect();
+    todo.sort_by(|&a, &b| packages[a].placed.cmp(&packages[b].placed));
+    if todo.is_empty() {
+        println!("  none of them is in the pack's listing any more");
         return Ok(());
     }
+    let whole = packages.len() <= WHOLE;
+    let shares: Vec<&[usize]> = if whole { vec![&todo[..]] } else { todo.chunks(SHARE).collect() };
 
-    let mut plan = Plan::new(by_package.iter().map(|(p, id)| (p.as_str(), wanted.get(id.as_str()).copied().flatten())));
+    let root = args.work_dir.clone().unwrap_or_else(std::env::temp_dir);
+    tokio::fs::create_dir_all(&root).await?;
+    // Removed when this returns, whatever happened: an editor that crashed or a disk that filled leaves nothing.
+    let scratch = tempfile::Builder::new().prefix(&format!("hoard-unreal-{pack_id}-")).tempdir_in(&root)?;
+    let base = scratch.path();
+    tokio::fs::write(base.join(SCRIPT_NAME), EXPORT_SCRIPT).await?;
+    tokio::fs::create_dir_all(base.join("project")).await?;
+    tokio::fs::write(base.join(PROJECT), descriptor(&args.editor, args.project.as_deref())?.to_string()).await?;
+    let mount = if layout.prefix.is_empty() { "(as uploaded)".to_owned() } else { format!("/Game/{}", layout.prefix) };
+    println!("  mount {mount}");
+    if !whole {
+        println!("  {} share(s) of up to {SHARE}, each with what it loads", shares.len());
+    }
+
     let mut export = Export {
         client,
         args,
-        base: &base,
-        out: base.join("out"),
+        base,
+        packages: &packages,
+        classes: items.iter().map(|p| (p.asset_id.as_str(), p.class.as_deref())).collect(),
+        by_package: HashMap::new(),
+        out: PathBuf::new(),
         runs: 0,
-        by_package: &by_package,
         uploaded: 0,
         failed: Vec::new(),
     };
-    let ran = export.run_all(&mut plan).await;
-    // Whatever stopped it, what was found out stands.
-    export.report(pack_id).await?;
+    let mut first: Option<anyhow::Error> = None;
+    for (n, share) in shares.iter().enumerate() {
+        // A small pack is laid out whole, so the waiting packages load with their materials, skeletons and textures;
+        // a big one, a share and what it loads.
+        let lay: Vec<usize> = if whole { (0..packages.len()).collect() } else { loads(&packages, share) };
+        if !whole {
+            println!("  share {}/{}: {} package(s), {} laid out", n + 1, shares.len(), share.len(), lay.len());
+        }
+        // Whatever stops a share, what it exported and couldn't stands.
+        if let Err(e) = export.share(&lay, share).await {
+            eprintln!("  share {}: {e:#}", n + 1);
+            // A disk that's full or a server that's gone fails every share the same way.
+            let stop = e.chain().any(|c| c.is::<std::io::Error>() || c.is::<reqwest::Error>());
+            first.get_or_insert(e);
+            if stop {
+                break;
+            }
+        }
+    }
+    if args.dry_run {
+        let kept = scratch.keep();
+        println!("  kept {} to look at", kept.display());
+        return first.map_or(Ok(()), Err);
+    }
+
+    // The server takes up to 5000 at a time; each report also finishes the pack, as far as it can be.
+    for chunk in export.failed.chunks(5000) {
+        let response = client
+            .auth(client.http.post(client.url(&format!("/api/packs/{pack_id}/unreal/report"))))
+            .json(&serde_json::json!({ "failed": chunk }))
+            .send()
+            .await?;
+        response.error_for_status()?;
+    }
+    if export.failed.is_empty() && export.uploaded > 0 {
+        let r =
+            client.auth(client.http.post(client.url(&format!("/api/packs/{pack_id}/unreal/finish")))).send().await?;
+        r.error_for_status()?;
+    }
     println!("  uploaded {}, failed {}", export.uploaded, export.failed.len());
-    ran?;
-    tokio::fs::remove_dir_all(&base).await.ok();
-    Ok(())
+    first.map_or(Ok(()), Err)
 }
 
-/// A pack's exports, over as many runs of the editor as they take.
+/// The packages an asset loads, as `/Game/...` names.
+fn dependencies(a: &Asset) -> impl Iterator<Item = String> + '_ {
+    a.meta
+        .get("ue_dependencies")
+        .and_then(|v| v.as_array())
+        .into_iter()
+        .flatten()
+        .filter_map(|x| x.as_str().map(str::to_owned))
+}
+
+/// A share's packages and everything they load that the pack has, through any number of steps, with each package's
+/// companion files (`.uexp`, `.ubulk`).
+fn loads(packages: &[Package<'_>], share: &[usize]) -> Vec<usize> {
+    let mut by_name: HashMap<String, Vec<usize>> = HashMap::new();
+    for (i, p) in packages.iter().enumerate() {
+        by_name.entry(p.placed.to_ascii_lowercase()).or_default().push(i);
+    }
+    let mut seen: HashSet<String> = HashSet::new();
+    let mut queue: Vec<String> = share.iter().map(|&i| packages[i].placed.to_ascii_lowercase()).collect();
+    let mut out = Vec::new();
+    while let Some(name) = queue.pop() {
+        if !seen.insert(name.clone()) {
+            continue;
+        }
+        let Some(found) = by_name.get(&name) else { continue };
+        for &i in found {
+            out.push(i);
+            // "/Game/RockPack/Textures/T_Rock_D" -> "rockpack/textures/t_rock_d", as `Layout::place` puts it.
+            for dep in dependencies(packages[i].asset) {
+                if let Some((_, rel)) = dep.strip_prefix('/').and_then(|d| d.split_once('/')) {
+                    queue.push(rel.to_ascii_lowercase());
+                }
+            }
+        }
+    }
+    out.sort_unstable();
+    out
+}
+
+/// The last `n` lines of the log at `path`, read from its last 64 KB.
+fn last_lines(path: &Path, n: usize) -> String {
+    use std::io::{Read as _, Seek as _, SeekFrom};
+    let mut bytes = Vec::new();
+    if let Ok(mut f) = std::fs::File::open(path) {
+        let start = f.metadata().map_or(0, |m| m.len().saturating_sub(64 * 1024));
+        if f.seek(SeekFrom::Start(start)).is_ok() {
+            std::io::Read::take(&mut f, 64 * 1024).read_to_end(&mut bytes).ok();
+        }
+    }
+    let text = String::from_utf8_lossy(&bytes);
+    let lines: Vec<&str> = text.lines().rev().take(n).collect();
+    lines.into_iter().rev().collect::<Vec<_>>().join("\n")
+}
+
+/// Point everything the editor would keep between runs into `base`, which goes when the pack is done: its derived
+/// data cache (`UE-LocalDataCachePath` also moves Unreal Zen's data, if it starts at all), no shared cache, a cache
+/// graph without a Zen server, and on Linux and macOS its user folder (saved settings, logs, shader caches).
+fn isolate(cmd: &mut tokio::process::Command, base: &Path) {
+    cmd.arg("-ddc=NoZenLocalFallback")
+        .env("UE-LocalDataCachePath", base.join("ddc"))
+        .env("UE-SharedDataCachePath", "None")
+        .env_remove("UE-ZenSharedDataCacheHost");
+    if cfg!(unix) {
+        std::fs::create_dir_all(base.join("home")).ok();
+        cmd.env("HOME", base.join("home")).env_remove("XDG_CONFIG_HOME").env_remove("XDG_CACHE_HOME");
+    }
+}
+
+/// A pack's exports, over as many shares and runs of the editor as they take.
 struct Export<'a> {
     client: &'a Client,
     args: &'a WorkerArgs,
     /// Where the project is laid out.
     base: &'a Path,
+    packages: &'a [Package<'a>],
+    /// Waiting asset's ID -> its class.
+    classes: HashMap<&'a str, Option<&'a str>>,
+    /// This share's: package name -> asset ID to replace.
+    by_package: HashMap<String, String>,
     /// Where this run's exports go. Each run has its own: an editor stopped a moment ago may still hold its files.
     out: PathBuf,
     runs: usize,
-    /// Package name -> asset ID to replace.
-    by_package: &'a BTreeMap<String, String>,
     uploaded: usize,
-    /// Asset IDs.
+    /// Assets the editor couldn't export.
     failed: Vec<String>,
 }
 
@@ -316,10 +496,53 @@ struct Ran {
 }
 
 impl Export<'_> {
+    /// Lay out `lay`, and export the waiting packages in `share`.
+    async fn share(&mut self, lay: &[usize], share: &[usize]) -> Result<()> {
+        let content = self.base.join("project/Content");
+        if content.exists() {
+            tokio::fs::remove_dir_all(&content).await?;
+        }
+        tokio::fs::create_dir_all(&content).await?;
+        let mut fetched = 0usize;
+        for &i in lay {
+            self.args.room()?;
+            let p = &self.packages[i];
+            let ext = p.path.rsplit_once('.').map_or("uasset", |(_, e)| e);
+            let dest = content.join(format!("{}.{ext}", p.placed));
+            if let Some(parent) = dest.parent() {
+                tokio::fs::create_dir_all(parent).await?;
+            }
+            let what = if p.original { "original" } else { "file" };
+            let url = self.client.url(&format!("/api/assets/{}/{what}", p.asset.id));
+            let resp = self.client.auth(self.client.http.get(url)).send().await?;
+            if resp.status() == reqwest::StatusCode::NOT_FOUND && p.original {
+                continue; // the original was discarded; the editor will do without it
+            }
+            let bytes = resp.error_for_status()?.bytes().await?;
+            tokio::fs::write(&dest, &bytes).await?;
+            fetched += 1;
+        }
+        println!("  laid out {fetched} package(s) in {}", content.display());
+
+        let share: Vec<(String, &str)> = share
+            .iter()
+            .map(|&i| (package_name(&self.packages[i].placed), self.packages[i].asset.id.as_str()))
+            .collect();
+        if self.args.dry_run {
+            for (package, _) in &share {
+                println!("  would export {package}");
+            }
+            return Ok(());
+        }
+        let mut plan = Plan::new(share.iter().map(|(p, id)| (p.as_str(), self.classes.get(id).copied().flatten())));
+        self.by_package = share.into_iter().map(|(p, id)| (p, id.to_owned())).collect();
+        self.run_all(&mut plan).await
+    }
+
     async fn run_all(&mut self, plan: &mut Plan) -> Result<()> {
         let mut tail = String::new();
         while let Some((mode, packages)) = plan.next() {
-            let started = std::time::Instant::now();
+            let started = Instant::now();
             let ran = self.run_editor(mode, &packages).await?;
             let how = match ran.end {
                 End::Finished => "finished",
@@ -348,11 +571,10 @@ impl Export<'_> {
         self.runs += 1;
         self.out = self.base.join(format!("out-{}", self.runs));
         tokio::fs::create_dir_all(&self.out).await?;
-        let report = self.out.join(REPORT);
         let only = self.base.join("only.txt");
         tokio::fs::write(&only, packages.join("\n") + "\n").await?;
         let mut cmd = tokio::process::Command::new(&self.args.editor);
-        cmd.arg(self.base.join("project/HoardWorker.uproject"))
+        cmd.arg(self.base.join(PROJECT))
             .args(["-run=pythonscript", "-unattended", "-nosplash", "-nop4", "-stdout"])
             .args(mode.flags())
             // Script arguments go through the environment: paths with spaces survive Unreal's command-line parsing.
@@ -361,31 +583,44 @@ impl Export<'_> {
             .env("HOARD_EXPORT_ONLY", &only)
             .stdin(Stdio::null())
             .kill_on_drop(true);
+        // The editor's log, which runs to many megabytes, goes to a file in the scratch, of which only the end is read.
+        let log_path = self.base.join(format!("editor-{}.log", self.runs));
+        let log = std::fs::File::create(&log_path)?;
+        cmd.stdout(log.try_clone()?).stderr(log);
+        if self.args.isolated {
+            isolate(&mut cmd, self.base);
+        }
         script_arg(&mut cmd, &self.base.join(SCRIPT_NAME));
+        self.args.room()?;
 
         let mut journal = Journal::new(self.out.join(JOURNAL));
         let mut ran = Ran { end: End::TimedOut, answered: HashSet::new(), on: None, tail: String::new() };
-        {
-            let deadline = tokio::time::sleep(Duration::from_secs(self.args.timeout));
-            let editor = cmd.output();
-            tokio::pin!(deadline, editor);
-            loop {
-                tokio::select! {
-                    output = &mut editor => {
-                        let output = output.with_context(|| format!("couldn't start {}", self.args.editor.display()))?;
-                        // Its exit code says little: it's often 1 after a good run.
-                        ran.end = if report.is_file() { End::Finished } else { End::Crashed };
-                        let text = String::from_utf8_lossy(&output.stdout);
-                        let last: Vec<&str> = text.lines().rev().take(15).collect();
-                        ran.tail = last.into_iter().rev().collect::<Vec<_>>().join("\n");
-                        break;
-                    }
-                    () = &mut deadline => break,
-                    () = tokio::time::sleep(Duration::from_secs(2)) => self.take_in(mode, journal.news()?, &mut ran).await,
+        let mut child = cmd.spawn().with_context(|| format!("couldn't start {}", self.args.editor.display()))?;
+        let deadline = tokio::time::sleep(Duration::from_secs(self.args.timeout));
+        let full = out_of_room(self.args.room);
+        tokio::pin!(deadline, full);
+        let stopped = loop {
+            tokio::select! {
+                status = child.wait() => {
+                    status?;
+                    // Its exit code says little: it's often 1 after a good run.
+                    ran.end = if self.out.join(REPORT).is_file() { End::Finished } else { End::Crashed };
+                    break None;
                 }
+                () = &mut deadline => break None,
+                full = &mut full => break Some(full),
+                () = tokio::time::sleep(Duration::from_secs(2)) => self.take_in(mode, journal.news()?, &mut ran).await,
             }
-        }
+        };
+        child.kill().await.ok();
         self.take_in(mode, journal.news()?, &mut ran).await;
+        if let Some(full) = stopped {
+            return Err(anyhow::Error::from(full).context("stopped Unreal Editor"));
+        }
+        ran.tail = last_lines(&log_path, 15);
+        // What a straggling editor process still holds goes with the scratch.
+        tokio::fs::remove_file(&log_path).await.ok();
+        tokio::fs::remove_dir_all(&self.out).await.ok();
         Ok(ran)
     }
 
@@ -435,6 +670,7 @@ impl Export<'_> {
             bail!("server returned {status}");
         }
         self.uploaded += 1;
+        tokio::fs::remove_file(&local).await.ok();
         println!("  {package} -> .{ext}");
         Ok(())
     }
@@ -442,20 +678,6 @@ impl Export<'_> {
     fn fail(&mut self, package: &str) {
         eprintln!("  {package}: the editor couldn't export it");
         self.failed.extend(self.by_package.get(package).cloned());
-    }
-
-    /// Tell the server what couldn't be exported, and to read what was.
-    async fn report(&self, pack_id: &str) -> Result<()> {
-        let url = |what: &str| self.client.url(&format!("/api/packs/{pack_id}/unreal/{what}"));
-        let request = if !self.failed.is_empty() {
-            self.client.http.post(url("report")).json(&serde_json::json!({ "failed": self.failed }))
-        } else if self.uploaded > 0 {
-            self.client.http.post(url("finish"))
-        } else {
-            return Ok(());
-        };
-        self.client.auth(request).send().await?.error_for_status()?;
-        Ok(())
     }
 }
 
@@ -501,6 +723,47 @@ fn script_arg(cmd: &mut tokio::process::Command, script: &Path) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn asset(id: &str, path: &str, deps: &[&str]) -> Asset {
+        serde_json::from_value(serde_json::json!({
+            "id": id, "pack_id": "p", "pack_name": "P", "name": id, "path": path,
+            "ext": path.rsplit_once('.').unwrap().1, "kind": "other", "category": null, "description": null,
+            "hash": "h", "size": 1, "has_thumb": false, "meta": { "ue_dependencies": deps }, "tags": [],
+            "created_at": "x", "updated_at": "x"
+        }))
+        .unwrap()
+    }
+
+    #[test]
+    fn a_share_lays_out_what_it_loads_and_nothing_else() {
+        let assets = [
+            asset("mesh", "Content/Rocks/SM_Rock.uasset", &["/Game/Rocks/MI_Rock", "/Script/Engine"]),
+            asset("mesh-bulk", "Content/Rocks/SM_Rock.ubulk", &[]),
+            asset("mi", "Content/Rocks/MI_Rock.uasset", &["/Game/Rocks/M_Base", "/Game/Rocks/T_Rock"]),
+            asset("m", "Content/Rocks/M_Base.uasset", &["/Game/Rocks/MI_Rock"]), // a loop is followed once
+            asset("t", "Content/Rocks/T_Rock.uasset", &[]),
+            asset("tree", "Content/Trees/SM_Tree.uasset", &["/Game/Trees/T_Bark"]),
+            asset("bark", "Content/Trees/T_Bark.uasset", &[]),
+        ];
+        let layout = Layout::default();
+        let packages: Vec<Package<'_>> = assets
+            .iter()
+            .map(|a| Package { path: a.path.clone(), asset: a, original: false, placed: layout.place(&a.path) })
+            .collect();
+        let laid: Vec<&str> = loads(&packages, &[0]).into_iter().map(|i| packages[i].asset.id.as_str()).collect();
+        assert_eq!(laid, ["mesh", "mesh-bulk", "mi", "m", "t"]);
+    }
+
+    #[test]
+    fn a_pack_that_failed_waits_longer_each_time() {
+        assert!(held("q").is_none());
+        hold("q", true);
+        let first = held("q").unwrap();
+        hold("q", true);
+        assert!(held("q").unwrap() > first + Duration::from_mins(9));
+        hold("q", false);
+        assert!(held("q").is_none());
+    }
 
     #[tokio::test]
     async fn an_unresolved_first_page_does_not_hide_later_packs() {

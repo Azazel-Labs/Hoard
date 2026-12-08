@@ -370,16 +370,18 @@ pub(super) fn object_key(path: &str) -> String {
 /// model, its most detailed LOD. A material several objects share, or none, stays in the grid as itself.
 pub(in crate::materials) fn mark_owned(tx: &Connection, pack_id: &str) -> Result<()> {
     let users: Vec<(String, String, String)> = {
+        // CROSS JOIN keeps the order written: left to itself, SQLite went through every model in the library for each
+        // material, 14 seconds for a pack with 181.
         let mut stmt = tx.prepare(&format!(
             "SELECT a.id, o.id, o.path FROM assets a
-               JOIN asset_links l ON l.to_id = a.id AND l.rel = 'material'
-               JOIN assets o ON o.id = l.from_id AND o.kind = 'model'
+               CROSS JOIN asset_links l ON l.to_id = a.id AND l.rel = 'material'
+               CROSS JOIN assets o ON o.id = l.from_id AND o.kind = 'model'
               WHERE a.pack_id = ?1 AND {IS_MATERIAL}
              UNION
              SELECT a.id, o.id, o.path FROM assets a
-               JOIN material_maps m ON m.material_id = a.id
-               JOIN asset_links l ON l.to_id = m.texture_id
-               JOIN assets o ON o.id = l.from_id AND o.kind = 'model'
+               CROSS JOIN material_maps m ON m.material_id = a.id
+               CROSS JOIN asset_links l ON l.to_id = m.texture_id
+               CROSS JOIN assets o ON o.id = l.from_id AND o.kind = 'model'
               WHERE a.pack_id = ?1 AND {IS_MATERIAL}
              ORDER BY 3"
         ))?;

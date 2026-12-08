@@ -425,6 +425,21 @@ pub(crate) fn clip_glb(path: &Path, ext: &str, root: &Path) -> Result<Vec<u8>> {
     crate::webglb::repack(&doc.to_glb()?)
 }
 
+/// A model's glTF JSON as read, without its animations, materials, textures or images: its scene, nodes, meshes and
+/// skins, enough to tell whether it's a kit of pieces (see `pieces`) at far less than [`decoded_glb`] costs.
+pub(crate) fn scene_json(path: &Path, ext: &str, root: &Path) -> Result<Map<String, Value>> {
+    let scene = Keep::ALL
+        .with_animations(false)
+        .with_morph_targets(false)
+        .with_materials(false)
+        .with_textures(false)
+        .with_image_bytes(false)
+        .with_cameras(false)
+        .with_lights(false);
+    let pack = Pack { guess: false, ..Pack::new(root) };
+    Ok(open(path, ext, &pack, scene)?.json().clone())
+}
+
 /// A model as one GLB with plain buffers (compression decoded, embedded images read in), as it is otherwise: for
 /// cutting pieces out of ([`crate::pieces::split`]).
 pub(crate) fn decoded_glb(path: &Path, ext: &str, root: &Path) -> Result<Vec<u8>> {

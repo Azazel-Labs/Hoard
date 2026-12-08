@@ -45,7 +45,34 @@ fn stamp(blob: &str) -> String {
 
 /// What [`stamp`] puts after the file's contents.
 fn stamp_suffix() -> String {
-    format!(" r{REVISION} d{}", crate::thumbs::drawn("model"))
+    format!("{} d{}", whole_suffix(), crate::thumbs::drawn("model"))
+}
+
+/// What [`whole_mark`] puts after the file's contents: the cut, and not the drawing, as there are no pieces to draw.
+fn whole_suffix() -> String {
+    format!(" r{REVISION}")
+}
+
+/// What a file read and found whole is marked with (`pieces_checked`): its contents and the cut that found it so.
+fn whole_mark(blob: &str) -> String {
+    format!("{blob}{}", whole_suffix())
+}
+
+/// What a file that couldn't be read is marked with: it's left whole until its contents change or its pack is read
+/// again, rather than read at every start.
+fn unread_mark(blob: &str) -> String {
+    format!("{} unread", whole_mark(blob))
+}
+
+/// Whether `mark` says the file was found whole at contents `blob` by this cut. A mark from before carried the
+/// drawing's revision too, as [`stamp`] does.
+fn found_whole(mark: Option<&str>, blob: &str) -> bool {
+    mark.and_then(|m| m.strip_prefix(&whole_mark(blob))).is_some_and(|rest| rest.is_empty() || rest.starts_with(" d"))
+}
+
+/// Whether `mark` says the file at contents `blob` couldn't be read by this cut.
+fn found_unread(mark: Option<&str>, blob: &str) -> bool {
+    mark == Some(unread_mark(blob).as_str())
 }
 
 /// A piece's path: inside its file, as though the file were a folder (`Props/kit.glb/Chair.glb`).
@@ -85,6 +112,11 @@ fn draws(nodes: &[Value], n: usize, depth: usize) -> bool {
     depth < 256
         && (nodes.get(n).is_some_and(|v| v.get("mesh").is_some())
             || children(nodes, n).into_iter().any(|c| draws(nodes, c, depth + 1)))
+}
+
+/// Whether a glTF document is a kit: whether it has [`pieces`].
+fn is_kit(doc: &Map<String, Value>) -> bool {
+    !pieces(doc).1.is_empty()
 }
 
 /// The pieces of a GLB, named as `hoard_render::measured` names them (a name twice gets a number): the wrapper nodes
@@ -617,6 +649,7 @@ struct File {
     id: String,
     path: String,
     blob: String,
+    ext: String,
     category: Option<String>,
     /// The contents it was last read at and found whole.
     checked: Option<String>,
@@ -659,7 +692,7 @@ fn find(c: &rusqlite::Connection, pack_id: &str) -> Result<Found> {
     // Another format's copy of a file (the FBX beside its GLB) would only make the same pieces again. An archived
     // file is still read, as a file of takes is: its pieces stay with it, to come back when it does.
     let mut stmt = c.prepare(&format!(
-        "SELECT a.id, a.path, a.blob_hash, a.category, json_extract(a.meta, '$.pieces_checked') FROM assets a
+        "SELECT a.id, a.path, a.blob_hash, a.category, json_extract(a.meta, '$.pieces_checked'), a.ext FROM assets a
           WHERE a.pack_id = ?1 AND a.kind = 'model' AND NOT {IS_PIECE} AND NOT {take}
             AND COALESCE(json_extract(a.meta, '$.nodes'), 2) >= 2
             AND NOT EXISTS (SELECT 1 FROM asset_links l WHERE l.to_id = a.id AND l.rel = 'format')
@@ -668,7 +701,14 @@ fn find(c: &rusqlite::Connection, pack_id: &str) -> Result<Found> {
     ))?;
     let files = stmt
         .query_map([pack_id], |r| {
-            Ok(File { id: r.get(0)?, path: r.get(1)?, blob: r.get(2)?, category: r.get(3)?, checked: r.get(4)? })
+            Ok(File {
+                id: r.get(0)?,
+                path: r.get(1)?,
+                blob: r.get(2)?,
+                category: r.get(3)?,
+                checked: r.get(4)?,
+                ext: r.get::<_, String>(5)?.to_ascii_lowercase(),
+            })
         })?
         .collect::<rusqlite::Result<_>>()?;
     let made = c
@@ -688,54 +728,114 @@ fn find(c: &rusqlite::Connection, pack_id: &str) -> Result<Found> {
     Ok((files, made, paths))
 }
 
+/// A model file read and cut into its pieces: none when its scene shows it isn't a kit, which is told without decoding
+/// its textures.
+fn cut_file(path: &std::path::Path, ext: &str, root: &std::path::Path) -> Result<Split> {
+    if !is_kit(&crate::meshes::scene_json(path, ext, root)?) {
+        return Ok(Split::default());
+    }
+    split(&crate::meshes::decoded_glb(path, ext, root)?)
+}
+
+/// The length of a GLB's JSON chunk, from the first 20 bytes of the file.
+fn glb_json_len(head: &[u8]) -> Option<u64> {
+    if head.get(0..4)? != b"glTF" || head.get(16..20)? != b"JSON" {
+        return None;
+    }
+    Some(u64::from(u32::from_le_bytes(head.get(12..16)?.try_into().ok()?)))
+}
+
+/// The glTF JSON of a stored .glb (its first chunk alone) or .gltf, read without the rest of the file or the files it
+/// points at; `None` for another format or one not read so.
+async fn stored_json(state: &AppState, blob: &str, ext: &str) -> Option<Map<String, Value>> {
+    let json = match ext {
+        "glb" | "vrm" => {
+            let len = glb_json_len(&state.blobs.head(blob, 20).await.ok()?)?;
+            state.blobs.head(blob, 20 + len).await.ok()?.split_off(20)
+        }
+        "gltf" => state.blobs.read_all(blob).await.ok()?.to_vec(),
+        _ => return None,
+    };
+    match serde_json::from_slice(&json).ok()? {
+        Value::Object(doc) => Some(doc),
+        _ => None,
+    }
+}
+
+/// Read file `f` and cut it into its pieces, working in `work`: read (`Ok(Ok)`), read and found unreadable (`Ok(Err)`),
+/// or not read this time (`Err`: not converted yet, the storage or the machine out of room).
+async fn read_pieces(state: &AppState, f: &File, work: &std::path::Path) -> Result<Result<Read>> {
+    // A glTF's scene says whether it's a kit, before what it needs is fetched and decoded.
+    if let Some(doc) = stored_json(state, &f.blob, &f.ext).await
+        && !is_kit(&doc)
+    {
+        return Ok(Ok((Vec::new(), Vec::new())));
+    }
+    let local = crate::motion::fetch(state, &f.id, work).await?;
+    let dir = work.join("pieces");
+    crate::heavy::run("pieces", move || -> Result<Result<Read>> {
+        // A file the reader panics on is as unreadable as one it refuses, and would panic again next start.
+        let read =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| cut_file(&local.path, &local.ext, &local.root)));
+        let cut = match read {
+            Ok(Ok(cut)) => cut,
+            Ok(Err(e)) if crate::pause::ran_out(&e).is_some() => return Err(e),
+            Ok(Err(e)) => return Ok(Err(e)),
+            Err(_) => return Ok(Err(anyhow::anyhow!("the model reader panicked"))),
+        };
+        // The shared textures first, where the pieces point, so each piece is drawn with them.
+        std::fs::create_dir_all(dir.join(TEXTURES))?;
+        let mut textures = Vec::new();
+        for t in cut.textures {
+            let at = dir.join(TEXTURES).join(&t.file);
+            std::fs::write(&at, &t.bytes)?;
+            let a = crate::analyze::analyze(&at, &dir, AssetKind::Texture, &crate::ingest::ext_of(&t.file));
+            textures.push((t, a));
+        }
+        let mut pieces = Vec::new();
+        for (i, c) in cut.pieces.into_iter().enumerate() {
+            // Read as any model is: its facts and its picture.
+            let at = dir.join(format!("{i}.glb"));
+            std::fs::write(&at, &c.glb)?;
+            let a = crate::analyze::analyze(&at, &dir, AssetKind::Model, "glb");
+            pieces.push((c, a));
+        }
+        Ok(Ok((pieces, textures)))
+    })
+    .await?
+}
+
 /// Make a pack's files of many pieces into a model each, again for a file that changed, and drop the pieces of files
 /// gone or no longer in pieces. Returns whether anything changed.
-pub(crate) async fn make(state: &AppState, pack_id: &str) -> Result<bool> {
+///
+/// A file that couldn't be read is left whole: with `retry_unread` (its pack read again, which may have brought what it
+/// was missing) it's read again, and otherwise (the sweep at startup) it's left until its contents change.
+pub(crate) async fn make(state: &AppState, pack_id: &str, retry_unread: bool) -> Result<bool> {
+    // One pass over a pack at a time: the sweep at startup and the pack read again would cut the same files together.
+    let _turn = crate::api::measured::InFlight::wait(pack_id, "pieces").await;
     let pid = pack_id.to_owned();
     let (files, made, paths) = db::call(&state.pool, move |c| find(c, &pid)).await?;
     if files.is_empty() && made.is_empty() {
         return Ok(false);
+    }
+    let mut made_of: HashMap<&str, Vec<&String>> = HashMap::new();
+    for (path, m) in &made {
+        made_of.entry(m.of.as_str()).or_default().push(path);
     }
     let mut keep: HashSet<String> = HashSet::new();
     let mut fresh: Vec<Piece> = Vec::new();
     // Files read and found whole (or unreadable), with the contents they were read at, so they're not read again.
     let mut whole: Vec<(String, String)> = Vec::new();
     for f in &files {
-        let mine: Vec<&String> = made.iter().filter(|(_, m)| m.of == f.id).map(|(p, _)| p).collect();
-        let checked = f.checked == Some(stamp(&f.blob));
+        let mine: Vec<&String> = made_of.get(f.id.as_str()).cloned().unwrap_or_default();
+        let checked = found_whole(f.checked.as_deref(), &f.blob)
+            || (!retry_unread && found_unread(f.checked.as_deref(), &f.blob));
         if checked || (!mine.is_empty() && mine.iter().all(|p| made[*p].from == stamp(&f.blob))) {
             keep.extend(mine.into_iter().cloned());
             continue;
         }
         let work = state.cfg.tmp_dir().join(format!("pieces-{}", uuid::Uuid::now_v7()));
-        let split = async {
-            let local = crate::motion::fetch(state, &f.id, &work).await?;
-            let dir = work.join("pieces");
-            crate::heavy::run("pieces", move || -> Result<Read> {
-                let glb = crate::meshes::decoded_glb(&local.path, &local.ext, &local.root)?;
-                let cut = split(&glb)?;
-                // The shared textures first, where the pieces point, so each piece is drawn with them.
-                std::fs::create_dir_all(dir.join(TEXTURES))?;
-                let mut textures = Vec::new();
-                for t in cut.textures {
-                    let at = dir.join(TEXTURES).join(&t.file);
-                    std::fs::write(&at, &t.bytes)?;
-                    let a = crate::analyze::analyze(&at, &dir, AssetKind::Texture, &crate::ingest::ext_of(&t.file));
-                    textures.push((t, a));
-                }
-                let mut pieces = Vec::new();
-                for (i, c) in cut.pieces.into_iter().enumerate() {
-                    // Read as any model is: its facts and its picture.
-                    let at = dir.join(format!("{i}.glb"));
-                    std::fs::write(&at, &c.glb)?;
-                    let a = crate::analyze::analyze(&at, &dir, AssetKind::Model, "glb");
-                    pieces.push((c, a));
-                }
-                Ok((pieces, textures))
-            })
-            .await?
-        }
-        .await;
+        let split = read_pieces(state, f, &work).await;
         tokio::fs::remove_dir_all(&work).await.ok();
         // The file read is the one the library has now, which may have changed since this pass found it (a watched
         // file saved again while it ran): its pieces would be marked as cut from contents they weren't. The pass that
@@ -752,7 +852,15 @@ pub(crate) async fn make(state: &AppState, pack_id: &str) -> Result<bool> {
             continue;
         }
         let split = match split {
-            Ok(s) => s,
+            Ok(Ok(s)) => s,
+            Ok(Err(e)) => {
+                // Its pieces from before stay, and it's read again when its contents change or its pack is read
+                // again, not at every start.
+                tracing::info!(path = %f.path, error = %format!("{e:#}"), "couldn't read a file to cut into pieces");
+                keep.extend(mine.into_iter().cloned());
+                whole.push((f.id.clone(), unread_mark(&f.blob)));
+                continue;
+            }
             Err(e) => {
                 // Its pieces from before stay until it can be read, and it's tried again next time: a .blend read
                 // before Blender made its GLB, or a full disk, is read once it can be.
@@ -763,7 +871,7 @@ pub(crate) async fn make(state: &AppState, pack_id: &str) -> Result<bool> {
         };
         let (cut, textures) = split;
         if cut.is_empty() {
-            whole.push((f.id.clone(), stamp(&f.blob)));
+            whole.push((f.id.clone(), whole_mark(&f.blob)));
         }
         // The textures first: the pieces after them link to them.
         let mut shared: HashSet<String> = HashSet::new();
@@ -971,7 +1079,7 @@ fn write(
 
 /// [`make`], with a failure logged rather than failing what called it.
 pub(crate) async fn make_logged(state: &AppState, pack_id: &str) {
-    if let Err(e) = make(state, pack_id).await {
+    if let Err(e) = make(state, pack_id, true).await {
         tracing::warn!(pack = pack_id, error = %format!("{e:#}"), "couldn't make the pack's pieces");
     }
 }
@@ -979,17 +1087,19 @@ pub(crate) async fn make_logged(state: &AppState, pack_id: &str) {
 /// Make the pieces of every ready pack with models that may hold some and none made yet: the library as it was before
 /// pieces were made, in the background.
 pub(crate) async fn backfill(state: &AppState) {
-    let suffix = stamp_suffix();
+    let (suffix, whole) = (stamp_suffix(), whole_suffix());
     let packs = db::call(&state.pool, move |c| {
+        // Found whole by this cut, or unreadable by it (see `found_whole` and `found_unread`), a file is left be.
         let mut stmt = c.prepare(&format!(
             "SELECT DISTINCT a.pack_id FROM assets a
               WHERE a.kind = 'model' AND NOT {IS_PIECE} AND COALESCE(json_extract(a.meta, '$.nodes'), 2) >= 2
-                AND json_extract(a.meta, '$.pieces_checked') IS NOT a.blob_hash || ?1
+                AND NOT (COALESCE(json_extract(a.meta, '$.pieces_checked'), '') = a.blob_hash || ?2
+                         OR COALESCE(json_extract(a.meta, '$.pieces_checked'), '') LIKE a.blob_hash || ?2 || ' %')
                 AND NOT EXISTS (SELECT 1 FROM assets p WHERE json_extract(p.meta, '$.piece_of') = +a.id
                                    AND json_extract(p.meta, '$.piece_from') = a.blob_hash || ?1)
                 AND a.pack_id IN (SELECT id FROM packs WHERE status = 'ready')"
         ))?;
-        Ok(stmt.query_map([&suffix], |r| r.get::<_, String>(0))?.collect::<rusqlite::Result<Vec<_>>>()?)
+        Ok(stmt.query_map([&suffix, &whole], |r| r.get::<_, String>(0))?.collect::<rusqlite::Result<Vec<_>>>()?)
     })
     .await;
     let packs = match packs {
@@ -1002,7 +1112,7 @@ pub(crate) async fn backfill(state: &AppState) {
     for p in &packs {
         loop {
             wait_for_room().await;
-            match make(state, p).await {
+            match make(state, p, false).await {
                 Ok(_) => break,
                 // Out of disk or memory is the machine, not the pack: the sweep stops with everything else, and this
                 // pack is cut again once someone has made room and resumed.
@@ -1228,5 +1338,44 @@ mod tests {
     fn pieces_go_inside_their_file() {
         assert_eq!(piece_path("Props/kit.glb", "Chair"), "Props/kit.glb/Chair.glb");
         assert_eq!(piece_path("kit.glb", "a/b:c"), "kit.glb/a_b_c.glb");
+    }
+
+    #[test]
+    fn a_file_found_whole_or_unreadable_is_left_until_its_contents_or_the_cut_change() {
+        let r = REVISION;
+        assert!(found_whole(Some(&whole_mark("abc")), "abc"));
+        // As marked before, with the drawing's revision: nothing to draw in a whole file, so any drawing will do.
+        assert!(found_whole(Some(&format!("abc r{r} d2")), "abc") && found_whole(Some(&stamp("abc")), "abc"));
+        assert!(!found_whole(Some(&format!("abc r{r}0 d2")), "abc"), "another cut");
+        assert!(!found_whole(Some(&format!("abc r{} d2", r - 1)), "abc"), "an older cut");
+        assert!(!found_whole(Some(&whole_mark("abd")), "abc") && !found_whole(None, "abc"));
+        assert!(!found_whole(Some(&unread_mark("abc")), "abc"));
+        assert!(found_unread(Some(&unread_mark("abc")), "abc"));
+        assert!(!found_unread(Some(&unread_mark("abd")), "abc") && !found_unread(Some(&whole_mark("abc")), "abc"));
+    }
+
+    #[test]
+    fn a_glb_is_told_a_kit_from_its_json_chunk_alone() {
+        let glb = kit(3);
+        let len = usize::try_from(glb_json_len(&glb[..20]).unwrap()).unwrap();
+        let Value::Object(doc) = serde_json::from_slice(&glb[20..20 + len]).unwrap() else { panic!("not an object") };
+        assert!(is_kit(&doc));
+        assert_eq!(glb_json_len(b"glTF          BIN "), None, "a chunk that isn't JSON");
+        assert_eq!(glb_json_len(b"glTF"), None);
+        let mut skinned = doc.clone();
+        skinned.insert("skins".into(), json!([{ "joints": [1] }]));
+        assert!(!is_kit(&skinned));
+    }
+
+    #[test]
+    fn a_file_read_light_is_cut_only_when_its_scene_is_a_kit() {
+        let dir = tempfile::tempdir().unwrap();
+        let at = dir.path().join("kit.glb");
+        std::fs::write(&at, kit(3)).unwrap();
+        assert_eq!(cut_file(&at, "glb", dir.path()).unwrap().pieces.len(), 3);
+        let (mut json, bin) = crate::formats::read_glb(&kit(3)).unwrap();
+        json["skins"] = json!([{ "joints": [1] }]);
+        std::fs::write(&at, crate::webglb::write_glb(&json, &bin).unwrap()).unwrap();
+        assert_eq!(cut_file(&at, "glb", dir.path()).unwrap(), Split::default());
     }
 }

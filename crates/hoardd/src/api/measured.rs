@@ -162,8 +162,9 @@ pub(super) async fn look_of(state: &AppState, id: &str, what: &'static str) -> A
     Ok(Look { front: front.as_deref().and_then(crate::physical::front_side).unwrap_or("+z"), facing })
 }
 
-/// One drawing of a picture at a time: whoever asks for one being drawn waits for it, then finds it kept.
-pub(super) struct InFlight {
+/// One drawing of a picture at a time: whoever asks for one being drawn waits for it, then finds it kept. (And one
+/// pass cutting a pack's files into pieces at a time, see `pieces::make`.)
+pub(crate) struct InFlight {
     key: String,
     held: tokio::sync::OwnedMutexGuard<()>,
 }
@@ -173,7 +174,7 @@ static DRAWING: std::sync::LazyLock<std::sync::Mutex<Drawing>> = std::sync::Lazy
 
 impl InFlight {
     /// Wait until nobody else is drawing model `id`'s `kind`, and hold it.
-    pub(super) async fn wait(id: &str, kind: &str) -> Self {
+    pub(crate) async fn wait(id: &str, kind: &str) -> Self {
         let key = format!("{id}/{kind}");
         let lock = std::sync::Arc::clone(
             DRAWING.lock().unwrap_or_else(std::sync::PoisonError::into_inner).entry(key.clone()).or_default(),

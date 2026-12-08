@@ -427,16 +427,19 @@ pub(crate) struct KeyUse {
     pub observations: u64,
 }
 
+/// The keys in use starting with `?1`, counted in scope `?2` (or all), most-used first, at most `?3`. The prefix is
+/// also a range of keys, so the index on them finds it: no key holds U+10FFFF, the last character there is.
+const KEY_USES: &str = "SELECT key, COUNT(DISTINCT asset_id), COUNT(*) FROM asset_observations
+  WHERE retracted_at IS NULL AND key >= ?1 AND key < ?1 || char(1114111) AND substr(key, 1, length(?1)) = ?1
+    AND (?2 IS NULL OR scope IN ('', ?2))
+  GROUP BY key ORDER BY COUNT(DISTINCT asset_id) DESC, key LIMIT ?3";
+
 /// The keys in use, most-used first.
 pub(crate) fn key_uses(c: &Connection, p: &KeyParams) -> rusqlite::Result<Vec<KeyUse>> {
     let prefix = p.prefix.as_deref().and_then(normalize_key).unwrap_or_default();
     let scope = p.scope.as_deref().map(|s| normalize_scope(Some(s))).filter(|s| !s.is_empty());
     let limit = p.limit.unwrap_or(100).clamp(1, 500);
-    let mut stmt = c.prepare_cached(
-        "SELECT key, COUNT(DISTINCT asset_id), COUNT(*) FROM asset_observations
-          WHERE retracted_at IS NULL AND substr(key, 1, length(?1)) = ?1 AND (?2 IS NULL OR scope IN ('', ?2))
-          GROUP BY key ORDER BY COUNT(DISTINCT asset_id) DESC, key LIMIT ?3",
-    )?;
+    let mut stmt = c.prepare_cached(KEY_USES)?;
     stmt.query_map(params![prefix, scope, limit], |r| {
         Ok(KeyUse {
             key: r.get(0)?,
@@ -480,6 +483,48 @@ fn exists(c: &Connection, id: &str) -> rusqlite::Result<bool> {
 mod tests {
     use super::*;
     use serde_json::json;
+
+    #[test]
+    fn keys_starting_so_are_found_through_their_index() {
+        let c = db::test_library();
+        c.execute_batch("PRAGMA foreign_keys = OFF").unwrap();
+        for (asset, key, retracted) in [
+            ("a", "hoard.placement.pivot", None),
+            ("b", "hoard.placement.pivot", None),
+            ("a", "hoard.placement.clearance", None),
+            ("a", "hoard.placementx", None),
+            ("a", "hoard.other", None),
+            ("a", "hoard.placement.gone", Some("x")),
+            ("a", "pivot", None),
+        ] {
+            c.execute(
+                "INSERT INTO asset_observations (asset_id, key, value, source, at, retracted_at)
+                 VALUES (?1, ?2, '1', 'mcp', 'x', ?3)",
+                params![asset, key, retracted],
+            )
+            .unwrap();
+        }
+        let keys = |prefix: &str| -> Vec<(String, u64)> {
+            let p = KeyParams { prefix: Some(prefix.into()), ..KeyParams::default() };
+            key_uses(&c, &p).unwrap().into_iter().map(|k| (k.key, k.assets)).collect()
+        };
+        assert_eq!(keys("Hoard.Placement.P"), [("hoard.placement.pivot".into(), 2)]);
+        // Written as a key is, so without the dot it ends with.
+        assert_eq!(keys("hoard.placement.").len(), 3, "and hoard.placementx");
+        assert_eq!(keys("Hoard Placement"), []);
+        assert_eq!(keys("").len(), 5);
+        assert_eq!(keys("pivot"), [("pivot".into(), 1)]);
+        assert_eq!(keys("zzz"), []);
+        let plan: String = c
+            .prepare(&format!("EXPLAIN QUERY PLAN {KEY_USES}"))
+            .unwrap()
+            .query_map(params!["hoard.", None::<String>, 100], |r| r.get::<_, String>(3))
+            .unwrap()
+            .map(Result::unwrap)
+            .collect::<Vec<_>>()
+            .join(" | ");
+        assert!(plan.contains("asset_observations_key (key>? AND key<?)"), "{plan}");
+    }
 
     #[test]
     fn keys_are_named_one_way_however_they_are_written() {

@@ -1060,7 +1060,7 @@ mod tests {
         let Ok(r) = Renderer::new() else { return };
         let quad = Draw {
             vertices: [[-1.0, -1.0], [1.0, -1.0], [1.0, 1.0], [-1.0, 1.0]]
-                .map(|[x, y]| Vertex::new([x, y, 0.0], [0.0, 0.0, 1.0], [(x + 1.0) / 2.0, (1.0 - y) / 2.0]))
+                .map(|[x, y]| Vertex::new([x, y, 0.0], [0.0, 0.0, 1.0], [f32::midpoint(x, 1.0), (1.0 - y) / 2.0]))
                 .to_vec(),
             indices: vec![0, 1, 2, 0, 2, 3],
             color: [1.0, 1.0, 1.0, 1.0],

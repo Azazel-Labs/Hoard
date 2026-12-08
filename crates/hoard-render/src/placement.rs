@@ -127,8 +127,9 @@ pub fn surface_at(id: &str) -> Option<[f32; 3]> {
 pub fn placement_glb(bytes: &[u8], facing: [f32; 4], turn: f32) -> Result<Option<Placement>> {
     let (doc, buffers) = super::load::geometry(bytes)?;
     let triangles = triangles(&doc, &buffers);
+    drop(buffers);
     let to_hoard = Mat3::from_quat(Quat::from_rotation_y(turn.to_radians()) * Quat::from_array(facing).normalize());
-    Ok(place(&triangles, to_hoard))
+    Ok(place(triangles, to_hoard))
 }
 
 /// Every triangle of the default scene where the file puts it, each wound so its face normal points out: a node
@@ -144,13 +145,21 @@ fn triangles(doc: &gltf::Document, buffers: &[gltf::buffer::Data]) -> Vec<[Vec3;
             let reader = prim.reader(|b| buffers.get(b.index()).map(|d| &d.0[..]));
             let Some(positions) = reader.read_positions() else { continue };
             let positions: Vec<Vec3> = positions.map(|p| world.transform_point3(Vec3::from(p))).collect();
-            let indices: Vec<u32> = match reader.read_indices() {
-                Some(i) => i.into_u32().collect(),
-                None => (0..positions.len() as u32).collect(),
-            };
-            for t in indices.as_chunks::<3>().0 {
-                let [Some(&a), Some(&b), Some(&c)] = t.map(|i| positions.get(i as usize)) else { continue };
-                out.push(if mirrored { [a, c, b] } else { [a, b, c] });
+            let wound = |[a, b, c]: [Vec3; 3]| if mirrored { [a, c, b] } else { [a, b, c] };
+            // Room for this primitive's triangles at once, rather than doubling (and briefly holding both) as they come.
+            match reader.read_indices() {
+                Some(indices) => {
+                    let mut indices = indices.into_u32();
+                    out.reserve(indices.len() / 3);
+                    while let (Some(i), Some(j), Some(k)) = (indices.next(), indices.next(), indices.next()) {
+                        let [Some(&a), Some(&b), Some(&c)] = [i, j, k].map(|i| positions.get(i as usize)) else {
+                            continue;
+                        };
+                        out.push(wound([a, b, c]));
+                    }
+                }
+                // Without indices, each three vertices in turn are a triangle.
+                None => out.extend(positions.as_chunks::<3>().0.iter().map(|&t| wound(t))),
             }
         }
     };
@@ -189,10 +198,13 @@ struct Spot {
     clear: Option<f32>,
 }
 
-/// The placement of `file` (triangles where the file puts them), `to_hoard` turning the file's frame into Hoard's.
-/// `None` when there's nothing to place.
-pub(crate) fn place(file: &[[Vec3; 3]], to_hoard: Mat3) -> Option<Placement> {
-    let tris: Vec<[Vec3; 3]> = file.iter().map(|t| t.map(|p| to_hoard * p)).collect();
+/// The placement of `tris` (triangles where the file puts them), `to_hoard` turning the file's frame into Hoard's.
+/// `None` when there's nothing to place. The triangles are turned where they are: a model of millions of them isn't
+/// held twice.
+pub(crate) fn place(mut tris: Vec<[Vec3; 3]>, to_hoard: Mat3) -> Option<Placement> {
+    for t in &mut tris {
+        *t = t.map(|p| to_hoard * p);
+    }
     let (mut lo, mut hi) = (Vec3::splat(f32::INFINITY), Vec3::splat(f32::NEG_INFINITY));
     for p in tris.iter().flatten() {
         lo = lo.min(*p);
@@ -622,7 +634,7 @@ mod tests {
 
     #[test]
     fn a_table_has_its_top_and_stands_on_four_legs() {
-        let p = place(&table(), Mat3::IDENTITY).unwrap();
+        let p = place(table(), Mat3::IDENTITY).unwrap();
         assert_eq!(p.surfaces.len(), 1, "{:?}", p.surfaces);
         let top = &p.surfaces[0];
         assert!(near(top.height, 0.75, 0.005), "{top:?}");
@@ -645,7 +657,7 @@ mod tests {
         for y in [0.05, 0.4, 0.8, 1.18] {
             t.extend(cuboid([-0.38, y, -0.14], [0.38, y + 0.02, 0.15]));
         }
-        let p = place(&t, Mat3::IDENTITY).unwrap();
+        let p = place(t, Mat3::IDENTITY).unwrap();
         let mut heights: Vec<f32> = p.surfaces.iter().map(|s| s.height).collect();
         heights.sort_by(f32::total_cmp);
         // The tops of the side panels are too narrow to count.
@@ -675,7 +687,7 @@ mod tests {
                 sphere.push([a, d, c]);
             }
         }
-        let p = place(&sphere, Mat3::IDENTITY).unwrap();
+        let p = place(sphere, Mat3::IDENTITY).unwrap();
         // A sphere's cap is nearly flat only over a few centimeters.
         assert!(p.surfaces.iter().all(|s| s.size[0] < 0.25 && s.size[1] < 0.25), "{:?}", p.surfaces);
 
@@ -685,7 +697,7 @@ mod tests {
             [Vec3::new(-w, 0.5, -1.0), Vec3::new(0.0, 0.5 + h, -1.0), Vec3::new(0.0, 0.5 + h, 1.0)],
             [Vec3::new(-w, 0.5, -1.0), Vec3::new(0.0, 0.5 + h, 1.0), Vec3::new(-w, 0.5, 1.0)],
         ];
-        let p = place(&roof, Mat3::IDENTITY).unwrap();
+        let p = place(roof, Mat3::IDENTITY).unwrap();
         assert!(p.surfaces.is_empty(), "{:?}", p.surfaces);
     }
 
@@ -701,7 +713,7 @@ mod tests {
         ];
         tris.push([corners[0], corners[1], corners[2]]);
         tris.push([corners[0], corners[2], corners[3]]);
-        let p = place(&tris, Mat3::IDENTITY).unwrap();
+        let p = place(tris, Mat3::IDENTITY).unwrap();
         assert!(p.surfaces.iter().any(|s| near(s.height, 0.5, 0.005)), "{:?}", p.surfaces);
     }
 
@@ -710,7 +722,7 @@ mod tests {
         // The table mirrored in x, as a negative scale would: wound backwards, as the file stores it.
         let mirrored: Vec<[Vec3; 3]> =
             table().into_iter().map(|t| t.map(|p| Vec3::new(-p.x, p.y, p.z))).map(|[a, b, c]| [a, c, b]).collect();
-        let p = place(&mirrored, Mat3::IDENTITY).unwrap();
+        let p = place(mirrored, Mat3::IDENTITY).unwrap();
         assert_eq!(p.surfaces.len(), 1, "{:?}", p.surfaces);
         assert!(near(p.surfaces[0].height, 0.75, 0.005));
     }
@@ -718,7 +730,7 @@ mod tests {
     #[test]
     fn turning_the_front_turns_the_sizes_but_not_the_id() {
         let turned = Mat3::from_rotation_y(90f32.to_radians());
-        let p = place(&table(), turned).unwrap();
+        let p = place(table(), turned).unwrap();
         let top = &p.surfaces[0];
         let (_, _, along) = top.width_depth();
         assert_eq!(along, "z");
@@ -729,7 +741,7 @@ mod tests {
     #[test]
     fn a_pivot_above_the_floor_is_said() {
         let lifted: Vec<[Vec3; 3]> = table().into_iter().map(|t| t.map(|p| p - Vec3::Y * 0.5)).collect();
-        let p = place(&lifted, Mat3::IDENTITY).unwrap();
+        let p = place(lifted, Mat3::IDENTITY).unwrap();
         assert!(near(p.pivot_above_floor, 0.5, 1e-5));
         assert!(near(p.surfaces[0].height, 0.75, 0.005));
     }
@@ -747,7 +759,7 @@ mod tests {
         for (x, z) in [(-0.6, -0.3), (0.55, -0.3), (-0.6, 0.25), (0.55, 0.25)] {
             t.extend(cuboid([x, 0.0, z], [x + 0.05, 0.74, z + 0.05]));
         }
-        let p = place(&t, Mat3::IDENTITY).unwrap();
+        let p = place(t, Mat3::IDENTITY).unwrap();
         assert_eq!(p.surfaces.len(), 1, "{:?}", p.surfaces);
     }
 
@@ -758,7 +770,7 @@ mod tests {
         for (x, z) in [(-0.22, -0.22), (0.18, -0.22), (-0.22, 0.18), (0.18, 0.18)] {
             t.extend(cuboid([x, 0.0, z], [x + 0.04, 0.42, z + 0.04]));
         }
-        let p = place(&t, Mat3::IDENTITY).unwrap();
+        let p = place(t, Mat3::IDENTITY).unwrap();
         assert_eq!(p.surfaces.len(), 1, "{:?}", p.surfaces);
         let seat = &p.surfaces[0];
         assert!(near(seat.height, 0.45, 0.005), "{seat:?}");
@@ -829,6 +841,6 @@ mod tests {
 
     #[test]
     fn nothing_to_place() {
-        assert_eq!(place(&[], Mat3::IDENTITY), None);
+        assert_eq!(place(Vec::new(), Mat3::IDENTITY), None);
     }
 }

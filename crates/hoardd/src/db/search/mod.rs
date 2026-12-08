@@ -592,17 +592,17 @@ pub(crate) const LIVE: &str =
 /// one object only (`owned_by`, see `materials::mark_owned`): then it's part of that model, which shows it.
 /// A sprite sheet's pages, and the loose images it has its sprites as too, are shown with the sheet. A file of clips
 /// whose takes are animations of their own (see `takes`) is shown by them, and a model file cut into pieces of its own
-/// (see `pieces`) by its pieces, which each link back to it, and the textures its pieces share go with them. (`+a.id` drops the column's text affinity, so the lookup
-/// can use the `take_of` and `piece_of` indexes instead of reading all of it for every animation and model.)
+/// (see `pieces`) by its pieces, which each link back to it, and the textures its pieces share go with them. (`+a.id`
+/// drops the column's text affinity, so the lookup can use the `take_of` index instead of reading all of it for every
+/// animation.)
 ///
-/// What the links and material maps say is kept in `assets.supports` (migration 82, whose triggers keep it up to
-/// date): asked of every asset each time, it was most of a search's work. A new kind of link that makes a supporting
-/// file needs a migration that works it out afresh, and triggers that know it.
+/// What the links and material maps say, and which files are cut into pieces and which textures pieces share, is kept
+/// in `assets.supports` (migrations 82 and 133, whose triggers keep it up to date): asked of every asset each time, it
+/// was most of a search's work. A new kind of link that makes a supporting file needs a migration that works it out
+/// afresh, and triggers that know it.
 pub(crate) const SUPPORTING: &str = "(a.supports
      OR (a.ext = 'material' AND EXISTS (SELECT 1 FROM assets o WHERE o.id = json_extract(a.meta, '$.owned_by')))
-     OR (a.kind = 'animation' AND EXISTS (SELECT 1 FROM assets t WHERE json_extract(t.meta, '$.take_of') = +a.id))
-     OR (a.kind = 'model' AND EXISTS (SELECT 1 FROM assets p WHERE json_extract(p.meta, '$.piece_of') = +a.id))
-     OR (a.kind = 'texture' AND json_extract(a.meta, '$.piece_of') IS NOT NULL))";
+     OR (a.kind = 'animation' AND EXISTS (SELECT 1 FROM assets t WHERE json_extract(t.meta, '$.take_of') = +a.id)))";
 
 /// A take that isn't the first of its file's (by path): browsing with supporting files hidden shows a file's takes as
 /// that first one, which says how many there are, rather than a tile for each (a rover's nine clips, each the whole

@@ -13,6 +13,20 @@ macro_rules! needed_82 {
     };
 }
 
+/// [`needed_82`], or a texture the pieces of a model file share, or a model file cut into pieces of its own (see
+/// `pieces`): what step 133 keeps in `assets.supports`. Frozen with that step, like it.
+macro_rules! needed_133 {
+    () => {
+        concat!(
+            "(",
+            needed_82!(),
+            " OR (assets.kind = 'texture' AND json_extract(assets.meta, '$.piece_of') IS NOT NULL)
+              OR (assets.kind = 'model'
+                  AND EXISTS (SELECT 1 FROM assets p WHERE json_extract(p.meta, '$.piece_of') = +assets.id)))"
+        )
+    };
+}
+
 /// A pack's words for the search index besides its name, as step 97 has them: its tags (`:` and `-` as spaces, as
 /// an asset's are) and `unreal` where it has Unreal packages. Frozen with that step.
 macro_rules! pack_tags_97 {
@@ -1570,4 +1584,75 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
          AND EXISTS (SELECT 1 FROM assets a WHERE a.pack_id = p.id AND a.ext = 'json'
                       AND (a.path = 'fab.json' OR a.path LIKE '%/fab.json'))
          AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'read_files' AND j.pack_id = p.id AND j.status = 'queued');",
+    // 133: a model file cut into pieces, and the textures its pieces share, are supporting files kept in `supports` like
+    // the rest (see step 82): a search hiding supporting files looked for pieces of every model and read the metadata
+    // of every texture. The links and maps keep it up to date as before, and pieces as they're made, cut again and
+    // removed.
+    concat!(
+        "DROP TRIGGER asset_links_added;
+         DROP TRIGGER asset_links_gone;
+         DROP TRIGGER asset_links_changed;
+         DROP TRIGGER material_maps_added;
+         DROP TRIGGER material_maps_gone;
+         DROP TRIGGER material_maps_changed;
+         DROP TRIGGER assets_supports_kind;
+         UPDATE assets SET supports = 1
+           WHERE (kind = 'texture' AND json_extract(meta, '$.piece_of') IS NOT NULL)
+              OR (kind = 'model' AND id IN (SELECT json_extract(p.meta, '$.piece_of') FROM assets p
+                                             WHERE json_extract(p.meta, '$.piece_of') IS NOT NULL));
+         CREATE TRIGGER asset_links_added AFTER INSERT ON asset_links BEGIN
+             UPDATE assets SET supports = ",
+        needed_133!(),
+        " WHERE id = new.to_id;
+         END;
+         CREATE TRIGGER asset_links_gone AFTER DELETE ON asset_links BEGIN
+             UPDATE assets SET supports = ",
+        needed_133!(),
+        " WHERE id = old.to_id;
+         END;
+         CREATE TRIGGER asset_links_changed AFTER UPDATE ON asset_links BEGIN
+             UPDATE assets SET supports = ",
+        needed_133!(),
+        " WHERE id IN (old.to_id, new.to_id);
+         END;
+         CREATE TRIGGER material_maps_added AFTER INSERT ON material_maps BEGIN
+             UPDATE assets SET supports = ",
+        needed_133!(),
+        " WHERE id = new.texture_id;
+         END;
+         CREATE TRIGGER material_maps_gone AFTER DELETE ON material_maps BEGIN
+             UPDATE assets SET supports = ",
+        needed_133!(),
+        " WHERE id = old.texture_id;
+         END;
+         CREATE TRIGGER material_maps_changed AFTER UPDATE ON material_maps BEGIN
+             UPDATE assets SET supports = ",
+        needed_133!(),
+        " WHERE id IN (old.texture_id, new.texture_id);
+         END;
+         CREATE TRIGGER assets_supports_kind AFTER UPDATE OF kind, ext ON assets
+           WHEN old.kind IS NOT new.kind OR old.ext IS NOT new.ext BEGIN
+             UPDATE assets SET supports = ",
+        needed_133!(),
+        " WHERE id = new.id OR id IN (SELECT to_id FROM asset_links WHERE from_id = new.id AND rel = 'texture');
+         END;
+         CREATE TRIGGER assets_piece_added AFTER INSERT ON assets
+           WHEN json_extract(new.meta, '$.piece_of') IS NOT NULL BEGIN
+             UPDATE assets SET supports = ",
+        needed_133!(),
+        " WHERE id IN (new.id, json_extract(new.meta, '$.piece_of'));
+         END;
+         CREATE TRIGGER assets_piece_gone AFTER DELETE ON assets
+           WHEN json_extract(old.meta, '$.piece_of') IS NOT NULL BEGIN
+             UPDATE assets SET supports = ",
+        needed_133!(),
+        " WHERE id = json_extract(old.meta, '$.piece_of');
+         END;
+         CREATE TRIGGER assets_piece_moved AFTER UPDATE OF meta ON assets
+           WHEN json_extract(old.meta, '$.piece_of') IS NOT json_extract(new.meta, '$.piece_of') BEGIN
+             UPDATE assets SET supports = ",
+        needed_133!(),
+        " WHERE id IN (new.id, json_extract(old.meta, '$.piece_of'), json_extract(new.meta, '$.piece_of'));
+         END;"
+    ),
 ];

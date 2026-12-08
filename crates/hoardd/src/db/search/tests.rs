@@ -733,6 +733,12 @@ fn supporting_follows_links_and_maps() {
     )
     .unwrap();
     assert_eq!(supporting(), ["gltf", "wood"], "a texture the pieces share goes with them");
+    conn.execute("INSERT INTO asset_links (from_id, to_id, rel) VALUES ('chair', 'wood', 'texture')", []).unwrap();
+    assert_eq!(supporting(), ["gltf", "wood"], "a piece's link to the texture leaves it with them");
+    conn.execute("UPDATE assets SET meta = '{}' WHERE id IN ('chair', 'wood')", []).unwrap();
+    assert_eq!(supporting(), Vec::<String>::new(), "a file whose pieces are no longer its own is shown again");
+    conn.execute("UPDATE assets SET meta = json_object('piece_of', 'gltf') WHERE id IN ('chair', 'wood')", []).unwrap();
+    assert_eq!(supporting(), ["gltf", "wood"]);
     conn.execute("DELETE FROM assets WHERE id IN ('chair', 'wood')", []).unwrap();
     assert_eq!(supporting(), Vec::<String>::new());
 }

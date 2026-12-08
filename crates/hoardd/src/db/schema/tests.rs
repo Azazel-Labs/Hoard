@@ -1322,3 +1322,39 @@ fn unreal_models_look_for_their_materials() {
         .unwrap();
     assert_eq!(jobs, ["materials p1", "retag p2"]);
 }
+
+/// Files cut into pieces before step 133, and the textures their pieces share, are kept as supporting files by it,
+/// and the triggers it remakes keep them so.
+#[test]
+fn pieces_files_and_their_textures_are_kept_as_supporting() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut conn = baseline_db(dir.path());
+    let step = MIGRATIONS.iter().position(|m| m.contains("CREATE TRIGGER assets_piece_added")).unwrap();
+    migrate(&mut conn, &dir.path().join("backups"), &MIGRATIONS[..step]).unwrap();
+    conn.execute_batch(
+        "PRAGMA foreign_keys = OFF;
+         INSERT INTO assets (id, pack_id, blob_hash, path, name, ext, kind, meta, created_at, updated_at) VALUES
+           ('kit', 'p1', 'h1', 'kit.glb', 'kit', 'glb', 'model', '{}', 'x', 'x'),
+           ('chair', 'p1', 'h2', 'kit.glb/Chair.glb', 'Chair', 'glb', 'model', '{\"piece_of\":\"kit\"}', 'x', 'x'),
+           ('wood', 'p1', 'h3', 'kit.glb/textures/Wood.png', 'Wood', 'png', 'texture', '{\"piece_of\":\"kit\"}', 'x', 'x'),
+           ('rock', 'p1', 'h4', 'rock.glb', 'rock', 'glb', 'model', '{}', 'x', 'x');
+         INSERT INTO asset_links (from_id, to_id, rel) VALUES ('chair', 'wood', 'texture');",
+    )
+    .unwrap();
+    migrate(&mut conn, &dir.path().join("backups"), MIGRATIONS).unwrap();
+    let supporting = |conn: &Connection| -> Vec<String> {
+        conn.prepare("SELECT id FROM assets WHERE supports ORDER BY id")
+            .unwrap()
+            .query_map([], |r| r.get(0))
+            .unwrap()
+            .collect::<rusqlite::Result<_>>()
+            .unwrap()
+    };
+    assert_eq!(supporting(&conn), ["kit", "wood"]);
+    conn.execute("DELETE FROM asset_links", []).unwrap();
+    assert_eq!(supporting(&conn), ["kit", "wood"], "a link gone works it out again, with the pieces");
+    conn.execute("DELETE FROM assets WHERE id = 'chair'", []).unwrap();
+    assert_eq!(supporting(&conn), ["kit", "wood"], "the texture its pieces share is still the file's");
+    conn.execute("DELETE FROM assets WHERE id = 'wood'", []).unwrap();
+    assert_eq!(supporting(&conn), Vec::<String>::new(), "a file with nothing cut from it left is shown again");
+}

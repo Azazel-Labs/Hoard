@@ -223,7 +223,10 @@ pub(crate) fn replace_asset(
 }
 
 /// Marks an asset whose file was swapped and hasn't been read since. Reading it writes its meta anew, without the mark.
-const MARK_REREAD: &str = "UPDATE assets SET meta = json_set(COALESCE(meta, '{}'), '$.reread', 1) WHERE id = ?1";
+/// What it was made from is there at once rather than after the reading: Unreal Editor may start on the pack before
+/// that, and the worker finds the originals its meshes need (their materials) by it.
+const MARK_REREAD: &str = "UPDATE assets SET meta = json_set(COALESCE(meta, '{}'), '$.reread', 1, '$.converted_from',
+        (SELECT path FROM asset_origin WHERE asset_id = ?1)) WHERE id = ?1";
 
 /// Queue reading again what came back from Unreal Editor, which sends a big pack in dozens of batches. Sounds are read
 /// by themselves. Anything else is read with its whole pack: models are drawn with their textures, and materials are
@@ -700,6 +703,10 @@ mod tests {
         assert_eq!(orig.as_deref(), Some("pkg"), "but what it was is remembered");
         assert_eq!(by, format!("hoard-unreal r{}: PNG source, red and blue put right", convert::REVISION));
         assert_eq!(path, "T_Jar.uasset");
+        let from: String = conn
+            .query_row("SELECT json_extract(meta, '$.converted_from') FROM assets WHERE id = 't'", [], |r| r.get(0))
+            .unwrap();
+        assert_eq!(from, "T_Jar.uasset", "the editor's worker finds the original before the file is read again");
 
         // Converted again: the package is still what it came from, and both steps are told.
         let tx = db::transaction(&conn, "extract::where_a_file_came_from_outlives_the_original").unwrap();

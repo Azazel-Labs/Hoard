@@ -153,7 +153,10 @@ pub(crate) fn claim_job_limited(
 }
 
 /// The UPDATE that claims a job for [`claim_job`]: `?1` now, `?2` the ingest kind, `?3` the background slots, `?4` the
-/// Unreal conversion kind, `?5` its slots.
+/// Unreal conversion kind, `?5` its slots. A background job over the whole library (embedding pictures, say) waits
+/// while the same one runs: each works through everything left, so two at once did the same work twice, and one was
+/// queued behind each new pack's thumbnails until three ran at once. The one running looks again for what's left
+/// before it ends, and the one waiting finds what came after.
 static CLAIM: std::sync::LazyLock<String> = std::sync::LazyLock::new(|| {
     let background = crate::jobs::BACKGROUND.iter().map(|k| format!("'{k}'")).collect::<Vec<_>>().join(", ");
     format!(
@@ -164,6 +167,9 @@ static CLAIM: std::sync::LazyLock<String> = std::sync::LazyLock::new(|| {
                        AND NOT (q.kind = '{retag}' AND EXISTS (SELECT 1 FROM jobs r WHERE r.pack_id = q.pack_id
                                                                  AND r.kind = '{retag}' AND r.status = 'running'))
                        AND NOT EXISTS (SELECT 1 FROM jobs replacement WHERE replacement.pack_id=q.pack_id AND replacement.id != q.id AND replacement.status IN ('queued','running') AND json_type(replacement.payload,'$.store_replace') IS NOT NULL AND q.kind != ?2)
+                       AND NOT (q.pack_id IS NULL AND q.kind IN ({background})
+                                AND EXISTS (SELECT 1 FROM jobs r WHERE r.kind = q.kind AND r.pack_id IS NULL
+                                              AND r.payload = q.payload AND r.status = 'running'))
                        AND (q.kind NOT IN ({background})
                             OR (SELECT COUNT(*) FROM jobs r WHERE r.status = 'running' AND r.kind IN ({background})) < ?3)
                        AND (q.kind != ?4 OR (SELECT COUNT(*) FROM jobs r WHERE r.status = 'running' AND r.kind = ?4) < ?5)
@@ -300,6 +306,28 @@ mod tests {
         // One background job is running and that's all it may have.
         assert_eq!(next(1), None);
         assert_eq!(next(2).as_deref(), Some("embed"));
+    }
+
+    /// A job over the whole library waits while the same one runs; one for a pack, or a different one, doesn't.
+    #[test]
+    fn a_library_wide_job_waits_for_the_same_one_running() {
+        let conn = crate::db::test_library();
+        conn.execute_batch(
+            "INSERT INTO jobs (kind, pack_id, payload, status, run_after, created_at, updated_at) VALUES
+               ('embed', NULL, '{}', 'running', '0', 'x', 'x'),
+               ('embed', NULL, '{}', 'queued', '0', 'x', 'x'),
+               ('looks', NULL, '{}', 'queued', '0', 'x', 'x'),
+               ('llm_tag', 'a', '{}', 'running', '0', 'x', 'x'),
+               ('llm_tag', 'b', '{}', 'queued', '0', 'x', 'x');",
+        )
+        .unwrap();
+        let next = || claim_job(&conn, 8).unwrap().map(|j| j.kind);
+        let mut started = vec![next().unwrap(), next().unwrap()];
+        started.sort();
+        assert_eq!(started, ["llm_tag", "looks"]);
+        assert_eq!(next(), None, "the second embedding job waits");
+        conn.execute("UPDATE jobs SET status = 'done' WHERE id = 1", []).unwrap();
+        assert_eq!(next().as_deref(), Some("embed"));
     }
 
     /// However many workers there are, Unreal conversions take only their own few, and the rest go on with other work.

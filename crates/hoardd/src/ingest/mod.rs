@@ -13,7 +13,7 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 
 use anyhow::{Context, Result};
 use hoard_core::{AssetKind, PackStatus, TagSource};
-use rusqlite::params;
+use rusqlite::{OptionalExtension, params};
 use tokio::runtime::Handle;
 
 use crate::AppState;
@@ -234,6 +234,12 @@ pub(crate) fn ingest_pack(
     let staging = state.cfg.staging_dir().join(from.unwrap_or(pack_id));
     match &watched {
         Some(root) => anyhow::ensure!(root.is_dir(), "{} can't be read", root.display()),
+        None if !staging.is_dir() && from.is_none() && read_before_a_stop(&conn, pack_id)? => {
+            // Stopped after its files were read and their upload let go: only what comes after is left.
+            tracing::info!(pack = pack_id, "pack read before a stop; finishing it");
+            after_reading(state, rt, &mut conn, pack_id, auto_name, None);
+            return queue_what_comes_next(state, &conn, pack_id);
+        }
         None => anyhow::ensure!(staging.is_dir(), "staging folder for pack {pack_id} is gone"),
     }
     db::set_pack_status(&conn, pack_id, PackStatus::Ingesting, None)?;
@@ -363,10 +369,7 @@ pub(crate) fn ingest_pack(
         tracing::info!(pack = pack_id, files = again.len(), "files changed, or read before a stop, read again");
         retag_pack(state, rt, pack_id, Some(&again))?;
     }
-    // Materials first: they say which characters are dressed, and so which its animations are drawn on.
-    crate::materials::detect_logged(state, rt, &mut conn, pack_id);
-    animations_in(state, rt, pack_id);
-    read_pack_files(state, rt, pack_id, auto_name, wrapper_name);
+    after_reading(state, rt, &mut conn, pack_id, auto_name, wrapper_name);
 
     if watched.is_none() {
         fs::remove_dir_all(&staging).ok();
@@ -376,19 +379,54 @@ pub(crate) fn ingest_pack(
         db::set_pack_status(&conn, pack_id, PackStatus::Ready, None)?;
         return Ok(());
     }
-    convert::maybe_enqueue(state, &conn, pack_id)?;
-    if crate::extract::maybe_enqueue(state, &conn, pack_id)? {
+    queue_what_comes_next(state, &conn, pack_id)
+}
+
+/// Whether an upload's files were all read, and the pack holds them: its upload goes once they are, so a stop after
+/// that leaves nothing to read again.
+fn read_before_a_stop(conn: &rusqlite::Connection, pack_id: &str) -> Result<bool> {
+    Ok(conn
+        .query_row(
+            "SELECT files_total > 0 AND files_done = files_total
+                    AND EXISTS (SELECT 1 FROM assets WHERE pack_id = ?1)
+               FROM packs WHERE id = ?1",
+            [pack_id],
+            |r| r.get(0),
+        )
+        .optional()?
+        .unwrap_or(false))
+}
+
+/// What a pack's files are read for once they're all in: its materials, animations and store files.
+fn after_reading(
+    state: &AppState,
+    rt: &Handle,
+    conn: &mut rusqlite::Connection,
+    pack_id: &str,
+    auto_name: bool,
+    wrapper_name: Option<String>,
+) {
+    // Materials first: they say which characters are dressed, and so which its animations are drawn on.
+    crate::materials::detect_logged(state, rt, conn, pack_id);
+    animations_in(state, rt, pack_id);
+    read_pack_files(state, rt, pack_id, auto_name, wrapper_name);
+}
+
+/// Queue what a read pack goes through next: its conversions, or else its rules.
+fn queue_what_comes_next(state: &AppState, conn: &rusqlite::Connection, pack_id: &str) -> Result<()> {
+    convert::maybe_enqueue(state, conn, pack_id)?;
+    if crate::extract::maybe_enqueue(state, conn, pack_id)? {
         // The conversion job retags what it converted and carries on from there.
-        db::set_pack_status(&conn, pack_id, PackStatus::Analyzing, None)?;
+        db::set_pack_status(conn, pack_id, PackStatus::Analyzing, None)?;
         return Ok(());
     }
     let then = crate::reformat::Request { then_llm: Some(true), changed: false };
-    if crate::reformat::maybe_enqueue(state, &conn, pack_id, then)? {
+    if crate::reformat::maybe_enqueue(state, conn, pack_id, then)? {
         // So does converting what the conversion rules match.
-        db::set_pack_status(&conn, pack_id, PackStatus::Analyzing, None)?;
+        db::set_pack_status(conn, pack_id, PackStatus::Analyzing, None)?;
         return Ok(());
     }
-    finish_rules_stage(state, &conn, pack_id, true)
+    finish_rules_stage(state, conn, pack_id, true)
 }
 
 /// An upload that came to nothing is said to have (and its staging folder goes), not shown as a ready pack with
@@ -778,5 +816,27 @@ mod tests {
     #[test]
     fn ext() {
         assert_eq!(ext_of("a/b/Thing.PNG"), "png");
+    }
+
+    /// A pack whose files were all read can finish without its upload; one stopped partway, or with nothing in it,
+    /// can't.
+    #[test]
+    fn a_pack_read_before_a_stop_is_told_apart() {
+        let conn = db::test_library();
+        conn.execute_batch(
+            "INSERT INTO packs (id, name, status, created_at, files_total, files_done) VALUES
+               ('read', 'Read', 'ingesting', 'x', 2, 2),
+               ('partway', 'Partway', 'ingesting', 'x', 2, 1),
+               ('empty', 'Empty', 'ingesting', 'x', 0, 0);
+             INSERT INTO blobs (hash, size, created_at) VALUES ('h1', 1, 'x'), ('h2', 1, 'x');
+             INSERT INTO assets (id, pack_id, blob_hash, path, name, ext, kind, created_at, updated_at) VALUES
+               ('a1', 'read', 'h1', 'a.png', 'a', 'png', 'texture', 'x', 'x'),
+               ('a2', 'partway', 'h2', 'a.png', 'a', 'png', 'texture', 'x', 'x');",
+        )
+        .unwrap();
+        assert!(read_before_a_stop(&conn, "read").unwrap());
+        assert!(!read_before_a_stop(&conn, "partway").unwrap());
+        assert!(!read_before_a_stop(&conn, "empty").unwrap());
+        assert!(!read_before_a_stop(&conn, "gone").unwrap());
     }
 }

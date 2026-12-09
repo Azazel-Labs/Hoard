@@ -263,6 +263,7 @@ error-soundfont-bad = { $name } no és un SoundFont amb què el MIDI pugui sonar
 error-workers = Processos en segon pla: entre 1 i { $max }
 error-unreal-workers = Conversions d'Unreal alhora: entre 1 i { $max }
 error-workers-free-memory = Memòria lliure per a cada tasca addicional: com a màxim { $max }%
+error-db-log-limit = Registre de la base de dades: com a mínim { $min }, o 0 per a mai
 # Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
 error-resume-low-disk = Només hi ha { $free } lliures. Allibereu almenys { $need } d'espai i després reprengueu.
 error-resume-cache-full = La memòria cau de Hoard encara és al límit: { $used } de { $limit }. Augmenta el límit a Configuració → Rendiment, o fes espai, i després reprèn.
@@ -3010,6 +3011,8 @@ experiment-far-copies = Còpies llunyanes a l’explorador de malles
 experiment-far-copies-what = Els models detallats arriben com a còpies més simples que el servidor fa al moment, perquè es vegi abans més part d’una cerca. Si en trieu un, es carrega sencer si és prou petit; un de més gran té un botó per fer-ho.
 experiment-tile-spin = Girar les fitxes sota el punter
 experiment-tile-spin-what = Deixa el punter un moment sobre la fitxa d’un model o material i mou-lo d’un costat a l’altre: el model o l’esfera gira mentre avança.
+news-db-log-limit-title = Una biblioteca més àgil durant les importacions llargues
+news-db-log-limit-body = El registre de la base de dades de Hoard ja no creix fins a gigabytes mentre Hoard treballa, cosa que alentia totes les pàgines. Es buida quan supera una mida que pots indicar a Rendiment.
 news-workers-free-memory-title = Deixa memòria per a altres feines
 news-workers-free-memory-body = Hoard pot començar més tasques alhora només mentre sobra memòria. A Rendiment, indica quantes en pot executar i quanta memòria ha d’estar lliure per començar cada tasca després de la primera: fa més feina quan l’ordinador està inactiu i es conté mentre l’utilitzes.
 news-cache-limit-title = Un límit per a la memòria cau de Hoard
@@ -3469,6 +3472,9 @@ settings-conversion-cache-unit = com a màxim; primer se'n van les que fa més t
 settings-cache-limit = Límit de la memòria cau
 settings-cache-limit-unit = com a màxim, Unreal Editor inclòs
 settings-cache-limit-what = La memòria cau és tot el que Hoard guarda a part de la teva biblioteca i la seva base de dades: miniatures i previsualitzacions, importacions que s'estan desempaquetant, l'espai de treball de les conversions, i els programes i models que baixa, Unreal Editor inclòs. Al límit, la feina nova espera, i la que està en curs s'atura i torna a la cua. La feina també s'atura quan un disc on escriu Hoard és gairebé ple.
+settings-db-log-limit = Registre de la base de dades
+settings-db-log-limit-unit = es buida quan arriba a aquesta mida; 0 mai
+settings-db-log-limit-what = Hoard escriu cada canvi primer en un registre al costat de la base de dades i després l’hi incorpora. Mentre les tasques i les pàgines no paren de llegir, el registre no pot tornar a començar, així que creix fins a gigabytes i totes les lectures s’alenteixen. Passada aquesta mida, Hoard el buida i atura les escriptures com a màxim un segon.
 settings-cache-limit-now = { $used } en ús ara ({ $pct }%): Unreal Editor { $unreal }, feina en curs { $work }, previsualitzacions { $previews }, eines i models { $tools }
 settings-cache-full = La memòria cau és al límit, així que la feina en segon pla espera. Augmenta el límit, o fes espai.
 

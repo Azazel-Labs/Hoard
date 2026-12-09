@@ -263,6 +263,7 @@ error-soundfont-bad = { $name }은(는) MIDI 재생에 쓸 수 있는 SoundFont�
 error-workers = 백그라운드 작업자: 1에서 { $max } 사이
 error-unreal-workers = 동시 Unreal 변환: 1에서 { $max } 사이
 error-workers-free-memory = 추가 작업마다 남겨 둘 메모리: 최대 { $max }%
+error-db-log-limit = 데이터베이스 로그: { $min } 이상, 또는 비우지 않으려면 0
 # Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
 error-resume-low-disk = 남은 공간이 { $free }뿐입니다. { $need } 이상 공간을 확보한 다음 이어서 하세요.
 error-resume-cache-full = Hoard 캐시가 아직 한도에 있습니다: { $limit } 중 { $used }. 설정 → 성능에서 한도를 높이거나 공간을 확보한 뒤 다시 시작하세요.
@@ -2721,6 +2722,8 @@ experiment-far-copies = 메시 탐색기의 원거리 사본
 experiment-far-copies-what = 세밀한 모델은 서버가 즉석에서 만든 더 단순한 사본으로 오므로 검색 결과가 더 많이, 더 빨리 보입니다. 선택한 모델은 충분히 작으면 전체가 로드되고, 더 큰 모델에는 이를 위한 버튼이 있습니다.
 experiment-tile-spin = 포인터 아래 타일 돌리기
 experiment-tile-spin-what = 모델이나 재질 타일에 포인터를 잠시 올려 둔 뒤 가로로 움직이면 모델이나 구가 따라 돕니다.
+news-db-log-limit-title = 긴 가져오기 중에도 빠른 라이브러리
+news-db-log-limit-body = Hoard가 바쁜 동안 데이터베이스 로그가 기가바이트 단위로 커져 모든 페이지가 느려지는 일이 이제 없습니다. 성능에서 정한 크기를 넘으면 비웁니다.
 news-workers-free-memory-title = 다른 작업을 위해 메모리 남기기
 news-workers-free-memory-body = Hoard는 메모리에 여유가 있을 때만 여러 작업을 동시에 시작할 수 있습니다. 성능에서 동시에 실행할 수 있는 수와, 첫 작업 다음 작업을 시작하는 데 필요한 여유 메모리를 정하세요. 컴퓨터가 쉬고 있을 때는 더 많이 하고, 사용하는 동안에는 물러섭니다.
 news-cache-limit-title = Hoard 캐시 한도
@@ -3156,6 +3159,9 @@ settings-conversion-cache-unit = 까지 보관. 가장 오래 쓰지 않은 것�
 settings-cache-limit = 캐시 한도
 settings-cache-limit-unit = 까지, Unreal Editor 포함
 settings-cache-limit-what = 캐시는 라이브러리와 그 데이터베이스 말고 Hoard가 보관하는 모든 것입니다: 썸네일과 미리 보기, 압축을 푸는 중인 가져오기, 변환 작업 공간, 그리고 내려받은 프로그램과 모델(Unreal Editor 포함). 한도에 이르면 새 작업은 기다리고, 진행 중인 작업은 멈춰 대기열로 돌아갑니다. Hoard가 쓰는 디스크가 거의 가득 차도 작업이 멈춥니다.
+settings-db-log-limit = 데이터베이스 로그
+settings-db-log-limit-unit = 이 크기가 되면 비움; 0이면 비우지 않음
+settings-db-log-limit-what = Hoard는 변경 사항을 먼저 데이터베이스 옆의 로그에 쓰고 나중에 옮깁니다. 작업과 페이지가 계속 읽는 동안에는 로그를 처음부터 다시 쓸 수 없어 기가바이트 단위로 커지고, 모든 읽기가 느려집니다. 이 크기를 넘으면 Hoard가 로그를 비우며, 쓰기는 최대 1초만 멈춥니다.
 settings-cache-limit-now = 현재 { $used } 사용 중({ $pct }%): Unreal Editor { $unreal }, 진행 중인 작업 { $work }, 미리 보기 { $previews }, 도구와 모델 { $tools }
 settings-cache-full = 캐시가 한도에 이르러 백그라운드 작업이 기다리고 있습니다. 한도를 높이거나 공간을 확보하세요.
 

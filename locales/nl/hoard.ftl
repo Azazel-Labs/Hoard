@@ -263,6 +263,7 @@ error-soundfont-bad = { $name } is geen SoundFont waarmee MIDI kan spelen: { $re
 error-workers = Achtergrondprocessen: tussen 1 en { $max }
 error-unreal-workers = Unreal-conversies tegelijk: tussen 1 en { $max }
 error-workers-free-memory = Vrij geheugen voor elke volgende taak: hoogstens { $max }%
+error-db-log-limit = Databaselogboek: minstens { $min }, of 0 voor nooit
 # Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
 error-resume-low-disk = Er is maar { $free } vrij. Maak minstens { $need } ruimte vrij en hervat dan.
 error-resume-cache-full = De cache van Hoard zit nog aan zijn limiet: { $used } van { $limit }. Verhoog de limiet bij Instellingen → Prestaties, of maak ruimte, en ga dan verder.
@@ -3003,6 +3004,8 @@ experiment-far-copies = Verre kopieën in de mesh-verkenner
 experiment-far-copies-what = Gedetailleerde modellen komen als eenvoudigere kopieën die de server ter plekke maakt, zodat meer van een zoekopdracht eerder verschijnt. Een gekozen model laadt volledig als het klein genoeg is; een groter model heeft daar een knop voor.
 experiment-tile-spin = Tegels onder de aanwijzer draaien
 experiment-tile-spin-what = Laat de aanwijzer even op de tegel van een model of materiaal rusten en beweeg hem dan opzij: het model of de bol draait mee.
+news-db-log-limit-title = Een snellere bibliotheek tijdens lange imports
+news-db-log-limit-body = Het databaselogboek van Hoard groeit niet meer tot gigabytes terwijl Hoard bezig is, wat elke pagina vertraagde. Het wordt geleegd zodra het een grootte overschrijdt die je bij Prestaties kunt instellen.
 news-workers-free-memory-title = Geheugen vrijlaten voor ander werk
 news-workers-free-memory-body = Hoard kan alleen meer taken tegelijk starten zolang er geheugen over is. Stel bij Prestaties in hoeveel het er mag uitvoeren en hoeveel geheugen vrij moet zijn om elke taak na de eerste te starten: het doet meer als de computer niets doet en houdt zich in terwijl je hem gebruikt.
 news-cache-limit-title = Een limiet voor de cache van Hoard
@@ -3464,6 +3467,9 @@ settings-conversion-cache-unit = maximaal bewaard; de minst recent gebruikte gaa
 settings-cache-limit = Cachelimiet
 settings-cache-limit-unit = hooguit, Unreal Editor inbegrepen
 settings-cache-limit-what = De cache is alles wat Hoard bewaart naast je bibliotheek en de database ervan: miniaturen en voorbeelden, imports die worden uitgepakt, de werkruimte van conversies, en de programma's en modellen die Hoard downloadt, Unreal Editor inbegrepen. Bij de limiet wacht nieuw werk, en werk dat bezig is, stopt en gaat terug in de wachtrij. Werk stopt ook wanneer een schijf waar Hoard naar schrijft bijna vol is.
+settings-db-log-limit = Databaselogboek
+settings-db-log-limit-unit = geleegd zodra het zo groot is; 0 nooit
+settings-db-log-limit-what = Hoard schrijft elke wijziging eerst naar een logboek naast de database en zet die er later in. Zolang taken en pagina’s blijven lezen, kan het logboek niet opnieuw beginnen, dus groeit het tot gigabytes en wordt elke leesactie trager. Boven deze grootte leegt Hoard het en houdt schrijfacties hooguit een seconde tegen.
 settings-cache-limit-now = Nu { $used } in gebruik ({ $pct }%): Unreal Editor { $unreal }, lopend werk { $work }, voorbeelden { $previews }, hulpmiddelen en modellen { $tools }
 settings-cache-full = De cache zit aan zijn limiet, dus het achtergrondwerk wacht. Verhoog de limiet, of maak ruimte.
 

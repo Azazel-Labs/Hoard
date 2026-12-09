@@ -263,6 +263,7 @@ error-soundfont-bad = { $name } není SoundFont, se kterým může MIDI hrát: {
 error-workers = Úlohy na pozadí: 1 až { $max }
 error-unreal-workers = Převody z Unrealu najednou: 1 až { $max }
 error-workers-free-memory = Volná paměť pro každou další úlohu: nejvýše { $max } %
+error-db-log-limit = Protokol databáze: nejméně { $min }, nebo 0 pro nikdy
 # Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
 error-resume-low-disk = Volné je jen { $free }. Uvolněte alespoň { $need } místa a pak pokračujte.
 error-resume-cache-full = Mezipaměť Hoardu je stále na svém limitu: { $used } z { $limit }. Zvyšte limit v Nastavení → Výkon nebo uvolněte místo a pak pokračujte.
@@ -3247,6 +3248,8 @@ experiment-far-copies = Vzdálené kopie v průzkumníku sítí
 experiment-far-copies-what = Podrobné modely přicházejí jako jednodušší kopie, které server vytváří za běhu, takže se z hledání ukáže víc a dřív. Vybraný model se načte celý, pokud je dost malý; větší má na to tlačítko.
 experiment-tile-spin = Otáčet dlaždice pod ukazatelem
 experiment-tile-spin-what = Nech ukazatel chvíli na dlaždici modelu nebo materiálu a pak s ním přejeď: model nebo koule se otáčí s ním.
+news-db-log-limit-title = Rychlejší knihovna při dlouhých importech
+news-db-log-limit-body = Protokol databáze Hoardu už během práce nenarůstá na gigabajty, což zpomalovalo každou stránku. Vyprázdní se, jakmile přesáhne velikost, kterou nastavíte v části Výkon.
 news-workers-free-memory-title = Paměť pro jinou práci
 news-workers-free-memory-body = Hoard může spouštět víc úloh najednou jen tehdy, když zbývá paměť. V části Výkon nastavte, kolik jich smí běžet a kolik paměti musí být volné ke spuštění každé úlohy po první: když je počítač nečinný, udělá víc, a když ho používáte, ubere.
 news-cache-limit-title = Limit mezipaměti Hoardu
@@ -3739,6 +3742,9 @@ settings-conversion-cache-unit = uchovává se nejvýše; nejdéle nepoužívan�
 settings-cache-limit = Limit mezipaměti
 settings-cache-limit-unit = nejvýše, včetně Unreal Editoru
 settings-cache-limit-what = Mezipaměť je vše, co Hoard uchovává kromě vaší knihovny a její databáze: náhledy, importy, které se rozbalují, pracovní prostor převodů a programy a modely, které stahuje, včetně Unreal Editoru. Na limitu nová práce čeká a rozběhnutá práce se zastaví a vrátí do fronty. Práce se zastaví také tehdy, když je disk, na který Hoard zapisuje, téměř plný.
+settings-db-log-limit = Protokol databáze
+settings-db-log-limit-unit = vyprázdní se při této velikosti; 0 nikdy
+settings-db-log-limit-what = Hoard zapisuje každou změnu nejprve do protokolu vedle databáze a později ji přesune dovnitř. Dokud úlohy a stránky stále čtou, protokol nemůže začít znovu, takže naroste na gigabajty a každé čtení se zpomalí. Nad touto velikostí ho Hoard vyprázdní a zápisy pozdrží nejvýše na sekundu.
 settings-cache-limit-now = Nyní využito { $used } ({ $pct } %): Unreal Editor { $unreal }, rozběhnutá práce { $work }, náhledy { $previews }, nástroje a modely { $tools }
 settings-cache-full = Mezipaměť je na svém limitu, takže práce na pozadí čeká. Zvyšte limit nebo uvolněte místo.
 

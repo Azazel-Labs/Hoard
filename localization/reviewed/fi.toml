@@ -4560,6 +4560,10 @@ translation = "paketti { $key }"
 source = "Your current password isn't right"
 translation = "Nykyinen salasanasi ei ole oikein"
 
+[messages.error-db-log-limit]
+source = "Database log: at least { $min }, or 0 for never"
+translation = "Tietokannan loki: vähintään { $min } tai 0, jos ei koskaan"
+
 [messages.error-derivative-not-found]
 source = "{ $kind } derivative of { $id } not found"
 translation = "resurssin { $id } johdettua tiedostoa ei löydy (tyyppi: { $kind })"
@@ -8651,6 +8655,14 @@ translation = "Raja Hoardin välimuistille"
 source = "Close"
 translation = "Sulje"
 
+[messages.news-db-log-limit-body]
+source = "Hoard's database log no longer grows to gigabytes while Hoard is busy, which slowed every page down. It's emptied once it passes a size you can set in Performance."
+translation = "Hoardin tietokannan loki ei enää kasva gigatavuihin Hoardin työskennellessä, mikä hidasti jokaista sivua. Se tyhjennetään, kun se ylittää koon, jonka voit asettaa kohdassa Suorituskyky."
+
+[messages.news-db-log-limit-title]
+source = "A quicker library during long imports"
+translation = "Nopeampi kirjasto pitkien tuontien aikana"
+
 [messages.news-download-fold-body]
 source = "In an asset’s details, the download buttons now sit at the end of the list, after everything else, and fold down to their heading. This browser remembers whether you left them folded."
 translation = "Kohteen tiedoissa latauspainikkeet ovat nyt luettelon lopussa kaiken muun jälkeen, ja ne voi taittaa otsikkonsa alle. Tämä selain muistaa, jätitkö ne taitetuiksi."
@@ -11814,6 +11826,18 @@ translation = "säilytetään enintään; vähiten käytetyt poistetaan ensin"
 [messages.settings-conversion-cache-unit-now]
 source = "kept at most, { $size } now; the least recently used go first"
 translation = "säilytetään enintään, nyt { $size }; vähiten käytetyt poistetaan ensin"
+
+[messages.settings-db-log-limit]
+source = "Database log"
+translation = "Tietokannan loki"
+
+[messages.settings-db-log-limit-unit]
+source = "emptied once this big; 0 never"
+translation = "tyhjennetään tämän kokoisena; 0 ei koskaan"
+
+[messages.settings-db-log-limit-what]
+source = "Hoard writes each change to a log beside the database first and moves it in later. While jobs and pages keep reading, the log can't start over, so it grows to gigabytes and every read slows down. Past this size Hoard empties it, holding back writes for a second at most."
+translation = "Hoard kirjoittaa jokaisen muutoksen ensin tietokannan viereiseen lokiin ja siirtää sen myöhemmin sisään. Kun työt ja sivut lukevat jatkuvasti, loki ei pääse alkamaan alusta, joten se kasvaa gigatavuihin ja jokainen luku hidastuu. Tämän koon ylittyessä Hoard tyhjentää sen ja pidättää kirjoituksia enintään sekunnin."
 
 [messages.settings-default-auto]
 source = "automatic"

@@ -4599,6 +4599,10 @@ translation = "пакет { $key }"
 source = "Your current password isn't right"
 translation = "Ваша тренутна лозинка није тачна"
 
+[messages.error-db-log-limit]
+source = "Database log: at least { $min }, or 0 for never"
+translation = "Дневник базе података: најмање { $min }, или 0 за никад"
+
 [messages.error-derivative-not-found]
 source = "{ $kind } derivative of { $id } not found"
 translation = "изведена датотека ({ $kind }) за { $id } није пронађена"
@@ -8693,6 +8697,14 @@ translation = "Граница за кеш програма Hoard"
 source = "Close"
 translation = "Затвори"
 
+[messages.news-db-log-limit-body]
+source = "Hoard's database log no longer grows to gigabytes while Hoard is busy, which slowed every page down. It's emptied once it passes a size you can set in Performance."
+translation = "Дневник базе података у Hoard-у више не нараста до гигабајта док Hoard ради, што је успоравало сваку страницу. Празни се чим пређе величину коју подесите у Перформансама."
+
+[messages.news-db-log-limit-title]
+source = "A quicker library during long imports"
+translation = "Бржа библиотека током дугих увоза"
+
 [messages.news-download-fold-body]
 source = "In an asset’s details, the download buttons now sit at the end of the list, after everything else, and fold down to their heading. This browser remembers whether you left them folded."
 translation = "У детаљима ресурса дугмад за преузимање сада су на крају листе, после свега осталог, и скупљају се до свог наслова. Овај прегледач памти да ли сте их оставили скупљене."
@@ -11886,6 +11898,18 @@ translation = "чува се највише; најдуже некоришћен
 [messages.settings-conversion-cache-unit-now]
 source = "kept at most, { $size } now; the least recently used go first"
 translation = "чува се највише, сада { $size }; најдуже некоришћена иду прва"
+
+[messages.settings-db-log-limit]
+source = "Database log"
+translation = "Дневник базе података"
+
+[messages.settings-db-log-limit-unit]
+source = "emptied once this big; 0 never"
+translation = "празни се кад достигне ову величину; 0 никад"
+
+[messages.settings-db-log-limit-what]
+source = "Hoard writes each change to a log beside the database first and moves it in later. While jobs and pages keep reading, the log can't start over, so it grows to gigabytes and every read slows down. Past this size Hoard empties it, holding back writes for a second at most."
+translation = "Hoard сваку промену прво уписује у дневник поред базе података, а касније је преноси у њу. Док послови и странице стално читају, дневник не може да крене испочетка, па нарасте до гигабајта и свако читање се успори. Изнад ове величине Hoard га празни, задржавајући уписе највише секунду."
 
 [messages.settings-default-auto]
 source = "automatic"

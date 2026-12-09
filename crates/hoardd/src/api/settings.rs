@@ -146,6 +146,11 @@ fn settings_json_sync(state: &AppState) -> Value {
                 saved.unreal_workers.is_some(),
             ),
             "workers_free_memory": option(now.workers_free_memory, 0, saved.workers_free_memory.is_some()),
+            "db_log_limit_mb": option(
+                now.db_log_limit_mb,
+                crate::settings::DEFAULT_DB_LOG_LIMIT_MB,
+                saved.db_log_limit_mb.is_some(),
+            ),
             "max_upload_mb": option(now.max_upload_mb, cfg.max_upload_mb, saved.max_upload_mb.is_some()),
             "max_expand_mb": option(now.max_expand_mb, cfg.max_expand_mb, saved.max_expand_mb.is_some()),
             "render": option(now.render, cfg.render, saved.render.is_some()),
@@ -187,6 +192,7 @@ fn settings_json_sync(state: &AppState) -> Value {
         },
         "max_workers": crate::settings::MAX_WORKERS,
         "max_workers_free_memory": crate::settings::MAX_WORKERS_FREE_MEMORY,
+        "min_db_log_limit_mb": crate::settings::MIN_DB_LOG_LIMIT_MB,
         // How texture maps are named in what's sent; the suffixes are every role's, saved or not.
         "texture_names": {
             "on": now.texture_names.on,

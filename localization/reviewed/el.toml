@@ -4564,6 +4564,10 @@ translation = "πακέτο { $key }"
 source = "Your current password isn't right"
 translation = "Ο τρέχων κωδικός πρόσβασής σας δεν είναι σωστός"
 
+[messages.error-db-log-limit]
+source = "Database log: at least { $min }, or 0 for never"
+translation = "Αρχείο καταγραφής βάσης δεδομένων: τουλάχιστον { $min }, ή 0 για ποτέ"
+
 [messages.error-derivative-not-found]
 source = "{ $kind } derivative of { $id } not found"
 translation = "το παράγωγο { $kind } του { $id } δεν βρέθηκε"
@@ -8669,6 +8673,14 @@ translation = "Ένα όριο για την κρυφή μνήμη του Hoard"
 source = "Close"
 translation = "Κλείσιμο"
 
+[messages.news-db-log-limit-body]
+source = "Hoard's database log no longer grows to gigabytes while Hoard is busy, which slowed every page down. It's emptied once it passes a size you can set in Performance."
+translation = "Το αρχείο καταγραφής της βάσης δεδομένων του Hoard δεν μεγαλώνει πια σε gigabyte όσο το Hoard δουλεύει, κάτι που καθυστερούσε κάθε σελίδα. Αδειάζει μόλις ξεπεράσει ένα μέγεθος που ορίζετε στις Επιδόσεις."
+
+[messages.news-db-log-limit-title]
+source = "A quicker library during long imports"
+translation = "Πιο γρήγορη βιβλιοθήκη στις μεγάλες εισαγωγές"
+
 [messages.news-download-fold-body]
 source = "In an asset’s details, the download buttons now sit at the end of the list, after everything else, and fold down to their heading. This browser remembers whether you left them folded."
 translation = "Στις λεπτομέρειες ενός στοιχείου, τα κουμπιά λήψης βρίσκονται πλέον στο τέλος της λίστας, μετά από όλα τα άλλα, και διπλώνουν ως την επικεφαλίδα τους. Αυτό το πρόγραμμα περιήγησης θυμάται αν τα άφησες διπλωμένα."
@@ -11824,6 +11836,18 @@ translation = "το πολύ· τα λιγότερο πρόσφατα χρησι
 [messages.settings-conversion-cache-unit-now]
 source = "kept at most, { $size } now; the least recently used go first"
 translation = "το πολύ, τώρα { $size }· τα λιγότερο πρόσφατα χρησιμοποιημένα φεύγουν πρώτα"
+
+[messages.settings-db-log-limit]
+source = "Database log"
+translation = "Αρχείο καταγραφής βάσης δεδομένων"
+
+[messages.settings-db-log-limit-unit]
+source = "emptied once this big; 0 never"
+translation = "αδειάζει μόλις φτάσει σε αυτό το μέγεθος· 0 ποτέ"
+
+[messages.settings-db-log-limit-what]
+source = "Hoard writes each change to a log beside the database first and moves it in later. While jobs and pages keep reading, the log can't start over, so it grows to gigabytes and every read slows down. Past this size Hoard empties it, holding back writes for a second at most."
+translation = "Το Hoard γράφει κάθε αλλαγή πρώτα σε ένα αρχείο καταγραφής δίπλα στη βάση δεδομένων και τη μεταφέρει αργότερα. Όσο εργασίες και σελίδες διαβάζουν συνεχώς, το αρχείο δεν μπορεί να ξεκινήσει από την αρχή, οπότε μεγαλώνει σε gigabyte και κάθε ανάγνωση καθυστερεί. Πάνω από αυτό το μέγεθος το Hoard το αδειάζει, κρατώντας τις εγγραφές το πολύ ένα δευτερόλεπτο."
 
 [messages.settings-default-auto]
 source = "automatic"

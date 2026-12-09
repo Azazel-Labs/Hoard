@@ -4552,6 +4552,10 @@ translation = "Paket { $key }"
 source = "Your current password isn't right"
 translation = "Ihr aktuelles Passwort stimmt nicht"
 
+[messages.error-db-log-limit]
+source = "Database log: at least { $min }, or 0 for never"
+translation = "Datenbankprotokoll: mindestens { $min } oder 0 für nie"
+
 [messages.error-derivative-not-found]
 source = "{ $kind } derivative of { $id } not found"
 translation = "abgeleitete Datei ({ $kind }) von { $id } nicht gefunden"
@@ -8624,6 +8628,14 @@ translation = "Ein Limit für Hoards Cache"
 source = "Close"
 translation = "Schließen"
 
+[messages.news-db-log-limit-body]
+source = "Hoard's database log no longer grows to gigabytes while Hoard is busy, which slowed every page down. It's emptied once it passes a size you can set in Performance."
+translation = "Hoards Datenbankprotokoll wächst nicht mehr auf Gigabytes an, während Hoard beschäftigt ist – das hat jede Seite verlangsamt. Es wird geleert, sobald es eine Größe überschreitet, die du unter Leistung einstellen kannst."
+
+[messages.news-db-log-limit-title]
+source = "A quicker library during long imports"
+translation = "Eine schnellere Bibliothek bei langen Importen"
+
 [messages.news-download-fold-body]
 source = "In an asset’s details, the download buttons now sit at the end of the list, after everything else, and fold down to their heading. This browser remembers whether you left them folded."
 translation = "In den Details eines Assets stehen die Download-Schaltflächen jetzt am Ende der Liste, nach allem anderen, und lassen sich bis auf ihre Überschrift einklappen. Dieser Browser merkt sich, ob du sie eingeklappt gelassen hast."
@@ -11761,6 +11773,18 @@ translation = "werden höchstens aufbewahrt; die am längsten unbenutzten gehen 
 [messages.settings-conversion-cache-unit-now]
 source = "kept at most, { $size } now; the least recently used go first"
 translation = "werden höchstens aufbewahrt, derzeit { $size }; die am längsten unbenutzten gehen zuerst"
+
+[messages.settings-db-log-limit]
+source = "Database log"
+translation = "Datenbankprotokoll"
+
+[messages.settings-db-log-limit-unit]
+source = "emptied once this big; 0 never"
+translation = "wird ab dieser Größe geleert; 0 nie"
+
+[messages.settings-db-log-limit-what]
+source = "Hoard writes each change to a log beside the database first and moves it in later. While jobs and pages keep reading, the log can't start over, so it grows to gigabytes and every read slows down. Past this size Hoard empties it, holding back writes for a second at most."
+translation = "Hoard schreibt jede Änderung zuerst in ein Protokoll neben der Datenbank und übernimmt sie später. Solange Aufträge und Seiten ständig lesen, kann das Protokoll nicht neu beginnen, wächst auf Gigabytes an und jedes Lesen wird langsamer. Ab dieser Größe leert Hoard es und hält Schreibvorgänge höchstens eine Sekunde zurück."
 
 [messages.settings-default-auto]
 source = "automatic"

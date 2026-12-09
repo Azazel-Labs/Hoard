@@ -106,6 +106,37 @@ pub(crate) fn tidy(c: &Connection) -> Result<Tidied> {
     Ok(Tidied { jobs, freed: start.file.saturating_sub(sizes(c)?.file) })
 }
 
+/// What emptying the write-ahead log did.
+#[derive(Debug)]
+pub(crate) struct Emptied {
+    /// Whether the log was emptied; if not, something was still reading from it when the wait ran out.
+    pub(crate) done: bool,
+    /// The log's size before, in bytes.
+    pub(crate) before: u64,
+    /// How long writes were held for it.
+    pub(crate) held: Duration,
+}
+
+/// Empties the write-ahead log at `db`, waiting at most `wait` for whatever is still reading from it.
+///
+/// SQLite starts the log over only at a moment when nothing is reading what's in it. With jobs, uploads and pages
+/// reading all the time there's never such a moment, so it grew to gigabytes, and every read had to look through
+/// it. So everything in it is first put in the database without holding anyone up (PASSIVE); then, with writes held,
+/// reads that began before that are waited for, and the log is cut to nothing (TRUNCATE). Reads that begin
+/// meanwhile read the database itself and don't hold it up. Should one still be going when `wait` runs out, writes
+/// carry on and it's tried again later.
+pub(crate) fn empty_log(db: &std::path::Path, wait: Duration) -> Result<Emptied> {
+    let wal = db.with_extension("db-wal");
+    let before = std::fs::metadata(&wal).map_or(0, |m| m.len());
+    // A connection of its own: the pool's wait their turn for as long as it takes, and this one mustn't.
+    let c = Connection::open(db)?;
+    c.busy_timeout(wait)?;
+    c.query_row("PRAGMA wal_checkpoint(PASSIVE)", [], |_| Ok(()))?;
+    let started = std::time::Instant::now();
+    let busy: i64 = c.query_row("PRAGMA wal_checkpoint(TRUNCATE)", [], |r| r.get(0))?;
+    Ok(Emptied { done: busy == 0, before, held: started.elapsed() })
+}
+
 /// Gives `pages` of free room back to the disk, in one write. SQLite gives back a page each time the pragma is
 /// stepped, so it's stepped to the end: run once, as by `execute_batch`, it gave back 4 KB, and a library with 88 MB
 /// to give back took eight minutes of pauses and grew the write-ahead log to 400 MB with a write per page.
@@ -158,6 +189,38 @@ mod tests {
         let dir = tempfile::tempdir().unwrap();
         let pool = open(&dir.path().join("hoard.db"), &dir.path().join("backups")).unwrap();
         (dir, pool)
+    }
+
+    #[test]
+    fn the_log_is_emptied_once_what_reads_it_is_done() {
+        let (dir, pool) = library();
+        let db = dir.path().join("hoard.db");
+        let c = pool.get().unwrap();
+        // Nothing is folded in on its own here, so the log holds every write.
+        c.execute_batch("PRAGMA wal_autocheckpoint = 0;").unwrap();
+        let write = |c: &Connection| {
+            c.execute_batch(
+                "WITH RECURSIVE k(i) AS (SELECT 0 UNION ALL SELECT i + 1 FROM k WHERE i < 2000)
+                 INSERT INTO jobs (kind, status, run_after, created_at, updated_at)
+                 SELECT 'scan', 'done', 'x', 'x', 'x' FROM k;",
+            )
+            .unwrap();
+        };
+        write(&c);
+        // A read that began before the last write, still going.
+        let reader = pool.get().unwrap();
+        reader.execute_batch("BEGIN; SELECT COUNT(*) FROM jobs;").unwrap();
+        write(&c);
+        let held = empty_log(&db, Duration::from_millis(100)).unwrap();
+        assert!(!held.done, "the read still needs the log");
+        assert!(held.before > 0);
+        assert!(held.held < Duration::from_secs(2), "writes aren't held past the wait: {:?}", held.held);
+        reader.execute_batch("COMMIT;").unwrap();
+        let emptied = empty_log(&db, Duration::from_millis(100)).unwrap();
+        assert!(emptied.done);
+        assert_eq!(std::fs::metadata(db.with_extension("db-wal")).unwrap().len(), 0);
+        let n: i64 = c.query_row("SELECT COUNT(*) FROM jobs", [], |r| r.get(0)).unwrap();
+        assert_eq!(n, 4002, "nothing lost");
     }
 
     #[test]

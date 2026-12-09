@@ -44,7 +44,7 @@ use schema::{MIGRATIONS, migrate};
 pub(crate) use search::*;
 pub(crate) use tags::*;
 pub(crate) use units::*;
-pub(crate) use upkeep::tidy;
+pub(crate) use upkeep::{empty_log, tidy};
 
 pub(crate) type Pool = r2d2::Pool<SqliteConnectionManager>;
 pub(crate) type Conn = r2d2::PooledConnection<SqliteConnectionManager>;

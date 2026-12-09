@@ -4674,6 +4674,10 @@ translation = "пакет { $key }"
 source = "Your current password isn't right"
 translation = "Поточний пароль неправильний"
 
+[messages.error-db-log-limit]
+source = "Database log: at least { $min }, or 0 for never"
+translation = "Журнал бази даних: щонайменше { $min } або 0, щоб ніколи"
+
 [messages.error-derivative-not-found]
 source = "{ $kind } derivative of { $id } not found"
 translation = "похідний файл { $kind } для { $id } не знайдено"
@@ -8817,6 +8821,14 @@ translation = "Межа для кешу Hoard"
 source = "Close"
 translation = "Закрити"
 
+[messages.news-db-log-limit-body]
+source = "Hoard's database log no longer grows to gigabytes while Hoard is busy, which slowed every page down. It's emptied once it passes a size you can set in Performance."
+translation = "Журнал бази даних Hoard більше не розростається до гігабайтів, поки Hoard зайнятий, — це сповільнювало кожну сторінку. Він очищується, щойно перевищує розмір, заданий у розділі «Продуктивність»."
+
+[messages.news-db-log-limit-title]
+source = "A quicker library during long imports"
+translation = "Бібліотека швидша під час довгого імпорту"
+
 [messages.news-download-fold-body]
 source = "In an asset’s details, the download buttons now sit at the end of the list, after everything else, and fold down to their heading. This browser remembers whether you left them folded."
 translation = "У відомостях про ресурс кнопки завантаження тепер стоять наприкінці списку, після всього іншого, і згортаються до заголовка. Цей браузер пам’ятає, чи ви залишили їх згорнутими."
@@ -12061,6 +12073,18 @@ translation = "зберігається щонайбільше; першими �
 [messages.settings-conversion-cache-unit-now]
 source = "kept at most, { $size } now; the least recently used go first"
 translation = "зберігається щонайбільше, зараз { $size }; першими видаляються ті, що давно не використовувалися"
+
+[messages.settings-db-log-limit]
+source = "Database log"
+translation = "Журнал бази даних"
+
+[messages.settings-db-log-limit-unit]
+source = "emptied once this big; 0 never"
+translation = "очищується за такого розміру; 0 — ніколи"
+
+[messages.settings-db-log-limit-what]
+source = "Hoard writes each change to a log beside the database first and moves it in later. While jobs and pages keep reading, the log can't start over, so it grows to gigabytes and every read slows down. Past this size Hoard empties it, holding back writes for a second at most."
+translation = "Hoard спершу записує кожну зміну в журнал поруч із базою даних, а пізніше переносить її туди. Поки завдання й сторінки безперервно читають, журнал не може почати спочатку, тож розростається до гігабайтів і кожне читання сповільнюється. Після цього розміру Hoard очищує його, затримуючи запис щонайбільше на секунду."
 
 [messages.settings-default-auto]
 source = "automatic"

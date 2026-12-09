@@ -263,6 +263,7 @@ error-soundfont-bad = { $name } 不是 MIDI 能用來播放的 SoundFont：{ $re
 error-workers = 背景工作程序：1 到 { $max } 個
 error-unreal-workers = Unreal 同時轉換數：1 到 { $max } 個
 error-workers-free-memory = 每個額外工作需要的可用記憶體：最多 { $max }%
+error-db-log-limit = 資料庫日誌：至少 { $min }，或 0 表示永不
 # Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
 error-resume-low-disk = 只剩 { $free } 可用空間。請騰出至少 { $need } 的空間，然後繼續。
 error-resume-cache-full = Hoard 的快取仍處於上限：已用 { $used }，上限 { $limit }。請在 設定 → 效能 中提高上限，或騰出空間，然後繼續。
@@ -2754,6 +2755,8 @@ experiment-far-copies = 網格瀏覽器中的遠景副本
 experiment-far-copies-what = 細節豐富的模型會以伺服器即時產生的簡化副本送達，讓搜尋結果更多、更快地顯示。選取的模型若夠小會完整載入；較大的模型則提供按鈕來載入。
 experiment-tile-spin = 指標下的圖塊會轉動
 experiment-tile-spin-what = 把指標在模型或材質的圖塊上停一下，再橫向移動：模型或球體會隨之轉動。
+news-db-log-limit-title = 長時間匯入時資料庫更快
+news-db-log-limit-body = Hoard 忙碌時，其資料庫日誌不再增長到數 GB 而拖慢每個頁面。超過你在「效能」中設定的大小時就會清空。
 news-workers-free-memory-title = 為其他工作保留記憶體
 news-workers-free-memory-body = 只有在記憶體有餘裕時，Hoard 才會同時啟動更多工作。在「效能」中設定最多執行幾個，以及啟動第一個之後的每個工作需要多少可用記憶體：電腦閒置時多做一些，你在使用時則會收斂。
 news-cache-limit-title = Hoard 快取的上限
@@ -3195,6 +3198,9 @@ settings-conversion-cache-unit = 最多保留的量；最久未使用的會先�
 settings-cache-limit = 快取上限
 settings-cache-limit-unit = 以內，包含 Unreal Editor
 settings-cache-limit-what = 快取是 Hoard 在你的素材庫及其資料庫之外保存的一切：縮圖和預覽、正在解壓縮的匯入、轉換的工作空間，以及它下載的程式和模型，包含 Unreal Editor。達到上限時，新工作會等待，進行中的工作會停止並回到佇列。Hoard 寫入的磁碟快滿時，工作也會停止。
+settings-db-log-limit = 資料庫日誌
+settings-db-log-limit-unit = 達到此大小時清空；0 表示永不
+settings-db-log-limit-what = Hoard 會先把每項變更寫入資料庫旁的日誌，之後再移入資料庫。工作和頁面不斷讀取時，日誌無法從頭開始，於是會增長到數 GB，每次讀取都會變慢。超過此大小時，Hoard 會將其清空，最多暫停寫入一秒。
 settings-cache-limit-now = 目前已用 { $used }（{ $pct }%）：Unreal Editor { $unreal }，進行中的工作 { $work }，預覽 { $previews }，工具和模型 { $tools }
 settings-cache-full = 快取已達上限，背景工作正在等待。請提高上限，或騰出空間。
 

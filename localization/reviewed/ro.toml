@@ -4634,6 +4634,10 @@ translation = "pachetul { $key }"
 source = "Your current password isn't right"
 translation = "Parola actuală nu este corectă"
 
+[messages.error-db-log-limit]
+source = "Database log: at least { $min }, or 0 for never"
+translation = "Jurnalul bazei de date: cel puțin { $min }, sau 0 pentru niciodată"
+
 [messages.error-derivative-not-found]
 source = "{ $kind } derivative of { $id } not found"
 translation = "derivatul { $kind } al { $id } nu a fost găsit"
@@ -8758,6 +8762,14 @@ translation = "O limită pentru memoria cache a lui Hoard"
 source = "Close"
 translation = "Închide"
 
+[messages.news-db-log-limit-body]
+source = "Hoard's database log no longer grows to gigabytes while Hoard is busy, which slowed every page down. It's emptied once it passes a size you can set in Performance."
+translation = "Jurnalul bazei de date Hoard nu mai crește până la gigaocteți cât Hoard lucrează, ceea ce încetinea fiecare pagină. Este golit când trece de o mărime pe care o setezi în Performanță."
+
+[messages.news-db-log-limit-title]
+source = "A quicker library during long imports"
+translation = "O bibliotecă mai rapidă în timpul importurilor lungi"
+
 [messages.news-download-fold-body]
 source = "In an asset’s details, the download buttons now sit at the end of the list, after everything else, and fold down to their heading. This browser remembers whether you left them folded."
 translation = "În detaliile unui element, butoanele de descărcare sunt acum la sfârșitul listei, după tot restul, și se restrâng până la titlul lor. Acest browser ține minte dacă le-ai lăsat restrânse."
@@ -11955,6 +11967,18 @@ translation = "păstrate cel mult; cele folosite cel mai demult pleacă primele"
 [messages.settings-conversion-cache-unit-now]
 source = "kept at most, { $size } now; the least recently used go first"
 translation = "păstrate cel mult, acum { $size }; cele folosite cel mai demult pleacă primele"
+
+[messages.settings-db-log-limit]
+source = "Database log"
+translation = "Jurnalul bazei de date"
+
+[messages.settings-db-log-limit-unit]
+source = "emptied once this big; 0 never"
+translation = "golit când ajunge la această mărime; 0 niciodată"
+
+[messages.settings-db-log-limit-what]
+source = "Hoard writes each change to a log beside the database first and moves it in later. While jobs and pages keep reading, the log can't start over, so it grows to gigabytes and every read slows down. Past this size Hoard empties it, holding back writes for a second at most."
+translation = "Hoard scrie fiecare schimbare întâi într-un jurnal de lângă baza de date și o mută înăuntru mai târziu. Cât timp lucrările și paginile citesc întruna, jurnalul nu poate porni de la capăt, așa că ajunge la gigaocteți și fiecare citire încetinește. Peste această mărime, Hoard îl golește, oprind scrierile cel mult o secundă."
 
 [messages.settings-default-auto]
 source = "automatic"

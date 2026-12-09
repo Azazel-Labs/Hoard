@@ -263,6 +263,7 @@ error-soundfont-bad = { $name }, MIDI’nin çalabileceği bir SoundFont değil:
 error-workers = Arka plan çalışanları: 1 ile { $max } arası
 error-unreal-workers = Aynı anda Unreal dönüştürmeleri: 1 ile { $max } arası
 error-workers-free-memory = Her ek iş için boş bellek: en fazla %{ $max }
+error-db-log-limit = Veritabanı günlüğü: en az { $min } ya da hiçbir zaman için 0
 # Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
 error-resume-low-disk = Yalnızca { $free } boş. En az { $need } yer açın, sonra sürdürün.
 error-resume-cache-full = Hoard önbelleği hâlâ sınırında: { $limit } içinden { $used }. Sınırı Ayarlar → Performans bölümünde yükseltin veya yer açın, sonra devam edin.
@@ -2801,6 +2802,8 @@ experiment-far-copies = Örgü gezgininde uzak kopyalar
 experiment-far-copies-what = Ayrıntılı modeller, sunucunun anında yaptığı daha basit kopyalar olarak gelir; böylece bir aramanın daha fazlası daha erken görünür. Seçtiğiniz model yeterince küçükse tamamen yüklenir; daha büyüğünde bunun için bir düğme vardır.
 experiment-tile-spin = İmlecin altındaki kutucukları döndür
 experiment-tile-spin-what = İmleci bir modelin ya da malzemenin kutucuğunda bir an beklet, sonra yana kaydır: model ya da küre onunla birlikte döner.
+news-db-log-limit-title = Uzun içe aktarmalarda daha hızlı bir kitaplık
+news-db-log-limit-body = Hoard’un veritabanı günlüğü, Hoard meşgulken artık gigabaytlara büyümüyor; bu, her sayfayı yavaşlatıyordu. Performans’ta ayarlayabileceğiniz bir boyutu aşınca boşaltılır.
 news-workers-free-memory-title = Diğer işlere bellek bırakın
 news-workers-free-memory-body = Hoard, yalnızca bellek arttığı sürece aynı anda daha çok iş başlatabilir. Performans’ta kaç tanesini çalıştırabileceğini ve birinciden sonraki her işi başlatmak için ne kadar belleğin boş olması gerektiğini ayarlayın: bilgisayar boştayken daha çok iş yapar, siz kullanırken geri durur.
 news-cache-limit-title = Hoard önbelleği için bir sınır
@@ -3256,6 +3259,9 @@ settings-conversion-cache-unit = en fazla bu kadar saklanır; en uzun süredir k
 settings-cache-limit = Önbellek sınırı
 settings-cache-limit-unit = en fazla, Unreal Editor dahil
 settings-cache-limit-what = Önbellek, Hoard'un kitaplığınız ve onun veritabanı dışında tuttuğu her şeydir: küçük resimler ve önizlemeler, açılmakta olan içe aktarmalar, dönüştürmelerin çalışma alanı ve indirdiği programlar ve modeller, Unreal Editor dahil. Sınırda yeni iş bekler, süren iş durur ve kuyruğa geri döner. Hoard'un yazdığı bir disk neredeyse dolduğunda da iş durur.
+settings-db-log-limit = Veritabanı günlüğü
+settings-db-log-limit-unit = bu boyuta ulaşınca boşaltılır; 0 hiçbir zaman
+settings-db-log-limit-what = Hoard her değişikliği önce veritabanının yanındaki bir günlüğe yazar ve sonra içeri taşır. İşler ve sayfalar sürekli okurken günlük baştan başlayamaz; bu yüzden gigabaytlara büyür ve her okuma yavaşlar. Bu boyutu aşınca Hoard onu boşaltır ve yazmaları en fazla bir saniye bekletir.
 settings-cache-limit-now = Şu an { $used } kullanılıyor (%{ $pct }): Unreal Editor { $unreal }, süren iş { $work }, önizlemeler { $previews }, araçlar ve modeller { $tools }
 settings-cache-full = Önbellek sınırında, bu yüzden arka plan işleri bekliyor. Sınırı yükseltin veya yer açın.
 

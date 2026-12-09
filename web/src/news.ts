@@ -34,6 +34,11 @@ const settingsCrumb = (page: () => string) => () => [t('settings-title'), page()
  *  Take things off the end once they're well past NEW_FOR_DAYS. */
 export const NEWS: NewThing[] = [
   {
+    id: 'db-log-limit', date: '2026-12-09', need: 'admin', where: { settings: 'performance' },
+    title: () => t('news-db-log-limit-title'), body: () => t('news-db-log-limit-body'),
+    crumb: settingsCrumb(() => t('settings-page-performance')),
+  },
+  {
     id: 'workers-free-memory', date: '2026-12-09', need: 'admin', where: { settings: 'performance' },
     title: () => t('news-workers-free-memory-title'), body: () => t('news-workers-free-memory-body'),
     crumb: settingsCrumb(() => t('settings-page-performance')),

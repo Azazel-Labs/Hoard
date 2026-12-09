@@ -4406,6 +4406,10 @@ translation = "gói { $key }"
 source = "Your current password isn't right"
 translation = "Mật khẩu hiện tại của bạn không đúng"
 
+[messages.error-db-log-limit]
+source = "Database log: at least { $min }, or 0 for never"
+translation = "Nhật ký cơ sở dữ liệu: ít nhất { $min }, hoặc 0 để không bao giờ"
+
 [messages.error-derivative-not-found]
 source = "{ $kind } derivative of { $id } not found"
 translation = "không tìm thấy tệp phái sinh { $kind } của { $id }"
@@ -8418,6 +8422,14 @@ translation = "Giới hạn cho bộ nhớ đệm của Hoard"
 source = "Close"
 translation = "Đóng"
 
+[messages.news-db-log-limit-body]
+source = "Hoard's database log no longer grows to gigabytes while Hoard is busy, which slowed every page down. It's emptied once it passes a size you can set in Performance."
+translation = "Nhật ký cơ sở dữ liệu của Hoard không còn phình lên hàng gigabyte khi Hoard bận, điều từng làm mọi trang chậm đi. Nó được dọn khi vượt kích thước bạn đặt trong Hiệu năng."
+
+[messages.news-db-log-limit-title]
+source = "A quicker library during long imports"
+translation = "Thư viện nhanh hơn khi nhập lâu"
+
 [messages.news-download-fold-body]
 source = "In an asset’s details, the download buttons now sit at the end of the list, after everything else, and fold down to their heading. This browser remembers whether you left them folded."
 translation = "Trong chi tiết của một tài nguyên, các nút tải xuống giờ nằm ở cuối danh sách, sau mọi thứ khác, và thu gọn lại chỉ còn tiêu đề. Trình duyệt này nhớ bạn có để chúng thu gọn hay không."
@@ -11487,6 +11499,18 @@ translation = "giữ tối đa; thứ ít được dùng gần đây nhất sẽ
 [messages.settings-conversion-cache-unit-now]
 source = "kept at most, { $size } now; the least recently used go first"
 translation = "giữ tối đa, hiện { $size }; thứ ít được dùng gần đây nhất sẽ bị xóa trước"
+
+[messages.settings-db-log-limit]
+source = "Database log"
+translation = "Nhật ký cơ sở dữ liệu"
+
+[messages.settings-db-log-limit-unit]
+source = "emptied once this big; 0 never"
+translation = "được dọn khi lớn đến mức này; 0 là không bao giờ"
+
+[messages.settings-db-log-limit-what]
+source = "Hoard writes each change to a log beside the database first and moves it in later. While jobs and pages keep reading, the log can't start over, so it grows to gigabytes and every read slows down. Past this size Hoard empties it, holding back writes for a second at most."
+translation = "Hoard ghi mỗi thay đổi trước vào một nhật ký bên cạnh cơ sở dữ liệu rồi chuyển vào sau. Khi các tác vụ và trang liên tục đọc, nhật ký không thể bắt đầu lại nên phình lên hàng gigabyte và mọi lần đọc đều chậm đi. Vượt quá kích thước này, Hoard dọn nó, giữ việc ghi lại tối đa một giây."
 
 [messages.settings-default-auto]
 source = "automatic"

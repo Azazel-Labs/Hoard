@@ -4552,6 +4552,10 @@ translation = "pakke { $key }"
 source = "Your current password isn't right"
 translation = "Det nåværende passordet ditt er feil"
 
+[messages.error-db-log-limit]
+source = "Database log: at least { $min }, or 0 for never"
+translation = "Databaselogg: minst { $min }, eller 0 for aldri"
+
 [messages.error-derivative-not-found]
 source = "{ $kind } derivative of { $id } not found"
 translation = "fant ikke { $kind }-varianten av { $id }"
@@ -8628,6 +8632,14 @@ translation = "En grense for Hoards hurtigbuffer"
 source = "Close"
 translation = "Lukk"
 
+[messages.news-db-log-limit-body]
+source = "Hoard's database log no longer grows to gigabytes while Hoard is busy, which slowed every page down. It's emptied once it passes a size you can set in Performance."
+translation = "Hoards databaselogg vokser ikke lenger til gigabyte mens Hoard jobber, noe som gjorde hver side tregere. Den tømmes når den passerer en størrelse du kan angi under Ytelse."
+
+[messages.news-db-log-limit-title]
+source = "A quicker library during long imports"
+translation = "Et raskere bibliotek under lange importer"
+
 [messages.news-download-fold-body]
 source = "In an asset’s details, the download buttons now sit at the end of the list, after everything else, and fold down to their heading. This browser remembers whether you left them folded."
 translation = "I detaljene for en ressurs står nedlastingsknappene nå sist i listen, etter alt annet, og kan felles sammen til overskriften sin. Denne nettleseren husker om du lot dem være sammenfelt."
@@ -11767,6 +11779,18 @@ translation = "beholdes høyst; de som er brukt minst nylig, går først"
 [messages.settings-conversion-cache-unit-now]
 source = "kept at most, { $size } now; the least recently used go first"
 translation = "beholdes høyst, { $size } nå; de som er brukt minst nylig, går først"
+
+[messages.settings-db-log-limit]
+source = "Database log"
+translation = "Databaselogg"
+
+[messages.settings-db-log-limit-unit]
+source = "emptied once this big; 0 never"
+translation = "tømmes når den er så stor; 0 aldri"
+
+[messages.settings-db-log-limit-what]
+source = "Hoard writes each change to a log beside the database first and moves it in later. While jobs and pages keep reading, the log can't start over, so it grows to gigabytes and every read slows down. Past this size Hoard empties it, holding back writes for a second at most."
+translation = "Hoard skriver hver endring først til en logg ved siden av databasen og flytter den inn senere. Mens jobber og sider stadig leser, kan ikke loggen begynne på nytt, så den vokser til gigabyte og all lesing blir tregere. Over denne størrelsen tømmer Hoard den og holder igjen skriving i høyst ett sekund."
 
 [messages.settings-default-auto]
 source = "automatic"

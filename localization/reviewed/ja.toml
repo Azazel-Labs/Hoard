@@ -4412,6 +4412,10 @@ translation = "パック { $key }"
 source = "Your current password isn't right"
 translation = "現在のパスワードが正しくありません"
 
+[messages.error-db-log-limit]
+source = "Database log: at least { $min }, or 0 for never"
+translation = "データベースのログ: { $min } 以上、または 0 で空にしない"
+
 [messages.error-derivative-not-found]
 source = "{ $kind } derivative of { $id } not found"
 translation = "{ $id } の { $kind } 派生ファイルが見つかりません"
@@ -8432,6 +8436,14 @@ translation = "Hoard のキャッシュに上限"
 source = "Close"
 translation = "閉じる"
 
+[messages.news-db-log-limit-body]
+source = "Hoard's database log no longer grows to gigabytes while Hoard is busy, which slowed every page down. It's emptied once it passes a size you can set in Performance."
+translation = "Hoard が忙しい間にデータベースのログがギガバイト単位まで大きくなり、すべてのページが遅くなることはなくなりました。「パフォーマンス」で設定した大きさを超えると空にします。"
+
+[messages.news-db-log-limit-title]
+source = "A quicker library during long imports"
+translation = "長いインポート中もライブラリが速く"
+
 [messages.news-download-fold-body]
 source = "In an asset’s details, the download buttons now sit at the end of the list, after everything else, and fold down to their heading. This browser remembers whether you left them folded."
 translation = "アセットの詳細で、ダウンロードボタンはほかのすべての後、リストの最後に並ぶようになり、見出しまで折りたためます。折りたたんだままにしたかどうかは、このブラウザーが覚えています。"
@@ -11501,6 +11513,18 @@ translation = "まで保持。最も長く使われていないものから削�
 [messages.settings-conversion-cache-unit-now]
 source = "kept at most, { $size } now; the least recently used go first"
 translation = "まで保持（現在 { $size }）。最も長く使われていないものから削除します"
+
+[messages.settings-db-log-limit]
+source = "Database log"
+translation = "データベースのログ"
+
+[messages.settings-db-log-limit-unit]
+source = "emptied once this big; 0 never"
+translation = "この大きさになったら空にする。0 で空にしない"
+
+[messages.settings-db-log-limit-what]
+source = "Hoard writes each change to a log beside the database first and moves it in later. While jobs and pages keep reading, the log can't start over, so it grows to gigabytes and every read slows down. Past this size Hoard empties it, holding back writes for a second at most."
+translation = "Hoard は変更をまずデータベースの横にあるログに書き、あとでデータベースに移します。ジョブやページが読み続けている間はログを最初から使い直せないため、ギガバイト単位まで大きくなり、すべての読み取りが遅くなります。この大きさを超えると Hoard はログを空にします。書き込みを止めるのは長くても 1 秒です。"
 
 [messages.settings-default-auto]
 source = "automatic"

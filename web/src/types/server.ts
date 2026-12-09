@@ -463,6 +463,7 @@ export interface Settings {
     motion_fps: OptionSetting<number>
     /** Most space cached "Download as" conversions may take, in MiB. */
     conversion_cache_mb: OptionSetting<number>
+    db_log_limit_mb: OptionSetting<number>
     /** The most room Hoard's cache may take, Unreal Editor included, in MiB. */
     cache_limit_mb: OptionSetting<number>
     /** How often the database backs itself up. */
@@ -481,6 +482,8 @@ export interface Settings {
   max_workers: number
   /** The most `workers_free_memory` may ask for. */
   max_workers_free_memory: number
+  /** The smallest `db_log_limit_mb` can be, other than 0 (never). */
+  min_db_log_limit_mb: number
   clip: SearchModelSetting
   clap: SearchModelSetting
   /** Called once a newer release is out and the server is idle. The Authorization header is never sent back. */
@@ -641,6 +644,7 @@ export interface SettingsPatch {
   motion_thumbs?: boolean | null
   motion_fps?: number | null
   conversion_cache_mb?: number | null
+  db_log_limit_mb?: number | null
   cache_limit_mb?: number | null
   backup_every?: BackupEvery | null
   backup_keep?: number | null

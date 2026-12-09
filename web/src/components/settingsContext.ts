@@ -14,6 +14,8 @@ export interface Opts {
   max_expand_mb: number
   conversion_cache_mb: number
   cache_limit_mb: number
+  /** MiB of database log that has it emptied; 0 never. */
+  db_log_limit_mb: number
   backup_keep: number
   backup_copy_to: string
   name: string

@@ -263,6 +263,7 @@ error-soundfont-bad = { $name } nie jest SoundFontem, z którym MIDI może grać
 error-workers = Procesy w tle: od 1 do { $max }
 error-unreal-workers = Konwersje Unreal naraz: od 1 do { $max }
 error-workers-free-memory = Wolna pamięć dla każdego kolejnego zadania: najwyżej { $max }%
+error-db-log-limit = Dziennik bazy danych: co najmniej { $min } lub 0, by nigdy
 # Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
 error-resume-low-disk = Wolne jest tylko { $free }. Trzeba zwolnić co najmniej { $need } miejsca, a potem wznowić.
 error-resume-cache-full = Pamięć podręczna Hoard nadal jest na swoim limicie: { $used } z { $limit }. Podnieś limit w Ustawienia → Wydajność albo zwolnij miejsce, a potem wznów.
@@ -3270,6 +3271,8 @@ experiment-far-copies = Dalekie kopie w eksploratorze siatek
 experiment-far-copies-what = Szczegółowe modele przychodzą jako prostsze kopie, które serwer tworzy na bieżąco, dzięki czemu więcej wyników wyszukiwania pojawia się szybciej. Wybrany model wczytuje się w całości, jeśli jest dość mały; większy ma do tego przycisk.
 experiment-tile-spin = Obracanie kafelków pod wskaźnikiem
 experiment-tile-spin-what = Przytrzymaj chwilę wskaźnik na kafelku modelu lub materiału, a potem przesuń go w bok: model lub kula obraca się razem z nim.
+news-db-log-limit-title = Szybsza biblioteka podczas długich importów
+news-db-log-limit-body = Dziennik bazy danych Hoarda nie rośnie już do gigabajtów, gdy Hoard pracuje, co spowalniało każdą stronę. Jest opróżniany po przekroczeniu rozmiaru, który ustawisz w sekcji Wydajność.
 news-workers-free-memory-title = Pamięć na inną pracę
 news-workers-free-memory-body = Hoard może uruchamiać więcej zadań naraz tylko wtedy, gdy zostaje wolna pamięć. W sekcji Wydajność ustaw, ile zadań może działać i ile pamięci musi być wolne, by uruchomić każde zadanie po pierwszym: gdy komputer jest bezczynny, robi więcej, a gdy go używasz, zwalnia.
 news-cache-limit-title = Limit pamięci podręcznej Hoard
@@ -3770,6 +3773,9 @@ settings-conversion-cache-unit = przechowywane maksymalnie; najdawniej używane 
 settings-cache-limit = Limit pamięci podręcznej
 settings-cache-limit-unit = najwyżej, razem z Unreal Editorem
 settings-cache-limit-what = Pamięć podręczna to wszystko, co Hoard przechowuje poza Twoją biblioteką i jej bazą danych: miniatury i podglądy, rozpakowywane importy, przestrzeń roboczą konwersji oraz pobrane programy i modele, razem z Unreal Editorem. Na limicie nowa praca czeka, a trwająca zatrzymuje się i wraca do kolejki. Praca zatrzymuje się też, gdy dysk, na który Hoard zapisuje, jest prawie pełny.
+settings-db-log-limit = Dziennik bazy danych
+settings-db-log-limit-unit = opróżniany po osiągnięciu tego rozmiaru; 0 nigdy
+settings-db-log-limit-what = Hoard zapisuje każdą zmianę najpierw w dzienniku obok bazy danych, a potem przenosi ją do środka. Dopóki zadania i strony bez przerwy czytają, dziennik nie może zacząć od nowa, więc rośnie do gigabajtów, a każdy odczyt zwalnia. Powyżej tego rozmiaru Hoard go opróżnia, wstrzymując zapisy najwyżej na sekundę.
 settings-cache-limit-now = Teraz zajęte { $used } ({ $pct }%): Unreal Editor { $unreal }, trwająca praca { $work }, podglądy { $previews }, narzędzia i modele { $tools }
 settings-cache-full = Pamięć podręczna jest na swoim limicie, więc praca w tle czeka. Podnieś limit albo zwolnij miejsce.
 

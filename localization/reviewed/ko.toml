@@ -4403,6 +4403,10 @@ translation = "팩 { $key }"
 source = "Your current password isn't right"
 translation = "현재 비밀번호가 올바르지 않습니다"
 
+[messages.error-db-log-limit]
+source = "Database log: at least { $min }, or 0 for never"
+translation = "데이터베이스 로그: { $min } 이상, 또는 비우지 않으려면 0"
+
 [messages.error-derivative-not-found]
 source = "{ $kind } derivative of { $id } not found"
 translation = "{ $id }의 { $kind } 파생 파일을 찾을 수 없습니다"
@@ -8412,6 +8416,14 @@ translation = "Hoard 캐시 한도"
 source = "Close"
 translation = "닫기"
 
+[messages.news-db-log-limit-body]
+source = "Hoard's database log no longer grows to gigabytes while Hoard is busy, which slowed every page down. It's emptied once it passes a size you can set in Performance."
+translation = "Hoard가 바쁜 동안 데이터베이스 로그가 기가바이트 단위로 커져 모든 페이지가 느려지는 일이 이제 없습니다. 성능에서 정한 크기를 넘으면 비웁니다."
+
+[messages.news-db-log-limit-title]
+source = "A quicker library during long imports"
+translation = "긴 가져오기 중에도 빠른 라이브러리"
+
 [messages.news-download-fold-body]
 source = "In an asset’s details, the download buttons now sit at the end of the list, after everything else, and fold down to their heading. This browser remembers whether you left them folded."
 translation = "에셋 세부 정보에서 다운로드 버튼이 이제 다른 모든 항목 뒤, 목록의 맨 끝에 있으며 제목만 남기고 접을 수 있습니다. 접어 둔 상태인지는 이 브라우저가 기억합니다."
@@ -11457,6 +11469,18 @@ translation = "까지 보관. 가장 오래 쓰지 않은 것부터 지웁니다
 [messages.settings-conversion-cache-unit-now]
 source = "kept at most, { $size } now; the least recently used go first"
 translation = "까지 보관, 현재 { $size }. 가장 오래 쓰지 않은 것부터 지웁니다"
+
+[messages.settings-db-log-limit]
+source = "Database log"
+translation = "데이터베이스 로그"
+
+[messages.settings-db-log-limit-unit]
+source = "emptied once this big; 0 never"
+translation = "이 크기가 되면 비움; 0이면 비우지 않음"
+
+[messages.settings-db-log-limit-what]
+source = "Hoard writes each change to a log beside the database first and moves it in later. While jobs and pages keep reading, the log can't start over, so it grows to gigabytes and every read slows down. Past this size Hoard empties it, holding back writes for a second at most."
+translation = "Hoard는 변경 사항을 먼저 데이터베이스 옆의 로그에 쓰고 나중에 옮깁니다. 작업과 페이지가 계속 읽는 동안에는 로그를 처음부터 다시 쓸 수 없어 기가바이트 단위로 커지고, 모든 읽기가 느려집니다. 이 크기를 넘으면 Hoard가 로그를 비우며, 쓰기는 최대 1초만 멈춥니다."
 
 [messages.settings-default-auto]
 source = "automatic"

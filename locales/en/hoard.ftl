@@ -300,6 +300,7 @@ error-soundfont-bad = { $name } isn’t a SoundFont MIDI can play with: { $reaso
 error-workers = Background workers: between 1 and { $max }
 error-unreal-workers = Unreal conversions at once: between 1 and { $max }
 error-workers-free-memory = Memory free for each further job: at most { $max }%
+error-db-log-limit = Database log: at least { $min }, or 0 for never
 # Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
 error-resume-low-disk = Only { $free } is free. Make at least { $need } of room, then resume.
 # Refusing to resume because Hoard's cache is still at its limit. $used and $limit are sizes such as "101.2 GB".
@@ -3399,6 +3400,8 @@ experiment-far-copies = Far copies in the mesh explorer
 experiment-far-copies-what = Detailed models come as simpler copies the server makes on the fly, so more of a search shows sooner. Picking one loads it in full if it’s small enough; a bigger one has a button for that.
 experiment-tile-spin = Turn tiles under the pointer
 experiment-tile-spin-what = Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes.
+news-db-log-limit-title = A quicker library during long imports
+news-db-log-limit-body = Hoard's database log no longer grows to gigabytes while Hoard is busy, which slowed every page down. It's emptied once it passes a size you can set in Performance.
 news-workers-free-memory-title = Leave memory for other work
 news-workers-free-memory-body = Hoard can start more jobs at once only while there’s memory to spare. In Performance, set how many it may run and how much memory must be free to start each one past the first: it does more while the computer is idle and holds back while you’re using it.
 news-cache-limit-title = A limit on Hoard's cache
@@ -3904,6 +3907,9 @@ settings-cache-limit = Cache limit
 # After the size box of the cache limit.
 settings-cache-limit-unit = at most, Unreal Editor included
 settings-cache-limit-what = The cache is everything Hoard keeps besides your library and its database: thumbnails and previews, imports being unpacked, conversions' scratch, and the programs and models it downloads, Unreal Editor included. At the limit, new work waits, and work under way stops and goes back in the queue. Work also stops when a disk Hoard writes to is nearly full.
+settings-db-log-limit = Database log
+settings-db-log-limit-unit = emptied once this big; 0 never
+settings-db-log-limit-what = Hoard writes each change to a log beside the database first and moves it in later. While jobs and pages keep reading, the log can't start over, so it grows to gigabytes and every read slows down. Past this size Hoard empties it, holding back writes for a second at most.
 # Under the cache limit. Every variable but $pct (a whole number) is a size such as "1.2 GB".
 settings-cache-limit-now = { $used } used now ({ $pct }%): Unreal Editor { $unreal }, work under way { $work }, previews { $previews }, tools and models { $tools }
 settings-cache-full = The cache is at its limit, so background work is waiting. Raise the limit, or make room.

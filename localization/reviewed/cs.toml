@@ -4622,6 +4622,10 @@ translation = "balíček { $key }"
 source = "Your current password isn't right"
 translation = "Vaše současné heslo není správné"
 
+[messages.error-db-log-limit]
+source = "Database log: at least { $min }, or 0 for never"
+translation = "Protokol databáze: nejméně { $min }, nebo 0 pro nikdy"
+
 [messages.error-derivative-not-found]
 source = "{ $kind } derivative of { $id } not found"
 translation = "odvozený soubor { $kind } assetu { $id } nebyl nalezen"
@@ -8763,6 +8767,14 @@ translation = "Limit mezipaměti Hoardu"
 source = "Close"
 translation = "Zavřít"
 
+[messages.news-db-log-limit-body]
+source = "Hoard's database log no longer grows to gigabytes while Hoard is busy, which slowed every page down. It's emptied once it passes a size you can set in Performance."
+translation = "Protokol databáze Hoardu už během práce nenarůstá na gigabajty, což zpomalovalo každou stránku. Vyprázdní se, jakmile přesáhne velikost, kterou nastavíte v části Výkon."
+
+[messages.news-db-log-limit-title]
+source = "A quicker library during long imports"
+translation = "Rychlejší knihovna při dlouhých importech"
+
 [messages.news-download-fold-body]
 source = "In an asset’s details, the download buttons now sit at the end of the list, after everything else, and fold down to their heading. This browser remembers whether you left them folded."
 translation = "V podrobnostech položky jsou tlačítka pro stažení nyní na konci seznamu, za vším ostatním, a dají se sbalit pod svůj nadpis. Tento prohlížeč si pamatuje, zda jste je nechali sbalená."
@@ -11980,6 +11992,18 @@ translation = "uchovává se nejvýše; nejdéle nepoužívané jdou první"
 [messages.settings-conversion-cache-unit-now]
 source = "kept at most, { $size } now; the least recently used go first"
 translation = "uchovává se nejvýše, teď { $size }; nejdéle nepoužívané jdou první"
+
+[messages.settings-db-log-limit]
+source = "Database log"
+translation = "Protokol databáze"
+
+[messages.settings-db-log-limit-unit]
+source = "emptied once this big; 0 never"
+translation = "vyprázdní se při této velikosti; 0 nikdy"
+
+[messages.settings-db-log-limit-what]
+source = "Hoard writes each change to a log beside the database first and moves it in later. While jobs and pages keep reading, the log can't start over, so it grows to gigabytes and every read slows down. Past this size Hoard empties it, holding back writes for a second at most."
+translation = "Hoard zapisuje každou změnu nejprve do protokolu vedle databáze a později ji přesune dovnitř. Dokud úlohy a stránky stále čtou, protokol nemůže začít znovu, takže naroste na gigabajty a každé čtení se zpomalí. Nad touto velikostí ho Hoard vyprázdní a zápisy pozdrží nejvýše na sekundu."
 
 [messages.settings-default-auto]
 source = "automatic"

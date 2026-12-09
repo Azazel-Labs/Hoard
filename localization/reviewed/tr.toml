@@ -4449,6 +4449,10 @@ translation = "paket { $key }"
 source = "Your current password isn't right"
 translation = "Geçerli parolanız doğru değil"
 
+[messages.error-db-log-limit]
+source = "Database log: at least { $min }, or 0 for never"
+translation = "Veritabanı günlüğü: en az { $min } ya da hiçbir zaman için 0"
+
 [messages.error-derivative-not-found]
 source = "{ $kind } derivative of { $id } not found"
 translation = "{ $id } için { $kind } türevi bulunamadı"
@@ -8463,6 +8467,14 @@ translation = "Hoard önbelleği için bir sınır"
 source = "Close"
 translation = "Kapat"
 
+[messages.news-db-log-limit-body]
+source = "Hoard's database log no longer grows to gigabytes while Hoard is busy, which slowed every page down. It's emptied once it passes a size you can set in Performance."
+translation = "Hoard’un veritabanı günlüğü, Hoard meşgulken artık gigabaytlara büyümüyor; bu, her sayfayı yavaşlatıyordu. Performans’ta ayarlayabileceğiniz bir boyutu aşınca boşaltılır."
+
+[messages.news-db-log-limit-title]
+source = "A quicker library during long imports"
+translation = "Uzun içe aktarmalarda daha hızlı bir kitaplık"
+
 [messages.news-download-fold-body]
 source = "In an asset’s details, the download buttons now sit at the end of the list, after everything else, and fold down to their heading. This browser remembers whether you left them folded."
 translation = "Bir varlığın ayrıntılarında indirme düğmeleri artık her şeyden sonra, listenin sonunda yer alıyor ve başlıklarına kadar katlanabiliyor. Bu tarayıcı onları katlı bırakıp bırakmadığınızı hatırlar."
@@ -11564,6 +11576,18 @@ translation = "en fazla bu kadar saklanır; en uzun süredir kullanılmayanlar �
 [messages.settings-conversion-cache-unit-now]
 source = "kept at most, { $size } now; the least recently used go first"
 translation = "en fazla bu kadar saklanır, şu anda { $size }; en uzun süredir kullanılmayanlar önce gider"
+
+[messages.settings-db-log-limit]
+source = "Database log"
+translation = "Veritabanı günlüğü"
+
+[messages.settings-db-log-limit-unit]
+source = "emptied once this big; 0 never"
+translation = "bu boyuta ulaşınca boşaltılır; 0 hiçbir zaman"
+
+[messages.settings-db-log-limit-what]
+source = "Hoard writes each change to a log beside the database first and moves it in later. While jobs and pages keep reading, the log can't start over, so it grows to gigabytes and every read slows down. Past this size Hoard empties it, holding back writes for a second at most."
+translation = "Hoard her değişikliği önce veritabanının yanındaki bir günlüğe yazar ve sonra içeri taşır. İşler ve sayfalar sürekli okurken günlük baştan başlayamaz; bu yüzden gigabaytlara büyür ve her okuma yavaşlar. Bu boyutu aşınca Hoard onu boşaltır ve yazmaları en fazla bir saniye bekletir."
 
 [messages.settings-default-auto]
 source = "automatic"

@@ -4412,6 +4412,10 @@ translation = "素材包 { $key }"
 source = "Your current password isn't right"
 translation = "你目前的密碼不正確"
 
+[messages.error-db-log-limit]
+source = "Database log: at least { $min }, or 0 for never"
+translation = "資料庫日誌：至少 { $min }，或 0 表示永不"
+
 [messages.error-derivative-not-found]
 source = "{ $kind } derivative of { $id } not found"
 translation = "找不到 { $id } 的 { $kind } 衍生檔案"
@@ -8424,6 +8428,14 @@ translation = "Hoard 快取的上限"
 source = "Close"
 translation = "關閉"
 
+[messages.news-db-log-limit-body]
+source = "Hoard's database log no longer grows to gigabytes while Hoard is busy, which slowed every page down. It's emptied once it passes a size you can set in Performance."
+translation = "Hoard 忙碌時，其資料庫日誌不再增長到數 GB 而拖慢每個頁面。超過你在「效能」中設定的大小時就會清空。"
+
+[messages.news-db-log-limit-title]
+source = "A quicker library during long imports"
+translation = "長時間匯入時資料庫更快"
+
 [messages.news-download-fold-body]
 source = "In an asset’s details, the download buttons now sit at the end of the list, after everything else, and fold down to their heading. This browser remembers whether you left them folded."
 translation = "在資源詳細資料中，下載按鈕現在位於清單末尾、所有其他內容之後，並可摺疊到只剩標題。此瀏覽器會記住你是否讓它保持摺疊。"
@@ -11493,6 +11505,18 @@ translation = "最多保留的量；最久未使用的會先刪除"
 [messages.settings-conversion-cache-unit-now]
 source = "kept at most, { $size } now; the least recently used go first"
 translation = "最多保留的量，目前為 { $size }；最久未使用的會先刪除"
+
+[messages.settings-db-log-limit]
+source = "Database log"
+translation = "資料庫日誌"
+
+[messages.settings-db-log-limit-unit]
+source = "emptied once this big; 0 never"
+translation = "達到此大小時清空；0 表示永不"
+
+[messages.settings-db-log-limit-what]
+source = "Hoard writes each change to a log beside the database first and moves it in later. While jobs and pages keep reading, the log can't start over, so it grows to gigabytes and every read slows down. Past this size Hoard empties it, holding back writes for a second at most."
+translation = "Hoard 會先把每項變更寫入資料庫旁的日誌，之後再移入資料庫。工作和頁面不斷讀取時，日誌無法從頭開始，於是會增長到數 GB，每次讀取都會變慢。超過此大小時，Hoard 會將其清空，最多暫停寫入一秒。"
 
 [messages.settings-default-auto]
 source = "automatic"

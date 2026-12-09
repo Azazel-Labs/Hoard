@@ -4409,6 +4409,10 @@ translation = "资源包 { $key }"
 source = "Your current password isn't right"
 translation = "当前密码不正确"
 
+[messages.error-db-log-limit]
+source = "Database log: at least { $min }, or 0 for never"
+translation = "数据库日志：至少 { $min }，或 0 表示从不"
+
 [messages.error-derivative-not-found]
 source = "{ $kind } derivative of { $id } not found"
 translation = "未找到 { $id } 的 { $kind } 派生文件"
@@ -8432,6 +8436,14 @@ translation = "Hoard 缓存的上限"
 source = "Close"
 translation = "关闭"
 
+[messages.news-db-log-limit-body]
+source = "Hoard's database log no longer grows to gigabytes while Hoard is busy, which slowed every page down. It's emptied once it passes a size you can set in Performance."
+translation = "Hoard 忙碌时，其数据库日志不再增长到数 GB，从而拖慢每个页面。超过你在“性能”中设置的大小时就会清空。"
+
+[messages.news-db-log-limit-title]
+source = "A quicker library during long imports"
+translation = "长时间导入时资料库更快"
+
 [messages.news-download-fold-body]
 source = "In an asset’s details, the download buttons now sit at the end of the list, after everything else, and fold down to their heading. This browser remembers whether you left them folded."
 translation = "在资源详情中，下载按钮现在位于列表末尾、所有其他内容之后，并可折叠到只剩标题。此浏览器会记住你是否将其保持折叠。"
@@ -11501,6 +11513,18 @@ translation = "最多保留；最久未使用的先删除"
 [messages.settings-conversion-cache-unit-now]
 source = "kept at most, { $size } now; the least recently used go first"
 translation = "最多保留，目前为 { $size }；最久未使用的先删除"
+
+[messages.settings-db-log-limit]
+source = "Database log"
+translation = "数据库日志"
+
+[messages.settings-db-log-limit-unit]
+source = "emptied once this big; 0 never"
+translation = "达到此大小时清空；0 表示从不"
+
+[messages.settings-db-log-limit-what]
+source = "Hoard writes each change to a log beside the database first and moves it in later. While jobs and pages keep reading, the log can't start over, so it grows to gigabytes and every read slows down. Past this size Hoard empties it, holding back writes for a second at most."
+translation = "Hoard 会先把每项更改写入数据库旁的日志，之后再移入数据库。任务和页面不断读取时，日志无法从头开始，于是会增长到数 GB，每次读取都会变慢。超过此大小时，Hoard 会将其清空，最多暂停写入一秒。"
 
 [messages.settings-default-auto]
 source = "automatic"

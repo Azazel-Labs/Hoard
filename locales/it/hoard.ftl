@@ -263,6 +263,7 @@ error-soundfont-bad = { $name } non è un SoundFont con cui il MIDI possa suonar
 error-workers = Processi in background: da 1 a { $max }
 error-unreal-workers = Conversioni Unreal simultanee: da 1 a { $max }
 error-workers-free-memory = Memoria libera per ogni attività in più: al massimo { $max }%
+error-db-log-limit = Registro del database: almeno { $min }, o 0 per mai
 # Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
 error-resume-low-disk = Sono liberi solo { $free }. Libera almeno { $need } di spazio, poi riprendi.
 error-resume-cache-full = La cache di Hoard è ancora al suo limite: { $used } su { $limit }. Alza il limite in Impostazioni → Prestazioni, o fai spazio, poi riprendi.
@@ -3017,6 +3018,8 @@ experiment-far-copies = Copie lontane nell’esploratore di mesh
 experiment-far-copies-what = I modelli dettagliati arrivano come copie più semplici che il server crea al volo, così una parte maggiore di una ricerca appare prima. Un modello selezionato si carica per intero se è abbastanza piccolo; uno più grande ha un pulsante apposito.
 experiment-tile-spin = Ruotare i riquadri sotto il puntatore
 experiment-tile-spin-what = Lascia il puntatore per un attimo sul riquadro di un modello o materiale, poi spostalo: il modello o la sfera ruota insieme.
+news-db-log-limit-title = Una libreria più veloce durante le importazioni lunghe
+news-db-log-limit-body = Il registro del database di Hoard non cresce più fino a gigabyte mentre Hoard è al lavoro, cosa che rallentava ogni pagina. Viene svuotato quando supera una dimensione che puoi impostare in Prestazioni.
 news-workers-free-memory-title = Lascia memoria per altro lavoro
 news-workers-free-memory-body = Hoard può avviare più attività insieme solo finché avanza memoria. In Prestazioni, imposta quante può eseguirne e quanta memoria deve essere libera per avviare ogni attività dopo la prima: fa di più quando il computer è inattivo e si trattiene mentre lo usi.
 news-cache-limit-title = Un limite per la cache di Hoard
@@ -3478,6 +3481,9 @@ settings-conversion-cache-unit = conservati al massimo; i meno usati di recente 
 settings-cache-limit = Limite della cache
 settings-cache-limit-unit = al massimo, Unreal Editor compreso
 settings-cache-limit-what = La cache è tutto ciò che Hoard conserva oltre alla tua libreria e al suo database: miniature e anteprime, importazioni in fase di estrazione, lo spazio di lavoro delle conversioni, e i programmi e i modelli che scarica, Unreal Editor compreso. Al limite, il nuovo lavoro aspetta, e quello in corso si ferma e torna in coda. Il lavoro si ferma anche quando un disco su cui Hoard scrive è quasi pieno.
+settings-db-log-limit = Registro del database
+settings-db-log-limit-unit = svuotato a questa dimensione; 0 mai
+settings-db-log-limit-what = Hoard scrive ogni modifica prima in un registro accanto al database e poi la trasferisce. Finché attività e pagine continuano a leggere, il registro non può ripartire da capo, quindi cresce fino a gigabyte e ogni lettura rallenta. Oltre questa dimensione Hoard lo svuota, trattenendo le scritture al massimo per un secondo.
 settings-cache-limit-now = { $used } usati ora ({ $pct }%): Unreal Editor { $unreal }, lavoro in corso { $work }, anteprime { $previews }, strumenti e modelli { $tools }
 settings-cache-full = La cache è al suo limite, quindi il lavoro in background aspetta. Alza il limite, o fai spazio.
 

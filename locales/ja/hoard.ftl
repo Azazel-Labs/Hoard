@@ -263,6 +263,7 @@ error-soundfont-bad = { $name } は MIDI の再生に使える SoundFont では�
 error-workers = バックグラウンドワーカー: 1～{ $max }
 error-unreal-workers = Unreal の同時変換数: 1～{ $max }
 error-workers-free-memory = 追加のジョブごとに空けておくメモリ: 最大 { $max }%
+error-db-log-limit = データベースのログ: { $min } 以上、または 0 で空にしない
 # Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
 error-resume-low-disk = 空き容量は { $free } しかありません。{ $need } 以上空けてから再開してください。
 error-resume-cache-full = Hoard のキャッシュはまだ上限に達しています: { $limit } 中 { $used }。設定 → パフォーマンス で上限を上げるか、容量を空けてから再開してください。
@@ -2748,6 +2749,8 @@ experiment-far-copies = メッシュエクスプローラーの遠景コピー
 experiment-far-copies-what = 詳細なモデルは、サーバーがその場で作る簡略なコピーとして届くので、検索結果がより多く、より早く表示されます。選んだモデルは十分に小さければ完全に読み込まれ、大きいモデルにはそのためのボタンが出ます。
 experiment-tile-spin = ポインターの下でタイルを回す
 experiment-tile-spin-what = モデルやマテリアルのタイルにポインターを少し置いてから横に動かすと、モデルや球がそれに合わせて回ります。
+news-db-log-limit-title = 長いインポート中もライブラリが速く
+news-db-log-limit-body = Hoard が忙しい間にデータベースのログがギガバイト単位まで大きくなり、すべてのページが遅くなることはなくなりました。「パフォーマンス」で設定した大きさを超えると空にします。
 news-workers-free-memory-title = ほかの作業のためにメモリを残す
 news-workers-free-memory-body = Hoard はメモリに余裕があるときだけ、複数のジョブを同時に開始できます。「パフォーマンス」で、同時に実行できる数と、2 件目以降のジョブを開始するのに必要な空きメモリを設定します。コンピューターが空いているときは多くこなし、使っている間は控えめにします。
 news-cache-limit-title = Hoard のキャッシュに上限
@@ -3189,6 +3192,9 @@ settings-conversion-cache-unit = まで保持。最も長く使われていな�
 settings-cache-limit = キャッシュの上限
 settings-cache-limit-unit = まで（Unreal Editor を含む）
 settings-cache-limit-what = キャッシュとは、ライブラリとそのデータベース以外に Hoard が保存するすべてです。サムネイルとプレビュー、展開中のインポート、変換の作業領域、そしてダウンロードしたプログラムとモデル（Unreal Editor を含む）が含まれます。上限に達すると、新しい処理は待機し、実行中の処理は止まってキューに戻ります。Hoard が書き込むディスクの空きがほとんどなくなった場合も処理は止まります。
+settings-db-log-limit = データベースのログ
+settings-db-log-limit-unit = この大きさになったら空にする。0 で空にしない
+settings-db-log-limit-what = Hoard は変更をまずデータベースの横にあるログに書き、あとでデータベースに移します。ジョブやページが読み続けている間はログを最初から使い直せないため、ギガバイト単位まで大きくなり、すべての読み取りが遅くなります。この大きさを超えると Hoard はログを空にします。書き込みを止めるのは長くても 1 秒です。
 settings-cache-limit-now = 現在 { $used } 使用中（{ $pct }%）: Unreal Editor { $unreal }、実行中の処理 { $work }、プレビュー { $previews }、ツールとモデル { $tools }
 settings-cache-full = キャッシュが上限に達しているため、バックグラウンドの処理は待機しています。上限を上げるか、容量を空けてください。
 

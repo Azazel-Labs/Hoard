@@ -263,6 +263,7 @@ error-soundfont-bad = { $name } is nie ’n SoundFont waarmee MIDI kan speel nie
 error-workers = Agtergrondwerkers: tussen 1 en { $max }
 error-unreal-workers = Unreal-omskakelings gelyktydig: tussen 1 en { $max }
 error-workers-free-memory = Vrye geheue vir elke verdere taak: hoogstens { $max }%
+error-db-log-limit = Databasislog: minstens { $min }, of 0 vir nooit
 # Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
 error-resume-low-disk = Net { $free } is vry. Maak minstens { $need } plek, en hervat dan.
 error-resume-cache-full = Hoard se kas is steeds by sy limiet: { $used } van { $limit }. Verhoog die limiet in Instellings → Werkverrigting, of maak plek, en hervat dan.
@@ -3003,6 +3004,8 @@ experiment-far-copies = Ver kopieë in die maasverkenner
 experiment-far-copies-what = Gedetailleerde modelle kom as eenvoudiger kopieë wat die bediener dadelik maak, sodat meer van ’n soektog gouer wys. As jy een kies, laai dit volledig as dit klein genoeg is; ’n groter een het ’n knoppie daarvoor.
 experiment-tile-spin = Draai teëls onder die wyser
 experiment-tile-spin-what = Laat die wyser ’n oomblik op ’n model of materiaal se teël rus en skuif dit dan oor: die model of bol draai saam.
+news-db-log-limit-title = ’n Vinniger biblioteek tydens lang invoere
+news-db-log-limit-body = Hoard se databasislog groei nie meer tot gigagrepe terwyl Hoard besig is nie, wat elke bladsy vertraag het. Dit word leeggemaak sodra dit ’n grootte verbygaan wat jy in Werkverrigting kan stel.
 news-workers-free-memory-title = Laat geheue vir ander werk
 news-workers-free-memory-body = Hoard kan meer take gelyk begin net terwyl daar geheue oor is. Stel in Werkverrigting hoeveel dit mag laat loop en hoeveel geheue vry moet wees om elke taak ná die eerste te begin: dit doen meer terwyl die rekenaar ledig is en hou terug terwyl jy dit gebruik.
 news-cache-limit-title = 'n Limiet op Hoard se kas
@@ -3462,6 +3465,9 @@ settings-conversion-cache-unit = hoogstens gehou; die minste onlangs gebruikte g
 settings-cache-limit = Kaslimiet
 settings-cache-limit-unit = hoogstens, Unreal Editor ingesluit
 settings-cache-limit-what = Die kas is alles wat Hoard hou behalwe jou biblioteek en sy databasis: duimnaels en voorskoue, invoere wat uitgepak word, omskakelings se kladruimte, en die programme en modelle wat dit aflaai, Unreal Editor ingesluit. By die limiet wag nuwe werk, en werk wat aan die gang is, stop en gaan terug in die tou. Werk stop ook wanneer 'n skyf waarop Hoard skryf amper vol is.
+settings-db-log-limit = Databasislog
+settings-db-log-limit-unit = leeggemaak sodra dit so groot is; 0 nooit
+settings-db-log-limit-what = Hoard skryf elke verandering eers na ’n log langs die databasis en skuif dit later in. Terwyl take en bladsye aanhou lees, kan die log nie oor begin nie, dus groei dit tot gigagrepe en word elke lees stadiger. Verby hierdie grootte maak Hoard dit leeg en hou skryfwerk hoogstens ’n sekonde terug.
 settings-cache-limit-now = { $used } nou gebruik ({ $pct }%): Unreal Editor { $unreal }, werk aan die gang { $work }, voorskoue { $previews }, gereedskap en modelle { $tools }
 settings-cache-full = Die kas is by sy limiet, so agtergrondwerk wag. Verhoog die limiet, of maak plek.
 

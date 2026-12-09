@@ -22,6 +22,13 @@ pub(crate) const DEFAULT_UNREAL_WORKERS: usize = 1;
 /// The most memory, in percent, Settings can ask to keep free before a further job starts.
 pub(crate) const MAX_WORKERS_FREE_MEMORY: u8 = 90;
 
+/// How big the database's write-ahead log may grow, in MiB, before it's emptied (see [`crate::db::empty_log`]). Under a
+/// steady import it grew about 130 MB a minute; at this size it's emptied every couple of minutes, holding writes a
+/// second at most each time, while reads still look through a log small enough not to slow them.
+pub(crate) const DEFAULT_DB_LOG_LIMIT_MB: u64 = 256;
+/// The smallest that limit can be: the log is cut back to 64 MB on its own whenever it's reused.
+pub(crate) const MIN_DB_LOG_LIMIT_MB: u64 = 64;
+
 /// How much space converted downloads (a texture as PNG, a model as FBX) may take before the least recently used go.
 pub(crate) const DEFAULT_CONVERSION_CACHE_MB: u64 = 10 << 10;
 
@@ -165,6 +172,9 @@ pub(crate) struct Saved {
     /// for other work; 0 starts as many as [`Self::workers`] allows, whatever is free.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub(crate) workers_free_memory: Option<u8>,
+    /// Empty the database's write-ahead log once it's this many MiB; 0 never does.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub(crate) db_log_limit_mb: Option<u64>,
     /// Let people who aren't signed in look around (search, preview, download). Changes still need an account.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub(crate) guest_browsing: Option<bool>,
@@ -292,6 +302,8 @@ pub(crate) struct Effective {
     pub(crate) unreal_workers: usize,
     /// Percent of memory free that each job past the first needs to start; 0 for none.
     pub(crate) workers_free_memory: u8,
+    /// MiB of write-ahead log that has it emptied; 0 for never.
+    pub(crate) db_log_limit_mb: u64,
     pub(crate) guest_browsing: bool,
     pub(crate) store_lookup: bool,
     pub(crate) clip: bool,
@@ -388,6 +400,7 @@ impl Saved {
             workers: self.workers.unwrap_or(cfg.workers).clamp(1, MAX_WORKERS),
             unreal_workers: self.unreal_workers.unwrap_or(DEFAULT_UNREAL_WORKERS).clamp(1, MAX_WORKERS),
             workers_free_memory: self.workers_free_memory.unwrap_or(0).min(MAX_WORKERS_FREE_MEMORY),
+            db_log_limit_mb: self.db_log_limit_mb.unwrap_or(DEFAULT_DB_LOG_LIMIT_MB),
             guest_browsing: self.guest_browsing.unwrap_or(false),
             store_lookup: self.store_lookup.unwrap_or(true),
             clip: self.clip.unwrap_or(false),
@@ -498,6 +511,9 @@ impl Saved {
         }
         if self.workers_free_memory.is_some_and(|n| n > MAX_WORKERS_FREE_MEMORY) {
             return Err(tr!("error-workers-free-memory", max = usize::from(MAX_WORKERS_FREE_MEMORY)));
+        }
+        if self.db_log_limit_mb.is_some_and(|n| n != 0 && n < MIN_DB_LOG_LIMIT_MB) {
+            return Err(tr!("error-db-log-limit", min = crate::maintenance::human_bytes(MIN_DB_LOG_LIMIT_MB << 20)));
         }
         if self.llm_batch.is_some_and(|n| !(1..=200).contains(&n)) {
             return Err(tr!("error-ai-batch"));
@@ -750,6 +766,7 @@ mod tests {
         };
         assert!(msg(json!({ "workers": 0 })).contains("workers"));
         assert!(msg(json!({ "workers_free_memory": 91 })).contains("90"));
+        assert!(msg(json!({ "db_log_limit_mb": 10 })).contains("64"));
         assert!(msg(json!({ "workers": 99 })).contains("workers"));
         assert!(msg(json!({ "max_expand_mb": 0 })).contains("zero"));
         assert!(msg(json!({ "public_url": "hoard.example" })).contains("http"));

@@ -263,6 +263,7 @@ error-soundfont-bad = { $name } er ikke en SoundFont, MIDI kan spille med: { $re
 error-workers = Baggrundsarbejdere: mellem 1 og { $max }
 error-unreal-workers = Unreal-konverteringer ad gangen: mellem 1 og { $max }
 error-workers-free-memory = Ledig hukommelse til hvert ekstra job: højst { $max } %
+error-db-log-limit = Databaselog: mindst { $min }, eller 0 for aldrig
 # Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
 error-resume-low-disk = Der er kun { $free } ledigt. Frigør mindst { $need } plads, og genoptag så.
 error-resume-cache-full = Hoards cache er stadig ved sin grænse: { $used } af { $limit }. Hæv grænsen under Indstillinger → Ydeevne, eller skaf plads, og genoptag så.
@@ -3005,6 +3006,8 @@ experiment-far-copies = Fjernkopier i mesh-udforskeren
 experiment-far-copies-what = Detaljerede modeller kommer som enklere kopier, serveren laver i farten, så mere af en søgning vises hurtigere. Vælger du en, indlæses den helt, hvis den er lille nok; en større har en knap til det.
 experiment-tile-spin = Drej fliser under markøren
 experiment-tile-spin-what = Hold markøren et øjeblik på en models eller et materiales flise, og før den så hen over: modellen eller kuglen drejer med.
+news-db-log-limit-title = Et hurtigere bibliotek under lange importer
+news-db-log-limit-body = Hoards databaselog vokser ikke længere til gigabyte, mens Hoard arbejder, hvilket gjorde alle sider langsommere. Den tømmes, når den passerer en størrelse, du kan angive under Ydeevne.
 news-workers-free-memory-title = Plads i hukommelsen til andet arbejde
 news-workers-free-memory-body = Hoard kan kun starte flere job ad gangen, så længe der er hukommelse til overs. Angiv under Ydeevne, hvor mange det må køre, og hvor meget hukommelse der skal være ledig for at starte hvert job efter det første: Det laver mere, mens computeren står stille, og holder igen, mens du bruger den.
 news-cache-limit-title = En grænse for Hoards cache
@@ -3464,6 +3467,9 @@ settings-conversion-cache-unit = højst beholdt; de mindst brugte ryger først
 settings-cache-limit = Cachegrænse
 settings-cache-limit-unit = højst, Unreal Editor medregnet
 settings-cache-limit-what = Cachen er alt det, Hoard gemmer ud over dit bibliotek og dets database: miniaturer og forhåndsvisninger, importer, der er ved at blive pakket ud, konverteringers kladdeplads, og de programmer og modeller, den henter, Unreal Editor medregnet. Ved grænsen venter nyt arbejde, og igangværende arbejde stopper og kommer tilbage i køen. Arbejdet stopper også, når en disk, Hoard skriver til, er næsten fuld.
+settings-db-log-limit = Databaselog
+settings-db-log-limit-unit = tømmes, når den er så stor; 0 aldrig
+settings-db-log-limit-what = Hoard skriver først hver ændring i en log ved siden af databasen og flytter den ind senere. Mens job og sider bliver ved med at læse, kan loggen ikke starte forfra, så den vokser til gigabyte, og alle læsninger bliver langsommere. Over denne størrelse tømmer Hoard den og holder skrivninger tilbage i højst et sekund.
 settings-cache-limit-now = { $used } brugt nu ({ $pct } %): Unreal Editor { $unreal }, igangværende arbejde { $work }, forhåndsvisninger { $previews }, værktøjer og modeller { $tools }
 settings-cache-full = Cachen er ved sin grænse, så baggrundsarbejdet venter. Hæv grænsen, eller skaf plads.
 

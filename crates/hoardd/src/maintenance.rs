@@ -574,6 +574,41 @@ pub(crate) fn dir_size(dir: &std::path::Path) -> u64 {
 pub(crate) fn spawn_schedules(state: &AppState) {
     tokio::spawn(schedule_backups(std::sync::Arc::clone(state)));
     tokio::spawn(schedule_upkeep(std::sync::Arc::clone(state)));
+    tokio::spawn(keep_log_small(std::sync::Arc::clone(state)));
+}
+
+/// Empties the database's write-ahead log whenever it's grown past Settings' limit (see [`db::empty_log`]).
+async fn keep_log_small(state: AppState) {
+    /// How often the log's size is looked at.
+    const EVERY: Duration = Duration::from_secs(30);
+    /// The longest writes are held waiting for reads that began before.
+    const WAIT: Duration = Duration::from_secs(1);
+    let db = state.cfg.db_path();
+    let wal = db.with_extension("db-wal");
+    loop {
+        tokio::time::sleep(EVERY).await;
+        let limit = state.settings.get().db_log_limit_mb;
+        let size = tokio::fs::metadata(&wal).await.map_or(0, |m| m.len());
+        if limit == 0 || size < limit << 20 {
+            continue;
+        }
+        let db = db.clone();
+        match tokio::task::spawn_blocking(move || db::empty_log(&db, WAIT))
+            .await
+            .map_err(anyhow::Error::from)
+            .and_then(|e| e)
+        {
+            Ok(e) if e.done => {
+                tracing::info!(size = %human_bytes(e.before), held = ?e.held, "emptied the database's log");
+            }
+            Ok(e) => tracing::info!(
+                size = %human_bytes(e.before),
+                held = ?e.held,
+                "the database's log is still being read from; emptying it again soon"
+            ),
+            Err(e) => tracing::warn!(error = %format!("{e:#}"), "could not empty the database's log"),
+        }
+    }
 }
 
 /// Tidy the database without being asked (see [`db::tidy`]): soon after the server starts, then every hour, so the

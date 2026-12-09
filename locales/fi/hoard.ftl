@@ -263,6 +263,7 @@ error-soundfont-bad = { $name } ei ole SoundFont, jolla MIDI voi soida: { $reaso
 error-workers = Taustatyöntekijät: 1–{ $max }
 error-unreal-workers = Unreal-muunnoksia kerrallaan: 1–{ $max }
 error-workers-free-memory = Vapaata muistia kutakin lisätyötä varten: enintään { $max } %
+error-db-log-limit = Tietokannan loki: vähintään { $min } tai 0, jos ei koskaan
 # Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
 error-resume-low-disk = Vapaana on vain { $free }. Vapauta vähintään { $need } tilaa ja jatka sitten.
 error-resume-cache-full = Hoardin välimuisti on yhä rajassaan: { $used } / { $limit }. Nosta rajaa kohdassa Asetukset → Suorituskyky tai vapauta tilaa ja jatka sitten.
@@ -3089,6 +3090,8 @@ experiment-far-copies = Kaukokopiot mesh-tutkijassa
 experiment-far-copies-what = Yksityiskohtaiset mallit tulevat yksinkertaisempina kopioina, jotka palvelin tekee lennossa, joten hausta näkyy enemmän nopeammin. Valittu malli latautuu kokonaan, jos se on tarpeeksi pieni; isommassa on sitä varten painike.
 experiment-tile-spin = Käännä ruutuja osoittimen alla
 experiment-tile-spin-what = Pidä osoitinta hetki mallin tai materiaalin ruudun päällä ja liikuta sitä sitten sivulle: malli tai pallo kääntyy mukana.
+news-db-log-limit-title = Nopeampi kirjasto pitkien tuontien aikana
+news-db-log-limit-body = Hoardin tietokannan loki ei enää kasva gigatavuihin Hoardin työskennellessä, mikä hidasti jokaista sivua. Se tyhjennetään, kun se ylittää koon, jonka voit asettaa kohdassa Suorituskyky.
 news-workers-free-memory-title = Jätä muistia muulle työlle
 news-workers-free-memory-body = Hoard voi käynnistää useampia töitä kerralla vain, kun muistia riittää. Aseta kohdassa Suorituskyky, montako työtä saa olla käynnissä ja kuinka paljon muistia pitää olla vapaana kunkin ensimmäisen jälkeisen työn käynnistämiseen: kun tietokone on joutilaana, Hoard tekee enemmän, ja kun käytät sitä, se hillitsee itseään.
 news-cache-limit-title = Raja Hoardin välimuistille
@@ -3550,6 +3553,9 @@ settings-conversion-cache-unit = säilytetään enintään; vähiten käytetyt p
 settings-cache-limit = Välimuistin raja
 settings-cache-limit-unit = enintään, Unreal Editor mukaan lukien
 settings-cache-limit-what = Välimuisti on kaikki, mitä Hoard säilyttää kirjastosi ja sen tietokannan lisäksi: pikkukuvat ja esikatselut, purettavana olevat tuonnit, muunnosten työtila sekä sen lataamat ohjelmat ja mallit, Unreal Editor mukaan lukien. Rajalla uusi työ odottaa, ja käynnissä oleva työ pysähtyy ja palaa jonoon. Työ pysähtyy myös, kun levy, jolle Hoard kirjoittaa, on lähes täynnä.
+settings-db-log-limit = Tietokannan loki
+settings-db-log-limit-unit = tyhjennetään tämän kokoisena; 0 ei koskaan
+settings-db-log-limit-what = Hoard kirjoittaa jokaisen muutoksen ensin tietokannan viereiseen lokiin ja siirtää sen myöhemmin sisään. Kun työt ja sivut lukevat jatkuvasti, loki ei pääse alkamaan alusta, joten se kasvaa gigatavuihin ja jokainen luku hidastuu. Tämän koon ylittyessä Hoard tyhjentää sen ja pidättää kirjoituksia enintään sekunnin.
 settings-cache-limit-now = { $used } käytössä nyt ({ $pct } %): Unreal Editor { $unreal }, käynnissä oleva työ { $work }, esikatselut { $previews }, työkalut ja mallit { $tools }
 settings-cache-full = Välimuisti on rajassaan, joten taustatyö odottaa. Nosta rajaa tai vapauta tilaa.
 

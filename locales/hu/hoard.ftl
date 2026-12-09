@@ -263,6 +263,7 @@ error-soundfont-bad = A(z) { $name } nem olyan SoundFont, amellyel a MIDI szóln
 error-workers = Háttérfolyamatok: 1 és { $max } között
 error-unreal-workers = Egyszerre futó Unreal-átalakítások: 1 és { $max } között
 error-workers-free-memory = Szabad memória minden további feladathoz: legfeljebb { $max }%
+error-db-log-limit = Adatbázisnapló: legalább { $min }, vagy 0, ha soha
 # Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
 error-resume-low-disk = Csak { $free } szabad. Szabadítson fel legalább { $need } helyet, majd folytassa.
 error-resume-cache-full = A Hoard gyorsítótára még mindig a korlátján van: { $used } / { $limit }. Emeld a korlátot itt: Beállítások → Teljesítmény, vagy szabadíts fel helyet, majd folytasd.
@@ -2826,6 +2827,8 @@ experiment-far-copies = Távoli másolatok a hálóböngészőben
 experiment-far-copies-what = A részletes modellek egyszerűbb másolatokként érkeznek, amelyeket a szerver menet közben készít, így egy keresésből több látszik hamarabb. A kiválasztott modell teljesen betöltődik, ha elég kicsi; egy nagyobbnál erre gomb van.
 experiment-tile-spin = Csempék forgatása a mutató alatt
 experiment-tile-spin-what = Hagyd a mutatót egy pillanatig egy modell vagy anyag csempéjén, majd húzd át rajta: a modell vagy a gömb vele forog.
+news-db-log-limit-title = Gyorsabb könyvtár hosszú importálás közben
+news-db-log-limit-body = A Hoard adatbázisnaplója már nem nő gigabájtosra, amíg a Hoard dolgozik, ami minden oldalt lelassított. Kiürül, amint túllép egy méretet, amelyet a Teljesítmény oldalon állíthat be.
 news-workers-free-memory-title = Memória más munkára
 news-workers-free-memory-body = A Hoard csak addig indít több feladatot egyszerre, amíg marad memória. A Teljesítmény oldalon állítsa be, hány futhat, és mennyi memóriának kell szabadnak lennie minden első utáni feladat indításához: amikor a gép tétlen, többet végez, használat közben pedig visszafogja magát.
 news-cache-limit-title = Korlát a Hoard gyorsítótárára
@@ -3281,6 +3284,9 @@ settings-conversion-cache-unit = legfeljebb ennyi marad meg; a legrégebben hasz
 settings-cache-limit = Gyorsítótár-korlát
 settings-cache-limit-unit = legfeljebb, az Unreal Editorral együtt
 settings-cache-limit-what = A gyorsítótár minden, amit a Hoard a könyvtáradon és annak adatbázisán kívül tárol: bélyegképek és előnézetek, kicsomagolás alatt álló importok, az átalakítások munkaterülete, valamint a letöltött programok és modellek, az Unreal Editorral együtt. A korlátnál az új munka vár, a folyamatban lévő pedig leáll, és visszakerül a sorba. A munka akkor is leáll, ha egy lemez, amelyre a Hoard ír, majdnem megtelt.
+settings-db-log-limit = Adatbázisnapló
+settings-db-log-limit-unit = ekkora méretnél kiürül; 0: soha
+settings-db-log-limit-what = A Hoard minden változást előbb egy, az adatbázis melletti naplóba ír, és később viszi át. Amíg a feladatok és az oldalak folyamatosan olvasnak, a napló nem kezdődhet újra, így gigabájtosra nő, és minden olvasás lelassul. E méret fölött a Hoard kiüríti, és legfeljebb egy másodpercre tartja vissza az írásokat.
 settings-cache-limit-now = Most { $used } foglalt ({ $pct }%): Unreal Editor { $unreal }, folyamatban lévő munka { $work }, előnézetek { $previews }, eszközök és modellek { $tools }
 settings-cache-full = A gyorsítótár a korlátján van, ezért a háttérmunka vár. Emeld a korlátot, vagy szabadíts fel helyet.
 

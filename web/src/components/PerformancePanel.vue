@@ -310,6 +310,15 @@ const cache = computed(() => {
       <p class="what">{{ cache.now }}</p>
       <p v-if="cache.full" class="hint" role="status">{{ t('settings-cache-full') }}</p>
     </div>
+    <div class="llm opts db-log">
+      <label for="opt-db-log">{{ t('settings-db-log-limit') }}<NewPip id="db-log-limit" /></label>
+      <div class="key">
+        <SizeInput id="opt-db-log" v-model="opts.db_log_limit_mb" class="num" :disabled="busy" @update:model-value="saveOpt('db_log_limit_mb')" />
+        <span class="unit">{{ t('settings-db-log-limit-unit') }}</span>
+        <ResetButton v-if="changed('db_log_limit_mb')" :to="formatMiB(s.options.db_log_limit_mb.default)" :disabled="busy" @reset="resetOpt('db_log_limit_mb')" />
+      </div>
+    </div>
+    <p class="what">{{ t('settings-db-log-limit-what') }}</p>
   </section>
 </template>
 
@@ -321,6 +330,7 @@ const cache = computed(() => {
 .llm .key select.field { flex: none; width: auto; }
 /* How full Hoard's cache is against its limit. */
 .cache { margin-top: 0.4rem; }
+.db-log { margin-top: 0.9rem; }
 .meter { height: 0.4rem; border-radius: 999px; background: var(--raised); border: 1px solid var(--line); overflow: hidden; }
 .meter > span { display: block; height: 100%; background: var(--accent); }
 .meter[data-full] > span { background: var(--danger); }

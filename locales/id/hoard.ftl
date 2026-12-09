@@ -263,6 +263,7 @@ error-soundfont-bad = { $name } bukan SoundFont yang bisa dipakai MIDI: { $reaso
 error-workers = Pekerja latar belakang: antara 1 dan { $max }
 error-unreal-workers = Konversi Unreal sekaligus: antara 1 dan { $max }
 error-workers-free-memory = Memori bebas untuk setiap tugas tambahan: paling banyak { $max }%
+error-db-log-limit = Log basis data: minimal { $min }, atau 0 untuk tidak pernah
 # Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
 error-resume-low-disk = Hanya tersisa { $free }. Kosongkan setidaknya { $need }, lalu lanjutkan.
 error-resume-cache-full = Cache Hoard masih di batasnya: { $used } dari { $limit }. Naikkan batasnya di Pengaturan → Performa, atau kosongkan ruang, lalu lanjutkan.
@@ -2780,6 +2781,8 @@ experiment-far-copies = Salinan jauh di penjelajah mesh
 experiment-far-copies-what = Model yang detail datang sebagai salinan lebih sederhana yang dibuat server saat itu juga, agar lebih banyak hasil pencarian tampil lebih cepat. Model yang dipilih dimuat penuh jika cukup kecil; yang lebih besar punya tombol untuk itu.
 experiment-tile-spin = Putar ubin di bawah penunjuk
 experiment-tile-spin-what = Diamkan penunjuk sebentar di ubin model atau material, lalu gerakkan melintang: model atau bolanya berputar mengikutinya.
+news-db-log-limit-title = Pustaka yang lebih cepat saat impor panjang
+news-db-log-limit-body = Log basis data Hoard tidak lagi membengkak hingga gigabita saat Hoard sibuk, yang membuat setiap halaman lambat. Log dikosongkan begitu melewati ukuran yang dapat Anda atur di Kinerja.
 news-workers-free-memory-title = Sisakan memori untuk pekerjaan lain
 news-workers-free-memory-body = Hoard bisa memulai lebih banyak tugas sekaligus hanya selama masih ada memori tersisa. Di Kinerja, atur berapa banyak yang boleh berjalan dan berapa memori yang harus bebas untuk memulai setiap tugas setelah yang pertama: Hoard bekerja lebih banyak saat komputer menganggur dan menahan diri saat Anda memakainya.
 news-cache-limit-title = Batas untuk cache Hoard
@@ -3221,6 +3224,9 @@ settings-conversion-cache-unit = disimpan paling banyak; yang paling lama tidak 
 settings-cache-limit = Batas cache
 settings-cache-limit-unit = paling banyak, termasuk Unreal Editor
 settings-cache-limit-what = Cache adalah semua yang disimpan Hoard selain pustaka Anda dan basis datanya: thumbnail dan pratinjau, impor yang sedang dibongkar, ruang kerja konversi, serta program dan model yang diunduhnya, termasuk Unreal Editor. Di batas itu, pekerjaan baru menunggu, dan pekerjaan yang sedang berjalan berhenti lalu kembali ke antrean. Pekerjaan juga berhenti saat disk yang ditulisi Hoard hampir penuh.
+settings-db-log-limit = Log basis data
+settings-db-log-limit-unit = dikosongkan saat sebesar ini; 0 tidak pernah
+settings-db-log-limit-what = Hoard menulis setiap perubahan lebih dulu ke log di samping basis data, lalu memindahkannya ke dalam. Selama tugas dan halaman terus membaca, log tidak bisa mulai dari awal, jadi membengkak hingga gigabita dan setiap pembacaan melambat. Di atas ukuran ini Hoard mengosongkannya, menahan penulisan paling lama satu detik.
 settings-cache-limit-now = { $used } terpakai sekarang ({ $pct }%): Unreal Editor { $unreal }, pekerjaan berjalan { $work }, pratinjau { $previews }, alat dan model { $tools }
 settings-cache-full = Cache sudah di batasnya, jadi pekerjaan latar belakang menunggu. Naikkan batasnya, atau kosongkan ruang.
 

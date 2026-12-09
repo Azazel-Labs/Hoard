@@ -263,6 +263,7 @@ error-soundfont-bad = { $name } không phải SoundFont mà MIDI có thể dùng
 error-workers = Tiến trình nền: từ 1 đến { $max }
 error-unreal-workers = Số lượt chuyển đổi Unreal cùng lúc: từ 1 đến { $max }
 error-workers-free-memory = Bộ nhớ trống cho mỗi tác vụ thêm: tối đa { $max }%
+error-db-log-limit = Nhật ký cơ sở dữ liệu: ít nhất { $min }, hoặc 0 để không bao giờ
 # Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
 error-resume-low-disk = Chỉ còn trống { $free }. Hãy giải phóng ít nhất { $need } rồi tiếp tục.
 error-resume-cache-full = Bộ nhớ đệm của Hoard vẫn đang ở mức giới hạn: { $used } trên { $limit }. Hãy tăng giới hạn trong Cài đặt → Hiệu năng, hoặc dọn chỗ, rồi tiếp tục.
@@ -2748,6 +2749,8 @@ experiment-far-copies = Bản sao xa trong trình khám phá lưới
 experiment-far-copies-what = Mô hình chi tiết đến dưới dạng bản sao đơn giản hơn do máy chủ tạo ngay lúc đó, nên nhiều kết quả tìm kiếm hiện ra sớm hơn. Mô hình được chọn sẽ tải đầy đủ nếu đủ nhỏ; mô hình lớn hơn có nút để làm việc đó.
 experiment-tile-spin = Xoay ô dưới con trỏ
 experiment-tile-spin-what = Đặt con trỏ lên ô của một mô hình hoặc chất liệu một lúc rồi kéo ngang: mô hình hoặc quả cầu sẽ xoay theo.
+news-db-log-limit-title = Thư viện nhanh hơn khi nhập lâu
+news-db-log-limit-body = Nhật ký cơ sở dữ liệu của Hoard không còn phình lên hàng gigabyte khi Hoard bận, điều từng làm mọi trang chậm đi. Nó được dọn khi vượt kích thước bạn đặt trong Hiệu năng.
 news-workers-free-memory-title = Chừa bộ nhớ cho việc khác
 news-workers-free-memory-body = Hoard chỉ có thể bắt đầu nhiều tác vụ cùng lúc khi còn dư bộ nhớ. Trong Hiệu năng, đặt số tác vụ được chạy và lượng bộ nhớ phải trống để bắt đầu mỗi tác vụ sau tác vụ đầu tiên: Hoard làm nhiều hơn khi máy rảnh và chậm lại khi bạn đang dùng.
 news-cache-limit-title = Giới hạn cho bộ nhớ đệm của Hoard
@@ -3189,6 +3192,9 @@ settings-conversion-cache-unit = giữ tối đa; thứ ít được dùng gần
 settings-cache-limit = Giới hạn bộ nhớ đệm
 settings-cache-limit-unit = tối đa, kể cả Unreal Editor
 settings-cache-limit-what = Bộ nhớ đệm là mọi thứ Hoard lưu ngoài thư viện của bạn và cơ sở dữ liệu của nó: ảnh thu nhỏ và bản xem trước, các lần nhập đang được giải nén, vùng làm việc của các lần chuyển đổi, cùng các chương trình và mô hình nó tải về, kể cả Unreal Editor. Khi chạm giới hạn, việc mới phải chờ, còn việc đang chạy sẽ dừng và quay lại hàng đợi. Việc cũng dừng khi một ổ đĩa mà Hoard ghi vào gần đầy.
+settings-db-log-limit = Nhật ký cơ sở dữ liệu
+settings-db-log-limit-unit = được dọn khi lớn đến mức này; 0 là không bao giờ
+settings-db-log-limit-what = Hoard ghi mỗi thay đổi trước vào một nhật ký bên cạnh cơ sở dữ liệu rồi chuyển vào sau. Khi các tác vụ và trang liên tục đọc, nhật ký không thể bắt đầu lại nên phình lên hàng gigabyte và mọi lần đọc đều chậm đi. Vượt quá kích thước này, Hoard dọn nó, giữ việc ghi lại tối đa một giây.
 settings-cache-limit-now = Hiện dùng { $used } ({ $pct }%): Unreal Editor { $unreal }, việc đang chạy { $work }, bản xem trước { $previews }, công cụ và mô hình { $tools }
 settings-cache-full = Bộ nhớ đệm đang ở mức giới hạn, nên việc chạy nền đang chờ. Hãy tăng giới hạn, hoặc dọn chỗ.
 

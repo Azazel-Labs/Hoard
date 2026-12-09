@@ -4552,6 +4552,10 @@ translation = "paquet { $key }"
 source = "Your current password isn't right"
 translation = "La contrasenya actual no és correcta"
 
+[messages.error-db-log-limit]
+source = "Database log: at least { $min }, or 0 for never"
+translation = "Registre de la base de dades: com a mínim { $min }, o 0 per a mai"
+
 [messages.error-derivative-not-found]
 source = "{ $kind } derivative of { $id } not found"
 translation = "no s'ha trobat el derivat { $kind } de { $id }"
@@ -8628,6 +8632,14 @@ translation = "Un límit per a la memòria cau de Hoard"
 source = "Close"
 translation = "Tanca"
 
+[messages.news-db-log-limit-body]
+source = "Hoard's database log no longer grows to gigabytes while Hoard is busy, which slowed every page down. It's emptied once it passes a size you can set in Performance."
+translation = "El registre de la base de dades de Hoard ja no creix fins a gigabytes mentre Hoard treballa, cosa que alentia totes les pàgines. Es buida quan supera una mida que pots indicar a Rendiment."
+
+[messages.news-db-log-limit-title]
+source = "A quicker library during long imports"
+translation = "Una biblioteca més àgil durant les importacions llargues"
+
 [messages.news-download-fold-body]
 source = "In an asset’s details, the download buttons now sit at the end of the list, after everything else, and fold down to their heading. This browser remembers whether you left them folded."
 translation = "Als detalls d’un recurs, els botons de baixada ara són al final de la llista, després de tot, i es pleguen fins al seu títol. Aquest navegador recorda si els vas deixar plegats."
@@ -11769,6 +11781,18 @@ translation = "com a màxim; primer se'n van les que fa més temps que no es fan
 [messages.settings-conversion-cache-unit-now]
 source = "kept at most, { $size } now; the least recently used go first"
 translation = "com a màxim, ara { $size }; primer se'n van les que fa més temps que no es fan servir"
+
+[messages.settings-db-log-limit]
+source = "Database log"
+translation = "Registre de la base de dades"
+
+[messages.settings-db-log-limit-unit]
+source = "emptied once this big; 0 never"
+translation = "es buida quan arriba a aquesta mida; 0 mai"
+
+[messages.settings-db-log-limit-what]
+source = "Hoard writes each change to a log beside the database first and moves it in later. While jobs and pages keep reading, the log can't start over, so it grows to gigabytes and every read slows down. Past this size Hoard empties it, holding back writes for a second at most."
+translation = "Hoard escriu cada canvi primer en un registre al costat de la base de dades i després l’hi incorpora. Mentre les tasques i les pàgines no paren de llegir, el registre no pot tornar a començar, així que creix fins a gigabytes i totes les lectures s’alenteixen. Passada aquesta mida, Hoard el buida i atura les escriptures com a màxim un segon."
 
 [messages.settings-default-auto]
 source = "automatic"

@@ -4475,6 +4475,10 @@ translation = "csomag: { $key }"
 source = "Your current password isn't right"
 translation = "A jelenlegi jelszava nem helyes"
 
+[messages.error-db-log-limit]
+source = "Database log: at least { $min }, or 0 for never"
+translation = "Adatbázisnapló: legalább { $min }, vagy 0, ha soha"
+
 [messages.error-derivative-not-found]
 source = "{ $kind } derivative of { $id } not found"
 translation = "nem található származtatott fájl ({ $kind }) ehhez: { $id }"
@@ -8489,6 +8493,14 @@ translation = "Korlát a Hoard gyorsítótárára"
 source = "Close"
 translation = "Bezárás"
 
+[messages.news-db-log-limit-body]
+source = "Hoard's database log no longer grows to gigabytes while Hoard is busy, which slowed every page down. It's emptied once it passes a size you can set in Performance."
+translation = "A Hoard adatbázisnaplója már nem nő gigabájtosra, amíg a Hoard dolgozik, ami minden oldalt lelassított. Kiürül, amint túllép egy méretet, amelyet a Teljesítmény oldalon állíthat be."
+
+[messages.news-db-log-limit-title]
+source = "A quicker library during long imports"
+translation = "Gyorsabb könyvtár hosszú importálás közben"
+
 [messages.news-download-fold-body]
 source = "In an asset’s details, the download buttons now sit at the end of the list, after everything else, and fold down to their heading. This browser remembers whether you left them folded."
 translation = "Egy elem részleteiben a letöltőgombok mostantól a lista végén vannak, minden más után, és a címsorukig összecsukhatók. Ez a böngésző megjegyzi, hogy összecsukva hagytad-e őket."
@@ -11590,6 +11602,18 @@ translation = "legfeljebb ennyi marad meg; a legrégebben használtak törlődne
 [messages.settings-conversion-cache-unit-now]
 source = "kept at most, { $size } now; the least recently used go first"
 translation = "legfeljebb ennyi marad meg, jelenleg { $size }; a legrégebben használtak törlődnek először"
+
+[messages.settings-db-log-limit]
+source = "Database log"
+translation = "Adatbázisnapló"
+
+[messages.settings-db-log-limit-unit]
+source = "emptied once this big; 0 never"
+translation = "ekkora méretnél kiürül; 0: soha"
+
+[messages.settings-db-log-limit-what]
+source = "Hoard writes each change to a log beside the database first and moves it in later. While jobs and pages keep reading, the log can't start over, so it grows to gigabytes and every read slows down. Past this size Hoard empties it, holding back writes for a second at most."
+translation = "A Hoard minden változást előbb egy, az adatbázis melletti naplóba ír, és később viszi át. Amíg a feladatok és az oldalak folyamatosan olvasnak, a napló nem kezdődhet újra, így gigabájtosra nő, és minden olvasás lelassul. E méret fölött a Hoard kiüríti, és legfeljebb egy másodpercre tartja vissza az írásokat."
 
 [messages.settings-default-auto]
 source = "automatic"

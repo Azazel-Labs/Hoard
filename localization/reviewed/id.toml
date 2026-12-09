@@ -4437,6 +4437,10 @@ translation = "paket { $key }"
 source = "Your current password isn't right"
 translation = "Kata sandi Anda saat ini tidak benar"
 
+[messages.error-db-log-limit]
+source = "Database log: at least { $min }, or 0 for never"
+translation = "Log basis data: minimal { $min }, atau 0 untuk tidak pernah"
+
 [messages.error-derivative-not-found]
 source = "{ $kind } derivative of { $id } not found"
 translation = "berkas turunan { $kind } dari { $id } tidak ditemukan"
@@ -8450,6 +8454,14 @@ translation = "Batas untuk cache Hoard"
 source = "Close"
 translation = "Tutup"
 
+[messages.news-db-log-limit-body]
+source = "Hoard's database log no longer grows to gigabytes while Hoard is busy, which slowed every page down. It's emptied once it passes a size you can set in Performance."
+translation = "Log basis data Hoard tidak lagi membengkak hingga gigabita saat Hoard sibuk, yang membuat setiap halaman lambat. Log dikosongkan begitu melewati ukuran yang dapat Anda atur di Kinerja."
+
+[messages.news-db-log-limit-title]
+source = "A quicker library during long imports"
+translation = "Pustaka yang lebih cepat saat impor panjang"
+
 [messages.news-download-fold-body]
 source = "In an asset’s details, the download buttons now sit at the end of the list, after everything else, and fold down to their heading. This browser remembers whether you left them folded."
 translation = "Di detail aset, tombol unduh kini ada di akhir daftar, setelah semua yang lain, dan bisa dilipat hingga tinggal judulnya. Browser ini mengingat apakah kamu membiarkannya terlipat."
@@ -11531,6 +11543,18 @@ translation = "disimpan paling banyak; yang paling lama tidak dipakai dibuang le
 [messages.settings-conversion-cache-unit-now]
 source = "kept at most, { $size } now; the least recently used go first"
 translation = "disimpan paling banyak, kini { $size }; yang paling lama tidak dipakai dibuang lebih dulu"
+
+[messages.settings-db-log-limit]
+source = "Database log"
+translation = "Log basis data"
+
+[messages.settings-db-log-limit-unit]
+source = "emptied once this big; 0 never"
+translation = "dikosongkan saat sebesar ini; 0 tidak pernah"
+
+[messages.settings-db-log-limit-what]
+source = "Hoard writes each change to a log beside the database first and moves it in later. While jobs and pages keep reading, the log can't start over, so it grows to gigabytes and every read slows down. Past this size Hoard empties it, holding back writes for a second at most."
+translation = "Hoard menulis setiap perubahan lebih dulu ke log di samping basis data, lalu memindahkannya ke dalam. Selama tugas dan halaman terus membaca, log tidak bisa mulai dari awal, jadi membengkak hingga gigabita dan setiap pembacaan melambat. Di atas ukuran ini Hoard mengosongkannya, menahan penulisan paling lama satu detik."
 
 [messages.settings-default-auto]
 source = "automatic"

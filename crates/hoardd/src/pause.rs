@@ -185,6 +185,23 @@ fn dunce_canonical(p: &Path) -> std::io::Result<PathBuf> {
     Ok(real)
 }
 
+/// The memory a further job may not start below: a fifth of the machine's, and never under 4 GiB. Reading a big pack,
+/// converting it or redrawing its models can each take gigabytes, so more workers in Settings only run more at once
+/// while there's that much to spare.
+fn memory_reserve(total: u64) -> u64 {
+    (total / 5).max(4 << 30)
+}
+
+/// When a job is already running and too little memory is free for another (see [`memory_reserve`]): how much is
+/// free, and how much a further job needs. Read from the system each time it's asked, which is cheap.
+pub(crate) fn short_of_memory() -> Option<(u64, u64)> {
+    let mut sys = sysinfo::System::new().ok()?;
+    sys.refresh_memory();
+    let (free, total) = (sys.available_memory(), sys.total_memory());
+    let reserve = memory_reserve(total);
+    (total > 0 && free < reserve).then_some((free, reserve))
+}
+
 /// Before work is handed out: pause when free space where Hoard writes is below [`LOW_DISK`], or when Hoard's cache is
 /// at its limit; and end a pause for the cache that came from here once the cache is back under its limit. Reads what
 /// `room` last measured, so it's cheap.
@@ -211,6 +228,13 @@ pub(crate) fn look_at_disk() {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_further_job_needs_a_fifth_of_memory_and_at_least_4_gib() {
+        assert_eq!(memory_reserve(32 << 30), (32 << 30) / 5);
+        assert_eq!(memory_reserve(8 << 30), 4 << 30);
+        assert_eq!(memory_reserve(0), 4 << 30);
+    }
 
     #[test]
     fn a_full_disk_and_no_memory_are_told_apart_from_other_failures() {

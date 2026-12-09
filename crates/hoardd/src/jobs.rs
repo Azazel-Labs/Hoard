@@ -3,6 +3,7 @@
 
 use std::collections::{HashMap, HashSet};
 use std::path::PathBuf;
+use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::sync::{Arc, LazyLock, Mutex, PoisonError};
 use std::time::Duration;
 
@@ -64,6 +65,27 @@ fn stoppers<R>(f: impl FnOnce(&mut HashMap<i64, Arc<tokio::sync::Notify>>) -> R)
 /// that's still downloading on the first start of the compose stack.
 const MAX_LLM_ATTEMPTS: i64 = 5;
 
+/// Jobs the workers are running now.
+static WORKING: AtomicUsize = AtomicUsize::new(0);
+/// One of [`WORKING`], counted off when dropped, even by a job that panicked.
+struct Working;
+
+impl Working {
+    fn start() -> Self {
+        WORKING.fetch_add(1, Ordering::Relaxed);
+        Self
+    }
+}
+
+impl Drop for Working {
+    fn drop(&mut self) {
+        WORKING.fetch_sub(1, Ordering::Relaxed);
+    }
+}
+
+/// Whether a job was last kept from starting for want of memory, so that's logged when it changes, not each time.
+static HELD_BACK: AtomicBool = AtomicBool::new(false);
+
 /// Starts as many workers as Settings can ask for; the ones past the current count stay idle (checking every couple
 /// of seconds, and never taking a wake-up meant for a working one) so the count can change without a restart.
 pub(crate) fn spawn_workers(state: &AppState) {
@@ -81,6 +103,7 @@ pub(crate) fn spawn_workers(state: &AppState) {
                         // Everything the job logs says which it is, its database writes included (see
                         // `db::began_writing`).
                         let span = tracing::info_span!("job", id = job.id, kind = %job.kind, pack = job.pack_id.as_deref().unwrap_or(""));
+                        let _working = Working::start();
                         run(&state, job).instrument(span).await;
                     }
                     Ok(None) => {
@@ -105,6 +128,24 @@ async fn next_job(state: &AppState) -> Result<Option<db::JobRow>> {
     crate::pause::look_at_disk();
     if crate::pause::is_paused() {
         return Ok(None);
+    }
+    // One job always runs; another starts only with memory to spare for it.
+    if WORKING.load(Ordering::Relaxed) > 0 {
+        let short = crate::pause::short_of_memory();
+        if short.is_some() != HELD_BACK.swap(short.is_some(), Ordering::Relaxed) {
+            if let Some((free, need)) = short {
+                tracing::info!(
+                    free = %crate::maintenance::human_bytes(free),
+                    need = %crate::maintenance::human_bytes(need),
+                    "no further job starts until more memory is free"
+                );
+            } else {
+                tracing::info!("memory to spare again: further jobs can start");
+            }
+        }
+        if short.is_some() {
+            return Ok(None);
+        }
     }
     let now = state.settings.get();
     // With more than one worker, one is kept from background work.
@@ -656,7 +697,7 @@ pub(crate) async fn scrub(
     })
     .await?;
     let total = hashes.len();
-    let checked = std::sync::atomic::AtomicUsize::new(0);
+    let checked = AtomicUsize::new(0);
     let checked = &checked;
     let results: Vec<(String, &'static str)> = stream::iter(hashes)
         .map(|h| async move {
@@ -664,7 +705,7 @@ pub(crate) async fn scrub(
             if stopped() {
                 return (h, "skipped");
             }
-            let n = checked.fetch_add(1, std::sync::atomic::Ordering::Relaxed) + 1;
+            let n = checked.fetch_add(1, Ordering::Relaxed) + 1;
             progress(n, total);
             let status = match state.blobs.verify(&h).await {
                 Ok(Some(true)) => "ok",

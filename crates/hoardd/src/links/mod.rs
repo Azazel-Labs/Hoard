@@ -137,10 +137,21 @@ fn stem(p: &str) -> &str {
 
 /// Whether a texture may be the one a model that names none wears: it's named after the model (`Barrel.fbx`,
 /// `Barrel_Albedo.png`) and sits in the model's own part of the pack, its folder's parent or below, so a "stairs"
-/// sprite in a 2D kit elsewhere in a bundle isn't painted on a 3D kit's stairs.
+/// sprite in a 2D kit elsewhere in a bundle isn't painted on a 3D kit's stairs. Either name may start with a short
+/// prefix the other doesn't (`SM_Barrel.fbx`, `T_Barrel_D.png`; `jungle_girl.fbx`, `cw_jungle_girl.tga`).
 fn guessable(model: &str, texture: &str) -> bool {
     let (ms, ts) = (stem(model).to_lowercase(), stem(texture).to_lowercase());
-    let named = ts == ms || ts.strip_prefix(&ms).is_some_and(|rest| rest.starts_with(['_', '-', ' ', '.']));
+    let same =
+        |m: &str, t: &str| t == m || t.strip_prefix(m).is_some_and(|rest| rest.starts_with(['_', '-', ' ', '.']));
+    let bare = |s: &str| -> String {
+        s.split_once('_')
+            .filter(|(p, rest)| {
+                (1..=3).contains(&p.len()) && p.bytes().all(|b| b.is_ascii_alphanumeric()) && rest.len() >= 3
+            })
+            .map_or_else(|| s.to_owned(), |(_, rest)| rest.to_owned())
+    };
+    let (mb, tb) = (bare(&ms), bare(&ts));
+    let named = same(&ms, &ts) || same(&mb, &ts) || same(&ms, &tb) || same(&mb, &tb);
     let parent = |p: &str| p.rsplit_once(['/', '\\']).map_or(String::new(), |(d, _)| d.to_lowercase());
     let (home, td) = (parent(&parent(model)), parent(texture));
     named && (home.is_empty() || td == home || td.strip_prefix(&home).is_some_and(|rest| rest.starts_with(['/', '\\'])))

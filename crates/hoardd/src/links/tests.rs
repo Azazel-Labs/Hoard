@@ -6,6 +6,11 @@ fn guesses_come_from_the_models_part_of_the_pack() {
     assert!(guessable("Kit/Models/Barrel.fbx", "Kit/Textures/Barrel_Albedo.png"));
     assert!(guessable("Kit/Models/Barrel.fbx", "Kit/Models/barrel.png"));
     assert!(guessable("Models/Barrel.fbx", "Elsewhere/Barrel.png"));
+    // A short prefix on either name, as packs and engines name things.
+    assert!(guessable("cw_jungle/models/jungle_girl.fbx", "cw_jungle/textures/cw_jungle_girl.tga"));
+    assert!(guessable("Kit/Meshes/SM_Barrel.fbx", "Kit/Textures/T_Barrel_D.png"));
+    assert!(!guessable("Kit/Meshes/SM_Barrel.fbx", "Kit/Textures/T_Barrels_D.png"));
+    assert!(!guessable("Kit/Meshes/SK_boy_animalears_01.fbx", "Kit/Textures/T_animalears_01.png"));
     assert!(!guessable("Kit/Models/Barrel.fbx", "Kit/Textures/Barrels.png"));
     assert!(!guessable("Archive/Space Kit/Models/stairs.fbx", "2D assets/Isometric Town/PNG/stairs_stone_01_0.png"));
     assert!(!guessable("Archive/Space Kit/Models/stairs.fbx", "Archive/Space Kit Extra/stairs.png"));

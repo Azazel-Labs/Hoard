@@ -535,6 +535,16 @@ fn forget_read_tags(conn: &rusqlite::Connection, id: &str) -> Result<()> {
     Ok(())
 }
 
+/// Drop the links from `assets`, which are about to be found again. A big pack has tens of thousands, so it's done in slices:
+/// others may see some of them gone.
+fn forget_links<'a>(conn: &rusqlite::Connection, assets: impl Iterator<Item = &'a str>) -> Result<()> {
+    let mut slices = db::Slices::new(conn, "ingest::mod::forget_links");
+    for id in assets {
+        slices.tx()?.prepare_cached("DELETE FROM asset_links WHERE from_id = ?1")?.execute([id])?;
+    }
+    slices.commit()
+}
+
 /// Analyze a pack's files again and redo their rule tags. `only`: just these assets (files changed where they sit in a
 /// watched folder), with the rest of the pack still read for its license and its texture sets.
 pub(crate) fn retag_pack(state: &AppState, rt: &Handle, pack_id: &str, only: Option<&HashSet<String>>) -> Result<()> {
@@ -684,8 +694,8 @@ pub(crate) fn retag_pack(state: &AppState, rt: &Handle, pack_id: &str, only: Opt
 
     let ids = serde_json::to_string(&todo.iter().map(|r| &r.id).collect::<Vec<_>>())?;
     issues::read_again(&conn, pack_id, &ids, &unread)?;
+    forget_links(&conn, todo.iter().map(|r| r.id.as_str()))?;
     let tx = db::transaction(&conn, "ingest::mod::retag_pack")?;
-    tx.execute("DELETE FROM asset_links WHERE from_id IN (SELECT value FROM json_each(?1))", [&ids])?;
     if let Some(l) = license {
         tx.execute("UPDATE packs SET license = ?2 WHERE id = ?1", params![pack_id, l])?;
     }

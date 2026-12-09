@@ -1,5 +1,6 @@
 use super::*;
 use crate::materials::models::linking::{link_unity_slots, object_key};
+use crate::materials::prefabs::PrefabWear;
 
 #[test]
 fn lods_are_one_object() {
@@ -69,7 +70,7 @@ fn unity_materials_go_in_the_slots_they_are_named_for() {
                ALTER TABLE assets ADD COLUMN thumb_hash TEXT;"#,
     )
     .unwrap();
-    let slotted = link_unity_slots(&c, "p").unwrap();
+    let slotted = link_unity_slots(&c, "p", &PrefabWear::default()).unwrap();
     assert_eq!(slotted, HashSet::from(["crate".to_owned(), "barrel".to_owned()]));
     let slots = |id: &str| -> Option<String> {
         c.query_row("SELECT json_extract(meta, '$.material_slots') FROM assets WHERE id = ?1", [id], |r| r.get(0))
@@ -120,7 +121,7 @@ fn a_kit_doesnt_wear_another_kits_material_of_the_same_name() {
                 WHERE id IN ('zombie', 'loose', 'bundle');"#,
     )
     .unwrap();
-    link_unity_slots(&c, "p").unwrap();
+    link_unity_slots(&c, "p", &PrefabWear::default()).unwrap();
     let slots = |id: &str| -> Option<String> {
         c.query_row("SELECT json_extract(meta, '$.material_slots') FROM assets WHERE id = ?1", [id], |r| r.get(0))
             .unwrap()
@@ -209,7 +210,7 @@ fn unreal_materials_go_in_the_slots_named_for_them() {
     assert_eq!(rows(&c, "SELECT to_id FROM asset_links WHERE from_id = 'tree' AND to_id NOT LIKE '%.json'").len(), 2);
 
     // Unity's linking leaves them alone.
-    link_unity_slots(&c, "p").unwrap();
+    link_unity_slots(&c, "p", &PrefabWear::default()).unwrap();
     assert!(meta(&c, "tree", "$.material_slots").is_some());
 
     // The same again changes nothing: a thumbnail a browser has drawn since stays.
@@ -228,4 +229,31 @@ fn unreal_materials_go_in_the_slots_named_for_them() {
     assert_eq!(meta(&c, "tree", "$.material_slots"), None);
     assert_eq!(meta(&c, "tree", "$.unknown_slots").as_deref(), Some(r#"["mi_leaf","MI_Leaf_2","MI_Bark","MI_Rock"]"#));
     assert_eq!(rows(&c, "SELECT id FROM assets WHERE json_extract(meta, '$.redress')"), ["tree"]);
+}
+
+#[test]
+fn a_slot_named_for_a_material_nobody_made_wears_what_the_prefabs_give_it() {
+    let c = Connection::open_in_memory().unwrap();
+    c.execute_batch(
+        r#"CREATE TABLE assets (id TEXT PRIMARY KEY, pack_id TEXT, path TEXT, ext TEXT, kind TEXT, meta TEXT);
+               CREATE TABLE asset_links (from_id TEXT, to_id TEXT, rel TEXT, PRIMARY KEY (from_id, to_id, rel));
+               CREATE TABLE unity_guids (pack_id TEXT, guid TEXT, path TEXT);
+               CREATE TABLE unity_remaps (pack_id TEXT, path TEXT, slot TEXT, guid TEXT);
+               INSERT INTO assets VALUES
+                 ('icons', 'p', 'Assets/Materials/Icons_Mat_01_A.material', 'material', 'material', '{"material_maps":1}'),
+                 ('icons.mat', 'p', 'Assets/Materials/Icons_Mat_01_A.mat', 'mat', 'other', '{}'),
+                 ('peach', 'p', 'Assets/Models/Peach.fbx', 'fbx', 'model', '{"material_names":["IconSHD"]}'),
+                 ('pair', 'p', 'Assets/Models/Pair.fbx', 'fbx', 'model', '{"material_names":["IconSHD","Glass"]}');
+               INSERT INTO asset_links VALUES ('icons', 'icons.mat', 'sidecar');
+               ALTER TABLE assets ADD COLUMN thumb_hash TEXT;"#,
+    )
+    .unwrap();
+    let mut prefabs = PrefabWear::of("Assets/Models/Peach.fbx", &[&[Some("Assets/Materials/Icons_Mat_01_A.mat")]]);
+    prefabs.merge(PrefabWear::of("Assets/Models/Pair.fbx", &[&[Some("Assets/Materials/Icons_Mat_01_A.mat")]]));
+    let slotted = link_unity_slots(&c, "p", &prefabs).unwrap();
+    assert_eq!(slotted, HashSet::from(["peach".to_owned()]), "a model of two slots isn't guessed at");
+    let slots: String = c
+        .query_row("SELECT json_extract(meta, '$.material_slots') FROM assets WHERE id = 'peach'", [], |r| r.get(0))
+        .unwrap();
+    assert_eq!(slots, r#"{"IconSHD":"icons"}"#);
 }

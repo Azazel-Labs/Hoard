@@ -9,13 +9,19 @@ use rusqlite::{Connection, params};
 use crate::db;
 use crate::materials::IS_MATERIAL;
 use crate::materials::names::{dir_key, dir_of, stem_of, words};
+use crate::materials::prefabs::PrefabWear;
 use crate::materials::unreal::Wear;
 
 /// Link the pack's models to the materials made for them: an OBJ to the swatches its `.mtl` defines, and by name,
 /// `Barrel.fbx` or `vlkhcbxia_LOD0.fbx` in the material's folder (or above it) to the `Barrel` or `vlkhcbxia`
 /// material. A model that links to a material's maps shows the material already; naming is for the models that name
 /// no textures, and whose slots `unreal` has nothing for.
-pub(in crate::materials) fn link_models(tx: &Connection, pack_id: &str, unreal: &Slotted) -> Result<()> {
+pub(in crate::materials) fn link_models(
+    tx: &Connection,
+    pack_id: &str,
+    unreal: &Slotted,
+    prefabs: &PrefabWear,
+) -> Result<()> {
     tx.execute(
         &format!(
             "DELETE FROM asset_links WHERE rel = 'material'
@@ -35,7 +41,7 @@ pub(in crate::materials) fn link_models(tx: &Connection, pack_id: &str, unreal: 
         ),
         [pack_id],
     )?;
-    let slotted = link_unity_slots(tx, pack_id)?;
+    let slotted = link_unity_slots(tx, pack_id, prefabs)?;
     // Swatches go only where a `.mtl` puts them: a color has no name to match by.
     let materials: Vec<(String, String, String, bool)> = {
         let mut stmt = tx.prepare(&format!(
@@ -249,11 +255,12 @@ pub(in crate::materials) fn link_unreal_slots(
 }
 
 /// Unity puts a `.mat` in each of a model's material slots: the one its importer's `.meta` names for the slot
-/// (`unity_remaps`), or else one named after the slot (or after the model and the slot, `Crate-Paint`) within the
+/// (`unity_remaps`); for a model of one slot, the one the pack's prefabs draw it with (see [`PrefabWear`]); or else
+/// one named after the slot (or after the model and the slot, `Crate-Paint`) within the
 /// model's reach (see [`slot_reach`]), the nearest to the model where several are. Each model wearing them is linked
 /// to them, and `material_slots` in its meta says which slot wears which (by material id), for drawing it. Returns
 /// the models that wear any. Models exported from Unreal (with `slot_looks`) are left to [`link_unreal_slots`].
-pub(super) fn link_unity_slots(tx: &Connection, pack_id: &str) -> Result<HashSet<String>> {
+pub(super) fn link_unity_slots(tx: &Connection, pack_id: &str, prefabs: &PrefabWear) -> Result<HashSet<String>> {
     let worn: HashMap<String, serde_json::Value> = tx
         .prepare(
             "SELECT id, json_extract(meta, '$.material_slots') FROM assets
@@ -319,6 +326,11 @@ pub(super) fn link_unity_slots(tx: &Connection, pack_id: &str) -> Result<HashSet
         let model_dir: Vec<&str> = dir_of(&model_path).split('/').filter(|s| !s.is_empty()).collect();
         let reach = slot_reach(&model_dir);
         let mut slots = serde_json::Map::new();
+        // A file that names one material nobody made (left from the artist's scene) is drawn in what its prefabs give it.
+        let from_prefabs = (names.len() == 1)
+            .then(|| prefabs.only_material(&model_path))
+            .flatten()
+            .and_then(|p| by_file.get(p).copied());
         for name in names {
             let remapped = remaps
                 .get(&(model_path.clone(), name.clone()))
@@ -345,7 +357,7 @@ pub(super) fn link_unity_slots(tx: &Connection, pack_id: &str) -> Result<HashSet
                     })
                     .map(|i| unity[i].0.as_str())
             };
-            if let Some(mat_id) = remapped.or_else(by_name) {
+            if let Some(mat_id) = remapped.or(from_prefabs).or_else(by_name) {
                 insert.execute(params![model_id, mat_id])?;
                 slots.insert(name, mat_id.into());
             }

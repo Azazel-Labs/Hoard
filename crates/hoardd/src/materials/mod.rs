@@ -32,6 +32,7 @@ mod engines;
 mod models;
 mod names;
 mod paint;
+mod prefabs;
 mod unreal;
 
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
@@ -275,6 +276,15 @@ fn find_materials(state: &AppState, rt: &Handle, conn: &mut Connection, pack_id:
     name_from_sidecars(&sidecars, &mut found);
     let wears = unreal::add_looks(state, rt, conn, pack_id, &textures, &mut found)?;
     let unity = unity_materials(state, rt, conn, pack_id, &textures)?;
+    // What Unity draws a model with when its file names a material nobody made.
+    let prefabs = if unity.is_empty() {
+        prefabs::PrefabWear::default()
+    } else {
+        prefabs::wear(state, rt, conn, pack_id).unwrap_or_else(|e| {
+            tracing::warn!(pack = pack_id, error = %format!("{e:#}"), "could not read prefabs' materials");
+            prefabs::PrefabWear::default()
+        })
+    };
     if (!unity.is_empty() || !wears.is_empty())
         && let Err(e) = read_material_names(state, rt, conn, pack_id)
     {
@@ -401,7 +411,7 @@ fn find_materials(state: &AppState, rt: &Handle, conn: &mut Connection, pack_id:
             slices.tx()?.execute("DELETE FROM assets WHERE id = ?1", [id])?;
         }
     }
-    tie_up(&mut slices, pack_id, &were_maps, &slotted, &ids, &repainted)?;
+    tie_up(&mut slices, pack_id, &were_maps, &slotted, &prefabs, &ids, &repainted)?;
     slices.commit()?;
     links::assign_families(conn, pack_id)?;
     Ok(made.len())
@@ -535,13 +545,14 @@ fn tie_up(
     pack_id: &str,
     were_maps: &[(String, String)],
     slotted: &UnrealSlots,
+    prefabs: &prefabs::PrefabWear,
     ids: &HashMap<&str, String>,
     repainted: &HashSet<String>,
 ) -> Result<()> {
     slices.turn()?;
     crate::naming::rename_maps(slices.tx()?, pack_id, were_maps)?;
     slices.turn()?;
-    link_models(slices.tx()?, pack_id, &slotted.worn)?;
+    link_models(slices.tx()?, pack_id, &slotted.worn, prefabs)?;
     slices.turn()?;
     link_unreal_slots(slices, pack_id, slotted, ids, repainted)?;
     slices.turn()?;

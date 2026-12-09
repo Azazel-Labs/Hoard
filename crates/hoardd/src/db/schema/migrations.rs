@@ -1652,4 +1652,14 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
                             OR lower(n.value) LIKE 'fbx default material%' OR lower(n.value) LIKE 'lambert%'
                             OR lower(n.value) LIKE 'initialshadinggroup%' OR lower(n.value) LIKE 'no name%'
                             OR lower(n.value) LIKE 'none%'));",
+    // 138: a Unity model whose file names one material nobody made (`IconSHD`, left from the artist's scene) wears the one
+    // the pack's prefabs draw it with (`materials::prefabs`). Packs with prefabs and Unity materials look again.
+    "INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
+       SELECT 'materials', p.id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
+              strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+       FROM packs p WHERE p.status = 'ready'
+        AND EXISTS (SELECT 1 FROM assets a WHERE a.pack_id = p.id AND a.ext = 'prefab')
+        AND EXISTS (SELECT 1 FROM assets a WHERE a.pack_id = p.id AND a.ext = 'mat')
+        AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'materials' AND j.pack_id = p.id
+                          AND j.status IN ('queued', 'running'));",
 ];

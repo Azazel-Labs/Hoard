@@ -358,14 +358,22 @@ pub(super) async fn unreal_report(
     }
     let pid = id.clone();
     db::call(&state.pool, move |c| {
-        let tx = db::transaction(c, "api::convert::unreal_report")?;
+        let mut slices = db::Slices::new(c, "api::convert::unreal_report");
+        let now = db::now();
         for asset in report.failed {
-            tx.execute("UPDATE unreal_status SET status = 'failed', reason = 'Unreal Editor could not export this asset', updated_at = ?3
-                WHERE asset_id = ?1 AND status = 'needs_editor' AND asset_id IN (SELECT id FROM assets WHERE pack_id = ?2)",
-                rusqlite::params![asset, pid, db::now()])?;
+            // Looks the asset up: `IN` the pack's assets went through all of them for each one that failed.
+            slices
+                .tx()?
+                .prepare_cached(
+                    "UPDATE unreal_status SET status = 'failed', reason = 'Unreal Editor could not export this asset',
+                            updated_at = ?3
+                      WHERE asset_id = ?1 AND status = 'needs_editor'
+                        AND (SELECT pack_id FROM assets WHERE id = ?1) = ?2",
+                )?
+                .execute(rusqlite::params![asset, pid, now])?;
         }
-        tx.commit()?;
-        Ok(())
-    }).await?;
+        slices.commit()
+    })
+    .await?;
     unreal_finish(State(state), Path(id)).await
 }

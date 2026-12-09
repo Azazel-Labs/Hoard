@@ -271,9 +271,11 @@ pub(crate) fn ingest_pack(
     let license = detect_pack_license(&root, &files);
     let readme = context::read_readmes(&root, &files);
     let first = known.is_empty();
-    let replaced = match from {
-        Some(_) if watched.is_none() && !first => replace_changed(state, rt, &conn, pack_id, &root)?,
-        _ => HashSet::new(),
+    let again = match from {
+        _ if watched.is_some() || first => HashSet::new(),
+        Some(_) => replace_changed(state, rt, &conn, pack_id, &root)?,
+        // An import stopped partway: what the files it had read refer to went with it.
+        None => asset_ids(&conn, pack_id)?,
     };
     files.retain(|f| !known.contains(&rel_of(&root, f)));
     drop(known);
@@ -357,9 +359,9 @@ pub(crate) fn ingest_pack(
     let n_links = links::link_pack(&conn, pack_id, &refs)?;
     let n_families = links::assign_families(&conn, pack_id)?;
     tracing::info!(pack = pack_id, links = n_links, families = n_families, "pack ingested");
-    if !replaced.is_empty() {
-        tracing::info!(pack = pack_id, files = replaced.len(), "files uploaded again with changes read again");
-        retag_pack(state, rt, pack_id, Some(&replaced))?;
+    if !again.is_empty() {
+        tracing::info!(pack = pack_id, files = again.len(), "files changed, or read before a stop, read again");
+        retag_pack(state, rt, pack_id, Some(&again))?;
     }
     // Materials first: they say which characters are dressed, and so which its animations are drawn on.
     crate::materials::detect_logged(state, rt, &mut conn, pack_id);
@@ -408,6 +410,11 @@ fn came_to_something(
         }
         None => anyhow::bail!("the upload had no files Hoard keeps"),
     }
+}
+
+fn asset_ids(conn: &rusqlite::Connection, pack_id: &str) -> Result<HashSet<String>> {
+    let mut stmt = conn.prepare("SELECT id FROM assets WHERE pack_id = ?1")?;
+    Ok(stmt.query_map([pack_id], |r| r.get(0))?.collect::<rusqlite::Result<_>>()?)
 }
 
 /// The pack's files that an upload going into it has with different bytes: each one's asset takes the new file (stored

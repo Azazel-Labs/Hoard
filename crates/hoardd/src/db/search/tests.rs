@@ -741,7 +741,7 @@ fn supporting_follows_links_and_maps() {
 fn look_ranked_search_keeps_filters_and_order() {
     let dir = tempfile::tempdir().unwrap();
     let pool = open(&dir.path().join("hoard.db"), &dir.path().join("backups")).unwrap();
-    let conn = pool.get().unwrap();
+    let mut conn = pool.get().unwrap();
     conn.execute_batch(
         "INSERT INTO blobs (hash, size, created_at) VALUES ('h1', 1, 'x'), ('h2', 1, 'x'), ('h3', 1, 'x');
          INSERT INTO packs (id, name, status, tags, created_at) VALUES ('p1', 'Rocks', 'ready', '[]', 'x');
@@ -762,6 +762,14 @@ fn look_ranked_search_keeps_filters_and_order() {
     };
     let q = SearchQuery::default();
     assert_eq!(ids(search_ranked(&conn, &q, true, Some(&rank)).unwrap()), ["a3", "a2"], "best first, minus a1");
+    // While a job is writing: the search doesn't wait for the library's write lock, as it fills only its own tables.
+    {
+        let writer = pool.get().unwrap();
+        writer.execute_batch("BEGIN IMMEDIATE; UPDATE packs SET name = 'Stones';").unwrap();
+        conn.busy_handler(None::<fn(i32) -> bool>).unwrap();
+        assert_eq!(ids(search_ranked(&conn, &q, true, Some(&rank)).unwrap()), ["a3", "a2"]);
+        writer.execute_batch("ROLLBACK;").unwrap();
+    }
     let q = SearchQuery { kind: Some("texture".into()), ..Default::default() };
     let page = search_ranked(&conn, &q, true, Some(&rank)).unwrap();
     assert_eq!(page.kinds.len(), 2, "the kind facet counts the ranked set");

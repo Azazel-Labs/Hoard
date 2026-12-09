@@ -702,8 +702,10 @@ pub(crate) fn search_ranked(
              DELETE FROM temp.look_rank;",
         )?;
         // In one transaction rather than one each: thousands of rows, and each transaction costs more than its row.
+        // A deferred one, not `db::transaction`: these rows go only in this connection's own temp tables, and one that
+        // takes the library's write lock first waited behind every job's writes, for up to 46 seconds.
         let tx = if conn.is_autocommit() {
-            Some(crate::db::transaction(conn, "db::search::mod::search_ranked")?)
+            Some(rusqlite::Transaction::new_unchecked(conn, rusqlite::TransactionBehavior::Deferred)?)
         } else {
             None
         };

@@ -15,6 +15,14 @@ import { onOff, useSettings } from './settingsContext'
 const props = defineProps<{ stats: Stats | null }>()
 const { s, busy, save, opts, saveOpt, resetOpt, changed } = useSettings()
 
+/** Further jobs start only while enough memory is free (Settings' `workers_free_memory` above 0). */
+const keepsMemoryFree = computed(() => s.value.options.workers_free_memory.value > 0)
+/** A fifth of memory, when keeping memory free is first picked. */
+const FREE_MEMORY_TO_START = 20
+function keepMemoryFree(on: boolean) {
+  void save({ workers_free_memory: on ? FREE_MEMORY_TO_START : 0 })
+}
+
 /** Whether model thumbnails render on a GPU, in software, or not at all. */
 const gpuNote = computed(() => {
   const r = props.stats?.renderer ?? ''
@@ -220,6 +228,45 @@ const cache = computed(() => {
         <span class="unit">{{ t('settings-unreal-workers-unit') }}</span>
         <ResetButton v-if="changed('unreal_workers')" :to="formatNumber(s.options.unreal_workers.default)" :disabled="busy" @reset="resetOpt('unreal_workers')" />
       </div>
+      <label for="opt-workers-free-memory">{{ t('settings-workers-free-memory') }}<NewPip id="workers-free-memory" /></label>
+      <div class="key">
+        <select
+          id="opt-workers-free-memory"
+          class="field"
+          :value="keepsMemoryFree ? 'on' : 'off'"
+          :disabled="busy"
+          @change="keepMemoryFree(($event.target as HTMLSelectElement).value === 'on')"
+        >
+          <option value="off">{{ t('settings-workers-free-memory-off') }}</option>
+          <option value="on">{{ t('settings-workers-free-memory-on') }}</option>
+        </select>
+        <ResetButton
+          v-if="changed('workers_free_memory')"
+          :to="t('settings-workers-free-memory-off')"
+          :disabled="busy"
+          @reset="resetOpt('workers_free_memory')"
+        />
+      </div>
+      <template v-if="keepsMemoryFree">
+        <span></span>
+        <div class="key">
+          <input
+            id="opt-workers-free-memory-percent"
+            v-model.number="opts.workers_free_memory"
+            class="field num"
+            type="number"
+            min="1"
+            :max="s.max_workers_free_memory"
+            :aria-label="t('settings-workers-free-memory-unit')"
+            :disabled="busy"
+            @change="saveOpt('workers_free_memory')"
+            @keydown.enter.prevent="saveOpt('workers_free_memory')"
+          />
+          <span class="unit">{{ t('settings-workers-free-memory-unit') }}</span>
+        </div>
+      </template>
+      <span></span>
+      <p class="hint inline">{{ t('settings-workers-free-memory-what') }}</p>
       <label for="opt-upload">{{ t('settings-max-upload') }}</label>
       <div class="key">
         <SizeInput id="opt-upload" v-model="opts.max_upload_mb" class="num" :disabled="busy" @update:model-value="saveOpt('max_upload_mb')" />
@@ -270,6 +317,8 @@ const cache = computed(() => {
 
 <style scoped>
 .switches.motion { margin: 0.9rem 0 0.2rem; }
+/* Whether further jobs wait for free memory: as wide as its words, with the percent box beside it. */
+.llm .key select.field { flex: none; width: auto; }
 /* How full Hoard's cache is against its limit. */
 .cache { margin-top: 0.4rem; }
 .meter { height: 0.4rem; border-radius: 999px; background: var(--raised); border: 1px solid var(--line); overflow: hidden; }

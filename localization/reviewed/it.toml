@@ -5604,6 +5604,10 @@ translation = "{ $name } è una cartella monitorata: Hoard non ne sposta i file"
 source = "Background workers: between 1 and { $max }"
 translation = "Processi in background: da 1 a { $max }"
 
+[messages.error-workers-free-memory]
+source = "Memory free for each further job: at most { $max }%"
+translation = "Memoria libera per ogni attività in più: al massimo { $max }%"
+
 [messages.error-wrong-password]
 source = "That name and password don't match"
 translation = "Nome e password non corrispondono"
@@ -9042,6 +9046,14 @@ Collega Epic in Aggiunta pacchetti → Fab. La modalità automatica scarica l’
 [messages.news-unreal-project-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
+
+[messages.news-workers-free-memory-body]
+source = "Hoard can start more jobs at once only while there’s memory to spare. In Performance, set how many it may run and how much memory must be free to start each one past the first: it does more while the computer is idle and holds back while you’re using it."
+translation = "Hoard può avviare più attività insieme solo finché avanza memoria. In Prestazioni, imposta quante può eseguirne e quanta memoria deve essere libera per avviare ogni attività dopo la prima: fa di più quando il computer è inattivo e si trattiene mentre lo usi."
+
+[messages.news-workers-free-memory-title]
+source = "Leave memory for other work"
+translation = "Lascia memoria per altro lavoro"
 
 [messages.observations-agree]
 source = """
@@ -12730,6 +12742,26 @@ translation = "Questo è Hoard { $version }."
 [messages.settings-workers]
 source = "Background workers"
 translation = "Processi in background"
+
+[messages.settings-workers-free-memory]
+source = "More than one job"
+translation = "Più di un’attività"
+
+[messages.settings-workers-free-memory-off]
+source = "Start as many as set above"
+translation = "Avviarne quante indicato sopra"
+
+[messages.settings-workers-free-memory-on]
+source = "Start another only while memory is free"
+translation = "Avviarne un’altra solo se c’è memoria libera"
+
+[messages.settings-workers-free-memory-unit]
+source = "% of memory free, to start each job past the first"
+translation = "% di memoria libera per avviare ogni attività dopo la prima"
+
+[messages.settings-workers-free-memory-what]
+source = "Leaves room for other work on the same computer: with less memory free than this, Hoard waits for a job to finish before it starts another. One job always runs."
+translation = "Lascia spazio ad altro lavoro sullo stesso computer: con meno memoria libera di così, Hoard aspetta che un’attività finisca prima di avviarne un’altra. Un’attività è sempre in esecuzione."
 
 [messages.settings-workers-unit]
 source = "jobs at once (ingest, tagging, conversions)"

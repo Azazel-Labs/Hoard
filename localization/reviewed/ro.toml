@@ -5688,6 +5688,10 @@ translation = "{ $name } este un dosar urmărit: Hoard nu îi mută fișierele"
 source = "Background workers: between 1 and { $max }"
 translation = "Procese de fundal: între 1 și { $max }"
 
+[messages.error-workers-free-memory]
+source = "Memory free for each further job: at most { $max }%"
+translation = "Memorie liberă pentru fiecare lucrare în plus: cel mult { $max }%"
+
 [messages.error-wrong-password]
 source = "That name and password don't match"
 translation = "Numele și parola nu se potrivesc"
@@ -9168,6 +9172,14 @@ Conectează Epic în Adăugare pachete → Fab. Modul automat descarcă editorul
 [messages.news-unreal-project-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
+
+[messages.news-workers-free-memory-body]
+source = "Hoard can start more jobs at once only while there’s memory to spare. In Performance, set how many it may run and how much memory must be free to start each one past the first: it does more while the computer is idle and holds back while you’re using it."
+translation = "Hoard poate porni mai multe lucrări deodată doar cât timp rămâne memorie. În Performanță, setează câte poate rula și câtă memorie trebuie să fie liberă pentru a porni fiecare lucrare după prima: face mai mult când calculatorul stă degeaba și se abține cât îl folosești."
+
+[messages.news-workers-free-memory-title]
+source = "Leave memory for other work"
+translation = "Lasă memorie pentru altă muncă"
 
 [messages.observations-agree]
 source = """
@@ -12907,6 +12919,26 @@ translation = "Aceasta este versiunea Hoard { $version }."
 [messages.settings-workers]
 source = "Background workers"
 translation = "Procese de fundal"
+
+[messages.settings-workers-free-memory]
+source = "More than one job"
+translation = "Mai multe lucrări"
+
+[messages.settings-workers-free-memory-off]
+source = "Start as many as set above"
+translation = "Pornește câte sunt setate mai sus"
+
+[messages.settings-workers-free-memory-on]
+source = "Start another only while memory is free"
+translation = "Pornește alta doar cât timp e memorie liberă"
+
+[messages.settings-workers-free-memory-unit]
+source = "% of memory free, to start each job past the first"
+translation = "% din memorie liberă pentru a porni fiecare lucrare după prima"
+
+[messages.settings-workers-free-memory-what]
+source = "Leaves room for other work on the same computer: with less memory free than this, Hoard waits for a job to finish before it starts another. One job always runs."
+translation = "Lasă loc pentru altă muncă pe același calculator: cu mai puțină memorie liberă decât atât, Hoard așteaptă să se termine o lucrare înainte să pornească alta. O lucrare rulează mereu."
 
 [messages.settings-workers-unit]
 source = "jobs at once (ingest, tagging, conversions)"

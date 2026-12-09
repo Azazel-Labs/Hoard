@@ -299,6 +299,7 @@ error-no-soundfont-desktop = There's no SoundFont at { $path }
 error-soundfont-bad = { $name } isn’t a SoundFont MIDI can play with: { $reason }
 error-workers = Background workers: between 1 and { $max }
 error-unreal-workers = Unreal conversions at once: between 1 and { $max }
+error-workers-free-memory = Memory free for each further job: at most { $max }%
 # Refusing to resume paused background work. $free and $need are sizes such as "1.2 GB".
 error-resume-low-disk = Only { $free } is free. Make at least { $need } of room, then resume.
 # Refusing to resume because Hoard's cache is still at its limit. $used and $limit are sizes such as "101.2 GB".
@@ -3398,6 +3399,8 @@ experiment-far-copies = Far copies in the mesh explorer
 experiment-far-copies-what = Detailed models come as simpler copies the server makes on the fly, so more of a search shows sooner. Picking one loads it in full if it’s small enough; a bigger one has a button for that.
 experiment-tile-spin = Turn tiles under the pointer
 experiment-tile-spin-what = Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes.
+news-workers-free-memory-title = Leave memory for other work
+news-workers-free-memory-body = Hoard can start more jobs at once only while there’s memory to spare. In Performance, set how many it may run and how much memory must be free to start each one past the first: it does more while the computer is idle and holds back while you’re using it.
 news-cache-limit-title = A limit on Hoard's cache
 news-cache-limit-body = Hoard's cache, Unreal Editor included, stays under a limit you set in Performance: 100 GB to start with. At the limit, or when the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Unreal conversions also have their own limit there, one at a time to start with.
 news-songs-title = Songs in several parts
@@ -3883,6 +3886,12 @@ settings-workers = Background workers
 settings-workers-unit = jobs at once (ingest, tagging, conversions)
 settings-unreal-workers = Unreal conversions
 settings-unreal-workers-unit = at once, out of the workers (each takes far more memory and disk)
+settings-workers-free-memory = More than one job
+settings-workers-free-memory-off = Start as many as set above
+settings-workers-free-memory-on = Start another only while memory is free
+# After the percent box, when "Start another only while memory is free" is picked.
+settings-workers-free-memory-unit = % of memory free, to start each job past the first
+settings-workers-free-memory-what = Leaves room for other work on the same computer: with less memory free than this, Hoard waits for a job to finish before it starts another. One job always runs.
 settings-max-upload = Largest upload
 settings-max-upload-unit = per file
 settings-max-expand = Largest pack

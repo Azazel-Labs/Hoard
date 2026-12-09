@@ -5456,6 +5456,10 @@ translation = "{ $name } は監視フォルダーです。Hoard はそのファ�
 source = "Background workers: between 1 and { $max }"
 translation = "バックグラウンドワーカー: 1～{ $max }"
 
+[messages.error-workers-free-memory]
+source = "Memory free for each further job: at most { $max }%"
+translation = "追加のジョブごとに空けておくメモリ: 最大 { $max }%"
+
 [messages.error-wrong-password]
 source = "That name and password don't match"
 translation = "名前とパスワードが一致しません"
@@ -8837,6 +8841,14 @@ Epic がブラウザーでの確認を求めた場合は、Epic のサイトか�
 [messages.news-unreal-project-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
+
+[messages.news-workers-free-memory-body]
+source = "Hoard can start more jobs at once only while there’s memory to spare. In Performance, set how many it may run and how much memory must be free to start each one past the first: it does more while the computer is idle and holds back while you’re using it."
+translation = "Hoard はメモリに余裕があるときだけ、複数のジョブを同時に開始できます。「パフォーマンス」で、同時に実行できる数と、2 件目以降のジョブを開始するのに必要な空きメモリを設定します。コンピューターが空いているときは多くこなし、使っている間は控えめにします。"
+
+[messages.news-workers-free-memory-title]
+source = "Leave memory for other work"
+translation = "ほかの作業のためにメモリを残す"
 
 [messages.observations-agree]
 source = """
@@ -12453,6 +12465,26 @@ translation = "これは Hoard { $version } です。"
 [messages.settings-workers]
 source = "Background workers"
 translation = "バックグラウンドワーカー"
+
+[messages.settings-workers-free-memory]
+source = "More than one job"
+translation = "複数のジョブ"
+
+[messages.settings-workers-free-memory-off]
+source = "Start as many as set above"
+translation = "上で設定した数まで開始する"
+
+[messages.settings-workers-free-memory-on]
+source = "Start another only while memory is free"
+translation = "メモリに空きがあるときだけ次を開始する"
+
+[messages.settings-workers-free-memory-unit]
+source = "% of memory free, to start each job past the first"
+translation = "% のメモリが空いているときに、2 件目以降のジョブを開始"
+
+[messages.settings-workers-free-memory-what]
+source = "Leaves room for other work on the same computer: with less memory free than this, Hoard waits for a job to finish before it starts another. One job always runs."
+translation = "同じコンピューターでのほかの作業のために余裕を残します。空きメモリがこれより少ないと、Hoard はジョブが終わるのを待ってから次を開始します。1 件のジョブは常に実行されます。"
 
 [messages.settings-workers-unit]
 source = "jobs at once (ingest, tagging, conversions)"

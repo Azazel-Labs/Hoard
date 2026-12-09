@@ -5493,6 +5493,10 @@ translation = "{ $name } izlenen bir klasör: Hoard onun dosyalarını taşımaz
 source = "Background workers: between 1 and { $max }"
 translation = "Arka plan çalışanları: 1 ile { $max } arası"
 
+[messages.error-workers-free-memory]
+source = "Memory free for each further job: at most { $max }%"
+translation = "Her ek iş için boş bellek: en fazla %{ $max }"
+
 [messages.error-wrong-password]
 source = "That name and password don't match"
 translation = "Bu ad ve parola eşleşmiyor"
@@ -8870,6 +8874,14 @@ Paket ekleme → Fab altında Epic hesabını bağlayın. Otomatik mod Linux dü
 [messages.news-unreal-project-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
+
+[messages.news-workers-free-memory-body]
+source = "Hoard can start more jobs at once only while there’s memory to spare. In Performance, set how many it may run and how much memory must be free to start each one past the first: it does more while the computer is idle and holds back while you’re using it."
+translation = "Hoard, yalnızca bellek arttığı sürece aynı anda daha çok iş başlatabilir. Performans’ta kaç tanesini çalıştırabileceğini ve birinciden sonraki her işi başlatmak için ne kadar belleğin boş olması gerektiğini ayarlayın: bilgisayar boştayken daha çok iş yapar, siz kullanırken geri durur."
+
+[messages.news-workers-free-memory-title]
+source = "Leave memory for other work"
+translation = "Diğer işlere bellek bırakın"
 
 [messages.observations-agree]
 source = """
@@ -12516,6 +12528,26 @@ translation = "Bu, Hoard { $version }."
 [messages.settings-workers]
 source = "Background workers"
 translation = "Arka plan çalışanları"
+
+[messages.settings-workers-free-memory]
+source = "More than one job"
+translation = "Birden fazla iş"
+
+[messages.settings-workers-free-memory-off]
+source = "Start as many as set above"
+translation = "Yukarıda ayarlanan kadarını başlat"
+
+[messages.settings-workers-free-memory-on]
+source = "Start another only while memory is free"
+translation = "Yalnızca bellek boşken bir sonrakini başlat"
+
+[messages.settings-workers-free-memory-unit]
+source = "% of memory free, to start each job past the first"
+translation = "Birinciden sonraki her işi başlatmak için boş bellek yüzdesi"
+
+[messages.settings-workers-free-memory-what]
+source = "Leaves room for other work on the same computer: with less memory free than this, Hoard waits for a job to finish before it starts another. One job always runs."
+translation = "Aynı bilgisayardaki diğer işlere yer bırakır: boş bellek bundan azsa Hoard, bir başkasını başlatmadan önce bir işin bitmesini bekler. Her zaman bir iş çalışır."
 
 [messages.settings-workers-unit]
 source = "jobs at once (ingest, tagging, conversions)"

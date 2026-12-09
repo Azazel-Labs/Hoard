@@ -5596,6 +5596,10 @@ translation = "{ $name } is een bewaakte map: Hoard verplaatst de bestanden daar
 source = "Background workers: between 1 and { $max }"
 translation = "Achtergrondprocessen: tussen 1 en { $max }"
 
+[messages.error-workers-free-memory]
+source = "Memory free for each further job: at most { $max }%"
+translation = "Vrij geheugen voor elke volgende taak: hoogstens { $max }%"
+
 [messages.error-wrong-password]
 source = "That name and password don't match"
 translation = "Die naam en dat wachtwoord horen niet bij elkaar"
@@ -9034,6 +9038,14 @@ Verbind Epic onder Pakketten toevoegen → Fab. Automatisch downloadt de Linux-e
 [messages.news-unreal-project-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
+
+[messages.news-workers-free-memory-body]
+source = "Hoard can start more jobs at once only while there’s memory to spare. In Performance, set how many it may run and how much memory must be free to start each one past the first: it does more while the computer is idle and holds back while you’re using it."
+translation = "Hoard kan alleen meer taken tegelijk starten zolang er geheugen over is. Stel bij Prestaties in hoeveel het er mag uitvoeren en hoeveel geheugen vrij moet zijn om elke taak na de eerste te starten: het doet meer als de computer niets doet en houdt zich in terwijl je hem gebruikt."
+
+[messages.news-workers-free-memory-title]
+source = "Leave memory for other work"
+translation = "Geheugen vrijlaten voor ander werk"
 
 [messages.observations-agree]
 source = """
@@ -12716,6 +12728,26 @@ translation = "Dit is Hoard { $version }."
 [messages.settings-workers]
 source = "Background workers"
 translation = "Achtergrondprocessen"
+
+[messages.settings-workers-free-memory]
+source = "More than one job"
+translation = "Meer dan één taak"
+
+[messages.settings-workers-free-memory-off]
+source = "Start as many as set above"
+translation = "Zoveel starten als hierboven ingesteld"
+
+[messages.settings-workers-free-memory-on]
+source = "Start another only while memory is free"
+translation = "Alleen een volgende starten als er geheugen vrij is"
+
+[messages.settings-workers-free-memory-unit]
+source = "% of memory free, to start each job past the first"
+translation = "% van het geheugen vrij om elke taak na de eerste te starten"
+
+[messages.settings-workers-free-memory-what]
+source = "Leaves room for other work on the same computer: with less memory free than this, Hoard waits for a job to finish before it starts another. One job always runs."
+translation = "Laat ruimte voor ander werk op dezelfde computer: met minder vrij geheugen dan dit wacht Hoard tot een taak klaar is voordat het een nieuwe start. Er draait altijd één taak."
 
 [messages.settings-workers-unit]
 source = "jobs at once (ingest, tagging, conversions)"

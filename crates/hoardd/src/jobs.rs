@@ -129,9 +129,10 @@ async fn next_job(state: &AppState) -> Result<Option<db::JobRow>> {
     if crate::pause::is_paused() {
         return Ok(None);
     }
-    // One job always runs; another starts only with memory to spare for it.
-    if WORKING.load(Ordering::Relaxed) > 0 {
-        let short = crate::pause::short_of_memory();
+    let now = state.settings.get();
+    // One job always runs; another starts only with the memory Settings asks to be free, if it asks.
+    if now.workers_free_memory > 0 && WORKING.load(Ordering::Relaxed) > 0 {
+        let short = crate::pause::short_of_memory(now.workers_free_memory);
         if short.is_some() != HELD_BACK.swap(short.is_some(), Ordering::Relaxed) {
             if let Some((free, need)) = short {
                 tracing::info!(
@@ -147,7 +148,6 @@ async fn next_job(state: &AppState) -> Result<Option<db::JobRow>> {
             return Ok(None);
         }
     }
-    let now = state.settings.get();
     // With more than one worker, one is kept from background work.
     let slots = now.workers.saturating_sub(1).max(1);
     let unreal = now.unreal_workers;

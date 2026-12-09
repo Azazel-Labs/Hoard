@@ -19,6 +19,8 @@ pub(crate) const MAX_WORKERS: usize = 16;
 /// Unreal conversions at once unless Settings says otherwise: one, since a single big pack can take gigabytes of
 /// memory and scratch space.
 pub(crate) const DEFAULT_UNREAL_WORKERS: usize = 1;
+/// The most memory, in percent, Settings can ask to keep free before a further job starts.
+pub(crate) const MAX_WORKERS_FREE_MEMORY: u8 = 90;
 
 /// How much space converted downloads (a texture as PNG, a model as FBX) may take before the least recently used go.
 pub(crate) const DEFAULT_CONVERSION_CACHE_MB: u64 = 10 << 10;
@@ -159,6 +161,10 @@ pub(crate) struct Saved {
     /// and disk than unzipping one, so it has its own, smaller limit.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub(crate) unreal_workers: Option<usize>,
+    /// The percent of the machine's memory that must be free to start each job past the first, so Hoard leaves room
+    /// for other work; 0 starts as many as [`Self::workers`] allows, whatever is free.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub(crate) workers_free_memory: Option<u8>,
     /// Let people who aren't signed in look around (search, preview, download). Changes still need an account.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub(crate) guest_browsing: Option<bool>,
@@ -284,6 +290,8 @@ pub(crate) struct Effective {
     pub(crate) workers: usize,
     /// Unreal conversions at once, out of [`Self::workers`].
     pub(crate) unreal_workers: usize,
+    /// Percent of memory free that each job past the first needs to start; 0 for none.
+    pub(crate) workers_free_memory: u8,
     pub(crate) guest_browsing: bool,
     pub(crate) store_lookup: bool,
     pub(crate) clip: bool,
@@ -379,6 +387,7 @@ impl Saved {
             max_expand_mb: self.max_expand_mb.unwrap_or(cfg.max_expand_mb),
             workers: self.workers.unwrap_or(cfg.workers).clamp(1, MAX_WORKERS),
             unreal_workers: self.unreal_workers.unwrap_or(DEFAULT_UNREAL_WORKERS).clamp(1, MAX_WORKERS),
+            workers_free_memory: self.workers_free_memory.unwrap_or(0).min(MAX_WORKERS_FREE_MEMORY),
             guest_browsing: self.guest_browsing.unwrap_or(false),
             store_lookup: self.store_lookup.unwrap_or(true),
             clip: self.clip.unwrap_or(false),
@@ -486,6 +495,9 @@ impl Saved {
         }
         if self.unreal_workers.is_some_and(|n| !(1..=MAX_WORKERS).contains(&n)) {
             return Err(tr!("error-unreal-workers", max = MAX_WORKERS));
+        }
+        if self.workers_free_memory.is_some_and(|n| n > MAX_WORKERS_FREE_MEMORY) {
+            return Err(tr!("error-workers-free-memory", max = usize::from(MAX_WORKERS_FREE_MEMORY)));
         }
         if self.llm_batch.is_some_and(|n| !(1..=200).contains(&n)) {
             return Err(tr!("error-ai-batch"));
@@ -721,6 +733,7 @@ mod tests {
         let c = db();
         let store = Store::load(&cfg, &c).unwrap();
         assert_eq!(store.get().workers, 2);
+        assert_eq!(store.get().workers_free_memory, 0, "as many as asked for, unless memory is to be kept free");
         assert_eq!(store.get().public_url.as_deref(), Some("https://env.example"));
 
         let (_, after) = store
@@ -736,6 +749,7 @@ mod tests {
             other => panic!("expected a refusal, got {other:?}"),
         };
         assert!(msg(json!({ "workers": 0 })).contains("workers"));
+        assert!(msg(json!({ "workers_free_memory": 91 })).contains("90"));
         assert!(msg(json!({ "workers": 99 })).contains("workers"));
         assert!(msg(json!({ "max_expand_mb": 0 })).contains("zero"));
         assert!(msg(json!({ "public_url": "hoard.example" })).contains("http"));

@@ -5676,6 +5676,10 @@ translation = "{ $name } je sledovaná složka: Hoard její soubory nepřesouvá
 source = "Background workers: between 1 and { $max }"
 translation = "Úlohy na pozadí: 1 až { $max }"
 
+[messages.error-workers-free-memory]
+source = "Memory free for each further job: at most { $max }%"
+translation = "Volná paměť pro každou další úlohu: nejvýše { $max } %"
+
 [messages.error-wrong-password]
 source = "That name and password don't match"
 translation = "Jméno a heslo k sobě nepatří"
@@ -9176,6 +9180,14 @@ Připojte Epic v Přidávání balíčků → Fab. Automatický režim stáhne e
 [messages.news-unreal-project-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
+
+[messages.news-workers-free-memory-body]
+source = "Hoard can start more jobs at once only while there’s memory to spare. In Performance, set how many it may run and how much memory must be free to start each one past the first: it does more while the computer is idle and holds back while you’re using it."
+translation = "Hoard může spouštět víc úloh najednou jen tehdy, když zbývá paměť. V části Výkon nastavte, kolik jich smí běžet a kolik paměti musí být volné ke spuštění každé úlohy po první: když je počítač nečinný, udělá víc, a když ho používáte, ubere."
+
+[messages.news-workers-free-memory-title]
+source = "Leave memory for other work"
+translation = "Paměť pro jinou práci"
 
 [messages.observations-agree]
 source = """
@@ -12932,6 +12944,26 @@ translation = "Toto je Hoard { $version }."
 [messages.settings-workers]
 source = "Background workers"
 translation = "Úlohy na pozadí"
+
+[messages.settings-workers-free-memory]
+source = "More than one job"
+translation = "Více než jedna úloha"
+
+[messages.settings-workers-free-memory-off]
+source = "Start as many as set above"
+translation = "Spouštět tolik, kolik je nastaveno výše"
+
+[messages.settings-workers-free-memory-on]
+source = "Start another only while memory is free"
+translation = "Spustit další jen tehdy, když je volná paměť"
+
+[messages.settings-workers-free-memory-unit]
+source = "% of memory free, to start each job past the first"
+translation = "% paměti volné ke spuštění každé úlohy po první"
+
+[messages.settings-workers-free-memory-what]
+source = "Leaves room for other work on the same computer: with less memory free than this, Hoard waits for a job to finish before it starts another. One job always runs."
+translation = "Nechává místo pro jinou práci na stejném počítači: když je volné paměti méně, Hoard počká, až některá úloha skončí, a teprve pak spustí další. Jedna úloha běží vždy."
 
 [messages.settings-workers-unit]
 source = "jobs at once (ingest, tagging, conversions)"

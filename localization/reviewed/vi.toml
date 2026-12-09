@@ -5450,6 +5450,10 @@ translation = "{ $name } là thư mục theo dõi: Hoard không di chuyển tệ
 source = "Background workers: between 1 and { $max }"
 translation = "Tiến trình nền: từ 1 đến { $max }"
 
+[messages.error-workers-free-memory]
+source = "Memory free for each further job: at most { $max }%"
+translation = "Bộ nhớ trống cho mỗi tác vụ thêm: tối đa { $max }%"
+
 [messages.error-wrong-password]
 source = "That name and password don't match"
 translation = "Tên và mật khẩu không khớp"
@@ -8823,6 +8827,14 @@ Kết nối Epic tại Thêm gói → Fab. Chế độ tự động tải trình
 [messages.news-unreal-project-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
+
+[messages.news-workers-free-memory-body]
+source = "Hoard can start more jobs at once only while there’s memory to spare. In Performance, set how many it may run and how much memory must be free to start each one past the first: it does more while the computer is idle and holds back while you’re using it."
+translation = "Hoard chỉ có thể bắt đầu nhiều tác vụ cùng lúc khi còn dư bộ nhớ. Trong Hiệu năng, đặt số tác vụ được chạy và lượng bộ nhớ phải trống để bắt đầu mỗi tác vụ sau tác vụ đầu tiên: Hoard làm nhiều hơn khi máy rảnh và chậm lại khi bạn đang dùng."
+
+[messages.news-workers-free-memory-title]
+source = "Leave memory for other work"
+translation = "Chừa bộ nhớ cho việc khác"
 
 [messages.observations-agree]
 source = """
@@ -12439,6 +12451,26 @@ translation = "Đây là Hoard { $version }."
 [messages.settings-workers]
 source = "Background workers"
 translation = "Tiến trình nền"
+
+[messages.settings-workers-free-memory]
+source = "More than one job"
+translation = "Nhiều hơn một tác vụ"
+
+[messages.settings-workers-free-memory-off]
+source = "Start as many as set above"
+translation = "Bắt đầu số tác vụ như đã đặt ở trên"
+
+[messages.settings-workers-free-memory-on]
+source = "Start another only while memory is free"
+translation = "Chỉ bắt đầu tác vụ khác khi còn bộ nhớ trống"
+
+[messages.settings-workers-free-memory-unit]
+source = "% of memory free, to start each job past the first"
+translation = "% bộ nhớ trống để bắt đầu mỗi tác vụ sau tác vụ đầu tiên"
+
+[messages.settings-workers-free-memory-what]
+source = "Leaves room for other work on the same computer: with less memory free than this, Hoard waits for a job to finish before it starts another. One job always runs."
+translation = "Chừa chỗ cho việc khác trên cùng máy tính: khi bộ nhớ trống ít hơn mức này, Hoard đợi một tác vụ xong rồi mới bắt đầu tác vụ khác. Luôn có một tác vụ chạy."
 
 [messages.settings-workers-unit]
 source = "jobs at once (ingest, tagging, conversions)"

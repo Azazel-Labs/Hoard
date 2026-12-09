@@ -5456,6 +5456,10 @@ translation = "{ $name } 是監看資料夾：Hoard 不會移動其中的檔案"
 source = "Background workers: between 1 and { $max }"
 translation = "背景工作程序：1 到 { $max } 個"
 
+[messages.error-workers-free-memory]
+source = "Memory free for each further job: at most { $max }%"
+translation = "每個額外工作需要的可用記憶體：最多 { $max }%"
+
 [messages.error-wrong-password]
 source = "That name and password don't match"
 translation = "名稱與密碼不符"
@@ -8829,6 +8833,14 @@ translation = """
 [messages.news-unreal-project-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
+
+[messages.news-workers-free-memory-body]
+source = "Hoard can start more jobs at once only while there’s memory to spare. In Performance, set how many it may run and how much memory must be free to start each one past the first: it does more while the computer is idle and holds back while you’re using it."
+translation = "只有在記憶體有餘裕時，Hoard 才會同時啟動更多工作。在「效能」中設定最多執行幾個，以及啟動第一個之後的每個工作需要多少可用記憶體：電腦閒置時多做一些，你在使用時則會收斂。"
+
+[messages.news-workers-free-memory-title]
+source = "Leave memory for other work"
+translation = "為其他工作保留記憶體"
 
 [messages.observations-agree]
 source = """
@@ -12445,6 +12457,26 @@ translation = "這是 Hoard { $version }。"
 [messages.settings-workers]
 source = "Background workers"
 translation = "背景工作程序"
+
+[messages.settings-workers-free-memory]
+source = "More than one job"
+translation = "多個工作"
+
+[messages.settings-workers-free-memory-off]
+source = "Start as many as set above"
+translation = "依上方設定的數量啟動"
+
+[messages.settings-workers-free-memory-on]
+source = "Start another only while memory is free"
+translation = "只在記憶體有空間時啟動下一個"
+
+[messages.settings-workers-free-memory-unit]
+source = "% of memory free, to start each job past the first"
+translation = "% 的記憶體可用時，才啟動第一個之後的每個工作"
+
+[messages.settings-workers-free-memory-what]
+source = "Leaves room for other work on the same computer: with less memory free than this, Hoard waits for a job to finish before it starts another. One job always runs."
+translation = "為同一台電腦上的其他工作保留空間：可用記憶體少於此值時，Hoard 會等一個工作完成後再啟動下一個。一定會有一個工作在執行。"
 
 [messages.settings-workers-unit]
 source = "jobs at once (ingest, tagging, conversions)"

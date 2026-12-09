@@ -5519,6 +5519,10 @@ translation = "{ $name } figyelt mappa: a Hoard nem helyezi át a fájljait"
 source = "Background workers: between 1 and { $max }"
 translation = "Háttérfolyamatok: 1 és { $max } között"
 
+[messages.error-workers-free-memory]
+source = "Memory free for each further job: at most { $max }%"
+translation = "Szabad memória minden további feladathoz: legfeljebb { $max }%"
+
 [messages.error-wrong-password]
 source = "That name and password don't match"
 translation = "A név és a jelszó nem egyezik"
@@ -8896,6 +8900,14 @@ Csatlakoztasd az Epic-fiókot a Csomagok hozzáadása → Fab alatt. Az automati
 [messages.news-unreal-project-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
+
+[messages.news-workers-free-memory-body]
+source = "Hoard can start more jobs at once only while there’s memory to spare. In Performance, set how many it may run and how much memory must be free to start each one past the first: it does more while the computer is idle and holds back while you’re using it."
+translation = "A Hoard csak addig indít több feladatot egyszerre, amíg marad memória. A Teljesítmény oldalon állítsa be, hány futhat, és mennyi memóriának kell szabadnak lennie minden első utáni feladat indításához: amikor a gép tétlen, többet végez, használat közben pedig visszafogja magát."
+
+[messages.news-workers-free-memory-title]
+source = "Leave memory for other work"
+translation = "Memória más munkára"
 
 [messages.observations-agree]
 source = """
@@ -12542,6 +12554,26 @@ translation = "Ez a Hoard { $version }."
 [messages.settings-workers]
 source = "Background workers"
 translation = "Háttérfeldolgozók"
+
+[messages.settings-workers-free-memory]
+source = "More than one job"
+translation = "Több feladat egyszerre"
+
+[messages.settings-workers-free-memory-off]
+source = "Start as many as set above"
+translation = "Annyit indít, amennyi fent be van állítva"
+
+[messages.settings-workers-free-memory-on]
+source = "Start another only while memory is free"
+translation = "Újat csak akkor indít, ha van szabad memória"
+
+[messages.settings-workers-free-memory-unit]
+source = "% of memory free, to start each job past the first"
+translation = "% szabad memória kell minden első utáni feladat indításához"
+
+[messages.settings-workers-free-memory-what]
+source = "Leaves room for other work on the same computer: with less memory free than this, Hoard waits for a job to finish before it starts another. One job always runs."
+translation = "Helyet hagy más munkának ugyanazon a gépen: ha ennél kevesebb a szabad memória, a Hoard megvárja, hogy egy feladat befejeződjön, mielőtt újat indít. Egy feladat mindig fut."
 
 [messages.settings-workers-unit]
 source = "jobs at once (ingest, tagging, conversions)"

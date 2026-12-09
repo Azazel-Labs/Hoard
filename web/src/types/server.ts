@@ -447,6 +447,8 @@ export interface Settings {
     workers: OptionSetting<number>
     /** Unreal conversions at once, out of the workers: each takes far more memory and scratch space. */
     unreal_workers: OptionSetting<number>
+    /** Percent of memory that must be free to start each job past the first; 0 starts as many as `workers` allows. */
+    workers_free_memory: OptionSetting<number>
     max_upload_mb: OptionSetting<number>
     max_expand_mb: OptionSetting<number>
     render: OptionSetting<boolean>
@@ -477,6 +479,8 @@ export interface Settings {
     soundfont: OptionSetting<string>
   }
   max_workers: number
+  /** The most `workers_free_memory` may ask for. */
+  max_workers_free_memory: number
   clip: SearchModelSetting
   clap: SearchModelSetting
   /** Called once a newer release is out and the server is idle. The Authorization header is never sent back. */
@@ -623,6 +627,7 @@ export interface SettingsPatch {
   llm_batch?: number | null
   workers?: number | null
   unreal_workers?: number | null
+  workers_free_memory?: number | null
   max_upload_mb?: number | null
   max_expand_mb?: number | null
   render?: boolean | null

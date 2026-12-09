@@ -5608,6 +5608,10 @@ translation = "{ $name } est un dossier surveillé : Hoard ne déplace pas ses 
 source = "Background workers: between 1 and { $max }"
 translation = "Tâches de fond : entre 1 et { $max }"
 
+[messages.error-workers-free-memory]
+source = "Memory free for each further job: at most { $max }%"
+translation = "Mémoire libre pour chaque tâche supplémentaire : au plus { $max } %"
+
 [messages.error-wrong-password]
 source = "That name and password don't match"
 translation = "Ce nom et ce mot de passe ne correspondent pas"
@@ -9050,6 +9054,14 @@ Connectez Epic dans Ajout de packs → Fab. Le mode automatique télécharge l�
 [messages.news-unreal-project-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
+
+[messages.news-workers-free-memory-body]
+source = "Hoard can start more jobs at once only while there’s memory to spare. In Performance, set how many it may run and how much memory must be free to start each one past the first: it does more while the computer is idle and holds back while you’re using it."
+translation = "Hoard peut lancer plus de tâches à la fois uniquement tant qu’il reste de la mémoire. Dans Performances, indiquez combien il peut en exécuter et combien de mémoire doit être libre pour lancer chaque tâche après la première : il en fait plus quand l’ordinateur est inactif et se retient pendant que vous l’utilisez."
+
+[messages.news-workers-free-memory-title]
+source = "Leave memory for other work"
+translation = "Laisser de la mémoire pour le reste"
 
 [messages.observations-agree]
 source = """
@@ -12746,6 +12758,26 @@ translation = "Ceci est Hoard { $version }."
 [messages.settings-workers]
 source = "Background workers"
 translation = "Workers en arrière-plan"
+
+[messages.settings-workers-free-memory]
+source = "More than one job"
+translation = "Plus d’une tâche"
+
+[messages.settings-workers-free-memory-off]
+source = "Start as many as set above"
+translation = "En lancer autant qu’indiqué ci-dessus"
+
+[messages.settings-workers-free-memory-on]
+source = "Start another only while memory is free"
+translation = "N’en lancer une autre que s’il reste de la mémoire libre"
+
+[messages.settings-workers-free-memory-unit]
+source = "% of memory free, to start each job past the first"
+translation = "% de mémoire libre pour lancer chaque tâche après la première"
+
+[messages.settings-workers-free-memory-what]
+source = "Leaves room for other work on the same computer: with less memory free than this, Hoard waits for a job to finish before it starts another. One job always runs."
+translation = "Laisse de la place pour d’autres travaux sur le même ordinateur : avec moins de mémoire libre que cela, Hoard attend qu’une tâche se termine avant d’en lancer une autre. Une tâche tourne toujours."
 
 [messages.settings-workers-unit]
 source = "jobs at once (ingest, tagging, conversions)"

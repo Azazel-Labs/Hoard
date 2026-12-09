@@ -5612,6 +5612,10 @@ translation = "{ $name } on valvottu kansio: Hoard ei siirrä sen tiedostoja"
 source = "Background workers: between 1 and { $max }"
 translation = "Taustatyöntekijät: 1–{ $max }"
 
+[messages.error-workers-free-memory]
+source = "Memory free for each further job: at most { $max }%"
+translation = "Vapaata muistia kutakin lisätyötä varten: enintään { $max } %"
+
 [messages.error-wrong-password]
 source = "That name and password don't match"
 translation = "Nimi ja salasana eivät täsmää"
@@ -9058,6 +9062,14 @@ Yhdistä Epic kohdassa Pakettien lisääminen → Fab. Automaattinen tila lataa 
 [messages.news-unreal-project-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
+
+[messages.news-workers-free-memory-body]
+source = "Hoard can start more jobs at once only while there’s memory to spare. In Performance, set how many it may run and how much memory must be free to start each one past the first: it does more while the computer is idle and holds back while you’re using it."
+translation = "Hoard voi käynnistää useampia töitä kerralla vain, kun muistia riittää. Aseta kohdassa Suorituskyky, montako työtä saa olla käynnissä ja kuinka paljon muistia pitää olla vapaana kunkin ensimmäisen jälkeisen työn käynnistämiseen: kun tietokone on joutilaana, Hoard tekee enemmän, ja kun käytät sitä, se hillitsee itseään."
+
+[messages.news-workers-free-memory-title]
+source = "Leave memory for other work"
+translation = "Jätä muistia muulle työlle"
 
 [messages.observations-agree]
 source = """
@@ -12766,6 +12778,26 @@ translation = "Tämä on Hoard { $version }."
 [messages.settings-workers]
 source = "Background workers"
 translation = "Taustatyöntekijät"
+
+[messages.settings-workers-free-memory]
+source = "More than one job"
+translation = "Useampi kuin yksi työ"
+
+[messages.settings-workers-free-memory-off]
+source = "Start as many as set above"
+translation = "Käynnistä niin monta kuin yllä on asetettu"
+
+[messages.settings-workers-free-memory-on]
+source = "Start another only while memory is free"
+translation = "Käynnistä uusi vain, kun muistia on vapaana"
+
+[messages.settings-workers-free-memory-unit]
+source = "% of memory free, to start each job past the first"
+translation = "% muistista vapaana, jotta jokainen ensimmäisen jälkeinen työ käynnistyy"
+
+[messages.settings-workers-free-memory-what]
+source = "Leaves room for other work on the same computer: with less memory free than this, Hoard waits for a job to finish before it starts another. One job always runs."
+translation = "Jättää tilaa muulle työlle samalla tietokoneella: jos vapaata muistia on tätä vähemmän, Hoard odottaa työn valmistumista ennen kuin käynnistää uuden. Yksi työ on aina käynnissä."
 
 [messages.settings-workers-unit]
 source = "jobs at once (ingest, tagging, conversions)"

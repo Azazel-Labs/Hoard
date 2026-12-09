@@ -8,6 +8,8 @@ import { t } from '../i18n'
 export interface Opts {
   workers: number
   unreal_workers: number
+  /** Percent of memory free to start each job past the first; 0 starts them whatever is free. */
+  workers_free_memory: number
   max_upload_mb: number
   max_expand_mb: number
   conversion_cache_mb: number

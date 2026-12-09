@@ -145,6 +145,7 @@ fn settings_json_sync(state: &AppState) -> Value {
                 crate::settings::DEFAULT_UNREAL_WORKERS,
                 saved.unreal_workers.is_some(),
             ),
+            "workers_free_memory": option(now.workers_free_memory, 0, saved.workers_free_memory.is_some()),
             "max_upload_mb": option(now.max_upload_mb, cfg.max_upload_mb, saved.max_upload_mb.is_some()),
             "max_expand_mb": option(now.max_expand_mb, cfg.max_expand_mb, saved.max_expand_mb.is_some()),
             "render": option(now.render, cfg.render, saved.render.is_some()),
@@ -185,6 +186,7 @@ fn settings_json_sync(state: &AppState) -> Value {
             ),
         },
         "max_workers": crate::settings::MAX_WORKERS,
+        "max_workers_free_memory": crate::settings::MAX_WORKERS_FREE_MEMORY,
         // How texture maps are named in what's sent; the suffixes are every role's, saved or not.
         "texture_names": {
             "on": now.texture_names.on,
@@ -470,7 +472,10 @@ pub(super) async fn put_settings(State(state): State<AppState>, Json(patch): Jso
     {
         tracing::warn!(error = %format!("{e:#}"), "couldn't open the library locations again");
     }
-    if after.workers > before.workers || after.unreal_workers > before.unreal_workers {
+    if after.workers > before.workers
+        || after.unreal_workers > before.unreal_workers
+        || after.workers_free_memory < before.workers_free_memory
+    {
         state.wake.notify_waiters();
     }
     if (after.backup_every, after.backup_keep, &after.backup_copy_to)

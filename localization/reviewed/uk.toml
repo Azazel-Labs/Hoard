@@ -5730,6 +5730,10 @@ translation = "{ $name } — відстежувана тека: Hoard не пе�
 source = "Background workers: between 1 and { $max }"
 translation = "Фонові обробники: від 1 до { $max }"
 
+[messages.error-workers-free-memory]
+source = "Memory free for each further job: at most { $max }%"
+translation = "Вільна пам’ять для кожного наступного завдання: щонайбільше { $max }%"
+
 [messages.error-wrong-password]
 source = "That name and password don't match"
 translation = "Ім’я та пароль не збігаються"
@@ -9231,6 +9235,14 @@ translation = """
 [messages.news-unreal-project-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
+
+[messages.news-workers-free-memory-body]
+source = "Hoard can start more jobs at once only while there’s memory to spare. In Performance, set how many it may run and how much memory must be free to start each one past the first: it does more while the computer is idle and holds back while you’re using it."
+translation = "Hoard може запускати більше завдань одночасно, лише поки лишається пам’ять. У розділі «Продуктивність» задайте, скільки завдань може виконуватися і скільки пам’яті має бути вільно для запуску кожного після першого: коли комп’ютер простоює, Hoard робить більше, а поки ви ним користуєтеся — стримується."
+
+[messages.news-workers-free-memory-title]
+source = "Leave memory for other work"
+translation = "Пам’ять для іншої роботи"
 
 [messages.observations-agree]
 source = """
@@ -13013,6 +13025,26 @@ translation = "Це Hoard { $version }."
 [messages.settings-workers]
 source = "Background workers"
 translation = "Фонові обробники"
+
+[messages.settings-workers-free-memory]
+source = "More than one job"
+translation = "Більше ніж одне завдання"
+
+[messages.settings-workers-free-memory-off]
+source = "Start as many as set above"
+translation = "Запускати стільки, скільки задано вище"
+
+[messages.settings-workers-free-memory-on]
+source = "Start another only while memory is free"
+translation = "Запускати наступне, лише поки є вільна пам’ять"
+
+[messages.settings-workers-free-memory-unit]
+source = "% of memory free, to start each job past the first"
+translation = "% вільної пам’яті для запуску кожного завдання після першого"
+
+[messages.settings-workers-free-memory-what]
+source = "Leaves room for other work on the same computer: with less memory free than this, Hoard waits for a job to finish before it starts another. One job always runs."
+translation = "Залишає місце для іншої роботи на тому самому комп’ютері: якщо вільної пам’яті менше, Hoard чекає, поки завершиться завдання, і лише тоді запускає наступне. Одне завдання виконується завжди."
 
 [messages.settings-workers-unit]
 source = "jobs at once (ingest, tagging, conversions)"

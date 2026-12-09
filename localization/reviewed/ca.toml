@@ -5596,6 +5596,10 @@ translation = "{ $name } és una carpeta vigilada: Hoard no en mou els fitxers"
 source = "Background workers: between 1 and { $max }"
 translation = "Processos en segon pla: entre 1 i { $max }"
 
+[messages.error-workers-free-memory]
+source = "Memory free for each further job: at most { $max }%"
+translation = "Memòria lliure per a cada tasca addicional: com a màxim { $max }%"
+
 [messages.error-wrong-password]
 source = "That name and password don't match"
 translation = "El nom i la contrasenya no coincideixen"
@@ -9035,6 +9039,14 @@ Connecta Epic a Afegir paquets → Fab. El mode automàtic baixa l’editor de L
 [messages.news-unreal-project-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
+
+[messages.news-workers-free-memory-body]
+source = "Hoard can start more jobs at once only while there’s memory to spare. In Performance, set how many it may run and how much memory must be free to start each one past the first: it does more while the computer is idle and holds back while you’re using it."
+translation = "Hoard pot començar més tasques alhora només mentre sobra memòria. A Rendiment, indica quantes en pot executar i quanta memòria ha d’estar lliure per començar cada tasca després de la primera: fa més feina quan l’ordinador està inactiu i es conté mentre l’utilitzes."
+
+[messages.news-workers-free-memory-title]
+source = "Leave memory for other work"
+translation = "Deixa memòria per a altres feines"
 
 [messages.observations-agree]
 source = """
@@ -12721,6 +12733,26 @@ translation = "Aquesta és la versió { $version } de Hoard."
 [messages.settings-workers]
 source = "Background workers"
 translation = "Processos en segon pla"
+
+[messages.settings-workers-free-memory]
+source = "More than one job"
+translation = "Més d’una tasca"
+
+[messages.settings-workers-free-memory-off]
+source = "Start as many as set above"
+translation = "Començar-ne tantes com s’ha indicat a dalt"
+
+[messages.settings-workers-free-memory-on]
+source = "Start another only while memory is free"
+translation = "Començar-ne una altra només si hi ha memòria lliure"
+
+[messages.settings-workers-free-memory-unit]
+source = "% of memory free, to start each job past the first"
+translation = "% de memòria lliure per començar cada tasca després de la primera"
+
+[messages.settings-workers-free-memory-what]
+source = "Leaves room for other work on the same computer: with less memory free than this, Hoard waits for a job to finish before it starts another. One job always runs."
+translation = "Deixa espai per a altres feines al mateix ordinador: amb menys memòria lliure que això, Hoard espera que acabi una tasca abans de començar-ne una altra. Sempre se n’executa una."
 
 [messages.settings-workers-unit]
 source = "jobs at once (ingest, tagging, conversions)"

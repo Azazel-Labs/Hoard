@@ -5653,6 +5653,10 @@ translation = "{ $name } је праћена фасцикла: Hoard не пре
 source = "Background workers: between 1 and { $max }"
 translation = "Позадински радници: између 1 и { $max }"
 
+[messages.error-workers-free-memory]
+source = "Memory free for each further job: at most { $max }%"
+translation = "Слободна меморија за сваки следећи посао: највише { $max }%"
+
 [messages.error-wrong-password]
 source = "That name and password don't match"
 translation = "Име и лозинка се не поклапају"
@@ -9104,6 +9108,14 @@ translation = """
 [messages.news-unreal-project-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
+
+[messages.news-workers-free-memory-body]
+source = "Hoard can start more jobs at once only while there’s memory to spare. In Performance, set how many it may run and how much memory must be free to start each one past the first: it does more while the computer is idle and holds back while you’re using it."
+translation = "Hoard може да покрене више послова одједном само док има вишка меморије. У Перформансама подесите колико их сме да ради и колико меморије мора бити слободно за покретање сваког посла после првог: ради више док рачунар мирује, а уздржава се док га користите."
+
+[messages.news-workers-free-memory-title]
+source = "Leave memory for other work"
+translation = "Меморија за други рад"
 
 [messages.observations-agree]
 source = """
@@ -12838,6 +12850,26 @@ translation = "Ово је Hoard { $version }."
 [messages.settings-workers]
 source = "Background workers"
 translation = "Позадински радници"
+
+[messages.settings-workers-free-memory]
+source = "More than one job"
+translation = "Више од једног посла"
+
+[messages.settings-workers-free-memory-off]
+source = "Start as many as set above"
+translation = "Покрени онолико колико је подешено изнад"
+
+[messages.settings-workers-free-memory-on]
+source = "Start another only while memory is free"
+translation = "Покрени следећи само док има слободне меморије"
+
+[messages.settings-workers-free-memory-unit]
+source = "% of memory free, to start each job past the first"
+translation = "% слободне меморије за покретање сваког посла после првог"
+
+[messages.settings-workers-free-memory-what]
+source = "Leaves room for other work on the same computer: with less memory free than this, Hoard waits for a job to finish before it starts another. One job always runs."
+translation = "Оставља места за други рад на истом рачунару: са мање слободне меморије од овога, Hoard чека да се неки посао заврши пре него што покрене следећи. Један посао увек ради."
 
 [messages.settings-workers-unit]
 source = "jobs at once (ingest, tagging, conversions)"

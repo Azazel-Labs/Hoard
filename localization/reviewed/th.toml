@@ -5453,6 +5453,10 @@ translation = "{ $name } เป็นโฟลเดอร์ที่เฝ้�
 source = "Background workers: between 1 and { $max }"
 translation = "ตัวทำงานเบื้องหลัง: ตั้งแต่ 1 ถึง { $max }"
 
+[messages.error-workers-free-memory]
+source = "Memory free for each further job: at most { $max }%"
+translation = "หน่วยความจำว่างสำหรับงานถัดไปแต่ละงาน: ไม่เกิน { $max }%"
+
 [messages.error-wrong-password]
 source = "That name and password don't match"
 translation = "ชื่อและรหัสผ่านไม่ตรงกัน"
@@ -8826,6 +8830,14 @@ translation = """
 [messages.news-unreal-project-title]
 source = "Unreal Editor"
 translation = "Unreal Editor"
+
+[messages.news-workers-free-memory-body]
+source = "Hoard can start more jobs at once only while there’s memory to spare. In Performance, set how many it may run and how much memory must be free to start each one past the first: it does more while the computer is idle and holds back while you’re using it."
+translation = "Hoard เริ่มหลายงานพร้อมกันได้เฉพาะเมื่อหน่วยความจำยังเหลือ ในประสิทธิภาพ ให้ตั้งว่ารันได้กี่งาน และต้องมีหน่วยความจำว่างเท่าใดจึงจะเริ่มแต่ละงานหลังงานแรก: ทำได้มากขึ้นเมื่อคอมพิวเตอร์ว่าง และผ่อนลงขณะที่คุณใช้งาน"
+
+[messages.news-workers-free-memory-title]
+source = "Leave memory for other work"
+translation = "เว้นหน่วยความจำไว้ให้งานอื่น"
 
 [messages.observations-agree]
 source = """
@@ -12442,6 +12454,26 @@ translation = "นี่คือ Hoard { $version }"
 [messages.settings-workers]
 source = "Background workers"
 translation = "ตัวทำงานเบื้องหลัง"
+
+[messages.settings-workers-free-memory]
+source = "More than one job"
+translation = "มากกว่าหนึ่งงาน"
+
+[messages.settings-workers-free-memory-off]
+source = "Start as many as set above"
+translation = "เริ่มได้มากเท่าที่ตั้งไว้ด้านบน"
+
+[messages.settings-workers-free-memory-on]
+source = "Start another only while memory is free"
+translation = "เริ่มงานถัดไปเฉพาะเมื่อหน่วยความจำยังว่าง"
+
+[messages.settings-workers-free-memory-unit]
+source = "% of memory free, to start each job past the first"
+translation = "% ของหน่วยความจำต้องว่าง จึงจะเริ่มแต่ละงานหลังงานแรก"
+
+[messages.settings-workers-free-memory-what]
+source = "Leaves room for other work on the same computer: with less memory free than this, Hoard waits for a job to finish before it starts another. One job always runs."
+translation = "เว้นที่ให้งานอื่นบนคอมพิวเตอร์เครื่องเดียวกัน: ถ้าหน่วยความจำว่างน้อยกว่านี้ Hoard จะรอให้งานหนึ่งเสร็จก่อนเริ่มงานถัดไป มีงานหนึ่งทำงานอยู่เสมอ"
 
 [messages.settings-workers-unit]
 source = "jobs at once (ingest, tagging, conversions)"

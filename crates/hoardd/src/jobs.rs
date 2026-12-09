@@ -770,6 +770,50 @@ pub(crate) async fn gc(state: &AppState) -> Result<(u64, u64)> {
     delete_unused(state, orphans).await
 }
 
+/// Every file a pack's assets use or were made from: all that a change to the pack can leave unused. A converted
+/// file's original stays among them after it's let go (`asset_origin.orig_hash` is kept for good), so this read
+/// after a conversion still finds the originals it discarded.
+pub(crate) fn pack_blobs(c: &rusqlite::Connection, pack: &str) -> Result<Vec<String>> {
+    let mut stmt = c.prepare_cached(
+        "SELECT blob_hash FROM assets WHERE pack_id = ?1
+         UNION SELECT thumb_hash FROM assets WHERE pack_id = ?1 AND thumb_hash IS NOT NULL
+         UNION SELECT o.blob_hash FROM asset_origin o JOIN assets a ON a.id = o.asset_id
+               WHERE a.pack_id = ?1 AND o.blob_hash IS NOT NULL
+         UNION SELECT o.orig_hash FROM asset_origin o JOIN assets a ON a.id = o.asset_id
+               WHERE a.pack_id = ?1 AND o.orig_hash IS NOT NULL
+         UNION SELECT d.blob_hash FROM derivatives d JOIN assets a ON a.id = d.asset_id WHERE a.pack_id = ?1",
+    )?;
+    let rows = stmt.query_map([pack], |r| r.get(0))?.collect::<rusqlite::Result<Vec<String>>>()?;
+    Ok(rows)
+}
+
+/// Like [`gc`], but only among `hashes` (see [`pack_blobs`]): after a pack's conversion, a look through every file
+/// in the library took a minute or more each time, to find the few dozen the pack let go of.
+pub(crate) async fn gc_of(state: &AppState, hashes: Vec<String>) -> Result<(u64, u64)> {
+    /// Files looked at per read.
+    const STEP: usize = 500;
+    let mut unused = Vec::new();
+    for step in hashes.chunks(STEP) {
+        let step = step.to_vec();
+        unused.extend(db::call(&state.pool, move |c| unused_among(c, &step)).await?);
+    }
+    delete_unused(state, unused).await
+}
+
+/// Those of `hashes` that are stored and nothing points at, with their sizes.
+fn unused_among(c: &rusqlite::Connection, hashes: &[String]) -> Result<Vec<(String, i64)>> {
+    let mut stmt = c.prepare_cached(
+        "SELECT hash, size FROM blobs b WHERE hash IN (SELECT value FROM json_each(?1))
+           AND NOT EXISTS (SELECT 1 FROM assets a WHERE a.blob_hash = b.hash)
+           AND NOT EXISTS (SELECT 1 FROM assets a WHERE a.thumb_hash = b.hash)
+           AND NOT EXISTS (SELECT 1 FROM derivatives d WHERE d.blob_hash = b.hash)
+           AND NOT EXISTS (SELECT 1 FROM asset_origin o WHERE o.blob_hash = b.hash)",
+    )?;
+    let list = serde_json::to_string(hashes)?;
+    let rows = stmt.query_map([&list], |r| Ok((r.get(0)?, r.get(1)?)))?.collect::<rusqlite::Result<_>>()?;
+    Ok(rows)
+}
+
 /// Delete these blobs (hash, size) where nothing points at them any more. Returns (count, bytes).
 pub(crate) async fn delete_unused(state: &AppState, blobs: Vec<(String, i64)>) -> Result<(u64, u64)> {
     let (mut count, mut bytes) = (0u64, 0u64);
@@ -793,4 +837,34 @@ pub(crate) async fn delete_unused(state: &AppState, blobs: Vec<(String, i64)>) -
         }
     }
     Ok((count, bytes))
+}
+
+#[cfg(test)]
+mod gc_tests {
+    use super::{pack_blobs, unused_among};
+
+    /// After a pack's conversion, the files it let go of are found among the pack's own, and a file another pack
+    /// still uses, or one the pack never had, isn't touched.
+    #[test]
+    fn a_packs_discarded_originals_are_found_among_its_own_files() {
+        let c = crate::db::test_library();
+        c.execute_batch(
+            "INSERT INTO packs (id, name, status, created_at) VALUES ('p', 'P', 'ready', 'x'), ('q', 'Q', 'ready', 'x');
+             INSERT INTO blobs (hash, size, created_at) VALUES
+               ('fbx', 10, 'x'), ('orig', 20, 'x'), ('kept', 30, 'x'), ('shared', 40, 'x'), ('elsewhere', 50, 'x');
+             INSERT INTO assets (id, pack_id, blob_hash, path, name, ext, kind, created_at, updated_at) VALUES
+               ('a', 'p', 'fbx', 'SM_Chair.fbx', 'SM_Chair', 'fbx', 'model', 'x', 'x'),
+               ('b', 'p', 'kept', 'T_Wood.png', 'T_Wood', 'png', 'texture', 'x', 'x'),
+               ('c', 'q', 'shared', 'T_Shared.png', 'T_Shared', 'png', 'texture', 'x', 'x');
+             -- 'a' was converted from 'orig', which was let go of; 'b' from 'shared', still used by 'c'.
+             INSERT INTO asset_origin (asset_id, path, ext, method, converted_at, orig_hash) VALUES
+               ('a', 'SM_Chair.uasset', 'uasset', 'native', 'x', 'orig'),
+               ('b', 'T_Wood.uasset', 'uasset', 'native', 'x', 'shared');",
+        )
+        .unwrap();
+        let mut theirs = pack_blobs(&c, "p").unwrap();
+        theirs.sort();
+        assert_eq!(theirs, ["fbx", "kept", "orig", "shared"]);
+        assert_eq!(unused_among(&c, &theirs).unwrap(), [("orig".to_owned(), 20)]);
+    }
 }

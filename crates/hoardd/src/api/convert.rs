@@ -290,14 +290,17 @@ pub(super) async fn unreal_finish(State(state): State<AppState>, Path(id): Path<
     if !found {
         return Err(AppError::not_found(tr!("error-pack-not-found", id = id)));
     }
+    // Read before finishing: the packages a Fab import lets go of have no row after.
+    let pid = id.clone();
+    let before = db::call(&state.pool, move |c| jobs::pack_blobs(c, &pid)).await?;
     let pid = id.clone();
     if db::call(&state.pool, move |c| crate::fab::finish_pack(c, &pid)).await? {
-        jobs::gc(&state).await?;
+        jobs::gc_of(&state, before).await?;
         return Ok(StatusCode::ACCEPTED);
     }
     db::call(&state.pool, move |c| crate::extract::reread_replaced(c, &id)).await?;
     state.wake.notify_one();
-    let (n, bytes) = jobs::gc(&state).await?;
+    let (n, bytes) = jobs::gc_of(&state, before).await?;
     if n > 0 {
         tracing::info!(blobs = n, bytes, "freed discarded originals");
     }

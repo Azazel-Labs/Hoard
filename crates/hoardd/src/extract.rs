@@ -374,6 +374,9 @@ pub(crate) async fn convert_pack(state: &AppState, pack_id: &str, mut req: Reque
     } else {
         0
     };
+    // What the conversion may leave unused, read before it: packages dropped or deleted once done have no row after.
+    let pid = pack_id.to_owned();
+    let before = db::call(&state.pool, move |c| jobs::pack_blobs(c, &pid)).await?;
     tokio::fs::create_dir_all(state.cfg.tmp_dir()).await?;
     // Goes when this returns, however it ends; one a stopped server left is cleared when it starts (`leftovers`).
     let scratch = tempfile::Builder::new().prefix(&format!("unreal-{pack_id}-")).tempdir_in(state.cfg.tmp_dir())?;
@@ -456,14 +459,14 @@ pub(crate) async fn convert_pack(state: &AppState, pack_id: &str, mut req: Reque
         }
     }
     drop(scratch);
-    if released > 0 {
-        let (n, bytes) = jobs::gc(state).await?;
-        tracing::info!(released, blobs = n, bytes, "discarded kept originals");
-    }
     let pid = pack_id.to_owned();
     if db::call(&state.pool, move |c| crate::fab::finish_pack(c, &pid)).await? {
-        jobs::gc(state).await?;
+        jobs::gc_of(state, before).await?;
         return Ok(sum);
+    }
+    if released > 0 || sum.dropped > 0 {
+        let (n, bytes) = jobs::gc_of(state, before).await?;
+        tracing::info!(released, blobs = n, bytes, "discarded kept originals");
     }
     let changed = fab || sum.converted + sum.merged + sum.dropped > 0;
     // What Unreal packages became may be what a conversion rule converts; that job reads the pack again after.
@@ -498,7 +501,9 @@ pub(crate) async fn after_changes(
     })
     .await?;
     state.wake.notify_one();
-    let (n, bytes) = jobs::gc(state).await?;
+    let pid = pack_id.to_owned();
+    let theirs = db::call(&state.pool, move |c| jobs::pack_blobs(c, &pid)).await?;
+    let (n, bytes) = jobs::gc_of(state, theirs).await?;
     if n > 0 {
         tracing::info!(blobs = n, bytes, "freed discarded originals");
     }

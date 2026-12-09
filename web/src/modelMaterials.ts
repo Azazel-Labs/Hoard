@@ -2,6 +2,7 @@
 // materials remade as PBR ones, the mix-ups that make a model invisible or black undone, and what a texture's name
 // says it is.
 import * as THREE from 'three/webgpu'
+import { abs, attribute, clamp, float, floor, fract, fwidth, max, min, mix, normalGeometry, uniform, vec2, vec3 } from 'three/tsl'
 import { stemOf } from './modelFiles'
 
 /** Texture slots a material can carry; the "textures off" switch empties them and puts them back. */
@@ -58,6 +59,71 @@ export function toDress(m: THREE.Material): THREE.Material {
   const bare = new THREE.MeshPhysicalMaterial({ name: m.name, side: m.side, flatShading: !!(m as THREE.MeshStandardMaterial).flatShading })
   m.dispose()
   return bare
+}
+
+/** Whether a material is one an exporter put in for want of one (Unreal's `WorldGridMaterial`, FBX's
+ *  `FBX Default Material`, Maya's `lambert1`), left gray: as the server's thumbnails have it (`hoard_render::stand_in`).
+ *  A number on the end (`_2`, ` 1`, `.001`) is the same one again. */
+export function standIn(name: string, color: THREE.Color | undefined): boolean {
+  const base = name.trim().toLowerCase().replace(/\d+$/, '').replace(/[_ .#]+$/, '')
+  const named = ['worldgridmaterial', 'defaultmaterial', 'default material', 'default', 'fbx default material', 'lambert',
+    'initialshadinggroup', 'no name', 'none'].includes(base)
+  return named && gray(color)
+}
+
+/** White, or a gray: what's left where nobody chose a color. */
+export function gray(color: THREE.Color | undefined): boolean {
+  return !color || (Math.abs(color.g - color.r) < 0.03 && Math.abs(color.b - color.r) < 0.03)
+}
+
+/** A grid line a quarter of a square apart, a pixel wide wherever it's seen from: 1 on it, 0 off. */
+function gridLine(at: THREE.Node<'vec2'>) {
+  const f = at.mul(4)
+  const off = abs(fract(f.add(0.5)).sub(0.5)).div(max(fwidth(f), vec2(1e-4)))
+  return float(1).sub(clamp(min(off.x, off.y), 0, 1))
+}
+
+/** Draw a material nobody knows as Unreal draws a slot with no material, as the server's thumbnails do: two grays in
+ *  squares, in the model's own space (a model without texture coordinates shows it too, and it doesn't slide as a
+ *  character moves), with finer lines on them. [`sizeCheckers`] sizes the squares to the model. */
+export function wearChecker(m: AnyMaterial) {
+  const cell = uniform(1)
+  const q = attribute('position', 'vec3').div(cell)
+  const c = floor(q)
+  const odd = fract(c.x.add(c.y).add(c.z).mul(0.5)).mul(2)
+  // Lines across whichever two axes the surface faces least, blended where it's on a slant.
+  const n = abs(normalGeometry)
+  const w = n.mul(n).div(n.dot(n).max(1e-6))
+  const line = gridLine(q.yz).mul(w.x).add(gridLine(q.xz).mul(w.y)).add(gridLine(q.xy).mul(w.z))
+  const node = m as AnyMaterial & { colorNode?: unknown; metalness?: number }
+  node.colorNode = vec3(mix(mix(float(0.42), float(0.2), odd), float(0.7), line.mul(0.6)))
+  if (node.metalness !== undefined) node.metalness = 0
+  m.color?.setRGB(1, 1, 1)
+  m.userData.checkerCell = cell
+  m.needsUpdate = true
+}
+
+/** The checker's squares (see [`wearChecker`]) a power of two near an eighth of the model's largest side, so it reads
+ *  the same on a pebble and on a house, in each mesh's own units. */
+export function sizeCheckers(object: THREE.Object3D) {
+  let any = false
+  object.traverse((o) => {
+    const list = (o as THREE.Mesh).material
+    if ((Array.isArray(list) ? list : [list]).some((m) => m?.userData.checkerCell)) any = true
+  })
+  if (!any) return
+  object.updateMatrixWorld(true)
+  const size = new THREE.Box3().setFromObject(object).getSize(new THREE.Vector3())
+  const side = Math.max(size.x, size.y, size.z, 1e-6)
+  const cell = 2 ** Math.round(Math.log2(side / 8))
+  object.traverse((o) => {
+    const mesh = o as THREE.Mesh
+    if (!mesh.isMesh) return
+    for (const m of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) {
+      const u = m.userData.checkerCell as { value: number } | undefined
+      if (u) u.value = cell / Math.max(mesh.matrixWorld.getMaxScaleOnAxis(), 1e-9)
+    }
+  })
 }
 
 /** Fix what commonly makes an imported model invisible or black in a viewer. */

@@ -1,7 +1,7 @@
 //! A model dressed in the Unreal materials in its slots, for drawing: each slot's maps and numbers (its `slot_looks`, see
 //! [`super::link_unreal_slots`]) put on as glTF takes them, the way the material's own sphere is drawn from them.
 
-use std::collections::{BTreeMap, HashMap};
+use std::collections::{BTreeMap, HashMap, HashSet};
 
 use anyhow::Result;
 use hoard_core::MaterialLook;
@@ -20,6 +20,9 @@ use crate::meshes::{Image, Material, Mesh};
 #[derive(Debug, Default)]
 pub(crate) struct Outfit {
     slots: BTreeMap<String, Slot>,
+    /// The slots whose material nobody knows (`unknown_slots`), drawn in a checker where they have no color map of
+    /// their own (see [`hoard_render::UNKNOWN`]).
+    unknown: HashSet<String>,
     /// The maps' files, by hash, once fetched.
     files: HashMap<String, Vec<u8>>,
 }
@@ -38,17 +41,23 @@ struct Map {
     srgb: Option<bool>,
 }
 
-/// What model `id` wears, its maps still to [`Outfit::fetch`]; `None` when it has no Unreal materials.
+/// What model `id` wears, its maps still to [`Outfit::fetch`]; `None` when it has no Unreal materials and no slot
+/// whose material nobody knows.
 pub(crate) fn outfit(conn: &Connection, id: &str) -> Result<Option<Outfit>> {
-    let row: Option<(Option<String>, Option<String>)> = conn
+    type Row = (Option<String>, Option<String>, Option<String>);
+    let row: Option<Row> = conn
         .prepare_cached(
-            "SELECT json_extract(meta, '$.material_slots'), json_extract(meta, '$.slot_looks') FROM assets WHERE id = ?1",
+            "SELECT json_extract(meta, '$.material_slots'), json_extract(meta, '$.slot_looks'),
+                    json_extract(meta, '$.unknown_slots') FROM assets WHERE id = ?1",
         )?
-        .query_row([id], |r| Ok((r.get(0)?, r.get(1)?)))
+        .query_row([id], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)))
         .optional()?;
-    let Some((Some(materials), Some(looks))) = row else { return Ok(None) };
-    let materials: BTreeMap<String, String> = serde_json::from_str(&materials)?;
-    let looks: BTreeMap<String, MaterialLook> = serde_json::from_str(&looks)?;
+    let Some((materials, looks, unknown)) = row else { return Ok(None) };
+    let unknown: HashSet<String> = unknown.map(|u| serde_json::from_str(&u)).transpose()?.unwrap_or_default();
+    let materials: BTreeMap<String, String> =
+        materials.map(|m| serde_json::from_str(&m)).transpose()?.unwrap_or_default();
+    let looks: BTreeMap<String, MaterialLook> =
+        looks.map(|l| serde_json::from_str(&l)).transpose()?.unwrap_or_default();
     // A map's own file where it can be read and isn't slow to, else its thumbnail; each role's largest first.
     let mut stmt = conn.prepare_cached(
         "SELECT m.role, a.blob_hash, a.thumb_hash, json_extract(a.meta, '$.ue_srgb'),
@@ -73,7 +82,7 @@ pub(crate) fn outfit(conn: &Connection, id: &str) -> Result<Option<Outfit>> {
         }
         slots.insert(slot, Slot { look, maps });
     }
-    Ok((!slots.is_empty()).then(|| Outfit { slots, files: HashMap::new() }))
+    Ok((!slots.is_empty() || !unknown.is_empty()).then(|| Outfit { slots, unknown, files: HashMap::new() }))
 }
 
 /// A slot's maps as glTF takes them: color with its opacity in alpha, the normal map green up, and occlusion, roughness
@@ -106,7 +115,8 @@ impl Outfit {
         Ok(())
     }
 
-    /// `mesh` wearing this, as a GLB for the renderer. A slot this has nothing for stays as the file has it.
+    /// `mesh` wearing this, as a GLB for the renderer. A slot this has nothing for stays as the file has it, but
+    /// for one whose material nobody knows, which is marked so.
     pub(crate) fn glb(&self, mut mesh: Mesh) -> Result<Vec<u8>> {
         // The same material in two slots is worked out once.
         let mut done: Vec<(&Slot, Material, Value)> = Vec::new();
@@ -126,6 +136,11 @@ impl Outfit {
             mesh.materials[i].clone_from(material);
             mesh.materials[i].name.clone_from(&name);
             finishes.insert(name, finish.clone());
+        }
+        for name in &self.unknown {
+            if !finishes.contains_key(name) {
+                finishes.insert(name.clone(), json!({ "extras": { hoard_render::UNKNOWN: true } }));
+            }
         }
         let glb = mesh.to_glb()?;
         if finishes.is_empty() {
@@ -364,10 +379,11 @@ mod tests {
                 ("up".to_owned(), flat([128, 200, 230, 255])),
                 ("rough".to_owned(), flat([200, 200, 200, 255])),
             ]),
+            unknown: HashSet::from(["MI_Lost".to_owned()]),
         };
-        let names = ["MI_Leaf", "MI_Rock", "MI_Smoke", "Other"];
+        let names = ["MI_Leaf", "MI_Rock", "MI_Smoke", "Other", "MI_Lost"];
         let mesh = Mesh {
-            prims: (0..4).map(|i| quad(i, i as f32)).collect(),
+            prims: (0..5).map(|i| quad(i, i as f32)).collect(),
             materials: names.map(|n| Material::plain(n, [0.5, 0.5, 0.5, 1.0])).to_vec(),
             images: Vec::new(),
             skeleton: Vec::new(),
@@ -404,5 +420,6 @@ mod tests {
         let finish: Finish = serde_json::from_value(smoke["extras"][Finish::KEY].clone()).unwrap();
         assert_eq!(finish.glow.map(f32::round), [4.0, 1.0, 0.0]);
         assert!(by_name("Other").get("extras").is_none(), "a slot with no material stays as it was");
+        assert_eq!(by_name("MI_Lost")["extras"][hoard_render::UNKNOWN], true, "one nobody knows is marked so");
     }
 }

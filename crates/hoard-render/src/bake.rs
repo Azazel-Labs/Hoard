@@ -67,8 +67,69 @@ fn to_rgba8(img: &gltf::image::Data) -> Option<Vec<u8>> {
     .filter(|v: &Vec<u8>| v.len() == px * 4)
 }
 
+/// The key in a material's extras by which the server says nobody knows what it is (an Unreal slot whose material
+/// wasn't worked out): drawn in a checker, as Unreal draws a slot with no material, rather than plain white. Only when
+/// it's left gray, too: a color the export wrote for it (Unreal writes a material's plain color) is better than none.
+pub const UNKNOWN: &str = "hoard_unknown";
+
+/// Whether a material is one an exporter put in for want of one (Unreal's `WorldGridMaterial`, FBX's
+/// `FBX Default Material`, Maya's `lambert1`), left as it came: no texture and a gray color. A number on the end
+/// (`_2`, ` 1`, `.001`) is the same one again.
+#[must_use]
+pub fn stand_in(name: &str, color: [f32; 4]) -> bool {
+    let name = name.trim().to_lowercase();
+    let name = name.trim_end_matches(|c: char| c.is_ascii_digit()).trim_end_matches(['_', ' ', '.', '#']);
+    let named = matches!(
+        name,
+        "worldgridmaterial"
+            | "defaultmaterial"
+            | "default material"
+            | "default"
+            | "fbx default material"
+            | "lambert"
+            | "initialshadinggroup"
+            | "no name"
+            | "none"
+    );
+    named && gray(color)
+}
+
+/// White, or a gray: what's left where nobody chose a color.
+fn gray(color: [f32; 4]) -> bool {
+    color[..3].iter().all(|c| (c - color[0]).abs() < 0.03)
+}
+
+fn unknown(material: &gltf::Material<'_>) -> bool {
+    let color = material.pbr_metallic_roughness().base_color_factor();
+    let said = material.extras().as_ref().and_then(|e| serde_json::from_str::<serde_json::Value>(e.get()).ok());
+    said.is_some_and(|e| e[UNKNOWN] == true) && gray(color) || material.name().is_some_and(|n| stand_in(n, color))
+}
+
+/// The checker's squares sized to what's drawn: a power of two near an eighth of its largest side, so it reads the
+/// same on a pebble and on a house, and two models of one kit alike.
+fn size_checkers(draws: &mut [Draw]) {
+    if !draws.iter().any(|d| d.checker > 0.0) {
+        return;
+    }
+    let (lo, hi) = draws.iter().flat_map(|d| &d.vertices).fold((Vec3::MAX, Vec3::MIN), |(lo, hi), v| {
+        let p = Vec3::from(v.pos);
+        (lo.min(p), hi.max(p))
+    });
+    let side = (hi - lo).max_element().max(1e-6);
+    let cell = (side / 8.0).log2().round().exp2();
+    for d in draws.iter_mut().filter(|d| d.checker > 0.0) {
+        d.checker = cell;
+    }
+}
+
 /// Flatten the default scene into world-space triangle lists.
 pub(super) fn bake(doc: &gltf::Document, buffers: &[gltf::buffer::Data]) -> Vec<Draw> {
+    let mut draws = baked(doc, buffers);
+    size_checkers(&mut draws);
+    draws
+}
+
+fn baked(doc: &gltf::Document, buffers: &[gltf::buffer::Data]) -> Vec<Draw> {
     let mut draws = Vec::new();
     let scene = doc.default_scene().or_else(|| doc.scenes().next());
     let Some(scene) = scene else {
@@ -128,6 +189,7 @@ pub(super) fn bake_object(node: &gltf::Node<'_>, above: Mat4, buffers: &[gltf::b
         }
         stack.extend(node.children().map(|c| (c, world)));
     }
+    size_checkers(&mut draws);
     draws
 }
 
@@ -206,6 +268,7 @@ fn bake_mesh(mesh: &gltf::Mesh<'_>, world: Mat4, buffers: &[gltf::buffer::Data],
             .map(Option::unwrap_or_default),
             glow_map: finish.and(material.emissive_texture()).map(|t| t.texture().source().index()),
             finish: finish.unwrap_or_default(),
+            checker: f32::from(u8::from(color.is_none() && unknown(&material))),
         });
     }
 }

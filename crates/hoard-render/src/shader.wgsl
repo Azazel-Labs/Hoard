@@ -4,7 +4,8 @@ struct Globals { view_proj: mat4x4<f32>, light_dir: vec4<f32>, eye: vec4<f32> };
 // glass: x = transmission (0 to 1), y = roughness, z = metalness (both times the metallic-roughness texture),
 // w = how strongly the normal map bends the surface (0 when it has none).
 // finish: x = how much what isn't metal reflects (0.5 is the usual 4%), y = how much of the occlusion in the
-// metallic-roughness texture's red shows, z = how solid the surface is to light coming through it, w = unused.
+// metallic-roughness texture's red shows, z = how solid the surface is to light coming through it, w = the size of
+// the checker's squares, for a surface whose material nobody knows (0 for none).
 // through: the color of light coming through (a leaf). glow: light given off, times the glow map. Only a material with a
 // `Finish` has any of these.
 struct Material {
@@ -92,12 +93,30 @@ fn bumped(n: vec3<f32>, world: vec3<f32>, uv: vec2<f32>, scale: f32) -> vec3<f32
     return select(n, bent, all(bent == bent));
 }
 
+// Unreal's default material, roughly: two grays in squares the size of `cell`, in the model's own space (so a model
+// without texture coordinates shows it too), and finer lines a quarter of one apart.
+fn checker(p: vec3<f32>, n: vec3<f32>, cell: f32) -> vec3<f32> {
+    let q = p / cell;
+    let c = vec3<i32>(floor(q));
+    let odd = ((c.x + c.y + c.z) & 1) == 1;
+    // The lines run across whichever two axes the surface faces least.
+    let a = abs(n);
+    var uv = q.xy;
+    if (a.x >= a.y && a.x >= a.z) { uv = q.yz; } else if (a.y >= a.z) { uv = q.xz; }
+    let fine = uv * 4.0;
+    let width = max(fwidth(fine), vec2<f32>(1e-4));
+    let off = abs(fract(fine + 0.5) - 0.5) / width;
+    let line = 1.0 - clamp(min(off.x, off.y), 0.0, 1.0);
+    return vec3<f32>(mix(select(0.42, 0.2, odd), 0.7, 0.6 * line));
+}
+
 @fragment
 fn fs(i: VOut, @builtin(front_facing) front: bool) -> @location(0) vec4<f32> {
     let sampled = textureSample(tex, samp, i.uv);
     let mr = textureSample(mr_tex, mr_samp, i.uv_mr);
     let glow = m.glow.rgb * textureSample(glow_tex, samp, i.uv).rgb;
-    let base = m.color * select(vec4<f32>(1.0), sampled, m.flags.x > 0.5);
+    var base = m.color * select(vec4<f32>(1.0), sampled, m.flags.x > 0.5);
+    if (m.finish.w > 0.0) { base = vec4<f32>(checker(i.world, normalize(i.n), m.finish.w), 1.0); }
     if (m.flags.y > 0.0 && base.a < m.flags.y) { discard; }
     // The see-through part of a surface whose solid part was drawn already.
     if (m.flags.w == 3.0 && base.a >= 0.98) { discard; }

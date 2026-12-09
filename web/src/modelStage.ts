@@ -11,7 +11,7 @@ import { api, asUrl, packFacings, type Asset, type AssetLink, type Facing, type 
 import { putGlow, type Lights } from './materialLook'
 import { applyToModel, wearLook } from './materialMaps'
 import { BLANK_PNG, BROWSER_IMAGES, IMAGE_EXTS, TgaOrImageLoader, extOf, loadModel, nameOf, sourceFor, stemOf, textureLinks, textureUrl } from './modelFiles'
-import { MAP_SLOTS, roleOf, sanitize, toDress, toStandard, type AnyMaterial, type MapSlot } from './modelMaterials'
+import { MAP_SLOTS, gray, roleOf, sanitize, sizeCheckers, standIn, toDress, toStandard, wearChecker, type AnyMaterial, type MapSlot } from './modelMaterials'
 import { PART_COLOR, bindClip, disposeObject, mergeStill, snapshotView } from './modelScene'
 
 export type Background = 'checker' | 'dark' | 'gray' | 'light' | 'env'
@@ -334,6 +334,7 @@ export class ModelStage {
       track,
       lights: () => this.lights(),
     })
+    sizeCheckers(object)
     const guessed = dressed.guessed
     this.stopMaps = dressed.stop
 
@@ -1197,13 +1198,34 @@ export interface DressOptions {
 
 /** Give a model the textures it doesn't name: a pack's materials put in its slots, a material made from maps that
  *  share its name, or textures named after it. Returns how many maps it guessed, what stops the late ones, and whether every
- *  slot wears an Unreal material. */
+ *  slot wears an Unreal material. A material nobody knows that's left gray and without a color map is drawn in a
+ *  checker, as the server's thumbnails draw it: a slot the server couldn't put an Unreal material in (`unknown_slots`),
+ *  or one an exporter put in for want of one (see [`standIn`]). Size its squares with [`sizeCheckers`] once it's placed. */
 export function dressModel(
   full: Asset,
   guesses: AssetLink[],
   materials: MaterialMaps,
   textured: { any: boolean },
+  options: DressOptions,
+): { guessed: number; stop: (() => void) | null; whole?: boolean } {
+  const covered = new Set<AnyMaterial>()
+  const dressed = dressWith(full, guesses, materials, textured, options, covered)
+  const unknown = new Set((full.meta?.unknown_slots as string[] | undefined) ?? [])
+  for (const m of materials.keys()) {
+    if (covered.has(m) || m.map) continue
+    if ((unknown.has(m.name) && gray(m.color)) || standIn(m.name, m.color)) wearChecker(m)
+  }
+  return dressed
+}
+
+/** [`dressModel`]'s dressing, which adds what it puts maps or a look on to `covered`. */
+function dressWith(
+  full: Asset,
+  guesses: AssetLink[],
+  materials: MaterialMaps,
+  textured: { any: boolean },
   { fullTextures, manager, onMaps, track, lights }: DressOptions,
+  covered: Set<AnyMaterial>,
 ): { guessed: number; stop: (() => void) | null; whole?: boolean } {
   // Materials that go in the model's slots (Unity's, by an FBX's material names): each on the slots it names
   // that have no color map of their own.
@@ -1222,6 +1244,7 @@ export function dressModel(
           if (!look) continue
           const way = JSON.stringify(look)
           ways.set(way, (ways.get(way) ?? new Map()).set(m, maps))
+          covered.add(m)
         }
         for (const [way, wear] of ways) {
           // Not a guess: the model's own package says which material is in the slot.
@@ -1233,6 +1256,7 @@ export function dressModel(
       if (!wear.size) continue
       const tint = info.look?.base_color
       for (const m of wear.keys()) {
+        if (tint || info.maps.length) covered.add(m)
         const lit = m as THREE.MeshStandardMaterial
         if (tint) lit.color?.setRGB(tint[0], tint[1], tint[2], THREE.LinearSRGBColorSpace)
       }
@@ -1245,12 +1269,15 @@ export function dressModel(
     return { guessed, stop: () => stops.forEach((stop) => stop()), whole: [...materials.keys()].every((m) => looks.has(m.name)) }
   }
   if (material) {
+    if (material.maps.length) for (const m of materials.keys()) covered.add(m)
     const applied = applyToModel(material, full.pack_id, false, materials, onMaps, track)
     return { guessed: applied.count, stop: applied.stop }
   }
   // A model that names no textures, next to textures named after it: try them on.
   if (!textured.any && guesses.length && !colored(materials)) {
-    return { guessed: applyGuesses(materials, guesses, full.pack_id, false, manager, fullTextures), stop: null }
+    const guessed = applyGuesses(materials, guesses, full.pack_id, false, manager, fullTextures)
+    if (guessed) for (const m of materials.keys()) covered.add(m)
+    return { guessed, stop: null }
   }
   return { guessed: 0, stop: null }
 }

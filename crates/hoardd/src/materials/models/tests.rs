@@ -197,12 +197,15 @@ fn unreal_materials_go_in_the_slots_named_for_them() {
     assert_eq!(meta(&c, "tree", "$.slot_looks.MI_Bark").as_deref(), Some("{}"));
     assert!(meta(&c, "tree", "$.slot_looks.MI_Leaf_2").unwrap().contains("0.3"));
     assert_eq!(meta(&c, "plain", "$.material_slots"), None);
+    // What it couldn't put a material in is drawn in a checker: Unreal's own material, which no pack has.
+    assert_eq!(meta(&c, "plain", "$.unknown_slots").as_deref(), Some(r#"["WorldGridMaterial"]"#));
+    assert_eq!(meta(&c, "tree", "$.unknown_slots").as_deref(), Some(r#"["MI_Rock"]"#), "its package uses no rock");
     let rows = |c: &Connection, sql: &str| -> Vec<String> {
         c.prepare(sql).unwrap().query_map([], |r| r.get(0)).unwrap().collect::<rusqlite::Result<_>>().unwrap()
     };
     let by_browser = "SELECT id FROM assets WHERE thumb_source = 'browser'";
-    assert_eq!(rows(&c, by_browser), ["plain"], "the browser drew the tree bare");
-    assert_eq!(rows(&c, "SELECT kind FROM derivatives ORDER BY 1"), ["as:front.1~0~0", "as:obj"]);
+    assert_eq!(rows(&c, by_browser).len(), 0, "the browser drew both bare");
+    assert_eq!(rows(&c, "SELECT kind FROM derivatives ORDER BY 1"), ["as:obj"]);
     assert_eq!(rows(&c, "SELECT to_id FROM asset_links WHERE from_id = 'tree' AND to_id NOT LIKE '%.json'").len(), 2);
 
     // Unity's linking leaves them alone.
@@ -211,7 +214,8 @@ fn unreal_materials_go_in_the_slots_named_for_them() {
 
     // The same again changes nothing: a thumbnail a browser has drawn since stays.
     c.execute_batch(
-        "UPDATE assets SET thumb_source = 'browser', meta = json_set(meta, '$.thumb_dressed', 'h') WHERE id = 'tree'",
+        "UPDATE assets SET thumb_source = 'browser' WHERE kind = 'model';
+         UPDATE assets SET meta = json_set(meta, '$.thumb_dressed', 'h') WHERE id = 'tree'",
     )
     .unwrap();
     put(&mut c, &wears);
@@ -222,5 +226,6 @@ fn unreal_materials_go_in_the_slots_named_for_them() {
     put(&mut c, &[]);
     assert_eq!(meta(&c, "tree", "$.slot_looks"), None);
     assert_eq!(meta(&c, "tree", "$.material_slots"), None);
+    assert_eq!(meta(&c, "tree", "$.unknown_slots").as_deref(), Some(r#"["mi_leaf","MI_Leaf_2","MI_Bark","MI_Rock"]"#));
     assert_eq!(rows(&c, "SELECT id FROM assets WHERE json_extract(meta, '$.redress')"), ["tree"]);
 }

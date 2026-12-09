@@ -49,8 +49,8 @@ use engines::{draw_mtls, mtl_materials, prefer_engines, unity_materials};
 pub(crate) use models::fetch_model;
 pub(crate) use models::{Outfit, outfit};
 use models::{
-    Slotted, dress_models, link_models, link_unreal_slots, mark_owned, read_material_names, recolor_stls, redraw_glass,
-    unreal_slots,
+    UnrealSlots, dress_models, link_models, link_unreal_slots, mark_owned, read_material_names, recolor_stls,
+    redraw_glass, unreal_slots,
 };
 pub(crate) use names::{ALL_ROLES, Role, parse_map};
 use names::{Candidate, Found, dir_of, find, role_of_word};
@@ -531,14 +531,14 @@ fn tie_up(
     slices: &mut db::Slices<'_>,
     pack_id: &str,
     were_maps: &[(String, String)],
-    slotted: &Slotted,
+    slotted: &UnrealSlots,
     ids: &HashMap<&str, String>,
     repainted: &HashSet<String>,
 ) -> Result<()> {
     slices.turn()?;
     crate::naming::rename_maps(slices.tx()?, pack_id, were_maps)?;
     slices.turn()?;
-    link_models(slices.tx()?, pack_id, slotted)?;
+    link_models(slices.tx()?, pack_id, &slotted.worn)?;
     slices.turn()?;
     link_unreal_slots(slices, pack_id, slotted, ids, repainted)?;
     slices.turn()?;

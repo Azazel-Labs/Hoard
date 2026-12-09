@@ -31,7 +31,7 @@ pub mod placement;
 pub mod sphere;
 pub mod turntable;
 
-pub use bake::Finish;
+pub use bake::{Finish, UNKNOWN, stand_in};
 pub use measured::{Measured, NoSuchObject, Object};
 
 const RENDER_SIZE: u32 = 512;
@@ -151,6 +151,9 @@ struct Draw {
     finish: Finish,
     /// The glow map, as an image index, read where the color texture is. Only with a [`Finish`] of its own.
     glow_map: Option<usize>,
+    /// The size of the squares of the checker a surface whose material nobody knows is drawn in, as Unreal draws a
+    /// slot with no material: 0 for none (see [`UNKNOWN`] and [`stand_in`]).
+    checker: f32,
 }
 
 /// How a surface is drawn. One marked see-through (`BLEND`) whose color is solid and whose texture, if it has one,
@@ -568,7 +571,7 @@ impl Renderer {
                             draw.metallic,
                             if bumps.is_some() { draw.normal_scale } else { 0.0 },
                         ],
-                        finish: [finish.specular, finish.occlusion, finish.solid.clamp(0.0, 1.0), 0.0],
+                        finish: [finish.specular, finish.occlusion, finish.solid.clamp(0.0, 1.0), draw.checker],
                         through: rgb(finish.through),
                         glow: rgb(finish.glow),
                     };
@@ -836,6 +839,7 @@ mod tests {
             sampling: Default::default(),
             finish: Finish::default(),
             glow_map: None,
+            checker: 0.0,
         }]
     }
 
@@ -928,6 +932,7 @@ mod tests {
             sampling: Default::default(),
             finish: Finish::default(),
             glow_map: None,
+            checker: 0.0,
         };
         assert_eq!(back_to_front(&draw, Vec3::new(0.0, 0.0, 5.0)), [3, 4, 5, 0, 1, 2]);
         assert_eq!(back_to_front(&draw, Vec3::new(0.0, 0.0, -5.0)), [0, 1, 2, 3, 4, 5]);
@@ -955,6 +960,40 @@ mod tests {
         assert!((d.transmission - 0.9).abs() < 1e-6);
         assert!(d.metallic.abs() < 1e-6 && (d.roughness - 0.1).abs() < 1e-6);
         assert_eq!(d.alpha, Alpha::Opaque, "the alpha mode stays; the renderer splits off the clear part");
+    }
+
+    #[test]
+    fn a_material_an_exporter_put_in_is_known_by_its_name_and_gray() {
+        let gray = [0.8, 0.8, 0.8, 1.0];
+        for name in
+            ["WorldGridMaterial", "WorldGridMaterial_2", "FBX Default Material 1", "lambert1", "DefaultMaterial"]
+        {
+            assert!(stand_in(name, gray), "{name}");
+        }
+        assert!(!stand_in("lambert1", [0.8, 0.1, 0.1, 1.0]), "a color of its own");
+        assert!(!stand_in("Body", gray), "a material of the artist's");
+    }
+
+    /// A surface nobody knows the material of is drawn in two grays and lines, not in its color; one that's known
+    /// isn't.
+    #[test]
+    fn an_unknown_material_is_drawn_in_a_checker() {
+        let Ok(r) = Renderer::new() else { return };
+        let mut boxed = figure(0.0);
+        boxed[0].color = [1.0; 4];
+        boxed[0].checker = 0.25;
+        let img = r.render(&boxed, &[], 128, THREE_QUARTER).unwrap();
+        if let Ok(dir) = std::env::var("HOARD_RENDER_OUT") {
+            img.save(Path::new(&dir).join("checker.png")).unwrap();
+        }
+        let solid: Vec<u8> = img.pixels().filter(|p| p.0[3] == 255).map(|p| p.0[0]).collect();
+        assert_ne!(solid.len(), 0, "nothing drawn");
+        let (lo, hi) = (solid.iter().min().unwrap(), solid.iter().max().unwrap());
+        assert!(hi - lo > 30, "more than one gray: {lo} to {hi}");
+        boxed[0].checker = 0.0;
+        let white = r.render(&boxed, &[], 128, THREE_QUARTER).unwrap();
+        let plain = white.pixels().filter(|p| p.0[3] == 255).map(|p| p.0[0]).max().unwrap();
+        assert!(plain > *hi + 30, "drawn in its own color: {plain} against {hi}");
     }
 
     /// A material with no finish of its own draws as it always did; one with it glows, lets light through and is
@@ -1004,6 +1043,7 @@ mod tests {
             sampling: Default::default(),
             finish: Finish::default(),
             glow_map: None,
+            checker: 0.0,
         };
         let green = |metallic: f32| {
             let img = r.render(&[quad(metallic)], &[], 64, THREE_QUARTER).unwrap();

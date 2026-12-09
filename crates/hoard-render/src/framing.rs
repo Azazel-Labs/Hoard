@@ -228,6 +228,7 @@ pub(super) fn room(frames: &[Vec<Draw>], dir: Vec3, tiles: usize) -> Option<Vec<
         sampling: Default::default(),
         finish: crate::Finish::default(),
         glow_map: None,
+        checker: 0.0,
     };
     let floor_quad = {
         let c = [

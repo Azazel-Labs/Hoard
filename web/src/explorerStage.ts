@@ -10,7 +10,7 @@ import type { SearchParams } from './types/library'
 import { trying } from './experiments'
 import { TILE_PX, ThumbAtlas, type Tile } from './explorerAtlas'
 import { BLANK_PNG, IMAGE_EXTS, extOf, farUrl, loadModel, sourceFor, textureLinks, type FarCopy } from './modelFiles'
-import { MAP_SLOTS } from './modelMaterials'
+import { MAP_SLOTS, sizeCheckers } from './modelMaterials'
 import { bindClip, disposeObject, mergeStill } from './modelScene'
 import { POSE_SECS, dressModel, standardize, studioRoom, textureManager } from './modelStage'
 import { isModelAsset } from './viewers'
@@ -719,6 +719,7 @@ export class ExplorerStage {
       onMaps: redraw,
       track: () => redraw,
     })
+    sizeCheckers(object)
     const facing = packFacings.get(full.pack_id) ?? full.facing ?? { turn: 0, tilt: 0 }
     const turner = new THREE.Group()
     turner.add(object)

@@ -533,6 +533,7 @@ mod tests {
             sampling: Default::default(),
             finish: crate::Finish::default(),
             glow_map: None,
+            checker: 0.0,
         };
         let draws = [quad];
         let (lo, hi) = extent(&draws).unwrap();
@@ -595,6 +596,7 @@ mod tests {
             sampling: Default::default(),
             finish: crate::Finish::default(),
             glow_map: None,
+            checker: 0.0,
         }
     }
 

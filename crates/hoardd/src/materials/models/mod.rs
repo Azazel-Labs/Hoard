@@ -14,7 +14,7 @@ use crate::{AppState, db};
 mod linking;
 mod wear;
 
-pub(super) use linking::{Slotted, link_models, link_unreal_slots, mark_owned, unreal_slots};
+pub(super) use linking::{UnrealSlots, link_models, link_unreal_slots, mark_owned, unreal_slots};
 pub(crate) use wear::{Outfit, outfit};
 
 /// Models whose file names no textures but which wear a material (by name, or through its maps beside them) get a
@@ -41,11 +41,12 @@ pub(super) fn dress_models(state: &AppState, rt: &Handle, conn: &Connection, pac
         .collect::<rusqlite::Result<_>>()?;
     let slotted: Vec<(String, String, String)> = conn
         .prepare(
-            "SELECT id, ext, json_extract(meta, '$.material_slots') FROM assets
+            "SELECT id, ext, COALESCE(json_extract(meta, '$.material_slots'), '{}') FROM assets
               WHERE pack_id = ?1 AND kind = 'model' AND ext IN ('fbx', 'obj', '3ds')
                 AND thumb_source IS NULL AND thumb_hash IS NOT NULL
                 AND thumb_hash IS NOT json_extract(meta, '$.thumb_dressed')
-                AND json_extract(meta, '$.material_slots') IS NOT NULL",
+                AND (json_extract(meta, '$.material_slots') IS NOT NULL
+                     OR json_extract(meta, '$.unknown_slots') IS NOT NULL)",
         )?
         .query_map([pack_id], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)))?
         .collect::<rusqlite::Result<_>>()?;
@@ -148,7 +149,8 @@ pub(super) fn dress_models(state: &AppState, rt: &Handle, conn: &Connection, pac
 /// A model's thumbnail drawn with the material in each of its slots (`material_slots`, see [`link_unity_slots`]):
 /// a slot with a color map of its own keeps it, the others take their material's color map and color. `None` when
 /// that changes nothing. A model exported from Unreal is drawn in all its materials have (see [`wear`]): the maps its
-/// file names are the ones the artist once imported.
+/// file names are the ones the artist once imported, and a slot whose material nobody knows is drawn in a
+/// checker.
 fn dress_slots(
     state: &AppState,
     rt: &Handle,

@@ -128,13 +128,16 @@ fn set_up(c: &mut Connection) -> rusqlite::Result<Arc<locks::Tracked>> {
     c.set_prepared_statement_cache_capacity(48);
     // The log is used again from the start once everything in it is in the database, but never made smaller: after
     // a big import, or writes while a long search kept it from being reused, it stayed hundreds of megabytes.
-    // `journal_size_limit` cuts it back to 64 MB each time it's reused.
+    // `journal_size_limit` cuts it back to 64 MB each time it's reused. Each connection keeps 32 MB of the library's
+    // pages, not SQLite's 2 MB: a look through it under load read the same pages from disk again and again, five to
+    // twenty times slower than once they were kept; with the pool's 24 connections that's at most 768 MB.
     c.execute_batch(
         "PRAGMA journal_mode = WAL;
          PRAGMA synchronous = NORMAL;
          PRAGMA foreign_keys = ON;
          PRAGMA temp_store = MEMORY;
-         PRAGMA journal_size_limit = 67108864;",
+         PRAGMA journal_size_limit = 67108864;
+         PRAGMA cache_size = -32768;",
     )?;
     // Also cover schema upgrades and test connections before the pool adds change tracking.
     let changed = Arc::clone(&tracking);

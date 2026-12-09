@@ -510,9 +510,10 @@ fn engine_words(f: &Found) -> &'static str {
 
 /// The engine's materials a material was read from go behind it.
 fn link_source(tx: &Connection, id: &str, f: &Found) -> Result<()> {
+    // Looks each linked file up: `IN` the library's engine materials went through every file in it, for each material.
     tx.prepare_cached(
         "DELETE FROM asset_links WHERE from_id = ?1 AND rel = 'sidecar'
-           AND to_id IN (SELECT id FROM assets WHERE ext IN ('mat', 'mtl'))",
+           AND (SELECT ext FROM assets WHERE id = asset_links.to_id) IN ('mat', 'mtl')",
     )?
     .execute([id])?;
     for (source, _) in &f.sources {

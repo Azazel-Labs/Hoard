@@ -36,8 +36,20 @@ pub(crate) fn rebuilt_as_glb(ext: &str) -> bool {
     reads(ext) && !matches!(ext, "gltf" | "glb")
 }
 
+/// The biggest model file read here. Reading one takes many times its size in memory, and the steps of a pack's
+/// reading each read its models again, several at once: a 436 MB FBX holding a whole pack's animations took Hoard's
+/// memory past 40 GB until it ran out, three times over. None other in a library of 370,000 assets was half as big.
+const MAX_MODEL_BYTES: u64 = 256 << 20;
+
 /// Read a model with polysmelt.
 fn open(path: &Path, ext: &str, assets: &dyn Assets, keep: Keep) -> Result<polysmelt::Document> {
+    let size = std::fs::metadata(path).map_or(0, |m| m.len());
+    anyhow::ensure!(
+        size <= MAX_MODEL_BYTES,
+        "the model is too big to read ({} MB, at most {} MB)",
+        size >> 20,
+        MAX_MODEL_BYTES >> 20
+    );
     let mut loader = polysmelt::Loader::new().keep(keep);
     // The file's own name may not say: a stored copy is read as the format it was added as.
     if let Some(format) = polysmelt::Format::from_extension(ext) {
@@ -879,6 +891,15 @@ Connections:  {
 	C: "OO", 21, 10
 }
 "#;
+
+    #[test]
+    fn a_model_too_big_to_read_is_refused_before_reading() {
+        let dir = tempfile::tempdir().unwrap();
+        let big = dir.path().join("all_animations.fbx");
+        std::fs::File::create(&big).unwrap().set_len(MAX_MODEL_BYTES + 1).unwrap();
+        let error = load(&big, "fbx", dir.path()).unwrap_err().to_string();
+        assert!(error.contains("too big to read"), "{error}");
+    }
 
     #[test]
     fn an_fbxs_material_names() {

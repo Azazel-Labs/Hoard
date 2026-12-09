@@ -68,8 +68,8 @@ pub fn convert(data: &[u8], pkg: &Package) -> Outcome {
         "Texture2D" => texture(data, pkg),
         "Material" | "MaterialInstanceConstant" => material(data, pkg),
         "DataTable" => data_table(data, pkg),
-        "StaticMesh" | "SkeletalMesh" | "AnimSequence" | "AnimMontage" | "AnimComposite" | "BlendSpace"
-        | "BlendSpace1D" | "PoseAsset" | "TextureCube" | "Texture2DArray" | "VolumeTexture" => {
+        // Not montages, blend spaces or the like, which only arrange animations: the editor has no file to write for them.
+        class if crate::editor::exports(class) => {
             return Outcome::NeedsEditor(format!("{class} is converted by Unreal Editor (FBX/EXR export)"));
         }
         "" => return Outcome::Failed("couldn't tell what this package contains".into()),
@@ -789,6 +789,8 @@ mod tests {
     fn routing() {
         let mesh = Synth::new("StaticMesh", "SM_Rock", 1009).build();
         assert!(matches!(convert_bytes(&mesh), Outcome::NeedsEditor(_)));
+        let blend = Synth::new("BlendSpace1D", "BS_Walk", 1009).build();
+        assert!(matches!(convert_bytes(&blend), Outcome::Unsupported(_)));
         let bp = Synth::new("Blueprint", "BP_Door", 1009).build();
         assert!(matches!(convert_bytes(&bp), Outcome::Unsupported(_)));
     }

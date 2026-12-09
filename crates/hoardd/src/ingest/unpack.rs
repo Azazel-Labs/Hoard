@@ -40,6 +40,13 @@ pub(crate) fn is_junk(rel: &str) -> bool {
     rel.split('/').any(|c| matches!(c, "__MACOSX" | ".git" | ".svn" | ".hg"))
         || matches!(file, ".DS_Store" | "Thumbs.db" | "desktop.ini")
         || file.starts_with("._")
+        || is_scratch(file)
+}
+
+/// What Hoard itself writes beside a file for a moment (a model's GLB to draw its thumbnail from, a song's WAV). A stop
+/// leaves them there, and the run that carries on would take them for the pack's, then delete them itself.
+fn is_scratch(file: &str) -> bool {
+    file.ends_with(".hoard-preview.glb") || file.ends_with(".hoard-render.wav") || file.contains(".hoard-out.")
 }
 
 /// Engine sidecars that only make sense next to their engine's project (Unity `.meta`, Godot `.import`). Kept
@@ -471,6 +478,10 @@ mod tests {
         assert_eq!(unity_guid("fileFormatVersion: 2\nguid: nothex\n"), None);
         assert!(!is_junk("Assets/thing.png.meta"));
         assert!(!is_junk("Assets/thing.png"));
+        // What a stop leaves of Hoard's own.
+        assert!(is_junk("Meshes/Tuna_1.fbx.hoard-preview.glb"));
+        assert!(is_junk("Songs/theme.hoard-render.wav") && is_junk("Songs/theme.hoard-out.mp3"));
+        assert!(!is_junk("Meshes/preview.glb"));
     }
 
     /// A one-triangle glTF reading `bin` for its buffer and `png` for its color map.

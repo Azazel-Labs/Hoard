@@ -191,6 +191,35 @@ mod tests {
         (dir, pool)
     }
 
+    /// The looks for what's left to do read only indexes, not each asset's row.
+    #[test]
+    fn whats_left_for_looks_and_sounds_is_found_in_indexes() {
+        let c = crate::db::test_library();
+        let plan = |sql: &str| -> String {
+            c.prepare(&format!("EXPLAIN QUERY PLAN {sql}"))
+                .unwrap()
+                .query_map([1], |r| r.get::<_, String>(3))
+                .unwrap()
+                .map(Result::unwrap)
+                .collect::<Vec<_>>()
+                .join("; ")
+        };
+        let looks = plan(&format!(
+            "SELECT DISTINCT a.thumb_hash FROM assets a WHERE a.thumb_hash IS NOT NULL AND {} AND NOT EXISTS
+               (SELECT 1 FROM looks l WHERE l.thumb_hash = a.thumb_hash AND l.version = ?1)",
+            crate::looks::KINDS_SQL
+        ));
+        assert!(looks.contains("COVERING INDEX assets_kind_media"), "{looks}");
+        let sounds =
+            plan(&format!("SELECT a.blob_hash FROM assets a WHERE {} AND ?1 IS NOT NULL", crate::sounds::KINDS_SQL));
+        assert!(sounds.contains("COVERING INDEX assets_kind_media"), "{sounds}");
+        let orphans = plan(
+            "SELECT hash FROM sounds s WHERE ?1 IS NOT NULL AND NOT EXISTS
+                              (SELECT 1 FROM assets a WHERE a.blob_hash = s.hash AND a.kind = 'audio')",
+        );
+        assert!(orphans.contains("COVERING INDEX assets_blob"), "{orphans}");
+    }
+
     /// Leftovers found by a read are deleted, but not one used again before the delete.
     #[test]
     fn leftovers_are_deleted_unless_used_again() {

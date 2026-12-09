@@ -1612,4 +1612,12 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
          UPDATE pack_converted SET n = n - 1 WHERE pack_id = old.pack_id;
          INSERT INTO pack_converted (pack_id, n) VALUES (new.pack_id, 1) ON CONFLICT (pack_id) DO UPDATE SET n = n + 1;
      END;",
+    // 136: indexes that hold all a frequent look through the library needs, so it doesn't fetch each asset or file:
+    // what's left for looks, image and sound search to do (by kind and extension, with the thumbnail and file), which
+    // sounds no file uses any more (by file, with its kind), the size of each file, and a pack's jobs.
+    "CREATE INDEX assets_kind_media ON assets (kind, ext, thumb_hash, blob_hash);
+     DROP INDEX assets_blob;
+     CREATE INDEX assets_blob ON assets (blob_hash, kind);
+     CREATE INDEX blobs_hash_size ON blobs (hash, size);
+     CREATE INDEX jobs_pack ON jobs (pack_id, status);",
 ];

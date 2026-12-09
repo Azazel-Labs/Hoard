@@ -1570,4 +1570,17 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
          AND EXISTS (SELECT 1 FROM assets a WHERE a.pack_id = p.id AND a.ext = 'json'
                       AND (a.path = 'fab.json' OR a.path LIKE '%/fab.json'))
          AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'read_files' AND j.pack_id = p.id AND j.status = 'queued');",
+    // 133: Unreal materials that do everything, most of it switched off (Synty's M_GenericBase), are followed, with textures
+    // given to their samplers and named reroutes. The models wearing them had no materials. Those that couldn't be followed all
+    // the way are read again in the background, from the packages still kept.
+    "UPDATE asset_origin SET material = NULL
+       WHERE class = 'Material' AND blob_hash IS NOT NULL AND material LIKE '%\"other\"%';
+     INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
+       SELECT 'materials', p.id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
+              strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+       FROM packs p WHERE p.status = 'ready' AND p.archived_at IS NULL
+         AND EXISTS (SELECT 1 FROM assets a JOIN asset_origin o ON o.asset_id = a.id WHERE a.pack_id = p.id
+                      AND o.class IN ('Material', 'MaterialInstanceConstant') AND o.material IS NULL)
+         AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind IN ('materials', 'retag') AND j.pack_id = p.id
+                           AND j.status = 'queued');",
 ];

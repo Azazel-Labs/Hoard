@@ -31,11 +31,18 @@ const INPUTS: [&str; 10] = [
     "AmbientOcclusion",
     "Normal",
 ];
-/// Nodes followed for one input: a node used twice is followed twice, so a graph could otherwise go on without end.
-const MAX_NODES: usize = 64;
+/// Nodes followed for one input: a node used twice is followed twice, so a graph could otherwise go on without end. One
+/// material for everything (Synty's `M_GenericBase`) has hundreds, most of them behind switches its instances leave off.
+const MAX_NODES: usize = 1024;
+/// Nodes behind one another. What's read is kept as JSON, which isn't read back when it's nested over 128 deep, and a node
+/// takes up to three levels of it.
+const MAX_DEPTH: usize = 40;
 /// Functions calling functions followed this deep, and how much may come of it all.
 const MAX_CALLS: usize = 8;
-const MAX_EXPANDED: usize = 2048;
+const MAX_EXPANDED: usize = 8192;
+/// Asks a function for how its texture coordinates repeat (see [`Graph::tiling`]), where it's otherwise asked for one of a
+/// material's inputs.
+const COORDINATES: &str = "TextureCoordinates";
 
 /// What each linked input is fed. One that isn't there is at Unreal's default.
 pub type Inputs = BTreeMap<String, Expr>;
@@ -134,7 +141,7 @@ pub fn material_inputs(data: &[u8], pkg: &Package) -> Option<Inputs> {
     let whole = main.get("bUseMaterialAttributes").and_then(Value::as_bool) == Some(true);
     let input = |k: &str| {
         let (link, attribute) = if whole { ("MaterialAttributes", Some(k)) } else { (k, None) };
-        graph.link(from.get(link)?, attribute, &mut MAX_NODES.clone())
+        graph.link(from.get(link)?, attribute, &mut Left::default())
     };
     Some(INPUTS.iter().filter_map(|k| Some(((*k).to_owned(), input(k)?))).collect())
 }
@@ -182,7 +189,11 @@ impl Function {
             kind == "FunctionOutput" && p.get("Id").and_then(Value::as_str) == Some(id)
         };
         let link = self.0.nodes.values().find(is).and_then(|(_, p)| p.get("A"));
-        link.and_then(|l| self.0.link(l, attribute, &mut MAX_NODES.clone())).unwrap_or(Expr::Other)
+        let left = &mut Left::default();
+        link.and_then(|l| {
+            if attribute == Some(COORDINATES) { self.0.tiling(l, left) } else { self.0.link(l, attribute, left) }
+        })
+        .unwrap_or(Expr::Other)
     }
 }
 
@@ -227,6 +238,29 @@ impl Expansion<'_> {
     }
 }
 
+/// How much further an input is followed.
+struct Left {
+    nodes: usize,
+    depth: usize,
+}
+
+impl Default for Left {
+    fn default() -> Self {
+        Self { nodes: MAX_NODES, depth: MAX_DEPTH }
+    }
+}
+
+impl Left {
+    /// What `read` makes of one more node. None when that's too many.
+    fn node<T>(&mut self, read: impl FnOnce(&mut Self) -> T) -> Option<T> {
+        self.nodes = self.nodes.checked_sub(1)?;
+        self.depth = self.depth.checked_sub(1)?;
+        let out = read(self);
+        self.depth += 1;
+        Some(out)
+    }
+}
+
 #[derive(Debug)]
 struct Graph {
     /// Each node's kind (`Multiply`) and properties, by its name.
@@ -236,6 +270,17 @@ struct Graph {
 /// The name of the node at the other end of a link. Links from before they had a layout of their own are plain properties.
 fn linked(link: &Value) -> Option<&str> {
     link.get("node").or_else(|| link.get("Expression"))?.as_str()?.rsplit(['.', ':']).next()
+}
+
+/// Which of that node's outputs a link comes from.
+fn output(link: &Value) -> usize {
+    let output = link.get("output").or_else(|| link.get("OutputIndex")).and_then(Value::as_u64);
+    output.and_then(|o| usize::try_from(o).ok()).unwrap_or(0)
+}
+
+/// A link to what a named reroute stands for.
+fn declared(usage: &Map<String, Value>) -> Value {
+    serde_json::json!({ "node": usage.get("Declaration") })
 }
 
 /// Unreal's value for an input nothing is linked to.
@@ -258,7 +303,7 @@ impl Graph {
     }
 
     /// What comes over a link, for one of a material's inputs when it carries them all. None when nothing is linked.
-    fn link(&self, link: &Value, attribute: Option<&str>, left: &mut usize) -> Option<Expr> {
+    fn link(&self, link: &Value, attribute: Option<&str>, left: &mut Left) -> Option<Expr> {
         let flag = |k: &str| link.get(k).is_some_and(|v| v == true || v.as_i64().is_some_and(|v| v != 0));
         if let Some(c) = link.get("constant").or_else(|| link.get("Constant").filter(|_| flag("UseConstant"))) {
             // A color is given in sRGB bytes, as a person picks it.
@@ -272,14 +317,9 @@ impl Graph {
         if link.get("unread").is_some() {
             return Some(Expr::Other);
         }
-        let expr = match self.nodes.get(linked(link)?) {
-            Some((kind, p)) if *left > 0 => {
-                *left -= 1;
-                let output = link.get("output").or_else(|| link.get("OutputIndex")).and_then(Value::as_u64);
-                self.node(kind, p, output.and_then(|o| usize::try_from(o).ok()).unwrap_or(0), attribute, left)
-            }
-            _ => Expr::Other,
-        };
+        let node = self.nodes.get(linked(link)?);
+        let read = node.and_then(|(kind, p)| left.node(|left| self.node(kind, p, output(link), attribute, left)));
+        let expr = read.unwrap_or(Expr::Other);
         let plain = || {
             let channels = [("MaskR", 'r'), ("MaskG", 'g'), ("MaskB", 'b'), ("MaskA", 'a')];
             flag("Mask").then(|| channels.iter().filter(|(k, _)| flag(k)).map(|(_, c)| c).collect::<String>())
@@ -287,6 +327,8 @@ impl Graph {
         let mask = link.get("mask").and_then(Value::as_str).map(str::to_owned).or_else(plain);
         Some(match mask.as_deref() {
             None | Some("rgb" | "rgba") => expr,
+            // All there is of it.
+            Some("rg") if node.is_some_and(|(kind, _)| kind == "Constant2Vector") => expr,
             Some(m) if m.len() == 1 => "rgba".find(m).map_or(Expr::Other, |c| Expr::channel(c, expr)),
             Some(_) => Expr::Other,
         })
@@ -298,24 +340,45 @@ impl Graph {
         p: &Map<String, Value>,
         output: usize,
         attribute: Option<&str>,
-        left: &mut usize,
+        left: &mut Left,
     ) -> Expr {
         let number = |k: &str| p.get(k).and_then(Value::as_f64).map(|v| v as f32);
         let color = |k: &str| p.get(k).map_or([0.0, 0.0, 0.0, 1.0], rgba);
         let name = || p.get("ParameterName").and_then(Value::as_str).unwrap_or_default().to_owned();
         match kind {
             "Constant" => Expr::Value([number("R").unwrap_or(0.0); 4]),
+            "Constant2Vector" => Expr::Value([number("R").unwrap_or(0.0), number("G").unwrap_or(0.0), 0.0, 1.0]),
             "Constant3Vector" | "Constant4Vector" => Expr::Value(color("Constant")),
             "ScalarParameter" => Expr::Scalar { name: name(), value: number("DefaultValue").unwrap_or(0.0) },
             "VectorParameter" => Expr::Vector { name: name(), value: color("DefaultValue") },
-            "TextureSample" | "TextureSampleParameter2D" => match p.get("Texture").and_then(Value::as_str) {
-                Some(path) => Expr::Texture {
-                    name: Some(name()).filter(|n| !n.is_empty() && kind != "TextureSample"),
-                    path: path.to_owned(),
-                    tiling: p.get("Coordinates").and_then(|l| self.tiling(l, left)).map(Box::new),
-                },
-                None => Expr::Other,
-            },
+            "TextureSample" | "TextureSampleParameter2D" => {
+                let own = || {
+                    let name = Some(name()).filter(|n| !n.is_empty() && kind != "TextureSample");
+                    Some((name, p.get("Texture")?.as_str()?.to_owned()))
+                };
+                let given = p.get("TextureObject").filter(|l| linked(l).is_some());
+                match given.map_or_else(own, |l| self.texture_object(l)) {
+                    Some((name, path)) => Expr::Texture {
+                        name,
+                        path,
+                        tiling: p.get("Coordinates").and_then(|l| self.tiling(l, left)).map(Box::new),
+                    },
+                    None => Expr::Other,
+                }
+            }
+            "ComponentMask" => {
+                let of = p.get("Input").and_then(|l| self.link(l, None, left)).unwrap_or(Expr::Other);
+                match ["R", "G", "B", "A"].map(|k| p.get(k).and_then(Value::as_bool).unwrap_or(false)) {
+                    [true, true, true, _] => of,
+                    [true, false, false, false] => Expr::channel(0, of),
+                    [false, true, false, false] => Expr::channel(1, of),
+                    [false, false, true, false] => Expr::channel(2, of),
+                    [false, false, false, true] => Expr::channel(3, of),
+                    _ => Expr::Other,
+                }
+            }
+            // White on a model: only a particle system gives it another.
+            "ParticleColor" => Expr::Value([1.0; 4]),
             "AppendVector" => {
                 let mut side = |k: &str| p.get(k).and_then(|l| self.link(l, None, left)).unwrap_or(Expr::Other);
                 Expr::append(side("A"), side("B"))
@@ -341,7 +404,10 @@ impl Graph {
                 };
                 Expr::multiply(side("A", "ConstA", 0.0), side("B", "ConstB", 1.0))
             }
-            "Reroute" => p.get("Input").and_then(|l| self.link(l, attribute, left)).unwrap_or(Expr::Other),
+            "Reroute" | "NamedRerouteDeclaration" => {
+                p.get("Input").and_then(|l| self.link(l, attribute, left)).unwrap_or(Expr::Other)
+            }
+            "NamedRerouteUsage" => self.link(&declared(p), attribute, left).unwrap_or(Expr::Other),
             "MakeMaterialAttributes" => attribute.map_or(Expr::Other, |k| {
                 p.get(k).and_then(|l| self.link(l, None, left)).unwrap_or_else(|| unlinked(k))
             }),
@@ -361,18 +427,24 @@ impl Graph {
         }
     }
 
-    fn call(&self, p: &Map<String, Value>, output: usize, attribute: Option<&str>, left: &mut usize) -> Expr {
+    fn call(&self, p: &Map<String, Value>, output: usize, attribute: Option<&str>, left: &mut Left) -> Expr {
         let Some(function) = p.get("MaterialFunction").and_then(Value::as_str) else { return Expr::Other };
         let mut given = |attribute: Option<&str>| -> BTreeMap<String, Expr> {
             let inputs = p.get("FunctionInputs").and_then(Value::as_array).into_iter().flatten();
             let input = |i: &Value| {
                 let id = i.get("ExpressionInputId")?.as_str()?.to_owned();
                 // A wire with all the inputs on it is followed for the one asked for; a value is the same whichever that is.
-                Some((id, self.link(i.get("Input")?, attribute, left)?))
+                let link = i.get("Input")?;
+                let coords = attribute == Some(COORDINATES) && self.is_coords(link);
+                Some((id, if coords { self.tiling(link, left)? } else { self.link(link, attribute, left)? }))
             };
             inputs.filter_map(input).collect()
         };
-        let inputs = given(attribute);
+        let mut inputs = given(attribute);
+        // Fine detail on top of a normal map, which is left out here.
+        if function.ends_with("/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals") {
+            return inputs.remove("e5651947275dc54883d306e6d30a492c").unwrap_or(Expr::Other);
+        }
         if let Some(name) = function.strip_prefix("/Engine/Functions/MaterialLayerFunctions/")
             && let Some(k) = attribute
         {
@@ -391,18 +463,58 @@ impl Graph {
         }
     }
 
+    /// The texture a sampler is given over a link, rather than having one: its parameter's name, and its path. That's empty
+    /// when it's up to the instances.
+    fn texture_object(&self, link: &Value) -> Option<(Option<String>, String)> {
+        let mut link = link.clone();
+        for _ in 0..MAX_NODES {
+            let (kind, p) = self.nodes.get(linked(&link)?)?;
+            let text = |k: &str| p.get(k).and_then(Value::as_str).filter(|t| !t.is_empty()).map(str::to_owned);
+            link = match kind.as_str() {
+                "TextureObject" => return Some((None, text("Texture")?)),
+                "TextureObjectParameter" => {
+                    return Some((Some(text("ParameterName")?), text("Texture").unwrap_or_default()));
+                }
+                "Reroute" | "NamedRerouteDeclaration" => p.get("Input")?.clone(),
+                "NamedRerouteUsage" => declared(p),
+                _ => return None,
+            };
+        }
+        None
+    }
+
+    /// Whether texture coordinates come over a link, rather than what they're multiplied by or moved.
+    fn is_coords(&self, link: &Value) -> bool {
+        linked(link).and_then(|n| self.nodes.get(n)).is_some_and(|(kind, p)| match kind.as_str() {
+            "TextureCoordinate" | "Panner" | "Multiply" | "Add" | "Reroute" => true,
+            "FunctionInput" => p.get("InputType").is_some_and(|t| t == "FunctionInput_Vector2"),
+            _ => false,
+        })
+    }
+
     /// How many times the texture coordinates over a link repeat. None when nothing is linked: once.
-    fn tiling(&self, link: &Value, left: &mut usize) -> Option<Expr> {
-        let Some((kind, p)) = self.nodes.get(linked(link)?).filter(|_| *left > 0) else { return Some(Expr::Other) };
-        *left -= 1;
+    fn tiling(&self, link: &Value, left: &mut Left) -> Option<Expr> {
+        let node = self.nodes.get(linked(link)?);
+        node.and_then(|(kind, p)| left.node(|left| self.repeats(kind, p, link, left))).unwrap_or(Some(Expr::Other))
+    }
+
+    /// What node `link` comes from makes of texture coordinates, for [`Graph::tiling`].
+    fn repeats(&self, kind: &str, p: &Map<String, Value>, link: &Value, left: &mut Left) -> Option<Expr> {
         let number = |k: &str, or: f32| p.get(k).and_then(Value::as_f64).map_or(or, |v| v as f32);
-        Some(match kind.as_str() {
+        Some(match kind {
             "TextureCoordinate" if number("CoordinateIndex", 0.0) == 0.0 => {
                 Expr::Value([number("UTiling", 1.0), number("VTiling", 1.0), 1.0, 1.0])
             }
             // Slides over time, from where it would be without it.
             "Panner" => return p.get("Coordinate").and_then(|l| self.tiling(l, left)),
-            "Reroute" => return p.get("Input").and_then(|l| self.tiling(l, left)),
+            "Reroute" | "NamedRerouteDeclaration" => return p.get("Input").and_then(|l| self.tiling(l, left)),
+            "NamedRerouteUsage" => return self.tiling(&declared(p), left),
+            // Moved, which doesn't change how often it repeats.
+            "Add" => {
+                let coords = ["A", "B"].into_iter().filter_map(|k| p.get(k)).find(|l| self.is_coords(l));
+                coords.and_then(|l| self.tiling(l, left)).unwrap_or(Expr::Other)
+            }
+            "MaterialFunctionCall" => self.call(p, output(link), Some(COORDINATES), left),
             // A function given no coordinates uses the ones it has.
             "FunctionInput" => match (p.get("Id").and_then(Value::as_str), p.get("Preview")) {
                 (Some(id), Some(own)) => {
@@ -412,15 +524,9 @@ impl Graph {
                 _ => Expr::Other,
             },
             "Multiply" => {
-                let is_coords = |l: &Value| {
-                    linked(l).and_then(|n| self.nodes.get(n)).is_some_and(|(kind, p)| match kind.as_str() {
-                        "TextureCoordinate" | "Panner" | "Multiply" | "Reroute" => true,
-                        "FunctionInput" => p.get("InputType").is_some_and(|t| t == "FunctionInput_Vector2"),
-                        _ => false,
-                    })
-                };
                 let (a, b) = (p.get("A"), p.get("B"));
-                let (coords, by, own) = if a.is_some_and(is_coords) { (a, b, "ConstB") } else { (b, a, "ConstA") };
+                let (coords, by, own) =
+                    if a.is_some_and(|l| self.is_coords(l)) { (a, b, "ConstB") } else { (b, a, "ConstA") };
                 let by =
                     by.and_then(|l| self.link(l, None, left)).unwrap_or_else(|| Expr::Value([number(own, 1.0); 4]));
                 coords.and_then(|l| self.tiling(l, left)).map_or(Expr::Other, |c| Expr::multiply(c, by))
@@ -525,7 +631,7 @@ mod tests {
     }
 
     fn follow(g: &Graph, link: &Value) -> Option<Expr> {
-        g.link(link, None, &mut MAX_NODES.clone())
+        g.link(link, None, &mut Left::default())
     }
 
     #[test]
@@ -590,6 +696,81 @@ mod tests {
         assert_eq!(
             follow(&g, &json!({ "node": ".Tex" })),
             Some(Expr::Texture { name: None, path: "/Game/W.W".into(), tiling })
+        );
+    }
+
+    /// Synty's `M_GenericBase`: a texture given to its sampler as a parameter, repeated by a function, times a tint, with
+    /// everything else switched off.
+    #[test]
+    fn one_material_for_everything() {
+        let g = graph(&[
+            ("Tinted", "Multiply", json!({ "A": { "node": ".Layers" }, "B": { "node": ".Rgb" } })),
+            ("Layers", "Multiply", json!({ "A": { "node": ".Extra" }, "B": { "node": ".Tex", "mask": "rgb" } })),
+            (
+                "Extra",
+                "StaticSwitchParameter",
+                json!({ "ParameterName": "EnableExtra", "A": { "node": ".Odd" }, "B": { "node": ".White" } }),
+            ),
+            ("Odd", "Noise", json!({})),
+            ("White", "ComponentMask", json!({ "R": true, "G": true, "B": true, "Input": { "node": ".Ones" } })),
+            ("Ones", "Constant4Vector", json!({ "Constant": { "r": 1.0, "g": 1.0, "b": 1.0, "a": 1.0 } })),
+            ("Rgb", "ComponentMask", json!({ "R": true, "G": true, "B": true, "Input": { "node": ".Tint" } })),
+            ("Tint", "NamedRerouteUsage", json!({ "Declaration": ".Named" })),
+            ("Named", "NamedRerouteDeclaration", json!({ "Input": { "node": ".Color" } })),
+            (
+                "Color",
+                "VectorParameter",
+                json!({ "ParameterName": "Tint", "DefaultValue": { "r": 1.0, "g": 0.5, "b": 0.0, "a": 1.0 } }),
+            ),
+            (
+                "Tex",
+                "TextureSample",
+                json!({ "TextureObject": { "node": ".Object" }, "Coordinates": { "node": ".Uv", "output": 0 } }),
+            ),
+            ("Object", "TextureObjectParameter", json!({ "ParameterName": "BaseTexture" })),
+            (
+                "Uv",
+                "MaterialFunctionCall",
+                json!({ "MaterialFunction": "/Game/F.F", "FunctionOutputs": [{ "ExpressionOutputId": "out" }],
+                        "FunctionInputs": [{ "ExpressionInputId": "uv", "Input": { "node": null } },
+                                           { "ExpressionInputId": "by", "Input": { "node": ".Times" } }] }),
+            ),
+            (
+                "Times",
+                "VectorParameter",
+                json!({ "ParameterName": "Tiling", "DefaultValue": { "r": 2.0, "g": 3.0, "b": 0.0, "a": 0.0 } }),
+            ),
+        ]);
+        let f = Rc::new(Function(graph(&[
+            ("Out", "FunctionOutput", json!({ "Id": "out", "A": { "node": ".Mul" } })),
+            ("Mul", "Multiply", json!({ "A": { "node": ".Moved" }, "B": { "node": ".By" } })),
+            ("Moved", "Add", json!({ "A": { "node": ".In" }, "B": { "node": ".Off" } })),
+            (
+                "In",
+                "FunctionInput",
+                json!({ "Id": "uv", "InputType": "FunctionInput_Vector2", "Preview": { "node": ".Own" } }),
+            ),
+            ("Own", "TextureCoordinate", json!({})),
+            ("Off", "FunctionInput", json!({ "Id": "off", "InputType": "FunctionInput_Vector2" })),
+            ("By", "FunctionInput", json!({ "Id": "by", "InputType": "FunctionInput_Vector2" })),
+        ])));
+        let read = follow(&g, &json!({ "node": ".Tinted" })).unwrap();
+        let times = Expr::Vector { name: "Tiling".into(), value: [2.0, 3.0, 0.0, 0.0] };
+        let tex = Expr::Texture {
+            name: Some("BaseTexture".into()),
+            path: String::new(),
+            tiling: Some(Box::new(Expr::multiply(Expr::Value([1.0; 4]), times))),
+        };
+        let extra = Expr::Switch {
+            name: "EnableExtra".into(),
+            on: false,
+            a: Box::new(Expr::Other),
+            b: Box::new(Expr::Value([1.0; 4])),
+        };
+        let tint = Expr::Vector { name: "Tint".into(), value: [1.0, 0.5, 0.0, 1.0] };
+        assert_eq!(
+            expand(&read, &|path| (path == "/Game/F.F").then(|| Rc::clone(&f))),
+            Expr::multiply(Expr::multiply(extra, tex), tint)
         );
     }
 
@@ -662,7 +843,7 @@ mod tests {
             _ => None,
         };
         let of = |k: &str, find: &dyn Fn(&str) -> Option<Rc<Function>>| {
-            expand(&material.link(&json!({ "node": ".Whole" }), Some(k), &mut MAX_NODES.clone()).unwrap(), find)
+            expand(&material.link(&json!({ "node": ".Whole" }), Some(k), &mut Left::default()).unwrap(), find)
         };
         let tex = |name: Option<&str>, path: &str, tiling: Option<Expr>| Expr::Texture {
             name: name.map(str::to_owned),

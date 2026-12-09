@@ -1291,6 +1291,30 @@ fn layered_unreal_materials_are_read_again() {
     assert_eq!(all("SELECT group_concat(kind || ' ' || pack_id) FROM jobs"), "materials p1");
 }
 
+/// Those with everything switched off are too, though they were read since.
+#[test]
+fn switched_unreal_materials_are_read_again() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut conn = baseline_db(dir.path());
+    let step = MIGRATIONS.iter().position(|m| m.contains("blob_hash IS NOT NULL AND material LIKE")).unwrap();
+    migrate(&mut conn, &dir.path().join("backups"), &MIGRATIONS[..step]).unwrap();
+    conn.execute_batch(
+        r#"INSERT INTO blobs (hash, size, created_at) VALUES ('h', 1, 'x');
+         INSERT INTO assets (id, pack_id, blob_hash, path, name, ext, kind, created_at, updated_at)
+           SELECT value, 'p1', 'h', value, value, 'json', 'material', 'x', 'x' FROM json_each('["all", "gone", "plain"]');
+         INSERT INTO asset_origin (asset_id, path, ext, blob_hash, class, method, converted_at, material) VALUES
+           ('all', 'a', 'uasset', 'h', 'Material', 'native', 'x', '{"BaseColor":{"lerp":["other","other","other"]}}'),
+           ('gone', 'b', 'uasset', NULL, 'Material', 'native', 'x', '{"BaseColor":"other"}'),
+           ('plain', 'c', 'uasset', 'h', 'Material', 'native', 'x', '{"Metallic":{"value":[1,1,1,1]}}');
+         DELETE FROM jobs;"#,
+    )
+    .unwrap();
+    migrate(&mut conn, &dir.path().join("backups"), &MIGRATIONS[..=step]).unwrap();
+    let all = |sql: &str| -> String { conn.query_row(sql, [], |r| r.get(0)).unwrap() };
+    assert_eq!(all("SELECT group_concat(asset_id) FROM asset_origin WHERE material IS NULL"), "all");
+    assert_eq!(all("SELECT group_concat(kind || ' ' || pack_id) FROM jobs"), "materials p1");
+}
+
 /// Packs with models exported from Unreal look for their materials again, unless about to.
 #[test]
 fn unreal_models_look_for_their_materials() {

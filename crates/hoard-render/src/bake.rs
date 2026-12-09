@@ -73,13 +73,19 @@ fn to_rgba8(img: &gltf::image::Data) -> Option<Vec<u8>> {
 pub const UNKNOWN: &str = "hoard_unknown";
 
 /// Whether a material is one an exporter put in for want of one (Unreal's `WorldGridMaterial`, FBX's
-/// `FBX Default Material`, Maya's `lambert1`), left as it came: no texture and a gray color. A number on the end
-/// (`_2`, ` 1`, `.001`) is the same one again.
+/// `FBX Default Material`, Maya's `lambert1`), left as it came: no texture and a gray color.
 #[must_use]
 pub fn stand_in(name: &str, color: [f32; 4]) -> bool {
+    stand_in_name(name) && gray(color)
+}
+
+/// Whether a material's name is one an exporter gives a material it put in for want of one. A number on the end
+/// (`_2`, ` 1`, `.001`) is the same one again.
+#[must_use]
+pub fn stand_in_name(name: &str) -> bool {
     let name = name.trim().to_lowercase();
     let name = name.trim_end_matches(|c: char| c.is_ascii_digit()).trim_end_matches(['_', ' ', '.', '#']);
-    let named = matches!(
+    matches!(
         name,
         "worldgridmaterial"
             | "defaultmaterial"
@@ -90,8 +96,7 @@ pub fn stand_in(name: &str, color: [f32; 4]) -> bool {
             | "initialshadinggroup"
             | "no name"
             | "none"
-    );
-    named && gray(color)
+    )
 }
 
 /// White, or a gray: what's left where nobody chose a color.

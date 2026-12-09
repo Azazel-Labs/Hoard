@@ -31,7 +31,7 @@ pub mod placement;
 pub mod sphere;
 pub mod turntable;
 
-pub use bake::{Finish, UNKNOWN, stand_in};
+pub use bake::{Finish, UNKNOWN, stand_in, stand_in_name};
 pub use measured::{Measured, NoSuchObject, Object};
 
 const RENDER_SIZE: u32 = 512;

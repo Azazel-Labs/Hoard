@@ -8877,6 +8877,14 @@ translation = """
        *[other] { $count } felfedezésre vár
     }"""
 
+[messages.news-unknown-materials-body]
+source = "A model slot whose material Hoard couldn’t find, or that an exporter filled with a stand-in such as lambert1, is now drawn in a gray checker, as Unreal draws an empty slot, instead of plain white. Search for material:unknown to find them all."
+translation = "Egy modell anyaghelye, amelynek anyagát a Hoard nem találta meg, vagy amelyet egy exportáló egy helyettesítővel, például lambert1-gyel töltött ki, most szürke sakktáblamintával jelenik meg, ahogy az Unreal egy üres helyet rajzol, sima fehér helyett. Keressen rá a material:unknown kifejezésre, hogy mindet megtalálja."
+
+[messages.news-unknown-materials-title]
+source = "Find models missing their materials"
+translation = "Keresse meg a hiányzó anyagú modelleket"
+
 [messages.news-unreal-materials-body]
 source = "Models exported from Unreal packages show their materials, in thumbnails and in the 3D viewer. Each part wears its own, with leaves cut out and smoke see-through. Models already in your library are redrawn by themselves."
 translation = "Az Unreal-csomagokból exportált modellek a bélyegképeken és a 3D-nézőben is mutatják az anyagaikat. Minden rész a sajátját viseli, a levelek körbevágva, a füst áttetszően. A könyvtáradban már meglévő modellek maguktól újrarajzolódnak."

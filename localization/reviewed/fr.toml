@@ -9031,6 +9031,14 @@ translation = """
        *[other] { $count } à découvrir
     }"""
 
+[messages.news-unknown-materials-body]
+source = "A model slot whose material Hoard couldn’t find, or that an exporter filled with a stand-in such as lambert1, is now drawn in a gray checker, as Unreal draws an empty slot, instead of plain white. Search for material:unknown to find them all."
+translation = "Un emplacement de modèle dont Hoard n’a pas trouvé le matériau, ou qu’un exportateur a rempli d’un substitut comme lambert1, est désormais dessiné en damier gris, comme Unreal dessine un emplacement vide, au lieu d’un blanc uni. Recherchez material:unknown pour tous les trouver."
+
+[messages.news-unknown-materials-title]
+source = "Find models missing their materials"
+translation = "Trouvez les modèles auxquels il manque des matériaux"
+
 [messages.news-unreal-materials-body]
 source = "Models exported from Unreal packages show their materials, in thumbnails and in the 3D viewer. Each part wears its own, with leaves cut out and smoke see-through. Models already in your library are redrawn by themselves."
 translation = "Les modèles exportés de paquets Unreal montrent leurs matériaux, dans les miniatures et dans la visionneuse 3D. Chaque partie porte le sien, avec des feuilles découpées et une fumée translucide. Les modèles déjà dans votre bibliothèque sont redessinés tout seuls."

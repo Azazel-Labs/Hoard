@@ -1621,17 +1621,24 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
      CREATE INDEX blobs_hash_size ON blobs (hash, size);
      CREATE INDEX jobs_pack ON jobs (pack_id, status);",
     // 137: a material nobody knows is drawn in a checker, not plain (`hoard_render::UNKNOWN`, `stand_in`). Packs with
-    // models Unreal exported look for materials again, which finds the slots it couldn't fill (`unknown_slots`) and
-    // draws those models again; models the server drew undressed, with no material found for them and either a
-    // stand-in's name among their materials or none read, are drawn again.
+    // models Unreal exported, or with a stand-in's name among their materials, look for materials again, which finds
+    // the slots it couldn't fill (`unknown_slots`), draws those models again and tags them `material:unknown`; models
+    // the server drew undressed, with no material found for them and either a stand-in's name among their materials
+    // or none read, are drawn again.
     "INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
        SELECT 'materials', p.id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
               strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
        FROM packs p WHERE p.status = 'ready'
-        AND EXISTS (SELECT 1 FROM assets a JOIN asset_links l ON l.from_id = a.id AND l.rel = 'material'
-                      JOIN asset_origin o ON o.asset_id = l.to_id
-                     WHERE a.pack_id = p.id AND a.kind = 'model'
-                       AND json_array_length(a.meta, '$.material_names') > 0)
+        AND (EXISTS (SELECT 1 FROM assets a JOIN asset_links l ON l.from_id = a.id AND l.rel = 'material'
+                       JOIN asset_origin o ON o.asset_id = l.to_id
+                      WHERE a.pack_id = p.id AND a.kind = 'model'
+                        AND json_array_length(a.meta, '$.material_names') > 0)
+             OR EXISTS (SELECT 1 FROM assets a, json_each(a.meta, '$.material_names') n
+                         WHERE a.pack_id = p.id AND a.kind = 'model'
+                           AND (lower(n.value) LIKE 'worldgridmaterial%' OR lower(n.value) LIKE 'default%'
+                                OR lower(n.value) LIKE 'fbx default material%' OR lower(n.value) LIKE 'lambert%'
+                                OR lower(n.value) LIKE 'initialshadinggroup%' OR lower(n.value) LIKE 'no name%'
+                                OR lower(n.value) LIKE 'none%')))
         AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'materials' AND j.pack_id = p.id
                           AND j.status IN ('queued', 'running'));
      UPDATE assets SET thumb_drawn = 0

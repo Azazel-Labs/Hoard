@@ -164,6 +164,9 @@ fn detect_turned(state: &AppState, rt: &Handle, conn: &mut Connection, pack_id: 
     if let Err(e) = dress_models(state, rt, conn, pack_id) {
         tracing::warn!(pack = pack_id, error = %format!("{e:#}"), "could not put materials on model thumbnails");
     }
+    if let Err(e) = models::tag_unknown_materials(conn, pack_id) {
+        tracing::warn!(pack = pack_id, error = %format!("{e:#}"), "could not tag models with materials nobody knows");
+    }
     if let Err(e) = recolor_stls(state, rt, conn, pack_id) {
         tracing::warn!(pack = pack_id, error = %format!("{e:#}"), "could not redraw STL thumbnails in color");
     }

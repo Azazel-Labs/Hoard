@@ -252,6 +252,21 @@ fn music_tags_of(meta: &serde_json::Map<String, serde_json::Value>, looped: bool
     out
 }
 
+/// The tag of a model with a material Hoard couldn't work out, drawn in a checker: almost always something to fix.
+pub(crate) const UNKNOWN_MATERIAL: &str = "material:unknown";
+
+/// Whether a model has a material Hoard couldn't work out: a slot Unreal exported whose material wasn't found
+/// (`unknown_slots`), or one an exporter put in for want of a material (`lambert1`, `FBX Default Material`) that
+/// nothing fills.
+pub(crate) fn unknown_material(meta: &serde_json::Map<String, serde_json::Value>) -> bool {
+    let filled = |name: &str| meta.get("material_slots").and_then(|s| s.get(name)).is_some();
+    let listed = |key: &str| meta.get(key).and_then(serde_json::Value::as_array).into_iter().flatten();
+    listed("unknown_slots").next().is_some()
+        || listed("material_names")
+            .filter_map(serde_json::Value::as_str)
+            .any(|n| hoard_render::stand_in_name(n) && !filled(n))
+}
+
 pub(crate) fn meta_tags(
     kind: AssetKind,
     ext: &str,
@@ -358,6 +373,9 @@ pub(crate) fn meta_tags(
                     None => {}
                 }
             }
+            if unknown_material(meta) {
+                tags.add(UNKNOWN_MATERIAL, TagSource::Meta, 1.0);
+            }
             if let Some(tris) = num("triangles") {
                 let bucket = match tris as u64 {
                     0..=2_000 => "poly:low",
@@ -404,5 +422,21 @@ mod tests {
         assert_eq!(tagged("Rigged/door.glb", clip), (true, false));
         // A file that says nothing about it keeps the guess.
         assert_eq!(tagged("Animated Characters Bundle/Source/accessories.blend", serde_json::json!({})), (true, false));
+    }
+
+    #[test]
+    fn a_model_with_a_material_nobody_knows_is_tagged_so() {
+        let tagged = |meta: serde_json::Value| {
+            let mut t = TagSet::default();
+            meta_tags(AssetKind::Model, "fbx", meta.as_object().unwrap(), &mut t);
+            t.has(UNKNOWN_MATERIAL)
+        };
+        assert!(tagged(serde_json::json!({ "unknown_slots": ["MI_Lost"] })));
+        assert!(tagged(serde_json::json!({ "material_names": ["Body", "lambert1"] })));
+        assert!(tagged(serde_json::json!({ "material_names": ["Fbx Default Material"] })));
+        // A stand-in's slot that a material fills, and the artist's own materials, are known.
+        assert!(!tagged(serde_json::json!({ "material_names": ["lambert1"], "material_slots": { "lambert1": "m" } })));
+        assert!(!tagged(serde_json::json!({ "material_names": ["Body"], "unknown_slots": [] })));
+        assert!(!tagged(serde_json::json!({})));
     }
 }

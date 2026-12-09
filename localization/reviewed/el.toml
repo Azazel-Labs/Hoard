@@ -9057,6 +9057,14 @@ translation = """
        *[other] { $count } για ανακάλυψη
     }"""
 
+[messages.news-unknown-materials-body]
+source = "A model slot whose material Hoard couldn’t find, or that an exporter filled with a stand-in such as lambert1, is now drawn in a gray checker, as Unreal draws an empty slot, instead of plain white. Search for material:unknown to find them all."
+translation = "Μια υποδοχή υλικού μοντέλου της οποίας το υλικό το Hoard δεν βρήκε, ή που ένα πρόγραμμα εξαγωγής γέμισε με ένα υποκατάστατο όπως το lambert1, σχεδιάζεται τώρα με γκρι καρό, όπως το Unreal σχεδιάζει μια άδεια υποδοχή, αντί για σκέτο λευκό. Αναζητήστε material:unknown για να τα βρείτε όλα."
+
+[messages.news-unknown-materials-title]
+source = "Find models missing their materials"
+translation = "Βρείτε μοντέλα που τους λείπουν υλικά"
+
 [messages.news-unreal-materials-body]
 source = "Models exported from Unreal packages show their materials, in thumbnails and in the 3D viewer. Each part wears its own, with leaves cut out and smoke see-through. Models already in your library are redrawn by themselves."
 translation = "Τα μοντέλα που εξάγονται από πακέτα Unreal δείχνουν τα υλικά τους, στις μικρογραφίες και στην τρισδιάστατη προβολή. Κάθε μέρος φοράει το δικό του, με τα φύλλα κομμένα στο περίγραμμά τους και τον καπνό διάφανο. Όσα μοντέλα είναι ήδη στη βιβλιοθήκη σας ξανασχεδιάζονται μόνα τους."

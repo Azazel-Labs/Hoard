@@ -146,6 +146,39 @@ pub(super) fn dress_models(state: &AppState, rt: &Handle, conn: &Connection, pac
     Ok(done)
 }
 
+/// Tag the pack's models with a material nobody knows (see [`crate::tagger::unknown_material`]) and untag the
+/// others, now that their slots are worked out: what's drawn in a checker can be searched for.
+pub(super) fn tag_unknown_materials(conn: &Connection, pack_id: &str) -> Result<usize> {
+    let models: Vec<(String, String, bool)> = conn
+        .prepare(
+            "SELECT a.id, a.meta, EXISTS (SELECT 1 FROM asset_tags t WHERE t.asset_id = a.id AND t.tag = ?2)
+               FROM assets a WHERE a.pack_id = ?1 AND a.kind = 'model'",
+        )?
+        .query_map(params![pack_id, crate::tagger::UNKNOWN_MATERIAL], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)))?
+        .collect::<rusqlite::Result<_>>()?;
+    let changed: Vec<(String, bool)> = models
+        .into_iter()
+        .filter_map(|(id, meta, tagged)| {
+            let meta: serde_json::Map<String, serde_json::Value> = serde_json::from_str(&meta).ok()?;
+            let unknown = crate::tagger::unknown_material(&meta);
+            (unknown != tagged).then_some((id, unknown))
+        })
+        .collect();
+    let mut slices = db::Slices::new(conn, "materials::models::tag_unknown_materials");
+    for (id, unknown) in &changed {
+        let tx = slices.tx()?;
+        if *unknown {
+            db::upsert_tag(tx, id, crate::tagger::UNKNOWN_MATERIAL, hoard_core::TagSource::Meta, 1.0)?;
+        } else {
+            tx.prepare_cached("DELETE FROM asset_tags WHERE asset_id = ?1 AND tag = ?2")?
+                .execute(params![id, crate::tagger::UNKNOWN_MATERIAL])?;
+        }
+        db::reindex_asset(tx, id)?;
+    }
+    slices.commit()?;
+    Ok(changed.len())
+}
+
 /// A model's thumbnail drawn with the material in each of its slots (`material_slots`, see [`link_unity_slots`]):
 /// a slot with a color map of its own keeps it, the others take their material's color map and color. `None` when
 /// that changes nothing. A model exported from Unreal is drawn in all its materials have (see [`wear`]): the maps its

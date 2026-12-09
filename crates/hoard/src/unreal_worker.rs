@@ -10,7 +10,7 @@
 //! however it ended.
 #![expect(clippy::print_stdout, reason = "the CLI worker reports its progress; the managed worker shares that output")]
 
-use std::collections::{BTreeMap, HashMap, HashSet};
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::path::{Path, PathBuf};
 use std::process::Stdio;
 use std::sync::{Mutex, PoisonError};
@@ -413,8 +413,43 @@ fn dependencies(a: &Asset) -> impl Iterator<Item = String> + '_ {
         .filter_map(|x| x.as_str().map(str::to_owned))
 }
 
+/// `/Game/RockPack/Textures/T_Rock_D` as [`Layout::place`] puts it, in lowercase: `rockpack/textures/t_rock_d`.
+fn placed_name(package: &str) -> Option<String> {
+    package.strip_prefix('/').and_then(|d| d.split_once('/')).map(|(_, rel)| rel.to_ascii_lowercase())
+}
+
+/// A mesh for each skeleton the share's animations move. Unreal can't export an animation without one, and nothing the
+/// animation loads names it: the skeleton's preview mesh where it has one, or else the first that uses it.
+fn animated(packages: &[Package<'_>], by_name: &HashMap<String, Vec<usize>>, share: &[usize]) -> Vec<String> {
+    let class = |i: usize| packages[i].asset.meta.get("ue_class").and_then(|c| c.as_str());
+    let skeletons: BTreeSet<String> = share
+        .iter()
+        .filter(|&&i| class(i) == Some("AnimSequence"))
+        .flat_map(|&i| dependencies(packages[i].asset))
+        .filter_map(|d| placed_name(&d))
+        .filter(|d| by_name.get(d).is_some_and(|found| found.iter().any(|&i| class(i) == Some("Skeleton"))))
+        .collect();
+    if skeletons.is_empty() {
+        return Vec::new();
+    }
+    let mut meshes: HashMap<String, String> = HashMap::new();
+    for (i, p) in packages.iter().enumerate().filter(|(i, _)| class(*i) == Some("SkeletalMesh")) {
+        for skeleton in dependencies(packages[i].asset).filter_map(|d| placed_name(&d)) {
+            let mesh = p.placed.to_ascii_lowercase();
+            meshes.entry(skeleton).and_modify(|m| *m = mesh.clone().min(std::mem::take(m))).or_insert(mesh);
+        }
+    }
+    let preview = |skeleton: &String| {
+        by_name[skeleton].iter().find_map(|&i| {
+            let mesh = packages[i].asset.meta.pointer("/ue_tags/PreviewSkeletalMesh")?.as_str()?;
+            placed_name(mesh.split('.').next()?).filter(|m| by_name.contains_key(m))
+        })
+    };
+    skeletons.iter().filter_map(|s| preview(s).or_else(|| meshes.get(s).cloned())).collect()
+}
+
 /// A share's packages and everything they load that the pack has, through any number of steps, with each package's
-/// companion files (`.uexp`, `.ubulk`).
+/// companion files (`.uexp`, `.ubulk`), and the meshes its animations need (see [`animated`]).
 fn loads(packages: &[Package<'_>], share: &[usize]) -> Vec<usize> {
     let mut by_name: HashMap<String, Vec<usize>> = HashMap::new();
     for (i, p) in packages.iter().enumerate() {
@@ -422,6 +457,7 @@ fn loads(packages: &[Package<'_>], share: &[usize]) -> Vec<usize> {
     }
     let mut seen: HashSet<String> = HashSet::new();
     let mut queue: Vec<String> = share.iter().map(|&i| packages[i].placed.to_ascii_lowercase()).collect();
+    queue.extend(animated(packages, &by_name, share));
     let mut out = Vec::new();
     while let Some(name) = queue.pop() {
         if !seen.insert(name.clone()) {
@@ -430,12 +466,7 @@ fn loads(packages: &[Package<'_>], share: &[usize]) -> Vec<usize> {
         let Some(found) = by_name.get(&name) else { continue };
         for &i in found {
             out.push(i);
-            // "/Game/RockPack/Textures/T_Rock_D" -> "rockpack/textures/t_rock_d", as `Layout::place` puts it.
-            for dep in dependencies(packages[i].asset) {
-                if let Some((_, rel)) = dep.strip_prefix('/').and_then(|d| d.split_once('/')) {
-                    queue.push(rel.to_ascii_lowercase());
-                }
-            }
+            queue.extend(dependencies(packages[i].asset).filter_map(|d| placed_name(&d)));
         }
     }
     out.sort_unstable();
@@ -791,6 +822,43 @@ mod tests {
             .collect();
         let laid: Vec<&str> = loads(&packages, &[0]).into_iter().map(|i| packages[i].asset.id.as_str()).collect();
         assert_eq!(laid, ["mesh", "mesh-bulk", "mi", "m", "t"]);
+    }
+
+    #[test]
+    fn an_animation_is_laid_out_with_a_mesh_to_move() {
+        let mut assets = vec![
+            asset("walk", "Content/Pets/Anim_Cat_Walk.uasset", &["/Game/Pets/SK_Cat_Skeleton"]),
+            asset("sit", "Content/Pets/Anim_Dog_Sit.uasset", &["/Game/Pets/SK_Dog_Skeleton"]),
+            asset("cat-bones", "Content/Pets/SK_Cat_Skeleton.uasset", &[]),
+            asset("dog-bones", "Content/Pets/SK_Dog_Skeleton.uasset", &[]),
+            asset("cat-a", "Content/Pets/SK_Cat_A.uasset", &["/Game/Pets/SK_Cat_Skeleton"]),
+            asset("cat-b", "Content/Pets/SK_Cat_B.uasset", &["/Game/Pets/SK_Cat_Skeleton", "/Game/Pets/M_Cat"]),
+            asset("cat-fur", "Content/Pets/M_Cat.uasset", &[]),
+            asset("dog-b", "Content/Pets/SK_Dog_B.uasset", &["/Game/Pets/SK_Dog_Skeleton"]),
+            asset("dog-a", "Content/Pets/SK_Dog_A.uasset", &["/Game/Pets/SK_Dog_Skeleton"]),
+        ];
+        for a in &mut assets {
+            let class = match a.id.as_str() {
+                "walk" | "sit" => "AnimSequence",
+                "cat-bones" | "dog-bones" => "Skeleton",
+                "cat-fur" => "Material",
+                _ => "SkeletalMesh",
+            };
+            a.meta["ue_class"] = class.into();
+        }
+        assets[2].meta["ue_tags"] = serde_json::json!({ "PreviewSkeletalMesh": "/Game/Pets/SK_Cat_B.SK_Cat_B" });
+        assets[3].meta["ue_tags"] = serde_json::json!({ "PreviewSkeletalMesh": "None" });
+        let layout = Layout::default();
+        let packages: Vec<Package<'_>> = assets
+            .iter()
+            .map(|a| Package { path: a.path.clone(), asset: a, original: false, placed: layout.place(&a.path) })
+            .collect();
+        let laid = |share: &[usize]| -> Vec<&str> {
+            loads(&packages, share).into_iter().map(|i| packages[i].asset.id.as_str()).collect()
+        };
+        assert_eq!(laid(&[0]), ["walk", "cat-bones", "cat-b", "cat-fur"], "the skeleton's own choice");
+        assert_eq!(laid(&[1]), ["sit", "dog-bones", "dog-a"], "or the first that uses it");
+        assert_eq!(laid(&[4]), ["cat-bones", "cat-a"], "a mesh needs no other");
     }
 
     #[test]

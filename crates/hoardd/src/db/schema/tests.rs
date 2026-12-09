@@ -1315,6 +1315,30 @@ fn switched_unreal_materials_are_read_again() {
     assert_eq!(all("SELECT group_concat(kind || ' ' || pack_id) FROM jobs"), "materials p1");
 }
 
+/// Animations Unreal Editor had no mesh for are tried again; nothing else that failed is.
+#[test]
+fn failed_animations_are_tried_again() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut conn = baseline_db(dir.path());
+    let step = MIGRATIONS.iter().position(|m| m.contains("tried again, with a mesh")).unwrap();
+    migrate(&mut conn, &dir.path().join("backups"), &MIGRATIONS[..step]).unwrap();
+    conn.execute_batch(
+        r#"INSERT INTO blobs (hash, size, created_at) VALUES ('h', 1, 'x');
+         INSERT INTO assets (id, pack_id, blob_hash, path, name, ext, kind, created_at, updated_at)
+           SELECT value, 'p1', 'h', value, value, 'uasset', 'other', 'x', 'x' FROM json_each('["walk", "mesh", "blend"]');
+         INSERT INTO unreal_status (asset_id, status, class, reason, updated_at) VALUES
+           ('walk', 'failed', 'AnimSequence', 'x', 'x'),
+           ('mesh', 'failed', 'SkeletalMesh', 'x', 'x'),
+           ('blend', 'unsupported', 'BlendSpace', 'x', 'x');"#,
+    )
+    .unwrap();
+    migrate(&mut conn, &dir.path().join("backups"), &MIGRATIONS[..=step]).unwrap();
+    let waiting: String = conn
+        .query_row("SELECT group_concat(asset_id) FROM unreal_status WHERE status = 'needs_editor'", [], |r| r.get(0))
+        .unwrap();
+    assert_eq!(waiting, "walk");
+}
+
 /// Packs with models exported from Unreal look for their materials again, unless about to.
 #[test]
 fn unreal_models_look_for_their_materials() {

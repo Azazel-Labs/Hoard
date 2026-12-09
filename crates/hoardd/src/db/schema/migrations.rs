@@ -1583,4 +1583,9 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
                       AND o.class IN ('Material', 'MaterialInstanceConstant') AND o.material IS NULL)
          AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind IN ('materials', 'retag') AND j.pack_id = p.id
                            AND j.status = 'queued');",
+    // 134: in packs of over 1000 packages, Unreal Editor got animations without a mesh to export them with. Those that failed are
+    // tried again.
+    "UPDATE unreal_status SET status = 'needs_editor', reason = 'tried again, with a mesh that uses its skeleton',
+            updated_at = strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+       WHERE status = 'failed' AND class = 'AnimSequence';",
 ];

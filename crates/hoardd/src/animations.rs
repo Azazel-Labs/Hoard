@@ -309,6 +309,44 @@ fn skeleton_key(s: &Skeleton) -> String {
     blake3::hash(text.as_bytes()).to_hex()[..32].to_owned()
 }
 
+/// The library's skeletons looked up by id and by key, made once for a pass over many: going through them all for
+/// each, and working out every character's key again each time, took seconds over the library's animations.
+struct Index<'a> {
+    all: &'a [Skeleton],
+    /// Each id's skeletons, in the order of `all`.
+    by_id: HashMap<&'a str, Vec<&'a Skeleton>>,
+    /// The characters with each skeleton key, in the order of `all`.
+    members: HashMap<String, Vec<&'a Skeleton>>,
+    /// How many takes each file of takes has.
+    takes: HashMap<&'a str, usize>,
+}
+
+impl<'a> Index<'a> {
+    fn new(all: &'a [Skeleton]) -> Self {
+        let mut ix = Self { all, by_id: HashMap::new(), members: HashMap::new(), takes: HashMap::new() };
+        for s in all {
+            ix.by_id.entry(s.id.as_str()).or_default().push(s);
+            if s.animation {
+                if let Some(of) = s.take_of.as_deref() {
+                    *ix.takes.entry(of).or_default() += 1;
+                }
+            } else {
+                ix.members.entry(skeleton_key(s)).or_default().push(s);
+            }
+        }
+        ix
+    }
+
+    fn get(&self, id: &str) -> &[&'a Skeleton] {
+        self.by_id.get(id).map_or(&[], Vec::as_slice)
+    }
+
+    /// Character `id`'s skeleton.
+    fn character(&self, id: &str) -> Option<&'a Skeleton> {
+        self.get(id).iter().copied().find(|s| !s.animation)
+    }
+}
+
 /// The character an animation plays on wherever it's shown (its thumbnails, the viewer, a download with its
 /// character): its skeleton's character. Its skeleton is that of the character it was made for (the file of takes
 /// it's one of, or the first its pack ships it for), or else of the first that fits it. `None` for a model, or an
@@ -331,7 +369,7 @@ pub(crate) async fn body_id(state: &AppState, id: String) -> Result<Option<Strin
 pub(crate) async fn plays_its_skeleton(state: &AppState, id: String) -> Result<bool> {
     with_skeletons(state, move |c, all| {
         let Some(me) = all.iter().find(|s| s.id == id && !s.animation) else { return Ok(false) };
-        Ok(skeleton_body(c, all, &skeleton_key(me))?.as_deref() == Some(id.as_str()))
+        Ok(skeleton_body(c, &Index::new(all), &skeleton_key(me))?.as_deref() == Some(id.as_str()))
     })
     .await
 }
@@ -375,16 +413,17 @@ fn drawn_elsewhere(c: &Connection, all: &[Skeleton]) -> Result<Vec<String>> {
         .prepare("SELECT asset_id, body_id FROM drawn_on ORDER BY asset_id")?
         .query_map([], |r| Ok((r.get(0)?, r.get(1)?)))?
         .collect::<rusqlite::Result<_>>()?;
+    let ix = Index::new(all);
     // Many animations share a skeleton: work its character out once.
     let mut bodies: HashMap<String, Option<String>> = HashMap::new();
     let mut out = Vec::new();
     for (id, was) in drawn {
-        let Some(made_for) = made_for(c, all, &id)? else { continue };
+        let Some(made_for) = made_for(c, &ix, &id)? else { continue };
         let key = skeleton_key(made_for);
         let body = if let Some(b) = bodies.get(&key) {
             b.clone()
         } else {
-            let b = skeleton_body(c, all, &key)?;
+            let b = skeleton_body(c, &ix, &key)?;
             bodies.insert(key, b.clone());
             b
         };
@@ -404,22 +443,23 @@ pub(crate) fn revision() -> u64 {
 
 /// The character animation `id` plays on (see [`plays_on`]).
 fn body_of(conn: &Connection, all: &[Skeleton], id: &str) -> Result<Option<String>> {
-    let Some(made_for) = made_for(conn, all, id)? else { return Ok(None) };
-    Ok(skeleton_body(conn, all, &skeleton_key(made_for))?.or_else(|| Some(made_for.id.clone())))
+    let ix = Index::new(all);
+    let Some(made_for) = made_for(conn, &ix, id)? else { return Ok(None) };
+    Ok(skeleton_body(conn, &ix, &skeleton_key(made_for))?.or_else(|| Some(made_for.id.clone())))
 }
 
 /// The character animation `id` was made for, whose skeleton it plays: the file of takes it's one of, when that's a
 /// character; then the first its pack ships it for; then the first that fits it.
-fn made_for<'a>(conn: &Connection, all: &'a [Skeleton], id: &str) -> Result<Option<&'a Skeleton>> {
-    if !all.iter().any(|s| s.id == id && s.animation) {
+fn made_for<'a>(conn: &Connection, ix: &Index<'a>, id: &str) -> Result<Option<&'a Skeleton>> {
+    if !ix.get(id).iter().any(|s| s.animation) {
         return Ok(None);
     }
-    let character = |id: &str| all.iter().find(|s| s.id == id && !s.animation);
-    let me = all.iter().find(|s| s.id == id).map(|s| s.take_of.as_deref());
+    let character = |id: &str| ix.character(id);
+    let me = ix.get(id).first().map(|s| s.take_of.as_deref());
     let mut made_for = me.flatten().and_then(character);
     if made_for.is_none() {
         let linked: Vec<String> = conn
-            .prepare(
+            .prepare_cached(
                 "SELECT l.from_id FROM asset_links l JOIN assets m ON m.id = l.from_id
                   WHERE l.to_id = ?1 AND l.rel = 'animation' AND m.archived_at IS NULL ORDER BY m.path",
             )?
@@ -428,7 +468,7 @@ fn made_for<'a>(conn: &Connection, all: &'a [Skeleton], id: &str) -> Result<Opti
         made_for = linked.iter().find_map(|l| character(l));
     }
     if made_for.is_none() {
-        made_for = fits_of(conn, all, id)?.0.first().and_then(|f| character(&f.id));
+        made_for = fits_of(conn, ix.all, id)?.0.first().and_then(|f| character(&f.id));
     }
     Ok(made_for)
 }
@@ -436,12 +476,12 @@ fn made_for<'a>(conn: &Connection, all: &'a [Skeleton], id: &str) -> Result<Opti
 /// The character skeleton `key`'s animations play on: the one chosen for it, while it's still a character with that
 /// skeleton and isn't archived; or else the best dressed (wearing a texture or material), then the one its pack ships the most clips (or takes)
 /// for (its main character), then by pack and path. Archived ones and another format's copy of one are left out.
-fn skeleton_body(conn: &Connection, all: &[Skeleton], key: &str) -> Result<Option<String>> {
+fn skeleton_body(conn: &Connection, ix: &Index, key: &str) -> Result<Option<String>> {
     type Score<'a> = (bool, i64, Reverse<&'a str>, Reverse<String>);
-    let members = all.iter().filter(|s| !s.animation && skeleton_key(s) == key);
+    let members = ix.members.get(key).map_or(&[][..], Vec::as_slice).iter().copied();
     let chosen: Option<String> =
         conn.query_row("SELECT asset_id FROM skeleton_bodies WHERE skeleton = ?1", [key], |r| r.get(0)).optional()?;
-    let mut stmt = conn.prepare(
+    let mut stmt = conn.prepare_cached(
         "SELECT a.path,
                 EXISTS (SELECT 1 FROM asset_links l WHERE l.from_id = a.id AND l.rel IN ('texture', 'material', 'guess')),
                 (SELECT count(*) FROM asset_links l WHERE l.from_id = a.id AND l.rel = 'animation')
@@ -461,7 +501,7 @@ fn skeleton_body(conn: &Connection, all: &[Skeleton], key: &str) -> Result<Optio
             return Ok(chosen);
         }
         // Its takes are clips it ships too.
-        let takes = all.iter().filter(|s| s.animation && s.take_of.as_deref() == Some(m.id.as_str())).count();
+        let takes = ix.takes.get(m.id.as_str()).copied().unwrap_or(0);
         let clips = clips + i64::try_from(takes).unwrap_or(i64::MAX);
         let score = (dressed, clips, Reverse(m.pack_id.as_str()), Reverse(path));
         if best.as_ref().is_none_or(|(b, _)| score > *b) {

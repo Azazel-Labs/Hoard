@@ -300,19 +300,22 @@ async fn run(state: &AppState, job: db::JobRow) {
     let id = job.id;
     let pack_id = job.pack_id.clone();
     let kind = job.kind.clone();
+    // One named write for the job and its pack, rather than one each: each waited its own turn for the write lock.
     let res = db::call(&state.pool, move |c| {
-        db::finish_job(c, id, error.as_deref(), retry)?;
+        let c = db::transaction(c, "jobs::finish")?;
+        db::finish_job(&c, id, error.as_deref(), retry)?;
         match (pack_id, pack_update) {
-            (Some(pid), Some((status, msg))) => db::set_pack_status(c, &pid, status, Some(&msg))?,
+            (Some(pid), Some((status, msg))) => db::set_pack_status(&c, &pid, status, Some(&msg))?,
             // Nothing left to finish its pack (this was the last step, and it failed, or forgot to): it's ready.
             (Some(pid), None) if retry.is_none() => {
                 let note = error.as_deref().map(|e| format!("{kind} stopped: {e}"));
-                if db::settle_packs(c, Some(&pid), note.as_deref())? > 0 {
+                if db::settle_packs(&c, Some(&pid), note.as_deref())? > 0 {
                     tracing::warn!(pack = %pid, kind = %kind, "a job left its pack unfinished; it's ready as it is");
                 }
             }
             _ => {}
         }
+        c.commit()?;
         Ok(())
     })
     .await;

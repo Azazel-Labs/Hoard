@@ -299,7 +299,10 @@ async fn convert_pack(client: &Client, args: &WorkerArgs, pack_id: &str, items: 
     let original = |a: &Asset| a.meta.get("converted_from").and_then(|v| v.as_str()).map(str::to_owned);
     let mut found: Vec<(String, &Asset, bool)> = Vec::new();
     let mut deps: Vec<String> = Vec::new();
-    for a in &assets {
+    // A copy made for Fortnite's editor beside the Unreal Engine one has the same packages under the same names: laid
+    // out too, it would overwrite them. So it's left out (see `UefnCopies`).
+    let uefn = hoard_core::UefnCopies::of(assets.iter().map(|a| a.path.as_str()));
+    for a in assets.iter().filter(|a| !uefn.skips(&a.path)) {
         deps.extend(dependencies(a));
         if matches!(a.ext.as_str(), "uasset" | "umap" | "uexp" | "ubulk" | "uptnl") {
             found.push((a.path.clone(), a, false));

@@ -341,8 +341,22 @@ pub(crate) async fn convert_pack(state: &AppState, pack_id: &str, mut req: Reque
     let todo: Vec<(String, String, String)> = db::call(&state.pool, move |c| {
         let mut stmt =
             c.prepare("SELECT id, path, blob_hash FROM assets WHERE pack_id = ?1 AND ext IN ('uasset', 'umap')")?;
-        let rows =
+        let rows: Vec<(String, String, String)> =
             stmt.query_map([&pid], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)))?.collect::<rusqlite::Result<_>>()?;
+        // A copy made for Fortnite's editor beside the Unreal Engine one is left as it is (see `UefnCopies`): what
+        // was said of its packages before goes, so the editor isn't sent them and they don't count as failed.
+        let mut paths = c.prepare("SELECT path FROM assets WHERE pack_id = ?1")?;
+        let paths: Vec<String> = paths.query_map([&pid], |r| r.get(0))?.collect::<rusqlite::Result<_>>()?;
+        let uefn = hoard_core::UefnCopies::of(paths.iter().map(String::as_str));
+        let (skipped, rows): (Vec<_>, Vec<_>) = rows.into_iter().partition(|(_, path, _)| uefn.skips(path));
+        if !skipped.is_empty() {
+            let tx = db::transaction(c, "extract::convert_pack::skip_uefn")?;
+            for (id, ..) in &skipped {
+                tx.prepare_cached("DELETE FROM unreal_status WHERE asset_id = ?1")?.execute([id])?;
+            }
+            tx.commit()?;
+            tracing::info!(pack = %pid, packages = skipped.len(), "left the pack's UEFN copy alone, as it has an Unreal Engine one");
+        }
         Ok(rows)
     })
     .await?;

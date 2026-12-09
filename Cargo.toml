@@ -72,6 +72,14 @@ cast_possible_truncation = "allow"
 [profile.release]
 lto = "thin"
 
+# Builds to run on this machine (`cargo build --profile deploy`): the release build without link-time optimization
+# across crates, which took two thirds of a 12-minute rebuild after a one-line change, and with incremental builds.
+# Dependencies are still fully optimized. Ship releases from `release`.
+[profile.deploy]
+inherits = "release"
+lto = false
+incremental = true
+
 # Debug builds still optimize dependencies: image decoding, PNG encoding, zip inflate and hashing are 10-50x slower
 # without it, which makes ingest crawl. Hoard's own code stays quick to build and debuggable. Dependencies keep only
 # line tables (names and lines in backtraces, no variables or types), which is most of what a build writes to disk.

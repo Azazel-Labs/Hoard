@@ -1301,12 +1301,16 @@ Library and Account pages of Settings.
 - **Forgot your password?** On the server, `hoardd --reset-password <name>` prints a new one and signs that account out
   everywhere. In Docker: `docker compose exec hoard hoardd --reset-password <name>`.
 
-### Quicky access
+### Quick links
 
-Settings → Account → **Quicky** creates a copyable, single-use claim link. Choose its name, permissions, claim
-window (15 minutes by default), and inactivity limit (7 days by default). Creating the link allocates no access
-token. Opening it does not consume it: the recipient presses **Claim token**, then copies the token shown once.
-Pending links can be revoked; claimed tokens appear in the normal access-token list and can be revoked there.
+Settings → Account → **Access tokens** offers two ways to make a token, side by side: a **quick link** and a
+**long-lived token**. **Make a quick link** creates a copyable, single-use claim link in one click, with the defaults
+it states: what you can do or less (Can look by default), a claim window of 15 minutes and an inactivity limit of
+7 days. **Options** changes its name, permissions, claim window and inactivity limit. Creating the link allocates no
+access token. Opening it does not consume it: the recipient presses **Claim token**, then copies the token shown once,
+along with Hoard's MCP address, a Claude Code command that connects with the token, and the `hoard` CLI options.
+Links waiting to be claimed are listed above the tokens and can be revoked there; claimed tokens join the token list
+and can be revoked there too.
 
 For a script or assistant, take the code after `#` in the link and send JSON `{"code":"<code>"}` to
 `POST /api/auth/quicky/claim` at the same Hoard origin. No existing authentication is required: possession of the

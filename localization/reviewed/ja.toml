@@ -137,12 +137,16 @@ source = "Claude and other AI apps"
 translation = "Claude とその他の AI アプリ"
 
 [messages.account-ai-apps-hint]
-source = "Connect Claude (or any MCP app) and it can search and fetch assets for you, and describe and tag what Hoard hasn’t yet. It signs in to Hoard the first time; you allow it here in the browser."
-translation = "Claude（または任意の MCP アプリ）を接続すると、代わりにアセットを検索して取得したり、Hoard がまだ説明していないものに説明とタグを付けたりできます。最初に Hoard へのサインインがあり、ここでブラウザーから許可します。"
+source = "Add this address to Claude or any MCP app. The first time, you allow it here in the browser; then it can search, fetch, describe and tag assets as you."
+translation = "このアドレスを Claude または任意の MCP アプリに追加します。初回はここでブラウザーから許可し、その後はあなたとしてアセットを検索、取得し、説明とタグを付けられます。"
 
 [messages.account-app-signin]
 source = "The Hoard app signs you in by itself, so there’s no password. Make an access token below for the engine plugins and the hoard command."
 translation = "Hoard アプリが自動でサインインするので、パスワードはありません。エンジンのプラグインや hoard コマンド用のアクセストークンは下で作成できます。"
+
+[messages.account-bearer]
+source = "MCP clients and other programs send it in a header:"
+translation = "MCP クライアントやその他のプログラムは、次のヘッダーで送信します："
 
 [messages.account-change-password]
 source = "Change password"
@@ -171,6 +175,10 @@ translation = '{ " " }でサインインします。{ " " }'
 [messages.account-claude-code-4]
 source = '{ " " }describes a pack.'
 translation = '{ " " }でパックの説明を書きます。'
+
+[messages.account-claude-setup]
+source = "How to add it to Claude"
+translation = "Claude への追加方法"
 
 [messages.account-cli-1]
 source = 'For the CLI:{ " " }'
@@ -252,6 +260,14 @@ translation = "検索、プレビュー、ダウンロードはできますが�
 source = "How they sign in"
 translation = "サインイン方法"
 
+[messages.account-lasting]
+source = "Long-lived token"
+translation = "長期トークン"
+
+[messages.account-lasting-intro]
+source = "For the command line, scripts and the Unreal worker. Shown once, then it works until you revoke it."
+translation = "コマンドライン、スクリプト、Unreal ワーカー向け。一度だけ表示され、取り消すまで使えます。"
+
 [messages.account-live]
 source = "Using Hoard now"
 translation = "いま Hoard を使っているアプリ"
@@ -263,10 +279,6 @@ translation = "直近 10 分以内に Hoard に何かを求めたアプリです
 [messages.account-live-last]
 source = "last: { $what } · { $when } · requests: { $calls }"
 translation = "最後: { $what } · { $when } · リクエスト: { $calls }"
-
-[messages.account-live-none]
-source = "Nothing has asked Hoard for anything in the last 10 minutes."
-translation = "直近 10 分以内に Hoard に何かを求めたものはありません。"
 
 [messages.account-load-failed]
 source = "Couldn't load accounts: { $error }"
@@ -496,17 +508,9 @@ translation = "アクセストークン"
 source = "You see everyone’s tokens and connected apps; others see their own."
 translation = "あなたには全員のトークンと接続されたアプリが表示されます。ほかの人には自分のものだけが表示されます。"
 
-[messages.account-tokens-hint-1]
-source = 'For the{ " " }'
-translation = '{ "" }'
-
-[messages.account-tokens-hint-2]
-source = '{ " " }command line tool, scripts, MCP clients and the Unreal worker: they send it as{ " " }'
-translation = '{ " " }コマンドラインツール、スクリプト、MCP クライアント、Unreal ワーカー用です。次の形で送信されます:{ " " }'
-
-[messages.account-tokens-hint-3]
-source = ". A token can do what you choose, up to what you can, but never manage accounts or tokens. One that only looks is enough to search and download, and to sync a project."
-translation = "。トークンには、自分ができる範囲で好きな権限を与えられますが、アカウントやトークンの管理は決してできません。閲覧のみのトークンでも、検索、ダウンロード、プロジェクトの同期には十分です。"
+[messages.account-tokens-intro]
+source = "For what can’t sign in through the browser: scripts, the command line, MCP clients and the Unreal worker. Each can do what you choose, up to what you can, but never manage accounts or tokens."
+translation = "ブラウザーからサインインできないもの向け：スクリプト、コマンドライン、MCP クライアント、Unreal ワーカー。それぞれ、あなたにできる範囲で選んだことができますが、アカウントやトークンの管理はできません。"
 
 [messages.account-what-can-do]
 source = "What { $name } can do"
@@ -8636,24 +8640,24 @@ source = """
 { quicky-intro }
 
 # reference quicky-intro
-Share a single-use link. A token is created only when claimed and is removed after inactivity."""
+A single-use link to hand to an assistant or a teammate. Whoever claims it gets their own token, which goes away once it’s left unused."""
 translation = """
 { quicky-intro }
 
 # reference quicky-intro
-一度だけ使えるリンクを共有できます。引き換え時にのみトークンが作成され、未使用期間が続くと削除されます。"""
+アシスタントやチームメイトに渡す一度だけ使えるリンクです。引き換えた人が自分のトークンを受け取り、使われないままだと削除されます。"""
 
 [messages.news-quicky-access-title]
 source = """
 { quicky-title }
 
 # reference quicky-title
-Quicky"""
+Quick link"""
 translation = """
 { quicky-title }
 
 # reference quicky-title
-Quicky"""
+クイックリンク"""
 
 [messages.news-quiet-tags-body]
 source = "The sidebar leaves out a tag every result already has, like sfx while you look at sounds; one you picked stays. Above the grid, clips stacked on their file’s tile are counted apart from supporting files."
@@ -10259,16 +10263,16 @@ source = "Days without use"
 translation = "未使用期間（日）"
 
 [messages.quicky-expires]
-source = "Claim before { $at }"
-translation = "{ $at }までに引き換え"
+source = "Waiting to be claimed, until { $at }"
+translation = "引き換え待ち（{ $at }まで）"
 
 [messages.quicky-idle-note]
 source = "Removed after { $days } days without use."
 translation = "{ $days }日間使われないと削除されます。"
 
 [messages.quicky-intro]
-source = "Share a single-use link. A token is created only when claimed and is removed after inactivity."
-translation = "一度だけ使えるリンクを共有できます。引き換え時にのみトークンが作成され、未使用期間が続くと削除されます。"
+source = "A single-use link to hand to an assistant or a teammate. Whoever claims it gets their own token, which goes away once it’s left unused."
+translation = "アシスタントやチームメイトに渡す一度だけ使えるリンクです。引き換えた人が自分のトークンを受け取り、使われないままだと削除されます。"
 
 [messages.quicky-invalid]
 source = "This link has expired, was revoked, or has already been claimed."
@@ -10279,20 +10283,32 @@ source = "Use 1–1440 minutes to claim and 1–365 days of inactivity."
 translation = "引き換え期限は1～1440分、未使用期間は1～365日で指定してください。"
 
 [messages.quicky-link]
-source = "Quicky"
-translation = "Quicky"
+source = "The quick link"
+translation = "作成したクイックリンク"
+
+[messages.quicky-made]
+source = "{ $name }: send this link to whoever should have access. It works once, until { $at }."
+translation = "{ $name }：このリンクをアクセスを渡したい相手に送ってください。{ $at }まで、一度だけ使えます。"
 
 [messages.quicky-make]
-source = "Make quicky link"
-translation = "quickyリンクを作成"
+source = "Make a quick link"
+translation = "クイックリンクを作成"
 
 [messages.quicky-minutes]
 source = "Minutes to claim"
 translation = "引き換え期限（分）"
 
+[messages.quicky-options]
+source = "Options"
+translation = "オプション"
+
+[messages.quicky-summary]
+source = "{ $role } · claim within { $minutes } · removed after { $days } without use"
+translation = "{ $role } · { $minutes }以内に引き換え · { $days }使われないと削除"
+
 [messages.quicky-title]
-source = "Quicky"
-translation = "Quicky"
+source = "Quick link"
+translation = "クイックリンク"
 
 [messages.report-close]
 source = "Close"

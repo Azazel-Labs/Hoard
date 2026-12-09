@@ -137,12 +137,16 @@ source = "Claude and other AI apps"
 translation = "Claude και άλλες εφαρμογές AI"
 
 [messages.account-ai-apps-hint]
-source = "Connect Claude (or any MCP app) and it can search and fetch assets for you, and describe and tag what Hoard hasn’t yet. It signs in to Hoard the first time; you allow it here in the browser."
-translation = "Συνδέστε το Claude (ή οποιαδήποτε εφαρμογή MCP) και θα μπορεί να αναζητά και να φέρνει στοιχεία για εσάς, και να περιγράφει και να βάζει ετικέτες σε ό,τι δεν έχει κάνει ακόμη το Hoard. Συνδέεται στο Hoard την πρώτη φορά· εσείς το επιτρέπετε εδώ, στο πρόγραμμα περιήγησης."
+source = "Add this address to Claude or any MCP app. The first time, you allow it here in the browser; then it can search, fetch, describe and tag assets as you."
+translation = "Προσθέστε αυτή τη διεύθυνση στο Claude ή σε οποιαδήποτε εφαρμογή MCP. Την πρώτη φορά το επιτρέπετε εδώ, στο πρόγραμμα περιήγησης· μετά μπορεί να αναζητά, να φέρνει, να περιγράφει και να βάζει ετικέτες σε στοιχεία ως εσείς."
 
 [messages.account-app-signin]
 source = "The Hoard app signs you in by itself, so there’s no password. Make an access token below for the engine plugins and the hoard command."
 translation = "Η εφαρμογή Hoard σας συνδέει μόνη της, οπότε δεν υπάρχει κωδικός. Δημιουργήστε παρακάτω ένα διακριτικό πρόσβασης για τα πρόσθετα των μηχανών και την εντολή hoard."
+
+[messages.account-bearer]
+source = "MCP clients and other programs send it in a header:"
+translation = "Τα προγράμματα-πελάτες MCP και άλλα προγράμματα το στέλνουν σε μια κεφαλίδα:"
 
 [messages.account-change-password]
 source = "Change password"
@@ -171,6 +175,10 @@ translation = '{ " " }για σύνδεση.{ " " }'
 [messages.account-claude-code-4]
 source = '{ " " }describes a pack.'
 translation = '{ " " }περιγράφει ένα πακέτο.'
+
+[messages.account-claude-setup]
+source = "How to add it to Claude"
+translation = "Πώς να την προσθέσετε στο Claude"
 
 [messages.account-cli-1]
 source = 'For the CLI:{ " " }'
@@ -252,6 +260,14 @@ translation = "Μπορούν να αναζητούν, να κάνουν προ�
 source = "How they sign in"
 translation = "Πώς συνδέεται"
 
+[messages.account-lasting]
+source = "Long-lived token"
+translation = "Μακροχρόνιο διακριτικό"
+
+[messages.account-lasting-intro]
+source = "For the command line, scripts and the Unreal worker. Shown once, then it works until you revoke it."
+translation = "Για τη γραμμή εντολών, σενάρια και τον εργάτη του Unreal. Εμφανίζεται μία φορά και λειτουργεί μέχρι να το ανακαλέσετε."
+
 [messages.account-live]
 source = "Using Hoard now"
 translation = "Χρησιμοποιούν το Hoard τώρα"
@@ -263,10 +279,6 @@ translation = "Εφαρμογές που ζήτησαν κάτι από το Hoa
 [messages.account-live-last]
 source = "last: { $what } · { $when } · requests: { $calls }"
 translation = "τελευταίο: { $what } · { $when } · αιτήματα: { $calls }"
-
-[messages.account-live-none]
-source = "Nothing has asked Hoard for anything in the last 10 minutes."
-translation = "Τίποτα δεν ζήτησε κάτι από το Hoard τα τελευταία 10 λεπτά."
 
 [messages.account-load-failed]
 source = "Couldn't load accounts: { $error }"
@@ -496,17 +508,9 @@ translation = "Διακριτικά πρόσβασης"
 source = "You see everyone’s tokens and connected apps; others see their own."
 translation = "Βλέπετε τα διακριτικά και τις συνδεδεμένες εφαρμογές όλων· οι άλλοι βλέπουν μόνο τα δικά τους."
 
-[messages.account-tokens-hint-1]
-source = 'For the{ " " }'
-translation = 'Για το εργαλείο γραμμής εντολών{ " " }'
-
-[messages.account-tokens-hint-2]
-source = '{ " " }command line tool, scripts, MCP clients and the Unreal worker: they send it as{ " " }'
-translation = ', τα scripts, τους clients MCP και τον εργάτη Unreal: το στέλνουν ως{ " " }'
-
-[messages.account-tokens-hint-3]
-source = ". A token can do what you choose, up to what you can, but never manage accounts or tokens. One that only looks is enough to search and download, and to sync a project."
-translation = ". Ένα διακριτικό μπορεί να κάνει ό,τι επιλέξετε, έως όσα μπορείτε εσείς, αλλά ποτέ να διαχειρίζεται λογαριασμούς ή διακριτικά. Ένα που μόνο βλέπει αρκεί για αναζήτηση και λήψη, καθώς και για συγχρονισμό ενός έργου."
+[messages.account-tokens-intro]
+source = "For what can’t sign in through the browser: scripts, the command line, MCP clients and the Unreal worker. Each can do what you choose, up to what you can, but never manage accounts or tokens."
+translation = "Για ό,τι δεν μπορεί να συνδεθεί μέσω του προγράμματος περιήγησης: σενάρια, τη γραμμή εντολών, προγράμματα-πελάτες MCP και τον εργάτη του Unreal. Το καθένα κάνει ό,τι επιλέξετε, έως όσα μπορείτε εσείς, αλλά ποτέ δεν διαχειρίζεται λογαριασμούς ή διακριτικά."
 
 [messages.account-what-can-do]
 source = "What { $name } can do"
@@ -8874,24 +8878,24 @@ source = """
 { quicky-intro }
 
 # reference quicky-intro
-Share a single-use link. A token is created only when claimed and is removed after inactivity."""
+A single-use link to hand to an assistant or a teammate. Whoever claims it gets their own token, which goes away once it’s left unused."""
 translation = """
 { quicky-intro }
 
 # reference quicky-intro
-Μοιραστείτε έναν σύνδεσμο μίας χρήσης. Το διακριτικό δημιουργείται μόνο κατά την εξαργύρωση και αφαιρείται μετά από αδράνεια."""
+Ένας σύνδεσμος μίας χρήσης για έναν βοηθό ή έναν συνάδελφο. Όποιος τον εξαργυρώσει παίρνει δικό του διακριτικό, που διαγράφεται όταν μείνει αχρησιμοποίητο."""
 
 [messages.news-quicky-access-title]
 source = """
 { quicky-title }
 
 # reference quicky-title
-Quicky"""
+Quick link"""
 translation = """
 { quicky-title }
 
 # reference quicky-title
-Quicky"""
+Γρήγορος σύνδεσμος"""
 
 [messages.news-quiet-tags-body]
 source = "The sidebar leaves out a tag every result already has, like sfx while you look at sounds; one you picked stays. Above the grid, clips stacked on their file’s tile are counted apart from supporting files."
@@ -10564,16 +10568,16 @@ source = "Days without use"
 translation = "Ημέρες χωρίς χρήση"
 
 [messages.quicky-expires]
-source = "Claim before { $at }"
-translation = "Εξαργύρωση πριν από { $at }"
+source = "Waiting to be claimed, until { $at }"
+translation = "Αναμένει εξαργύρωση, έως { $at }"
 
 [messages.quicky-idle-note]
 source = "Removed after { $days } days without use."
 translation = "Αφαιρείται μετά από { $days } ημέρες χωρίς χρήση."
 
 [messages.quicky-intro]
-source = "Share a single-use link. A token is created only when claimed and is removed after inactivity."
-translation = "Μοιραστείτε έναν σύνδεσμο μίας χρήσης. Το διακριτικό δημιουργείται μόνο κατά την εξαργύρωση και αφαιρείται μετά από αδράνεια."
+source = "A single-use link to hand to an assistant or a teammate. Whoever claims it gets their own token, which goes away once it’s left unused."
+translation = "Ένας σύνδεσμος μίας χρήσης για έναν βοηθό ή έναν συνάδελφο. Όποιος τον εξαργυρώσει παίρνει δικό του διακριτικό, που διαγράφεται όταν μείνει αχρησιμοποίητο."
 
 [messages.quicky-invalid]
 source = "This link has expired, was revoked, or has already been claimed."
@@ -10584,20 +10588,32 @@ source = "Use 1–1440 minutes to claim and 1–365 days of inactivity."
 translation = "Χρησιμοποιήστε 1–1440 λεπτά για εξαργύρωση και 1–365 ημέρες αδράνειας."
 
 [messages.quicky-link]
-source = "Quicky"
-translation = "Quicky"
+source = "The quick link"
+translation = "Ο γρήγορος σύνδεσμος"
+
+[messages.quicky-made]
+source = "{ $name }: send this link to whoever should have access. It works once, until { $at }."
+translation = "{ $name }: στείλτε αυτόν τον σύνδεσμο σε όποιον πρέπει να έχει πρόσβαση. Λειτουργεί μία φορά, έως { $at }."
 
 [messages.quicky-make]
-source = "Make quicky link"
-translation = "Δημιουργία συνδέσμου quicky"
+source = "Make a quick link"
+translation = "Δημιουργία γρήγορου συνδέσμου"
 
 [messages.quicky-minutes]
 source = "Minutes to claim"
 translation = "Λεπτά για εξαργύρωση"
 
+[messages.quicky-options]
+source = "Options"
+translation = "Επιλογές"
+
+[messages.quicky-summary]
+source = "{ $role } · claim within { $minutes } · removed after { $days } without use"
+translation = "{ $role } · εξαργύρωση εντός { $minutes } · αφαιρείται μετά από { $days } χωρίς χρήση"
+
 [messages.quicky-title]
-source = "Quicky"
-translation = "Quicky"
+source = "Quick link"
+translation = "Γρήγορος σύνδεσμος"
 
 [messages.report-close]
 source = "Close"

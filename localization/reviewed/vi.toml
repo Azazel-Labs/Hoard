@@ -137,12 +137,16 @@ source = "Claude and other AI apps"
 translation = "Claude và các ứng dụng AI khác"
 
 [messages.account-ai-apps-hint]
-source = "Connect Claude (or any MCP app) and it can search and fetch assets for you, and describe and tag what Hoard hasn’t yet. It signs in to Hoard the first time; you allow it here in the browser."
-translation = "Kết nối Claude (hoặc bất kỳ ứng dụng MCP nào) và nó có thể tìm kiếm và lấy tài nguyên cho bạn, cũng như mô tả và gắn thẻ những gì Hoard chưa làm. Nó đăng nhập vào Hoard ở lần đầu tiên; bạn cho phép nó tại đây, trong trình duyệt."
+source = "Add this address to Claude or any MCP app. The first time, you allow it here in the browser; then it can search, fetch, describe and tag assets as you."
+translation = "Thêm địa chỉ này vào Claude hoặc bất kỳ ứng dụng MCP nào. Lần đầu, bạn cho phép tại đây, trong trình duyệt; sau đó nó có thể thay bạn tìm kiếm, lấy, mô tả và gắn thẻ tài nguyên."
 
 [messages.account-app-signin]
 source = "The Hoard app signs you in by itself, so there’s no password. Make an access token below for the engine plugins and the hoard command."
 translation = "Ứng dụng Hoard tự đăng nhập cho bạn nên không có mật khẩu. Hãy tạo mã truy cập bên dưới cho các plugin engine và lệnh hoard."
+
+[messages.account-bearer]
+source = "MCP clients and other programs send it in a header:"
+translation = "Ứng dụng khách MCP và các chương trình khác gửi nó trong một header:"
 
 [messages.account-change-password]
 source = "Change password"
@@ -171,6 +175,10 @@ translation = '{ " " }để đăng nhập.{ " " }'
 [messages.account-claude-code-4]
 source = '{ " " }describes a pack.'
 translation = '{ " " }mô tả một gói.'
+
+[messages.account-claude-setup]
+source = "How to add it to Claude"
+translation = "Cách thêm vào Claude"
 
 [messages.account-cli-1]
 source = 'For the CLI:{ " " }'
@@ -252,6 +260,14 @@ translation = "Họ có thể tìm kiếm, xem trước và tải xuống, nhưn
 source = "How they sign in"
 translation = "Cách họ đăng nhập"
 
+[messages.account-lasting]
+source = "Long-lived token"
+translation = "Token dài hạn"
+
+[messages.account-lasting-intro]
+source = "For the command line, scripts and the Unreal worker. Shown once, then it works until you revoke it."
+translation = "Dành cho dòng lệnh, tập lệnh và Unreal worker. Chỉ hiển thị một lần và hoạt động cho đến khi bạn thu hồi."
+
 [messages.account-live]
 source = "Using Hoard now"
 translation = "Đang dùng Hoard"
@@ -263,10 +279,6 @@ translation = "Các ứng dụng đã yêu cầu Hoard điều gì đó trong 10
 [messages.account-live-last]
 source = "last: { $what } · { $when } · requests: { $calls }"
 translation = "gần nhất: { $what } · { $when } · yêu cầu: { $calls }"
-
-[messages.account-live-none]
-source = "Nothing has asked Hoard for anything in the last 10 minutes."
-translation = "Không có gì yêu cầu Hoard điều gì trong 10 phút qua."
 
 [messages.account-load-failed]
 source = "Couldn't load accounts: { $error }"
@@ -496,17 +508,9 @@ translation = "Token truy cập"
 source = "You see everyone’s tokens and connected apps; others see their own."
 translation = "Bạn thấy token và ứng dụng đã kết nối của mọi người; người khác chỉ thấy của họ."
 
-[messages.account-tokens-hint-1]
-source = 'For the{ " " }'
-translation = 'Dành cho công cụ dòng lệnh{ " " }'
-
-[messages.account-tokens-hint-2]
-source = '{ " " }command line tool, scripts, MCP clients and the Unreal worker: they send it as{ " " }'
-translation = ', script, MCP client và Unreal worker: chúng gửi nó dưới dạng{ " " }'
-
-[messages.account-tokens-hint-3]
-source = ". A token can do what you choose, up to what you can, but never manage accounts or tokens. One that only looks is enough to search and download, and to sync a project."
-translation = ". Token có thể làm những gì bạn chọn, tối đa bằng quyền của bạn, nhưng không bao giờ quản lý tài khoản hay token. Một token chỉ được xem là đủ để tìm kiếm, tải xuống và đồng bộ một dự án."
+[messages.account-tokens-intro]
+source = "For what can’t sign in through the browser: scripts, the command line, MCP clients and the Unreal worker. Each can do what you choose, up to what you can, but never manage accounts or tokens."
+translation = "Dành cho những gì không thể đăng nhập qua trình duyệt: tập lệnh, dòng lệnh, ứng dụng khách MCP và Unreal worker. Mỗi token làm được những gì bạn chọn, trong phạm vi quyền của bạn, nhưng không bao giờ quản lý tài khoản hay token."
 
 [messages.account-what-can-do]
 source = "What { $name } can do"
@@ -8622,24 +8626,24 @@ source = """
 { quicky-intro }
 
 # reference quicky-intro
-Share a single-use link. A token is created only when claimed and is removed after inactivity."""
+A single-use link to hand to an assistant or a teammate. Whoever claims it gets their own token, which goes away once it’s left unused."""
 translation = """
 { quicky-intro }
 
 # reference quicky-intro
-Chia sẻ liên kết dùng một lần. Token chỉ được tạo khi nhận và bị xóa sau thời gian không hoạt động."""
+Một liên kết dùng một lần để đưa cho trợ lý hoặc đồng đội. Ai nhận nó sẽ có token riêng, token này biến mất khi không được dùng."""
 
 [messages.news-quicky-access-title]
 source = """
 { quicky-title }
 
 # reference quicky-title
-Quicky"""
+Quick link"""
 translation = """
 { quicky-title }
 
 # reference quicky-title
-Quicky"""
+Liên kết nhanh"""
 
 [messages.news-quiet-tags-body]
 source = "The sidebar leaves out a tag every result already has, like sfx while you look at sounds; one you picked stays. Above the grid, clips stacked on their file’s tile are counted apart from supporting files."
@@ -10245,16 +10249,16 @@ source = "Days without use"
 translation = "Số ngày không sử dụng"
 
 [messages.quicky-expires]
-source = "Claim before { $at }"
-translation = "Nhận trước { $at }"
+source = "Waiting to be claimed, until { $at }"
+translation = "Đang chờ nhận, đến { $at }"
 
 [messages.quicky-idle-note]
 source = "Removed after { $days } days without use."
 translation = "Bị xóa sau { $days } ngày không sử dụng."
 
 [messages.quicky-intro]
-source = "Share a single-use link. A token is created only when claimed and is removed after inactivity."
-translation = "Chia sẻ liên kết dùng một lần. Token chỉ được tạo khi nhận và bị xóa sau thời gian không hoạt động."
+source = "A single-use link to hand to an assistant or a teammate. Whoever claims it gets their own token, which goes away once it’s left unused."
+translation = "Một liên kết dùng một lần để đưa cho trợ lý hoặc đồng đội. Ai nhận nó sẽ có token riêng, token này biến mất khi không được dùng."
 
 [messages.quicky-invalid]
 source = "This link has expired, was revoked, or has already been claimed."
@@ -10265,20 +10269,32 @@ source = "Use 1–1440 minutes to claim and 1–365 days of inactivity."
 translation = "Dùng 1–1440 phút để nhận và 1–365 ngày không hoạt động."
 
 [messages.quicky-link]
-source = "Quicky"
-translation = "Quicky"
+source = "The quick link"
+translation = "Liên kết nhanh vừa tạo"
+
+[messages.quicky-made]
+source = "{ $name }: send this link to whoever should have access. It works once, until { $at }."
+translation = "{ $name }: gửi liên kết này cho người cần có quyền truy cập. Nó hoạt động một lần, đến { $at }."
 
 [messages.quicky-make]
-source = "Make quicky link"
-translation = "Tạo liên kết quicky"
+source = "Make a quick link"
+translation = "Tạo liên kết nhanh"
 
 [messages.quicky-minutes]
 source = "Minutes to claim"
 translation = "Số phút để nhận"
 
+[messages.quicky-options]
+source = "Options"
+translation = "Tùy chọn"
+
+[messages.quicky-summary]
+source = "{ $role } · claim within { $minutes } · removed after { $days } without use"
+translation = "{ $role } · nhận trong vòng { $minutes } · bị xóa sau { $days } không dùng"
+
 [messages.quicky-title]
-source = "Quicky"
-translation = "Quicky"
+source = "Quick link"
+translation = "Liên kết nhanh"
 
 [messages.report-close]
 source = "Close"

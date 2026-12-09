@@ -137,12 +137,16 @@ source = "Claude and other AI apps"
 translation = "Claude i altres aplicacions d'IA"
 
 [messages.account-ai-apps-hint]
-source = "Connect Claude (or any MCP app) and it can search and fetch assets for you, and describe and tag what Hoard hasn’t yet. It signs in to Hoard the first time; you allow it here in the browser."
-translation = "Connecteu Claude (o qualsevol aplicació MCP) i podrà cercar i obtenir recursos per vosaltres, i descriure i etiquetar el que Hoard encara no ha fet. Inicia la sessió a Hoard el primer cop; li doneu permís aquí, al navegador."
+source = "Add this address to Claude or any MCP app. The first time, you allow it here in the browser; then it can search, fetch, describe and tag assets as you."
+translation = "Afegiu aquesta adreça a Claude o a qualsevol aplicació MCP. El primer cop li doneu permís aquí, al navegador; després pot cercar, obtenir, descriure i etiquetar recursos com si fóssiu vosaltres."
 
 [messages.account-app-signin]
 source = "The Hoard app signs you in by itself, so there’s no password. Make an access token below for the engine plugins and the hoard command."
 translation = "L’aplicació Hoard inicia la sessió per vosaltres, així que no hi ha contrasenya. Creeu un testimoni d’accés a continuació per als connectors dels motors i l’ordre hoard."
+
+[messages.account-bearer]
+source = "MCP clients and other programs send it in a header:"
+translation = "Els clients MCP i altres programes l’envien en una capçalera:"
 
 [messages.account-change-password]
 source = "Change password"
@@ -171,6 +175,10 @@ translation = '{ " " }per iniciar la sessió.{ " " }'
 [messages.account-claude-code-4]
 source = '{ " " }describes a pack.'
 translation = '{ " " }descriu un paquet.'
+
+[messages.account-claude-setup]
+source = "How to add it to Claude"
+translation = "Com afegir-la a Claude"
 
 [messages.account-cli-1]
 source = 'For the CLI:{ " " }'
@@ -252,6 +260,14 @@ translation = "Poden cercar, previsualitzar i baixar, però no afegir, canviar n
 source = "How they sign in"
 translation = "Com inicia la sessió"
 
+[messages.account-lasting]
+source = "Long-lived token"
+translation = "Testimoni de llarga durada"
+
+[messages.account-lasting-intro]
+source = "For the command line, scripts and the Unreal worker. Shown once, then it works until you revoke it."
+translation = "Per a la línia d’ordres, scripts i el treballador d’Unreal. Es mostra un sol cop i funciona fins que el revoqueu."
+
 [messages.account-live]
 source = "Using Hoard now"
 translation = "Fan servir Hoard ara"
@@ -263,10 +279,6 @@ translation = "Aplicacions que han demanat alguna cosa a Hoard els darrers 10 mi
 [messages.account-live-last]
 source = "last: { $what } · { $when } · requests: { $calls }"
 translation = "darrer: { $what } · { $when } · peticions: { $calls }"
-
-[messages.account-live-none]
-source = "Nothing has asked Hoard for anything in the last 10 minutes."
-translation = "Res no ha demanat res a Hoard els darrers 10 minuts."
 
 [messages.account-load-failed]
 source = "Couldn't load accounts: { $error }"
@@ -496,17 +508,9 @@ translation = "Testimonis d'accés"
 source = "You see everyone’s tokens and connected apps; others see their own."
 translation = "Veieu els testimonis i les aplicacions connectades de tothom; els altres veuen els seus."
 
-[messages.account-tokens-hint-1]
-source = 'For the{ " " }'
-translation = """Per a l'eina de línia d'ordres{ " " }"""
-
-[messages.account-tokens-hint-2]
-source = '{ " " }command line tool, scripts, MCP clients and the Unreal worker: they send it as{ " " }'
-translation = """, els scripts, els clients MCP i el treballador d'Unreal: l'envien com a{ " " }"""
-
-[messages.account-tokens-hint-3]
-source = ". A token can do what you choose, up to what you can, but never manage accounts or tokens. One that only looks is enough to search and download, and to sync a project."
-translation = ". Un testimoni pot fer el que trieu, fins al que podeu fer vosaltres, però mai no pot gestionar comptes ni testimonis. N'hi ha prou amb un que només pugui veure per cercar i baixar, i per sincronitzar un projecte."
+[messages.account-tokens-intro]
+source = "For what can’t sign in through the browser: scripts, the command line, MCP clients and the Unreal worker. Each can do what you choose, up to what you can, but never manage accounts or tokens."
+translation = "Per al que no pot iniciar la sessió pel navegador: scripts, la línia d’ordres, clients MCP i el treballador d’Unreal. Cadascun pot fer el que trieu, fins al que podeu fer vosaltres, però mai gestionar comptes ni testimonis."
 
 [messages.account-what-can-do]
 source = "What { $name } can do"
@@ -8833,24 +8837,24 @@ source = """
 { quicky-intro }
 
 # reference quicky-intro
-Share a single-use link. A token is created only when claimed and is removed after inactivity."""
+A single-use link to hand to an assistant or a teammate. Whoever claims it gets their own token, which goes away once it’s left unused."""
 translation = """
 { quicky-intro }
 
 # reference quicky-intro
-Comparteix un enllaç d’un sol ús. El testimoni només es crea quan es reclama i s’elimina després d’un període d’inactivitat."""
+Un enllaç d’un sol ús per donar a un assistent o a un company. Qui el reclami obté el seu propi testimoni, que desapareix quan es deixa d’utilitzar."""
 
 [messages.news-quicky-access-title]
 source = """
 { quicky-title }
 
 # reference quicky-title
-Quicky"""
+Quick link"""
 translation = """
 { quicky-title }
 
 # reference quicky-title
-Quicky"""
+Enllaç ràpid"""
 
 [messages.news-quiet-tags-body]
 source = "The sidebar leaves out a tag every result already has, like sfx while you look at sounds; one you picked stays. Above the grid, clips stacked on their file’s tile are counted apart from supporting files."
@@ -10511,16 +10515,16 @@ source = "Days without use"
 translation = "Dies sense ús"
 
 [messages.quicky-expires]
-source = "Claim before { $at }"
-translation = "Reclama abans de { $at }"
+source = "Waiting to be claimed, until { $at }"
+translation = "Pendent de reclamar, fins a { $at }"
 
 [messages.quicky-idle-note]
 source = "Removed after { $days } days without use."
 translation = "S’elimina després de { $days } dies sense ús."
 
 [messages.quicky-intro]
-source = "Share a single-use link. A token is created only when claimed and is removed after inactivity."
-translation = "Comparteix un enllaç d’un sol ús. El testimoni només es crea quan es reclama i s’elimina després d’un període d’inactivitat."
+source = "A single-use link to hand to an assistant or a teammate. Whoever claims it gets their own token, which goes away once it’s left unused."
+translation = "Un enllaç d’un sol ús per donar a un assistent o a un company. Qui el reclami obté el seu propi testimoni, que desapareix quan es deixa d’utilitzar."
 
 [messages.quicky-invalid]
 source = "This link has expired, was revoked, or has already been claimed."
@@ -10531,20 +10535,32 @@ source = "Use 1–1440 minutes to claim and 1–365 days of inactivity."
 translation = "Fes servir 1–1440 minuts per reclamar i 1–365 dies d’inactivitat."
 
 [messages.quicky-link]
-source = "Quicky"
-translation = "Quicky"
+source = "The quick link"
+translation = "L’enllaç ràpid"
+
+[messages.quicky-made]
+source = "{ $name }: send this link to whoever should have access. It works once, until { $at }."
+translation = "{ $name }: envieu aquest enllaç a qui hagi de tenir accés. Funciona un sol cop, fins a { $at }."
 
 [messages.quicky-make]
-source = "Make quicky link"
-translation = "Crea un enllaç quicky"
+source = "Make a quick link"
+translation = "Crea un enllaç ràpid"
 
 [messages.quicky-minutes]
 source = "Minutes to claim"
 translation = "Minuts per reclamar"
 
+[messages.quicky-options]
+source = "Options"
+translation = "Opcions"
+
+[messages.quicky-summary]
+source = "{ $role } · claim within { $minutes } · removed after { $days } without use"
+translation = "{ $role } · reclameu-lo en { $minutes } · s’elimina després de { $days } sense ús"
+
 [messages.quicky-title]
-source = "Quicky"
-translation = "Quicky"
+source = "Quick link"
+translation = "Enllaç ràpid"
 
 [messages.report-close]
 source = "Close"

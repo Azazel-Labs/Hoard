@@ -137,12 +137,16 @@ source = "Claude and other AI apps"
 translation = "Claude 與其他 AI 應用程式"
 
 [messages.account-ai-apps-hint]
-source = "Connect Claude (or any MCP app) and it can search and fetch assets for you, and describe and tag what Hoard hasn’t yet. It signs in to Hoard the first time; you allow it here in the browser."
-translation = "連接 Claude（或任何 MCP 應用程式）後，它就能為你搜尋與取得素材，並為 Hoard 尚未處理的內容撰寫描述與加上標籤。它第一次會登入 Hoard，由你在這裡的瀏覽器中允許。"
+source = "Add this address to Claude or any MCP app. The first time, you allow it here in the browser; then it can search, fetch, describe and tag assets as you."
+translation = "將這個位址加入 Claude 或任何 MCP 應用程式。第一次使用時在這裡的瀏覽器中允許，之後它就能以你的身分搜尋、取得素材，並撰寫描述與加上標籤。"
 
 [messages.account-app-signin]
 source = "The Hoard app signs you in by itself, so there’s no password. Make an access token below for the engine plugins and the hoard command."
 translation = "Hoard 應用程式會自動為你登入，因此沒有密碼。可在下方為引擎外掛和 hoard 指令建立存取權杖。"
+
+[messages.account-bearer]
+source = "MCP clients and other programs send it in a header:"
+translation = "MCP 用戶端和其他程式會在標頭中傳送它："
 
 [messages.account-change-password]
 source = "Change password"
@@ -171,6 +175,10 @@ translation = '{ " " }登入。{ " " }'
 [messages.account-claude-code-4]
 source = '{ " " }describes a pack.'
 translation = '{ " " }會描述一個素材包。'
+
+[messages.account-claude-setup]
+source = "How to add it to Claude"
+translation = "如何加入 Claude"
 
 [messages.account-cli-1]
 source = 'For the CLI:{ " " }'
@@ -252,6 +260,14 @@ translation = "他們可以搜尋、預覽與下載，但無法新增、修改�
 source = "How they sign in"
 translation = "登入方式"
 
+[messages.account-lasting]
+source = "Long-lived token"
+translation = "長期權杖"
+
+[messages.account-lasting-intro]
+source = "For the command line, scripts and the Unreal worker. Shown once, then it works until you revoke it."
+translation = "用於命令列、指令碼和 Unreal 工作程式。只顯示一次，在你撤銷之前都有效。"
+
 [messages.account-live]
 source = "Using Hoard now"
 translation = "正在使用 Hoard"
@@ -263,10 +279,6 @@ translation = "最近 10 分鐘內向 Hoard 提出過請求的應用程式。清
 [messages.account-live-last]
 source = "last: { $what } · { $when } · requests: { $calls }"
 translation = "最近：{ $what } · { $when } · 請求數：{ $calls }"
-
-[messages.account-live-none]
-source = "Nothing has asked Hoard for anything in the last 10 minutes."
-translation = "最近 10 分鐘內沒有任何應用程式向 Hoard 提出請求。"
 
 [messages.account-load-failed]
 source = "Couldn't load accounts: { $error }"
@@ -496,17 +508,9 @@ translation = "存取權杖"
 source = "You see everyone’s tokens and connected apps; others see their own."
 translation = "你可以看到所有人的權杖與已連接的應用程式；其他人只能看到自己的。"
 
-[messages.account-tokens-hint-1]
-source = 'For the{ " " }'
-translation = '供{ " " }'
-
-[messages.account-tokens-hint-2]
-source = '{ " " }command line tool, scripts, MCP clients and the Unreal worker: they send it as{ " " }'
-translation = '{ " " }命令列工具、指令碼、MCP 用戶端與 Unreal 工作程序使用：它們會以{ " " }'
-
-[messages.account-tokens-hint-3]
-source = ". A token can do what you choose, up to what you can, but never manage accounts or tokens. One that only looks is enough to search and download, and to sync a project."
-translation = '{ " " }的形式傳送。權杖可以做你選擇的事，最多到你自己的權限，但絕不能管理帳號或權杖。只能檢視的權杖就足以搜尋、下載以及同步專案。'
+[messages.account-tokens-intro]
+source = "For what can’t sign in through the browser: scripts, the command line, MCP clients and the Unreal worker. Each can do what you choose, up to what you can, but never manage accounts or tokens."
+translation = "用於無法透過瀏覽器登入的情境：指令碼、命令列、MCP 用戶端和 Unreal 工作程式。每個權杖可以做你選擇的事，但不超過你自己的權限，也永遠不能管理帳號或權杖。"
 
 [messages.account-what-can-do]
 source = "What { $name } can do"
@@ -8628,24 +8632,24 @@ source = """
 { quicky-intro }
 
 # reference quicky-intro
-Share a single-use link. A token is created only when claimed and is removed after inactivity."""
+A single-use link to hand to an assistant or a teammate. Whoever claims it gets their own token, which goes away once it’s left unused."""
 translation = """
 { quicky-intro }
 
 # reference quicky-intro
-分享一次性連結。僅在領取時建立權杖，長期未使用後會自動刪除。"""
+可以交給助理或隊友的一次性連結。領取的人會得到自己的權杖，長期未使用後會自動刪除。"""
 
 [messages.news-quicky-access-title]
 source = """
 { quicky-title }
 
 # reference quicky-title
-Quicky"""
+Quick link"""
 translation = """
 { quicky-title }
 
 # reference quicky-title
-Quicky"""
+快速連結"""
 
 [messages.news-quiet-tags-body]
 source = "The sidebar leaves out a tag every result already has, like sfx while you look at sounds; one you picked stays. Above the grid, clips stacked on their file’s tile are counted apart from supporting files."
@@ -10251,16 +10255,16 @@ source = "Days without use"
 translation = "未使用天數"
 
 [messages.quicky-expires]
-source = "Claim before { $at }"
-translation = "請在{ $at }之前領取"
+source = "Waiting to be claimed, until { $at }"
+translation = "等待領取，截止{ $at }"
 
 [messages.quicky-idle-note]
 source = "Removed after { $days } days without use."
 translation = "連續{ $days }天未使用後刪除。"
 
 [messages.quicky-intro]
-source = "Share a single-use link. A token is created only when claimed and is removed after inactivity."
-translation = "分享一次性連結。僅在領取時建立權杖，長期未使用後會自動刪除。"
+source = "A single-use link to hand to an assistant or a teammate. Whoever claims it gets their own token, which goes away once it’s left unused."
+translation = "可以交給助理或隊友的一次性連結。領取的人會得到自己的權杖，長期未使用後會自動刪除。"
 
 [messages.quicky-invalid]
 source = "This link has expired, was revoked, or has already been claimed."
@@ -10271,20 +10275,32 @@ source = "Use 1–1440 minutes to claim and 1–365 days of inactivity."
 translation = "領取期限為1–1440分鐘，閒置期限為1–365天。"
 
 [messages.quicky-link]
-source = "Quicky"
-translation = "Quicky"
+source = "The quick link"
+translation = "產生的快速連結"
+
+[messages.quicky-made]
+source = "{ $name }: send this link to whoever should have access. It works once, until { $at }."
+translation = "{ $name }：把這個連結傳給需要存取權的人。它只能使用一次，有效期限至{ $at }。"
 
 [messages.quicky-make]
-source = "Make quicky link"
-translation = "建立quicky連結"
+source = "Make a quick link"
+translation = "建立快速連結"
 
 [messages.quicky-minutes]
 source = "Minutes to claim"
 translation = "領取期限（分鐘）"
 
+[messages.quicky-options]
+source = "Options"
+translation = "選項"
+
+[messages.quicky-summary]
+source = "{ $role } · claim within { $minutes } · removed after { $days } without use"
+translation = "{ $role } · { $minutes }內領取 · { $days }未使用即刪除"
+
 [messages.quicky-title]
-source = "Quicky"
-translation = "Quicky"
+source = "Quick link"
+translation = "快速連結"
 
 [messages.report-close]
 source = "Close"

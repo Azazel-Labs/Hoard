@@ -137,12 +137,16 @@ source = "Claude and other AI apps"
 translation = "Claude e altre app di IA"
 
 [messages.account-ai-apps-hint]
-source = "Connect Claude (or any MCP app) and it can search and fetch assets for you, and describe and tag what Hoard hasn’t yet. It signs in to Hoard the first time; you allow it here in the browser."
-translation = "Connetti Claude (o qualsiasi app MCP) e potrà cercare e recuperare asset per te, e descrivere e assegnare tag a ciò che Hoard non ha ancora fatto. La prima volta accede a Hoard; tu lo autorizzi qui nel browser."
+source = "Add this address to Claude or any MCP app. The first time, you allow it here in the browser; then it can search, fetch, describe and tag assets as you."
+translation = "Aggiungi questo indirizzo a Claude o a qualsiasi app MCP. La prima volta lo autorizzi qui nel browser; poi può cercare, recuperare, descrivere e assegnare tag agli asset come te."
 
 [messages.account-app-signin]
 source = "The Hoard app signs you in by itself, so there’s no password. Make an access token below for the engine plugins and the hoard command."
 translation = "L’app Hoard ti fa accedere da sola, quindi non c’è nessuna password. Crea qui sotto un token di accesso per i plugin dei motori e il comando hoard."
+
+[messages.account-bearer]
+source = "MCP clients and other programs send it in a header:"
+translation = "I client MCP e gli altri programmi lo inviano in un'intestazione:"
 
 [messages.account-change-password]
 source = "Change password"
@@ -171,6 +175,10 @@ translation = '{ " " }per accedere.{ " " }'
 [messages.account-claude-code-4]
 source = '{ " " }describes a pack.'
 translation = '{ " " }descrive un pacchetto.'
+
+[messages.account-claude-setup]
+source = "How to add it to Claude"
+translation = "Come aggiungerlo a Claude"
 
 [messages.account-cli-1]
 source = 'For the CLI:{ " " }'
@@ -252,6 +260,14 @@ translation = "Possono cercare, vedere in anteprima e scaricare, ma non aggiunge
 source = "How they sign in"
 translation = "Come accede"
 
+[messages.account-lasting]
+source = "Long-lived token"
+translation = "Token a lunga durata"
+
+[messages.account-lasting-intro]
+source = "For the command line, scripts and the Unreal worker. Shown once, then it works until you revoke it."
+translation = "Per la riga di comando, gli script e il worker Unreal. Viene mostrato una volta e funziona finché non lo revochi."
+
 [messages.account-live]
 source = "Using Hoard now"
 translation = "Stanno usando Hoard ora"
@@ -263,10 +279,6 @@ translation = "Le app che hanno chiesto qualcosa a Hoard negli ultimi 10 minuti.
 [messages.account-live-last]
 source = "last: { $what } · { $when } · requests: { $calls }"
 translation = "ultimo: { $what } · { $when } · richieste: { $calls }"
-
-[messages.account-live-none]
-source = "Nothing has asked Hoard for anything in the last 10 minutes."
-translation = "Niente ha chiesto nulla a Hoard negli ultimi 10 minuti."
 
 [messages.account-load-failed]
 source = "Couldn't load accounts: { $error }"
@@ -496,17 +508,9 @@ translation = "Token di accesso"
 source = "You see everyone’s tokens and connected apps; others see their own."
 translation = "Tu vedi i token e le app connesse di tutti; gli altri vedono i propri."
 
-[messages.account-tokens-hint-1]
-source = 'For the{ " " }'
-translation = 'Per lo strumento da riga di comando{ " " }'
-
-[messages.account-tokens-hint-2]
-source = '{ " " }command line tool, scripts, MCP clients and the Unreal worker: they send it as{ " " }'
-translation = ', gli script, i client MCP e il worker Unreal: lo inviano come{ " " }'
-
-[messages.account-tokens-hint-3]
-source = ". A token can do what you choose, up to what you can, but never manage accounts or tokens. One that only looks is enough to search and download, and to sync a project."
-translation = ". Un token può fare ciò che scegli, fino a ciò che puoi fare tu, ma mai gestire account o token. Uno che può solo vedere basta per cercare e scaricare, e per sincronizzare un progetto."
+[messages.account-tokens-intro]
+source = "For what can’t sign in through the browser: scripts, the command line, MCP clients and the Unreal worker. Each can do what you choose, up to what you can, but never manage accounts or tokens."
+translation = "Per ciò che non può accedere dal browser: script, riga di comando, client MCP e il worker Unreal. Ognuno può fare ciò che scegli, fino a ciò che puoi fare tu, ma mai gestire account o token."
 
 [messages.account-what-can-do]
 source = "What { $name } can do"
@@ -8840,24 +8844,24 @@ source = """
 { quicky-intro }
 
 # reference quicky-intro
-Share a single-use link. A token is created only when claimed and is removed after inactivity."""
+A single-use link to hand to an assistant or a teammate. Whoever claims it gets their own token, which goes away once it’s left unused."""
 translation = """
 { quicky-intro }
 
 # reference quicky-intro
-Condividi un link monouso. Il token viene creato solo al riscatto ed eliminato dopo un periodo di inattività."""
+Un link monouso da dare a un assistente o a un collega. Chi lo riscatta ottiene un proprio token, che scompare quando resta inutilizzato."""
 
 [messages.news-quicky-access-title]
 source = """
 { quicky-title }
 
 # reference quicky-title
-Quicky"""
+Quick link"""
 translation = """
 { quicky-title }
 
 # reference quicky-title
-Quicky"""
+Link rapido"""
 
 [messages.news-quiet-tags-body]
 source = "The sidebar leaves out a tag every result already has, like sfx while you look at sounds; one you picked stays. Above the grid, clips stacked on their file’s tile are counted apart from supporting files."
@@ -10518,16 +10522,16 @@ source = "Days without use"
 translation = "Giorni senza utilizzo"
 
 [messages.quicky-expires]
-source = "Claim before { $at }"
-translation = "Riscatta prima di { $at }"
+source = "Waiting to be claimed, until { $at }"
+translation = "In attesa di riscatto, fino a { $at }"
 
 [messages.quicky-idle-note]
 source = "Removed after { $days } days without use."
 translation = "Eliminato dopo { $days } giorni senza utilizzo."
 
 [messages.quicky-intro]
-source = "Share a single-use link. A token is created only when claimed and is removed after inactivity."
-translation = "Condividi un link monouso. Il token viene creato solo al riscatto ed eliminato dopo un periodo di inattività."
+source = "A single-use link to hand to an assistant or a teammate. Whoever claims it gets their own token, which goes away once it’s left unused."
+translation = "Un link monouso da dare a un assistente o a un collega. Chi lo riscatta ottiene un proprio token, che scompare quando resta inutilizzato."
 
 [messages.quicky-invalid]
 source = "This link has expired, was revoked, or has already been claimed."
@@ -10538,20 +10542,32 @@ source = "Use 1–1440 minutes to claim and 1–365 days of inactivity."
 translation = "Usa 1–1440 minuti per il riscatto e 1–365 giorni di inattività."
 
 [messages.quicky-link]
-source = "Quicky"
-translation = "Quicky"
+source = "The quick link"
+translation = "Il link rapido"
+
+[messages.quicky-made]
+source = "{ $name }: send this link to whoever should have access. It works once, until { $at }."
+translation = "{ $name }: invia questo link a chi deve avere accesso. Funziona una volta, fino a { $at }."
 
 [messages.quicky-make]
-source = "Make quicky link"
-translation = "Crea link quicky"
+source = "Make a quick link"
+translation = "Crea un link rapido"
 
 [messages.quicky-minutes]
 source = "Minutes to claim"
 translation = "Minuti per il riscatto"
 
+[messages.quicky-options]
+source = "Options"
+translation = "Opzioni"
+
+[messages.quicky-summary]
+source = "{ $role } · claim within { $minutes } · removed after { $days } without use"
+translation = "{ $role } · da riscattare entro { $minutes } · eliminato dopo { $days } senza uso"
+
 [messages.quicky-title]
-source = "Quicky"
-translation = "Quicky"
+source = "Quick link"
+translation = "Link rapido"
 
 [messages.report-close]
 source = "Close"

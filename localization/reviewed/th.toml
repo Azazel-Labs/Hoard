@@ -137,12 +137,16 @@ source = "Claude and other AI apps"
 translation = "Claude และแอป AI อื่น ๆ"
 
 [messages.account-ai-apps-hint]
-source = "Connect Claude (or any MCP app) and it can search and fetch assets for you, and describe and tag what Hoard hasn’t yet. It signs in to Hoard the first time; you allow it here in the browser."
-translation = "เชื่อมต่อ Claude (หรือแอป MCP ใดก็ได้) แล้วแอปจะค้นหาและดึงแอสเซ็ตให้คุณ รวมถึงอธิบายและติดแท็กสิ่งที่ Hoard ยังไม่ได้ทำ แอปจะลงชื่อเข้าใช้ Hoard ในครั้งแรก โดยคุณอนุญาตที่นี่ในเบราว์เซอร์"
+source = "Add this address to Claude or any MCP app. The first time, you allow it here in the browser; then it can search, fetch, describe and tag assets as you."
+translation = "เพิ่มที่อยู่นี้ใน Claude หรือแอป MCP ใดก็ได้ ครั้งแรกคุณอนุญาตที่นี่ในเบราว์เซอร์ จากนั้นแอปจะค้นหา ดึง อธิบาย และติดแท็กแอสเซ็ตในนามของคุณได้"
 
 [messages.account-app-signin]
 source = "The Hoard app signs you in by itself, so there’s no password. Make an access token below for the engine plugins and the hoard command."
 translation = "แอป Hoard ลงชื่อเข้าใช้ให้คุณเอง จึงไม่มีรหัสผ่าน สร้างโทเค็นการเข้าถึงด้านล่างสำหรับปลั๊กอินของเอนจินและคำสั่ง hoard"
+
+[messages.account-bearer]
+source = "MCP clients and other programs send it in a header:"
+translation = "ไคลเอนต์ MCP และโปรแกรมอื่นจะส่งโทเค็นในส่วนหัว:"
 
 [messages.account-change-password]
 source = "Change password"
@@ -171,6 +175,10 @@ translation = '{ " " }เพื่อลงชื่อเข้าใช้{ " 
 [messages.account-claude-code-4]
 source = '{ " " }describes a pack.'
 translation = '{ " " }จะอธิบายแพ็ก'
+
+[messages.account-claude-setup]
+source = "How to add it to Claude"
+translation = "วิธีเพิ่มใน Claude"
 
 [messages.account-cli-1]
 source = 'For the CLI:{ " " }'
@@ -252,6 +260,14 @@ translation = "ผู้เยี่ยมชมค้นหา ดูตัว�
 source = "How they sign in"
 translation = "วิธีลงชื่อเข้าใช้"
 
+[messages.account-lasting]
+source = "Long-lived token"
+translation = "โทเค็นระยะยาว"
+
+[messages.account-lasting-intro]
+source = "For the command line, scripts and the Unreal worker. Shown once, then it works until you revoke it."
+translation = "สำหรับบรรทัดคำสั่ง สคริปต์ และ Unreal worker แสดงเพียงครั้งเดียว และใช้ได้จนกว่าคุณจะเพิกถอน"
+
 [messages.account-live]
 source = "Using Hoard now"
 translation = "กำลังใช้ Hoard อยู่"
@@ -263,10 +279,6 @@ translation = "แอปที่ขอบางอย่างจาก Hoard �
 [messages.account-live-last]
 source = "last: { $what } · { $when } · requests: { $calls }"
 translation = "ล่าสุด: { $what } · { $when } · คำขอ: { $calls }"
-
-[messages.account-live-none]
-source = "Nothing has asked Hoard for anything in the last 10 minutes."
-translation = "ไม่มีอะไรขออะไรจาก Hoard ภายใน 10 นาทีที่ผ่านมา"
 
 [messages.account-load-failed]
 source = "Couldn't load accounts: { $error }"
@@ -496,17 +508,9 @@ translation = "โทเค็นการเข้าถึง"
 source = "You see everyone’s tokens and connected apps; others see their own."
 translation = "คุณเห็นโทเค็นและแอปที่เชื่อมต่อของทุกคน ส่วนคนอื่นเห็นเฉพาะของตัวเอง"
 
-[messages.account-tokens-hint-1]
-source = 'For the{ " " }'
-translation = 'สำหรับเครื่องมือบรรทัดคำสั่ง{ " " }'
-
-[messages.account-tokens-hint-2]
-source = '{ " " }command line tool, scripts, MCP clients and the Unreal worker: they send it as{ " " }'
-translation = '{ " " }สคริปต์ ไคลเอนต์ MCP และตัวทำงาน Unreal: ซึ่งส่งโทเค็นในรูปแบบ{ " " }'
-
-[messages.account-tokens-hint-3]
-source = ". A token can do what you choose, up to what you can, but never manage accounts or tokens. One that only looks is enough to search and download, and to sync a project."
-translation = '{ " " }โทเค็นทำได้ตามที่คุณเลือก ไม่เกินสิ่งที่คุณทำได้ แต่จัดการบัญชีหรือโทเค็นไม่ได้เลย โทเค็นที่ดูได้อย่างเดียวก็เพียงพอสำหรับการค้นหา ดาวน์โหลด และซิงก์โปรเจกต์'
+[messages.account-tokens-intro]
+source = "For what can’t sign in through the browser: scripts, the command line, MCP clients and the Unreal worker. Each can do what you choose, up to what you can, but never manage accounts or tokens."
+translation = "สำหรับสิ่งที่ลงชื่อเข้าใช้ผ่านเบราว์เซอร์ไม่ได้ เช่น สคริปต์ บรรทัดคำสั่ง ไคลเอนต์ MCP และ Unreal worker แต่ละรายการทำได้ตามที่คุณเลือก ไม่เกินสิ่งที่คุณทำได้ แต่จะจัดการบัญชีหรือโทเค็นไม่ได้"
 
 [messages.account-what-can-do]
 source = "What { $name } can do"
@@ -8625,24 +8629,24 @@ source = """
 { quicky-intro }
 
 # reference quicky-intro
-Share a single-use link. A token is created only when claimed and is removed after inactivity."""
+A single-use link to hand to an assistant or a teammate. Whoever claims it gets their own token, which goes away once it’s left unused."""
 translation = """
 { quicky-intro }
 
 # reference quicky-intro
-แชร์ลิงก์แบบใช้ครั้งเดียว โทเค็นจะถูกสร้างเมื่อรับสิทธิ์เท่านั้น และจะถูกลบเมื่อไม่มีการใช้งานตามกำหนด"""
+ลิงก์แบบใช้ครั้งเดียวสำหรับส่งให้ผู้ช่วยหรือเพื่อนร่วมทีม ผู้ที่รับสิทธิ์จะได้โทเค็นของตัวเอง ซึ่งจะหายไปเมื่อไม่มีการใช้งาน"""
 
 [messages.news-quicky-access-title]
 source = """
 { quicky-title }
 
 # reference quicky-title
-Quicky"""
+Quick link"""
 translation = """
 { quicky-title }
 
 # reference quicky-title
-Quicky"""
+ลิงก์ด่วน"""
 
 [messages.news-quiet-tags-body]
 source = "The sidebar leaves out a tag every result already has, like sfx while you look at sounds; one you picked stays. Above the grid, clips stacked on their file’s tile are counted apart from supporting files."
@@ -10248,16 +10252,16 @@ source = "Days without use"
 translation = "จำนวนวันที่ไม่ใช้งาน"
 
 [messages.quicky-expires]
-source = "Claim before { $at }"
-translation = "รับสิทธิ์ก่อน { $at }"
+source = "Waiting to be claimed, until { $at }"
+translation = "รอรับสิทธิ์ จนถึง { $at }"
 
 [messages.quicky-idle-note]
 source = "Removed after { $days } days without use."
 translation = "ลบหลังจากไม่ใช้งาน { $days } วัน"
 
 [messages.quicky-intro]
-source = "Share a single-use link. A token is created only when claimed and is removed after inactivity."
-translation = "แชร์ลิงก์แบบใช้ครั้งเดียว โทเค็นจะถูกสร้างเมื่อรับสิทธิ์เท่านั้น และจะถูกลบเมื่อไม่มีการใช้งานตามกำหนด"
+source = "A single-use link to hand to an assistant or a teammate. Whoever claims it gets their own token, which goes away once it’s left unused."
+translation = "ลิงก์แบบใช้ครั้งเดียวสำหรับส่งให้ผู้ช่วยหรือเพื่อนร่วมทีม ผู้ที่รับสิทธิ์จะได้โทเค็นของตัวเอง ซึ่งจะหายไปเมื่อไม่มีการใช้งาน"
 
 [messages.quicky-invalid]
 source = "This link has expired, was revoked, or has already been claimed."
@@ -10268,20 +10272,32 @@ source = "Use 1–1440 minutes to claim and 1–365 days of inactivity."
 translation = "กำหนดเวลารับสิทธิ์ 1–1440 นาที และระยะไม่ใช้งาน 1–365 วัน"
 
 [messages.quicky-link]
-source = "Quicky"
-translation = "Quicky"
+source = "The quick link"
+translation = "ลิงก์ด่วนที่สร้าง"
+
+[messages.quicky-made]
+source = "{ $name }: send this link to whoever should have access. It works once, until { $at }."
+translation = "{ $name }: ส่งลิงก์นี้ให้ผู้ที่ควรได้รับสิทธิ์ ใช้ได้ครั้งเดียว จนถึง { $at }"
 
 [messages.quicky-make]
-source = "Make quicky link"
-translation = "สร้างลิงก์ quicky"
+source = "Make a quick link"
+translation = "สร้างลิงก์ด่วน"
 
 [messages.quicky-minutes]
 source = "Minutes to claim"
 translation = "เวลารับสิทธิ์ (นาที)"
 
+[messages.quicky-options]
+source = "Options"
+translation = "ตัวเลือก"
+
+[messages.quicky-summary]
+source = "{ $role } · claim within { $minutes } · removed after { $days } without use"
+translation = "{ $role } · รับสิทธิ์ภายใน { $minutes } · ลบเมื่อไม่ได้ใช้ { $days }"
+
 [messages.quicky-title]
-source = "Quicky"
-translation = "Quicky"
+source = "Quick link"
+translation = "ลิงก์ด่วน"
 
 [messages.report-close]
 source = "Close"

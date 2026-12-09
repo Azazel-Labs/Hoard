@@ -137,12 +137,16 @@ source = "Claude and other AI apps"
 translation = "A Claude és más MI-alkalmazások"
 
 [messages.account-ai-apps-hint]
-source = "Connect Claude (or any MCP app) and it can search and fetch assets for you, and describe and tag what Hoard hasn’t yet. It signs in to Hoard the first time; you allow it here in the browser."
-translation = "Csatlakoztassa a Claude-ot (vagy bármely MCP-alkalmazást), és assetekre kereshet és letöltheti őket Ön helyett, valamint leírhatja és felcímkézheti, amit a Hoard még nem. Első alkalommal bejelentkezik a Hoardba; ezt itt, a böngészőben engedélyezi."
+source = "Add this address to Claude or any MCP app. The first time, you allow it here in the browser; then it can search, fetch, describe and tag assets as you."
+translation = "Adja hozzá ezt a címet a Claude-hoz vagy bármely MCP-alkalmazáshoz. Első alkalommal itt, a böngészőben engedélyezi; utána az Ön nevében kereshet, letölthet, leírhat és felcímkézhet asseteket."
 
 [messages.account-app-signin]
 source = "The Hoard app signs you in by itself, so there’s no password. Make an access token below for the engine plugins and the hoard command."
 translation = "A Hoard alkalmazás magától bejelentkeztet, ezért nincs jelszó. Alább hozz létre hozzáférési tokent a motorbővítményekhez és a hoard parancshoz."
+
+[messages.account-bearer]
+source = "MCP clients and other programs send it in a header:"
+translation = "Az MCP-kliensek és más programok egy fejlécben küldik:"
 
 [messages.account-change-password]
 source = "Change password"
@@ -171,6 +175,10 @@ translation = '{ " " }a bejelentkezéshez.{ " " }'
 [messages.account-claude-code-4]
 source = '{ " " }describes a pack.'
 translation = '{ " " }leír egy csomagot.'
+
+[messages.account-claude-setup]
+source = "How to add it to Claude"
+translation = "Hogyan adja hozzá a Claude-hoz"
 
 [messages.account-cli-1]
 source = 'For the CLI:{ " " }'
@@ -252,6 +260,14 @@ translation = "Kereshetnek, előnézetet nézhetnek és letölthetnek, de semmit
 source = "How they sign in"
 translation = "Bejelentkezés módja"
 
+[messages.account-lasting]
+source = "Long-lived token"
+translation = "Hosszú élettartamú token"
+
+[messages.account-lasting-intro]
+source = "For the command line, scripts and the Unreal worker. Shown once, then it works until you revoke it."
+translation = "A parancssorhoz, szkriptekhez és az Unreal workerhez. Egyszer jelenik meg, és addig működik, amíg vissza nem vonja."
+
 [messages.account-live]
 source = "Using Hoard now"
 translation = "Most használják a Hoardot"
@@ -263,10 +279,6 @@ translation = "Alkalmazások, amelyek az elmúlt 10 percben kértek valamit a Ho
 [messages.account-live-last]
 source = "last: { $what } · { $when } · requests: { $calls }"
 translation = "utoljára: { $what } · { $when } · kérések: { $calls }"
-
-[messages.account-live-none]
-source = "Nothing has asked Hoard for anything in the last 10 minutes."
-translation = "Az elmúlt 10 percben semmi nem kért semmit a Hoardtól."
 
 [messages.account-load-failed]
 source = "Couldn't load accounts: { $error }"
@@ -496,17 +508,9 @@ translation = "Hozzáférési tokenek"
 source = "You see everyone’s tokens and connected apps; others see their own."
 translation = "Ön mindenki tokenjeit és csatlakoztatott alkalmazásait látja; mások csak a sajátjukat."
 
-[messages.account-tokens-hint-1]
-source = 'For the{ " " }'
-translation = 'A{ " " }'
-
-[messages.account-tokens-hint-2]
-source = '{ " " }command line tool, scripts, MCP clients and the Unreal worker: they send it as{ " " }'
-translation = '{ " " }parancssori eszközhöz, szkriptekhez, MCP-kliensekhez és az Unreal workerhez: így küldik el:{ " " }'
-
-[messages.account-tokens-hint-3]
-source = ". A token can do what you choose, up to what you can, but never manage accounts or tokens. One that only looks is enough to search and download, and to sync a project."
-translation = ". Egy token azt teheti, amit kiválaszt, legfeljebb annyit, amennyit Ön, de fiókokat és tokeneket soha nem kezelhet. A csak megtekintő token elég a kereséshez, a letöltéshez és egy projekt szinkronizálásához."
+[messages.account-tokens-intro]
+source = "For what can’t sign in through the browser: scripts, the command line, MCP clients and the Unreal worker. Each can do what you choose, up to what you can, but never manage accounts or tokens."
+translation = "Ami nem tud a böngészőn át bejelentkezni: szkriptek, a parancssor, MCP-kliensek és az Unreal worker. Mindegyik azt teheti, amit választ, legfeljebb amit Ön, de fiókokat és tokeneket soha nem kezelhet."
 
 [messages.account-what-can-do]
 source = "What { $name } can do"
@@ -8694,24 +8698,24 @@ source = """
 { quicky-intro }
 
 # reference quicky-intro
-Share a single-use link. A token is created only when claimed and is removed after inactivity."""
+A single-use link to hand to an assistant or a teammate. Whoever claims it gets their own token, which goes away once it’s left unused."""
 translation = """
 { quicky-intro }
 
 # reference quicky-intro
-Ossz meg egyszer használható hivatkozást. A token csak beváltáskor jön létre, és tétlenség után törlődik."""
+Egyszer használható hivatkozás egy asszisztensnek vagy egy kollégának. Aki beváltja, saját tokent kap, amely eltűnik, ha nem használják."""
 
 [messages.news-quicky-access-title]
 source = """
 { quicky-title }
 
 # reference quicky-title
-Quicky"""
+Quick link"""
 translation = """
 { quicky-title }
 
 # reference quicky-title
-Quicky"""
+Gyors hivatkozás"""
 
 [messages.news-quiet-tags-body]
 source = "The sidebar leaves out a tag every result already has, like sfx while you look at sounds; one you picked stays. Above the grid, clips stacked on their file’s tile are counted apart from supporting files."
@@ -10336,16 +10340,16 @@ source = "Days without use"
 translation = "Használat nélküli napok"
 
 [messages.quicky-expires]
-source = "Claim before { $at }"
-translation = "Beváltás eddig: { $at }"
+source = "Waiting to be claimed, until { $at }"
+translation = "Beváltásra vár, eddig: { $at }"
 
 [messages.quicky-idle-note]
 source = "Removed after { $days } days without use."
 translation = "{ $days } nap használat nélkül törlődik."
 
 [messages.quicky-intro]
-source = "Share a single-use link. A token is created only when claimed and is removed after inactivity."
-translation = "Ossz meg egyszer használható hivatkozást. A token csak beváltáskor jön létre, és tétlenség után törlődik."
+source = "A single-use link to hand to an assistant or a teammate. Whoever claims it gets their own token, which goes away once it’s left unused."
+translation = "Egyszer használható hivatkozás egy asszisztensnek vagy egy kollégának. Aki beváltja, saját tokent kap, amely eltűnik, ha nem használják."
 
 [messages.quicky-invalid]
 source = "This link has expired, was revoked, or has already been claimed."
@@ -10356,20 +10360,32 @@ source = "Use 1–1440 minutes to claim and 1–365 days of inactivity."
 translation = "A beváltási idő 1–1440 perc, a tétlenségi idő 1–365 nap lehet."
 
 [messages.quicky-link]
-source = "Quicky"
-translation = "Quicky"
+source = "The quick link"
+translation = "A gyors hivatkozás"
+
+[messages.quicky-made]
+source = "{ $name }: send this link to whoever should have access. It works once, until { $at }."
+translation = "{ $name }: küldje el ezt a hivatkozást annak, akinek hozzáférést ad. Egyszer működik, eddig: { $at }."
 
 [messages.quicky-make]
-source = "Make quicky link"
-translation = "Quicky-hivatkozás készítése"
+source = "Make a quick link"
+translation = "Gyors hivatkozás készítése"
 
 [messages.quicky-minutes]
 source = "Minutes to claim"
 translation = "Beváltásra rendelkezésre álló percek"
 
+[messages.quicky-options]
+source = "Options"
+translation = "Beállítások"
+
+[messages.quicky-summary]
+source = "{ $role } · claim within { $minutes } · removed after { $days } without use"
+translation = "{ $role } · beváltás { $minutes } alatt · { $days } használat nélkül törlődik"
+
 [messages.quicky-title]
-source = "Quicky"
-translation = "Quicky"
+source = "Quick link"
+translation = "Gyors hivatkozás"
 
 [messages.report-close]
 source = "Close"

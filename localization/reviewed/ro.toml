@@ -137,12 +137,16 @@ source = "Claude and other AI apps"
 translation = "Claude și alte aplicații AI"
 
 [messages.account-ai-apps-hint]
-source = "Connect Claude (or any MCP app) and it can search and fetch assets for you, and describe and tag what Hoard hasn’t yet. It signs in to Hoard the first time; you allow it here in the browser."
-translation = "Conectați Claude (sau orice aplicație MCP) și va putea căuta și prelua resurse pentru dvs., precum și descrie și eticheta ce Hoard nu a făcut încă. Se conectează la Hoard prima dată; dvs. îi permiteți accesul aici, în browser."
+source = "Add this address to Claude or any MCP app. The first time, you allow it here in the browser; then it can search, fetch, describe and tag assets as you."
+translation = "Adăugați această adresă în Claude sau în orice aplicație MCP. Prima dată îi permiteți accesul aici, în browser; apoi poate căuta, prelua, descrie și eticheta resurse în numele dvs."
 
 [messages.account-app-signin]
 source = "The Hoard app signs you in by itself, so there’s no password. Make an access token below for the engine plugins and the hoard command."
 translation = "Aplicația Hoard te conectează singură, așa că nu există parolă. Creează mai jos un token de acces pentru pluginurile motoarelor și comanda hoard."
+
+[messages.account-bearer]
+source = "MCP clients and other programs send it in a header:"
+translation = "Clienții MCP și alte programe îl trimit într-un antet:"
 
 [messages.account-change-password]
 source = "Change password"
@@ -171,6 +175,10 @@ translation = '{ " " }pentru a vă conecta.{ " " }'
 [messages.account-claude-code-4]
 source = '{ " " }describes a pack.'
 translation = '{ " " }descrie un pachet.'
+
+[messages.account-claude-setup]
+source = "How to add it to Claude"
+translation = "Cum o adăugați în Claude"
 
 [messages.account-cli-1]
 source = 'For the CLI:{ " " }'
@@ -252,6 +260,14 @@ translation = "Pot căuta, previzualiza și descărca, dar nu pot adăuga, modif
 source = "How they sign in"
 translation = "Cum se conectează"
 
+[messages.account-lasting]
+source = "Long-lived token"
+translation = "Token de lungă durată"
+
+[messages.account-lasting-intro]
+source = "For the command line, scripts and the Unreal worker. Shown once, then it works until you revoke it."
+translation = "Pentru linia de comandă, scripturi și workerul Unreal. Se afișează o singură dată și funcționează până îl revocați."
+
 [messages.account-live]
 source = "Using Hoard now"
 translation = "Folosesc Hoard acum"
@@ -263,10 +279,6 @@ translation = "Aplicațiile care au cerut ceva de la Hoard în ultimele 10 minut
 [messages.account-live-last]
 source = "last: { $what } · { $when } · requests: { $calls }"
 translation = "ultima: { $what } · { $when } · cereri: { $calls }"
-
-[messages.account-live-none]
-source = "Nothing has asked Hoard for anything in the last 10 minutes."
-translation = "Nimic nu a cerut nimic de la Hoard în ultimele 10 minute."
 
 [messages.account-load-failed]
 source = "Couldn't load accounts: { $error }"
@@ -496,17 +508,9 @@ translation = "Tokenuri de acces"
 source = "You see everyone’s tokens and connected apps; others see their own."
 translation = "Vedeți tokenurile și aplicațiile conectate ale tuturor; ceilalți le văd doar pe ale lor."
 
-[messages.account-tokens-hint-1]
-source = 'For the{ " " }'
-translation = 'Pentru instrumentul de linie de comandă{ " " }'
-
-[messages.account-tokens-hint-2]
-source = '{ " " }command line tool, scripts, MCP clients and the Unreal worker: they send it as{ " " }'
-translation = ', scripturi, clienți MCP și workerul Unreal: îl trimit ca{ " " }'
-
-[messages.account-tokens-hint-3]
-source = ". A token can do what you choose, up to what you can, but never manage accounts or tokens. One that only looks is enough to search and download, and to sync a project."
-translation = ". Un token poate face ce alegeți, până la ce puteți face dvs., dar niciodată nu poate gestiona conturi sau tokenuri. Unul care doar vede este suficient pentru căutare și descărcare și pentru sincronizarea unui proiect."
+[messages.account-tokens-intro]
+source = "For what can’t sign in through the browser: scripts, the command line, MCP clients and the Unreal worker. Each can do what you choose, up to what you can, but never manage accounts or tokens."
+translation = "Pentru ce nu se poate conecta prin browser: scripturi, linia de comandă, clienți MCP și workerul Unreal. Fiecare poate face ce alegeți, până la ce puteți și dvs., dar niciodată nu gestionează conturi sau tokenuri."
 
 [messages.account-what-can-do]
 source = "What { $name } can do"
@@ -8965,24 +8969,24 @@ source = """
 { quicky-intro }
 
 # reference quicky-intro
-Share a single-use link. A token is created only when claimed and is removed after inactivity."""
+A single-use link to hand to an assistant or a teammate. Whoever claims it gets their own token, which goes away once it’s left unused."""
 translation = """
 { quicky-intro }
 
 # reference quicky-intro
-Distribuie un link de unică folosință. Tokenul este creat doar la revendicare și este eliminat după inactivitate."""
+Un link de unică folosință pentru un asistent sau un coleg. Cine îl revendică primește propriul token, care dispare când rămâne nefolosit."""
 
 [messages.news-quicky-access-title]
 source = """
 { quicky-title }
 
 # reference quicky-title
-Quicky"""
+Quick link"""
 translation = """
 { quicky-title }
 
 # reference quicky-title
-Quicky"""
+Link rapid"""
 
 [messages.news-quiet-tags-body]
 source = "The sidebar leaves out a tag every result already has, like sfx while you look at sounds; one you picked stays. Above the grid, clips stacked on their file’s tile are counted apart from supporting files."
@@ -10676,16 +10680,16 @@ source = "Days without use"
 translation = "Zile fără utilizare"
 
 [messages.quicky-expires]
-source = "Claim before { $at }"
-translation = "Revendică înainte de { $at }"
+source = "Waiting to be claimed, until { $at }"
+translation = "Așteaptă revendicarea, până la { $at }"
 
 [messages.quicky-idle-note]
 source = "Removed after { $days } days without use."
 translation = "Eliminat după { $days } zile fără utilizare."
 
 [messages.quicky-intro]
-source = "Share a single-use link. A token is created only when claimed and is removed after inactivity."
-translation = "Distribuie un link de unică folosință. Tokenul este creat doar la revendicare și este eliminat după inactivitate."
+source = "A single-use link to hand to an assistant or a teammate. Whoever claims it gets their own token, which goes away once it’s left unused."
+translation = "Un link de unică folosință pentru un asistent sau un coleg. Cine îl revendică primește propriul token, care dispare când rămâne nefolosit."
 
 [messages.quicky-invalid]
 source = "This link has expired, was revoked, or has already been claimed."
@@ -10696,20 +10700,32 @@ source = "Use 1–1440 minutes to claim and 1–365 days of inactivity."
 translation = "Folosește 1–1440 minute pentru revendicare și 1–365 zile de inactivitate."
 
 [messages.quicky-link]
-source = "Quicky"
-translation = "Quicky"
+source = "The quick link"
+translation = "Linkul rapid"
+
+[messages.quicky-made]
+source = "{ $name }: send this link to whoever should have access. It works once, until { $at }."
+translation = "{ $name }: trimiteți acest link celui care trebuie să aibă acces. Funcționează o singură dată, până la { $at }."
 
 [messages.quicky-make]
-source = "Make quicky link"
-translation = "Creează link quicky"
+source = "Make a quick link"
+translation = "Creează un link rapid"
 
 [messages.quicky-minutes]
 source = "Minutes to claim"
 translation = "Minute pentru revendicare"
 
+[messages.quicky-options]
+source = "Options"
+translation = "Opțiuni"
+
+[messages.quicky-summary]
+source = "{ $role } · claim within { $minutes } · removed after { $days } without use"
+translation = "{ $role } · revendicare în { $minutes } · eliminat după { $days } fără utilizare"
+
 [messages.quicky-title]
-source = "Quicky"
-translation = "Quicky"
+source = "Quick link"
+translation = "Link rapid"
 
 [messages.report-close]
 source = "Close"

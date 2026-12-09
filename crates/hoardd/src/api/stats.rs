@@ -43,14 +43,14 @@ fn sizes(c: &Connection) -> anyhow::Result<Sizes> {
 
 /// How many assets of each kind the library has, most first; the archive has its own counts. From those kept per pack
 /// (`pack_kinds`), less the few assets archived on their own: counting every asset took seconds, on each look at the
-/// stats.
+/// stats. (Those from their index: left to itself, SQLite went through every asset in kind order for them, a second.)
 fn kind_counts(c: &Connection) -> anyhow::Result<Vec<hoard_core::Facet>> {
     let mut stmt = c.prepare_cached(
         "SELECT kind, SUM(n) FROM (
              SELECT k.kind, k.assets AS n FROM pack_kinds k JOIN packs p ON p.id = k.pack_id
               WHERE p.archived_at IS NULL
              UNION ALL
-             SELECT a.kind, -COUNT(*) FROM assets a JOIN packs p ON p.id = a.pack_id
+             SELECT a.kind, -COUNT(*) FROM assets a INDEXED BY assets_archived JOIN packs p ON p.id = a.pack_id
               WHERE a.archived_at IS NOT NULL AND p.archived_at IS NULL GROUP BY a.kind)
           GROUP BY kind HAVING SUM(n) > 0 ORDER BY 2 DESC, 1",
     )?;
@@ -133,8 +133,9 @@ pub(super) async fn library_stats(State(state): State<AppState>) -> ApiResult<Js
 }
 
 /// Make the reports soon after the server starts, so the first visit needn't wait, then once an hour when the library
-/// has changed.
+/// has changed; and keep what searches keep up to date all along (see [`db::keep_searches_up`]).
 pub(crate) async fn keep_reports(state: AppState) {
+    tokio::spawn(db::keep_searches_up(std::sync::Arc::clone(&state)));
     tokio::time::sleep(Duration::from_secs(20)).await;
     loop {
         if SIZES.changed() {

@@ -522,3 +522,19 @@ pub(crate) fn test_library() -> Connection {
     migrate(&mut conn, dir.path(), MIGRATIONS).expect("schema");
     conn
 }
+
+/// Keep what searches keep of the library up to date as it's written to (see [`search::keep_up`]): at once, so the
+/// first search after the server starts needn't read the whole library, then every few seconds after a write.
+pub(crate) async fn keep_searches_up(state: crate::AppState) {
+    let mut seen = None;
+    loop {
+        let writes = library_writes();
+        if seen != Some(writes) {
+            match read(&state.pool, |c| keep_up(c)).await {
+                Ok(()) => seen = Some(writes),
+                Err(e) => tracing::debug!(error = %format!("{e:#}"), "could not bring searches up to date"),
+            }
+        }
+        tokio::time::sleep(Duration::from_secs(3)).await;
+    }
+}

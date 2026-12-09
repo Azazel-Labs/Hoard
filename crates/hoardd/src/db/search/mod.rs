@@ -982,17 +982,40 @@ pub(crate) fn tag_counts(conn: &Connection, prefix: &str, anywhere: bool, limit:
         .collect())
 }
 
+/// The assets in the archive: archived on their own, or in an archived pack. From the few archived ones and packs: left
+/// to itself, SQLite went through every asset in the library for them, most of a second.
+const ARCHIVED_IDS: &str = "SELECT id FROM assets INDEXED BY assets_archived WHERE archived_at IS NOT NULL
+     UNION ALL
+     SELECT a.id FROM packs p CROSS JOIN assets a ON a.pack_id = p.id
+      WHERE p.archived_at IS NOT NULL AND a.archived_at IS NULL";
+
+/// How many assets in the library (not the archive) have `tag`: along the tags' index, without counting the others.
+pub(crate) fn tag_count(conn: &Connection, tag: &str) -> Result<u64> {
+    let all: i64 =
+        conn.prepare_cached("SELECT COUNT(*) FROM asset_tags WHERE tag = ?1")?.query_row([tag], |r| r.get(0))?;
+    let archived: i64 = conn
+        .prepare_cached(&format!("SELECT COUNT(*) FROM asset_tags WHERE tag = ?1 AND asset_id IN ({ARCHIVED_IDS})"))?
+        .query_row([tag], |r| r.get(0))?;
+    Ok((all - archived).max(0) as u64)
+}
+
+/// Bring what searches keep of the library up to date with its writes ([`facts`] and the tags of every asset), so
+/// the next search needn't: while jobs write, a search after a quiet minute found the library too far changed to put
+/// right and read it all again, seconds before the first results.
+pub(crate) fn keep_up(conn: &Connection) -> Result<()> {
+    let tree = Tree::load(conn)?;
+    facts(conn)?;
+    tag_rows::tag_rows(conn, &tree)?;
+    Ok(())
+}
+
 /// Every tag on an asset in the library (not the archive) and how many have it, most used first. All are counted along
 /// the tags' index, without going to the assets, and the archive's taken off after: it holds far fewer.
 fn count_tags(conn: &Connection) -> Result<Vec<Facet>> {
     let mut counts: std::collections::HashMap<String, i64> = std::collections::HashMap::new();
     let all = "SELECT tag, COUNT(*) FROM asset_tags GROUP BY tag";
-    let archived = "SELECT tag, COUNT(*) FROM asset_tags WHERE asset_id IN (
-                      SELECT id FROM assets WHERE archived_at IS NOT NULL
-                      UNION ALL
-                      SELECT a.id FROM packs p JOIN assets a ON a.pack_id = p.id
-                       WHERE p.archived_at IS NOT NULL AND a.archived_at IS NULL)
-                    GROUP BY tag";
+    let archived = format!("SELECT tag, COUNT(*) FROM asset_tags WHERE asset_id IN ({ARCHIVED_IDS}) GROUP BY tag");
+    let archived = archived.as_str();
     for (sql, sign) in [(all, 1), (archived, -1)] {
         let mut stmt = conn.prepare_cached(sql)?;
         let mut rows = stmt.query([])?;

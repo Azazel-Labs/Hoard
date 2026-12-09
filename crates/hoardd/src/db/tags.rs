@@ -246,10 +246,9 @@ pub(crate) fn tag_info(conn: &Connection, tag: &str) -> Result<TagInfo> {
         }
         _ => None,
     };
-    // Every tag's count is kept worked out, so looking up a few is cheap.
-    let counts: std::collections::HashMap<String, u64> =
-        super::tag_counts(conn, "", false, u32::MAX)?.into_iter().map(|f| (f.value, f.count)).collect();
-    let count = counts.get(tag).copied().unwrap_or(0);
+    // Counted one by one along the tags' index: counting every tag, kept only until the next write, took a second
+    // and a half each time while jobs wrote.
+    let count = super::tag_count(conn, tag)?;
     let names = |sql: &str| -> Result<Vec<String>> {
         let mut stmt = conn.prepare(sql)?;
         Ok(stmt.query_map([tag], |r| r.get(0))?.collect::<rusqlite::Result<_>>()?)
@@ -258,8 +257,8 @@ pub(crate) fn tag_info(conn: &Connection, tag: &str) -> Result<TagInfo> {
     let parents = names("SELECT parent FROM tag_parents WHERE tag = ?1 ORDER BY parent")?;
     let mut children: Vec<hoard_core::Facet> = names("SELECT tag FROM tag_parents WHERE parent = ?1")?
         .into_iter()
-        .map(|value| hoard_core::Facet { count: counts.get(&value).copied().unwrap_or(0), value })
-        .collect();
+        .map(|value| Ok(hoard_core::Facet { count: super::tag_count(conn, &value)?, value }))
+        .collect::<Result<_>>()?;
     children.sort_by(|a, b| b.count.cmp(&a.count).then_with(|| a.value.cmp(&b.value)));
     Ok(TagInfo { tag: tag.to_owned(), count, description, image_id, aliases, merged_into, parents, children })
 }

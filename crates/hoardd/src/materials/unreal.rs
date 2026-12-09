@@ -70,6 +70,8 @@ struct Drawn {
     inputs: Option<Inputs>,
     /// Light comes through it, by its Subsurface Color.
     subsurface: bool,
+    /// Unreal's Unlit shading model: its color is its Emissive Color, and it has no shine.
+    unlit: bool,
     /// The numbers and colors instances set, by parameter name.
     scalars: HashMap<String, f32>,
     vectors: HashMap<String, [f32; 4]>,
@@ -88,6 +90,18 @@ struct Term {
 }
 
 impl Drawn {
+    /// An unlit material's inputs as a lit one's would be: Unreal draws its Emissive Color as it is, and greys out the rest
+    /// but opacity. Its color is that, not also a glow, and it doesn't shine.
+    fn unlit_inputs(&mut self) {
+        self.subsurface = false;
+        let Some(inputs) = self.inputs.as_mut() else { return };
+        let color = inputs.remove("EmissiveColor");
+        inputs.retain(|k, _| k == "Opacity" || k == "OpacityMask");
+        inputs.extend(color.map(|c| ("BaseColor".to_owned(), c)));
+        inputs.insert("Roughness".to_owned(), Expr::Value([1.0; 4]));
+        inputs.insert("Specular".to_owned(), Expr::Value([0.0; 4]));
+    }
+
     /// Work an input out. `texture` finds the texture an object path names. None when it's more than a [`Term`].
     fn term(&self, e: &Expr, texture: &dyn Fn(&str) -> Option<usize>) -> Option<Term> {
         let plain = |by| Some(Term { texture: None, by, channel: None, tiling: None });
@@ -422,7 +436,17 @@ impl Redirects {
 }
 
 /// How material `i` is drawn. An instance only has its own say on what it overrides.
-fn drawn(materials: &[Material], packages: &Packages, i: usize, depth: usize) -> Drawn {
+fn drawn(materials: &[Material], packages: &Packages, i: usize) -> Drawn {
+    let mut d = resolved(materials, packages, i, 0);
+    // Whether it's unlit can come from the instance, so its inputs are only read so once all is known.
+    if d.unlit {
+        d.unlit_inputs();
+    }
+    d
+}
+
+/// How material `i` is drawn, before an unlit one's inputs are read as such (see [`drawn`]).
+fn resolved(materials: &[Material], packages: &Packages, i: usize, depth: usize) -> Drawn {
     let Material { package, json, inputs, switches, .. } = &materials[i];
     let textures = |into: &mut HashMap<String, String>| {
         let own = json["textures"].as_object().into_iter().flatten();
@@ -431,6 +455,7 @@ fn drawn(materials: &[Material], packages: &Packages, i: usize, depth: usize) ->
     #[expect(clippy::cast_possible_truncation, reason = "a fraction")]
     let clip = |v: &Value| v.as_f64().map(|c| c as f32);
     let subsurface = |v: &Value| v == "MSM_Subsurface" || v == 2;
+    let unlit = |v: &Value| v == "MSM_Unlit" || v == 0;
     let Some(parent) = json["parent"].as_str() else {
         let mut d = Drawn {
             // An instance whose parent couldn't be read leaves it open; a material's default is opaque.
@@ -439,6 +464,7 @@ fn drawn(materials: &[Material], packages: &Packages, i: usize, depth: usize) ->
             two_sided: json["TwoSided"].as_bool().unwrap_or(false),
             inputs: inputs.clone(),
             subsurface: subsurface(&json["ShadingModel"]),
+            unlit: unlit(&json["ShadingModel"]),
             ..Drawn::default()
         };
         textures(&mut d.textures);
@@ -450,7 +476,7 @@ fn drawn(materials: &[Material], packages: &Packages, i: usize, depth: usize) ->
     let value = |k: &str| over.get(k).unwrap_or(&null);
     let above = packages.find(parent, package).filter(|p| *p != i && depth < MAX_PARENTS);
     let mut d = if let Some(p) = above {
-        drawn(materials, packages, p, depth + 1)
+        resolved(materials, packages, p, depth + 1)
     } else {
         // Its parent isn't in the pack, but an instance also keeps a copy of what it takes from it.
         Drawn {
@@ -472,6 +498,7 @@ fn drawn(materials: &[Material], packages: &Packages, i: usize, depth: usize) ->
     }
     if overrides("ShadingModel") {
         d.subsurface = subsurface(value("ShadingModel"));
+        d.unlit = unlit(value("ShadingModel"));
     }
     let set = |k: &str| json[k].as_object().into_iter().flatten();
     #[expect(clippy::cast_possible_truncation, reason = "Unreal's are single precision")]
@@ -492,7 +519,7 @@ fn users(materials: &[Material], textures: &Packages) -> HashMap<usize, Vec<Draw
     for is_parent in [false, true] {
         let mut found: HashMap<usize, Vec<Drawn>> = HashMap::new();
         for (i, m) in materials.iter().enumerate().filter(|(i, _)| parents.contains(i) == is_parent) {
-            let d = drawn(materials, &packages, i, 0);
+            let d = drawn(materials, &packages, i);
             let used: HashSet<usize> = d.textures.values().filter_map(|t| textures.find(t, &m.package)).collect();
             for t in used {
                 found.entry(t).or_default().push(d.clone());
@@ -591,7 +618,7 @@ fn wired(
         .enumerate()
         .filter(|(i, m)| !parents.contains(i) || worn.contains(&m.id))
         .map(|(i, m)| {
-            let d = drawn(materials, &by_package, i, 0);
+            let d = drawn(materials, &by_package, i);
             (m, d.maps(textures, &|path| packages.find(path, &m.package)))
         })
         // As for a set found by name: a color map alone is just a picture, unless it's what a model wears.
@@ -651,7 +678,7 @@ fn painted(
     let mut paths: HashSet<String> = found.iter().map(|f| f.path.to_lowercase()).collect();
     let dressed: HashSet<String> = wears.iter().map(|w| w.material.clone()).collect();
     for (i, m) in materials.iter().enumerate().filter(|(_, m)| worn.contains(&m.id) && !dressed.contains(&m.id)) {
-        let d = drawn(materials, &by_package, i, 0);
+        let d = drawn(materials, &by_package, i);
         let find = |path: &str| packages.find(path, &m.package);
         let Some((coat, look)) = d.coat(&find) else { continue };
         let path = set_path(&m.package);
@@ -717,7 +744,7 @@ fn wears(materials: &[Material], textures: &[Texture], packages: &Packages, foun
     let sets: HashMap<usize, &Found> = found.iter().rev().filter_map(|f| Some((color_of(f)?, f))).collect();
     let mut out = Vec::new();
     for (i, m) in materials.iter().enumerate() {
-        let d = drawn(materials, &by_package, i, 0);
+        let d = drawn(materials, &by_package, i);
         let find = |path: &str| packages.find(path, &m.package);
         let base = d.inputs.as_ref().map(|inputs| inputs.get("BaseColor").map(|e| d.term(e, &find)));
         let color = if let Some(Some(Some(term))) = base {
@@ -911,6 +938,52 @@ mod tests {
         // Without its parent, the copy is all there is.
         assert_eq!(mode(&[instance(json!({ "BlendMode": "BLEND_Masked" }), own.clone())]).as_deref(), Some("mask"));
         assert_eq!(mode(&[instance(json!({}), own)]), None);
+    }
+
+    /// Unlit, a material's color is its Emissive Color, which isn't also a glow, and what Unreal greys out goes: whether
+    /// the material is unlit or an instance makes it so.
+    #[test]
+    fn an_unlit_material_is_colored_by_its_emissive_color() {
+        let tex = |name: &str| Expr::Texture { name: None, path: format!("/Game/Pack/{name}.{name}"), tiling: None };
+        let inputs: Inputs = [
+            ("BaseColor", tex("T_Unused")),
+            ("EmissiveColor", tex("T_Toon")),
+            ("Metallic", Expr::Value([1.0; 4])),
+            ("OpacityMask", tex("T_Mask")),
+        ]
+        .map(|(k, e)| (k.to_owned(), e))
+        .into();
+        let parent = |model: &str| {
+            let mut m = base("M_Toon", "BLEND_Masked", "T_Toon");
+            m.json["ShadingModel"] = model.into();
+            m.inputs = Some(inputs.clone());
+            m
+        };
+        let instance = |over: Value| {
+            let json = json!({ "unreal_class": "MaterialInstanceConstant", "parent": "/Game/Pack/M_Toon.M_Toon",
+                "overrides": over });
+            material("MI_Toon", json)
+        };
+        let unlit: Inputs = [
+            ("BaseColor", tex("T_Toon")),
+            ("OpacityMask", tex("T_Mask")),
+            ("Roughness", Expr::Value([1.0; 4])),
+            ("Specular", Expr::Value([0.0; 4])),
+        ]
+        .map(|(k, e)| (k.to_owned(), e))
+        .into();
+        let inputs_of = |materials: &[Material], i| {
+            let packages = Packages::new(materials.iter().enumerate().map(|(i, m)| (i, m.package.as_str())));
+            drawn(materials, &packages, i).inputs
+        };
+        assert_eq!(inputs_of(&[parent("MSM_Unlit")], 0), Some(unlit.clone()));
+        assert_eq!(inputs_of(&[parent("MSM_DefaultLit")], 0), Some(inputs.clone()), "a lit one is as it was");
+        // An instance takes its parent's shading model, unless it overrides it.
+        assert_eq!(inputs_of(&[parent("MSM_Unlit"), instance(json!({}))], 1), Some(unlit.clone()));
+        let to_unlit = json!({ "bOverride_ShadingModel": true, "ShadingModel": "MSM_Unlit" });
+        assert_eq!(inputs_of(&[parent("MSM_DefaultLit"), instance(to_unlit)], 1), Some(unlit));
+        let to_lit = json!({ "bOverride_ShadingModel": true, "ShadingModel": "MSM_DefaultLit" });
+        assert_eq!(inputs_of(&[parent("MSM_Unlit"), instance(to_lit)], 1), Some(inputs.clone()));
     }
 
     /// A bark whose roughness map is doubled by an instance, and a leaf with light through it and no roughness map.

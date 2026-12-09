@@ -21,13 +21,16 @@ struct Sizes {
     conversion_cache_bytes: u64,
 }
 
-static SIZES: db::Kept<Sizes> = db::Kept::new("the library's sizes", "library-sizes", sizes, Duration::from_secs(10));
+/// Made again at most every two minutes: while a library is importing, every write changes it, and making it again
+/// after each look at the stats kept reading the whole library over and over.
+static SIZES: db::Kept<Sizes> = db::Kept::new("the library's sizes", "library-sizes", sizes, Duration::from_mins(2));
 
 fn sizes(c: &Connection) -> anyhow::Result<Sizes> {
     let one = |sql: &str| -> anyhow::Result<u64> { Ok(c.query_row(sql, [], |r| r.get::<_, i64>(0))? as u64) };
     Ok(Sizes {
         stored_bytes: one("SELECT COALESCE(SUM(size), 0) FROM blobs")?,
-        logical_bytes: one("SELECT COALESCE(SUM(b.size), 0) FROM assets a JOIN blobs b ON b.hash = a.blob_hash")?,
+        // Kept per pack and kind as assets come and go (`pack_kinds`): adding up every asset's file took seconds.
+        logical_bytes: one("SELECT COALESCE(SUM(bytes), 0) FROM pack_kinds")?,
         duplicate_assets: one(
             "SELECT COALESCE(SUM(n - 1), 0) FROM (SELECT COUNT(*) AS n FROM assets GROUP BY blob_hash HAVING n > 1)",
         )?,
@@ -36,6 +39,25 @@ fn sizes(c: &Connection) -> anyhow::Result<Sizes> {
                UNION SELECT blob_hash FROM derivatives WHERE kind IN ('views', 'preview', 'motion'))")?,
         conversion_cache_bytes: crate::formats::conversion_cache_bytes(c)?,
     })
+}
+
+/// How many assets of each kind the library has, most first; the archive has its own counts. From those kept per pack
+/// (`pack_kinds`), less the few assets archived on their own: counting every asset took seconds, on each look at the
+/// stats.
+fn kind_counts(c: &Connection) -> anyhow::Result<Vec<hoard_core::Facet>> {
+    let mut stmt = c.prepare_cached(
+        "SELECT kind, SUM(n) FROM (
+             SELECT k.kind, k.assets AS n FROM pack_kinds k JOIN packs p ON p.id = k.pack_id
+              WHERE p.archived_at IS NULL
+             UNION ALL
+             SELECT a.kind, -COUNT(*) FROM assets a JOIN packs p ON p.id = a.pack_id
+              WHERE a.archived_at IS NOT NULL AND p.archived_at IS NULL GROUP BY a.kind)
+          GROUP BY kind HAVING SUM(n) > 0 ORDER BY 2 DESC, 1",
+    )?;
+    let kinds = stmt
+        .query_map([], |r| Ok(hoard_core::Facet { value: r.get(0)?, count: r.get::<_, i64>(1)? as u64 }))?
+        .collect::<rusqlite::Result<Vec<_>>>()?;
+    Ok(kinds)
 }
 
 pub(super) async fn stats(State(state): State<AppState>) -> ApiResult<Json<Stats>> {
@@ -55,12 +77,7 @@ pub(super) async fn stats(State(state): State<AppState>) -> ApiResult<Json<Stats
     let s = db::read(&state.pool, move |c| {
         let one = |sql: &str| -> anyhow::Result<u64> { Ok(c.query_row(sql, [], |r| r.get::<_, i64>(0))? as u64) };
         // Counts are of the library; the archive has its own two.
-        let live = db::LIVE;
-        let mut stmt =
-            c.prepare(&format!("SELECT a.kind, COUNT(*) FROM assets a WHERE {live} GROUP BY a.kind ORDER BY 2 DESC"))?;
-        let kinds = stmt
-            .query_map([], |r| Ok(hoard_core::Facet { value: r.get(0)?, count: r.get::<_, i64>(1)? as u64 }))?
-            .collect::<rusqlite::Result<Vec<_>>>()?;
+        let kinds = kind_counts(c)?;
         Ok(Stats {
             assets: kinds.iter().map(|k| k.count).sum(),
             packs: one("SELECT COUNT(*) FROM packs WHERE archived_at IS NULL")?,
@@ -334,5 +351,44 @@ mod activity_tests {
         assert_eq!(editor_waiting(&c).unwrap().len(), 1);
         c.execute("UPDATE unreal_status SET status='failed'", []).unwrap();
         assert!(editor_waiting(&c).unwrap().is_empty());
+    }
+}
+
+#[cfg(test)]
+mod count_tests {
+    use super::*;
+
+    /// The counts kept per pack give what counting every live asset gives: archived packs and assets left out.
+    #[test]
+    fn kind_counts_match_counting_every_live_asset() {
+        let c = db::test_library();
+        c.execute_batch(
+            "INSERT INTO packs (id, name, status, created_at, archived_at) VALUES
+               ('p', 'P', 'ready', 'x', NULL), ('q', 'Q', 'ready', 'x', NULL), ('old', 'Old', 'ready', 'x', 'x');
+             INSERT INTO blobs (hash, size, created_at) VALUES ('h', 5, 'x'), ('i', 7, 'x');
+             INSERT INTO assets (id, pack_id, blob_hash, path, name, ext, kind, archived_at, created_at, updated_at) VALUES
+               ('a', 'p', 'h', 'a.png', 'a', 'png', 'texture', NULL, 'x', 'x'),
+               ('b', 'p', 'h', 'b.png', 'b', 'png', 'texture', 'x', 'x', 'x'),
+               ('c', 'q', 'i', 'c.fbx', 'c', 'fbx', 'model', NULL, 'x', 'x'),
+               ('d', 'q', 'i', 'd.wav', 'd', 'wav', 'audio', 'x', 'x', 'x'),
+               ('e', 'old', 'h', 'e.fbx', 'e', 'fbx', 'model', NULL, 'x', 'x');",
+        )
+        .unwrap();
+        let kept: Vec<(String, u64)> = kind_counts(&c).unwrap().into_iter().map(|k| (k.value, k.count)).collect();
+        let live = db::LIVE;
+        let counted: Vec<(String, u64)> = c
+            .prepare(&format!("SELECT a.kind, COUNT(*) FROM assets a WHERE {live} GROUP BY a.kind ORDER BY 2 DESC, 1"))
+            .unwrap()
+            .query_map([], |r| Ok((r.get(0)?, r.get::<_, i64>(1)? as u64)))
+            .unwrap()
+            .map(Result::unwrap)
+            .collect();
+        assert_eq!(kept, counted);
+        assert_eq!(kept, [("model".to_owned(), 1), ("texture".to_owned(), 1)]);
+        let sum = |sql: &str| c.query_row(sql, [], |r| r.get::<_, i64>(0)).unwrap();
+        assert_eq!(
+            sum("SELECT SUM(bytes) FROM pack_kinds"),
+            sum("SELECT SUM(b.size) FROM assets a JOIN blobs b ON b.hash = a.blob_hash"),
+        );
     }
 }

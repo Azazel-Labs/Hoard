@@ -10,7 +10,7 @@ use std::cell::{Cell, RefCell};
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
-use anyhow::Result;
+use anyhow::{Context, Result};
 use hoard_core::Facing;
 use polysmelt::assets::{Assets, Folder};
 use polysmelt::document::{Keep, Pose};
@@ -447,12 +447,16 @@ pub(crate) fn decoded_glb(path: &Path, ext: &str, root: &Path) -> Result<Vec<u8>
 }
 
 /// Each take of a model (each clip that isn't a pose) as a GLB of its own, with its name: the nodes and that one clip,
-/// as [`clip_glb`] keeps them all.
+/// as [`clip_glb`] keeps them all. The file is written out once, and each take copies only its clip's bytes out of it:
+/// a reader may keep every clip's keys in one buffer view, so a take that kept the views it reads carried the whole
+/// file, and a file of 197 takes came to 24 GB.
 pub(crate) fn take_glbs(path: &Path, ext: &str, root: &Path) -> Result<Vec<(String, Vec<u8>)>> {
     let pack = Pack { guess: false, ..Pack::new(root) };
     let mut doc = open(path, ext, &pack, Keep::ALL)?;
     doc.decode()?;
-    let whole = doc.json().clone();
+    let (whole, bin) = crate::formats::read_glb(&doc.to_glb()?)?;
+    drop(doc);
+    let Value::Object(whole) = whole else { anyhow::bail!("glTF JSON is not an object") };
     let rig =
         crate::animations::rig(&Value::Object(whole.clone())).ok_or_else(|| anyhow::anyhow!("it has no clips"))?;
     let mut out = Vec::new();
@@ -466,17 +470,91 @@ pub(crate) fn take_glbs(path: &Path, ext: &str, root: &Path) -> Result<Vec<(Stri
             *clips = vec![one];
         }
         strip_to_clips(&mut json)?;
-        *doc.json_mut() = json;
-        out.push((clip.name.clone(), crate::webglb::repack(&doc.to_glb()?)?));
+        let own = own_bytes(&mut json, &bin)?;
+        let glb = crate::webglb::write_glb(&Value::Object(json), &own)?;
+        out.push((clip.name.clone(), crate::webglb::repack(&glb)?));
     }
     Ok(out)
+}
+
+/// The bytes `json`'s accessors read, copied out of `bin` into a buffer of their own, a view for each accessor (or
+/// sparse part), which they're pointed at.
+fn own_bytes(json: &mut Map<String, Value>, bin: &[u8]) -> Result<Vec<u8>> {
+    let views = json.get("bufferViews").and_then(Value::as_array).cloned().unwrap_or_default();
+    let mut out: Vec<u8> = Vec::new();
+    let mut made: Vec<Value> = Vec::new();
+    let mut copy = |view: usize, start: u64, len: u64| -> Result<usize> {
+        let v = views.get(view).with_context(|| format!("no buffer view {view}"))?;
+        anyhow::ensure!(v.get("buffer").and_then(Value::as_u64).unwrap_or(0) == 0, "a buffer view is outside the GLB");
+        let at = usize::try_from(v.get("byteOffset").and_then(Value::as_u64).unwrap_or(0) + start)?;
+        let bytes = bin.get(at..at + usize::try_from(len)?).context("an accessor runs past the binary chunk")?;
+        out.resize(out.len().next_multiple_of(4), 0);
+        let mut own = serde_json::json!({ "buffer": 0, "byteOffset": out.len(), "byteLength": len });
+        if let Some(stride) = v.get("byteStride") {
+            own["byteStride"] = stride.clone();
+        }
+        out.extend_from_slice(bytes);
+        made.push(own);
+        Ok(made.len() - 1)
+    };
+    let view_of = |slot: Option<&Value>| slot.and_then(Value::as_u64).and_then(|i| usize::try_from(i).ok());
+    for accessor in json.get_mut("accessors").and_then(Value::as_array_mut).into_iter().flatten() {
+        if let Some(view) = view_of(accessor.get("bufferView")) {
+            let count = accessor.get("count").and_then(Value::as_u64).unwrap_or(0);
+            let size = element_size(accessor)?;
+            let stride = views.get(view).and_then(|v| v.get("byteStride")).and_then(Value::as_u64);
+            let len = match stride {
+                Some(stride) if count > 0 => (count - 1) * stride + size,
+                _ => count * size,
+            };
+            let start = accessor.get("byteOffset").and_then(Value::as_u64).unwrap_or(0);
+            accessor["bufferView"] = Value::from(copy(view, start, len)?);
+            if let Some(a) = accessor.as_object_mut() {
+                a.remove("byteOffset");
+            }
+        }
+        // A sparse part's view is copied whole, its own offset into it kept.
+        for part in ["indices", "values"] {
+            let pointer = format!("/sparse/{part}/bufferView");
+            if let Some(view) = view_of(accessor.pointer(&pointer)) {
+                let len = views.get(view).and_then(|v| v.get("byteLength")).and_then(Value::as_u64).unwrap_or(0);
+                let own = copy(view, 0, len)?;
+                if let Some(slot) = accessor.pointer_mut(&pointer) {
+                    *slot = Value::from(own);
+                }
+            }
+        }
+    }
+    json.insert("bufferViews".into(), Value::Array(made));
+    json.insert("buffers".into(), serde_json::json!([{ "byteLength": out.len() }]));
+    Ok(out)
+}
+
+/// The bytes one element of an accessor takes.
+fn element_size(accessor: &Value) -> Result<u64> {
+    let component = match accessor.get("componentType").and_then(Value::as_u64) {
+        Some(5120 | 5121) => 1,
+        Some(5122 | 5123) => 2,
+        Some(5125 | 5126) => 4,
+        other => anyhow::bail!("an accessor has an unknown component type {other:?}"),
+    };
+    let components = match accessor.get("type").and_then(Value::as_str) {
+        Some("SCALAR") => 1,
+        Some("VEC2") => 2,
+        Some("VEC3") => 3,
+        Some("VEC4" | "MAT2") => 4,
+        Some("MAT3") => 9,
+        Some("MAT4") => 16,
+        other => anyhow::bail!("an accessor has an unknown type {other:?}"),
+    };
+    Ok(component * components)
 }
 
 /// Extensions only a mesh, material or texture uses.
 const DRAWING_EXTENSIONS: &[&str] = &["KHR_materials_", "KHR_texture_", "EXT_texture_", "KHR_draco_", "EXT_mesh_"];
 
-/// Drop everything but the nodes and the clips: what draws (meshes, skins, materials, textures, images, cameras) and
-/// every accessor no clip reads, the rest renumbered.
+/// Drop everything but the nodes and the clips: what draws (meshes, skins, materials, textures, images, cameras),
+/// every accessor no clip reads and every buffer view no accessor left reads, the rest renumbered.
 fn strip_to_clips(json: &mut Map<String, Value>) -> Result<()> {
     anyhow::ensure!(json.get("animations").and_then(Value::as_array).is_some_and(|a| !a.is_empty()), "it has no clips");
     for k in ["meshes", "skins", "materials", "textures", "images", "samplers", "cameras"] {
@@ -507,7 +585,32 @@ fn strip_to_clips(json: &mut Map<String, Value>) -> Result<()> {
             }
         }
     }
+    // Only the buffer views those accessors read: the repacked GLB keeps every byte a view points at, so a take
+    // that kept them all carried the whole file's data, and a file of 197 takes came to 24 GB.
+    let views = json.remove("bufferViews").and_then(|v| if let Value::Array(v) = v { Some(v) } else { None });
+    let views = views.unwrap_or_default();
+    let mut moved_views = BTreeMap::new();
+    let mut kept_views = Vec::new();
+    let mut view_of = |slot: &mut Value| {
+        let Some(i) = slot.as_u64().and_then(|i| usize::try_from(i).ok()) else { return };
+        let to = *moved_views.entry(i).or_insert_with(|| {
+            kept_views.push(views.get(i).cloned().unwrap_or(Value::Null));
+            kept_views.len() - 1
+        });
+        *slot = Value::from(to);
+    };
+    for accessor in &mut kept {
+        if let Some(slot) = accessor.get_mut("bufferView") {
+            view_of(slot);
+        }
+        for part in ["indices", "values"] {
+            if let Some(slot) = accessor.pointer_mut(&format!("/sparse/{part}/bufferView")) {
+                view_of(slot);
+            }
+        }
+    }
     json.insert("accessors".into(), Value::Array(kept));
+    json.insert("bufferViews".into(), Value::Array(kept_views));
     for list in ["extensionsUsed", "extensionsRequired"] {
         if let Some(a) = json.get_mut(list).and_then(Value::as_array_mut) {
             a.retain(|n| !n.as_str().is_some_and(|n| DRAWING_EXTENSIONS.iter().any(|p| n.starts_with(p))));
@@ -751,6 +854,38 @@ mod tests {
         assert_eq!(json["accessors"].as_array().unwrap().len(), 2, "only what the clip reads");
         assert_eq!(json["animations"][0]["samplers"][0], serde_json::json!({ "input": 0, "output": 1 }));
         assert!(bin.len() < 48, "the triangle's bytes are gone: {}", bin.len());
+    }
+
+    /// A file of many takes keeps each one's keys in views of their own: a take keeps only its clip's views, or each
+    /// carries the whole file.
+    #[test]
+    fn a_take_keeps_only_the_buffer_views_its_clip_reads() {
+        let mut json = serde_json::json!({
+            "nodes": [{ "name": "Hips", "mesh": 0 }],
+            "meshes": [{ "primitives": [{ "attributes": { "POSITION": 0 } }] }],
+            "bufferViews": [
+                { "buffer": 0, "byteOffset": 0, "byteLength": 36 },
+                { "buffer": 0, "byteOffset": 36, "byteLength": 1000 },
+                { "buffer": 0, "byteOffset": 1036, "byteLength": 8 },
+                { "buffer": 0, "byteOffset": 1044, "byteLength": 32 },
+            ],
+            "accessors": [
+                { "bufferView": 0, "componentType": 5126, "count": 3, "type": "VEC3" },
+                { "bufferView": 2, "componentType": 5126, "count": 2, "type": "SCALAR" },
+                { "bufferView": 3, "componentType": 5126, "count": 2, "type": "VEC4",
+                  "sparse": { "count": 1, "indices": { "bufferView": 1, "componentType": 5125 },
+                              "values": { "bufferView": 3 } } },
+            ],
+            "animations": [{ "samplers": [{ "input": 1, "output": 2 }], "channels": [] }],
+        });
+        strip_to_clips(json.as_object_mut().unwrap()).unwrap();
+        let views: Vec<u64> =
+            json["bufferViews"].as_array().unwrap().iter().map(|v| v["byteOffset"].as_u64().unwrap()).collect();
+        assert_eq!(views, [1036, 1044, 36], "the mesh's view is gone, the rest renumbered in the order read");
+        assert_eq!(json["accessors"][0]["bufferView"], 0);
+        assert_eq!(json["accessors"][1]["bufferView"], 1);
+        assert_eq!(json["accessors"][1]["sparse"]["indices"]["bufferView"], 2);
+        assert_eq!(json["accessors"][1]["sparse"]["values"]["bufferView"], 1);
     }
 
     #[test]

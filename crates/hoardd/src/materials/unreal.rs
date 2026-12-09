@@ -373,6 +373,54 @@ impl Packages {
     }
 }
 
+/// The pack's redirectors, which Unreal leaves where an asset was before it was renamed or moved: each with what it
+/// points to.
+struct Redirects {
+    packages: Packages,
+    /// Each one's path in the pack, and the package it points to (`/Game/Pack/T_Leaf`).
+    to: Vec<(String, String)>,
+}
+
+impl Redirects {
+    fn new(to: Vec<(String, String)>) -> Self {
+        Self { packages: Packages::new(to.iter().enumerate().map(|(i, (path, _))| (i, path.as_str()))), to }
+    }
+
+    fn of_pack(conn: &Connection, pack_id: &str) -> Result<Self> {
+        let to = conn
+            .prepare(
+                "SELECT path, json_extract(meta, '$.ue_dependencies[0]') FROM assets
+                  WHERE pack_id = ?1 AND ext = 'uasset' AND json_extract(meta, '$.ue_class') = 'ObjectRedirector'
+                    AND json_extract(meta, '$.ue_dependencies[0]') IS NOT NULL ORDER BY path",
+            )?
+            .query_map([pack_id], |r| Ok((r.get(0)?, r.get(1)?)))?
+            .collect::<rusqlite::Result<_>>()?;
+        Ok(Self::new(to))
+    }
+
+    /// What `object` is called now, for a package `from`.
+    fn follow<'a>(&'a self, object: &'a str, from: &str) -> &'a str {
+        let mut object = object;
+        // A few steps at most, in case they go round in a circle.
+        for _ in 0..8 {
+            let Some(i) = self.packages.find(object, from) else { break };
+            object = &self.to[i].1;
+        }
+        object
+    }
+
+    /// Have `packages` answer to the names their packages had before too.
+    fn add_to(&self, packages: &mut Packages) {
+        for (path, to) in &self.to {
+            if let Some(i) = packages.find(self.follow(to, path), path) {
+                let old = key(path);
+                let name = old.rsplit('/').next().unwrap_or(&old).to_owned();
+                packages.0.entry(name).or_default().push((old, i));
+            }
+        }
+    }
+}
+
 /// How material `i` is drawn. An instance only has its own say on what it overrides.
 fn drawn(materials: &[Material], packages: &Packages, i: usize, depth: usize) -> Drawn {
     let Material { package, json, inputs, switches, .. } = &materials[i];
@@ -707,6 +755,7 @@ pub(super) fn add_looks(
         return Ok(Vec::new());
     }
     let functions = Functions::new(state, rt, conn, pack_id)?;
+    let redirects = Redirects::of_pack(conn, pack_id)?;
     let files: Vec<(String, String, String, Option<String>)> = conn
         .prepare(
             "SELECT a.id, o.path, a.blob_hash, o.material FROM asset_origin o JOIN assets a ON a.id = o.asset_id
@@ -728,19 +777,23 @@ pub(super) fn add_looks(
         match serde_json::from_slice(&bytes) {
             Ok(json) => {
                 // An instance has its switches there instead.
-                let json: Value = json;
+                let mut json: Value = json;
+                if let Some(parent) = json["parent"].as_str().map(|p| redirects.follow(p, &package).to_owned()) {
+                    json["parent"] = parent.into();
+                }
                 let base = json["unreal_class"] == "Material";
                 let read = inputs.as_deref();
                 let switches = read.filter(|_| !base).and_then(|s| serde_json::from_str(s).ok()).unwrap_or_default();
                 let inputs: Option<Inputs> = read.filter(|_| base).and_then(|i| serde_json::from_str(i).ok());
-                let find = |path: &str| functions.find(path, &package);
+                let find = |path: &str| functions.find(redirects.follow(path, &package), &package);
                 let inputs = inputs.map(|i| i.into_iter().map(|(k, e)| (k, expand(&e, &find))).collect());
                 materials.push(Material { id, package, json, inputs, switches });
             }
             Err(e) => tracing::debug!(file = %package, error = %e, "unreadable converted material"),
         }
     }
-    let packages = Packages::new(textures.iter().enumerate().filter_map(|(i, t)| Some((i, t.package.as_deref()?))));
+    let mut packages = Packages::new(textures.iter().enumerate().filter_map(|(i, t)| Some((i, t.package.as_deref()?))));
+    redirects.add_to(&mut packages);
     let more = wired(&materials, textures, &packages, found, &worn);
     let paths: HashSet<String> = found.iter().map(|f| f.path.to_lowercase()).collect();
     found.extend(more.into_iter().filter(|f| !paths.contains(&f.path.to_lowercase())));
@@ -1109,6 +1162,28 @@ mod tests {
         assert_eq!(p.find("/Game/Pack/T_Leaf.T_Leaf", "UE_5.6/Content/Pack/M_Leaf.uasset"), Some(1));
         assert_eq!(p.find("/Game/Pack/T_Leaf.T_Leaf", "UE_5.4/Content/Pack/M_Leaf.uasset"), Some(0));
         assert_eq!(p.find("/Game/Elsewhere/T_Leaf.T_Leaf", "UE_5.4/Content/Pack/M_Leaf.uasset"), None);
+    }
+
+    /// A renamed texture is found by its old name, through one redirector or several.
+    #[test]
+    fn finds_what_was_renamed() {
+        let mut p = Packages::new([(7, "UE_5.3/Content/Pack/T_Leaf.uasset")].into_iter());
+        let redirect =
+            |from: &str, to: &str| (format!("UE_5.3/Content/Pack/{from}.uasset"), format!("/Game/Pack/{to}"));
+        let redirects = Redirects::new(vec![
+            redirect("Leaf_Tex", "T_Leaf"),
+            redirect("Leaf", "Leaf_Tex"),
+            redirect("A", "B"),
+            redirect("B", "A"),
+        ]);
+        let from = "UE_5.3/Content/Pack/M_Leaf.uasset";
+        assert_eq!(redirects.follow("/Game/Pack/Leaf.Leaf", from), "/Game/Pack/T_Leaf");
+        assert_eq!(redirects.follow("/Game/Pack/M_Other.M_Other", from), "/Game/Pack/M_Other.M_Other");
+        redirects.add_to(&mut p);
+        for name in ["T_Leaf", "Leaf_Tex", "Leaf"] {
+            assert_eq!(p.find(&format!("/Game/Pack/{name}.{name}"), from), Some(7), "{name}");
+        }
+        assert_eq!(p.find("/Game/Pack/A.A", from), None, "a circle ends");
     }
 
     /// A parent that names itself, or two that name each other, end.

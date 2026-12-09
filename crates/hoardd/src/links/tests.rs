@@ -87,12 +87,14 @@ fn resolves_unreal_package_paths() {
             path: "Forest/Content/Forest/Meshes/SM_Rock.uasset".into(),
             kind: AssetKind::Model,
             origin: None,
+            redirect: None,
         },
         PackAsset {
             id: "b".into(),
             path: "Forest/Content/Forest/Textures/T_Rock_D.uasset".into(),
             kind: AssetKind::Texture,
             origin: None,
+            redirect: None,
         },
     ];
     let rel = hoard_unreal::content_relative("/Game/Forest/Textures/T_Rock_D").unwrap();
@@ -106,6 +108,16 @@ fn resolves_unreal_package_paths() {
     converted[1].origin = Some("Textures/T_Rock_D.uasset".into());
     assert_eq!(resolve_unreal(&converted, rel), Some(1));
     assert_eq!(resolve_unreal(&converted, "Forest/Textures/T_Missing"), None);
+    // Renamed since: what points to its old name finds it through the redirector there.
+    let redirector = PackAsset {
+        id: "c".into(),
+        path: "Forest/Content/Forest/Textures/Rock_Tex.uasset".into(),
+        kind: AssetKind::Data,
+        origin: None,
+        redirect: Some("/Game/Forest/Textures/T_Rock_D".into()),
+    };
+    converted.push(redirector);
+    assert_eq!(resolve_redirected(&converted, "Forest/Textures/Rock_Tex"), Some(1));
     assert!(is_package_path("/Game/Forest/Textures/T_Rock_D"));
     assert!(!is_package_path("/textures/rock.png"));
 }
@@ -113,14 +125,27 @@ fn resolves_unreal_package_paths() {
 #[test]
 fn resolves_by_name_fallback() {
     let assets = vec![
-        PackAsset { id: "a".into(), path: "Models/barrel.fbx".into(), kind: AssetKind::Model, origin: None },
+        PackAsset {
+            id: "a".into(),
+            path: "Models/barrel.fbx".into(),
+            kind: AssetKind::Model,
+            origin: None,
+            redirect: None,
+        },
         PackAsset {
             id: "b".into(),
             path: "Models/Textures/Barrel_Albedo.png".into(),
             kind: AssetKind::Texture,
             origin: None,
+            redirect: None,
         },
-        PackAsset { id: "c".into(), path: "Other/Barrel_Albedo.png".into(), kind: AssetKind::Texture, origin: None },
+        PackAsset {
+            id: "c".into(),
+            path: "Other/Barrel_Albedo.png".into(),
+            kind: AssetKind::Texture,
+            origin: None,
+            redirect: None,
+        },
     ];
     let idx = PathIndex::build(&assets);
     assert_eq!(idx.resolve(&assets, "Models/barrel.fbx", "C:\\Users\\art\\barrel_albedo.PNG"), Some(1));

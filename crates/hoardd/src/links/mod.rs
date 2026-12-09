@@ -105,6 +105,17 @@ fn resolve_unreal(assets: &[PackAsset], content_rel: &str) -> Option<usize> {
     None
 }
 
+/// The pack file for an Unreal package path, through any redirectors to what they point to.
+fn resolve_redirected(assets: &[PackAsset], content_rel: &str) -> Option<usize> {
+    let mut at = resolve_unreal(assets, content_rel)?;
+    // A few steps at most, in case they go round in a circle.
+    for _ in 0..8 {
+        let Some(to) = assets[at].redirect.as_deref().and_then(hoard_unreal::content_relative) else { break };
+        at = resolve_unreal(assets, to)?;
+    }
+    Some(at)
+}
+
 /// What a reference by id (an Unreal package import, a Unity GUID) means depends on what it points at.
 fn rel_for(kind: AssetKind) -> LinkRel {
     match kind {
@@ -142,6 +153,9 @@ struct PackAsset {
     kind: AssetKind,
     /// Path before conversion (`T_Rock.uasset` for what is now `T_Rock.png`).
     origin: Option<String>,
+    /// The package this one only points to (`/Game/Pack/T_Rock`): Unreal leaves a redirector where an asset was before
+    /// it was renamed or moved.
+    redirect: Option<String>,
 }
 
 /// Path lookups for one pack: exact, case-insensitive, by bare file name, and (for textures) by name without the
@@ -197,8 +211,10 @@ pub(crate) fn link_pack(conn: &Connection, pack_id: &str, refs: &HashMap<String,
     anyhow::ensure!(conn.is_autocommit(), "dependency matching must run outside a write transaction");
     let assets: Vec<PackAsset> = {
         let mut stmt = conn.prepare(
-            "SELECT a.id, a.path, a.kind, o.path FROM assets a LEFT JOIN asset_origin o ON o.asset_id = a.id
-             WHERE a.pack_id = ?1",
+            "SELECT a.id, a.path, a.kind, o.path,
+                    CASE WHEN a.ext = 'uasset' AND json_extract(a.meta, '$.ue_class') = 'ObjectRedirector'
+                         THEN json_extract(a.meta, '$.ue_dependencies[0]') END
+             FROM assets a LEFT JOIN asset_origin o ON o.asset_id = a.id WHERE a.pack_id = ?1",
         )?;
         stmt.query_map([pack_id], |r| {
             Ok(PackAsset {
@@ -206,6 +222,7 @@ pub(crate) fn link_pack(conn: &Connection, pack_id: &str, refs: &HashMap<String,
                 path: r.get(1)?,
                 kind: AssetKind::parse(&r.get::<_, String>(2)?).unwrap_or(AssetKind::Other),
                 origin: r.get(3)?,
+                redirect: r.get(4)?,
             })
         })?
         .collect::<rusqlite::Result<_>>()?
@@ -242,7 +259,7 @@ pub(crate) fn link_pack(conn: &Connection, pack_id: &str, refs: &HashMap<String,
                 continue;
             }
             if let Some(pkg) = hoard_unreal::content_relative(&r.target).filter(|_| is_package_path(&r.target)) {
-                if let Some(to) = resolve_unreal(&assets, pkg)
+                if let Some(to) = resolve_redirected(&assets, pkg)
                     && to != from
                 {
                     links.insert((from, to, rel_for(assets[to].kind)));

@@ -174,7 +174,7 @@ pub(crate) async fn run_job(state: &AppState) -> Result<()> {
             .prepare(&format!("SELECT hash FROM sounds s WHERE {ORPHAN_SQL}"))?
             .query_map([], |r| r.get(0))?
             .collect::<rusqlite::Result<Vec<String>>>()?;
-        c.execute(&format!("DELETE FROM sounds AS s WHERE {ORPHAN_SQL}"), [])?;
+        db::delete_leftovers(c, "sounds::forget_unused", ("sounds", "s", "hash"), ORPHAN_SQL, &gone)?;
         Ok(gone)
     })
     .await?;

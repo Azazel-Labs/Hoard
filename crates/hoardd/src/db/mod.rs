@@ -355,6 +355,26 @@ pub(crate) fn writes() -> u64 {
 /// Database work that takes this long gets a warning in the log naming it.
 const SLOW: Duration = locks::LIMIT;
 
+/// Deletes the rows of `table` (as `alias`) whose `key` is one of `keys`, while `still` holds for them, a few hundred
+/// to a write, each named `operation`. For leftovers found by a read first: one `DELETE ... WHERE NOT EXISTS` over a
+/// whole table held the write lock for as long as it took to look through it.
+pub(crate) fn delete_leftovers(
+    c: &Connection,
+    operation: &'static str,
+    (table, alias, key): (&str, &str, &str),
+    still: &str,
+    keys: &[String],
+) -> Result<()> {
+    const STEP: usize = 500;
+    let sql = format!("DELETE FROM {table} AS {alias} WHERE {key} IN (SELECT value FROM json_each(?1)) AND {still}");
+    for step in keys.chunks(STEP) {
+        let tx = transaction(c, operation)?;
+        tx.execute(&sql, [serde_json::to_string(step)?])?;
+        tx.commit()?;
+    }
+    Ok(())
+}
+
 /// Run blocking DB work off the async runtime, in the language of the request it's for.
 pub(crate) async fn call<T, F>(pool: &Pool, f: F) -> Result<T>
 where

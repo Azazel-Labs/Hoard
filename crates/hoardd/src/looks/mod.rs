@@ -326,8 +326,41 @@ const MISSING_SQL: &str =
     "NOT EXISTS (SELECT 1 FROM looks l WHERE l.thumb_hash = a.thumb_hash AND l.version = ?1 AND l.print IS NOT NULL)";
 const ORPHAN_SQL: &str = "NOT EXISTS (SELECT 1 FROM assets a WHERE a.thumb_hash = l.thumb_hash)";
 
-/// Queue a looks job when some thumbnail has no look yet (or one no longer belongs to any asset).
+/// The least time between looks at what background work is left (see [`schedule`]).
+const SCHEDULE_GAP: std::time::Duration = std::time::Duration::from_mins(1);
+
+/// Queue the looks, image search, sounds and sound search jobs when there's work for them. Asked after every job that
+/// can add thumbnails or sounds, but looked into at most once a minute: each look reads the whole library, and while
+/// importing a job ended every few seconds. One asked for sooner happens once the minute is up, however many were.
 pub(crate) async fn schedule(state: &AppState) {
+    use std::sync::Mutex;
+    use std::sync::atomic::{AtomicBool, Ordering};
+    use std::time::Instant;
+    static LAST: Mutex<Option<Instant>> = Mutex::new(None);
+    static LATER: AtomicBool = AtomicBool::new(false);
+    let wait = {
+        let mut last = LAST.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+        let wait = last.map_or(std::time::Duration::ZERO, |at| SCHEDULE_GAP.saturating_sub(at.elapsed()));
+        if wait.is_zero() {
+            *last = Some(Instant::now());
+        }
+        wait
+    };
+    if wait.is_zero() {
+        schedule_now(state).await;
+    } else if !LATER.swap(true, Ordering::Relaxed) {
+        let state = std::sync::Arc::clone(state);
+        tokio::spawn(async move {
+            tokio::time::sleep(wait).await;
+            *LAST.lock().unwrap_or_else(std::sync::PoisonError::into_inner) = Some(Instant::now());
+            LATER.store(false, Ordering::Relaxed);
+            schedule_now(&state).await;
+        });
+    }
+}
+
+/// Looks now at what background work is left, and queues what's needed.
+async fn schedule_now(state: &AppState) {
     let queued = db::call(&state.pool, |c| {
         let waiting: bool = c.query_row(
             "SELECT EXISTS (SELECT 1 FROM jobs WHERE kind = ?1 AND status = 'queued')",
@@ -372,7 +405,7 @@ pub(crate) async fn run_job(state: &AppState) -> Result<()> {
             .prepare(&format!("SELECT thumb_hash FROM looks l WHERE {ORPHAN_SQL}"))?
             .query_map([], |r| r.get(0))?
             .collect::<rusqlite::Result<Vec<String>>>()?;
-        c.execute(&format!("DELETE FROM looks AS l WHERE {ORPHAN_SQL}"), [])?;
+        db::delete_leftovers(c, "looks::forget_unused", ("looks", "l", "thumb_hash"), ORPHAN_SQL, &gone)?;
         Ok(gone)
     })
     .await?;

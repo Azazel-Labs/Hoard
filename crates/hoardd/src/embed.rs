@@ -571,7 +571,7 @@ impl Table {
                 .prepare(&format!("SELECT {} FROM {} e WHERE {}", self.key, self.name, self.orphan))?
                 .query_map([], |r| r.get(0))?
                 .collect::<rusqlite::Result<Vec<String>>>()?;
-            c.execute(&format!("DELETE FROM {} AS e WHERE {}", self.name, self.orphan), [])?;
+            db::delete_leftovers(c, "embed::forget_orphans", (self.name, "e", self.key), self.orphan, &gone)?;
             Ok(gone)
         })
         .await

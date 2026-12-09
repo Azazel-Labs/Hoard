@@ -191,6 +191,33 @@ mod tests {
         (dir, pool)
     }
 
+    /// Leftovers found by a read are deleted, but not one used again before the delete.
+    #[test]
+    fn leftovers_are_deleted_unless_used_again() {
+        let c = crate::db::test_library();
+        c.execute_batch(
+            "INSERT INTO packs (id, name, status, created_at) VALUES ('p', 'P', 'ready', 'x');
+             INSERT INTO blobs (hash, size, created_at) VALUES ('h', 1, 'x');
+             INSERT INTO looks (thumb_hash, version, palette, descriptor, phash) VALUES
+               ('gone', 1, x'', x'', 0), ('back', 1, x'', x'', 0), ('used', 1, x'', x'', 0);
+             INSERT INTO assets (id, pack_id, blob_hash, path, name, ext, kind, thumb_hash, created_at, updated_at) VALUES
+               ('a', 'p', 'h', 'a.png', 'a', 'png', 'texture', 'used', 'x', 'x'),
+               ('b', 'p', 'h', 'b.png', 'b', 'png', 'texture', 'back', 'x', 'x');",
+        )
+        .unwrap();
+        let unused = "NOT EXISTS (SELECT 1 FROM assets a WHERE a.thumb_hash = l.thumb_hash)";
+        let found = ["gone".to_owned(), "back".to_owned()];
+        crate::db::delete_leftovers(&c, "test", ("looks", "l", "thumb_hash"), unused, &found).unwrap();
+        let left: Vec<String> = c
+            .prepare("SELECT thumb_hash FROM looks ORDER BY 1")
+            .unwrap()
+            .query_map([], |r| r.get(0))
+            .unwrap()
+            .map(Result::unwrap)
+            .collect();
+        assert_eq!(left, ["back", "used"]);
+    }
+
     #[test]
     fn the_log_is_emptied_once_what_reads_it_is_done() {
         let (dir, pool) = library();

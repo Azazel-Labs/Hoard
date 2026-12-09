@@ -88,10 +88,8 @@ fn fill_counts(conn: &Connection, packs: &mut [Pack]) -> Result<()> {
         p.total_bytes += r.get::<_, i64>(3)? as u64;
         p.unreal_packages += r.get::<_, i64>(4)? as u64;
     }
-    // Through the conversions, not the pack's assets: a pack has far more of those.
-    let mut converted = conn.prepare_cached(
-        "SELECT a.pack_id, COUNT(*) FROM asset_origin o CROSS JOIN assets a ON a.id = o.asset_id GROUP BY a.pack_id",
-    )?;
+    // Kept by the conversions as they come and go (`pack_converted`): counting them took seconds.
+    let mut converted = conn.prepare_cached("SELECT pack_id, n FROM pack_converted")?;
     let mut jobs = conn.prepare_cached(
         "SELECT pack_id, COUNT(*) FROM jobs WHERE status IN ('queued', 'running') AND pack_id IS NOT NULL GROUP BY pack_id",
     )?;
@@ -643,5 +641,34 @@ mod tests {
             .collect::<rusqlite::Result<_>>()
             .unwrap();
         assert!(plan.iter().any(|p| p.contains("assets_pack_updated")), "{plan:?}");
+    }
+
+    /// A pack's count of converted assets follows conversions added and forgotten, assets deleted with theirs, and
+    /// assets moved to another pack, without counting them all again.
+    #[test]
+    fn a_packs_converted_count_is_kept_as_conversions_come_and_go() {
+        let c = crate::db::test_library();
+        c.execute_batch(
+            "INSERT INTO packs (id, name, status, created_at) VALUES ('p', 'P', 'ready', 'x'), ('q', 'Q', 'ready', 'x');
+             INSERT INTO blobs (hash, size, created_at) VALUES ('h', 1, 'x');
+             INSERT INTO assets (id, pack_id, blob_hash, path, name, ext, kind, created_at, updated_at) VALUES
+               ('a', 'p', 'h', 'a.fbx', 'a', 'fbx', 'model', 'x', 'x'),
+               ('b', 'p', 'h', 'b.fbx', 'b', 'fbx', 'model', 'x', 'x'),
+               ('c', 'p', 'h', 'c.fbx', 'c', 'fbx', 'model', 'x', 'x');
+             INSERT INTO asset_origin (asset_id, path, ext, method, converted_at) VALUES
+               ('a', 'a.uasset', 'uasset', 'native', 'x'), ('b', 'b.uasset', 'uasset', 'native', 'x'),
+               ('c', 'c.uasset', 'uasset', 'native', 'x');",
+        )
+        .unwrap();
+        let converted = |id: &str| get_pack(&c, id).unwrap().unwrap().unreal_converted;
+        assert_eq!((converted("p"), converted("q")), (3, 0));
+        c.execute("DELETE FROM assets WHERE id = 'a'", []).unwrap();
+        assert_eq!(converted("p"), 2, "deleted with its asset");
+        c.execute("DELETE FROM asset_origin WHERE asset_id = 'b'", []).unwrap();
+        assert_eq!(converted("p"), 1, "forgotten while the asset stays");
+        c.execute("UPDATE assets SET pack_id = 'q' WHERE id = 'c'", []).unwrap();
+        assert_eq!((converted("p"), converted("q")), (0, 1), "moved to another pack");
+        c.execute("DELETE FROM assets WHERE id = 'b'", []).unwrap();
+        assert_eq!(converted("p"), 0, "an asset without a conversion counts nothing off");
     }
 }

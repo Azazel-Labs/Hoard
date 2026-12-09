@@ -1588,4 +1588,28 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
     "UPDATE unreal_status SET status = 'needs_editor', reason = 'tried again, with a mesh that uses its skeleton',
             updated_at = strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
        WHERE status = 'failed' AND class = 'AnimSequence';",
+    // 135: how many of each pack's assets were converted (Unreal packages and conversion rules), kept as conversions
+    // come and go: every pack shown, even one looked up to see it exists, counted every conversion in the library,
+    // 23 seconds with 165,000 of them.
+    "CREATE TABLE pack_converted (pack_id TEXT PRIMARY KEY, n INTEGER NOT NULL) WITHOUT ROWID;
+     INSERT INTO pack_converted (pack_id, n)
+       SELECT a.pack_id, COUNT(*) FROM asset_origin o JOIN assets a ON a.id = o.asset_id GROUP BY a.pack_id;
+     CREATE TRIGGER pack_converted_added AFTER INSERT ON asset_origin BEGIN
+         INSERT INTO pack_converted (pack_id, n) SELECT pack_id, 1 FROM assets WHERE id = new.asset_id
+           ON CONFLICT (pack_id) DO UPDATE SET n = n + 1;
+     END;
+     -- Counted off here, while the asset is still there to say which pack: deleting it takes its conversion with it.
+     CREATE TRIGGER pack_converted_asset_gone BEFORE DELETE ON assets
+       WHEN EXISTS (SELECT 1 FROM asset_origin WHERE asset_id = old.id) BEGIN
+         UPDATE pack_converted SET n = n - 1 WHERE pack_id = old.pack_id;
+     END;
+     -- A conversion forgotten while its asset stays; one going with its asset was counted off above.
+     CREATE TRIGGER pack_converted_gone AFTER DELETE ON asset_origin BEGIN
+         UPDATE pack_converted SET n = n - 1 WHERE pack_id = (SELECT pack_id FROM assets WHERE id = old.asset_id);
+     END;
+     CREATE TRIGGER pack_converted_moved AFTER UPDATE OF pack_id ON assets
+       WHEN old.pack_id IS NOT new.pack_id AND EXISTS (SELECT 1 FROM asset_origin WHERE asset_id = new.id) BEGIN
+         UPDATE pack_converted SET n = n - 1 WHERE pack_id = old.pack_id;
+         INSERT INTO pack_converted (pack_id, n) VALUES (new.pack_id, 1) ON CONFLICT (pack_id) DO UPDATE SET n = n + 1;
+     END;",
 ];

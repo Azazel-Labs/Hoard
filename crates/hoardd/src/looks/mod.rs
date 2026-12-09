@@ -327,11 +327,12 @@ const MISSING_SQL: &str =
 const ORPHAN_SQL: &str = "NOT EXISTS (SELECT 1 FROM assets a WHERE a.thumb_hash = l.thumb_hash)";
 
 /// The least time between looks at what background work is left (see [`schedule`]).
-const SCHEDULE_GAP: std::time::Duration = std::time::Duration::from_mins(1);
+const SCHEDULE_GAP: std::time::Duration = std::time::Duration::from_secs(10);
 
 /// Queue the looks, image search, sounds and sound search jobs when there's work for them. Asked after every job that
-/// can add thumbnails or sounds, but looked into at most once a minute: each look reads the whole library, and while
-/// importing a job ended every few seconds. One asked for sooner happens once the minute is up, however many were.
+/// can add thumbnails or sounds, but looked into at most every ten seconds: each look reads the whole library, and
+/// while importing a job ended every few seconds. One asked for sooner happens once the gap is up, however many were.
+/// (A minute kept a pack added just after the server started waiting most of it for its colors.)
 pub(crate) async fn schedule(state: &AppState) {
     use std::sync::Mutex;
     use std::sync::atomic::{AtomicBool, Ordering};
@@ -359,8 +360,9 @@ pub(crate) async fn schedule(state: &AppState) {
     }
 }
 
-/// Looks now at what background work is left, and queues what's needed.
-async fn schedule_now(state: &AppState) {
+/// Looks now at what background work is left, and queues what's needed. At startup this, not [`schedule`]: a look
+/// that found nothing then would hold back the one wanted when the first pack comes in.
+pub(crate) async fn schedule_now(state: &AppState) {
     let queued = db::call(&state.pool, |c| {
         let waiting: bool = c.query_row(
             "SELECT EXISTS (SELECT 1 FROM jobs WHERE kind = ?1 AND status = 'queued')",

@@ -313,7 +313,7 @@ pub async fn run(cfg: Config) -> Result<()> {
     tokio::spawn(split_files_backfill(Arc::clone(&state)));
     put_old_files_right(&state);
     let st = Arc::clone(&state);
-    tokio::spawn(async move { looks::schedule(&st).await });
+    tokio::spawn(async move { looks::schedule_now(&st).await });
     {
         let st = Arc::clone(&state);
         tokio::spawn(async move {

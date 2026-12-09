@@ -90,7 +90,7 @@ struct Term {
 }
 
 impl Drawn {
-    /// An unlit material's inputs as a lit one's would be: Unreal draws its Emissive Color as it is, and greys out the rest
+    /// An unlit material's inputs as a lit one's would be: Unreal draws its Emissive Color as it is, and grays out the rest
     /// but opacity. Its color is that, not also a glow, and it doesn't shine.
     fn unlit_inputs(&mut self) {
         self.subsurface = false;
@@ -940,7 +940,7 @@ mod tests {
         assert_eq!(mode(&[instance(json!({}), own)]), None);
     }
 
-    /// Unlit, a material's color is its Emissive Color, which isn't also a glow, and what Unreal greys out goes: whether
+    /// Unlit, a material's color is its Emissive Color, which isn't also a glow, and what Unreal grays out goes: whether
     /// the material is unlit or an instance makes it so.
     #[test]
     fn an_unlit_material_is_colored_by_its_emissive_color() {

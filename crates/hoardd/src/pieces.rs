@@ -386,18 +386,8 @@ fn subset(
     views.extend(kept_images.iter().filter_map(|i| index(i, "bufferView")));
     let view_k = Kept::from(&views);
 
-    // The binary chunk again, with only the kept views' bytes.
-    let mut out_bin = Vec::new();
-    let mut kept_views = view_k.take(list(doc, "bufferViews"));
-    for v in &mut kept_views {
-        let start = index(v, "byteOffset").unwrap_or(0);
-        let len = index(v, "byteLength").context("a buffer view has no length")?;
-        let bytes = bin.get(start..start + len).context("a buffer view runs past the data")?;
-        out_bin.resize(out_bin.len().next_multiple_of(4), 0);
-        v["byteOffset"] = out_bin.len().into();
-        v["buffer"] = 0.into();
-        out_bin.extend_from_slice(bytes);
-    }
+    // The kept views still point into the whole file's data; `own_bytes` copies out only what the piece reads.
+    let kept_views = view_k.take(list(doc, "bufferViews"));
 
     // Every index pointed at where its item went.
     let mut kept_nodes = node_k.take(nodes);
@@ -515,7 +505,7 @@ fn subset(
     let scene_root = node_k.new.get(&root).copied().context("the piece's top node went")?;
     out.insert("scenes".into(), json!([{ "nodes": [scene_root] }]));
     out.insert("scene".into(), 0.into());
-    out.insert("buffers".into(), json!([{ "byteLength": out_bin.len() }]));
+    let out_bin = crate::meshes::own_bytes(&mut out, bin)?;
     Ok((crate::webglb::write_glb(&Value::Object(out), &out_bin)?, uses))
 }
 
@@ -1075,6 +1065,23 @@ mod tests {
             "buffers": [{ "byteLength": bin.len() }],
         });
         crate::webglb::write_glb(&doc, &bin).unwrap()
+    }
+
+    #[test]
+    fn a_piece_carries_only_its_own_bytes_from_a_view_the_file_shares() {
+        let (mut json, bin) = crate::formats::read_glb(&kit(50)).unwrap();
+        // As some converters write it: one view over all of the data, each accessor at its own offset into it.
+        json["bufferViews"] = json!([{ "buffer": 0, "byteLength": bin.len() }]);
+        for (i, a) in json["accessors"].as_array_mut().unwrap().iter_mut().enumerate() {
+            a["bufferView"] = 0.into();
+            a["byteOffset"] = (i * 36).into();
+        }
+        let pieces = cut(&crate::webglb::write_glb(&json, &bin).unwrap());
+        assert_eq!(pieces.len(), 50);
+        let (json, own) = crate::formats::read_glb(&pieces[7].1).unwrap();
+        assert_eq!(own.len(), 36, "one triangle's positions, not the whole file's");
+        assert_eq!(own, bin[7 * 36..8 * 36]);
+        assert_eq!(json["accessors"][0].get("byteOffset"), None);
     }
 
     #[test]

@@ -477,9 +477,10 @@ pub(crate) fn take_glbs(path: &Path, ext: &str, root: &Path) -> Result<Vec<(Stri
     Ok(out)
 }
 
-/// The bytes `json`'s accessors read, copied out of `bin` into a buffer of their own, a view for each accessor (or
-/// sparse part), which they're pointed at.
-fn own_bytes(json: &mut Map<String, Value>, bin: &[u8]) -> Result<Vec<u8>> {
+/// The bytes `json`'s accessors read and its images hold, copied out of `bin` into a buffer of their own, a view for
+/// each accessor (or sparse part) and image, which they're pointed at. Views a converter shares, overlaps or makes
+/// larger than what reads them aren't copied whole, which can make a small part of a file carry all of it many times.
+pub(crate) fn own_bytes(json: &mut Map<String, Value>, bin: &[u8]) -> Result<Vec<u8>> {
     let views = json.get("bufferViews").and_then(Value::as_array).cloned().unwrap_or_default();
     let mut out: Vec<u8> = Vec::new();
     let mut made: Vec<Value> = Vec::new();
@@ -523,6 +524,12 @@ fn own_bytes(json: &mut Map<String, Value>, bin: &[u8]) -> Result<Vec<u8>> {
                     *slot = Value::from(own);
                 }
             }
+        }
+    }
+    for image in json.get_mut("images").and_then(Value::as_array_mut).into_iter().flatten() {
+        if let Some(view) = view_of(image.get("bufferView")) {
+            let len = views.get(view).and_then(|v| v.get("byteLength")).and_then(Value::as_u64).unwrap_or(0);
+            image["bufferView"] = Value::from(copy(view, 0, len)?);
         }
     }
     json.insert("bufferViews".into(), Value::Array(made));

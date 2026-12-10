@@ -1677,4 +1677,20 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
                       AND EXISTS (SELECT 1 FROM asset_links l WHERE l.from_id = a.id AND l.rel IN ('material', 'texture')))
         AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'materials' AND j.pack_id = p.id
                           AND j.status IN ('queued', 'running'));",
+    // 141: a Unity model wears its materials as they are, cut out or see-through (`materials::models::wear`), not
+    // their color maps alone: foliage drawn as black cards is drawn again.
+    "UPDATE assets SET meta = json_remove(meta, '$.thumb_dressed')
+      WHERE kind = 'model' AND json_type(meta, '$.material_slots') IS NOT NULL
+        AND json_type(meta, '$.slot_looks') IS NULL
+        AND EXISTS (SELECT 1 FROM json_each(assets.meta, '$.material_slots') s JOIN assets m ON m.id = s.value
+                     WHERE json_extract(m.meta, '$.look.alpha_mode') IS NOT NULL);
+     INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
+       SELECT 'materials', p.id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
+              strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+       FROM packs p WHERE p.status = 'ready'
+        AND EXISTS (SELECT 1 FROM assets a WHERE a.pack_id = p.id AND a.kind = 'model'
+                      AND json_type(a.meta, '$.material_slots') IS NOT NULL AND json_type(a.meta, '$.slot_looks') IS NULL
+                      AND json_type(a.meta, '$.thumb_dressed') IS NULL AND a.thumb_hash IS NOT NULL)
+        AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'materials' AND j.pack_id = p.id
+                          AND j.status IN ('queued', 'running'));",
 ];

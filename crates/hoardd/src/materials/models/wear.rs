@@ -1,5 +1,6 @@
-//! A model dressed in the Unreal materials in its slots, for drawing: each slot's maps and numbers (its `slot_looks`, see
-//! [`super::link_unreal_slots`]) put on as glTF takes them, the way the material's own sphere is drawn from them.
+//! A model dressed in the materials in its slots, for drawing: each slot's maps and numbers (an Unreal model's
+//! `slot_looks`, see [`super::link_unreal_slots`], or else the material's own look) put on as glTF takes them, the way
+//! the material's own sphere is drawn from them.
 
 use std::collections::{BTreeMap, HashMap, HashSet};
 
@@ -41,8 +42,8 @@ struct Map {
     srgb: Option<bool>,
 }
 
-/// What model `id` wears, its maps still to [`Outfit::fetch`]; `None` when it has no Unreal materials and no slot
-/// whose material nobody knows.
+/// What model `id` wears, its maps still to [`Outfit::fetch`]; `None` when its slots wear nothing known and none
+/// has a material nobody knows.
 pub(crate) fn outfit(conn: &Connection, id: &str) -> Result<Option<Outfit>> {
     type Row = (Option<String>, Option<String>, Option<String>);
     let row: Option<Row> = conn
@@ -67,9 +68,18 @@ pub(crate) fn outfit(conn: &Connection, id: &str) -> Result<Option<Outfit>> {
            FROM material_maps m JOIN assets a ON a.id = m.texture_id
           WHERE m.material_id = ?1 ORDER BY json_extract(a.meta, '$.width') DESC, a.path",
     )?;
+    // A slot without a look of its own (a Unity model's, linked by name or prefab) wears its material's: how it cuts
+    // out, its finish and its maps, as the viewer shows it, rather than its color map alone (foliage came out as
+    // black cards).
+    let mut own_look = conn.prepare_cached("SELECT json_extract(meta, '$.look') FROM assets WHERE id = ?1")?;
     let mut slots = BTreeMap::new();
-    for (slot, look) in looks {
-        let Some(material) = materials.get(&slot) else { continue };
+    for (slot, material) in &materials {
+        let (look, own) = if let Some(look) = looks.get(slot) {
+            (look.clone(), false)
+        } else {
+            let look: Option<String> = own_look.query_row([material], |r| r.get(0)).optional()?.flatten();
+            (look.and_then(|l| serde_json::from_str(&l).ok()).unwrap_or_default(), true)
+        };
         let painted = crate::materials::painted(conn, material)?;
         let mut maps: Vec<Map> = painted.into_iter().map(|(role, hash)| Map { role, hash, srgb: None }).collect();
         let mut rows = stmt.query([material])?;
@@ -80,7 +90,11 @@ pub(crate) fn outfit(conn: &Connection, id: &str) -> Result<Option<Outfit>> {
                 maps.push(Map { role, hash, srgb: r.get(3)? });
             }
         }
-        slots.insert(slot, Slot { look, maps });
+        // Nothing to put on but gray: what the file has is left.
+        if own && maps.is_empty() && look.base_color.is_none() {
+            continue;
+        }
+        slots.insert(slot.clone(), Slot { look, maps });
     }
     Ok((!slots.is_empty() || !unknown.is_empty()).then(|| Outfit { slots, unknown, files: HashMap::new() }))
 }

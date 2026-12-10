@@ -257,3 +257,26 @@ fn a_slot_named_for_a_material_nobody_made_wears_what_the_prefabs_give_it() {
         .unwrap();
     assert_eq!(slots, r#"{"IconSHD":"icons"}"#);
 }
+
+#[test]
+fn a_unity_slot_wears_its_materials_own_look() {
+    let c = Connection::open_in_memory().unwrap();
+    c.execute_batch(
+        r#"CREATE TABLE assets (id TEXT PRIMARY KEY, blob_hash TEXT, thumb_hash TEXT, path TEXT, ext TEXT, meta TEXT);
+           CREATE TABLE material_maps (material_id TEXT, texture_id TEXT, role TEXT);
+           CREATE TABLE derivatives (asset_id TEXT, kind TEXT, blob_hash TEXT);
+           INSERT INTO assets VALUES
+             ('grass', 'g', 'gt', 'M_Grass.material', 'material',
+              '{"look":{"alpha_mode":"mask","alpha_cutoff":0.144,"base_color":[1,1,1,1]}}'),
+             ('grass_tex', 'gb', 'gtt', 'T_Grass_BC.tga', 'tga', '{"width":1024}'),
+             ('plain', 'p', 'pt', 'M_Plain.material', 'material', '{}'),
+             ('meadow', 'm', 'mt', 'SM_Meadow.fbx', 'fbx',
+              '{"material_slots":{"MI_Meadow":"grass","MI_Plain":"plain"}}');
+           INSERT INTO material_maps VALUES ('grass', 'grass_tex', 'base_color');"#,
+    )
+    .unwrap();
+    let outfit = outfit(&c, "meadow").unwrap().expect("it wears a material");
+    let text = format!("{outfit:?}");
+    assert!(text.contains("MI_Meadow") && text.contains("\"mask\"") && text.contains("gtt"), "{text}");
+    assert!(!text.contains("MI_Plain"), "nothing to put on: the file's own stays");
+}

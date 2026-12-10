@@ -146,23 +146,15 @@ pub(crate) fn shrunk(img: &DynamicImage, size: u32) -> DynamicImage {
     if !img.color().has_alpha() {
         return img.thumbnail(size, size);
     }
-    let mut f = img.to_rgba32f();
-    for p in f.pixels_mut() {
-        let a = p[3];
-        for c in &mut p.0[..3] {
-            *c *= a;
-        }
+    // The size `thumbnail` would give it: within `size` square, proportions kept, never larger.
+    let (w, h) = img.dimensions();
+    if w <= size && h <= size {
+        return img.clone();
     }
-    let mut f = DynamicImage::ImageRgba32F(f).thumbnail(size, size).into_rgba32f();
-    for p in f.pixels_mut() {
-        let a = p[3];
-        if a > 0.0 {
-            for c in &mut p.0[..3] {
-                *c = (*c / a).min(1.0);
-            }
-        }
-    }
-    DynamicImage::ImageRgba32F(f)
+    let k = f64::from(size) / f64::from(w.max(h));
+    #[expect(clippy::cast_possible_truncation, clippy::cast_sign_loss, reason = "a side no larger than `size`")]
+    let scaled = |v: u32| ((f64::from(v) * k).round() as u32).max(1);
+    DynamicImage::ImageRgba8(crate::materials::shrink(&img.to_rgba8(), scaled(w), scaled(h)))
 }
 
 /// Thumbnail and color facts from decoded pixels. `full` = these are the real pixels (not a small proxy such as
@@ -336,6 +328,27 @@ mod tests {
     use super::*;
     use crate::analyze::analyze;
     use hoard_core::AssetKind;
+
+    #[test]
+    fn a_thin_cut_out_shape_keeps_its_color_when_shrunk() {
+        // A blade of grass one pixel wide in every eighth column, light tan, the rest clear and black.
+        let img = image::RgbaImage::from_fn(256, 64, |x, _| {
+            if x % 8 == 0 { image::Rgba([200, 180, 150, 255]) } else { image::Rgba([0, 0, 0, 0]) }
+        });
+        let small = shrunk(&DynamicImage::ImageRgba8(img), 32).to_rgba8();
+        let p = small.get_pixel(5, 3);
+        assert!(p[3] > 0 && p[3] < 255, "partly see-through: {p:?}");
+        assert!(
+            p[0] > 180 && p[1] > 160 && p[2] > 130,
+            "the blade's own color, not darkened by the clear pixels: {p:?}"
+        );
+        // A picture with nothing see-through is shrunk as it always was.
+        let solid = image::RgbaImage::from_pixel(64, 64, image::Rgba([10, 20, 30, 255]));
+        assert_eq!(
+            shrunk(&DynamicImage::ImageRgba8(solid), 16).to_rgba8().get_pixel(3, 3),
+            &image::Rgba([10, 20, 30, 255])
+        );
+    }
 
     #[test]
     fn exr_gets_a_tonemapped_thumbnail() {

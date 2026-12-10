@@ -438,6 +438,7 @@ server-job-materials = Mencari material di { $pack }
 server-job-songs = Mencari lagu di { $pack }
 server-job-read-files = Membaca berkas { $pack }
 server-job-measure = Mengukur model di { $pack }
+server-job-see-through = Menggambar ulang gambar tembus pandang di { $pack }
 server-job-placement = Menghitung letak model
 server-job-store-lookup = Mencari halaman toko
 server-maintenance-backup = Cadangkan basis data

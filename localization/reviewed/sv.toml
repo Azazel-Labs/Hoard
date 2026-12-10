@@ -10895,6 +10895,10 @@ translation = "Taggar om { $pack }"
 source = "Scanning a watched folder"
 translation = "Söker igenom en bevakad mapp"
 
+[messages.server-job-see-through]
+source = "Redrawing the see-through pictures in { $pack }"
+translation = "Ritar om de genomskinliga bilderna i { $pack }"
+
 [messages.server-job-songs]
 source = "Finding songs in { $pack }"
 translation = "Letar efter låtar i { $pack }"

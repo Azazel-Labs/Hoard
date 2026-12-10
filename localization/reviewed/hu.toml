@@ -10723,6 +10723,10 @@ translation = "Újracímkézés: { $pack }"
 source = "Scanning a watched folder"
 translation = "Figyelt mappa vizsgálata"
 
+[messages.server-job-see-through]
+source = "Redrawing the see-through pictures in { $pack }"
+translation = "Átlátszó képek újrarajzolása: { $pack }"
+
 [messages.server-job-songs]
 source = "Finding songs in { $pack }"
 translation = "Dalok keresése: { $pack }"

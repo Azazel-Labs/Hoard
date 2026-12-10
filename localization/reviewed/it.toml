@@ -10905,6 +10905,10 @@ translation = "Nuovi tag per { $pack }"
 source = "Scanning a watched folder"
 translation = "Scansione di una cartella monitorata"
 
+[messages.server-job-see-through]
+source = "Redrawing the see-through pictures in { $pack }"
+translation = "Ridisegno delle immagini trasparenti di { $pack }"
+
 [messages.server-job-songs]
 source = "Finding songs in { $pack }"
 translation = "Ricerca dei brani in { $pack }"

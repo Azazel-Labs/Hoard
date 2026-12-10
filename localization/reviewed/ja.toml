@@ -10646,6 +10646,10 @@ translation = "{ $pack } のタグを付け直し中"
 source = "Scanning a watched folder"
 translation = "監視フォルダーをスキャン中"
 
+[messages.server-job-see-through]
+source = "Redrawing the see-through pictures in { $pack }"
+translation = "{ $pack } の透過画像を描き直し中"
+
 [messages.server-job-songs]
 source = "Finding songs in { $pack }"
 translation = "{ $pack } の曲を検索中"

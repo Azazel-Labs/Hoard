@@ -438,6 +438,7 @@ server-job-materials = Letar efter material i { $pack }
 server-job-songs = Letar efter låtar i { $pack }
 server-job-read-files = Läser filerna i { $pack }
 server-job-measure = Mäter modellerna i { $pack }
+server-job-see-through = Ritar om de genomskinliga bilderna i { $pack }
 server-job-placement = Räknar ut var modellerna står
 server-job-store-lookup = Slår upp en butikssida
 server-maintenance-backup = Säkerhetskopiera databasen

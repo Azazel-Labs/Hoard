@@ -96,6 +96,7 @@ mod rive;
 mod room;
 mod scan;
 mod secrets;
+mod see_through;
 mod server;
 mod settings;
 mod sheet;

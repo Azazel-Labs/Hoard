@@ -438,6 +438,7 @@ server-job-materials = Soek materiale in { $pack }
 server-job-songs = Soek liedjies in { $pack }
 server-job-read-files = Lees die lêers van { $pack }
 server-job-measure = Meet die modelle in { $pack }
+server-job-see-through = Teken die deursigtige prente in { $pack } weer
 server-job-placement = Besig om uit te werk waar modelle staan
 server-job-store-lookup = Soek 'n winkelbladsy op
 server-maintenance-backup = Rugsteun die databasis

@@ -442,6 +442,7 @@ server-job-materials = Εύρεση υλικών: { $pack }
 server-job-songs = Αναζήτηση τραγουδιών: { $pack }
 server-job-read-files = Ανάγνωση αρχείων: { $pack }
 server-job-measure = Μέτρηση μοντέλων: { $pack }
+server-job-see-through = Επανασχεδίαση διαφανών εικόνων: { $pack }
 server-job-placement = Υπολογίζεται πού στέκονται τα μοντέλα
 server-job-store-lookup = Αναζήτηση σελίδας καταστήματος
 server-maintenance-backup = Αντίγραφο ασφαλείας της βάσης δεδομένων

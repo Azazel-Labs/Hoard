@@ -10632,6 +10632,10 @@ translation = "Đang gắn thẻ lại { $pack }"
 source = "Scanning a watched folder"
 translation = "Đang quét một thư mục theo dõi"
 
+[messages.server-job-see-through]
+source = "Redrawing the see-through pictures in { $pack }"
+translation = "Đang vẽ lại các ảnh trong suốt của { $pack }"
+
 [messages.server-job-songs]
 source = "Finding songs in { $pack }"
 translation = "Đang tìm bài nhạc trong { $pack }"

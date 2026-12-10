@@ -438,6 +438,7 @@ server-job-materials = { $pack }에서 머티리얼 찾는 중
 server-job-songs = { $pack }에서 곡 찾는 중
 server-job-read-files = { $pack }의 파일 읽는 중
 server-job-measure = { $pack }의 모델 측정 중
+server-job-see-through = { $pack }의 투명 이미지 다시 그리는 중
 server-job-placement = 모델이 놓이는 방식을 계산하는 중
 server-job-store-lookup = 스토어 페이지 찾는 중
 server-maintenance-backup = 데이터베이스 백업

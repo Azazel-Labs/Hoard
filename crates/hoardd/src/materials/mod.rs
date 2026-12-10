@@ -710,23 +710,20 @@ pub(crate) fn shrink(img: &image::RgbaImage, w: u32, h: u32) -> image::RgbaImage
     if img.pixels().all(|p| p[3] == 255) {
         return image::imageops::resize(img, w, h, Triangle);
     }
-    let mut f = image::DynamicImage::ImageRgba8(img.clone()).into_rgba32f();
-    for p in f.pixels_mut() {
-        let a = p[3];
-        for c in &mut p.0[..3] {
-            *c *= a;
-        }
-    }
-    let mut f = image::imageops::resize(&f, w, h, Triangle);
-    for p in f.pixels_mut() {
-        let a = p[3];
-        if a > 0.0 {
-            for c in &mut p.0[..3] {
-                *c = (*c / a).min(1.0);
-            }
-        }
-    }
-    image::DynamicImage::ImageRgba32F(f).into_rgba8()
+    // By hand, not through the image crate's own conversions, which take floats as linear and bytes as sRGB.
+    let weighted = image::ImageBuffer::from_fn(img.width(), img.height(), |x, y| {
+        let p = img.get_pixel(x, y).0.map(|c| f32::from(c) / 255.0);
+        image::Rgba([p[0] * p[3], p[1] * p[3], p[2] * p[3], p[3]])
+    });
+    let small: image::Rgba32FImage = image::imageops::resize(&weighted, w, h, Triangle);
+    #[expect(clippy::cast_possible_truncation, clippy::cast_sign_loss, reason = "clamped to 0 to 255 first")]
+    let byte = |v: f32| (v.clamp(0.0, 1.0) * 255.0).round() as u8;
+    image::RgbaImage::from_fn(w, h, |x, y| {
+        let p = small.get_pixel(x, y).0;
+        let solid = p[3];
+        let un = |c: f32| if solid > 0.0 { c / solid } else { 0.0 };
+        image::Rgba([byte(un(p[0])), byte(un(p[1])), byte(un(p[2])), byte(solid)])
+    })
 }
 
 /// A map as [`hoard_render::sphere`] takes one of its role (color as sRGB, the rest linear), where the engine it came

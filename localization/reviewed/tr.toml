@@ -10697,6 +10697,10 @@ translation = "Yeniden etiketleniyor: { $pack }"
 source = "Scanning a watched folder"
 translation = "İzlenen bir klasör taranıyor"
 
+[messages.server-job-see-through]
+source = "Redrawing the see-through pictures in { $pack }"
+translation = "Saydam resimler yeniden çiziliyor: { $pack }"
+
 [messages.server-job-songs]
 source = "Finding songs in { $pack }"
 translation = "Şarkılar aranıyor: { $pack }"

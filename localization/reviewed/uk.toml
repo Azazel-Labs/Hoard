@@ -11158,6 +11158,10 @@ translation = "Повторне тегування: { $pack }"
 source = "Scanning a watched folder"
 translation = "Сканування відстежуваної теки"
 
+[messages.server-job-see-through]
+source = "Redrawing the see-through pictures in { $pack }"
+translation = "Перемальовування прозорих зображень: { $pack }"
+
 [messages.server-job-songs]
 source = "Finding songs in { $pack }"
 translation = "Пошук композицій: { $pack }"

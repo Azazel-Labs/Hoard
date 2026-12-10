@@ -10888,6 +10888,10 @@ translation = "Her-etiketteer { $pack }"
 source = "Scanning a watched folder"
 translation = "Skandeer 'n gemonitorde vouer"
 
+[messages.server-job-see-through]
+source = "Redrawing the see-through pictures in { $pack }"
+translation = "Teken die deursigtige prente in { $pack } weer"
+
 [messages.server-job-songs]
 source = "Finding songs in { $pack }"
 translation = "Soek liedjies in { $pack }"

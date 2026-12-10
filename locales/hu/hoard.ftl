@@ -438,6 +438,7 @@ server-job-materials = Anyagok keresése: { $pack }
 server-job-songs = Dalok keresése: { $pack }
 server-job-read-files = Fájlok beolvasása: { $pack }
 server-job-measure = Modellek lemérése: { $pack }
+server-job-see-through = Átlátszó képek újrarajzolása: { $pack }
 server-job-placement = A modellek elhelyezésének kiszámítása
 server-job-store-lookup = Áruházi oldal keresése
 server-maintenance-backup = Adatbázis biztonsági mentése

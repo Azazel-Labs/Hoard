@@ -438,6 +438,7 @@ server-job-materials = 正在尋找 { $pack } 中的材質
 server-job-songs = 正在 { $pack } 中尋找樂曲
 server-job-read-files = 正在讀取 { $pack } 的檔案
 server-job-measure = 正在測量 { $pack } 的模型
+server-job-see-through = 正在重繪 { $pack } 中的透明圖片
 server-job-placement = 正在計算模型的擺放方式
 server-job-store-lookup = 正在查詢商店頁面
 server-maintenance-backup = 備份資料庫

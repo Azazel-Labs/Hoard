@@ -438,6 +438,7 @@ server-job-materials = Cercant materials a { $pack }
 server-job-songs = Cercant cançons a { $pack }
 server-job-read-files = Llegint els fitxers de { $pack }
 server-job-measure = Mesurant els models de { $pack }
+server-job-see-through = Redibuixant les imatges transparents de { $pack }
 server-job-placement = S’està calculant on s’aguanten els models
 server-job-store-lookup = Consultant una pàgina de botiga
 server-maintenance-backup = Fes una còpia de seguretat de la base de dades

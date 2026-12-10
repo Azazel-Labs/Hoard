@@ -51,8 +51,18 @@ pub(crate) const MEASURE: &str = "measure_models";
 pub(crate) const URGENT: &[&str] = &[INGEST, SCAN, RELOCATE];
 /// Work nobody is waiting on, run after everything else: the AI's tags, search, "more like this", songs, store pages, models'
 /// sizes. It never has every worker at once, and stops partway when asked (see [`stop`]).
-pub(crate) const BACKGROUND: &[&str] =
-    &[LLM_TAG, LOOKS, SOUNDS, SONGS, EMBED, HEAR, STORE_LOOKUP, MEASURE, crate::api::placement::JOB];
+pub(crate) const BACKGROUND: &[&str] = &[
+    LLM_TAG,
+    LOOKS,
+    SOUNDS,
+    SONGS,
+    EMBED,
+    HEAR,
+    STORE_LOOKUP,
+    MEASURE,
+    crate::api::placement::JOB,
+    crate::see_through::JOB,
+];
 
 /// The running background jobs, by id, with what stops each.
 static STOPPERS: LazyLock<Mutex<HashMap<i64, Arc<tokio::sync::Notify>>>> = LazyLock::new(Default::default);
@@ -177,6 +187,7 @@ pub(crate) fn job_label(kind: &str, pack: Option<&str>) -> String {
         STORE_LOOKUP => tr!("server-job-store-lookup"),
         MEASURE => tr!("server-job-measure", pack = pack),
         crate::api::placement::JOB => tr!("server-job-placement"),
+        crate::see_through::JOB => tr!("server-job-see-through", pack = pack),
         other => format!("{other} {pack}"),
     }
 }
@@ -272,6 +283,7 @@ async fn run(state: &AppState, job: db::JobRow) {
             READ_FILES => read_files(state, &pack_id).await,
             STORE_LOOKUP => crate::store_lookup::run(state, &activity).await,
             MEASURE => measure_models(state, &pack_id, &job.payload).await,
+            crate::see_through::JOB => crate::see_through::run_job(state, &pack_id).await,
             crate::api::placement::JOB => crate::api::placement::run_job(state, job.pack_id.as_deref()).await,
             other => Err(anyhow::anyhow!("unknown job kind {other}")),
         }
@@ -383,6 +395,7 @@ fn static_kind(kind: &str) -> &'static str {
         STORE_LOOKUP,
         MEASURE,
         crate::api::placement::JOB,
+        crate::see_through::JOB,
     ]
     .into_iter()
     .find(|k| *k == kind)

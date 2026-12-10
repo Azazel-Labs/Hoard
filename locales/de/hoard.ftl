@@ -442,6 +442,7 @@ server-job-materials = Materialien in { $pack } werden gesucht
 server-job-songs = Songs in { $pack } werden gesucht
 server-job-read-files = Die Dateien von { $pack } werden gelesen
 server-job-measure = Die Modelle in { $pack } werden vermessen
+server-job-see-through = Die durchsichtigen Bilder in { $pack } werden neu gezeichnet
 server-job-placement = Es wird ermittelt, wo die Modelle stehen
 server-job-store-lookup = Eine Store-Seite wird nachgeschlagen
 server-maintenance-backup = Datenbank sichern

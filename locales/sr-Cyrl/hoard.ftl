@@ -448,6 +448,7 @@ server-job-materials = Тражење материјала: { $pack }
 server-job-songs = Тражење песама: { $pack }
 server-job-read-files = Читање датотека: { $pack }
 server-job-measure = Мерење модела: { $pack }
+server-job-see-through = Поновно цртање провидних слика: { $pack }
 server-job-placement = Израчунава се како модели стоје
 server-job-store-lookup = Тражење странице у продавници
 server-maintenance-backup = Направи резервну копију базе

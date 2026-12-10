@@ -10676,6 +10676,10 @@ translation = "Memberi tag ulang { $pack }"
 source = "Scanning a watched folder"
 translation = "Memindai folder pantauan"
 
+[messages.server-job-see-through]
+source = "Redrawing the see-through pictures in { $pack }"
+translation = "Menggambar ulang gambar tembus pandang di { $pack }"
+
 [messages.server-job-songs]
 source = "Finding songs in { $pack }"
 translation = "Mencari lagu di { $pack }"

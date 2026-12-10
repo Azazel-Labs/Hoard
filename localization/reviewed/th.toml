@@ -10635,6 +10635,10 @@ translation = "กำลังติดแท็ก { $pack } ใหม่"
 source = "Scanning a watched folder"
 translation = "กำลังสแกนโฟลเดอร์ที่เฝ้าดู"
 
+[messages.server-job-see-through]
+source = "Redrawing the see-through pictures in { $pack }"
+translation = "กำลังวาดภาพโปร่งใสของ { $pack } ใหม่"
+
 [messages.server-job-songs]
 source = "Finding songs in { $pack }"
 translation = "กำลังค้นหาเพลงใน { $pack }"

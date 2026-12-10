@@ -450,6 +450,7 @@ server-job-materials = Поиск материалов: { $pack }
 server-job-songs = Поиск композиций: { $pack }
 server-job-read-files = Чтение файлов: { $pack }
 server-job-measure = Измерение моделей: { $pack }
+server-job-see-through = Перерисовка прозрачных изображений: { $pack }
 server-job-placement = Вычисляется, как стоят модели
 server-job-store-lookup = Поиск страницы в магазине
 server-maintenance-backup = Создать резервную копию базы данных

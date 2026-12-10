@@ -10638,6 +10638,10 @@ translation = "正在重新為 { $pack } 加上標籤"
 source = "Scanning a watched folder"
 translation = "正在掃描監看資料夾"
 
+[messages.server-job-see-through]
+source = "Redrawing the see-through pictures in { $pack }"
+translation = "正在重繪 { $pack } 中的透明圖片"
+
 [messages.server-job-songs]
 source = "Finding songs in { $pack }"
 translation = "正在 { $pack } 中尋找樂曲"

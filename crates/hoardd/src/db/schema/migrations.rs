@@ -1736,4 +1736,12 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
                                 'fbx default material', 'lambert', 'initialshadinggroup', 'no name', 'none')))
         AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'materials' AND j.pack_id = p.id
                           AND j.status IN ('queued', 'running'));",
+    // 144: see-through pictures' thumbnails are drawn again, weighted by opacity (`crate::see_through`): one light
+    // background job a pack that has any.
+    "INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
+       SELECT 'redraw_see_through', p.id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
+              strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+       FROM packs p WHERE p.status = 'ready'
+        AND EXISTS (SELECT 1 FROM assets a WHERE a.pack_id = p.id AND a.kind = 'texture'
+                      AND json_extract(a.meta, '$.alpha') = 1 AND a.thumb_source IS NULL);",
 ];

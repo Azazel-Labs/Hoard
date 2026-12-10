@@ -446,6 +446,7 @@ server-job-materials = Ricerca dei materiali in { $pack }
 server-job-songs = Ricerca dei brani in { $pack }
 server-job-read-files = Lettura dei file di { $pack }
 server-job-measure = Misurazione dei modelli di { $pack }
+server-job-see-through = Ridisegno delle immagini trasparenti di { $pack }
 server-job-placement = Calcolo di come poggiano i modelli
 server-job-store-lookup = Ricerca di una pagina dello store
 server-maintenance-backup = Esegui il backup del database

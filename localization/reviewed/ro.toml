@@ -11063,6 +11063,10 @@ translation = "Se reetichetează { $pack }"
 source = "Scanning a watched folder"
 translation = "Se scanează un dosar urmărit"
 
+[messages.server-job-see-through]
+source = "Redrawing the see-through pictures in { $pack }"
+translation = "Se redesenează imaginile transparente din { $pack }"
+
 [messages.server-job-songs]
 source = "Finding songs in { $pack }"
 translation = "Se caută melodii în { $pack }"

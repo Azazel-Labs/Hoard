@@ -10994,6 +10994,10 @@ translation = "Поновно означавање: { $pack }"
 source = "Scanning a watched folder"
 translation = "Скенирање праћене фасцикле"
 
+[messages.server-job-see-through]
+source = "Redrawing the see-through pictures in { $pack }"
+translation = "Поновно цртање провидних слика: { $pack }"
+
 [messages.server-job-songs]
 source = "Finding songs in { $pack }"
 translation = "Тражење песама: { $pack }"

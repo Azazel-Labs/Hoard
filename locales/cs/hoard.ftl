@@ -448,6 +448,7 @@ server-job-materials = Hledání materiálů: { $pack }
 server-job-songs = Hledání skladeb: { $pack }
 server-job-read-files = Čtení souborů: { $pack }
 server-job-measure = Měření modelů: { $pack }
+server-job-see-through = Překreslování průhledných obrázků: { $pack }
 server-job-placement = Zjišťuje se, jak modely stojí
 server-job-store-lookup = Vyhledávání stránky v obchodě
 server-maintenance-backup = Zálohovat databázi

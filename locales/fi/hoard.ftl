@@ -446,6 +446,7 @@ server-job-materials = Etsitään materiaaleja: { $pack }
 server-job-songs = Etsitään kappaleita: { $pack }
 server-job-read-files = Luetaan tiedostoja: { $pack }
 server-job-measure = Mitataan malleja: { $pack }
+server-job-see-through = Piirretään läpinäkyvät kuvat uudelleen: { $pack }
 server-job-placement = Selvitetään, miten mallit seisovat
 server-job-store-lookup = Haetaan kauppasivua
 server-maintenance-backup = Varmuuskopioi tietokanta

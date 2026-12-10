@@ -10951,6 +10951,10 @@ translation = "Νέες ετικέτες: { $pack }"
 source = "Scanning a watched folder"
 translation = "Σάρωση παρακολουθούμενου φακέλου"
 
+[messages.server-job-see-through]
+source = "Redrawing the see-through pictures in { $pack }"
+translation = "Επανασχεδίαση διαφανών εικόνων: { $pack }"
+
 [messages.server-job-songs]
 source = "Finding songs in { $pack }"
 translation = "Αναζήτηση τραγουδιών: { $pack }"

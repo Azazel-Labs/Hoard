@@ -438,6 +438,7 @@ server-job-materials = { $pack } のマテリアルを検出中
 server-job-songs = { $pack } の曲を検索中
 server-job-read-files = { $pack } のファイルを読み取り中
 server-job-measure = { $pack } のモデルを計測中
+server-job-see-through = { $pack } の透過画像を描き直し中
 server-job-placement = モデルの置き方を計算しています
 server-job-store-lookup = ストアページを検索中
 server-maintenance-backup = データベースをバックアップ

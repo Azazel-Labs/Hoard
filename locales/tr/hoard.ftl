@@ -438,6 +438,7 @@ server-job-materials = Malzemeler aranıyor: { $pack }
 server-job-songs = Şarkılar aranıyor: { $pack }
 server-job-read-files = Dosyalar okunuyor: { $pack }
 server-job-measure = Modeller ölçülüyor: { $pack }
+server-job-see-through = Saydam resimler yeniden çiziliyor: { $pack }
 server-job-placement = Modellerin nasıl durduğu hesaplanıyor
 server-job-store-lookup = Bir mağaza sayfası aranıyor
 server-maintenance-backup = Veritabanını yedekle

@@ -10941,6 +10941,10 @@ translation = "Päivitetään tunnisteita: { $pack }"
 source = "Scanning a watched folder"
 translation = "Tarkistetaan valvottua kansiota"
 
+[messages.server-job-see-through]
+source = "Redrawing the see-through pictures in { $pack }"
+translation = "Piirretään läpinäkyvät kuvat uudelleen: { $pack }"
+
 [messages.server-job-songs]
 source = "Finding songs in { $pack }"
 translation = "Etsitään kappaleita: { $pack }"

@@ -10608,6 +10608,10 @@ translation = "{ $pack } 다시 태그하는 중"
 source = "Scanning a watched folder"
 translation = "감시 폴더 검사하는 중"
 
+[messages.server-job-see-through]
+source = "Redrawing the see-through pictures in { $pack }"
+translation = "{ $pack }의 투명 이미지 다시 그리는 중"
+
 [messages.server-job-songs]
 source = "Finding songs in { $pack }"
 translation = "{ $pack }에서 곡 찾는 중"

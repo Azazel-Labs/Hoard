@@ -438,6 +438,7 @@ server-job-materials = Đang tìm vật liệu trong { $pack }
 server-job-songs = Đang tìm bài nhạc trong { $pack }
 server-job-read-files = Đang đọc các tệp của { $pack }
 server-job-measure = Đang đo các mô hình của { $pack }
+server-job-see-through = Đang vẽ lại các ảnh trong suốt của { $pack }
 server-job-placement = Đang tính vị trí đặt của các mô hình
 server-job-store-lookup = Đang tra cứu trang cửa hàng
 server-maintenance-backup = Sao lưu cơ sở dữ liệu

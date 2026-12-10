@@ -1665,4 +1665,16 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
     // 139: models by their triangles, for a model's near copies (`nearcopies::of_asset`): read from every model's
     // metadata, they took a model's page most of a second to open.
     "CREATE INDEX IF NOT EXISTS assets_triangles ON assets (json_extract(meta, '$.triangles')) WHERE kind = 'model';",
+    // 140: a model a browser drew missing textures (`browser-partial`) is drawn again wearing the materials found
+    // since (`materials::models::dress_models`): POLYGON Icons' peach, drawn white in a browser before its prefabs
+    // were read, kept that thumbnail.
+    "INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
+       SELECT 'materials', p.id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
+              strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+       FROM packs p WHERE p.status = 'ready'
+        AND EXISTS (SELECT 1 FROM assets a WHERE a.pack_id = p.id AND a.kind = 'model'
+                      AND a.thumb_source = 'browser-partial'
+                      AND EXISTS (SELECT 1 FROM asset_links l WHERE l.from_id = a.id AND l.rel IN ('material', 'texture')))
+        AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'materials' AND j.pack_id = p.id
+                          AND j.status IN ('queued', 'running'));",
 ];

@@ -20,8 +20,9 @@ pub(crate) use wear::{Outfit, outfit};
 /// Models whose file names no textures but which wear a material (by name, or through its maps beside them) get a
 /// white thumbnail when they're read, before the material is found. Render them again with the material's color
 /// map on, as the 3D viewers show them: FBX, OBJ, glTF, GLB, STL and PLY. A thumbnail a browser drew is left alone,
-/// and one already dressed isn't redone, unless the model's materials changed since (marked `redress`): then it's
-/// dressed in its new ones, or drawn plain again when it wears none.
+/// unless it was drawn missing textures (`browser-partial`): the materials found since are what it lacked. One
+/// already dressed isn't redone, unless the model's materials changed since (marked `redress`): then it's dressed in
+/// its new ones, or drawn plain again when it wears none.
 pub(super) fn dress_models(state: &AppState, rt: &Handle, conn: &Connection, pack_id: &str) -> Result<usize> {
     let todo: Vec<(String, String, String)> = conn
         .prepare(
@@ -32,7 +33,7 @@ pub(super) fn dress_models(state: &AppState, rt: &Handle, conn: &Connection, pac
                             OR l.to_id IN (SELECT x.texture_id FROM material_maps x WHERE x.material_id = m.material_id)))
                JOIN assets t ON t.id = m.texture_id AND t.thumb_hash IS NOT NULL
               WHERE o.pack_id = ?1 AND o.kind = 'model' AND o.ext IN ('fbx', 'obj', 'glb', 'gltf', 'stl', 'ply')
-                AND o.thumb_source IS NULL AND o.thumb_hash IS NOT NULL
+                AND (o.thumb_source IS NULL OR o.thumb_source = 'browser-partial') AND o.thumb_hash IS NOT NULL
                 AND o.thumb_hash IS NOT json_extract(o.meta, '$.thumb_dressed')
                 AND json_extract(o.meta, '$.material_slots') IS NULL
               GROUP BY o.id",
@@ -43,7 +44,7 @@ pub(super) fn dress_models(state: &AppState, rt: &Handle, conn: &Connection, pac
         .prepare(
             "SELECT id, ext, COALESCE(json_extract(meta, '$.material_slots'), '{}') FROM assets
               WHERE pack_id = ?1 AND kind = 'model' AND ext IN ('fbx', 'obj', '3ds')
-                AND thumb_source IS NULL AND thumb_hash IS NOT NULL
+                AND (thumb_source IS NULL OR thumb_source = 'browser-partial') AND thumb_hash IS NOT NULL
                 AND thumb_hash IS NOT json_extract(meta, '$.thumb_dressed')
                 AND (json_extract(meta, '$.material_slots') IS NOT NULL
                      OR json_extract(meta, '$.unknown_slots') IS NOT NULL)",

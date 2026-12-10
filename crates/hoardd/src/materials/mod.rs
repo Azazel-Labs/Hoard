@@ -561,7 +561,8 @@ fn tie_up(
 }
 
 /// Puts `thumb` in place of an asset's server thumbnail, its meta becoming `meta_sql` (`?2` is the new thumbnail's
-/// hash). A browser may have sent its own meanwhile: that one stays, and this returns false.
+/// hash), and one a browser drew missing textures. A browser may have sent a whole one meanwhile: that one stays, and
+/// this returns false.
 fn replace_thumb(
     state: &AppState,
     rt: &Handle,
@@ -577,7 +578,10 @@ fn replace_thumb(
         params![stored.hash, stored.size as i64, db::now()],
     )?;
     let n = conn.execute(
-        &format!("UPDATE assets SET thumb_hash = ?2, meta = {meta_sql} WHERE id = ?1 AND thumb_source IS NULL"),
+        &format!(
+            "UPDATE assets SET thumb_hash = ?2, thumb_source = NULL, meta = {meta_sql}
+              WHERE id = ?1 AND (thumb_source IS NULL OR thumb_source = 'browser-partial')"
+        ),
         params![id, stored.hash],
     )?;
     if n > 0

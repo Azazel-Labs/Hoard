@@ -111,18 +111,23 @@ pub(crate) fn rig_of_glb(glb: &[u8]) -> Option<Rig> {
     rig(&crate::formats::read_glb(glb).ok()?.0)
 }
 
-/// Keep an asset's rig, or forget it.
+/// Keep an asset's rig, or forget it. Only a rig that changes makes the skeletons be read again: tagging a pack again
+/// keeps the same rig for each of its models, and reading every rig in the library again after each (seconds) made
+/// every character's and animation's page slow while it ran.
 pub(crate) fn store(conn: &Connection, asset_id: &str, rig: Option<&Rig>) -> Result<()> {
-    REVISION.fetch_add(1, Ordering::AcqRel);
-    match rig {
+    let changed = match rig {
         // (Cached: an import keeps a rig for every rigged model.)
         Some(r) => conn
             .prepare_cached(
-                "INSERT INTO rigs (asset_id, rig) VALUES (?1, ?2) ON CONFLICT (asset_id) DO UPDATE SET rig = excluded.rig",
+                "INSERT INTO rigs (asset_id, rig) VALUES (?1, ?2)
+                 ON CONFLICT (asset_id) DO UPDATE SET rig = excluded.rig WHERE rig IS NOT excluded.rig",
             )?
             .execute(params![asset_id, serde_json::to_string(r)?])?,
         None => conn.prepare_cached("DELETE FROM rigs WHERE asset_id = ?1")?.execute([asset_id])?,
     };
+    if changed > 0 {
+        REVISION.fetch_add(1, Ordering::AcqRel);
+    }
     Ok(())
 }
 

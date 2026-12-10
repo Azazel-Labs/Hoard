@@ -1713,4 +1713,27 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
         AND EXISTS (SELECT 1 FROM assets a WHERE a.pack_id = p.id AND a.ext = 'mat')
         AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'materials' AND j.pack_id = p.id
                           AND j.status IN ('queued', 'running'));",
+    // 143: the renderer lights the side of a triangle the camera sees, whichever way its corners run (hair cards wound
+    // either way had half their faces lit from behind, flat gray), and never takes a slot the server dressed for an
+    // exporter's stand-in by its name (a Unity model's slot `default` in a plain gray material was drawn as a
+    // checker). Models dressed in a pack with Unity materials, and those with a slot so named, are dressed again.
+    "UPDATE assets SET meta = json_remove(meta, '$.thumb_dressed')
+      WHERE kind = 'model' AND json_type(meta, '$.thumb_dressed') IS NOT NULL
+        AND (pack_id IN (SELECT pack_id FROM assets WHERE ext = 'mat')
+             OR EXISTS (SELECT 1 FROM json_each(assets.meta, '$.material_slots') s
+                         WHERE rtrim(rtrim(lower(trim(s.key)), '0123456789'), '_ .#') IN
+                               ('worldgridmaterial', 'defaultmaterial', 'default material', 'default',
+                                'fbx default material', 'lambert', 'initialshadinggroup', 'no name', 'none')));
+     INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
+       SELECT 'materials', p.id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
+              strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+       FROM packs p WHERE p.status = 'ready'
+        AND (EXISTS (SELECT 1 FROM assets a WHERE a.pack_id = p.id AND a.ext = 'mat')
+             OR EXISTS (SELECT 1 FROM assets a, json_each(a.meta, '$.material_slots') s
+                         WHERE a.pack_id = p.id AND a.kind = 'model'
+                           AND rtrim(rtrim(lower(trim(s.key)), '0123456789'), '_ .#') IN
+                               ('worldgridmaterial', 'defaultmaterial', 'default material', 'default',
+                                'fbx default material', 'lambert', 'initialshadinggroup', 'no name', 'none')))
+        AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'materials' AND j.pack_id = p.id
+                          AND j.status IN ('queued', 'running'));",
 ];

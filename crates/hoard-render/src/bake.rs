@@ -107,7 +107,11 @@ fn gray(color: [f32; 4]) -> bool {
 fn unknown(material: &gltf::Material<'_>) -> bool {
     let color = material.pbr_metallic_roughness().base_color_factor();
     let said = material.extras().as_ref().and_then(|e| serde_json::from_str::<serde_json::Value>(e.get()).ok());
-    said.is_some_and(|e| e[UNKNOWN] == true) && gray(color) || material.name().is_some_and(|n| stand_in(n, color))
+    // One the server dressed (it carries a finish) wears a material it found, whatever the slot's name: a Unity
+    // model's slot called `default` in a plain gray material isn't a stand-in.
+    let dressed = said.as_ref().is_some_and(|e| e.get(Finish::KEY).is_some());
+    said.is_some_and(|e| e[UNKNOWN] == true) && gray(color)
+        || !dressed && material.name().is_some_and(|n| stand_in(n, color))
 }
 
 /// The checker's squares sized to what's drawn: a power of two near an eighth of its largest side, so it reads the
@@ -383,6 +387,21 @@ mod tests {
         }
         assert_eq!(draws[0].sampling[COLOR], Sampling::default());
         assert_eq!(draws[0].sampling[NORMAL], Sampling { wrap: [Wrap::Clamp, Wrap::Mirror], sharp: true });
+    }
+
+    #[test]
+    fn a_dressed_slot_named_default_isnt_a_stand_in() {
+        let doc = |extras: &str| {
+            let gltf = format!(
+                r#"{{"asset":{{"version":"2.0"}},"materials":[{{"name":"default",
+                "pbrMetallicRoughness":{{"baseColorFactor":[0.03,0.03,0.03,1]}}{extras}}}]}}"#
+            );
+            gltf::Gltf::from_slice(gltf.as_bytes()).unwrap().document
+        };
+        let plain = doc("");
+        assert!(super::unknown(&plain.materials().next().unwrap()), "as an exporter left it: a checker");
+        let dressed = doc(r#","extras":{"hoard_finish":{"specular":0.5}}"#);
+        assert!(!super::unknown(&dressed.materials().next().unwrap()), "the server put a material on it");
     }
 
     fn near(a: [f32; 2], b: [f32; 2]) -> bool {

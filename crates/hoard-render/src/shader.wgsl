@@ -111,7 +111,11 @@ fn checker(p: vec3<f32>, n: vec3<f32>, cell: f32) -> vec3<f32> {
 }
 
 @fragment
-fn fs(i: VOut, @builtin(front_facing) front: bool) -> @location(0) vec4<f32> {
+fn fs(i: VOut) -> @location(0) vec4<f32> {
+    // Which way the triangle seen here faces the camera, from its own shape rather than the order of its corners: hair
+    // cards and leaves are often wound either way at random, and so half came out lit from behind (flat gray).
+    let across = cross(dpdx(i.world), dpdy(i.world));
+    let toward = select(-across, across, dot(across, g.eye.xyz - i.world) >= 0.0);
     let sampled = textureSample(tex, samp, i.uv);
     let mr = textureSample(mr_tex, mr_samp, i.uv_mr);
     let glow = m.glow.rgb * textureSample(glow_tex, samp, i.uv).rgb;
@@ -126,8 +130,8 @@ fn fs(i: VOut, @builtin(front_facing) front: bool) -> @location(0) vec4<f32> {
     let t = m.glass.x * (1.0 - metal);
     let glassy = t > 0.05;
     if ((m.flags.w == 1.0 && glassy) || (m.flags.w == 2.0 && !glassy)) { discard; }
-    // Both sides of a face are drawn; the back lights as if it faced the camera.
-    let flat = normalize(select(-i.n, i.n, front));
+    // Both sides of a face are drawn; the side seen lights as if it faced the camera.
+    let flat = normalize(select(-i.n, i.n, dot(i.n, toward) >= 0.0));
     let n = select(flat, bumped(flat, i.world, i.uv_normal, m.glass.w), m.glass.w != 0.0);
     let key = max(dot(n, g.light_dir.xyz), 0.0);
     // A soft room, bright overhead and darker toward the floor so no side goes black (the browser's environment

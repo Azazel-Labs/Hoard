@@ -319,11 +319,21 @@ struct Index<'a> {
     members: HashMap<String, Vec<&'a Skeleton>>,
     /// How many takes each file of takes has.
     takes: HashMap<&'a str, usize>,
+    /// The first character that fits each pack's skeleton (its id and bones), for an animation linked to nothing,
+    /// whose fits depend on nothing else: a pack's clips mostly share their bones, and going through every
+    /// character for each took the redraw check minutes.
+    first_fits: std::cell::RefCell<HashMap<String, Option<String>>>,
 }
 
 impl<'a> Index<'a> {
     fn new(all: &'a [Skeleton]) -> Self {
-        let mut ix = Self { all, by_id: HashMap::new(), members: HashMap::new(), takes: HashMap::new() };
+        let mut ix = Self {
+            all,
+            by_id: HashMap::new(),
+            members: HashMap::new(),
+            takes: HashMap::new(),
+            first_fits: std::cell::RefCell::default(),
+        };
         for s in all {
             ix.by_id.entry(s.id.as_str()).or_default().push(s);
             if s.animation {
@@ -457,20 +467,53 @@ fn made_for<'a>(conn: &Connection, ix: &Index<'a>, id: &str) -> Result<Option<&'
     let character = |id: &str| ix.character(id);
     let me = ix.get(id).first().map(|s| s.take_of.as_deref());
     let mut made_for = me.flatten().and_then(character);
+    let mut linked = Vec::new();
     if made_for.is_none() {
-        let linked: Vec<String> = conn
+        linked = conn
             .prepare_cached(
                 "SELECT l.from_id FROM asset_links l JOIN assets m ON m.id = l.from_id
                   WHERE l.to_id = ?1 AND l.rel = 'animation' AND m.archived_at IS NULL ORDER BY m.path",
             )?
             .query_map([id], |r| r.get(0))?
-            .collect::<rusqlite::Result<_>>()?;
+            .collect::<rusqlite::Result<Vec<String>>>()?;
         made_for = linked.iter().find_map(|l| character(l));
     }
-    if made_for.is_none() {
+    if made_for.is_none() && !linked.is_empty() {
         made_for = fits_of(conn, ix.all, id)?.0.first().and_then(|f| character(&f.id));
     }
+    if made_for.is_none() && linked.is_empty() {
+        made_for = first_fit(conn, ix, id)?;
+    }
     Ok(made_for)
+}
+
+/// The first character that fits animation `id` (see [`fits_of`]), linked to none: worked out once for each pack's
+/// skeleton, unless it's linked from as well.
+fn first_fit<'a>(conn: &Connection, ix: &Index<'a>, id: &str) -> Result<Option<&'a Skeleton>> {
+    let Some(me) = ix.get(id).iter().find(|s| s.animation) else { return Ok(None) };
+    let links_from: bool = conn
+        .prepare_cached("SELECT EXISTS (SELECT 1 FROM asset_links WHERE from_id = ?1 AND rel = 'animation')")?
+        .query_row([id], |r| r.get(0))?;
+    let key = (!links_from).then(|| {
+        let bones: Vec<&str> = me.bones.iter().map(String::as_str).collect();
+        format!(
+            "{}
+{}",
+            me.pack_id,
+            bones.join(
+                "
+"
+            )
+        )
+    });
+    if let Some(found) = key.as_ref().and_then(|k| ix.first_fits.borrow().get(k).cloned()) {
+        return Ok(found.and_then(|f| ix.character(&f)));
+    }
+    let found = fits_of(conn, ix.all, id)?.0.into_iter().next().map(|f| f.id);
+    if let Some(k) = key {
+        ix.first_fits.borrow_mut().insert(k, found.clone());
+    }
+    Ok(found.and_then(|f| ix.character(&f)))
 }
 
 /// The character skeleton `key`'s animations play on: the one chosen for it, while it's still a character with that

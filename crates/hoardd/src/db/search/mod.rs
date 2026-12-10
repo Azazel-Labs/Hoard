@@ -1098,8 +1098,34 @@ pub(crate) fn keep_up(conn: &Connection) -> Result<()> {
 /// the tags' index, without going to the assets, and the archive's taken off after: it holds far fewer.
 fn count_tags(conn: &Connection) -> Result<Vec<Facet>> {
     let mut counts: std::collections::HashMap<String, i64> = std::collections::HashMap::new();
-    let all = "SELECT tag, COUNT(*) FROM asset_tags GROUP BY tag";
-    let archived = format!("SELECT tag, COUNT(*) FROM asset_tags WHERE asset_id IN ({ARCHIVED_IDS}) GROUP BY tag");
+    // From the tags' rows and what's kept of every asset, as searches have them (kept up as the library changes), all
+    // but `set:` tags, which those leave out: counting every tag again in SQL after each write took most of a second
+    // while packs came in.
+    let tree = Tree::load(conn)?;
+    let quick = match facts(conn)? {
+        Some(facts) => {
+            let kept = tag_rows::tag_rows(conn, &tree)?;
+            for (tag, rows) in &kept.own {
+                let n = rows
+                    .iter()
+                    .filter(|&&r| {
+                        let at = r as usize;
+                        facts.kind.get(at).is_some_and(|&k| k != facts::NO_ASSET)
+                            && facts.flags.get(at).is_some_and(|f| f & facts::IN_LIBRARY != 0)
+                    })
+                    .count();
+                counts.insert(tag.clone(), i64::try_from(n).unwrap_or(i64::MAX));
+            }
+            true
+        }
+        None => false,
+    };
+    let only = if quick { "WHERE tag >= 'set:' AND tag < 'set;'" } else { "" };
+    let all = format!("SELECT tag, COUNT(*) FROM asset_tags {only} GROUP BY tag");
+    let all = all.as_str();
+    let only = if quick { "AND tag >= 'set:' AND tag < 'set;'" } else { "" };
+    let archived =
+        format!("SELECT tag, COUNT(*) FROM asset_tags WHERE asset_id IN ({ARCHIVED_IDS}) {only} GROUP BY tag");
     let archived = archived.as_str();
     for (sql, sign) in [(all, 1), (archived, -1)] {
         let mut stmt = conn.prepare_cached(sql)?;

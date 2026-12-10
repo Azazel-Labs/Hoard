@@ -754,32 +754,37 @@ fn look_ranked_search_keeps_filters_and_order() {
     )
     .unwrap();
     let ids = |page: SearchPage| page.items.into_iter().map(|a| a.id).collect::<Vec<_>>();
-    let rank = LookRank {
-        scores: vec![("t3".into(), 0.9), ("t2".into(), 0.8), ("t1".into(), 0.7)],
-        exclude: Some("a1".into()),
-        blend: false,
-        keys: Keys::Thumbs,
-    };
-    let q = SearchQuery::default();
-    assert_eq!(ids(search_ranked(&conn, &q, true, Some(&rank)).unwrap()), ["a3", "a2"], "best first, minus a1");
-    // While a job is writing: the search doesn't wait for the library's write lock, as it fills only its own tables.
-    {
-        let writer = pool.get().unwrap();
-        writer.execute_batch("BEGIN IMMEDIATE; UPDATE packs SET name = 'Stones';").unwrap();
-        conn.busy_handler(None::<fn(i32) -> bool>).unwrap();
-        assert_eq!(ids(search_ranked(&conn, &q, true, Some(&rank)).unwrap()), ["a3", "a2"]);
-        writer.execute_batch("ROLLBACK;").unwrap();
-    }
-    let q = SearchQuery { kind: Some("texture".into()), ..Default::default() };
-    let page = search_ranked(&conn, &q, true, Some(&rank)).unwrap();
-    assert_eq!(page.kinds.len(), 2, "the kind facet counts the ranked set");
-    assert_eq!(ids(page), ["a2"]);
+    // Filtered in memory as other searches are, and in SQL as it is when a search asks for more: alike.
+    for sql in [false, true] {
+        LOOK_IN_SQL.store(sql, std::sync::atomic::Ordering::Relaxed);
+        let rank = LookRank {
+            scores: vec![("t3".into(), 0.9), ("t2".into(), 0.8), ("t1".into(), 0.7)],
+            exclude: Some("a1".into()),
+            blend: false,
+            keys: Keys::Thumbs,
+        };
+        let q = SearchQuery::default();
+        assert_eq!(ids(search_ranked(&conn, &q, true, Some(&rank)).unwrap()), ["a3", "a2"], "best first, minus a1");
+        // While a job is writing: the search doesn't wait for the library's write lock, as it fills only its own tables.
+        {
+            let writer = pool.get().unwrap();
+            writer.execute_batch("BEGIN IMMEDIATE; UPDATE packs SET name = 'Stones';").unwrap();
+            conn.busy_handler(None::<fn(i32) -> bool>).unwrap();
+            assert_eq!(ids(search_ranked(&conn, &q, true, Some(&rank)).unwrap()), ["a3", "a2"]);
+            writer.execute_batch("ROLLBACK;").unwrap();
+        }
+        let q = SearchQuery { kind: Some("texture".into()), ..Default::default() };
+        let page = search_ranked(&conn, &q, true, Some(&rank)).unwrap();
+        assert_eq!(page.kinds.len(), 2, "the kind facet counts the ranked set");
+        assert_eq!(ids(page), ["a2"]);
 
-    // Blended (text-to-image): word matches and look matches both count.
-    let rank = LookRank { scores: vec![("t3".into(), 0.2)], exclude: None, blend: true, keys: Keys::Thumbs };
-    let q = SearchQuery { q: Some("mossy".into()), ..Default::default() };
-    assert_eq!(ids(search_ranked(&conn, &q, false, Some(&rank)).unwrap()), ["a2", "a3"]);
-    assert_eq!(ids(search(&conn, &q, false).unwrap()), ["a2"], "a plain search is unchanged");
+        // Blended (text-to-image): word matches and look matches both count.
+        let rank = LookRank { scores: vec![("t3".into(), 0.2)], exclude: None, blend: true, keys: Keys::Thumbs };
+        let q = SearchQuery { q: Some("mossy".into()), ..Default::default() };
+        assert_eq!(ids(search_ranked(&conn, &q, false, Some(&rank)).unwrap()), ["a2", "a3"]);
+        assert_eq!(ids(search(&conn, &q, false).unwrap()), ["a2"], "a plain search is unchanged");
+    }
+    LOOK_IN_SQL.store(false, std::sync::atomic::Ordering::Relaxed);
 }
 
 /// How long searching a big library takes, step by step: `cargo test -p hoardd --release --lib big_library -- --ignored --nocapture`.
@@ -1284,3 +1289,6 @@ fn upkeep_timing() {
     stop.store(true, std::sync::atomic::Ordering::Release);
     println!("the longest an edit waited meanwhile: {:.1?}", editor.join().unwrap());
 }
+
+/// Searches by look go through SQL as they used to, to compare.
+pub(super) static LOOK_IN_SQL: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);

@@ -14,7 +14,7 @@ mod tag_rows;
 #[cfg(test)]
 mod tests;
 
-use facts::{facts, facts_search, search_facts};
+use facts::{facts, facts_search, looked_rows, search_facts, search_facts_of};
 use tag_rows::{tags, tags_of_rows};
 
 /// Turn free text into a safe FTS5 query: every term becomes a quoted prefix match, and all must match.
@@ -686,8 +686,8 @@ pub(crate) fn search(conn: &Connection, q: &SearchQuery, with_facets: bool) -> R
 }
 
 /// A ranking by look (or by words and look together) into this connection's temporary tables, for the search's SQL
-/// to join.
-fn put_look_in(conn: &Connection, q: &SearchQuery, look: &LookRank, tree: &Tree) -> Result<()> {
+/// to join: with `sql_blend`, the words' matches too, for SQL to blend them (see [`blend_candidates`]).
+fn put_look_in(conn: &Connection, q: &SearchQuery, look: &LookRank, tree: &Tree, sql_blend: bool) -> Result<()> {
     conn.execute_batch(
         "CREATE TEMP TABLE IF NOT EXISTS look_rank (hash TEXT PRIMARY KEY, score REAL NOT NULL) WITHOUT ROWID;
          DELETE FROM temp.look_rank;",
@@ -718,7 +718,8 @@ fn put_look_in(conn: &Connection, q: &SearchQuery, look: &LookRank, tree: &Tree)
     if let Some(tx) = tx {
         tx.commit()?;
     }
-    if look.blend
+    if sql_blend
+        && look.blend
         && let Some(fts) = q.q.as_deref().and_then(|t| words_in(t, tree).find)
     {
         conn.execute_batch(
@@ -746,8 +747,18 @@ pub(crate) fn search_ranked(
     let limit = i64::from(q.limit.unwrap_or(60).clamp(1, 5000));
     let offset = i64::from(q.offset.unwrap_or(0));
     let tree = Tree::load(conn)?;
+    // A ranking by look asking only for what's kept of every asset is filtered in memory too, as words are.
+    let look_facts = match look {
+        #[cfg(test)]
+        Some(_) if tests::LOOK_IN_SQL.load(std::sync::atomic::Ordering::Relaxed) => None,
+        Some(_) => match facts_search(&SearchQuery { sort: None, ..q.clone() }, &tree) {
+            Some(s) => facts(conn)?.map(|f| (s, f)),
+            None => None,
+        },
+        None => None,
+    };
     if let Some(look) = look {
-        put_look_in(conn, q, look, &tree)?;
+        put_look_in(conn, q, look, &tree, look_facts.is_none())?;
     }
     let f = build_filter(q, true, look, &tree);
     let where_sql = f.where_sql();
@@ -815,6 +826,15 @@ pub(crate) fn search_ranked(
     });
     let mut ranked = ranked.or_else(|| sort_key.as_deref().and_then(|k| kept_ranked(k, writes)));
     let mut found_unordered = None;
+    if let (Some((s, facts)), Some(look)) = (&look_facts, look) {
+        let (found, counts) = search_facts_of(conn, facts, s, &tree, Some(looked_rows(conn, facts, look, s)?))?;
+        counted = Some(counts);
+        ranked = Some(Arc::new(match chosen {
+            Some(order) => in_order_of(conn, &found, order, blobs)?,
+            None => found.clone(),
+        }));
+        found_unordered = Some(Arc::new(found));
+    }
     if ranked.is_none()
         && look.is_none()
         && let Some(order) = chosen

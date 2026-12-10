@@ -1,5 +1,6 @@
 //! What a search tells assets apart by, every asset's kept in memory between searches.
 
+use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
 
 use anyhow::Result;
@@ -7,8 +8,8 @@ use rusqlite::Connection;
 
 use super::tag_rows::{Rows, tag_rows};
 use super::{
-    Counts, LATER_TAKE, LIVE, SUPPORTING, SearchQuery, Tree, Words, asked_kinds, browsed_folder, chosen_order,
-    kind_facets, words_in,
+    Counts, Keys, LATER_TAKE, LIVE, LookRank, SUPPORTING, SearchQuery, Tree, Words, asked_kinds, browsed_folder,
+    chosen_order, kind_facets, words_in,
 };
 
 /// What a search tells assets apart by, for every asset in the library by its row: its kind and pack, whether it's in
@@ -26,14 +27,14 @@ pub(super) struct Facts {
     /// Each row's pack, as its place in `packs`.
     pub(super) pack: Vec<u32>,
     pub(super) kinds: Vec<String>,
-    pub(super) packs: std::collections::HashMap<String, u32>,
+    pub(super) packs: HashMap<String, u32>,
     /// The row of the asset each row of the search index is of, by the index's row ([`NO_ROW`] for none).
     pub(super) by_fts_row: Vec<u32>,
     /// Every asset's row, newest first, as browsing goes.
     pub(super) order: Vec<u32>,
     /// The rows of the materials each asset owns, by its id (see [`SUPPORTING`]), and some it no longer does: whether
     /// they support it changes when it's added or removed.
-    pub(super) owners: std::collections::HashMap<String, Vec<u32>>,
+    pub(super) owners: HashMap<String, Vec<u32>>,
 }
 
 pub(super) const NO_ASSET: u16 = u16::MAX;
@@ -176,10 +177,10 @@ pub(super) fn read_facts(conn: &Connection) -> Result<Option<Facts>> {
         flags: Vec::new(),
         pack: Vec::new(),
         kinds: Vec::new(),
-        packs: std::collections::HashMap::new(),
+        packs: HashMap::new(),
         by_fts_row: Vec::new(),
         order: Vec::with_capacity(rows),
-        owners: std::collections::HashMap::new(),
+        owners: HashMap::new(),
     };
     facts.make_room(most, most_fts);
     let mut stmt =
@@ -428,7 +429,23 @@ pub(super) fn search_facts(
     s: &FactsSearch,
     tree: &Tree,
 ) -> Result<(Vec<i64>, Counts)> {
-    let matched = s.find.as_deref().map(|w| matched_rows(conn, facts, w, s.ranked)).transpose()?;
+    search_facts_of(conn, facts, s, tree, None)
+}
+
+/// [`search_facts`] going through `given` (rows, in order) rather than what the words match or the whole library:
+/// what a ranking by look found (see [`looked_rows`]).
+pub(super) fn search_facts_of(
+    conn: &Connection,
+    facts: &Facts,
+    s: &FactsSearch,
+    tree: &Tree,
+    given: Option<Vec<u32>>,
+) -> Result<(Vec<i64>, Counts)> {
+    let matched = match given {
+        Some(given) => Some(given),
+        None => s.find.as_deref().map(|w| matched_rows(conn, facts, w, s.ranked)).transpose()?,
+    };
+    let ranked = s.ranked || matched.is_some() && s.find.is_none();
     let without = s.without.as_deref().map(|w| matched_rows(conn, facts, w, false)).transpose()?;
     let without = without.map(|w| Rows::of(w.into_iter().map(i64::from)));
     let tagged = if s.tags.is_empty() {
@@ -445,7 +462,7 @@ pub(super) fn search_facts(
     });
     let pack = s.pack.as_deref().map(|p| facts.packs.get(p).copied().unwrap_or(NO_ROW));
     let candidates: Box<dyn Iterator<Item = u32>> = match matched {
-        Some(rows) if s.ranked => Box::new(rows.into_iter()),
+        Some(rows) if ranked => Box::new(rows.into_iter()),
         Some(rows) => {
             let matched = Rows::of(rows.iter().map(|&r| i64::from(r)));
             Box::new(facts.order.iter().copied().filter(move |&r| matched.has(i64::from(r))))
@@ -488,4 +505,58 @@ pub(super) fn search_facts(
         found,
         Counts { total, supporting_hidden, takes_hidden, kinds: kind_facets(kinds), folders: Vec::new(), tags: None },
     ))
+}
+
+/// The rows a ranking by look (in `temp.look_rank`, see [`super::put_look_in`]) finds, best first, as the search's
+/// SQL would order them: a few thousand pictures or sounds at most, looked up by their hashes, rather than every asset
+/// in the library joined to them (a second and more). Blended, the words' matches come in too, a match counting
+/// about as much as a fairly close look; otherwise words leave out what they don't match.
+pub(super) fn looked_rows(conn: &Connection, facts: &Facts, look: &LookRank, s: &FactsSearch) -> Result<Vec<u32>> {
+    const BY_THUMB: &str = "SELECT a.rowid, lr.score, a.id FROM temp.look_rank lr CROSS JOIN assets a
+                              ON a.thumb_hash = lr.hash";
+    const BY_FILE: &str = "SELECT a.rowid, lr.score, a.id FROM temp.look_rank lr CROSS JOIN assets a
+                             ON a.blob_hash = lr.hash";
+    let sql = match look.keys {
+        Keys::Thumbs => BY_THUMB.to_owned(),
+        Keys::Files => BY_FILE.to_owned(),
+        Keys::Mixed => format!("{BY_FILE} WHERE a.kind = 'audio' UNION ALL {BY_THUMB} WHERE a.kind != 'audio'"),
+    };
+    let mut scored: HashMap<u32, (f64, String)> = HashMap::new();
+    let mut stmt = conn.prepare_cached(&sql)?;
+    let mut rows = stmt.query([])?;
+    while let Some(r) = rows.next()? {
+        let id: String = r.get(2)?;
+        if look.exclude.as_deref() == Some(id.as_str()) {
+            continue;
+        }
+        let Ok(row) = u32::try_from(r.get::<_, i64>(0)?) else { continue };
+        scored.insert(row, (r.get(1)?, id));
+    }
+    let words = s.find.as_deref().map(|w| matched_rows(conn, facts, w, true)).transpose()?;
+    // Each row with its score, where the words have it (or none), and id: best first, as `ORDER BY` has them.
+    let mut ranked: Vec<(u32, f64, usize, String)> = match words {
+        Some(words) if look.blend => {
+            let mut found: Vec<_> = words
+                .iter()
+                .enumerate()
+                .map(|(at, &row)| {
+                    let (score, id) = scored.remove(&row).unwrap_or_default();
+                    (row, 0.25 + score, at, id)
+                })
+                .collect();
+            found.extend(scored.into_iter().map(|(row, (score, id))| (row, score, usize::MAX, id)));
+            found
+        }
+        Some(words) => {
+            let words: HashSet<u32> = words.into_iter().collect();
+            scored
+                .into_iter()
+                .filter(|(row, _)| words.contains(row))
+                .map(|(row, (score, id))| (row, score, usize::MAX, id))
+                .collect()
+        }
+        None => scored.into_iter().map(|(row, (score, id))| (row, score, usize::MAX, id)).collect(),
+    };
+    ranked.sort_by(|a, b| b.1.total_cmp(&a.1).then(a.2.cmp(&b.2)).then_with(|| a.3.cmp(&b.3)));
+    Ok(ranked.into_iter().map(|(row, ..)| row).collect())
 }

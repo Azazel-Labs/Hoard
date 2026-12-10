@@ -59,10 +59,12 @@ pub(crate) fn outfit(conn: &Connection, id: &str) -> Result<Option<Outfit>> {
         materials.map(|m| serde_json::from_str(&m)).transpose()?.unwrap_or_default();
     let looks: BTreeMap<String, MaterialLook> =
         looks.map(|l| serde_json::from_str(&l)).transpose()?.unwrap_or_default();
-    // A map's own file where it can be read and isn't slow to, else its thumbnail; each role's largest first.
+    // A map's own file where it can be read and isn't slow to, else its thumbnail; each role's largest first. A
+    // thumbnail is small, and was scaled down unweighted by opacity before that was put right: thin cut-out shapes
+    // in one (grass) are darkened.
     let mut stmt = conn.prepare_cached(
         "SELECT m.role, a.blob_hash, a.thumb_hash, json_extract(a.meta, '$.ue_srgb'),
-                lower(a.ext) IN ('png', 'jpg', 'jpeg')
+                lower(a.ext) IN ('png', 'jpg', 'jpeg', 'tga')
                   AND MAX(COALESCE(json_extract(a.meta, '$.width'), 99999),
                           COALESCE(json_extract(a.meta, '$.height'), 99999)) <= 4096
            FROM material_maps m JOIN assets a ON a.id = m.texture_id
@@ -174,7 +176,12 @@ impl Outfit {
     fn bake(&self, slot: &Slot) -> Option<Baked> {
         let mut by_role = HashMap::new();
         for m in &slot.maps {
-            match self.files.get(&m.hash).map(|bytes| image::load_from_memory(bytes)) {
+            // A TGA has nothing at its start that says so.
+            let read = |bytes: &[u8]| {
+                image::load_from_memory(bytes)
+                    .or_else(|e| image::load_from_memory_with_format(bytes, image::ImageFormat::Tga).map_err(|_| e))
+            };
+            match self.files.get(&m.hash).map(|bytes| read(bytes)) {
                 Some(Ok(img)) => {
                     by_role.insert(m.role, as_read_at(img.to_rgba8(), m.role, m.srgb, MODEL_PX));
                 }
@@ -232,7 +239,7 @@ fn sized(map: &RgbaImage, (w, h): (u32, u32)) -> std::borrow::Cow<'_, RgbaImage>
     if map.dimensions() == (w, h) {
         return std::borrow::Cow::Borrowed(map);
     }
-    std::borrow::Cow::Owned(image::imageops::resize(map, w, h, image::imageops::FilterType::Triangle))
+    std::borrow::Cow::Owned(crate::materials::shrink(map, w, h))
 }
 
 /// A sphere's maps as a model's, meaning what they do there (see `hoard_render::sphere`).

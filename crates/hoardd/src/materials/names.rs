@@ -360,6 +360,30 @@ pub(crate) struct Candidate<'a> {
     pub(crate) unreal_normal: Option<Role>,
 }
 
+/// What a texture property of a shader the pack wrote itself (a Shader Graph's) is, by its name: `_Base_Color_Texture`
+/// and `_AlbedoTexture` are color maps, `_AOMap` occlusion. `None` when its name says nothing (`_ILM_Texture`), and for
+/// a mask, which in a shader is mostly channels of this and that, not opacity (HDRP's `_MaskMap`).
+pub(crate) fn role_of_property(prop: &str) -> Option<Role> {
+    let mut words = words(prop);
+    while words.first().is_some_and(|w| w.chars().all(|c| c.is_ascii_digit())) {
+        words.remove(0);
+    }
+    loop {
+        let last = words.last_mut()?;
+        if last.chars().all(|c| c.is_ascii_digit()) || ["texture", "tex", "map", "sampler"].contains(&last.as_str()) {
+            words.pop();
+        } else if let Some(stem) =
+            last.strip_suffix("map").or_else(|| last.strip_suffix("texture")).filter(|s| s.len() > 1)
+        {
+            *last = stem.to_owned();
+        } else {
+            break;
+        }
+    }
+    let words = words.join(" ");
+    ROLE_WORDS.iter().find(|(w, ..)| *w == words && w.len() > 1 && *w != "mask").map(|(_, role, _)| *role)
+}
+
 /// A store's word for a kind of map (`albedo`, `displacement`, `ambient occlusion`) as a role.
 pub(crate) fn role_of_word(word: &str) -> Option<Role> {
     let words = tokens(word).into_iter().map(|t| t.text).collect::<Vec<_>>().join(" ");

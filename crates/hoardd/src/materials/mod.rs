@@ -53,7 +53,7 @@ use models::{
     UnrealSlots, dress_models, link_models, link_unreal_slots, mark_owned, read_material_names, recolor_stls,
     redraw_glass, unreal_slots,
 };
-pub(crate) use names::{ALL_ROLES, Role, parse_map};
+pub(crate) use names::{ALL_ROLES, Role, parse_map, role_of_property};
 use names::{Candidate, Found, dir_of, find, role_of_word};
 pub(crate) use paint::painted;
 
@@ -703,6 +703,32 @@ pub(crate) fn reads_whole(role: Role, ext: &str, px: Option<u32>) -> bool {
         && ["png", "jpg", "jpeg"].iter().any(|e| ext.eq_ignore_ascii_case(e))
 }
 
+/// `img` scaled to `w` by `h`, weighted by how solid each pixel is where some are see-through, as a picture's
+/// thumbnail is: the color clear pixels hold doesn't darken the cut-out shapes beside them.
+pub(crate) fn shrink(img: &image::RgbaImage, w: u32, h: u32) -> image::RgbaImage {
+    use image::imageops::FilterType::Triangle;
+    if img.pixels().all(|p| p[3] == 255) {
+        return image::imageops::resize(img, w, h, Triangle);
+    }
+    let mut f = image::DynamicImage::ImageRgba8(img.clone()).into_rgba32f();
+    for p in f.pixels_mut() {
+        let a = p[3];
+        for c in &mut p.0[..3] {
+            *c *= a;
+        }
+    }
+    let mut f = image::imageops::resize(&f, w, h, Triangle);
+    for p in f.pixels_mut() {
+        let a = p[3];
+        if a > 0.0 {
+            for c in &mut p.0[..3] {
+                *c = (*c / a).min(1.0);
+            }
+        }
+    }
+    image::DynamicImage::ImageRgba32F(f).into_rgba8()
+}
+
 /// A map as [`hoard_render::sphere`] takes one of its role (color as sRGB, the rest linear), where the engine it came
 /// from reads it the other way. Normal maps are never sRGB.
 fn as_read(img: image::RgbaImage, role: Role, srgb: Option<bool>) -> image::RgbaImage {
@@ -714,7 +740,7 @@ fn as_read_at(mut img: image::RgbaImage, role: Role, srgb: Option<bool>, most: u
     let (w, h) = img.dimensions();
     if w.max(h) > most {
         let to = |v: u32| (v * most / w.max(h)).max(1);
-        img = image::imageops::resize(&img, to(w), to(h), image::imageops::FilterType::Triangle);
+        img = shrink(&img, to(w), to(h));
     }
     let color = matches!(role, Role::BaseColor | Role::Emissive);
     if let Some(srgb) = srgb.filter(|s| *s != color && !matches!(role, Role::Normal | Role::NormalDx)) {

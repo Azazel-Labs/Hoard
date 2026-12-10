@@ -239,3 +239,39 @@ fn a_cut_short_binary_file_is_an_error_not_a_panic() {
         let _ = parse(&file[..n]);
     }
 }
+
+#[test]
+fn a_shader_graphs_textures_are_read_by_their_names() {
+    let tex = |guid: &str| (guid.to_owned(), [1.0, 1.0], [0.0, 0.0]);
+    let m = UnityMat {
+        textures: [
+            ("_Base_Color_Texture", "a"),
+            ("_ILM_Texture", "b"),
+            ("_MaskMap", "f"),
+            ("_Normal_Map", "c"),
+            ("_OLS_Texture", "d"),
+            ("_AOMap", "g"),
+        ]
+        .into_iter()
+        .map(|(p, g)| (p.to_owned(), tex(g)))
+        .collect(),
+        ..UnityMat::default()
+    };
+    assert_eq!(m.maps(), vec![(Role::Ao, "g"), (Role::BaseColor, "a"), (Role::Normal, "c")]);
+    for (prop, role) in [
+        ("_AlbedoTexture", Some(Role::BaseColor)),
+        ("_normalmap", Some(Role::Normal)),
+        ("_BaseColorMap0", Some(Role::BaseColor)),
+        ("_1_Normal_Map", Some(Role::Normal)),
+        ("_Alpha_Map", Some(Role::Opacity)),
+        ("Mask", None),
+        ("Material_Texture2D_0", None),
+        ("_Body_Color_Texture", None),
+    ] {
+        assert_eq!(crate::materials::role_of_property(prop), role, "{prop}");
+    }
+    // Unity's own come first.
+    let mut both = m.clone();
+    both.textures.insert("_MainTex".to_owned(), tex("e"));
+    assert!(both.maps().contains(&(Role::BaseColor, "e")));
+}

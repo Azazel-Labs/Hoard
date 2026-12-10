@@ -1693,4 +1693,24 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
                       AND json_type(a.meta, '$.thumb_dressed') IS NULL AND a.thumb_hash IS NOT NULL)
         AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'materials' AND j.pack_id = p.id
                           AND j.status IN ('queued', 'running'));",
+    // 142: a Unity material's textures are also read by their properties' names where its shader is the pack's own
+    // (`_Base_Color_Texture`: `crate::materials::role_of_property`), and a model is dressed in a TGA map itself, not
+    // its thumbnail, scaled weighted by opacity (thin cut-out grass had come out nearly black). Models in a pack with
+    // Unity materials whose slots wear a material without maps, or a see-through TGA, are dressed again after the
+    // pack's materials are read again.
+    "UPDATE assets SET meta = json_remove(meta, '$.thumb_dressed')
+      WHERE kind = 'model' AND json_type(meta, '$.thumb_dressed') IS NOT NULL
+        AND pack_id IN (SELECT pack_id FROM assets WHERE ext = 'mat')
+        AND EXISTS (SELECT 1 FROM json_each(assets.meta, '$.material_slots') s
+                     WHERE NOT EXISTS (SELECT 1 FROM material_maps m WHERE m.material_id = s.value)
+                        OR EXISTS (SELECT 1 FROM material_maps m JOIN assets t ON t.id = m.texture_id
+                                    WHERE m.material_id = s.value AND lower(t.ext) = 'tga'
+                                      AND json_extract(t.meta, '$.alpha') = 1));
+     INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
+       SELECT 'materials', p.id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
+              strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+       FROM packs p WHERE p.status = 'ready'
+        AND EXISTS (SELECT 1 FROM assets a WHERE a.pack_id = p.id AND a.ext = 'mat')
+        AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'materials' AND j.pack_id = p.id
+                          AND j.status IN ('queued', 'running'));",
 ];

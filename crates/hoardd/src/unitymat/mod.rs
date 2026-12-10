@@ -58,14 +58,23 @@ pub(crate) fn parse(bytes: &[u8]) -> Result<UnityMat> {
 }
 
 impl UnityMat {
-    /// The textures by role, as GUIDs of their files.
+    /// The textures by role, as GUIDs of their files. A shader of the pack's own (a Shader Graph's) names its
+    /// properties as it likes: one whose name says what it is (`_Base_Color_Texture`, `_Normal_Map`) is read as
+    /// that, after Unity's own.
     pub(crate) fn maps(&self) -> Vec<(Role, &str)> {
         let mut out: Vec<(Role, &str)> = Vec::new();
-        for (prop, role) in TEXTURES {
-            if let Some((guid, ..)) = self.textures.get(*prop)
-                && !out.iter().any(|(r, _)| r == role)
+        let known = TEXTURES.iter().map(|(prop, role)| (*prop, Some(*role)));
+        let named = self
+            .textures
+            .keys()
+            .filter(|p| TEXTURES.iter().all(|(t, _)| t != p))
+            .map(|p| (p.as_str(), crate::materials::role_of_property(p)));
+        for (prop, role) in known.chain(named) {
+            if let Some(role) = role
+                && let Some((guid, ..)) = self.textures.get(prop)
+                && !out.iter().any(|(r, _)| *r == role)
             {
-                out.push((*role, guid));
+                out.push((role, guid));
             }
         }
         out

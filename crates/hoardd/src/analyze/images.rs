@@ -139,6 +139,32 @@ pub(crate) fn tonemap(img: &DynamicImage) -> DynamicImage {
     DynamicImage::ImageRgba8(out)
 }
 
+/// `img` scaled to fit in `size` square, its proportions kept. A picture with see-through pixels is scaled weighted by
+/// how solid each is, so the color those that are clear happen to hold (black, mostly) doesn't run into what's solid
+/// beside them: thin cut-out shapes (blades of grass, hair cards) came out nearly black.
+pub(crate) fn shrunk(img: &DynamicImage, size: u32) -> DynamicImage {
+    if !img.color().has_alpha() {
+        return img.thumbnail(size, size);
+    }
+    let mut f = img.to_rgba32f();
+    for p in f.pixels_mut() {
+        let a = p[3];
+        for c in &mut p.0[..3] {
+            *c *= a;
+        }
+    }
+    let mut f = DynamicImage::ImageRgba32F(f).thumbnail(size, size).into_rgba32f();
+    for p in f.pixels_mut() {
+        let a = p[3];
+        if a > 0.0 {
+            for c in &mut p.0[..3] {
+                *c = (*c / a).min(1.0);
+            }
+        }
+    }
+    DynamicImage::ImageRgba32F(f)
+}
+
 /// Thumbnail and color facts from decoded pixels. `full` = these are the real pixels (not a small proxy such as
 /// an embedded preview), so pixel-art and tiling tests are meaningful.
 pub(super) fn analyze_pixels(img: &DynamicImage, a: &mut Analysis, full: bool) -> anyhow::Result<()> {
@@ -149,7 +175,7 @@ pub(super) fn analyze_pixels(img: &DynamicImage, a: &mut Analysis, full: bool) -
         let scale = (thumb_size() / w.max(h)).max(1);
         img.resize(w * scale, h * scale, FilterType::Nearest)
     } else {
-        img.thumbnail(thumb_size(), thumb_size())
+        shrunk(img, thumb_size())
     };
     let rgba = thumb.to_rgba8();
     a.thumb = Some(thumb_bytes(&rgba, pixel_art)?);

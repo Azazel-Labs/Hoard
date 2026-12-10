@@ -1662,4 +1662,7 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
         AND EXISTS (SELECT 1 FROM assets a WHERE a.pack_id = p.id AND a.ext = 'mat')
         AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'materials' AND j.pack_id = p.id
                           AND j.status IN ('queued', 'running'));",
+    // 139: models by their triangles, for a model's near copies (`nearcopies::of_asset`): read from every model's
+    // metadata, they took a model's page most of a second to open.
+    "CREATE INDEX IF NOT EXISTS assets_triangles ON assets (json_extract(meta, '$.triangles')) WHERE kind = 'model';",
 ];

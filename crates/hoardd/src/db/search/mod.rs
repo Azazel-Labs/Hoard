@@ -685,6 +685,56 @@ pub(crate) fn search(conn: &Connection, q: &SearchQuery, with_facets: bool) -> R
     search_ranked(conn, q, with_facets, None)
 }
 
+/// A ranking by look (or by words and look together) into this connection's temporary tables, for the search's SQL
+/// to join.
+fn put_look_in(conn: &Connection, q: &SearchQuery, look: &LookRank, tree: &Tree) -> Result<()> {
+    conn.execute_batch(
+        "CREATE TEMP TABLE IF NOT EXISTS look_rank (hash TEXT PRIMARY KEY, score REAL NOT NULL) WITHOUT ROWID;
+         DELETE FROM temp.look_rank;",
+    )?;
+    // In one transaction rather than one each: thousands of rows, and each transaction costs more than its row.
+    // A deferred one, not `db::transaction`: these rows go only in this connection's own temp tables, and one that
+    // takes the library's write lock first waited behind every job's writes, for up to 46 seconds.
+    let tx = if conn.is_autocommit() {
+        Some(rusqlite::Transaction::new_unchecked(conn, rusqlite::TransactionBehavior::Deferred)?)
+    } else {
+        None
+    };
+    let mut insert = conn.prepare_cached("INSERT OR REPLACE INTO temp.look_rank (hash, score) VALUES (?1, ?2)")?;
+    for (hash, score) in &look.scores {
+        insert.execute(params![hash, f64::from(*score)])?;
+    }
+    drop(insert);
+    if !matches!(look.keys, Keys::Thumbs) {
+        // A song isn't listened to itself: it ranks as the best of its parts.
+        conn.prepare_cached(
+            "INSERT OR REPLACE INTO temp.look_rank (hash, score)
+             SELECT s.blob_hash, MAX(r.score) FROM song_parts p JOIN assets a ON a.id = p.asset_id
+               JOIN temp.look_rank r ON r.hash = a.blob_hash JOIN assets s ON s.id = p.song_id
+              GROUP BY s.blob_hash",
+        )?
+        .execute([])?;
+    }
+    if let Some(tx) = tx {
+        tx.commit()?;
+    }
+    if look.blend
+        && let Some(fts) = q.q.as_deref().and_then(|t| words_in(t, tree).find)
+    {
+        conn.execute_batch(
+            "CREATE TEMP TABLE IF NOT EXISTS word_rank (asset_id TEXT PRIMARY KEY, rank REAL NOT NULL) WITHOUT ROWID;
+             DELETE FROM temp.word_rank;",
+        )?;
+        conn.prepare_cached(WORD_RANK)?.execute([fts])?;
+        conn.execute_batch(
+            "CREATE TEMP TABLE IF NOT EXISTS blend (id TEXT PRIMARY KEY) WITHOUT ROWID;
+             DELETE FROM temp.blend;",
+        )?;
+        conn.prepare_cached(blend_candidates(look))?.execute([])?;
+    }
+    Ok(())
+}
+
 /// [`search`], optionally ranked by look: only assets whose thumbnail is in `look` match (or, blended, those and the
 /// text matches), best first unless another order is asked for.
 pub(crate) fn search_ranked(
@@ -697,50 +747,7 @@ pub(crate) fn search_ranked(
     let offset = i64::from(q.offset.unwrap_or(0));
     let tree = Tree::load(conn)?;
     if let Some(look) = look {
-        conn.execute_batch(
-            "CREATE TEMP TABLE IF NOT EXISTS look_rank (hash TEXT PRIMARY KEY, score REAL NOT NULL) WITHOUT ROWID;
-             DELETE FROM temp.look_rank;",
-        )?;
-        // In one transaction rather than one each: thousands of rows, and each transaction costs more than its row.
-        // A deferred one, not `db::transaction`: these rows go only in this connection's own temp tables, and one that
-        // takes the library's write lock first waited behind every job's writes, for up to 46 seconds.
-        let tx = if conn.is_autocommit() {
-            Some(rusqlite::Transaction::new_unchecked(conn, rusqlite::TransactionBehavior::Deferred)?)
-        } else {
-            None
-        };
-        let mut insert = conn.prepare_cached("INSERT OR REPLACE INTO temp.look_rank (hash, score) VALUES (?1, ?2)")?;
-        for (hash, score) in &look.scores {
-            insert.execute(params![hash, f64::from(*score)])?;
-        }
-        drop(insert);
-        if !matches!(look.keys, Keys::Thumbs) {
-            // A song isn't listened to itself: it ranks as the best of its parts.
-            conn.prepare_cached(
-                "INSERT OR REPLACE INTO temp.look_rank (hash, score)
-                 SELECT s.blob_hash, MAX(r.score) FROM song_parts p JOIN assets a ON a.id = p.asset_id
-                   JOIN temp.look_rank r ON r.hash = a.blob_hash JOIN assets s ON s.id = p.song_id
-                  GROUP BY s.blob_hash",
-            )?
-            .execute([])?;
-        }
-        if let Some(tx) = tx {
-            tx.commit()?;
-        }
-        if look.blend
-            && let Some(fts) = q.q.as_deref().and_then(|t| words_in(t, &tree).find)
-        {
-            conn.execute_batch(
-                "CREATE TEMP TABLE IF NOT EXISTS word_rank (asset_id TEXT PRIMARY KEY, rank REAL NOT NULL) WITHOUT ROWID;
-                 DELETE FROM temp.word_rank;",
-            )?;
-            conn.prepare_cached(WORD_RANK)?.execute([fts])?;
-            conn.execute_batch(
-                "CREATE TEMP TABLE IF NOT EXISTS blend (id TEXT PRIMARY KEY) WITHOUT ROWID;
-                 DELETE FROM temp.blend;",
-            )?;
-            conn.prepare_cached(blend_candidates(look))?.execute([])?;
-        }
+        put_look_in(conn, q, look, &tree)?;
     }
     let f = build_filter(q, true, look, &tree);
     let where_sql = f.where_sql();
@@ -796,8 +803,35 @@ pub(crate) fn search_ranked(
             found
         })
     };
+    // In any other order (by name, say), a search finds what it finds in the usual one: found and counted from what's
+    // kept of every asset too, and only those put in order, rather than going through the library in SQL for the
+    // count and again along an index for each page (seconds each, by name or size). Kept for the next pages.
+    let sort_key = key.as_ref().filter(|_| !in_order && look.is_none()).map(|k| {
+        format!(
+            "{k}
+{}",
+            q.sort.as_deref().unwrap_or_default()
+        )
+    });
+    let mut ranked = ranked.or_else(|| sort_key.as_deref().and_then(|k| kept_ranked(k, writes)));
+    let mut found_unordered = None;
+    if ranked.is_none()
+        && look.is_none()
+        && let Some(order) = chosen
+        && let Some(s) = facts_search(&SearchQuery { sort: None, ..q.clone() }, &tree)
+        && let Some(facts) = facts(conn)?
+    {
+        let (found, counts) = search_facts(conn, &facts, &s, &tree)?;
+        counted = Some(counts);
+        let sorted = Arc::new(in_order_of(conn, &found, order, blobs)?);
+        if let Some(k) = sort_key {
+            keep_ranked(k, writes, &sorted);
+        }
+        ranked = Some(sorted);
+        found_unordered = Some(Arc::new(found));
+    }
     // A search by words has what it finds already: its tags are counted from those, not by searching again.
-    let sidebar_tags = || match &ranked {
+    let sidebar_tags = || match ranked.as_ref().or(found_unordered.as_ref()) {
         Some(found) => tags_of_rows(conn, found, &tree),
         None => tags(conn, &f, &tree),
     };
@@ -843,6 +877,37 @@ pub(crate) fn search_ranked(
         takes_hidden: takes_hidden as u64,
         folders,
     })
+}
+
+/// `found` (rows of assets) put in `order` (SQL, with `blobs` joined for an order by size): from a temporary table of
+/// them, rather than along an index of the whole library checking each asset against the search.
+fn in_order_of(conn: &Connection, found: &[i64], order: &str, blobs: &str) -> Result<Vec<i64>> {
+    conn.execute_batch(
+        "CREATE TEMP TABLE IF NOT EXISTS sorting (row INTEGER PRIMARY KEY);
+         DELETE FROM temp.sorting;",
+    )?;
+    // One deferred transaction, as for `temp.look_rank` (see [`search_ranked`]): only this connection's own table.
+    let tx = if conn.is_autocommit() {
+        Some(rusqlite::Transaction::new_unchecked(conn, rusqlite::TransactionBehavior::Deferred)?)
+    } else {
+        None
+    };
+    let mut insert = conn.prepare_cached("INSERT OR IGNORE INTO temp.sorting (row) VALUES (?1)")?;
+    for row in found {
+        insert.execute([row])?;
+    }
+    drop(insert);
+    if let Some(tx) = tx {
+        tx.commit()?;
+    }
+    let sorted = conn
+        .prepare_cached(&format!(
+            "SELECT a.rowid FROM temp.sorting s CROSS JOIN assets a ON a.rowid = s.row {blobs} ORDER BY {order}"
+        ))?
+        .query_map([], |r| r.get(0))?
+        .collect::<rusqlite::Result<Vec<i64>>>()?;
+    conn.execute("DELETE FROM temp.sorting", [])?;
+    Ok(sorted)
 }
 
 /// The assets in these rows, in their order. (A search keeps what it finds by row, a number, rather than by id: a

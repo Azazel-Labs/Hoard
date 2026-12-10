@@ -165,9 +165,21 @@ fn shown(stored: &[u8]) -> Vec<hoard_core::Swatch> {
 /// A library search, ranked by look when it asks for "more like this" (`similar`) or a color (`color`), or by sound
 /// for a word imitating one (`imitation`).
 pub(crate) async fn search(state: &AppState, q: SearchQuery, facets: bool) -> Result<db::SearchPage> {
+    let start = std::time::Instant::now();
     let rank = ranked(state, &q).await?;
-    db::read(&state.pool, move |c| db::search_ranked(c, &q, facets, rank.as_deref())).await
+    let ranking = start.elapsed();
+    let asked = (q.q.clone(), q.kind.clone(), q.similar.is_some(), q.color.is_some(), q.sort.clone(), q.offset);
+    let page = db::read(&state.pool, move |c| db::search_ranked(c, &q, facets, rank.as_deref())).await?;
+    if start.elapsed() > SLOW_SEARCH {
+        let (words, kind, similar, color, sort, offset) = asked;
+        tracing::info!(?words, ?kind, similar, color, ?sort, ?offset, facets, ranking = ?ranking,
+            searching = ?start.elapsed().saturating_sub(ranking), "slow search");
+    }
+    Ok(page)
 }
+
+/// A search taking longer than this is logged with where its time went.
+const SLOW_SEARCH: std::time::Duration = std::time::Duration::from_millis(500);
 
 /// How long a ranking is kept for the next pages of the same search.
 const RANK_KEPT: std::time::Duration = std::time::Duration::from_secs(90);

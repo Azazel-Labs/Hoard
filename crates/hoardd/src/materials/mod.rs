@@ -14,7 +14,8 @@
 //! A Unity material (`.mat`, text or binary) is read into one: its textures found through the GUIDs their `.meta`
 //! files give them, and its color, metal, smoothness, glow, cutout and tiling kept as the material's look, which
 //! its thumbnail and the 3D viewer draw it with. The `.mat` goes behind the material as its source file, and a
-//! set found by name that shares a map with it gives way to it.
+//! set found by name that shares a map with it gives way to it. One whose textures' names don't say which is its color is read by its Shader Graph's
+//! wiring, and painted (see [`shader_graph`]).
 //!
 //! A set of textures converted from Unreal packages is drawn as Unreal reads them: sRGB or not, its normal map DirectX
 //! style, and cut out or see-through where the Unreal materials using its color map are. Textures not named as a set are one
@@ -33,6 +34,7 @@ mod models;
 mod names;
 mod paint;
 mod prefabs;
+mod shader_graph;
 mod unreal;
 
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
@@ -181,6 +183,9 @@ impl Made {
         let mut roles: BTreeSet<&str> = f.maps.iter().map(|(_, r, _)| r.as_str()).collect();
         if f.coat.is_some() {
             roles.extend([Role::BaseColor, Role::Orm].map(Role::as_str));
+        }
+        if f.coat.as_ref().is_some_and(|c| c.glow.is_some()) {
+            roles.insert(Role::Emissive.as_str());
         }
         let mut resolutions: Vec<&str> = f.maps.iter().filter_map(|(_, _, r)| r.as_deref()).collect();
         resolutions.sort_by_key(|r| std::cmp::Reverse(res_px(r)));

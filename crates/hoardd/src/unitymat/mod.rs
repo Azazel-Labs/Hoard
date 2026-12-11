@@ -18,6 +18,8 @@ use binary::parse_binary;
 #[derive(Debug, Clone, Default, PartialEq)]
 pub(crate) struct UnityMat {
     pub(crate) name: String,
+    /// GUID of the shader's file, for one of the pack's own.
+    pub(crate) shader: Option<String>,
     /// Shader keywords switched on (`_EMISSION`, `_NORMALMAP`).
     pub(crate) keywords: Vec<String>,
     /// Texture properties that point at a texture: (GUID of the texture's file, tiling, offset).
@@ -163,7 +165,7 @@ fn not_one(v: f32) -> bool {
 }
 
 /// A gamma-space color channel as linear light (Unity saves colors as picked, in gamma space; HDR ones go past 1).
-fn linear(c: f32) -> f32 {
+pub(crate) fn linear(c: f32) -> f32 {
     let c = c.max(0.0);
     if c <= 0.04045 { c / 12.92 } else { ((c + 0.055) / 1.055).powf(2.4) }
 }
@@ -225,6 +227,10 @@ fn parse_text(text: &str) -> Result<UnityMat> {
             indent = here;
             match key {
                 "m_Name" if here <= 2 => value.clone_into(&mut mat.name),
+                "m_Shader" => {
+                    let guid = flow_map(value).get("guid").map(|g| g.to_ascii_lowercase());
+                    mat.shader = guid.filter(|g| is_guid(g));
+                }
                 "m_ShaderKeywords" => mat.keywords.extend(value.split_whitespace().map(str::to_owned)),
                 "m_ValidKeywords" if value.is_empty() => section = Section::Keywords,
                 "m_TexEnvs" if value.is_empty() => section = Section::Textures,

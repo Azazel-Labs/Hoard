@@ -5,10 +5,11 @@ use std::collections::{HashMap, HashSet};
 
 use anyhow::Result;
 use hoard_core::MaterialLook;
-use rusqlite::Connection;
+use rusqlite::{Connection, OptionalExtension as _};
 use tokio::runtime::Handle;
 
 use super::names::{Found, Role, dir_of, material_name, resolution_label, stem_of, words};
+use super::shader_graph::{Graph, Surface};
 use super::{Texture, replace_thumb, sphere};
 use crate::AppState;
 use crate::analyze::thumb_size;
@@ -34,6 +35,9 @@ pub(super) fn unity_materials(
         .query_map([pack_id], |r| Ok((r.get(0)?, r.get(1)?)))?
         .collect::<rusqlite::Result<_>>()?;
     let by_path: HashMap<&str, usize> = textures.iter().enumerate().map(|(i, t)| (t.path.as_str(), i)).collect();
+    let texture = |guid: &str| by_path.get(guids.get(guid)?.as_str()).copied();
+    // The graphs the pack's shaders are, as they're come to.
+    let mut graphs: HashMap<String, Option<Graph>> = HashMap::new();
     let mut out = Vec::new();
     for (id, path, hash) in files {
         let bytes = rt.block_on(state.blobs.read_all(&hash))?;
@@ -48,16 +52,35 @@ pub(super) fn unity_materials(
             .maps()
             .into_iter()
             .filter_map(|(role, guid)| {
-                let &i = by_path.get(guids.get(guid)?.as_str())?;
+                let i = texture(guid)?;
                 Some((i, role, textures[i].size_px.map(resolution_label)))
             })
             .collect();
+        // One whose color nothing names: its shader's wiring says.
+        let mut surface = Surface::default();
+        if !maps.iter().any(|(_, role, _)| *role == Role::BaseColor)
+            && let Some(shader) = mat.shader.as_ref().and_then(|g| guids.get(g))
+        {
+            if !graphs.contains_key(shader) {
+                let graph = read_graph(state, rt, conn, pack_id, shader)?;
+                graphs.insert(shader.clone(), graph);
+            }
+            if let Some(Some(graph)) = graphs.get(shader) {
+                surface = graph.surface(&mat, &texture);
+            }
+        }
+        if surface.coat.is_some() {
+            maps.retain(|(_, role, _)| *role == Role::Normal);
+        }
+        if let Some(i) = surface.normal.filter(|_| !maps.iter().any(|(_, role, _)| *role == Role::Normal)) {
+            maps.push((i, Role::Normal, textures[i].size_px.map(resolution_label)));
+        }
         maps.sort_by_key(|(_, role, _)| *role);
         let smoothness = mat
             .smoothness_in()
             .and_then(|s| maps.iter().find(|(_, role, _)| *role == s.role))
             .and_then(|(i, ..)| mean_alpha(state, rt, &textures[*i]));
-        let look = mat.look(smoothness);
+        let look = surface.look(mat.look(smoothness));
         let (dir, stem) = (dir_of(&path), stem_of(&path));
         let base = Some(mat.name.trim()).filter(|n| !n.is_empty()).unwrap_or(stem);
         let key = words(base).join("_");
@@ -67,11 +90,23 @@ pub(super) fn unity_materials(
             key,
             maps,
             look: Some(look).filter(|l| *l != MaterialLook::default()),
-            coat: None,
+            coat: surface.coat,
             sources: vec![(id, path.clone())],
         });
     }
     Ok(out)
+}
+
+/// The Shader Graph at `path`. None when that's another kind of shader, or one that can't be read.
+fn read_graph(state: &AppState, rt: &Handle, conn: &Connection, pack_id: &str, path: &str) -> Result<Option<Graph>> {
+    if !path.to_ascii_lowercase().ends_with(".shadergraph") {
+        return Ok(None);
+    }
+    let hash: Option<String> = conn
+        .query_row("SELECT blob_hash FROM assets WHERE pack_id = ?1 AND path = ?2", [pack_id, path], |r| r.get(0))
+        .optional()?;
+    let Some(hash) = hash else { return Ok(None) };
+    Ok(Graph::parse(&rt.block_on(state.blobs.read_all(&hash))?))
 }
 
 /// The pack's Wavefront materials with a color and no maps, as swatches. The same name and color in several `.mtl`

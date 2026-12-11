@@ -1744,4 +1744,20 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
        FROM packs p WHERE p.status = 'ready'
         AND EXISTS (SELECT 1 FROM assets a WHERE a.pack_id = p.id AND a.kind = 'texture'
                       AND json_extract(a.meta, '$.alpha') = 1 AND a.thumb_source IS NULL);",
+    // 145: a Unity material none of whose textures is named as its color is read by its Shader Graph's wiring
+    // (`materials::shader_graph`): those with a graph in their pack are found again, and the models drawn plain for
+    // want of one dressed again.
+    "UPDATE assets SET meta = json_remove(meta, '$.thumb_dressed')
+      WHERE kind = 'model' AND json_type(meta, '$.thumb_dressed') IS NOT NULL
+        AND pack_id IN (SELECT pack_id FROM assets WHERE ext = 'shadergraph')
+        AND EXISTS (SELECT 1 FROM json_each(assets.meta, '$.material_slots') s
+                     WHERE NOT EXISTS (SELECT 1 FROM material_maps m
+                                        WHERE m.material_id = s.value AND m.role = 'base_color'));
+     INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
+       SELECT 'materials', p.id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
+              strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+       FROM packs p WHERE p.status = 'ready'
+        AND EXISTS (SELECT 1 FROM assets a WHERE a.pack_id = p.id AND a.ext = 'shadergraph')
+        AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'materials' AND j.pack_id = p.id
+                          AND j.status IN ('queued', 'running'));",
 ];

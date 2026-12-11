@@ -217,6 +217,7 @@ impl Drawn {
             occlusion: or("AmbientOcclusion", 1.0),
             roughness: or("Roughness", 0.5),
             metallic: or("Metallic", 0.0),
+            glow: None,
         };
         coat.needed().then_some((coat, look))
     }

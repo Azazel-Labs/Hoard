@@ -33,6 +33,7 @@ pub(super) enum Paint {
     },
     Channel(usize, Box<Paint>),
     Multiply(Box<Paint>, Box<Paint>),
+    Add(Box<Paint>, Box<Paint>),
     Lerp(Box<Paint>, Box<Paint>, Box<Paint>),
 }
 
@@ -48,6 +49,28 @@ impl Paint {
         match (a, b) {
             (Paint::Value(a), Paint::Value(b)) => Paint::Value(std::array::from_fn(|i| a[i] * b[i])),
             (a, b) => Paint::Multiply(Box::new(a), Box::new(b)),
+        }
+    }
+
+    pub(super) fn add(a: Paint, b: Paint) -> Paint {
+        match (a, b) {
+            (Paint::Value(a), Paint::Value(b)) => Paint::Value(std::array::from_fn(|i| a[i] + b[i])),
+            (a, b) => Paint::Add(Box::new(a), Box::new(b)),
+        }
+    }
+
+    pub(super) fn one_minus(p: Paint) -> Paint {
+        Paint::add(Paint::Value([1.0; 4]), Paint::multiply(p, Paint::Value([-1.0; 4])))
+    }
+
+    /// Whether it's black all over, as far as can be told without looking at its textures.
+    pub(super) fn is_black(&self) -> bool {
+        match self {
+            Paint::Value([r, g, b, _]) => [r, g, b].iter().all(|v| **v <= 0.0),
+            Paint::Texture { .. } => false,
+            Paint::Channel(_, of) => of.is_black(),
+            Paint::Multiply(a, b) => a.is_black() || b.is_black(),
+            Paint::Add(a, b) | Paint::Lerp(a, b, _) => a.is_black() && b.is_black(),
         }
     }
 
@@ -69,7 +92,7 @@ impl Paint {
                 }
             }
             Paint::Channel(_, of) => of.textures(out),
-            Paint::Multiply(a, b) => [a, b].into_iter().for_each(|p| p.textures(out)),
+            Paint::Multiply(a, b) | Paint::Add(a, b) => [a, b].into_iter().for_each(|p| p.textures(out)),
             Paint::Lerp(a, b, by) => [a, b, by].into_iter().for_each(|p| p.textures(out)),
         }
     }
@@ -80,6 +103,7 @@ impl Paint {
             Paint::Texture { map, tiling } => json!({ "file": file(*map), "tiling": tiling }),
             Paint::Channel(c, of) => json!({ "channel": (["r", "g", "b", "a"][*c]), "of": of.json(file) }),
             Paint::Multiply(a, b) => json!({ "multiply": [a.json(file), b.json(file)] }),
+            Paint::Add(a, b) => json!({ "add": [a.json(file), b.json(file)] }),
             Paint::Lerp(a, b, by) => json!({ "from": a.json(file), "to": b.json(file), "by": by.json(file) }),
         }
     }
@@ -98,11 +122,16 @@ pub(super) struct Coat {
     pub(super) occlusion: Paint,
     pub(super) roughness: Paint,
     pub(super) metallic: Paint,
+    /// What it glows, when it does.
+    pub(super) glow: Option<Paint>,
 }
 
 impl Coat {
     fn parts(&self) -> impl Iterator<Item = &Paint> {
-        [&self.color, &self.occlusion, &self.roughness, &self.metallic].into_iter().chain(&self.opacity)
+        [&self.color, &self.occlusion, &self.roughness, &self.metallic]
+            .into_iter()
+            .chain(&self.opacity)
+            .chain(&self.glow)
     }
 
     /// Whether there's more to it than one color, and no more than can be painted.
@@ -127,7 +156,7 @@ impl Coat {
     pub(super) fn json(&self, textures: &[Texture], dir: &str) -> Value {
         let file = |i: usize| json!(db::strip_dir(&textures[i].path, dir));
         let from = |i: &usize| json!({ "file": file(*i), "hash": textures[*i].hash, "srgb": textures[*i].srgb });
-        json!({
+        let mut out = json!({
             "revision": REVISION,
             "from": self.textures().iter().map(from).collect::<Vec<_>>(),
             "base_color": self.color.json(&file),
@@ -135,11 +164,15 @@ impl Coat {
             "occlusion": self.occlusion.json(&file),
             "roughness": self.roughness.json(&file),
             "metalness": self.metallic.json(&file),
-        })
+        });
+        if let Some(glow) = &self.glow {
+            out["emissive"] = glow.json(&file);
+        }
+        out
     }
 
     /// Paint its maps: the color as sRGB with what it's cut out by in alpha, and occlusion, roughness and metalness in red,
-    /// green and blue.
+    /// green and blue, and what it glows as sRGB.
     pub(super) fn paint(&self, state: &AppState, rt: &Handle, textures: &[Texture]) -> Result<Vec<(Role, RgbaImage)>> {
         let mut files = HashMap::new();
         for i in self.textures() {
@@ -164,7 +197,12 @@ impl Coat {
         let packed = draw(&[&self.occlusion, &self.roughness, &self.metallic], files, |v| {
             [byte(v[0][0]), byte(v[1][0]), byte(v[2][0]), 255]
         });
-        vec![(Role::BaseColor, color), (Role::Orm, packed)]
+        let mut maps = vec![(Role::BaseColor, color), (Role::Orm, packed)];
+        if let Some(glow) = &self.glow {
+            let glow = draw(&[glow], files, |v| [srgb(v[0][0]), srgb(v[0][1]), srgb(v[0][2]), 255]);
+            maps.push((Role::Emissive, glow));
+        }
+        maps
     }
 }
 
@@ -261,6 +299,10 @@ fn value(p: &Paint, layers: &Layers, at: [f32; 2]) -> [f32; 4] {
             let (a, b) = (value(a, layers, at), value(b, layers, at));
             std::array::from_fn(|i| a[i] * b[i])
         }
+        Paint::Add(a, b) => {
+            let (a, b) = (value(a, layers, at), value(b, layers, at));
+            std::array::from_fn(|i| a[i] + b[i])
+        }
         Paint::Lerp(a, b, by) => mix(value(a, layers, at), value(b, layers, at), value(by, layers, at)[0]),
     }
 }
@@ -284,6 +326,29 @@ pub(crate) fn painted(conn: &Connection, material: &str) -> Result<Vec<(Role, St
 mod tests {
     use super::*;
 
+    /// A glow adds up, and is kept as a map of its own.
+    #[test]
+    fn a_glow_is_painted() {
+        let tex = Paint::Texture { map: 0, tiling: Some([1.0; 2]) };
+        let coat = Coat {
+            color: tex.clone(),
+            opacity: None,
+            occlusion: Paint::Value([1.0; 4]),
+            roughness: Paint::one_minus(Paint::Value([0.25; 4])),
+            metallic: Paint::Value([0.0; 4]),
+            glow: Some(Paint::add(
+                Paint::multiply(tex, Paint::Value([1.0, 0.0, 0.0, 1.0])),
+                Paint::Value([0.0, 1.0, 0.0, 0.0]),
+            )),
+        };
+        assert_eq!(coat.roughness, Paint::Value([0.75; 4]));
+        let files = HashMap::from([(0, linear(&RgbaImage::from_pixel(2, 2, Rgba([255; 4])), true))]);
+        let made = coat.paint_from(&files);
+        let (role, glow) = made.last().unwrap();
+        assert_eq!((*role, glow.get_pixel(1, 1).0), (Role::Emissive, [255, 255, 0, 255]));
+        assert!(Paint::multiply(Paint::Value([0.0; 4]), Paint::Texture { map: 0, tiling: None }).is_black());
+    }
+
     /// Half plastic and half rubber by a mask's blue, with the rubber's texture repeated, and cut out above.
     #[test]
     fn layers_are_painted_where_their_mask_says() {
@@ -298,6 +363,7 @@ mod tests {
             occlusion: Paint::Value([1.0; 4]),
             roughness: Paint::lerp(Paint::Value([0.2; 4]), Paint::Value([0.6; 4]), Paint::channel(2, tex(0, 1.0))),
             metallic: Paint::Value([0.0; 4]),
+            glow: None,
         };
         assert!(coat.needed());
         assert_eq!(coat.textures(), [0, 1]);
@@ -328,6 +394,7 @@ mod tests {
             occlusion: half(),
             roughness: Paint::channel(0, tex()),
             metallic: half(),
+            glow: None,
         };
         assert!(!plain.needed(), "one color doesn't need painting");
         // Tiled who knows how: its average.

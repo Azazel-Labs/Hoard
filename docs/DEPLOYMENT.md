@@ -411,3 +411,10 @@ For existing GHCR setups, an explicit `ghcr.io/epicgames/unreal-engine:dev-slim-
 `@sha256:<digest>` still selects the registry installer and reveals **Connect GitHub**. Only this explicit route
 uses GitHub credentials. `HOARD_UNREAL_IMAGE` / `--unreal-image` sets the default version or reference; the portal's
 saved value takes precedence. An unavailable image or denied registry access never silently switches versions.
+
+## TSDProxy v3 dashboard icon
+
+The [ready-to-copy Hoard icon and label](../packaging/tsdproxy/README.md) let
+TSDProxy show Hoard's logo. Copy the SVG into the proxy's icons directory and add
+`tsdproxy.dash.icon: "local/hoard.svg"` to Hoard's existing service labels.
+No custom image is needed.

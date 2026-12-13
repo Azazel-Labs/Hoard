@@ -990,10 +990,13 @@ mod tests {
         assert_ne!(solid.len(), 0, "nothing drawn");
         let (lo, hi) = (solid.iter().min().unwrap(), solid.iter().max().unwrap());
         assert!(hi - lo > 30, "more than one gray: {lo} to {hi}");
+        // On average, as the light on its brightest face can take its lighter gray as far as white.
+        let mean = |v: &[u8]| v.iter().map(|&p| f64::from(p)).sum::<f64>() / v.len() as f64;
         boxed[0].checker = 0.0;
         let white = r.render(&boxed, &[], 128, THREE_QUARTER).unwrap();
-        let plain = white.pixels().filter(|p| p.0[3] == 255).map(|p| p.0[0]).max().unwrap();
-        assert!(plain > *hi + 30, "drawn in its own color: {plain} against {hi}");
+        let plain: Vec<u8> = white.pixels().filter(|p| p.0[3] == 255).map(|p| p.0[0]).collect();
+        let (plain, checked) = (mean(&plain), mean(&solid));
+        assert!(plain > checked + 20.0, "drawn in its own color: {plain:.0} against {checked:.0}");
     }
 
     /// A material with no finish of its own draws as it always did; one with it glows, lets light through and is

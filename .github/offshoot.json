@@ -3,7 +3,7 @@
     "offshoot": ">=0.1.0 <1.0.0",
     "runWithinDays": 30,
     "distroFile": true,
-    "licenses": ["MIT-0"],
+    "licenses": null,
     "maxBehind": null,
     "excludeDescendants": false
   },

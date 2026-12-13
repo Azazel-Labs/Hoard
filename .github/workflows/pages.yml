@@ -21,11 +21,6 @@ on:
         type: string
         default: ""
 
-# One at a time, and a newer one waits rather than cutting a deploy off halfway.
-concurrency:
-  group: pages
-  cancel-in-progress: false
-
 permissions:
   contents: read
 
@@ -144,15 +139,26 @@ jobs:
           include-hidden-files: true
           retention-days: 90
 
-  site:
+  # Deploys one at a time, and a newer one waits rather than cutting a deploy off halfway. Only this job takes turns:
+  # GitHub keeps one waiting run per group and cancels the one before it, so a run with nothing to deploy must never
+  # wait here, or it could push out a run that has.
+  deploy:
     needs: [plan, build]
     if: >-
       always() && needs.plan.outputs.deploy == 'true' &&
       (needs.build.result == 'success' || needs.build.result == 'skipped')
     runs-on: ubuntu-26.04
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     permissions:
       contents: read
       actions: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - name: The recorded demo
         uses: actions/download-artifact@v8
@@ -172,16 +178,5 @@ jobs:
           github-token: ${{ github.token }}
       - uses: actions/upload-pages-artifact@v5
         with: { path: site }
-
-  deploy:
-    needs: site
-    runs-on: ubuntu-26.04
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
-    steps:
       - id: deploy
         uses: actions/deploy-pages@v5

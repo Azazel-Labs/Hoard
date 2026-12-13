@@ -26,7 +26,9 @@ and by hand for any release:
    checked gets a badge at `distros/badges/<owner>/<repo>.json`.
 5. The site goes to GitHub Pages.
 
-The workflow also runs every Wednesday, recording the demo again with the week's distros.
+Each recording is kept as an artifact for 90 days. Every Wednesday the workflow puts the site together again from it
+with the week's distros, without recording the demo again; that only happens for a new release, or when no recording
+of the latest one is kept.
 
 ## What the service worker does
 

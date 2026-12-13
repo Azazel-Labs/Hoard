@@ -6,8 +6,10 @@ name: pages
 # recorded from. Run it by hand to record any released version again.
 #
 # The site also carries Hoard's distros at /Hoard/distros/: the forks with changes of their own, ranked, and checked
-# against .github/offshoot.json by Offshoot (github.com/Azazel-Labs/Offshoot). Forks change all the time, so the site is
-# built again every week; a deploy replaces the whole site, so the demo is recorded again with it.
+# against .github/offshoot.json by Offshoot (github.com/Azazel-Labs/Offshoot). Forks change all the time, so every week
+# (or by hand, with no version) the site is put together again with the week's distros. A deploy replaces the whole
+# site, so each recording of the demo is kept as an artifact for 90 days and the weekly run reuses it; the demo is
+# only recorded again when there's a new release, or when no recording of the latest one is kept.
 on:
   workflow_run:
     workflows: [auto-release]
@@ -18,7 +20,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: The release to record (X.Y.Z); empty for the latest.
+        description: The release to record (X.Y.Z); empty to refresh the distros, reusing the latest release's demo.
         type: string
         default: ""
 
@@ -37,6 +39,8 @@ jobs:
     outputs:
       version: ${{ steps.v.outputs.version }}
       record: ${{ steps.v.outputs.record }}
+      deploy: ${{ steps.v.outputs.deploy }}
+      stored: ${{ steps.v.outputs.stored }}
     steps:
       - id: v
         name: Which release, and whether the demo has it already
@@ -49,15 +53,29 @@ jobs:
           v="${v#v}"
           site="https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}"
           live="$(curl -sfL "$site/demo/index.json" | jq -r '.version // empty' || true)"
-          record=true
-          if [ -z "$ASKED" ] && [ "$live" = "$v" ] && [ "$GITHUB_EVENT_NAME" != schedule ]; then
-            record=false; echo "The demo is already $v."
+          # The run that kept a recording of this release's demo, if one is still kept.
+          stored="$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=demo-site-$v&per_page=10" \
+            -q '[.artifacts[] | select(.expired | not)][0].workflow_run.id // empty' 2>/dev/null || true)"
+          if [ -n "$ASKED" ]; then
+            record=true; deploy=true
+          elif [ "$GITHUB_EVENT_NAME" = workflow_run ]; then
+            # After auto-release: only a new release changes the site.
+            if [ "$live" = "$v" ]; then record=false; deploy=false; echo "The demo is already $v."
+            else record=true; deploy=true; fi
+          else
+            # Every week, or by hand with no version: the week's distros, on the demo already recorded.
+            deploy=true
+            if [ -n "$stored" ]; then record=false; echo "Reusing the demo of $v recorded in run $stored."
+            else record=true; echo "No recording of $v is kept; recording it."; fi
           fi
           # Releases from before the demo existed can't make it; wait quietly for the next one.
-          if [ -z "$ASKED" ] && ! gh api "repos/$GITHUB_REPOSITORY/contents/web/demo/sw.ts?ref=v$v" --silent 2>/dev/null; then
-            record=false; echo "v$v came before the online demo."
+          if [ "$record" = true ] && [ -z "$ASKED" ] &&
+             ! gh api "repos/$GITHUB_REPOSITORY/contents/web/demo/sw.ts?ref=v$v" --silent 2>/dev/null; then
+            record=false; deploy=false; echo "v$v came before the online demo."
           fi
           echo "version=$v" >> "$GITHUB_OUTPUT"
+          echo "deploy=$deploy" >> "$GITHUB_OUTPUT"
+          echo "stored=$stored" >> "$GITHUB_OUTPUT"
           echo "record=$record" >> "$GITHUB_OUTPUT"
 
   build:
@@ -110,16 +128,42 @@ jobs:
       - name: Server log, when that failed
         if: failure()
         run: docker logs --tail 200 hoard
-      # The demo still goes out if GitHub's API is having a bad day; the distros are back on the next run.
+      # Kept so the weekly run can put the site together again without recording the demo.
+      - uses: actions/upload-artifact@v7
+        with:
+          name: demo-site-${{ needs.plan.outputs.version }}
+          path: web/dist-demo
+          include-hidden-files: true
+          retention-days: 90
+
+  site:
+    needs: [plan, build]
+    if: >-
+      always() && needs.plan.outputs.deploy == 'true' &&
+      (needs.build.result == 'success' || needs.build.result == 'skipped')
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - name: The recorded demo
+        uses: actions/download-artifact@v8
+        with:
+          name: demo-site-${{ needs.plan.outputs.version }}
+          path: site
+          run-id: ${{ needs.build.result == 'success' && github.run_id || needs.plan.outputs.stored }}
+          github-token: ${{ github.token }}
+      # With a new demo, it still goes out if GitHub's API is having a bad day, and the distros are back next week.
+      # Without one, there's nothing new to deploy, so the site stays as it is.
       - name: List Hoard's distros
         uses: Azazel-Labs/Offshoot@v0.1.1
-        continue-on-error: true
-        with: { output-dir: web/dist-demo/distros }
+        continue-on-error: ${{ needs.build.result == 'success' }}
+        with: { output-dir: site/distros }
       - uses: actions/upload-pages-artifact@v5
-        with: { path: web/dist-demo }
+        with: { path: site }
 
   deploy:
-    needs: build
+    needs: site
     runs-on: ubuntu-26.04
     permissions:
       pages: write

@@ -751,6 +751,10 @@ fn wears(materials: &[Material], textures: &[Texture], packages: &Packages, foun
         let color = if let Some(Some(Some(term))) = base {
             // Followed to a texture, or to a plain color.
             term.texture
+        } else if matches!(base, Some(Some(None))) && d.coat(&find).is_some() {
+            // Its color is mixed in a way that can be painted: drawing one of the sets it samples would leave the mix
+            // out (the Stone Golem's dark stone was drawn as its pale color map), so it's left to `painted`.
+            continue;
         } else {
             let sampled: HashSet<usize> = d.textures.values().filter_map(|t| find(t)).collect();
             let uses = |f: &Found| f.maps.iter().filter(|(t, ..)| sampled.contains(t)).count();
@@ -1134,6 +1138,16 @@ mod tests {
             // Their wiring isn't known: the set most of whose maps it samples, or none if two tie.
             sampling("M_Bark", &["Fire", "Bark", "Bark_Normal"]),
             sampling("M_Mix", &["Fire", "Sky"]),
+            // Its color map darkened where a mask says: painted, not drawn as the color map's set.
+            {
+                let dark = Expr::Vector { name: "Dark".into(), value: [0.1, 0.1, 0.1, 1.0] };
+                let mask = Expr::Channel(1, Box::new(tex("Sky")));
+                let tint = Expr::Lerp(Box::new(dark), Box::new(Expr::Value([1.0; 4])), Box::new(mask));
+                let mut m = sampling("M_Stone", &["Bark", "Bark_Normal", "Sky"]);
+                m.inputs =
+                    Some([("BaseColor".to_owned(), Expr::Multiply(Box::new(tint), Box::new(tex("Bark"))))].into());
+                m
+            },
         ];
         let mut textures = ["Fire", "Bark", "Bark_Normal", "Sky"].map(texture);
         textures[0].alpha = true;
@@ -1164,6 +1178,7 @@ mod tests {
         assert_eq!(of("M_Sky").unwrap().set, found[2].path);
         assert_eq!(of("M_Bark").unwrap().set, "Bark.material");
         assert!(of("M_Mix").is_none());
+        assert!(of("M_Stone").is_none(), "left to be painted");
     }
 
     /// The UE4 mannequin: a body of plastic with rubber where a mask says, and a logo of the same plastic cut out by another,

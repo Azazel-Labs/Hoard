@@ -1760,4 +1760,21 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
         AND EXISTS (SELECT 1 FROM assets a WHERE a.pack_id = p.id AND a.ext = 'shadergraph')
         AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'materials' AND j.pack_id = p.id
                           AND j.status IN ('queued', 'running'));",
+    // 146: an Unreal material whose Base Color is mixed in a way that can be painted is painted, not drawn as one of the
+    // sets it samples (the Stone Golem's dark stone was drawn as its pale color map): packs with a material whose Base
+    // Color is more than one texture have their materials found again. Only models whose slots then wear something
+    // else are drawn again (`link_unreal_slots`).
+    "CREATE TEMP TABLE mixed_unreal AS
+       SELECT DISTINCT a.pack_id FROM asset_origin o JOIN assets a ON a.id = o.asset_id
+        WHERE o.class = 'Material'
+          AND (json_extract(o.material, '$.BaseColor') LIKE '%\"lerp\"%'
+               OR json_extract(o.material, '$.BaseColor') LIKE '%\"multiply\"%'
+               OR json_extract(o.material, '$.BaseColor') LIKE '%\"add\"%');
+     INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
+       SELECT 'materials', p.id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
+              strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+       FROM packs p WHERE p.status = 'ready' AND p.id IN (SELECT pack_id FROM mixed_unreal)
+        AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'materials' AND j.pack_id = p.id
+                          AND j.status IN ('queued', 'running'));
+     DROP TABLE mixed_unreal;",
 ];

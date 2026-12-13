@@ -1,0 +1,24 @@
+name: distros
+# Hoard's distros: the forks with changes of their own, ranked, and checked against .github/offshoot.json by Offshoot
+# (github.com/Azazel-Labs/Offshoot). This only makes the list and keeps it as an artifact; when it finishes, pages puts it
+# on the site at /Hoard/distros/, so Offshoot never runs next to the demo and its token can only read.
+#
+# A fork runs this as it is once Actions are turned on there, which lists the fork's own forks and is what keeps the
+# fork certified. A fork needs no release, Pages site or setup for it.
+on:
+  schedule:
+    - cron: '41 4 * * 3'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  list:
+    runs-on: ubuntu-26.04
+    steps:
+      - name: List Hoard's distros
+        uses: Azazel-Labs/Offshoot@v0.2.0
+        with: { output-dir: distros }
+      - uses: actions/upload-artifact@v7
+        with: { name: distros, path: distros, retention-days: 90 }

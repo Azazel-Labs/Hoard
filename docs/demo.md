@@ -20,15 +20,17 @@ and by hand for any release:
    this", and which files only support others.
 3. Each body is kept once, by its hash, in `demo/f/`. `demo/manifest.json` says which request gets which file.
    `demo/index.json` is the library as search needs it.
-4. [Offshoot](https://github.com/Azazel-Labs/Offshoot) writes Hoard's distros into `distros/`: the forks that carry
-   changes of their own, ranked, and checked against the rules in
-   [.github/offshoot.json](../.github/offshoot.json). Only the forks that keep to them are listed, and each fork
-   checked gets a badge at `distros/badges/<owner>/<repo>.json`.
+4. Hoard's distros go into `distros/`: the newest list the `distros` workflow made with
+   [Offshoot](https://github.com/Azazel-Labs/Offshoot). It lists the forks that carry changes of their own, ranked, and
+   checks them against the rules in [.github/offshoot.json](../.github/offshoot.json). Only the forks that keep to
+   them are listed, and each fork checked gets a badge at `distros/badges/<owner>/<repo>.json`. Offshoot runs in a
+   workflow of its own, with a token that can only read, so it never runs next to the demo.
 5. The site goes to GitHub Pages.
 
-Each recording is kept as an artifact for 90 days. Every Wednesday the workflow puts the site together again from it
-with the week's distros, without recording the demo again; that only happens for a new release, or when no recording
-of the latest one is kept.
+Each recording is kept as an artifact for 90 days. The `distros` workflow runs every Wednesday, and when it finishes
+this one puts the site together again from the recording with the new list, without recording the demo again; that
+only happens for a new release, or when no recording of the latest one is kept. A fork runs `distros` as it is once
+its owner turns on Actions, which keeps the fork certified; this workflow does nothing in a fork without releases.
 
 ## What the service worker does
 

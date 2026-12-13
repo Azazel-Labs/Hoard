@@ -4,11 +4,17 @@ name: pages
 #
 # After auto-release finishes on main, the demo is recorded again when the latest release isn't the one it was
 # recorded from. Run it by hand to record any released version again.
+#
+# The site also carries Hoard's distros at /Hoard/distros/: the forks with changes of their own, ranked, and checked
+# against .github/offshoot.json by Offshoot (github.com/Azazel-Labs/Offshoot). Forks change all the time, so the site is
+# built again every week; a deploy replaces the whole site, so the demo is recorded again with it.
 on:
   workflow_run:
     workflows: [auto-release]
     types: [completed]
     branches: [main]
+  schedule:
+    - cron: '41 4 * * 3'
   workflow_dispatch:
     inputs:
       version:
@@ -26,7 +32,7 @@ permissions:
 
 jobs:
   plan:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-26.04
     outputs:
       version: ${{ steps.v.outputs.version }}
@@ -44,7 +50,9 @@ jobs:
           site="https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}"
           live="$(curl -sfL "$site/demo/index.json" | jq -r '.version // empty' || true)"
           record=true
-          if [ -z "$ASKED" ] && [ "$live" = "$v" ]; then record=false; echo "The demo is already $v."; fi
+          if [ -z "$ASKED" ] && [ "$live" = "$v" ] && [ "$GITHUB_EVENT_NAME" != schedule ]; then
+            record=false; echo "The demo is already $v."
+          fi
           # Releases from before the demo existed can't make it; wait quietly for the next one.
           if [ -z "$ASKED" ] && ! gh api "repos/$GITHUB_REPOSITORY/contents/web/demo/sw.ts?ref=v$v" --silent 2>/dev/null; then
             record=false; echo "v$v came before the online demo."
@@ -102,6 +110,11 @@ jobs:
       - name: Server log, when that failed
         if: failure()
         run: docker logs --tail 200 hoard
+      # The demo still goes out if GitHub's API is having a bad day; the distros are back on the next run.
+      - name: List Hoard's distros
+        uses: Azazel-Labs/Offshoot@v0.1.0
+        continue-on-error: true
+        with: { output-dir: web/dist-demo/distros }
       - uses: actions/upload-pages-artifact@v5
         with: { path: web/dist-demo }
 

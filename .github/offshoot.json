@@ -1,0 +1,11 @@
+{
+  "rules": {
+    "offshoot": ">=0.1.0 <1.0.0",
+    "runWithinDays": 30,
+    "distroFile": true,
+    "licenses": ["MIT-0"],
+    "maxBehind": null,
+    "excludeDescendants": false
+  },
+  "listing": "certified"
+}

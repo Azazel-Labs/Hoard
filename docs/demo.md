@@ -6,8 +6,8 @@ in the page answers from the recording.
 
 ## How it's made
 
-The pages workflow ([.github/workflows/pages.yml](../.github/workflows/pages.yml)) runs after each release, and by
-hand for any release:
+The pages workflow ([.github/workflows/pages.yml](../.github/workflows/pages.yml)) runs after each release, every week,
+and by hand for any release:
 
 1. It starts the release's container image and builds the portal with `npm run build:demo`. That build is served
    from `/Hoard/`, carries the service worker (`web/demo/sw.ts`, served as `sw.js`) and has a note at the foot of the
@@ -20,7 +20,13 @@ hand for any release:
    this", and which files only support others.
 3. Each body is kept once, by its hash, in `demo/f/`. `demo/manifest.json` says which request gets which file.
    `demo/index.json` is the library as search needs it.
-4. The site goes to GitHub Pages.
+4. [Offshoot](https://github.com/Azazel-Labs/Offshoot) writes Hoard's distros into `distros/`: the forks that carry
+   changes of their own, ranked, and checked against the rules in
+   [.github/offshoot.json](../.github/offshoot.json). Only the forks that keep to them are listed, and each fork
+   checked gets a badge at `distros/badges/<owner>/<repo>.json`.
+5. The site goes to GitHub Pages.
+
+The workflow also runs every Wednesday, recording the demo again with the week's distros.
 
 ## What the service worker does
 

@@ -1805,4 +1805,16 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
                                              WHERE x.pack_id = p.id AND d.kind LIKE 'painted-%'))))
         AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'materials' AND j.pack_id = p.id
                           AND j.status IN ('queued', 'running'));",
+    // 149: Unreal's Two-Sided Foliage lets light through by its Subsurface Color, as its Subsurface model does, and one
+    // that's a texture is that texture's average color (Sunset's oak leaves are dark where lit, and green from the light
+    // through them). Which materials use the model is only in their files, so packs with Unreal materials are read
+    // again; only models whose looks change are drawn again.
+    "INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
+       SELECT 'materials', p.id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
+              strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+       FROM packs p WHERE p.status = 'ready'
+        AND EXISTS (SELECT 1 FROM asset_origin o JOIN assets a ON a.id = o.asset_id
+                     WHERE a.pack_id = p.id AND o.class = 'Material')
+        AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'materials' AND j.pack_id = p.id
+                          AND j.status IN ('queued', 'running'));",
 ];

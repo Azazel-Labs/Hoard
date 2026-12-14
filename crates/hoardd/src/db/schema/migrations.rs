@@ -1830,4 +1830,16 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
                      WHERE a.pack_id = p.id AND o.class = 'Material')
         AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'materials' AND j.pack_id = p.id
                           AND j.status IN ('queued', 'running'));",
+    // 151: a masked Unreal material is cut out by the texture wired to its Opacity Mask (the ivy's leaves, the Isometric
+    // trees' alpha map), which joins its set as the opacity map: the leaves were solid cards. Packs with a material
+    // wired so are read again.
+    "INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
+       SELECT 'materials', p.id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
+              strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+       FROM packs p WHERE p.status = 'ready'
+        AND EXISTS (SELECT 1 FROM asset_origin o JOIN assets a ON a.id = o.asset_id
+                     WHERE a.pack_id = p.id AND o.class = 'Material'
+                       AND json_extract(o.material, '$.OpacityMask') LIKE '%\"texture\"%')
+        AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'materials' AND j.pack_id = p.id
+                          AND j.status IN ('queued', 'running'));",
 ];

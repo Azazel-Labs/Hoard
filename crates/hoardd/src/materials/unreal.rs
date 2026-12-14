@@ -304,17 +304,22 @@ impl Drawn {
     /// The textures its inputs are wired to, its color map first: those used as they are and tiled as the color map is. None
     /// without a color map.
     fn maps(&self, textures: &[Texture], texture: &dyn Fn(&str) -> Option<usize>) -> Vec<(usize, Role)> {
-        const INPUTS: [(&str, Role); 5] = [
+        const INPUTS: [(&str, Role); 6] = [
             ("BaseColor", Role::BaseColor),
             ("Normal", Role::Normal),
             ("Roughness", Role::Roughness),
             ("Metallic", Role::Metalness),
             ("EmissiveColor", Role::Emissive),
+            ("OpacityMask", Role::Opacity),
         ];
         let term = |name: &str| self.inputs.as_ref()?.get(name).and_then(|e| self.term(e, texture));
         let mut maps: Vec<(usize, Role)> = Vec::new();
         let Some(color) = term("BaseColor") else { return maps };
         for (name, role) in INPUTS {
+            // What cuts a masked one out (the ivy's leaves, by a map of their own): Unreal reads the mask of no other.
+            if role == Role::Opacity && self.blend != Some(Blend::Masked) {
+                continue;
+            }
             // A single number is read from a map's red here.
             let t = term(name).filter(|t| t.tiling == color.tiling && t.channel.is_none_or(|c| c == 0));
             match t.and_then(|t| t.texture).filter(|t| maps.iter().all(|(i, _)| i != t)) {
@@ -1275,6 +1280,26 @@ mod tests {
     }
 
     /// What a model's slot wears is the set its material draws with, as that material draws it.
+    #[test]
+    fn a_masked_material_is_cut_out_by_its_mask() {
+        let tex = |name: &str| Expr::Texture { name: None, path: format!("/Game/Pack/{name}.{name}"), tiling: None };
+        let inputs: Inputs =
+            [("BaseColor", tex("Leaf")), ("OpacityMask", tex("Leaf_Mask"))].map(|(k, e)| (k.to_owned(), e)).into();
+        let textures = ["Leaf", "Leaf_Mask"].map(texture);
+        let packages = Packages::new(textures.iter().enumerate().map(|(i, t)| (i, t.package.as_deref().unwrap())));
+        let leaf = |blend: &str| {
+            let mut m = base("M_Leaf", blend, "Leaf");
+            m.inputs = Some(inputs.clone());
+            m
+        };
+        let maps = |m: Material| {
+            let made = wired(&[m], &textures, &packages, &[], &HashSet::new());
+            made.first().map(|f| f.maps.iter().map(|(i, r, _)| (*i, *r)).collect::<Vec<_>>())
+        };
+        assert_eq!(maps(leaf("BLEND_Masked")), Some(vec![(0, Role::BaseColor), (1, Role::Opacity)]));
+        assert_eq!(maps(leaf("BLEND_Opaque")), None, "a mask it doesn't use: its color map alone is no set");
+    }
+
     #[test]
     fn each_material_wears_its_set_its_own_way() {
         let tex = |name: &str| Expr::Texture { name: None, path: format!("/Game/Pack/{name}.{name}"), tiling: None };

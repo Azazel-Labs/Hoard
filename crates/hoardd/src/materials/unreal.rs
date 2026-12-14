@@ -31,6 +31,10 @@ use crate::AppState;
 
 /// Where Unreal cuts a masked material out, unless it says otherwise.
 const CLIP: f32 = 0.3333;
+/// How much of a Two-Sided Foliage leaf's Subsurface Color shows. Unreal lets light through such a leaf only from behind
+/// it, and in a thumbnail that's a dim sky; the renderer has light through glow evenly, so it's this much of its color:
+/// Sunset's oak bush is as green as Unreal draws it, and a leaf left with Unreal's default of white isn't washed out.
+const FOLIAGE_THROUGH: f32 = 0.25;
 /// Instances of instances followed up to their base material.
 const MAX_PARENTS: usize = 16;
 
@@ -72,10 +76,7 @@ struct Drawn {
     /// Textures sampled, by parameter (or expression) name.
     textures: HashMap<String, String>,
     inputs: Option<Inputs>,
-    /// Light comes through it, by its Subsurface Color: Unreal's Subsurface and Two-Sided Foliage models.
-    subsurface: bool,
-    /// Unreal's Unlit shading model: its color is its Emissive Color, and it has no shine.
-    unlit: bool,
+    shading: Shading,
     /// The numbers and colors instances set, by parameter name.
     scalars: HashMap<String, f32>,
     vectors: HashMap<String, [f32; 4]>,
@@ -93,11 +94,44 @@ struct Term {
     tiling: Option<[f32; 2]>,
 }
 
+/// The Unreal shading models drawn their own way.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+enum Shading {
+    #[default]
+    Lit,
+    /// Light comes through it, by its Subsurface Color.
+    Subsurface,
+    /// Two-Sided Foliage: light comes through only from behind (see [`FOLIAGE_THROUGH`]).
+    Foliage,
+    /// Its color is its Emissive Color, and it has no shine.
+    Unlit,
+}
+
+impl Shading {
+    /// An `EMaterialShadingModel`, by name or by the byte older files have.
+    fn parse(v: &Value) -> Self {
+        match (v.as_str(), v.as_u64()) {
+            (Some("MSM_Unlit"), _) | (_, Some(0)) => Self::Unlit,
+            (Some("MSM_Subsurface"), _) | (_, Some(2)) => Self::Subsurface,
+            (Some("MSM_TwoSidedFoliage"), _) | (_, Some(6)) => Self::Foliage,
+            _ => Self::Lit,
+        }
+    }
+}
+
 impl Drawn {
+    /// Light comes through it, by its Subsurface Color.
+    fn subsurface(&self) -> bool {
+        matches!(self.shading, Shading::Subsurface | Shading::Foliage)
+    }
+
+    fn foliage(&self) -> bool {
+        self.shading == Shading::Foliage
+    }
+
     /// An unlit material's inputs as a lit one's would be: Unreal draws its Emissive Color as it is, and grays out the rest
     /// but opacity. Its color is that, not also a glow, and it doesn't shine.
     fn unlit_inputs(&mut self) {
-        self.subsurface = false;
         let Some(inputs) = self.inputs.as_mut() else { return };
         let color = inputs.remove("EmissiveColor");
         inputs.retain(|k, _| k == "Opacity" || k == "OpacityMask");
@@ -161,12 +195,14 @@ impl Drawn {
     }
 
     /// The color of light coming through it: its Subsurface Color, and where that's a texture (a leaf's), the texture's
-    /// average times what it's multiplied by. Unreal's default is white. None when it lets none through or that isn't known.
+    /// average times what it's multiplied by. Unreal's default is white, but a Two-Sided Foliage leaf with nothing wired there
+    /// shows none in Unreal's thumbnails (Synty's), so it has none. None when it lets none through or that isn't known.
     fn through(&self, texture: &dyn Fn(&str) -> Option<usize>, means: &Means) -> Option<[f32; 3]> {
-        if !self.subsurface {
+        if !self.subsurface() {
             return None;
         }
         let by = match self.inputs.as_ref()?.get("SubsurfaceColor") {
+            None if self.foliage() => return None,
             None => [1.0; 3],
             Some(e) => {
                 let t = self.term(e, texture)?;
@@ -178,12 +214,13 @@ impl Drawn {
                 std::array::from_fn(|i| mean[i] * t.by[i])
             }
         };
-        Some(by.map(|v| v.max(0.0))).filter(|c| c.iter().any(|v| *v > 0.0))
+        let part = if self.foliage() { FOLIAGE_THROUGH } else { 1.0 };
+        Some(by.map(|v| (v * part).max(0.0))).filter(|c| c.iter().any(|v| *v > 0.0))
     }
 
     /// The texture its Subsurface Color comes to, where light comes through it.
     fn through_maps(&self, texture: &dyn Fn(&str) -> Option<usize>) -> Option<usize> {
-        let e = self.inputs.as_ref()?.get("SubsurfaceColor").filter(|_| self.subsurface)?;
+        let e = self.inputs.as_ref()?.get("SubsurfaceColor").filter(|_| self.subsurface())?;
         self.term(e, texture)?.texture
     }
 
@@ -244,7 +281,9 @@ impl Drawn {
         }
         // Light through it, as for a set (see `numbers`): a champagne bottle's glass glows with the wine's color.
         look.subsurface = self.through(texture, means);
-        if let (Some(_), Some(Paint::Value([o, ..]))) = (look.subsurface, input("Opacity")) {
+        if look.subsurface.is_some() && self.foliage() {
+            look.subsurface_opacity = Some(0.0);
+        } else if let (Some(_), Some(Paint::Value([o, ..]))) = (look.subsurface, input("Opacity")) {
             look.subsurface_opacity = Some(o.clamp(0.0, 1.0));
         }
         let coat = Coat {
@@ -327,7 +366,9 @@ impl Drawn {
                 .map(rgb)
                 .filter(|c| !one(c))
                 .or_else(|| plain("EmissiveColor", 0.0).filter(|_| none(&[Role::Emissive])).map(rgb).filter(lit)),
-            subsurface_opacity: through.and_then(|_| plain("Opacity", 1.0)).map(unit),
+            // Foliage's light through glows evenly; the Subsurface model's is as solid as its Opacity says.
+            subsurface_opacity: through
+                .and_then(|_| if self.foliage() { Some(0.0) } else { plain("Opacity", 1.0).map(unit) }),
             subsurface: through,
         })
     }
@@ -485,7 +526,7 @@ impl Redirects {
 fn drawn(materials: &[Material], packages: &Packages, i: usize) -> Drawn {
     let mut d = resolved(materials, packages, i, 0);
     // Whether it's unlit can come from the instance, so its inputs are only read so once all is known.
-    if d.unlit {
+    if d.shading == Shading::Unlit {
         d.unlit_inputs();
     }
     d
@@ -500,8 +541,6 @@ fn resolved(materials: &[Material], packages: &Packages, i: usize, depth: usize)
     };
     #[expect(clippy::cast_possible_truncation, reason = "a fraction")]
     let clip = |v: &Value| v.as_f64().map(|c| c as f32);
-    let subsurface = |v: &Value| v == "MSM_Subsurface" || v == "MSM_TwoSidedFoliage" || v == 2 || v == 6;
-    let unlit = |v: &Value| v == "MSM_Unlit" || v == 0;
     let Some(parent) = json["parent"].as_str() else {
         let mut d = Drawn {
             // An instance whose parent couldn't be read leaves it open; a material's default is opaque.
@@ -509,8 +548,7 @@ fn resolved(materials: &[Material], packages: &Packages, i: usize, depth: usize)
             clip: clip(&json["OpacityMaskClipValue"]).unwrap_or(CLIP),
             two_sided: json["TwoSided"].as_bool().unwrap_or(false),
             inputs: inputs.clone(),
-            subsurface: subsurface(&json["ShadingModel"]),
-            unlit: unlit(&json["ShadingModel"]),
+            shading: Shading::parse(&json["ShadingModel"]),
             ..Drawn::default()
         };
         textures(&mut d.textures);
@@ -543,8 +581,7 @@ fn resolved(materials: &[Material], packages: &Packages, i: usize, depth: usize)
         d.two_sided = value("TwoSided").as_bool().unwrap_or(false);
     }
     if overrides("ShadingModel") {
-        d.subsurface = subsurface(value("ShadingModel"));
-        d.unlit = unlit(value("ShadingModel"));
+        d.shading = Shading::parse(value("ShadingModel"));
     }
     let set = |k: &str| json[k].as_object().into_iter().flatten();
     #[expect(clippy::cast_possible_truncation, reason = "Unreal's are single precision")]
@@ -1158,8 +1195,10 @@ mod tests {
 
         let by = Some(times(tex("T_Leaf_SSS"), param("Subsurface", 2.0)));
         let n = of(leaf("MSM_TwoSidedFoliage", by.clone()), &means);
-        assert_eq!(n.subsurface, Some([0.2, 0.8, 0.1]), "the texture's average, times its number");
-        assert_eq!(of(leaf("MSM_TwoSidedFoliage", None), &means).subsurface, Some([1.0; 3]), "Unreal's default");
+        let part = |c: [f32; 3]| Some(c.map(|v| v * FOLIAGE_THROUGH));
+        assert_eq!(n.subsurface, part([0.2, 0.8, 0.1]), "the texture's average, times its number");
+        assert_eq!(n.subsurface_opacity, Some(0.0), "glowing evenly");
+        assert_eq!(of(leaf("MSM_TwoSidedFoliage", None), &means).subsurface, None, "nothing wired");
         assert_eq!(of(leaf("MSM_DefaultLit", by.clone()), &means).subsurface, None, "only what lets light through");
         assert_eq!(of(leaf("MSM_TwoSidedFoliage", by), &Means::new()).subsurface, None, "an average not known");
     }

@@ -9114,6 +9114,14 @@ translation = "Музика, розбита на вступ, луп, інстр�
 source = "Songs in several parts"
 translation = "Композиції з кількох частин"
 
+[messages.news-spine-skel-body]
+source = "Import the skeleton with its atlas and images. Open its details to switch skins and play animations."
+translation = "Імпортуйте скелет разом з атласом і зображеннями. У картці скелета можна змінювати скіни й відтворювати анімації."
+
+[messages.news-spine-skel-title]
+source = "Play Spine 4.2 .skel files"
+translation = "Відтворення файлів .skel зі Spine 4.2"
+
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"
 translation = "Не позначати нове"

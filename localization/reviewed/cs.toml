@@ -9059,6 +9059,14 @@ translation = "Hudba, která se skládá z intra, smyčky, instrumentální verz
 source = "Songs in several parts"
 translation = "Skladby z několika částí"
 
+[messages.news-spine-skel-body]
+source = "Import the skeleton with its atlas and images. Open its details to switch skins and play animations."
+translation = "Importujte kostru spolu s atlasem a obrázky. V detailech kostry můžete přepínat vzhledy a přehrávat animace."
+
+[messages.news-spine-skel-title]
+source = "Play Spine 4.2 .skel files"
+translation = "Přehrávání souborů .skel ze Spine 4.2"
+
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"
 translation = "Přestat upozorňovat na novinky"

@@ -146,10 +146,17 @@ fn json_refs(local: &Path) -> Option<Vec<Ref>> {
     }
     // Nor does a Spine one: its atlas is named after it, or is the only one in its folder.
     if doc.get("skeleton").is_some_and(Value::is_object) && doc.get("bones").is_some_and(Value::is_array) {
-        out.extend(crate::spine::atlas_files(name).into_iter().map(|target| Ref { target, rel: LinkRel::Library }));
-        out.push(Ref { target: FOLDER_ATLAS.into(), rel: LinkRel::Library });
+        out.extend(spine_refs(local));
     }
     Some(out)
+}
+
+/// JSON and binary skeletons use the same atlas names and folder fallback.
+pub(crate) fn spine_refs(local: &Path) -> Vec<Ref> {
+    let name = local.file_name().and_then(|n| n.to_str()).unwrap_or_default();
+    let mut names = crate::spine::atlas_files(name);
+    names.push(FOLDER_ATLAS.into());
+    names.into_iter().map(|target| Ref { target, rel: LinkRel::Library }).collect()
 }
 
 /// A Spine skeleton's last resort: the only atlas in its folder, when none is named after it.

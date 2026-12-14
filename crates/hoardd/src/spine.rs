@@ -1,9 +1,12 @@
-//! Spine skeletons (`.json`): 2D characters made of images and meshes hung on bones, with skins and animations.
+//! Spine skeletons (`.json` or 4.2 `.skel`): 2D characters made of images and meshes hung on bones, with skins and animations.
 //!
 //! The server reads their facts (bones, slots, skins, animations, size, frame rate) and links each skeleton to the
 //! libGDX texture atlas it's drawn from (`spineboy.atlas`, whose page images it names). The browser plays them with
 //! Hoard's own player, written from Spine's published JSON format (see `web/src/spine.ts`), and draws their thumbnails.
 
+mod binary;
+
+pub(crate) use binary::decode;
 use serde_json::{Map, Value, json};
 
 /// Names listed in the facts.
@@ -92,14 +95,10 @@ fn last_time(v: &Value, depth: usize) -> f64 {
 /// The atlases a skeleton may be drawn from, by Spine's naming: `spineboy-pro.json` → `spineboy-pro.atlas` or
 /// `spineboy.atlas` (the examples' `-pro` and `-ess` exports share one).
 pub(crate) fn atlas_files(file_name: &str) -> Vec<String> {
-    let Some(stem) = file_name
-        .len()
-        .checked_sub(5)
-        .and_then(|n| file_name.get(..n))
-        .filter(|_| file_name.to_lowercase().ends_with(".json"))
-    else {
+    let Some((stem, ext)) = file_name.rsplit_once('.') else { return Vec::new() };
+    if !ext.eq_ignore_ascii_case("json") && !ext.eq_ignore_ascii_case("skel") {
         return Vec::new();
-    };
+    }
     let mut stems = vec![stem];
     for edition in ["-pro", "-ess"] {
         if let Some(s) =
@@ -164,6 +163,7 @@ pub(crate) mod tests {
             ["spineboy-pro.atlas", "spineboy-pro.atlas.txt", "spineboy.atlas", "spineboy.atlas.txt"]
         );
         assert_eq!(atlas_files("hero.JSON"), ["hero.atlas", "hero.atlas.txt"]);
+        assert_eq!(atlas_files("hero-ess.SKEL"), atlas_files("hero-ess.json"));
         assert_eq!(atlas_files("hero.png"), Vec::<String>::new());
     }
 }

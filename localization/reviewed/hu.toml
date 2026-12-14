@@ -8781,6 +8781,14 @@ translation = "Az introként, hurokként, instrumentális változatként vagy k�
 source = "Songs in several parts"
 translation = "Több részből álló dalok"
 
+[messages.news-spine-skel-body]
+source = "Import the skeleton with its atlas and images. Open its details to switch skins and play animations."
+translation = "Importáld a csontvázat az atlaszával és a képeivel együtt. A csontváz adatlapján válthatsz a kinézetek között, és lejátszhatod az animációkat."
+
+[messages.news-spine-skel-title]
+source = "Play Spine 4.2 .skel files"
+translation = "Spine 4.2-es .skel fájlok lejátszása"
+
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"
 translation = "Újdonságok jelzésének kikapcsolása"

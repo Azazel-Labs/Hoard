@@ -25,7 +25,7 @@ mod extract;
 mod families;
 
 use extract::{FOLDER_ATLAS, is_atlas};
-pub(crate) use extract::{Ref, extract_refs};
+pub(crate) use extract::{Ref, extract_refs, spine_refs};
 pub(crate) use families::assign_families;
 
 const IMAGE_EXTS: &[&str] =

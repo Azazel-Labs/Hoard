@@ -8888,6 +8888,14 @@ translation = "La música que ve com a introducció, bucle, versió instrumental
 source = "Songs in several parts"
 translation = "Cançons en diverses parts"
 
+[messages.news-spine-skel-body]
+source = "Import the skeleton with its atlas and images. Open its details to switch skins and play animations."
+translation = "Importa l’esquelet amb l’atles i les imatges. Obre’n els detalls per canviar d’aparença i reproduir animacions."
+
+[messages.news-spine-skel-title]
+source = "Play Spine 4.2 .skel files"
+translation = "Reprodueix fitxers .skel de Spine 4.2"
+
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"
 translation = "Deixa d’assenyalar les novetats"

@@ -8929,6 +8929,14 @@ translation = "Η μουσική που έρχεται ως εισαγωγή, λ
 source = "Songs in several parts"
 translation = "Τραγούδια σε πολλά μέρη"
 
+[messages.news-spine-skel-body]
+source = "Import the skeleton with its atlas and images. Open its details to switch skins and play animations."
+translation = "Εισαγάγετε τον σκελετό μαζί με τον άτλαντα και τις εικόνες του. Ανοίξτε τις λεπτομέρειές του για να αλλάξετε εμφάνιση και να δείτε τις κινήσεις."
+
+[messages.news-spine-skel-title]
+source = "Play Spine 4.2 .skel files"
+translation = "Αναπαραγωγή αρχείων .skel του Spine 4.2"
+
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"
 translation = "Διακοπή επισήμανσης νέων πραγμάτων"

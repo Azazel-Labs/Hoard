@@ -8884,6 +8884,14 @@ translation = "Musiek wat as 'n intro, 'n lus, 'n instrumentale weergawe of apar
 source = "Songs in several parts"
 translation = "Liedjies in verskeie dele"
 
+[messages.news-spine-skel-body]
+source = "Import the skeleton with its atlas and images. Open its details to switch skins and play animations."
+translation = "Voer die skelet saam met die atlas en beelde in. Maak die skelet se besonderhede oop om van voorkoms te verander en animasies te speel."
+
+[messages.news-spine-skel-title]
+source = "Play Spine 4.2 .skel files"
+translation = "Speel Spine 4.2 se .skel-lêers"
+
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"
 translation = "Hou op om nuwe dinge uit te wys"

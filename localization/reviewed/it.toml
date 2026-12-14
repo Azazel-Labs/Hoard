@@ -8895,6 +8895,14 @@ translation = "La musica che arriva come intro, loop, versione strumentale o liv
 source = "Songs in several parts"
 translation = "Brani in più parti"
 
+[messages.news-spine-skel-body]
+source = "Import the skeleton with its atlas and images. Open its details to switch skins and play animations."
+translation = "Importa lo scheletro insieme all’atlante e alle immagini. Apri i dettagli per cambiare skin e riprodurre le animazioni."
+
+[messages.news-spine-skel-title]
+source = "Play Spine 4.2 .skel files"
+translation = "Riproduci i file .skel di Spine 4.2"
+
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"
 translation = "Non segnalare più le novità"

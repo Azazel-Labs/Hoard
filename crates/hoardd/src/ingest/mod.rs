@@ -113,7 +113,8 @@ pub(crate) fn analyze_one(local: PathBuf, root: &Path, rel: String, blob: Option
     tagger::vocab_tags(&rel, kind, &mut tags);
     tagger::aside_tags(&rel, &mut tags);
     tagger::meta_tags(kind, &ext, &analysis.meta, &mut tags);
-    let refs = links::extract_refs(&local, &ext);
+    let refs =
+        if analysis.spine_json.is_some() { links::spine_refs(&local) } else { links::extract_refs(&local, &ext) };
     Ok(Item { asset_id: None, rel, ext, kind, local, blob, analysis, tags, category: String::new(), refs })
 }
 
@@ -678,7 +679,7 @@ pub(crate) fn retag_pack(state: &AppState, rt: &Handle, pack_id: &str, only: Opt
                 batch.iter().filter_map(|it| it.asset_id.as_ref()).map(|id| work.join(id)).collect();
             let now = db::now();
             let tx = db::transaction(&conn, "ingest::mod::retag_pack")?;
-            for (item, Previews { thumb, views, source, preview, lite }) in batch.into_iter().zip(previews) {
+            for (item, Previews { thumb, views, source, preview, spine, lite }) in batch.into_iter().zip(previews) {
                 let id = item.asset_id.clone().unwrap_or_default();
                 if !still_has(&tx, &id, &item.blob.hash)? {
                     continue;
@@ -723,6 +724,7 @@ pub(crate) fn retag_pack(state: &AppState, rt: &Handle, pack_id: &str, only: Opt
                 store_derivative(&tx, &id, "views", views.as_ref(), &now)?;
                 store_derivative(&tx, &id, "source", source.as_ref(), &now)?;
                 store_derivative(&tx, &id, "preview", preview.as_ref(), &now)?;
+                store_derivative(&tx, &id, "spine", spine.as_ref(), &now)?;
                 store_derivative(&tx, &id, crate::previews::LITE, lite.as_ref(), &now)?;
                 if !item.refs.is_empty() {
                     refs.insert(id, item.refs);

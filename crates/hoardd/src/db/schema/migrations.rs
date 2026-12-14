@@ -1790,4 +1790,19 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
                      WHERE a.pack_id = p.id AND o.class = 'Material')
         AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'materials' AND j.pack_id = p.id
                           AND j.status IN ('queued', 'running'));",
+    // 148: a leaf's color through the engine's `SpeedTreeColorVariation`, which no pack has, is the color it's given (a
+    // Cartoon Valley tree's leaves were drawn white), and a painted material lets light through by its Subsurface Color
+    // (a champagne bottle's wine). Packs with Unreal materials that use either are read again.
+    "INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
+       SELECT 'materials', p.id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
+              strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+       FROM packs p WHERE p.status = 'ready'
+        AND EXISTS (SELECT 1 FROM asset_origin o JOIN assets a ON a.id = o.asset_id
+                     WHERE a.pack_id = p.id AND o.class = 'Material'
+                       AND (o.material LIKE '%SpeedTreeColorVariation%'
+                            OR (json_type(o.material, '$.SubsurfaceColor') IS NOT NULL
+                                AND EXISTS (SELECT 1 FROM assets x JOIN derivatives d ON d.asset_id = x.id
+                                             WHERE x.pack_id = p.id AND d.kind LIKE 'painted-%'))))
+        AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'materials' AND j.pack_id = p.id
+                          AND j.status IN ('queued', 'running'));",
 ];

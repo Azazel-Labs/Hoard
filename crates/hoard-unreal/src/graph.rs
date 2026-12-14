@@ -197,6 +197,13 @@ impl Function {
     }
 }
 
+/// Engine functions no pack has that give what one of their inputs (by ID, which engine content keeps) is given, near
+/// enough: `SpeedTreeColorVariation` only shifts a leaf's color a little at random.
+const PASSED_THROUGH: [(&str, &str); 1] = [(
+    "/Engine/Functions/Engine_MaterialFunctions01/SpeedTree/SpeedTreeColorVariation",
+    "bdad363e6e788a48aa48fff7d3f688d6",
+)];
+
 /// `e` with what each function does in place of the call to it. `find` gets a function by its object path; what one it
 /// doesn't have gives is [`Expr::Other`].
 pub fn expand(e: &Expr, find: &dyn Fn(&str) -> Option<Rc<Function>>) -> Expr {
@@ -230,6 +237,10 @@ impl Expansion<'_> {
             }
             Expr::Input { id, default } => given.get(id).cloned().unwrap_or_else(|| on(default)),
             Expr::Call { function, output, attribute, inputs } => {
+                let passed = PASSED_THROUGH.iter().find(|(f, _)| function.split('.').next() == Some(*f));
+                if let Some(given) = passed.and_then(|(_, input)| inputs.get(*input)) {
+                    return on(given);
+                }
                 let Some(f) = (self.find)(function).filter(|_| depth < MAX_CALLS) else { return Expr::Other };
                 let given = inputs.iter().map(|(id, e)| (id.clone(), on(e))).collect();
                 self.expand(&f.output(output, attribute.as_deref()), &given, depth + 1)
@@ -683,6 +694,22 @@ mod tests {
         assert_eq!(follow(&g, &json!({ "node": ".Mix" })), Some(mix));
         assert_eq!(follow(&g, &json!({ "node": ".Warped" })), Some(tex(Expr::Other)));
         assert_eq!(follow(&g, &json!({ "node": ".Uv" })), Some(Expr::Other), "coordinates aren't a color");
+    }
+
+    /// A leaf's color through `SpeedTreeColorVariation`, which no pack has, is the color it's given.
+    #[test]
+    fn an_engine_function_passes_its_color_through() {
+        let color = Expr::Vector { name: "Leaf".into(), value: [0.0, 0.8, 0.2, 1.0] };
+        let (variation, input) = PASSED_THROUGH[0];
+        let call = |function: String| Expr::Call {
+            function,
+            output: "out".into(),
+            attribute: None,
+            inputs: [(input.to_owned(), color.clone())].into(),
+        };
+        let none = |_: &str| None;
+        assert_eq!(expand(&call(format!("{variation}.SpeedTreeColorVariation")), &none), color);
+        assert_eq!(expand(&call("/Game/Pack/MF_Other.MF_Other".into()), &none), Expr::Other);
     }
 
     #[test]

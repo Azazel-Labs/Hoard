@@ -211,6 +211,13 @@ impl Drawn {
         if let Some(Paint::Value([r, g, b, _])) = input("EmissiveColor") {
             look.emissive = Some([r, g, b].map(|v| v.max(0.0))).filter(|e| e.iter().any(|v| *v > 0.0));
         }
+        // Light through it, as for a set (see `numbers`): a champagne bottle's glass glows with the wine's color.
+        if let Some(Paint::Value([r, g, b, _])) = input("SubsurfaceColor").filter(|_| self.subsurface) {
+            look.subsurface = Some([r, g, b].map(|v| v.max(0.0))).filter(|c| c.iter().any(|v| *v > 0.0));
+            if let (Some(_), Some(Paint::Value([o, ..]))) = (look.subsurface, input("Opacity")) {
+                look.subsurface_opacity = Some(o.clamp(0.0, 1.0));
+            }
+        }
         let coat = Coat {
             color: input("BaseColor")?,
             opacity,
@@ -1242,6 +1249,30 @@ mod tests {
         let (mut again, mut wears) = (Vec::new(), worn_sets);
         painted(&materials, &textures, &packages, &mut again, &worn, &mut wears);
         assert!(again.is_empty() && wears.len() == 2);
+    }
+
+    /// A champagne bottle: dark glass where a mask says, its label elsewhere, and the wine's color glowing through.
+    #[test]
+    fn a_painted_material_lets_light_through() {
+        let tex = |name: &str| Expr::Texture { name: None, path: format!("/Game/Pack/{name}.{name}"), tiling: None };
+        let glass = Expr::Vector { name: "Glass".into(), value: [0.04, 0.03, 0.0, 1.0] };
+        let color =
+            Expr::Lerp(Box::new(glass), Box::new(tex("Label")), Box::new(Expr::Channel(0, Box::new(tex("Mask")))));
+        let wine = Expr::Vector { name: "Wine".into(), value: [0.16, 0.11, 0.0, 1.0] };
+        let json = json!({ "unreal_class": "Material", "BlendMode": "BLEND_Opaque", "ShadingModel": "MSM_Subsurface" });
+        let mut bottle = material("M_Bottle", json);
+        bottle.inputs = Some(
+            [("BaseColor", color), ("SubsurfaceColor", wine), ("Opacity", Expr::Value([0.3; 4]))]
+                .map(|(k, e)| (k.to_owned(), e))
+                .into(),
+        );
+        let textures = ["Label", "Mask"].map(texture);
+        let packages = Packages::new(textures.iter().enumerate().map(|(i, t)| (i, t.package.as_deref().unwrap())));
+        let worn = HashSet::from(["M_Bottle".to_owned()]);
+        let (mut found, mut wears) = (Vec::new(), Vec::new());
+        painted(&[bottle], &textures, &packages, &mut found, &worn, &mut wears);
+        let look = &wears[0].look;
+        assert_eq!((look.subsurface, look.subsurface_opacity), (Some([0.16, 0.11, 0.0]), Some(0.3)));
     }
 
     #[test]

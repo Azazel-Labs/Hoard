@@ -264,7 +264,7 @@ pub(super) async fn asset_derivative(
         "motion" => "webp".to_owned(),
         "source" => source_ext.unwrap_or_else(|| "bin".to_owned()),
         "preview" => "mp3".to_owned(),
-        "sheet" => "json".to_owned(),
+        "sheet" | "spine" => "json".to_owned(),
         k if k.starts_with("painted-") => "png".to_owned(),
         _ => "bin".to_owned(),
     };

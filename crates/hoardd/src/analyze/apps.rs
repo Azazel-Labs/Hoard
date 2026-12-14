@@ -101,6 +101,21 @@ pub(super) fn analyze_converted_json(path: &Path, a: &mut Analysis) -> anyhow::R
     Ok(())
 }
 
+/// Keep the original for download. Only a complete, supported skeleton gets a playable preview.
+pub(super) fn analyze_skel(path: &Path, a: &mut Analysis) -> anyhow::Result<()> {
+    if std::fs::metadata(path)?.len() > 8 << 20 {
+        return Ok(());
+    }
+    if let Some(doc) = crate::spine::decode(&std::fs::read(path)?)
+        && let Some(facts) = crate::spine::facts(&doc)
+    {
+        a.spine_json = Some(serde_json::to_vec(&doc)?);
+        a.kind = Some(AssetKind::Animation);
+        a.meta.extend(facts);
+    }
+    Ok(())
+}
+
 pub(super) fn analyze_dotlottie(path: &Path, a: &mut Analysis) -> anyhow::Result<()> {
     anyhow::ensure!(std::fs::metadata(path)?.len() <= crate::lottie::MAX_FILE, "too big to read");
     let doc = crate::lottie::from_dotlottie(&std::fs::read(path)?)?;

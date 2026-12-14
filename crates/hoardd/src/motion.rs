@@ -189,6 +189,7 @@ async fn fill(state: &AppState) -> Result<()> {
     let motion_on = state.settings.get().motion_thumbs;
     // A thumbnail a browser drew is kept: it drew the clip mid-way too, with every texture. One drawn before the last
     // fix to drawing is drawn again; those not drawn at all go first.
+    // The browser draws 2D skeletons (Spine and DragonBones). They have no 3D clip to convert.
     let todo: Vec<Todo> = db::call(&state.pool, move |c| {
         let rows = c
             .prepare(
@@ -201,7 +202,8 @@ async fn fill(state: &AppState) -> Result<()> {
                                             WHERE d.asset_id = a.id AND d.kind = 'still' AND d.rev >= ?2) AS still,
                           EXISTS (SELECT 1 FROM derivatives d WHERE d.asset_id = a.id AND d.kind IN ('motion', 'still'))
                             AS drawn
-                     FROM assets a WHERE a.kind = 'animation' AND a.archived_at IS NULL)
+                     FROM assets a WHERE a.kind = 'animation' AND a.archived_at IS NULL
+                       AND a.ext NOT IN ('json', 'skel'))
                   WHERE motion OR still ORDER BY drawn, pack_id, path",
             )?
             .query_map(params![motion_on, DRAWN], |r| {

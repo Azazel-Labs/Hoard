@@ -8709,6 +8709,14 @@ translation = "Musik yang datang sebagai intro, loop, versi instrumental, atau l
 source = "Songs in several parts"
 translation = "Lagu dalam beberapa bagian"
 
+[messages.news-spine-skel-body]
+source = "Import the skeleton with its atlas and images. Open its details to switch skins and play animations."
+translation = "Impor kerangka beserta atlas dan gambarnya. Buka detail kerangka untuk mengganti skin dan memutar animasi."
+
+[messages.news-spine-skel-title]
+source = "Play Spine 4.2 .skel files"
+translation = "Putar file .skel dari Spine 4.2"
+
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"
 translation = "Berhenti menandai hal baru"

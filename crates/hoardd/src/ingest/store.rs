@@ -24,6 +24,8 @@ pub(super) struct Previews {
     pub(super) source: Option<StoredBlob>,
     /// A playable rendering (MIDI, tracker modules → MP3).
     pub(super) preview: Option<StoredBlob>,
+    /// A binary Spine skeleton's JSON preview.
+    pub(super) spine: Option<StoredBlob>,
     /// A light preview of a big image.
     pub(super) lite: Option<StoredBlob>,
 }
@@ -56,6 +58,7 @@ pub(super) fn upload_all(
                         None => None,
                     },
                     preview: cached(blobs, a.preview_mp3.take()).await?,
+                    spine: cached(blobs, a.spine_json.take()).await?,
                     lite: cached(blobs, a.lite.take()).await?,
                 })
             })
@@ -125,7 +128,7 @@ pub(super) fn insert_asset(
     now: &str,
     refs: &mut HashMap<String, Vec<links::Ref>>,
 ) -> Result<()> {
-    let Previews { thumb, views, source, preview, lite } = previews;
+    let Previews { thumb, views, source, preview, spine, lite } = previews;
     insert_blob(tx, &item.blob, now)?;
     if let Some(t) = &thumb {
         insert_blob(tx, t, now)?;
@@ -166,6 +169,7 @@ pub(super) fn insert_asset(
     store_derivative(tx, &id, "views", views.as_ref(), now)?;
     store_derivative(tx, &id, "source", source.as_ref(), now)?;
     store_derivative(tx, &id, "preview", preview.as_ref(), now)?;
+    store_derivative(tx, &id, "spine", spine.as_ref(), now)?;
     store_derivative(tx, &id, crate::previews::LITE, lite.as_ref(), now)?;
     if !item.refs.is_empty() {
         refs.insert(id, item.refs);

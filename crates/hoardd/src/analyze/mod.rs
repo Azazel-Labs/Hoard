@@ -18,7 +18,7 @@ use serde_json::{Map, Value, json};
 
 use apps::{
     analyze_blend, analyze_converted_json, analyze_dotlottie, analyze_layered_zip, analyze_psd, analyze_rive,
-    analyze_unreal,
+    analyze_skel, analyze_unreal,
 };
 use hoard_unreal as unreal;
 use images::{analyze_decoded, analyze_image};
@@ -311,6 +311,8 @@ pub(crate) struct Analysis {
     /// A playable MP3 rendering of audio browsers can't play (MIDI, tracker modules), stored as the `preview`
     /// derivative.
     pub(crate) preview_mp3: Option<Vec<u8>>,
+    /// The parts of a binary Spine skeleton the browser's JSON player reads.
+    pub(crate) spine_json: Option<Vec<u8>>,
     /// A light preview of an image too big or too foreign for browsers to show as it is, stored as the `lite`
     /// derivative.
     pub(crate) lite: Option<Vec<u8>>,
@@ -351,6 +353,7 @@ pub(crate) fn analyze(path: &Path, root: &Path, kind: AssetKind, ext: &str) -> A
     let result = match kind {
         _ if matches!(ext, "uasset" | "umap") => analyze_unreal(path, ext, &mut a),
         _ if ext == "json" => analyze_converted_json(path, &mut a),
+        _ if ext == "skel" => analyze_skel(path, &mut a),
         AssetKind::Texture if matches!(ext, "psd" | "psb") => analyze_psd(path, &mut a),
         AssetKind::Texture if matches!(ext, "kra" | "ora") => analyze_layered_zip(path, &mut a),
         AssetKind::Model if ext == "blend" => analyze_blend(path, &mut a),

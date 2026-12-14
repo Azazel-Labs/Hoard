@@ -9020,6 +9020,14 @@ translation = "Muzica livrată ca intro, buclă, versiune instrumentală sau str
 source = "Songs in several parts"
 translation = "Melodii în mai multe părți"
 
+[messages.news-spine-skel-body]
+source = "Import the skeleton with its atlas and images. Open its details to switch skins and play animations."
+translation = "Importă scheletul împreună cu atlasul și imaginile sale. Deschide detaliile scheletului pentru a schimba aspectul și a reda animațiile."
+
+[messages.news-spine-skel-title]
+source = "Play Spine 4.2 .skel files"
+translation = "Redă fișiere .skel din Spine 4.2"
+
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"
 translation = "Nu mai semnalați noutățile"

@@ -8956,6 +8956,14 @@ translation = "Музика која долази као увод, петља, �
 source = "Songs in several parts"
 translation = "Песме у више делова"
 
+[messages.news-spine-skel-body]
+source = "Import the skeleton with its atlas and images. Open its details to switch skins and play animations."
+translation = "Увезите скелет заједно са атласом и сликама. Отворите детаље скелета да бисте мењали изглед и пуштали анимације."
+
+[messages.news-spine-skel-title]
+source = "Play Spine 4.2 .skel files"
+translation = "Репродукција .skel датотека из програма Spine 4.2"
+
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"
 translation = "Не истичи новине"

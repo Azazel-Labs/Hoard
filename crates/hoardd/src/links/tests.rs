@@ -48,6 +48,20 @@ fn a_spine_skeleton_names_its_atlas() {
 }
 
 #[test]
+fn a_spine_atlas_with_a_txt_suffix_names_its_pages() {
+    let dir = tempfile::tempdir().unwrap();
+    let text = "body.png\nsize: 32,32\n\ngear.png\nsize: 32,32\n";
+    let refs = |name: &str| {
+        let path = dir.path().join(name);
+        std::fs::write(&path, text).unwrap();
+        extract_refs(&path, "txt")
+    };
+    assert_eq!(refs("hero.atlas.txt"), atlas_refs(text));
+    assert_eq!(refs("hero.ATLAS.TXT"), atlas_refs(text));
+    assert_eq!(refs("notes.txt"), []);
+}
+
+#[test]
 fn a_glb_names_the_files_beside_it() {
     let mut json = serde_json::to_vec(&serde_json::json!({
         "asset": { "version": "2.0" },

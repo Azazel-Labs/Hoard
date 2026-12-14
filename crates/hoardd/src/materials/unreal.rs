@@ -214,7 +214,11 @@ impl Drawn {
         let coat = Coat {
             color: input("BaseColor")?,
             opacity,
-            occlusion: or("AmbientOcclusion", 1.0),
+            // Only a map's: Unreal's occlusion dims only light from the sky, so one number all over (Synty's
+            // `AmbientOcculusion` is 0) leaves it as bright as ever, where ours would dim all of the room's light.
+            occlusion: input("AmbientOcclusion")
+                .filter(|o| !matches!(o, Paint::Value(_)))
+                .unwrap_or(Paint::Value([1.0; 4])),
             roughness: or("Roughness", 0.5),
             metallic: or("Metallic", 0.0),
             glow: None,
@@ -1197,6 +1201,7 @@ mod tests {
                 ("BaseColor", switch(body(), mixed)),
                 ("OpacityMask", switch(channel(3, "Logo"), Expr::Value([1.0; 4]))),
                 ("Normal", normal),
+                ("AmbientOcclusion", Expr::Scalar { name: "AO".into(), value: 0.0 }),
             ]
             .map(|(k, e)| (k.to_owned(), e))
             .into(),
@@ -1224,6 +1229,7 @@ mod tests {
         assert_eq!(coat.color, Paint::lerp(plastic, whole(0), Paint::channel(2, whole(1))));
         assert_eq!((&coat.opacity, &body.look), (&None, &None), "solid, though its material can be cut out");
         assert_eq!((&coat.roughness, &coat.metallic), (&Paint::Value([0.5; 4]), &Paint::Value([0.0; 4])));
+        assert_eq!(coat.occlusion, Paint::Value([1.0; 4]), "one number all over isn't occlusion");
 
         assert_eq!(logo.maps[0].0, 4, "its own normal map");
         let coat = logo.coat.as_ref().unwrap();

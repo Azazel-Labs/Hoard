@@ -1777,4 +1777,17 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
         AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'materials' AND j.pack_id = p.id
                           AND j.status IN ('queued', 'running'));
      DROP TABLE mixed_unreal;",
+    // 147: an Unreal material painted from its wiring takes its occlusion only from a map: one number all over (Synty's
+    // is 0) darkened all of the room's light, where Unreal's dims only the sky's. Packs with painted Unreal materials
+    // are painted again; the models wearing what changed are drawn again.
+    "INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
+       SELECT 'materials', p.id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
+              strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+       FROM packs p WHERE p.status = 'ready'
+        AND EXISTS (SELECT 1 FROM assets a JOIN derivatives d ON d.asset_id = a.id AND d.kind LIKE 'painted-%'
+                     WHERE a.pack_id = p.id)
+        AND EXISTS (SELECT 1 FROM asset_origin o JOIN assets a ON a.id = o.asset_id
+                     WHERE a.pack_id = p.id AND o.class = 'Material')
+        AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'materials' AND j.pack_id = p.id
+                          AND j.status IN ('queued', 'running'));",
 ];

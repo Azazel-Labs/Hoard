@@ -132,8 +132,8 @@ fn tp_frames(frames: &Value) -> Vec<Sprite> {
 
 /// TexturePacker's JSON (and Aseprite's, which is the same): `{"frames": …, "meta": {"image": …}}`, or a multipack's
 /// `{"textures": [{"image": …, "frames": [...]}]}`. Aseprite's adds each frame's `duration` and, in `meta`, the
-/// `frameTags` that are its animations (`from` and `to` counting frames in order, played `forward`, `reverse` or
-/// `pingpong`).
+/// `frameTags` that are its animations (`from` and `to` counting frames in order, played `forward`, `reverse`,
+/// `pingpong` or `pingpong_reverse`).
 pub(super) fn texture_packer(v: &Value) -> Option<Atlas> {
     let image = |o: &Value| o.get("image").and_then(Value::as_str).map(str::to_owned);
     if let Some(textures) = v.get("textures").and_then(Value::as_array) {
@@ -173,10 +173,13 @@ pub(super) fn texture_packer(v: &Value) -> Option<Atlas> {
         .iter()
         .filter_map(|t| {
             let (from, to) = (field(t, "from")? as usize, field(t, "to")? as usize);
-            let ids: Vec<usize> = (from..=to.min(list.len().saturating_sub(1))).collect();
+            let mut ids: Vec<usize> = (from..=to.min(list.len().saturating_sub(1))).collect();
             let order: Vec<usize> = match t.get("direction").and_then(Value::as_str) {
                 Some("reverse") => ids.into_iter().rev().collect(),
-                Some("pingpong") => {
+                Some(direction @ ("pingpong" | "pingpong_reverse")) => {
+                    if direction == "pingpong_reverse" {
+                        ids.reverse();
+                    }
                     let back: Vec<usize> =
                         ids.iter().rev().skip(1).take(ids.len().saturating_sub(2)).copied().collect();
                     ids.into_iter().chain(back).collect()
@@ -543,6 +546,18 @@ mod tests {
         assert_eq!(m.pages.len(), 1, "a page with no frames is left out");
         assert_eq!(m.pages[0].image, "a0.png");
         assert!(parse("json", r#"{"id": "x", "semanticTags": {}}"#).is_none());
+    }
+
+    #[test]
+    fn aseprite_reverse_ping_pong_keeps_each_frames_duration() {
+        let text = r#"{"frames":[
+            {"frame":{"x":0,"y":0,"w":8,"h":8},"duration":50},
+            {"frame":{"x":8,"y":0,"w":8,"h":8},"duration":100},
+            {"frame":{"x":16,"y":0,"w":8,"h":8},"duration":150}
+        ],"meta":{"image":"sheet.png","frameTags":[{"name":"walk","from":0,"to":2,"direction":"pingpong_reverse"}]}}"#;
+        let a = parse("json", text).unwrap();
+        let frames: Vec<_> = a.animations[0].frames.iter().map(|f| (f.sprite, f.ms)).collect();
+        assert_eq!(frames, [(2, 150), (1, 100), (0, 50), (1, 100)]);
     }
 
     #[test]

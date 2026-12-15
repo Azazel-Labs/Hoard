@@ -720,6 +720,10 @@ export class ExplorerStage {
       onMaps: redraw,
       track: () => redraw,
     })
+    // At the size it's used at, which its import options say (Kiwicat's `scale`), as its measured size is listed:
+    // along the file's own axes, before it's turned as its pack's models face, as the viewer and the server scale it.
+    const used = importScale(cell.asset)
+    if (used) object.scale.multiply(new THREE.Vector3(...used))
     sizeCheckers(object)
     const facing = packFacings.get(full.pack_id) ?? full.facing ?? { turn: 0, tilt: 0 }
     const turner = new THREE.Group()
@@ -758,10 +762,9 @@ export class ExplorerStage {
   private place(cell: Cell) {
     const { holder, natural } = cell
     if (!holder || !natural) return
-    // At the size it's used at, which its import options say (Kiwicat's `scale`), as its measured size is listed.
-    const used = new THREE.Vector3(...(importScale(cell.asset) ?? [1, 1, 1]))
-    const size = natural.getSize(new THREE.Vector3()).multiply(used)
-    const center = natural.getCenter(new THREE.Vector3()).multiply(used)
+    // `natural` is at the size its import options say already (see `build`).
+    const size = natural.getSize(new THREE.Vector3())
+    const center = natural.getCenter(new THREE.Vector3())
     const biggest = Math.max(size.x, size.y, size.z, 1e-6)
     const s =
       this.trueSize && measured(cell.asset)
@@ -772,8 +775,8 @@ export class ExplorerStage {
             (cell.deep * CELL - MARGIN) / Math.max(size.z, 1e-6),
           )
         : FIT / biggest
-    holder.scale.copy(used).multiplyScalar(s)
-    holder.position.set(cell.x - center.x * s, DECK - natural.min.y * used.y * s, cell.z - center.z * s)
+    holder.scale.setScalar(s)
+    holder.position.set(cell.x - center.x * s, DECK - natural.min.y * s, cell.z - center.z * s)
     holder.updateMatrixWorld(true)
     cell.box.copy(natural).applyMatrix4(holder.matrixWorld)
     cell.box.getBoundingSphere(cell.bounds)

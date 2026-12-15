@@ -44,7 +44,12 @@ pub(crate) fn model_of(rel: &str) -> Option<&str> {
 pub(crate) fn is_sidecar(local: &Path, rel: &str) -> bool {
     let Some(model) = model_of(rel) else { return false };
     let model_file = model.rsplit('/').next().unwrap_or(model);
-    local.with_file_name(model_file).is_file() && read(local).is_some()
+    // Named exactly, case and all, as everything after matches it by its path: on Windows or macOS `Crate.GLTF.import`
+    // beside `crate.gltf` would pass a look for the file, then name nothing, and be dropped with the .gltf packed.
+    let beside = local.parent().and_then(|dir| std::fs::read_dir(dir).ok()).is_some_and(|entries| {
+        entries.flatten().any(|e| e.file_name() == model_file && e.file_type().is_ok_and(|t| t.is_file()))
+    });
+    beside && read(local).is_some()
 }
 
 /// The options a sidecar holds, if it's a JSON object.
@@ -202,6 +207,19 @@ mod tests {
         assert!(is_sidecar(&sidecar, "crate.glb.import"));
         std::fs::write(&sidecar, b"[remap]\nimporter=\"scene\"\n").unwrap();
         assert!(!is_sidecar(&sidecar, "crate.glb.import"), "Godot's");
+    }
+
+    /// One named after the model in another case names nothing everything after matches by path, on any system.
+    #[test]
+    fn a_sidecar_names_its_model_case_and_all() {
+        let dir = tempfile::tempdir().unwrap();
+        std::fs::write(dir.path().join("crate.gltf"), b"{}").unwrap();
+        let sidecar = dir.path().join("Crate.GLTF.import");
+        std::fs::write(&sidecar, br#"{"scale": 0.75}"#).unwrap();
+        assert!(!is_sidecar(&sidecar, "Crate.GLTF.import"));
+        let sidecar = dir.path().join("crate.gltf.import");
+        std::fs::write(&sidecar, br#"{"scale": 0.75}"#).unwrap();
+        assert!(is_sidecar(&sidecar, "crate.gltf.import"));
     }
 
     #[test]

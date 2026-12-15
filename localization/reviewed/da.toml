@@ -8629,8 +8629,8 @@ translation = """
     }"""
 
 [messages.news-cache-limit-body]
-source = "Hoard's cache, Unreal Editor included, stays under a limit you set in Performance: 100 GB to start with. At the limit, or when the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Unreal conversions also have their own limit there, one at a time to start with."
-translation = "Hoards cache, Unreal Editor medregnet, holder sig under en grænse, du sætter under Ydeevne: 100 GB til at begynde med. Ved grænsen, eller når disken eller hukommelsen slipper op, starter Hoard ikke nyt arbejde og holder alt i køen i stedet for at lade pakke efter pakke fejle. Unreal-konverteringer har også deres egen grænse der, én ad gangen til at begynde med."
+source = "Hoard's cache, Unreal Editor included, stays under a limit you set in Performance: 200 GB to start with. At the limit, or when the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Unreal conversions also have their own limit there, one at a time to start with."
+translation = "Hoards cache, Unreal Editor medregnet, holder sig under en grænse, du sætter under Ydeevne: 200 GB til at begynde med. Ved grænsen, eller når disken eller hukommelsen slipper op, starter Hoard ikke nyt arbejde og holder alt i køen i stedet for at lade pakke efter pakke fejle. Unreal-konverteringer har også deres egen grænse der, én ad gangen til at begynde med."
 
 [messages.news-cache-limit-title]
 source = "A limit on Hoard's cache"

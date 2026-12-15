@@ -26,10 +26,12 @@ use tokio::sync::Notify;
 
 use crate::maintenance::human_bytes;
 
-/// The limit until it's changed in Settings → Performance, in MiB: 100 GB. Hoard's own Unreal Editor takes about half
-/// of that installed, and installing it needs its download beside it for a while, so a smaller default couldn't hold
-/// it with room left for thumbnails and conversions. Without Unreal Editor most caches stay far below this.
-pub(crate) const DEFAULT_LIMIT_MB: u64 = 100 << 10;
+/// The limit until it's changed in Settings → Performance, in MiB: 200 GB. Hoard's own Unreal Editor takes about 50 GB
+/// installed, with its download beside it for a while and its shaders up to 8 GB, and the thumbnails and previews count
+/// too: about 83 KB an asset, so a library of a million assets has some 80 GB of them, which nothing here can free. At
+/// 100 GB a big library with Unreal Editor reached the limit as soon as it started, and stopped every import. Without
+/// Unreal Editor most caches stay far below this.
+pub(crate) const DEFAULT_LIMIT_MB: u64 = 200 << 10;
 /// The least the limit can be set to, in MiB.
 pub(crate) const MIN_LIMIT_MB: u64 = 5 << 10;
 /// How much room an editor archive takes once unpacked, for every byte of it, to judge whether it can fit before it's

@@ -11,11 +11,16 @@
 //!
 //! A Kiwicat sidecar is kept as a file of the pack, read as `import_options` in its meta, and linked from its model
 //! (`LinkRel::Options`): hidden from the grid and sent wherever the model's files go, beside it under its own name.
-//! The model shows its options, and its listed size is the size it's used at (`scale`), see [`apply`].
+//! The model shows its options, and its listed size is the size it's used at (`scale`), see [`apply`]; what's drawn
+//! and worked out to measure it (its measured views, its placement) is scaled so too, see [`scaled`]. What's sent is
+//! the file as it is, the options beside it: Kiwicat scales it itself.
 
+use std::cell::Cell;
 use std::path::Path;
 
+use anyhow::Result;
 use hoard_core::AssetKind;
+use rusqlite::{Connection, OptionalExtension};
 use serde_json::{Map, Value, json};
 
 /// Larger files aren't import options.
@@ -69,11 +74,79 @@ pub(crate) fn scale(options: &Map<String, Value>) -> Option<[f64; 3]> {
     }
 }
 
+/// [`scale`], where it changes the model's size.
+fn resized(options: &Map<String, Value>) -> Option<[f64; 3]> {
+    scale(options).filter(|s| s.iter().any(|n| (n - 1.0).abs() > 1e-9))
+}
+
+/// Model `id`'s scale as it's used, from its sidecar's options: `None` when it has none, or they don't resize it.
+pub(crate) fn scale_of(conn: &Connection, id: &str) -> Result<Option<[f64; 3]>> {
+    let options: Option<String> = conn
+        .prepare_cached(
+            "SELECT json_extract(s.meta, '$.import_options') FROM asset_links l JOIN assets s ON s.id = l.to_id
+              WHERE l.from_id = ?1 AND l.rel = 'options' LIMIT 1",
+        )?
+        .query_row([id], |r| r.get(0))
+        .optional()?
+        .flatten();
+    Ok(options.and_then(|o| parse(o.as_bytes())).as_ref().and_then(resized))
+}
+
+/// How a scale is written in the kind of a picture or measurement made at it (`*0.75`, `*1x2x1`), so one made at
+/// another scale is made again; empty for none.
+pub(crate) fn kind_suffix(scale: Option<[f64; 3]>) -> String {
+    let Some(xyz) = scale else { return String::new() };
+    let [x, y, z] = xyz.map(|n| n.to_string());
+    if x == y && y == z { format!("*{x}") } else { format!("*{x}x{y}x{z}") }
+}
+
+thread_local! {
+    /// The scale the models this thread draws or measures are used at, while [`scaled`] runs.
+    static SCALE: Cell<Option<[f64; 3]>> = const { Cell::new(None) };
+}
+
+/// Run `f` with the models this thread draws (see `analyze::models::drawable`) at the size they're used at.
+pub(crate) fn scaled<R>(scale: Option<[f64; 3]>, f: impl FnOnce() -> R) -> R {
+    struct Restore(Option<[f64; 3]>);
+    impl Drop for Restore {
+        fn drop(&mut self) {
+            SCALE.set(self.0);
+        }
+    }
+    let _restore = Restore(SCALE.replace(scale));
+    f()
+}
+
+/// The scale the models this thread draws are used at.
+pub(crate) fn current_scale() -> Option<[f64; 3]> {
+    SCALE.get()
+}
+
+/// A GLB with its scenes scaled by `scale`: each scene's root nodes go under one node that scales them.
+pub(crate) fn scale_glb(glb: &[u8], scale: [f64; 3]) -> Result<Vec<u8>> {
+    let (doc, bin) = crate::formats::read_glb(glb)?;
+    let Value::Object(mut doc) = doc else { anyhow::bail!("the GLB's JSON isn't an object") };
+    let scenes = doc.get("scenes").and_then(Value::as_array).map_or(0, Vec::len);
+    for s in 0..scenes {
+        let roots = doc["scenes"][s]["nodes"].take();
+        if roots.as_array().is_none_or(Vec::is_empty) {
+            doc["scenes"][s]["nodes"] = roots;
+            continue;
+        }
+        let Some(nodes) = doc.entry("nodes").or_insert_with(|| Value::Array(Vec::new())).as_array_mut() else {
+            anyhow::bail!("the GLB's nodes aren't a list");
+        };
+        nodes.push(json!({ "name": "Import scale", "children": roots, "scale": scale }));
+        let root = nodes.len() - 1;
+        doc["scenes"][s]["nodes"] = json!([root]);
+    }
+    crate::glbfiles::write_glb(&doc, &bin)
+}
+
 /// A model's meta as it's shown, given the options of its sidecar: `import_options` holds them, and where they scale
 /// it, `dimensions` is its size as used and `file_dimensions` its size as the file has it.
 pub(crate) fn apply(meta: &mut Map<String, Value>, options: Map<String, Value>) {
-    if let Some(s) = scale(&options)
-        && s.iter().any(|n| (n - 1.0).abs() > 1e-9)
+    if let Some(s) = resized(&options)
         && let Some(Value::Array(d)) = meta.get("dimensions")
         && let [Some(x), Some(y), Some(z)] = [d.first(), d.get(1), d.get(2)].map(|v| v.and_then(Value::as_f64))
     {
@@ -161,6 +234,8 @@ mod tests {
         assert_eq!(rock.meta["file_dimensions"], json!([1.0, 0.5, 2.0]));
         assert_eq!(rock.meta["import_options"]["scale"], 0.75);
         assert!(rock.links.iter().any(|l| l.id == "opts" && l.rel == hoard_core::LinkRel::Options));
+        assert_eq!(scale_of(&c, "rock").unwrap(), Some([0.75; 3]), "measured at it");
+        assert_eq!(scale_of(&c, "other").unwrap(), None);
         let pebble = crate::db::get_asset(&c, "other").unwrap().unwrap();
         assert!(pebble.meta.get("import_options").is_none(), "only the model it's named after");
 
@@ -176,6 +251,30 @@ mod tests {
         let found = crate::db::search_ranked(&c, &q, false, None).unwrap().items;
         let rock = found.iter().find(|a| a.id == "rock").unwrap();
         assert_eq!(rock.meta["dimensions"], json!([0.75, 0.375, 1.5]), "and in a search's results");
+    }
+
+    #[test]
+    fn a_glb_is_scaled_under_one_node() {
+        let bin = [0f32, 0., 0., 1., 0., 0., 0., 1., 1.].iter().flat_map(|f| f.to_le_bytes()).collect::<Vec<u8>>();
+        let doc = json!({
+            "asset": { "version": "2.0" },
+            "buffers": [{ "byteLength": bin.len() }],
+            "bufferViews": [{ "buffer": 0, "byteOffset": 0, "byteLength": bin.len() }],
+            "accessors": [{ "bufferView": 0, "componentType": 5126, "count": 3, "type": "VEC3",
+                            "min": [0, 0, 0], "max": [1, 1, 1] }],
+            "meshes": [{ "primitives": [{ "attributes": { "POSITION": 0 } }] }],
+            "nodes": [{ "mesh": 0 }], "scenes": [{ "nodes": [0] }], "scene": 0
+        });
+        let glb = crate::glbfiles::write_glb(doc.as_object().unwrap(), &bin).unwrap();
+        let scaled = scale_glb(&glb, [0.75; 3]).unwrap();
+        let (out, out_bin) = crate::formats::read_glb(&scaled).unwrap();
+        assert_eq!(out["scenes"][0]["nodes"], json!([1]));
+        assert_eq!(out["nodes"][1]["scale"], json!([0.75, 0.75, 0.75]));
+        assert_eq!(out["nodes"][1]["children"], json!([0]));
+        assert_eq!(out_bin[..bin.len()], bin[..], "the geometry as it was");
+        assert_eq!(kind_suffix(Some([0.75; 3])), "*0.75");
+        assert_eq!(kind_suffix(Some([1.0, 2.0, 1.0])), "*1x2x1");
+        assert_eq!(kind_suffix(None), "");
     }
 
     #[test]

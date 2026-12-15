@@ -104,6 +104,8 @@ struct Current {
     source_hash: String,
     facing: hoard_core::Facing,
     front: &'static str,
+    /// The scale it's used at, which its import options set (see `kiwicat`).
+    scale: Option<[f64; 3]>,
 }
 
 async fn current(state: &AppState, id: &str) -> ApiResult<Current> {
@@ -119,10 +121,18 @@ async fn current(state: &AppState, id: &str) -> ApiResult<Current> {
     })
     .await?;
     Ok(Current {
-        computed_as: format!("{}~{}~{}@{}", geometry::VERSION, look.facing.turn, look.facing.tilt, look.front),
+        computed_as: format!(
+            "{}~{}~{}{}@{}",
+            geometry::VERSION,
+            look.facing.turn,
+            look.facing.tilt,
+            crate::kiwicat::kind_suffix(look.scale),
+            look.front
+        ),
         source_hash,
         facing: look.facing,
         front: look.front,
+        scale: look.scale,
     })
 }
 
@@ -141,8 +151,13 @@ async fn computed(state: &AppState, id: &str) -> ApiResult<Value> {
     let root = dir.path().to_owned();
     let facing = now.facing.quaternion().map(|v| v as f32);
     let turn = crate::physical::turn_for(now.front);
+    let scale = now.scale;
     let worked = crate::heavy::run("placement", move || {
-        let bytes = crate::analyze::geometry_glb(&model, &ext, &root)?;
+        let mut bytes = crate::analyze::geometry_glb(&model, &ext, &root)?;
+        // Placed at the size it's used at, which its import options set.
+        if let Some(s) = scale {
+            bytes = crate::kiwicat::scale_glb(&bytes, s)?;
+        }
         geometry::placement_glb(&bytes, facing, turn)
     })
     .await??;
@@ -151,6 +166,10 @@ async fn computed(state: &AppState, id: &str) -> ApiResult<Value> {
         return Err(AppError::not_found(tr!("error-derivative-not-found", kind = "placement", id = id.to_owned())));
     };
     let mut value = to_json(&p, now.front, now.facing);
+    // Worked out at the size its import options set (Kiwicat's `scale`): its file's coordinates are scaled so too.
+    if let Some(s) = now.scale {
+        value["frame"]["import_scale"] = json!(s);
+    }
     let at = db::now();
     value["computed_at"] = json!(at);
     let (id2, text) = (id.to_owned(), value.to_string());

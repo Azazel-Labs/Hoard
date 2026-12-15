@@ -33,6 +33,9 @@ export function importOptionsText(a: Asset): string | null {
       parts.push(`${key} ${typeof v === 'number' ? formatNumber(v) : String(v)}`)
     }
   }
-  for (const [k, v] of Object.entries(o)) add(k, v)
+  // Kiwicat's usual options first, as an author sets them; anything else after, as the file has it.
+  const first = ['scale', 'origin', 'doubleSided', 'lod0']
+  for (const k of first) if (k in o) add(k, o[k])
+  for (const [k, v] of Object.entries(o)) if (!first.includes(k)) add(k, v)
   return parts.length ? parts.join(', ') : null
 }

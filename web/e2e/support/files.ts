@@ -182,7 +182,7 @@ export function triangleGltf(): Buffer {
 }
 
 /** A GLB of one triangle 1 m across each way. */
-export function metreGlb(): Buffer {
+export function meterGlb(): Buffer {
   const bin = Buffer.from(new Float32Array([0, 0, 0, 1, 0, 0, 0, 1, 1]).buffer)
   const json = Buffer.from(
     JSON.stringify({

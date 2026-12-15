@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
 import { type Pack, assetsOf, signedIn, uploadPack, waitReady } from './support/api'
-import { metreGlb, zipNames } from './support/files'
+import { meterGlb, quadGltf, zipNames } from './support/files'
 import { doubleClick, expect, openPack, test, tile, unique } from './support/test'
 
 // Kiwicat keeps the import options its author set for a model in `<model>.import` beside it, a JSON object. Hoard keeps
@@ -15,9 +15,9 @@ test("a Kiwicat model's import options go with it, and set its size", async ({ a
   const options = '{\n  "origin": "source",\n  "scale": 0.75,\n  "doubleSided": "source",\n  "lod0": { "ratio": 1 }\n}\n'
   mkdirSync(join(root, folder, 'props'), { recursive: true })
   mkdirSync(join(root, folder, 'godot'), { recursive: true })
-  writeFileSync(join(root, folder, 'props', 'crate.glb'), metreGlb())
+  writeFileSync(join(root, folder, 'props', 'crate.glb'), meterGlb())
   writeFileSync(join(root, folder, 'props', 'crate.glb.import'), options)
-  writeFileSync(join(root, folder, 'godot', 'barrel.glb'), metreGlb())
+  writeFileSync(join(root, folder, 'godot', 'barrel.glb'), meterGlb())
   writeFileSync(
     join(root, folder, 'godot', 'barrel.glb.import'),
     '[remap]\n\nimporter="scene"\ntype="PackedScene"\npath="res://.godot/imported/barrel.glb-0.scn"\n',
@@ -85,7 +85,7 @@ test('a rescan picks up import options it skipped before', async ({ api }) => {
   const root = mkdtempSync(join(tmpdir(), 'hoard-e2e-kiwicat-'))
   const folder = `E2E Kiwicat Rescan ${unique()}`
   mkdirSync(join(root, folder))
-  writeFileSync(join(root, folder, 'rock.glb'), metreGlb())
+  writeFileSync(join(root, folder, 'rock.glb'), meterGlb())
   const created = await api.post('/api/admin/locations', {
     data: { name: folder, mode: 'watched', path: root, kinds: [], catch_all: false },
   })
@@ -119,7 +119,7 @@ test("a model's details list its import options, and the viewer sizes it by them
   const api = await signedIn(baseURL!)
   const name = `E2E Kiwicat Upload ${unique()}`
   const pack = await uploadPack(api, name, [
-    { relpath: 'crate.glb', data: metreGlb() },
+    { relpath: 'crate.glb', data: meterGlb() },
     { relpath: 'crate.glb.import', data: Buffer.from('{ "origin": "source", "scale": 0.75, "doubleSided": "source", "lod0": { "ratio": 1 } }') },
   ])
   await waitReady(api, [pack.id])
@@ -130,12 +130,15 @@ test("a model's details list its import options, and the viewer sizes it by them
   const panel = page.getByRole('complementary', { name: 'Asset details' })
   await expect(panel.getByText('scale 0.75, origin source, doubleSided source, lod0.ratio 1')).toBeVisible()
   await expect(panel.getByRole('button', { name: /import options/ })).toBeVisible()
-  // Measured at that size too: the measured views' facts, and where it stands.
-  const measured = await api.get(`/api/assets/${crate.id}/measured`)
-  expect(measured.ok(), await measured.text()).toBe(true)
-  await expect
-    .poll(async () => ((await (await api.get(`/api/assets/${crate.id}`)).json()) as { meta: { measured?: { size_m?: number[] } } }).meta.measured?.size_m)
-    .toEqual([0.75, 0.75, 0.75])
+  // Measured at that size too: the measured views' facts (where there's a renderer to draw them), and where it stands.
+  const stats = (await (await api.get('/api/stats')).json()) as { renderer?: string }
+  if (/^(gpu|cpu):/.test(stats.renderer ?? '')) {
+    const measured = await api.get(`/api/assets/${crate.id}/measured`)
+    expect(measured.ok(), await measured.text()).toBe(true)
+    await expect
+      .poll(async () => ((await (await api.get(`/api/assets/${crate.id}`)).json()) as { meta: { measured?: { size_m?: number[] } } }).meta.measured?.size_m)
+      .toEqual([0.75, 0.75, 0.75])
+  }
   const placement = (await (await api.get(`/api/assets/${crate.id}/placement`)).json()) as Record<string, unknown>
   expect(placement.size_m).toEqual([0.75, 0.75, 0.75])
   expect((placement.frame as Record<string, unknown>).import_scale).toEqual([0.75, 0.75, 0.75])
@@ -148,4 +151,26 @@ test("a model's details list its import options, and the viewer sizes it by them
   const row = (label: string) => info.locator('dl > div').filter({ has: page.getByText(label, { exact: true }) }).locator('dd')
   await expect(row('Height')).toHaveText('75 cm')
   await expect(row('Width')).toHaveText('75 cm')
+})
+
+// An uploaded .gltf is packed into a .glb, unless import options name it: then it stays, so they still do.
+test('a .gltf that import options name keeps its name and its options', async ({ baseURL }) => {
+  const api = await signedIn(baseURL!)
+  const sign = quadGltf('sign.bin')
+  const pack = await uploadPack(api, `E2E Kiwicat glTF ${unique()}`, [
+    { relpath: 'sign.gltf', data: sign.gltf },
+    { relpath: 'sign.bin', data: sign.bin },
+    { relpath: 'sign.gltf.import', data: Buffer.from('{ "scale": 0.5 }') },
+  ])
+  await waitReady(api, [pack.id])
+  const assets = await assetsOf(api, pack.id)
+  expect(assets.map((a) => a.path).sort()).toEqual(['sign.bin', 'sign.gltf', 'sign.gltf.import'])
+  const model = assets.find((a) => a.path === 'sign.gltf')!
+  const full = (await (await api.get(`/api/assets/${model.id}`)).json()) as {
+    meta: Record<string, unknown>
+    links: { rel: string }[]
+  }
+  expect(full.meta.import_options).toEqual({ scale: 0.5 })
+  expect(full.meta.dimensions).toEqual([1, 1, 0])
+  expect(full.links.map((l) => l.rel)).toContain('options')
 })

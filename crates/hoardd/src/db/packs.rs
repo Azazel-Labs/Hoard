@@ -73,8 +73,8 @@ pub(crate) fn pack_facing(conn: &Connection, pack_id: &str) -> Result<hoard_core
 }
 
 /// Fill in what each pack holds: its assets by kind (and in all), their bytes, its Unreal packages and how many were
-/// converted, and the jobs still to do for it. Kept by migration 83's triggers as assets come and go, but for the
-/// conversions, which are few, and the jobs, which are counted by those waiting.
+/// converted, and the jobs still to do for it. Kept by migration 83's triggers as assets come and go, and the
+/// conversions by migration 135's; only the jobs are counted, by those waiting.
 fn fill_counts(conn: &Connection, packs: &mut [Pack]) -> Result<()> {
     let at: HashMap<String, usize> = packs.iter().enumerate().map(|(i, p)| (p.id.clone(), i)).collect();
     let mut kinds = conn.prepare_cached("SELECT pack_id, kind, assets, bytes, unreal FROM pack_kinds")?;

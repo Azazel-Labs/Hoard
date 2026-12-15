@@ -30,8 +30,8 @@ but concurrent counters, histories, and dismissals benefit from database transac
    for their GUIDs and a model's material slots (so materials, prefabs and models link to theirs) and then dropped,
    along with Godot `.import` files. A Kiwicat model's import options (`crate.glb.import` beside `crate.glb`, a JSON
    object, where Godot's is INI-style text) are kept instead: linked to the model, hidden from the grid, shown in its
-   details and sent wherever it goes, beside it under their own name; the model's listed size and the 3D views use
-   their `scale`. Wrapper folders are collapsed and the innermost folder's name becomes the pack
+   details and sent wherever it goes, beside it under their own name; the model's listed size, the 3D views, its
+   measured views and its placement use their `scale` (the file itself is sent as it is). Wrapper folders are collapsed and the innermost folder's name becomes the pack
    name. A `.gltf` becomes a `.glb` with its `.bin` packed in when nothing is lost (no other glTF reads that `.bin`),
    meshopt compression and all; its textures stay files beside it. Watched folders are never changed.
 2. **Store.** Each file's BLAKE3 hash is its name in blob storage, so a file shared by ten packs is stored once,

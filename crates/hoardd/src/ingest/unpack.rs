@@ -50,7 +50,8 @@ fn is_scratch(file: &str) -> bool {
 }
 
 /// Engine sidecars that only make sense next to their engine's project (Unity `.meta`, Godot `.import`). Kept
-/// through unpacking so Unity GUIDs can be read from them, then left out of the pack.
+/// through unpacking so Unity GUIDs can be read from them, then left out of the pack, except Kiwicat's import options
+/// (`crate.glb.import`, see [`crate::kiwicat`]), which go wherever their model does.
 pub(super) fn is_sidecar(rel: &str) -> bool {
     Path::new(rel).extension().is_some_and(|e| e.eq_ignore_ascii_case("meta") || e.eq_ignore_ascii_case("import"))
 }
@@ -68,7 +69,7 @@ fn sprite_meta(local: &Path, rel: &str) -> bool {
 /// Whether a file of the pack folder becomes one of its assets: not junk left by an engine.
 pub(super) fn kept(root: &Path, f: &Path) -> bool {
     let rel = rel_of(root, f);
-    !is_sidecar(&rel) || sprite_meta(f, &rel)
+    !is_sidecar(&rel) || sprite_meta(f, &rel) || crate::kiwicat::is_sidecar(f, &rel)
 }
 
 /// What an upload may still unpack to, shared by the unpacking threads, plus a running file count for progress.
@@ -482,6 +483,29 @@ mod tests {
         assert!(is_junk("Meshes/Tuna_1.fbx.hoard-preview.glb"));
         assert!(is_junk("Songs/theme.hoard-render.wav") && is_junk("Songs/theme.hoard-out.mp3"));
         assert!(!is_junk("Meshes/preview.glb"));
+    }
+
+    #[test]
+    fn kiwicat_import_options_are_kept_and_godot_s_and_unity_s_sidecars_are_not() {
+        let dir = tempfile::tempdir().unwrap();
+        let root = dir.path();
+        let write = |rel: &str, data: &[u8]| {
+            let p = root.join(rel);
+            fs::create_dir_all(p.parent().unwrap()).unwrap();
+            fs::write(&p, data).unwrap();
+            p
+        };
+        write("kiwicat/crate.glb", b"glTF");
+        let options = write("kiwicat/crate.glb.import", br#"{ "origin": "source", "scale": 0.75 }"#);
+        write("godot/crate.glb", b"glTF");
+        let godot = write("godot/crate.glb.import", b"[remap]\n\nimporter=\"scene\"\n");
+        let icon = write("godot/icon.png.import", b"[remap]\n\nimporter=\"texture\"\n");
+        let unity = write("unity/crate.fbx.meta", b"fileFormatVersion: 2\nguid: 7e1a2e907c7a4339be186c6b102fde95\n");
+        let orphan = write("lost/crate.glb.import", br#"{ "scale": 2 }"#);
+        assert!(kept(root, &options));
+        assert!(!kept(root, &godot) && !kept(root, &icon), "Godot's");
+        assert!(!kept(root, &unity), "Unity's");
+        assert!(!kept(root, &orphan), "no model beside it");
     }
 
     /// A one-triangle glTF reading `bin` for its buffer and `png` for its color map.

@@ -13,6 +13,19 @@ macro_rules! needed_82 {
     };
 }
 
+/// [`needed_82`] with a model's import options (`options`, see `crate::kiwicat`) among the files another needs: what
+/// step 148 keeps in `assets.supports`. Frozen with that step, like it.
+macro_rules! needed_148 {
+    () => {
+        "(EXISTS (SELECT 1 FROM asset_links l WHERE l.to_id = assets.id
+              AND (l.rel IN ('buffer', 'sidecar', 'sprite', 'format', 'sample', 'options')
+                   OR (l.rel = 'material' AND assets.ext = 'mtl')
+                   OR (l.rel = 'texture' AND assets.kind = 'texture'
+                       AND EXISTS (SELECT 1 FROM assets s WHERE s.id = l.from_id AND s.kind = 'sheet'))))
+           OR EXISTS (SELECT 1 FROM material_maps m WHERE m.texture_id = assets.id))"
+    };
+}
+
 /// A pack's words for the search index besides its name, as step 97 has them: its tags (`:` and `-` as spaces, as
 /// an asset's are) and `unreal` where it has Unreal packages. Frozen with that step.
 macro_rules! pack_tags_97 {
@@ -1790,4 +1803,51 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
                      WHERE a.pack_id = p.id AND o.class = 'Material')
         AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'materials' AND j.pack_id = p.id
                           AND j.status IN ('queued', 'running'));",
+    // 148: a model's import options (Kiwicat's `crate.glb.import`, linked as `options`) support it, as a glTF's buffers
+    // do: the triggers keeping `assets.supports` know them. None were kept before, so nothing is worked out again.
+    concat!(
+        "DROP TRIGGER asset_links_added;
+         DROP TRIGGER asset_links_gone;
+         DROP TRIGGER asset_links_changed;
+         DROP TRIGGER material_maps_added;
+         DROP TRIGGER material_maps_gone;
+         DROP TRIGGER material_maps_changed;
+         DROP TRIGGER assets_supports_kind;
+         CREATE TRIGGER asset_links_added AFTER INSERT ON asset_links BEGIN
+             UPDATE assets SET supports = ",
+        needed_148!(),
+        " WHERE id = new.to_id;
+         END;
+         CREATE TRIGGER asset_links_gone AFTER DELETE ON asset_links BEGIN
+             UPDATE assets SET supports = ",
+        needed_148!(),
+        " WHERE id = old.to_id;
+         END;
+         CREATE TRIGGER asset_links_changed AFTER UPDATE ON asset_links BEGIN
+             UPDATE assets SET supports = ",
+        needed_148!(),
+        " WHERE id IN (old.to_id, new.to_id);
+         END;
+         CREATE TRIGGER material_maps_added AFTER INSERT ON material_maps BEGIN
+             UPDATE assets SET supports = ",
+        needed_148!(),
+        " WHERE id = new.texture_id;
+         END;
+         CREATE TRIGGER material_maps_gone AFTER DELETE ON material_maps BEGIN
+             UPDATE assets SET supports = ",
+        needed_148!(),
+        " WHERE id = old.texture_id;
+         END;
+         CREATE TRIGGER material_maps_changed AFTER UPDATE ON material_maps BEGIN
+             UPDATE assets SET supports = ",
+        needed_148!(),
+        " WHERE id IN (old.texture_id, new.texture_id);
+         END;
+         CREATE TRIGGER assets_supports_kind AFTER UPDATE OF kind, ext ON assets
+           WHEN old.kind IS NOT new.kind OR old.ext IS NOT new.ext BEGIN
+             UPDATE assets SET supports = ",
+        needed_148!(),
+        " WHERE id = new.id OR id IN (SELECT to_id FROM asset_links WHERE from_id = new.id AND rel = 'texture');
+         END;"
+    ),
 ];

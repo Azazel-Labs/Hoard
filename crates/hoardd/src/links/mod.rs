@@ -294,6 +294,17 @@ pub(crate) fn link_pack(conn: &Connection, pack_id: &str, refs: &HashMap<String,
         }
     }
 
+    // Kiwicat's import options go with the model they're named after (`crate.glb.import` with `crate.glb`): only
+    // those were kept of the `.import` files, and read as data.
+    for (i, a) in assets.iter().enumerate() {
+        if a.kind == AssetKind::Data
+            && let Some(model) = crate::kiwicat::model_of(&a.path)
+            && let Some(&m) = by_path.get(model)
+        {
+            links.insert((m, i, LinkRel::Options));
+        }
+    }
+
     let models: Vec<usize> = (0..assets.len()).filter(|&i| assets[i].kind == AssetKind::Model).collect();
     // Models that reference no textures: guess from names ("Barrel.fbx" + "Barrel_Albedo.png").
     for &m in &models {

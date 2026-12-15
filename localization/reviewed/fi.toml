@@ -2774,6 +2774,10 @@ translation = "Lajityyppi"
 source = "HDR (preview is tone-mapped)"
 translation = "HDR (esikatselu on sävykartoitettu)"
 
+[messages.asset-meta-import-options]
+source = "Import options"
+translation = "Tuontiasetukset"
+
 [messages.asset-meta-key]
 source = "Key"
 translation = "Sävellaji"
@@ -3197,6 +3201,10 @@ translation = "linkitetty tiedosto"
 [messages.asset-rel-material]
 source = "material file"
 translation = "materiaalitiedosto"
+
+[messages.asset-rel-options]
+source = "import options"
+translation = "tuontiasetukset"
 
 [messages.asset-rel-sample]
 source = "sample"
@@ -8722,6 +8730,14 @@ translation = "Lisää paketin kansioon .hoardignore-tiedosto, kirjoitettuna kut
 [messages.news-hoardignore-title]
 source = "Leave files out of a pack"
 translation = "Jätä tiedostoja paketin ulkopuolelle"
+
+[messages.news-kiwicat-options-body]
+source = "The import options file beside a Kiwicat model (crate.glb.import) now goes with it in downloads and bundles. Its details list the options, and its size is shown at the scale they set. Watched folders pick them up on their next scan; uploaded packs need importing again."
+translation = "Kiwicat-mallin vieressä oleva tuontiasetusten tiedosto (crate.glb.import) kulkee nyt mallin mukana latauksissa ja paketeissa. Mallin tiedoissa näkyvät asetukset, ja sen koko näytetään niiden määräämässä mittakaavassa. Valvotut kansiot poimivat ne seuraavalla tarkistuksella; ladatut paketit on tuotava uudelleen."
+
+[messages.news-kiwicat-options-title]
+source = "Kiwicat models keep their import options"
+translation = "Kiwicat-mallit säilyttävät tuontiasetuksensa"
 
 [messages.news-look-again]
 source = "Look again"

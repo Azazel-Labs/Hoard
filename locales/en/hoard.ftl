@@ -1874,6 +1874,8 @@ asset-rel-variant = variant
 # A sprite sheet and a loose image that is one of its sprites, saved on its own as well.
 asset-rel-sprite = sprite
 asset-rel-sample = sample
+# A model and the file beside it holding the import options its author set (Kiwicat's crate.glb.import).
+asset-rel-options = import options
 # Beside a material this texture belongs to: what kind of map it is in it. $role is the map's role, lowercase ("normal").
 asset-role-map = { $role } map
 # Beside a material a model wears: how many maps it has.
@@ -2022,6 +2024,8 @@ asset-meta-meshes = Meshes
 asset-meta-materials = Materials
 asset-meta-animations = Animations
 asset-meta-skins = Skins
+# The options a model's author set for it in a file beside it (Kiwicat's crate.glb.import), listed by Kiwicat's own names.
+asset-meta-import-options = Import options
 asset-meta-unreal-asset = Unreal asset
 # $class is the Unreal asset class (StaticMesh); $engine the engine version (5.3).
 asset-meta-unreal-saved-with = { $class }, saved with UE { $engine }
@@ -3401,6 +3405,8 @@ experiment-far-copies = Far copies in the mesh explorer
 experiment-far-copies-what = Detailed models come as simpler copies the server makes on the fly, so more of a search shows sooner. Picking one loads it in full if it’s small enough; a bigger one has a button for that.
 experiment-tile-spin = Turn tiles under the pointer
 experiment-tile-spin-what = Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes.
+news-kiwicat-options-title = Kiwicat models keep their import options
+news-kiwicat-options-body = The import options file beside a Kiwicat model (crate.glb.import) now goes with it in downloads and bundles. Its details list the options, and its size is shown at the scale they set. Watched folders pick them up on their next scan; uploaded packs need importing again.
 news-unknown-materials-title = Find models missing their materials
 news-unknown-materials-body = A model slot whose material Hoard couldn’t find, or that an exporter filled with a stand-in such as lambert1, is now drawn in a gray checker, as Unreal draws an empty slot, instead of plain white. Search for material:unknown to find them all.
 news-db-log-limit-title = A quicker library during long imports

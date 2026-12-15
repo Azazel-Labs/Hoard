@@ -2672,6 +2672,10 @@ translation = "類型"
 source = "HDR (preview is tone-mapped)"
 translation = "HDR（預覽經過色調映射）"
 
+[messages.asset-meta-import-options]
+source = "Import options"
+translation = "匯入選項"
+
 [messages.asset-meta-key]
 source = "Key"
 translation = "調性"
@@ -3077,6 +3081,10 @@ translation = "連結的檔案"
 [messages.asset-rel-material]
 source = "material file"
 translation = "材質檔"
+
+[messages.asset-rel-options]
+source = "import options"
+translation = "匯入選項"
 
 [messages.asset-rel-sample]
 source = "sample"
@@ -8495,6 +8503,14 @@ translation = "在素材包的資料夾裡放一個寫法同 .gitignore 的 .hoa
 [messages.news-hoardignore-title]
 source = "Leave files out of a pack"
 translation = "將檔案排除在素材包之外"
+
+[messages.news-kiwicat-options-body]
+source = "The import options file beside a Kiwicat model (crate.glb.import) now goes with it in downloads and bundles. Its details list the options, and its size is shown at the scale they set. Watched folders pick them up on their next scan; uploaded packs need importing again."
+translation = "Kiwicat 模型旁的匯入選項檔案（crate.glb.import）現在會隨模型一起出現在下載與打包中。模型詳細資料會列出這些選項，尺寸也會依選項設定的縮放顯示。監看的資料夾會在下次掃描時收入它們；已上傳的資源包需要重新匯入。"
+
+[messages.news-kiwicat-options-title]
+source = "Kiwicat models keep their import options"
+translation = "Kiwicat 模型保留其匯入選項"
 
 [messages.news-look-again]
 source = "Look again"

@@ -73,7 +73,7 @@ pub(crate) fn scale(options: &Map<String, Value>) -> Option<[f64; 3]> {
 /// it, `dimensions` is its size as used and `file_dimensions` its size as the file has it.
 pub(crate) fn apply(meta: &mut Map<String, Value>, options: Map<String, Value>) {
     if let Some(s) = scale(&options)
-        && s != [1.0; 3]
+        && s.iter().any(|n| (n - 1.0).abs() > 1e-9)
         && let Some(Value::Array(d)) = meta.get("dimensions")
         && let [Some(x), Some(y), Some(z)] = [d.first(), d.get(1), d.get(2)].map(|v| v.and_then(Value::as_f64))
     {
@@ -106,7 +106,8 @@ mod tests {
         let options = parse(kiwicat).unwrap();
         assert_eq!(options["origin"], "source");
         assert!(parse(b"\xEF\xBB\xBF{\"scale\": 0.75}").is_some(), "a byte-order mark");
-        let godot = b"[remap]\n\nimporter=\"scene\"\ntype=\"PackedScene\"\npath=\"res://.godot/imported/crate.glb-1.scn\"\n";
+        let godot =
+            b"[remap]\n\nimporter=\"scene\"\ntype=\"PackedScene\"\npath=\"res://.godot/imported/crate.glb-1.scn\"\n";
         assert!(parse(godot).is_none());
         assert!(parse(b"[1, 2]").is_none(), "an array isn't options");
         assert!(parse(b"").is_none());

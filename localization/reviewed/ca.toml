@@ -2770,6 +2770,10 @@ translation = "Gènere"
 source = "HDR (preview is tone-mapped)"
 translation = "HDR (la previsualització té mapatge de tons)"
 
+[messages.asset-meta-import-options]
+source = "Import options"
+translation = "Opcions d'importació"
+
 [messages.asset-meta-key]
 source = "Key"
 translation = "Tonalitat"
@@ -3193,6 +3197,10 @@ translation = "fitxer enllaçat"
 [messages.asset-rel-material]
 source = "material file"
 translation = "fitxer de material"
+
+[messages.asset-rel-options]
+source = "import options"
+translation = "opcions d'importació"
 
 [messages.asset-rel-sample]
 source = "sample"
@@ -8699,6 +8707,14 @@ translation = "Posa un fitxer .hoardignore a la carpeta d’un paquet, escrit co
 [messages.news-hoardignore-title]
 source = "Leave files out of a pack"
 translation = "Deixa fitxers fora d’un paquet"
+
+[messages.news-kiwicat-options-body]
+source = "The import options file beside a Kiwicat model (crate.glb.import) now goes with it in downloads and bundles. Its details list the options, and its size is shown at the scale they set. Watched folders pick them up on their next scan; uploaded packs need importing again."
+translation = "El fitxer d'opcions d'importació que hi ha al costat d'un model de Kiwicat (crate.glb.import) ara l'acompanya a les baixades i als paquets. Els detalls del model mostren les opcions, i la mida es mostra a l'escala que fixen. Les carpetes vigilades les recullen en el proper escaneig; els paquets pujats s'han de tornar a importar."
+
+[messages.news-kiwicat-options-title]
+source = "Kiwicat models keep their import options"
+translation = "Els models de Kiwicat conserven les opcions d'importació"
 
 [messages.news-look-again]
 source = "Look again"

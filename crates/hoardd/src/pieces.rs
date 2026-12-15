@@ -27,13 +27,15 @@ const MAX_PIECES: usize = 400;
 
 /// What made a piece, for its origin record. Raised with [`REVISION`].
 const MADE_BY: &str =
-    "hoard pieces r8: one top-level node of the file, its meshes and materials, pointing at the textures it shares";
+    "hoard pieces r9: one top-level node of the file, its meshes and materials, pointing at the textures it shares";
 /// What made a texture a file's pieces share, for its origin record.
-const TEXTURE_MADE_BY: &str = "hoard pieces r8: an image the file holds, beside its pieces for them to share";
+const TEXTURE_MADE_BY: &str = "hoard pieces r9: an image the file holds, beside its pieces for them to share";
 /// Which cut of [`MADE_BY`] is current: files read before by another are read again. r1 to r6 were cut by builds of
 /// Hoard from before pieces were released, some of which drew pieces' thumbnails otherwise than Hoard does now; r7
 /// kept a copy of every texture in each piece that used it, where r8 keeps each once beside them, which they share.
-const REVISION: u32 = 8;
+/// r8 copied each buffer view a piece used whole, so where a converter wrote one view over all of a file's data, each
+/// piece carried the whole file; r9 copies out only the bytes each piece reads (`meshes::own_bytes`).
+const REVISION: u32 = 9;
 
 /// What a file's pieces, or its being whole, were read from: its contents, the cut, and the drawing of models'
 /// thumbnails ([`crate::thumbs::drawn`]). A piece has no file of its own in the pack to draw it from again, so the

@@ -191,7 +191,10 @@ fn candidates(conn: &Connection, exts: &[String], pack: Option<&str>) -> Result<
         "SELECT a.id, a.pack_id, p.name, a.path, a.ext, COALESCE(l.mode, '') = 'watched',
                 EXISTS (SELECT 1 FROM unity_guids u WHERE u.pack_id = a.pack_id AND u.path = a.path),
                 EXISTS (SELECT 1 FROM asset_links k JOIN assets f ON f.id = k.from_id
-                         WHERE k.to_id = a.id AND f.kind NOT IN ('model', 'animation')),
+                         WHERE k.to_id = a.id AND f.kind NOT IN ('model', 'animation'))
+                  -- Its import options (Kiwicat's `crate.gltf.import`) name it by its file name: renamed, they'd
+                  -- name nothing, and the options would still be applied to it here and lost everywhere else.
+                  OR EXISTS (SELECT 1 FROM asset_links k WHERE k.from_id = a.id AND k.rel = 'options'),
                 (SELECT d.blob_hash FROM derivatives d WHERE d.asset_id = a.id AND d.kind = 'glb'),
                 p.status = 'ready'
            FROM assets a JOIN packs p ON p.id = a.pack_id LEFT JOIN locations l ON l.id = p.location_id
@@ -718,6 +721,25 @@ mod tests {
         conn.execute("INSERT INTO kept_formats (asset_id) VALUES ('box')", []).unwrap();
         assert_eq!(preview(&conn, &rules).unwrap()["files"], 1, "one put back is left alone");
         assert_eq!(preview(&conn, &Rules::default()).unwrap()["files"], 0);
+    }
+
+    /// A model its import options name by its file name keeps it: converted, `crate.gltf.import` would name nothing.
+    #[test]
+    fn a_model_with_import_options_is_left_as_it_is() {
+        let conn = library();
+        conn.execute_batch(
+            "INSERT INTO assets (id, pack_id, blob_hash, path, name, ext, kind, meta, created_at, updated_at) VALUES
+               ('crate', 'p', 'h', 'crate.gltf', 'crate', 'gltf', 'model', '{}', 'x', 'x'),
+               ('crate-options', 'p', 'h', 'crate.gltf.import', 'crate.gltf', 'import', 'data', '{}', 'x', 'x'),
+               ('barrel', 'p', 'h', 'barrel.gltf', 'barrel', 'gltf', 'model', '{}', 'x', 'x');
+             INSERT INTO asset_links (from_id, to_id, rel) VALUES ('crate', 'crate-options', 'options');",
+        )
+        .unwrap();
+        let rules = Rules { rules: vec![rule(&["gltf"])], keep_days: 30 };
+        let p = preview(&conn, &rules).unwrap();
+        let paths: Vec<&str> = p["sample"].as_array().unwrap().iter().map(|s| s["path"].as_str().unwrap()).collect();
+        assert_eq!(paths, ["barrel.gltf"]);
+        assert_eq!(p["skipped"], json!({ "used": 1 }));
     }
 
     #[test]

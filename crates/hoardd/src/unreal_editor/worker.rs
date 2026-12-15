@@ -70,6 +70,10 @@ async fn work(state: &crate::AppState, tool: Tool, generation: u64) -> Result<()
         }
     };
     let export = async {
+        // Before counting what's waiting: a UEFN copy's packages would be waited for and never exported.
+        if let Err(error) = crate::extract::forget_uefn_copies(state).await {
+            tracing::warn!(server_issue = true, %error, "couldn't forget UEFN copies' packages waiting for Unreal Editor");
+        }
         while SLOT.current(generation) {
             let left = waiting(state).await?;
             // Out of disk or memory, or with the cache at its limit, the editor waits with everything else (see `pause`).

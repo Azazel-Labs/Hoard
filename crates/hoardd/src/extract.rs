@@ -794,7 +794,7 @@ mod tests {
             .collect::<rusqlite::Result<_>>()
             .unwrap();
         assert_eq!(left, ["lone", "ue"]);
-        assert!(uefn_copies_said_of(&c).unwrap().is_empty());
+        assert_eq!(uefn_copies_said_of(&c).unwrap(), Vec::<String>::new());
     }
 
     fn origin_row(c: &Connection) -> Row {

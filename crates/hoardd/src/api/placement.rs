@@ -154,21 +154,24 @@ async fn computed(state: &AppState, id: &str) -> ApiResult<Value> {
     let scale = now.scale;
     let worked = crate::heavy::run("placement", move || {
         let mut bytes = crate::analyze::geometry_glb(&model, &ext, &root)?;
-        // Placed at the size it's used at, which its import options set.
+        // Placed at the size it's used at, which its import options set; `placement_glb` turns it after.
         if let Some(s) = scale {
-            bytes = crate::kiwicat::scale_glb(&bytes, s)?;
+            bytes = crate::kiwicat::scale_glb(&bytes, s, hoard_core::Facing::default())?;
         }
         geometry::placement_glb(&bytes, facing, turn)
     })
     .await??;
     drop(dir);
-    let Some(p) = worked else {
+    let Some(mut p) = worked else {
         return Err(AppError::not_found(tr!("error-derivative-not-found", kind = "placement", id = id.to_owned())));
     };
+    if let Some(s) = now.scale {
+        unscale_file_coordinates(&mut p, s);
+    }
     let mut value = to_json(&p, now.front, now.facing);
-    // Worked out at the size its import options set (Kiwicat's `scale`): its file's coordinates are scaled so too.
     if let Some(s) = now.scale {
         value["frame"]["import_scale"] = json!(s);
+        value["frame"]["how"] = json!(format!("{} {SCALED}", value["frame"]["how"].as_str().unwrap_or_default()));
     }
     let at = db::now();
     value["computed_at"] = json!(at);
@@ -424,6 +427,24 @@ fn mm(v: f32) -> f64 {
     (f64::from(v) * 1000.0).round() / 1000.0 + 0.0
 }
 
+/// What a placement worked out at its import options' scale says about its frame, after the usual words.
+const SCALED: &str = "It is worked out at the size its import options set (import_scale, along the file's own axes): \
+                      sizes, heights, center_m and pivot_above_floor_m are at that size. center_file_m and the \
+                      surfaces' ids are in the file's own coordinates, unscaled, as an engine that doesn't read the \
+                      options places it.";
+
+/// A placement worked out at an import scale puts its surfaces back in the file's own coordinates, so where they are
+/// in the file, and the ids that say so, are the same with or without the options (the scale is along the file's
+/// axes, so undoing it is one division each).
+fn unscale_file_coordinates(p: &mut geometry::Placement, scale: [f64; 3]) {
+    for s in &mut p.surfaces {
+        for (v, by) in s.center_file.iter_mut().zip(scale) {
+            *v /= by as f32;
+        }
+        s.id = geometry::surface_id(s.center_file);
+    }
+}
+
 /// A worked-out placement as it's kept and given.
 pub(crate) fn to_json(p: &geometry::Placement, front: &str, facing: hoard_core::Facing) -> Value {
     let surfaces: Vec<Value> = p
@@ -644,6 +665,53 @@ fn find_surface<'a>(surfaces: &'a mut [Value], id: &str) -> Option<&'a mut Value
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// A box from `min` to `max` as a GLB, each face wound to face out.
+    fn box_glb(min: [f32; 3], max: [f32; 3]) -> Vec<u8> {
+        let [a, b] = [min, max];
+        let c = |x: bool, y: bool, z: bool| {
+            [[a[0], b[0]][usize::from(x)], [a[1], b[1]][usize::from(y)], [a[2], b[2]][usize::from(z)]]
+        };
+        // Each face's corners counterclockwise seen from outside.
+        let faces = [
+            [c(false, true, false), c(false, true, true), c(true, true, true), c(true, true, false)], // top
+            [c(false, false, false), c(true, false, false), c(true, false, true), c(false, false, true)], // bottom
+            [c(false, false, true), c(true, false, true), c(true, true, true), c(false, true, true)], // +z
+            [c(true, false, false), c(false, false, false), c(false, true, false), c(true, true, false)], // -z
+            [c(true, false, true), c(true, false, false), c(true, true, false), c(true, true, true)], // +x
+            [c(false, false, false), c(false, false, true), c(false, true, true), c(false, true, false)], // -x
+        ];
+        let points: Vec<[f32; 3]> = faces.iter().flat_map(|f| [f[0], f[1], f[2], f[0], f[2], f[3]]).collect();
+        let bin: Vec<u8> = points.iter().flatten().flat_map(|v| v.to_le_bytes()).collect();
+        let doc = json!({
+            "asset": { "version": "2.0" },
+            "buffers": [{ "byteLength": bin.len() }],
+            "bufferViews": [{ "buffer": 0, "byteOffset": 0, "byteLength": bin.len() }],
+            "accessors": [{ "bufferView": 0, "componentType": 5126, "count": points.len(), "type": "VEC3",
+                            "min": min, "max": max }],
+            "meshes": [{ "primitives": [{ "attributes": { "POSITION": 0 } }] }],
+            "nodes": [{ "mesh": 0 }], "scenes": [{ "nodes": [0] }], "scene": 0
+        });
+        crate::glbfiles::write_glb(doc.as_object().unwrap(), &bin).unwrap()
+    }
+
+    /// A model worked out at its import options' scale is sized at it, but says where its surfaces are in the file as
+    /// the file has it, so their ids, and what was written down under them, are the same with the options or without.
+    #[test]
+    fn a_scaled_placement_keeps_its_surfaces_ids() {
+        let glb = box_glb([0.2, 0.0, 0.0], [1.2, 1.0, 1.0]);
+        let upright = [0.0, 0.0, 0.0, 1.0];
+        let plain = geometry::placement_glb(&glb, upright, 0.0).unwrap().unwrap();
+        let half = crate::kiwicat::scale_glb(&glb, [0.5; 3], hoard_core::Facing::default()).unwrap();
+        let mut scaled = geometry::placement_glb(&half, upright, 0.0).unwrap().unwrap();
+        unscale_file_coordinates(&mut scaled, [0.5; 3]);
+        let top = |p: &geometry::Placement| p.surfaces.first().cloned().expect("the box's top holds things");
+        let (plain, scaled_top) = (top(&plain), top(&scaled));
+        assert_eq!(plain.id, "x70y100z50");
+        assert_eq!(scaled_top.id, plain.id, "the same surface of the same file");
+        assert!((scaled_top.height - 0.5).abs() < 1e-4, "at half the height: {}", scaled_top.height);
+        assert!((scaled.size[1] - 0.5).abs() < 1e-4, "and half the size: {:?}", scaled.size);
+    }
 
     fn computed() -> Value {
         json!({

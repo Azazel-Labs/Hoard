@@ -79,12 +79,15 @@ fn resized(options: &Map<String, Value>) -> Option<[f64; 3]> {
     scale(options).filter(|s| s.iter().any(|n| (n - 1.0).abs() > 1e-9))
 }
 
-/// Model `id`'s scale as it's used, from its sidecar's options: `None` when it has none, or they don't resize it.
+/// Model `id`'s scale as it's used, from its sidecar's options: `None` when it has none, or they don't resize it. A
+/// piece cut from a model (`piece_of`) is used at its model's scale, unless options of its own say otherwise.
 pub(crate) fn scale_of(conn: &Connection, id: &str) -> Result<Option<[f64; 3]>> {
     let options: Option<String> = conn
         .prepare_cached(
-            "SELECT json_extract(s.meta, '$.import_options') FROM asset_links l JOIN assets s ON s.id = l.to_id
-              WHERE l.from_id = ?1 AND l.rel = 'options' LIMIT 1",
+            "SELECT json_extract(s.meta, '$.import_options') FROM assets a
+               JOIN asset_links l ON l.from_id IN (a.id, json_extract(a.meta, '$.piece_of')) AND l.rel = 'options'
+               JOIN assets s ON s.id = l.to_id
+              WHERE a.id = ?1 ORDER BY l.from_id = a.id DESC LIMIT 1",
         )?
         .query_row([id], |r| r.get(0))
         .optional()?
@@ -122,8 +125,10 @@ pub(crate) fn current_scale() -> Option<[f64; 3]> {
     SCALE.get()
 }
 
-/// A GLB with its scenes scaled by `scale`: each scene's root nodes go under one node that scales them.
-pub(crate) fn scale_glb(glb: &[u8], scale: [f64; 3]) -> Result<Vec<u8>> {
+/// A GLB with its scenes scaled by `scale`: each scene's root nodes go under one node that scales them. The scale is
+/// along the file's own axes, as an engine reading the options applies it, so a pack's `facing` turns the model after
+/// (`facing` is the turn the GLB has yet to have, not one it has already).
+pub(crate) fn scale_glb(glb: &[u8], scale: [f64; 3], facing: hoard_core::Facing) -> Result<Vec<u8>> {
     let (doc, bin) = crate::formats::read_glb(glb)?;
     let Value::Object(mut doc) = doc else { anyhow::bail!("the GLB's JSON isn't an object") };
     let scenes = doc.get("scenes").and_then(Value::as_array).map_or(0, Vec::len);
@@ -140,6 +145,7 @@ pub(crate) fn scale_glb(glb: &[u8], scale: [f64; 3]) -> Result<Vec<u8>> {
         let root = nodes.len() - 1;
         doc["scenes"][s]["nodes"] = json!([root]);
     }
+    crate::meshes::turn(&mut doc, facing);
     crate::glbfiles::write_glb(&doc, &bin)
 }
 
@@ -227,6 +233,16 @@ mod tests {
         add("rock", "Rocks/rock.glb", "glb", "model", json!({ "dimensions": [1.0, 0.5, 2.0] }));
         add("opts", "Rocks/rock.glb.import", "import", "data", json!({ "import_options": { "scale": 0.75 } }));
         add("other", "Rocks/pebble.glb", "glb", "model", json!({ "dimensions": [1.0, 1.0, 1.0] }));
+        // A piece cut from the rock, and a rigged model filed as an animation with options of its own.
+        add(
+            "chip",
+            "Rocks/rock.glb#chip",
+            "glb",
+            "model",
+            json!({ "dimensions": [0.5, 0.25, 0.5], "piece_of": "rock" }),
+        );
+        add("golem", "Rocks/golem.fbx", "fbx", "animation", json!({ "dimensions": [1.0, 2.0, 1.0] }));
+        add("golem-opts", "Rocks/golem.fbx.import", "import", "data", json!({ "import_options": { "scale": 0.5 } }));
         crate::links::link_pack(&c, "p", &std::collections::HashMap::new()).unwrap();
 
         let rock = crate::db::get_asset(&c, "rock").unwrap().unwrap();
@@ -238,6 +254,12 @@ mod tests {
         assert_eq!(scale_of(&c, "other").unwrap(), None);
         let pebble = crate::db::get_asset(&c, "other").unwrap().unwrap();
         assert!(pebble.meta.get("import_options").is_none(), "only the model it's named after");
+        let chip = crate::db::get_asset(&c, "chip").unwrap().unwrap();
+        assert_eq!(chip.meta["dimensions"], json!([0.375, 0.1875, 0.375]), "a piece is used at its model's scale");
+        assert_eq!(scale_of(&c, "chip").unwrap(), Some([0.75; 3]));
+        let golem = crate::db::get_asset(&c, "golem").unwrap().unwrap();
+        assert_eq!(golem.meta["dimensions"], json!([0.5, 1.0, 0.5]), "a rigged model filed as an animation too");
+        assert_eq!(scale_of(&c, "golem").unwrap(), Some([0.5; 3]));
 
         let files = crate::db::bundle_files(&c, &crate::db::dependency_closure(&c, "rock", false).unwrap()).unwrap();
         let paths: Vec<&str> = files.iter().map(|f| f.path.as_str()).collect();
@@ -247,10 +269,11 @@ mod tests {
         let shown: Vec<String> =
             crate::db::search_ranked(&c, &q, false, None).unwrap().items.into_iter().map(|a| a.id).collect();
         assert!(!shown.contains(&"opts".to_owned()), "hidden from the grid: {shown:?}");
-        assert!(shown.contains(&"rock".to_owned()));
+        // A model cut into pieces shows as its pieces.
+        assert!(shown.contains(&"chip".to_owned()));
         let found = crate::db::search_ranked(&c, &q, false, None).unwrap().items;
-        let rock = found.iter().find(|a| a.id == "rock").unwrap();
-        assert_eq!(rock.meta["dimensions"], json!([0.75, 0.375, 1.5]), "and in a search's results");
+        let chip = found.iter().find(|a| a.id == "chip").unwrap();
+        assert_eq!(chip.meta["dimensions"], json!([0.375, 0.1875, 0.375]), "and in a search's results");
     }
 
     #[test]
@@ -266,12 +289,24 @@ mod tests {
             "nodes": [{ "mesh": 0 }], "scenes": [{ "nodes": [0] }], "scene": 0
         });
         let glb = crate::glbfiles::write_glb(doc.as_object().unwrap(), &bin).unwrap();
-        let scaled = scale_glb(&glb, [0.75; 3]).unwrap();
+        let scaled = scale_glb(&glb, [0.75; 3], hoard_core::Facing::default()).unwrap();
         let (out, out_bin) = crate::formats::read_glb(&scaled).unwrap();
         assert_eq!(out["scenes"][0]["nodes"], json!([1]));
         assert_eq!(out["nodes"][1]["scale"], json!([0.75, 0.75, 0.75]));
         assert_eq!(out["nodes"][1]["children"], json!([0]));
         assert_eq!(out_bin[..bin.len()], bin[..], "the geometry as it was");
+
+        // A pack's facing turns it after the scale, so a scale of 2 along the file's y stretches what the file calls
+        // up, whichever way the pack's facing then stands it.
+        let tipped = hoard_core::Facing::new(0, 90);
+        let turned = scale_glb(&glb, [1.0, 2.0, 1.0], tipped).unwrap();
+        let (out, _) = crate::formats::read_glb(&turned).unwrap();
+        assert_eq!(out["scenes"][0]["nodes"], json!([2]));
+        assert_eq!(out["nodes"][2]["name"], "Facing");
+        assert_eq!(out["nodes"][2]["rotation"], json!(tipped.quaternion()));
+        assert_eq!(out["nodes"][2]["children"], json!([1]));
+        assert_eq!(out["nodes"][1]["scale"], json!([1.0, 2.0, 1.0]));
+        assert_eq!(out["nodes"][1]["children"], json!([0]));
         assert_eq!(kind_suffix(Some([0.75; 3])), "*0.75");
         assert_eq!(kind_suffix(Some([1.0, 2.0, 1.0])), "*1x2x1");
         assert_eq!(kind_suffix(None), "");

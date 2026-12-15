@@ -38,10 +38,15 @@ fn drawable(path: &Path) -> anyhow::Result<Drawable> {
     }
     let glb = path.extension().is_some_and(|e| e.eq_ignore_ascii_case("glb"));
     let ext = if glb { "glb" } else { "gltf" };
-    let mut glb = crate::meshes::plain_glb(path, ext, facing).context("rewriting a glTF to draw")?;
-    if let Some(s) = scale {
-        glb = crate::kiwicat::scale_glb(&glb, s).context("scaling a model to draw")?;
-    }
+    // The scale is along the file's own axes, so it goes on before the turn.
+    let glb = match scale {
+        None => crate::meshes::plain_glb(path, ext, facing).context("rewriting a glTF to draw")?,
+        Some(s) => {
+            let plain = crate::meshes::plain_glb(path, ext, hoard_core::Facing::default())
+                .context("rewriting a glTF to draw")?;
+            crate::kiwicat::scale_glb(&plain, s, facing).context("scaling a model to draw")?
+        }
+    };
     let dir = tempfile::tempdir()?;
     let plain = dir.path().join("model.glb");
     std::fs::write(&plain, glb)?;

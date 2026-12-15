@@ -742,7 +742,13 @@ fn as_read_at(mut img: image::RgbaImage, role: Role, srgb: Option<bool>, most: u
     let (w, h) = img.dimensions();
     if w.max(h) > most {
         let to = |v: u32| (v * most / w.max(h)).max(1);
-        img = shrink(&img, to(w), to(h));
+        // Only a color map's alpha is how solid it is: another's (an opacity map's, all 0 in the Underwater canes'
+        // `T_Cane_A`) would weigh its texels out, and cut the whole surface away.
+        img = if role == Role::BaseColor {
+            shrink(&img, to(w), to(h))
+        } else {
+            image::imageops::resize(&img, to(w), to(h), image::imageops::FilterType::Triangle)
+        };
     }
     let color = matches!(role, Role::BaseColor | Role::Emissive);
     if let Some(srgb) = srgb.filter(|s| *s != color && !matches!(role, Role::Normal | Role::NormalDx)) {
@@ -969,6 +975,14 @@ pub(crate) fn turntable_sheet(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn only_a_color_map_is_shrunk_by_its_alpha() {
+        // The Underwater canes' opacity map: the mask in red, alpha 0 all over.
+        let mask = image::RgbaImage::from_pixel(8, 8, image::Rgba([200, 200, 200, 0]));
+        assert_eq!(as_read_at(mask.clone(), Role::Opacity, None, 4).get_pixel(0, 0).0[0], 200, "its mask kept");
+        assert_eq!(as_read_at(mask, Role::BaseColor, None, 4).get_pixel(0, 0).0[3], 0, "a color map still see-through");
+    }
 
     #[test]
     fn detail_comes_from_the_maps_that_have_it() {

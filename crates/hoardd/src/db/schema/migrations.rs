@@ -1842,4 +1842,19 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
                        AND json_extract(o.material, '$.OpacityMask') LIKE '%\"texture\"%')
         AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'materials' AND j.pack_id = p.id
                           AND j.status IN ('queued', 'running'));",
+    // 152: a map that isn't a color map is scaled down as it is, not weighed by its alpha: an opacity map with alpha 0
+    // all over (the Underwater canes' `T_Cane_A`) came out black, cutting the whole model away. Models wearing an
+    // opacity map are drawn again.
+    "UPDATE assets SET meta = json_set(json_remove(meta, '$.thumb_dressed'), '$.redress', 1)
+      WHERE kind = 'model' AND json_type(meta, '$.thumb_dressed') IS NOT NULL
+        AND EXISTS (SELECT 1 FROM json_each(assets.meta, '$.material_slots') s
+                      JOIN material_maps m ON m.material_id = s.value AND m.role = 'opacity');
+     INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
+       SELECT 'materials', p.id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
+              strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+       FROM packs p WHERE p.status = 'ready'
+        AND EXISTS (SELECT 1 FROM assets a WHERE a.pack_id = p.id AND a.kind = 'model'
+                     AND json_extract(a.meta, '$.redress') = 1)
+        AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'materials' AND j.pack_id = p.id
+                          AND j.status IN ('queued', 'running'));",
 ];

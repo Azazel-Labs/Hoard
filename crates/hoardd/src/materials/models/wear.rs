@@ -234,12 +234,12 @@ fn png(img: &RgbaImage) -> Option<Vec<u8>> {
     Some(out)
 }
 
-/// `map` at another's size.
+/// `map`, which isn't a color map, at another's size. Its alpha isn't how solid it is, so it doesn't weigh its texels.
 fn sized(map: &RgbaImage, (w, h): (u32, u32)) -> std::borrow::Cow<'_, RgbaImage> {
     if map.dimensions() == (w, h) {
         return std::borrow::Cow::Borrowed(map);
     }
-    std::borrow::Cow::Owned(crate::materials::shrink(map, w, h))
+    std::borrow::Cow::Owned(image::imageops::resize(map, w, h, image::imageops::FilterType::Triangle))
 }
 
 /// A sphere's maps as a model's, meaning what they do there (see `hoard_render::sphere`).

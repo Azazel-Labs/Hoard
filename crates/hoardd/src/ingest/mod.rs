@@ -26,7 +26,7 @@ use rules::{
     MapSets, UnityMeta, apply_pack_rules, could_be_texture, detect_pack_license, harvest_unity_meta, license_in,
 };
 use store::{Previews, insert_asset, insert_blob, save_readme, store_derivative, upload_all, write_tags};
-use unpack::{Budget, expand_archives, find_root, kept, listed, pack_gltfs, rel_of};
+use unpack::{Budget, expand_archives, find_root, kept, listed, optioned_models, pack_gltfs, rel_of};
 pub(crate) use unpack::{IGNORE_FILE, is_junk, pack_rels, safe_rel_path};
 
 /// Threads for per-file work: every core, up to 8.
@@ -265,7 +265,12 @@ pub(crate) fn ingest_pack(
     let UnityMeta { guids, remaps } = harvest_unity_meta(&root, &files);
     let known = db::known_paths(&conn, pack_id)?;
     if watched.is_none() {
-        let keep: HashSet<String> = known.iter().cloned().chain(guids.iter().map(|(path, _)| path.clone())).collect();
+        let keep: HashSet<String> = known
+            .iter()
+            .cloned()
+            .chain(guids.iter().map(|(path, _)| path.clone()))
+            .chain(optioned_models(&root, &files))
+            .collect();
         let n = pack_gltfs(&root, &files, &keep);
         if n > 0 {
             tracing::info!(pack = pack_id, models = n, "glTF models packed into GLB");

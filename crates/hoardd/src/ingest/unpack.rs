@@ -157,6 +157,16 @@ pub(super) fn listed(root: &Path) -> Result<Vec<PathBuf>> {
     Ok(files)
 }
 
+/// The models that Kiwicat import options beside them name (`crate.gltf` for `crate.gltf.import`). They keep their
+/// names, so [`pack_gltfs`] leaves them be: a `.gltf` packed into a `.glb` would leave its options naming nothing.
+pub(super) fn optioned_models<'a>(root: &'a Path, files: &'a [PathBuf]) -> impl Iterator<Item = String> + 'a {
+    files.iter().filter_map(move |f| {
+        let rel = rel_of(root, f);
+        let model = crate::kiwicat::model_of(&rel)?.to_owned();
+        crate::kiwicat::is_sidecar(f, &rel).then_some(model)
+    })
+}
+
 /// An uploaded pack's `.gltf` models become `.glb`, their buffers packed in: a `.bin` is no use without its glTF,
 /// and one file is easier to keep, view and send. Their images stay as files beside it (a GLB may point at them),
 /// so textures are still assets of their own. Only done when nothing is lost: each buffer file is read by this glTF
@@ -549,8 +559,16 @@ mod tests {
         write("kept/k.gltf", tri_gltf("k.bin", "k.png").as_bytes());
         write("kept/k.bin", &tri);
 
-        let keep = HashSet::from(["kept/k.bin".to_owned()]);
-        assert_eq!(pack_gltfs(root, &listed(root).unwrap(), &keep), 1);
+        // Kiwicat import options name it: left alone, so they still do.
+        write("opts/o.gltf", tri_gltf("o.bin", "o.png").as_bytes());
+        write("opts/o.bin", &tri);
+        write("opts/o.gltf.import", br#"{"scale": 0.5}"#);
+
+        let files = listed(root).unwrap();
+        let mut keep: HashSet<String> = optioned_models(root, &files).collect();
+        assert_eq!(keep, HashSet::from(["opts/o.gltf".to_owned()]));
+        keep.insert("kept/k.bin".to_owned());
+        assert_eq!(pack_gltfs(root, &files, &keep), 1);
         let mut left: Vec<String> = listed(root).unwrap().iter().map(|f| rel_of(root, f)).collect();
         left.sort();
         assert_eq!(
@@ -563,6 +581,9 @@ mod tests {
                 "crate/tex/crate.png",
                 "kept/k.bin",
                 "kept/k.gltf",
+                "opts/o.bin",
+                "opts/o.gltf",
+                "opts/o.gltf.import",
                 "pair/a.gltf",
                 "pair/b.gltf",
                 "pair/shared.bin",

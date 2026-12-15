@@ -9,7 +9,7 @@ export type TagSource = 'meta' | 'rule' | 'ai' | 'human'
 
 export interface Tag { tag: string; source: TagSource; confidence: number }
 
-export type LinkRel = 'texture' | 'buffer' | 'material' | 'animation' | 'library' | 'guess' | 'sidecar' | 'variant' | 'sprite' | 'format' | 'sample' | 'part'
+export type LinkRel = 'texture' | 'buffer' | 'material' | 'animation' | 'library' | 'guess' | 'sidecar' | 'variant' | 'sprite' | 'format' | 'sample' | 'part' | 'options'
 
 export interface AssetLink {
   id: string

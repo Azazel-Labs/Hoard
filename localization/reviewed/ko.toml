@@ -2666,6 +2666,10 @@ translation = "장르"
 source = "HDR (preview is tone-mapped)"
 translation = "HDR(미리보기는 톤 매핑됨)"
 
+[messages.asset-meta-import-options]
+source = "Import options"
+translation = "가져오기 옵션"
+
 [messages.asset-meta-key]
 source = "Key"
 translation = "조성"
@@ -3068,6 +3072,10 @@ translation = "연결된 파일"
 [messages.asset-rel-material]
 source = "material file"
 translation = "머티리얼 파일"
+
+[messages.asset-rel-options]
+source = "import options"
+translation = "가져오기 옵션"
 
 [messages.asset-rel-sample]
 source = "sample"
@@ -8483,6 +8491,14 @@ translation = "팩 폴더에 .gitignore처럼 작성한 .hoardignore 파일을 �
 [messages.news-hoardignore-title]
 source = "Leave files out of a pack"
 translation = "팩에서 파일 제외하기"
+
+[messages.news-kiwicat-options-body]
+source = "The import options file beside a Kiwicat model (crate.glb.import) now goes with it in downloads and bundles. Its details list the options, and its size is shown at the scale they set. Watched folders pick them up on their next scan; uploaded packs need importing again."
+translation = "Kiwicat 모델 옆의 가져오기 옵션 파일(crate.glb.import)이 이제 다운로드와 번들에서 모델과 함께 전달됩니다. 모델 세부 정보에 옵션이 표시되고, 크기는 옵션이 정한 배율로 표시됩니다. 감시 폴더는 다음 검사 때 가져오며, 업로드한 팩은 다시 가져와야 합니다."
+
+[messages.news-kiwicat-options-title]
+source = "Kiwicat models keep their import options"
+translation = "Kiwicat 모델이 가져오기 옵션을 유지합니다"
 
 [messages.news-look-again]
 source = "Look again"

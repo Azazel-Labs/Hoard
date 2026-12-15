@@ -34,6 +34,11 @@ const settingsCrumb = (page: () => string) => () => [t('settings-title'), page()
  *  Take things off the end once they're well past NEW_FOR_DAYS. */
 export const NEWS: NewThing[] = [
   {
+    id: 'kiwicat-options', date: '2026-12-15', where: { library: { kind: 'model' } },
+    title: () => t('news-kiwicat-options-title'), body: () => t('news-kiwicat-options-body'),
+    crumb: () => [t('app-library')],
+  },
+  {
     id: 'unknown-materials', date: '2026-12-09', where: { library: { kind: 'model', search: true } },
     title: () => t('news-unknown-materials-title'), body: () => t('news-unknown-materials-body'),
     crumb: () => [t('app-library')],

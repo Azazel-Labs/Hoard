@@ -2801,6 +2801,10 @@ translation = "Жанр"
 source = "HDR (preview is tone-mapped)"
 translation = "HDR (преглед је тонски мапиран)"
 
+[messages.asset-meta-import-options]
+source = "Import options"
+translation = "Опције увоза"
+
 [messages.asset-meta-key]
 source = "Key"
 translation = "Тоналитет"
@@ -3231,6 +3235,10 @@ translation = "повезана датотека"
 [messages.asset-rel-material]
 source = "material file"
 translation = "датотека материјала"
+
+[messages.asset-rel-options]
+source = "import options"
+translation = "опције увоза"
 
 [messages.asset-rel-sample]
 source = "sample"
@@ -8764,6 +8772,14 @@ translation = "Ставите датотеку .hoardignore у фасциклу 
 [messages.news-hoardignore-title]
 source = "Leave files out of a pack"
 translation = "Изоставите датотеке из пакета"
+
+[messages.news-kiwicat-options-body]
+source = "The import options file beside a Kiwicat model (crate.glb.import) now goes with it in downloads and bundles. Its details list the options, and its size is shown at the scale they set. Watched folders pick them up on their next scan; uploaded packs need importing again."
+translation = "Датотека са опцијама увоза поред Kiwicat модела (crate.glb.import) сада иде уз њега у преузимањима и пакетима. Детаљи модела наводе опције, а његова величина се приказује у размери коју оне задају. Праћене фасцикле их преузимају при следећем скенирању; отпремљене пакете треба поново увести."
+
+[messages.news-kiwicat-options-title]
+source = "Kiwicat models keep their import options"
+translation = "Kiwicat модели задржавају своје опције увоза"
 
 [messages.news-look-again]
 source = "Look again"

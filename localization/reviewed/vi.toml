@@ -2669,6 +2669,10 @@ translation = "Thể loại"
 source = "HDR (preview is tone-mapped)"
 translation = "HDR (bản xem trước đã được tone-map)"
 
+[messages.asset-meta-import-options]
+source = "Import options"
+translation = "Tùy chọn nhập"
+
 [messages.asset-meta-key]
 source = "Key"
 translation = "Giọng"
@@ -3071,6 +3075,10 @@ translation = "tệp liên kết"
 [messages.asset-rel-material]
 source = "material file"
 translation = "tệp vật liệu"
+
+[messages.asset-rel-options]
+source = "import options"
+translation = "tùy chọn nhập"
 
 [messages.asset-rel-sample]
 source = "sample"
@@ -8489,6 +8497,14 @@ translation = "Đặt một tệp .hoardignore trong thư mục của gói, vi�
 [messages.news-hoardignore-title]
 source = "Leave files out of a pack"
 translation = "Bỏ tệp ra khỏi gói"
+
+[messages.news-kiwicat-options-body]
+source = "The import options file beside a Kiwicat model (crate.glb.import) now goes with it in downloads and bundles. Its details list the options, and its size is shown at the scale they set. Watched folders pick them up on their next scan; uploaded packs need importing again."
+translation = "Tệp tùy chọn nhập nằm cạnh một mô hình Kiwicat (crate.glb.import) giờ đi cùng mô hình khi tải xuống và trong gói. Chi tiết của mô hình liệt kê các tùy chọn, và kích thước được hiển thị theo tỷ lệ mà chúng đặt. Thư mục được theo dõi sẽ nhận chúng ở lần quét tiếp theo; các gói đã tải lên cần được nhập lại."
+
+[messages.news-kiwicat-options-title]
+source = "Kiwicat models keep their import options"
+translation = "Mô hình Kiwicat giữ lại tùy chọn nhập"
 
 [messages.news-look-again]
 source = "Look again"

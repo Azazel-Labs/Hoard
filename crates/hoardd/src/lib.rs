@@ -61,6 +61,7 @@ mod ingest;
 mod instruments;
 mod issues;
 mod jobs;
+mod kiwicat;
 mod leftovers;
 mod links;
 mod llm;

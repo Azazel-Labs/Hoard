@@ -2855,6 +2855,10 @@ translation = "Жанр"
 source = "HDR (preview is tone-mapped)"
 translation = "HDR (в превью применена тональная компрессия)"
 
+[messages.asset-meta-import-options]
+source = "Import options"
+translation = "Параметры импорта"
+
 [messages.asset-meta-key]
 source = "Key"
 translation = "Тональность"
@@ -3290,6 +3294,10 @@ translation = "связанный файл"
 [messages.asset-rel-material]
 source = "material file"
 translation = "файл материала"
+
+[messages.asset-rel-options]
+source = "import options"
+translation = "параметры импорта"
 
 [messages.asset-rel-sample]
 source = "sample"
@@ -8874,6 +8882,14 @@ translation = "Положите в папку пака файл .hoardignore, н
 [messages.news-hoardignore-title]
 source = "Leave files out of a pack"
 translation = "Исключайте файлы из пака"
+
+[messages.news-kiwicat-options-body]
+source = "The import options file beside a Kiwicat model (crate.glb.import) now goes with it in downloads and bundles. Its details list the options, and its size is shown at the scale they set. Watched folders pick them up on their next scan; uploaded packs need importing again."
+translation = "Файл параметров импорта рядом с моделью Kiwicat (crate.glb.import) теперь передаётся вместе с ней при скачивании и в наборах. В сведениях о модели перечислены параметры, а её размер показан в заданном ими масштабе. Отслеживаемые папки подхватят их при следующей проверке; загруженные паки нужно импортировать заново."
+
+[messages.news-kiwicat-options-title]
+source = "Kiwicat models keep their import options"
+translation = "Модели Kiwicat сохраняют параметры импорта"
 
 [messages.news-look-again]
 source = "Look again"

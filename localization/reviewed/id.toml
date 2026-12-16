@@ -2681,6 +2681,10 @@ translation = "Genre"
 source = "HDR (preview is tone-mapped)"
 translation = "HDR (pratinjau di-tone-map)"
 
+[messages.asset-meta-import-options]
+source = "Import options"
+translation = "Opsi impor"
+
 [messages.asset-meta-key]
 source = "Key"
 translation = "Kunci nada"
@@ -3094,6 +3098,10 @@ translation = "berkas tertaut"
 [messages.asset-rel-material]
 source = "material file"
 translation = "berkas material"
+
+[messages.asset-rel-options]
+source = "import options"
+translation = "opsi impor"
 
 [messages.asset-rel-sample]
 source = "sample"
@@ -8521,6 +8529,14 @@ translation = "Taruh file .hoardignore di folder paket, ditulis seperti .gitigno
 [messages.news-hoardignore-title]
 source = "Leave files out of a pack"
 translation = "Kecualikan file dari paket"
+
+[messages.news-kiwicat-options-body]
+source = "The import options file beside a Kiwicat model (crate.glb.import) now goes with it in downloads and bundles. Its details list the options, and its size is shown at the scale they set. Watched folders pick them up on their next scan; uploaded packs need importing again."
+translation = "Berkas opsi impor di samping model Kiwicat (crate.glb.import) kini ikut bersamanya dalam unduhan dan bundel. Detail model mencantumkan opsinya, dan ukurannya ditampilkan pada skala yang ditetapkannya. Folder yang dipantau mengambilnya pada pemindaian berikutnya; paket yang diunggah perlu diimpor lagi."
+
+[messages.news-kiwicat-options-title]
+source = "Kiwicat models keep their import options"
+translation = "Model Kiwicat menyimpan opsi impornya"
 
 [messages.news-look-again]
 source = "Look again"

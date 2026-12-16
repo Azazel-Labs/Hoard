@@ -14,6 +14,7 @@ import { MAP_SLOTS, sizeCheckers } from './modelMaterials'
 import { bindClip, disposeObject, mergeStill } from './modelScene'
 import { POSE_SECS, dressModel, standardize, studioRoom, textureManager } from './modelStage'
 import { isModelAsset } from './viewers'
+import { importScale } from './importOptions'
 
 /** The width of one cell of the floor, and of the square each model is fitted into on it. */
 const CELL = 2
@@ -757,8 +758,10 @@ export class ExplorerStage {
   private place(cell: Cell) {
     const { holder, natural } = cell
     if (!holder || !natural) return
-    const size = natural.getSize(new THREE.Vector3())
-    const center = natural.getCenter(new THREE.Vector3())
+    // At the size it's used at, which its import options say (Kiwicat's `scale`), as its measured size is listed.
+    const used = new THREE.Vector3(...(importScale(cell.asset) ?? [1, 1, 1]))
+    const size = natural.getSize(new THREE.Vector3()).multiply(used)
+    const center = natural.getCenter(new THREE.Vector3()).multiply(used)
     const biggest = Math.max(size.x, size.y, size.z, 1e-6)
     const s =
       this.trueSize && measured(cell.asset)
@@ -769,8 +772,8 @@ export class ExplorerStage {
             (cell.deep * CELL - MARGIN) / Math.max(size.z, 1e-6),
           )
         : FIT / biggest
-    holder.scale.setScalar(s)
-    holder.position.set(cell.x - center.x * s, DECK - natural.min.y * s, cell.z - center.z * s)
+    holder.scale.copy(used).multiplyScalar(s)
+    holder.position.set(cell.x - center.x * s, DECK - natural.min.y * used.y * s, cell.z - center.z * s)
     holder.updateMatrixWorld(true)
     cell.box.copy(natural).applyMatrix4(holder.matrixWorld)
     cell.box.getBoundingSphere(cell.bounds)

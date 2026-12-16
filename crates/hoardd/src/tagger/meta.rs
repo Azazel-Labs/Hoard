@@ -257,14 +257,18 @@ pub(crate) const UNKNOWN_MATERIAL: &str = "material:unknown";
 
 /// Whether a model has a material Hoard couldn't work out: a slot Unreal exported whose material wasn't found
 /// (`unknown_slots`), or one an exporter put in for want of a material (`lambert1`, `FBX Default Material`) that
-/// nothing fills.
+/// nothing fills, in a model with no textures, its own or linked to it (`maps_linked`): one exported with a textured
+/// `lambert2` or `DefaultMaterial` is drawn in its textures, not in a checker.
 pub(crate) fn unknown_material(meta: &serde_json::Map<String, serde_json::Value>) -> bool {
     let filled = |name: &str| meta.get("material_slots").and_then(|s| s.get(name)).is_some();
     let listed = |key: &str| meta.get(key).and_then(serde_json::Value::as_array).into_iter().flatten();
+    let textured = meta.get("textures").and_then(serde_json::Value::as_u64).is_some_and(|n| n > 0)
+        || meta.get("maps_linked").and_then(serde_json::Value::as_bool) == Some(true);
     listed("unknown_slots").next().is_some()
-        || listed("material_names")
-            .filter_map(serde_json::Value::as_str)
-            .any(|n| hoard_render::stand_in_name(n) && !filled(n))
+        || !textured
+            && listed("material_names")
+                .filter_map(serde_json::Value::as_str)
+                .any(|n| hoard_render::stand_in_name(n) && !filled(n))
 }
 
 pub(crate) fn meta_tags(
@@ -437,6 +441,10 @@ mod tests {
         // A stand-in's slot that a material fills, and the artist's own materials, are known.
         assert!(!tagged(serde_json::json!({ "material_names": ["lambert1"], "material_slots": { "lambert1": "m" } })));
         assert!(!tagged(serde_json::json!({ "material_names": ["Body"], "unknown_slots": [] })));
+        // A stand-in in a model drawn in textures, its own or linked to it, isn't drawn in a checker.
+        assert!(!tagged(serde_json::json!({ "material_names": ["lambert2"], "textures": 2 })));
+        assert!(!tagged(serde_json::json!({ "material_names": ["DefaultMaterial"], "maps_linked": true })));
+        assert!(tagged(serde_json::json!({ "material_names": ["lambert1"], "textures": 0 })));
         assert!(!tagged(serde_json::json!({})));
     }
 }

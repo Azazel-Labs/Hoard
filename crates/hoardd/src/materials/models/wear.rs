@@ -175,6 +175,7 @@ impl Outfit {
 
     fn bake(&self, slot: &Slot) -> Option<Baked> {
         let mut by_role = HashMap::new();
+        let cut = crate::materials::by_alpha(Some(&slot.look));
         for m in &slot.maps {
             // A TGA has nothing at its start that says so.
             let read = |bytes: &[u8]| {
@@ -183,7 +184,7 @@ impl Outfit {
             };
             match self.files.get(&m.hash).map(|bytes| read(bytes)) {
                 Some(Ok(img)) => {
-                    by_role.insert(m.role, as_read_at(img.to_rgba8(), m.role, m.srgb, MODEL_PX));
+                    by_role.insert(m.role, as_read_at(img.to_rgba8(), m.role, m.srgb, MODEL_PX, cut));
                 }
                 Some(Err(e)) => tracing::debug!(map = %m.hash, error = %e, "unreadable map"),
                 None => {}
@@ -234,12 +235,12 @@ fn png(img: &RgbaImage) -> Option<Vec<u8>> {
     Some(out)
 }
 
-/// `map`, which isn't a color map, at another's size. Its alpha isn't how solid it is, so it doesn't weigh its texels.
+/// `map` at another's size. Only an opacity or a packed map is, whose alpha is nothing to weight it by.
 fn sized(map: &RgbaImage, (w, h): (u32, u32)) -> std::borrow::Cow<'_, RgbaImage> {
     if map.dimensions() == (w, h) {
         return std::borrow::Cow::Borrowed(map);
     }
-    std::borrow::Cow::Owned(image::imageops::resize(map, w, h, image::imageops::FilterType::Triangle))
+    std::borrow::Cow::Owned(crate::materials::shrink(map, w, h, false))
 }
 
 /// A sphere's maps as a model's, meaning what they do there (see `hoard_render::sphere`).

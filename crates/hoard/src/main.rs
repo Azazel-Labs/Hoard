@@ -588,6 +588,8 @@ async fn sync(server: Option<String>, token: Option<String>, config: &Path, dry_
     let client = Client::new(&server, token)?;
 
     // 1. Resolve selections -> desired files.
+    let engine = cfg.engine.as_deref().or_else(|| project_engine(project));
+    let mut left_out = 0usize;
     let mut wanted: BTreeMap<String, ManifestEntry> = BTreeMap::new();
     for (i, sel) in cfg.selects.iter().enumerate() {
         let manifest =
@@ -610,6 +612,10 @@ async fn sync(server: Option<String>, token: Option<String>, config: &Path, dry_
             if entry.bundle.is_none() && in_bundles.contains(&entry.id) {
                 continue;
             }
+            if !belongs_in(engine, &entry.path) {
+                left_out += 1;
+                continue;
+            }
             let mut rel = match (&entry.bundle, &entry.bundle_path) {
                 (Some(root_id), Some(bundle_path)) if roots.contains_key(root_id) => {
                     let root = &roots[root_id];
@@ -624,6 +630,10 @@ async fn sync(server: Option<String>, token: Option<String>, config: &Path, dry_
             }
             wanted.entry(rel).or_insert(entry);
         }
+    }
+
+    if left_out > 0 {
+        println!("left out {left_out} import options file(s): Godot keeps its own .import files beside models");
     }
 
     // 2. Plan.
@@ -726,6 +736,13 @@ fn notices(credits: &serde_json::Value) -> Vec<String> {
         .collect()
 }
 
+/// Whether a file from Hoard is placed in a project made with `engine`. A model's import options (Kiwicat's
+/// `crate.glb.import`) go with it, except into a Godot project: Godot writes its own `crate.glb.import` there, and
+/// reads one it didn't write as a broken import.
+fn belongs_in(engine: Option<&str>, path: &str) -> bool {
+    !engine.is_some_and(|e| e.eq_ignore_ascii_case("godot")) || !path.to_ascii_lowercase().ends_with(".import")
+}
+
 /// The engine a project is made with, from the files in its folder.
 fn project_engine(dir: &Path) -> Option<&'static str> {
     if dir.join("project.godot").is_file() {
@@ -795,6 +812,16 @@ mod tests {
         assert_eq!(cfg.selects.len(), 2);
         let cfg: ProjectConfig = toml::from_str(&STARTER.replace("# engine", "engine")).unwrap();
         assert_eq!(cfg.engine.as_deref(), Some("bevy"));
+    }
+
+    #[test]
+    fn import_options_stay_out_of_godot_projects_only() {
+        assert!(!belongs_in(Some("godot"), "Props/crate.glb.import"));
+        assert!(!belongs_in(Some("godot"), "Props/CRATE.GLB.IMPORT"));
+        assert!(belongs_in(Some("godot"), "Props/crate.glb"));
+        assert!(belongs_in(None, "Props/crate.glb.import"));
+        assert!(belongs_in(Some("unity"), "Props/crate.glb.import"));
+        assert!(!belongs_in(Some("Godot"), "crate.glb.import"), "as hoard.toml may spell it");
     }
 
     #[test]

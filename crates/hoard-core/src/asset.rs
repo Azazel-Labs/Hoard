@@ -475,6 +475,9 @@ pub enum LinkRel {
     Sample,
     /// A file of a song that comes in several: part of it, and a sound on its own as well.
     Part,
+    /// The import options its author set for a model, in a file beside it (Kiwicat's `<model>.import`): part of it,
+    /// put back beside it under its own name wherever the model goes.
+    Options,
 }
 
 impl LinkRel {
@@ -492,6 +495,7 @@ impl LinkRel {
             LinkRel::Format => "format",
             LinkRel::Sample => "sample",
             LinkRel::Part => "part",
+            LinkRel::Options => "options",
         }
     }
     pub fn parse(s: &str) -> Option<Self> {
@@ -508,6 +512,7 @@ impl LinkRel {
             "format" => LinkRel::Format,
             "sample" => LinkRel::Sample,
             "part" => LinkRel::Part,
+            "options" => LinkRel::Options,
             _ => return None,
         })
     }
@@ -522,6 +527,7 @@ impl LinkRel {
                 | LinkRel::Guess
                 | LinkRel::Sample
                 | LinkRel::Part
+                | LinkRel::Options
         )
     }
 }

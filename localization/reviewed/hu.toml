@@ -2709,6 +2709,10 @@ translation = "Műfaj"
 source = "HDR (preview is tone-mapped)"
 translation = "HDR (az előnézet tónusleképezett)"
 
+[messages.asset-meta-import-options]
+source = "Import options"
+translation = "Importálási beállítások"
+
 [messages.asset-meta-key]
 source = "Key"
 translation = "Hangnem"
@@ -3124,6 +3128,10 @@ translation = "kapcsolt fájl"
 [messages.asset-rel-material]
 source = "material file"
 translation = "anyagfájl"
+
+[messages.asset-rel-options]
+source = "import options"
+translation = "importálási beállítások"
 
 [messages.asset-rel-sample]
 source = "sample"
@@ -8560,6 +8568,14 @@ translation = "Tegyen egy .hoardignore fájlt a csomag mappájába, .gitignore m
 [messages.news-hoardignore-title]
 source = "Leave files out of a pack"
 translation = "Fájlok kihagyása egy csomagból"
+
+[messages.news-kiwicat-options-body]
+source = "The import options file beside a Kiwicat model (crate.glb.import) now goes with it in downloads and bundles. Its details list the options, and its size is shown at the scale they set. Watched folders pick them up on their next scan; uploaded packs need importing again."
+translation = "A Kiwicat-modell melletti importálási beállításfájl (crate.glb.import) mostantól vele megy a letöltésekben és a csomagokban. A modell részletei felsorolják a beállításokat, a mérete pedig az általuk megadott léptékben jelenik meg. A figyelt mappák a következő átvizsgáláskor felveszik őket; a feltöltött csomagokat újra importálni kell."
+
+[messages.news-kiwicat-options-title]
+source = "Kiwicat models keep their import options"
+translation = "A Kiwicat-modellek megtartják importálási beállításaikat"
 
 [messages.news-look-again]
 source = "Look again"

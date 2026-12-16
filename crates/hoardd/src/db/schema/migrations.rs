@@ -13,6 +13,19 @@ macro_rules! needed_82 {
     };
 }
 
+/// [`needed_82`] with a model's import options (`options`, see `crate::kiwicat`) among the files another needs: what
+/// step 148 keeps in `assets.supports`. Frozen with that step, like it.
+macro_rules! needed_148 {
+    () => {
+        "(EXISTS (SELECT 1 FROM asset_links l WHERE l.to_id = assets.id
+              AND (l.rel IN ('buffer', 'sidecar', 'sprite', 'format', 'sample', 'options')
+                   OR (l.rel = 'material' AND assets.ext = 'mtl')
+                   OR (l.rel = 'texture' AND assets.kind = 'texture'
+                       AND EXISTS (SELECT 1 FROM assets s WHERE s.id = l.from_id AND s.kind = 'sheet'))))
+           OR EXISTS (SELECT 1 FROM material_maps m WHERE m.texture_id = assets.id))"
+    };
+}
+
 /// A pack's words for the search index besides its name, as step 97 has them: its tags (`:` and `-` as spaces, as
 /// an asset's are) and `unreal` where it has Unreal packages. Frozen with that step.
 macro_rules! pack_tags_97 {
@@ -1790,7 +1803,93 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
                      WHERE a.pack_id = p.id AND o.class = 'Material')
         AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'materials' AND j.pack_id = p.id
                           AND j.status IN ('queued', 'running'));",
-    // 148: a leaf's color through the engine's `SpeedTreeColorVariation`, which no pack has, is the color it's given (a
+    // 148: a model's import options (Kiwicat's `crate.glb.import`, linked as `options`) support it, as a glTF's buffers
+    // do: the triggers keeping `assets.supports` know them. None were kept before, so nothing is worked out again.
+    concat!(
+        "DROP TRIGGER asset_links_added;
+         DROP TRIGGER asset_links_gone;
+         DROP TRIGGER asset_links_changed;
+         DROP TRIGGER material_maps_added;
+         DROP TRIGGER material_maps_gone;
+         DROP TRIGGER material_maps_changed;
+         DROP TRIGGER assets_supports_kind;
+         CREATE TRIGGER asset_links_added AFTER INSERT ON asset_links BEGIN
+             UPDATE assets SET supports = ",
+        needed_148!(),
+        " WHERE id = new.to_id;
+         END;
+         CREATE TRIGGER asset_links_gone AFTER DELETE ON asset_links BEGIN
+             UPDATE assets SET supports = ",
+        needed_148!(),
+        " WHERE id = old.to_id;
+         END;
+         CREATE TRIGGER asset_links_changed AFTER UPDATE ON asset_links BEGIN
+             UPDATE assets SET supports = ",
+        needed_148!(),
+        " WHERE id IN (old.to_id, new.to_id);
+         END;
+         CREATE TRIGGER material_maps_added AFTER INSERT ON material_maps BEGIN
+             UPDATE assets SET supports = ",
+        needed_148!(),
+        " WHERE id = new.texture_id;
+         END;
+         CREATE TRIGGER material_maps_gone AFTER DELETE ON material_maps BEGIN
+             UPDATE assets SET supports = ",
+        needed_148!(),
+        " WHERE id = old.texture_id;
+         END;
+         CREATE TRIGGER material_maps_changed AFTER UPDATE ON material_maps BEGIN
+             UPDATE assets SET supports = ",
+        needed_148!(),
+        " WHERE id IN (old.texture_id, new.texture_id);
+         END;
+         CREATE TRIGGER assets_supports_kind AFTER UPDATE OF kind, ext ON assets
+           WHEN old.kind IS NOT new.kind OR old.ext IS NOT new.ext BEGIN
+             UPDATE assets SET supports = ",
+        needed_148!(),
+        " WHERE id = new.id OR id IN (SELECT to_id FROM asset_links WHERE from_id = new.id AND rel = 'texture');
+         END;"
+    ),
+    // 149: a map was shrunk weighted by its alpha whatever the alpha was for, so where it was wholly clear its color came
+    // out black: a metal map's or a color map's smoothness kept in its alpha, 0 where it's rough, made the metal and the
+    // color there black (`materials::shrink`). See-through pictures' thumbnails are drawn again (`crate::see_through`),
+    // and models dressed in a map with see-through pixels are dressed again. And models tagged `material:unknown` by a
+    // stand-in's name alone are looked at again.
+    "UPDATE assets SET meta = json_remove(meta, '$.thumb_weighted')
+      WHERE kind = 'texture' AND json_type(meta, '$.thumb_weighted') IS NOT NULL;
+     INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
+       SELECT 'redraw_see_through', p.id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
+              strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+       FROM packs p WHERE p.status = 'ready'
+        AND EXISTS (SELECT 1 FROM assets a WHERE a.pack_id = p.id AND a.kind = 'texture'
+                      AND json_extract(a.meta, '$.alpha') = 1 AND a.thumb_source IS NULL)
+        AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'redraw_see_through' AND j.pack_id = p.id
+                          AND j.status IN ('queued', 'running'));
+     UPDATE assets SET meta = json_remove(meta, '$.thumb_dressed')
+      WHERE kind = 'model' AND json_type(meta, '$.thumb_dressed') IS NOT NULL
+        AND EXISTS (SELECT 1 FROM json_each(assets.meta, '$.material_slots') s
+                      JOIN material_maps m ON m.material_id = s.value JOIN assets t ON t.id = m.texture_id
+                     WHERE json_extract(t.meta, '$.alpha') = 1);
+     INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
+       SELECT 'materials', p.id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
+              strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+       FROM packs p WHERE p.status = 'ready'
+        AND EXISTS (SELECT 1 FROM assets a WHERE a.pack_id = p.id AND a.kind = 'model'
+                      AND json_type(a.meta, '$.material_slots') IS NOT NULL
+                      AND json_type(a.meta, '$.thumb_dressed') IS NULL AND a.thumb_hash IS NOT NULL)
+        AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'materials' AND j.pack_id = p.id
+                          AND j.status IN ('queued', 'running'));
+     -- And `material:unknown` is only for models drawn in a checker: one with textures linked to it, whatever its slots
+     -- are named, wears them (`tagger::unknown_material`). Packs with a model so tagged look again.
+     INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
+       SELECT 'materials', p.id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
+              strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+       FROM packs p WHERE p.status = 'ready'
+        AND EXISTS (SELECT 1 FROM assets a JOIN asset_tags t ON t.asset_id = a.id
+                     WHERE a.pack_id = p.id AND t.tag = 'material:unknown')
+        AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'materials' AND j.pack_id = p.id
+                          AND j.status IN ('queued', 'running'));",
+    // 150: a leaf's color through the engine's `SpeedTreeColorVariation`, which no pack has, is the color it's given (a
     // Cartoon Valley tree's leaves were drawn white), and a painted material lets light through by its Subsurface Color
     // (a champagne bottle's wine). Packs with Unreal materials that use either are read again.
     "INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
@@ -1805,7 +1904,7 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
                                              WHERE x.pack_id = p.id AND d.kind LIKE 'painted-%'))))
         AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'materials' AND j.pack_id = p.id
                           AND j.status IN ('queued', 'running'));",
-    // 149: Unreal's Two-Sided Foliage lets light through by its Subsurface Color, as its Subsurface model does, and one
+    // 151: Unreal's Two-Sided Foliage lets light through by its Subsurface Color, as its Subsurface model does, and one
     // that's a texture is that texture's average color (Sunset's oak leaves are dark where lit, and green from the light
     // through them). Which materials use the model is only in their files, so packs with Unreal materials are read
     // again; only models whose looks change are drawn again.
@@ -1817,9 +1916,9 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
                      WHERE a.pack_id = p.id AND o.class = 'Material')
         AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'materials' AND j.pack_id = p.id
                           AND j.status IN ('queued', 'running'));",
-    // 150: a Two-Sided Foliage leaf lets a quarter of its Subsurface Color through, and none with nothing wired there:
+    // 152: a Two-Sided Foliage leaf lets a quarter of its Subsurface Color through, and none with nothing wired there:
     // at full strength, and with Unreal's default of white, Synty's leaves and sails were washed out where Unreal's
-    // thumbnails show no glow. Packs whose models were given light through in 149 are read again.
+    // thumbnails show no glow. Packs whose models were given light through in 151 are read again.
     "INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
        SELECT 'materials', p.id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
               strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
@@ -1830,7 +1929,7 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
                      WHERE a.pack_id = p.id AND o.class = 'Material')
         AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'materials' AND j.pack_id = p.id
                           AND j.status IN ('queued', 'running'));",
-    // 151: a masked Unreal material is cut out by the texture wired to its Opacity Mask (the ivy's leaves, the Isometric
+    // 153: a masked Unreal material is cut out by the texture wired to its Opacity Mask (the ivy's leaves, the Isometric
     // trees' alpha map), which joins its set as the opacity map: the leaves were solid cards. Packs with a material
     // wired so are read again.
     "INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
@@ -1842,7 +1941,7 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
                        AND json_extract(o.material, '$.OpacityMask') LIKE '%\"texture\"%')
         AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'materials' AND j.pack_id = p.id
                           AND j.status IN ('queued', 'running'));",
-    // 152: a map that isn't a color map is scaled down as it is, not weighed by its alpha: an opacity map with alpha 0
+    // 154: a map that isn't a color map is scaled down as it is, not weighed by its alpha: an opacity map with alpha 0
     // all over (the Underwater canes' `T_Cane_A`) came out black, cutting the whole model away. Models wearing an
     // opacity map are drawn again.
     "UPDATE assets SET meta = json_set(json_remove(meta, '$.thumb_dressed'), '$.redress', 1)

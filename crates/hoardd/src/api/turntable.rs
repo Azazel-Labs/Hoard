@@ -45,7 +45,7 @@ pub(super) async fn asset_turntable(
     } else {
         let look = look_of(&state, &id, "turntable").await?;
         let kind = look.kind(KIND, None);
-        let hash = kept_or(&state, &id, &kind, false, || draw(&state, &id, look.front, &kind)).await?;
+        let hash = kept_or(&state, &id, &kind, false, || draw(&state, &id, look, &kind)).await?;
         (kind, hash)
     };
     crate::formats::touch_conversion(&state, &id, &kind);
@@ -54,16 +54,19 @@ pub(super) async fn asset_turntable(
     Ok(resp)
 }
 
-/// Draw model `id`'s turntable with `front` brought round to the front, and keep it as `kind`.
-async fn draw(state: &AppState, id: &str, front: &str, kind: &str) -> ApiResult<String> {
+/// Draw model `id`'s turntable as `look` says (its front brought round, at its import options' scale), and keep it
+/// as `kind`.
+async fn draw(state: &AppState, id: &str, look: super::measured::Look, kind: &str) -> ApiResult<String> {
     let _slot = SLOTS.acquire().await.map_err(anyhow::Error::from)?;
     let Ready { dir, model, ext, facing, outfit, .. } = ready(state, id, "turntable").await?;
     let root = dir.path().to_owned();
-    let turn = crate::physical::turn_for(front);
+    let turn = crate::physical::turn_for(look.front);
     let cell = crate::analyze::thumb_size();
     let drawn = crate::heavy::run("turntable", move || {
-        crate::meshes::facing(facing, || {
-            crate::analyze::turntable_sheet(&model, &ext, &root, cell, turn, outfit.as_ref())
+        crate::kiwicat::scaled(look.scale, || {
+            crate::meshes::facing(facing, || {
+                crate::analyze::turntable_sheet(&model, &ext, &root, cell, turn, outfit.as_ref())
+            })
         })
     })
     .await??;

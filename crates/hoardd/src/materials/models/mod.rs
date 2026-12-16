@@ -148,26 +148,48 @@ pub(super) fn dress_models(state: &AppState, rt: &Handle, conn: &Connection, pac
 }
 
 /// Tag the pack's models with a material nobody knows (see [`crate::tagger::unknown_material`]) and untag the
-/// others, now that their slots are worked out: what's drawn in a checker can be searched for.
+/// others, now that their slots are worked out: what's drawn in a checker can be searched for. Whether a model is
+/// linked to textures (its own, or ones named after it) is kept in its meta as `maps_linked`, as a stand-in's slot in
+/// one is drawn in them, not in a checker.
 pub(super) fn tag_unknown_materials(conn: &Connection, pack_id: &str) -> Result<usize> {
-    let models: Vec<(String, String, bool)> = conn
+    let models: Vec<(String, String, bool, bool)> = conn
         .prepare(
-            "SELECT a.id, a.meta, EXISTS (SELECT 1 FROM asset_tags t WHERE t.asset_id = a.id AND t.tag = ?2)
+            "SELECT a.id, a.meta, EXISTS (SELECT 1 FROM asset_tags t WHERE t.asset_id = a.id AND t.tag = ?2),
+                    EXISTS (SELECT 1 FROM asset_links l WHERE l.from_id = a.id AND l.rel IN ('texture', 'guess'))
                FROM assets a WHERE a.pack_id = ?1 AND a.kind = 'model'",
         )?
-        .query_map(params![pack_id, crate::tagger::UNKNOWN_MATERIAL], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)))?
+        .query_map(params![pack_id, crate::tagger::UNKNOWN_MATERIAL], |r| {
+            Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?))
+        })?
         .collect::<rusqlite::Result<_>>()?;
-    let changed: Vec<(String, bool)> = models
+    // (id, whether to tag it, `maps_linked` when that changed)
+    let changed: Vec<(String, bool, Option<bool>)> = models
         .into_iter()
-        .filter_map(|(id, meta, tagged)| {
-            let meta: serde_json::Map<String, serde_json::Value> = serde_json::from_str(&meta).ok()?;
+        .filter_map(|(id, meta, tagged, linked)| {
+            let mut meta: serde_json::Map<String, serde_json::Value> = serde_json::from_str(&meta).ok()?;
+            let was = meta.get("maps_linked").and_then(serde_json::Value::as_bool).unwrap_or(false);
+            if linked {
+                meta.insert("maps_linked".into(), true.into());
+            } else {
+                meta.remove("maps_linked");
+            }
             let unknown = crate::tagger::unknown_material(&meta);
-            (unknown != tagged).then_some((id, unknown))
+            let relinked = (was != linked).then_some(linked);
+            (unknown != tagged || relinked.is_some()).then_some((id, unknown, relinked))
         })
         .collect();
     let mut slices = db::Slices::new(conn, "materials::models::tag_unknown_materials");
-    for (id, unknown) in &changed {
+    for (id, unknown, relinked) in &changed {
         let tx = slices.tx()?;
+        match relinked {
+            Some(true) => tx
+                .prepare_cached("UPDATE assets SET meta = json_set(meta, '$.maps_linked', json('true')) WHERE id = ?1")?
+                .execute([id])?,
+            Some(false) => tx
+                .prepare_cached("UPDATE assets SET meta = json_remove(meta, '$.maps_linked') WHERE id = ?1")?
+                .execute([id])?,
+            None => 0,
+        };
         if *unknown {
             db::upsert_tag(tx, id, crate::tagger::UNKNOWN_MATERIAL, hoard_core::TagSource::Meta, 1.0)?;
         } else {

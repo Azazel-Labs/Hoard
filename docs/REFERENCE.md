@@ -28,9 +28,15 @@ but concurrent counters, histories, and dismissals benefit from database transac
    3 levels deep), with `..`/absolute-path rejection and limits on expanded size and file count. A `.unitypackage`
    is rebuilt into its original `Assets/…` tree. `__MACOSX` and `.DS_Store` are dropped; Unity `.meta` files are read
    for their GUIDs and a model's material slots (so materials, prefabs and models link to theirs) and then dropped,
-   along with Godot `.import` files. Wrapper folders are collapsed and the innermost folder's name becomes the pack
-   name. A `.gltf` becomes a `.glb` with its `.bin` packed in when nothing is lost (no other glTF reads that `.bin`),
-   meshopt compression and all; its textures stay files beside it. Watched folders are never changed.
+   along with Godot `.import` files. A Kiwicat model's import options (`crate.glb.import` beside `crate.glb`, a JSON
+   object, where Godot's is INI-style text) are kept instead: linked to the model, hidden from the grid, shown in its
+   details and sent wherever it goes, beside it under their own name, except by `hoard sync` and the Godot plugin into
+   a Godot project, where Godot keeps its own. The model's listed size, the 3D views, its measured views, turntable
+   and placement use their `scale`, along the file's own axes, and so do the pieces cut from it (the file itself is
+   sent as it is). Wrapper folders are collapsed and the innermost folder's name becomes the pack name. A `.gltf`
+   becomes a `.glb` with its `.bin` packed in when nothing is lost (no other glTF reads that `.bin`, and no import
+   options name the `.gltf`), meshopt compression and all; its textures stay files beside it. Watched folders are
+   never changed.
 2. **Store.** Each file's BLAKE3 hash is its name in blob storage, so a file shared by ten packs is stored once,
    corruption is detectable, and blobs never change (cache them forever, back them up with any sync tool).
 3. **Analyze.**
@@ -508,7 +514,9 @@ worked out again when the model's file, its front or its pack's facing changes.
   surface is for.
 - **Two frames.** Sizes, heights and `center_m` are in the measured views' frame (Y up, the pack's facing applied,
   turned so the front is +Z). `center_file_m` is the same point in the file's own coordinates, as an engine
-  importing the file places it. A surface's `id` comes from the file's, so setting a front keeps it.
+  importing the file places it. A surface's `id` comes from the file's, so setting a front keeps it. A model with
+  import options that scale it is worked out at that size (`frame.import_scale`), but `center_file_m` and the ids stay
+  in the file's own, unscaled coordinates.
 - **Meters.** Thresholds assume the file is in meters, as glTF says; a model exported 100 times too big is measured
   as it is.
 - **Room around it is never guessed.** `clearance` lists only what was written down.

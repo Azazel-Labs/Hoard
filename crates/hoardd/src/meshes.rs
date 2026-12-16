@@ -55,7 +55,57 @@ fn open(path: &Path, ext: &str, assets: &dyn Assets, keep: Keep) -> Result<polys
     if let Some(format) = polysmelt::Format::from_extension(ext) {
         loader = loader.format(format);
     }
+    if matches!(ext, "usd" | "usda" | "usdc" | "usdz") {
+        // Whole, as polysmelt does with the other formats, under a name without brackets.
+        let path = std::path::absolute(path)?;
+        if let Some(name) = path.to_str().filter(|p| p.contains('[')) {
+            let bytes = std::fs::read(&path).with_context(|| format!("reading {name}"))?;
+            return loader
+                .read_with(bytes, &Unbracketed::hide(name), &Unbracketed(assets))
+                .with_context(|| name.to_owned());
+        }
+    }
     Ok(loader.open_with(path, assets)?)
+}
+
+/// The assets of a USD model whose path has brackets in it. USD writes a file inside a package in brackets
+/// (`cat.usdz[cat.usdc]`) and has no way to write a bracket that's only part of a name, so a `.usdz` in a folder like
+/// `Neko Cat [69bcb07a]` is looked for at `Neko Cat `. The model is read from memory under a name with other characters
+/// in their place, and they're put back in every path polysmelt asks for by it.
+struct Unbracketed<'a>(&'a dyn Assets);
+
+impl Unbracketed<'_> {
+    /// What stands for `[` and `]`: private-use characters, which no file is named with.
+    const STAND_INS: [char; 2] = ['\u{f85b}', '\u{f85d}'];
+
+    fn hide(path: &str) -> String {
+        let [open, close] = Self::STAND_INS;
+        path.replace('[', &open.to_string()).replace(']', &close.to_string())
+    }
+
+    fn real(path: &Path) -> PathBuf {
+        let [open, close] = Self::STAND_INS;
+        path.to_string_lossy().replace(open, "[").replace(close, "]").into()
+    }
+}
+
+impl Assets for Unbracketed<'_> {
+    fn find(&self, reference: &str, model_dir: &Path) -> Option<PathBuf> {
+        self.0.find(reference, &Self::real(model_dir))
+    }
+
+    fn read(&self, path: &Path) -> Option<std::borrow::Cow<'_, [u8]>> {
+        // A layer's path comes without the slash it starts with on Unix; a drive's is whole, and stays as it is.
+        self.0.read(&Path::new("/").join(Self::real(path)))
+    }
+
+    fn image(&self, bytes: &[u8], name: &Path) -> Option<Image> {
+        self.0.image(bytes, &Self::real(name))
+    }
+
+    fn color_texture_for(&self, model: &Path) -> Option<PathBuf> {
+        self.0.color_texture_for(&Self::real(model))
+    }
 }
 
 /// A pack laid out in a folder: polysmelt finds the files a model points at, and Hoard decodes the textures.
@@ -1071,6 +1121,83 @@ Connections:  {
         let (glb, _) = glb(&skp, "skp", dir.path()).unwrap();
         let (json, _) = crate::formats::read_glb(&glb).unwrap();
         assert_eq!(json["images"].as_array().map(Vec::len), Some(1));
+    }
+
+    /// A Fab download's folder ends in its listing's id in brackets, which is how USD writes a file inside a `.usdz`:
+    /// the package was looked for at what comes before the first bracket.
+    #[test]
+    fn a_usd_model_in_a_folder_with_brackets_is_read() {
+        use std::io::Write as _;
+        const QUAD: &str = r#"#usda 1.0
+(
+    defaultPrim = "Quad"
+)
+def Mesh "Quad" (prepend apiSchemas = ["MaterialBindingAPI"])
+{
+    point3f[] points = [(0, 0, 0), (1, 0, 0), (1, 1, 0), (0, 1, 0)]
+    int[] faceVertexCounts = [4]
+    int[] faceVertexIndices = [0, 1, 2, 3]
+    uniform token subdivisionScheme = "none"
+    texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1)] (interpolation = "faceVarying")
+    rel material:binding = </Quad/Red>
+    def Material "Red"
+    {
+        token outputs:surface.connect = </Quad/Red/Surface.outputs:surface>
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor.connect = </Quad/Red/Map.outputs:rgb>
+            token outputs:surface
+        }
+        def Shader "Map"
+        {
+            uniform token info:id = "UsdUVTexture"
+            asset inputs:file = @Textures/red.png@
+            float3 outputs:rgb
+        }
+    }
+}
+"#;
+        // Stands on the layer beside it, and one up a folder.
+        const SCENE: &str = "#usda 1.0\n(\n    subLayers = [@./quad.usda@]\n)\n";
+        const OUTER: &str = "#usda 1.0\n(\n    subLayers = [@../layers [v2]/quad.usda@]\n)\n";
+        let mut png = std::io::Cursor::new(Vec::new());
+        image::RgbaImage::from_pixel(2, 2, image::Rgba([200, 20, 20, 255]))
+            .write_to(&mut png, image::ImageFormat::Png)
+            .unwrap();
+        let png = png.into_inner();
+        let mut package = zip::ZipWriter::new(std::io::Cursor::new(Vec::new()));
+        let stored = zip::write::SimpleFileOptions::default().compression_method(zip::CompressionMethod::Stored);
+        for (name, bytes) in [("quad.usda", QUAD.as_bytes()), ("Textures/red.png", &png)] {
+            package.start_file(name, stored).unwrap();
+            package.write_all(bytes).unwrap();
+        }
+        let package = package.finish().unwrap().into_inner();
+
+        let root = tempfile::tempdir().unwrap();
+        for folder in ["plain", "Neko Cat [69bcb07a]", "a [b] c [d]"] {
+            let layers = root.path().join(folder).join("layers [v2]");
+            let shots = root.path().join(folder).join("shots");
+            std::fs::create_dir_all(layers.join("Textures")).unwrap();
+            std::fs::create_dir_all(&shots).unwrap();
+            std::fs::write(layers.join("quad.usda"), QUAD).unwrap();
+            std::fs::write(layers.join("scene.usda"), SCENE).unwrap();
+            std::fs::write(layers.join("Textures/red.png"), &png).unwrap();
+            std::fs::write(shots.join("outer.usda"), OUTER).unwrap();
+            std::fs::write(layers.join("cat [1].usdz"), &package).unwrap();
+            for (file, ext) in [
+                (layers.join("quad.usda"), "usda"),
+                (layers.join("scene.usda"), "usda"),
+                (layers.join("cat [1].usdz"), "usdz"),
+                (shots.join("outer.usda"), "usda"),
+            ] {
+                let (mesh, facts) =
+                    load(&file, ext, root.path()).unwrap_or_else(|e| panic!("{}: {e:#}", file.display()));
+                let mesh = mesh.unwrap_or_else(|| panic!("{}: no mesh", file.display()));
+                assert_eq!(facts["triangles"], 2, "{}", file.display());
+                assert_eq!(mesh.images.len(), 1, "{}: its texture", file.display());
+            }
+        }
     }
 
     #[test]

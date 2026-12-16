@@ -1982,4 +1982,21 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
                      WHERE t.pack_id = p.id AND t.kind = 'texture' AND json_extract(t.meta, '$.alpha') = 1)
         AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'materials' AND j.pack_id = p.id
                           AND j.status IN ('queued', 'running'));",
+    // 157: a USD model in a folder with brackets in its name is read (`meshes::Unbracketed`): the `.usdz` of a Fab
+    // download (`Neko Cat [69bcb07a]`) was looked for at what comes before them. Packs with a USD file that couldn't be
+    // opened are analyzed again.
+    "UPDATE packs SET status = 'ingesting'
+       WHERE status = 'ready' AND archived_at IS NULL
+         AND EXISTS (SELECT 1 FROM assets a WHERE a.pack_id = packs.id
+                     AND a.ext IN ('usd', 'usda', 'usdc', 'usdz')
+                     AND json_extract(a.meta, '$.analysis_error') LIKE '%opening the USD stage%')
+         AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.pack_id = packs.id AND j.status IN ('queued', 'running'));
+     INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
+       SELECT 'retag', p.id, '{\"then_llm\":false}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
+              strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+       FROM packs p WHERE p.status = 'ingesting'
+         AND EXISTS (SELECT 1 FROM assets a WHERE a.pack_id = p.id
+                     AND a.ext IN ('usd', 'usda', 'usdc', 'usdz')
+                     AND json_extract(a.meta, '$.analysis_error') LIKE '%opening the USD stage%')
+         AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.pack_id = p.id AND j.status IN ('queued', 'running'));",
 ];

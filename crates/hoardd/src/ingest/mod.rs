@@ -719,6 +719,9 @@ pub(crate) fn retag_pack(state: &AppState, rt: &Handle, pack_id: &str, only: Opt
                     crate::thumbs::drawn(item.kind.as_str()),
                     item.analysis.description,
                 ])?;
+                if item.analysis.no_surfaces {
+                    crate::thumbs::keep(&tx, &id)?;
+                }
                 write_tags(&tx, &id, item.tags)?;
                 db::reindex_asset(&tx, &id)?;
                 // A converted model's rig comes from its conversion, and stays.

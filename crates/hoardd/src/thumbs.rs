@@ -71,6 +71,20 @@ pub(crate) fn mark_now(c: &Connection, px: u32, q: u8) -> rusqlite::Result<()> {
     tx.commit()
 }
 
+/// Mark an asset's thumbnail as made the way thumbnails are made now, for a file with nothing to draw a better one
+/// from: an Unreal pose, exported as bones alone, keeps the picture Unreal made of it. Left marked as it was made, it
+/// would be read again for a new one each time the server starts.
+pub(crate) fn keep(c: &Connection, id: &str) -> rusqlite::Result<()> {
+    c.prepare_cached(
+        "UPDATE assets SET thumb_drawn = MAX(thumb_drawn, COALESCE((SELECT rev FROM thumb_drawing WHERE kind = assets.kind),
+                                                                   (SELECT rev FROM thumb_drawing WHERE kind = '*'), 1)),
+                thumb_px = (SELECT px FROM thumb_now), thumb_q = (SELECT q FROM thumb_now)
+          WHERE id = ?1 AND thumb_hash IS NOT NULL AND thumb_source IS NULL",
+    )?
+    .execute([id])?;
+    Ok(())
+}
+
 /// Make again, in the background, the thumbnails made otherwise than they're made now. Asked for again while it
 /// runs, it goes round once more when done.
 pub(crate) fn kick(state: &AppState) {
@@ -489,6 +503,30 @@ mod tests {
         assert!(sharper.drawable && sharper.still && !sharper.text);
         assert_eq!(sharper.dims, Some((32, 32)));
         assert_eq!(sharper.redo(256, 75), Redo::Draw, "the stored one hasn't the detail for a higher quality");
+    }
+
+    #[test]
+    fn a_thumbnail_nothing_better_can_be_drawn_for_is_kept_for_good() {
+        let (_dir, pool) = db();
+        let c = pool.get().unwrap();
+        mark_now(&c, 512, 88).unwrap();
+        add(&c, "pose", "fbx", "model", Some("t1"));
+        add(&c, "bare", "fbx", "model", None);
+        add(&c, "seen", "fbx", "model", Some("t2"));
+        c.execute_batch(
+            "UPDATE assets SET thumb_drawn = 1, thumb_px = 256, thumb_q = 75;
+             UPDATE assets SET thumb_drawn = 0, thumb_px = NULL, thumb_q = NULL WHERE id = 'bare';
+             UPDATE assets SET thumb_source = 'browser' WHERE id = 'seen';",
+        )
+        .unwrap();
+        assert_eq!(stale(&c, 512, 88).unwrap().len(), 1, "the pose, drawn the old way");
+        for id in ["pose", "bare", "seen"] {
+            keep(&c, id).unwrap();
+        }
+        assert!(stale(&c, 512, 88).unwrap().is_empty(), "not looked for again when the server next starts");
+        assert_eq!(mark(&c, "pose"), (drawn("model"), Some(512), Some(88)));
+        assert_eq!(mark(&c, "bare"), (0, None, None), "no thumbnail, nothing to mark");
+        assert_eq!(mark(&c, "seen"), (1, Some(256), Some(75)), "a browser's stays as it is");
     }
 
     fn stale_one() -> Stale {

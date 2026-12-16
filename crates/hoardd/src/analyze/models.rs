@@ -226,7 +226,10 @@ pub(super) fn analyze_mesh(path: &Path, root: &Path, ext: &str, a: &mut Analysis
     let model = crate::meshes::load_rigged(path, ext, root)?;
     a.meta.extend(model.facts);
     a.rig = model.rig;
-    let Some(mesh) = model.mesh else { return Ok(()) };
+    let Some(mesh) = model.mesh else {
+        a.no_surfaces = true;
+        return Ok(());
+    };
     render_mesh(&mesh, path, ext, a)
 }
 
@@ -238,10 +241,11 @@ pub(super) fn mesh_thumb(path: &Path, root: &Path, ext: &str, a: &mut Analysis) 
         a.meta.entry(k).or_insert(v);
     }
     a.rig = model.rig;
-    match model.mesh {
-        Some(m) => render_mesh(&m, path, ext, a),
-        None => Ok(()),
-    }
+    let Some(mesh) = model.mesh else {
+        a.no_surfaces = true;
+        return Ok(());
+    };
+    render_mesh(&mesh, path, ext, a)
 }
 
 /// A thumbnail of a mesh put together elsewhere, made like any model's; `path` names a scratch file beside which
@@ -471,6 +475,27 @@ mod tests {
         assert_eq!(drawable(&plain).unwrap().path, plain);
     }
     /// A Collada file is read by Hoard itself: counted, drawn for its thumbnail, and offered as a GLB.
+    /// A clip is bones alone: there's nothing to draw a thumbnail from, now or later. A file that can't be read may
+    /// yet be.
+    #[test]
+    fn a_file_of_bones_alone_is_told_apart_from_one_that_cant_be_read() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("wave.bvh");
+        std::fs::write(
+            &path,
+            "HIERARCHY\nROOT Hips\n{\n OFFSET 0 0 0\n CHANNELS 3 Xposition Yposition Zposition\n End Site\n {\n  OFFSET 0 1 0\n }\n}\n\
+             MOTION\nFrames: 2\nFrame Time: 0.033\n0 0 0\n0 1 0\n",
+        )
+        .unwrap();
+        let mut a = Analysis::default();
+        analyze_mesh(&path, dir.path(), "bvh", &mut a).unwrap();
+        assert!(a.no_surfaces && a.thumb.is_none());
+        std::fs::write(&path, "not a clip").unwrap();
+        let mut a = Analysis::default();
+        assert!(analyze_mesh(&path, dir.path(), "bvh", &mut a).is_err());
+        assert!(!a.no_surfaces);
+    }
+
     #[test]
     fn collada_is_counted_and_drawn() {
         let dae = r##"<?xml version="1.0" encoding="utf-8"?>

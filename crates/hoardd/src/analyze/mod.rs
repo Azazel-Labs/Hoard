@@ -316,6 +316,8 @@ pub(crate) struct Analysis {
     pub(crate) lite: Option<Vec<u8>>,
     /// A model's skeleton and clips, kept in `rigs`.
     pub(crate) rig: Option<crate::animations::Rig>,
+    /// A model file read whole that has no surfaces (only a pose or a clip), so no thumbnail can be drawn from it.
+    pub(crate) no_surfaces: bool,
 }
 
 /// Decide the kind from extension first, then magic bytes for unknown extensions.

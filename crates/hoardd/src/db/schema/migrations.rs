@@ -1850,7 +1850,7 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
         " WHERE id = new.id OR id IN (SELECT to_id FROM asset_links WHERE from_id = new.id AND rel = 'texture');
          END;"
     ),
-    // 151: a map was shrunk weighted by its alpha whatever the alpha was for, so where it was wholly clear its color came
+    // 149: a map was shrunk weighted by its alpha whatever the alpha was for, so where it was wholly clear its color came
     // out black: a metal map's or a color map's smoothness kept in its alpha, 0 where it's rough, made the metal and the
     // color there black (`materials::shrink`). See-through pictures' thumbnails are drawn again (`crate::see_through`),
     // and models dressed in a map with see-through pixels are dressed again. And models tagged `material:unknown` by a

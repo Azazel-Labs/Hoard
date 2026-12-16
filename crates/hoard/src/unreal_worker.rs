@@ -502,24 +502,40 @@ fn cache_dir(root: &Path) -> PathBuf {
 
 /// Empty the cache if it holds more than `max`: what packs already exported left there is never used again.
 fn trim_cache(root: &Path, max: u64) {
-    fn size(dir: &Path) -> u64 {
-        std::fs::read_dir(dir).map_or(0, |entries| {
-            entries
-                .flatten()
-                .map(|e| match e.metadata() {
-                    Ok(m) if m.is_dir() => size(&e.path()),
-                    Ok(m) => m.len(),
-                    Err(_) => 0,
-                })
-                .sum()
-        })
-    }
     let cache = cache_dir(root);
-    if size(&cache) > max
+    if dir_size(&cache) > max
         && let Err(error) = std::fs::remove_dir_all(&cache)
     {
         eprintln!("couldn't empty {}: {error}", cache.display());
     }
+}
+
+/// Empty the editor cache packs share in `work_dir` (a managed worker's [`WorkerArgs`] folder), when no editor is
+/// running: while the server waits for room, as nothing else frees what it holds. Returns the bytes freed.
+pub fn empty_cache(work_dir: &Path) -> u64 {
+    let cache = cache_dir(work_dir);
+    let size = dir_size(&cache);
+    match std::fs::remove_dir_all(&cache) {
+        Ok(()) => size,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => 0,
+        Err(error) => {
+            eprintln!("couldn't empty {}: {error}", cache.display());
+            0
+        }
+    }
+}
+
+fn dir_size(dir: &Path) -> u64 {
+    std::fs::read_dir(dir).map_or(0, |entries| {
+        entries
+            .flatten()
+            .map(|e| match e.metadata() {
+                Ok(m) if m.is_dir() => dir_size(&e.path()),
+                Ok(m) => m.len(),
+                Err(_) => 0,
+            })
+            .sum()
+    })
 }
 
 /// Keep what the editor would keep between runs out of its own folders: its derived data cache goes to `cache`
@@ -874,6 +890,17 @@ mod tests {
         assert!(file.is_file());
         trim_cache(root.path(), 99);
         assert!(!cache_dir(root.path()).exists());
+    }
+
+    #[test]
+    fn a_waiting_server_can_empty_the_editor_cache() {
+        let root = tempfile::tempdir().unwrap();
+        let file = cache_dir(root.path()).join("0/1/x.udd");
+        std::fs::create_dir_all(file.parent().unwrap()).unwrap();
+        std::fs::write(&file, [0u8; 100]).unwrap();
+        assert_eq!(empty_cache(root.path()), 100);
+        assert!(!cache_dir(root.path()).exists());
+        assert_eq!(empty_cache(root.path()), 0, "nothing left to free");
     }
 
     #[test]

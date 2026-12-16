@@ -11,6 +11,12 @@ fn guesses_come_from_the_models_part_of_the_pack() {
     assert!(guessable("Kit/Meshes/SM_Barrel.fbx", "Kit/Textures/T_Barrel_D.png"));
     assert!(!guessable("Kit/Meshes/SM_Barrel.fbx", "Kit/Textures/T_Barrels_D.png"));
     assert!(!guessable("Kit/Meshes/SK_boy_animalears_01.fbx", "Kit/Textures/T_animalears_01.png"));
+    // Two that only share what follows their prefixes aren't one another's, unless the texture's says it's a texture.
+    assert!(!guessable("Kit/Models/Orc_Sword.fbx", "Kit/Textures/Elf_Sword.png"));
+    assert!(!guessable("Kit/Models/Man_Hair.fbx", "Kit/Textures/Fem_Hair_D.png"));
+    // A texture named after the model as it is goes before one named so only without a prefix.
+    assert_eq!(guess_rank("Kit/Models/rock.fbx", "Kit/Textures/rock.png"), Some(0));
+    assert_eq!(guess_rank("Kit/Models/rock.fbx", "Kit/Textures/big_rock.png"), Some(1));
     assert!(!guessable("Kit/Models/Barrel.fbx", "Kit/Textures/Barrels.png"));
     assert!(!guessable("Archive/Space Kit/Models/stairs.fbx", "2D assets/Isometric Town/PNG/stairs_stone_01_0.png"));
     assert!(!guessable("Archive/Space Kit/Models/stairs.fbx", "Archive/Space Kit Extra/stairs.png"));

@@ -1398,3 +1398,37 @@ fn unreal_models_look_for_their_materials() {
         .unwrap();
     assert_eq!(jobs, ["materials p1", "retag p2"]);
 }
+
+/// Models whose thumbnail came out all black are drawn again, in case their color is in their glow; those with any color
+/// in it, in a pack's materials or drawn from a `.blend` aren't.
+#[test]
+fn black_models_are_drawn_again() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut conn = baseline_db(dir.path());
+    let step = MIGRATIONS.iter().position(|m| m.contains("'[0-4]?0000??'")).unwrap();
+    migrate(&mut conn, &dir.path().join("backups"), &MIGRATIONS[..step]).unwrap();
+    conn.execute_batch(
+        r#"INSERT INTO blobs (hash, size, created_at) VALUES ('h', 1, 'x'), ('black', 1, 'x'), ('dark', 1, 'x'), ('red', 1, 'x');
+         INSERT INTO looks (thumb_hash, version, palette, descriptor, phash) VALUES
+           ('black', 1, x'000000ff', x'00', 0), ('dark', 1, x'2f0000cc42000033', x'00', 0),
+           ('red', 1, x'2f0000cc42300033', x'00', 0);
+         INSERT INTO assets (id, pack_id, blob_hash, path, name, ext, kind, meta, thumb_hash, created_at, updated_at) VALUES
+           ('bunny', 'p1', 'h', 'bunny.usdz', 'bunny', 'usdz', 'model', '{}', 'black', 'x', 'x'),
+           ('grass', 'p1', 'h', 'grass.fbx', 'grass', 'fbx', 'model', '{}', 'dark', 'x', 'x'),
+           ('shoe', 'p1', 'h', 'shoe.glb', 'shoe', 'glb', 'model', '{}', 'red', 'x', 'x'),
+           ('tire', 'p1', 'h', 'tire.fbx', 'tire', 'fbx', 'model', '{"thumb_dressed":"m"}', 'black', 'x', 'x'),
+           ('scene', 'p1', 'h', 'scene.blend', 'scene', 'blend', 'model', '{}', 'black', 'x', 'x'),
+           ('night', 'p1', 'h', 'night.png', 'night', 'png', 'texture', '{}', 'black', 'x', 'x');
+         UPDATE assets SET thumb_drawn = 2;"#,
+    )
+    .unwrap();
+    migrate(&mut conn, &dir.path().join("backups"), &MIGRATIONS[..=step]).unwrap();
+    let again: Vec<String> = conn
+        .prepare("SELECT id FROM assets WHERE thumb_drawn = 0 AND thumb_hash IS NOT NULL ORDER BY id")
+        .unwrap()
+        .query_map([], |r| r.get(0))
+        .unwrap()
+        .collect::<rusqlite::Result<_>>()
+        .unwrap();
+    assert_eq!(again, ["bunny", "grass"]);
+}

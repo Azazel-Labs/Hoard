@@ -1999,4 +1999,12 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
                      AND a.ext IN ('usd', 'usda', 'usdc', 'usdz')
                      AND json_extract(a.meta, '$.analysis_error') LIKE '%opening the USD stage%')
          AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.pack_id = p.id AND j.status IN ('queued', 'running'));",
+    // 158: a model whose color is all in its glow (an unlit look, as converters to USD write one) is drawn glowing, where
+    // it came out solid black (`bake::glow_alone`). Nothing kept says which are: those not wearing a pack's materials
+    // whose thumbnail is all black and dark gray (its palette, see `looks::encode_palette`) are drawn again.
+    "UPDATE assets SET thumb_drawn = 0
+      WHERE kind = 'model' AND ext <> 'blend' AND thumb_source IS NULL AND archived_at IS NULL
+        AND json_type(meta, '$.thumb_dressed') IS NULL
+        AND thumb_hash IN (SELECT thumb_hash FROM looks
+                            WHERE hex(palette) GLOB '[0-4]?0000??' OR hex(palette) GLOB '[0-4]?0000??[0-4]?0000??');",
 ];

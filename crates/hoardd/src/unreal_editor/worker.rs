@@ -96,6 +96,16 @@ async fn work(state: &crate::AppState, tool: Tool, generation: u64) -> Result<()
                 // Its throwaway project is gone: the room it took counts again at once.
                 crate::room::measure_soon();
             }
+            // Waiting for room, with no editor running: the shader cache packs share counts against the limit, and
+            // nothing else empties it, so it would keep the server waiting until it stopped.
+            if crate::pause::is_paused() {
+                let work = scratch.path().to_owned();
+                let freed = tokio::task::spawn_blocking(move || hoard::unreal_worker::empty_cache(&work)).await?;
+                if freed > 0 {
+                    tracing::info!(freed = %crate::maintenance::human_bytes(freed), "emptied Unreal Editor's shader cache to make room");
+                    crate::room::measure_soon();
+                }
+            }
             tokio::time::sleep(Duration::from_secs(60)).await;
         }
         Ok::<(), anyhow::Error>(())

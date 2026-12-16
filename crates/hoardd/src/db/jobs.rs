@@ -157,6 +157,9 @@ pub(crate) fn claim_job_limited(
 /// while the same one runs: each works through everything left, so two at once did the same work twice, and one was
 /// queued behind each new pack's thumbnails until three ran at once. The one running looks again for what's left
 /// before it ends, and the one waiting finds what came after.
+///
+/// A pack's materials wait until its see-through pictures are drawn again (see [`crate::see_through`]): spheres and
+/// models are drawn in those thumbnails, and going first, as they're the more urgent, they wore the old ones.
 static CLAIM: std::sync::LazyLock<String> = std::sync::LazyLock::new(|| {
     let background = crate::jobs::BACKGROUND.iter().map(|k| format!("'{k}'")).collect::<Vec<_>>().join(", ");
     format!(
@@ -166,6 +169,9 @@ static CLAIM: std::sync::LazyLock<String> = std::sync::LazyLock::new(|| {
                                 AND EXISTS (SELECT 1 FROM jobs r WHERE r.pack_id = q.pack_id AND r.status = 'running'))
                        AND NOT (q.kind = '{retag}' AND EXISTS (SELECT 1 FROM jobs r WHERE r.pack_id = q.pack_id
                                                                  AND r.kind = '{retag}' AND r.status = 'running'))
+                       AND NOT (q.kind = '{materials}' AND EXISTS (SELECT 1 FROM jobs r WHERE r.pack_id = q.pack_id
+                                                                     AND r.kind = '{see_through}'
+                                                                     AND r.status IN ('queued', 'running')))
                        AND NOT EXISTS (SELECT 1 FROM jobs replacement WHERE replacement.pack_id=q.pack_id AND replacement.id != q.id AND replacement.status IN ('queued','running') AND json_type(replacement.payload,'$.store_replace') IS NOT NULL AND q.kind != ?2)
                        AND NOT (q.pack_id IS NULL AND q.kind IN ({background})
                                 AND EXISTS (SELECT 1 FROM jobs r WHERE r.kind = q.kind AND r.pack_id IS NULL
@@ -176,7 +182,9 @@ static CLAIM: std::sync::LazyLock<String> = std::sync::LazyLock::new(|| {
                       ORDER BY {}, q.id LIMIT 1)
          RETURNING id, kind, pack_id, payload, attempts",
         rank_sql("q.kind"),
-        retag = crate::jobs::RETAG
+        retag = crate::jobs::RETAG,
+        materials = crate::jobs::MATERIALS,
+        see_through = crate::see_through::JOB
     )
 });
 
@@ -268,6 +276,23 @@ mod tests {
         assert!(claim_job(&conn, 1).unwrap().is_none());
         finish_job(&conn, some, None, None).unwrap();
         assert_eq!(claim_job(&conn, 1).unwrap().unwrap().id, second);
+    }
+
+    /// Models and spheres wear their maps' thumbnails, so those are drawn again first, though it's background work.
+    #[test]
+    fn a_packs_materials_wait_for_its_see_through_pictures() {
+        let conn = crate::db::test_library();
+        let add = |kind, pack| enqueue(&conn, kind, Some(pack), &serde_json::json!({})).unwrap();
+        let next = || claim_job(&conn, 1).unwrap().map(|j| j.id);
+        let pictures = add(crate::see_through::JOB, "p");
+        let models = add(crate::jobs::MATERIALS, "p");
+        let other = add(crate::jobs::MATERIALS, "q");
+        assert_eq!(next(), Some(other), "another pack's don't wait");
+        assert_eq!(next(), Some(pictures));
+        assert_eq!(next(), None, "still being drawn");
+        // Given up on, they're no longer waited for.
+        finish_job(&conn, pictures, Some("no"), None).unwrap();
+        assert_eq!(next(), Some(models));
     }
 
     #[test]

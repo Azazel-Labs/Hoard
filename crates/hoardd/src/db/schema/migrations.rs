@@ -1961,4 +1961,25 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
                      AND json_extract(a.meta, '$.redress') = 1)
         AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'materials' AND j.pack_id = p.id
                           AND j.status IN ('queued', 'running'));",
+    // 156: 149 drew models and materials again before the see-through maps they wear, whose thumbnails were still the old
+    // ones, black where clear (an oil bottle came out black). A pack's materials now wait for its pictures
+    // (`db::jobs::CLAIM`): those wearing such a map are drawn once more.
+    "UPDATE assets SET meta = json_remove(meta, '$.thumb_dressed')
+      WHERE kind = 'model' AND json_type(meta, '$.thumb_dressed') IS NOT NULL
+        AND (EXISTS (SELECT 1 FROM json_each(assets.meta, '$.material_slots') s
+                       JOIN material_maps m ON m.material_id = s.value JOIN assets t ON t.id = m.texture_id
+                      WHERE json_extract(t.meta, '$.alpha') = 1)
+             OR EXISTS (SELECT 1 FROM asset_links l JOIN material_maps m ON m.material_id = l.to_id
+                          JOIN assets t ON t.id = m.texture_id
+                         WHERE l.from_id = assets.id AND l.rel = 'material' AND json_extract(t.meta, '$.alpha') = 1)
+             OR EXISTS (SELECT 1 FROM asset_links l JOIN assets t ON t.id = l.to_id AND t.kind = 'texture'
+                         WHERE l.from_id = assets.id AND json_extract(t.meta, '$.alpha') = 1));
+     INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
+       SELECT 'materials', p.id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
+              strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+       FROM packs p WHERE p.status = 'ready' AND p.archived_at IS NULL
+        AND EXISTS (SELECT 1 FROM assets t JOIN material_maps m ON m.texture_id = t.id
+                     WHERE t.pack_id = p.id AND t.kind = 'texture' AND json_extract(t.meta, '$.alpha') = 1)
+        AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'materials' AND j.pack_id = p.id
+                          AND j.status IN ('queued', 'running'));",
 ];

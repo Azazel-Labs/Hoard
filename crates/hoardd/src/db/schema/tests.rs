@@ -1339,6 +1339,34 @@ fn failed_animations_are_tried_again() {
     assert_eq!(waiting, "walk");
 }
 
+/// Every take made before takes copied out only their own clip's bytes is made again, whatever its file's format;
+/// nothing else is touched.
+#[test]
+fn takes_carrying_their_whole_file_are_made_again() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut conn = baseline_db(dir.path());
+    let step = MIGRATIONS
+        .iter()
+        .position(|m| m.contains("'$.take_from', '') WHERE json_extract(meta, '$.take_of') IS NOT NULL"))
+        .unwrap();
+    migrate(&mut conn, &dir.path().join("backups"), &MIGRATIONS[..step]).unwrap();
+    conn.execute_batch(
+        r#"INSERT INTO blobs (hash, size, created_at) VALUES ('h1', 1, 'x'), ('h2', 1, 'x'), ('h3', 1, 'x');
+         INSERT INTO assets (id, pack_id, blob_hash, path, name, ext, kind, meta, created_at, updated_at) VALUES
+           ('hero', 'p1', 'h1', 'hero.glb', 'hero', 'glb', 'model', '{}', 'x', 'x'),
+           ('run', 'p1', 'h2', 'hero@Run.glb', 'Run', 'glb', 'animation',
+              '{"take_of":"hero","take":"Run","take_from":"h1"}', 'x', 'x'),
+           ('jump', 'p1', 'h3', 'jump.glb', 'jump', 'glb', 'animation', '{"secs":1}', 'x', 'x');"#,
+    )
+    .unwrap();
+    migrate(&mut conn, &dir.path().join("backups"), &MIGRATIONS[..=step]).unwrap();
+    let meta =
+        |id: &str| -> String { conn.query_row("SELECT meta FROM assets WHERE id = ?1", [id], |r| r.get(0)).unwrap() };
+    assert_eq!(meta("run"), r#"{"take_of":"hero","take":"Run","take_from":""}"#);
+    assert_eq!(meta("hero"), "{}");
+    assert_eq!(meta("jump"), r#"{"secs":1}"#);
+}
+
 /// Packs with models exported from Unreal look for their materials again, unless about to.
 #[test]
 fn unreal_models_look_for_their_materials() {

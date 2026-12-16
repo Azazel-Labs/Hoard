@@ -543,6 +543,70 @@ pub(crate) fn pack_status(conn: &Connection, pack_id: &str) -> Result<UnrealPack
     Ok(s)
 }
 
+/// Packages of a pack's UEFN copy still said to need Unreal Editor, said of them before the copy was left alone (see
+/// `UefnCopies`), are forgotten, as `convert_pack` forgets them: once a run of the server, before exports start.
+/// Nothing else would: the worker leaves them out, so they waited for ever, and the export started again every minute
+/// for them. They came from before 2.1.11, when a UEFN package and its Unreal Engine twin of the same name were one,
+/// and from schema step 134, which tried failed animations again, UEFN copies' too.
+pub(crate) async fn forget_uefn_copies(state: &AppState) -> Result<usize> {
+    use std::sync::atomic::{AtomicBool, Ordering};
+    static DONE: AtomicBool = AtomicBool::new(false);
+    if DONE.swap(true, Ordering::SeqCst) {
+        return Ok(0);
+    }
+    let forgot = forget_uefn_copies_now(state).await;
+    // Tried again next time if it failed.
+    if forgot.is_err() {
+        DONE.store(false, Ordering::SeqCst);
+    }
+    forgot
+}
+
+async fn forget_uefn_copies_now(state: &AppState) -> Result<usize> {
+    // Read first, without the write lock.
+    let skipped = db::call(&state.pool, |c| uefn_copies_said_of(c)).await?;
+    for share in skipped.chunks(500) {
+        let share = share.to_vec();
+        db::call(&state.pool, move |c| forget_status(c, &share)).await?;
+    }
+    if !skipped.is_empty() {
+        tracing::info!(packages = skipped.len(), "forgot packages of UEFN copies that were waiting for Unreal Editor");
+    }
+    Ok(skipped.len())
+}
+
+/// The packages of UEFN copies something is said of, in packs with a package waiting for Unreal Editor.
+fn uefn_copies_said_of(c: &Connection) -> Result<Vec<String>> {
+    let packs: Vec<String> = c
+        .prepare(
+            "SELECT DISTINCT a.pack_id FROM unreal_status u JOIN assets a ON a.id = u.asset_id
+              WHERE u.status = 'needs_editor'",
+        )?
+        .query_map([], |r| r.get(0))?
+        .collect::<rusqlite::Result<_>>()?;
+    let mut skipped = Vec::new();
+    let mut stmt = c.prepare(
+        "SELECT a.id, a.path, EXISTS (SELECT 1 FROM unreal_status u WHERE u.asset_id = a.id)
+           FROM assets a WHERE a.pack_id = ?1",
+    )?;
+    for pack in &packs {
+        let files: Vec<(String, String, bool)> =
+            stmt.query_map([pack], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)))?.collect::<rusqlite::Result<_>>()?;
+        let uefn = hoard_core::UefnCopies::of(files.iter().map(|(_, path, _)| path.as_str()));
+        skipped.extend(files.into_iter().filter(|(_, path, said)| *said && uefn.skips(path)).map(|(id, ..)| id));
+    }
+    Ok(skipped)
+}
+
+fn forget_status(c: &Connection, ids: &[String]) -> Result<()> {
+    let tx = db::transaction(c, "extract::forget_uefn_copies")?;
+    for id in ids {
+        tx.prepare_cached("DELETE FROM unreal_status WHERE asset_id = ?1")?.execute([id])?;
+    }
+    tx.commit()?;
+    Ok(())
+}
+
 /// Work for `hoard unreal-worker`: packages that need Unreal Editor, in pack order.
 pub(crate) fn pending(conn: &Connection, limit: u32, offset: u32) -> Result<Vec<PendingPackage>> {
     let mut stmt = conn.prepare(
@@ -687,6 +751,51 @@ mod tests {
     use super::*;
 
     type Row = (Option<String>, Option<String>, String, String);
+
+    /// A UEFN copy's packages left waiting for the editor from before it was left alone are forgotten; the Unreal
+    /// Engine ones, and a pack that's only a UEFN copy, keep theirs.
+    #[test]
+    fn uefn_copies_waiting_for_the_editor_are_forgotten() {
+        let c = db::test_library();
+        c.execute_batch(
+            "INSERT INTO packs(id,name,status,source,created_at) VALUES ('p','Kit','ready','test','x'), ('q','Alone','ready','test','x');
+             INSERT INTO blobs(hash,size,created_at) VALUES ('h',1,'x');",
+        )
+        .unwrap();
+        let files = [
+            ("ue", "p", "UE_5.8/Content/Kit/SM_Chair.uasset", Some("needs_editor")),
+            ("proj", "p", "uefn/Kit/Kit.uefnproject", None),
+            ("copy", "p", "uefn/Kit/Content/Kit/SM_Chair.uasset", Some("needs_editor")),
+            ("failed", "p", "uefn/Kit/Content/Kit/A_Walk.uasset", Some("failed")),
+            ("lone-proj", "q", "Kit/Kit.uefnproject", None),
+            ("lone", "q", "Kit/Content/Kit/SM_Chair.uasset", Some("needs_editor")),
+        ];
+        for (id, pack, path, status) in files {
+            c.execute(
+                "INSERT INTO assets(id,pack_id,blob_hash,path,name,ext,kind,created_at,updated_at)
+                 VALUES (?1,?2,'h',?3,?1,'uasset','model','x','x')",
+                params![id, pack, path],
+            )
+            .unwrap();
+            if let Some(status) = status {
+                c.execute("INSERT INTO unreal_status(asset_id,status,updated_at) VALUES (?1,?2,'x')", [id, status])
+                    .unwrap();
+            }
+        }
+        let mut skipped = uefn_copies_said_of(&c).unwrap();
+        skipped.sort();
+        assert_eq!(skipped, ["copy", "failed"]);
+        forget_status(&c, &skipped).unwrap();
+        let left: Vec<String> = c
+            .prepare("SELECT asset_id FROM unreal_status ORDER BY asset_id")
+            .unwrap()
+            .query_map([], |r| r.get(0))
+            .unwrap()
+            .collect::<rusqlite::Result<_>>()
+            .unwrap();
+        assert_eq!(left, ["lone", "ue"]);
+        assert_eq!(uefn_copies_said_of(&c).unwrap(), Vec::<String>::new());
+    }
 
     fn origin_row(c: &Connection) -> Row {
         c.query_row("SELECT blob_hash, orig_hash, converter, path FROM asset_origin WHERE asset_id = 't'", [], |r| {

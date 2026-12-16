@@ -195,6 +195,8 @@ pub(super) async fn unreal_pending(
     Query(p): Query<PendingParams>,
 ) -> ApiResult<Json<Vec<hoard_core::PendingPackage>>> {
     let limit = p.limit.unwrap_or(500).clamp(1, 5000);
+    // A worker run by hand asks here too: it isn't sent what it would leave out and never answer.
+    crate::extract::forget_uefn_copies(&state).await?;
     Ok(Json(db::call(&state.pool, move |c| crate::extract::pending(c, limit, p.offset)).await?))
 }
 

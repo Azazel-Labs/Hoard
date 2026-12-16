@@ -8413,8 +8413,8 @@ translation = """
     }"""
 
 [messages.news-cache-limit-body]
-source = "Hoard's cache, Unreal Editor included, stays under a limit you set in Performance: 100 GB to start with. At the limit, or when the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Unreal conversions also have their own limit there, one at a time to start with."
-translation = "Hoard 캐시는 Unreal Editor를 포함해 성능에서 정하는 한도 아래로 유지됩니다. 처음에는 100 GB입니다. 한도에 이르거나 디스크나 메모리가 부족해지면, Hoard는 팩을 하나씩 실패시키는 대신 새 작업을 시작하지 않고 모두 대기열에 둡니다. Unreal 변환도 그곳에 별도 한도가 있으며, 처음에는 한 번에 하나씩입니다."
+source = "Hoard's cache, Unreal Editor included, stays under a limit you set in Performance: 200 GB to start with. At the limit, or when the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Unreal conversions also have their own limit there, one at a time to start with."
+translation = "Hoard 캐시는 Unreal Editor를 포함해 성능에서 정하는 한도 아래로 유지됩니다. 처음에는 200 GB입니다. 한도에 이르거나 디스크나 메모리가 부족해지면, Hoard는 팩을 하나씩 실패시키는 대신 새 작업을 시작하지 않고 모두 대기열에 둡니다. Unreal 변환도 그곳에 별도 한도가 있으며, 처음에는 한 번에 하나씩입니다."
 
 [messages.news-cache-limit-title]
 source = "A limit on Hoard's cache"

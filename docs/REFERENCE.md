@@ -1194,7 +1194,7 @@ for vector art and video, potions for sprite sheets, books for the rest). Each a
 added since you last looked is loot to collect, and **Collect** pours it in. The hoard is seen through an arcade screen
 (the button in its corner turns that off, for this browser) and can fill the screen. Under it are the library's totals.
 
-**The cache limit.** Settings → Performance → Cache limit (100 GB unless you change it) is the most room Hoard's
+**The cache limit.** Settings → Performance → Cache limit (200 GB unless you change it) is the most room Hoard's
 cache may take: everything it keeps besides the library and the database, which is thumbnails and previews, imports
 being unpacked, conversions' scratch, the Unreal export's throwaway projects, and the programs and models it
 downloads, the Unreal Editor it installed included. It's measured in the background, and the page shows how full it

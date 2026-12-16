@@ -1641,7 +1641,7 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
     "INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
        SELECT 'materials', p.id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
               strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
-       FROM packs p WHERE p.status = 'ready'
+       FROM packs p WHERE p.status = 'ready' AND p.archived_at IS NULL
         AND (EXISTS (SELECT 1 FROM assets a JOIN asset_links l ON l.from_id = a.id AND l.rel = 'material'
                        JOIN asset_origin o ON o.asset_id = l.to_id
                       WHERE a.pack_id = p.id AND a.kind = 'model'
@@ -1670,7 +1670,7 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
     "INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
        SELECT 'materials', p.id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
               strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
-       FROM packs p WHERE p.status = 'ready'
+       FROM packs p WHERE p.status = 'ready' AND p.archived_at IS NULL
         AND EXISTS (SELECT 1 FROM assets a WHERE a.pack_id = p.id AND a.ext = 'prefab')
         AND EXISTS (SELECT 1 FROM assets a WHERE a.pack_id = p.id AND a.ext = 'mat')
         AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'materials' AND j.pack_id = p.id
@@ -1684,7 +1684,7 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
     "INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
        SELECT 'materials', p.id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
               strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
-       FROM packs p WHERE p.status = 'ready'
+       FROM packs p WHERE p.status = 'ready' AND p.archived_at IS NULL
         AND EXISTS (SELECT 1 FROM assets a WHERE a.pack_id = p.id AND a.kind = 'model'
                       AND a.thumb_source = 'browser-partial'
                       AND EXISTS (SELECT 1 FROM asset_links l WHERE l.from_id = a.id AND l.rel IN ('material', 'texture')))
@@ -1700,7 +1700,7 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
      INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
        SELECT 'materials', p.id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
               strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
-       FROM packs p WHERE p.status = 'ready'
+       FROM packs p WHERE p.status = 'ready' AND p.archived_at IS NULL
         AND EXISTS (SELECT 1 FROM assets a WHERE a.pack_id = p.id AND a.kind = 'model'
                       AND json_type(a.meta, '$.material_slots') IS NOT NULL AND json_type(a.meta, '$.slot_looks') IS NULL
                       AND json_type(a.meta, '$.thumb_dressed') IS NULL AND a.thumb_hash IS NOT NULL)
@@ -1722,7 +1722,7 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
      INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
        SELECT 'materials', p.id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
               strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
-       FROM packs p WHERE p.status = 'ready'
+       FROM packs p WHERE p.status = 'ready' AND p.archived_at IS NULL
         AND EXISTS (SELECT 1 FROM assets a WHERE a.pack_id = p.id AND a.ext = 'mat')
         AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'materials' AND j.pack_id = p.id
                           AND j.status IN ('queued', 'running'));",
@@ -1740,7 +1740,7 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
      INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
        SELECT 'materials', p.id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
               strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
-       FROM packs p WHERE p.status = 'ready'
+       FROM packs p WHERE p.status = 'ready' AND p.archived_at IS NULL
         AND (EXISTS (SELECT 1 FROM assets a WHERE a.pack_id = p.id AND a.ext = 'mat')
              OR EXISTS (SELECT 1 FROM assets a, json_each(a.meta, '$.material_slots') s
                          WHERE a.pack_id = p.id AND a.kind = 'model'
@@ -1754,7 +1754,7 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
     "INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
        SELECT 'redraw_see_through', p.id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
               strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
-       FROM packs p WHERE p.status = 'ready'
+       FROM packs p WHERE p.status = 'ready' AND p.archived_at IS NULL
         AND EXISTS (SELECT 1 FROM assets a WHERE a.pack_id = p.id AND a.kind = 'texture'
                       AND json_extract(a.meta, '$.alpha') = 1 AND a.thumb_source IS NULL);",
     // 145: a Unity material none of whose textures is named as its color is read by its Shader Graph's wiring
@@ -1769,7 +1769,7 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
      INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
        SELECT 'materials', p.id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
               strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
-       FROM packs p WHERE p.status = 'ready'
+       FROM packs p WHERE p.status = 'ready' AND p.archived_at IS NULL
         AND EXISTS (SELECT 1 FROM assets a WHERE a.pack_id = p.id AND a.ext = 'shadergraph')
         AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'materials' AND j.pack_id = p.id
                           AND j.status IN ('queued', 'running'));",
@@ -1786,7 +1786,7 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
      INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
        SELECT 'materials', p.id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
               strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
-       FROM packs p WHERE p.status = 'ready' AND p.id IN (SELECT pack_id FROM mixed_unreal)
+       FROM packs p WHERE p.status = 'ready' AND p.archived_at IS NULL AND p.id IN (SELECT pack_id FROM mixed_unreal)
         AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'materials' AND j.pack_id = p.id
                           AND j.status IN ('queued', 'running'));
      DROP TABLE mixed_unreal;",
@@ -1796,7 +1796,7 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
     "INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
        SELECT 'materials', p.id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
               strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
-       FROM packs p WHERE p.status = 'ready'
+       FROM packs p WHERE p.status = 'ready' AND p.archived_at IS NULL
         AND EXISTS (SELECT 1 FROM assets a JOIN derivatives d ON d.asset_id = a.id AND d.kind LIKE 'painted-%'
                      WHERE a.pack_id = p.id)
         AND EXISTS (SELECT 1 FROM asset_origin o JOIN assets a ON a.id = o.asset_id
@@ -1860,7 +1860,7 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
      INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
        SELECT 'redraw_see_through', p.id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
               strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
-       FROM packs p WHERE p.status = 'ready'
+       FROM packs p WHERE p.status = 'ready' AND p.archived_at IS NULL
         AND EXISTS (SELECT 1 FROM assets a WHERE a.pack_id = p.id AND a.kind = 'texture'
                       AND json_extract(a.meta, '$.alpha') = 1 AND a.thumb_source IS NULL)
         AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'redraw_see_through' AND j.pack_id = p.id
@@ -1873,7 +1873,7 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
      INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
        SELECT 'materials', p.id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
               strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
-       FROM packs p WHERE p.status = 'ready'
+       FROM packs p WHERE p.status = 'ready' AND p.archived_at IS NULL
         AND EXISTS (SELECT 1 FROM assets a WHERE a.pack_id = p.id AND a.kind = 'model'
                       AND json_type(a.meta, '$.material_slots') IS NOT NULL
                       AND json_type(a.meta, '$.thumb_dressed') IS NULL AND a.thumb_hash IS NOT NULL)
@@ -1884,9 +1884,14 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
      INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
        SELECT 'materials', p.id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
               strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
-       FROM packs p WHERE p.status = 'ready'
+       FROM packs p WHERE p.status = 'ready' AND p.archived_at IS NULL
         AND EXISTS (SELECT 1 FROM assets a JOIN asset_tags t ON t.asset_id = a.id
                      WHERE a.pack_id = p.id AND t.tag = 'material:unknown')
         AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'materials' AND j.pack_id = p.id
                           AND j.status IN ('queued', 'running'));",
+    // 150: a take copied out every buffer view its clip read whole, and a reader keeping every clip's keys in one view
+    // made each take carry the whole file (a file of 197 takes, 197 copies of it). Takes now copy out only their own
+    // clip's bytes (`meshes::own_bytes`): every take made before is made again when the server next starts (see
+    // `takes::backfill`), and the copies it no longer needs are let go.
+    "UPDATE assets SET meta = json_set(meta, '$.take_from', '') WHERE json_extract(meta, '$.take_of') IS NOT NULL;",
 ];

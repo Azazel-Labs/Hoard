@@ -154,7 +154,7 @@ pub(crate) fn shrunk(img: &DynamicImage, size: u32) -> DynamicImage {
     let k = f64::from(size) / f64::from(w.max(h));
     #[expect(clippy::cast_possible_truncation, clippy::cast_sign_loss, reason = "a side no larger than `size`")]
     let scaled = |v: u32| ((f64::from(v) * k).round() as u32).max(1);
-    DynamicImage::ImageRgba8(crate::materials::shrink(&img.to_rgba8(), scaled(w), scaled(h)))
+    DynamicImage::ImageRgba8(crate::materials::shrink(&img.to_rgba8(), scaled(w), scaled(h), true))
 }
 
 /// Thumbnail and color facts from decoded pixels. `full` = these are the real pixels (not a small proxy such as

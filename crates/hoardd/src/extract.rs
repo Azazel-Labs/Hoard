@@ -75,13 +75,15 @@ enum Target {
     Twin(String),
 }
 
-fn target(conn: &Connection, pack_id: &str, path: &str, ext: &str, hash: &str) -> Result<Target> {
+/// Where this asset's converted file goes. Its own name is free to it: what was converted before is often converted again
+/// to the same type.
+fn target(conn: &Connection, pack_id: &str, asset_id: &str, path: &str, ext: &str, hash: &str) -> Result<Target> {
     let stem = path.rsplit_once('.').map_or(path, |(s, _)| s);
     for candidate in [format!("{stem}.{ext}"), format!("{stem}.unreal.{ext}")] {
         let existing: Option<(String, String)> = conn
             .query_row(
-                "SELECT id, blob_hash FROM assets WHERE pack_id = ?1 AND path = ?2",
-                params![pack_id, candidate],
+                "SELECT id, blob_hash FROM assets WHERE pack_id = ?1 AND path = ?2 AND id != ?3",
+                params![pack_id, candidate, asset_id],
                 |r| Ok((r.get(0)?, r.get(1)?)),
             )
             .optional()?;
@@ -141,6 +143,7 @@ pub(crate) fn replace_asset(
             Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?))
         })
         .optional()?;
+    let again = prior.is_some();
     let (orig_path, orig_ext, orig_kept, orig_hash) = match prior {
         Some((p, e, kept, hash)) => {
             let hash = hash.or_else(|| kept.clone());
@@ -192,7 +195,12 @@ pub(crate) fn replace_asset(
             ],
         )
     };
-    let new_path = match target(tx, &pack_id, &path, new_ext, &new.hash)? {
+    // One named `.unreal` because its name was taken gets it if it's free by now.
+    let named = path
+        .strip_suffix(&format!(".unreal.{ext}"))
+        .filter(|_| again)
+        .map_or_else(|| path.clone(), |stem| format!("{stem}.{ext}"));
+    let new_path = match target(tx, &pack_id, asset_id, &named, new_ext, &new.hash)? {
         Target::Path(p) => p,
         Target::Twin(twin) => {
             // The twin stands in for the package from now on, unless it already has an origin of its own.
@@ -802,6 +810,33 @@ mod tests {
             Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?))
         })
         .unwrap()
+    }
+
+    /// A file converted again to the same type keeps its name, and one the same as before isn't its own copy.
+    #[test]
+    fn a_file_converted_again_keeps_its_name() {
+        let conn = db::test_library();
+        conn.execute_batch(
+            "INSERT INTO packs (id, name, status, created_at) VALUES ('p', 'Rooms', 'ready', 'x');
+             INSERT INTO blobs (hash, size, created_at) VALUES ('pkg', 1, 'x');
+             INSERT INTO assets (id, pack_id, blob_hash, path, name, ext, kind, meta, created_at, updated_at) VALUES
+               ('t', 'p', 'pkg', 'WAVS/SW_Room.uasset', 'SW_Room', 'uasset', 'audio', '{}', 'x', 'x');",
+        )
+        .unwrap();
+        let origin = Origin { method: "editor", ..Origin::default() };
+        let put = |hash: &str| {
+            let tx = db::transaction(&conn, "extract::a_file_converted_again_keeps_its_name").unwrap();
+            let blob = StoredBlob { hash: hash.into(), size: 2 };
+            assert!(replace_asset(&tx, "t", &blob, "wav", &origin, true).unwrap());
+            tx.commit().unwrap();
+            conn.query_row("SELECT path || ' ' || blob_hash FROM assets", [], |r| r.get::<_, String>(0)).unwrap()
+        };
+        assert_eq!(put("noise"), "WAVS/SW_Room.wav noise");
+        assert_eq!(put("sound"), "WAVS/SW_Room.wav sound");
+        assert_eq!(put("sound"), "WAVS/SW_Room.wav sound");
+        // One that was given another name gets its own back once that's free.
+        conn.execute("UPDATE assets SET path = 'WAVS/SW_Room.unreal.wav'", []).unwrap();
+        assert_eq!(put("sound"), "WAVS/SW_Room.wav sound");
     }
 
     /// What a converted file came from, and what made it, outlive the original and a second conversion.

@@ -67,3 +67,14 @@ Spine skeletons exported as JSON play on their atlas in Hoard's own player. Stil
 
 - **Spine binary skeletons** (`.skel`): the same rig in Spine's binary export, read into the same player.
 
+## Unreal montages, poses and blend spaces
+
+Hoard plays Unreal's animation sequences, but skips the assets built on top of them. To consider: whether these are
+worth showing or playing, and how. Sorted by how common they are in a library, most first:
+
+- **Montages**: pieces of sequences put in order, with named sections. They hold no movement of their own, so one
+  would play the sequences it names.
+- **Poses** (pose assets and Control Rig poses): still poses saved by name, often several in a pose asset. Each could
+  be drawn as a picture on its character.
+- **Blend spaces** (and aim offsets, which work the same way): a grid of sequences or poses mixed by values such as
+  speed and direction. One could play with a slider for each value.

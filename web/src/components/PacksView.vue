@@ -11,6 +11,7 @@ import { may, mayEdit } from '../auth'
 import { canDrawThumbs, cancelThumbRun, makePackThumbs, thumbRun } from '../browserThumbs'
 import { t } from '../i18n'
 import { lazy } from '../lazy'
+import { prefs } from '../prefs'
 import ShowcaseCover from './ShowcaseCover.vue'
 import PackPanel from './PackPanel.vue'
 // Only an editor opening a pack's store details needs the form.
@@ -384,8 +385,14 @@ function licenseText(p: Pack): string {
     </p>
 
     <section v-if="visibleCollections.length" class="colsec" :aria-label="t('packs-collections')">
-      <h2>{{ t('packs-collections') }}</h2>
-      <ul class="cards cols">
+      <h2>
+        <button type="button" class="col-head" :aria-expanded="!prefs.collectionsFolded" @click="prefs.collectionsFolded = !prefs.collectionsFolded">
+          <svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><path d="M3 2l4 3-4 3" fill="none" stroke="currentColor" stroke-width="1.5" /></svg>
+          {{ t('packs-collections') }}
+          <span v-if="prefs.collectionsFolded" class="n mono">{{ visibleCollections.length }}</span>
+        </button>
+      </h2>
+      <ul v-if="!prefs.collectionsFolded" class="cards cols">
         <li v-for="c in visibleCollections" :key="c.id" class="card">
           <button type="button" class="cover checker" :aria-label="t('packs-browse-named', { name: c.name })" tabindex="-1" @click="$emit('browseCollection', c)">
             <img
@@ -738,6 +745,14 @@ ul { list-style: none; margin: 0; padding: 0; }
 
 .colsec h2 { margin: 0.25rem 0 0.75rem; font-size: var(--step-0); font-weight: 650; color: var(--muted); }
 .colsec h2 + .cols { margin-bottom: 2rem; }
+.col-head {
+  display: inline-flex; align-items: center; gap: 0.4rem; padding: 0; border: 0; background: none; cursor: pointer;
+  font: inherit; color: inherit; text-align: left;
+}
+.col-head:hover { color: var(--text); }
+.col-head svg { transition: rotate 0.12s; }
+.col-head[aria-expanded='true'] svg { rotate: 90deg; }
+.col-head .n { font-size: var(--step--1); font-weight: 400; }
 .cols { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
 .actions { display: flex; flex-wrap: wrap; gap: 0.3rem; }
 .rename { display: flex; flex-wrap: wrap; gap: 0.4rem; }

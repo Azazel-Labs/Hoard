@@ -78,3 +78,15 @@ worth showing or playing, and how. Sorted by how common they are in a library, m
   be drawn as a picture on its character.
 - **Blend spaces** (and aim offsets, which work the same way): a grid of sequences or poses mixed by values such as
   speed and direction. One could play with a slider for each value.
+
+## Unreal levels
+
+Hoard keeps Unreal levels (`.umap`) as they are: it says what they are, with no picture and nothing to convert them to.
+To consider: whether they're worth supporting, and how far.
+
+- **A picture** of the level, for its thumbnail.
+- **What it places**: the meshes from the pack it puts down, and where, to view in 3D or to find the levels a mesh is
+  used in. Levels made with World Partition keep each placed actor in a file of its own (`__ExternalActors__`), so
+  reading the `.umap` alone isn't enough for those.
+- **Exporting one** as a GLB of its placed meshes. Landscapes, lights, fog and Blueprints have no plain equivalent, so
+  it would be a partial copy.

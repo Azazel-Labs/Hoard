@@ -2015,4 +2015,21 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
        WHERE status = 'failed' AND class = 'AnimSequence'
          AND EXISTS (SELECT 1 FROM assets a WHERE a.id = unreal_status.asset_id
                       AND COALESCE(json_extract(a.meta, '$.ue_tags.Skeleton'), 'None') <> 'None');",
+    // 160: big Unreal materials are followed further, what's on by default first, and one that still can't be followed
+    // wears the set it samples as much of as any other but sets more of itself: the Retro Eighties props were drawn in a
+    // checker, their material's dust effect, which is off, having used up all that was followed. The biggest are read
+    // again from the packages still kept, and packs with a model whose material wasn't worked out are gone through again.
+    "UPDATE asset_origin SET material = NULL
+       WHERE class = 'Material' AND length(material) > 30000
+         AND EXISTS (SELECT 1 FROM blobs b WHERE b.hash = asset_origin.blob_hash);
+     INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
+       SELECT 'materials', p.id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
+              strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+       FROM packs p WHERE p.status = 'ready' AND p.archived_at IS NULL
+         AND (EXISTS (SELECT 1 FROM assets a WHERE a.pack_id = p.id AND a.kind = 'model'
+                       AND json_type(a.meta, '$.unknown_slots') IS NOT NULL)
+              OR EXISTS (SELECT 1 FROM assets a JOIN asset_origin o ON o.asset_id = a.id WHERE a.pack_id = p.id
+                          AND o.class = 'Material' AND o.material IS NULL))
+         AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind IN ('materials', 'retag') AND j.pack_id = p.id
+                           AND j.status = 'queued');",
 ];

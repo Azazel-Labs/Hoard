@@ -828,8 +828,9 @@ fn color_of(f: &Found) -> Option<usize> {
 }
 
 /// What each material draws with (see [`Wear`]): the set whose color map its Base Color comes to. Where that's made in a
-/// way that isn't followed, it's the set with a color map it samples, and of several the one it samples the most maps of; a
-/// material mixing sets evenly has none.
+/// way that isn't followed, it's the set with a color map it samples, and of several the one it samples the most maps of, or
+/// as many but more it sets itself: an instance also samples its parent's placeholders. A material mixing sets evenly has
+/// none.
 fn wears(
     materials: &[Material],
     textures: &[Texture],
@@ -853,8 +854,14 @@ fn wears(
             continue;
         } else {
             let sampled: HashSet<usize> = d.textures.values().filter_map(|t| find(t)).collect();
-            let uses = |f: &Found| f.maps.iter().filter(|(t, ..)| sampled.contains(t)).count();
-            let mut fits: Vec<(usize, usize)> = sampled.iter().filter_map(|t| Some((uses(sets.get(t)?), *t))).collect();
+            let own = m.json["textures"].as_object().into_iter().flatten();
+            let own: HashSet<usize> = own.filter_map(|(_, t)| find(t.as_str()?)).collect();
+            let uses = |f: &Found| {
+                let of = |by: &HashSet<usize>| f.maps.iter().filter(|(t, ..)| by.contains(t)).count();
+                (of(&sampled), of(&own))
+            };
+            let mut fits: Vec<((usize, usize), usize)> =
+                sampled.iter().filter_map(|t| Some((uses(sets.get(t)?), *t))).collect();
             fits.sort_unstable_by(|a, b| b.cmp(a));
             match fits[..] {
                 [(_, t)] => Some(t),
@@ -1320,6 +1327,14 @@ mod tests {
             // Their wiring isn't known: the set most of whose maps it samples, or none if two tie.
             sampling("M_Bark", &["Fire", "Bark", "Bark_Normal"]),
             sampling("M_Mix", &["Fire", "Sky"]),
+            // It also samples its parent's placeholder, which fits as well as its own.
+            sampling("M_Parent", &["Fire"]),
+            {
+                let mut m = sampling("MI_Sky", &[]);
+                m.json = json!({ "unreal_class": "MaterialInstanceConstant", "parent": "/Game/Pack/M_Parent.M_Parent",
+                                 "textures": { "Own": "/Game/Pack/Sky.Sky" } });
+                m
+            },
             // Its color map darkened where a mask says: painted, not drawn as the color map's set.
             {
                 let dark = Expr::Vector { name: "Dark".into(), value: [0.1, 0.1, 0.1, 1.0] };
@@ -1360,6 +1375,7 @@ mod tests {
         assert_eq!(of("M_Sky").unwrap().set, found[2].path);
         assert_eq!(of("M_Bark").unwrap().set, "Bark.material");
         assert!(of("M_Mix").is_none());
+        assert_eq!(of("MI_Sky").unwrap().set, found[2].path, "the one it sets itself");
         assert!(of("M_Stone").is_none(), "left to be painted");
     }
 

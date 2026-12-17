@@ -32,8 +32,9 @@ const INPUTS: [&str; 10] = [
     "Normal",
 ];
 /// Nodes followed for one input: a node used twice is followed twice, so a graph could otherwise go on without end. One
-/// material for everything (Synty's `M_GenericBase`) has hundreds, most of them behind switches its instances leave off.
-const MAX_NODES: usize = 1024;
+/// material for everything (Synty's `M_GenericBase`) has hundreds, most of them behind switches its instances leave off,
+/// and the Retro Eighties props' takes 2,632, most for a dust effect. Medieval Docks' never ends: over 100,000.
+const MAX_NODES: usize = 4096;
 /// Nodes behind one another. What's read is kept as JSON, which isn't read back when it's nested over 128 deep, and a node
 /// takes up to three levels of it.
 const MAX_DEPTH: usize = 40;
@@ -426,7 +427,15 @@ impl Graph {
                 let mut side =
                     |k: &str| Box::new(p.get(k).and_then(|l| self.link(l, attribute, left)).unwrap_or(Expr::Other));
                 let on = p.get("DefaultValue").and_then(Value::as_bool).unwrap_or(false);
-                Expr::Switch { name: name(), on, a: side("A"), b: side("B") }
+                // The side in use by default first: an effect that's off can be big enough to use up what's left.
+                let (a, b) = if on {
+                    let a = side("A");
+                    (a, side("B"))
+                } else {
+                    let b = side("B");
+                    (side("A"), b)
+                };
+                Expr::Switch { name: name(), on, a, b }
             }
             "FunctionInput" => {
                 let Some(id) = p.get("Id").and_then(Value::as_str) else { return Expr::Other };
@@ -665,6 +674,26 @@ mod tests {
         assert_eq!(follow(&g, &json!({ "node": ".Odd" })), Some(Expr::Other));
         assert_eq!(follow(&g, &json!({ "node": null })), None, "nothing linked");
         assert_eq!(follow(&g, &json!({ "node": null, "constant": 0.25 })), Some(Expr::Value([0.25; 4])));
+    }
+
+    /// An effect that's off and never ends, beside what's drawn: Medieval Docks', and the Retro Eighties props' dust.
+    #[test]
+    fn what_is_switched_off_leaves_room_for_the_rest() {
+        let switch = |on: bool| {
+            let (a, b) = if on { (".Tex", ".Dust") } else { (".Dust", ".Tex") };
+            json!({ "ParameterName": "Use", "DefaultValue": on, "A": { "node": a }, "B": { "node": b } })
+        };
+        let g = graph(&[
+            ("Off", "StaticSwitchParameter", switch(false)),
+            ("On", "StaticSwitchParameter", switch(true)),
+            ("Dust", "LinearInterpolate", json!({ "A": { "node": ".Dust" }, "B": { "node": ".Dust" } })),
+            ("Tex", "TextureSample", json!({ "Texture": "/Game/T.T" })),
+        ]);
+        let tex = Expr::Texture { name: None, path: "/Game/T.T".into(), tiling: None };
+        let Some(Expr::Switch { b, .. }) = follow(&g, &json!({ "node": ".Off" })) else { panic!() };
+        assert_eq!(*b, tex);
+        let Some(Expr::Switch { a, .. }) = follow(&g, &json!({ "node": ".On" })) else { panic!() };
+        assert_eq!(*a, tex);
     }
 
     /// Water: a texture sliding over the surface, repeated by two parameters, under foam near what it touches.

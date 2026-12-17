@@ -20,9 +20,11 @@ but only Unreal can turn its mesh and animation data back into FBX.
 """
 
 import argparse
+import array
 import json
 import os
 import sys
+import wave
 
 import unreal
 
@@ -70,6 +72,59 @@ def export_one(obj, filename, ext):
     return unreal.Exporter.run_asset_export_task(task) and os.path.isfile(filename)
 
 
+# What Unreal adds to the name of each channel's file when a sound has more than two, in the order it keeps them.
+SPEAKERS = ("_fl", "_fr", "_fc", "_lf", "_sl", "_sr", "_bl", "_br")
+
+
+def join_channels(filename):
+    """Make one sound of the files, one for each channel, that Unreal exports a sound of more than two channels as.
+
+    Returns how many channels it has, or 0 if there are no such files or they don't go together."""
+    stem, ext = os.path.splitext(filename)
+    paths = [p for p in (stem + s + ext for s in SPEAKERS) if os.path.isfile(p)]
+    if len(paths) < 2:
+        return 0
+    parts = []
+    try:
+        for p in paths:
+            parts.append(wave.open(p, "rb"))
+        first = parts[0].getparams()
+        if any(p.getparams()[:4] != first[:4] for p in parts) or first.nchannels != 1 or first.sampwidth != 2:
+            return 0
+        with wave.open(filename, "wb") as out:
+            out.setnchannels(len(parts))
+            out.setsampwidth(first.sampwidth)
+            out.setframerate(first.framerate)
+            out.setnframes(first.nframes)
+            left = first.nframes
+            while left:
+                n = min(left, 1 << 20)
+                block = array.array("h", bytes(n * len(parts) * 2))
+                for i, p in enumerate(parts):
+                    block[i::len(parts)] = array.array("h", p.readframes(n))
+                out.writeframesraw(block.tobytes())
+                left -= n
+    finally:
+        for p in parts:
+            p.close()
+    for p in paths:
+        os.remove(p)
+    return len(paths)
+
+
+def unload(obj):
+    """Let go of an asset once it's exported. Unreal keeps all it loads, and a few long sounds filled the memory."""
+    try:
+        unreal.EditorLoadingAndSavingUtils.unload_packages([obj.get_outermost()])
+    except Exception as e:
+        unreal.log_warning(f"hoard: could not unload an asset: {e}")
+
+
+# Once this many bytes of sounds are exported, the editor starts again with the rest: it grows by more than that, even
+# with each one unloaded.
+SOUNDS_AT_A_TIME = 4 << 30
+
+
 class Report:
     """What became of each package: kept for the report, and written to the journal at once."""
 
@@ -114,7 +169,10 @@ def main(argv):
     unreal.log(f"hoard: {len(assets)} assets under {root}")
     with open(os.path.join(out, "hoard-journal.jsonl"), "w", encoding="utf-8") as journal:
         report = Report(root, journal)
-        export_all(assets, root, out, report)
+        if not export_all(assets, root, out, report):
+            # Without a report, the rest is known to be still to do.
+            report.write("paused", {})
+            return
         seen = {str(data.package_name) for data in assets}
         for package in sorted(set(wanted or ()) - seen):
             report.add("failed", package=package, reason="not found by Unreal Editor")
@@ -148,7 +206,11 @@ def load(data, cls):
 
 
 def export_all(assets, root, out, report):
+    """Export each, and return whether it got to the end rather than stopping for the editor's memory."""
+    sounds = 0
     for data in assets:
+        if sounds >= SOUNDS_AT_A_TIME:
+            return False
         cls = asset_class(data)
         package = str(data.package_name)
         rel = package[len(root):].lstrip("/") if package.startswith(root) else package.lstrip("/")
@@ -161,20 +223,30 @@ def export_all(assets, root, out, report):
         if obj is None:
             report.add("failed", **{"package": package, "class": cls})
             continue
-        done = None
+        done, joined = None, 0
         for ext in types:
             filename = os.path.join(out, rel + "." + ext)
             os.makedirs(os.path.dirname(filename), exist_ok=True)
             try:
-                if export_one(obj, filename, ext):
+                exported = export_one(obj, filename, ext)
+                if not exported and cls == "SoundWave":
+                    joined = join_channels(filename)
+                if exported or joined:
                     done = filename
                     break
             except Exception as e:  # keep going: one broken asset shouldn't stop the batch
                 unreal.log_warning(f"hoard: {package} as .{ext}: {e}")
+        if cls == "SoundWave":
+            unload(obj)
+        del obj
         if done:
-            report.add("exported", **{"package": package, "class": cls, "file": os.path.relpath(done, out)})
+            more = {"joined": joined} if joined else {}
+            if cls == "SoundWave" and os.path.isfile(done):
+                sounds += os.path.getsize(done)
+            report.add("exported", **{"package": package, "class": cls, "file": os.path.relpath(done, out), **more})
         else:
             report.add("failed", **{"package": package, "class": cls})
+    return True
 
 
 if __name__ == "__main__":

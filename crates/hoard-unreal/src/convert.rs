@@ -31,8 +31,9 @@ pub(crate) const fn guid(a: u32, b: u32, c: u32, d: u32) -> [u8; 16] {
 
 /// This converter's revision. Raise it whenever what a conversion writes changes, so the files an older revision
 /// made can be told apart and made again: Hoard keeps it with every converted asset (`asset_origin.converter`).
-/// 1: until red and blue were put right in 8-bit PNG texture sources. 2: from then.
-pub const REVISION: u32 = 2;
+/// 1: until red and blue were put right in 8-bit PNG texture sources. 2: from then. 3: from when a sound is no longer
+/// carved out of Oodle-compressed data, where what looked like a WAV was noise.
+pub const REVISION: u32 = 3;
 
 /// A converted file.
 #[derive(Debug, Clone)]
@@ -119,12 +120,13 @@ fn sound(data: &[u8], pkg: &Package) -> Converted {
             _ => {}
         }
     }
+    // Compressed data starts with some of the sound as it was, so a WAV's header can be there with noise after it.
+    if oodle {
+        bail!(UndecodableError(Undecodable::Oodle));
+    }
     if let Some(src) = carve_source(data, "SoundWave", usize::try_from(pkg.header_size)?) {
         let file = OutFile { ext: src.ext, bytes: src.bytes, how: "WAV source carved from inline bulk data" };
         return Ok((file, vec!["from inline bulk data".into()]));
-    }
-    if oodle {
-        bail!(UndecodableError(Undecodable::Oodle));
     }
     bail!("no WAV data found in this SoundWave")
 }
@@ -740,6 +742,27 @@ mod tests {
         p.trailer = Some(trailer(&[(PAYLOAD_ID, compressed_buffer_lz4(&wav, 16), wav.len() as u64)]));
         let (file, _) = converted(convert_bytes(&p.build()));
         assert_eq!((file.ext, file.bytes), ("wav", wav));
+    }
+
+    /// What Oodle leaves as it was at the start of a sound looks like a whole WAV, and isn't one.
+    #[test]
+    fn a_sound_is_not_carved_out_of_compressed_data() {
+        let mut sound = b"RIFF\x24\0\0\0WAVEfmt ".to_vec();
+        sound.extend_from_slice(&[16, 0, 0, 0, 0xff, 0xff, 1, 0, 0x80, 0xbb, 0, 0, 0, 0x77, 1, 0, 2, 0, 16, 0]);
+        sound.extend_from_slice(b"data\0\0\0\0");
+        sound.resize(4096, 0);
+        let mut buf = compressed_buffer_lz4(&sound, 16);
+        buf[8] = 3; // claim Oodle
+        assert!(carve_source(&buf, "SoundWave", 0).is_some(), "the header is there to be found");
+        let mut p = Synth::new("SoundWave", "S_Rain", 1012);
+        let mut w = p.props();
+        w.float("Duration", 0.0).end();
+        p.export = w.out;
+        p.trailer = Some(trailer(&[(PAYLOAD_ID, buf, sound.len() as u64)]));
+        match convert_bytes(&p.build()) {
+            Outcome::NeedsEditor(why) => assert!(why.contains("Oodle"), "{why}"),
+            other => panic!("{other:?}"),
+        }
     }
 
     #[test]

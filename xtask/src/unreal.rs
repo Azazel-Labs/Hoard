@@ -157,7 +157,7 @@ fn run_all<E: FnMut() -> Result<bool>>(
             remove(&out.join(file))?;
         }
         let mut journal = Journal::new(out.join(JOURNAL));
-        let (mut answered, mut on) = (HashSet::new(), None);
+        let (mut answered, mut on, mut paused) = (HashSet::new(), None, false);
         let mut ended = start(mode, &packages)?;
         loop {
             // Asked first, so that nothing written before it ended is missed.
@@ -167,6 +167,7 @@ fn run_all<E: FnMut() -> Result<bool>>(
                     Entry::Started { package } => Some(package.clone()),
                     _ => None,
                 };
+                paused |= entry == Entry::Paused;
                 answered.extend(report.add(entry));
             }
             if done {
@@ -174,7 +175,11 @@ fn run_all<E: FnMut() -> Result<bool>>(
             }
             std::thread::sleep(Duration::from_millis(500));
         }
-        let end = if out.join(REPORT).is_file() { End::Finished } else { End::Crashed };
+        let end = match (out.join(REPORT).is_file(), paused) {
+            (true, _) => End::Finished,
+            (false, true) => End::Paused,
+            (false, false) => End::Crashed,
+        };
         if end == End::Crashed {
             eprintln!("The editor crashed{}", on.as_ref().map_or_else(String::new, |p| format!(" exporting {p}")));
             if let Some(package) = &on {

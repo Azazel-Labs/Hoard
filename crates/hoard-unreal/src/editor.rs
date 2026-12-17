@@ -63,6 +63,8 @@ pub enum End {
     Finished,
     Crashed,
     TimedOut,
+    /// The script stopped early so that the editor starts again with its memory free.
+    Paused,
 }
 
 /// The exports still to do. Each is tried in at most two modes, so this always comes to an end.
@@ -130,10 +132,27 @@ impl Plan {
 #[derive(Debug, PartialEq, Eq, Deserialize)]
 #[serde(tag = "event", rename_all = "lowercase")]
 pub enum Entry {
-    Started { package: String },
-    Exported { package: String, class: Option<String>, file: String },
-    Failed { package: String, class: Option<String>, reason: Option<String> },
-    Skipped { package: String, class: Option<String> },
+    Started {
+        package: String,
+    },
+    Exported {
+        package: String,
+        class: Option<String>,
+        file: String,
+        /// How many files, one for each channel, Unreal exported this sound as, if the script made one of them.
+        joined: Option<u32>,
+    },
+    Failed {
+        package: String,
+        class: Option<String>,
+        reason: Option<String>,
+    },
+    Skipped {
+        package: String,
+        class: Option<String>,
+    },
+    /// The editor's memory is filling up: the script stops here, with the rest still to do.
+    Paused,
 }
 
 /// What became of one package, as [`REPORT`] lists it.
@@ -161,8 +180,8 @@ impl Report {
     /// Take in a line of the journal. Returns the package it answers for, if it does.
     pub fn add(&mut self, entry: Entry) -> Option<String> {
         let (list, line) = match entry {
-            Entry::Started { .. } => return None,
-            Entry::Exported { package, class, file } => {
+            Entry::Started { .. } | Entry::Paused => return None,
+            Entry::Exported { package, class, file, .. } => {
                 (&mut self.exported, Line { package, class, file: Some(file), reason: None })
             }
             Entry::Failed { package, class, reason } => (&mut self.failed, Line { package, class, file: None, reason }),
@@ -323,6 +342,14 @@ mod tests {
     }
 
     #[test]
+    fn an_editor_started_again_for_its_memory_goes_on_with_the_rest() {
+        let mut plan = Plan::new(PACK);
+        let step = HashSet::from(["step".to_owned()]);
+        assert_eq!(plan.ran(Mode::Plain, End::Paused, &step, None), None);
+        assert_eq!(plan.next().unwrap(), (Mode::Plain, vec!["walk".into(), "jump".into()]));
+    }
+
+    #[test]
     fn running_out_of_time_only_counts_against_a_file_that_had_all_of_it() {
         let mut plan = Plan::new(PACK);
         let step = HashSet::from(["step".to_owned()]);
@@ -345,7 +372,12 @@ mod tests {
             .unwrap();
         assert_eq!(
             journal.news().unwrap(),
-            [Entry::Exported { package: "/Game/A".into(), class: Some("SoundWave".into()), file: "A.wav".into() }]
+            [Entry::Exported {
+                package: "/Game/A".into(),
+                class: Some("SoundWave".into()),
+                file: "A.wav".into(),
+                joined: None
+            }]
         );
         assert_eq!(journal.news().unwrap(), []);
     }

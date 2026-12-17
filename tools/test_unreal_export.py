@@ -1,4 +1,5 @@
 """The worker must report terminal export failures without confusing them with a missing worker/report."""
+import array
 import importlib.util
 import json
 from pathlib import Path
@@ -6,6 +7,7 @@ import sys
 import tempfile
 import types
 import unittest
+import wave
 from unittest.mock import patch
 
 
@@ -91,6 +93,41 @@ class ExportReporting(unittest.TestCase):
             report = json.loads((Path(folder) / 'hoard-export.json').read_text(encoding='utf-8'))
             self.assertEqual([e['package'] for e in report['exported']], ['/Game/Idle'])
             self.assertEqual([e['package'] for e in report['failed']], ['/Game/Lost'])
+
+    def test_a_sound_of_four_channels_is_one_file_and_many_long_ones_start_the_editor_again(self):
+        names = ['/Game/Rain', '/Game/Wind', '/Game/Zoo']
+        unloaded = []
+        def asset(name):
+            obj = types.SimpleNamespace(get_outermost=lambda: name)
+            return types.SimpleNamespace(package_name=name, asset_class='SoundWave', get_asset=lambda: obj)
+        registry = types.SimpleNamespace(search_all_assets=lambda _: None,
+                                         get_assets_by_path=lambda *a, **kw: [asset(n) for n in names])
+        unreal = types.SimpleNamespace(AssetRegistryHelpers=types.SimpleNamespace(get_asset_registry=lambda: registry),
+                                       EditorLoadingAndSavingUtils=types.SimpleNamespace(unload_packages=unloaded.extend),
+                                       log=lambda _: None, log_warning=lambda _: None)
+        with patch.dict(sys.modules, unreal=unreal), tempfile.TemporaryDirectory() as folder:
+            spec = importlib.util.spec_from_file_location('hoard_export_test', Path(__file__).with_name('unreal_export.py'))
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            def export(obj, filename, ext):
+                # As Unreal does: a file for each channel, none by the name asked for.
+                for i, speaker in enumerate(('_fl', '_fr', '_sl', '_sr')):
+                    with wave.open(filename[:-4] + speaker + '.WAV', 'wb') as out:
+                        out.setparams((1, 2, 48000, 0, 'NONE', ''))
+                        out.writeframes(array.array('h', [i * 10 + n for n in range(3)]).tobytes())
+                return False
+            with patch.object(module, 'export_one', export), patch.object(module, 'SOUNDS_AT_A_TIME', 100):
+                module.main(['--out', folder])
+            out = Path(folder)
+            with wave.open(str(out / 'Rain.wav')) as rain:
+                self.assertEqual(rain.getparams()[:4], (4, 2, 48000, 3))
+                self.assertEqual(list(array.array('h', rain.readframes(3))), [0, 10, 20, 30, 1, 11, 21, 31, 2, 12, 22, 32])
+            self.assertEqual(sorted(p.name for p in out.glob('*.[wW][aA][vV]')), ['Rain.wav', 'Wind.wav'])
+            events = [json.loads(line) for line in (out / 'hoard-journal.jsonl').read_text().splitlines()]
+            self.assertEqual([e.get('joined') for e in events if e['event'] == 'exported'], [4, 4])
+            self.assertEqual(events[-1], {'event': 'paused'})
+            self.assertFalse((out / 'hoard-export.json').exists())
+            self.assertEqual(unloaded, names[:2])
 
 
 if __name__ == '__main__':

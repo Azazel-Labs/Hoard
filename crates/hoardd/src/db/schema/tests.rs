@@ -1399,6 +1399,32 @@ fn unreal_models_look_for_their_materials() {
     assert_eq!(jobs, ["materials p1", "retag p2"]);
 }
 
+/// Unreal animations that failed as they loaded are tried again, but not one with no skeleton, nor another kind of asset.
+#[test]
+fn animations_that_failed_to_load_are_tried_again() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut conn = baseline_db(dir.path());
+    let step = MIGRATIONS.iter().position(|m| m.contains("errors as it loads passed over")).unwrap();
+    migrate(&mut conn, &dir.path().join("backups"), &MIGRATIONS[..step]).unwrap();
+    conn.execute_batch(
+        r#"INSERT INTO blobs (hash, size, created_at) VALUES ('h', 1, 'x');
+         INSERT INTO assets (id, pack_id, blob_hash, path, name, ext, kind, meta, created_at, updated_at) VALUES
+           ('idle', 'p1', 'h', 'idle', 'idle', 'uasset', 'animation', '{"ue_tags":{"Skeleton":"Skeleton''/Game/S.S''"}}', 'x', 'x'),
+           ('lost', 'p1', 'h', 'lost', 'lost', 'uasset', 'animation', '{"ue_tags":{"Skeleton":"None"}}', 'x', 'x'),
+           ('bare', 'p1', 'h', 'bare', 'bare', 'uasset', 'animation', '{}', 'x', 'x'),
+           ('mesh', 'p1', 'h', 'mesh', 'mesh', 'uasset', 'model', '{"ue_tags":{"Skeleton":"Skeleton''/Game/S.S''"}}', 'x', 'x');
+         INSERT INTO unreal_status (asset_id, status, class, reason, updated_at) VALUES
+           ('idle', 'failed', 'AnimSequence', 'x', 'x'), ('lost', 'failed', 'AnimSequence', 'x', 'x'),
+           ('bare', 'failed', 'AnimSequence', 'x', 'x'), ('mesh', 'failed', 'SkeletalMesh', 'x', 'x');"#,
+    )
+    .unwrap();
+    migrate(&mut conn, &dir.path().join("backups"), &MIGRATIONS[..=step]).unwrap();
+    let waiting: String = conn
+        .query_row("SELECT group_concat(asset_id) FROM unreal_status WHERE status = 'needs_editor'", [], |r| r.get(0))
+        .unwrap();
+    assert_eq!(waiting, "idle");
+}
+
 /// Models whose thumbnail came out all black are drawn again, in case their color is in their glow; those with any color
 /// in it, in a pack's materials or drawn from a `.blend` aren't.
 #[test]

@@ -126,6 +126,27 @@ def main(argv):
                f"failed {len(lists['failed'])} -> {out}")
 
 
+def load(data, cls):
+    """The asset, or None if it can't be loaded or exported.
+
+    Python raises whatever Unreal logs as an error while loading, though the asset may have loaded: an animation that
+    moves bones its skeleton no longer has loads without them. Asked again, it's there. One without its skeleton also
+    is, but exporting that would bring Unreal down."""
+    try:
+        return data.get_asset()
+    except Exception as e:
+        unreal.log_warning(f"hoard: {data.package_name} loaded with errors: {e}")
+    try:
+        obj = data.get_asset()
+        if obj is not None and cls == "AnimSequence" and obj.get_editor_property("skeleton") is None:
+            unreal.log_warning(f"hoard: {data.package_name} has no skeleton")
+            return None
+        return obj
+    except Exception as e:
+        unreal.log_warning(f"hoard: {data.package_name} could not load: {e}")
+        return None
+
+
 def export_all(assets, root, out, report):
     for data in assets:
         cls = asset_class(data)
@@ -136,10 +157,8 @@ def export_all(assets, root, out, report):
             report.add("skipped", **{"package": package, "class": cls})
             continue
         report.started(package)
-        try:
-            obj = data.get_asset()
-        except Exception as e:
-            unreal.log_warning(f"hoard: {package} could not load: {e}")
+        obj = load(data, cls)
+        if obj is None:
             report.add("failed", **{"package": package, "class": cls})
             continue
         done = None

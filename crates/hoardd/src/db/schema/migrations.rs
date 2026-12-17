@@ -2007,4 +2007,12 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
         AND json_type(meta, '$.thumb_dressed') IS NULL
         AND thumb_hash IN (SELECT thumb_hash FROM looks
                             WHERE hex(palette) GLOB '[0-4]?0000??' OR hex(palette) GLOB '[0-4]?0000??[0-4]?0000??');",
+    // 159: an Unreal animation that moves bones its skeleton no longer has is exported without them, where errors logged
+    // as it loaded made it fail (`tools/unreal_export.py`). Those that failed are tried again, but for any that name no
+    // skeleton, which can't be exported.
+    "UPDATE unreal_status SET status = 'needs_editor', reason = 'tried again, with errors as it loads passed over',
+            updated_at = strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+       WHERE status = 'failed' AND class = 'AnimSequence'
+         AND EXISTS (SELECT 1 FROM assets a WHERE a.id = unreal_status.asset_id
+                      AND COALESCE(json_extract(a.meta, '$.ue_tags.Skeleton'), 'None') <> 'None');",
 ];

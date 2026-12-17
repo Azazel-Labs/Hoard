@@ -68,6 +68,30 @@ class ExportReporting(unittest.TestCase):
             self.assertEqual([e['package'] for e in report['skipped']], ['/Game/Logic'])
             self.assertEqual({e['package'] for e in report['failed']}, {'/Game/Broken', '/Game/Missing'})
 
+    def test_an_animation_loaded_with_errors_is_exported_unless_its_skeleton_is_missing(self):
+        def asset(name, cls, skeleton):
+            loads = []
+            def get_asset():
+                loads.append(name)
+                if len(loads) == 1:
+                    raise RuntimeError('Unable to retrieve bone index for track: teeth')
+                return types.SimpleNamespace(get_editor_property=lambda p: {'skeleton': skeleton}[p])
+            return types.SimpleNamespace(package_name=name, asset_class=cls, get_asset=get_asset)
+
+        assets = [asset('/Game/Idle', 'AnimSequence', 'SKEL_Girl'), asset('/Game/Lost', 'AnimSequence', None)]
+        registry = types.SimpleNamespace(search_all_assets=lambda _: None, get_assets_by_path=lambda *a, **kw: assets)
+        unreal = types.SimpleNamespace(AssetRegistryHelpers=types.SimpleNamespace(get_asset_registry=lambda: registry),
+                                       log=lambda _: None, log_warning=lambda _: None)
+        with patch.dict(sys.modules, unreal=unreal), tempfile.TemporaryDirectory() as folder:
+            spec = importlib.util.spec_from_file_location('hoard_export_test', Path(__file__).with_name('unreal_export.py'))
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            with patch.object(module, 'export_one', lambda obj, filename, ext: True):
+                module.main(['--out', folder])
+            report = json.loads((Path(folder) / 'hoard-export.json').read_text(encoding='utf-8'))
+            self.assertEqual([e['package'] for e in report['exported']], ['/Game/Idle'])
+            self.assertEqual([e['package'] for e in report['failed']], ['/Game/Lost'])
+
 
 if __name__ == '__main__':
     unittest.main()

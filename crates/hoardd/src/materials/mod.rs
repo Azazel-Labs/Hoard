@@ -23,6 +23,9 @@
 //! painted for it (see [`paint`]). A model exported from Unreal wears them, each slot drawn
 //! the way the Unreal material in it draws them.
 //!
+//! A model's material that has no texture and only a gray for a color takes the set named after it, or a lone texture,
+//! which is then made a material too.
+//!
 //! A Wavefront material (`newmtl` in an OBJ's `.mtl`) with a color and no maps (as SketchUp exports them) is one too, a
 //! swatch, worn by the OBJs whose `.mtl` defines it; the same name and color in several `.mtl` files of a folder is
 //! one material. The `.mtl` itself is drawn as its materials side by side.
@@ -50,11 +53,11 @@ use crate::tagger::{self, TagSet};
 use crate::{AppState, db, links};
 use engines::{draw_mtls, mtl_materials, prefer_engines, unity_materials};
 pub(crate) use models::fetch_model;
-pub(crate) use models::{Outfit, outfit};
 use models::{
-    UnrealSlots, dress_models, link_models, link_unreal_slots, mark_owned, read_material_names, recolor_stls,
-    redraw_glass, unreal_slots,
+    Named, UnrealSlots, dress_models, link_models, link_unreal_slots, mark_owned, named_slots, read_bare_slots,
+    read_material_names, recolor_stls, redraw_glass, unreal_slots,
 };
+pub(crate) use models::{Outfit, outfit};
 pub(crate) use names::{ALL_ROLES, Role, parse_map, role_of_property};
 use names::{Candidate, Found, dir_of, find, role_of_word};
 pub(crate) use paint::painted;
@@ -295,7 +298,11 @@ fn find_materials(state: &AppState, rt: &Handle, conn: &mut Connection, pack_id:
     {
         tracing::warn!(pack = pack_id, error = %format!("{e:#}"), "could not read models' material names");
     }
-    let found = prefer_engines(found, unity, mtl_materials(state, rt, conn, pack_id)?);
+    let mut found = prefer_engines(found, unity, mtl_materials(state, rt, conn, pack_id)?);
+    if let Err(e) = read_bare_slots(state, rt, conn, pack_id, &textures) {
+        tracing::warn!(pack = pack_id, error = %format!("{e:#}"), "could not read which of models' materials are bare");
+    }
+    let named = named_slots(conn, pack_id, &textures, &mut found)?;
     if let Err(e) = draw_mtls(state, rt, conn, pack_id, &textures) {
         tracing::warn!(pack = pack_id, error = %format!("{e:#}"), "could not draw MTL files");
     }
@@ -416,7 +423,8 @@ fn find_materials(state: &AppState, rt: &Handle, conn: &mut Connection, pack_id:
             slices.tx()?.execute("DELETE FROM assets WHERE id = ?1", [id])?;
         }
     }
-    tie_up(&mut slices, pack_id, &were_maps, &slotted, &prefabs, &ids, &repainted)?;
+    let named = named.with_ids(&ids);
+    tie_up(&mut slices, pack_id, &were_maps, &slotted, &prefabs, &named, &ids, &repainted)?;
     slices.commit()?;
     links::assign_families(conn, pack_id)?;
     Ok(made.len())
@@ -545,19 +553,21 @@ fn link_source(tx: &Connection, id: &str, f: &Found) -> Result<()> {
 
 /// Once a pack's materials are in: name their maps, put the materials on the models, and group the pack's files.
 /// Each step is its own transaction.
+#[expect(clippy::too_many_arguments, reason = "what each step found, put in together")]
 fn tie_up(
     slices: &mut db::Slices<'_>,
     pack_id: &str,
     were_maps: &[(String, String)],
     slotted: &UnrealSlots,
     prefabs: &prefabs::PrefabWear,
+    named: &Named,
     ids: &HashMap<&str, String>,
     repainted: &HashSet<String>,
 ) -> Result<()> {
     slices.turn()?;
     crate::naming::rename_maps(slices.tx()?, pack_id, were_maps)?;
     slices.turn()?;
-    link_models(slices.tx()?, pack_id, &slotted.worn, prefabs)?;
+    link_models(slices.tx()?, pack_id, &slotted.worn, prefabs, named)?;
     slices.turn()?;
     link_unreal_slots(slices, pack_id, slotted, ids, repainted)?;
     slices.turn()?;

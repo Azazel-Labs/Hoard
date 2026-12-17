@@ -1,6 +1,8 @@
 use super::*;
 use crate::materials::models::linking::{link_unity_slots, object_key};
+use crate::materials::names::{Candidate, find};
 use crate::materials::prefabs::PrefabWear;
+use crate::materials::{Role, Texture};
 
 #[test]
 fn lods_are_one_object() {
@@ -70,7 +72,7 @@ fn unity_materials_go_in_the_slots_they_are_named_for() {
                ALTER TABLE assets ADD COLUMN thumb_hash TEXT;"#,
     )
     .unwrap();
-    let slotted = link_unity_slots(&c, "p", &PrefabWear::default()).unwrap();
+    let slotted = link_unity_slots(&c, "p", &PrefabWear::default(), &Named::default()).unwrap();
     assert_eq!(slotted, HashSet::from(["crate".to_owned(), "barrel".to_owned()]));
     let slots = |id: &str| -> Option<String> {
         c.query_row("SELECT json_extract(meta, '$.material_slots') FROM assets WHERE id = ?1", [id], |r| r.get(0))
@@ -121,7 +123,7 @@ fn a_kit_doesnt_wear_another_kits_material_of_the_same_name() {
                 WHERE id IN ('zombie', 'loose', 'bundle');"#,
     )
     .unwrap();
-    link_unity_slots(&c, "p", &PrefabWear::default()).unwrap();
+    link_unity_slots(&c, "p", &PrefabWear::default(), &Named::default()).unwrap();
     let slots = |id: &str| -> Option<String> {
         c.query_row("SELECT json_extract(meta, '$.material_slots') FROM assets WHERE id = ?1", [id], |r| r.get(0))
             .unwrap()
@@ -210,7 +212,7 @@ fn unreal_materials_go_in_the_slots_named_for_them() {
     assert_eq!(rows(&c, "SELECT to_id FROM asset_links WHERE from_id = 'tree' AND to_id NOT LIKE '%.json'").len(), 2);
 
     // Unity's linking leaves them alone.
-    link_unity_slots(&c, "p", &PrefabWear::default()).unwrap();
+    link_unity_slots(&c, "p", &PrefabWear::default(), &Named::default()).unwrap();
     assert!(meta(&c, "tree", "$.material_slots").is_some());
 
     // The same again changes nothing: a thumbnail a browser has drawn since stays.
@@ -250,7 +252,7 @@ fn a_slot_named_for_a_material_nobody_made_wears_what_the_prefabs_give_it() {
     .unwrap();
     let mut prefabs = PrefabWear::of("Assets/Models/Peach.fbx", &[&[Some("Assets/Materials/Icons_Mat_01_A.mat")]]);
     prefabs.merge(PrefabWear::of("Assets/Models/Pair.fbx", &[&[Some("Assets/Materials/Icons_Mat_01_A.mat")]]));
-    let slotted = link_unity_slots(&c, "p", &prefabs).unwrap();
+    let slotted = link_unity_slots(&c, "p", &prefabs, &Named::default()).unwrap();
     assert_eq!(slotted, HashSet::from(["peach".to_owned()]), "a model of two slots isn't guessed at");
     let slots: String = c
         .query_row("SELECT json_extract(meta, '$.material_slots') FROM assets WHERE id = 'peach'", [], |r| r.get(0))
@@ -279,4 +281,88 @@ fn a_unity_slot_wears_its_materials_own_look() {
     let text = format!("{outfit:?}");
     assert!(text.contains("MI_Meadow") && text.contains("\"mask\"") && text.contains("gtt"), "{text}");
     assert!(!text.contains("MI_Plain"), "nothing to put on: the file's own stays");
+}
+
+/// Models whose files name their materials and no textures, by what's in the pack.
+#[test]
+fn bare_slots_wear_what_is_named_after_them() {
+    let c = Connection::open_in_memory().unwrap();
+    c.execute_batch(
+        "CREATE TABLE assets (id TEXT PRIMARY KEY, pack_id TEXT, path TEXT, kind TEXT, meta TEXT);
+         CREATE TABLE asset_links (from_id TEXT, to_id TEXT, rel TEXT);",
+    )
+    .unwrap();
+    let model = |id: &str, path: &str, bare: &[&str]| {
+        let meta = serde_json::json!({ "bare_slots": bare }).to_string();
+        c.execute("INSERT INTO assets VALUES (?1, 'p', ?2, 'model', ?3)", [id, path, &meta]).unwrap();
+    };
+    model("girl", "girl/fbx/Unity/Girl.fbx", &["Hair.006", "T_Body", "Uniform", "Material", "N", "Eyes"]);
+    model("other", "other/fbx/Unity/Girl.fbx", &["Hair"]);
+    model("tea", "tea/Tea.fbx", &["Table", "cup"]);
+    model("piece", "tea/Tea.fbx/cup.001.glb", &["Cup"]);
+    model("bell", "girl/fbx/Unity/Bell.fbx", &["Hair", "Handle"]);
+    model("walk", "girl/fbx/Unity/Girl@Walk.fbx", &["Hair"]);
+    model("robe", "obj/robe.obj", &["Robe"]);
+    model("conversion", "converted-files/robe.glb", &["Robe", "Belt"]);
+    c.execute("INSERT INTO asset_links VALUES ('bell', 'x', 'guess')", []).unwrap();
+    let paths = [
+        "girl/fbx/Textures/Hair.png",
+        "girl/fbx/Textures/Hair_Normal.png",
+        "girl/fbx/Textures/Masks/Hair_Outline.png",
+        "girl/fbx/Textures/Body.png",
+        "girl/fbx/Textures/Uniform_Blue.png",
+        "girl/fbx/Textures/Uniform_White.png",
+        "girl/fbx/Textures/Material.png",
+        "girl/fbx/Textures/N.png",
+        // Two the same distance away that aren't the same picture.
+        "girl/fbx/a/Eyes.png",
+        "girl/fbx/b/Eyes.png",
+        "tea/Textures/Tea_Table_BaseColor.1001.png",
+        "tea/Textures/Tea_Table_Normal.1001.png",
+        "tea/Textures/CUP_base_color_1001.png",
+        "tea/Textures/CUP_normal_1001.png",
+        "converted-files/robe_gltf/textures/Robe.png",
+        "obj/textures/Belt.png",
+    ];
+    let textures = paths.map(|path| Texture {
+        id: path.to_owned(),
+        path: path.to_owned(),
+        hash: path.to_owned(),
+        thumb: None,
+        size_px: None,
+        alpha: false,
+        package: None,
+        unreal_normal: None,
+        srgb: None,
+    });
+    let candidates = paths.map(|path| Candidate { path, size_px: None, listed: None, unreal_normal: None });
+    let mut found = find(&candidates);
+    assert_eq!(found.len(), 2, "the tea set's");
+    let named = named_slots(&c, "p", &textures, &mut found).unwrap();
+    let of = |id: &str| -> Vec<(&str, &str)> {
+        named.0.get(id).into_iter().flatten().map(|(slot, set)| (slot.as_str(), set.as_str())).collect()
+    };
+    assert_eq!(
+        of("girl"),
+        [("Hair.006", "girl/fbx/Textures/Hair.material"), ("T_Body", "girl/fbx/Textures/Body.material")],
+        "not a uniform in either color, nor what a name like Material or N, or two places, would give"
+    );
+    assert_eq!(of("other"), [], "another girl's hair");
+    assert_eq!(
+        of("tea"),
+        [("Table", "tea/Textures/Tea_Table.material"), ("cup", "tea/Textures/CUP.material")],
+        "named after the model and the slot, or the slot"
+    );
+    assert_eq!(of("piece"), [("Cup", "tea/Textures/CUP.material")], "looked for from the file it's a piece of");
+    assert_eq!(of("bell"), [], "it wears its own name's, and not all its slots have theirs");
+    assert_eq!(of("walk"), [], "an animation");
+    assert_eq!(of("robe"), [], "a conversion's texture may be upside down to it");
+    assert_eq!(
+        of("conversion"),
+        [("Robe", "converted-files/robe_gltf/textures/Robe.material")],
+        "its own, not the OBJ's"
+    );
+    let hair = found.iter().find(|f| f.path == "girl/fbx/Textures/Hair.material").unwrap();
+    assert_eq!(hair.maps, [(0, Role::BaseColor, None), (1, Role::Normal, None)], "with the maps of its name");
+    assert_eq!(found.len(), 5, "only the textures worn are made sets");
 }

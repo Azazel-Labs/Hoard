@@ -2032,4 +2032,16 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
                           AND o.class = 'Material' AND o.material IS NULL))
          AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind IN ('materials', 'retag') AND j.pack_id = p.id
                            AND j.status = 'queued');",
+    // 161: a model's material with no texture wears the pack's textures of its name (the Furry Girl's `Hair`, beside
+    // `Hair.png`). Packs with textures and models not from Unreal are gone through again.
+    "INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
+       SELECT 'materials', p.id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
+              strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+       FROM packs p WHERE p.status = 'ready' AND p.archived_at IS NULL
+         AND EXISTS (SELECT 1 FROM assets t WHERE t.pack_id = p.id AND t.kind = 'texture')
+         AND EXISTS (SELECT 1 FROM assets a WHERE a.pack_id = p.id AND a.kind = 'model'
+                      AND a.ext IN ('fbx', 'obj', '3ds', 'glb')
+                      AND NOT EXISTS (SELECT 1 FROM asset_origin o WHERE o.asset_id = a.id AND o.ext = 'uasset'))
+         AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind IN ('materials', 'retag') AND j.pack_id = p.id
+                           AND j.status = 'queued');",
 ];

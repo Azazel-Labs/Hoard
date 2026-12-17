@@ -386,6 +386,70 @@ pub(crate) fn material_names(path: &Path, ext: &str) -> Result<Vec<String>> {
     Ok(names)
 }
 
+/// A pack's textures by name alone, for seeing whether a model's materials have any without reading them. The other files
+/// a model refers to (an OBJ's MTL) are in `folder`.
+struct Textured<'a> {
+    folder: Folder,
+    has: &'a dyn Fn(&str) -> bool,
+}
+
+impl Textured<'_> {
+    /// Stands for every texture the pack has.
+    const FOUND: &'static str = "hoard-texture";
+}
+
+impl Assets for Textured<'_> {
+    fn find(&self, reference: &str, model_dir: &Path) -> Option<PathBuf> {
+        let name = reference.trim().rsplit(['/', '\\']).next().unwrap_or_default();
+        if (self.has)(name) { Some(PathBuf::from(Self::FOUND)) } else { self.folder.find(reference, model_dir) }
+    }
+
+    fn read(&self, path: &Path) -> Option<std::borrow::Cow<'_, [u8]>> {
+        if path == Path::new(Self::FOUND) { Some(Vec::new().into()) } else { self.folder.read(path) }
+    }
+
+    fn image(&self, _: &[u8], _: &Path) -> Option<Image> {
+        // Never decoded, only there.
+        Some(Image { bytes: vec![0; 4].into(), mime: "image/png" })
+    }
+}
+
+/// The names of a model's materials that say nothing of how they look: no color texture, neither in the file nor one the
+/// pack `has` (by file name), and no color but a gray. Each once, in the file's order. A GLB with a texture on any of its
+/// materials has none: what it leaves plain is meant to be.
+pub(crate) fn bare_materials(path: &Path, ext: &str, has: &dyn Fn(&str) -> bool) -> Result<Vec<String>> {
+    let keep = Keep::ALL
+        .with_animations(false)
+        .with_skins(false)
+        .with_morph_targets(false)
+        .with_cameras(false)
+        .with_lights(false)
+        .with_extras(false);
+    let folder = path.parent().unwrap_or(Path::new("."));
+    let doc = open(path, ext, &Textured { folder: Folder::new(folder), has }, keep)?;
+    let materials = doc.json().get("materials").and_then(Value::as_array).map_or(&[][..], Vec::as_slice);
+    let textured = |m: &Value| {
+        m.pointer("/pbrMetallicRoughness/baseColorTexture").is_some()
+            || m.pointer("/extensions/KHR_materials_pbrSpecularGlossiness/diffuseTexture").is_some()
+    };
+    if ext == "glb" && materials.iter().any(textured) {
+        return Ok(Vec::new());
+    }
+    let gray = |m: &Value| {
+        let color = m.pointer("/pbrMetallicRoughness/baseColorFactor").and_then(Value::as_array);
+        let rgb: Vec<f64> = color.into_iter().flatten().take(3).filter_map(Value::as_f64).collect();
+        rgb.iter().all(|c| (c - rgb[0]).abs() < 0.03)
+    };
+    let mut names: Vec<String> = Vec::new();
+    for m in materials.iter().filter(|m| !textured(m) && gray(m)) {
+        let Some(name) = m.get("name").and_then(Value::as_str).filter(|n| !n.trim().is_empty()) else { continue };
+        if !names.iter().any(|n| n == name) {
+            names.push(name.to_owned());
+        }
+    }
+    Ok(names)
+}
+
 /// A model in another format as a GLB for download: its whole document (hierarchy, skins, morph targets, animation,
 /// materials and embedded textures), not just the mesh it draws, with the file each texture came from.
 pub(crate) fn glb(path: &Path, ext: &str, root: &Path) -> Result<(Vec<u8>, crate::glbfiles::Found)> {
@@ -1111,6 +1175,47 @@ Connections:  {
         let (Some(mesh), _) = load(&fbx, "fbx", dir.path()).unwrap() else { panic!("no mesh") };
         let names: Vec<&str> = mesh.materials.iter().map(|m| m.name.as_str()).collect();
         assert_eq!(names, ["Paint", "Steel"], "the mesh's materials keep the names the slots are matched by");
+    }
+
+    #[test]
+    fn materials_with_neither_a_texture_nor_a_color_are_bare() {
+        let dir = tempfile::tempdir().unwrap();
+        let obj = dir.path().join("girl.obj");
+        let face = "v 0 0 0\nv 1 0 0\nv 0 1 0\nvt 0 0\nusemtl Hair\nf 1/1 2/1 3/1\nusemtl Red\nf 1/1 2/1 3/1\n\
+                    usemtl Body\nf 1/1 2/1 3/1\nusemtl Lost\nf 1/1 2/1 3/1\n";
+        std::fs::write(&obj, format!("mtllib girl.mtl\n{face}")).unwrap();
+        let mtl = "newmtl Hair\nKd 0.8 0.8 0.8\nnewmtl Red\nKd 1 0 0\nnewmtl Body\nKd 1 1 1\nmap_Kd C:\\art\\skin.psd\n\
+                   newmtl Lost\nKd 1 1 1\nmap_Kd lost.png\n";
+        std::fs::write(dir.path().join("girl.mtl"), mtl).unwrap();
+        // The pack has the skin, in another format, and not the lost one.
+        let has = |name: &str| name.starts_with("skin.");
+        assert_eq!(bare_materials(&obj, "obj", &has).unwrap(), ["Hair", "Lost"]);
+        let glb = dir.path().join("girl.glb");
+        let prim = |material| polysmelt::mesh::Prim {
+            positions: vec![[0.0, 0.0, 0.0], [1.0, 0.0, 0.0], [0.0, 1.0, 0.0]],
+            normals: vec![[0.0, 0.0, 1.0]; 3],
+            uvs: vec![[0.0, 0.0]; 3],
+            indices: vec![0, 1, 2],
+            material,
+            ..polysmelt::mesh::Prim::default()
+        };
+        let mut mesh = Mesh {
+            prims: vec![prim(0), prim(1)],
+            materials: vec![
+                Material::plain("table", [0.8, 0.8, 0.8, 1.0]),
+                Material::plain("rug", [0.9, 0.2, 0.1, 1.0]),
+            ],
+            images: Vec::new(),
+            skeleton: Vec::new(),
+        };
+        std::fs::write(&glb, mesh.to_glb().unwrap()).unwrap();
+        assert_eq!(bare_materials(&glb, "glb", &has).unwrap(), ["table"]);
+        let mut png = std::io::Cursor::new(Vec::new());
+        image::RgbaImage::new(1, 1).write_to(&mut png, image::ImageFormat::Png).unwrap();
+        mesh.images.push(Image { bytes: png.into_inner().into(), mime: "image/png" });
+        mesh.materials[1].color_image = Some(0);
+        std::fs::write(&glb, mesh.to_glb().unwrap()).unwrap();
+        assert_eq!(bare_materials(&glb, "glb", &has).unwrap(), [""; 0], "one is textured, so the other is plain");
     }
 
     /// A SketchUp model is read like the formats polysmelt reads: facts, a mesh with its texture, the viewer's GLB

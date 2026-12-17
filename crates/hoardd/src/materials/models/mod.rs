@@ -11,9 +11,11 @@ use tokio::runtime::Handle;
 use super::replace_thumb;
 use crate::{AppState, db};
 
+mod by_name;
 mod linking;
 mod wear;
 
+pub(super) use by_name::{Named, named_slots, read_bare_slots};
 pub(super) use linking::{UnrealSlots, link_models, link_unreal_slots, mark_owned, unreal_slots};
 pub(crate) use wear::{Outfit, outfit};
 
@@ -43,7 +45,7 @@ pub(super) fn dress_models(state: &AppState, rt: &Handle, conn: &Connection, pac
     let slotted: Vec<(String, String, String)> = conn
         .prepare(
             "SELECT id, ext, COALESCE(json_extract(meta, '$.material_slots'), '{}') FROM assets
-              WHERE pack_id = ?1 AND kind = 'model' AND ext IN ('fbx', 'obj', '3ds')
+              WHERE pack_id = ?1 AND kind = 'model' AND ext IN ('fbx', 'obj', '3ds', 'glb')
                 AND (thumb_source IS NULL OR thumb_source = 'browser-partial') AND thumb_hash IS NOT NULL
                 AND thumb_hash IS NOT json_extract(meta, '$.thumb_dressed')
                 AND (json_extract(meta, '$.material_slots') IS NOT NULL

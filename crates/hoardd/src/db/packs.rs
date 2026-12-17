@@ -8,7 +8,10 @@ use rusqlite::{Connection, OptionalExtension, Row, params};
 
 use super::now;
 
-const PACK_COLS: &str = "p.id, p.name, p.status, p.source, p.license, p.description, p.tags, p.error,
+/// Its license is its own license file's, or else the one its store sells it under (as [`super::assets`] says of each
+/// asset).
+const PACK_COLS: &str = "p.id, p.name, p.status, p.source,
+    COALESCE(NULLIF(trim(p.license), ''), NULLIF(trim(c.store_license), '')), p.description, p.tags, p.error,
     p.files_done, p.files_total, p.created_at, c.store, c.store_url, c.license_tier,
     p.archived_at, p.model_turn, p.model_tilt,
     COALESCE((SELECT MAX(a.updated_at) FROM assets a WHERE a.pack_id = p.id), p.created_at)";
@@ -579,6 +582,23 @@ mod tests {
 
     /// A pack's pictures of itself are the images named or filed as previews, screenshots and marketing shots, but
     /// not a material's maps, nor textures a model wears, nor any without a thumbnail.
+    #[test]
+    fn a_pack_without_a_license_file_goes_by_its_stores() {
+        let c = crate::db::test_library();
+        c.execute_batch(
+            "INSERT INTO packs(id,name,status,source,created_at) VALUES ('p','Beauty Games','ready','test','x');
+             INSERT INTO pack_context(pack_id,store_license,license_tier) VALUES ('p','GameDev Market','Pro License');",
+        )
+        .unwrap();
+        let license = || get_pack(&c, "p").unwrap().unwrap().license;
+        assert_eq!(license().as_deref(), Some("GameDev Market"));
+        assert_eq!(list_packs(&c, Packs::Library).unwrap()[0].license.as_deref(), Some("GameDev Market"));
+        c.execute("UPDATE packs SET license = 'cc0'", []).unwrap();
+        assert_eq!(license().as_deref(), Some("cc0"), "its own file says more than the store");
+        c.execute_batch("UPDATE packs SET license = ' '; UPDATE pack_context SET store_license = '';").unwrap();
+        assert_eq!(license(), None);
+    }
+
     #[test]
     fn a_packs_showcase_is_its_pictures_of_itself() {
         let dir = tempfile::tempdir().unwrap();

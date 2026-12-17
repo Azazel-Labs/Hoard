@@ -518,7 +518,7 @@ pub(crate) fn finish_rules_stage(
 ) -> Result<()> {
     if want_llm && state.settings.get().llm_enabled() {
         db::set_pack_status(conn, pack_id, PackStatus::Analyzing, None)?;
-        db::enqueue(conn, "llm_tag", Some(pack_id), &serde_json::json!({}))?;
+        db::enqueue_once(conn, "llm_tag", Some(pack_id), &serde_json::json!({}))?;
         state.wake.notify_one();
     } else {
         db::set_pack_status(conn, pack_id, PackStatus::Ready, None)?;

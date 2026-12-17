@@ -433,14 +433,7 @@ pub(crate) fn detect_logged(state: &AppState, rt: &Handle, c: &Connection, pack_
 /// Queue a `songs` job for each pack that has none waiting.
 pub(crate) fn queue<S: AsRef<str>>(c: &Connection, packs: impl IntoIterator<Item = S>) -> Result<()> {
     for p in packs {
-        let waiting: bool = c
-            .prepare_cached(
-                "SELECT EXISTS (SELECT 1 FROM jobs WHERE kind = ?1 AND pack_id = ?2 AND status = 'queued')",
-            )?
-            .query_row([crate::jobs::SONGS, p.as_ref()], |r| r.get(0))?;
-        if !waiting {
-            db::enqueue(c, crate::jobs::SONGS, Some(p.as_ref()), &json!({}))?;
-        }
+        db::enqueue_once(c, crate::jobs::SONGS, Some(p.as_ref()), &json!({}))?;
     }
     Ok(())
 }

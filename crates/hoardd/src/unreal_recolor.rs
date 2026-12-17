@@ -10,7 +10,6 @@ use hoard_core::AssetKind;
 use hoard_unreal::convert::{self, Outcome};
 use hoard_unreal::package::{recolor_png, written_here};
 use rusqlite::params;
-use serde_json::json;
 
 use crate::{AppState, db, jobs};
 
@@ -105,14 +104,7 @@ async fn recolor(state: &AppState) -> Result<usize> {
         // have read them before.
         db::call(&state.pool, move |c| {
             for p in &packs {
-                let waiting: bool = c
-                    .prepare_cached(
-                        "SELECT EXISTS (SELECT 1 FROM jobs WHERE pack_id = ?1 AND kind = ?2 AND status = 'queued')",
-                    )?
-                    .query_row(params![p, jobs::RETAG], |r| r.get(0))?;
-                if !waiting {
-                    db::enqueue(c, jobs::RETAG, Some(p), &json!({ "then_llm": false }))?;
-                }
+                db::enqueue_retag(c, p, false)?;
             }
             Ok(())
         })

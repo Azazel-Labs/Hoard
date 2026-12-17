@@ -335,13 +335,13 @@ pub(crate) struct Request {
 }
 
 fn enqueue(conn: &Connection, pack_id: &str, req: Request) -> Result<()> {
-    let queued: bool = conn.query_row(
-        "SELECT EXISTS (SELECT 1 FROM jobs WHERE kind = ?1 AND pack_id = ?2 AND status = 'queued')",
-        params![jobs::REFORMAT, pack_id],
-        |r| r.get(0),
-    )?;
-    if !queued || req.then_llm.is_some() {
-        db::enqueue(conn, jobs::REFORMAT, Some(pack_id), &serde_json::to_value(req)?)?;
+    // One that carries on adding the pack is queued whatever else is.
+    let carries_on = req.then_llm.is_some();
+    let req = serde_json::to_value(req)?;
+    if carries_on {
+        db::enqueue(conn, jobs::REFORMAT, Some(pack_id), &req)?;
+    } else {
+        db::enqueue_once(conn, jobs::REFORMAT, Some(pack_id), &req)?;
     }
     Ok(())
 }

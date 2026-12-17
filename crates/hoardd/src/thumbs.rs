@@ -302,8 +302,8 @@ async fn redraw(state: &AppState, draw: Vec<Stale>) -> Result<()> {
     let queued = db::call(&state.pool, move |c| {
         let mut queued = 0;
         for (pack, ids) in &by_pack {
-            if !db::job_pending(c, crate::jobs::RETAG, Some(pack), None)? {
-                db::enqueue(c, crate::jobs::RETAG, Some(pack), &json!({ "assets": ids, "then_llm": false }))?;
+            let what = json!({ "assets": ids, "then_llm": false });
+            if db::enqueue_unless_pending(c, crate::jobs::RETAG, Some(pack), &what)? {
                 queued += 1;
             }
         }

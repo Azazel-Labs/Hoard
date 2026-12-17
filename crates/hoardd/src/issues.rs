@@ -670,21 +670,25 @@ fn redo(c: &Connection, st: &AppState, todo: &[Redo], forget: &[String]) -> Resu
             }
             Redo::Scan(loc) => crate::scan::enqueue(c, st, *loc, true)?,
             Redo::Retag(pack) => {
-                if !db::job_pending(c, jobs::RETAG, Some(pack), None)? {
-                    db::set_pack_status(c, pack, hoard_core::PackStatus::Ingesting, None)?;
-                    db::enqueue(c, jobs::RETAG, Some(pack), &json!({ "then_llm": false }))?;
-                }
+                db::atomically(c, "issues::retag", |c| {
+                    if !db::job_pending(c, jobs::RETAG, Some(pack), None)? {
+                        db::set_pack_status(c, pack, hoard_core::PackStatus::Ingesting, None)?;
+                        db::enqueue(c, jobs::RETAG, Some(pack), &json!({ "then_llm": false }))?;
+                    }
+                    Ok(())
+                })?;
             }
             Redo::Queue(kind, pack) => {
-                if !db::job_pending(c, kind, Some(pack), None)? {
-                    db::enqueue(c, kind, Some(pack), &json!({}))?;
-                }
+                db::enqueue_unless_pending(c, kind, Some(pack), &json!({}))?;
             }
             Redo::Convert(pack) => crate::convert::maybe_enqueue(st, c, pack)?,
             Redo::Unreal(pack) => {
-                if !db::job_pending(c, jobs::UNREAL, Some(pack), None)? {
-                    crate::extract::enqueue_with(st, c, pack, None)?;
-                }
+                db::atomically(c, "issues::unreal", |c| {
+                    if !db::job_pending(c, jobs::UNREAL, Some(pack), None)? {
+                        crate::extract::enqueue_with(st, c, pack, None)?;
+                    }
+                    Ok(())
+                })?;
             }
         }
     }

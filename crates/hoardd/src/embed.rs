@@ -532,12 +532,7 @@ impl Table {
     /// Whether it was.
     pub(crate) async fn queue(&'static self, state: &AppState, model: String) -> Result<bool> {
         let queued = db::call(&state.pool, move |c| {
-            let waiting: bool = c.query_row(
-                "SELECT EXISTS (SELECT 1 FROM jobs WHERE kind = ?1 AND status = 'queued')",
-                [self.job],
-                |r| r.get(0),
-            )?;
-            if waiting {
+            if db::job_waiting(c, self.job, None)? {
                 return Ok(false);
             }
             let work: bool = c.query_row(
@@ -552,10 +547,7 @@ impl Table {
                 [&model],
                 |r| r.get(0),
             )?;
-            if work {
-                db::enqueue(c, self.job, None, &serde_json::json!({}))?;
-            }
-            Ok(work)
+            Ok(work && db::enqueue_once(c, self.job, None, &serde_json::json!({}))?)
         })
         .await?;
         if queued {

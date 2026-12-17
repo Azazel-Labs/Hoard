@@ -344,30 +344,40 @@ const SCHEDULE_GAP: std::time::Duration = std::time::Duration::from_secs(10);
 /// Queue the looks, image search, sounds and sound search jobs when there's work for them. Asked after every job that
 /// can add thumbnails or sounds, but looked into at most every ten seconds: each look reads the whole library, and
 /// while importing a job ended every few seconds. One asked for sooner happens once the gap is up, however many were.
-/// (A minute kept a pack added just after the server started waiting most of it for its colors.)
+/// (A minute kept a pack added just after the server started waiting most of it for its colors.) One looks at a time,
+/// and the gap starts when it's done: on a busy database a look took two minutes, and ten piled up.
 pub(crate) async fn schedule(state: &AppState) {
     use std::sync::Mutex;
     use std::sync::atomic::{AtomicBool, Ordering};
     use std::time::Instant;
     static LAST: Mutex<Option<Instant>> = Mutex::new(None);
     static LATER: AtomicBool = AtomicBool::new(false);
-    let wait = {
-        let mut last = LAST.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
-        let wait = last.map_or(std::time::Duration::ZERO, |at| SCHEDULE_GAP.saturating_sub(at.elapsed()));
-        if wait.is_zero() {
-            *last = Some(Instant::now());
-        }
-        wait
+    let looked = || *LAST.lock().unwrap_or_else(std::sync::PoisonError::into_inner) = Some(Instant::now());
+    let gap = || {
+        LAST.lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .map_or(std::time::Duration::ZERO, |at| SCHEDULE_GAP.saturating_sub(at.elapsed()))
     };
-    if wait.is_zero() {
-        schedule_now(state).await;
+    if gap().is_zero()
+        && let Ok(_one) = LOOKING.try_lock()
+    {
+        look(state).await;
+        looked();
     } else if !LATER.swap(true, Ordering::Relaxed) {
         let state = std::sync::Arc::clone(state);
         tokio::spawn(async move {
-            tokio::time::sleep(wait).await;
-            *LAST.lock().unwrap_or_else(std::sync::PoisonError::into_inner) = Some(Instant::now());
+            let _one = loop {
+                tokio::time::sleep(gap()).await;
+                let one = LOOKING.lock().await;
+                // Another may have finished while this one waited for it.
+                if gap().is_zero() {
+                    break one;
+                }
+            };
+            // From here on, what's asked for may come too late for this look, and gets another.
             LATER.store(false, Ordering::Relaxed);
-            schedule_now(&state).await;
+            look(&state).await;
+            looked();
         });
     }
 }
@@ -375,13 +385,16 @@ pub(crate) async fn schedule(state: &AppState) {
 /// Looks now at what background work is left, and queues what's needed. At startup this, not [`schedule`]: a look
 /// that found nothing then would hold back the one wanted when the first pack comes in.
 pub(crate) async fn schedule_now(state: &AppState) {
+    let _one = LOOKING.lock().await;
+    look(state).await;
+}
+
+/// Held while looking at what background work is left.
+static LOOKING: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
+
+async fn look(state: &AppState) {
     let queued = db::call(&state.pool, |c| {
-        let waiting: bool = c.query_row(
-            "SELECT EXISTS (SELECT 1 FROM jobs WHERE kind = ?1 AND status = 'queued')",
-            [crate::jobs::LOOKS],
-            |r| r.get(0),
-        )?;
-        if waiting {
+        if db::job_waiting(c, crate::jobs::LOOKS, None)? {
             return Ok(false);
         }
         let work: bool = c.query_row(
@@ -392,10 +405,7 @@ pub(crate) async fn schedule_now(state: &AppState) {
             [VERSION],
             |r| r.get(0),
         )?;
-        if work {
-            db::enqueue(c, crate::jobs::LOOKS, None, &serde_json::json!({}))?;
-        }
-        Ok(work)
+        Ok(work && db::enqueue_once(c, crate::jobs::LOOKS, None, &serde_json::json!({}))?)
     })
     .await;
     match queued {

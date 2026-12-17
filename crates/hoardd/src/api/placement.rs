@@ -229,9 +229,7 @@ async fn work_out(State(state): State<AppState>, body: Option<Json<WorkOut>>) ->
             return Ok(false);
         }
         let tx = db::transaction(c, "api::placement::work_out")?;
-        if !db::job_pending(&tx, JOB, pack.as_deref(), None)? {
-            db::enqueue(&tx, JOB, pack.as_deref(), &json!({}))?;
-        }
+        db::enqueue_unless_pending(&tx, JOB, pack.as_deref(), &json!({}))?;
         tx.commit()?;
         Ok(true)
     })

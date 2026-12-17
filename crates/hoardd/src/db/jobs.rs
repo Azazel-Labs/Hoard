@@ -28,6 +28,74 @@ pub(crate) fn job_pending(
         .query_row(params![kind, pack_id, path, value], |r| r.get(0))?)
 }
 
+/// Whether a job of this kind (for this pack, if given) is waiting to start. One running may have passed what changed,
+/// so it doesn't count.
+pub(crate) fn job_waiting(conn: &Connection, kind: &str, pack_id: Option<&str>) -> Result<bool> {
+    Ok(conn
+        .prepare_cached(
+            "SELECT EXISTS (SELECT 1 FROM jobs WHERE kind = ?1 AND status = 'queued' AND (?2 IS NULL OR pack_id = ?2))",
+        )?
+        .query_row(params![kind, pack_id], |r| r.get(0))?)
+}
+
+/// Run `f` with no other writer able to come between what it reads and what it writes: in the transaction already
+/// open, or one of its own. Looking for a job and then queueing it needs this, or two callers at once both find none.
+pub(crate) fn atomically<T>(
+    conn: &Connection,
+    operation: &'static str,
+    f: impl FnOnce(&Connection) -> Result<T>,
+) -> Result<T> {
+    if !conn.is_autocommit() {
+        return f(conn);
+    }
+    let tx = super::transaction(conn, operation)?;
+    let out = f(&tx)?;
+    tx.commit()?;
+    Ok(out)
+}
+
+/// Queue a job unless one like it is waiting to start, which will see whatever this was asked for. Returns whether it
+/// did.
+pub(crate) fn enqueue_once(
+    conn: &Connection,
+    kind: &str,
+    pack_id: Option<&str>,
+    payload: &serde_json::Value,
+) -> Result<bool> {
+    // Looked at first without the write lock: usually one is there, and nothing need wait.
+    if job_waiting(conn, kind, pack_id)? {
+        return Ok(false);
+    }
+    atomically(conn, "db::jobs::enqueue_once", |c| {
+        let queue = !job_waiting(c, kind, pack_id)?;
+        if queue {
+            enqueue(c, kind, pack_id, payload)?;
+        }
+        Ok(queue)
+    })
+}
+
+/// [`enqueue_once`], for work one already running covers too.
+pub(crate) fn enqueue_unless_pending(
+    conn: &Connection,
+    kind: &str,
+    pack_id: Option<&str>,
+    payload: &serde_json::Value,
+) -> Result<bool> {
+    if job_pending(conn, kind, pack_id, None)? {
+        return Ok(false);
+    }
+    atomically(conn, "db::jobs::enqueue_unless_pending", |c| {
+        let queue = !job_pending(c, kind, pack_id, None)?;
+        if queue {
+            enqueue(c, kind, pack_id, payload)?;
+        }
+        Ok(queue)
+    })
+}
+
+/// Queue a job, whatever is waiting already. For work another job would cover, use [`enqueue_once`] or
+/// [`enqueue_unless_pending`]; checking first and then calling this queues it twice when two callers check at once.
 pub(crate) fn enqueue(
     conn: &Connection,
     kind: &str,
@@ -46,6 +114,10 @@ pub(crate) fn enqueue(
 /// comes back from the editor in dozens of batches, each asking for this. One already running may have passed what
 /// changed, and one for just some files (`assets`) isn't enough, so neither counts. `then_llm` holds if anyone asked.
 pub(crate) fn enqueue_retag(conn: &Connection, pack_id: &str, then_llm: bool) -> Result<i64> {
+    atomically(conn, "db::jobs::enqueue_retag", |c| retag_whole(c, pack_id, then_llm))
+}
+
+fn retag_whole(conn: &Connection, pack_id: &str, then_llm: bool) -> Result<i64> {
     let waiting = conn
         .prepare_cached(
             "UPDATE jobs SET payload = CASE WHEN ?3 THEN json_set(payload, '$.then_llm', json('true')) ELSE payload END
@@ -64,6 +136,10 @@ pub(crate) fn enqueue_retag(conn: &Connection, pack_id: &str, then_llm: bool) ->
 /// Queue reading just these of a pack's files again. A read of the whole pack still waiting covers them, and they join
 /// one of some files still waiting.
 pub(crate) fn enqueue_retag_some(conn: &Connection, pack_id: &str, assets: &[String]) -> Result<i64> {
+    atomically(conn, "db::jobs::enqueue_retag_some", |c| retag_some(c, pack_id, assets))
+}
+
+fn retag_some(conn: &Connection, pack_id: &str, assets: &[String]) -> Result<i64> {
     let ids = serde_json::json!(assets);
     let waiting = conn
         .prepare_cached(
@@ -293,6 +369,45 @@ mod tests {
         // Given up on, they're no longer waited for.
         finish_job(&conn, pictures, Some("no"), None).unwrap();
         assert_eq!(next(), Some(models));
+    }
+
+    /// Ten looks at what background work is left, held up together by a busy import, each found no sound job waiting
+    /// and queued one.
+    #[test]
+    fn many_asking_at_once_queue_one_job() {
+        const ASKING: usize = 6;
+        type Ask<'a> = &'a (dyn Fn(&Connection, &str) -> Result<()> + Sync);
+        let dir = tempfile::tempdir().unwrap();
+        let pool = crate::db::open(&dir.path().join("hoard.db"), &dir.path().join("backups")).unwrap();
+        let nothing = serde_json::json!({});
+        let ask: [(&str, Ask); 4] = [
+            (crate::jobs::SOUNDS, &|c, _| enqueue_once(c, crate::jobs::SOUNDS, None, &nothing).map(|_| ())),
+            (crate::jobs::RELOCATE, &|c, _| {
+                enqueue_unless_pending(c, crate::jobs::RELOCATE, None, &nothing).map(|_| ())
+            }),
+            (crate::jobs::RETAG, &|c, pack| enqueue_retag(c, pack, false).map(|_| ())),
+            (crate::jobs::RETAG, &|c, pack| enqueue_retag_some(c, pack, &["a".to_owned()]).map(|_| ())),
+        ];
+        let conn = pool.get().unwrap();
+        for (n, (kind, ask)) in ask.iter().enumerate() {
+            for round in 0..5 {
+                let pack = format!("{n}-{round}");
+                conn.execute("DELETE FROM jobs", []).unwrap();
+                let start = std::sync::Barrier::new(ASKING);
+                std::thread::scope(|s| {
+                    for _ in 0..ASKING {
+                        s.spawn(|| {
+                            let c = pool.get().unwrap();
+                            start.wait();
+                            ask(&c, &pack).unwrap();
+                        });
+                    }
+                });
+                let queued: i64 =
+                    conn.query_row("SELECT COUNT(*) FROM jobs WHERE kind = ?1", [kind], |r| r.get(0)).unwrap();
+                assert_eq!(queued, 1, "{kind}, round {round}");
+            }
+        }
     }
 
     #[test]

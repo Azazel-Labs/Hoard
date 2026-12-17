@@ -134,12 +134,7 @@ const ORPHAN_SQL: &str = "NOT EXISTS (SELECT 1 FROM assets a WHERE a.blob_hash =
 /// Queue a sounds job when some sound has no descriptor yet (or one no longer belongs to any sound).
 pub(crate) async fn schedule(state: &AppState) {
     let queued = db::call(&state.pool, |c| {
-        let waiting: bool = c.query_row(
-            "SELECT EXISTS (SELECT 1 FROM jobs WHERE kind = ?1 AND status = 'queued')",
-            [crate::jobs::SOUNDS],
-            |r| r.get(0),
-        )?;
-        if waiting {
+        if db::job_waiting(c, crate::jobs::SOUNDS, None)? {
             return Ok(false);
         }
         let work: bool = c.query_row(
@@ -150,10 +145,7 @@ pub(crate) async fn schedule(state: &AppState) {
             [VERSION],
             |r| r.get(0),
         )?;
-        if work {
-            db::enqueue(c, crate::jobs::SOUNDS, None, &serde_json::json!({}))?;
-        }
-        Ok(work)
+        Ok(work && db::enqueue_once(c, crate::jobs::SOUNDS, None, &serde_json::json!({}))?)
     })
     .await;
     match queued {

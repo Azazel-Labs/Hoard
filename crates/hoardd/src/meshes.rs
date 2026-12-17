@@ -30,6 +30,15 @@ pub(crate) fn reads(ext: &str) -> bool {
     READS.contains(&ext)
 }
 
+/// SQL for whether asset `a` can be read as a model: its format is one Hoard reads, or it has been converted to a GLB.
+pub(crate) fn readable_sql() -> String {
+    format!(
+        "(lower(a.ext) IN ('{}')
+          OR EXISTS (SELECT 1 FROM derivatives g WHERE g.asset_id = a.id AND g.kind = 'glb'))",
+        READS.join("', '")
+    )
+}
+
 /// Whether a model in this format becomes a GLB by being read into a mesh. A glTF is packed as it is instead,
 /// keeping what a mesh leaves out (animation, skins, compression).
 pub(crate) fn rebuilt_as_glb(ext: &str) -> bool {

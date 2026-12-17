@@ -612,6 +612,8 @@ struct File {
     category: Option<String>,
     /// The contents it was last read at and found whole.
     checked: Option<String>,
+    /// Whether it can be read: a format Hoard reads, or converted to a GLB.
+    readable: bool,
 }
 
 /// A piece already made: its id, blob, the file and the file's contents it was made from.
@@ -651,16 +653,25 @@ fn find(c: &rusqlite::Connection, pack_id: &str) -> Result<Found> {
     // Another format's copy of a file (the FBX beside its GLB) would only make the same pieces again. An archived
     // file is still read, as a file of takes is: its pieces stay with it, to come back when it does.
     let mut stmt = c.prepare(&format!(
-        "SELECT a.id, a.path, a.blob_hash, a.category, json_extract(a.meta, '$.pieces_checked') FROM assets a
+        "SELECT a.id, a.path, a.blob_hash, a.category, json_extract(a.meta, '$.pieces_checked'), {readable}
+           FROM assets a
           WHERE a.pack_id = ?1 AND a.kind = 'model' AND NOT {IS_PIECE} AND NOT {take}
             AND COALESCE(json_extract(a.meta, '$.nodes'), 2) >= 2
             AND NOT EXISTS (SELECT 1 FROM asset_links l WHERE l.to_id = a.id AND l.rel = 'format')
           ORDER BY a.path",
-        take = crate::takes::IS_TAKE
+        take = crate::takes::IS_TAKE,
+        readable = crate::meshes::readable_sql()
     ))?;
     let files = stmt
         .query_map([pack_id], |r| {
-            Ok(File { id: r.get(0)?, path: r.get(1)?, blob: r.get(2)?, category: r.get(3)?, checked: r.get(4)? })
+            Ok(File {
+                id: r.get(0)?,
+                path: r.get(1)?,
+                blob: r.get(2)?,
+                category: r.get(3)?,
+                checked: r.get(4)?,
+                readable: r.get(5)?,
+            })
         })?
         .collect::<rusqlite::Result<_>>()?;
     let made = c
@@ -680,6 +691,37 @@ fn find(c: &rusqlite::Connection, pack_id: &str) -> Result<Found> {
     Ok((files, made, paths))
 }
 
+/// Cut a file laid out on disk into its pieces and the textures they share, reading each as any asset is. `dir` is
+/// where they're written to be read.
+fn read_pieces(local: &crate::motion::Local, dir: &std::path::Path) -> Result<Read> {
+    let glb = crate::meshes::decoded_glb(&local.path, &local.ext, &local.root)?;
+    let cut = split(&glb)?;
+    // The shared textures first, where the pieces point, so each piece is drawn with them.
+    std::fs::create_dir_all(dir.join(TEXTURES))?;
+    let mut textures = Vec::new();
+    for t in cut.textures {
+        let at = dir.join(TEXTURES).join(&t.file);
+        std::fs::write(&at, &t.bytes)?;
+        let a = crate::analyze::analyze(&at, dir, AssetKind::Texture, &crate::ingest::ext_of(&t.file));
+        textures.push((t, a));
+    }
+    let mut pieces = Vec::new();
+    for (i, c) in cut.pieces.into_iter().enumerate() {
+        // Read as any model is: its facts and its picture.
+        let at = dir.join(format!("{i}.glb"));
+        std::fs::write(&at, &c.glb)?;
+        let a = crate::analyze::analyze(&at, dir, AssetKind::Model, "glb");
+        pieces.push((c, a));
+    }
+    Ok((pieces, textures))
+}
+
+/// Whether a file that couldn't be read would fail the same way again: what's in it is at fault (too big for one GLB, a
+/// mesh with nothing in it), not the disk, the memory or a file that couldn't be opened.
+fn lasting(e: &anyhow::Error) -> bool {
+    !e.chain().any(<dyn std::error::Error>::is::<std::io::Error>) && crate::pause::ran_out(e).is_none()
+}
+
 /// Make a pack's files of many pieces into a model each, again for a file that changed, and drop the pieces of files
 /// gone or no longer in pieces. Returns whether anything changed.
 pub(crate) async fn make(state: &AppState, pack_id: &str) -> Result<bool> {
@@ -690,12 +732,13 @@ pub(crate) async fn make(state: &AppState, pack_id: &str) -> Result<bool> {
     }
     let mut keep: HashSet<String> = HashSet::new();
     let mut fresh: Vec<Piece> = Vec::new();
-    // Files read and found whole (or unreadable), with the contents they were read at, so they're not read again.
+    // Files read and found whole (or that can't be cut), with the contents they were read at, so they're not read again.
     let mut whole: Vec<(String, String)> = Vec::new();
     for f in &files {
         let mine: Vec<&String> = made.iter().filter(|(_, m)| m.of == f.id).map(|(p, _)| p).collect();
         let checked = f.checked == Some(stamp(&f.blob));
-        if checked || (!mine.is_empty() && mine.iter().all(|p| made[*p].from == stamp(&f.blob))) {
+        // One that can't be read yet (a .blend before Blender made its GLB) keeps its pieces from before until it can be.
+        if checked || !f.readable || (!mine.is_empty() && mine.iter().all(|p| made[*p].from == stamp(&f.blob))) {
             keep.extend(mine.into_iter().cloned());
             continue;
         }
@@ -703,29 +746,7 @@ pub(crate) async fn make(state: &AppState, pack_id: &str) -> Result<bool> {
         let split = async {
             let local = crate::motion::fetch(state, &f.id, &work).await?;
             let dir = work.join("pieces");
-            crate::heavy::run("pieces", move || -> Result<Read> {
-                let glb = crate::meshes::decoded_glb(&local.path, &local.ext, &local.root)?;
-                let cut = split(&glb)?;
-                // The shared textures first, where the pieces point, so each piece is drawn with them.
-                std::fs::create_dir_all(dir.join(TEXTURES))?;
-                let mut textures = Vec::new();
-                for t in cut.textures {
-                    let at = dir.join(TEXTURES).join(&t.file);
-                    std::fs::write(&at, &t.bytes)?;
-                    let a = crate::analyze::analyze(&at, &dir, AssetKind::Texture, &crate::ingest::ext_of(&t.file));
-                    textures.push((t, a));
-                }
-                let mut pieces = Vec::new();
-                for (i, c) in cut.pieces.into_iter().enumerate() {
-                    // Read as any model is: its facts and its picture.
-                    let at = dir.join(format!("{i}.glb"));
-                    std::fs::write(&at, &c.glb)?;
-                    let a = crate::analyze::analyze(&at, &dir, AssetKind::Model, "glb");
-                    pieces.push((c, a));
-                }
-                Ok((pieces, textures))
-            })
-            .await?
+            crate::heavy::run("pieces", move || read_pieces(&local, &dir)).await
         }
         .await;
         tokio::fs::remove_dir_all(&work).await.ok();
@@ -744,10 +765,17 @@ pub(crate) async fn make(state: &AppState, pack_id: &str) -> Result<bool> {
             continue;
         }
         let split = match split {
-            Ok(s) => s,
-            Err(e) => {
-                // Its pieces from before stay until it can be read, and it's tried again next time: a .blend read
-                // before Blender made its GLB, or a full disk, is read once it can be.
+            Ok(Ok(s)) => s,
+            Ok(Err(e)) if lasting(&e) => {
+                // Reading it again gives the same answer until it changes, so it's left as the one model it is rather
+                // than read again at every start: some take gigabytes of memory and a good part of a minute each.
+                tracing::info!(path = %f.path, error = %format!("{e:#}"), "a file can't be split into its pieces");
+                keep.extend(mine.into_iter().cloned());
+                whole.push((f.id.clone(), stamp(&f.blob)));
+                continue;
+            }
+            Ok(Err(e)) | Err(e) => {
+                // Its pieces from before stay, and it's tried again next time.
                 tracing::info!(path = %f.path, error = %format!("{e:#}"), "couldn't split a file into its pieces");
                 keep.extend(mine.into_iter().cloned());
                 continue;
@@ -979,7 +1007,8 @@ pub(crate) async fn backfill(state: &AppState) {
                 AND json_extract(a.meta, '$.pieces_checked') IS NOT a.blob_hash || ?1
                 AND NOT EXISTS (SELECT 1 FROM assets p WHERE json_extract(p.meta, '$.piece_of') = +a.id
                                    AND json_extract(p.meta, '$.piece_from') = a.blob_hash || ?1)
-                AND a.pack_id IN (SELECT id FROM packs WHERE status = 'ready')"
+                AND a.pack_id IN (SELECT id FROM packs WHERE status = 'ready') AND {readable}",
+            readable = crate::meshes::readable_sql()
         ))?;
         Ok(stmt.query_map([&suffix], |r| r.get::<_, String>(0))?.collect::<rusqlite::Result<Vec<_>>>()?)
     })
@@ -1226,6 +1255,37 @@ mod tests {
         }
         assert_eq!(uri_encode("Wood floor #2.png"), "Wood%20floor%20%232.png");
         assert_eq!(texture_path("Props/kit.glb", "Atlas.png"), "Props/kit.glb/textures/Atlas.png");
+    }
+
+    /// A file too big to cut is the same at every start; a full disk or a file that couldn't be opened isn't.
+    #[test]
+    fn only_what_is_in_a_file_stops_it_being_tried_again() {
+        assert!(lasting(&anyhow::anyhow!("GLB would be over 4 GiB").context("cutting it")));
+        assert!(!lasting(&anyhow::Error::from(std::io::Error::from(std::io::ErrorKind::NotFound)).context("a.bin")));
+        assert!(!lasting(&anyhow::anyhow!("There is not enough space on the disk. (os error 112)")));
+    }
+
+    /// A pack is gone through again only for a file that can be read: an Unreal model not exported yet can't.
+    #[test]
+    fn a_file_is_readable_by_its_format_or_once_converted() {
+        let dir = tempfile::tempdir().unwrap();
+        let pool = db::open(&dir.path().join("test.db"), &dir.path().join("backups")).unwrap();
+        let c = pool.get().unwrap();
+        c.execute_batch(
+            "INSERT INTO blobs (hash, size, created_at) VALUES ('h', 1, 'x');
+             INSERT INTO packs (id, name, status, created_at) VALUES ('p', 'P', 'ready', 'x');
+             INSERT INTO assets (id, pack_id, blob_hash, path, name, ext, kind, created_at, updated_at) VALUES
+               ('chair', 'p', 'h', 'chair.FBX', 'chair', 'FBX', 'model', 'x', 'x'),
+               ('scene', 'p', 'h', 'scene.blend', 'scene', 'blend', 'model', 'x', 'x'),
+               ('done', 'p', 'h', 'done.blend', 'done', 'blend', 'model', 'x', 'x'),
+               ('tree', 'p', 'h', 'tree.uasset', 'tree', 'uasset', 'model', 'x', 'x');
+             INSERT INTO derivatives (asset_id, kind, blob_hash, created_at) VALUES
+               ('done', 'glb', 'h', 'x'), ('tree', 'still', 'h', 'x');",
+        )
+        .unwrap();
+        let (files, ..) = find(&c, "p").unwrap();
+        let readable: Vec<&str> = files.iter().filter(|f| f.readable).map(|f| f.id.as_str()).collect();
+        assert_eq!((files.len(), readable), (4, vec!["chair", "done"]));
     }
 
     #[test]

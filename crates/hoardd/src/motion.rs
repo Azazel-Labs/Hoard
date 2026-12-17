@@ -184,33 +184,38 @@ struct Todo {
     still: bool,
 }
 
+/// The animations to draw: those lacking a still, or a motion thumbnail when `motion_on`, or with one from before the last
+/// fix to drawing. One that can't be read is left out until it can be: an Unreal montage or blend space only says which
+/// other animations to play, and has no file of its own to draw.
+fn to_draw(c: &rusqlite::Connection, motion_on: bool) -> Result<Vec<Todo>> {
+    let todo = c
+        .prepare(&format!(
+            "SELECT id, path, pack_id, motion, still FROM (
+               SELECT a.id, a.path, a.pack_id,
+                      ?1 AND NOT EXISTS (SELECT 1 FROM derivatives d
+                                         WHERE d.asset_id = a.id AND d.kind = 'motion' AND d.rev >= ?2) AS motion,
+                      a.thumb_source IS NULL
+                        AND NOT EXISTS (SELECT 1 FROM derivatives d
+                                        WHERE d.asset_id = a.id AND d.kind = 'still' AND d.rev >= ?2) AS still,
+                      EXISTS (SELECT 1 FROM derivatives d WHERE d.asset_id = a.id AND d.kind IN ('motion', 'still'))
+                        AS drawn
+                 FROM assets a WHERE a.kind = 'animation' AND a.archived_at IS NULL AND {readable})
+              WHERE motion OR still ORDER BY drawn, pack_id, path",
+            readable = crate::meshes::readable_sql()
+        ))?
+        .query_map(params![motion_on, DRAWN], |r| {
+            Ok(Todo { id: r.get(0)?, path: r.get(1)?, pack_id: r.get(2)?, motion: r.get(3)?, still: r.get(4)? })
+        })?
+        .collect::<rusqlite::Result<_>>()?;
+    Ok(todo)
+}
+
 async fn fill(state: &AppState) -> Result<()> {
     redraw_moved(state).await?;
     let motion_on = state.settings.get().motion_thumbs;
     // A thumbnail a browser drew is kept: it drew the clip mid-way too, with every texture. One drawn before the last
     // fix to drawing is drawn again; those not drawn at all go first.
-    let todo: Vec<Todo> = db::call(&state.pool, move |c| {
-        let rows = c
-            .prepare(
-                "SELECT id, path, pack_id, motion, still FROM (
-                   SELECT a.id, a.path, a.pack_id,
-                          ?1 AND NOT EXISTS (SELECT 1 FROM derivatives d
-                                             WHERE d.asset_id = a.id AND d.kind = 'motion' AND d.rev >= ?2) AS motion,
-                          a.thumb_source IS NULL
-                            AND NOT EXISTS (SELECT 1 FROM derivatives d
-                                            WHERE d.asset_id = a.id AND d.kind = 'still' AND d.rev >= ?2) AS still,
-                          EXISTS (SELECT 1 FROM derivatives d WHERE d.asset_id = a.id AND d.kind IN ('motion', 'still'))
-                            AS drawn
-                     FROM assets a WHERE a.kind = 'animation' AND a.archived_at IS NULL)
-                  WHERE motion OR still ORDER BY drawn, pack_id, path",
-            )?
-            .query_map(params![motion_on, DRAWN], |r| {
-                Ok(Todo { id: r.get(0)?, path: r.get(1)?, pack_id: r.get(2)?, motion: r.get(3)?, still: r.get(4)? })
-            })?
-            .collect::<rusqlite::Result<_>>()?;
-        Ok(rows)
-    })
-    .await?;
+    let todo: Vec<Todo> = db::call(&state.pool, move |c| to_draw(c, motion_on)).await?;
     let todo: Vec<Todo> = {
         let failed = FAILED.lock().unwrap_or_else(PoisonError::into_inner);
         let waiting = WAITING.lock().unwrap_or_else(PoisonError::into_inner);
@@ -919,6 +924,34 @@ mod tests {
             max.iter().zip([5.0, 1.0, 0.0]).all(|(a, b)| (a - b).abs() < 1e-4),
             "its bounds are scaled with it, not {max:?}"
         );
+    }
+
+    /// An Unreal montage or a Unity clip, which nothing converted, isn't tried at every start; it is once it's converted.
+    #[test]
+    fn only_animations_that_can_be_read_are_drawn() {
+        let dir = tempfile::tempdir().unwrap();
+        let pool = db::open(&dir.path().join("test.db"), &dir.path().join("backups")).unwrap();
+        let c = pool.get().unwrap();
+        c.execute_batch(
+            "INSERT INTO blobs (hash, size, created_at) VALUES ('h', 1, 'x');
+             INSERT INTO packs (id, name, status, created_at) VALUES ('p', 'P', 'ready', 'x');
+             INSERT INTO assets (id, pack_id, blob_hash, path, name, ext, kind, created_at, updated_at) VALUES
+               ('run', 'p', 'h', 'run.FBX', 'run', 'FBX', 'animation', 'x', 'x'),
+               ('drawn', 'p', 'h', 'drawn.glb', 'drawn', 'glb', 'animation', 'x', 'x'),
+               ('montage', 'p', 'h', 'montage.uasset', 'montage', 'uasset', 'animation', 'x', 'x'),
+               ('clip', 'p', 'h', 'clip.anim', 'clip', 'anim', 'animation', 'x', 'x'),
+               ('walk', 'p', 'h', 'walk.blend', 'walk', 'blend', 'animation', 'x', 'x');",
+        )
+        .unwrap();
+        c.execute(
+            "INSERT INTO derivatives (asset_id, kind, blob_hash, created_at, rev) VALUES
+               ('walk', 'glb', 'h', 'x', 0), ('drawn', 'still', 'h', 'x', ?1)",
+            [DRAWN],
+        )
+        .unwrap();
+        let ids = |motion| to_draw(&c, motion).unwrap().into_iter().map(|t| t.id).collect::<Vec<_>>();
+        assert_eq!(ids(false), ["run", "walk"]);
+        assert_eq!(ids(true), ["run", "walk", "drawn"]);
     }
 
     #[test]

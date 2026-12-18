@@ -12,6 +12,7 @@ mod audio;
 mod auth;
 mod blender;
 mod blobs;
+mod browser_motion;
 mod bundle;
 mod catalog;
 mod chatgpt;

@@ -5011,6 +5011,10 @@ translation = "nepodařilo se stáhnout { $model }: { $reason }"
 source = "the model server: { $reason }"
 translation = "server modelů: { $reason }"
 
+[messages.error-motion-2d-only]
+source = "only 2D animations take a moving thumbnail recorded by a browser"
+translation = "pohyblivý náhled nahraný prohlížečem mohou mít jen 2D animace"
+
 [messages.error-motion-fps]
 source = "moving thumbnails play at 12, 24 or 30 frames a second"
 translation = "pohyblivé náhledy běží rychlostí 12, 24 nebo 30 snímků za sekundu"
@@ -8924,6 +8928,14 @@ translation = "Modely Collada, X3D, VRML, OFF a VRM, animace BVH a gaussovské s
 [messages.news-models-read-title]
 source = "More 3D formats, no Blender needed"
 translation = "Další 3D formáty bez Blenderu"
+
+[messages.news-motion-2d-body]
+source = "With moving thumbnails on, Spine and DragonBones skeletons, Lottie animations, Aseprite files and sprite sheets play a short loop while you point at their tiles, as 3D animations do. Your browser records each one’s loop when you open it, or a whole pack’s with Make thumbnails in this browser."
+translation = "Se zapnutými pohyblivými náhledy přehrávají kostry Spine a DragonBones, animace Lottie, soubory Aseprite a sprite sheety krátkou smyčku, když na jejich dlaždici najedete ukazatelem, stejně jako 3D animace. Prohlížeč nahraje smyčku každé z nich, když ji otevřete, nebo celého balíčku pomocí Vytvořit miniatury v tomto prohlížeči."
+
+[messages.news-motion-2d-title]
+source = "2D animations move on their tiles"
+translation = "2D animace se hýbou na svých dlaždicích"
 
 [messages.news-motion-fps-body]
 source = "Animation thumbnails can now be made at 12, 24 or 30 frames a second."

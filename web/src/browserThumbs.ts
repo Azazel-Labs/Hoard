@@ -6,6 +6,8 @@ import { reactive } from 'vue'
 import { api, type Asset, type ThumbSource, type ThumbUpload } from './api'
 import { auth } from './auth'
 import { isSkeletonAsset, isLottieAsset, isModelAsset, isRiveAsset } from './viewers'
+import { recordMotion, wantsBrowserMotion } from './motion2d'
+import { animatedAseprite } from './sprites'
 // Types only: three.js loads with the viewer, not with this module.
 import type { ModelStage } from './modelStage'
 
@@ -78,19 +80,28 @@ export function cancelThumbRun() {
 
 async function packModels(packId: string): Promise<Asset[]> {
   const out: Asset[] = []
-  for (const kind of ['model', 'animation', 'vector']) {
+  // Aseprite files are textures, which a pack may have thousands of: only theirs are looked at.
+  const searches = [{ kind: 'model' }, { kind: 'animation' }, { kind: 'vector' }, { kind: 'texture', ext: 'aseprite' }, { kind: 'texture', ext: 'ase' }]
+  for (const s of searches) {
     for (let offset = 0; ; ) {
-      const r = await api.search({ pack: packId, kind, limit: 500, offset, sort: 'name' })
+      const r = await api.search({ pack: packId, ...s, limit: 500, offset, sort: 'name' })
       out.push(...r.items)
       offset += r.items.length
       if (!r.items.length || offset >= r.total) break
     }
   }
-  return out.filter(wantsBrowserThumb)
+  return out.filter((a) => wantsBrowserThumb(a) || wantsBrowserMotion(a, true))
+}
+
+/** Record the 2D animation's moving thumbnail, when it lacks one: whether one was made. */
+async function packMotion(a: Asset): Promise<boolean> {
+  if (!wantsBrowserMotion(a, true)) return false
+  return !!(await recordMotion(a))?.made
 }
 
 /**
  * Draw every model (and Lottie, Rive, DragonBones and Spine animation) in a pack that hasn't a full browser thumbnail yet, one at a time, in a viewer kept out of sight.
+ * While moving thumbnails are on, record those its 2D animations (and Aseprite files) lack too.
  * `cancelThumbRun` stops it after the model being drawn.
  */
 export async function makePackThumbs(packId: string, packName: string): Promise<void> {
@@ -109,16 +120,18 @@ export async function makePackThumbs(packId: string, packName: string): Promise<
     for (const a of models) {
       if (canceled) break
       thumbRun.current = a.name
-      if (isLottieAsset(a) || isRiveAsset(a) || isSkeletonAsset(a)) {
+      if (isLottieAsset(a) || isRiveAsset(a) || isSkeletonAsset(a) || animatedAseprite(a)) {
         try {
           let r
-          if (isLottieAsset(a)) r = await (await import('./lottie')).drawLottieThumb(a)
+          if (!wantsBrowserThumb(a)) r = null
+          else if (isLottieAsset(a)) r = await (await import('./lottie')).drawLottieThumb(a)
           else if (isRiveAsset(a)) r = await (await import('./rive')).drawRiveThumb(a)
-          else {
+          else if (isSkeletonAsset(a)) {
             const { skeletonOf, drawSkeletonThumb } = await import('./skeleton2d')
             r = await drawSkeletonThumb(a, await skeletonOf(a))
           }
-          if (r?.replaced) thumbRun.improved++
+          const moved = await packMotion(a)
+          if (r?.replaced || moved) thumbRun.improved++
         } catch {
           thumbRun.failed++
         }

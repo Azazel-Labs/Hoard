@@ -4796,6 +4796,10 @@ translation = "{ $model } をダウンロードできませんでした: { $reas
 source = "the model server: { $reason }"
 translation = "モデルサーバー: { $reason }"
 
+[messages.error-motion-2d-only]
+source = "only 2D animations take a moving thumbnail recorded by a browser"
+translation = "ブラウザーで録画した動くサムネイルを使えるのは 2D アニメーションだけです"
+
 [messages.error-motion-fps]
 source = "moving thumbnails play at 12, 24 or 30 frames a second"
 translation = "動くサムネイルのフレームレートは 12、24、30 fps のいずれかです"
@@ -8590,6 +8594,14 @@ translation = "Collada、X3D、VRML、OFF、VRM のモデル、BVH アニメー�
 [messages.news-models-read-title]
 source = "More 3D formats, no Blender needed"
 translation = "対応する 3D 形式が増え、Blender も不要に"
+
+[messages.news-motion-2d-body]
+source = "With moving thumbnails on, Spine and DragonBones skeletons, Lottie animations, Aseprite files and sprite sheets play a short loop while you point at their tiles, as 3D animations do. Your browser records each one’s loop when you open it, or a whole pack’s with Make thumbnails in this browser."
+translation = "動くサムネイルがオンのとき、Spine と DragonBones のスケルトン、Lottie アニメーション、Aseprite ファイル、スプライトシートも、3D アニメーションと同じくタイルにポインターを合わせると短いループを再生します。ブラウザーは開いたときにそれぞれのループを録画します。パック全体なら「このブラウザーでサムネイルを作成」で録画できます。"
+
+[messages.news-motion-2d-title]
+source = "2D animations move on their tiles"
+translation = "2D アニメーションもタイルで動くように"
 
 [messages.news-motion-fps-body]
 source = "Animation thumbnails can now be made at 12, 24 or 30 frames a second."

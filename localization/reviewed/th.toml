@@ -4793,6 +4793,10 @@ translation = "ดาวน์โหลด { $model } ไม่ได้: { $rea
 source = "the model server: { $reason }"
 translation = "เซิร์ฟเวอร์โมเดล: { $reason }"
 
+[messages.error-motion-2d-only]
+source = "only 2D animations take a moving thumbnail recorded by a browser"
+translation = "มีเพียงแอนิเมชัน 2D ที่ใช้ภาพย่อแบบเคลื่อนไหวที่เบราว์เซอร์บันทึกได้"
+
 [messages.error-motion-fps]
 source = "moving thumbnails play at 12, 24 or 30 frames a second"
 translation = "ภาพขนาดย่อแบบเคลื่อนไหวเล่นที่ 12, 24 หรือ 30 เฟรมต่อวินาที"
@@ -8579,6 +8583,14 @@ translation = "โมเดล Collada, X3D, VRML, OFF และ VRM แอน�
 [messages.news-models-read-title]
 source = "More 3D formats, no Blender needed"
 translation = "รองรับรูปแบบ 3D มากขึ้น ไม่ต้องใช้ Blender"
+
+[messages.news-motion-2d-body]
+source = "With moving thumbnails on, Spine and DragonBones skeletons, Lottie animations, Aseprite files and sprite sheets play a short loop while you point at their tiles, as 3D animations do. Your browser records each one’s loop when you open it, or a whole pack’s with Make thumbnails in this browser."
+translation = "เมื่อเปิดภาพย่อแบบเคลื่อนไหว โครงกระดูก Spine และ DragonBones แอนิเมชัน Lottie ไฟล์ Aseprite และสไปรต์ชีตจะเล่นลูปสั้น ๆ ขณะที่คุณชี้ที่ไทล์ เหมือนแอนิเมชัน 3D เบราว์เซอร์ของคุณจะบันทึกลูปของแต่ละรายการเมื่อคุณเปิด หรือของทั้งแพ็กด้วย สร้างภาพย่อในเบราว์เซอร์นี้"
+
+[messages.news-motion-2d-title]
+source = "2D animations move on their tiles"
+translation = "แอนิเมชัน 2D เคลื่อนไหวบนไทล์ของตัวเอง"
 
 [messages.news-motion-fps-body]
 source = "Animation thumbnails can now be made at 12, 24 or 30 frames a second."

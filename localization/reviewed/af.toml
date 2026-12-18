@@ -4936,6 +4936,10 @@ translation = "kon nie { $model } aflaai nie: { $reason }"
 source = "the model server: { $reason }"
 translation = "die modelbediener: { $reason }"
 
+[messages.error-motion-2d-only]
+source = "only 2D animations take a moving thumbnail recorded by a browser"
+translation = "net 2D-animasies neem 'n bewegende duimnael aan wat deur 'n blaaier opgeneem is"
+
 [messages.error-motion-fps]
 source = "moving thumbnails play at 12, 24 or 30 frames a second"
 translation = "bewegende duimnaels speel teen 12, 24 of 30 rame per sekonde"
@@ -8783,6 +8787,14 @@ translation = "Collada-, X3D-, VRML-, OFF- en VRM-modelle, BVH-animasies en Gaus
 [messages.news-models-read-title]
 source = "More 3D formats, no Blender needed"
 translation = "Meer 3D-formate, sonder Blender"
+
+[messages.news-motion-2d-body]
+source = "With moving thumbnails on, Spine and DragonBones skeletons, Lottie animations, Aseprite files and sprite sheets play a short loop while you point at their tiles, as 3D animations do. Your browser records each one’s loop when you open it, or a whole pack’s with Make thumbnails in this browser."
+translation = "Met bewegende duimnaels aan speel Spine- en DragonBones-geraamtes, Lottie-animasies, Aseprite-lêers en spritevelle 'n kort lus terwyl jy na hul teëls wys, net soos 3D-animasies. Jou blaaier neem elkeen se lus op wanneer jy dit oopmaak, of 'n hele pak s'n met Maak duimnaels in hierdie blaaier."
+
+[messages.news-motion-2d-title]
+source = "2D animations move on their tiles"
+translation = "2D-animasies beweeg op hul teëls"
 
 [messages.news-motion-fps-body]
 source = "Animation thumbnails can now be made at 12, 24 or 30 frames a second."

@@ -4790,6 +4790,10 @@ translation = "không thể tải xuống { $model }: { $reason }"
 source = "the model server: { $reason }"
 translation = "máy chủ mô hình: { $reason }"
 
+[messages.error-motion-2d-only]
+source = "only 2D animations take a moving thumbnail recorded by a browser"
+translation = "chỉ hoạt ảnh 2D mới nhận hình thu nhỏ chuyển động do trình duyệt ghi lại"
+
 [messages.error-motion-fps]
 source = "moving thumbnails play at 12, 24 or 30 frames a second"
 translation = "hình thu nhỏ động phát ở 12, 24 hoặc 30 khung hình mỗi giây"
@@ -8576,6 +8580,14 @@ translation = "Mô hình Collada, X3D, VRML, OFF và VRM, hoạt ảnh BVH và G
 [messages.news-models-read-title]
 source = "More 3D formats, no Blender needed"
 translation = "Thêm định dạng 3D, không cần Blender"
+
+[messages.news-motion-2d-body]
+source = "With moving thumbnails on, Spine and DragonBones skeletons, Lottie animations, Aseprite files and sprite sheets play a short loop while you point at their tiles, as 3D animations do. Your browser records each one’s loop when you open it, or a whole pack’s with Make thumbnails in this browser."
+translation = "Khi bật hình thu nhỏ chuyển động, khung xương Spine và DragonBones, hoạt ảnh Lottie, tệp Aseprite và sprite sheet sẽ phát một vòng lặp ngắn khi bạn trỏ vào ô của chúng, giống như hoạt ảnh 3D. Trình duyệt của bạn ghi lại vòng lặp của từng cái khi bạn mở nó, hoặc của cả gói bằng Tạo ảnh thu nhỏ trong trình duyệt này."
+
+[messages.news-motion-2d-title]
+source = "2D animations move on their tiles"
+translation = "Hoạt ảnh 2D chuyển động trên ô của chúng"
 
 [messages.news-motion-fps-body]
 source = "Animation thumbnails can now be made at 12, 24 or 30 frames a second."

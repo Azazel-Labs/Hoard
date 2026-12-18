@@ -49,6 +49,8 @@ export interface Asset {
   /** An animation has a short looping movie of it playing (`motionUrl`), made while the Moving thumbnails setting
    *  is on. */
   has_motion?: boolean
+  /** Changes whenever the moving thumbnail does, so `motionUrl` gets past the cached copy of the old one. */
+  motion_rev?: string | null
   /** An animation's length in seconds: its longest clip that isn't a pose. */
   clip_secs?: number
   /** For one take of a file of many, how many takes the file has, it among them (see `takes.ts`). */
@@ -652,6 +654,8 @@ export interface SearchParams {
   pack?: string
   /** With `pack`: only what's directly in this folder of it (`''` for its top), or with `q`, anything under it. */
   folder?: string
+  /** Only files with this extension, as the library has it. */
+  ext?: string
   sort?: string
   limit?: number
   offset?: number
@@ -813,6 +817,8 @@ export interface SheetSprite {
 }
 
 /** `palette` is the new thumbnail's, when it replaced the old one. */
+/** What the server made of a moving thumbnail a browser recorded: nothing while moving thumbnails are off. */
+export interface MotionUpload { made: boolean; motion_rev?: string }
 export interface ThumbUpload { replaced: boolean; thumb_source: ThumbSource | null; thumb_rev?: string; palette?: Swatch[] }
 
 /** Where a "download as" conversion stands. */

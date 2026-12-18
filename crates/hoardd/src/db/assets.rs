@@ -11,7 +11,7 @@ use super::asset_facing;
 pub(super) const ASSET_COLS: &str = "a.id, a.pack_id, p.name, a.name, a.path, a.ext, a.kind, a.category, a.description,
     a.blob_hash, b.size, a.thumb_hash IS NOT NULL, a.meta, a.created_at, a.updated_at, a.source_description,
     a.ai_description, COALESCE(a.archived_at, p.archived_at), substr(a.thumb_hash, 1, 12), a.thumb_source,
-    a.kind = 'animation' AND EXISTS (SELECT 1 FROM derivatives d WHERE d.asset_id = a.id AND d.kind = 'motion'),
+    (SELECT substr(d.blob_hash, 1, 12) FROM derivatives d WHERE d.asset_id = a.id AND d.kind = 'motion'),
     CASE WHEN a.kind = 'animation' THEN (SELECT MAX(json_extract(c.value, '$.secs')) FROM rigs r, json_each(r.rig, '$.clips') c
       WHERE r.asset_id = a.id AND json_extract(c.value, '$.secs') >= 0.1) END,
     a.reviewed_at, a.rating, a.license, a.source_url,
@@ -48,7 +48,8 @@ pub(super) fn asset_from_row(r: &Row<'_>) -> rusqlite::Result<Asset> {
         has_thumb: r.get(11)?,
         thumb_rev: r.get(18)?,
         thumb_source: r.get(19)?,
-        has_motion: r.get(20)?,
+        has_motion: r.get::<_, Option<String>>(20)?.is_some(),
+        motion_rev: r.get(20)?,
         clip_secs: r.get(21)?,
         meta,
         tags: Vec::new(),

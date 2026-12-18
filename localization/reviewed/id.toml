@@ -4821,6 +4821,10 @@ translation = "tidak dapat mengunduh { $model }: { $reason }"
 source = "the model server: { $reason }"
 translation = "server model: { $reason }"
 
+[messages.error-motion-2d-only]
+source = "only 2D animations take a moving thumbnail recorded by a browser"
+translation = "hanya animasi 2D yang menerima thumbnail bergerak yang direkam oleh browser"
+
 [messages.error-motion-fps]
 source = "moving thumbnails play at 12, 24 or 30 frames a second"
 translation = "gambar mini bergerak diputar pada 12, 24, atau 30 bingkai per detik"
@@ -8608,6 +8612,14 @@ translation = "Model Collada, X3D, VRML, OFF, dan VRM, animasi BVH, serta Gaussi
 [messages.news-models-read-title]
 source = "More 3D formats, no Blender needed"
 translation = "Lebih banyak format 3D, tanpa Blender"
+
+[messages.news-motion-2d-body]
+source = "With moving thumbnails on, Spine and DragonBones skeletons, Lottie animations, Aseprite files and sprite sheets play a short loop while you point at their tiles, as 3D animations do. Your browser records each one’s loop when you open it, or a whole pack’s with Make thumbnails in this browser."
+translation = "Saat thumbnail bergerak aktif, kerangka Spine dan DragonBones, animasi Lottie, file Aseprite, dan sprite sheet memutar loop pendek saat Anda menunjuk petaknya, seperti animasi 3D. Browser Anda merekam loop masing-masing saat Anda membukanya, atau seluruh paket dengan Buat gambar mini di browser ini."
+
+[messages.news-motion-2d-title]
+source = "2D animations move on their tiles"
+translation = "Animasi 2D bergerak di petaknya"
 
 [messages.news-motion-fps-body]
 source = "Animation thumbnails can now be made at 12, 24 or 30 frames a second."

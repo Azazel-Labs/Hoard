@@ -4936,6 +4936,10 @@ translation = "kunne ikke laste ned { $model }: { $reason }"
 source = "the model server: { $reason }"
 translation = "modellserveren: { $reason }"
 
+[messages.error-motion-2d-only]
+source = "only 2D animations take a moving thumbnail recorded by a browser"
+translation = "bare 2D-animasjoner kan få et levende miniatyrbilde tatt opp av en nettleser"
+
 [messages.error-motion-fps]
 source = "moving thumbnails play at 12, 24 or 30 frames a second"
 translation = "levende miniatyrbilder spilles med 12, 24 eller 30 bilder i sekundet"
@@ -8787,6 +8791,14 @@ translation = "Collada-, X3D-, VRML-, OFF- og VRM-modeller, BVH-animasjoner og g
 [messages.news-models-read-title]
 source = "More 3D formats, no Blender needed"
 translation = "Flere 3D-formater, uten Blender"
+
+[messages.news-motion-2d-body]
+source = "With moving thumbnails on, Spine and DragonBones skeletons, Lottie animations, Aseprite files and sprite sheets play a short loop while you point at their tiles, as 3D animations do. Your browser records each one’s loop when you open it, or a whole pack’s with Make thumbnails in this browser."
+translation = "Med levende miniatyrbilder slått på spiller Spine- og DragonBones-skjeletter, Lottie-animasjoner, Aseprite-filer og spriteark en kort løkke mens du peker på flisen deres, slik 3D-animasjoner gjør. Nettleseren tar opp løkken til hver enkelt når du åpner den, eller til en hel pakke med Lag miniatyrbilder i denne nettleseren."
+
+[messages.news-motion-2d-title]
+source = "2D animations move on their tiles"
+translation = "2D-animasjoner beveger seg på flisene sine"
 
 [messages.news-motion-fps-body]
 source = "Animation thumbnails can now be made at 12, 24 or 30 frames a second."

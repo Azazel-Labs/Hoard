@@ -4833,6 +4833,10 @@ translation = "{ $model } indirilemedi: { $reason }"
 source = "the model server: { $reason }"
 translation = "model sunucusu: { $reason }"
 
+[messages.error-motion-2d-only]
+source = "only 2D animations take a moving thumbnail recorded by a browser"
+translation = "tarayıcıda kaydedilen hareketli küçük resmi yalnızca 2D animasyonlar alır"
+
 [messages.error-motion-fps]
 source = "moving thumbnails play at 12, 24 or 30 frames a second"
 translation = "hareketli küçük resimler saniyede 12, 24 veya 30 karede oynatılır"
@@ -8622,6 +8626,14 @@ translation = "Collada, X3D, VRML, OFF ve VRM modelleri, BVH animasyonları ve G
 [messages.news-models-read-title]
 source = "More 3D formats, no Blender needed"
 translation = "Daha fazla 3B biçimi, Blender olmadan"
+
+[messages.news-motion-2d-body]
+source = "With moving thumbnails on, Spine and DragonBones skeletons, Lottie animations, Aseprite files and sprite sheets play a short loop while you point at their tiles, as 3D animations do. Your browser records each one’s loop when you open it, or a whole pack’s with Make thumbnails in this browser."
+translation = "Hareketli küçük resimler açıkken Spine ve DragonBones iskeletleri, Lottie animasyonları, Aseprite dosyaları ve sprite sayfaları, 3D animasyonlar gibi, kutucuklarını işaret ettiğinizde kısa bir döngü oynatır. Tarayıcınız her birinin döngüsünü açtığınızda kaydeder; bir paketin tamamınınkini ise Küçük resimleri bu tarayıcıda oluştur ile kaydedebilirsiniz."
+
+[messages.news-motion-2d-title]
+source = "2D animations move on their tiles"
+translation = "2D animasyonlar kutucuklarında hareket ediyor"
 
 [messages.news-motion-fps-body]
 source = "Animation thumbnails can now be made at 12, 24 or 30 frames a second."

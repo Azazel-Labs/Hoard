@@ -99,6 +99,9 @@ export interface AuthStatus {
   desktop?: boolean
   /** The desktop app as sold on Steam: its Steam app id. */
   steam_app?: number | null
+  /** While moving thumbnails are on (Settings → Thumbnails), the frames a second they play at: a browser records a
+   *  2D animation's at that rate. */
+  motion_fps?: number | null
 }
 
 /** Who checks an account's sign-in: Hoard, a directory (LDAP or Active Directory) or an OAuth provider. */

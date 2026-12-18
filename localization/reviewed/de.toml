@@ -4936,6 +4936,10 @@ translation = "{ $model } konnte nicht heruntergeladen werden: { $reason }"
 source = "the model server: { $reason }"
 translation = "der Modellserver: { $reason }"
 
+[messages.error-motion-2d-only]
+source = "only 2D animations take a moving thumbnail recorded by a browser"
+translation = "nur 2D-Animationen nehmen ein vom Browser aufgenommenes bewegtes Vorschaubild an"
+
 [messages.error-motion-fps]
 source = "moving thumbnails play at 12, 24 or 30 frames a second"
 translation = "bewegte Vorschaubilder laufen mit 12, 24 oder 30 Bildern pro Sekunde"
@@ -8783,6 +8787,14 @@ translation = "Collada-, X3D-, VRML-, OFF- und VRM-Modelle, BVH-Animationen und 
 [messages.news-models-read-title]
 source = "More 3D formats, no Blender needed"
 translation = "Mehr 3D-Formate, ohne Blender"
+
+[messages.news-motion-2d-body]
+source = "With moving thumbnails on, Spine and DragonBones skeletons, Lottie animations, Aseprite files and sprite sheets play a short loop while you point at their tiles, as 3D animations do. Your browser records each one’s loop when you open it, or a whole pack’s with Make thumbnails in this browser."
+translation = "Mit bewegten Vorschaubildern spielen Spine- und DragonBones-Skelette, Lottie-Animationen, Aseprite-Dateien und Spritesheets eine kurze Schleife ab, solange du auf ihre Kachel zeigst, wie 3D-Animationen. Dein Browser nimmt die Schleife jeder Animation auf, wenn du sie öffnest, oder die eines ganzen Pakets mit „Vorschaubilder in diesem Browser erstellen“."
+
+[messages.news-motion-2d-title]
+source = "2D animations move on their tiles"
+translation = "2D-Animationen bewegen sich auf ihren Kacheln"
 
 [messages.news-motion-fps-body]
 source = "Animation thumbnails can now be made at 12, 24 or 30 frames a second."

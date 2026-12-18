@@ -4940,6 +4940,10 @@ translation = "impossibile scaricare { $model }: { $reason }"
 source = "the model server: { $reason }"
 translation = "il server dei modelli: { $reason }"
 
+[messages.error-motion-2d-only]
+source = "only 2D animations take a moving thumbnail recorded by a browser"
+translation = "solo le animazioni 2D accettano una miniatura in movimento registrata da un browser"
+
 [messages.error-motion-fps]
 source = "moving thumbnails play at 12, 24 or 30 frames a second"
 translation = "le miniature animate vanno a 12, 24 o 30 fotogrammi al secondo"
@@ -8794,6 +8798,14 @@ translation = "I modelli Collada, X3D, VRML, OFF e VRM, le animazioni BVH e gli 
 [messages.news-models-read-title]
 source = "More 3D formats, no Blender needed"
 translation = "Più formati 3D, senza Blender"
+
+[messages.news-motion-2d-body]
+source = "With moving thumbnails on, Spine and DragonBones skeletons, Lottie animations, Aseprite files and sprite sheets play a short loop while you point at their tiles, as 3D animations do. Your browser records each one’s loop when you open it, or a whole pack’s with Make thumbnails in this browser."
+translation = "Con le miniature in movimento attive, gli scheletri Spine e DragonBones, le animazioni Lottie, i file Aseprite e gli sprite sheet riproducono un breve ciclo mentre punti il loro riquadro, come le animazioni 3D. Il browser registra il ciclo di ciascuna quando la apri, o di un intero pacchetto con Crea miniature in questo browser."
+
+[messages.news-motion-2d-title]
+source = "2D animations move on their tiles"
+translation = "Le animazioni 2D si muovono sui loro riquadri"
 
 [messages.news-motion-fps-body]
 source = "Animation thumbnails can now be made at 12, 24 or 30 frames a second."

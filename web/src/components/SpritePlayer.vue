@@ -1,12 +1,17 @@
 <script setup lang="ts">
 // Plays an Aseprite file from the server's sheet of its frames, at each frame's own time and through any of its
-// tagged animations, or a sprite sheet cut into a grid (guessed, and changeable) at a steady rate.
+// tagged animations, or a sprite sheet cut into a grid (guessed, and changeable) at a steady rate. While moving
+// thumbnails are on, a signed-in account records the asset's when it has none, and a sheet's again once someone sets
+// its grid or rate, which beats the guess.
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
-import { liteUrl, type Asset } from '../api'
+import { liteUrl, type Asset, type MotionUpload } from '../api'
+import { canDrawThumbs } from '../browserThumbs'
 import { t } from '../i18n'
-import { animatedAseprite, animations, filledCells, framesUrl, guessGrid, sequence, type Grid } from '../sprites'
+import { motionFps, recordMotion, wantsBrowserMotion } from '../motion2d'
+import { animatedAseprite, animations, filledCells, flipbookReel, framesUrl, guessGrid, sampleOf, sequence, SHEET_FPS, type Grid } from '../sprites'
 
 const props = defineProps<{ asset: Asset; pixelated: boolean }>()
+const emit = defineEmits<{ motion: [MotionUpload] }>()
 
 const canvas = ref<HTMLCanvasElement | null>(null)
 const aseprite = computed(() => animatedAseprite(props.asset))
@@ -23,7 +28,7 @@ let sample: { px: Uint8ClampedArray; w: number; h: number } | null = null
 
 const tags = computed(() => (aseprite.value ? animations(props.asset) : []))
 const tag = ref('')
-const fps = ref(10)
+const fps = ref(SHEET_FPS)
 const frame = ref(0)
 const playing = ref(!matchMedia('(prefers-reduced-motion: reduce)').matches)
 
@@ -42,6 +47,8 @@ const frameMs = (cell: number) => {
 
 function load() {
   stop()
+  clearTimeout(recordWait)
+  recorded = ''
   failed.value = false
   image.value = null
   sample = null
@@ -66,24 +73,12 @@ function load() {
     findCells()
     draw()
     if (playing.value) start()
+    offerMotion(false)
   }
   img.onerror = () => (failed.value = true)
   img.src = src.value
 }
 const src = computed(() => (aseprite.value ? framesUrl(props.asset) : liteUrl(props.asset)))
-
-/** The picture at most 512 px across, as pixels. */
-function sampleOf(img: HTMLImageElement) {
-  const s = Math.min(1, 512 / Math.max(img.naturalWidth, img.naturalHeight))
-  const [w, h] = [Math.max(1, Math.round(img.naturalWidth * s)), Math.max(1, Math.round(img.naturalHeight * s))]
-  const c = document.createElement('canvas')
-  ;[c.width, c.height] = [w, h]
-  const g = c.getContext('2d', { willReadFrequently: true })
-  if (!g) return null
-  g.imageSmoothingEnabled = false
-  g.drawImage(img, 0, 0, w, h)
-  return { px: g.getImageData(0, 0, w, h).data, w, h }
-}
 
 function findCells() {
   const { cols, rows } = grid.value
@@ -167,6 +162,36 @@ function setGrid(key: keyof Grid, e: Event) {
   findCells()
   draw()
   if (playing.value) start()
+  offerMotion(true)
+}
+
+let recordWait: ReturnType<typeof setTimeout> | undefined
+/** The grid and rate the moving thumbnail was last recorded at, so it isn't sent twice. */
+let recorded = ''
+/**
+ * Record the moving thumbnail: when the asset lacks one, or after someone set a sheet's grid or rate (`corrected`),
+ * once they've stopped changing it.
+ */
+function offerMotion(corrected: boolean) {
+  clearTimeout(recordWait)
+  const a = props.asset
+  const img = image.value
+  if (!img || !motionFps() || !canDrawThumbs() || (!corrected && !wantsBrowserMotion(a))) return
+  recordWait = setTimeout(async () => {
+    const key = aseprite.value ? 'aseprite' : `${grid.value.cols}x${grid.value.rows}@${fps.value}`
+    if (key === recorded || props.asset.id !== a.id) return
+    recorded = key
+    const { w, h } = cell.value
+    const reel = aseprite.value
+      ? null
+      : flipbookReel(img, { w, h, cols: grid.value.cols }, cells.value, cells.value.map(() => 1000 / Math.min(60, Math.max(1, fps.value || SHEET_FPS))), props.pixelated)
+    try {
+      const r = await recordMotion(a, reel)
+      if (r?.made && props.asset.id === a.id) emit('motion', r)
+    } catch {
+      // The asset keeps the moving thumbnail it has, if any; nothing the person asked for failed.
+    }
+  }, corrected ? 1500 : 0)
 }
 
 watch(() => props.asset.id, load, { immediate: true })
@@ -176,8 +201,12 @@ watch(tag, () => {
   if (playing.value) start()
 })
 watch(() => props.pixelated, draw)
+watch(fps, () => !aseprite.value && offerMotion(true))
 watch(canvas, draw)
-onBeforeUnmount(stop)
+onBeforeUnmount(() => {
+  stop()
+  clearTimeout(recordWait)
+})
 </script>
 
 <template>

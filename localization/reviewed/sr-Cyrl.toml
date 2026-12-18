@@ -4988,6 +4988,10 @@ translation = "преузимање модела { $model } није успел�
 source = "the model server: { $reason }"
 translation = "сервер модела: { $reason }"
 
+[messages.error-motion-2d-only]
+source = "only 2D animations take a moving thumbnail recorded by a browser"
+translation = "покретну сличицу коју снима прегледач могу да имају само 2D анимације"
+
 [messages.error-motion-fps]
 source = "moving thumbnails play at 12, 24 or 30 frames a second"
 translation = "покретне сличице се приказују брзином од 12, 24 или 30 кадрова у секунди"
@@ -8853,6 +8857,14 @@ translation = "Модели Collada, X3D, VRML, OFF и VRM, BVH анимациј
 [messages.news-models-read-title]
 source = "More 3D formats, no Blender needed"
 translation = "Више 3D формата, без Blender-а"
+
+[messages.news-motion-2d-body]
+source = "With moving thumbnails on, Spine and DragonBones skeletons, Lottie animations, Aseprite files and sprite sheets play a short loop while you point at their tiles, as 3D animations do. Your browser records each one’s loop when you open it, or a whole pack’s with Make thumbnails in this browser."
+translation = "Када су покретне сличице укључене, Spine и DragonBones костури, Lottie анимације, Aseprite датотеке и листови спрајтова пуштају кратку петљу док показујете на њихову плочицу, као и 3D анимације. Прегледач снима петљу сваке када је отворите, или целог пакета помоћу „Направи сличице у овом прегледачу“."
+
+[messages.news-motion-2d-title]
+source = "2D animations move on their tiles"
+translation = "2D анимације се крећу на својим плочицама"
 
 [messages.news-motion-fps-body]
 source = "Animation thumbnails can now be made at 12, 24 or 30 frames a second."

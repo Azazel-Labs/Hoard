@@ -1,14 +1,16 @@
 <script setup lang="ts">
 // Plays a DragonBones or Spine skeleton in the side panel: any of its armatures (or skins) and animations, frame by frame when paused. For a
-// signed-in account, once it's up, a pose of it becomes the asset's thumbnail when the asset has none from a browser yet.
+// signed-in account, once it's up, a pose of it becomes the asset's thumbnail when the asset has none from a browser yet,
+// and a loop of it its moving thumbnail when moving thumbnails are on and it has none.
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
-import type { Asset, ThumbUpload } from '../api'
+import type { Asset, MotionUpload, ThumbUpload } from '../api'
 import { wantsBrowserThumb } from '../browserThumbs'
-import { choices, drawSkeletonThumb, mountSkeleton, skeletonOf, type Player, type Skeleton } from '../skeleton2d'
+import { choices, drawSkeletonThumb, mountSkeleton, skeletonOf, skeletonReel, type Player, type Skeleton } from '../skeleton2d'
+import { motionFps, recordMotion, wantsBrowserMotion } from '../motion2d'
 import { t } from '../i18n'
 
 const props = defineProps<{ asset: Asset }>()
-const emit = defineEmits<{ thumb: [ThumbUpload] }>()
+const emit = defineEmits<{ thumb: [ThumbUpload]; motion: [MotionUpload] }>()
 
 const canvas = ref<HTMLCanvasElement | null>(null)
 const status = ref<'loading' | 'ready' | 'error'>('loading')
@@ -42,18 +44,26 @@ async function load() {
     picked.value = `${first.name}\u0000${first.first}`
     total.value = player.total
     status.value = 'ready'
-    if (wantsBrowserThumb(a)) void offerThumb(a, skeleton, my)
+    void offerThumbs(a, skeleton, my)
   } catch {
     if (my === gen) status.value = 'error'
   }
 }
 
-async function offerThumb(a: Asset, skeleton: Skeleton, my: number) {
-  try {
-    const r = await drawSkeletonThumb(a, skeleton)
-    if (r?.replaced && my === gen) emit('thumb', r)
-  } catch {
-    // The asset keeps the thumbnail it has; nothing the person asked for failed.
+async function offerThumbs(a: Asset, skeleton: Skeleton, my: number) {
+  // The asset keeps the thumbnails it has when either fails; nothing the person asked for did.
+  if (wantsBrowserThumb(a)) {
+    try {
+      const r = await drawSkeletonThumb(a, skeleton)
+      if (r?.replaced && my === gen) emit('thumb', r)
+    } catch {}
+  }
+  const fps = motionFps()
+  if (fps && wantsBrowserMotion(a) && my === gen) {
+    try {
+      const r = await recordMotion(a, skeletonReel(skeleton, fps))
+      if (r?.made && my === gen) emit('motion', r)
+    } catch {}
   }
 }
 

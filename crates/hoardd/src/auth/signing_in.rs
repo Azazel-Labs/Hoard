@@ -82,6 +82,8 @@ async fn status(State(state): State<AppState>, headers: HeaderMap) -> ApiResult<
         "sign_in": crate::signin::sign_in_options(&settings.auth),
         "desktop": state.cfg.desktop,
         "steam_app": state.cfg.steam_app,
+        // While moving thumbnails are on, the rate they play at, for a browser recording a 2D animation's.
+        "motion_fps": settings.motion_thumbs.then_some(settings.motion_fps),
     })))
 }
 

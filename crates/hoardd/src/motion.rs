@@ -483,23 +483,63 @@ fn timing(span: f64, fps: f64) -> (u32, u32) {
     (count, ((span / f64::from(count)) * 1000.0).round().max(1.0) as u32)
 }
 
-/// The frames as a looping, lossy animated WebP.
+/// The frames as a looping, lossy animated WebP, each shown for `ms` milliseconds.
 fn encode(frames: &[image::RgbaImage], ms: u32) -> Result<Vec<u8>> {
+    encode_timed(frames, &vec![ms; frames.len()], false)
+}
+
+/// The frames as a looping animated WebP, each shown for its own time in `ms` (one for each frame): lossy, or
+/// `lossless` for pixel art, whose hard edges lossy blurs.
+///
+/// libwebp times frames by when each starts, and gives the last the average of the others, so frames of different
+/// times are laid on a steady beat: a frame lasting two beats is given twice, which libwebp merges back into one.
+pub(crate) fn encode_timed(frames: &[image::RgbaImage], ms: &[u32], lossless: bool) -> Result<Vec<u8>> {
     let first = frames.first().context("no frames")?;
+    anyhow::ensure!(ms.len() == frames.len(), "{} frames but {} times", frames.len(), ms.len());
     let (w, h) = first.dimensions();
     let mut config = webp::WebPConfig::new().map_err(|()| anyhow!("libwebp has no settings"))?;
-    config.quality = QUALITY;
+    if lossless {
+        config.lossless = 1;
+        config.quality = 75.0;
+    } else {
+        config.quality = QUALITY;
+    }
     config.method = 4;
     let mut enc = webp::AnimEncoder::new(w, h, &config);
     enc.set_loop_count(0);
     enc.set_bgcolor([0, 0, 0, 0]);
+    let (beat, ms) = beat(ms);
     let mut at = 0i32;
-    for f in frames {
-        enc.add_frame(webp::AnimFrame::from_rgba(f.as_raw(), w, h, at));
-        at = at.saturating_add(i32::try_from(ms).unwrap_or(i32::MAX));
+    for (f, &t) in frames.iter().zip(&ms) {
+        anyhow::ensure!(f.dimensions() == (w, h), "frames of different sizes");
+        for _ in 0..(t / beat).max(1) {
+            enc.add_frame(webp::AnimFrame::from_rgba(f.as_raw(), w, h, at));
+            at = at.saturating_add(i32::try_from(beat).unwrap_or(i32::MAX));
+        }
     }
     let out = enc.try_encode().map_err(|e| anyhow!("encoding the animated WebP: {e:?}"))?;
     Ok(out.to_vec())
+}
+
+/// The steady beat frames lasting `ms` are laid on, and their times on it: their greatest common divisor, unless
+/// that would take more than a thousand beats, when the times are rounded to 10 ms first.
+fn beat(ms: &[u32]) -> (u32, Vec<u32>) {
+    const MAX_BEATS: u32 = 1000;
+    let gcd = |a: u32, b: u32| {
+        let (mut a, mut b) = (a, b);
+        while b != 0 {
+            (a, b) = (b, a % b);
+        }
+        a
+    };
+    let ms: Vec<u32> = ms.iter().map(|&t| t.max(1)).collect();
+    let total: u32 = ms.iter().sum();
+    let g = ms.iter().copied().fold(0, gcd).max(1);
+    if total / g <= MAX_BEATS {
+        return (g, ms);
+    }
+    let ms: Vec<u32> = ms.iter().map(|&t| (t.saturating_add(5) / 10 * 10).max(10)).collect();
+    (ms.iter().copied().fold(0, gcd).max(10), ms)
 }
 
 /// Copy clip `index` of `from` (a file of clips with no mesh) into `to` (a character), each channel moving the node

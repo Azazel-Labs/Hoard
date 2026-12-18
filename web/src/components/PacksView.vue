@@ -9,6 +9,7 @@ import { confirmDialog, undoable } from '../ui'
 import { archiveWithUndo } from '../archive'
 import { may, mayEdit } from '../auth'
 import { canDrawThumbs, cancelThumbRun, makePackThumbs, thumbRun } from '../browserThumbs'
+import { motionFps } from '../motion2d'
 import { t } from '../i18n'
 import { lazy } from '../lazy'
 import { prefs } from '../prefs'
@@ -577,7 +578,7 @@ function licenseText(p: Pack): string {
                     {{ t('packs-retag-llm') }}
                   </button>
                   <button
-                    v-if="canDrawThumbs() && (!p.kinds || p.kinds.model || p.kinds.animation)"
+                    v-if="canDrawThumbs() && (!p.kinds || p.kinds.model || p.kinds.animation || p.kinds.vector || (motionFps() && p.kinds.texture))"
                     type="button"
                     :disabled="thumbRun.running || p.status !== 'ready'"
                     :title="t('packs-make-thumbs-title')"

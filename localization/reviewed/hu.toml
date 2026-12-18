@@ -4859,6 +4859,10 @@ translation = "a modell letöltése nem sikerült ({ $model }): { $reason }"
 source = "the model server: { $reason }"
 translation = "a modellszerver: { $reason }"
 
+[messages.error-motion-2d-only]
+source = "only 2D animations take a moving thumbnail recorded by a browser"
+translation = "böngésző által rögzített mozgó bélyegképet csak 2D-animációk kaphatnak"
+
 [messages.error-motion-fps]
 source = "moving thumbnails play at 12, 24 or 30 frames a second"
 translation = "a mozgó bélyegképek 12, 24 vagy 30 képkocka/másodperc sebességgel futnak"
@@ -8648,6 +8652,14 @@ translation = "A Collada, X3D, VRML, OFF és VRM modellek, a BVH-animációk és
 [messages.news-models-read-title]
 source = "More 3D formats, no Blender needed"
 translation = "Több 3D-formátum, Blender nélkül"
+
+[messages.news-motion-2d-body]
+source = "With moving thumbnails on, Spine and DragonBones skeletons, Lottie animations, Aseprite files and sprite sheets play a short loop while you point at their tiles, as 3D animations do. Your browser records each one’s loop when you open it, or a whole pack’s with Make thumbnails in this browser."
+translation = "Ha a mozgó bélyegképek be vannak kapcsolva, a Spine és DragonBones csontvázak, a Lottie-animációk, az Aseprite-fájlok és a sprite sheetek rövid hurkot játszanak le, amíg a csempéjükre mutatsz, ahogy a 3D-animációk is. A böngésződ mindegyik hurkát rögzíti, amikor megnyitod, egy egész csomagét pedig a Bélyegképek készítése ebben a böngészőben gombbal."
+
+[messages.news-motion-2d-title]
+source = "2D animations move on their tiles"
+translation = "A 2D-animációk mozognak a csempéiken"
 
 [messages.news-motion-fps-body]
 source = "Animation thumbnails can now be made at 12, 24 or 30 frames a second."

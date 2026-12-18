@@ -156,6 +156,16 @@ pub(crate) fn operations() -> Vec<Operation> {
             )
             .limit(crate::previews::MAX_DRAWN_BYTES),
         Editor
+            .put("/api/assets/{id}/motion", crate::browser_motion::put_motion)
+            .named(
+                "set_asset_motion",
+                "A 2D animation's moving thumbnail (Spine, DragonBones, Lottie, Aseprite or a sprite sheet) as a \
+                 browser recorded it: its frames as one PNG sheet (the body), `cols` across in reading order, with \
+                 each frame's time in `ms` (comma-separated milliseconds). Made into the looping animated WebP its \
+                 tile plays when pointed at, while moving thumbnails are on.",
+            )
+            .limit(crate::browser_motion::MAX_SHEET_BYTES),
+        Editor
             .post("/api/assets/{id}/replace", convert::replace_asset)
             .named(
                 "replace_asset_file",

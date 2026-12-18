@@ -4,6 +4,7 @@
 import lottie, { type AnimationItem } from 'lottie-web/build/player/lottie_light_canvas'
 import { api, joinPath, packFileUrl, type Asset, type ThumbUpload } from './api'
 import { coverage } from './browserThumbs'
+import { steadyFrames, MOTION_SIZE, type Reel } from './motion2d'
 
 type LottieImage = { u?: string; p?: string; e?: number }
 export type LottieDoc = { assets?: LottieImage[]; [k: string]: unknown }
@@ -85,5 +86,47 @@ export async function drawLottieThumb(a: Asset, doc?: LottieDoc): Promise<ThumbU
     }
   } finally {
     host.remove()
+  }
+}
+
+/**
+ * One loop of the animation as a reel to record its moving thumbnail from (see `motion2d.ts`), at `fps` (no faster
+ * than it was made at). Played off the page until recorded.
+ */
+export async function lottieReel(a: Asset, fps: number, doc?: LottieDoc): Promise<Reel | null> {
+  doc ??= await lottieData(a)
+  const w = Number(a.meta.width) || MOTION_SIZE
+  const h = Number(a.meta.height) || MOTION_SIZE
+  const s = MOTION_SIZE / Math.max(w, h)
+  const host = document.createElement('div')
+  host.setAttribute('aria-hidden', 'true')
+  host.style.cssText = `position:fixed;left:-10000px;top:0;pointer-events:none;width:${Math.max(1, Math.round(w * s))}px;height:${Math.max(1, Math.round(h * s))}px`
+  document.body.appendChild(host)
+  let anim: AnimationItem | null = null
+  try {
+    anim = await mountLottie(host, doc, false)
+    const canvas = host.querySelector('canvas')
+    const rate = anim.frameRate || 30
+    if (!canvas || anim.totalFrames < 2) throw new Error('nothing to play')
+    const ms = steadyFrames(anim.totalFrames / rate, Math.min(fps, rate))
+    const starts = ms.map((_, i) => (ms.slice(0, i).reduce((t, m) => t + m, 0) / 1000) * rate)
+    const item = anim
+    return {
+      width: w,
+      height: h,
+      ms,
+      draw(ctx, i, cw, ch) {
+        item.goToAndStop(Math.min(item.totalFrames - 1, starts[i]), true)
+        ctx.drawImage(canvas, 0, 0, cw, ch)
+      },
+      dispose() {
+        item.destroy()
+        host.remove()
+      },
+    }
+  } catch {
+    anim?.destroy()
+    host.remove()
+    return null
   }
 }

@@ -5,6 +5,7 @@
 // can't draw these, so the browser makes their thumbnails too.
 import { api, type Asset, type ThumbUpload } from './api'
 import { coverage } from './browserThumbs'
+import { steadyFrames, type Reel } from './motion2d'
 import {
   IDENTITY,
   invert,
@@ -660,6 +661,26 @@ export async function drawSkeletonThumb(a: Asset, skeleton: Skeleton): Promise<T
   if (best.cover <= 0) return null
   const png = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'))
   return png ? api.putThumb(a.id, png, 'browser') : null
+}
+
+/**
+ * Its starting animation as a reel to record its moving thumbnail from (see `motion2d.ts`): one loop of it at `fps`
+ * (no faster than it was made at), framed as its thumbnail is.
+ */
+export function skeletonReel(skeleton: Skeleton, fps: number): Reel {
+  const arm = new Armature(skeleton, skeleton.armatures[0], skeleton.armatures[0].first)
+  const box = animationBounds(arm)
+  const ms = steadyFrames(arm.frames / arm.def.fps, Math.min(fps, arm.def.fps))
+  const starts = ms.map((_, i) => ms.slice(0, i).reduce((t, m) => t + m, 0) / 1000)
+  return {
+    width: Math.max(1, box[2] - box[0]),
+    height: Math.max(1, box[3] - box[1]),
+    ms,
+    draw(ctx, i, w, h) {
+      arm.pose(starts[i])
+      arm.draw(ctx, fit(box, w, h))
+    },
+  }
 }
 
 /** The skeleton an asset holds, read by its format's reader with the atlas it's drawn on. */

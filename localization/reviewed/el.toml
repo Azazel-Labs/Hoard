@@ -4948,6 +4948,10 @@ translation = "δεν ήταν δυνατή η λήψη του { $model }: { $re
 source = "the model server: { $reason }"
 translation = "ο διακομιστής μοντέλων: { $reason }"
 
+[messages.error-motion-2d-only]
+source = "only 2D animations take a moving thumbnail recorded by a browser"
+translation = "μόνο οι κινήσεις 2D δέχονται κινούμενη μικρογραφία που καταγράφηκε από πρόγραμμα περιήγησης"
+
 [messages.error-motion-fps]
 source = "moving thumbnails play at 12, 24 or 30 frames a second"
 translation = "οι κινούμενες μικρογραφίες παίζουν με 12, 24 ή 30 καρέ το δευτερόλεπτο"
@@ -8828,6 +8832,14 @@ translation = "Τα μοντέλα Collada, X3D, VRML, OFF και VRM, τα κι
 [messages.news-models-read-title]
 source = "More 3D formats, no Blender needed"
 translation = "Περισσότερες μορφές 3D, χωρίς Blender"
+
+[messages.news-motion-2d-body]
+source = "With moving thumbnails on, Spine and DragonBones skeletons, Lottie animations, Aseprite files and sprite sheets play a short loop while you point at their tiles, as 3D animations do. Your browser records each one’s loop when you open it, or a whole pack’s with Make thumbnails in this browser."
+translation = "Με τις κινούμενες μικρογραφίες ενεργές, οι σκελετοί Spine και DragonBones, οι κινήσεις Lottie, τα αρχεία Aseprite και τα φύλλα sprite παίζουν έναν σύντομο βρόχο όσο δείχνετε το πλακίδιό τους, όπως οι κινήσεις 3D. Το πρόγραμμα περιήγησής σας καταγράφει τον βρόχο καθεμιάς όταν την ανοίγετε, ή ενός ολόκληρου πακέτου με τη Δημιουργία μικρογραφιών σε αυτό το πρόγραμμα περιήγησης."
+
+[messages.news-motion-2d-title]
+source = "2D animations move on their tiles"
+translation = "Οι κινήσεις 2D κινούνται στα πλακίδιά τους"
 
 [messages.news-motion-fps-body]
 source = "Animation thumbnails can now be made at 12, 24 or 30 frames a second."

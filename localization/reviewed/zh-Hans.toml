@@ -4793,6 +4793,10 @@ translation = "无法下载 { $model }：{ $reason }"
 source = "the model server: { $reason }"
 translation = "模型服务器：{ $reason }"
 
+[messages.error-motion-2d-only]
+source = "only 2D animations take a moving thumbnail recorded by a browser"
+translation = "只有 2D 动画可以使用由浏览器录制的动态缩略图"
+
 [messages.error-motion-fps]
 source = "moving thumbnails play at 12, 24 or 30 frames a second"
 translation = "动态缩略图的帧率只能是每秒 12、24 或 30 帧"
@@ -8590,6 +8594,14 @@ translation = "Collada、X3D、VRML、OFF 和 VRM 模型、BVH 动画以及高�
 [messages.news-models-read-title]
 source = "More 3D formats, no Blender needed"
 translation = "支持更多 3D 格式，无需 Blender"
+
+[messages.news-motion-2d-body]
+source = "With moving thumbnails on, Spine and DragonBones skeletons, Lottie animations, Aseprite files and sprite sheets play a short loop while you point at their tiles, as 3D animations do. Your browser records each one’s loop when you open it, or a whole pack’s with Make thumbnails in this browser."
+translation = "开启动态缩略图后，Spine 和 DragonBones 骨骼、Lottie 动画、Aseprite 文件和精灵图集会像 3D 动画一样，在指针悬停于图块时播放一段短循环。浏览器会在你打开每个动画时录制它的循环，也可以用“在此浏览器中生成缩略图”录制整个资源包。"
+
+[messages.news-motion-2d-title]
+source = "2D animations move on their tiles"
+translation = "2D 动画也在图块上动起来"
 
 [messages.news-motion-fps-body]
 source = "Animation thumbnails can now be made at 12, 24 or 30 frames a second."

@@ -5023,6 +5023,10 @@ translation = "{ $model } nu a putut fi descărcat: { $reason }"
 source = "the model server: { $reason }"
 translation = "serverul de modele: { $reason }"
 
+[messages.error-motion-2d-only]
+source = "only 2D animations take a moving thumbnail recorded by a browser"
+translation = "doar animațiile 2D primesc o miniatură în mișcare înregistrată de un browser"
+
 [messages.error-motion-fps]
 source = "moving thumbnails play at 12, 24 or 30 frames a second"
 translation = "miniaturile animate rulează la 12, 24 sau 30 de cadre pe secundă"
@@ -8918,6 +8922,14 @@ translation = "Modelele Collada, X3D, VRML, OFF și VRM, animațiile BVH și spl
 [messages.news-models-read-title]
 source = "More 3D formats, no Blender needed"
 translation = "Mai multe formate 3D, fără Blender"
+
+[messages.news-motion-2d-body]
+source = "With moving thumbnails on, Spine and DragonBones skeletons, Lottie animations, Aseprite files and sprite sheets play a short loop while you point at their tiles, as 3D animations do. Your browser records each one’s loop when you open it, or a whole pack’s with Make thumbnails in this browser."
+translation = "Cu miniaturile în mișcare activate, scheletele Spine și DragonBones, animațiile Lottie, fișierele Aseprite și foile de sprite-uri redau o buclă scurtă cât timp indicați dala lor, la fel ca animațiile 3D. Browserul înregistrează bucla fiecăreia când o deschideți, sau pe cele ale unui pachet întreg cu Creați miniaturi în acest browser."
+
+[messages.news-motion-2d-title]
+source = "2D animations move on their tiles"
+translation = "Animațiile 2D se mișcă pe dalele lor"
 
 [messages.news-motion-fps-body]
 source = "Animation thumbnails can now be made at 12, 24 or 30 frames a second."

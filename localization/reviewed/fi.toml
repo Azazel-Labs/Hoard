@@ -4948,6 +4948,10 @@ translation = "mallin { $model } lataus epäonnistui: { $reason }"
 source = "the model server: { $reason }"
 translation = "mallipalvelin: { $reason }"
 
+[messages.error-motion-2d-only]
+source = "only 2D animations take a moving thumbnail recorded by a browser"
+translation = "vain 2D-animaatioille voi tallentaa liikkuvan esikatselukuvan selaimessa"
+
 [messages.error-motion-fps]
 source = "moving thumbnails play at 12, 24 or 30 frames a second"
 translation = "liikkuvat pikkukuvat toistuvat 12, 24 tai 30 kuvan sekuntinopeudella"
@@ -8810,6 +8814,14 @@ translation = "Collada-, X3D-, VRML-, OFF- ja VRM-mallit, BVH-animaatiot ja Gaus
 [messages.news-models-read-title]
 source = "More 3D formats, no Blender needed"
 translation = "Lisää 3D-muotoja ilman Blenderiä"
+
+[messages.news-motion-2d-body]
+source = "With moving thumbnails on, Spine and DragonBones skeletons, Lottie animations, Aseprite files and sprite sheets play a short loop while you point at their tiles, as 3D animations do. Your browser records each one’s loop when you open it, or a whole pack’s with Make thumbnails in this browser."
+translation = "Kun liikkuvat esikatselukuvat ovat päällä, Spine- ja DragonBones-luurangot, Lottie-animaatiot, Aseprite-tiedostot ja sprite-arkit toistavat lyhyen silmukan, kun osoitat niiden ruutua, kuten 3D-animaatiot. Selaimesi tallentaa kunkin silmukan, kun avaat sen, tai koko paketin silmukat toiminnolla Tee pikkukuvat tässä selaimessa."
+
+[messages.news-motion-2d-title]
+source = "2D animations move on their tiles"
+translation = "2D-animaatiot liikkuvat ruuduissaan"
 
 [messages.news-motion-fps-body]
 source = "Animation thumbnails can now be made at 12, 24 or 30 frames a second."

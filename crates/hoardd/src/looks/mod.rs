@@ -334,8 +334,10 @@ fn with_shapes(sounds: Vec<(String, f32)>, shaped: Vec<(String, f32)>) -> Vec<(S
     out
 }
 
+/// Looked for in `looks_version`, the keys alone, rather than the looks with their pictures: SQLite picks the table
+/// unless told, and going through it every few seconds took 1.5 s on a library of 300,000.
 const MISSING_SQL: &str =
-    "NOT EXISTS (SELECT 1 FROM looks l WHERE l.thumb_hash = a.thumb_hash AND l.version = ?1 AND l.print IS NOT NULL)";
+    "NOT EXISTS (SELECT 1 FROM looks l INDEXED BY looks_version WHERE l.thumb_hash = a.thumb_hash AND l.version = ?1)";
 const ORPHAN_SQL: &str = "NOT EXISTS (SELECT 1 FROM assets a WHERE a.thumb_hash = l.thumb_hash)";
 
 /// The least time between looks at what background work is left (see [`schedule`]).
@@ -552,6 +554,22 @@ fn analyze_all(pictures: &[(String, bytes::Bytes)]) -> Vec<(String, Option<Featu
 mod tests {
     use super::*;
     use crate::looks::features::print_distance;
+
+    #[test]
+    fn what_has_no_look_is_found_from_the_keys_alone() {
+        let c = db::test_library();
+        let sql = format!(
+            "EXPLAIN QUERY PLAN SELECT DISTINCT a.thumb_hash FROM assets a
+              WHERE a.thumb_hash IS NOT NULL AND {KINDS_SQL} AND {MISSING_SQL}"
+        );
+        let plan: Vec<String> =
+            c.prepare(&sql).unwrap().query_map([VERSION], |r| r.get(3)).unwrap().map(Result::unwrap).collect();
+        assert!(plan.iter().any(|p| p.contains("COVERING INDEX looks_version")), "{plan:?}");
+        // A look from before prints was made to be done again.
+        let old: i64 =
+            c.query_row("SELECT COUNT(*) FROM looks WHERE print IS NULL AND version >= 0", [], |r| r.get(0)).unwrap();
+        assert_eq!(old, 0);
+    }
     use crate::looks::index::{Entry, SIMILAR_FLOOR, color_score, similarity};
 
     fn png(img: &image::RgbaImage) -> Vec<u8> {

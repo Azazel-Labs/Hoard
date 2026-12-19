@@ -2048,4 +2048,12 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
     // going through every asset's meta, it took 25 s on a library of 612,000 before the server took requests.
     "CREATE INDEX assets_errored ON assets(pack_id)
        WHERE json_extract(meta, '$.analysis_error') IS NOT NULL OR json_extract(meta, '$.thumb_error') IS NOT NULL;",
+    // 163: what the looks, image search and sound search jobs have still to do, and have left over, found from indexes
+    // of the keys alone. Every few seconds while the library had nothing to do, those questions went through the
+    // tables' rows themselves (each with its vector or picture): 2 to 5 s a time on a library of 300,000 thumbnails.
+    // A look from before prints (72) is done again by its version, which is now all that says it's done.
+    "CREATE INDEX embeddings_model ON embeddings(model, thumb_hash);
+     CREATE INDEX sound_embeddings_model ON sound_embeddings(model, hash);
+     CREATE INDEX looks_version ON looks(thumb_hash, version);
+     UPDATE looks SET version = -1 WHERE print IS NULL;",
 ];

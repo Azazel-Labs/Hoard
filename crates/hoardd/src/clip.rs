@@ -494,6 +494,7 @@ static TABLE: Table = Table {
     kinds: crate::looks::KINDS_SQL,
     orphan: "NOT EXISTS (SELECT 1 FROM assets a WHERE a.thumb_hash = e.thumb_hash)",
     job: crate::jobs::EMBED,
+    by_model: Some("embeddings_model"),
 };
 
 /// How many thumbnails have an embedding, and how many could, for the Settings page.
@@ -618,6 +619,20 @@ fn embed_all(
 mod tests {
     use super::*;
     use crate::resident::Map;
+
+    #[test]
+    fn what_has_no_embedding_is_found_from_the_keys_alone() {
+        let c = crate::db::test_library();
+        let sql =
+            format!("EXPLAIN QUERY PLAN SELECT a.id FROM assets a WHERE {} AND {}", TABLE.wanted(), TABLE.missing());
+        let plan: Vec<String> =
+            c.prepare(&sql).unwrap().query_map([MODEL], |r| r.get(3)).unwrap().map(Result::unwrap).collect();
+        assert!(plan.iter().any(|p| p.contains("COVERING INDEX embeddings_model")), "{plan:?}");
+        let orphans = format!("EXPLAIN QUERY PLAN SELECT thumb_hash FROM embeddings e WHERE {}", TABLE.orphan);
+        let plan: Vec<String> =
+            c.prepare(&orphans).unwrap().query_map([], |r| r.get(3)).unwrap().map(Result::unwrap).collect();
+        assert!(plan.iter().any(|p| p.contains("COVERING INDEX embeddings_model")), "{plan:?}");
+    }
 
     #[test]
     fn text_matches_stand_above_the_median() {

@@ -91,12 +91,31 @@ impl Tracked {
     }
 
     pub(super) fn finish(&self) {
+        self.finish_after(None);
+    }
+
+    /// Ends the write, `commit` having taken this long of it, if it was committed.
+    fn finish_after(&self, commit: Option<Duration>) {
         let owner = self.owner.lock().unwrap_or_else(PoisonError::into_inner).take();
         let statement = self.statement.lock().unwrap_or_else(PoisonError::into_inner).take();
         // A completed implicit write must not reappear as an active statement during post-commit work.
         if let Some(owner) = owner.or_else(|| statement.filter(|a| !a.waiting).map(|a| a.owner)) {
-            self.report(&owner);
+            if owner.reported {
+                self.ended(&owner, commit);
+            } else {
+                self.report(&owner);
+            }
         }
+    }
+
+    /// A write the watchdog reported as it passed the limit has ended: how long it was held in all, which the report
+    /// can't say, and how much of that the commit took (it may checkpoint the write-ahead log too).
+    fn ended(&self, owner: &Owner, commit: Option<Duration>) {
+        tracing::dispatcher::with_default(&owner.dispatch, || {
+            tracing::warn!(parent: &owner.span, database = %self.database, holder_connection = self.id,
+                holder_operation = %owner.operation, held_secs = owner.since.elapsed().as_secs_f64(),
+                commit_secs = commit.map(|c| c.as_secs_f64()), "database write that exceeded its time budget ended");
+        });
     }
 
     fn report(&self, owner: &Owner) {
@@ -361,8 +380,9 @@ impl Write<'_> {
     }
 
     pub(crate) fn commit(mut self) -> rusqlite::Result<()> {
+        let at = Instant::now();
         let result = self.tx.take().expect("transaction still owned").commit();
-        self.tracked.finish();
+        self.tracked.finish_after(Some(at.elapsed()));
         result
     }
 }
@@ -455,10 +475,11 @@ mod tests {
                         write!(self.0, " {}={value:?}", field.name()).unwrap();
                     }
                 }
-                if *event.metadata().level() != tracing::Level::ERROR {
+                let level = *event.metadata().level();
+                if level > tracing::Level::WARN {
                     return;
                 }
-                let mut fields = Fields::default();
+                let mut fields = Fields(level.to_string());
                 event.record(&mut fields);
                 self.0.send(fields.0).ok();
             }
@@ -483,6 +504,15 @@ mod tests {
             assert!(tracked.owner.lock().unwrap().as_ref().unwrap().reported);
             tx.commit().unwrap();
             assert!(tracked.snapshot().is_none());
+            // Once it ends, how long it was held in all and how long the commit took.
+            let ended = receive.recv_timeout(Duration::from_secs(2)).unwrap();
+            assert!(
+                ended.starts_with("WARN") && ended.contains("ended") && ended.contains("retag::idle_test"),
+                "{ended}"
+            );
+            let held: f64 = ended.split(" held_secs=").nth(1).unwrap().split(' ').next().unwrap().parse().unwrap();
+            assert!(held >= LIMIT.as_secs_f64(), "{ended}");
+            assert!(ended.contains(" commit_secs="), "{ended}");
         });
     }
 

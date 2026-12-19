@@ -681,7 +681,11 @@ type Print = (i64, i64, Option<String>, i64, i64);
 
 fn print(conn: &Connection) -> Result<Print> {
     Ok(conn.query_row(
-        "SELECT (SELECT COUNT(*) FROM assets WHERE archived_at IS NULL), (SELECT COUNT(*) FROM packs WHERE archived_at IS NULL),
+        // The live assets as all of them less the archived, each counted along an index: counted along the table, they
+        // took most of a second, on every visit to the Near copies page.
+        "SELECT (SELECT COUNT(*) FROM assets)
+                  - (SELECT COUNT(*) FROM assets INDEXED BY assets_archived WHERE archived_at IS NOT NULL),
+                (SELECT COUNT(*) FROM packs WHERE archived_at IS NULL),
                 (SELECT MAX(updated_at) FROM assets), (SELECT COUNT(*) FROM looks),
                 (SELECT COUNT(*) FROM sounds WHERE print IS NOT NULL)",
         [],

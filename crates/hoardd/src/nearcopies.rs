@@ -665,13 +665,30 @@ struct Kept {
     print: Print,
     generation: u64,
     sets: Arc<Vec<CopyGroup>>,
-    /// Saved before the server last started (see [`SAVED_AS`]): what's changed since can't be told, so they're worked
-    /// out again.
+    /// Saved before the server last started (see [`SAVED_AS`]) with no print to tell what's changed since, or by
+    /// another build: they're worked out again.
     from_before: bool,
 }
 
 /// The file the sets are saved in for the next start, so the Near copies page after a restart is answered at once.
 const SAVED_AS: &str = "near-copies-2";
+/// The file the library's print is saved in beside them, made at the same moment: while it's the library's still,
+/// and the build that worked them out is this one, the sets from before are the library's, and aren't worked out
+/// again (a minute or more, reading most of the library) at each start.
+const PRINT_AS: &str = "near-copies-print";
+
+/// The print saved beside the sets made at `made_at`, if it was saved with them (not with others, or before
+/// sets were saved over them) by this build (another may work them out otherwise).
+fn still_theirs(saved: Option<(SavedPrint, String)>, made_at: &str) -> Option<Print> {
+    saved.and_then(|(p, at)| (at == made_at && p.build == hoard_core::VERSION).then_some(p.print))
+}
+
+/// The library's print when the saved sets were worked out, and the build that did.
+#[derive(Debug, serde::Serialize, serde::Deserialize)]
+struct SavedPrint {
+    print: Print,
+    build: String,
+}
 
 /// What would change the library's sets: its live assets and packs, the last change to an asset, and how many
 /// pictures have been looked at and sounds listened to. Cheap to read, unlike the sets.
@@ -706,17 +723,19 @@ impl Cache {
         self.kept.lock().unwrap_or_else(PoisonError::into_inner).clone()
     }
 
-    /// The sets saved before the server started, kept unless they've been worked out meanwhile.
+    /// The sets saved before the server started, kept unless they've been worked out meanwhile; with the library's
+    /// print when they were, if it was saved with them by this build.
     async fn adopt_saved(&self) {
-        let Some((sets, _)) = db::saved_later::<Vec<CopyGroup>>(SAVED_AS).await else { return };
+        let Some((sets, made_at)) = db::saved_later::<Vec<CopyGroup>>(SAVED_AS).await else { return };
+        let print = still_theirs(db::saved_later::<SavedPrint>(PRINT_AS).await, &made_at);
         let mut kept = self.kept.lock().unwrap_or_else(PoisonError::into_inner);
         if kept.is_none() {
             *kept = Some(Kept {
                 at: Instant::now(),
-                print: Print::default(),
+                from_before: print.is_none(),
+                print: print.unwrap_or_default(),
                 generation: self.generation.fetch_add(1, Ordering::Relaxed) + 1,
                 sets: Arc::new(sets),
-                from_before: true,
             });
         }
     }
@@ -758,7 +777,17 @@ fn refresh(state: &AppState) {
 
 /// Works the sets out after the server starts, last of the work at startup (see `crate::warm_up`), so the Near copies
 /// page doesn't wait for them.
+/// The sets saved before it started are kept while the library is as it was then.
 pub(crate) async fn warm(state: &AppState) {
+    if state.near_copies.kept().is_none() {
+        state.near_copies.adopt_saved().await;
+    }
+    if let Some(kept) = state.near_copies.kept()
+        && !kept.from_before
+        && db::call(&state.pool, |c| print(c)).await.is_ok_and(|now| now == kept.print)
+    {
+        return;
+    }
     if let Err(e) = work_out(state).await {
         tracing::warn!(error = %format!("{e:#}"), "could not work out the library's near copies");
     }
@@ -781,14 +810,18 @@ async fn work_out(state: &AppState) -> Result<Kept> {
     let (seen, sets) = db::call(&state.pool, move |c| Ok((print(c)?, all(c, &st.looks, &st.sounds)?))).await?;
     let kept = Kept {
         at: Instant::now(),
-        print: seen,
+        print: seen.clone(),
         generation: state.near_copies.generation.fetch_add(1, Ordering::Relaxed) + 1,
         sets: Arc::new(sets),
         from_before: false,
     };
     *state.near_copies.kept.lock().unwrap_or_else(PoisonError::into_inner) = Some(kept.clone());
-    // Saved while still working, so two can't be saved over each other.
-    db::save_later(SAVED_AS, db::now(), Arc::clone(&kept.sets)).await;
+    // Saved while still working, so two can't be saved over each other; the print after the sets, made at the same
+    // moment, so a print beside sets it wasn't saved with can be told.
+    let made_at = db::now();
+    db::save_later(SAVED_AS, made_at.clone(), Arc::clone(&kept.sets)).await;
+    db::save_later(PRINT_AS, made_at, Arc::new(SavedPrint { print: seen, build: hoard_core::VERSION.to_owned() }))
+        .await;
     Ok(kept)
 }
 
@@ -803,6 +836,19 @@ pub(crate) async fn for_asset(state: &AppState, id: String) -> Result<Vec<NearCo
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Sets saved before a restart are the library's while the print saved with them, by this build, is.
+    #[test]
+    fn a_print_counts_only_beside_the_sets_it_was_saved_with_by_this_build() {
+        let print: Print = (5, 1, Some("2026-12-19T00:00:00Z".to_owned()), 3, 2);
+        let saved =
+            |at: &str, build: &str| Some((SavedPrint { print: print.clone(), build: build.to_owned() }, at.to_owned()));
+        let at = "2026-12-19T01:00:00Z";
+        assert_eq!(still_theirs(saved(at, hoard_core::VERSION), at), Some(print.clone()));
+        assert_eq!(still_theirs(saved("2026-12-18T01:00:00Z", hoard_core::VERSION), at), None, "other sets'");
+        assert_eq!(still_theirs(saved(at, "0.0.1"), at), None, "another build's");
+        assert_eq!(still_theirs(None, at), None, "none saved");
+    }
 
     fn item(kind: &str, ext: &str, size: i64) -> Item {
         Item {

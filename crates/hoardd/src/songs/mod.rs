@@ -438,18 +438,22 @@ pub(crate) fn queue<S: AsRef<str>>(c: &Connection, packs: impl IntoIterator<Item
     Ok(())
 }
 
-/// These files were listened to, which measured their tempo and the rest: songs they're part of take it up.
-pub(crate) fn heard(c: &Connection, hashes: &[String]) -> Result<()> {
-    let packs: Vec<String> = c
+/// The packs with songs these files are part of, or suggested for, which take up their tempo and the rest once
+/// they're listened to (see [`queue`]). A read, to do before the write that queues them.
+pub(crate) fn heard_by(c: &Connection, hashes: &[String]) -> Result<Vec<String>> {
+    // From the files: left to itself, SQLite went through every sound in the library for each of the three,
+    // over 5 seconds for 32 files while the sounds job held the write.
+    let packs = c
         .prepare(
-            "SELECT DISTINCT a.pack_id FROM assets a
-              WHERE a.blob_hash IN (SELECT value FROM json_each(?1)) AND a.kind = 'audio'
-                AND (a.id IN (SELECT asset_id FROM song_parts)
-                     OR a.id IN (SELECT asset_id FROM song_suggestions UNION SELECT with_id FROM song_suggestions))",
+            "SELECT DISTINCT a.pack_id FROM json_each(?1) h CROSS JOIN assets a ON a.blob_hash = h.value
+              WHERE a.kind = 'audio'
+                AND (EXISTS (SELECT 1 FROM song_parts p WHERE p.asset_id = a.id)
+                     OR EXISTS (SELECT 1 FROM song_suggestions s WHERE s.asset_id = a.id)
+                     OR EXISTS (SELECT 1 FROM song_suggestions s WHERE s.with_id = a.id))",
         )?
         .query_map([serde_json::to_string(hashes)?], |r| r.get(0))?
         .collect::<rusqlite::Result<_>>()?;
-    queue(c, packs)
+    Ok(packs)
 }
 
 /// These assets and, for each that's a song, its parts: what's archived, restored or deleted together.

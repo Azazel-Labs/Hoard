@@ -227,6 +227,7 @@ pub(crate) async fn run_job(state: &AppState) -> Result<()> {
 async fn save(state: &AppState, computed: &[Heard]) -> Result<()> {
     let rows = computed.to_vec();
     db::call(&state.pool, move |c| {
+        let songs = crate::songs::heard_by(c, &rows.iter().map(|(hash, _)| hash.clone()).collect::<Vec<_>>())?;
         let tx = db::transaction(c, "sounds::mod::save")?;
         {
             let mut stmt =
@@ -241,7 +242,7 @@ async fn save(state: &AppState, computed: &[Heard]) -> Result<()> {
                 }
             }
         }
-        crate::songs::heard(&tx, &rows.into_iter().map(|(hash, _)| hash).collect::<Vec<_>>())?;
+        crate::songs::queue(&tx, songs)?;
         tx.commit()?;
         Ok(())
     })

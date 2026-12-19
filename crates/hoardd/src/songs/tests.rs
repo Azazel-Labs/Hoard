@@ -250,3 +250,25 @@ fn a_song_is_found_by_what_its_parts_sound_like() {
         ["Cave", "Cave_Intro.wav", "Rain.wav", "Cave_Loop.wav"]
     );
 }
+
+#[test]
+fn files_heard_name_the_packs_of_their_songs_and_suggestions() {
+    let c = library(&[("part.wav", 30.0), ("song.wav", 60.0), ("maybe.wav", 30.0), ("with.wav", 30.0)]);
+    c.execute("INSERT INTO packs (id, name, status, created_at) VALUES ('q', 'More', 'ready', 'x')", []).unwrap();
+    for (pack, path) in [("q", "other.wav"), ("q", "lone.wav")] {
+        add(&c, pack, path, 30.0);
+    }
+    c.execute("INSERT INTO song_parts (asset_id, song_id, n) VALUES ('part.wav', 'song.wav', 0)", []).unwrap();
+    c.execute("INSERT INTO song_suggestions (asset_id, with_id, part) VALUES ('maybe.wav', 'other.wav', 'x')", [])
+        .unwrap();
+    let heard = |hashes: &[&str]| {
+        let mut packs = heard_by(&c, &hashes.iter().map(|h| (*h).to_owned()).collect::<Vec<_>>()).unwrap();
+        packs.sort();
+        packs
+    };
+    assert_eq!(heard(&["part.wav"]), ["p"], "a song's part");
+    assert_eq!(heard(&["maybe.wav"]), ["p"], "a file suggested for another");
+    assert_eq!(heard(&["other.wav"]), ["q"], "the file it's suggested with");
+    assert_eq!(heard(&["part.wav", "other.wav", "lone.wav"]), ["p", "q"]);
+    assert!(heard(&["lone.wav", "with.wav", "missing"]).is_empty(), "in no song");
+}

@@ -6207,9 +6207,9 @@ dependencies = [
 
 [[package]]
 name = "polysmelt"
-version = "0.23.2"
+version = "0.24.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "df92b74a9c3134371f3e77986ebe903db0244eac7028c99017e99c587c043a29"
+checksum = "cf8c12f401b22a6b224495396a784c1130dec1a5f82568012b6097d3d70d930e"
 dependencies = [
  "base64 0.22.1",
  "bytemuck",

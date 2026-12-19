@@ -9103,6 +9103,14 @@ Ligue a Epic em Adicionar pacotes → Fab. O modo automático transfere o editor
 source = "Unreal Editor"
 translation = "Unreal Editor"
 
+[messages.news-vertex-colors-body]
+source = "Models painted through their vertex colors (glTF’s COLOR_0), as many low-poly models are, now show their paint in thumbnails and measured views instead of a white shape, and searching by color finds them. Thumbnails made before are drawn again in the background."
+translation = "Os modelos pintados com cores de vértice (o COLOR_0 do glTF), como muitos modelos low-poly, mostram agora a sua pintura nas miniaturas e nas vistas medidas em vez de uma forma branca, e a pesquisa por cor encontra-os. As miniaturas feitas antes são redesenhadas em segundo plano."
+
+[messages.news-vertex-colors-title]
+source = "Vertex-painted models show their colors"
+translation = "Os modelos pintados por vértice mostram as suas cores"
+
 [messages.news-workers-free-memory-body]
 source = "Hoard can start more jobs at once only while there’s memory to spare. In Performance, set how many it may run and how much memory must be free to start each one past the first: it does more while the computer is idle and holds back while you’re using it."
 translation = "O Hoard pode iniciar mais tarefas em simultâneo apenas enquanto sobrar memória. Em Desempenho, defina quantas pode executar e quanta memória tem de estar livre para iniciar cada uma depois da primeira: faz mais quando o computador está inativo e contém-se enquanto o utiliza."

@@ -8894,6 +8894,14 @@ translation = """
 source = "Unreal Editor"
 translation = "Unreal Editor"
 
+[messages.news-vertex-colors-body]
+source = "Models painted through their vertex colors (glTF’s COLOR_0), as many low-poly models are, now show their paint in thumbnails and measured views instead of a white shape, and searching by color finds them. Thumbnails made before are drawn again in the background."
+translation = "以頂點色（glTF 的 COLOR_0）繪製的模型，例如許多低多邊形模型，現在會在縮圖與測量檢視中顯示所繪的顏色，而不是白色形狀，依顏色搜尋也能找到它們。先前產生的縮圖會在背景重新繪製。"
+
+[messages.news-vertex-colors-title]
+source = "Vertex-painted models show their colors"
+translation = "以頂點色繪製的模型會顯示它們的顏色"
+
 [messages.news-workers-free-memory-body]
 source = "Hoard can start more jobs at once only while there’s memory to spare. In Performance, set how many it may run and how much memory must be free to start each one past the first: it does more while the computer is idle and holds back while you’re using it."
 translation = "只有在記憶體有餘裕時，Hoard 才會同時啟動更多工作。在「效能」中設定最多執行幾個，以及啟動第一個之後的每個工作需要多少可用記憶體：電腦閒置時多做一些，你在使用時則會收斂。"

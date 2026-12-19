@@ -8920,6 +8920,14 @@ Hubungkan Epic di Menambahkan paket → Fab. Mode otomatis mengunduh editor Linu
 source = "Unreal Editor"
 translation = "Unreal Editor"
 
+[messages.news-vertex-colors-body]
+source = "Models painted through their vertex colors (glTF’s COLOR_0), as many low-poly models are, now show their paint in thumbnails and measured views instead of a white shape, and searching by color finds them. Thumbnails made before are drawn again in the background."
+translation = "Model yang diwarnai lewat warna verteks (COLOR_0 pada glTF), seperti banyak model low-poly, kini menampilkan warnanya di thumbnail dan tampilan terukur, bukan bentuk putih, dan pencarian berdasarkan warna menemukannya. Thumbnail yang dibuat sebelumnya digambar ulang di latar belakang."
+
+[messages.news-vertex-colors-title]
+source = "Vertex-painted models show their colors"
+translation = "Model yang diwarnai per verteks menampilkan warnanya"
+
 [messages.news-workers-free-memory-body]
 source = "Hoard can start more jobs at once only while there’s memory to spare. In Performance, set how many it may run and how much memory must be free to start each one past the first: it does more while the computer is idle and holds back while you’re using it."
 translation = "Hoard bisa memulai lebih banyak tugas sekaligus hanya selama masih ada memori tersisa. Di Kinerja, atur berapa banyak yang boleh berjalan dan berapa memori yang harus bebas untuk memulai setiap tugas setelah yang pertama: Hoard bekerja lebih banyak saat komputer menganggur dan menahan diri saat Anda memakainya."

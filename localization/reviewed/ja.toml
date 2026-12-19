@@ -8902,6 +8902,14 @@ Epic がブラウザーでの確認を求めた場合は、Epic のサイトか�
 source = "Unreal Editor"
 translation = "Unreal Editor"
 
+[messages.news-vertex-colors-body]
+source = "Models painted through their vertex colors (glTF’s COLOR_0), as many low-poly models are, now show their paint in thumbnails and measured views instead of a white shape, and searching by color finds them. Thumbnails made before are drawn again in the background."
+translation = "頂点カラー（glTF の COLOR_0）で塗られたモデルは、多くのローポリモデルのように、白い形ではなく塗られた色のままサムネイルと計測ビューに表示されるようになり、色で検索しても見つかります。以前に作られたサムネイルはバックグラウンドで描き直されます。"
+
+[messages.news-vertex-colors-title]
+source = "Vertex-painted models show their colors"
+translation = "頂点カラーで塗られたモデルが色付きで表示されます"
+
 [messages.news-workers-free-memory-body]
 source = "Hoard can start more jobs at once only while there’s memory to spare. In Performance, set how many it may run and how much memory must be free to start each one past the first: it does more while the computer is idle and holds back while you’re using it."
 translation = "Hoard はメモリに余裕があるときだけ、複数のジョブを同時に開始できます。「パフォーマンス」で、同時に実行できる数と、2 件目以降のジョブを開始するのに必要な空きメモリを設定します。コンピューターが空いているときは多くこなし、使っている間は控えめにします。"

@@ -9268,6 +9268,14 @@ Połącz Epic w Dodawanie pakietów → Fab. Tryb automatyczny pobiera edytor dl
 source = "Unreal Editor"
 translation = "Unreal Editor"
 
+[messages.news-vertex-colors-body]
+source = "Models painted through their vertex colors (glTF’s COLOR_0), as many low-poly models are, now show their paint in thumbnails and measured views instead of a white shape, and searching by color finds them. Thumbnails made before are drawn again in the background."
+translation = "Modele pomalowane kolorami wierzchołków (COLOR_0 w glTF), jak wiele modeli low-poly, pokazują teraz swoje kolory na miniaturach i w widokach z wymiarami zamiast białego kształtu, a wyszukiwanie po kolorze je znajduje. Wcześniej zrobione miniatury są rysowane ponownie w tle."
+
+[messages.news-vertex-colors-title]
+source = "Vertex-painted models show their colors"
+translation = "Modele malowane kolorami wierzchołków pokazują swoje kolory"
+
 [messages.news-workers-free-memory-body]
 source = "Hoard can start more jobs at once only while there’s memory to spare. In Performance, set how many it may run and how much memory must be free to start each one past the first: it does more while the computer is idle and holds back while you’re using it."
 translation = "Hoard może uruchamiać więcej zadań naraz tylko wtedy, gdy zostaje wolna pamięć. W sekcji Wydajność ustaw, ile zadań może działać i ile pamięci musi być wolne, by uruchomić każde zadanie po pierwszym: gdy komputer jest bezczynny, robi więcej, a gdy go używasz, zwalnia."

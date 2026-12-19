@@ -9123,6 +9123,14 @@ Yhdistä Epic kohdassa Pakettien lisääminen → Fab. Automaattinen tila lataa 
 source = "Unreal Editor"
 translation = "Unreal Editor"
 
+[messages.news-vertex-colors-body]
+source = "Models painted through their vertex colors (glTF’s COLOR_0), as many low-poly models are, now show their paint in thumbnails and measured views instead of a white shape, and searching by color finds them. Thumbnails made before are drawn again in the background."
+translation = "Kärkipistevärein (glTF:n COLOR_0) maalatut mallit, kuten monet low poly -mallit, näyttävät nyt värinsä pikkukuvissa ja mitatuissa näkymissä valkoisen muodon sijaan, ja värihaku löytää ne. Aiemmin tehdyt pikkukuvat piirretään uudelleen taustalla."
+
+[messages.news-vertex-colors-title]
+source = "Vertex-painted models show their colors"
+translation = "Kärkipistevärein maalatut mallit näyttävät värinsä"
+
 [messages.news-workers-free-memory-body]
 source = "Hoard can start more jobs at once only while there’s memory to spare. In Performance, set how many it may run and how much memory must be free to start each one past the first: it does more while the computer is idle and holds back while you’re using it."
 translation = "Hoard voi käynnistää useampia töitä kerralla vain, kun muistia riittää. Aseta kohdassa Suorituskyky, montako työtä saa olla käynnissä ja kuinka paljon muistia pitää olla vapaana kunkin ensimmäisen jälkeisen työn käynnistämiseen: kun tietokone on joutilaana, Hoard tekee enemmän, ja kun käytät sitä, se hillitsee itseään."

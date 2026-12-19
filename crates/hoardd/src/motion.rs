@@ -37,7 +37,8 @@ const QUALITY: f32 = 70.0;
 ///    own units, not 100 times as far.
 /// 2. Each records the character its skeleton played on when it was drawn (`drawn_on`), also when it was drawn on
 ///    its own mesh or on none, so one drawn before its skeleton had a character is drawn again once it has.
-pub(crate) const DRAWN: i64 = 2;
+/// 3. A character painted through its vertex colors (glTF's `COLOR_0`) is drawn in its paint, not white.
+pub(crate) const DRAWN: i64 = 3;
 
 /// Whether a fill is running, and whether another was asked for while it ran.
 static BUSY: AtomicBool = AtomicBool::new(false);

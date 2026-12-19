@@ -2044,4 +2044,8 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
                       AND NOT EXISTS (SELECT 1 FROM asset_origin o WHERE o.asset_id = a.id AND o.ext = 'uasset'))
          AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind IN ('materials', 'retag') AND j.pack_id = p.id
                            AND j.status = 'queued');",
+    // 162: the assets that couldn't be read or drawn, which every start looks for (`issues::what_ran_out`). Found by
+    // going through every asset's meta, it took 25 s on a library of 612,000 before the server took requests.
+    "CREATE INDEX assets_errored ON assets(pack_id)
+       WHERE json_extract(meta, '$.analysis_error') IS NOT NULL OR json_extract(meta, '$.thumb_error') IS NOT NULL;",
 ];

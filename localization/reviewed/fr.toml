@@ -9108,8 +9108,8 @@ source = "Unreal Editor"
 translation = "Unreal Editor"
 
 [messages.news-vertex-colors-body]
-source = "Models painted through their vertex colors (glTF’s COLOR_0), as many low-poly and voxel models are, now show their paint in thumbnails, measured views and turning tiles instead of a white shape, and searching by color finds them. Thumbnails made before are drawn again in the background."
-translation = "Les modèles peints par leurs couleurs de sommets (le COLOR_0 de glTF), comme beaucoup de modèles low-poly et voxel, montrent désormais leur peinture dans les miniatures, les vues mesurées et les tours complets au lieu d’une forme blanche, et la recherche par couleur les trouve. Les miniatures faites auparavant sont redessinées en arrière-plan."
+source = "Models painted through their vertex colors (glTF’s COLOR_0), as many low-poly models are, now show their paint in thumbnails and measured views instead of a white shape, and searching by color finds them. Thumbnails made before are drawn again in the background."
+translation = "Les modèles peints par leurs couleurs de sommets (le COLOR_0 de glTF), comme beaucoup de modèles low-poly, montrent désormais leur peinture dans les miniatures et les vues mesurées au lieu d’une forme blanche, et la recherche par couleur les trouve. Les miniatures faites auparavant sont redessinées en arrière-plan."
 
 [messages.news-vertex-colors-title]
 source = "Vertex-painted models show their colors"

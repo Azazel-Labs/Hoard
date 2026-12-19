@@ -440,21 +440,15 @@ pub(crate) fn bare_materials(path: &Path, ext: &str, has: &dyn Fn(&str) -> bool)
         let rgb: Vec<f64> = color.into_iter().flatten().take(3).filter_map(Value::as_f64).collect();
         rgb.iter().all(|c| (c - rgb[0]).abs() < 0.03)
     };
-    let painted: HashSet<u64> = doc
-        .json()
-        .get("meshes")
-        .and_then(Value::as_array)
-        .into_iter()
-        .flatten()
-        .filter_map(|m| m.get("primitives").and_then(Value::as_array))
-        .flatten()
-        .filter(|p| p.pointer("/attributes/COLOR_0").is_some())
-        .filter_map(|p| p.get("material").and_then(Value::as_u64))
-        .collect();
+    // Read only where some surface has vertex colors: a model without has none painted.
+    let colored = doc.json().get("meshes").and_then(Value::as_array).into_iter().flatten().any(|m| {
+        m.get("primitives")
+            .and_then(Value::as_array)
+            .is_some_and(|p| p.iter().any(|p| p.pointer("/attributes/COLOR_0").is_some()))
+    });
+    let painted = if colored { hoard_render::painted_materials(&doc.to_glb()?)? } else { HashSet::new() };
     let mut names: Vec<String> = Vec::new();
-    for (_, m) in
-        materials.iter().enumerate().filter(|(i, m)| !textured(m) && gray(m) && !painted.contains(&(*i as u64)))
-    {
+    for (_, m) in materials.iter().enumerate().filter(|(i, m)| !textured(m) && gray(m) && !painted.contains(i)) {
         let Some(name) = m.get("name").and_then(Value::as_str).filter(|n| !n.trim().is_empty()) else { continue };
         if !names.iter().any(|n| n == name) {
             names.push(name.to_owned());
@@ -1223,11 +1217,15 @@ Connections:  {
         };
         std::fs::write(&glb, mesh.to_glb().unwrap()).unwrap();
         assert_eq!(bare_materials(&glb, "glb", &has).unwrap(), ["table"]);
-        // Painted through its vertices, the white table has a look of its own: no texture is guessed for it.
-        let mut painted = mesh.clone();
-        painted.prims[0].colors = vec![[0.6, 0.3, 0.1, 1.0]; 3];
-        std::fs::write(&glb, painted.to_glb().unwrap()).unwrap();
-        assert_eq!(bare_materials(&glb, "glb", &has).unwrap(), [""; 0], "painted");
+        // Painted through its vertices, the white table has a look of its own: no texture is guessed for it. A white
+        // or black color layer (an exporter's empty one) says nothing of how it looks.
+        for (color, bare) in [([0.6, 0.3, 0.1, 1.0], false), ([1.0; 4], true), ([0.0, 0.0, 0.0, 1.0], true)] {
+            let mut painted = mesh.clone();
+            painted.prims[0].colors = vec![color; 3];
+            std::fs::write(&glb, painted.to_glb().unwrap()).unwrap();
+            let want: &[&str] = if bare { &["table"] } else { &[] };
+            assert_eq!(bare_materials(&glb, "glb", &has).unwrap(), want, "{color:?}");
+        }
         std::fs::write(&glb, mesh.to_glb().unwrap()).unwrap();
         let mut png = std::io::Cursor::new(Vec::new());
         image::RgbaImage::new(1, 1).write_to(&mut png, image::ImageFormat::Png).unwrap();

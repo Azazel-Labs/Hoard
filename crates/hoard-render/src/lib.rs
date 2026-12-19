@@ -31,7 +31,7 @@ pub mod placement;
 pub mod sphere;
 pub mod turntable;
 
-pub use bake::{Finish, UNKNOWN, stand_in, stand_in_name};
+pub use bake::{Finish, UNKNOWN, painted_materials, paints, stand_in, stand_in_name};
 pub use measured::{Measured, NoSuchObject, Object};
 
 const RENDER_SIZE: u32 = 512;
@@ -50,15 +50,24 @@ struct Vertex {
     /// its own coordinate set and its own `KHR_texture_transform`, applied once when the model is baked.
     uv: [[f32; 2]; 3],
     /// The model's own color here, linear (glTF's `COLOR_0`), multiplying the material's: white where it has none.
-    /// Its alpha is already 1 on a surface that's solid (`OPAQUE`), where glTF says it counts for nothing.
-    color: [f32; 4],
+    /// Its alpha is already 1 on a surface that's solid (`OPAQUE`), where glTF says it counts for nothing. Sixteen bits a
+    /// part, which keeps dark colors smooth in 8 bytes rather than 16, since every vertex of every model carries it.
+    color: [u16; 4],
 }
 
 impl Vertex {
     /// A vertex whose textures all read the same coordinates, with no color of its own.
     fn new(pos: [f32; 3], normal: [f32; 3], uv: [f32; 2]) -> Self {
-        Self { pos, normal, uv: [uv; 3], color: [1.0; 4] }
+        Self { pos, normal, uv: [uv; 3], color: WHITE }
     }
+}
+
+/// A vertex with no color of its own.
+const WHITE: [u16; 4] = [u16::MAX; 4];
+
+/// A linear color, each part 0 to 1, as [`Vertex::color`] keeps it.
+fn unorm16(c: [f32; 4]) -> [u16; 4] {
+    c.map(|v| (v.clamp(0.0, 1.0) * f32::from(u16::MAX)).round() as u16)
 }
 
 /// The texture roles, as indexes into [`Vertex::uv`] and [`Draw::sampling`].
@@ -160,10 +169,11 @@ struct Draw {
     checker: f32,
 }
 
+#[cfg(test)]
 impl Draw {
-    /// Whether its vertices carry colors of their own (glTF's `COLOR_0`) other than white.
+    /// Whether its vertices carry colors of their own (glTF's `COLOR_0`), as [`paints`] tells.
     fn painted(&self) -> bool {
-        self.vertices.iter().any(|v| v.color[..3] != [1.0; 3])
+        self.vertices.iter().any(|v| v.color[..3] != WHITE[..3])
     }
 }
 
@@ -171,7 +181,7 @@ impl Draw {
 /// is solid all over is drawn as solid: a see-through surface hides nothing behind it, so a box whose material was
 /// exported as `BLEND` by mistake would show its own inside through its walls. Glass (transmission) stays as it is.
 fn drawn_alpha(draw: &Draw, images: &[Option<image::RgbaImage>]) -> Alpha {
-    let see_through_vertex = draw.vertices.iter().any(|v| v.color[3] < 1.0);
+    let see_through_vertex = draw.vertices.iter().any(|v| v.color[3] < u16::MAX);
     if draw.alpha != Alpha::Blend || draw.color[3] < 1.0 || see_through_vertex || draw.transmission > 0.0 {
         return draw.alpha;
     }
@@ -335,7 +345,7 @@ impl Renderer {
                         step_mode: wgpu::VertexStepMode::Vertex,
                         attributes: &wgpu::vertex_attr_array![
                             0 => Float32x3, 1 => Float32x3, 2 => Float32x2, 3 => Float32x2, 4 => Float32x2,
-                            5 => Float32x4
+                            5 => Unorm16x4
                         ],
                     })],
                 },
@@ -415,8 +425,8 @@ impl Renderer {
     }
 
     /// Render a .gltf/.glb file wearing `color` as its color map, the way the portal shows a model with a material
-    /// beside it. `None` when the model has color maps of its own, or colors painted on its vertices: those are what it
-    /// shows.
+    /// beside it. `None` when the model has color maps of its own: those are what it shows. Colors painted on its
+    /// vertices multiply the one it wears, as glTF has them multiply a texture of its own.
     pub fn render_file_dressed(
         &self,
         path: &Path,
@@ -425,8 +435,7 @@ impl Renderer {
     ) -> Result<Option<image::RgbaImage>> {
         let (doc, buffers, images) = load::file(path)?;
         let mut draws = bake(&doc, &buffers);
-        // Colors painted on its vertices are its own as much as a texture is.
-        if draws.iter().any(|d| d.texture.is_some() || d.painted()) {
+        if draws.iter().any(|d| d.texture.is_some()) {
             return Ok(None);
         }
         let mut images = images;
@@ -1023,7 +1032,7 @@ mod tests {
             let mut boxed = figure(0.0);
             boxed[0].color = color;
             for v in &mut boxed[0].vertices {
-                v.color = paint;
+                v.color = unorm16(paint);
             }
             let img = r.render(&boxed, &[], 64, THREE_QUARTER).unwrap();
             if let Ok(dir) = std::env::var("HOARD_RENDER_OUT") {
@@ -1048,7 +1057,7 @@ mod tests {
         let mut boxed = figure(0.0).remove(0);
         boxed.alpha = Alpha::Blend;
         assert_eq!(drawn_alpha(&boxed, &[]), Alpha::Opaque, "solid all over");
-        boxed.vertices[0].color[3] = 0.5;
+        boxed.vertices[0].color[3] = u16::MAX / 2;
         assert_eq!(drawn_alpha(&boxed, &[]), Alpha::Blend);
     }
 

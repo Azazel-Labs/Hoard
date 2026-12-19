@@ -2044,4 +2044,17 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
                       AND NOT EXISTS (SELECT 1 FROM asset_origin o WHERE o.asset_id = a.id AND o.ext = 'uasset'))
          AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind IN ('materials', 'retag') AND j.pack_id = p.id
                            AND j.status = 'queued');",
+    // 162: a plain material that a model wears painted through its vertex colors (glTF's `COLOR_0`) isn't bare: the
+    // paint is its look, and no texture is guessed for it by name. Models with bare materials have them read again, and
+    // their packs are gone through again.
+    "INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
+       SELECT 'materials', p.id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
+              strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+       FROM packs p WHERE p.status = 'ready' AND p.archived_at IS NULL
+         AND EXISTS (SELECT 1 FROM assets a WHERE a.pack_id = p.id AND a.kind = 'model'
+                      AND json_array_length(a.meta, '$.bare_slots') > 0)
+         AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind IN ('materials', 'retag') AND j.pack_id = p.id
+                           AND j.status = 'queued');
+     UPDATE assets SET meta = json_remove(meta, '$.bare_slots')
+       WHERE kind = 'model' AND json_array_length(meta, '$.bare_slots') > 0;",
 ];

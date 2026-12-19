@@ -8887,8 +8887,8 @@ source = "Unreal Editor"
 translation = "Unreal Editor"
 
 [messages.news-vertex-colors-body]
-source = "Models painted through their vertex colors (glTF’s COLOR_0), as many low-poly and voxel models are, now show their paint in thumbnails, measured views and turning tiles instead of a white shape, and searching by color finds them. Thumbnails made before are drawn again in the background."
-translation = "以頂點色（glTF 的 COLOR_0）繪製的模型，例如許多低多邊形與體素模型，現在會在縮圖、測量檢視與轉台中顯示所繪的顏色，而不是白色形狀，依顏色搜尋也能找到它們。先前產生的縮圖會在背景重新繪製。"
+source = "Models painted through their vertex colors (glTF’s COLOR_0), as many low-poly models are, now show their paint in thumbnails and measured views instead of a white shape, and searching by color finds them. Thumbnails made before are drawn again in the background."
+translation = "以頂點色（glTF 的 COLOR_0）繪製的模型，例如許多低多邊形模型，現在會在縮圖與測量檢視中顯示所繪的顏色，而不是白色形狀，依顏色搜尋也能找到它們。先前產生的縮圖會在背景重新繪製。"
 
 [messages.news-vertex-colors-title]
 source = "Vertex-painted models show their colors"

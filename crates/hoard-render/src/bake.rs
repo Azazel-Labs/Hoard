@@ -2,7 +2,7 @@
 
 use glam::{Mat3, Mat4, Vec3};
 
-use super::{Alpha, Draw, Sampling, Vertex, Wrap};
+use super::{Alpha, Draw, Sampling, Vertex, WHITE, Wrap, unorm16};
 
 /// What glTF's core material has no room for, or this renderer leaves out of other models: read from a material's
 /// extras, under [`Finish::KEY`], where the server puts it when it dresses a model in one of an engine's materials.
@@ -258,7 +258,12 @@ fn bake_mesh(mesh: &gltf::Mesh<'_>, world: Mat4, buffers: &[gltf::buffer::Data],
             coords.and_then(|c| c.get(i)).map_or([0.0, 0.0], |&at| place.apply(at))
         };
         let opaque = material.alpha_mode() == gltf::material::AlphaMode::Opaque;
-        let painted = vertex_colors(&reader, positions.len(), opaque);
+        // A material the server dressed in an engine's (Unreal's, Unity's) brings the whole look: there the vertex
+        // colors are the material's to use, mostly as masks (how far a leaf sways), not a tint. The browser's viewer
+        // leaves them out too.
+        let colors = if dressed.is_some() { None } else { vertex_colors(&reader, positions.len(), opaque) };
+        let painted = colors.as_ref().is_some_and(|c| c.1);
+        let colors = colors.map(|c| c.0);
         let vertices = positions
             .iter()
             .enumerate()
@@ -266,7 +271,7 @@ fn bake_mesh(mesh: &gltf::Mesh<'_>, world: Mat4, buffers: &[gltf::buffer::Data],
                 pos: p.to_array(),
                 normal: normals.get(i).copied().unwrap_or(Vec3::Y).to_array(),
                 uv: places.map(|place| uv(place, i)),
-                color: painted.as_ref().and_then(|c| c.get(i)).copied().unwrap_or([1.0; 4]),
+                color: colors.as_ref().and_then(|c| c.get(i)).copied().unwrap_or(WHITE),
             })
             .collect();
         out.push(Draw {
@@ -294,27 +299,69 @@ fn bake_mesh(mesh: &gltf::Mesh<'_>, world: Mat4, buffers: &[gltf::buffer::Data],
             glow_map: glow_map.as_ref().map(|t| t.texture().source().index()),
             finish: dressed.unwrap_or_else(|| Finish { glow: glow.unwrap_or_default(), ..Finish::default() }),
             // Colors painted on the vertices are a look of their own, whatever the material is called.
-            checker: f32::from(u8::from(color.is_none() && glow.is_none() && painted.is_none() && unknown(&material))),
+            checker: f32::from(u8::from(color.is_none() && glow.is_none() && !painted && unknown(&material))),
         });
     }
 }
 
-/// A primitive's own colors, one a vertex, linear, as glTF's `COLOR_0` has them (three or four parts; floats, or bytes
-/// or shorts standing for 0 to 1): they multiply the material's color and texture. Only the first set is drawn, as glTF
-/// says. On a solid surface (`OPAQUE`) their alpha counts for nothing, and some pipelines keep data of their own
-/// there, so it's taken as 1. `None` when there are none, or not one for every vertex.
-fn vertex_colors<'a, 's, F>(reader: &gltf::mesh::Reader<'a, 's, F>, count: usize, opaque: bool) -> Option<Vec<[f32; 4]>>
+/// Whether a model's vertex colors (glTF's `COLOR_0`, linear) say how it looks: not all white, which changes nothing,
+/// and not all black, an empty color layer, which would turn the whole model black (the browser's viewer leaves
+/// those out too). The one test for drawing them, for the checker of a material nobody knows, and for whether a plain
+/// material is bare.
+#[must_use]
+pub fn paints(colors: &[[f32; 4]]) -> bool {
+    let rgb = || colors.iter().flat_map(|c| &c[..3]);
+    rgb().any(|&c| c >= 0.02) && rgb().any(|&c| c < 0.996)
+}
+
+/// A primitive's own colors, one a vertex, as [`Vertex::color`] keeps them, and whether they paint it ([`paints`]).
+/// glTF's `COLOR_0` has three or four parts (floats, or bytes or shorts standing for 0 to 1), linear; they multiply the
+/// material's color and texture. Only the first set is drawn, as glTF says. On a solid surface (`OPAQUE`) their alpha
+/// counts for nothing, and some pipelines keep data of their own there, so it's taken as 1. Colors that don't paint
+/// are taken as white, keeping their alpha where it counts. `None` when that leaves nothing, or there's not one for
+/// every vertex.
+fn vertex_colors<'a, 's, F>(
+    reader: &gltf::mesh::Reader<'a, 's, F>,
+    count: usize,
+    opaque: bool,
+) -> Option<(Vec<[u16; 4]>, bool)>
 where
     F: Clone + Fn(gltf::Buffer<'a>) -> Option<&'s [u8]>,
 {
-    let colors: Vec<[f32; 4]> = reader
+    let mut colors: Vec<[f32; 4]> = reader
         .read_colors(0)?
         .into_rgba_f32()
-        .map(|[r, g, b, a]| {
-            [r, g, b, if opaque { 1.0 } else { a }].map(|c| if c.is_finite() { c.max(0.0) } else { 1.0 })
-        })
+        .map(|[r, g, b, a]| [r, g, b, if opaque { 1.0 } else { a }].map(|c| if c.is_finite() { c } else { 1.0 }))
         .collect();
-    (colors.len() == count).then_some(colors)
+    if colors.len() != count {
+        return None;
+    }
+    let painted = paints(&colors);
+    if !painted {
+        if colors.iter().all(|c| c[3] >= 1.0) {
+            return None;
+        }
+        for c in &mut colors {
+            c[..3].fill(1.0);
+        }
+    }
+    Some((colors.into_iter().map(unorm16).collect(), painted))
+}
+
+/// The materials (by index) that some primitive of a glTF or GLB wears painted, its vertex colors saying how it looks
+/// ([`paints`]): a plain material there is only what the paint multiplies.
+pub fn painted_materials(bytes: &[u8]) -> anyhow::Result<std::collections::HashSet<usize>> {
+    let (doc, buffers) = super::load::geometry(bytes)?;
+    let mut painted = std::collections::HashSet::new();
+    for prim in doc.meshes().flat_map(|m| m.primitives()) {
+        let Some(material) = prim.material().index() else { continue };
+        let reader = prim.reader(|b| buffers.get(b.index()).map(|d| &d.0[..]));
+        let Some(colors) = reader.read_colors(0) else { continue };
+        if paints(&colors.into_rgba_f32().collect::<Vec<_>>()) {
+            painted.insert(material);
+        }
+    }
+    Ok(painted)
 }
 
 /// How a texture is read, as its glTF sampler says.
@@ -480,13 +527,13 @@ mod tests {
         assert_eq!((dressed.finish.glow, dressed.glow_map), ([0.0, 0.0, 3.0], Some(0)));
     }
 
-    /// One triangle painted through `COLOR_0` alone: a pure red, alpha 0.035 (where a pipeline keeps a code of its
-    /// own), in the layout `kind` and `component` say, on a white material named `material` in `mode`.
-    fn painted(kind: &str, component: u32, mode: &str, material: &str) -> crate::Draw {
+    /// One triangle painted through `COLOR_0` alone, in `rgb` with alpha 0.035 (where a pipeline keeps a code of its
+    /// own), in the layout `kind` and `component` say, on a white material named `material` in `mode`, with `extras`
+    /// after its color.
+    fn painted_in(kind: &str, component: u32, rgb: [f32; 3], material: &str, mode: &str, extras: &str) -> Vec<u8> {
         use base64::Engine as _;
         let positions: [f32; 9] = [0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0];
         let mut bin = bytemuck::cast_slice::<f32, u8>(&positions).to_vec();
-        let alpha = 0.035_f32;
         let parts = if kind == "VEC3" { 3 } else { 4 };
         // Each vertex's color starts on four bytes, as glTF asks: bytes and shorts are padded.
         let (normalized, stride) = match component {
@@ -496,7 +543,7 @@ mod tests {
         };
         for _ in 0..3 {
             let mut one = Vec::new();
-            for v in [1.0, 0.0, 0.0, alpha].into_iter().take(parts) {
+            for v in [rgb[0], rgb[1], rgb[2], 0.035].into_iter().take(parts) {
                 match component {
                     5126 => one.extend_from_slice(&v.to_le_bytes()),
                     5121 => one.push((v * 255.0_f32).round() as u8),
@@ -508,20 +555,31 @@ mod tests {
         }
         let len = bin.len();
         let data = base64::engine::general_purpose::STANDARD.encode(&bin);
-        let gltf = format!(
+        format!(
             r#"{{"asset":{{"version":"2.0"}},"scene":0,"scenes":[{{"nodes":[0]}}],"nodes":[{{"mesh":0}}],
             "meshes":[{{"primitives":[{{"attributes":{{"POSITION":0,"COLOR_0":1}},"material":0}}]}}],
-            "materials":[{{"name":"{material}","alphaMode":"{mode}","pbrMetallicRoughness":{{"baseColorFactor":[1,1,1,1]}}}}],
+            "materials":[{{"name":"{material}","alphaMode":"{mode}",
+              "pbrMetallicRoughness":{{"baseColorFactor":[1,1,1,1]}}{extras}}}],
             "accessors":[
               {{"bufferView":0,"componentType":5126,"count":3,"type":"VEC3","min":[0,0,0],"max":[1,1,0]}},
               {{"bufferView":1,"componentType":{component},"normalized":{normalized},"count":3,"type":"{kind}"}}],
-            "bufferViews":[{{"buffer":0,"byteLength":36}},{{"buffer":0,"byteOffset":36,"byteLength":{rest},"byteStride":{stride}}}],
+            "bufferViews":[{{"buffer":0,"byteLength":36}},
+              {{"buffer":0,"byteOffset":36,"byteLength":{rest},"byteStride":{stride}}}],
             "buffers":[{{"byteLength":{len},"uri":"data:application/octet-stream;base64,{data}"}}]}}"#,
             rest = len - 36,
-        );
-        let g = gltf::Gltf::from_slice(gltf.as_bytes()).unwrap();
+        )
+        .into_bytes()
+    }
+
+    fn baked(gltf: &[u8]) -> crate::Draw {
+        let g = gltf::Gltf::from_slice(gltf).unwrap();
         let buffers = gltf::import_buffers(&g.document, None, g.blob).unwrap();
         bake(&g.document, &buffers).remove(0)
+    }
+
+    /// A triangle painted red.
+    fn painted(kind: &str, component: u32, mode: &str, material: &str) -> crate::Draw {
+        baked(&painted_in(kind, component, [1.0, 0.0, 0.0], material, mode, ""))
     }
 
     /// `COLOR_0` is read in every layout glTF allows (Blender writes normalized shorts, three.js floats), and its alpha
@@ -529,33 +587,63 @@ mod tests {
     /// cuts out or shows through.
     #[test]
     fn vertex_colors_are_read_in_every_layout() {
+        let max = f32::from(u16::MAX);
         for (kind, component) in
             [("VEC3", 5126), ("VEC4", 5126), ("VEC4", 5121), ("VEC4", 5123), ("VEC3", 5121), ("VEC3", 5123)]
         {
             let solid = painted(kind, component, "OPAQUE", "Material");
             for v in &solid.vertices {
-                let [r, g, b, a] = v.color;
-                assert!(
-                    (r - 1.0).abs() < 1e-3 && g.abs() < 1e-3 && b.abs() < 1e-3,
-                    "{kind} {component}: {:?}",
-                    v.color
-                );
-                assert!((a - 1.0).abs() < 1e-6, "{kind} {component}: an opaque surface's alpha is 1, not {a}");
+                assert_eq!(v.color, [u16::MAX, 0, 0, u16::MAX], "{kind} {component}: red, and solid");
             }
             assert!(solid.painted());
             let want = if kind == "VEC3" { 1.0 } else { 0.035 };
             for mode in ["MASK", "BLEND"] {
-                let a = painted(kind, component, mode, "Material").vertices[0].color[3];
+                let a = f32::from(painted(kind, component, mode, "Material").vertices[0].color[3]) / max;
                 assert!((a - want).abs() < 3e-3, "{kind} {component} {mode}: alpha {a}, not {want}");
             }
         }
     }
 
-    /// A model painted through its vertices on a material an exporter put in (Blender's plain `Material` is not one,
-    /// but a `DefaultMaterial` is) shows its paint, not the checker of a material nobody knows.
+    /// Only colors that say how a model looks count ([`super::paints`]): a white layer changes nothing, so a stand-in
+    /// material under it is still drawn as nobody knows it, and a black one (an empty layer) would turn it all black,
+    /// so it's drawn as if it had none, as the browser's viewer draws it. Paint shows instead of the checker.
     #[test]
-    fn painted_vertices_are_no_unknown_material() {
-        assert!(painted("VEC4", 5123, "OPAQUE", "DefaultMaterial").checker.abs() < f32::EPSILON);
+    fn only_colors_that_paint_count() {
+        let draw = |rgb, mode| baked(&painted_in("VEC4", 5123, rgb, "lambert1", mode, ""));
+        for (rgb, what) in [([1.0; 3], "white"), ([0.0; 3], "black"), ([0.01, 0.0, 0.015], "nearly black")] {
+            let solid = draw(rgb, "OPAQUE");
+            assert!(solid.vertices.iter().all(|v| v.color == crate::WHITE), "{what}: drawn without");
+            assert!((solid.checker - 0.0).abs() > f32::EPSILON, "{what}: still a stand-in");
+            // Where alpha counts, it's kept: only the color goes.
+            let cut = draw(rgb, "MASK");
+            assert_eq!(cut.vertices[0].color[..3], crate::WHITE[..3], "{what}");
+            assert!(cut.vertices[0].color[3] < u16::MAX / 10, "{what}: its alpha cuts");
+        }
+        let red = draw([1.0, 0.0, 0.0], "OPAQUE");
+        assert!(red.painted() && red.checker.abs() < f32::EPSILON, "red paint shows, not the checker");
+        assert!(super::paints(&[[0.5, 0.5, 0.5, 1.0]]), "gray paint darkens");
+        assert!(super::paints(&[[1.0; 4], [0.0, 0.0, 0.0, 1.0]]), "black eyes on white fur");
+    }
+
+    /// A material the server dressed in an engine's brings its whole look: its vertex colors are the material's own
+    /// data there (a leaf's sway), not a tint, so they aren't drawn, even where they'd cut it out.
+    #[test]
+    fn a_dressed_material_leaves_its_vertex_colors_out() {
+        let extras = r#","extras":{"hoard_finish":{"specular":0.5,"occlusion":0,"through":[0,0,0],"solid":1,
+            "glow":[0,0,0]}}"#;
+        for mode in ["OPAQUE", "MASK"] {
+            let leaf = baked(&painted_in("VEC4", 5123, [0.0, 1.0, 0.2], "MI_Leaf", mode, extras));
+            assert!(leaf.vertices.iter().all(|v| v.color == crate::WHITE), "{mode}");
+        }
+    }
+
+    /// The materials a model wears painted, for telling which plain ones are bare: by the same test.
+    #[test]
+    fn painted_materials_are_found_by_the_same_test() {
+        let materials = |rgb| super::painted_materials(&painted_in("VEC3", 5126, rgb, "table", "OPAQUE", "")).unwrap();
+        assert_eq!(materials([0.6, 0.3, 0.1]), [0].into());
+        assert!(materials([1.0; 3]).is_empty());
+        assert!(materials([0.0; 3]).is_empty());
     }
 
     fn near(a: [f32; 2], b: [f32; 2]) -> bool {

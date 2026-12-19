@@ -233,8 +233,24 @@ impl Owner {
 fn write_verb(sql: &str) -> Option<String> {
     // Never retain SQL, bindings, literals, or credentials in diagnostics.
     let verb = sql.split_whitespace().next()?.to_ascii_uppercase();
-    matches!(verb.as_str(), "INSERT" | "UPDATE" | "DELETE" | "REPLACE" | "CREATE" | "ALTER" | "DROP" | "VACUUM")
-        .then_some(verb)
+    (matches!(verb.as_str(), "INSERT" | "UPDATE" | "DELETE" | "REPLACE" | "CREATE" | "ALTER" | "DROP" | "VACUUM")
+        && !temporary(sql))
+    .then_some(verb)
+}
+
+/// Whether a statement changes only the connection's own temporary tables, as a search's rankings: those take no lock
+/// on the database, so one that runs long holds up no one. A search filling them for over five seconds was reported as
+/// a write held that long. Hoard names them `temp.` or makes them `CREATE TEMP`.
+fn temporary(sql: &str) -> bool {
+    let words: Vec<String> = sql.split_whitespace().take(8).map(str::to_ascii_uppercase).collect();
+    let Some(first) = words.first() else { return false };
+    if first == "CREATE" {
+        return words.get(1).is_some_and(|w| w == "TEMP" || w == "TEMPORARY");
+    }
+    // The table changed is the word after INTO, FROM or TABLE, or after UPDATE (and OR ..., IF EXISTS).
+    let skip =
+        ["OR", "ROLLBACK", "ABORT", "REPLACE", "FAIL", "IGNORE", "IF", "EXISTS", "TABLE", "INDEX", "INTO", "FROM"];
+    words.iter().skip(1).find(|w| !skip.contains(&w.as_str())).is_some_and(|w| w.starts_with("TEMP."))
 }
 
 fn connections() -> Vec<Arc<Tracked>> {
@@ -557,5 +573,32 @@ mod tests {
         c.execute("INSERT INTO settings(key,value) VALUES ('secret-test', 'private-credential')", []).unwrap();
         assert!(tracked(&c).unwrap().snapshot().is_none());
         assert_eq!(write_verb("UPDATE settings SET value='private-credential'"), Some("UPDATE".into()));
+    }
+
+    /// A search's own temporary tables take no lock on the database: filling them isn't a write anyone waits for.
+    #[test]
+    fn statements_on_temporary_tables_hold_no_write() {
+        for sql in [
+            "INSERT INTO temp.word_rank (asset_id, rank) SELECT 1, 2",
+            "INSERT OR IGNORE INTO temp.blend (id) VALUES (?1)",
+            "INSERT OR REPLACE INTO temp.look_rank (hash, score) VALUES (?1, ?2)",
+            "DELETE FROM temp.sorting",
+            "CREATE TEMP TABLE IF NOT EXISTS sorting (row INTEGER PRIMARY KEY)",
+            "create temporary table x (a)",
+            "DROP TABLE IF EXISTS temp.redo",
+            "UPDATE temp.named SET file = 1",
+        ] {
+            assert_eq!(write_verb(sql), None, "{sql}");
+        }
+        for (sql, verb) in [
+            ("INSERT INTO assets (id) VALUES (1)", "INSERT"),
+            ("INSERT OR IGNORE INTO asset_tags (asset_id) VALUES (1)", "INSERT"),
+            ("DELETE FROM jobs WHERE id = 1", "DELETE"),
+            ("CREATE INDEX assets_errored ON assets(pack_id)", "CREATE"),
+            ("DROP TABLE IF EXISTS old_things", "DROP"),
+            ("INSERT INTO main.temporary_things (a) VALUES (1)", "INSERT"),
+        ] {
+            assert_eq!(write_verb(sql).as_deref(), Some(verb), "{sql}");
+        }
     }
 }

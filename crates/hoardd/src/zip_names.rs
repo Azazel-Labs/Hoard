@@ -86,7 +86,8 @@ pub(crate) async fn run(state: AppState) {
 /// Put right the listed files' paths, and the names made from them. Returns how many were wrong.
 fn repair(conn: &Connection) -> Result<usize> {
     let listed: Vec<(String, String, String, String)> = conn
-        .prepare("SELECT a.pack_id, a.id, a.path, a.name FROM misread_names m JOIN assets a ON a.id = m.asset_id")?
+        // From the list, nearly always empty: left to itself, SQLite went through every asset at each start.
+        .prepare("SELECT a.pack_id, a.id, a.path, a.name FROM misread_names m CROSS JOIN assets a ON a.id = m.asset_id")?
         .query_map([], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?)))?
         .collect::<rusqlite::Result<_>>()?;
     let mut packs: BTreeMap<String, Vec<(String, String, String)>> = BTreeMap::new();

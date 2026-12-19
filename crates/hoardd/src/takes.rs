@@ -268,7 +268,8 @@ pub(crate) async fn make_logged(state: &AppState, pack_id: &str) {
 pub(crate) async fn backfill(state: &AppState) {
     let packs = db::call(&state.pool, |c| {
         let mut stmt = c.prepare(&format!(
-            "SELECT DISTINCT a.pack_id FROM assets a JOIN rigs r ON r.asset_id = a.id
+            // From the rigs: left to itself, SQLite went through every model and animation for its rig, 3 s.
+            "SELECT DISTINCT a.pack_id FROM rigs r CROSS JOIN assets a ON a.id = r.asset_id
               WHERE a.kind IN ('model', 'animation') AND NOT {IS_TAKE}
                 AND (SELECT COUNT(*) FROM json_each(r.rig, '$.clips') c WHERE json_extract(c.value, '$.secs') >= ?1) >= 2
                 AND (NOT EXISTS (SELECT 1 FROM assets t WHERE json_extract(t.meta, '$.take_of') = +a.id)

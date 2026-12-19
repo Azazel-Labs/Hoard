@@ -180,8 +180,9 @@ pub(crate) struct Skeletons(Mutex<Option<(u64, Arc<Vec<Skeleton>>)>>);
 /// Every character (a model skinned to its bones) and animation in the library, from their rigs.
 fn skeletons(conn: &Connection) -> Result<Vec<Skeleton>> {
     let mut stmt = conn.prepare(
+        // From the rigs: left to itself, SQLite went through every model and animation for its rig, 3.6 s.
         "SELECT a.id, a.pack_id, a.kind, r.rig, json_extract(a.meta, '$.take_of') FROM rigs r
-           JOIN assets a ON a.id = r.asset_id
+           CROSS JOIN assets a ON a.id = r.asset_id
           WHERE a.kind IN ('model', 'animation')",
     )?;
     let rows = stmt.query_map([], |r| {

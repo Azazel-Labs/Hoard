@@ -3498,6 +3498,7 @@ settings-store-lookup = Automaticky vyhledávat stránky v obchodech
 settings-unreal = Soubory Unrealu
 settings-unreal-reset = Soubory Unrealu: zpět na výchozí
 settings-unreal-what = Co dělat se soubory .uasset.
+settings-keep-unreal-cache = Ponechat soubory mezipaměti Unrealu (.ddp)
 settings-conv = Pravidla převodu
 settings-conv-what = Převádí soubory, které Hoard uchovává, do jednoho formátu, například všechny OBJ a FBX do GLB, aby byla knihovna jednotná. Převedený soubor zaujme místo originálu i s jeho názvem, štítky, kolekcemi a odkazy. Soubory ve sledovaných složkách se nikdy nemění.
 # A checkbox that turns one conversion rule on or off.

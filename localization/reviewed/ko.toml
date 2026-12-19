@@ -11586,6 +11586,10 @@ translation = "GPU 사용: { $renderer }"
 source = "No GPU found, so in software ({ $renderer })"
 translation = "GPU가 없어서 소프트웨어로 렌더링({ $renderer })"
 
+[messages.settings-keep-unreal-cache]
+source = "Keep Unreal’s cache files (.ddp)"
+translation = "Unreal 캐시 파일(.ddp) 유지"
+
 [messages.settings-limits]
 source = "Work and limits"
 translation = "작업 및 한도"

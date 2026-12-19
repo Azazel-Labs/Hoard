@@ -12190,6 +12190,10 @@ translation = "На GPU: { $renderer }"
 source = "No GPU found, so in software ({ $renderer })"
 translation = "GPU не знайдено, тому програмно ({ $renderer })"
 
+[messages.settings-keep-unreal-cache]
+source = "Keep Unreal’s cache files (.ddp)"
+translation = "Зберігати файли кешу Unreal (.ddp)"
+
 [messages.settings-limits]
 source = "Work and limits"
 translation = "Робота й обмеження"

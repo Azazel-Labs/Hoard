@@ -11897,6 +11897,10 @@ translation = "På grafikprocessorn: { $renderer }"
 source = "No GPU found, so in software ({ $renderer })"
 translation = "Ingen grafikprocessor hittades, så i mjukvara ({ $renderer })"
 
+[messages.settings-keep-unreal-cache]
+source = "Keep Unreal’s cache files (.ddp)"
+translation = "Behåll Unreals cachefiler (.ddp)"
+
 [messages.settings-limits]
 source = "Work and limits"
 translation = "Arbete och gränser"

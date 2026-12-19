@@ -3334,6 +3334,7 @@ settings-store-lookup = Αυτόματη αναζήτηση σελίδων κα�
 settings-unreal = Πακέτα Unreal
 settings-unreal-reset = Πακέτα Unreal: επαναφορά στην προεπιλογή
 settings-unreal-what = Τι να γίνεται με τα αρχεία .uasset.
+settings-keep-unreal-cache = Διατήρηση των αρχείων κρυφής μνήμης του Unreal (.ddp)
 settings-conv = Κανόνες μετατροπής
 settings-conv-what = Μετατρέπει τα αρχεία που κρατά το Hoard σε μία μορφή, π.χ. όλα τα OBJ και FBX σε GLB, ώστε η βιβλιοθήκη να είναι ομοιόμορφη. Το αρχείο που μετατράπηκε παίρνει τη θέση του πρωτοτύπου, με το όνομα, τις ετικέτες, τις συλλογές και τους συνδέσμους του. Τα αρχεία σε παρακολουθούμενους φακέλους δεν αλλάζουν ποτέ.
 # A checkbox that turns one conversion rule on or off.

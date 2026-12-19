@@ -11943,6 +11943,10 @@ translation = "Näytönohjaimella: { $renderer }"
 source = "No GPU found, so in software ({ $renderer })"
 translation = "Näytönohjainta ei löytynyt, joten ohjelmallisesti ({ $renderer })"
 
+[messages.settings-keep-unreal-cache]
+source = "Keep Unreal’s cache files (.ddp)"
+translation = "Säilytä Unrealin välimuistitiedostot (.ddp)"
+
 [messages.settings-limits]
 source = "Work and limits"
 translation = "Työ ja rajat"

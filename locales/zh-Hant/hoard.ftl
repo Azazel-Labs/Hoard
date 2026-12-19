@@ -2996,6 +2996,7 @@ settings-store-lookup = 自動查詢商店頁面
 settings-unreal = Unreal 套件
 settings-unreal-reset = Unreal 套件：恢復預設值
 settings-unreal-what = 如何處理 .uasset 檔案。
+settings-keep-unreal-cache = 保留 Unreal 的快取檔案（.ddp）
 settings-conv = 轉換規則
 settings-conv-what = 將 Hoard 保存的檔案轉換為同一種格式，例如把所有 OBJ 與 FBX 轉為 GLB，讓整個素材庫的格式一致。轉換後的檔案會取代原始檔案，並保留其名稱、標籤、收藏集與連結。監看資料夾中的檔案永遠不會被變更。
 # A checkbox that turns one conversion rule on or off.

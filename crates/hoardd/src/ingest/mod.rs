@@ -278,6 +278,9 @@ pub(crate) fn ingest_pack(
         }
     }
     files.retain(|f| kept(&root, f));
+    if !state.settings.get().keep_unreal_cache {
+        files.retain(|f| !unpack::is_unreal_cache(f));
+    }
     files.sort();
     let license = detect_pack_license(&root, &files);
     let readme = context::read_readmes(&root, &files);

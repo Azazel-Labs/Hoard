@@ -11660,6 +11660,10 @@ translation = "Di GPU: { $renderer }"
 source = "No GPU found, so in software ({ $renderer })"
 translation = "GPU tidak ditemukan, jadi memakai software ({ $renderer })"
 
+[messages.settings-keep-unreal-cache]
+source = "Keep Unreal’s cache files (.ddp)"
+translation = "Simpan berkas cache Unreal (.ddp)"
+
 [messages.settings-limits]
 source = "Work and limits"
 translation = "Kerja dan batas"

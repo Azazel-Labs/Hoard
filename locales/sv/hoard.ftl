@@ -3255,6 +3255,7 @@ settings-store-lookup = Slå upp butikssidor automatiskt
 settings-unreal = Unreal-paketfiler
 settings-unreal-reset = Unreal-paketfiler: tillbaka till standardvärdet
 settings-unreal-what = Vad som ska göras med .uasset-filer.
+settings-keep-unreal-cache = Behåll Unreals cachefiler (.ddp)
 settings-conv = Konverteringsregler
 settings-conv-what = Konvertera filer som Hoard lagrar till ett format, till exempel alla OBJ och FBX till GLB, så att hela biblioteket blir enhetligt. Den konverterade filen tar originalets plats, med dess namn, taggar, samlingar och länkar. Filer i bevakade mappar ändras aldrig.
 # A checkbox that turns one conversion rule on or off.

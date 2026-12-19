@@ -43,6 +43,12 @@ pub(crate) fn is_junk(rel: &str) -> bool {
         || is_scratch(file)
 }
 
+/// Unreal's derived-data cache (`Compressed.ddp`): Unreal Editor's prepared copies of a project's assets, gigabytes
+/// that it makes again from them. Left out of packs unless the `keep_unreal_cache` setting keeps them.
+pub(super) fn is_unreal_cache(path: &Path) -> bool {
+    path.extension().is_some_and(|e| e.eq_ignore_ascii_case("ddp"))
+}
+
 /// What Hoard itself writes beside a file for a moment (a model's GLB to draw its thumbnail from, a song's WAV). A stop
 /// leaves them there, and the run that carries on would take them for the pack's, then delete them itself.
 fn is_scratch(file: &str) -> bool {
@@ -493,6 +499,9 @@ mod tests {
         assert!(is_junk("Meshes/Tuna_1.fbx.hoard-preview.glb"));
         assert!(is_junk("Songs/theme.hoard-render.wav") && is_junk("Songs/theme.hoard-out.mp3"));
         assert!(!is_junk("Meshes/preview.glb"));
+        assert!(is_unreal_cache(Path::new("UE_5.8/DerivedDataCache/Compressed.ddp")));
+        assert!(is_unreal_cache(Path::new("Cache/old.DDP")));
+        assert!(!is_unreal_cache(Path::new("Content/Hero.uasset")));
     }
 
     #[test]

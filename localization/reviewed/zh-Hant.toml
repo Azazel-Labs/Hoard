@@ -11622,6 +11622,10 @@ translation = "使用 GPU：{ $renderer }"
 source = "No GPU found, so in software ({ $renderer })"
 translation = "找不到 GPU，因此使用軟體算繪（{ $renderer }）"
 
+[messages.settings-keep-unreal-cache]
+source = "Keep Unreal’s cache files (.ddp)"
+translation = "保留 Unreal 的快取檔案（.ddp）"
+
 [messages.settings-limits]
 source = "Work and limits"
 translation = "工作量與上限"

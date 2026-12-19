@@ -63,6 +63,20 @@ const UNREAL: { value: UnrealConvert; readonly label: string; readonly hint: str
       <span><strong>{{ u.label }}</strong><small>{{ u.hint }}</small></span>
     </label>
   </div>
+    <div class="switches">
+      <div class="opt-row">
+        <label class="check">
+          <input
+            type="checkbox"
+            :checked="s.options.keep_unreal_cache.value"
+            :disabled="busy"
+            @change="save({ keep_unreal_cache: ($event.target as HTMLInputElement).checked })"
+          />
+          {{ t('settings-keep-unreal-cache') }}
+        </label>
+        <ResetButton v-if="changed('keep_unreal_cache')" :to="onOff(s.options.keep_unreal_cache.default)" :disabled="busy" @reset="resetOpt('keep_unreal_cache')" />
+      </div>
+    </div>
   </section>
   <ConversionRules :settings="s.conversion_rules" :busy="busy" @saved="take" @unauthorized="unauthorized" />
 </template>

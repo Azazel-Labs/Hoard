@@ -3672,6 +3672,8 @@ settings-store-lookup = Look up store pages automatically
 settings-unreal = Unreal packages
 settings-unreal-reset = Unreal packages: back to the default
 settings-unreal-what = What to do with .uasset files.
+# A checkbox, off by default. .ddp files are Unreal Editor's cache of prepared data, which it can make again.
+settings-keep-unreal-cache = Keep Unreal’s cache files (.ddp)
 settings-conv = Conversion rules
 settings-conv-what = Convert files Hoard keeps to one format, such as every OBJ and FBX to GLB, so the library is all alike. The converted file takes the original’s place, with its name, tags, collections and links. Files in watched folders are never changed.
 # A checkbox that turns one conversion rule on or off.

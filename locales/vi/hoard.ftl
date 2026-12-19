@@ -2990,6 +2990,7 @@ settings-store-lookup = Tự động tra cứu trang cửa hàng
 settings-unreal = Package Unreal
 settings-unreal-reset = Package Unreal: về mặc định
 settings-unreal-what = Làm gì với tệp .uasset.
+settings-keep-unreal-cache = Giữ các tệp bộ nhớ đệm của Unreal (.ddp)
 settings-conv = Quy tắc chuyển đổi
 settings-conv-what = Chuyển đổi các tệp Hoard lưu giữ sang một định dạng, chẳng hạn mọi tệp OBJ và FBX sang GLB, để cả thư viện đồng nhất. Tệp đã chuyển đổi thế chỗ tệp gốc, giữ nguyên tên, thẻ, bộ sưu tập và liên kết của nó. Tệp trong thư mục theo dõi không bao giờ bị thay đổi.
 # A checkbox that turns one conversion rule on or off.

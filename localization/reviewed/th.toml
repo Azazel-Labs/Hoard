@@ -11619,6 +11619,10 @@ translation = "บน GPU: { $renderer }"
 source = "No GPU found, so in software ({ $renderer })"
 translation = "ไม่พบ GPU จึงใช้ซอฟต์แวร์ ({ $renderer })"
 
+[messages.settings-keep-unreal-cache]
+source = "Keep Unreal’s cache files (.ddp)"
+translation = "เก็บไฟล์แคชของ Unreal (.ddp) ไว้"
+
 [messages.settings-limits]
 source = "Work and limits"
 translation = "งานและขีดจำกัด"

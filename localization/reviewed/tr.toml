@@ -11693,6 +11693,10 @@ translation = "GPU’da: { $renderer }"
 source = "No GPU found, so in software ({ $renderer })"
 translation = "GPU bulunamadı, bu yüzden yazılımla ({ $renderer })"
 
+[messages.settings-keep-unreal-cache]
+source = "Keep Unreal’s cache files (.ddp)"
+translation = "Unreal’ın önbellek dosyalarını (.ddp) sakla"
+
 [messages.settings-limits]
 source = "Work and limits"
 translation = "İş ve sınırlar"

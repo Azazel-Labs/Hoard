@@ -3489,6 +3489,7 @@ settings-store-lookup = Căutați automat paginile de magazin
 settings-unreal = Pachete Unreal
 settings-unreal-reset = Pachete Unreal: înapoi la valoarea implicită
 settings-unreal-what = Ce să se facă cu fișierele .uasset.
+settings-keep-unreal-cache = Păstrează fișierele cache ale Unreal (.ddp)
 settings-conv = Reguli de conversie
 settings-conv-what = Convertiți fișierele păstrate de Hoard într-un singur format, de exemplu toate OBJ și FBX în GLB, ca biblioteca să fie uniformă. Fișierul convertit ia locul originalului, cu numele, etichetele, colecțiile și linkurile sale. Fișierele din dosarele urmărite nu sunt modificate niciodată.
 # A checkbox that turns one conversion rule on or off.

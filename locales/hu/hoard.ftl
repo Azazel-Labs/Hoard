@@ -3068,6 +3068,7 @@ settings-store-lookup = Áruházi oldalak automatikus keresése
 settings-unreal = Unreal-csomagfájlok
 settings-unreal-reset = Unreal-csomagfájlok: vissza az alapértelmezéshez
 settings-unreal-what = Mi történjen a .uasset fájlokkal.
+settings-keep-unreal-cache = Az Unreal gyorsítótárfájljainak (.ddp) megtartása
 settings-conv = Átalakítási szabályok
 settings-conv-what = A Hoard által tárolt fájlok átalakítása egyetlen formátumra, például minden OBJ és FBX fájlé GLB-re, hogy a könyvtár egységes legyen. Az átalakított fájl átveszi az eredeti helyét, megtartva a nevét, címkéit, gyűjteményeit és hivatkozásait. A figyelt mappákban lévő fájlok soha nem változnak.
 # A checkbox that turns one conversion rule on or off.

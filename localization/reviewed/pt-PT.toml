@@ -11903,6 +11903,10 @@ translation = "Na GPU: { $renderer }"
 source = "No GPU found, so in software ({ $renderer })"
 translation = "Nenhuma GPU encontrada, por isso em software ({ $renderer })"
 
+[messages.settings-keep-unreal-cache]
+source = "Keep Unreal’s cache files (.ddp)"
+translation = "Manter os ficheiros de cache do Unreal (.ddp)"
+
 [messages.settings-limits]
 source = "Work and limits"
 translation = "Trabalho e limites"

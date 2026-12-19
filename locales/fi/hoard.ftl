@@ -3337,6 +3337,7 @@ settings-store-lookup = Hae kauppasivut automaattisesti
 settings-unreal = Unreal-paketit
 settings-unreal-reset = Unreal-paketit: palauta oletus
 settings-unreal-what = Mitä .uasset-tiedostoille tehdään.
+settings-keep-unreal-cache = Säilytä Unrealin välimuistitiedostot (.ddp)
 settings-conv = Muunnossäännöt
 settings-conv-what = Muunna Hoardin säilyttämät tiedostot yhteen muotoon, esimerkiksi kaikki OBJ- ja FBX-tiedostot GLB-muotoon, jotta kirjasto on yhtenäinen. Muunnettu tiedosto korvaa alkuperäisen ja säilyttää sen nimen, tunnisteet, kokoelmat ja linkit. Valvottujen kansioiden tiedostoja ei koskaan muuteta.
 # A checkbox that turns one conversion rule on or off.

@@ -3043,6 +3043,7 @@ settings-store-lookup = Mağaza sayfalarını otomatik olarak ara
 settings-unreal = Unreal paketleri
 settings-unreal-reset = Unreal paketleri: varsayılana dön
 settings-unreal-what = .uasset dosyalarıyla ne yapılacağı.
+settings-keep-unreal-cache = Unreal’ın önbellek dosyalarını (.ddp) sakla
 settings-conv = Dönüştürme kuralları
 settings-conv-what = Hoard’un sakladığı dosyaları tek bir biçime dönüştürün; örneğin tüm OBJ ve FBX dosyalarını GLB’ye. Böylece kütüphanedeki her şey aynı biçimde olur. Dönüştürülen dosya; adı, etiketleri, koleksiyonları ve bağlantılarıyla özgün dosyanın yerini alır. İzlenen klasörlerdeki dosyalar hiçbir zaman değiştirilmez.
 # A checkbox that turns one conversion rule on or off.

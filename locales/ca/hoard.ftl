@@ -3256,6 +3256,7 @@ settings-store-lookup = Cerca automàticament les pàgines de botiga
 settings-unreal = Paquets d'Unreal
 settings-unreal-reset = Paquets d'Unreal: torna al valor per defecte
 settings-unreal-what = Què s'ha de fer amb els fitxers .uasset.
+settings-keep-unreal-cache = Conserva els fitxers de memòria cau d’Unreal (.ddp)
 settings-conv = Regles de conversió
 settings-conv-what = Converteix els fitxers que desa Hoard a un sol format, com ara tots els OBJ i FBX a GLB, perquè la biblioteca sigui homogènia. El fitxer convertit ocupa el lloc de l'original i en conserva el nom, les etiquetes, les col·leccions i els enllaços. Els fitxers de les carpetes vigilades no es modifiquen mai.
 # A checkbox that turns one conversion rule on or off.

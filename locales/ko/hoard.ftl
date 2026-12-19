@@ -2957,6 +2957,7 @@ settings-store-lookup = 스토어 페이지 자동으로 찾기
 settings-unreal = Unreal 패키지
 settings-unreal-reset = Unreal 패키지: 기본값으로
 settings-unreal-what = .uasset 파일을 어떻게 할지 정합니다.
+settings-keep-unreal-cache = Unreal 캐시 파일(.ddp) 유지
 settings-conv = 변환 규칙
 settings-conv-what = Hoard가 보관하는 파일을 하나의 형식으로 변환해서 라이브러리를 통일합니다. 예를 들어 모든 OBJ와 FBX를 GLB로 바꿉니다. 변환된 파일은 원본을 대신하며 이름, 태그, 컬렉션, 링크를 그대로 유지합니다. 감시 폴더의 파일은 절대 바꾸지 않습니다.
 # A checkbox that turns one conversion rule on or off.

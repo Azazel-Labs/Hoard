@@ -3249,6 +3249,7 @@ settings-store-lookup = Soek winkelbladsye outomaties op
 settings-unreal = Unreal-pakkette
 settings-unreal-reset = Unreal-pakkette: terug na die verstek
 settings-unreal-what = Wat om met .uasset-lêers te doen.
+settings-keep-unreal-cache = Hou Unreal se kaslêers (.ddp)
 settings-conv = Omskakelreëls
 settings-conv-what = Skakel lêers wat Hoard hou na een formaat om, soos elke OBJ en FBX na GLB, sodat die biblioteek eenvormig is. Die omgeskakelde lêer neem die oorspronklike se plek in, met sy naam, etikette, versamelings en skakels. Lêers in gemonitorde vouers word nooit verander nie.
 # A checkbox that turns one conversion rule on or off.

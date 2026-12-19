@@ -3022,6 +3022,7 @@ settings-store-lookup = Cari halaman toko secara otomatis
 settings-unreal = Paket Unreal
 settings-unreal-reset = Paket Unreal: kembali ke bawaan
 settings-unreal-what = Apa yang dilakukan dengan berkas .uasset.
+settings-keep-unreal-cache = Simpan berkas cache Unreal (.ddp)
 settings-conv = Aturan konversi
 settings-conv-what = Konversi berkas yang disimpan Hoard ke satu format, misalnya semua OBJ dan FBX ke GLB, agar seluruh pustaka seragam. Berkas hasil konversi menggantikan berkas asli, dengan nama, tag, koleksi, dan tautannya. Berkas di folder pantauan tidak pernah diubah.
 # A checkbox that turns one conversion rule on or off.

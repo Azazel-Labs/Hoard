@@ -423,8 +423,9 @@ pub(crate) fn bare_materials(path: &Path, ext: &str, has: &dyn Fn(&str) -> bool)
         .with_skins(false)
         .with_morph_targets(false)
         .with_cameras(false)
-        .with_lights(false)
-        .with_extras(false);
+        .with_lights(false);
+    // Extras kept: a material an engine's, or one the server marked unknown, says so there, and its vertex colors
+    // aren't paint (see `hoard_render::painted_materials`).
     let folder = path.parent().unwrap_or(Path::new("."));
     let doc = open(path, ext, &Textured { folder: Folder::new(folder), has }, keep)?;
     let materials = doc.json().get("materials").and_then(Value::as_array).map_or(&[][..], Vec::as_slice);

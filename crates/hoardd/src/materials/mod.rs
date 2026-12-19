@@ -564,13 +564,14 @@ fn tie_up(
     ids: &HashMap<&str, String>,
     repainted: &HashSet<String>,
 ) -> Result<()> {
-    slices.turn()?;
+    // Each over the whole pack, named for itself: one held the database over five seconds, and which wasn't known.
+    slices.step("materials::rename_maps")?;
     crate::naming::rename_maps(slices.tx()?, pack_id, were_maps)?;
-    slices.turn()?;
+    slices.step("materials::link_models")?;
     link_models(slices.tx()?, pack_id, &slotted.worn, prefabs, named)?;
-    slices.turn()?;
+    slices.step("materials::link_unreal_slots")?;
     link_unreal_slots(slices, pack_id, slotted, ids, repainted)?;
-    slices.turn()?;
+    slices.step("materials::mark_owned")?;
     mark_owned(slices.tx()?, pack_id)?;
     Ok(())
 }

@@ -338,6 +338,14 @@ impl<'c> Slices<'c> {
         Ok(())
     }
 
+    /// [`Self::turn`], and name what's written from here on `operation`: a step over a whole pack that holds the
+    /// database too long is then named for itself, not for the run it's part of.
+    pub(crate) fn step(&mut self, operation: &'static str) -> Result<()> {
+        self.turn()?;
+        self.operation = operation;
+        Ok(())
+    }
+
     /// Commit the last slice.
     pub(crate) fn commit(mut self) -> Result<()> {
         match self.tx.take() {

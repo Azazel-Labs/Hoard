@@ -2728,6 +2728,8 @@ experiment-tile-spin = 포인터 아래 타일 돌리기
 experiment-tile-spin-what = 모델이나 재질 타일에 포인터를 잠시 올려 둔 뒤 가로로 움직이면 모델이나 구가 따라 돕니다.
 news-vertex-colors-title = 버텍스 컬러로 칠한 모델이 색을 보여 줍니다
 news-vertex-colors-body = 많은 로우폴리 모델처럼 버텍스 컬러(glTF의 COLOR_0)로 칠한 모델이 이제 썸네일과 측정 보기에서 흰 모양 대신 칠한 색으로 보이고, 색으로 검색해도 찾을 수 있습니다. 이전에 만든 썸네일은 백그라운드에서 다시 그려집니다.
+news-unreal-cache-title = Unreal 캐시 파일은 제외됩니다
+news-unreal-cache-body = Unreal 팩에는 Unreal Editor가 미리 준비한 데이터의 캐시(.ddp 파일)가 들어 있는 경우가 많습니다. 수 기가바이트에 달하지만 Unreal이 팩에서 다시 만들 수 있습니다. 이제 Hoard는 새 팩에서 이 파일을 제외합니다. 유지하려면 팩 추가에서 Unreal 캐시 파일(.ddp) 유지를 켜세요.
 news-motion-2d-title = 2D 애니메이션도 타일에서 움직입니다
 news-motion-2d-body = 움직이는 썸네일을 켜면 Spine과 DragonBones 스켈레톤, Lottie 애니메이션, Aseprite 파일, 스프라이트 시트도 3D 애니메이션처럼 타일을 가리키는 동안 짧은 루프를 재생합니다. 브라우저는 열 때 각각의 루프를 녹화하며, 팩 전체는 '이 브라우저에서 썸네일 만들기'로 녹화합니다.
 news-kiwicat-options-title = Kiwicat 모델이 가져오기 옵션을 유지합니다
@@ -2959,6 +2961,7 @@ settings-store-lookup = 스토어 페이지 자동으로 찾기
 settings-unreal = Unreal 패키지
 settings-unreal-reset = Unreal 패키지: 기본값으로
 settings-unreal-what = .uasset 파일을 어떻게 할지 정합니다.
+settings-keep-unreal-cache = Unreal 캐시 파일(.ddp) 유지
 settings-conv = 변환 규칙
 settings-conv-what = Hoard가 보관하는 파일을 하나의 형식으로 변환해서 라이브러리를 통일합니다. 예를 들어 모든 OBJ와 FBX를 GLB로 바꿉니다. 변환된 파일은 원본을 대신하며 이름, 태그, 컬렉션, 링크를 그대로 유지합니다. 감시 폴더의 파일은 절대 바꾸지 않습니다.
 # A checkbox that turns one conversion rule on or off.

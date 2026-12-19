@@ -3254,6 +3254,8 @@ experiment-tile-spin = Otáčet dlaždice pod ukazatelem
 experiment-tile-spin-what = Nech ukazatel chvíli na dlaždici modelu nebo materiálu a pak s ním přejeď: model nebo koule se otáčí s ním.
 news-vertex-colors-title = Modely malované barvami vrcholů ukazují své barvy
 news-vertex-colors-body = Modely obarvené barvami vrcholů (COLOR_0 ve formátu glTF), jako mnoho low-poly modelů, teď na náhledech a měřených pohledech ukazují své barvy místo bílého tvaru a hledání podle barvy je najde. Dříve vytvořené náhledy se na pozadí vykreslí znovu.
+news-unreal-cache-title = Soubory mezipaměti Unrealu se vynechávají
+news-unreal-cache-body = Balíčky pro Unreal často obsahují mezipaměť připravených dat Unreal Editoru (soubory .ddp), gigabajty, které si Unreal z balíčku vytvoří znovu. Hoard je teď z nových balíčků vynechává. Chcete-li je ponechat, zapněte Ponechat soubory mezipaměti Unrealu v části Přidávání balíčků.
 news-motion-2d-title = 2D animace se hýbou na svých dlaždicích
 news-motion-2d-body = Se zapnutými pohyblivými náhledy přehrávají kostry Spine a DragonBones, animace Lottie, soubory Aseprite a sprite sheety krátkou smyčku, když na jejich dlaždici najedete ukazatelem, stejně jako 3D animace. Prohlížeč nahraje smyčku každé z nich, když ji otevřete, nebo celého balíčku pomocí Vytvořit miniatury v tomto prohlížeči.
 news-kiwicat-options-title = Modely Kiwicat si ponechají možnosti importu
@@ -3500,6 +3502,7 @@ settings-store-lookup = Automaticky vyhledávat stránky v obchodech
 settings-unreal = Soubory Unrealu
 settings-unreal-reset = Soubory Unrealu: zpět na výchozí
 settings-unreal-what = Co dělat se soubory .uasset.
+settings-keep-unreal-cache = Ponechat soubory mezipaměti Unrealu (.ddp)
 settings-conv = Pravidla převodu
 settings-conv-what = Převádí soubory, které Hoard uchovává, do jednoho formátu, například všechny OBJ a FBX do GLB, aby byla knihovna jednotná. Převedený soubor zaujme místo originálu i s jeho názvem, štítky, kolekcemi a odkazy. Soubory ve sledovaných složkách se nikdy nemění.
 # A checkbox that turns one conversion rule on or off.

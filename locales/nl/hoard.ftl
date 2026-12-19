@@ -3010,6 +3010,8 @@ experiment-tile-spin = Tegels onder de aanwijzer draaien
 experiment-tile-spin-what = Laat de aanwijzer even op de tegel van een model of materiaal rusten en beweeg hem dan opzij: het model of de bol draait mee.
 news-vertex-colors-title = Met vertexkleuren beschilderde modellen tonen hun kleuren
 news-vertex-colors-body = Modellen die met vertexkleuren (COLOR_0 in glTF) zijn beschilderd, zoals veel low-polymodellen, tonen hun kleuren nu in miniaturen en gemeten weergaven in plaats van een witte vorm, en zoeken op kleur vindt ze. Eerder gemaakte miniaturen worden op de achtergrond opnieuw getekend.
+news-unreal-cache-title = Cachebestanden van Unreal worden weggelaten
+news-unreal-cache-body = Unreal-pakketten bevatten vaak de cache met voorbereide gegevens van Unreal Editor (.ddp-bestanden), gigabytes die Unreal opnieuw uit het pakket maakt. Hoard laat ze nu weg uit nieuwe pakketten. Zet Cachebestanden van Unreal bewaren aan bij Pakketten toevoegen om ze te houden.
 news-motion-2d-title = 2D-animaties bewegen op hun tegels
 news-motion-2d-body = Met bewegende miniaturen aan spelen Spine- en DragonBones-skeletten, Lottie-animaties, Aseprite-bestanden en spritesheets een korte lus af terwijl je naar hun tegel wijst, net als 3D-animaties. Je browser neemt de lus van elk op wanneer je die opent, of van een heel pakket met Miniaturen maken in deze browser.
 news-kiwicat-options-title = Kiwicat-modellen houden hun importopties
@@ -3253,6 +3255,7 @@ settings-store-lookup = Storepagina's automatisch opzoeken
 settings-unreal = Unreal-packages
 settings-unreal-reset = Unreal-packages: terug naar de standaardwaarde
 settings-unreal-what = Wat er met .uasset-bestanden moet gebeuren.
+settings-keep-unreal-cache = Cachebestanden van Unreal (.ddp) bewaren
 settings-conv = Conversieregels
 settings-conv-what = Converteer bestanden die Hoard zelf bewaart naar één formaat, zoals elke OBJ en FBX naar GLB, zodat de hele bibliotheek gelijk is. Het geconverteerde bestand neemt de plaats van het origineel in, met zijn naam, tags, collecties en links. Bestanden in bewaakte mappen worden nooit gewijzigd.
 # A checkbox that turns one conversion rule on or off.

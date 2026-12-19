@@ -3010,6 +3010,8 @@ experiment-tile-spin = Draai teëls onder die wyser
 experiment-tile-spin-what = Laat die wyser ’n oomblik op ’n model of materiaal se teël rus en skuif dit dan oor: die model of bol draai saam.
 news-vertex-colors-title = Hoekpunt-geverfde modelle wys hul kleure
 news-vertex-colors-body = Modelle wat deur hul hoekpuntkleure (glTF se COLOR_0) geverf is, soos baie low-poly-modelle, wys nou hul verf in duimnaels en gemete aansigte in plaas van ’n wit vorm, en soek op kleur vind hulle. Duimnaels wat vroeër gemaak is, word in die agtergrond oorgeteken.
+news-unreal-cache-title = Unreal se kaslêers word uitgelaat
+news-unreal-cache-body = Unreal-pakke bevat dikwels Unreal Editor se kas van voorbereide data (.ddp-lêers), gigagrepe wat Unreal weer uit die pak maak. Hoard laat hulle nou uit nuwe pakke uit. Om hulle te hou, skakel Hou Unreal se kaslêers aan in Pakke byvoeg.
 news-motion-2d-title = 2D-animasies beweeg op hul teëls
 news-motion-2d-body = Met bewegende duimnaels aan speel Spine- en DragonBones-geraamtes, Lottie-animasies, Aseprite-lêers en spritevelle 'n kort lus terwyl jy na hul teëls wys, net soos 3D-animasies. Jou blaaier neem elkeen se lus op wanneer jy dit oopmaak, of 'n hele pak s'n met Maak duimnaels in hierdie blaaier.
 news-kiwicat-options-title = Kiwicat-modelle hou hul invoeropsies
@@ -3251,6 +3253,7 @@ settings-store-lookup = Soek winkelbladsye outomaties op
 settings-unreal = Unreal-pakkette
 settings-unreal-reset = Unreal-pakkette: terug na die verstek
 settings-unreal-what = Wat om met .uasset-lêers te doen.
+settings-keep-unreal-cache = Hou Unreal se kaslêers (.ddp)
 settings-conv = Omskakelreëls
 settings-conv-what = Skakel lêers wat Hoard hou na een formaat om, soos elke OBJ en FBX na GLB, sodat die biblioteek eenvormig is. Die omgeskakelde lêer neem die oorspronklike se plek in, met sy naam, etikette, versamelings en skakels. Lêers in gemonitorde vouers word nooit verander nie.
 # A checkbox that turns one conversion rule on or off.

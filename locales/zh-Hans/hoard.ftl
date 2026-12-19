@@ -2755,6 +2755,8 @@ experiment-tile-spin = 指针下的图块会转动
 experiment-tile-spin-what = 把指针在模型或材质的图块上停一下，再横向移动：模型或球体会随之转动。
 news-vertex-colors-title = 用顶点色绘制的模型会显示它们的颜色
 news-vertex-colors-body = 用顶点色（glTF 的 COLOR_0）绘制的模型，比如许多低多边形模型，现在会在缩略图和测量视图中显示所绘的颜色，而不是一个白色形状，按颜色搜索也能找到它们。之前生成的缩略图会在后台重新绘制。
+news-unreal-cache-title = 不再收入 Unreal 的缓存文件
+news-unreal-cache-body = Unreal 资源包里常带有 Unreal Editor 预先准备的数据缓存（.ddp 文件），动辄几个 GB，而 Unreal 可以从资源包重新生成。Hoard 现在不再把它们收入新资源包。如要保留，请在“添加资源包”中打开“保留 Unreal 的缓存文件（.ddp）”。
 news-motion-2d-title = 2D 动画也在图块上动起来
 news-motion-2d-body = 开启动态缩略图后，Spine 和 DragonBones 骨骼、Lottie 动画、Aseprite 文件和精灵图集会像 3D 动画一样，在指针悬停于图块时播放一段短循环。浏览器会在你打开每个动画时录制它的循环，也可以用“在此浏览器中生成缩略图”录制整个资源包。
 news-kiwicat-options-title = Kiwicat 模型保留其导入选项
@@ -2992,6 +2994,7 @@ settings-store-lookup = 自动查找商店页面
 settings-unreal = Unreal 包
 settings-unreal-reset = Unreal 包：恢复默认值
 settings-unreal-what = 如何处理 .uasset 文件。
+settings-keep-unreal-cache = 保留 Unreal 的缓存文件（.ddp）
 settings-conv = 转换规则
 settings-conv-what = 将 Hoard 保存的文件转换为同一种格式，例如把所有 OBJ 和 FBX 转为 GLB，使整个资源库格式统一。转换后的文件会取代原始文件，并保留其名称、标签、合集和链接。监视文件夹中的文件永远不会被更改。
 # A checkbox that turns one conversion rule on or off.

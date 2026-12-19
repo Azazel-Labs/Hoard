@@ -39,6 +39,11 @@ export const NEWS: NewThing[] = [
     crumb: () => [t('app-library')],
   },
   {
+    id: 'unreal-cache', date: '2026-12-18', need: 'admin', where: { settings: 'adding' },
+    title: () => t('news-unreal-cache-title'), body: () => t('news-unreal-cache-body'),
+    crumb: settingsCrumb(() => t('settings-page-adding')),
+  },
+  {
     id: 'motion-2d', date: '2026-12-18', need: 'edit', where: { library: { kind: 'animation' } },
     title: () => t('news-motion-2d-title'), body: () => t('news-motion-2d-body'),
     crumb: () => [t('app-library')],

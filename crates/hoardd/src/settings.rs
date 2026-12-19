@@ -189,6 +189,9 @@ pub(crate) struct Saved {
     /// Search the stores for new packs' pages in the background, attaching the ones that are certain.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub(crate) store_lookup: Option<bool>,
+    /// Keep Unreal's derived-data cache files (`.ddp`) in packs. Off: they're left out, as Unreal makes them again.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub(crate) keep_unreal_cache: Option<bool>,
     /// Image search (SigLIP 2): search pictures by what they show. Off until turned on, as the model is a big download.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub(crate) clip: Option<bool>,
@@ -306,6 +309,7 @@ pub(crate) struct Effective {
     pub(crate) db_log_limit_mb: u64,
     pub(crate) guest_browsing: bool,
     pub(crate) store_lookup: bool,
+    pub(crate) keep_unreal_cache: bool,
     pub(crate) clip: bool,
     /// Where image search runs when it isn't here.
     pub(crate) clip_hosted: Option<crate::hosted::Hosted>,
@@ -403,6 +407,7 @@ impl Saved {
             db_log_limit_mb: self.db_log_limit_mb.unwrap_or(DEFAULT_DB_LOG_LIMIT_MB),
             guest_browsing: self.guest_browsing.unwrap_or(false),
             store_lookup: self.store_lookup.unwrap_or(true),
+            keep_unreal_cache: self.keep_unreal_cache.unwrap_or(false),
             clip: self.clip.unwrap_or(false),
             clip_hosted: self.clip_hosted.as_deref().and_then(crate::hosted::Provider::parse).map(|provider| {
                 crate::hosted::Hosted {

@@ -3017,6 +3017,8 @@ experiment-tile-spin = Girar os blocos sob o ponteiro
 experiment-tile-spin-what = Deixe o ponteiro um instante sobre o bloco de um modelo ou material e depois mova-o de lado: o modelo ou a esfera gira junto.
 news-vertex-colors-title = Modelos pintados por vértice mostram suas cores
 news-vertex-colors-body = Modelos pintados com cores de vértice (o COLOR_0 do glTF), como muitos modelos low-poly, agora mostram sua pintura nas miniaturas e nas vistas medidas em vez de uma forma branca, e a busca por cor os encontra. As miniaturas feitas antes são redesenhadas em segundo plano.
+news-unreal-cache-title = Os arquivos de cache do Unreal ficam de fora
+news-unreal-cache-body = Pacotes do Unreal costumam trazer o cache de dados preparados do Unreal Editor (arquivos .ddp), gigabytes que o Unreal refaz a partir do pacote. Agora o Hoard os deixa de fora dos pacotes novos. Para mantê-los, ative Manter os arquivos de cache do Unreal em Adição de pacotes.
 news-motion-2d-title = Animações 2D se movem nos blocos
 news-motion-2d-body = Com as miniaturas em movimento ligadas, esqueletos do Spine e do DragonBones, animações Lottie, arquivos do Aseprite e folhas de sprites tocam um loop curto enquanto você aponta para o bloco delas, como as animações 3D. Seu navegador grava o loop de cada uma quando você a abre, ou de um pacote inteiro com Fazer miniaturas neste navegador.
 news-kiwicat-options-title = Modelos do Kiwicat mantêm suas opções de importação
@@ -3260,6 +3262,7 @@ settings-store-lookup = Consultar páginas de loja automaticamente
 settings-unreal = Pacotes do Unreal
 settings-unreal-reset = Pacotes do Unreal: voltar ao padrão
 settings-unreal-what = O que fazer com arquivos .uasset.
+settings-keep-unreal-cache = Manter os arquivos de cache do Unreal (.ddp)
 settings-conv = Regras de conversão
 settings-conv-what = Converta os arquivos que o Hoard guarda para um só formato, como todo OBJ e FBX para GLB, para que a biblioteca fique toda igual. O arquivo convertido toma o lugar do original, com o nome, as tags, as coleções e os links dele. Arquivos em pastas monitoradas nunca são alterados.
 # A checkbox that turns one conversion rule on or off.

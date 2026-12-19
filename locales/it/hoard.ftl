@@ -3024,6 +3024,8 @@ experiment-tile-spin = Ruotare i riquadri sotto il puntatore
 experiment-tile-spin-what = Lascia il puntatore per un attimo sul riquadro di un modello o materiale, poi spostalo: il modello o la sfera ruota insieme.
 news-vertex-colors-title = I modelli dipinti sui vertici mostrano i loro colori
 news-vertex-colors-body = I modelli dipinti con i colori dei vertici (il COLOR_0 di glTF), come molti modelli low-poly, ora mostrano i loro colori nelle miniature e nelle viste misurate invece di una forma bianca, e la ricerca per colore li trova. Le miniature fatte prima vengono ridisegnate in background.
+news-unreal-cache-title = I file di cache di Unreal vengono esclusi
+news-unreal-cache-body = I pacchetti Unreal contengono spesso la cache dei dati preparati di Unreal Editor (file .ddp), gigabyte che Unreal ricrea dal pacchetto. Ora Hoard li esclude dai nuovi pacchetti. Per conservarli, attiva Conserva i file di cache di Unreal in Aggiunta di pacchetti.
 news-motion-2d-title = Le animazioni 2D si muovono sui loro riquadri
 news-motion-2d-body = Con le miniature in movimento attive, gli scheletri Spine e DragonBones, le animazioni Lottie, i file Aseprite e gli sprite sheet riproducono un breve ciclo mentre punti il loro riquadro, come le animazioni 3D. Il browser registra il ciclo di ciascuna quando la apri, o di un intero pacchetto con Crea miniature in questo browser.
 news-kiwicat-options-title = I modelli Kiwicat mantengono le loro opzioni di importazione
@@ -3267,6 +3269,7 @@ settings-store-lookup = Cerca automaticamente le pagine degli store
 settings-unreal = Package Unreal
 settings-unreal-reset = Package Unreal: ripristina il predefinito
 settings-unreal-what = Cosa fare con i file .uasset.
+settings-keep-unreal-cache = Conserva i file di cache di Unreal (.ddp)
 settings-conv = Regole di conversione
 settings-conv-what = Converti i file che Hoard conserva in un unico formato, ad esempio tutti gli OBJ e FBX in GLB, così la libreria è uniforme. Il file convertito prende il posto dell'originale, con il suo nome, i tag, le raccolte e i collegamenti. I file nelle cartelle monitorate non vengono mai modificati.
 # A checkbox that turns one conversion rule on or off.

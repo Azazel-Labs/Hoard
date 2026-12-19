@@ -3012,6 +3012,8 @@ experiment-tile-spin = Drej fliser under markøren
 experiment-tile-spin-what = Hold markøren et øjeblik på en models eller et materiales flise, og før den så hen over: modellen eller kuglen drejer med.
 news-vertex-colors-title = Vertex-malede modeller viser deres farver
 news-vertex-colors-body = Modeller, der er malet med vertexfarver (glTF’s COLOR_0), som mange low-poly-modeller er, viser nu deres farver i miniaturer og målte visninger i stedet for en hvid form, og søgning efter farve finder dem. Miniaturer lavet før tegnes igen i baggrunden.
+news-unreal-cache-title = Unreals cachefiler udelades
+news-unreal-cache-body = Unreal-pakker indeholder ofte Unreal Editors cache af forberedte data (.ddp-filer), gigabyte som Unreal laver igen ud fra pakken. Hoard udelader dem nu fra nye pakker. Slå Behold Unreals cachefiler til under Tilføjelse af pakker for at beholde dem.
 news-motion-2d-title = 2D-animationer bevæger sig på deres felter
 news-motion-2d-body = Med levende miniaturer slået til afspiller Spine- og DragonBones-skeletter, Lottie-animationer, Aseprite-filer og sprite sheets en kort løkke, mens du peger på deres felt, ligesom 3D-animationer. Din browser optager hver enkelts løkke, når du åbner den, eller en hel pakkes med Lav miniaturer i denne browser.
 news-kiwicat-options-title = Kiwicat-modeller beholder deres importindstillinger
@@ -3253,6 +3255,7 @@ settings-store-lookup = Slå butikssider op automatisk
 settings-unreal = Unreal-pakker
 settings-unreal-reset = Unreal-pakker: tilbage til standard
 settings-unreal-what = Hvad der skal ske med .uasset-filer.
+settings-keep-unreal-cache = Behold Unreals cachefiler (.ddp)
 settings-conv = Konverteringsregler
 settings-conv-what = Konverterer filer, som Hoard opbevarer, til ét format, f.eks. alle OBJ og FBX til GLB, så biblioteket er ensartet. Den konverterede fil tager originalens plads med dens navn, tags, samlinger og links. Filer i overvågede mapper ændres aldrig.
 # A checkbox that turns one conversion rule on or off.

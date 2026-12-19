@@ -8858,6 +8858,14 @@ translation = "Hoard 找不到材质的模型插槽，或导出程序用 lambert
 source = "Find models missing their materials"
 translation = "找出缺少材质的模型"
 
+[messages.news-unreal-cache-body]
+source = "Unreal packs often carry Unreal Editor’s cache of prepared data (.ddp files), gigabytes that Unreal makes again from the pack. Hoard now leaves them out of new packs. To keep them, turn on Keep Unreal’s cache files in Adding packs."
+translation = "Unreal 资源包里常带有 Unreal Editor 预先准备的数据缓存（.ddp 文件），动辄几个 GB，而 Unreal 可以从资源包重新生成。Hoard 现在不再把它们收入新资源包。如要保留，请在“添加资源包”中打开“保留 Unreal 的缓存文件（.ddp）”。"
+
+[messages.news-unreal-cache-title]
+source = "Unreal’s cache files are left out"
+translation = "不再收入 Unreal 的缓存文件"
+
 [messages.news-unreal-materials-body]
 source = "Models exported from Unreal packages show their materials, in thumbnails and in the 3D viewer. Each part wears its own, with leaves cut out and smoke see-through. Models already in your library are redrawn by themselves."
 translation = "从 Unreal 包导出的模型会在缩略图和 3D 查看器中显示其材质。每个部分都用自己的材质，树叶按形状镂空，烟雾半透明。库中已有的模型会自动重新绘制。"
@@ -11637,6 +11645,10 @@ translation = "使用 GPU：{ $renderer }"
 [messages.settings-gpu-software]
 source = "No GPU found, so in software ({ $renderer })"
 translation = "未找到 GPU，因此使用软件渲染（{ $renderer }）"
+
+[messages.settings-keep-unreal-cache]
+source = "Keep Unreal’s cache files (.ddp)"
+translation = "保留 Unreal 的缓存文件（.ddp）"
 
 [messages.settings-limits]
 source = "Work and limits"

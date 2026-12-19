@@ -9252,6 +9252,14 @@ translation = "Слот моделі, матеріал якого Hoard не з�
 source = "Find models missing their materials"
 translation = "Знаходьте моделі без матеріалів"
 
+[messages.news-unreal-cache-body]
+source = "Unreal packs often carry Unreal Editor’s cache of prepared data (.ddp files), gigabytes that Unreal makes again from the pack. Hoard now leaves them out of new packs. To keep them, turn on Keep Unreal’s cache files in Adding packs."
+translation = "Пакети Unreal часто містять кеш підготовлених даних Unreal Editor (файли .ddp) — гігабайти, які Unreal створює з пакета заново. Тепер Hoard не додає їх до нових пакетів. Щоб зберігати їх, увімкніть «Зберігати файли кешу Unreal» у розділі «Додавання пакетів»."
+
+[messages.news-unreal-cache-title]
+source = "Unreal’s cache files are left out"
+translation = "Файли кешу Unreal більше не додаються"
+
 [messages.news-unreal-materials-body]
 source = "Models exported from Unreal packages show their materials, in thumbnails and in the 3D viewer. Each part wears its own, with leaves cut out and smoke see-through. Models already in your library are redrawn by themselves."
 translation = "Моделі, експортовані з пакетів Unreal, показують свої матеріали на мініатюрах і в 3D-перегляді. Кожна частина має власний: листя вирізане за контуром, дим прозорий. Моделі, які вже є у вашій бібліотеці, перемалюються самі."
@@ -12197,6 +12205,10 @@ translation = "На GPU: { $renderer }"
 [messages.settings-gpu-software]
 source = "No GPU found, so in software ({ $renderer })"
 translation = "GPU не знайдено, тому програмно ({ $renderer })"
+
+[messages.settings-keep-unreal-cache]
+source = "Keep Unreal’s cache files (.ddp)"
+translation = "Зберігати файли кешу Unreal (.ddp)"
 
 [messages.settings-limits]
 source = "Work and limits"

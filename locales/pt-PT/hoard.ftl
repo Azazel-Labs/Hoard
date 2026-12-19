@@ -3017,6 +3017,8 @@ experiment-tile-spin = Rodar os mosaicos sob o ponteiro
 experiment-tile-spin-what = Deixe o ponteiro um instante sobre o mosaico de um modelo ou material e depois mova-o para o lado: o modelo ou a esfera roda com ele.
 news-vertex-colors-title = Os modelos pintados por vértice mostram as suas cores
 news-vertex-colors-body = Os modelos pintados com cores de vértice (o COLOR_0 do glTF), como muitos modelos low-poly, mostram agora a sua pintura nas miniaturas e nas vistas medidas em vez de uma forma branca, e a pesquisa por cor encontra-os. As miniaturas feitas antes são redesenhadas em segundo plano.
+news-unreal-cache-title = Os ficheiros de cache do Unreal ficam de fora
+news-unreal-cache-body = Os pacotes do Unreal trazem muitas vezes a cache de dados preparados do Unreal Editor (ficheiros .ddp), gigabytes que o Unreal volta a criar a partir do pacote. O Hoard passa a deixá-los de fora dos pacotes novos. Para os manter, ative Manter os ficheiros de cache do Unreal em Adição de pacotes.
 news-motion-2d-title = As animações 2D mexem-se nos seus mosaicos
 news-motion-2d-body = Com as miniaturas em movimento ativadas, os esqueletos do Spine e do DragonBones, as animações Lottie, os ficheiros do Aseprite e as folhas de sprites reproduzem um ciclo curto enquanto aponta para o seu mosaico, tal como as animações 3D. O navegador grava o ciclo de cada uma quando a abre, ou de um pacote inteiro com Criar miniaturas neste navegador.
 news-kiwicat-options-title = Os modelos do Kiwicat mantêm as suas opções de importação
@@ -3260,6 +3262,7 @@ settings-store-lookup = Procurar páginas de loja automaticamente
 settings-unreal = Packages do Unreal
 settings-unreal-reset = Packages do Unreal: repor a predefinição
 settings-unreal-what = O que fazer com os ficheiros .uasset.
+settings-keep-unreal-cache = Manter os ficheiros de cache do Unreal (.ddp)
 settings-conv = Regras de conversão
 settings-conv-what = Converta os ficheiros que o Hoard guarda para um só formato, por exemplo todos os OBJ e FBX para GLB, para que a biblioteca fique toda igual. O ficheiro convertido toma o lugar do original, com o nome, as etiquetas, as coleções e as ligações. Os ficheiros em pastas vigiadas nunca são alterados.
 # A checkbox that turns one conversion rule on or off.

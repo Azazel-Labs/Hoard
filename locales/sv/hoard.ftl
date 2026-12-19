@@ -3014,6 +3014,8 @@ experiment-tile-spin = Vrid rutor under pekaren
 experiment-tile-spin-what = Låt pekaren vila ett ögonblick på en modells eller ett materials ruta och dra den sedan i sidled: modellen eller klotet vrider sig med.
 news-vertex-colors-title = Vertexmålade modeller visar sina färger
 news-vertex-colors-body = Modeller som är målade med vertexfärger (glTF:s COLOR_0), som många low poly-modeller, visar nu sina färger i miniatyrer och uppmätta vyer i stället för en vit form, och sökning på färg hittar dem. Miniatyrer som gjorts tidigare ritas om i bakgrunden.
+news-unreal-cache-title = Unreals cachefiler utelämnas
+news-unreal-cache-body = Unreal-paket innehåller ofta Unreal Editors cache med förberedda data (.ddp-filer), gigabyte som Unreal gör om från paketet. Hoard utelämnar dem nu ur nya paket. Slå på Behåll Unreals cachefiler under Lägga till paket för att behålla dem.
 news-motion-2d-title = 2D-animationer rör sig på sina rutor
 news-motion-2d-body = När rörliga miniatyrer är på spelar Spine- och DragonBones-skelett, Lottie-animationer, Aseprite-filer och spritesheets en kort slinga medan du pekar på deras ruta, precis som 3D-animationer. Din webbläsare spelar in var och ens slinga när du öppnar den, eller ett helt pakets med Skapa miniatyrbilder i den här webbläsaren.
 news-kiwicat-options-title = Kiwicat-modeller behåller sina importalternativ
@@ -3257,6 +3259,7 @@ settings-store-lookup = Slå upp butikssidor automatiskt
 settings-unreal = Unreal-paketfiler
 settings-unreal-reset = Unreal-paketfiler: tillbaka till standardvärdet
 settings-unreal-what = Vad som ska göras med .uasset-filer.
+settings-keep-unreal-cache = Behåll Unreals cachefiler (.ddp)
 settings-conv = Konverteringsregler
 settings-conv-what = Konvertera filer som Hoard lagrar till ett format, till exempel alla OBJ och FBX till GLB, så att hela biblioteket blir enhetligt. Den konverterade filen tar originalets plats, med dess namn, taggar, samlingar och länkar. Filer i bevakade mappar ändras aldrig.
 # A checkbox that turns one conversion rule on or off.

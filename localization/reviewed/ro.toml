@@ -9189,6 +9189,14 @@ translation = "Un slot de model al cărui material Hoard nu l-a găsit sau pe ca
 source = "Find models missing their materials"
 translation = "Găsește modelele cărora le lipsesc materialele"
 
+[messages.news-unreal-cache-body]
+source = "Unreal packs often carry Unreal Editor’s cache of prepared data (.ddp files), gigabytes that Unreal makes again from the pack. Hoard now leaves them out of new packs. To keep them, turn on Keep Unreal’s cache files in Adding packs."
+translation = "Pachetele Unreal conțin adesea cache-ul de date pregătite al Unreal Editor (fișiere .ddp), gigaocteți pe care Unreal îi refac din pachet. Hoard le lasă acum deoparte din pachetele noi. Ca să le păstrezi, activează Păstrează fișierele cache ale Unreal în Adăugarea pachetelor."
+
+[messages.news-unreal-cache-title]
+source = "Unreal’s cache files are left out"
+translation = "Fișierele cache ale Unreal sunt lăsate deoparte"
+
 [messages.news-unreal-materials-body]
 source = "Models exported from Unreal packages show their materials, in thumbnails and in the 3D viewer. Each part wears its own, with leaves cut out and smoke see-through. Models already in your library are redrawn by themselves."
 translation = "Modelele exportate din pachete Unreal își arată materialele, în miniaturi și în vizualizatorul 3D. Fiecare parte îl poartă pe al ei, cu frunzele decupate și fumul transparent. Modelele aflate deja în bibliotecă sunt redesenate singure."
@@ -12091,6 +12099,10 @@ translation = "Pe GPU: { $renderer }"
 [messages.settings-gpu-software]
 source = "No GPU found, so in software ({ $renderer })"
 translation = "Nu s-a găsit niciun GPU, deci în software ({ $renderer })"
+
+[messages.settings-keep-unreal-cache]
+source = "Keep Unreal’s cache files (.ddp)"
+translation = "Păstrează fișierele cache ale Unreal (.ddp)"
 
 [messages.settings-limits]
 source = "Work and limits"

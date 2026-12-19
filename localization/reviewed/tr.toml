@@ -8891,6 +8891,14 @@ translation = "Hoard’un malzemesini bulamadığı ya da bir dışa aktarıcın
 source = "Find models missing their materials"
 translation = "Malzemesi eksik modelleri bulun"
 
+[messages.news-unreal-cache-body]
+source = "Unreal packs often carry Unreal Editor’s cache of prepared data (.ddp files), gigabytes that Unreal makes again from the pack. Hoard now leaves them out of new packs. To keep them, turn on Keep Unreal’s cache files in Adding packs."
+translation = "Unreal paketleri çoğu zaman Unreal Editor’ün hazırlanmış veri önbelleğini (.ddp dosyaları) içerir; Unreal’ın paketten yeniden oluşturduğu gigabaytlarca veri. Hoard artık bunları yeni paketlere almıyor. Saklamak için Paket ekleme bölümünde Unreal’ın önbellek dosyalarını sakla seçeneğini açın."
+
+[messages.news-unreal-cache-title]
+source = "Unreal’s cache files are left out"
+translation = "Unreal’ın önbellek dosyaları dışarıda bırakılıyor"
+
 [messages.news-unreal-materials-body]
 source = "Models exported from Unreal packages show their materials, in thumbnails and in the 3D viewer. Each part wears its own, with leaves cut out and smoke see-through. Models already in your library are redrawn by themselves."
 translation = "Unreal paketlerinden dışa aktarılan modeller, küçük resimlerde ve 3B görüntüleyicide malzemeleriyle görünür. Her parça kendi malzemesini giyer; yapraklar biçimine göre kesilir, duman saydamdır. Kitaplığınızda zaten bulunan modeller kendiliğinden yeniden çizilir."
@@ -11700,6 +11708,10 @@ translation = "GPU’da: { $renderer }"
 [messages.settings-gpu-software]
 source = "No GPU found, so in software ({ $renderer })"
 translation = "GPU bulunamadı, bu yüzden yazılımla ({ $renderer })"
+
+[messages.settings-keep-unreal-cache]
+source = "Keep Unreal’s cache files (.ddp)"
+translation = "Unreal’ın önbellek dosyalarını (.ddp) sakla"
 
 [messages.settings-limits]
 source = "Work and limits"

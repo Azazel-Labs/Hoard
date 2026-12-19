@@ -8847,6 +8847,14 @@ translation = "ช่องวัสดุของโมเดลที่ Hoar
 source = "Find models missing their materials"
 translation = "ค้นหาโมเดลที่ขาดวัสดุ"
 
+[messages.news-unreal-cache-body]
+source = "Unreal packs often carry Unreal Editor’s cache of prepared data (.ddp files), gigabytes that Unreal makes again from the pack. Hoard now leaves them out of new packs. To keep them, turn on Keep Unreal’s cache files in Adding packs."
+translation = "แพ็ก Unreal มักมีแคชข้อมูลที่ Unreal Editor เตรียมไว้ (ไฟล์ .ddp) ขนาดหลายกิกะไบต์ ซึ่ง Unreal สร้างใหม่จากแพ็กได้ ตอนนี้ Hoard ไม่นำไฟล์เหล่านี้เข้ามาในแพ็กใหม่ หากต้องการเก็บไว้ ให้เปิด เก็บไฟล์แคชของ Unreal (.ddp) ไว้ ในหน้าการเพิ่มแพ็ก"
+
+[messages.news-unreal-cache-title]
+source = "Unreal’s cache files are left out"
+translation = "ไม่นำไฟล์แคชของ Unreal เข้ามาแล้ว"
+
 [messages.news-unreal-materials-body]
 source = "Models exported from Unreal packages show their materials, in thumbnails and in the 3D viewer. Each part wears its own, with leaves cut out and smoke see-through. Models already in your library are redrawn by themselves."
 translation = "โมเดลที่ส่งออกจากแพ็กเกจ Unreal แสดงวัสดุของตัวเอง ทั้งในภาพย่อและในตัวดู 3D แต่ละส่วนใช้วัสดุของมันเอง ใบไม้ถูกตัดตามรูปทรงและควันโปร่งแสง โมเดลที่มีอยู่ในคลังแล้วจะถูกวาดใหม่เอง"
@@ -11626,6 +11634,10 @@ translation = "บน GPU: { $renderer }"
 [messages.settings-gpu-software]
 source = "No GPU found, so in software ({ $renderer })"
 translation = "ไม่พบ GPU จึงใช้ซอฟต์แวร์ ({ $renderer })"
+
+[messages.settings-keep-unreal-cache]
+source = "Keep Unreal’s cache files (.ddp)"
+translation = "เก็บไฟล์แคชของ Unreal (.ddp) ไว้"
 
 [messages.settings-limits]
 source = "Work and limits"

@@ -2787,6 +2787,8 @@ experiment-tile-spin = Putar ubin di bawah penunjuk
 experiment-tile-spin-what = Diamkan penunjuk sebentar di ubin model atau material, lalu gerakkan melintang: model atau bolanya berputar mengikutinya.
 news-vertex-colors-title = Model yang diwarnai per verteks menampilkan warnanya
 news-vertex-colors-body = Model yang diwarnai lewat warna verteks (COLOR_0 pada glTF), seperti banyak model low-poly, kini menampilkan warnanya di thumbnail dan tampilan terukur, bukan bentuk putih, dan pencarian berdasarkan warna menemukannya. Thumbnail yang dibuat sebelumnya digambar ulang di latar belakang.
+news-unreal-cache-title = Berkas cache Unreal tidak disertakan
+news-unreal-cache-body = Paket Unreal sering membawa cache data siap pakai milik Unreal Editor (berkas .ddp), bergiga-giga byte yang dibuat ulang oleh Unreal dari paketnya. Hoard kini tidak menyertakannya di paket baru. Untuk menyimpannya, aktifkan Simpan berkas cache Unreal di Menambahkan paket.
 news-motion-2d-title = Animasi 2D bergerak di petaknya
 news-motion-2d-body = Saat thumbnail bergerak aktif, kerangka Spine dan DragonBones, animasi Lottie, file Aseprite, dan sprite sheet memutar loop pendek saat Anda menunjuk petaknya, seperti animasi 3D. Browser Anda merekam loop masing-masing saat Anda membukanya, atau seluruh paket dengan Buat gambar mini di browser ini.
 news-kiwicat-options-title = Model Kiwicat menyimpan opsi impornya
@@ -3024,6 +3026,7 @@ settings-store-lookup = Cari halaman toko secara otomatis
 settings-unreal = Paket Unreal
 settings-unreal-reset = Paket Unreal: kembali ke bawaan
 settings-unreal-what = Apa yang dilakukan dengan berkas .uasset.
+settings-keep-unreal-cache = Simpan berkas cache Unreal (.ddp)
 settings-conv = Aturan konversi
 settings-conv-what = Konversi berkas yang disimpan Hoard ke satu format, misalnya semua OBJ dan FBX ke GLB, agar seluruh pustaka seragam. Berkas hasil konversi menggantikan berkas asli, dengan nama, tag, koleksi, dan tautannya. Berkas di folder pantauan tidak pernah diubah.
 # A checkbox that turns one conversion rule on or off.

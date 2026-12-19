@@ -3277,6 +3277,8 @@ experiment-tile-spin = Obracanie kafelków pod wskaźnikiem
 experiment-tile-spin-what = Przytrzymaj chwilę wskaźnik na kafelku modelu lub materiału, a potem przesuń go w bok: model lub kula obraca się razem z nim.
 news-vertex-colors-title = Modele malowane kolorami wierzchołków pokazują swoje kolory
 news-vertex-colors-body = Modele pomalowane kolorami wierzchołków (COLOR_0 w glTF), jak wiele modeli low-poly, pokazują teraz swoje kolory na miniaturach i w widokach z wymiarami zamiast białego kształtu, a wyszukiwanie po kolorze je znajduje. Wcześniej zrobione miniatury są rysowane ponownie w tle.
+news-unreal-cache-title = Pliki pamięci podręcznej Unreala są pomijane
+news-unreal-cache-body = Paczki Unreala często zawierają pamięć podręczną przygotowanych danych Unreal Editora (pliki .ddp), gigabajty, które Unreal odtwarza z paczki. Hoard pomija je teraz w nowych paczkach. Aby je zachować, włącz Zachowuj pliki pamięci podręcznej Unreala w sekcji Dodawanie paczek.
 news-motion-2d-title = Animacje 2D ruszają się na swoich kafelkach
 news-motion-2d-body = Gdy ruchome miniatury są włączone, szkielety Spine i DragonBones, animacje Lottie, pliki Aseprite i arkusze sprite’ów odtwarzają krótką pętlę, gdy wskazujesz ich kafelek, tak jak animacje 3D. Przeglądarka nagrywa pętlę każdej z nich, gdy ją otworzysz, albo całej paczki przyciskiem Utwórz miniatury w tej przeglądarce.
 news-kiwicat-options-title = Modele Kiwicat zachowują opcje importu
@@ -3526,6 +3528,7 @@ settings-store-lookup = Automatycznie wyszukuj strony w sklepach
 settings-unreal = Pakiety Unreal
 settings-unreal-reset = Pakiety Unreal: przywrócono wartość domyślną
 settings-unreal-what = Co robić z plikami .uasset.
+settings-keep-unreal-cache = Zachowuj pliki pamięci podręcznej Unreala (.ddp)
 settings-conv = Reguły konwersji
 settings-conv-what = Konwertuje pliki przechowywane przez Hoard do jednego formatu, np. każdy OBJ i FBX do GLB, by cała biblioteka była jednolita. Przekonwertowany plik zajmuje miejsce oryginału, z jego nazwą, tagami, kolekcjami i powiązaniami. Pliki w obserwowanych folderach nigdy nie są zmieniane.
 # A checkbox that turns one conversion rule on or off.

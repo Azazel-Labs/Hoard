@@ -3245,6 +3245,8 @@ experiment-tile-spin = Rotește dalele de sub cursor
 experiment-tile-spin-what = Lasă cursorul o clipă pe dala unui model sau material, apoi mișcă-l peste ea: modelul sau sfera se rotește odată cu el.
 news-vertex-colors-title = Modelele pictate prin culorile vârfurilor își arată culorile
 news-vertex-colors-body = Modelele pictate prin culorile vârfurilor (COLOR_0 din glTF), cum sunt multe modele low-poly, își arată acum culorile în miniaturi și în vederile măsurate în loc de o formă albă, iar căutarea după culoare le găsește. Miniaturile făcute înainte sunt redesenate în fundal.
+news-unreal-cache-title = Fișierele cache ale Unreal sunt lăsate deoparte
+news-unreal-cache-body = Pachetele Unreal conțin adesea cache-ul de date pregătite al Unreal Editor (fișiere .ddp), gigaocteți pe care Unreal îi refac din pachet. Hoard le lasă acum deoparte din pachetele noi. Ca să le păstrezi, activează Păstrează fișierele cache ale Unreal în Adăugarea pachetelor.
 news-motion-2d-title = Animațiile 2D se mișcă pe dalele lor
 news-motion-2d-body = Cu miniaturile în mișcare activate, scheletele Spine și DragonBones, animațiile Lottie, fișierele Aseprite și foile de sprite-uri redau o buclă scurtă cât timp indicați dala lor, la fel ca animațiile 3D. Browserul înregistrează bucla fiecăreia când o deschideți, sau pe cele ale unui pachet întreg cu Creați miniaturi în acest browser.
 news-kiwicat-options-title = Modelele Kiwicat își păstrează opțiunile de import
@@ -3491,6 +3493,7 @@ settings-store-lookup = Căutați automat paginile de magazin
 settings-unreal = Pachete Unreal
 settings-unreal-reset = Pachete Unreal: înapoi la valoarea implicită
 settings-unreal-what = Ce să se facă cu fișierele .uasset.
+settings-keep-unreal-cache = Păstrează fișierele cache ale Unreal (.ddp)
 settings-conv = Reguli de conversie
 settings-conv-what = Convertiți fișierele păstrate de Hoard într-un singur format, de exemplu toate OBJ și FBX în GLB, ca biblioteca să fie uniformă. Fișierul convertit ia locul originalului, cu numele, etichetele, colecțiile și linkurile sale. Fișierele din dosarele urmărite nu sunt modificate niciodată.
 # A checkbox that turns one conversion rule on or off.

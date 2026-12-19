@@ -3408,6 +3408,8 @@ experiment-tile-spin = Turn tiles under the pointer
 experiment-tile-spin-what = Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes.
 news-vertex-colors-title = Vertex-painted models show their colors
 news-vertex-colors-body = Models painted through their vertex colors (glTF’s COLOR_0), as many low-poly models are, now show their paint in thumbnails and measured views instead of a white shape, and searching by color finds them. Thumbnails made before are drawn again in the background.
+news-unreal-cache-title = Unreal’s cache files are left out
+news-unreal-cache-body = Unreal packs often carry Unreal Editor’s cache of prepared data (.ddp files), gigabytes that Unreal makes again from the pack. Hoard now leaves them out of new packs. To keep them, turn on Keep Unreal’s cache files in Adding packs.
 news-motion-2d-title = 2D animations move on their tiles
 news-motion-2d-body = With moving thumbnails on, Spine and DragonBones skeletons, Lottie animations, Aseprite files and sprite sheets play a short loop while you point at their tiles, as 3D animations do. Your browser records each one’s loop when you open it, or a whole pack’s with Make thumbnails in this browser.
 news-kiwicat-options-title = Kiwicat models keep their import options
@@ -3674,6 +3676,8 @@ settings-store-lookup = Look up store pages automatically
 settings-unreal = Unreal packages
 settings-unreal-reset = Unreal packages: back to the default
 settings-unreal-what = What to do with .uasset files.
+# A checkbox, off by default. .ddp files are Unreal Editor's cache of prepared data, which it can make again.
+settings-keep-unreal-cache = Keep Unreal’s cache files (.ddp)
 settings-conv = Conversion rules
 settings-conv-what = Convert files Hoard keeps to one format, such as every OBJ and FBX to GLB, so the library is all alike. The converted file takes the original’s place, with its name, tags, collections and links. Files in watched folders are never changed.
 # A checkbox that turns one conversion rule on or off.

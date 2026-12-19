@@ -2755,6 +2755,8 @@ experiment-tile-spin = ポインターの下でタイルを回す
 experiment-tile-spin-what = モデルやマテリアルのタイルにポインターを少し置いてから横に動かすと、モデルや球がそれに合わせて回ります。
 news-vertex-colors-title = 頂点カラーで塗られたモデルが色付きで表示されます
 news-vertex-colors-body = 頂点カラー（glTF の COLOR_0）で塗られたモデルは、多くのローポリモデルのように、白い形ではなく塗られた色のままサムネイルと計測ビューに表示されるようになり、色で検索しても見つかります。以前に作られたサムネイルはバックグラウンドで描き直されます。
+news-unreal-cache-title = Unreal のキャッシュファイルを取り込まないように
+news-unreal-cache-body = Unreal のパックには、Unreal Editor が準備したデータのキャッシュ（.ddp ファイル）が入っていることがよくあります。何ギガバイトにもなりますが、Unreal がパックから作り直せるものです。Hoard は新しいパックにこれを取り込まなくなりました。残したい場合は、「パックの追加」で「Unreal のキャッシュファイル（.ddp）を残す」をオンにしてください。
 news-motion-2d-title = 2D アニメーションもタイルで動くように
 news-motion-2d-body = 動くサムネイルがオンのとき、Spine と DragonBones のスケルトン、Lottie アニメーション、Aseprite ファイル、スプライトシートも、3D アニメーションと同じくタイルにポインターを合わせると短いループを再生します。ブラウザーは開いたときにそれぞれのループを録画します。パック全体なら「このブラウザーでサムネイルを作成」で録画できます。
 news-kiwicat-options-title = Kiwicat のモデルがインポート設定を保持
@@ -2992,6 +2994,7 @@ settings-store-lookup = ストアページを自動で検索する
 settings-unreal = Unreal パッケージ
 settings-unreal-reset = Unreal パッケージ: 既定値に戻す
 settings-unreal-what = .uasset ファイルの扱い方です。
+settings-keep-unreal-cache = Unreal のキャッシュファイル（.ddp）を残す
 settings-conv = 変換ルール
 settings-conv-what = Hoard が保管するファイルを 1 つの形式に変換して、ライブラリをそろえます。たとえば OBJ と FBX をすべて GLB にします。変換したファイルは元のファイルと置き換わり、名前、タグ、コレクション、リンクを引き継ぎます。監視フォルダー内のファイルは変更されません。
 # A checkbox that turns one conversion rule on or off.

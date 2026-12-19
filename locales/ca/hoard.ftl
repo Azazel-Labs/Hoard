@@ -3017,6 +3017,8 @@ experiment-tile-spin = Girar les fitxes sota el punter
 experiment-tile-spin-what = Deixa el punter un moment sobre la fitxa d’un model o material i mou-lo d’un costat a l’altre: el model o l’esfera gira mentre avança.
 news-vertex-colors-title = Els models pintats per vèrtexs mostren els seus colors
 news-vertex-colors-body = Els models pintats amb colors de vèrtex (el COLOR_0 de glTF), com molts models low-poly, ara mostren la seva pintura a les miniatures i les vistes mesurades en lloc d’una forma blanca, i la cerca per color els troba. Les miniatures fetes abans es tornen a dibuixar en segon pla.
+news-unreal-cache-title = Els fitxers de memòria cau d’Unreal es deixen fora
+news-unreal-cache-body = Els paquets d’Unreal sovint porten la memòria cau de dades preparades d’Unreal Editor (fitxers .ddp), gigabytes que Unreal torna a fer a partir del paquet. Ara Hoard els deixa fora dels paquets nous. Per conservar-los, activa Conserva els fitxers de memòria cau d’Unreal a Addició de paquets.
 news-motion-2d-title = Les animacions 2D es mouen a les seves fitxes
 news-motion-2d-body = Amb les miniatures animades activades, els esquelets de Spine i DragonBones, les animacions Lottie, els fitxers d’Aseprite i els fulls de sprites reprodueixen un bucle curt mentre assenyales la seva fitxa, com fan les animacions 3D. El navegador enregistra el bucle de cadascun quan l’obres, o el de tot un paquet amb Fes miniatures en aquest navegador.
 news-kiwicat-options-title = Els models de Kiwicat conserven les opcions d'importació
@@ -3258,6 +3260,7 @@ settings-store-lookup = Cerca automàticament les pàgines de botiga
 settings-unreal = Paquets d'Unreal
 settings-unreal-reset = Paquets d'Unreal: torna al valor per defecte
 settings-unreal-what = Què s'ha de fer amb els fitxers .uasset.
+settings-keep-unreal-cache = Conserva els fitxers de memòria cau d’Unreal (.ddp)
 settings-conv = Regles de conversió
 settings-conv-what = Converteix els fitxers que desa Hoard a un sol format, com ara tots els OBJ i FBX a GLB, perquè la biblioteca sigui homogènia. El fitxer convertit ocupa el lloc de l'original i en conserva el nom, les etiquetes, les col·leccions i els enllaços. Els fitxers de les carpetes vigilades no es modifiquen mai.
 # A checkbox that turns one conversion rule on or off.

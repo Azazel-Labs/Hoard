@@ -3013,6 +3013,8 @@ experiment-tile-spin = Snu fliser under pekeren
 experiment-tile-spin-what = Hold pekeren et øyeblikk på en modells eller et materiales flis, og flytt den så bortover: modellen eller kula snur seg med.
 news-vertex-colors-title = Vertex-malte modeller viser fargene sine
 news-vertex-colors-body = Modeller som er malt med vertexfarger (glTFs COLOR_0), slik mange low-poly-modeller er, viser nå fargene sine i miniatyrbilder og målte visninger i stedet for en hvit form, og søk etter farge finner dem. Miniatyrbilder laget før tegnes på nytt i bakgrunnen.
+news-unreal-cache-title = Unreals hurtigbufferfiler utelates
+news-unreal-cache-body = Unreal-pakker har ofte med Unreal Editors hurtigbuffer med forberedte data (.ddp-filer), gigabyte som Unreal lager på nytt fra pakken. Hoard utelater dem nå fra nye pakker. Slå på Behold Unreals hurtigbufferfiler under Legge til pakker for å beholde dem.
 news-motion-2d-title = 2D-animasjoner beveger seg på flisene sine
 news-motion-2d-body = Med levende miniatyrbilder slått på spiller Spine- og DragonBones-skjeletter, Lottie-animasjoner, Aseprite-filer og spriteark en kort løkke mens du peker på flisen deres, slik 3D-animasjoner gjør. Nettleseren tar opp løkken til hver enkelt når du åpner den, eller til en hel pakke med Lag miniatyrbilder i denne nettleseren.
 news-kiwicat-options-title = Kiwicat-modeller beholder importinnstillingene sine
@@ -3256,6 +3258,7 @@ settings-store-lookup = Slå opp butikksider automatisk
 settings-unreal = Unreal-pakkefiler
 settings-unreal-reset = Unreal-pakkefiler: tilbake til standard
 settings-unreal-what = Hva som skal gjøres med .uasset-filer.
+settings-keep-unreal-cache = Behold Unreals hurtigbufferfiler (.ddp)
 settings-conv = Konverteringsregler
 settings-conv-what = Konverter filer Hoard tar vare på til ett format, for eksempel alle OBJ og FBX til GLB, så biblioteket blir ensartet. Den konverterte filen tar originalens plass, med navn, tagger, samlinger og lenker. Filer i overvåkede mapper endres aldri.
 # A checkbox that turns one conversion rule on or off.

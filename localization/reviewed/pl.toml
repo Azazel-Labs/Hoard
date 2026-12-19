@@ -9224,6 +9224,14 @@ translation = "Slot modelu, którego materiału Hoard nie znalazł albo który e
 source = "Find models missing their materials"
 translation = "Znajdź modele, którym brakuje materiałów"
 
+[messages.news-unreal-cache-body]
+source = "Unreal packs often carry Unreal Editor’s cache of prepared data (.ddp files), gigabytes that Unreal makes again from the pack. Hoard now leaves them out of new packs. To keep them, turn on Keep Unreal’s cache files in Adding packs."
+translation = "Paczki Unreala często zawierają pamięć podręczną przygotowanych danych Unreal Editora (pliki .ddp), gigabajty, które Unreal odtwarza z paczki. Hoard pomija je teraz w nowych paczkach. Aby je zachować, włącz Zachowuj pliki pamięci podręcznej Unreala w sekcji Dodawanie paczek."
+
+[messages.news-unreal-cache-title]
+source = "Unreal’s cache files are left out"
+translation = "Pliki pamięci podręcznej Unreala są pomijane"
+
 [messages.news-unreal-materials-body]
 source = "Models exported from Unreal packages show their materials, in thumbnails and in the 3D viewer. Each part wears its own, with leaves cut out and smoke see-through. Models already in your library are redrawn by themselves."
 translation = "Modele wyeksportowane z pakietów Unreala pokazują swoje materiały na miniaturach i w przeglądarce 3D. Każda część ma własny, liście są wycięte, a dym przezroczysty. Modele, które już są w bibliotece, zostaną przerysowane same."
@@ -12153,6 +12161,10 @@ translation = "Na GPU: { $renderer }"
 [messages.settings-gpu-software]
 source = "No GPU found, so in software ({ $renderer })"
 translation = "Nie znaleziono GPU, więc programowo ({ $renderer })"
+
+[messages.settings-keep-unreal-cache]
+source = "Keep Unreal’s cache files (.ddp)"
+translation = "Zachowuj pliki pamięci podręcznej Unreala (.ddp)"
 
 [messages.settings-limits]
 source = "Work and limits"

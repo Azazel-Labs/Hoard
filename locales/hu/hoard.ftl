@@ -2833,6 +2833,8 @@ experiment-tile-spin = Csempék forgatása a mutató alatt
 experiment-tile-spin-what = Hagyd a mutatót egy pillanatig egy modell vagy anyag csempéjén, majd húzd át rajta: a modell vagy a gömb vele forog.
 news-vertex-colors-title = A csúcspontszínekkel festett modellek mutatják a színeiket
 news-vertex-colors-body = A csúcspontszínekkel (a glTF COLOR_0 attribútumával) festett modellek, mint sok low-poly modell, mostantól fehér alak helyett a festésüket mutatják a bélyegképeken és a mért nézeteken, és a színre keresés is megtalálja őket. A korábban készült bélyegképek a háttérben újra elkészülnek.
+news-unreal-cache-title = Az Unreal gyorsítótárfájljai kimaradnak
+news-unreal-cache-body = Az Unreal-csomagokban gyakran ott van az Unreal Editor előkészített adatainak gyorsítótára (.ddp-fájlok), gigabájtok, amelyeket az Unreal a csomagból újra elkészít. A Hoard ezeket mostantól kihagyja az új csomagokból. Megtartásukhoz kapcsold be az Unreal gyorsítótárfájljainak megtartását a Csomagok hozzáadása oldalon.
 news-motion-2d-title = A 2D-animációk mozognak a csempéiken
 news-motion-2d-body = Ha a mozgó bélyegképek be vannak kapcsolva, a Spine és DragonBones csontvázak, a Lottie-animációk, az Aseprite-fájlok és a sprite sheetek rövid hurkot játszanak le, amíg a csempéjükre mutatsz, ahogy a 3D-animációk is. A böngésződ mindegyik hurkát rögzíti, amikor megnyitod, egy egész csomagét pedig a Bélyegképek készítése ebben a böngészőben gombbal.
 news-kiwicat-options-title = A Kiwicat-modellek megtartják importálási beállításaikat
@@ -3070,6 +3072,7 @@ settings-store-lookup = Áruházi oldalak automatikus keresése
 settings-unreal = Unreal-csomagfájlok
 settings-unreal-reset = Unreal-csomagfájlok: vissza az alapértelmezéshez
 settings-unreal-what = Mi történjen a .uasset fájlokkal.
+settings-keep-unreal-cache = Az Unreal gyorsítótárfájljainak (.ddp) megtartása
 settings-conv = Átalakítási szabályok
 settings-conv-what = A Hoard által tárolt fájlok átalakítása egyetlen formátumra, például minden OBJ és FBX fájlé GLB-re, hogy a könyvtár egységes legyen. Az átalakított fájl átveszi az eredeti helyét, megtartva a nevét, címkéit, gyűjteményeit és hivatkozásait. A figyelt mappákban lévő fájlok soha nem változnak.
 # A checkbox that turns one conversion rule on or off.

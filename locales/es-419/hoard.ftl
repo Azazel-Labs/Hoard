@@ -3017,6 +3017,8 @@ experiment-tile-spin = Girar las fichas bajo el puntero
 experiment-tile-spin-what = Deja el puntero un momento sobre la ficha de un modelo o material y luego muévelo de lado a lado: el modelo o la esfera gira a medida que avanza.
 news-vertex-colors-title = Los modelos pintados por vértices muestran sus colores
 news-vertex-colors-body = Los modelos pintados con colores de vértice (el COLOR_0 de glTF), como muchos modelos low-poly, ahora muestran su pintura en las miniaturas y las vistas medidas en lugar de una forma blanca, y la búsqueda por color los encuentra. Las miniaturas hechas antes se vuelven a dibujar en segundo plano.
+news-unreal-cache-title = Se omiten los archivos de caché de Unreal
+news-unreal-cache-body = Los paquetes de Unreal suelen traer la caché de datos preparados de Unreal Editor (archivos .ddp), gigabytes que Unreal vuelve a generar a partir del paquete. Ahora Hoard los omite en los paquetes nuevos. Para conservarlos, activa Conservar los archivos de caché de Unreal en Agregar paquetes.
 news-motion-2d-title = Las animaciones 2D se mueven en sus mosaicos
 news-motion-2d-body = Con las miniaturas en movimiento activadas, los esqueletos de Spine y DragonBones, las animaciones Lottie, los archivos de Aseprite y las hojas de sprites reproducen un bucle corto mientras apuntas a su mosaico, como las animaciones 3D. Tu navegador graba el bucle de cada una cuando la abres, o el de un paquete entero con Hacer miniaturas en este navegador.
 news-kiwicat-options-title = Los modelos de Kiwicat conservan sus opciones de importación
@@ -3260,6 +3262,7 @@ settings-store-lookup = Buscar páginas de tienda automáticamente
 settings-unreal = Paquetes de Unreal
 settings-unreal-reset = Paquetes de Unreal: volver al valor predeterminado
 settings-unreal-what = Qué hacer con los archivos .uasset.
+settings-keep-unreal-cache = Conservar los archivos de caché de Unreal (.ddp)
 settings-conv = Reglas de conversión
 settings-conv-what = Convierte los archivos que guarda Hoard a un solo formato, como todos los OBJ y FBX a GLB, para que la biblioteca sea uniforme. El archivo convertido ocupa el lugar del original y conserva su nombre, etiquetas, colecciones y enlaces. Los archivos de las carpetas vigiladas nunca se modifican.
 # A checkbox that turns one conversion rule on or off.

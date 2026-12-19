@@ -3010,6 +3010,8 @@ experiment-tile-spin = Kacheln unter dem Zeiger drehen
 experiment-tile-spin-what = Lass den Zeiger kurz auf der Kachel eines Modells oder Materials ruhen und bewege ihn dann darüber: Das Modell oder die Kugel dreht sich mit.
 news-vertex-colors-title = Mit Vertexfarben bemalte Modelle zeigen ihre Farben
 news-vertex-colors-body = Modelle, die über ihre Vertexfarben (COLOR_0 in glTF) bemalt sind, wie viele Low-Poly-Modelle, zeigen ihre Farben jetzt in Vorschaubildern und vermessenen Ansichten statt einer weißen Form, und die Suche nach Farbe findet sie. Früher erstellte Vorschaubilder werden im Hintergrund neu gezeichnet.
+news-unreal-cache-title = Unreals Cache-Dateien werden weggelassen
+news-unreal-cache-body = Unreal-Pakete enthalten oft den Cache vorbereiteter Daten des Unreal Editors (.ddp-Dateien), Gigabytes, die Unreal aus dem Paket neu erstellt. Hoard lässt sie jetzt bei neuen Paketen weg. Um sie zu behalten, schalte unter Pakete hinzufügen „Unreals Cache-Dateien (.ddp) behalten“ ein.
 news-motion-2d-title = 2D-Animationen bewegen sich auf ihren Kacheln
 news-motion-2d-body = Mit bewegten Vorschaubildern spielen Spine- und DragonBones-Skelette, Lottie-Animationen, Aseprite-Dateien und Spritesheets eine kurze Schleife ab, solange du auf ihre Kachel zeigst, wie 3D-Animationen. Dein Browser nimmt die Schleife jeder Animation auf, wenn du sie öffnest, oder die eines ganzen Pakets mit „Vorschaubilder in diesem Browser erstellen“.
 news-kiwicat-options-title = Kiwicat-Modelle behalten ihre Importoptionen
@@ -3253,6 +3255,7 @@ settings-store-lookup = Store-Seiten automatisch nachschlagen
 settings-unreal = Unreal-Packages
 settings-unreal-reset = Unreal-Packages: auf Standard zurücksetzen
 settings-unreal-what = Was mit .uasset-Dateien geschehen soll.
+settings-keep-unreal-cache = Unreals Cache-Dateien (.ddp) behalten
 settings-conv = Umwandlungsregeln
 settings-conv-what = Wandelt die Dateien, die Hoard speichert, in ein Format um, etwa alle OBJ und FBX in GLB, damit die Bibliothek einheitlich ist. Die umgewandelte Datei tritt an die Stelle des Originals und behält dessen Namen, Tags, Sammlungen und Verknüpfungen. Dateien in überwachten Ordnern werden nie verändert.
 # A checkbox that turns one conversion rule on or off.

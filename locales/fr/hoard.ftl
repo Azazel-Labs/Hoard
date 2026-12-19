@@ -3053,6 +3053,8 @@ experiment-tile-spin = Faire tourner les vignettes sous le pointeur
 experiment-tile-spin-what = Laissez le pointeur un instant sur la vignette d’un modèle ou d’une matière, puis déplacez-le : le modèle ou la sphère tourne avec lui.
 news-vertex-colors-title = Les modèles peints par sommets montrent leurs couleurs
 news-vertex-colors-body = Les modèles peints par leurs couleurs de sommets (le COLOR_0 de glTF), comme beaucoup de modèles low-poly, montrent désormais leur peinture dans les miniatures et les vues mesurées au lieu d’une forme blanche, et la recherche par couleur les trouve. Les miniatures faites auparavant sont redessinées en arrière-plan.
+news-unreal-cache-title = Les fichiers de cache d’Unreal sont laissés de côté
+news-unreal-cache-body = Les packs Unreal contiennent souvent le cache de données préparées d’Unreal Editor (fichiers .ddp), des gigaoctets qu’Unreal refait à partir du pack. Hoard les laisse désormais de côté dans les nouveaux packs. Pour les garder, activez Garder les fichiers de cache d’Unreal dans Ajout de packs.
 news-motion-2d-title = Les animations 2D bougent sur leurs tuiles
 news-motion-2d-body = Avec les miniatures animées activées, les squelettes Spine et DragonBones, les animations Lottie, les fichiers Aseprite et les feuilles de sprites jouent une courte boucle quand vous pointez leur tuile, comme les animations 3D. Votre navigateur enregistre la boucle de chacune quand vous l’ouvrez, ou celles de tout un pack avec Créer les miniatures dans ce navigateur.
 news-kiwicat-options-title = Les modèles Kiwicat gardent leurs options d'importation
@@ -3296,6 +3298,7 @@ settings-store-lookup = Rechercher automatiquement les pages de boutique
 settings-unreal = Paquets Unreal
 settings-unreal-reset = Paquets Unreal : retour à la valeur par défaut
 settings-unreal-what = Que faire des fichiers .uasset.
+settings-keep-unreal-cache = Garder les fichiers de cache d’Unreal (.ddp)
 settings-conv = Règles de conversion
 settings-conv-what = Convertissez les fichiers que Hoard conserve vers un seul format, par exemple tous les OBJ et FBX en GLB, pour que la bibliothèque soit homogène. Le fichier converti prend la place de l’original, avec son nom, ses étiquettes, ses collections et ses liens. Les fichiers des dossiers surveillés ne sont jamais modifiés.
 # A checkbox that turns one conversion rule on or off.

@@ -3096,6 +3096,8 @@ experiment-tile-spin = Käännä ruutuja osoittimen alla
 experiment-tile-spin-what = Pidä osoitinta hetki mallin tai materiaalin ruudun päällä ja liikuta sitä sitten sivulle: malli tai pallo kääntyy mukana.
 news-vertex-colors-title = Kärkipistevärein maalatut mallit näyttävät värinsä
 news-vertex-colors-body = Kärkipistevärein (glTF:n COLOR_0) maalatut mallit, kuten monet low poly -mallit, näyttävät nyt värinsä pikkukuvissa ja mitatuissa näkymissä valkoisen muodon sijaan, ja värihaku löytää ne. Aiemmin tehdyt pikkukuvat piirretään uudelleen taustalla.
+news-unreal-cache-title = Unrealin välimuistitiedostot jätetään pois
+news-unreal-cache-body = Unreal-paketeissa on usein Unreal Editorin valmiiksi käsitellyn datan välimuisti (.ddp-tiedostot), gigatavuja, jotka Unreal tekee paketista uudelleen. Hoard jättää ne nyt pois uusista paketeista. Jos haluat säilyttää ne, ota käyttöön Säilytä Unrealin välimuistitiedostot kohdassa Pakettien lisäys.
 news-motion-2d-title = 2D-animaatiot liikkuvat ruuduissaan
 news-motion-2d-body = Kun liikkuvat esikatselukuvat ovat päällä, Spine- ja DragonBones-luurangot, Lottie-animaatiot, Aseprite-tiedostot ja sprite-arkit toistavat lyhyen silmukan, kun osoitat niiden ruutua, kuten 3D-animaatiot. Selaimesi tallentaa kunkin silmukan, kun avaat sen, tai koko paketin silmukat toiminnolla Tee pikkukuvat tässä selaimessa.
 news-kiwicat-options-title = Kiwicat-mallit säilyttävät tuontiasetuksensa
@@ -3339,6 +3341,7 @@ settings-store-lookup = Hae kauppasivut automaattisesti
 settings-unreal = Unreal-paketit
 settings-unreal-reset = Unreal-paketit: palauta oletus
 settings-unreal-what = Mitä .uasset-tiedostoille tehdään.
+settings-keep-unreal-cache = Säilytä Unrealin välimuistitiedostot (.ddp)
 settings-conv = Muunnossäännöt
 settings-conv-what = Muunna Hoardin säilyttämät tiedostot yhteen muotoon, esimerkiksi kaikki OBJ- ja FBX-tiedostot GLB-muotoon, jotta kirjasto on yhtenäinen. Muunnettu tiedosto korvaa alkuperäisen ja säilyttää sen nimen, tunnisteet, kokoelmat ja linkit. Valvottujen kansioiden tiedostoja ei koskaan muuteta.
 # A checkbox that turns one conversion rule on or off.

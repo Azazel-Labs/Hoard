@@ -2808,6 +2808,8 @@ experiment-tile-spin = İmlecin altındaki kutucukları döndür
 experiment-tile-spin-what = İmleci bir modelin ya da malzemenin kutucuğunda bir an beklet, sonra yana kaydır: model ya da küre onunla birlikte döner.
 news-vertex-colors-title = Köşe renkleriyle boyanmış modeller renklerini gösteriyor
 news-vertex-colors-body = Pek çok low-poly model gibi köşe renkleriyle (glTF’nin COLOR_0’ı) boyanmış modeller artık küçük resimlerde ve ölçülü görünümlerde beyaz bir şekil yerine boyalarını gösteriyor ve renge göre arama onları buluyor. Daha önce yapılan küçük resimler arka planda yeniden çiziliyor.
+news-unreal-cache-title = Unreal’ın önbellek dosyaları dışarıda bırakılıyor
+news-unreal-cache-body = Unreal paketleri çoğu zaman Unreal Editor’ün hazırlanmış veri önbelleğini (.ddp dosyaları) içerir; Unreal’ın paketten yeniden oluşturduğu gigabaytlarca veri. Hoard artık bunları yeni paketlere almıyor. Saklamak için Paket ekleme bölümünde Unreal’ın önbellek dosyalarını sakla seçeneğini açın.
 news-motion-2d-title = 2D animasyonlar kutucuklarında hareket ediyor
 news-motion-2d-body = Hareketli küçük resimler açıkken Spine ve DragonBones iskeletleri, Lottie animasyonları, Aseprite dosyaları ve sprite sayfaları, 3D animasyonlar gibi, kutucuklarını işaret ettiğinizde kısa bir döngü oynatır. Tarayıcınız her birinin döngüsünü açtığınızda kaydeder; bir paketin tamamınınkini ise Küçük resimleri bu tarayıcıda oluştur ile kaydedebilirsiniz.
 news-kiwicat-options-title = Kiwicat modelleri içe aktarma seçeneklerini korur
@@ -3045,6 +3047,7 @@ settings-store-lookup = Mağaza sayfalarını otomatik olarak ara
 settings-unreal = Unreal paketleri
 settings-unreal-reset = Unreal paketleri: varsayılana dön
 settings-unreal-what = .uasset dosyalarıyla ne yapılacağı.
+settings-keep-unreal-cache = Unreal’ın önbellek dosyalarını (.ddp) sakla
 settings-conv = Dönüştürme kuralları
 settings-conv-what = Hoard’un sakladığı dosyaları tek bir biçime dönüştürün; örneğin tüm OBJ ve FBX dosyalarını GLB’ye. Böylece kütüphanedeki her şey aynı biçimde olur. Dönüştürülen dosya; adı, etiketleri, koleksiyonları ve bağlantılarıyla özgün dosyanın yerini alır. İzlenen klasörlerdeki dosyalar hiçbir zaman değiştirilmez.
 # A checkbox that turns one conversion rule on or off.

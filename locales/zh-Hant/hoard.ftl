@@ -2761,6 +2761,8 @@ experiment-tile-spin = 指標下的圖塊會轉動
 experiment-tile-spin-what = 把指標在模型或材質的圖塊上停一下，再橫向移動：模型或球體會隨之轉動。
 news-vertex-colors-title = 以頂點色繪製的模型會顯示它們的顏色
 news-vertex-colors-body = 以頂點色（glTF 的 COLOR_0）繪製的模型，例如許多低多邊形模型，現在會在縮圖與測量檢視中顯示所繪的顏色，而不是白色形狀，依顏色搜尋也能找到它們。先前產生的縮圖會在背景重新繪製。
+news-unreal-cache-title = 不再收入 Unreal 的快取檔案
+news-unreal-cache-body = Unreal 素材包裡常帶有 Unreal Editor 預先準備的資料快取（.ddp 檔案），動輒好幾 GB，而 Unreal 可以從素材包重新產生。Hoard 現在不再把它們收入新素材包。如要保留，請在「新增素材包」中開啟「保留 Unreal 的快取檔案（.ddp）」。
 news-motion-2d-title = 2D 動畫也在圖塊上動起來
 news-motion-2d-body = 開啟動態縮圖後，Spine 和 DragonBones 骨架、Lottie 動畫、Aseprite 檔案和精靈圖表會像 3D 動畫一樣，在指標停在圖塊上時播放一段短循環。瀏覽器會在你開啟每個動畫時錄製它的循環，也可以用「在這個瀏覽器中製作縮圖」錄製整個資源包。
 news-kiwicat-options-title = Kiwicat 模型保留其匯入選項
@@ -2998,6 +3000,7 @@ settings-store-lookup = 自動查詢商店頁面
 settings-unreal = Unreal 套件
 settings-unreal-reset = Unreal 套件：恢復預設值
 settings-unreal-what = 如何處理 .uasset 檔案。
+settings-keep-unreal-cache = 保留 Unreal 的快取檔案（.ddp）
 settings-conv = 轉換規則
 settings-conv-what = 將 Hoard 保存的檔案轉換為同一種格式，例如把所有 OBJ 與 FBX 轉為 GLB，讓整個素材庫的格式一致。轉換後的檔案會取代原始檔案，並保留其名稱、標籤、收藏集與連結。監看資料夾中的檔案永遠不會被變更。
 # A checkbox that turns one conversion rule on or off.

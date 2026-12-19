@@ -9056,6 +9056,14 @@ translation = "En materialplass på en modell der Hoard ikke fant materialet, el
 source = "Find models missing their materials"
 translation = "Finn modeller som mangler materialer"
 
+[messages.news-unreal-cache-body]
+source = "Unreal packs often carry Unreal Editor’s cache of prepared data (.ddp files), gigabytes that Unreal makes again from the pack. Hoard now leaves them out of new packs. To keep them, turn on Keep Unreal’s cache files in Adding packs."
+translation = "Unreal-pakker har ofte med Unreal Editors hurtigbuffer med forberedte data (.ddp-filer), gigabyte som Unreal lager på nytt fra pakken. Hoard utelater dem nå fra nye pakker. Slå på Behold Unreals hurtigbufferfiler under Legge til pakker for å beholde dem."
+
+[messages.news-unreal-cache-title]
+source = "Unreal’s cache files are left out"
+translation = "Unreals hurtigbufferfiler utelates"
+
 [messages.news-unreal-materials-body]
 source = "Models exported from Unreal packages show their materials, in thumbnails and in the 3D viewer. Each part wears its own, with leaves cut out and smoke see-through. Models already in your library are redrawn by themselves."
 translation = "Modeller eksportert fra Unreal-pakker viser materialene sine, både i miniatyrbilder og i 3D-visningen. Hver del har sitt eget, med utskårne blader og gjennomsiktig røyk. Modeller som allerede er i biblioteket ditt, tegnes på nytt av seg selv."
@@ -11903,6 +11911,10 @@ translation = "På GPU-en: { $renderer }"
 [messages.settings-gpu-software]
 source = "No GPU found, so in software ({ $renderer })"
 translation = "Fant ingen GPU, så i programvare ({ $renderer })"
+
+[messages.settings-keep-unreal-cache]
+source = "Keep Unreal’s cache files (.ddp)"
+translation = "Behold Unreals hurtigbufferfiler (.ddp)"
 
 [messages.settings-limits]
 source = "Work and limits"

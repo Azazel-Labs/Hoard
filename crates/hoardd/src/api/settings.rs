@@ -157,6 +157,7 @@ fn settings_json_sync(state: &AppState) -> Value {
             "update_check": option(now.update_check, cfg.update_check, saved.update_check.is_some()),
             "guest_browsing": option(now.guest_browsing, false, saved.guest_browsing.is_some()),
             "store_lookup": option(now.store_lookup, true, saved.store_lookup.is_some()),
+            "keep_unreal_cache": option(now.keep_unreal_cache, false, saved.keep_unreal_cache.is_some()),
             "motion_thumbs": option(now.motion_thumbs, false, saved.motion_thumbs.is_some()),
             "motion_fps": option(now.motion_fps, crate::settings::DEFAULT_MOTION_FPS, saved.motion_fps.is_some()),
             "thumb_quality": option(

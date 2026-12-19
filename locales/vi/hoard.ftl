@@ -2755,6 +2755,8 @@ experiment-tile-spin = Xoay ô dưới con trỏ
 experiment-tile-spin-what = Đặt con trỏ lên ô của một mô hình hoặc chất liệu một lúc rồi kéo ngang: mô hình hoặc quả cầu sẽ xoay theo.
 news-vertex-colors-title = Mô hình tô màu theo đỉnh hiển thị màu của chúng
 news-vertex-colors-body = Các mô hình được tô bằng màu đỉnh (COLOR_0 của glTF), như nhiều mô hình low-poly, giờ hiển thị màu đã tô trong ảnh thu nhỏ và chế độ xem có số đo thay vì một hình trắng, và tìm kiếm theo màu sẽ tìm thấy chúng. Các ảnh thu nhỏ đã tạo trước đó được vẽ lại ở chế độ nền.
+news-unreal-cache-title = Các tệp bộ nhớ đệm của Unreal được bỏ qua
+news-unreal-cache-body = Các gói Unreal thường kèm bộ nhớ đệm dữ liệu đã chuẩn bị của Unreal Editor (tệp .ddp), hàng gigabyte mà Unreal có thể tạo lại từ gói. Giờ Hoard bỏ qua chúng trong các gói mới. Để giữ lại, hãy bật Giữ các tệp bộ nhớ đệm của Unreal trong Thêm gói.
 news-motion-2d-title = Hoạt ảnh 2D chuyển động trên ô của chúng
 news-motion-2d-body = Khi bật hình thu nhỏ chuyển động, khung xương Spine và DragonBones, hoạt ảnh Lottie, tệp Aseprite và sprite sheet sẽ phát một vòng lặp ngắn khi bạn trỏ vào ô của chúng, giống như hoạt ảnh 3D. Trình duyệt của bạn ghi lại vòng lặp của từng cái khi bạn mở nó, hoặc của cả gói bằng Tạo ảnh thu nhỏ trong trình duyệt này.
 news-kiwicat-options-title = Mô hình Kiwicat giữ lại tùy chọn nhập
@@ -2992,6 +2994,7 @@ settings-store-lookup = Tự động tra cứu trang cửa hàng
 settings-unreal = Package Unreal
 settings-unreal-reset = Package Unreal: về mặc định
 settings-unreal-what = Làm gì với tệp .uasset.
+settings-keep-unreal-cache = Giữ các tệp bộ nhớ đệm của Unreal (.ddp)
 settings-conv = Quy tắc chuyển đổi
 settings-conv-what = Chuyển đổi các tệp Hoard lưu giữ sang một định dạng, chẳng hạn mọi tệp OBJ và FBX sang GLB, để cả thư viện đồng nhất. Tệp đã chuyển đổi thế chỗ tệp gốc, giữ nguyên tên, thẻ, bộ sưu tập và liên kết của nó. Tệp trong thư mục theo dõi không bao giờ bị thay đổi.
 # A checkbox that turns one conversion rule on or off.

@@ -533,13 +533,28 @@ pub(crate) fn test_library() -> Connection {
 
 /// Keep what searches keep of the library up to date as it's written to (see [`search::keep_up`]): at once, so the
 /// first search after the server starts needn't read the whole library, then every few seconds after a write.
+/// What searches keep has been read since the server started (see [`keep_searches_up`]).
+static SEARCHES_UP: AtomicBool = AtomicBool::new(false);
+
+/// Waits until what searches keep has been read since the server started, or `at_most`, whichever comes first: the
+/// other work over the whole library at startup goes after it, rather than all reading a cold database at once.
+pub(crate) async fn searches_up(at_most: Duration) {
+    let until = Instant::now() + at_most;
+    while !SEARCHES_UP.load(Ordering::Acquire) && Instant::now() < until {
+        tokio::time::sleep(Duration::from_millis(250)).await;
+    }
+}
+
 pub(crate) async fn keep_searches_up(state: crate::AppState) {
     let mut seen = None;
     loop {
         let writes = library_writes();
         if seen != Some(writes) {
             match read(&state.pool, |c| keep_up(c)).await {
-                Ok(()) => seen = Some(writes),
+                Ok(()) => {
+                    seen = Some(writes);
+                    SEARCHES_UP.store(true, Ordering::Release);
+                }
                 Err(e) => tracing::debug!(error = %format!("{e:#}"), "could not bring searches up to date"),
             }
         }

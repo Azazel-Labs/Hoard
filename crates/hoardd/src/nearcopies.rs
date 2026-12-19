@@ -45,8 +45,6 @@ const ASPECT: f64 = 0.02;
 const MOST: usize = 50;
 /// How long the library's sets are answered before they're worked out again, even if nothing seems to have changed.
 const FRESH: Duration = Duration::from_secs(300);
-/// How long after start the sets are first worked out, once the start-up work is under way.
-const WARM_AFTER: Duration = Duration::from_secs(20);
 
 /// What's compared with what.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -758,9 +756,9 @@ fn refresh(state: &AppState) {
     });
 }
 
-/// Works the sets out shortly after the server starts, so the Near copies page doesn't wait for them.
+/// Works the sets out after the server starts, last of the work at startup (see `crate::warm_up`), so the Near copies
+/// page doesn't wait for them.
 pub(crate) async fn warm(state: &AppState) {
-    tokio::time::sleep(WARM_AFTER).await;
     if let Err(e) = work_out(state).await {
         tracing::warn!(error = %format!("{e:#}"), "could not work out the library's near copies");
     }

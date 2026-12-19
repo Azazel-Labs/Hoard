@@ -137,15 +137,20 @@ pub(super) async fn library_stats(State(state): State<AppState>) -> ApiResult<Js
 /// has changed; and keep what searches keep up to date all along (see [`db::keep_searches_up`]).
 pub(crate) async fn keep_reports(state: AppState) {
     tokio::spawn(db::keep_searches_up(std::sync::Arc::clone(&state)));
-    tokio::time::sleep(Duration::from_secs(20)).await;
+    // The first are made in turn with the rest of the work at startup (see `crate::warm_up`).
     loop {
-        if SIZES.changed() {
-            SIZES.refresh_logged(&state.pool).await;
-        }
-        if LIBRARY.changed() {
-            LIBRARY.refresh_logged(&state.pool).await;
-        }
         tokio::time::sleep(EVERY).await;
+        make_reports(&state).await;
+    }
+}
+
+/// Make the reports again where the library has changed since they were made.
+pub(crate) async fn make_reports(state: &AppState) {
+    if SIZES.changed() {
+        SIZES.refresh_logged(&state.pool).await;
+    }
+    if LIBRARY.changed() {
+        LIBRARY.refresh_logged(&state.pool).await;
     }
 }
 

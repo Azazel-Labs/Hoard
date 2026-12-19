@@ -203,17 +203,26 @@ fn log_build(cfg: &Config) {
     );
 }
 
-/// Files earlier versions of Hoard read wrongly, each looked at once, in the background.
-fn put_old_files_right(state: &AppState) {
-    tokio::spawn(unreal_recolor::run(Arc::clone(state)));
-    tokio::spawn(zip_names::run(Arc::clone(state)));
-}
-
-/// Make, in the background, what a library from before them is missing of the files Hoard splits: each take of a file
-/// of many as an animation, and each piece of a file of many as a model.
-async fn split_files_backfill(state: AppState) {
+/// The work over the whole library each start brings, one after another in the background. Started together, they
+/// all read a cold database at once, and each took minutes that alone took seconds.
+///
+/// What searches keep goes first, as searches need it; then what a library from before them is missing of the files
+/// Hoard splits (each take of a file of many as an animation, each piece as a model), files earlier versions read
+/// wrongly, text drawn and sniffed for, the reports, and last the near copies, which read most.
+async fn warm_up(state: AppState) {
+    db::searches_up(Duration::from_secs(120)).await;
     takes::backfill(&state).await;
     pieces::backfill(&state).await;
+    unreal_recolor::run(Arc::clone(&state)).await;
+    zip_names::run(Arc::clone(&state)).await;
+    if let Err(e) = text_thumbs::draw_missing(&state).await {
+        tracing::warn!(error = %format!("{e:#}"), "could not draw the thumbnails of text added before Hoard drew them");
+    }
+    if let Err(e) = text_thumbs::sniff_others(&state).await {
+        tracing::warn!(error = %format!("{e:#}"), "could not look for text among files of no known kind");
+    }
+    api::make_reports(&state).await;
+    nearcopies::warm(&state).await;
 }
 
 /// Serves the library `cfg` describes until the process is told to stop (Ctrl+C, or SIGTERM on Unix).
@@ -313,8 +322,7 @@ pub async fn run(cfg: Config) -> Result<()> {
     stores::keep_synced(&state);
     motion::kick(&state);
     thumbs::kick(&state);
-    tokio::spawn(split_files_backfill(Arc::clone(&state)));
-    put_old_files_right(&state);
+    tokio::spawn(warm_up(Arc::clone(&state)));
     let st = Arc::clone(&state);
     tokio::spawn(async move { looks::schedule_now(&st).await });
     {
@@ -328,21 +336,6 @@ pub async fn run(cfg: Config) -> Result<()> {
     }
     let st = Arc::clone(&state);
     tokio::spawn(async move { formats::log_trim(&st).await });
-    {
-        let st = Arc::clone(&state);
-        tokio::spawn(async move { nearcopies::warm(&st).await });
-    }
-    {
-        let st = Arc::clone(&state);
-        tokio::spawn(async move {
-            if let Err(e) = text_thumbs::draw_missing(&st).await {
-                tracing::warn!(error = %format!("{e:#}"), "could not draw the thumbnails of text added before Hoard drew them");
-            }
-            if let Err(e) = text_thumbs::sniff_others(&st).await {
-                tracing::warn!(error = %format!("{e:#}"), "could not look for text among files of no known kind");
-            }
-        });
-    }
     scan::spawn_rescans(&state);
     reformat::spawn_expiry(&state);
     maintenance::spawn_schedules(&state);

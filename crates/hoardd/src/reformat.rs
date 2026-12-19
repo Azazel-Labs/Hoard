@@ -594,10 +594,28 @@ pub(crate) fn expire(conn: &Connection, keep_days: u32) -> Result<usize> {
     let cutoff = time::OffsetDateTime::now_utc() - time::Duration::days(i64::from(keep_days));
     let cutoff = cutoff.format(&time::format_description::well_known::Rfc3339)?;
     // `db::now()` writes the same form, so the strings sort as the times do.
-    Ok(conn.execute(
-        "UPDATE asset_origin SET blob_hash = NULL WHERE method = 'rule' AND blob_hash IS NOT NULL AND converted_at < ?1",
-        [cutoff],
-    )?)
+    // Found by a read, then let go a few at a write: one UPDATE looking through every converted file held the write
+    // for over 5 s, though none had expired.
+    let ids: Vec<String> = conn
+        .prepare(
+            "SELECT asset_id FROM asset_origin WHERE method = 'rule' AND blob_hash IS NOT NULL AND converted_at < ?1",
+        )?
+        .query_map([&cutoff], |r| r.get(0))?
+        .collect::<rusqlite::Result<_>>()?;
+    let mut slices = db::Slices::new(conn, "reformat::expire");
+    let mut n = 0;
+    for id in &ids {
+        // Unless it changed since the read.
+        n += slices
+            .tx()?
+            .prepare_cached(
+                "UPDATE asset_origin SET blob_hash = NULL
+                  WHERE asset_id = ?1 AND method = 'rule' AND blob_hash IS NOT NULL AND converted_at < ?2",
+            )?
+            .execute(params![id, cutoff])?;
+    }
+    slices.commit()?;
+    Ok(n)
 }
 
 /// When the original of a file a rule converted is let go, while it's kept. A WAV made FLAC never is: it's made

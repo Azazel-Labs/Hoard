@@ -1,4 +1,4 @@
-use super::{SLOT, Tool};
+use super::{Exporting, SLOT, Tool};
 use crate::tools::{self, Status};
 use anyhow::Result;
 use std::time::Duration;
@@ -81,6 +81,7 @@ async fn work(state: &crate::AppState, tool: Tool, generation: u64) -> Result<()
             if left > 0 && !crate::pause::is_paused() {
                 let activity =
                     crate::activity::start("unreal", format!("Exporting with Unreal Editor {}", tool.version), None);
+                let exporting = Exporting::start();
                 let exported = tokio::select! {
                     done = hoard::unreal_worker::run(&client, &args) => done,
                     never = show_progress(state, Tally { done: 0, left }) => match never {},
@@ -92,6 +93,7 @@ async fn work(state: &crate::AppState, tool: Tool, generation: u64) -> Result<()
                     }
                     tracing::warn!(server_issue = true, error = %format!("{error:#}"), "Unreal exports will retry");
                 }
+                drop(exporting);
                 drop(activity);
                 // Its throwaway project is gone: the room it took counts again at once.
                 crate::room::measure_soon();

@@ -24,6 +24,31 @@ pub(crate) const GITHUB_CLIENT_ID: &str = "Ov23lijmQuu0zfqGeZUn";
 static SLOT: Slot<Tool> = Slot::new();
 /// The last installation stopped, or wasn't started, for want of room: raising the cache limit tries it again.
 static SHORT_OF_ROOM: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+/// Unreal Editor is exporting. A pack's files come back from it in batches, each asking for the whole pack to be read
+/// again; meanwhile reading all of a pack with files still waiting waits (see [`crate::db::claim_job_limited`]), or it
+/// would start before the last batches came in, and run again for them: 30 minutes twice, for a pack of 300 models.
+static EXPORTING: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
+/// Whether Unreal Editor is exporting now.
+pub(crate) fn exporting() -> bool {
+    EXPORTING.load(std::sync::atomic::Ordering::Relaxed)
+}
+
+/// Marks Unreal Editor exporting for as long as it's kept, however the export ends.
+struct Exporting;
+
+impl Exporting {
+    fn start() -> Self {
+        EXPORTING.store(true, std::sync::atomic::Ordering::Relaxed);
+        Self
+    }
+}
+
+impl Drop for Exporting {
+    fn drop(&mut self) {
+        EXPORTING.store(false, std::sync::atomic::Ordering::Relaxed);
+    }
+}
 
 #[derive(Clone, Debug)]
 struct Tool {

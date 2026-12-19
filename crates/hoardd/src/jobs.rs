@@ -161,7 +161,8 @@ async fn next_job(state: &AppState) -> Result<Option<db::JobRow>> {
     // With more than one worker, one is kept from background work.
     let slots = now.workers.saturating_sub(1).max(1);
     let unreal = now.unreal_workers;
-    db::call(&state.pool, move |c| db::claim_job_limited(c, slots, unreal)).await
+    let exporting = crate::unreal_editor::exporting();
+    db::call(&state.pool, move |c| db::claim_job_limited(c, slots, unreal, exporting)).await
 }
 
 /// How a job reads in the activity list.

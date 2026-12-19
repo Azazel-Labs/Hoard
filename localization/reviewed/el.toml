@@ -9097,6 +9097,14 @@ translation = "Μια υποδοχή υλικού μοντέλου της οπο
 source = "Find models missing their materials"
 translation = "Βρείτε μοντέλα που τους λείπουν υλικά"
 
+[messages.news-unreal-cache-body]
+source = "Unreal packs often carry Unreal Editor’s cache of prepared data (.ddp files), gigabytes that Unreal makes again from the pack. Hoard now leaves them out of new packs. To keep them, turn on Keep Unreal’s cache files in Adding packs."
+translation = "Τα πακέτα Unreal συχνά περιέχουν την κρυφή μνήμη προετοιμασμένων δεδομένων του Unreal Editor (αρχεία .ddp), gigabyte που το Unreal ξαναφτιάχνει από το πακέτο. Το Hoard τώρα τα παραλείπει από τα νέα πακέτα. Για να τα κρατήσετε, ενεργοποιήστε τη Διατήρηση των αρχείων κρυφής μνήμης του Unreal στην Προσθήκη πακέτων."
+
+[messages.news-unreal-cache-title]
+source = "Unreal’s cache files are left out"
+translation = "Τα αρχεία κρυφής μνήμης του Unreal παραλείπονται"
+
 [messages.news-unreal-materials-body]
 source = "Models exported from Unreal packages show their materials, in thumbnails and in the 3D viewer. Each part wears its own, with leaves cut out and smoke see-through. Models already in your library are redrawn by themselves."
 translation = "Τα μοντέλα που εξάγονται από πακέτα Unreal δείχνουν τα υλικά τους, στις μικρογραφίες και στην τρισδιάστατη προβολή. Κάθε μέρος φοράει το δικό του, με τα φύλλα κομμένα στο περίγραμμά τους και τον καπνό διάφανο. Όσα μοντέλα είναι ήδη στη βιβλιοθήκη σας ξανασχεδιάζονται μόνα τους."

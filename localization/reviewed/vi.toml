@@ -8844,6 +8844,14 @@ translation = "Ô vật liệu của mô hình mà Hoard không tìm thấy vậ
 source = "Find models missing their materials"
 translation = "Tìm mô hình bị thiếu vật liệu"
 
+[messages.news-unreal-cache-body]
+source = "Unreal packs often carry Unreal Editor’s cache of prepared data (.ddp files), gigabytes that Unreal makes again from the pack. Hoard now leaves them out of new packs. To keep them, turn on Keep Unreal’s cache files in Adding packs."
+translation = "Các gói Unreal thường kèm bộ nhớ đệm dữ liệu đã chuẩn bị của Unreal Editor (tệp .ddp), hàng gigabyte mà Unreal có thể tạo lại từ gói. Giờ Hoard bỏ qua chúng trong các gói mới. Để giữ lại, hãy bật Giữ các tệp bộ nhớ đệm của Unreal trong Thêm gói."
+
+[messages.news-unreal-cache-title]
+source = "Unreal’s cache files are left out"
+translation = "Các tệp bộ nhớ đệm của Unreal được bỏ qua"
+
 [messages.news-unreal-materials-body]
 source = "Models exported from Unreal packages show their materials, in thumbnails and in the 3D viewer. Each part wears its own, with leaves cut out and smoke see-through. Models already in your library are redrawn by themselves."
 translation = "Mô hình xuất từ các gói Unreal hiển thị vật liệu của chúng, trong ảnh thu nhỏ và trong trình xem 3D. Mỗi phần mang vật liệu riêng, lá được cắt theo hình và khói trong mờ. Những mô hình đã có trong thư viện của bạn sẽ tự được vẽ lại."

@@ -8850,6 +8850,14 @@ translation = "Hoard 找不到材質的模型插槽，或匯出程式以 lambert
 source = "Find models missing their materials"
 translation = "找出缺少材質的模型"
 
+[messages.news-unreal-cache-body]
+source = "Unreal packs often carry Unreal Editor’s cache of prepared data (.ddp files), gigabytes that Unreal makes again from the pack. Hoard now leaves them out of new packs. To keep them, turn on Keep Unreal’s cache files in Adding packs."
+translation = "Unreal 素材包裡常帶有 Unreal Editor 預先準備的資料快取（.ddp 檔案），動輒好幾 GB，而 Unreal 可以從素材包重新產生。Hoard 現在不再把它們收入新素材包。如要保留，請在「新增素材包」中開啟「保留 Unreal 的快取檔案（.ddp）」。"
+
+[messages.news-unreal-cache-title]
+source = "Unreal’s cache files are left out"
+translation = "不再收入 Unreal 的快取檔案"
+
 [messages.news-unreal-materials-body]
 source = "Models exported from Unreal packages show their materials, in thumbnails and in the 3D viewer. Each part wears its own, with leaves cut out and smoke see-through. Models already in your library are redrawn by themselves."
 translation = "從 Unreal 套件匯出的模型會在縮圖和 3D 檢視器中顯示其材質。每個部分都用自己的材質，樹葉依形狀鏤空，煙霧半透明。資料庫中已有的模型會自動重新繪製。"

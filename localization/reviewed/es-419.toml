@@ -9059,6 +9059,14 @@ translation = "Una ranura de un modelo cuyo material Hoard no encontró, o que u
 source = "Find models missing their materials"
 translation = "Encuentra modelos a los que les faltan materiales"
 
+[messages.news-unreal-cache-body]
+source = "Unreal packs often carry Unreal Editor’s cache of prepared data (.ddp files), gigabytes that Unreal makes again from the pack. Hoard now leaves them out of new packs. To keep them, turn on Keep Unreal’s cache files in Adding packs."
+translation = "Los paquetes de Unreal suelen traer la caché de datos preparados de Unreal Editor (archivos .ddp), gigabytes que Unreal vuelve a generar a partir del paquete. Ahora Hoard los omite en los paquetes nuevos. Para conservarlos, activa Conservar los archivos de caché de Unreal en Agregar paquetes."
+
+[messages.news-unreal-cache-title]
+source = "Unreal’s cache files are left out"
+translation = "Se omiten los archivos de caché de Unreal"
+
 [messages.news-unreal-materials-body]
 source = "Models exported from Unreal packages show their materials, in thumbnails and in the 3D viewer. Each part wears its own, with leaves cut out and smoke see-through. Models already in your library are redrawn by themselves."
 translation = "Los modelos exportados de paquetes de Unreal muestran sus materiales, en las miniaturas y en el visor 3D. Cada parte lleva el suyo, con las hojas recortadas y el humo translúcido. Los modelos que ya están en tu biblioteca se vuelven a dibujar solos."

@@ -9125,6 +9125,14 @@ translation = "Слот модела чији материјал Hoard није 
 source = "Find models missing their materials"
 translation = "Пронађите моделе којима недостају материјали"
 
+[messages.news-unreal-cache-body]
+source = "Unreal packs often carry Unreal Editor’s cache of prepared data (.ddp files), gigabytes that Unreal makes again from the pack. Hoard now leaves them out of new packs. To keep them, turn on Keep Unreal’s cache files in Adding packs."
+translation = "Unreal пакети често носе кеш припремљених података из Unreal Editor-а (.ddp датотеке), гигабајте које Unreal поново прави из пакета. Hoard их сада изоставља из нових пакета. Да бисте их задржали, укључите „Задржи Unreal-ове датотеке кеша“ у одељку Додавање пакета."
+
+[messages.news-unreal-cache-title]
+source = "Unreal’s cache files are left out"
+translation = "Unreal-ове датотеке кеша се изостављају"
+
 [messages.news-unreal-materials-body]
 source = "Models exported from Unreal packages show their materials, in thumbnails and in the 3D viewer. Each part wears its own, with leaves cut out and smoke see-through. Models already in your library are redrawn by themselves."
 translation = "Модели извезени из Unreal пакета приказују своје материјале, на сличицама и у 3D приказу. Сваки део носи свој, са исеченим лишћем и провидним димом. Модели који су већ у библиотеци поново се исцртавају сами."

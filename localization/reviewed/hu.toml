@@ -8917,6 +8917,14 @@ translation = "Egy modell anyaghelye, amelynek anyagát a Hoard nem találta meg
 source = "Find models missing their materials"
 translation = "Keresse meg a hiányzó anyagú modelleket"
 
+[messages.news-unreal-cache-body]
+source = "Unreal packs often carry Unreal Editor’s cache of prepared data (.ddp files), gigabytes that Unreal makes again from the pack. Hoard now leaves them out of new packs. To keep them, turn on Keep Unreal’s cache files in Adding packs."
+translation = "Az Unreal-csomagokban gyakran ott van az Unreal Editor előkészített adatainak gyorsítótára (.ddp-fájlok), gigabájtok, amelyeket az Unreal a csomagból újra elkészít. A Hoard ezeket mostantól kihagyja az új csomagokból. Megtartásukhoz kapcsold be az Unreal gyorsítótárfájljainak megtartását a Csomagok hozzáadása oldalon."
+
+[messages.news-unreal-cache-title]
+source = "Unreal’s cache files are left out"
+translation = "Az Unreal gyorsítótárfájljai kimaradnak"
+
 [messages.news-unreal-materials-body]
 source = "Models exported from Unreal packages show their materials, in thumbnails and in the 3D viewer. Each part wears its own, with leaves cut out and smoke see-through. Models already in your library are redrawn by themselves."
 translation = "Az Unreal-csomagokból exportált modellek a bélyegképeken és a 3D-nézőben is mutatják az anyagaikat. Minden rész a sajátját viseli, a levelek körbevágva, a füst áttetszően. A könyvtáradban már meglévő modellek maguktól újrarajzolódnak."

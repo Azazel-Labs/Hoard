@@ -9052,6 +9052,14 @@ translation = "’n Modelgleuf waarvan Hoard die materiaal nie kon vind nie, of 
 source = "Find models missing their materials"
 translation = "Vind modelle wat hul materiale kort"
 
+[messages.news-unreal-cache-body]
+source = "Unreal packs often carry Unreal Editor’s cache of prepared data (.ddp files), gigabytes that Unreal makes again from the pack. Hoard now leaves them out of new packs. To keep them, turn on Keep Unreal’s cache files in Adding packs."
+translation = "Unreal-pakke bevat dikwels Unreal Editor se kas van voorbereide data (.ddp-lêers), gigagrepe wat Unreal weer uit die pak maak. Hoard laat hulle nou uit nuwe pakke uit. Om hulle te hou, skakel Hou Unreal se kaslêers aan in Pakke byvoeg."
+
+[messages.news-unreal-cache-title]
+source = "Unreal’s cache files are left out"
+translation = "Unreal se kaslêers word uitgelaat"
+
 [messages.news-unreal-materials-body]
 source = "Models exported from Unreal packages show their materials, in thumbnails and in the 3D viewer. Each part wears its own, with leaves cut out and smoke see-through. Models already in your library are redrawn by themselves."
 translation = "Modelle wat uit Unreal-pakkette uitgevoer is, wys hul materiale, in duimnaels en in die 3D-kyker. Elke deel dra sy eie, met blare uitgesny en rook deursigtig. Modelle wat reeds in jou biblioteek is, word vanself oorgeteken."

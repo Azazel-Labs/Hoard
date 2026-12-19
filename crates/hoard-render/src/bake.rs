@@ -104,6 +104,12 @@ fn gray(color: [f32; 4]) -> bool {
     color[..3].iter().all(|c| (c - color[0]).abs() < 0.03)
 }
 
+/// Whether the server marked a material as one nobody worked out ([`UNKNOWN`]), whatever its color.
+fn said_unknown(material: &gltf::Material<'_>) -> bool {
+    let said = material.extras().as_ref().and_then(|e| serde_json::from_str::<serde_json::Value>(e.get()).ok());
+    said.is_some_and(|e| e[UNKNOWN] == true)
+}
+
 fn unknown(material: &gltf::Material<'_>) -> bool {
     let color = material.pbr_metallic_roughness().base_color_factor();
     let said = material.extras().as_ref().and_then(|e| serde_json::from_str::<serde_json::Value>(e.get()).ok());
@@ -260,8 +266,10 @@ fn bake_mesh(mesh: &gltf::Mesh<'_>, world: Mat4, buffers: &[gltf::buffer::Data],
         let opaque = material.alpha_mode() == gltf::material::AlphaMode::Opaque;
         // A material the server dressed in an engine's (Unreal's, Unity's) brings the whole look: there the vertex
         // colors are the material's to use, mostly as masks (how far a leaf sways), not a tint. The browser's viewer
-        // leaves them out too.
-        let colors = if dressed.is_some() { None } else { vertex_colors(&reader, positions.len(), opaque) };
+        // leaves them out too. So does an Unreal slot whose material wasn't worked out: its colors are as much the
+        // engine's.
+        let engines = dressed.is_some() || said_unknown(&material);
+        let colors = if engines { None } else { vertex_colors(&reader, positions.len(), opaque) };
         let painted = colors.as_ref().is_some_and(|c| c.1);
         let colors = colors.map(|c| c.0);
         let vertices = positions
@@ -635,6 +643,17 @@ mod tests {
             let leaf = baked(&painted_in("VEC4", 5123, [0.0, 1.0, 0.2], "MI_Leaf", mode, extras));
             assert!(leaf.vertices.iter().all(|v| v.color == crate::WHITE), "{mode}");
         }
+        // Nor in an Unreal slot whose material wasn't worked out: drawn in the checker, not in its masks.
+        let lost = baked(&painted_in(
+            "VEC4",
+            5123,
+            [1.0, 0.0, 0.0],
+            "M_Bush",
+            "OPAQUE",
+            r#","extras":{"hoard_unknown":true}"#,
+        ));
+        assert!(lost.vertices.iter().all(|v| v.color == crate::WHITE));
+        assert!(lost.checker > 0.0);
     }
 
     /// The materials a model wears painted, for telling which plain ones are bare: by the same test.

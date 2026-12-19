@@ -362,6 +362,10 @@ pub fn painted_materials(bytes: &[u8]) -> anyhow::Result<std::collections::HashS
     let (doc, buffers) = super::load::geometry(bytes)?;
     let mut painted = std::collections::HashSet::new();
     for prim in doc.meshes().flat_map(|m| m.primitives()) {
+        // An engine's material, or one nobody worked out, uses its colors as it will: they aren't paint.
+        if Finish::of(&prim.material()).is_some() || said_unknown(&prim.material()) {
+            continue;
+        }
         let Some(material) = prim.material().index() else { continue };
         let reader = prim.reader(|b| buffers.get(b.index()).map(|d| &d.0[..]));
         let Some(colors) = reader.read_colors(0) else { continue };
@@ -663,6 +667,8 @@ mod tests {
         assert_eq!(materials([0.6, 0.3, 0.1]), [0].into());
         assert!(materials([1.0; 3]).is_empty());
         assert!(materials([0.0; 3]).is_empty());
+        let lost = painted_in("VEC3", 5126, [0.6, 0.3, 0.1], "M_Bush", "OPAQUE", r#","extras":{"hoard_unknown":true}"#);
+        assert!(super::painted_materials(&lost).unwrap().is_empty(), "an Unreal slot's colors are its masks");
     }
 
     fn near(a: [f32; 2], b: [f32; 2]) -> bool {

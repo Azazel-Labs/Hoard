@@ -9091,6 +9091,14 @@ Verbind Epic onder Pakketten toevoegen → Fab. Automatisch downloadt de Linux-e
 source = "Unreal Editor"
 translation = "Unreal Editor"
 
+[messages.news-vertex-colors-body]
+source = "Models painted through their vertex colors (glTF’s COLOR_0), as many low-poly and voxel models are, now show their paint in thumbnails, measured views and turning tiles instead of a white shape, and searching by color finds them. Thumbnails made before are drawn again in the background."
+translation = "Modellen die met vertexkleuren (COLOR_0 in glTF) zijn beschilderd, zoals veel low-poly- en voxelmodellen, tonen hun kleuren nu in miniaturen, gemeten weergaven en draaiweergaven in plaats van een witte vorm, en zoeken op kleur vindt ze. Eerder gemaakte miniaturen worden op de achtergrond opnieuw getekend."
+
+[messages.news-vertex-colors-title]
+source = "Vertex-painted models show their colors"
+translation = "Met vertexkleuren beschilderde modellen tonen hun kleuren"
+
 [messages.news-workers-free-memory-body]
 source = "Hoard can start more jobs at once only while there’s memory to spare. In Performance, set how many it may run and how much memory must be free to start each one past the first: it does more while the computer is idle and holds back while you’re using it."
 translation = "Hoard kan alleen meer taken tegelijk starten zolang er geheugen over is. Stel bij Prestaties in hoeveel het er mag uitvoeren en hoeveel geheugen vrij moet zijn om elke taak na de eerste te starten: het doet meer als de computer niets doet en houdt zich in terwijl je hem gebruikt."

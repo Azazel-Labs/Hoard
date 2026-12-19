@@ -8953,6 +8953,14 @@ Csatlakoztasd az Epic-fiókot a Csomagok hozzáadása → Fab alatt. Az automati
 source = "Unreal Editor"
 translation = "Unreal Editor"
 
+[messages.news-vertex-colors-body]
+source = "Models painted through their vertex colors (glTF’s COLOR_0), as many low-poly and voxel models are, now show their paint in thumbnails, measured views and turning tiles instead of a white shape, and searching by color finds them. Thumbnails made before are drawn again in the background."
+translation = "A csúcspontszínekkel (a glTF COLOR_0 attribútumával) festett modellek, mint sok low-poly és voxelmodell, mostantól fehér alak helyett a festésüket mutatják a bélyegképeken, a mért nézeteken és a körbeforgatásokon, és a színre keresés is megtalálja őket. A korábban készült bélyegképek a háttérben újra elkészülnek."
+
+[messages.news-vertex-colors-title]
+source = "Vertex-painted models show their colors"
+translation = "A csúcspontszínekkel festett modellek mutatják a színeiket"
+
 [messages.news-workers-free-memory-body]
 source = "Hoard can start more jobs at once only while there’s memory to spare. In Performance, set how many it may run and how much memory must be free to start each one past the first: it does more while the computer is idle and holds back while you’re using it."
 translation = "A Hoard csak addig indít több feladatot egyszerre, amíg marad memória. A Teljesítmény oldalon állítsa be, hány futhat, és mennyi memóriának kell szabadnak lennie minden első utáni feladat indításához: amikor a gép tétlen, többet végez, használat közben pedig visszafogja magát."

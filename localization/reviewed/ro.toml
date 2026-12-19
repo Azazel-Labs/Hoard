@@ -9225,6 +9225,14 @@ Conectează Epic în Adăugare pachete → Fab. Modul automat descarcă editorul
 source = "Unreal Editor"
 translation = "Unreal Editor"
 
+[messages.news-vertex-colors-body]
+source = "Models painted through their vertex colors (glTF’s COLOR_0), as many low-poly and voxel models are, now show their paint in thumbnails, measured views and turning tiles instead of a white shape, and searching by color finds them. Thumbnails made before are drawn again in the background."
+translation = "Modelele pictate prin culorile vârfurilor (COLOR_0 din glTF), cum sunt multe modele low-poly și voxel, își arată acum culorile în miniaturi, în vederile măsurate și în rotiri în loc de o formă albă, iar căutarea după culoare le găsește. Miniaturile făcute înainte sunt redesenate în fundal."
+
+[messages.news-vertex-colors-title]
+source = "Vertex-painted models show their colors"
+translation = "Modelele pictate prin culorile vârfurilor își arată culorile"
+
 [messages.news-workers-free-memory-body]
 source = "Hoard can start more jobs at once only while there’s memory to spare. In Performance, set how many it may run and how much memory must be free to start each one past the first: it does more while the computer is idle and holds back while you’re using it."
 translation = "Hoard poate porni mai multe lucrări deodată doar cât timp rămâne memorie. În Performanță, setează câte poate rula și câtă memorie trebuie să fie liberă pentru a porni fiecare lucrare după prima: face mai mult când calculatorul stă degeaba și se abține cât îl folosești."

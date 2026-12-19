@@ -9092,6 +9092,14 @@ Connecta Epic a Afegir paquets → Fab. El mode automàtic baixa l’editor de L
 source = "Unreal Editor"
 translation = "Unreal Editor"
 
+[messages.news-vertex-colors-body]
+source = "Models painted through their vertex colors (glTF’s COLOR_0), as many low-poly and voxel models are, now show their paint in thumbnails, measured views and turning tiles instead of a white shape, and searching by color finds them. Thumbnails made before are drawn again in the background."
+translation = "Els models pintats amb colors de vèrtex (el COLOR_0 de glTF), com molts models low-poly i de vòxels, ara mostren la seva pintura a les miniatures, les vistes mesurades i els girs en lloc d’una forma blanca, i la cerca per color els troba. Les miniatures fetes abans es tornen a dibuixar en segon pla."
+
+[messages.news-vertex-colors-title]
+source = "Vertex-painted models show their colors"
+translation = "Els models pintats per vèrtexs mostren els seus colors"
+
 [messages.news-workers-free-memory-body]
 source = "Hoard can start more jobs at once only while there’s memory to spare. In Performance, set how many it may run and how much memory must be free to start each one past the first: it does more while the computer is idle and holds back while you’re using it."
 translation = "Hoard pot començar més tasques alhora només mentre sobra memòria. A Rendiment, indica quantes en pot executar i quanta memòria ha d’estar lliure per començar cada tasca després de la primera: fa més feina quan l’ordinador està inactiu i es conté mentre l’utilitzes."

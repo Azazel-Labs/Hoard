@@ -257,6 +257,8 @@ fn bake_mesh(mesh: &gltf::Mesh<'_>, world: Mat4, buffers: &[gltf::buffer::Data],
             let coords = sets.iter().find(|(s, _)| *s == set).and_then(|(_, c)| c.as_ref());
             coords.and_then(|c| c.get(i)).map_or([0.0, 0.0], |&at| place.apply(at))
         };
+        let opaque = material.alpha_mode() == gltf::material::AlphaMode::Opaque;
+        let painted = vertex_colors(&reader, positions.len(), opaque);
         let vertices = positions
             .iter()
             .enumerate()
@@ -264,6 +266,7 @@ fn bake_mesh(mesh: &gltf::Mesh<'_>, world: Mat4, buffers: &[gltf::buffer::Data],
                 pos: p.to_array(),
                 normal: normals.get(i).copied().unwrap_or(Vec3::Y).to_array(),
                 uv: places.map(|place| uv(place, i)),
+                color: painted.as_ref().and_then(|c| c.get(i)).copied().unwrap_or([1.0; 4]),
             })
             .collect();
         out.push(Draw {
@@ -290,9 +293,28 @@ fn bake_mesh(mesh: &gltf::Mesh<'_>, world: Mat4, buffers: &[gltf::buffer::Data],
             .map(Option::unwrap_or_default),
             glow_map: glow_map.as_ref().map(|t| t.texture().source().index()),
             finish: dressed.unwrap_or_else(|| Finish { glow: glow.unwrap_or_default(), ..Finish::default() }),
-            checker: f32::from(u8::from(color.is_none() && glow.is_none() && unknown(&material))),
+            // Colors painted on the vertices are a look of their own, whatever the material is called.
+            checker: f32::from(u8::from(color.is_none() && glow.is_none() && painted.is_none() && unknown(&material))),
         });
     }
+}
+
+/// A primitive's own colors, one a vertex, linear, as glTF's `COLOR_0` has them (three or four parts; floats, or bytes
+/// or shorts standing for 0 to 1): they multiply the material's color and texture. Only the first set is drawn, as glTF
+/// says. On a solid surface (`OPAQUE`) their alpha counts for nothing, and some pipelines keep data of their own
+/// there, so it's taken as 1. `None` when there are none, or not one for every vertex.
+fn vertex_colors<'a, 's, F>(reader: &gltf::mesh::Reader<'a, 's, F>, count: usize, opaque: bool) -> Option<Vec<[f32; 4]>>
+where
+    F: Clone + Fn(gltf::Buffer<'a>) -> Option<&'s [u8]>,
+{
+    let colors: Vec<[f32; 4]> = reader
+        .read_colors(0)?
+        .into_rgba_f32()
+        .map(|[r, g, b, a]| {
+            [r, g, b, if opaque { 1.0 } else { a }].map(|c| if c.is_finite() { c.max(0.0) } else { 1.0 })
+        })
+        .collect();
+    (colors.len() == count).then_some(colors)
 }
 
 /// How a texture is read, as its glTF sampler says.
@@ -456,6 +478,84 @@ mod tests {
             "occlusion":0,"through":[0,0,0],"solid":1,"glow":[0,0,3]}}"#,
         );
         assert_eq!((dressed.finish.glow, dressed.glow_map), ([0.0, 0.0, 3.0], Some(0)));
+    }
+
+    /// One triangle painted through `COLOR_0` alone: a pure red, alpha 0.035 (where a pipeline keeps a code of its
+    /// own), in the layout `kind` and `component` say, on a white material named `material` in `mode`.
+    fn painted(kind: &str, component: u32, mode: &str, material: &str) -> crate::Draw {
+        use base64::Engine as _;
+        let positions: [f32; 9] = [0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0];
+        let mut bin = bytemuck::cast_slice::<f32, u8>(&positions).to_vec();
+        let alpha = 0.035_f32;
+        let parts = if kind == "VEC3" { 3 } else { 4 };
+        // Each vertex's color starts on four bytes, as glTF asks: bytes and shorts are padded.
+        let (normalized, stride) = match component {
+            5126 => (false, 4 * parts),
+            5121 => (true, 4),
+            _ => (true, 8),
+        };
+        for _ in 0..3 {
+            let mut one = Vec::new();
+            for v in [1.0, 0.0, 0.0, alpha].into_iter().take(parts) {
+                match component {
+                    5126 => one.extend_from_slice(&v.to_le_bytes()),
+                    5121 => one.push((v * 255.0_f32).round() as u8),
+                    _ => one.extend_from_slice(&((v * 65535.0_f32).round() as u16).to_le_bytes()),
+                }
+            }
+            one.resize(stride, 0);
+            bin.extend_from_slice(&one);
+        }
+        let len = bin.len();
+        let data = base64::engine::general_purpose::STANDARD.encode(&bin);
+        let gltf = format!(
+            r#"{{"asset":{{"version":"2.0"}},"scene":0,"scenes":[{{"nodes":[0]}}],"nodes":[{{"mesh":0}}],
+            "meshes":[{{"primitives":[{{"attributes":{{"POSITION":0,"COLOR_0":1}},"material":0}}]}}],
+            "materials":[{{"name":"{material}","alphaMode":"{mode}","pbrMetallicRoughness":{{"baseColorFactor":[1,1,1,1]}}}}],
+            "accessors":[
+              {{"bufferView":0,"componentType":5126,"count":3,"type":"VEC3","min":[0,0,0],"max":[1,1,0]}},
+              {{"bufferView":1,"componentType":{component},"normalized":{normalized},"count":3,"type":"{kind}"}}],
+            "bufferViews":[{{"buffer":0,"byteLength":36}},{{"buffer":0,"byteOffset":36,"byteLength":{rest},"byteStride":{stride}}}],
+            "buffers":[{{"byteLength":{len},"uri":"data:application/octet-stream;base64,{data}"}}]}}"#,
+            rest = len - 36,
+        );
+        let g = gltf::Gltf::from_slice(gltf.as_bytes()).unwrap();
+        let buffers = gltf::import_buffers(&g.document, None, g.blob).unwrap();
+        bake(&g.document, &buffers).remove(0)
+    }
+
+    /// `COLOR_0` is read in every layout glTF allows (Blender writes normalized shorts, three.js floats), and its alpha
+    /// is dropped on a solid surface, where it means nothing and a pipeline may keep its own data, but kept where it
+    /// cuts out or shows through.
+    #[test]
+    fn vertex_colors_are_read_in_every_layout() {
+        for (kind, component) in
+            [("VEC3", 5126), ("VEC4", 5126), ("VEC4", 5121), ("VEC4", 5123), ("VEC3", 5121), ("VEC3", 5123)]
+        {
+            let solid = painted(kind, component, "OPAQUE", "Material");
+            for v in &solid.vertices {
+                let [r, g, b, a] = v.color;
+                assert!(
+                    (r - 1.0).abs() < 1e-3 && g.abs() < 1e-3 && b.abs() < 1e-3,
+                    "{kind} {component}: {:?}",
+                    v.color
+                );
+                assert!((a - 1.0).abs() < 1e-6, "{kind} {component}: an opaque surface's alpha is 1, not {a}");
+            }
+            assert!(solid.painted());
+            let want = if kind == "VEC3" { 1.0 } else { 0.035 };
+            for mode in ["MASK", "BLEND"] {
+                let a = painted(kind, component, mode, "Material").vertices[0].color[3];
+                assert!((a - want).abs() < 3e-3, "{kind} {component} {mode}: alpha {a}, not {want}");
+            }
+        }
+    }
+
+    /// A model painted through its vertices on a material an exporter put in (Blender's plain `Material` is not one,
+    /// but a `DefaultMaterial` is) shows its paint, not the checker of a material nobody knows.
+    #[test]
+    fn painted_vertices_are_no_unknown_material() {
+        assert!(painted("VEC4", 5123, "OPAQUE", "DefaultMaterial").checker.abs() < f32::EPSILON);
     }
 
     fn near(a: [f32; 2], b: [f32; 2]) -> bool {

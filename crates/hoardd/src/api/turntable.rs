@@ -15,7 +15,7 @@ use crate::{AppState, db};
 /// The derivative a model's sheet is kept as: a conversion, so the conversion cache trims and remakes it like the
 /// others. Kept per way of drawing it, like the measured strip (see `measured::Look::kind`). Its number goes up when
 /// what's drawn changes.
-const KIND: &str = "as:turntable.1";
+const KIND: &str = "as:turntable.2";
 /// The same for a material's sphere.
 const SPHERE_KIND: &str = "as:turntable-sphere.3";
 

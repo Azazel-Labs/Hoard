@@ -49,12 +49,15 @@ struct Vertex {
     /// Where each of the surface's textures reads, by role ([`COLOR`], [`METAL_ROUGH`], [`NORMAL`]): each map has
     /// its own coordinate set and its own `KHR_texture_transform`, applied once when the model is baked.
     uv: [[f32; 2]; 3],
+    /// The model's own color here, linear (glTF's `COLOR_0`), multiplying the material's: white where it has none.
+    /// Its alpha is already 1 on a surface that's solid (`OPAQUE`), where glTF says it counts for nothing.
+    color: [f32; 4],
 }
 
 impl Vertex {
-    /// A vertex whose textures all read the same coordinates.
+    /// A vertex whose textures all read the same coordinates, with no color of its own.
     fn new(pos: [f32; 3], normal: [f32; 3], uv: [f32; 2]) -> Self {
-        Self { pos, normal, uv: [uv; 3] }
+        Self { pos, normal, uv: [uv; 3], color: [1.0; 4] }
     }
 }
 
@@ -157,11 +160,19 @@ struct Draw {
     checker: f32,
 }
 
+impl Draw {
+    /// Whether its vertices carry colors of their own (glTF's `COLOR_0`) other than white.
+    fn painted(&self) -> bool {
+        self.vertices.iter().any(|v| v.color[..3] != [1.0; 3])
+    }
+}
+
 /// How a surface is drawn. One marked see-through (`BLEND`) whose color is solid and whose texture, if it has one,
 /// is solid all over is drawn as solid: a see-through surface hides nothing behind it, so a box whose material was
 /// exported as `BLEND` by mistake would show its own inside through its walls. Glass (transmission) stays as it is.
 fn drawn_alpha(draw: &Draw, images: &[Option<image::RgbaImage>]) -> Alpha {
-    if draw.alpha != Alpha::Blend || draw.color[3] < 1.0 || draw.transmission > 0.0 {
+    let see_through_vertex = draw.vertices.iter().any(|v| v.color[3] < 1.0);
+    if draw.alpha != Alpha::Blend || draw.color[3] < 1.0 || see_through_vertex || draw.transmission > 0.0 {
         return draw.alpha;
     }
     let solid = match draw.texture {
@@ -323,7 +334,8 @@ impl Renderer {
                         array_stride: size_of::<Vertex>() as u64,
                         step_mode: wgpu::VertexStepMode::Vertex,
                         attributes: &wgpu::vertex_attr_array![
-                            0 => Float32x3, 1 => Float32x3, 2 => Float32x2, 3 => Float32x2, 4 => Float32x2
+                            0 => Float32x3, 1 => Float32x3, 2 => Float32x2, 3 => Float32x2, 4 => Float32x2,
+                            5 => Float32x4
                         ],
                     })],
                 },
@@ -403,7 +415,8 @@ impl Renderer {
     }
 
     /// Render a .gltf/.glb file wearing `color` as its color map, the way the portal shows a model with a material
-    /// beside it. `None` when the model has color maps of its own: those are what it shows.
+    /// beside it. `None` when the model has color maps of its own, or colors painted on its vertices: those are what it
+    /// shows.
     pub fn render_file_dressed(
         &self,
         path: &Path,
@@ -412,7 +425,8 @@ impl Renderer {
     ) -> Result<Option<image::RgbaImage>> {
         let (doc, buffers, images) = load::file(path)?;
         let mut draws = bake(&doc, &buffers);
-        if draws.iter().any(|d| d.texture.is_some()) {
+        // Colors painted on its vertices are its own as much as a texture is.
+        if draws.iter().any(|d| d.texture.is_some() || d.painted()) {
             return Ok(None);
         }
         let mut images = images;
@@ -998,6 +1012,44 @@ mod tests {
         let plain: Vec<u8> = white.pixels().filter(|p| p.0[3] == 255).map(|p| p.0[0]).collect();
         let (plain, checked) = (mean(&plain), mean(&solid));
         assert!(plain > checked + 20.0, "drawn in its own color: {plain:.0} against {checked:.0}");
+    }
+
+    /// A white surface painted through its vertices is drawn in its paint: red where they're red, and green where
+    /// they're green, multiplied by a material color that's yellow.
+    #[test]
+    fn vertex_colors_multiply_the_material() {
+        let Ok(r) = Renderer::new() else { return };
+        let mean = |paint: [f32; 4], color: [f32; 4]| {
+            let mut boxed = figure(0.0);
+            boxed[0].color = color;
+            for v in &mut boxed[0].vertices {
+                v.color = paint;
+            }
+            let img = r.render(&boxed, &[], 64, THREE_QUARTER).unwrap();
+            if let Ok(dir) = std::env::var("HOARD_RENDER_OUT") {
+                img.save(Path::new(&dir).join(format!("painted-{paint:?}-{color:?}.png"))).unwrap();
+            }
+            let solid: Vec<_> = img.pixels().filter(|p| p.0[3] == 255).collect();
+            assert_ne!(solid.len(), 0, "nothing drawn");
+            [0, 1, 2].map(|c| solid.iter().map(|p| f32::from(p.0[c])).sum::<f32>() / solid.len() as f32)
+        };
+        let white = [1.0; 4];
+        let [r_, g, b] = mean([1.0, 0.0, 0.0, 1.0], white);
+        assert!(r_ > 150.0 && g < 60.0 && b < 60.0, "red paint on white: {r_} {g} {b}");
+        let [r_, g, b] = mean([0.0, 1.0, 0.0, 1.0], [1.0, 1.0, 0.0, 1.0]);
+        assert!(g > 150.0 && r_ < 60.0 && b < 60.0, "green paint on yellow: {r_} {g} {b}");
+        let [r_, g, b] = mean([0.0, 0.0, 1.0, 1.0], [1.0, 1.0, 0.0, 1.0]);
+        assert!(r_ < 60.0 && g < 60.0 && b < 60.0, "blue paint on yellow is black: {r_} {g} {b}");
+    }
+
+    /// A surface marked see-through whose vertices are see-through somewhere stays see-through.
+    #[test]
+    fn see_through_paint_keeps_a_blended_surface_blended() {
+        let mut boxed = figure(0.0).remove(0);
+        boxed.alpha = Alpha::Blend;
+        assert_eq!(drawn_alpha(&boxed, &[]), Alpha::Opaque, "solid all over");
+        boxed.vertices[0].color[3] = 0.5;
+        assert_eq!(drawn_alpha(&boxed, &[]), Alpha::Blend);
     }
 
     /// A material with no finish of its own draws as it always did; one with it glows, lets light through and is

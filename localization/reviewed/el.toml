@@ -9133,6 +9133,14 @@ translation = """
 source = "Unreal Editor"
 translation = "Unreal Editor"
 
+[messages.news-vertex-colors-body]
+source = "Models painted through their vertex colors (glTF’s COLOR_0), as many low-poly and voxel models are, now show their paint in thumbnails, measured views and turning tiles instead of a white shape, and searching by color finds them. Thumbnails made before are drawn again in the background."
+translation = "Τα μοντέλα που είναι βαμμένα με χρώματα κορυφών (το COLOR_0 του glTF), όπως πολλά low-poly και voxel μοντέλα, δείχνουν τώρα τα χρώματά τους στις μικρογραφίες, στις μετρημένες όψεις και στις περιστροφές αντί για ένα λευκό σχήμα, και η αναζήτηση με χρώμα τα βρίσκει. Οι μικρογραφίες που έγιναν πριν ξανασχεδιάζονται στο παρασκήνιο."
+
+[messages.news-vertex-colors-title]
+source = "Vertex-painted models show their colors"
+translation = "Τα μοντέλα με χρώματα κορυφών δείχνουν τα χρώματά τους"
+
 [messages.news-workers-free-memory-body]
 source = "Hoard can start more jobs at once only while there’s memory to spare. In Performance, set how many it may run and how much memory must be free to start each one past the first: it does more while the computer is idle and holds back while you’re using it."
 translation = "Το Hoard μπορεί να ξεκινά περισσότερες εργασίες ταυτόχρονα μόνο όσο περισσεύει μνήμη. Στις Επιδόσεις, ορίστε πόσες μπορεί να τρέχουν και πόση μνήμη πρέπει να είναι ελεύθερη για να ξεκινήσει κάθε εργασία μετά την πρώτη: κάνει περισσότερα όταν ο υπολογιστής είναι αδρανής και συγκρατείται όσο τον χρησιμοποιείτε."

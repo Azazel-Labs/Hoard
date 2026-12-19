@@ -169,8 +169,20 @@ fn library_report(c: &Connection) -> anyhow::Result<Value> {
         Ok(out)
     };
     let from = format!("FROM assets a JOIN blobs b ON b.hash = a.blob_hash WHERE {live}");
+    // Kinds and packs from what's kept of each pack (`pack_kinds`), less the few assets archived on their own: adding
+    // up every asset's file took 20 s on a library of 612,000.
+    let archived_alone = "FROM assets a INDEXED BY assets_archived JOIN blobs b ON b.hash = a.blob_hash
+                           WHERE a.archived_at IS NOT NULL";
     let kinds = rows(
-        &format!("SELECT a.kind, COUNT(*), SUM(b.size) {from} GROUP BY a.kind ORDER BY 3 DESC"),
+        &format!(
+            "SELECT kind, SUM(n), SUM(s) FROM (
+                 SELECT k.kind, k.assets AS n, k.bytes AS s FROM pack_kinds k JOIN packs p ON p.id = k.pack_id
+                  WHERE p.archived_at IS NULL
+                 UNION ALL
+                 SELECT a.kind, -COUNT(*), -SUM(b.size) {archived_alone}
+                    AND a.pack_id NOT IN (SELECT id FROM packs WHERE archived_at IS NOT NULL) GROUP BY a.kind)
+              GROUP BY kind HAVING SUM(n) > 0 ORDER BY 3 DESC"
+        ),
         "value",
         "bytes",
     )?;
@@ -195,16 +207,28 @@ fn library_report(c: &Connection) -> anyhow::Result<Value> {
         "value",
         "tags",
     )?;
+    // Every tag's count along the tags' index, less the archive's: through every asset first, it took 14 s.
+    let archived = db::ARCHIVED_IDS;
+    let mut tags: Vec<(String, i64)> = c
+        .prepare(&format!(
+            "SELECT tag, SUM(n) FROM (
+                 SELECT tag, COUNT(*) AS n FROM asset_tags GROUP BY tag
+                 UNION ALL
+                 SELECT tag, -COUNT(*) FROM asset_tags WHERE asset_id IN ({archived}) GROUP BY tag)
+              GROUP BY tag HAVING SUM(n) > 0"
+        ))?
+        .query_map([], |r| Ok((r.get(0)?, r.get(1)?)))?
+        .collect::<rusqlite::Result<_>>()?;
+    let distinct_tags = tags.len() as u64;
+    tags.sort_by(|a, b| b.1.cmp(&a.1).then_with(|| a.0.cmp(&b.0)));
+    let top_tags: Vec<Value> = tags.into_iter().take(30).map(|(tag, n)| json!({ "value": tag, "count": n })).collect();
     let mut stmt = c.prepare(&format!(
-        "SELECT t.tag, COUNT(*) FROM asset_tags t WHERE t.asset_id IN (SELECT a.id FROM assets a WHERE {live})
-               GROUP BY t.tag ORDER BY 2 DESC, 1 LIMIT 30"
-    ))?;
-    let top_tags = stmt
-        .query_map([], |r| Ok(json!({ "value": r.get::<_, String>(0)?, "count": r.get::<_, i64>(1)? })))?
-        .collect::<rusqlite::Result<Vec<_>>>()?;
-    let mut stmt = c.prepare(&format!(
-        "SELECT p.id, p.name, COUNT(*), SUM(b.size) FROM assets a JOIN packs p ON p.id = a.pack_id
-               JOIN blobs b ON b.hash = a.blob_hash WHERE {live} GROUP BY p.id ORDER BY 4 DESC LIMIT 8"
+        "SELECT p.id, p.name, SUM(n), SUM(s) FROM (
+             SELECT k.pack_id, k.assets AS n, k.bytes AS s FROM pack_kinds k
+             UNION ALL
+             SELECT a.pack_id, -COUNT(*), -SUM(b.size) {archived_alone} GROUP BY a.pack_id) x
+           JOIN packs p ON p.id = x.pack_id WHERE p.archived_at IS NULL
+          GROUP BY p.id HAVING SUM(n) > 0 ORDER BY 4 DESC LIMIT 8"
     ))?;
     let packs = stmt
         .query_map([], |r| {
@@ -215,8 +239,10 @@ fn library_report(c: &Connection) -> anyhow::Result<Value> {
         })?
         .collect::<rusqlite::Result<Vec<_>>>()?;
     let mut stmt = c.prepare(&format!(
-        "SELECT a.id, a.name, a.kind, p.name, b.size FROM assets a JOIN packs p ON p.id = a.pack_id
-               JOIN blobs b ON b.hash = a.blob_hash WHERE {live} ORDER BY b.size DESC LIMIT 8"
+        // Down the files by size until eight are in the library: from every asset, it took 3 s.
+        "SELECT a.id, a.name, a.kind, p.name, b.size FROM blobs b INDEXED BY blobs_size
+               CROSS JOIN assets a ON a.blob_hash = b.hash JOIN packs p ON p.id = a.pack_id
+              WHERE {live} ORDER BY b.size DESC LIMIT 8"
     ))?;
     let largest = stmt
         .query_map([], |r| {
@@ -234,9 +260,7 @@ fn library_report(c: &Connection) -> anyhow::Result<Value> {
         "top_tags": top_tags,
         "packs": packs,
         "largest": largest,
-        "distinct_tags": one(&format!(
-            "SELECT COUNT(DISTINCT tag) FROM asset_tags WHERE asset_id IN (SELECT a.id FROM assets a WHERE {live})"
-        ))?,
+        "distinct_tags": distinct_tags,
         "untagged": one(&format!(
             "SELECT COUNT(*) FROM assets a WHERE {live} AND NOT EXISTS (SELECT 1 FROM asset_tags t WHERE t.asset_id = a.id)"
         ))?,
@@ -392,5 +416,41 @@ mod count_tests {
             sum("SELECT SUM(bytes) FROM pack_kinds"),
             sum("SELECT SUM(b.size) FROM assets a JOIN blobs b ON b.hash = a.blob_hash"),
         );
+    }
+
+    /// The library report's kinds, packs, biggest files and tags leave out the archive, as counting every live asset
+    /// does, though they're no longer worked out that way.
+    #[test]
+    fn the_library_report_leaves_out_the_archive() {
+        let c = db::test_library();
+        c.execute_batch(
+            "INSERT INTO packs (id, name, status, created_at, archived_at) VALUES
+               ('p', 'P', 'ready', 'x', NULL), ('q', 'Q', 'ready', 'x', NULL), ('old', 'Old', 'ready', 'x', 'x');
+             INSERT INTO blobs (hash, size, created_at) VALUES ('h', 5, 'x'), ('i', 7, 'x'), ('big', 99, 'x');
+             INSERT INTO assets (id, pack_id, blob_hash, path, name, ext, kind, archived_at, created_at, updated_at) VALUES
+               ('a', 'p', 'h', 'a.png', 'a', 'png', 'texture', NULL, 'x', 'x'),
+               ('b', 'p', 'big', 'b.png', 'b', 'png', 'texture', 'x', 'x', 'x'),
+               ('c', 'q', 'i', 'c.fbx', 'c', 'fbx', 'model', NULL, 'x', 'x'),
+               ('d', 'q', 'i', 'd.wav', 'd', 'wav', 'audio', 'x', 'x', 'x'),
+               ('e', 'old', 'big', 'e.fbx', 'e', 'fbx', 'model', NULL, 'x', 'x');
+             INSERT INTO asset_tags (asset_id, tag, source, confidence) VALUES
+               ('a', 'wood', 'rule', 1), ('c', 'wood', 'rule', 1), ('c', 'chair', 'rule', 1),
+               ('b', 'gone', 'rule', 1), ('e', 'gone', 'rule', 1), ('e', 'wood', 'rule', 1);",
+        )
+        .unwrap();
+        let report = library_report(&c).unwrap();
+        assert_eq!(
+            report["kinds"],
+            json!([{ "value": "model", "count": 1, "bytes": 7 }, { "value": "texture", "count": 1, "bytes": 5 }])
+        );
+        assert_eq!(
+            report["packs"],
+            json!([{ "id": "q", "name": "Q", "count": 1, "bytes": 7 }, { "id": "p", "name": "P", "count": 1, "bytes": 5 }])
+        );
+        let largest: Vec<&str> =
+            report["largest"].as_array().unwrap().iter().map(|l| l["id"].as_str().unwrap()).collect();
+        assert_eq!(largest, ["c", "a"], "the archive's bigger files left out");
+        assert_eq!(report["top_tags"], json!([{ "value": "wood", "count": 2 }, { "value": "chair", "count": 1 }]));
+        assert_eq!(report["distinct_tags"], json!(2));
     }
 }

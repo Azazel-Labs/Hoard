@@ -622,7 +622,7 @@ mod tests {
 
     #[test]
     fn what_has_no_embedding_is_found_from_the_keys_alone() {
-        let c = crate::db::test_library();
+        let c = db::test_library();
         let sql =
             format!("EXPLAIN QUERY PLAN SELECT a.id FROM assets a WHERE {} AND {}", TABLE.wanted(), TABLE.missing());
         let plan: Vec<String> =

@@ -1069,7 +1069,7 @@ pub(crate) fn tag_counts(conn: &Connection, prefix: &str, anywhere: bool, limit:
 
 /// The assets in the archive: archived on their own, or in an archived pack. From the few archived ones and packs: left
 /// to itself, SQLite went through every asset in the library for them, most of a second.
-const ARCHIVED_IDS: &str = "SELECT id FROM assets INDEXED BY assets_archived WHERE archived_at IS NOT NULL
+pub(crate) const ARCHIVED_IDS: &str = "SELECT id FROM assets INDEXED BY assets_archived WHERE archived_at IS NOT NULL
      UNION ALL
      SELECT a.id FROM packs p CROSS JOIN assets a ON a.pack_id = p.id
       WHERE p.archived_at IS NOT NULL AND a.archived_at IS NULL";

@@ -2056,4 +2056,8 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
      CREATE INDEX sound_embeddings_model ON sound_embeddings(model, hash);
      CREATE INDEX looks_version ON looks(thumb_hash, version);
      UPDATE looks SET version = -1 WHERE print IS NULL;",
+    // 164: the thumbnails made otherwise than thumbnails are made now (`thumbs::stale`), asked at each start, found from
+    // an index of how each was made rather than every asset's row: 1 s warm, much longer cold.
+    "CREATE INDEX assets_thumb_state ON assets(thumb_px, thumb_q, thumb_drawn, kind)
+       WHERE thumb_hash IS NOT NULL AND thumb_source IS NULL AND archived_at IS NULL;",
 ];

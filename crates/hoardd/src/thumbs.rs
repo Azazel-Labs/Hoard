@@ -23,7 +23,7 @@ use std::sync::{LazyLock, Mutex, PoisonError};
 
 use anyhow::Result;
 use futures_util::{StreamExt as _, stream};
-use rusqlite::{Connection, params};
+use rusqlite::{Connection, OptionalExtension, params};
 use serde_json::json;
 
 use crate::{AppState, db};
@@ -62,6 +62,19 @@ pub(crate) fn is_own_thumb(ext: &str, (w, h): (u32, u32), bytes: u64, thumb: usi
 
 /// Tell the database how thumbnails are made now, so it marks those written with it.
 pub(crate) fn mark_now(c: &Connection, px: u32, q: u8) -> rusqlite::Result<()> {
+    // Nearly always as it was: then nothing waits its turn to write it again.
+    let drawing: Vec<(String, i64)> = c
+        .prepare("SELECT kind, rev FROM thumb_drawing ORDER BY kind")?
+        .query_map([], |r| Ok((r.get(0)?, r.get(1)?)))?
+        .collect::<rusqlite::Result<_>>()?;
+    let mut now: Vec<(String, i64)> =
+        DRAWN.iter().copied().chain([("*", FIRST)]).map(|(k, rev)| (k.to_owned(), rev)).collect();
+    now.sort();
+    let made: Option<(u32, u8)> =
+        c.query_row("SELECT px, q FROM thumb_now", [], |r| Ok((r.get(0)?, r.get(1)?))).optional()?;
+    if drawing == now && made == Some((px, q)) {
+        return Ok(());
+    }
     let tx = db::transaction(c, "thumbs::mark_now")?;
     tx.execute("UPDATE thumb_now SET px = ?1, q = ?2", params![px, q])?;
     tx.execute("DELETE FROM thumb_drawing", [])?;
@@ -228,6 +241,10 @@ async fn fill(state: &AppState) -> Result<()> {
 /// Forget the AVIF copies of thumbnails made for browsers before thumbnails were WebP, returning their blobs (hash,
 /// size) to delete where nothing else uses them.
 fn take_avif(c: &Connection) -> rusqlite::Result<Vec<(String, i64)>> {
+    // Long gone, nearly always: then no write.
+    if !c.query_row("SELECT EXISTS (SELECT 1 FROM derivatives WHERE kind LIKE 'as:thumb.avif:%')", [], |r| r.get(0))? {
+        return Ok(Vec::new());
+    }
     let tx = db::transaction(c, "thumbs::take_avif")?;
     let blobs = tx
         .prepare(
@@ -246,6 +263,8 @@ fn take_avif(c: &Connection) -> rusqlite::Result<Vec<(String, i64)>> {
 fn stale(c: &Connection, px: u32, q: u8) -> rusqlite::Result<Vec<Stale>> {
     let current = "COALESCE((SELECT rev FROM thumb_drawing WHERE kind = a.kind),
                             (SELECT rev FROM thumb_drawing WHERE kind = '*'), 1)";
+    // Which are, from the index of how each was made (`assets_thumb_state`): SQLite went through every asset's row.
+    let current_s = current.replace("a.kind", "s.kind");
     let sql = format!(
         "SELECT a.id, a.pack_id, a.ext, a.thumb_hash, COALESCE(tb.size, 0), a.blob_hash, COALESCE(ob.size, 0),
                 a.thumb_drawn, {current}, a.thumb_px, a.thumb_q,
@@ -257,8 +276,10 @@ fn stale(c: &Connection, px: u32, q: u8) -> rusqlite::Result<Vec<Stale>> {
                 a.kind IN ('document', 'data', 'shader', 'other') AND a.ext <> 'pdf'
            FROM assets a JOIN packs p ON p.id = a.pack_id
            LEFT JOIN blobs tb ON tb.hash = a.thumb_hash LEFT JOIN blobs ob ON ob.hash = a.blob_hash
-          WHERE a.thumb_hash IS NOT NULL AND a.thumb_source IS NULL AND a.archived_at IS NULL
-            AND (a.thumb_drawn < {current} OR a.thumb_px IS NOT ?1 OR a.thumb_q IS NOT ?2)
+          WHERE a.rowid IN (
+                  SELECT s.rowid FROM assets s INDEXED BY assets_thumb_state
+                   WHERE s.thumb_hash IS NOT NULL AND s.thumb_source IS NULL AND s.archived_at IS NULL
+                     AND (s.thumb_drawn < {current_s} OR s.thumb_px IS NOT ?1 OR s.thumb_q IS NOT ?2))
           ORDER BY a.pack_id, a.path",
         crate::materials::IS_MATERIAL,
         crate::takes::IS_TAKE,

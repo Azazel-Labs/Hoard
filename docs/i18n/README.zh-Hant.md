@@ -6,7 +6,7 @@
 [![Release](https://img.shields.io/github/v/release/Azazel-Labs/Hoard)](https://github.com/Azazel-Labs/Hoard/releases/latest)
 [![Rust 1.100+](https://img.shields.io/badge/rust-1.100%2B-orange?logo=rust)](https://www.rust-lang.org)
 [![License: MIT-0](https://img.shields.io/badge/license-MIT--0-blue)](../../LICENSE)
-[![Discord](https://img.shields.io/badge/discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/zf9ncS4EW)
+[![Discord](https://img.shields.io/badge/discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/DCkpByRua)
 [![Demo](https://img.shields.io/badge/demo-try_it_online-e8a33d)](https://azazel-labs.github.io/Hoard/)
 
 **[安裝](#installation)**
@@ -171,7 +171,7 @@ Hoard 的入口網頁與伺服器訊息提供 31 種語言，可在「設定 →
 
 ## 社群
 
-有問題、想法，或想展示些什麼？歡迎來 [Azazel Labs 的 Discord](https://discord.gg/zf9ncS4EW) 打聲招呼。Bug 和功能請求最好提交為 [GitHub issue](https://github.com/Azazel-Labs/Hoard/issues)，這樣不會被遺漏。
+有問題、想法，或想展示些什麼？歡迎來 [Azazel Labs 的 Discord](https://discord.gg/DCkpByRua) 打聲招呼。Bug 和功能請求最好提交為 [GitHub issue](https://github.com/Azazel-Labs/Hoard/issues)，這樣不會被遺漏。
 
 ## 授權
 

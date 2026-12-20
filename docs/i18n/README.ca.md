@@ -6,7 +6,7 @@
 [![Release](https://img.shields.io/github/v/release/Azazel-Labs/Hoard)](https://github.com/Azazel-Labs/Hoard/releases/latest)
 [![Rust 1.100+](https://img.shields.io/badge/rust-1.100%2B-orange?logo=rust)](https://www.rust-lang.org)
 [![License: MIT-0](https://img.shields.io/badge/license-MIT--0-blue)](../../LICENSE)
-[![Discord](https://img.shields.io/badge/discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/zf9ncS4EW)
+[![Discord](https://img.shields.io/badge/discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/DCkpByRua)
 [![Demo](https://img.shields.io/badge/demo-try_it_online-e8a33d)](https://azazel-labs.github.io/Hoard/)
 
 **[Instal·lació](#installation)**
@@ -221,7 +221,7 @@ correccions de parlants nadius són benvingudes. [docs/translations.md](../trans
 
 ## Comunitat
 
-Preguntes, idees o alguna cosa per ensenyar? Passa a saludar al [Discord d’Azazel Labs](https://discord.gg/zf9ncS4EW). Els errors i les peticions de funcions millor com a [issues de GitHub](https://github.com/Azazel-Labs/Hoard/issues), on no es perden.
+Preguntes, idees o alguna cosa per ensenyar? Passa a saludar al [Discord d’Azazel Labs](https://discord.gg/DCkpByRua). Els errors i les peticions de funcions millor com a [issues de GitHub](https://github.com/Azazel-Labs/Hoard/issues), on no es perden.
 
 ## Llicència
 

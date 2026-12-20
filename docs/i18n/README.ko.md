@@ -6,7 +6,7 @@
 [![Release](https://img.shields.io/github/v/release/Azazel-Labs/Hoard)](https://github.com/Azazel-Labs/Hoard/releases/latest)
 [![Rust 1.100+](https://img.shields.io/badge/rust-1.100%2B-orange?logo=rust)](https://www.rust-lang.org)
 [![License: MIT-0](https://img.shields.io/badge/license-MIT--0-blue)](../../LICENSE)
-[![Discord](https://img.shields.io/badge/discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/zf9ncS4EW)
+[![Discord](https://img.shields.io/badge/discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/DCkpByRua)
 [![Demo](https://img.shields.io/badge/demo-try_it_online-e8a33d)](https://azazel-labs.github.io/Hoard/)
 
 **[설치](#installation)**
@@ -208,7 +208,7 @@ Hoard의 포털과 서버 메시지는 31개 언어로 제공되며, 설정 → 
 
 ## 커뮤니티
 
-질문이나 아이디어, 자랑하고 싶은 것이 있나요? [Azazel Labs Discord](https://discord.gg/zf9ncS4EW)에 들러 인사해 주세요. 버그와 기능 요청은 묻히지 않도록 [GitHub 이슈](https://github.com/Azazel-Labs/Hoard/issues)로 올려 주세요.
+질문이나 아이디어, 자랑하고 싶은 것이 있나요? [Azazel Labs Discord](https://discord.gg/DCkpByRua)에 들러 인사해 주세요. 버그와 기능 요청은 묻히지 않도록 [GitHub 이슈](https://github.com/Azazel-Labs/Hoard/issues)로 올려 주세요.
 
 ## 라이선스
 

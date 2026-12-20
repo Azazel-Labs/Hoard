@@ -6,7 +6,7 @@
 [![Release](https://img.shields.io/github/v/release/Azazel-Labs/Hoard)](https://github.com/Azazel-Labs/Hoard/releases/latest)
 [![Rust 1.100+](https://img.shields.io/badge/rust-1.100%2B-orange?logo=rust)](https://www.rust-lang.org)
 [![License: MIT-0](https://img.shields.io/badge/license-MIT--0-blue)](../../LICENSE)
-[![Discord](https://img.shields.io/badge/discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/zf9ncS4EW)
+[![Discord](https://img.shields.io/badge/discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/DCkpByRua)
 [![Demo](https://img.shields.io/badge/demo-try_it_online-e8a33d)](https://azazel-labs.github.io/Hoard/)
 
 **[Installasjon](#installation)**
@@ -214,7 +214,7 @@ standard). De første oversettelsene ble laget med maskinhjelp; rettelser fra mo
 
 ## Fellesskap
 
-Spørsmål, idéer eller noe å vise fram? Stikk innom [Azazel Labs’ Discord](https://discord.gg/zf9ncS4EW). Feil og ønsker om funksjoner meldes best som [GitHub-issues](https://github.com/Azazel-Labs/Hoard/issues), der de ikke blir borte.
+Spørsmål, idéer eller noe å vise fram? Stikk innom [Azazel Labs’ Discord](https://discord.gg/DCkpByRua). Feil og ønsker om funksjoner meldes best som [GitHub-issues](https://github.com/Azazel-Labs/Hoard/issues), der de ikke blir borte.
 
 ## Lisens
 

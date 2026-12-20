@@ -6,7 +6,7 @@
 [![Release](https://img.shields.io/github/v/release/Azazel-Labs/Hoard)](https://github.com/Azazel-Labs/Hoard/releases/latest)
 [![Rust 1.100+](https://img.shields.io/badge/rust-1.100%2B-orange?logo=rust)](https://www.rust-lang.org)
 [![License: MIT-0](https://img.shields.io/badge/license-MIT--0-blue)](../../LICENSE)
-[![Discord](https://img.shields.io/badge/discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/zf9ncS4EW)
+[![Discord](https://img.shields.io/badge/discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/DCkpByRua)
 [![Demo](https://img.shields.io/badge/demo-try_it_online-e8a33d)](https://azazel-labs.github.io/Hoard/)
 
 **[Installazione](#installation)**
@@ -221,7 +221,7 @@ correzioni da parte di madrelingua sono benvenute. [docs/translations.md](../tra
 
 ## Community
 
-Domande, idee o qualcosa da mostrare? Passa a salutare sul [Discord di Azazel Labs](https://discord.gg/zf9ncS4EW). Bug e richieste di funzionalità meglio come [issue su GitHub](https://github.com/Azazel-Labs/Hoard/issues), dove non vanno persi.
+Domande, idee o qualcosa da mostrare? Passa a salutare sul [Discord di Azazel Labs](https://discord.gg/DCkpByRua). Bug e richieste di funzionalità meglio come [issue su GitHub](https://github.com/Azazel-Labs/Hoard/issues), dove non vanno persi.
 
 ## Licenza
 

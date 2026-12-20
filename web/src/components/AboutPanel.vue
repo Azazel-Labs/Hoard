@@ -15,7 +15,7 @@ interface Package { name: string; version: string; license: string | null; url: 
 interface Licenses { hoard: string; crates: Package[]; npm: Package[]; art?: Package[]; texts: string[] }
 
 const REPO = 'https://github.com/Azazel-Labs/Hoard'
-const DISCORD = 'https://discord.gg/zf9ncS4EW'
+const DISCORD = 'https://discord.gg/DCkpByRua'
 const steam = steamApp()
 const reporting = ref(false)
 const edition = computed(() =>

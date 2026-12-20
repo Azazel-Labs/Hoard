@@ -6,7 +6,7 @@
 [![Release](https://img.shields.io/github/v/release/Azazel-Labs/Hoard)](https://github.com/Azazel-Labs/Hoard/releases/latest)
 [![Rust 1.100+](https://img.shields.io/badge/rust-1.100%2B-orange?logo=rust)](https://www.rust-lang.org)
 [![License: MIT-0](https://img.shields.io/badge/license-MIT--0-blue)](../../LICENSE)
-[![Discord](https://img.shields.io/badge/discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/zf9ncS4EW)
+[![Discord](https://img.shields.io/badge/discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/DCkpByRua)
 [![Demo](https://img.shields.io/badge/demo-try_it_online-e8a33d)](https://azazel-labs.github.io/Hoard/)
 
 **[Εγκατάσταση](#installation)**
@@ -223,7 +223,7 @@ docker compose up -d
 
 ## Κοινότητα
 
-Ερωτήσεις, ιδέες ή κάτι να δείξετε; Περάστε να πείτε ένα γεια στο [Discord της Azazel Labs](https://discord.gg/zf9ncS4EW). Τα σφάλματα και τα αιτήματα λειτουργιών καλύτερα ως [issues στο GitHub](https://github.com/Azazel-Labs/Hoard/issues), όπου δεν χάνονται.
+Ερωτήσεις, ιδέες ή κάτι να δείξετε; Περάστε να πείτε ένα γεια στο [Discord της Azazel Labs](https://discord.gg/DCkpByRua). Τα σφάλματα και τα αιτήματα λειτουργιών καλύτερα ως [issues στο GitHub](https://github.com/Azazel-Labs/Hoard/issues), όπου δεν χάνονται.
 
 ## Άδεια χρήσης
 

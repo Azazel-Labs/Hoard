@@ -6,7 +6,7 @@
 [![Release](https://img.shields.io/github/v/release/Azazel-Labs/Hoard)](https://github.com/Azazel-Labs/Hoard/releases/latest)
 [![Rust 1.100+](https://img.shields.io/badge/rust-1.100%2B-orange?logo=rust)](https://www.rust-lang.org)
 [![License: MIT-0](https://img.shields.io/badge/license-MIT--0-blue)](../../LICENSE)
-[![Discord](https://img.shields.io/badge/discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/zf9ncS4EW)
+[![Discord](https://img.shields.io/badge/discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/DCkpByRua)
 [![Demo](https://img.shields.io/badge/demo-try_it_online-e8a33d)](https://azazel-labs.github.io/Hoard/)
 
 **[Installatie](#installation)**
@@ -222,7 +222,7 @@ welkom. [docs/translations.md](../translations.md) legt uit hoe.
 
 ## Community
 
-Vragen, ideeën of iets om te laten zien? Kom gedag zeggen op de [Discord van Azazel Labs](https://discord.gg/zf9ncS4EW). Bugs en functieverzoeken meld je het best als [GitHub-issues](https://github.com/Azazel-Labs/Hoard/issues), daar raken ze niet zoek.
+Vragen, ideeën of iets om te laten zien? Kom gedag zeggen op de [Discord van Azazel Labs](https://discord.gg/DCkpByRua). Bugs en functieverzoeken meld je het best als [GitHub-issues](https://github.com/Azazel-Labs/Hoard/issues), daar raken ze niet zoek.
 
 ## Licentie
 

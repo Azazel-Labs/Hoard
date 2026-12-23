@@ -49,6 +49,11 @@ export const NEWS: NewThing[] = [
     crumb: () => [t('app-library')],
   },
   {
+    id: 'spine-skel', date: '2026-12-14', where: { library: { kind: 'animation' } },
+    title: () => t('news-spine-skel-title'), body: () => t('news-spine-skel-body'),
+    crumb: () => [t('app-library')],
+  },
+  {
     id: 'unknown-materials', date: '2026-12-09', where: { library: { kind: 'model', search: true } },
     title: () => t('news-unknown-materials-title'), body: () => t('news-unknown-materials-body'),
     crumb: () => [t('app-library')],

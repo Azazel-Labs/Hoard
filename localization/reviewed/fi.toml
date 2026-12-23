@@ -8943,6 +8943,14 @@ translation = "Musiikki, joka tulee introna, luuppina, instrumentaaliversiona ta
 source = "Songs in several parts"
 translation = "Moniosaiset kappaleet"
 
+[messages.news-spine-skel-body]
+source = "Import the skeleton with its atlas and images. Open its details to switch skins and play animations."
+translation = "Tuo luuranko yhdessä tekstuuriatlaksen ja kuvien kanssa. Avaa luurangon tiedot, niin voit vaihtaa ulkoasua ja toistaa animaatioita."
+
+[messages.news-spine-skel-title]
+source = "Play Spine 4.2 .skel files"
+translation = "Toista Spine 4.2:n .skel-tiedostoja"
+
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"
 translation = "Lopeta uusista asioista huomauttaminen"

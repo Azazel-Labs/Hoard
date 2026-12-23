@@ -8919,6 +8919,14 @@ translation = "Muziek die als intro, loop, instrumentale versie of losse lagen k
 source = "Songs in several parts"
 translation = "Nummers in meerdere delen"
 
+[messages.news-spine-skel-body]
+source = "Import the skeleton with its atlas and images. Open its details to switch skins and play animations."
+translation = "Importeer het skelet samen met de atlas en de afbeeldingen. Open de details om van skin te wisselen en animaties af te spelen."
+
+[messages.news-spine-skel-title]
+source = "Play Spine 4.2 .skel files"
+translation = ".skel-bestanden uit Spine 4.2 afspelen"
+
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"
 translation = "Nieuwe dingen niet meer aanwijzen"

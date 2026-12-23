@@ -1,4 +1,4 @@
-// Spine skeletons (`.json`), read into Hoard's 2D skeleton runtime (`skeleton2d.ts`) straight from Spine's published JSON
+// Spine skeletons (JSON, including previews of 4.2 binaries), read into Hoard's 2D skeleton runtime from Spine's JSON
 // format (3.x and 4.x), not with Spine's own runtime: bones (with IK and transform constraints), regions, meshes (weighted,
 // linked), clipping, skins, and the animations' bone, slot, draw-order, deform and constraint timelines with their
 // curves. The texture atlas is the libGDX `.atlas` beside the skeleton.
@@ -511,7 +511,7 @@ function addRegions(out: Map<string, Region>, page: AtlasPage, image: CanvasImag
 /** The atlases a skeleton may be drawn from: the ones it links to, then by Spine's naming (`spineboy-pro.json` → `spineboy.atlas`). */
 function atlasCandidates(a: Asset): string[] {
   const out = new Set((a.links ?? []).filter((l) => /\.atlas(\.txt)?$/i.test(l.path)).map((l) => l.path))
-  const stem = a.path.replace(/\.json$/i, '')
+  const stem = a.path.replace(/\.(json|skel)$/i, '')
   for (const s of [stem, stem.replace(/-(pro|ess)$/i, '')]) {
     out.add(`${s}.atlas`)
     out.add(`${s}.atlas.txt`)
@@ -521,7 +521,8 @@ function atlasCandidates(a: Asset): string[] {
 
 /** The skeleton and the atlas pieces it's drawn with. */
 export async function spineData(a: Asset): Promise<Skeleton> {
-  const skeleton = readSpine(await getJson(fileUrl(a)))
+  const url = a.ext === 'skel' ? `/api/assets/${a.id}/derivative/spine` : fileUrl(a)
+  const skeleton = readSpine(await getJson(url))
   for (const path of atlasCandidates(a)) {
     try {
       const r = await fetch(packFileUrl(a.pack_id, path), { credentials: 'same-origin' })

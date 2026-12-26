@@ -523,8 +523,14 @@ mod tests {
             // The first mirror's own checksum list is wrong; the second one's is used.
             .route("/a/Blender4.5/blender-4.5.16.sha256", get(|| async { format!("{}  x\n", "f".repeat(64)) }))
             .route("/b/Blender4.5/blender-4.5.16.sha256", get(move || async move { sums.clone() }))
-            .route("/bad/Blender4.5/", get(|| async { format!(r#"<a href="{}"></a>"#, "blender-4.5.16-windows-x64.zip") }))
-            .route("/bad/Blender4.5/blender-4.5.16-windows-x64.zip", get(|| async { b"not it".to_vec().into_response() }));
+            .route(
+                "/bad/Blender4.5/",
+                get(|| async { format!(r#"<a href="{}"></a>"#, "blender-4.5.16-windows-x64.zip") }),
+            )
+            .route(
+                "/bad/Blender4.5/blender-4.5.16-windows-x64.zip",
+                get(|| async { b"not it".to_vec().into_response() }),
+            );
         let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
         let base = format!("http://{}", listener.local_addr().unwrap());
         tokio::spawn(async move { axum::serve(listener, app).await.ok() });

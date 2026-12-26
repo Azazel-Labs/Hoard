@@ -489,7 +489,9 @@ async fn extract(cmd: &mut Command, stage: &Path, canceled: &(dyn Fn() -> bool +
             .arg(stage)
             // Handles the optional leading ./ emitted by some tar producers.
             .args(["--wildcards", "--no-anchored", "home/ue4/UnrealEngine/*"])
-            .stdin(stream).stdout(Stdio::null()).stderr(log.try_clone()?);
+            .stdin(stream)
+            .stdout(Stdio::null())
+            .stderr(log.try_clone()?);
         let mut consumer = tar.spawn().context("GNU tar is required to extract Unreal Editor")?;
         let canceled_or_full = || {
             if let Err(e) = crate::room::check() {

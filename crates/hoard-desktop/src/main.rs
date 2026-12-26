@@ -119,11 +119,7 @@ fn start(app: &AppHandle) -> Result<()> {
         .on_new_window({
             let app = app.clone();
             move |url, _| {
-                if stays_inside(&app, &url) {
-                    NewWindowResponse::Allow
-                } else {
-                    NewWindowResponse::Deny
-                }
+                if stays_inside(&app, &url) { NewWindowResponse::Allow } else { NewWindowResponse::Deny }
             }
         })
         .on_download({

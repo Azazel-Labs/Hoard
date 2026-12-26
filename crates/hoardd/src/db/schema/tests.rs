@@ -1458,3 +1458,34 @@ fn black_models_are_drawn_again() {
         .unwrap();
     assert_eq!(again, ["bunny", "grass"]);
 }
+
+/// GPU textures and cursors are read again, and what was made from them goes; other pictures are left be.
+#[test]
+fn gpu_textures_are_read_again() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut conn = baseline_db(dir.path());
+    let step = MIGRATIONS.iter().position(|m| m.contains("'vtf', 'cur'")).unwrap();
+    migrate(&mut conn, &dir.path().join("backups"), &MIGRATIONS[..step]).unwrap();
+    conn.execute_batch(
+        "PRAGMA foreign_keys = OFF;
+         DELETE FROM jobs;
+         UPDATE packs SET status = 'ready' WHERE id = 'p1';
+         INSERT INTO assets (id, pack_id, blob_hash, path, name, ext, kind, meta, created_at, updated_at) VALUES
+           ('leaf', 'p1', 'h1', 'leaf.dds', 'leaf', 'dds', 'texture', '{}', 'x', 'x'),
+           ('sky', 'p1', 'h2', 'sky.ktx2', 'sky', 'ktx2', 'texture', '{\"analysis_error\":\"no\"}', 'x', 'x'),
+           ('wall', 'p1', 'h3', 'wall.png', 'wall', 'png', 'texture', '{}', 'x', 'x');
+         INSERT INTO derivatives (asset_id, kind, blob_hash, created_at) VALUES
+           ('leaf', 'lite', 'd1', 'x'), ('leaf', 'as:png', 'd2', 'x'), ('wall', 'lite', 'd3', 'x');",
+    )
+    .unwrap();
+    migrate(&mut conn, &dir.path().join("backups"), &MIGRATIONS[..=step]).unwrap();
+    let strings = |sql: &str| -> Vec<String> {
+        conn.prepare(sql).unwrap().query_map([], |r| r.get(0)).unwrap().collect::<rusqlite::Result<_>>().unwrap()
+    };
+    assert_eq!(strings("SELECT asset_id || ' ' || kind FROM derivatives"), ["wall lite"]);
+    assert_eq!(
+        strings("SELECT e.value FROM jobs j, json_each(j.payload, '$.assets') e WHERE j.kind = 'retag' ORDER BY 1"),
+        ["leaf", "sky"]
+    );
+    assert_eq!(strings("SELECT json_type(payload, '$.then_llm') FROM jobs WHERE kind = 'retag'"), ["false"]);
+}

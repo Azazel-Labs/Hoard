@@ -204,7 +204,7 @@ fn features(mono: &[f32], x: &[f32], sr: f32, frames: &[Frame], loudest: f32, wh
     // The tempo and key of music. A short sound that dies away at once has neither; music that starts on its loudest
     // chord can look like one, so only short ones are passed over.
     if envelope != Some("hit") || secs >= MUSIC_HIT_SECS {
-        m.extend(crate::rhythm::measure(x, sr, whole.then(|| mono.len() as f32 / sr)));
+        m.extend(crate::rhythm::measure(x, sr, whole.then_some(mono.len() as f32 / sr)));
     }
     m
 }

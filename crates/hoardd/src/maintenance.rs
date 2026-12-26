@@ -90,7 +90,7 @@ impl Report {
 
     fn progress(&self, done: usize, total: usize, (one, many): (&str, &str)) {
         #[expect(clippy::cast_precision_loss, reason = "a fraction for a progress bar")]
-        let p = (total > 0).then(|| done as f32 / total as f32);
+        let p = (total > 0).then_some(done as f32 / total as f32);
         let d = format!("{done} of {}", plural(total, one, many));
         if let Some(p) = p {
             self.activity.progress(p);

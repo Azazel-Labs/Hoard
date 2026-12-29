@@ -1,8 +1,8 @@
 version = 2
 
 [readme]
-source = "a45f04f33cd1c2aa2db2c7dee90eb4bea912c9879aa870c747efbb2004708b2d"
-translation = "44a159a0534bc03ce7a3f9307940ee1ea20496031fe02ac3b4adcdf7d37a54e4"
+source = "93aabeec7105ee813b78a3e5c61c84c7d13525c8c50dd50e7aa7ce951f46c3c0"
+translation = "c3851a9c42e68c7e200abe9d84de0ca6fbe48bf033ad843d7c56dae654a49cb4"
 
 [messages.about-blender]
 source = "Converts 3D models and makes their thumbnails."
@@ -8722,6 +8722,14 @@ translation = "分成前奏、循环、纯音乐版本或单独音轨层的音�
 [messages.news-songs-title]
 source = "Songs in several parts"
 translation = "由多个部分组成的乐曲"
+
+[messages.news-spine-skel-body]
+source = "Import the skeleton with its atlas and images. Open its details to switch skins and play animations."
+translation = "将骨骼文件、图集和图片一起导入，就能在详情页切换皮肤、播放动画。"
+
+[messages.news-spine-skel-title]
+source = "Play Spine 4.2 .skel files"
+translation = "播放 Spine 4.2 的 .skel 文件"
 
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"

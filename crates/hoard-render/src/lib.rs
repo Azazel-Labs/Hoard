@@ -1042,13 +1042,19 @@ mod tests {
             assert_ne!(solid.len(), 0, "nothing drawn");
             [0, 1, 2].map(|c| solid.iter().map(|p| f32::from(p.0[c])).sum::<f32>() / solid.len() as f32)
         };
-        let white = [1.0; 4];
+        // Against each other and the unpainted surface, not fixed levels: the room's reflection adds a white sheen, and
+        // how much of one differs between renderers (GitHub's software one leaves 64 of green and blue on red paint).
+        let (white, yellow) = ([1.0; 4], [1.0, 1.0, 0.0, 1.0]);
         let [r_, g, b] = mean([1.0, 0.0, 0.0, 1.0], white);
-        assert!(r_ > 150.0 && g < 60.0 && b < 60.0, "red paint on white: {r_} {g} {b}");
-        let [r_, g, b] = mean([0.0, 1.0, 0.0, 1.0], [1.0, 1.0, 0.0, 1.0]);
-        assert!(g > 150.0 && r_ < 60.0 && b < 60.0, "green paint on yellow: {r_} {g} {b}");
-        let [r_, g, b] = mean([0.0, 0.0, 1.0, 1.0], [1.0, 1.0, 0.0, 1.0]);
-        assert!(r_ < 60.0 && g < 60.0 && b < 60.0, "blue paint on yellow is black: {r_} {g} {b}");
+        assert!(r_ > 150.0 && r_ > 2.0 * g && r_ > 2.0 * b, "red paint on white: {r_} {g} {b}");
+        let [r_, g, b] = mean([0.0, 1.0, 0.0, 1.0], yellow);
+        assert!(g > 150.0 && g > 2.0 * r_ && g > 2.0 * b, "green paint on yellow: {r_} {g} {b}");
+        let [plain_r, plain_g, plain_b] = mean(white, yellow);
+        let [r_, g, b] = mean([0.0, 0.0, 1.0, 1.0], yellow);
+        assert!(
+            plain_r > 2.0 * r_ && plain_g > 2.0 * g && b < plain_b + 10.0,
+            "blue paint on yellow is black: {r_} {g} {b}, unpainted {plain_r} {plain_g} {plain_b}"
+        );
     }
 
     /// A surface marked see-through whose vertices are see-through somewhere stays see-through.

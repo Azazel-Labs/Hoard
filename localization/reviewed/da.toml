@@ -1,8 +1,8 @@
 version = 2
 
 [readme]
-source = "a45f04f33cd1c2aa2db2c7dee90eb4bea912c9879aa870c747efbb2004708b2d"
-translation = "aec90117e874620da792c001f2fea3c2bf6dbf41a3f4e42461c3b0bbaf3d1a8d"
+source = "93aabeec7105ee813b78a3e5c61c84c7d13525c8c50dd50e7aa7ce951f46c3c0"
+translation = "1731322c05257e44191c7c30b588dc3a6713077b546a2860e69b19dd813087e6"
 
 [messages.about-blender]
 source = "Converts 3D models and makes their thumbnails."
@@ -8919,6 +8919,14 @@ translation = "Musik, der kommer som en intro, et loop, en instrumental version 
 [messages.news-songs-title]
 source = "Songs in several parts"
 translation = "Sange i flere dele"
+
+[messages.news-spine-skel-body]
+source = "Import the skeleton with its atlas and images. Open its details to switch skins and play animations."
+translation = "Importér skelettet sammen med dets atlas og billeder. Åbn skelettets detaljer for at skifte udseende og afspille animationer."
+
+[messages.news-spine-skel-title]
+source = "Play Spine 4.2 .skel files"
+translation = "Afspil .skel-filer fra Spine 4.2"
 
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"

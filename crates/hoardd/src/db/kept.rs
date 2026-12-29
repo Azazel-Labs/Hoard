@@ -153,9 +153,16 @@ impl<T: Serialize + DeserializeOwned + Send + Sync + 'static> Kept<T> {
             self.refresh(pool).await?;
             kept().ok_or_else(|| anyhow::anyhow!("{} couldn't be worked out", self.name))?
         };
-        if outdated && !self.busy.load(Ordering::Acquire) {
+        // Marked busy before it's started, not once it starts: till then, it could still be asked whether one is on its
+        // way and told none was, and a write meanwhile would be counted in what that one makes.
+        if outdated && !self.busy.swap(true, Ordering::AcqRel) {
             let pool = pool.clone();
-            tokio::spawn(async move { self.refresh_logged(&pool).await });
+            tokio::spawn(async move {
+                let _done = Done(&self.busy);
+                if let Err(e) = self.remake(&pool).await {
+                    tracing::warn!(error = %format!("{e:#}"), what = self.name, "could not work out what's kept");
+                }
+            });
         }
         Ok(Got { value, made_at, refreshing: outdated || self.busy.load(Ordering::Acquire) })
     }
@@ -187,6 +194,11 @@ impl<T: Serialize + DeserializeOwned + Send + Sync + 'static> Kept<T> {
         }
         // Free again however this ends, a request that was waiting for it gone included.
         let _done = Done(&self.busy);
+        self.remake(pool).await
+    }
+
+    /// Make it again and keep it, marked busy by the caller.
+    async fn remake(&'static self, pool: &Pool) -> Result<()> {
         // Counted before it's made, so a write while it's being made leaves it outdated, not passed for current.
         let writes = super::writes();
         let make = self.make;
@@ -262,6 +274,11 @@ mod tests {
         let pool = super::super::open(&dir.path().join("hoard.db"), &dir.path().join("backups")).unwrap();
         let first = COUNTED.get(&pool).await.unwrap();
         assert_eq!(*first.value, 0);
+        // The write count is the whole server's, and other tests write: one may be made again already, from before
+        // the pack below is added. Done with, it isn't the one that would show it.
+        while COUNTED.busy.load(Ordering::Acquire) {
+            tokio::time::sleep(Duration::from_millis(5)).await;
+        }
 
         super::super::call(&pool, |c| {
             c.execute("INSERT INTO packs (id, name, status, created_at) VALUES ('p', 'p', 'ready', '2026-01-01')", [])?;
@@ -284,5 +301,23 @@ mod tests {
         }
         let fresh = COUNTED.get(&pool).await.unwrap();
         assert_eq!(*fresh.value, 1);
+    }
+
+    /// One started for whoever asks next is marked busy before it's started, so a write in between, the library's or
+    /// another test's, can't slip in unseen: the bug that made the test above fail now and then.
+    #[tokio::test]
+    async fn one_started_in_the_background_is_busy_at_once() {
+        static STARTED: Kept<i64> = Kept::new("a number", "a-started-number", |_| Ok(3), Duration::ZERO);
+        let dir = tempfile::tempdir().unwrap();
+        let pool = super::super::open(&dir.path().join("hoard.db"), &dir.path().join("backups")).unwrap();
+        STARTED.adopt(1, "2026-11-19T10:00:00Z".to_owned());
+        // The test runtime runs one task at a time: what's spawned hasn't started when this returns.
+        let got = STARTED.get(&pool).await.unwrap();
+        assert_eq!((*got.value, got.refreshing), (1, true));
+        assert!(STARTED.busy.load(Ordering::Acquire));
+        while STARTED.busy.load(Ordering::Acquire) {
+            tokio::time::sleep(Duration::from_millis(5)).await;
+        }
+        assert_eq!(*STARTED.get(&pool).await.unwrap().value, 3);
     }
 }

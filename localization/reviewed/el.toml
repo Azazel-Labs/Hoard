@@ -1,8 +1,8 @@
 version = 2
 
 [readme]
-source = "a45f04f33cd1c2aa2db2c7dee90eb4bea912c9879aa870c747efbb2004708b2d"
-translation = "5161515c35d8ebcd9dc5c93e7a80450070a4ce0005f9984dbdfd40bb83723762"
+source = "93aabeec7105ee813b78a3e5c61c84c7d13525c8c50dd50e7aa7ce951f46c3c0"
+translation = "d06789429ddd25e6314fe2ad0caaf75823e2785eb3c8c0db69ed276ad5d8dce9"
 
 [messages.about-blender]
 source = "Converts 3D models and makes their thumbnails."
@@ -8960,6 +8960,14 @@ translation = "Η μουσική που έρχεται ως εισαγωγή, λ
 [messages.news-songs-title]
 source = "Songs in several parts"
 translation = "Τραγούδια σε πολλά μέρη"
+
+[messages.news-spine-skel-body]
+source = "Import the skeleton with its atlas and images. Open its details to switch skins and play animations."
+translation = "Εισαγάγετε τον σκελετό μαζί με τον άτλαντα και τις εικόνες του. Ανοίξτε τις λεπτομέρειές του για να αλλάξετε εμφάνιση και να δείτε τις κινήσεις."
+
+[messages.news-spine-skel-title]
+source = "Play Spine 4.2 .skel files"
+translation = "Αναπαραγωγή αρχείων .skel του Spine 4.2"
 
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"

@@ -38,7 +38,7 @@ mod units;
 pub(crate) use files::serve_blob;
 pub(crate) use github::keep_fresh as keep_github_fresh;
 pub(crate) use packs::{default_pack_name, pack_name_from_files};
-pub(crate) use stats::keep_reports;
+pub(crate) use stats::{keep_reports, make_reports};
 
 /// Every operation of the API, in the order they're listed: the library's, then administering it, then what's each
 /// person's own.

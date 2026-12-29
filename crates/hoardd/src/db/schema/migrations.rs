@@ -2044,7 +2044,38 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
                       AND NOT EXISTS (SELECT 1 FROM asset_origin o WHERE o.asset_id = a.id AND o.ext = 'uasset'))
          AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind IN ('materials', 'retag') AND j.pack_id = p.id
                            AND j.status = 'queued');",
-    // 162: a plain material that a model wears painted through its vertex colors (glTF's `COLOR_0`) isn't bare: the
+    // 162: the assets that couldn't be read or drawn, which every start looks for (`issues::what_ran_out`). Found by
+    // going through every asset's meta, it took 25 s on a library of 612,000 before the server took requests.
+    "CREATE INDEX assets_errored ON assets(pack_id)
+       WHERE json_extract(meta, '$.analysis_error') IS NOT NULL OR json_extract(meta, '$.thumb_error') IS NOT NULL;",
+    // 163: what the looks, image search and sound search jobs have still to do, and have left over, found from indexes
+    // of the keys alone. Every few seconds while the library had nothing to do, those questions went through the
+    // tables' rows themselves (each with its vector or picture): 2 to 5 s a time on a library of 300,000 thumbnails.
+    // A look from before prints (72) is done again by its version, which is now all that says it's done.
+    "CREATE INDEX embeddings_model ON embeddings(model, thumb_hash);
+     CREATE INDEX sound_embeddings_model ON sound_embeddings(model, hash);
+     CREATE INDEX looks_version ON looks(thumb_hash, version);
+     UPDATE looks SET version = -1 WHERE print IS NULL;",
+    // 164: the thumbnails made otherwise than thumbnails are made now (`thumbs::stale`), asked at each start, found from
+    // an index of how each was made rather than every asset's row: 1 s warm, much longer cold.
+    "CREATE INDEX assets_thumb_state ON assets(thumb_px, thumb_q, thumb_drawn, kind)
+       WHERE thumb_hash IS NOT NULL AND thumb_source IS NULL AND archived_at IS NULL;",
+    // 165: GPU textures and cursors are read by pixelsmelt (`textures::smelt`), and look different: HDR ones (BC6H) were
+    // nearly black, BC4 was red where it's gray, BC1's see-through pixels were black, and a cursor could show a smaller
+    // picture than its best. Some that couldn't be read now are. Each is analyzed again, and what was made from one is
+    // made again when next asked for.
+    "DELETE FROM derivatives WHERE (kind = 'lite' OR kind LIKE 'as:%')
+       AND asset_id IN (SELECT id FROM assets WHERE ext IN ('dds', 'ktx', 'ktx2', 'pvr', 'vtf', 'cur'));
+     INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
+       SELECT 'retag', p.id, json_object('assets', json_group_array(a.id), 'then_llm', json('false')),
+              strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
+              strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+       FROM packs p JOIN assets a ON a.pack_id = p.id
+      WHERE p.status = 'ready' AND p.archived_at IS NULL AND a.archived_at IS NULL
+        AND a.ext IN ('dds', 'ktx', 'ktx2', 'pvr', 'vtf', 'cur')
+        AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'retag' AND j.pack_id = p.id AND j.status = 'queued')
+      GROUP BY p.id;",
+    // 166: a plain material that a model wears painted through its vertex colors (glTF's `COLOR_0`) isn't bare: the
     // paint is its look, and no texture is guessed for it by name. Models with bare materials have them read again, and
     // their packs are gone through again.
     "INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)

@@ -1458,3 +1458,66 @@ fn black_models_are_drawn_again() {
         .unwrap();
     assert_eq!(again, ["bunny", "grass"]);
 }
+
+/// GPU textures and cursors are read again, and what was made from them goes; other pictures are left be.
+#[test]
+fn gpu_textures_are_read_again() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut conn = baseline_db(dir.path());
+    let step = MIGRATIONS.iter().position(|m| m.contains("'vtf', 'cur'")).unwrap();
+    migrate(&mut conn, &dir.path().join("backups"), &MIGRATIONS[..step]).unwrap();
+    conn.execute_batch(
+        "PRAGMA foreign_keys = OFF;
+         DELETE FROM jobs;
+         UPDATE packs SET status = 'ready' WHERE id = 'p1';
+         INSERT INTO assets (id, pack_id, blob_hash, path, name, ext, kind, meta, created_at, updated_at) VALUES
+           ('leaf', 'p1', 'h1', 'leaf.dds', 'leaf', 'dds', 'texture', '{}', 'x', 'x'),
+           ('sky', 'p1', 'h2', 'sky.ktx2', 'sky', 'ktx2', 'texture', '{\"analysis_error\":\"no\"}', 'x', 'x'),
+           ('wall', 'p1', 'h3', 'wall.png', 'wall', 'png', 'texture', '{}', 'x', 'x');
+         INSERT INTO derivatives (asset_id, kind, blob_hash, created_at) VALUES
+           ('leaf', 'lite', 'd1', 'x'), ('leaf', 'as:png', 'd2', 'x'), ('wall', 'lite', 'd3', 'x');",
+    )
+    .unwrap();
+    migrate(&mut conn, &dir.path().join("backups"), &MIGRATIONS[..=step]).unwrap();
+    let strings = |sql: &str| -> Vec<String> {
+        conn.prepare(sql).unwrap().query_map([], |r| r.get(0)).unwrap().collect::<rusqlite::Result<_>>().unwrap()
+    };
+    assert_eq!(strings("SELECT asset_id || ' ' || kind FROM derivatives"), ["wall lite"]);
+    assert_eq!(
+        strings("SELECT e.value FROM jobs j, json_each(j.payload, '$.assets') e WHERE j.kind = 'retag' ORDER BY 1"),
+        ["leaf", "sky"]
+    );
+    assert_eq!(strings("SELECT json_type(payload, '$.then_llm') FROM jobs WHERE kind = 'retag'"), ["false"]);
+}
+
+/// Models with bare materials have them read again, and their packs are gone through again: once, also where the step
+/// before queued some of the pack's files (whose job goes through all its materials).
+#[test]
+fn bare_materials_are_read_again_for_vertex_colors() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut conn = baseline_db(dir.path());
+    let step = MIGRATIONS.iter().position(|m| m.contains("json_remove(meta, '$.bare_slots')")).unwrap();
+    // From before the GPU textures' step, so both run in one upgrade.
+    let gpu = MIGRATIONS.iter().position(|m| m.contains("'vtf', 'cur'")).unwrap();
+    assert!(gpu < step);
+    migrate(&mut conn, &dir.path().join("backups"), &MIGRATIONS[..gpu]).unwrap();
+    conn.execute_batch(
+        r#"PRAGMA foreign_keys = OFF;
+         DELETE FROM jobs;
+         INSERT INTO packs (id, name, status, created_at) VALUES
+           ('bare', 'Bare', 'ready', 'x'), ('both', 'Both', 'ready', 'x'), ('none', 'None', 'ready', 'x');
+         INSERT INTO assets (id, pack_id, blob_hash, path, name, ext, kind, meta, created_at, updated_at) VALUES
+           ('crate', 'bare', 'h1', 'crate.glb', 'crate', 'glb', 'model', '{"bare_slots":["Paint"],"nodes":1}', 'x', 'x'),
+           ('barrel', 'both', 'h2', 'barrel.fbx', 'barrel', 'fbx', 'model', '{"bare_slots":["Wood"]}', 'x', 'x'),
+           ('leaf', 'both', 'h3', 'leaf.dds', 'leaf', 'dds', 'texture', '{}', 'x', 'x'),
+           ('chair', 'none', 'h4', 'chair.glb', 'chair', 'glb', 'model', '{"bare_slots":[]}', 'x', 'x');"#,
+    )
+    .unwrap();
+    migrate(&mut conn, &dir.path().join("backups"), &MIGRATIONS[..=step]).unwrap();
+    let strings = |sql: &str| -> Vec<String> {
+        conn.prepare(sql).unwrap().query_map([], |r| r.get(0)).unwrap().collect::<rusqlite::Result<_>>().unwrap()
+    };
+    assert_eq!(strings("SELECT pack_id || ' ' || kind FROM jobs ORDER BY 1"), ["bare materials", "both retag"]);
+    assert_eq!(strings("SELECT id FROM assets WHERE json_type(meta, '$.bare_slots') IS NOT NULL"), ["chair"]);
+    assert_eq!(strings("SELECT json_extract(meta, '$.nodes') || '' FROM assets WHERE id = 'crate'"), ["1"]);
+}

@@ -1,8 +1,8 @@
 version = 2
 
 [readme]
-source = "a45f04f33cd1c2aa2db2c7dee90eb4bea912c9879aa870c747efbb2004708b2d"
-translation = "917e96fcf8d65a083a73801f0b517b880801ba1341bf49810916a4e2a88ed37c"
+source = "93aabeec7105ee813b78a3e5c61c84c7d13525c8c50dd50e7aa7ce951f46c3c0"
+translation = "f384e29545acac1b50d43d5b867a76901bf7662d28dbc9f46c311cc1e4b36088"
 
 [messages.about-blender]
 source = "Converts 3D models and makes their thumbnails."
@@ -8987,6 +8987,14 @@ translation = "Музика која долази као увод, петља, �
 [messages.news-songs-title]
 source = "Songs in several parts"
 translation = "Песме у више делова"
+
+[messages.news-spine-skel-body]
+source = "Import the skeleton with its atlas and images. Open its details to switch skins and play animations."
+translation = "Увезите скелет заједно са атласом и сликама. Отворите детаље скелета да бисте мењали изглед и пуштали анимације."
+
+[messages.news-spine-skel-title]
+source = "Play Spine 4.2 .skel files"
+translation = "Репродукција .skel датотека из програма Spine 4.2"
 
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"

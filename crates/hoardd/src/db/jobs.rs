@@ -190,15 +190,18 @@ pub(crate) fn rank_sql(col: &str) -> String {
 /// [`claim_job_limited`].
 #[cfg(test)]
 pub(crate) fn claim_job(conn: &Connection, background_slots: usize) -> Result<Option<JobRow>> {
-    claim_job_limited(conn, background_slots, usize::MAX)
+    claim_job_limited(conn, background_slots, usize::MAX, false)
 }
 
 /// [`claim_job`], with at most `unreal_slots` Unreal conversions running at once: one takes far more memory and scratch
-/// space than other jobs, so the worker count alone would let several run out the machine together.
+/// space than other jobs, so the worker count alone would let several run out the machine together. While Unreal Editor
+/// is `exporting`, reading all of a pack waits until none of its files is left waiting for the editor: each batch that
+/// comes back asks for it again, and one that started before the last batch would run once more for it.
 pub(crate) fn claim_job_limited(
     conn: &Connection,
     background_slots: usize,
     unreal_slots: usize,
+    exporting: bool,
 ) -> Result<Option<JobRow>> {
     let now = now();
     // Looked for first: an UPDATE waits its turn to write even when it finds nothing, and the workers ask often.
@@ -215,7 +218,7 @@ pub(crate) fn claim_job_limited(
     let unreal = i64::try_from(unreal_slots).unwrap_or(i64::MAX);
     Ok(conn
         .prepare_cached(&CLAIM)?
-        .query_row(params![&now, crate::jobs::INGEST, slots, crate::jobs::UNREAL, unreal], |r| {
+        .query_row(params![&now, crate::jobs::INGEST, slots, crate::jobs::UNREAL, unreal, exporting], |r| {
             let payload: String = r.get(3)?;
             Ok(JobRow {
                 id: r.get(0)?,
@@ -229,7 +232,7 @@ pub(crate) fn claim_job_limited(
 }
 
 /// The UPDATE that claims a job for [`claim_job`]: `?1` now, `?2` the ingest kind, `?3` the background slots, `?4` the
-/// Unreal conversion kind, `?5` its slots. A background job over the whole library (embedding pictures, say) waits
+/// Unreal conversion kind, `?5` its slots, `?6` whether Unreal Editor is exporting. A background job over the whole library (embedding pictures, say) waits
 /// while the same one runs: each works through everything left, so two at once did the same work twice, and one was
 /// queued behind each new pack's thumbnails until three ran at once. The one running looks again for what's left
 /// before it ends, and the one waiting finds what came after.
@@ -245,6 +248,9 @@ static CLAIM: std::sync::LazyLock<String> = std::sync::LazyLock::new(|| {
                                 AND EXISTS (SELECT 1 FROM jobs r WHERE r.pack_id = q.pack_id AND r.status = 'running'))
                        AND NOT (q.kind = '{retag}' AND EXISTS (SELECT 1 FROM jobs r WHERE r.pack_id = q.pack_id
                                                                  AND r.kind = '{retag}' AND r.status = 'running'))
+                       AND NOT (?6 AND q.kind = '{retag}' AND json_type(q.payload, '$.assets') IS NULL
+                                AND EXISTS (SELECT 1 FROM assets a CROSS JOIN unreal_status u ON u.asset_id = a.id
+                                             WHERE a.pack_id = q.pack_id AND u.status = 'needs_editor'))
                        AND NOT (q.kind = '{materials}' AND EXISTS (SELECT 1 FROM jobs r WHERE r.pack_id = q.pack_id
                                                                      AND r.kind = '{see_through}'
                                                                      AND r.status IN ('queued', 'running')))
@@ -481,11 +487,45 @@ mod tests {
                ('convert', 'c', '{}', 'queued', '0', 'x', 'x');",
         )
         .unwrap();
-        let next = |unreal| claim_job_limited(&conn, 8, unreal).unwrap().map(|j| j.kind);
+        let next = |unreal| claim_job_limited(&conn, 8, unreal, false).unwrap().map(|j| j.kind);
         assert_eq!(next(1).as_deref(), Some("unreal_convert"));
         assert_eq!(next(1).as_deref(), Some("convert"), "the second conversion waits for the first");
         assert_eq!(next(1), None);
         assert_eq!(next(2).as_deref(), Some("unreal_convert"));
+    }
+
+    /// While Unreal Editor exports a pack's files, reading all of that pack waits for the last of them: it's asked for
+    /// again as each batch comes back. Reading some of its files, another pack, or any pack once the editor stops,
+    /// doesn't wait.
+    #[test]
+    fn reading_a_whole_pack_waits_for_its_files_from_the_editor() {
+        let conn = crate::db::test_library();
+        conn.execute_batch(
+            "INSERT INTO packs (id, name, status, created_at) VALUES ('p', 'P', 'ready', 'x'), ('q', 'Q', 'ready', 'x');
+             INSERT INTO blobs (hash, size, created_at) VALUES ('h', 1, 'x');
+             INSERT INTO assets (id, pack_id, blob_hash, path, name, ext, kind, created_at, updated_at) VALUES
+               ('a', 'p', 'h', 'SM_A.uasset', 'SM_A', 'uasset', 'model', 'x', 'x');
+             INSERT INTO unreal_status (asset_id, status, updated_at) VALUES ('a', 'needs_editor', 'x');
+             INSERT INTO jobs (kind, pack_id, payload, status, run_after, created_at, updated_at) VALUES
+               ('retag', 'p', '{}', 'queued', '0', 'x', 'x'),
+               ('retag', 'p', '{\"assets\":[\"a\"]}', 'queued', '0', 'x', 'x'),
+               ('retag', 'q', '{}', 'queued', '0', 'x', 'x');",
+        )
+        .unwrap();
+        let next = |exporting| {
+            claim_job_limited(&conn, 8, usize::MAX, exporting).unwrap().map(|j| (j.pack_id.unwrap(), j.payload))
+        };
+        let (pack, payload) = next(true).unwrap();
+        assert_eq!((pack.as_str(), payload["assets"].is_array()), ("p", true), "some of its files don't wait");
+        conn.execute("UPDATE jobs SET status = 'done' WHERE status = 'running'", []).unwrap();
+        assert_eq!(next(true).unwrap().0, "q", "another pack doesn't wait");
+        conn.execute("UPDATE jobs SET status = 'done' WHERE status = 'running'", []).unwrap();
+        assert!(next(true).is_none(), "all of p waits while its file is exported");
+        conn.execute("UPDATE unreal_status SET status = 'failed'", []).unwrap();
+        assert_eq!(next(true).unwrap().0, "p", "and goes once none is left waiting");
+        conn.execute("UPDATE jobs SET status = 'queued' WHERE status = 'running'", []).unwrap();
+        conn.execute("UPDATE unreal_status SET status = 'needs_editor'", []).unwrap();
+        assert_eq!(next(false).unwrap().0, "p", "or once the editor isn't exporting");
     }
 
     #[test]

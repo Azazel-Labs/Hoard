@@ -50,9 +50,10 @@ but concurrent counters, histories, and dismissals benefit from database transac
      Meta), and the settings Stable Diffusion front ends keep in PNGs (AUTOMATIC1111, Forge, ComfyUI, InvokeAI,
      NovelAI, Fooocus). It's what the file declares: metadata can be stripped, and invisible watermarks such as
      Google's SynthID can only be read by their maker's detector.
-   - GPU textures, decoded in pure Rust: DDS (BC1-7, raw RGBA/BGRA, float, legacy DXT and bitmask formats) and KTX2
-     (BCn, ETC2/EAC, ASTC, raw, with zstd or zlib supercompression), with their GPU format and mip count, and so
-     are KTX 1, PowerVR (`.pvr`, with PVRTC and ETC1 too) and Valve's VTF. Basis Universal (KTX2 with BasisLZ/ETC1S
+   - GPU textures, decoded in pure Rust by [pixelsmelt](https://github.com/Azazel-Labs/pixelsmelt): DDS (BC1-7, raw
+     RGBA/BGRA, float, legacy DXT and bitmask formats) and KTX2 (BCn, ETC2/EAC, ASTC, raw, with zstd or zlib
+     supercompression), with their GPU format and mip count, and so are KTX 1, PowerVR (`.pvr`, with PVRTC and ETC1
+     too) and Valve's VTF. HDR ones (BC6H, float) are tone mapped as EXR is. Basis Universal (KTX2 with BasisLZ/ETC1S
      or UASTC, and `.basis` files) is transcoded in pure Rust too. Aseprite files show their first frame with frame,
      layer and animation-tag counts. Icons and cursors (ICO, CUR), QOI, PNM (`.ppm`, `.pgm`, `.pbm`) and PCX are
      pictures too, and so is JPEG XL, decoded in pure Rust. AVIF and HEIC (iPhone photos) are read by ffmpeg once
@@ -77,11 +78,13 @@ but concurrent counters, histories, and dismissals benefit from database transac
      rate and size. Each is linked to its atlas (`_tex.json` and its image), so they're downloaded together, and plays
      in its details on that atlas, meshes, IK and the armatures nested in it included: any armature's animation is
      picked from a list, and paused it steps frame by frame. The browser draws its thumbnail.
-   - Spine skeletons (`.json`, from Spine 3.8 on) are animations too, with their Spine version, bones, slots, skins,
-     meshes, animations, frame rate and size. Each is linked to its libGDX atlas (`hero.atlas`, or the one atlas in its
-     folder), so they're downloaded together, and plays in its details on that atlas with Hoard's own player, written
-     from Spine's published format: meshes, weights, IK and transform constraints, clipping, deform keys, draw order
-     and blend modes included, each skin picked from the list with its animations. The browser draws its thumbnail.
+   - Spine skeletons (`.json` from Spine 3.8 on and Spine 4.2 `.skel` up to 8 MiB) are animations too, with their Spine version,
+     bones, slots, skins, meshes, animations, frame rate and size. Each is linked to its libGDX atlas (`hero.atlas`,
+     or the one atlas in its folder) so they download together. In the details, pick a skin and an animation to
+     play on that atlas. Hoard's own player supports meshes, weights, IK and transform constraints, clipping, deform
+     keys, draw order and blend modes. The browser draws the thumbnail.
+     Hoard keeps the original `.skel` for download and reads a JSON preview for playback. For packs already in the
+     library, choose **Re-run offline tagger** to make the previews. Other binary versions remain available as files.
    - Sprite sheets (Starling/Sparrow XML, TexturePacker JSON including multipack, libGDX `.atlas`, Cocos2d `.plist`,
      DragonBones texture atlases (`_tex.json`),
      Godot `.tres` `SpriteFrames` and `TileSet` resources, and Tiled tilesets, `.tsx` or JSON, their empty tiles left

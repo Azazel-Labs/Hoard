@@ -1,8 +1,8 @@
 version = 2
 
 [readme]
-source = "a45f04f33cd1c2aa2db2c7dee90eb4bea912c9879aa870c747efbb2004708b2d"
-translation = "55424cdc43fc6a204d76a5706074c7c50f0ea264f17fe1bd4579914e776f6273"
+source = "93aabeec7105ee813b78a3e5c61c84c7d13525c8c50dd50e7aa7ce951f46c3c0"
+translation = "28dfe610c0d885fb213e30e46ac249dfbe3cfcc594f02a6a8b48369e7f7bad9d"
 
 [messages.about-blender]
 source = "Converts 3D models and makes their thumbnails."
@@ -9051,6 +9051,14 @@ translation = "Muzica livrată ca intro, buclă, versiune instrumentală sau str
 [messages.news-songs-title]
 source = "Songs in several parts"
 translation = "Melodii în mai multe părți"
+
+[messages.news-spine-skel-body]
+source = "Import the skeleton with its atlas and images. Open its details to switch skins and play animations."
+translation = "Importă scheletul împreună cu atlasul și imaginile sale. Deschide detaliile scheletului pentru a schimba aspectul și a reda animațiile."
+
+[messages.news-spine-skel-title]
+source = "Play Spine 4.2 .skel files"
+translation = "Redă fișiere .skel din Spine 4.2"
 
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"

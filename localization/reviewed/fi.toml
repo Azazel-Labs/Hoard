@@ -1,8 +1,8 @@
 version = 2
 
 [readme]
-source = "a45f04f33cd1c2aa2db2c7dee90eb4bea912c9879aa870c747efbb2004708b2d"
-translation = "beeadf879aa42655e9eae6ab520f4a86cf5a1c0139c2199c17f5a57fc874c15b"
+source = "93aabeec7105ee813b78a3e5c61c84c7d13525c8c50dd50e7aa7ce951f46c3c0"
+translation = "60bb56dc61bba7153e3ef84521cc5a9088a72a86d64f62d65341180ed7a3f9b5"
 
 [messages.about-blender]
 source = "Converts 3D models and makes their thumbnails."
@@ -8942,6 +8942,14 @@ translation = "Musiikki, joka tulee introna, luuppina, instrumentaaliversiona ta
 [messages.news-songs-title]
 source = "Songs in several parts"
 translation = "Moniosaiset kappaleet"
+
+[messages.news-spine-skel-body]
+source = "Import the skeleton with its atlas and images. Open its details to switch skins and play animations."
+translation = "Tuo luuranko yhdessä tekstuuriatlaksen ja kuvien kanssa. Avaa luurangon tiedot, niin voit vaihtaa ulkoasua ja toistaa animaatioita."
+
+[messages.news-spine-skel-title]
+source = "Play Spine 4.2 .skel files"
+translation = "Toista Spine 4.2:n .skel-tiedostoja"
 
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"

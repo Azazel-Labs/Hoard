@@ -1,8 +1,8 @@
 version = 2
 
 [readme]
-source = "a45f04f33cd1c2aa2db2c7dee90eb4bea912c9879aa870c747efbb2004708b2d"
-translation = "ffedddfd58df6fc69a0c052b6e9eef00939c10eef061bfc13806e82973dafa7f"
+source = "93aabeec7105ee813b78a3e5c61c84c7d13525c8c50dd50e7aa7ce951f46c3c0"
+translation = "c50639ced3b75026088773219985e3e94d727b9121b8f7b1123b88a1114cd963"
 
 [messages.about-blender]
 source = "Converts 3D models and makes their thumbnails."
@@ -8780,6 +8780,14 @@ translation = "Az introként, hurokként, instrumentális változatként vagy k�
 [messages.news-songs-title]
 source = "Songs in several parts"
 translation = "Több részből álló dalok"
+
+[messages.news-spine-skel-body]
+source = "Import the skeleton with its atlas and images. Open its details to switch skins and play animations."
+translation = "Importáld a csontvázat az atlaszával és a képeivel együtt. A csontváz adatlapján válthatsz a kinézetek között, és lejátszhatod az animációkat."
+
+[messages.news-spine-skel-title]
+source = "Play Spine 4.2 .skel files"
+translation = "Spine 4.2-es .skel fájlok lejátszása"
 
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"

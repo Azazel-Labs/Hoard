@@ -1,8 +1,8 @@
 version = 2
 
 [readme]
-source = "a45f04f33cd1c2aa2db2c7dee90eb4bea912c9879aa870c747efbb2004708b2d"
-translation = "2c621832d2efcbc1308cb15e357c475deb812d54ca72dc32f35841b77c04e3b5"
+source = "93aabeec7105ee813b78a3e5c61c84c7d13525c8c50dd50e7aa7ce951f46c3c0"
+translation = "a7526244629219ba421dabb961f6bb16da3179527335ff8819ab28993d89920f"
 
 [messages.about-blender]
 source = "Converts 3D models and makes their thumbnails."
@@ -8722,6 +8722,14 @@ translation = "イントロ、ループ、インストゥルメンタル版、�
 [messages.news-songs-title]
 source = "Songs in several parts"
 translation = "複数のパートに分かれた曲"
+
+[messages.news-spine-skel-body]
+source = "Import the skeleton with its atlas and images. Open its details to switch skins and play animations."
+translation = "スケルトンをアトラスや画像と一緒にインポートします。詳細画面でスキンを切り替えたり、アニメーションを再生したりできます。"
+
+[messages.news-spine-skel-title]
+source = "Play Spine 4.2 .skel files"
+translation = "Spine 4.2 の .skel ファイルを再生"
 
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"

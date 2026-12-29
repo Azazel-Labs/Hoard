@@ -36,16 +36,24 @@ pub(crate) async fn run(state: AppState) {
 
 async fn recolor(state: &AppState) -> Result<usize> {
     let todo = db::call(&state.pool, |c| {
+        // Nearly always nothing: then no write waits its turn behind the others starting up, for nothing.
+        if !c.query_row("SELECT EXISTS (SELECT 1 FROM unreal_recolor)", [], |r| r.get::<_, bool>(0))? {
+            return Ok(Vec::new());
+        }
         // One whose asset has since gone or changed has nothing left to put right.
-        c.execute(
+        let tx = db::transaction(c, "unreal_recolor::forget_gone")?;
+        tx.execute(
             "DELETE FROM unreal_recolor WHERE NOT EXISTS (
                SELECT 1 FROM assets a JOIN asset_origin o ON o.asset_id = a.id
                 WHERE a.id = unreal_recolor.asset_id AND a.blob_hash = unreal_recolor.blob_hash)",
             [],
         )?;
+        tx.commit()?;
+        // From the list, in that order: left to itself, SQLite went through every asset or every converted file.
         let mut stmt = c.prepare(
             "SELECT r.asset_id, r.blob_hash, o.blob_hash, COALESCE(o.notes, ''), a.pack_id
-               FROM unreal_recolor r JOIN assets a ON a.id = r.asset_id JOIN asset_origin o ON o.asset_id = a.id",
+               FROM unreal_recolor r CROSS JOIN assets a ON a.id = r.asset_id
+               CROSS JOIN asset_origin o ON o.asset_id = a.id",
         )?;
         let rows = stmt
             .query_map([], |r| {

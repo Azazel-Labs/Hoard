@@ -1,8 +1,8 @@
 version = 2
 
 [readme]
-source = "a45f04f33cd1c2aa2db2c7dee90eb4bea912c9879aa870c747efbb2004708b2d"
-translation = "58ce73776a7cf0594bd201ce96002fedd6de86e0e1568b695cfe89cd849a9175"
+source = "93aabeec7105ee813b78a3e5c61c84c7d13525c8c50dd50e7aa7ce951f46c3c0"
+translation = "5f00a336b8efa14ad6093946a2ec19077f00f3b9423cb95de8942233d9fe9f86"
 
 [messages.about-blender]
 source = "Converts 3D models and makes their thumbnails."
@@ -8754,6 +8754,14 @@ translation = "Giriş, döngü, enstrümantal sürüm veya ayrı katmanlar hâli
 [messages.news-songs-title]
 source = "Songs in several parts"
 translation = "Birkaç parçalı şarkılar"
+
+[messages.news-spine-skel-body]
+source = "Import the skeleton with its atlas and images. Open its details to switch skins and play animations."
+translation = "İskeleti atlası ve görselleriyle birlikte içe aktarın. Görünüm değiştirmek ve animasyonları oynatmak için iskeletin ayrıntılarını açın."
+
+[messages.news-spine-skel-title]
+source = "Play Spine 4.2 .skel files"
+translation = "Spine 4.2 .skel dosyalarını oynatın"
 
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"

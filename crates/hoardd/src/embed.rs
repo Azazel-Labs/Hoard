@@ -493,6 +493,10 @@ pub(crate) struct Table {
     pub(crate) orphan: &'static str,
     /// The job that fills it.
     pub(crate) job: &'static str,
+    /// An index of (model, key), when the table's own key starts with something else: looked through for what's
+    /// missing, it holds only the keys, where the table's rows hold every vector too. SQLite picks the table's key
+    /// unless told.
+    pub(crate) by_model: Option<&'static str>,
 }
 
 impl Table {
@@ -503,8 +507,9 @@ impl Table {
 
     /// SQL over `a`: no embedding from the model `?1` yet.
     pub(crate) fn missing(&self) -> String {
+        let indexed = self.by_model.map_or_else(String::new, |i| format!(" INDEXED BY {i}"));
         format!(
-            "NOT EXISTS (SELECT 1 FROM {} e WHERE e.{} = a.{} AND e.model = ?1)",
+            "NOT EXISTS (SELECT 1 FROM {} e{indexed} WHERE e.{} = a.{} AND e.model = ?1)",
             self.name, self.key, self.asset_key
         )
     }

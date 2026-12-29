@@ -34,7 +34,7 @@ const settingsCrumb = (page: () => string) => () => [t('settings-title'), page()
  *  Take things off the end once they're well past NEW_FOR_DAYS. */
 export const NEWS: NewThing[] = [
   {
-    id: 'vertex-colors', date: '2026-12-19', where: { library: { kind: 'model' } },
+    id: 'vertex-colors', date: '2026-12-29', where: { library: { kind: 'model' } },
     title: () => t('news-vertex-colors-title'), body: () => t('news-vertex-colors-body'),
     crumb: () => [t('app-library')],
   },
@@ -51,6 +51,11 @@ export const NEWS: NewThing[] = [
   {
     id: 'kiwicat-options', date: '2026-12-15', where: { library: { kind: 'model' } },
     title: () => t('news-kiwicat-options-title'), body: () => t('news-kiwicat-options-body'),
+    crumb: () => [t('app-library')],
+  },
+  {
+    id: 'spine-skel', date: '2026-12-14', where: { library: { kind: 'animation' } },
+    title: () => t('news-spine-skel-title'), body: () => t('news-spine-skel-body'),
     crumb: () => [t('app-library')],
   },
   {

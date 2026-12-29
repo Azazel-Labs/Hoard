@@ -19,6 +19,9 @@ pub(crate) struct Ref {
 }
 
 pub(crate) fn extract_refs(local: &Path, ext: &str) -> Vec<Ref> {
+    // Spine also names its atlases `.atlas.txt`.
+    let ext =
+        if ext == "txt" && local.file_name().and_then(|n| n.to_str()).is_some_and(is_atlas) { "atlas" } else { ext };
     let result = match ext {
         "gltf" => File::open(local)
             .ok()

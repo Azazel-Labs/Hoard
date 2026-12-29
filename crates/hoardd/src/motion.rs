@@ -576,7 +576,7 @@ fn transplant(from: &Document, index: usize, to: &mut Document) -> Result<Option
         from_world.length(&pairs.iter().map(|p| p.0).collect()),
         to_world.length(&pairs.iter().map(|p| p.1).collect()),
     );
-    let ratio = (from_length > 1e-9 && to_length > 1e-9).then(|| to_length / from_length);
+    let ratio = (from_length > 1e-9 && to_length > 1e-9).then_some(to_length / from_length);
     let samplers = list(anim.get("samplers"));
     let mut copy = Copier::new(from, to);
     let (mut new_samplers, mut by_sampler, mut channels) = (Vec::new(), HashMap::new(), Vec::new());

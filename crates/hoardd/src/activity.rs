@@ -125,7 +125,7 @@ impl Drop for Handle {
 pub(crate) fn job_progress(kind: &str, pack_id: Option<&str>, done: usize, total: usize, unit: &str) {
     with(|m| {
         if let Some(e) = m.values_mut().find(|e| e.kind == kind && e.pack_id.as_deref() == pack_id) {
-            e.progress = (total > 0).then(|| done as f32 / total as f32);
+            e.progress = (total > 0).then_some(done as f32 / total as f32);
             e.detail = Some(format!("{done} of {total} {unit}"));
         }
     });

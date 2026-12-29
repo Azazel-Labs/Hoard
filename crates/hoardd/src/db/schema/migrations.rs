@@ -2060,4 +2060,19 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
     // an index of how each was made rather than every asset's row: 1 s warm, much longer cold.
     "CREATE INDEX assets_thumb_state ON assets(thumb_px, thumb_q, thumb_drawn, kind)
        WHERE thumb_hash IS NOT NULL AND thumb_source IS NULL AND archived_at IS NULL;",
+    // 165: GPU textures and cursors are read by pixelsmelt (`textures::smelt`), and look different: HDR ones (BC6H) were
+    // nearly black, BC4 was red where it's gray, BC1's see-through pixels were black, and a cursor could show a smaller
+    // picture than its best. Some that couldn't be read now are. Each is analyzed again, and what was made from one is
+    // made again when next asked for.
+    "DELETE FROM derivatives WHERE (kind = 'lite' OR kind LIKE 'as:%')
+       AND asset_id IN (SELECT id FROM assets WHERE ext IN ('dds', 'ktx', 'ktx2', 'pvr', 'vtf', 'cur'));
+     INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
+       SELECT 'retag', p.id, json_object('assets', json_group_array(a.id), 'then_llm', json('false')),
+              strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
+              strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+       FROM packs p JOIN assets a ON a.pack_id = p.id
+      WHERE p.status = 'ready' AND p.archived_at IS NULL AND a.archived_at IS NULL
+        AND a.ext IN ('dds', 'ktx', 'ktx2', 'pvr', 'vtf', 'cur')
+        AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'retag' AND j.pack_id = p.id AND j.status = 'queued')
+      GROUP BY p.id;",
 ];

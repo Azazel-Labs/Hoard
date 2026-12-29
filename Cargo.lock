@@ -582,7 +582,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "36056503b9996959defdfcf058811637fdf68a2e35a48ee8e39c89a787fe9cdc"
 dependencies = [
  "portable-atomic",
- "ruzstd",
+ "ruzstd 0.7.3",
 ]
 
 [[package]]
@@ -1677,18 +1677,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "ddsfile"
-version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8be425797f9962624aba78dee473dad28c15999e6ee6feb28ad3ee7928a3bc5b"
-dependencies = [
- "bitflags 2.13.2",
- "byteorder",
- "enum-primitive-derive",
- "num-traits",
-]
-
-[[package]]
 name = "deflate64"
 version = "0.1.12"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2051,17 +2039,6 @@ checksum = "a1e6a265c649f3f5979b601d26f1d05ada116434c87741c9493cb56218f76cbc"
 dependencies = [
  "heck 0.5.0",
  "proc-macro2",
- "quote",
- "syn 2.0.119",
-]
-
-[[package]]
-name = "enum-primitive-derive"
-version = "0.3.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ba7795da175654fe16979af73f81f26a8ea27638d8d9823d317016888a63dc4c"
-dependencies = [
- "num-traits",
  "quote",
  "syn 2.0.119",
 ]
@@ -3478,7 +3455,6 @@ dependencies = [
  "candle-core",
  "candle-nn",
  "clap",
- "ddsfile",
  "egs-api",
  "encoding_rs",
  "farthing",
@@ -3507,7 +3483,6 @@ dependencies = [
  "infer",
  "jxl-oxide",
  "keyring-core",
- "ktx2",
  "ldap3",
  "ldap3_proto",
  "lewton",
@@ -3520,6 +3495,7 @@ dependencies = [
  "object_store",
  "opus-pure",
  "oxideav-nsf",
+ "pixelsmelt",
  "polysmelt",
  "quick-xml 0.41.0",
  "quinn",
@@ -3549,7 +3525,6 @@ dependencies = [
  "sysinfo",
  "tar",
  "tempfile",
- "texture2ddecoder",
  "thread-priority",
  "time",
  "tokenizers",
@@ -4460,15 +4435,6 @@ name = "khronos_api"
 version = "3.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e2db585e1d738fc771bf08a151420d3ed193d9d895a36df7f6f8a9456b911ddc"
-
-[[package]]
-name = "ktx2"
-version = "0.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1d50be8a24c37debdf3170be6ca396d5b5b165f37f94837891adac735ca416b8"
-dependencies = [
- "bitflags 2.13.2",
-]
 
 [[package]]
 name = "kurbo"
@@ -6145,6 +6111,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "pixelsmelt"
+version = "0.1.0"
+source = "git+https://github.com/Azazel-Labs/pixelsmelt?rev=d8d84e8ad6755fc59311f46d87e0a50e54997834#d8d84e8ad6755fc59311f46d87e0a50e54997834"
+dependencies = [
+ "flate2",
+ "png",
+ "ruzstd 0.9.1",
+]
+
+[[package]]
 name = "pkg-config"
 version = "0.3.34"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -7085,6 +7061,15 @@ name = "ruzstd"
 version = "0.7.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "fad02996bfc73da3e301efe90b1837be9ed8f4a462b6ed410aa35d00381de89f"
+
+[[package]]
+name = "ruzstd"
+version = "0.9.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "69e4ce4a039f42bf25920b95667e4d789e98749ab11bbb8d2c2936f788421bb5"
+dependencies = [
+ "twox-hash",
+]
 
 [[package]]
 name = "ryu"
@@ -8600,15 +8585,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "06794f8f6c5c898b3275aebefa6b8a1cb24cd2c6c79397ab15774837a0bc5755"
 dependencies = [
  "winapi-util",
-]
-
-[[package]]
-name = "texture2ddecoder"
-version = "0.1.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "427ae8ec7f2f0fdd3146b77cfa44bea880caf066f7e55398a8467afe2645c832"
-dependencies = [
- "paste",
 ]
 
 [[package]]

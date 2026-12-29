@@ -50,9 +50,10 @@ but concurrent counters, histories, and dismissals benefit from database transac
      Meta), and the settings Stable Diffusion front ends keep in PNGs (AUTOMATIC1111, Forge, ComfyUI, InvokeAI,
      NovelAI, Fooocus). It's what the file declares: metadata can be stripped, and invisible watermarks such as
      Google's SynthID can only be read by their maker's detector.
-   - GPU textures, decoded in pure Rust: DDS (BC1-7, raw RGBA/BGRA, float, legacy DXT and bitmask formats) and KTX2
-     (BCn, ETC2/EAC, ASTC, raw, with zstd or zlib supercompression), with their GPU format and mip count, and so
-     are KTX 1, PowerVR (`.pvr`, with PVRTC and ETC1 too) and Valve's VTF. Basis Universal (KTX2 with BasisLZ/ETC1S
+   - GPU textures, decoded in pure Rust by [pixelsmelt](https://github.com/Azazel-Labs/pixelsmelt): DDS (BC1-7, raw
+     RGBA/BGRA, float, legacy DXT and bitmask formats) and KTX2 (BCn, ETC2/EAC, ASTC, raw, with zstd or zlib
+     supercompression), with their GPU format and mip count, and so are KTX 1, PowerVR (`.pvr`, with PVRTC and ETC1
+     too) and Valve's VTF. HDR ones (BC6H, float) are tone mapped as EXR is. Basis Universal (KTX2 with BasisLZ/ETC1S
      or UASTC, and `.basis` files) is transcoded in pure Rust too. Aseprite files show their first frame with frame,
      layer and animation-tag counts. Icons and cursors (ICO, CUR), QOI, PNM (`.ppm`, `.pgm`, `.pbm`) and PCX are
      pictures too, and so is JPEG XL, decoded in pure Rust. AVIF and HEIC (iPhone photos) are read by ffmpeg once

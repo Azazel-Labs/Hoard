@@ -46,6 +46,27 @@ test.describe('collections', () => {
       .toBe(1)
   })
 
+  test('the packs page folds them away, and remembers it', async ({ page, api }) => {
+    const name = `E2E Coll ${unique()}`
+    expect((await api.post('/api/collections', { data: { name } })).ok()).toBeTruthy()
+
+    await page.goto('/#packs')
+    const section = page.getByRole('region', { name: 'Collections' })
+    const head = section.getByRole('button', { name: /^Collections/ })
+    const entry = section.getByRole('button', { name, exact: true })
+    await expect(entry).toBeVisible()
+    await head.click()
+    await expect(head).toHaveAttribute('aria-expanded', 'false')
+    await expect(entry).toHaveCount(0)
+    await expect(section.getByRole('heading', { name: 'Packs' })).toBeVisible()
+
+    await page.reload()
+    await expect(head).toHaveAttribute('aria-expanded', 'false')
+    await expect(entry).toHaveCount(0)
+    await head.click()
+    await expect(entry).toBeVisible()
+  })
+
   test('rename and delete (with undo) from the packs page', async ({ page, api }) => {
     const name = `E2E Coll ${unique()}`
     const made = await api.post('/api/collections', { data: { name } })

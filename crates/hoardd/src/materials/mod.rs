@@ -23,6 +23,9 @@
 //! painted for it (see [`paint`]). A model exported from Unreal wears them, each slot drawn
 //! the way the Unreal material in it draws them.
 //!
+//! A model's material that has no texture and only a gray for a color takes the set named after it, or a lone texture,
+//! which is then made a material too.
+//!
 //! A Wavefront material (`newmtl` in an OBJ's `.mtl`) with a color and no maps (as SketchUp exports them) is one too, a
 //! swatch, worn by the OBJs whose `.mtl` defines it; the same name and color in several `.mtl` files of a folder is
 //! one material. The `.mtl` itself is drawn as its materials side by side.
@@ -50,11 +53,11 @@ use crate::tagger::{self, TagSet};
 use crate::{AppState, db, links};
 use engines::{draw_mtls, mtl_materials, prefer_engines, unity_materials};
 pub(crate) use models::fetch_model;
-pub(crate) use models::{Outfit, outfit};
 use models::{
-    UnrealSlots, dress_models, link_models, link_unreal_slots, mark_owned, read_material_names, recolor_stls,
-    redraw_glass, unreal_slots,
+    Named, UnrealSlots, dress_models, link_models, link_unreal_slots, mark_owned, named_slots, read_bare_slots,
+    read_material_names, recolor_stls, redraw_glass, unreal_slots,
 };
+pub(crate) use models::{Outfit, outfit};
 pub(crate) use names::{ALL_ROLES, Role, parse_map, role_of_property};
 use names::{Candidate, Found, dir_of, find, role_of_word};
 pub(crate) use paint::painted;
@@ -295,7 +298,11 @@ fn find_materials(state: &AppState, rt: &Handle, conn: &mut Connection, pack_id:
     {
         tracing::warn!(pack = pack_id, error = %format!("{e:#}"), "could not read models' material names");
     }
-    let found = prefer_engines(found, unity, mtl_materials(state, rt, conn, pack_id)?);
+    let mut found = prefer_engines(found, unity, mtl_materials(state, rt, conn, pack_id)?);
+    if let Err(e) = read_bare_slots(state, rt, conn, pack_id, &textures) {
+        tracing::warn!(pack = pack_id, error = %format!("{e:#}"), "could not read which of models' materials are bare");
+    }
+    let named = named_slots(conn, pack_id, &textures, &mut found)?;
     if let Err(e) = draw_mtls(state, rt, conn, pack_id, &textures) {
         tracing::warn!(pack = pack_id, error = %format!("{e:#}"), "could not draw MTL files");
     }
@@ -416,7 +423,8 @@ fn find_materials(state: &AppState, rt: &Handle, conn: &mut Connection, pack_id:
             slices.tx()?.execute("DELETE FROM assets WHERE id = ?1", [id])?;
         }
     }
-    tie_up(&mut slices, pack_id, &were_maps, &slotted, &prefabs, &ids, &repainted)?;
+    let named = named.with_ids(&ids);
+    tie_up(&mut slices, pack_id, &were_maps, &slotted, &prefabs, &named, &ids, &repainted)?;
     slices.commit()?;
     links::assign_families(conn, pack_id)?;
     Ok(made.len())
@@ -545,22 +553,25 @@ fn link_source(tx: &Connection, id: &str, f: &Found) -> Result<()> {
 
 /// Once a pack's materials are in: name their maps, put the materials on the models, and group the pack's files.
 /// Each step is its own transaction.
+#[expect(clippy::too_many_arguments, reason = "what each step found, put in together")]
 fn tie_up(
     slices: &mut db::Slices<'_>,
     pack_id: &str,
     were_maps: &[(String, String)],
     slotted: &UnrealSlots,
     prefabs: &prefabs::PrefabWear,
+    named: &Named,
     ids: &HashMap<&str, String>,
     repainted: &HashSet<String>,
 ) -> Result<()> {
-    slices.turn()?;
+    // Each over the whole pack, named for itself: one held the database over five seconds, and which wasn't known.
+    slices.step("materials::rename_maps")?;
     crate::naming::rename_maps(slices.tx()?, pack_id, were_maps)?;
-    slices.turn()?;
-    link_models(slices.tx()?, pack_id, &slotted.worn, prefabs)?;
-    slices.turn()?;
+    slices.step("materials::link_models")?;
+    link_models(slices.tx()?, pack_id, &slotted.worn, prefabs, named)?;
+    slices.step("materials::link_unreal_slots")?;
     link_unreal_slots(slices, pack_id, slotted, ids, repainted)?;
-    slices.turn()?;
+    slices.step("materials::mark_owned")?;
     mark_owned(slices.tx()?, pack_id)?;
     Ok(())
 }
@@ -673,8 +684,9 @@ fn sphere(
 ) -> Result<Option<image::RgbaImage>> {
     use hoard_render::sphere::render_sphere;
     // The first map of each role that has a thumbnail (they're ordered largest first).
+    let cut = by_alpha(f.look.as_ref());
     let mut by_role: HashMap<Role, image::RgbaImage> =
-        painted.into_iter().map(|(role, img)| (role, as_read(img, role, None))).collect();
+        painted.into_iter().map(|(role, img)| (role, as_read(img, role, None, cut))).collect();
     for (i, role, _) in &f.maps {
         if by_role.contains_key(role) {
             continue;
@@ -686,7 +698,7 @@ fn sphere(
         let bytes = rt.block_on(state.blobs.read_all(hash))?;
         match image::load_from_memory(&bytes) {
             Ok(img) => {
-                by_role.insert(*role, as_read(img.to_rgba8(), *role, textures[*i].srgb));
+                by_role.insert(*role, as_read(img.to_rgba8(), *role, textures[*i].srgb, cut));
             }
             Err(e) => tracing::debug!(map = %textures[*i].path, error = %e, "unreadable map thumbnail"),
         }
@@ -708,12 +720,15 @@ pub(crate) fn reads_whole(role: Role, ext: &str, px: Option<u32>) -> bool {
         && ["png", "jpg", "jpeg"].iter().any(|e| ext.eq_ignore_ascii_case(e))
 }
 
-/// `img` scaled to `w` by `h`, weighted by how solid each pixel is where some are see-through, as a picture's
-/// thumbnail is: the color clear pixels hold doesn't darken the cut-out shapes beside them.
-pub(crate) fn shrink(img: &image::RgbaImage, w: u32, h: u32) -> image::RgbaImage {
+/// `img` scaled to `w` by `h`. With `by_opacity`, weighted by how solid each pixel is where some are see-through, as
+/// a picture's thumbnail is: the color clear pixels hold doesn't darken the cut-out shapes beside them. Where it comes
+/// out wholly clear it keeps the color scaled as it is, as that may be what the map is for: a metal map's smoothness, or
+/// a color map's, in its alpha is 0 where it's rough, and weighting made the metal and the color there black.
+pub(crate) fn shrink(img: &image::RgbaImage, w: u32, h: u32, by_opacity: bool) -> image::RgbaImage {
     use image::imageops::FilterType::Triangle;
-    if img.pixels().all(|p| p[3] == 255) {
-        return image::imageops::resize(img, w, h, Triangle);
+    let plain = image::imageops::resize(img, w, h, Triangle);
+    if !by_opacity || img.pixels().all(|p| p[3] == 255) {
+        return plain;
     }
     // By hand, not through the image crate's own conversions, which take floats as linear and bytes as sRGB.
     let weighted = image::ImageBuffer::from_fn(img.width(), img.height(), |x, y| {
@@ -726,23 +741,33 @@ pub(crate) fn shrink(img: &image::RgbaImage, w: u32, h: u32) -> image::RgbaImage
     image::RgbaImage::from_fn(w, h, |x, y| {
         let p = small.get_pixel(x, y).0;
         let solid = p[3];
-        let un = |c: f32| if solid > 0.0 { c / solid } else { 0.0 };
+        if byte(solid) == 0 {
+            return *plain.get_pixel(x, y);
+        }
+        let un = |c: f32| c / solid;
         image::Rgba([byte(un(p[0])), byte(un(p[1])), byte(un(p[2])), byte(solid)])
     })
 }
 
-/// A map as [`hoard_render::sphere`] takes one of its role (color as sRGB, the rest linear), where the engine it came
-/// from reads it the other way. Normal maps are never sRGB.
-fn as_read(img: image::RgbaImage, role: Role, srgb: Option<bool>) -> image::RgbaImage {
-    as_read_at(img, role, srgb, DETAIL_PX)
+/// Whether a material is cut out or see-through by its color's alpha, so its color map is shrunk weighted by it. In
+/// one that's solid the alpha is something else (smoothness, often) or nothing.
+pub(crate) fn by_alpha(look: Option<&MaterialLook>) -> bool {
+    look.is_some_and(|l| matches!(l.alpha_mode.as_deref(), Some("mask" | "blend")))
 }
 
-/// [`as_read`], at most `most` pixels across.
-fn as_read_at(mut img: image::RgbaImage, role: Role, srgb: Option<bool>, most: u32) -> image::RgbaImage {
+/// A map as [`hoard_render::sphere`] takes one of its role (color as sRGB, the rest linear), where the engine it came
+/// from reads it the other way. Normal maps are never sRGB.
+fn as_read(img: image::RgbaImage, role: Role, srgb: Option<bool>, cut: bool) -> image::RgbaImage {
+    as_read_at(img, role, srgb, DETAIL_PX, cut)
+}
+
+/// [`as_read`], at most `most` pixels across. `cut`: the material is cut out or see-through by its color's alpha
+/// ([`by_alpha`]), so a color map is shrunk weighted by it; every other map is shrunk as it is.
+fn as_read_at(mut img: image::RgbaImage, role: Role, srgb: Option<bool>, most: u32, cut: bool) -> image::RgbaImage {
     let (w, h) = img.dimensions();
     if w.max(h) > most {
         let to = |v: u32| (v * most / w.max(h)).max(1);
-        img = shrink(&img, to(w), to(h));
+        img = shrink(&img, to(w), to(h), cut && role == Role::BaseColor);
     }
     let color = matches!(role, Role::BaseColor | Role::Emissive);
     if let Some(srgb) = srgb.filter(|s| *s != color && !matches!(role, Role::Normal | Role::NormalDx)) {
@@ -957,7 +982,7 @@ pub(crate) fn turntable_sheet(
             continue;
         }
         if let Ok(img) = image::load_from_memory(bytes) {
-            by_role.insert(role, as_read(img.to_rgba8(), role, *srgb));
+            by_role.insert(role, as_read(img.to_rgba8(), role, *srgb, by_alpha(look)));
         }
     }
     let Some(maps) = sphere_maps(by_role, look) else { return Ok(None) };
@@ -971,20 +996,51 @@ mod tests {
     use super::*;
 
     #[test]
+    fn only_a_color_map_is_shrunk_by_its_alpha() {
+        // The Underwater canes' opacity map: the mask in red, alpha 0 all over.
+        let mask = image::RgbaImage::from_pixel(8, 8, image::Rgba([200, 200, 200, 0]));
+        assert_eq!(as_read_at(mask.clone(), Role::Opacity, None, 4, true).get_pixel(0, 0).0[0], 200, "its mask kept");
+        assert_eq!(
+            as_read_at(mask, Role::BaseColor, None, 4, true).get_pixel(0, 0).0[3],
+            0,
+            "a color map still see-through"
+        );
+    }
+
+    #[test]
     fn detail_comes_from_the_maps_that_have_it() {
         assert!(reads_whole(Role::BaseColor, "png", Some(2048)) && reads_whole(Role::NormalDx, "JPG", Some(4096)));
         assert!(!reads_whole(Role::Roughness, "png", Some(2048)), "its thumbnail will do");
         assert!(!reads_whole(Role::Normal, "png", Some(8192)), "slow to read");
         assert!(!reads_whole(Role::Normal, "exr", Some(2048)) && !reads_whole(Role::Normal, "png", None));
-        let wide = as_read(image::RgbaImage::new(2048, 1024), Role::Normal, None);
+        let wide = as_read(image::RgbaImage::new(2048, 1024), Role::Normal, None, false);
         assert_eq!(wide.dimensions(), (DETAIL_PX, DETAIL_PX / 2));
+    }
+
+    #[test]
+    fn what_a_maps_alpha_holds_is_kept_where_it_is_clear() {
+        // A metal map with its smoothness in its alpha: all metal, the left half smooth, the right half rough (alpha 0).
+        let metal = image::RgbaImage::from_fn(64, 64, |x, _| image::Rgba([0, 0, 255, if x < 32 { 255 } else { 0 }]));
+        for cut in [false, true] {
+            let small = as_read(metal.clone(), Role::Metalness, Some(false), cut);
+            let small = as_read_at(small, Role::Metalness, Some(false), 8, cut);
+            assert_eq!(small.get_pixel(7, 4).0, [0, 0, 255, 0], "still metal where it's rough (cut: {cut})");
+        }
+        // A color map with its smoothness in its alpha, in a solid material: the color, not black.
+        let color = image::RgbaImage::from_fn(64, 64, |x, _| image::Rgba([200, 100, 50, if x < 32 { 255 } else { 0 }]));
+        let small = as_read_at(color.clone(), Role::BaseColor, None, 8, false);
+        assert_eq!(small.get_pixel(7, 4).0, [200, 100, 50, 0]);
+        // Cut out, it's weighted by its alpha, and where wholly clear still keeps its color rather than black.
+        let small = as_read_at(color, Role::BaseColor, None, 8, true);
+        assert_eq!(small.get_pixel(7, 4).0, [200, 100, 50, 0]);
+        assert_eq!(small.get_pixel(0, 4).0, [200, 100, 50, 255]);
     }
 
     #[test]
     fn maps_are_read_as_their_engine_reads_them() {
         let read = |role, srgb| {
-            as_read(image::RgbaImage::from_pixel(1, 1, image::Rgba([188, 188, 188, 255])), role, srgb).get_pixel(0, 0)
-                [0]
+            as_read(image::RgbaImage::from_pixel(1, 1, image::Rgba([188, 188, 188, 255])), role, srgb, false)
+                .get_pixel(0, 0)[0]
         };
         assert_eq!(read(Role::Roughness, Some(true)), 128, "roughness saved as sRGB is darker");
         assert_eq!(read(Role::BaseColor, Some(false)), 223, "a color used as it is looks brighter");

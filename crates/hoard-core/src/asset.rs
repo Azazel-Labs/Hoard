@@ -145,6 +145,9 @@ pub struct Asset {
     /// tile is hovered. Made only while the "Moving thumbnails" setting is on.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub has_motion: bool,
+    /// Changes whenever the moving thumbnail does, so its URL can too (`/derivative/motion?v=…`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub motion_rev: Option<String>,
     /// An animation's length in seconds: its longest clip that isn't a pose.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub clip_secs: Option<f64>,
@@ -475,6 +478,9 @@ pub enum LinkRel {
     Sample,
     /// A file of a song that comes in several: part of it, and a sound on its own as well.
     Part,
+    /// The import options its author set for a model, in a file beside it (Kiwicat's `<model>.import`): part of it,
+    /// put back beside it under its own name wherever the model goes.
+    Options,
 }
 
 impl LinkRel {
@@ -492,6 +498,7 @@ impl LinkRel {
             LinkRel::Format => "format",
             LinkRel::Sample => "sample",
             LinkRel::Part => "part",
+            LinkRel::Options => "options",
         }
     }
     pub fn parse(s: &str) -> Option<Self> {
@@ -508,6 +515,7 @@ impl LinkRel {
             "format" => LinkRel::Format,
             "sample" => LinkRel::Sample,
             "part" => LinkRel::Part,
+            "options" => LinkRel::Options,
             _ => return None,
         })
     }
@@ -522,6 +530,7 @@ impl LinkRel {
                 | LinkRel::Guess
                 | LinkRel::Sample
                 | LinkRel::Part
+                | LinkRel::Options
         )
     }
 }

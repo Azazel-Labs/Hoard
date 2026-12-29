@@ -14,6 +14,7 @@ import { MAP_SLOTS, sizeCheckers } from './modelMaterials'
 import { bindClip, disposeObject, mergeStill } from './modelScene'
 import { POSE_SECS, dressModel, standardize, studioRoom, textureManager } from './modelStage'
 import { isModelAsset } from './viewers'
+import { importScale } from './importOptions'
 
 /** The width of one cell of the floor, and of the square each model is fitted into on it. */
 const CELL = 2
@@ -719,6 +720,10 @@ export class ExplorerStage {
       onMaps: redraw,
       track: () => redraw,
     })
+    // At the size it's used at, which its import options say (Kiwicat's `scale`), as its measured size is listed:
+    // along the file's own axes, before it's turned as its pack's models face, as the viewer and the server scale it.
+    const used = importScale(cell.asset)
+    if (used) object.scale.multiply(new THREE.Vector3(...used))
     sizeCheckers(object)
     const facing = packFacings.get(full.pack_id) ?? full.facing ?? { turn: 0, tilt: 0 }
     const turner = new THREE.Group()
@@ -757,6 +762,7 @@ export class ExplorerStage {
   private place(cell: Cell) {
     const { holder, natural } = cell
     if (!holder || !natural) return
+    // `natural` is at the size its import options say already (see `build`).
     const size = natural.getSize(new THREE.Vector3())
     const center = natural.getCenter(new THREE.Vector3())
     const biggest = Math.max(size.x, size.y, size.z, 1e-6)

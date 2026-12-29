@@ -468,11 +468,7 @@ pub(crate) async fn delete_location(
 /// Queue moving stored files between managed locations, unless a move is already waiting or running.
 async fn queue_relocate(state: &AppState, req: crate::relocate::Request) -> ApiResult<()> {
     let queued = db::call(&state.pool, move |c| {
-        let waiting = db::job_pending(c, crate::jobs::RELOCATE, None, None)?;
-        if !waiting {
-            db::enqueue(c, crate::jobs::RELOCATE, None, &serde_json::to_value(req)?)?;
-        }
-        Ok(!waiting)
+        db::enqueue_unless_pending(c, crate::jobs::RELOCATE, None, &serde_json::to_value(req)?)
     })
     .await?;
     if !queued {

@@ -122,10 +122,11 @@ fn backfill(conn: &Connection) -> Result<usize> {
         ))?
         .query_map(args.as_slice(), |r| r.get(0))?
         .collect::<rusqlite::Result<_>>()?;
+    let mut queued = 0;
     for p in &packs {
-        db::enqueue(conn, jobs::CONVERT, Some(p), &serde_json::json!({}))?;
+        queued += usize::from(db::enqueue_unless_pending(conn, jobs::CONVERT, Some(p), &serde_json::json!({}))?);
     }
-    Ok(packs.len())
+    Ok(queued)
 }
 
 /// After ingest: queue a conversion job if Blender is ready and the pack has convertible files.
@@ -141,8 +142,7 @@ pub(crate) fn maybe_enqueue(state: &AppState, conn: &Connection, pack_id: &str) 
         args.as_slice(),
         |r| r.get(0),
     )?;
-    if n > 0 {
-        db::enqueue(conn, jobs::CONVERT, Some(pack_id), &serde_json::json!({}))?;
+    if n > 0 && db::enqueue_once(conn, jobs::CONVERT, Some(pack_id), &serde_json::json!({}))? {
         state.wake.notify_one();
     }
     Ok(())

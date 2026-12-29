@@ -1,8 +1,8 @@
 version = 2
 
 [readme]
-source = "a45f04f33cd1c2aa2db2c7dee90eb4bea912c9879aa870c747efbb2004708b2d"
-translation = "4ad3a0b71d4ae88ef233085312d5ed538b22b013dc0b6b013df31b1f75fcd19d"
+source = "93aabeec7105ee813b78a3e5c61c84c7d13525c8c50dd50e7aa7ce951f46c3c0"
+translation = "9b138ab531303e3b71339944b5e1c995f0f7495bf423c20dcf0caefe1ef8f684"
 
 [messages.about-blender]
 source = "Converts 3D models and makes their thumbnails."
@@ -137,12 +137,16 @@ source = "Claude and other AI apps"
 translation = "Claude และแอป AI อื่น ๆ"
 
 [messages.account-ai-apps-hint]
-source = "Connect Claude (or any MCP app) and it can search and fetch assets for you, and describe and tag what Hoard hasn’t yet. It signs in to Hoard the first time; you allow it here in the browser."
-translation = "เชื่อมต่อ Claude (หรือแอป MCP ใดก็ได้) แล้วแอปจะค้นหาและดึงแอสเซ็ตให้คุณ รวมถึงอธิบายและติดแท็กสิ่งที่ Hoard ยังไม่ได้ทำ แอปจะลงชื่อเข้าใช้ Hoard ในครั้งแรก โดยคุณอนุญาตที่นี่ในเบราว์เซอร์"
+source = "Add this address to Claude or any MCP app. The first time, you allow it here in the browser; then it can search, fetch, describe and tag assets as you."
+translation = "เพิ่มที่อยู่นี้ใน Claude หรือแอป MCP ใดก็ได้ ครั้งแรกคุณอนุญาตที่นี่ในเบราว์เซอร์ จากนั้นแอปจะค้นหา ดึง อธิบาย และติดแท็กแอสเซ็ตในนามของคุณได้"
 
 [messages.account-app-signin]
 source = "The Hoard app signs you in by itself, so there’s no password. Make an access token below for the engine plugins and the hoard command."
 translation = "แอป Hoard ลงชื่อเข้าใช้ให้คุณเอง จึงไม่มีรหัสผ่าน สร้างโทเค็นการเข้าถึงด้านล่างสำหรับปลั๊กอินของเอนจินและคำสั่ง hoard"
+
+[messages.account-bearer]
+source = "MCP clients and other programs send it in a header:"
+translation = "ไคลเอนต์ MCP และโปรแกรมอื่นจะส่งโทเค็นในส่วนหัว:"
 
 [messages.account-change-password]
 source = "Change password"
@@ -171,6 +175,10 @@ translation = '{ " " }เพื่อลงชื่อเข้าใช้{ " 
 [messages.account-claude-code-4]
 source = '{ " " }describes a pack.'
 translation = '{ " " }จะอธิบายแพ็ก'
+
+[messages.account-claude-setup]
+source = "How to add it to Claude"
+translation = "วิธีเพิ่มใน Claude"
 
 [messages.account-cli-1]
 source = 'For the CLI:{ " " }'
@@ -252,6 +260,14 @@ translation = "ผู้เยี่ยมชมค้นหา ดูตัว�
 source = "How they sign in"
 translation = "วิธีลงชื่อเข้าใช้"
 
+[messages.account-lasting]
+source = "Long-lived token"
+translation = "โทเค็นระยะยาว"
+
+[messages.account-lasting-intro]
+source = "For the command line, scripts and the Unreal worker. Shown once, then it works until you revoke it."
+translation = "สำหรับบรรทัดคำสั่ง สคริปต์ และ Unreal worker แสดงเพียงครั้งเดียว และใช้ได้จนกว่าคุณจะเพิกถอน"
+
 [messages.account-live]
 source = "Using Hoard now"
 translation = "กำลังใช้ Hoard อยู่"
@@ -263,10 +279,6 @@ translation = "แอปที่ขอบางอย่างจาก Hoard �
 [messages.account-live-last]
 source = "last: { $what } · { $when } · requests: { $calls }"
 translation = "ล่าสุด: { $what } · { $when } · คำขอ: { $calls }"
-
-[messages.account-live-none]
-source = "Nothing has asked Hoard for anything in the last 10 minutes."
-translation = "ไม่มีอะไรขออะไรจาก Hoard ภายใน 10 นาทีที่ผ่านมา"
 
 [messages.account-load-failed]
 source = "Couldn't load accounts: { $error }"
@@ -496,17 +508,9 @@ translation = "โทเค็นการเข้าถึง"
 source = "You see everyone’s tokens and connected apps; others see their own."
 translation = "คุณเห็นโทเค็นและแอปที่เชื่อมต่อของทุกคน ส่วนคนอื่นเห็นเฉพาะของตัวเอง"
 
-[messages.account-tokens-hint-1]
-source = 'For the{ " " }'
-translation = 'สำหรับเครื่องมือบรรทัดคำสั่ง{ " " }'
-
-[messages.account-tokens-hint-2]
-source = '{ " " }command line tool, scripts, MCP clients and the Unreal worker: they send it as{ " " }'
-translation = '{ " " }สคริปต์ ไคลเอนต์ MCP และตัวทำงาน Unreal: ซึ่งส่งโทเค็นในรูปแบบ{ " " }'
-
-[messages.account-tokens-hint-3]
-source = ". A token can do what you choose, up to what you can, but never manage accounts or tokens. One that only looks is enough to search and download, and to sync a project."
-translation = '{ " " }โทเค็นทำได้ตามที่คุณเลือก ไม่เกินสิ่งที่คุณทำได้ แต่จัดการบัญชีหรือโทเค็นไม่ได้เลย โทเค็นที่ดูได้อย่างเดียวก็เพียงพอสำหรับการค้นหา ดาวน์โหลด และซิงก์โปรเจกต์'
+[messages.account-tokens-intro]
+source = "For what can’t sign in through the browser: scripts, the command line, MCP clients and the Unreal worker. Each can do what you choose, up to what you can, but never manage accounts or tokens."
+translation = "สำหรับสิ่งที่ลงชื่อเข้าใช้ผ่านเบราว์เซอร์ไม่ได้ เช่น สคริปต์ บรรทัดคำสั่ง ไคลเอนต์ MCP และ Unreal worker แต่ละรายการทำได้ตามที่คุณเลือก ไม่เกินสิ่งที่คุณทำได้ แต่จะจัดการบัญชีหรือโทเค็นไม่ได้"
 
 [messages.account-what-can-do]
 source = "What { $name } can do"
@@ -2669,6 +2673,10 @@ translation = "แนว"
 source = "HDR (preview is tone-mapped)"
 translation = "HDR (ตัวอย่างผ่านการปรับโทน)"
 
+[messages.asset-meta-import-options]
+source = "Import options"
+translation = "ตัวเลือกการนำเข้า"
+
 [messages.asset-meta-key]
 source = "Key"
 translation = "คีย์"
@@ -3074,6 +3082,10 @@ translation = "ไฟล์ที่ลิงก์"
 [messages.asset-rel-material]
 source = "material file"
 translation = "ไฟล์แมทีเรียล"
+
+[messages.asset-rel-options]
+source = "import options"
+translation = "ตัวเลือกการนำเข้า"
 
 [messages.asset-rel-sample]
 source = "sample"
@@ -4780,6 +4792,10 @@ translation = "ดาวน์โหลด { $model } ไม่ได้: { $rea
 [messages.error-model-server-refused]
 source = "the model server: { $reason }"
 translation = "เซิร์ฟเวอร์โมเดล: { $reason }"
+
+[messages.error-motion-2d-only]
+source = "only 2D animations take a moving thumbnail recorded by a browser"
+translation = "มีเพียงแอนิเมชัน 2D ที่ใช้ภาพย่อแบบเคลื่อนไหวที่เบราว์เซอร์บันทึกได้"
 
 [messages.error-motion-fps]
 source = "moving thumbnails play at 12, 24 or 30 frames a second"
@@ -8414,8 +8430,8 @@ translation = """
     }"""
 
 [messages.news-cache-limit-body]
-source = "Hoard's cache, Unreal Editor included, stays under a limit you set in Performance: 100 GB to start with. At the limit, or when the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Unreal conversions also have their own limit there, one at a time to start with."
-translation = "แคชของ Hoard รวม Unreal Editor จะอยู่ต่ำกว่าขีดจำกัดที่คุณตั้งใน ประสิทธิภาพ เริ่มต้นที่ 100 GB เมื่อถึงขีดจำกัด หรือเมื่อดิสก์หรือหน่วยความจำหมด Hoard จะไม่เริ่มงานใหม่และเก็บทุกอย่างไว้ในคิว แทนที่จะล้มเหลวทีละแพ็ก การแปลง Unreal ก็มีขีดจำกัดของตัวเองอยู่ที่นั่นด้วย เริ่มต้นทีละหนึ่งงาน"
+source = "Hoard's cache, Unreal Editor included, stays under a limit you set in Performance: 200 GB to start with. At the limit, or when the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Unreal conversions also have their own limit there, one at a time to start with."
+translation = "แคชของ Hoard รวม Unreal Editor จะอยู่ต่ำกว่าขีดจำกัดที่คุณตั้งใน ประสิทธิภาพ เริ่มต้นที่ 200 GB เมื่อถึงขีดจำกัด หรือเมื่อดิสก์หรือหน่วยความจำหมด Hoard จะไม่เริ่มงานใหม่และเก็บทุกอย่างไว้ในคิว แทนที่จะล้มเหลวทีละแพ็ก การแปลง Unreal ก็มีขีดจำกัดของตัวเองอยู่ที่นั่นด้วย เริ่มต้นทีละหนึ่งงาน"
 
 [messages.news-cache-limit-title]
 source = "A limit on Hoard's cache"
@@ -8493,6 +8509,14 @@ translation = "วางไฟล์ .hoardignore ในโฟลเดอร์
 source = "Leave files out of a pack"
 translation = "เว้นไฟล์ออกจากแพ็ก"
 
+[messages.news-kiwicat-options-body]
+source = "The import options file beside a Kiwicat model (crate.glb.import) now goes with it in downloads and bundles. Its details list the options, and its size is shown at the scale they set. Watched folders pick them up on their next scan; uploaded packs need importing again."
+translation = "ไฟล์ตัวเลือกการนำเข้าที่อยู่ข้างโมเดล Kiwicat (crate.glb.import) จะไปพร้อมกับโมเดลในการดาวน์โหลดและบันเดิลแล้ว รายละเอียดของโมเดลแสดงตัวเลือกเหล่านั้น และขนาดจะแสดงตามสเกลที่กำหนดไว้ โฟลเดอร์ที่เฝ้าดูจะรับไฟล์เหล่านี้ในการสแกนครั้งถัดไป ส่วนแพ็กที่อัปโหลดต้องนำเข้าใหม่อีกครั้ง"
+
+[messages.news-kiwicat-options-title]
+source = "Kiwicat models keep their import options"
+translation = "โมเดล Kiwicat เก็บตัวเลือกการนำเข้าไว้"
+
 [messages.news-look-again]
 source = "Look again"
 translation = "ดูอีกครั้ง"
@@ -8559,6 +8583,14 @@ translation = "โมเดล Collada, X3D, VRML, OFF และ VRM แอน�
 [messages.news-models-read-title]
 source = "More 3D formats, no Blender needed"
 translation = "รองรับรูปแบบ 3D มากขึ้น ไม่ต้องใช้ Blender"
+
+[messages.news-motion-2d-body]
+source = "With moving thumbnails on, Spine and DragonBones skeletons, Lottie animations, Aseprite files and sprite sheets play a short loop while you point at their tiles, as 3D animations do. Your browser records each one’s loop when you open it, or a whole pack’s with Make thumbnails in this browser."
+translation = "เมื่อเปิดภาพย่อแบบเคลื่อนไหว โครงกระดูก Spine และ DragonBones แอนิเมชัน Lottie ไฟล์ Aseprite และสไปรต์ชีตจะเล่นลูปสั้น ๆ ขณะที่คุณชี้ที่ไทล์ เหมือนแอนิเมชัน 3D เบราว์เซอร์ของคุณจะบันทึกลูปของแต่ละรายการเมื่อคุณเปิด หรือของทั้งแพ็กด้วย สร้างภาพย่อในเบราว์เซอร์นี้"
+
+[messages.news-motion-2d-title]
+source = "2D animations move on their tiles"
+translation = "แอนิเมชัน 2D เคลื่อนไหวบนไทล์ของตัวเอง"
 
 [messages.news-motion-fps-body]
 source = "Animation thumbnails can now be made at 12, 24 or 30 frames a second."
@@ -8641,24 +8673,24 @@ source = """
 { quicky-intro }
 
 # reference quicky-intro
-Share a single-use link. A token is created only when claimed and is removed after inactivity."""
+A single-use link to hand to an assistant or a teammate. Whoever claims it gets their own token, which goes away once it’s left unused."""
 translation = """
 { quicky-intro }
 
 # reference quicky-intro
-แชร์ลิงก์แบบใช้ครั้งเดียว โทเค็นจะถูกสร้างเมื่อรับสิทธิ์เท่านั้น และจะถูกลบเมื่อไม่มีการใช้งานตามกำหนด"""
+ลิงก์แบบใช้ครั้งเดียวสำหรับส่งให้ผู้ช่วยหรือเพื่อนร่วมทีม ผู้ที่รับสิทธิ์จะได้โทเค็นของตัวเอง ซึ่งจะหายไปเมื่อไม่มีการใช้งาน"""
 
 [messages.news-quicky-access-title]
 source = """
 { quicky-title }
 
 # reference quicky-title
-Quicky"""
+Quick link"""
 translation = """
 { quicky-title }
 
 # reference quicky-title
-Quicky"""
+ลิงก์ด่วน"""
 
 [messages.news-quiet-tags-body]
 source = "The sidebar leaves out a tag every result already has, like sfx while you look at sounds; one you picked stays. Above the grid, clips stacked on their file’s tile are counted apart from supporting files."
@@ -8814,6 +8846,14 @@ translation = "ช่องวัสดุของโมเดลที่ Hoar
 [messages.news-unknown-materials-title]
 source = "Find models missing their materials"
 translation = "ค้นหาโมเดลที่ขาดวัสดุ"
+
+[messages.news-unreal-cache-body]
+source = "Unreal packs often carry Unreal Editor’s cache of prepared data (.ddp files), gigabytes that Unreal makes again from the pack. Hoard now leaves them out of new packs. To keep them, turn on Keep Unreal’s cache files in Adding packs."
+translation = "แพ็ก Unreal มักมีแคชข้อมูลที่ Unreal Editor เตรียมไว้ (ไฟล์ .ddp) ขนาดหลายกิกะไบต์ ซึ่ง Unreal สร้างใหม่จากแพ็กได้ ตอนนี้ Hoard ไม่นำไฟล์เหล่านี้เข้ามาในแพ็กใหม่ หากต้องการเก็บไว้ ให้เปิด เก็บไฟล์แคชของ Unreal (.ddp) ไว้ ในหน้าการเพิ่มแพ็ก"
+
+[messages.news-unreal-cache-title]
+source = "Unreal’s cache files are left out"
+translation = "ไม่นำไฟล์แคชของ Unreal เข้ามาแล้ว"
 
 [messages.news-unreal-materials-body]
 source = "Models exported from Unreal packages show their materials, in thumbnails and in the 3D viewer. Each part wears its own, with leaves cut out and smoke see-through. Models already in your library are redrawn by themselves."
@@ -10280,16 +10320,16 @@ source = "Days without use"
 translation = "จำนวนวันที่ไม่ใช้งาน"
 
 [messages.quicky-expires]
-source = "Claim before { $at }"
-translation = "รับสิทธิ์ก่อน { $at }"
+source = "Waiting to be claimed, until { $at }"
+translation = "รอรับสิทธิ์ จนถึง { $at }"
 
 [messages.quicky-idle-note]
 source = "Removed after { $days } days without use."
 translation = "ลบหลังจากไม่ใช้งาน { $days } วัน"
 
 [messages.quicky-intro]
-source = "Share a single-use link. A token is created only when claimed and is removed after inactivity."
-translation = "แชร์ลิงก์แบบใช้ครั้งเดียว โทเค็นจะถูกสร้างเมื่อรับสิทธิ์เท่านั้น และจะถูกลบเมื่อไม่มีการใช้งานตามกำหนด"
+source = "A single-use link to hand to an assistant or a teammate. Whoever claims it gets their own token, which goes away once it’s left unused."
+translation = "ลิงก์แบบใช้ครั้งเดียวสำหรับส่งให้ผู้ช่วยหรือเพื่อนร่วมทีม ผู้ที่รับสิทธิ์จะได้โทเค็นของตัวเอง ซึ่งจะหายไปเมื่อไม่มีการใช้งาน"
 
 [messages.quicky-invalid]
 source = "This link has expired, was revoked, or has already been claimed."
@@ -10300,20 +10340,32 @@ source = "Use 1–1440 minutes to claim and 1–365 days of inactivity."
 translation = "กำหนดเวลารับสิทธิ์ 1–1440 นาที และระยะไม่ใช้งาน 1–365 วัน"
 
 [messages.quicky-link]
-source = "Quicky"
-translation = "Quicky"
+source = "The quick link"
+translation = "ลิงก์ด่วนที่สร้าง"
+
+[messages.quicky-made]
+source = "{ $name }: send this link to whoever should have access. It works once, until { $at }."
+translation = "{ $name }: ส่งลิงก์นี้ให้ผู้ที่ควรได้รับสิทธิ์ ใช้ได้ครั้งเดียว จนถึง { $at }"
 
 [messages.quicky-make]
-source = "Make quicky link"
-translation = "สร้างลิงก์ quicky"
+source = "Make a quick link"
+translation = "สร้างลิงก์ด่วน"
 
 [messages.quicky-minutes]
 source = "Minutes to claim"
 translation = "เวลารับสิทธิ์ (นาที)"
 
+[messages.quicky-options]
+source = "Options"
+translation = "ตัวเลือก"
+
+[messages.quicky-summary]
+source = "{ $role } · claim within { $minutes } · removed after { $days } without use"
+translation = "{ $role } · รับสิทธิ์ภายใน { $minutes } · ลบเมื่อไม่ได้ใช้ { $days }"
+
 [messages.quicky-title]
-source = "Quicky"
-translation = "Quicky"
+source = "Quick link"
+translation = "ลิงก์ด่วน"
 
 [messages.report-close]
 source = "Close"
@@ -11574,6 +11626,10 @@ translation = "บน GPU: { $renderer }"
 [messages.settings-gpu-software]
 source = "No GPU found, so in software ({ $renderer })"
 translation = "ไม่พบ GPU จึงใช้ซอฟต์แวร์ ({ $renderer })"
+
+[messages.settings-keep-unreal-cache]
+source = "Keep Unreal’s cache files (.ddp)"
+translation = "เก็บไฟล์แคชของ Unreal (.ddp) ไว้"
 
 [messages.settings-limits]
 source = "Work and limits"

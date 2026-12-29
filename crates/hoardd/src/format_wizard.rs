@@ -483,8 +483,7 @@ async fn read_again(state: &AppState, f: Format) -> anyhow::Result<usize> {
         let tx = db::transaction(c, "format_wizard::read_again")?;
         let mut n = 0;
         for id in &ids {
-            if !db::job_pending(&tx, jobs::READ_FILES, Some(id), None)? {
-                db::enqueue(&tx, jobs::READ_FILES, Some(id), &json!({}))?;
+            if db::enqueue_unless_pending(&tx, jobs::READ_FILES, Some(id), &json!({}))? {
                 n += 1;
             }
         }

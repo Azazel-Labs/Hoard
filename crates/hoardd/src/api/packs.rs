@@ -159,12 +159,7 @@ pub(super) async fn patch_pack(
                 "UPDATE assets SET thumb_source = NULL WHERE pack_id = ?1 AND kind = 'model' AND thumb_source IS NOT NULL",
                 [&id2],
             )?;
-            let queued: bool = tx.query_row(
-                "SELECT EXISTS (SELECT 1 FROM jobs WHERE kind = ?1 AND pack_id = ?2 AND status = 'queued')",
-                params![jobs::RETAG, id2],
-                |r| r.get(0),
-            )?;
-            if !queued {
+            if !db::job_waiting(&tx, jobs::RETAG, Some(&id2))? {
                 db::set_pack_status(&tx, &id2, hoard_core::PackStatus::Ingesting, None)?;
                 db::enqueue(&tx, jobs::RETAG, Some(&id2), &json!({ "then_llm": false }))?;
             }
@@ -314,7 +309,13 @@ pub(super) async fn retag_pack(
             db::enqueue_retag(c, &id2, llm)?;
         } else {
             db::set_pack_status(c, &id2, hoard_core::PackStatus::Analyzing, None)?;
-            db::enqueue(c, jobs::LLM_TAG, Some(&id2), &json!({}))?;
+            if !db::enqueue_once(c, jobs::LLM_TAG, Some(&id2), &json!({}))? {
+                // One waiting out a failed try goes now.
+                c.execute(
+                    "UPDATE jobs SET run_after = ?3 WHERE kind = ?1 AND pack_id = ?2 AND status = 'queued'",
+                    params![jobs::LLM_TAG, id2, db::now()],
+                )?;
+            }
         }
         Ok(true)
     })
@@ -334,9 +335,7 @@ pub(super) async fn read_pack_files(State(state): State<AppState>, Path(id): Pat
         if db::get_pack(c, &id2)?.is_none() {
             return Ok(false);
         }
-        if !db::job_pending(c, jobs::READ_FILES, Some(&id2), None)? {
-            db::enqueue(c, jobs::READ_FILES, Some(&id2), &json!({}))?;
-        }
+        db::enqueue_unless_pending(c, jobs::READ_FILES, Some(&id2), &json!({}))?;
         Ok(true)
     })
     .await?;

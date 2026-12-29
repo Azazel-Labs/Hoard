@@ -118,6 +118,8 @@ static TABLE: Table = Table {
     kinds: crate::sounds::KINDS_SQL,
     orphan: "NOT EXISTS (SELECT 1 FROM assets a WHERE a.blob_hash = e.hash AND a.kind = 'audio')",
     job: crate::jobs::HEAR,
+    // Its key is the file alone: found by it already.
+    by_model: None,
 };
 
 /// How many sound files have an embedding, and how many could, for the Settings page.

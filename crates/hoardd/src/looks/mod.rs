@@ -334,8 +334,10 @@ fn with_shapes(sounds: Vec<(String, f32)>, shaped: Vec<(String, f32)>) -> Vec<(S
     out
 }
 
+/// Looked for in `looks_version`, the keys alone, rather than the looks with their pictures: SQLite picks the table
+/// unless told, and going through it every few seconds took 1.5 s on a library of 300,000.
 const MISSING_SQL: &str =
-    "NOT EXISTS (SELECT 1 FROM looks l WHERE l.thumb_hash = a.thumb_hash AND l.version = ?1 AND l.print IS NOT NULL)";
+    "NOT EXISTS (SELECT 1 FROM looks l INDEXED BY looks_version WHERE l.thumb_hash = a.thumb_hash AND l.version = ?1)";
 const ORPHAN_SQL: &str = "NOT EXISTS (SELECT 1 FROM assets a WHERE a.thumb_hash = l.thumb_hash)";
 
 /// The least time between looks at what background work is left (see [`schedule`]).
@@ -344,30 +346,40 @@ const SCHEDULE_GAP: std::time::Duration = std::time::Duration::from_secs(10);
 /// Queue the looks, image search, sounds and sound search jobs when there's work for them. Asked after every job that
 /// can add thumbnails or sounds, but looked into at most every ten seconds: each look reads the whole library, and
 /// while importing a job ended every few seconds. One asked for sooner happens once the gap is up, however many were.
-/// (A minute kept a pack added just after the server started waiting most of it for its colors.)
+/// (A minute kept a pack added just after the server started waiting most of it for its colors.) One looks at a time,
+/// and the gap starts when it's done: on a busy database a look took two minutes, and ten piled up.
 pub(crate) async fn schedule(state: &AppState) {
     use std::sync::Mutex;
     use std::sync::atomic::{AtomicBool, Ordering};
     use std::time::Instant;
     static LAST: Mutex<Option<Instant>> = Mutex::new(None);
     static LATER: AtomicBool = AtomicBool::new(false);
-    let wait = {
-        let mut last = LAST.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
-        let wait = last.map_or(std::time::Duration::ZERO, |at| SCHEDULE_GAP.saturating_sub(at.elapsed()));
-        if wait.is_zero() {
-            *last = Some(Instant::now());
-        }
-        wait
+    let looked = || *LAST.lock().unwrap_or_else(std::sync::PoisonError::into_inner) = Some(Instant::now());
+    let gap = || {
+        LAST.lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .map_or(std::time::Duration::ZERO, |at| SCHEDULE_GAP.saturating_sub(at.elapsed()))
     };
-    if wait.is_zero() {
-        schedule_now(state).await;
+    if gap().is_zero()
+        && let Ok(_one) = LOOKING.try_lock()
+    {
+        look(state).await;
+        looked();
     } else if !LATER.swap(true, Ordering::Relaxed) {
         let state = std::sync::Arc::clone(state);
         tokio::spawn(async move {
-            tokio::time::sleep(wait).await;
-            *LAST.lock().unwrap_or_else(std::sync::PoisonError::into_inner) = Some(Instant::now());
+            let _one = loop {
+                tokio::time::sleep(gap()).await;
+                let one = LOOKING.lock().await;
+                // Another may have finished while this one waited for it.
+                if gap().is_zero() {
+                    break one;
+                }
+            };
+            // From here on, what's asked for may come too late for this look, and gets another.
             LATER.store(false, Ordering::Relaxed);
-            schedule_now(&state).await;
+            look(&state).await;
+            looked();
         });
     }
 }
@@ -375,13 +387,16 @@ pub(crate) async fn schedule(state: &AppState) {
 /// Looks now at what background work is left, and queues what's needed. At startup this, not [`schedule`]: a look
 /// that found nothing then would hold back the one wanted when the first pack comes in.
 pub(crate) async fn schedule_now(state: &AppState) {
+    let _one = LOOKING.lock().await;
+    look(state).await;
+}
+
+/// Held while looking at what background work is left.
+static LOOKING: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
+
+async fn look(state: &AppState) {
     let queued = db::call(&state.pool, |c| {
-        let waiting: bool = c.query_row(
-            "SELECT EXISTS (SELECT 1 FROM jobs WHERE kind = ?1 AND status = 'queued')",
-            [crate::jobs::LOOKS],
-            |r| r.get(0),
-        )?;
-        if waiting {
+        if db::job_waiting(c, crate::jobs::LOOKS, None)? {
             return Ok(false);
         }
         let work: bool = c.query_row(
@@ -392,10 +407,7 @@ pub(crate) async fn schedule_now(state: &AppState) {
             [VERSION],
             |r| r.get(0),
         )?;
-        if work {
-            db::enqueue(c, crate::jobs::LOOKS, None, &serde_json::json!({}))?;
-        }
-        Ok(work)
+        Ok(work && db::enqueue_once(c, crate::jobs::LOOKS, None, &serde_json::json!({}))?)
     })
     .await;
     match queued {
@@ -542,6 +554,22 @@ fn analyze_all(pictures: &[(String, bytes::Bytes)]) -> Vec<(String, Option<Featu
 mod tests {
     use super::*;
     use crate::looks::features::print_distance;
+
+    #[test]
+    fn what_has_no_look_is_found_from_the_keys_alone() {
+        let c = db::test_library();
+        let sql = format!(
+            "EXPLAIN QUERY PLAN SELECT DISTINCT a.thumb_hash FROM assets a
+              WHERE a.thumb_hash IS NOT NULL AND {KINDS_SQL} AND {MISSING_SQL}"
+        );
+        let plan: Vec<String> =
+            c.prepare(&sql).unwrap().query_map([VERSION], |r| r.get(3)).unwrap().map(Result::unwrap).collect();
+        assert!(plan.iter().any(|p| p.contains("COVERING INDEX looks_version")), "{plan:?}");
+        // A look from before prints was made to be done again.
+        let old: i64 =
+            c.query_row("SELECT COUNT(*) FROM looks WHERE print IS NULL AND version >= 0", [], |r| r.get(0)).unwrap();
+        assert_eq!(old, 0);
+    }
     use crate::looks::index::{Entry, SIMILAR_FLOOR, color_score, similarity};
 
     fn png(img: &image::RgbaImage) -> Vec<u8> {

@@ -31,8 +31,16 @@ use crate::AppState;
 
 /// Where Unreal cuts a masked material out, unless it says otherwise.
 const CLIP: f32 = 0.3333;
+/// How much of a Two-Sided Foliage leaf's Subsurface Color shows. Unreal lets light through such a leaf only from behind
+/// it, and in a thumbnail that's a dim sky; the renderer has light through glow evenly, so it's this much of its color:
+/// Sunset's oak bush is as green as Unreal draws it, and a leaf left with Unreal's default of white isn't washed out.
+const FOLIAGE_THROUGH: f32 = 0.25;
 /// Instances of instances followed up to their base material.
 const MAX_PARENTS: usize = 16;
+
+/// The average linear color of textures (by index) a material lets light through by: its Subsurface Color's, where that's
+/// a texture, as the renderer's light through is one color all over.
+type Means = HashMap<usize, [f32; 3]>;
 
 /// A converted material: the package it came from, and its JSON.
 struct Material {
@@ -68,10 +76,7 @@ struct Drawn {
     /// Textures sampled, by parameter (or expression) name.
     textures: HashMap<String, String>,
     inputs: Option<Inputs>,
-    /// Light comes through it, by its Subsurface Color.
-    subsurface: bool,
-    /// Unreal's Unlit shading model: its color is its Emissive Color, and it has no shine.
-    unlit: bool,
+    shading: Shading,
     /// The numbers and colors instances set, by parameter name.
     scalars: HashMap<String, f32>,
     vectors: HashMap<String, [f32; 4]>,
@@ -89,11 +94,44 @@ struct Term {
     tiling: Option<[f32; 2]>,
 }
 
+/// The Unreal shading models drawn their own way.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+enum Shading {
+    #[default]
+    Lit,
+    /// Light comes through it, by its Subsurface Color.
+    Subsurface,
+    /// Two-Sided Foliage: light comes through only from behind (see [`FOLIAGE_THROUGH`]).
+    Foliage,
+    /// Its color is its Emissive Color, and it has no shine.
+    Unlit,
+}
+
+impl Shading {
+    /// An `EMaterialShadingModel`, by name or by the byte older files have.
+    fn parse(v: &Value) -> Self {
+        match (v.as_str(), v.as_u64()) {
+            (Some("MSM_Unlit"), _) | (_, Some(0)) => Self::Unlit,
+            (Some("MSM_Subsurface"), _) | (_, Some(2)) => Self::Subsurface,
+            (Some("MSM_TwoSidedFoliage"), _) | (_, Some(6)) => Self::Foliage,
+            _ => Self::Lit,
+        }
+    }
+}
+
 impl Drawn {
+    /// Light comes through it, by its Subsurface Color.
+    fn subsurface(&self) -> bool {
+        matches!(self.shading, Shading::Subsurface | Shading::Foliage)
+    }
+
+    fn foliage(&self) -> bool {
+        self.shading == Shading::Foliage
+    }
+
     /// An unlit material's inputs as a lit one's would be: Unreal draws its Emissive Color as it is, and grays out the rest
     /// but opacity. Its color is that, not also a glow, and it doesn't shine.
     fn unlit_inputs(&mut self) {
-        self.subsurface = false;
         let Some(inputs) = self.inputs.as_mut() else { return };
         let color = inputs.remove("EmissiveColor");
         inputs.retain(|k, _| k == "Opacity" || k == "OpacityMask");
@@ -156,6 +194,36 @@ impl Drawn {
         }
     }
 
+    /// The color of light coming through it: its Subsurface Color, and where that's a texture (a leaf's), the texture's
+    /// average times what it's multiplied by. Unreal's default is white, but a Two-Sided Foliage leaf with nothing wired there
+    /// shows none in Unreal's thumbnails (Synty's), so it has none. None when it lets none through or that isn't known.
+    fn through(&self, texture: &dyn Fn(&str) -> Option<usize>, means: &Means) -> Option<[f32; 3]> {
+        if !self.subsurface() {
+            return None;
+        }
+        let by = match self.inputs.as_ref()?.get("SubsurfaceColor") {
+            None if self.foliage() => return None,
+            None => [1.0; 3],
+            Some(e) => {
+                let t = self.term(e, texture)?;
+                let mean = match (t.texture, t.channel) {
+                    (None, _) => [1.0; 3],
+                    (Some(i), None) => *means.get(&i)?,
+                    (Some(i), Some(c)) => [means.get(&i)?[c.min(2)]; 3],
+                };
+                std::array::from_fn(|i| mean[i] * t.by[i])
+            }
+        };
+        let part = if self.foliage() { FOLIAGE_THROUGH } else { 1.0 };
+        Some(by.map(|v| (v * part).max(0.0))).filter(|c| c.iter().any(|v| *v > 0.0))
+    }
+
+    /// The texture its Subsurface Color comes to, where light comes through it.
+    fn through_maps(&self, texture: &dyn Fn(&str) -> Option<usize>) -> Option<usize> {
+        let e = self.inputs.as_ref()?.get("SubsurfaceColor").filter(|_| self.subsurface())?;
+        self.term(e, texture)?.texture
+    }
+
     /// The side a switch is on, followed until it's something else.
     fn switched<'a>(&self, mut e: &'a Expr) -> &'a Expr {
         while let Expr::Switch { name, on, a, b } = e {
@@ -189,7 +257,7 @@ impl Drawn {
 
     /// What to paint for a material whose color is known but isn't one texture's, and how to draw it. Only for one that's
     /// solid or cut out.
-    fn coat(&self, texture: &dyn Fn(&str) -> Option<usize>) -> Option<(Coat, MaterialLook)> {
+    fn coat(&self, texture: &dyn Fn(&str) -> Option<usize>, means: &Means) -> Option<(Coat, MaterialLook)> {
         let inputs = self.inputs.as_ref()?;
         let masked = match self.blend? {
             Blend::Masked => true,
@@ -211,6 +279,13 @@ impl Drawn {
         if let Some(Paint::Value([r, g, b, _])) = input("EmissiveColor") {
             look.emissive = Some([r, g, b].map(|v| v.max(0.0))).filter(|e| e.iter().any(|v| *v > 0.0));
         }
+        // Light through it, as for a set (see `numbers`): a champagne bottle's glass glows with the wine's color.
+        look.subsurface = self.through(texture, means);
+        if look.subsurface.is_some() && self.foliage() {
+            look.subsurface_opacity = Some(0.0);
+        } else if let (Some(_), Some(Paint::Value([o, ..]))) = (look.subsurface, input("Opacity")) {
+            look.subsurface_opacity = Some(o.clamp(0.0, 1.0));
+        }
         let coat = Coat {
             color: input("BaseColor")?,
             opacity,
@@ -229,17 +304,22 @@ impl Drawn {
     /// The textures its inputs are wired to, its color map first: those used as they are and tiled as the color map is. None
     /// without a color map.
     fn maps(&self, textures: &[Texture], texture: &dyn Fn(&str) -> Option<usize>) -> Vec<(usize, Role)> {
-        const INPUTS: [(&str, Role); 5] = [
+        const INPUTS: [(&str, Role); 6] = [
             ("BaseColor", Role::BaseColor),
             ("Normal", Role::Normal),
             ("Roughness", Role::Roughness),
             ("Metallic", Role::Metalness),
             ("EmissiveColor", Role::Emissive),
+            ("OpacityMask", Role::Opacity),
         ];
         let term = |name: &str| self.inputs.as_ref()?.get(name).and_then(|e| self.term(e, texture));
         let mut maps: Vec<(usize, Role)> = Vec::new();
         let Some(color) = term("BaseColor") else { return maps };
         for (name, role) in INPUTS {
+            // What cuts a masked one out (the ivy's leaves, by a map of their own): Unreal reads the mask of no other.
+            if role == Role::Opacity && self.blend != Some(Blend::Masked) {
+                continue;
+            }
             // A single number is read from a map's red here.
             let t = term(name).filter(|t| t.tiling == color.tiling && t.channel.is_none_or(|c| c == 0));
             match t.and_then(|t| t.texture).filter(|t| maps.iter().all(|(i, _)| i != t)) {
@@ -253,7 +333,12 @@ impl Drawn {
     }
 
     /// How its numbers say to draw a set of maps. `map` is the set's texture for a role. None when its wiring isn't known.
-    fn numbers(&self, map: &dyn Fn(Role) -> Option<usize>, texture: &dyn Fn(&str) -> Option<usize>) -> Option<Numbers> {
+    fn numbers(
+        &self,
+        map: &dyn Fn(Role) -> Option<usize>,
+        texture: &dyn Fn(&str) -> Option<usize>,
+        means: &Means,
+    ) -> Option<Numbers> {
         let inputs = self.inputs.as_ref()?;
         // An input nothing is linked to has Unreal's default.
         let term = |name: &str, or: f32| match inputs.get(name) {
@@ -271,7 +356,7 @@ impl Drawn {
         let unit = |c: [f32; 4]| c[0].clamp(0.0, 1.0);
         let one = |c: &[f32; 3]| c.iter().all(|v| (v - 1.0).abs() < 1e-4);
         let lit = |c: &[f32; 3]| c.iter().any(|v| *v > 0.0);
-        let through = self.subsurface.then(|| plain("SubsurfaceColor", 1.0)).flatten().map(rgb).filter(lit);
+        let through = self.through(texture, means);
         let tiling = term("BaseColor", 0.0).filter(|t| t.texture.is_some() && t.texture == map(Role::BaseColor));
         Some(Numbers {
             uv_scale: tiling
@@ -286,7 +371,9 @@ impl Drawn {
                 .map(rgb)
                 .filter(|c| !one(c))
                 .or_else(|| plain("EmissiveColor", 0.0).filter(|_| none(&[Role::Emissive])).map(rgb).filter(lit)),
-            subsurface_opacity: through.and_then(|_| plain("Opacity", 1.0)).map(unit),
+            // Foliage's light through glows evenly; the Subsurface model's is as solid as its Opacity says.
+            subsurface_opacity: through
+                .and_then(|_| if self.foliage() { Some(0.0) } else { plain("Opacity", 1.0).map(unit) }),
             subsurface: through,
         })
     }
@@ -444,7 +531,7 @@ impl Redirects {
 fn drawn(materials: &[Material], packages: &Packages, i: usize) -> Drawn {
     let mut d = resolved(materials, packages, i, 0);
     // Whether it's unlit can come from the instance, so its inputs are only read so once all is known.
-    if d.unlit {
+    if d.shading == Shading::Unlit {
         d.unlit_inputs();
     }
     d
@@ -459,8 +546,6 @@ fn resolved(materials: &[Material], packages: &Packages, i: usize, depth: usize)
     };
     #[expect(clippy::cast_possible_truncation, reason = "a fraction")]
     let clip = |v: &Value| v.as_f64().map(|c| c as f32);
-    let subsurface = |v: &Value| v == "MSM_Subsurface" || v == 2;
-    let unlit = |v: &Value| v == "MSM_Unlit" || v == 0;
     let Some(parent) = json["parent"].as_str() else {
         let mut d = Drawn {
             // An instance whose parent couldn't be read leaves it open; a material's default is opaque.
@@ -468,8 +553,7 @@ fn resolved(materials: &[Material], packages: &Packages, i: usize, depth: usize)
             clip: clip(&json["OpacityMaskClipValue"]).unwrap_or(CLIP),
             two_sided: json["TwoSided"].as_bool().unwrap_or(false),
             inputs: inputs.clone(),
-            subsurface: subsurface(&json["ShadingModel"]),
-            unlit: unlit(&json["ShadingModel"]),
+            shading: Shading::parse(&json["ShadingModel"]),
             ..Drawn::default()
         };
         textures(&mut d.textures);
@@ -502,8 +586,7 @@ fn resolved(materials: &[Material], packages: &Packages, i: usize, depth: usize)
         d.two_sided = value("TwoSided").as_bool().unwrap_or(false);
     }
     if overrides("ShadingModel") {
-        d.subsurface = subsurface(value("ShadingModel"));
-        d.unlit = unlit(value("ShadingModel"));
+        d.shading = Shading::parse(value("ShadingModel"));
     }
     let set = |k: &str| json[k].as_object().into_iter().flatten();
     #[expect(clippy::cast_possible_truncation, reason = "Unreal's are single precision")]
@@ -543,12 +626,13 @@ fn numbers(
     users: &[Drawn],
     map: &dyn Fn(Role) -> Option<usize>,
     texture: &dyn Fn(&str) -> Option<usize>,
+    means: &Means,
 ) -> Option<Numbers> {
     let mixed = users.iter().any(|d| d.blend != users[0].blend);
     users
         .iter()
         .filter(|d| !mixed || d.blend == Some(Blend::Other))
-        .filter_map(|d| d.numbers(map, texture))
+        .filter_map(|d| d.numbers(map, texture, means))
         .reduce(Numbers::agreed)
 }
 
@@ -675,6 +759,7 @@ fn painted(
     materials: &[Material],
     textures: &[Texture],
     packages: &Packages,
+    means: &Means,
     found: &mut Vec<Found>,
     worn: &HashSet<String>,
     wears: &mut Vec<Wear>,
@@ -685,7 +770,7 @@ fn painted(
     for (i, m) in materials.iter().enumerate().filter(|(_, m)| worn.contains(&m.id) && !dressed.contains(&m.id)) {
         let d = drawn(materials, &by_package, i);
         let find = |path: &str| packages.find(path, &m.package);
-        let Some((coat, look)) = d.coat(&find) else { continue };
+        let Some((coat, look)) = d.coat(&find, means) else { continue };
         let path = set_path(&m.package);
         if !paths.insert(path.to_lowercase()) {
             continue;
@@ -717,6 +802,7 @@ fn set_look(
     users: &[Drawn],
     textures: &[Texture],
     find: &dyn Fn(&str) -> Option<usize>,
+    means: &Means,
 ) -> MaterialLook {
     let map = |role: Role| f.maps.iter().find(|(_, r, _)| *r == role).map(|(i, ..)| *i);
     let mut drawn = MaterialLook::default();
@@ -727,7 +813,7 @@ fn set_look(
         solid = solidity(users, find).filter(|s| *s > 0.0 && *s < 1.0);
         drawn = solid.map_or_default(|_| l);
     }
-    if let Some(n) = numbers(users, &map, find) {
+    if let Some(n) = numbers(users, &map, find, means) {
         n.put(&mut drawn);
     }
     if let Some(s) = solid {
@@ -742,9 +828,16 @@ fn color_of(f: &Found) -> Option<usize> {
 }
 
 /// What each material draws with (see [`Wear`]): the set whose color map its Base Color comes to. Where that's made in a
-/// way that isn't followed, it's the set with a color map it samples, and of several the one it samples the most maps of; a
-/// material mixing sets evenly has none.
-fn wears(materials: &[Material], textures: &[Texture], packages: &Packages, found: &[Found]) -> Vec<Wear> {
+/// way that isn't followed, it's the set with a color map it samples, and of several the one it samples the most maps of, or
+/// as many but more it sets itself: an instance also samples its parent's placeholders. A material mixing sets evenly has
+/// none.
+fn wears(
+    materials: &[Material],
+    textures: &[Texture],
+    packages: &Packages,
+    means: &Means,
+    found: &[Found],
+) -> Vec<Wear> {
     let by_package = Packages::new(materials.iter().enumerate().map(|(i, m)| (i, m.package.as_str())));
     let sets: HashMap<usize, &Found> = found.iter().rev().filter_map(|f| Some((color_of(f)?, f))).collect();
     let mut out = Vec::new();
@@ -755,14 +848,20 @@ fn wears(materials: &[Material], textures: &[Texture], packages: &Packages, foun
         let color = if let Some(Some(Some(term))) = base {
             // Followed to a texture, or to a plain color.
             term.texture
-        } else if matches!(base, Some(Some(None))) && d.coat(&find).is_some() {
+        } else if matches!(base, Some(Some(None))) && d.coat(&find, means).is_some() {
             // Its color is mixed in a way that can be painted: drawing one of the sets it samples would leave the mix
             // out (the Stone Golem's dark stone was drawn as its pale color map), so it's left to `painted`.
             continue;
         } else {
             let sampled: HashSet<usize> = d.textures.values().filter_map(|t| find(t)).collect();
-            let uses = |f: &Found| f.maps.iter().filter(|(t, ..)| sampled.contains(t)).count();
-            let mut fits: Vec<(usize, usize)> = sampled.iter().filter_map(|t| Some((uses(sets.get(t)?), *t))).collect();
+            let own = m.json["textures"].as_object().into_iter().flatten();
+            let own: HashSet<usize> = own.filter_map(|(_, t)| find(t.as_str()?)).collect();
+            let uses = |f: &Found| {
+                let of = |by: &HashSet<usize>| f.maps.iter().filter(|(t, ..)| by.contains(t)).count();
+                (of(&sampled), of(&own))
+            };
+            let mut fits: Vec<((usize, usize), usize)> =
+                sampled.iter().filter_map(|t| Some((uses(sets.get(t)?), *t))).collect();
             fits.sort_unstable_by(|a, b| b.cmp(a));
             match fits[..] {
                 [(_, t)] => Some(t),
@@ -771,7 +870,7 @@ fn wears(materials: &[Material], textures: &[Texture], packages: &Packages, foun
             }
         };
         let Some((color, set)) = color.and_then(|c| Some((c, *sets.get(&c)?))) else { continue };
-        let look = set_look(set, color, &[d], textures, &find);
+        let look = set_look(set, color, &[d], textures, &find, means);
         out.push(Wear { material: m.id.clone(), set: set.path.clone(), look });
     }
     out
@@ -830,6 +929,7 @@ pub(super) fn add_looks(
     }
     let mut packages = Packages::new(textures.iter().enumerate().filter_map(|(i, t)| Some((i, t.package.as_deref()?))));
     redirects.add_to(&mut packages);
+    let means = means(state, rt, &materials, textures, &packages);
     let more = wired(&materials, textures, &packages, found, &worn);
     let paths: HashSet<String> = found.iter().map(|f| f.path.to_lowercase()).collect();
     found.extend(more.into_iter().filter(|f| !paths.contains(&f.path.to_lowercase())));
@@ -840,11 +940,46 @@ pub(super) fn add_looks(
         let from = textures[color].package.as_deref().unwrap_or_default();
         let find = |path: &str| packages.find(path, from);
         fill_in(f, users, textures, &find);
-        f.look = Some(set_look(f, color, users, textures, &find)).filter(|l| *l != MaterialLook::default());
+        f.look = Some(set_look(f, color, users, textures, &find, &means)).filter(|l| *l != MaterialLook::default());
     }
-    let mut wears = wears(&materials, textures, &packages, found);
-    painted(&materials, textures, &packages, found, &worn, &mut wears);
+    let mut wears = wears(&materials, textures, &packages, &means, found);
+    painted(&materials, textures, &packages, &means, found, &worn, &mut wears);
     Ok(wears)
+}
+
+/// The average colors of the textures the materials let light through by (see [`Means`]), from their thumbnails.
+fn means(state: &AppState, rt: &Handle, materials: &[Material], textures: &[Texture], packages: &Packages) -> Means {
+    let by_package = Packages::new(materials.iter().enumerate().map(|(i, m)| (i, m.package.as_str())));
+    let used: HashSet<usize> = (0..materials.len())
+        .filter_map(|i| drawn(materials, &by_package, i).through_maps(&|p| packages.find(p, &materials[i].package)))
+        .collect();
+    used.into_iter().filter_map(|i| Some((i, mean_color(state, rt, &textures[i])?))).collect()
+}
+
+/// A texture's average color, linear, from its thumbnail: what's see-through counts for less.
+fn mean_color(state: &AppState, rt: &Handle, t: &Texture) -> Option<[f32; 3]> {
+    let bytes = rt.block_on(state.blobs.read_all(t.thumb.as_ref()?)).ok()?;
+    let img = image::load_from_memory(&bytes).ok()?.to_rgba8();
+    let srgb = t.srgb != Some(false);
+    let linear = |v: u8| {
+        let v = f32::from(v) / 255.0;
+        if !srgb {
+            v
+        } else if v <= 0.04045 {
+            v / 12.92
+        } else {
+            ((v + 0.055) / 1.055).powf(2.4)
+        }
+    };
+    let (mut sum, mut weight) = ([0.0f32; 3], 0.0f32);
+    for p in img.pixels() {
+        let w = f32::from(p[3]) / 255.0;
+        for c in 0..3 {
+            sum[c] += linear(p[c]) * w;
+        }
+        weight += w;
+    }
+    (weight > 0.0).then(|| sum.map(|s| s / weight))
 }
 
 /// The pack's material functions, each read when a material first calls it. They stay packages, as nothing else reads them.
@@ -1027,7 +1162,7 @@ mod tests {
         let find = |path: &str| packages.find(path, &names[0]);
         let all = |r: Role| [Role::BaseColor, Role::Roughness, Role::Emissive].iter().position(|x| *x == r);
         let of = |materials: &[Material], map: &dyn Fn(Role) -> Option<usize>| {
-            numbers(&users(materials, &packages)[&0], map, &find).unwrap()
+            numbers(&users(materials, &packages)[&0], map, &find, &Means::new()).unwrap()
         };
 
         let solid = Numbers {
@@ -1048,6 +1183,36 @@ mod tests {
         plain.inputs = Some([("Roughness".to_owned(), param("Roughness", 0.25))].into());
         let n = of(&[plain], &|r| (r == Role::BaseColor).then_some(0));
         assert_eq!(n, Numbers { roughness: Some(0.25), ..Numbers::default() });
+    }
+
+    #[test]
+    fn foliage_lets_light_through_by_its_texture() {
+        // Sunset's oak leaves: dark on the side lit, as most of their color is the light through them.
+        let tex = |name: &str| Expr::Texture { name: None, path: format!("/Game/Pack/{name}.{name}"), tiling: None };
+        let times = |a, b| Expr::Multiply(Box::new(a), Box::new(b));
+        let param = |name: &str, value| Expr::Scalar { name: name.into(), value };
+        let names = ["T_Leaf", "T_Leaf_SSS"].map(|n| format!("UE_5.6/Content/Pack/{n}.uasset"));
+        let packages = Packages::new(names.iter().enumerate().map(|(i, n)| (i, n.as_str())));
+        let find = |path: &str| packages.find(path, &names[0]);
+        let map = |r: Role| (r == Role::BaseColor).then_some(0);
+        let leaf = |model: &str, through: Option<Expr>| {
+            let mut m = base("M_Leaf", "BLEND_Masked", "T_Leaf");
+            m.json["ShadingModel"] = model.into();
+            let color = ("BaseColor".to_owned(), tex("T_Leaf"));
+            m.inputs = Some(through.map(|t| ("SubsurfaceColor".to_owned(), t)).into_iter().chain([color]).collect());
+            m
+        };
+        let means: Means = [(1, [0.1, 0.4, 0.05])].into();
+        let of = |m: Material, means: &Means| numbers(&users(&[m], &packages)[&0], &map, &find, means).unwrap();
+
+        let by = Some(times(tex("T_Leaf_SSS"), param("Subsurface", 2.0)));
+        let n = of(leaf("MSM_TwoSidedFoliage", by.clone()), &means);
+        let part = |c: [f32; 3]| Some(c.map(|v| v * FOLIAGE_THROUGH));
+        assert_eq!(n.subsurface, part([0.2, 0.8, 0.1]), "the texture's average, times its number");
+        assert_eq!(n.subsurface_opacity, Some(0.0), "glowing evenly");
+        assert_eq!(of(leaf("MSM_TwoSidedFoliage", None), &means).subsurface, None, "nothing wired");
+        assert_eq!(of(leaf("MSM_DefaultLit", by.clone()), &means).subsurface, None, "only what lets light through");
+        assert_eq!(of(leaf("MSM_TwoSidedFoliage", by), &Means::new()).subsurface, None, "an average not known");
     }
 
     fn texture(name: &str) -> Texture {
@@ -1102,7 +1267,7 @@ mod tests {
         let users = users(&materials, &packages);
         let find = |path: &str| packages.find(path, &materials[0].package);
         let map = |r: Role| f.maps.iter().find(|(_, x, _)| *x == r).map(|(i, ..)| *i);
-        assert_eq!(numbers(&users[&0], &map, &find).unwrap().uv_scale, Some([2.0, 15.0]));
+        assert_eq!(numbers(&users[&0], &map, &find, &Means::new()).unwrap().uv_scale, Some([2.0, 15.0]));
         assert_eq!(solidity(&users[&0], &find), Some(0.8));
 
         // A set found by name gets the map its name left out, but not a second of a kind it has.
@@ -1123,6 +1288,26 @@ mod tests {
 
     /// What a model's slot wears is the set its material draws with, as that material draws it.
     #[test]
+    fn a_masked_material_is_cut_out_by_its_mask() {
+        let tex = |name: &str| Expr::Texture { name: None, path: format!("/Game/Pack/{name}.{name}"), tiling: None };
+        let inputs: Inputs =
+            [("BaseColor", tex("Leaf")), ("OpacityMask", tex("Leaf_Mask"))].map(|(k, e)| (k.to_owned(), e)).into();
+        let textures = ["Leaf", "Leaf_Mask"].map(texture);
+        let packages = Packages::new(textures.iter().enumerate().map(|(i, t)| (i, t.package.as_deref().unwrap())));
+        let leaf = |blend: &str| {
+            let mut m = base("M_Leaf", blend, "Leaf");
+            m.inputs = Some(inputs.clone());
+            m
+        };
+        let maps = |m: Material| {
+            let made = wired(&[m], &textures, &packages, &[], &HashSet::new());
+            made.first().map(|f| f.maps.iter().map(|(i, r, _)| (*i, *r)).collect::<Vec<_>>())
+        };
+        assert_eq!(maps(leaf("BLEND_Masked")), Some(vec![(0, Role::BaseColor), (1, Role::Opacity)]));
+        assert_eq!(maps(leaf("BLEND_Opaque")), None, "a mask it doesn't use: its color map alone is no set");
+    }
+
+    #[test]
     fn each_material_wears_its_set_its_own_way() {
         let tex = |name: &str| Expr::Texture { name: None, path: format!("/Game/Pack/{name}.{name}"), tiling: None };
         let wired_to = |name: &str, blend: &str, texture: &str| {
@@ -1142,6 +1327,14 @@ mod tests {
             // Their wiring isn't known: the set most of whose maps it samples, or none if two tie.
             sampling("M_Bark", &["Fire", "Bark", "Bark_Normal"]),
             sampling("M_Mix", &["Fire", "Sky"]),
+            // It also samples its parent's placeholder, which fits as well as its own.
+            sampling("M_Parent", &["Fire"]),
+            {
+                let mut m = sampling("MI_Sky", &[]);
+                m.json = json!({ "unreal_class": "MaterialInstanceConstant", "parent": "/Game/Pack/M_Parent.M_Parent",
+                                 "textures": { "Own": "/Game/Pack/Sky.Sky" } });
+                m
+            },
             // Its color map darkened where a mask says: painted, not drawn as the color map's set.
             {
                 let dark = Expr::Vector { name: "Dark".into(), value: [0.1, 0.1, 0.1, 1.0] };
@@ -1174,7 +1367,7 @@ mod tests {
         found.extend(wired(&materials, &textures, &packages, &found, &worn));
         assert_eq!(found.len(), 3, "a lone color map a model wears");
 
-        let wears = wears(&materials, &textures, &packages, &found);
+        let wears = wears(&materials, &textures, &packages, &Means::new(), &found);
         let of = |name: &str| wears.iter().find(|w| w.material == name);
         let (logs, smoke) = (of("M_Logs").unwrap(), of("M_Smoke").unwrap());
         assert_eq!((logs.set.as_str(), smoke.set.as_str()), ("Fire.material", "Fire.material"));
@@ -1182,6 +1375,7 @@ mod tests {
         assert_eq!(of("M_Sky").unwrap().set, found[2].path);
         assert_eq!(of("M_Bark").unwrap().set, "Bark.material");
         assert!(of("M_Mix").is_none());
+        assert_eq!(of("MI_Sky").unwrap().set, found[2].path, "the one it sets itself");
         assert!(of("M_Stone").is_none(), "left to be painted");
     }
 
@@ -1218,7 +1412,7 @@ mod tests {
         let packages = Packages::new(textures.iter().enumerate().map(|(i, t)| (i, t.package.as_deref().unwrap())));
         let worn = HashSet::from(["M_Body".to_owned(), "MI_Logo".to_owned()]);
         let (mut found, mut worn_sets) = (Vec::new(), Vec::new());
-        painted(&materials, &textures, &packages, &mut found, &worn, &mut worn_sets);
+        painted(&materials, &textures, &packages, &Means::new(), &mut found, &worn, &mut worn_sets);
         let [body, logo] = &found[..] else { panic!("only what models wear: {found:?}") };
 
         let whole = |map| Paint::Texture { map, tiling: Some([1.0; 2]) };
@@ -1240,8 +1434,32 @@ mod tests {
 
         // One that has a set already keeps it.
         let (mut again, mut wears) = (Vec::new(), worn_sets);
-        painted(&materials, &textures, &packages, &mut again, &worn, &mut wears);
+        painted(&materials, &textures, &packages, &Means::new(), &mut again, &worn, &mut wears);
         assert!(again.is_empty() && wears.len() == 2);
+    }
+
+    /// A champagne bottle: dark glass where a mask says, its label elsewhere, and the wine's color glowing through.
+    #[test]
+    fn a_painted_material_lets_light_through() {
+        let tex = |name: &str| Expr::Texture { name: None, path: format!("/Game/Pack/{name}.{name}"), tiling: None };
+        let glass = Expr::Vector { name: "Glass".into(), value: [0.04, 0.03, 0.0, 1.0] };
+        let color =
+            Expr::Lerp(Box::new(glass), Box::new(tex("Label")), Box::new(Expr::Channel(0, Box::new(tex("Mask")))));
+        let wine = Expr::Vector { name: "Wine".into(), value: [0.16, 0.11, 0.0, 1.0] };
+        let json = json!({ "unreal_class": "Material", "BlendMode": "BLEND_Opaque", "ShadingModel": "MSM_Subsurface" });
+        let mut bottle = material("M_Bottle", json);
+        bottle.inputs = Some(
+            [("BaseColor", color), ("SubsurfaceColor", wine), ("Opacity", Expr::Value([0.3; 4]))]
+                .map(|(k, e)| (k.to_owned(), e))
+                .into(),
+        );
+        let textures = ["Label", "Mask"].map(texture);
+        let packages = Packages::new(textures.iter().enumerate().map(|(i, t)| (i, t.package.as_deref().unwrap())));
+        let worn = HashSet::from(["M_Bottle".to_owned()]);
+        let (mut found, mut wears) = (Vec::new(), Vec::new());
+        painted(&[bottle], &textures, &packages, &Means::new(), &mut found, &worn, &mut wears);
+        let look = &wears[0].look;
+        assert_eq!((look.subsurface, look.subsurface_opacity), (Some([0.16, 0.11, 0.0]), Some(0.3)));
     }
 
     #[test]

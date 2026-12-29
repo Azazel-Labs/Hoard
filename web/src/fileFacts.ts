@@ -2,6 +2,7 @@
 import { type Asset } from './api'
 import { formatDuration } from './format'
 import { formatNumber, t } from './i18n'
+import { importOptionsText } from './importOptions'
 import { findKey, keyName } from './keys'
 import { resolutions, sizeLabel } from './materials'
 
@@ -120,6 +121,9 @@ export function fileFacts(asset: Asset): [string, string, string?][] {
   for (const k of ['meshes', 'materials', 'animations', 'skins']) {
     if (num(k)) rows.push([COUNT_LABEL[k](), String(m[k])])
   }
+  // What its author set in the file beside it (Kiwicat's `crate.glb.import`), by Kiwicat's own names.
+  const options = importOptionsText(asset)
+  if (options) rows.push([t('asset-meta-import-options'), options])
   if (typeof m.ue_class === 'string') {
     const cls = m.ue_class as string
     rows.push([t('asset-meta-unreal-asset'), typeof m.ue_engine === 'string' ? t('asset-meta-unreal-saved-with', { class: cls, engine: m.ue_engine }) : cls])

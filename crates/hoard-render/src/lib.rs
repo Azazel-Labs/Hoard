@@ -149,7 +149,8 @@ struct Draw {
     sampling: [Sampling; 3],
     /// What the server adds to a material it dresses a model in.
     finish: Finish,
-    /// The glow map, as an image index, read where the color texture is. Only with a [`Finish`] of its own.
+    /// The glow map, as an image index, read where the color texture is (or where it says
+    /// itself, with none). Only on a material the server dressed, or one that's black but for its glow.
     glow_map: Option<usize>,
     /// The size of the squares of the checker a surface whose material nobody knows is drawn in, as Unreal draws a
     /// slot with no material: 0 for none (see [`UNKNOWN`] and [`stand_in`]).

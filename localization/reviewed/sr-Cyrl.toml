@@ -1,8 +1,8 @@
 version = 2
 
 [readme]
-source = "a45f04f33cd1c2aa2db2c7dee90eb4bea912c9879aa870c747efbb2004708b2d"
-translation = "917e96fcf8d65a083a73801f0b517b880801ba1341bf49810916a4e2a88ed37c"
+source = "93aabeec7105ee813b78a3e5c61c84c7d13525c8c50dd50e7aa7ce951f46c3c0"
+translation = "f384e29545acac1b50d43d5b867a76901bf7662d28dbc9f46c311cc1e4b36088"
 
 [messages.about-blender]
 source = "Converts 3D models and makes their thumbnails."
@@ -137,12 +137,16 @@ source = "Claude and other AI apps"
 translation = "Claude и друге ВИ апликације"
 
 [messages.account-ai-apps-hint]
-source = "Connect Claude (or any MCP app) and it can search and fetch assets for you, and describe and tag what Hoard hasn’t yet. It signs in to Hoard the first time; you allow it here in the browser."
-translation = "Повежите Claude (или било коју MCP апликацију) и он може да претражује и доноси ресурсе за вас, као и да описује и означава оно што Hoard још није. Први пут се пријављује у Hoard; ви то дозвољавате овде у прегледачу."
+source = "Add this address to Claude or any MCP app. The first time, you allow it here in the browser; then it can search, fetch, describe and tag assets as you."
+translation = "Додајте ову адресу у Claude или било коју MCP апликацију. Први пут то дозвољавате овде у прегледачу; после тога може у ваше име да претражује, доноси, описује и означава ресурсе."
 
 [messages.account-app-signin]
 source = "The Hoard app signs you in by itself, so there’s no password. Make an access token below for the engine plugins and the hoard command."
 translation = "Апликација Hoard вас сама пријављује, па лозинке нема. Испод направите приступни токен за прикључке погона и наредбу hoard."
+
+[messages.account-bearer]
+source = "MCP clients and other programs send it in a header:"
+translation = "MCP клијенти и други програми га шаљу у заглављу:"
 
 [messages.account-change-password]
 source = "Change password"
@@ -171,6 +175,10 @@ translation = '{ " " }да бисте се пријавили.{ " " }'
 [messages.account-claude-code-4]
 source = '{ " " }describes a pack.'
 translation = '{ " " }описује пакет.'
+
+[messages.account-claude-setup]
+source = "How to add it to Claude"
+translation = "Како да је додате у Claude"
 
 [messages.account-cli-1]
 source = 'For the CLI:{ " " }'
@@ -252,6 +260,14 @@ translation = "Могу да претражују, прегледају и пр�
 source = "How they sign in"
 translation = "Како се пријављује"
 
+[messages.account-lasting]
+source = "Long-lived token"
+translation = "Дуготрајни токен"
+
+[messages.account-lasting-intro]
+source = "For the command line, scripts and the Unreal worker. Shown once, then it works until you revoke it."
+translation = "За командну линију, скрипте и Unreal радника. Приказује се једном и ради док га не опозовете."
+
 [messages.account-live]
 source = "Using Hoard now"
 translation = "Сада користе Hoard"
@@ -263,10 +279,6 @@ translation = "Апликације које су у последњих 10 ми�
 [messages.account-live-last]
 source = "last: { $what } · { $when } · requests: { $calls }"
 translation = "последње: { $what } · { $when } · захтеви: { $calls }"
-
-[messages.account-live-none]
-source = "Nothing has asked Hoard for anything in the last 10 minutes."
-translation = "У последњих 10 минута ништа није ништа тражило од Hoard-а."
 
 [messages.account-load-failed]
 source = "Couldn't load accounts: { $error }"
@@ -496,17 +508,9 @@ translation = "Приступни токени"
 source = "You see everyone’s tokens and connected apps; others see their own."
 translation = "Видите токене и повезане апликације свих корисника; остали виде само своје."
 
-[messages.account-tokens-hint-1]
-source = 'For the{ " " }'
-translation = 'За{ " " }'
-
-[messages.account-tokens-hint-2]
-source = '{ " " }command line tool, scripts, MCP clients and the Unreal worker: they send it as{ " " }'
-translation = '{ " " }(алат командне линије), скрипте, MCP клијенте и Unreal радника: шаљу га као{ " " }'
-
-[messages.account-tokens-hint-3]
-source = ". A token can do what you choose, up to what you can, but never manage accounts or tokens. One that only looks is enough to search and download, and to sync a project."
-translation = ". Токен може да ради оно што изаберете, до онога што ви можете, али никад не може да управља налозима ни токенима. Токен који само гледа довољан је за претрагу, преузимање и синхронизацију пројекта."
+[messages.account-tokens-intro]
+source = "For what can’t sign in through the browser: scripts, the command line, MCP clients and the Unreal worker. Each can do what you choose, up to what you can, but never manage accounts or tokens."
+translation = "За оно што не може да се пријави кроз прегледач: скрипте, командну линију, MCP клијенте и Unreal радника. Сваки може оно што изаберете, до онога што ви можете, али никад не управља налозима ни токенима."
 
 [messages.account-what-can-do]
 source = "What { $name } can do"
@@ -2801,6 +2805,10 @@ translation = "Жанр"
 source = "HDR (preview is tone-mapped)"
 translation = "HDR (преглед је тонски мапиран)"
 
+[messages.asset-meta-import-options]
+source = "Import options"
+translation = "Опције увоза"
+
 [messages.asset-meta-key]
 source = "Key"
 translation = "Тоналитет"
@@ -3231,6 +3239,10 @@ translation = "повезана датотека"
 [messages.asset-rel-material]
 source = "material file"
 translation = "датотека материјала"
+
+[messages.asset-rel-options]
+source = "import options"
+translation = "опције увоза"
 
 [messages.asset-rel-sample]
 source = "sample"
@@ -4975,6 +4987,10 @@ translation = "преузимање модела { $model } није успел�
 [messages.error-model-server-refused]
 source = "the model server: { $reason }"
 translation = "сервер модела: { $reason }"
+
+[messages.error-motion-2d-only]
+source = "only 2D animations take a moving thumbnail recorded by a browser"
+translation = "покретну сличицу коју снима прегледач могу да имају само 2D анимације"
 
 [messages.error-motion-fps]
 source = "moving thumbnails play at 12, 24 or 30 frames a second"
@@ -8686,8 +8702,8 @@ translation = """
     }"""
 
 [messages.news-cache-limit-body]
-source = "Hoard's cache, Unreal Editor included, stays under a limit you set in Performance: 100 GB to start with. At the limit, or when the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Unreal conversions also have their own limit there, one at a time to start with."
-translation = "Кеш програма Hoard, укључујући Unreal Editor, остаје испод границе коју подешавате у одељку Перформансе: за почетак 100 GB. На граници, или када понестане диска или меморије, Hoard престаје да започиње нови посао и све држи у реду, уместо да пакет за пакетом не успева. Unreal конверзије ту имају и сопствену границу, за почетак једну по једну."
+source = "Hoard's cache, Unreal Editor included, stays under a limit you set in Performance: 200 GB to start with. At the limit, or when the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Unreal conversions also have their own limit there, one at a time to start with."
+translation = "Кеш програма Hoard, укључујући Unreal Editor, остаје испод границе коју подешавате у одељку Перформансе: за почетак 200 GB. На граници, или када понестане диска или меморије, Hoard престаје да започиње нови посао и све држи у реду, уместо да пакет за пакетом не успева. Unreal конверзије ту имају и сопствену границу, за почетак једну по једну."
 
 [messages.news-cache-limit-title]
 source = "A limit on Hoard's cache"
@@ -8765,6 +8781,14 @@ translation = "Ставите датотеку .hoardignore у фасциклу 
 source = "Leave files out of a pack"
 translation = "Изоставите датотеке из пакета"
 
+[messages.news-kiwicat-options-body]
+source = "The import options file beside a Kiwicat model (crate.glb.import) now goes with it in downloads and bundles. Its details list the options, and its size is shown at the scale they set. Watched folders pick them up on their next scan; uploaded packs need importing again."
+translation = "Датотека са опцијама увоза поред Kiwicat модела (crate.glb.import) сада иде уз њега у преузимањима и пакетима. Детаљи модела наводе опције, а његова величина се приказује у размери коју оне задају. Праћене фасцикле их преузимају при следећем скенирању; отпремљене пакете треба поново увести."
+
+[messages.news-kiwicat-options-title]
+source = "Kiwicat models keep their import options"
+translation = "Kiwicat модели задржавају своје опције увоза"
+
 [messages.news-look-again]
 source = "Look again"
 translation = "Погледај поново"
@@ -8833,6 +8857,14 @@ translation = "Модели Collada, X3D, VRML, OFF и VRM, BVH анимациј
 [messages.news-models-read-title]
 source = "More 3D formats, no Blender needed"
 translation = "Више 3D формата, без Blender-а"
+
+[messages.news-motion-2d-body]
+source = "With moving thumbnails on, Spine and DragonBones skeletons, Lottie animations, Aseprite files and sprite sheets play a short loop while you point at their tiles, as 3D animations do. Your browser records each one’s loop when you open it, or a whole pack’s with Make thumbnails in this browser."
+translation = "Када су покретне сличице укључене, Spine и DragonBones костури, Lottie анимације, Aseprite датотеке и листови спрајтова пуштају кратку петљу док показујете на њихову плочицу, као и 3D анимације. Прегледач снима петљу сваке када је отворите, или целог пакета помоћу „Направи сличице у овом прегледачу“."
+
+[messages.news-motion-2d-title]
+source = "2D animations move on their tiles"
+translation = "2D анимације се крећу на својим плочицама"
 
 [messages.news-motion-fps-body]
 source = "Animation thumbnails can now be made at 12, 24 or 30 frames a second."
@@ -8917,24 +8949,24 @@ source = """
 { quicky-intro }
 
 # reference quicky-intro
-Share a single-use link. A token is created only when claimed and is removed after inactivity."""
+A single-use link to hand to an assistant or a teammate. Whoever claims it gets their own token, which goes away once it’s left unused."""
 translation = """
 { quicky-intro }
 
 # reference quicky-intro
-Поделите једнократну везу. Токен се прави тек при преузимању и уклања после неактивности."""
+Једнократна веза коју дајете асистенту или колеги. Ко је преузме, добија свој токен, који нестаје када се не користи."""
 
 [messages.news-quicky-access-title]
 source = """
 { quicky-title }
 
 # reference quicky-title
-Quicky"""
+Quick link"""
 translation = """
 { quicky-title }
 
 # reference quicky-title
-Quicky"""
+Брза веза"""
 
 [messages.news-quiet-tags-body]
 source = "The sidebar leaves out a tag every result already has, like sfx while you look at sounds; one you picked stays. Above the grid, clips stacked on their file’s tile are counted apart from supporting files."
@@ -9092,6 +9124,14 @@ translation = "Слот модела чији материјал Hoard није 
 [messages.news-unknown-materials-title]
 source = "Find models missing their materials"
 translation = "Пронађите моделе којима недостају материјали"
+
+[messages.news-unreal-cache-body]
+source = "Unreal packs often carry Unreal Editor’s cache of prepared data (.ddp files), gigabytes that Unreal makes again from the pack. Hoard now leaves them out of new packs. To keep them, turn on Keep Unreal’s cache files in Adding packs."
+translation = "Unreal пакети често носе кеш припремљених података из Unreal Editor-а (.ddp датотеке), гигабајте које Unreal поново прави из пакета. Hoard их сада изоставља из нових пакета. Да бисте их задржали, укључите „Задржи Unreal-ове датотеке кеша“ у одељку Додавање пакета."
+
+[messages.news-unreal-cache-title]
+source = "Unreal’s cache files are left out"
+translation = "Unreal-ове датотеке кеша се изостављају"
 
 [messages.news-unreal-materials-body]
 source = "Models exported from Unreal packages show their materials, in thumbnails and in the 3D viewer. Each part wears its own, with leaves cut out and smoke see-through. Models already in your library are redrawn by themselves."
@@ -10639,16 +10679,16 @@ source = "Days without use"
 translation = "Дани без употребе"
 
 [messages.quicky-expires]
-source = "Claim before { $at }"
-translation = "Преузми пре { $at }"
+source = "Waiting to be claimed, until { $at }"
+translation = "Чека преузимање, до { $at }"
 
 [messages.quicky-idle-note]
 source = "Removed after { $days } days without use."
 translation = "Уклања се после { $days } дана без употребе."
 
 [messages.quicky-intro]
-source = "Share a single-use link. A token is created only when claimed and is removed after inactivity."
-translation = "Поделите једнократну везу. Токен се прави тек при преузимању и уклања после неактивности."
+source = "A single-use link to hand to an assistant or a teammate. Whoever claims it gets their own token, which goes away once it’s left unused."
+translation = "Једнократна веза коју дајете асистенту или колеги. Ко је преузме, добија свој токен, који нестаје када се не користи."
 
 [messages.quicky-invalid]
 source = "This link has expired, was revoked, or has already been claimed."
@@ -10659,20 +10699,32 @@ source = "Use 1–1440 minutes to claim and 1–365 days of inactivity."
 translation = "Користите 1–1440 минута за преузимање и 1–365 дана неактивности."
 
 [messages.quicky-link]
-source = "Quicky"
-translation = "Quicky"
+source = "The quick link"
+translation = "Направљена брза веза"
+
+[messages.quicky-made]
+source = "{ $name }: send this link to whoever should have access. It works once, until { $at }."
+translation = "{ $name }: пошаљите ову везу ономе ко треба да има приступ. Ради једном, до { $at }."
 
 [messages.quicky-make]
-source = "Make quicky link"
-translation = "Направи quicky везу"
+source = "Make a quick link"
+translation = "Направи брзу везу"
 
 [messages.quicky-minutes]
 source = "Minutes to claim"
 translation = "Минути за преузимање"
 
+[messages.quicky-options]
+source = "Options"
+translation = "Опције"
+
+[messages.quicky-summary]
+source = "{ $role } · claim within { $minutes } · removed after { $days } without use"
+translation = "{ $role } · преузети у року од { $minutes } · уклања се после { $days } без коришћења"
+
 [messages.quicky-title]
-source = "Quicky"
-translation = "Quicky"
+source = "Quick link"
+translation = "Брза веза"
 
 [messages.report-close]
 source = "Close"
@@ -11970,6 +12022,10 @@ translation = "На GPU-у: { $renderer }"
 [messages.settings-gpu-software]
 source = "No GPU found, so in software ({ $renderer })"
 translation = "GPU није пронађен, па софтверски ({ $renderer })"
+
+[messages.settings-keep-unreal-cache]
+source = "Keep Unreal’s cache files (.ddp)"
+translation = "Задржи Unreal-ове датотеке кеша (.ddp)"
 
 [messages.settings-limits]
 source = "Work and limits"

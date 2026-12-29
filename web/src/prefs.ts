@@ -25,6 +25,8 @@ export interface Prefs {
   language: string
   /** Browse a pack folder by folder, as it was on disk, rather than everything in it at once. */
   packFolders: boolean
+  /** The packs page's collections folded down to their heading. */
+  collectionsFolded: boolean
   /** The import queue folded down to a small pill in the corner. */
   uploadsCollapsed: boolean
   /** The dragon hoard (Settings → General) seen through an arcade screen. */
@@ -52,7 +54,7 @@ export interface Prefs {
 }
 
 const KEY = 'hoard.prefs'
-const DEFAULTS: Prefs = { tile: 156, showSupporting: false, collapsed: ['license', 'format', 'blender'], expanded: [], theme: 'system', lightTheme: 'slate', darkTheme: 'graphite', detailWidth: null, detailPage: false, language: 'auto', packFolders: false, uploadsCollapsed: false, hoardArcade: true, tagSort: 'count', textSize: 'normal', density: 'comfortable', tilesAlwaysMove: false, modelFronts: false, downloadAs: false, downloadFolded: false, hidden: ['header-theme', 'header-palette'], topBar: 2, experiments: [] }
+const DEFAULTS: Prefs = { tile: 156, showSupporting: false, collapsed: ['license', 'format', 'blender'], expanded: [], theme: 'system', lightTheme: 'slate', darkTheme: 'graphite', detailWidth: null, detailPage: false, language: 'auto', packFolders: false, collectionsFolded: false, uploadsCollapsed: false, hoardArcade: true, tagSort: 'count', textSize: 'normal', density: 'comfortable', tilesAlwaysMove: false, modelFronts: false, downloadAs: false, downloadFolded: false, hidden: ['header-theme', 'header-palette'], topBar: 2, experiments: [] }
 
 /** The top bar's second layout left out the light and dark switch and the command palette button (both still in
  *  Settings → Appearance), so preferences kept from before it leave them out once too. */

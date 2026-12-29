@@ -140,6 +140,10 @@ func place(entries: Array, taken: Dictionary) -> Dictionary:
 	for e in entries:
 		if not e.get("bundle") and in_bundles.has(e.id):
 			continue
+		# Godot keeps its own `.import` beside each file it imports, and would take a model's Kiwicat import options
+		# (`crate.glb.import`, JSON) for one: they stay out of a Godot project.
+		if String(e.path).to_lower().ends_with(".import"):
+			continue
 		var rel: String
 		if e.get("bundle") and e.get("bundle_path") and roots.has(e.bundle):
 			rel = bundle_dest(roots[e.bundle], e.bundle_path)

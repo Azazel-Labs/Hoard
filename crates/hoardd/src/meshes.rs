@@ -30,6 +30,15 @@ pub(crate) fn reads(ext: &str) -> bool {
     READS.contains(&ext)
 }
 
+/// SQL for whether asset `a` can be read as a model: its format is one Hoard reads, or it has been converted to a GLB.
+pub(crate) fn readable_sql() -> String {
+    format!(
+        "(lower(a.ext) IN ('{}')
+          OR EXISTS (SELECT 1 FROM derivatives g WHERE g.asset_id = a.id AND g.kind = 'glb'))",
+        READS.join("', '")
+    )
+}
+
 /// Whether a model in this format becomes a GLB by being read into a mesh. A glTF is packed as it is instead,
 /// keeping what a mesh leaves out (animation, skins, compression).
 pub(crate) fn rebuilt_as_glb(ext: &str) -> bool {
@@ -55,7 +64,57 @@ fn open(path: &Path, ext: &str, assets: &dyn Assets, keep: Keep) -> Result<polys
     if let Some(format) = polysmelt::Format::from_extension(ext) {
         loader = loader.format(format);
     }
+    if matches!(ext, "usd" | "usda" | "usdc" | "usdz") {
+        // Whole, as polysmelt does with the other formats, under a name without brackets.
+        let path = std::path::absolute(path)?;
+        if let Some(name) = path.to_str().filter(|p| p.contains('[')) {
+            let bytes = std::fs::read(&path).with_context(|| format!("reading {name}"))?;
+            return loader
+                .read_with(bytes, &Unbracketed::hide(name), &Unbracketed(assets))
+                .with_context(|| name.to_owned());
+        }
+    }
     Ok(loader.open_with(path, assets)?)
+}
+
+/// The assets of a USD model whose path has brackets in it. USD writes a file inside a package in brackets
+/// (`cat.usdz[cat.usdc]`) and has no way to write a bracket that's only part of a name, so a `.usdz` in a folder like
+/// `Neko Cat [69bcb07a]` is looked for at `Neko Cat `. The model is read from memory under a name with other characters
+/// in their place, and they're put back in every path polysmelt asks for by it.
+struct Unbracketed<'a>(&'a dyn Assets);
+
+impl Unbracketed<'_> {
+    /// What stands for `[` and `]`: private-use characters, which no file is named with.
+    const STAND_INS: [char; 2] = ['\u{f85b}', '\u{f85d}'];
+
+    fn hide(path: &str) -> String {
+        let [open, close] = Self::STAND_INS;
+        path.replace('[', &open.to_string()).replace(']', &close.to_string())
+    }
+
+    fn real(path: &Path) -> PathBuf {
+        let [open, close] = Self::STAND_INS;
+        path.to_string_lossy().replace(open, "[").replace(close, "]").into()
+    }
+}
+
+impl Assets for Unbracketed<'_> {
+    fn find(&self, reference: &str, model_dir: &Path) -> Option<PathBuf> {
+        self.0.find(reference, &Self::real(model_dir))
+    }
+
+    fn read(&self, path: &Path) -> Option<std::borrow::Cow<'_, [u8]>> {
+        // A layer's path comes without the slash it starts with on Unix; a drive's is whole, and stays as it is.
+        self.0.read(&Path::new("/").join(Self::real(path)))
+    }
+
+    fn image(&self, bytes: &[u8], name: &Path) -> Option<Image> {
+        self.0.image(bytes, &Self::real(name))
+    }
+
+    fn color_texture_for(&self, model: &Path) -> Option<PathBuf> {
+        self.0.color_texture_for(&Self::real(model))
+    }
 }
 
 /// A pack laid out in a folder: polysmelt finds the files a model points at, and Hoard decodes the textures.
@@ -320,6 +379,70 @@ pub(crate) fn material_names(path: &Path, ext: &str) -> Result<Vec<String>> {
         let Some(name) = m.get("name").and_then(Value::as_str).map(str::trim).filter(|n| !n.is_empty()) else {
             continue;
         };
+        if !names.iter().any(|n| n == name) {
+            names.push(name.to_owned());
+        }
+    }
+    Ok(names)
+}
+
+/// A pack's textures by name alone, for seeing whether a model's materials have any without reading them. The other files
+/// a model refers to (an OBJ's MTL) are in `folder`.
+struct Textured<'a> {
+    folder: Folder,
+    has: &'a dyn Fn(&str) -> bool,
+}
+
+impl Textured<'_> {
+    /// Stands for every texture the pack has.
+    const FOUND: &'static str = "hoard-texture";
+}
+
+impl Assets for Textured<'_> {
+    fn find(&self, reference: &str, model_dir: &Path) -> Option<PathBuf> {
+        let name = reference.trim().rsplit(['/', '\\']).next().unwrap_or_default();
+        if (self.has)(name) { Some(PathBuf::from(Self::FOUND)) } else { self.folder.find(reference, model_dir) }
+    }
+
+    fn read(&self, path: &Path) -> Option<std::borrow::Cow<'_, [u8]>> {
+        if path == Path::new(Self::FOUND) { Some(Vec::new().into()) } else { self.folder.read(path) }
+    }
+
+    fn image(&self, _: &[u8], _: &Path) -> Option<Image> {
+        // Never decoded, only there.
+        Some(Image { bytes: vec![0; 4].into(), mime: "image/png" })
+    }
+}
+
+/// The names of a model's materials that say nothing of how they look: no color texture, neither in the file nor one the
+/// pack `has` (by file name), and no color but a gray. Each once, in the file's order. A GLB with a texture on any of its
+/// materials has none: what it leaves plain is meant to be.
+pub(crate) fn bare_materials(path: &Path, ext: &str, has: &dyn Fn(&str) -> bool) -> Result<Vec<String>> {
+    let keep = Keep::ALL
+        .with_animations(false)
+        .with_skins(false)
+        .with_morph_targets(false)
+        .with_cameras(false)
+        .with_lights(false)
+        .with_extras(false);
+    let folder = path.parent().unwrap_or(Path::new("."));
+    let doc = open(path, ext, &Textured { folder: Folder::new(folder), has }, keep)?;
+    let materials = doc.json().get("materials").and_then(Value::as_array).map_or(&[][..], Vec::as_slice);
+    let textured = |m: &Value| {
+        m.pointer("/pbrMetallicRoughness/baseColorTexture").is_some()
+            || m.pointer("/extensions/KHR_materials_pbrSpecularGlossiness/diffuseTexture").is_some()
+    };
+    if ext == "glb" && materials.iter().any(textured) {
+        return Ok(Vec::new());
+    }
+    let gray = |m: &Value| {
+        let color = m.pointer("/pbrMetallicRoughness/baseColorFactor").and_then(Value::as_array);
+        let rgb: Vec<f64> = color.into_iter().flatten().take(3).filter_map(Value::as_f64).collect();
+        rgb.iter().all(|c| (c - rgb[0]).abs() < 0.03)
+    };
+    let mut names: Vec<String> = Vec::new();
+    for m in materials.iter().filter(|m| !textured(m) && gray(m)) {
+        let Some(name) = m.get("name").and_then(Value::as_str).filter(|n| !n.trim().is_empty()) else { continue };
         if !names.iter().any(|n| n == name) {
             names.push(name.to_owned());
         }
@@ -1054,6 +1177,47 @@ Connections:  {
         assert_eq!(names, ["Paint", "Steel"], "the mesh's materials keep the names the slots are matched by");
     }
 
+    #[test]
+    fn materials_with_neither_a_texture_nor_a_color_are_bare() {
+        let dir = tempfile::tempdir().unwrap();
+        let obj = dir.path().join("girl.obj");
+        let face = "v 0 0 0\nv 1 0 0\nv 0 1 0\nvt 0 0\nusemtl Hair\nf 1/1 2/1 3/1\nusemtl Red\nf 1/1 2/1 3/1\n\
+                    usemtl Body\nf 1/1 2/1 3/1\nusemtl Lost\nf 1/1 2/1 3/1\n";
+        std::fs::write(&obj, format!("mtllib girl.mtl\n{face}")).unwrap();
+        let mtl = "newmtl Hair\nKd 0.8 0.8 0.8\nnewmtl Red\nKd 1 0 0\nnewmtl Body\nKd 1 1 1\nmap_Kd C:\\art\\skin.psd\n\
+                   newmtl Lost\nKd 1 1 1\nmap_Kd lost.png\n";
+        std::fs::write(dir.path().join("girl.mtl"), mtl).unwrap();
+        // The pack has the skin, in another format, and not the lost one.
+        let has = |name: &str| name.starts_with("skin.");
+        assert_eq!(bare_materials(&obj, "obj", &has).unwrap(), ["Hair", "Lost"]);
+        let glb = dir.path().join("girl.glb");
+        let prim = |material| polysmelt::mesh::Prim {
+            positions: vec![[0.0, 0.0, 0.0], [1.0, 0.0, 0.0], [0.0, 1.0, 0.0]],
+            normals: vec![[0.0, 0.0, 1.0]; 3],
+            uvs: vec![[0.0, 0.0]; 3],
+            indices: vec![0, 1, 2],
+            material,
+            ..polysmelt::mesh::Prim::default()
+        };
+        let mut mesh = Mesh {
+            prims: vec![prim(0), prim(1)],
+            materials: vec![
+                Material::plain("table", [0.8, 0.8, 0.8, 1.0]),
+                Material::plain("rug", [0.9, 0.2, 0.1, 1.0]),
+            ],
+            images: Vec::new(),
+            skeleton: Vec::new(),
+        };
+        std::fs::write(&glb, mesh.to_glb().unwrap()).unwrap();
+        assert_eq!(bare_materials(&glb, "glb", &has).unwrap(), ["table"]);
+        let mut png = std::io::Cursor::new(Vec::new());
+        image::RgbaImage::new(1, 1).write_to(&mut png, image::ImageFormat::Png).unwrap();
+        mesh.images.push(Image { bytes: png.into_inner().into(), mime: "image/png" });
+        mesh.materials[1].color_image = Some(0);
+        std::fs::write(&glb, mesh.to_glb().unwrap()).unwrap();
+        assert_eq!(bare_materials(&glb, "glb", &has).unwrap(), [""; 0], "one is textured, so the other is plain");
+    }
+
     /// A SketchUp model is read like the formats polysmelt reads: facts, a mesh with its texture, the viewer's GLB
     /// and the download's.
     #[test]
@@ -1071,6 +1235,83 @@ Connections:  {
         let (glb, _) = glb(&skp, "skp", dir.path()).unwrap();
         let (json, _) = crate::formats::read_glb(&glb).unwrap();
         assert_eq!(json["images"].as_array().map(Vec::len), Some(1));
+    }
+
+    /// A Fab download's folder ends in its listing's id in brackets, which is how USD writes a file inside a `.usdz`:
+    /// the package was looked for at what comes before the first bracket.
+    #[test]
+    fn a_usd_model_in_a_folder_with_brackets_is_read() {
+        use std::io::Write as _;
+        const QUAD: &str = r#"#usda 1.0
+(
+    defaultPrim = "Quad"
+)
+def Mesh "Quad" (prepend apiSchemas = ["MaterialBindingAPI"])
+{
+    point3f[] points = [(0, 0, 0), (1, 0, 0), (1, 1, 0), (0, 1, 0)]
+    int[] faceVertexCounts = [4]
+    int[] faceVertexIndices = [0, 1, 2, 3]
+    uniform token subdivisionScheme = "none"
+    texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1)] (interpolation = "faceVarying")
+    rel material:binding = </Quad/Red>
+    def Material "Red"
+    {
+        token outputs:surface.connect = </Quad/Red/Surface.outputs:surface>
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor.connect = </Quad/Red/Map.outputs:rgb>
+            token outputs:surface
+        }
+        def Shader "Map"
+        {
+            uniform token info:id = "UsdUVTexture"
+            asset inputs:file = @Textures/red.png@
+            float3 outputs:rgb
+        }
+    }
+}
+"#;
+        // Stands on the layer beside it, and one up a folder.
+        const SCENE: &str = "#usda 1.0\n(\n    subLayers = [@./quad.usda@]\n)\n";
+        const OUTER: &str = "#usda 1.0\n(\n    subLayers = [@../layers [v2]/quad.usda@]\n)\n";
+        let mut png = std::io::Cursor::new(Vec::new());
+        image::RgbaImage::from_pixel(2, 2, image::Rgba([200, 20, 20, 255]))
+            .write_to(&mut png, image::ImageFormat::Png)
+            .unwrap();
+        let png = png.into_inner();
+        let mut package = zip::ZipWriter::new(std::io::Cursor::new(Vec::new()));
+        let stored = zip::write::SimpleFileOptions::default().compression_method(zip::CompressionMethod::Stored);
+        for (name, bytes) in [("quad.usda", QUAD.as_bytes()), ("Textures/red.png", &png)] {
+            package.start_file(name, stored).unwrap();
+            package.write_all(bytes).unwrap();
+        }
+        let package = package.finish().unwrap().into_inner();
+
+        let root = tempfile::tempdir().unwrap();
+        for folder in ["plain", "Neko Cat [69bcb07a]", "a [b] c [d]"] {
+            let layers = root.path().join(folder).join("layers [v2]");
+            let shots = root.path().join(folder).join("shots");
+            std::fs::create_dir_all(layers.join("Textures")).unwrap();
+            std::fs::create_dir_all(&shots).unwrap();
+            std::fs::write(layers.join("quad.usda"), QUAD).unwrap();
+            std::fs::write(layers.join("scene.usda"), SCENE).unwrap();
+            std::fs::write(layers.join("Textures/red.png"), &png).unwrap();
+            std::fs::write(shots.join("outer.usda"), OUTER).unwrap();
+            std::fs::write(layers.join("cat [1].usdz"), &package).unwrap();
+            for (file, ext) in [
+                (layers.join("quad.usda"), "usda"),
+                (layers.join("scene.usda"), "usda"),
+                (layers.join("cat [1].usdz"), "usdz"),
+                (shots.join("outer.usda"), "usda"),
+            ] {
+                let (mesh, facts) =
+                    load(&file, ext, root.path()).unwrap_or_else(|e| panic!("{}: {e:#}", file.display()));
+                let mesh = mesh.unwrap_or_else(|| panic!("{}: no mesh", file.display()));
+                assert_eq!(facts["triangles"], 2, "{}", file.display());
+                assert_eq!(mesh.images.len(), 1, "{}: its texture", file.display());
+            }
+        }
     }
 
     #[test]

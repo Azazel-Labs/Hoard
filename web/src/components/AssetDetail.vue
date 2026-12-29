@@ -37,6 +37,7 @@ import { isSkeletonAsset, isLottieAsset, isModelAsset, isRiveAsset, isTextAsset,
 import { isMaterialAsset } from '../materials'
 import { assetBytes, isSongAsset } from '../songs'
 import { withThumb } from '../browserThumbs'
+import { withMotion } from '../motion2d'
 import { animsOf, needsOf } from '../assetLinks'
 import { broaderTags } from '../tagTree'
 import { fileFacts } from '../fileFacts'
@@ -644,9 +645,9 @@ onBeforeUnmount(() => unswipe())
       @expand="inspecting = 'material'"
     />
     <SheetView v-else-if="isSheet" :asset="asset" :pixelated="pixelated" />
-    <SpritePlayer v-else-if="spritePlayable && animate" :asset="asset" :pixelated="pixelated" />
-    <LottieViewer v-else-if="isLottieAsset(asset)" :asset="asset" @thumb="(r) => emit('updated', withThumb(asset, r))" />
-    <SkeletonViewer v-else-if="isSkeletonAsset(asset)" :asset="asset" @thumb="(r) => emit('updated', withThumb(asset, r))" />
+    <SpritePlayer v-else-if="spritePlayable && animate" :asset="asset" :pixelated="pixelated" @motion="(r) => emit('updated', withMotion(asset, r))" />
+    <LottieViewer v-else-if="isLottieAsset(asset)" :asset="asset" @thumb="(r) => emit('updated', withThumb(asset, r))" @motion="(r) => emit('updated', withMotion(asset, r))" />
+    <SkeletonViewer v-else-if="isSkeletonAsset(asset)" :asset="asset" @thumb="(r) => emit('updated', withThumb(asset, r))" @motion="(r) => emit('updated', withMotion(asset, r))" />
     <RiveViewer v-else-if="isRiveAsset(asset)" :asset="asset" @thumb="(r) => emit('updated', withThumb(asset, r))" />
     <button
       v-else-if="isImage"

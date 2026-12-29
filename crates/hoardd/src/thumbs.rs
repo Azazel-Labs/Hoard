@@ -23,7 +23,7 @@ use std::sync::{LazyLock, Mutex, PoisonError};
 
 use anyhow::Result;
 use futures_util::{StreamExt as _, stream};
-use rusqlite::{Connection, params};
+use rusqlite::{Connection, OptionalExtension, params};
 use serde_json::json;
 
 use crate::{AppState, db};
@@ -62,6 +62,19 @@ pub(crate) fn is_own_thumb(ext: &str, (w, h): (u32, u32), bytes: u64, thumb: usi
 
 /// Tell the database how thumbnails are made now, so it marks those written with it.
 pub(crate) fn mark_now(c: &Connection, px: u32, q: u8) -> rusqlite::Result<()> {
+    // Nearly always as it was: then nothing waits its turn to write it again.
+    let drawing: Vec<(String, i64)> = c
+        .prepare("SELECT kind, rev FROM thumb_drawing ORDER BY kind")?
+        .query_map([], |r| Ok((r.get(0)?, r.get(1)?)))?
+        .collect::<rusqlite::Result<_>>()?;
+    let mut now: Vec<(String, i64)> =
+        DRAWN.iter().copied().chain([("*", FIRST)]).map(|(k, rev)| (k.to_owned(), rev)).collect();
+    now.sort();
+    let made: Option<(u32, u8)> =
+        c.query_row("SELECT px, q FROM thumb_now", [], |r| Ok((r.get(0)?, r.get(1)?))).optional()?;
+    if drawing == now && made == Some((px, q)) {
+        return Ok(());
+    }
     let tx = db::transaction(c, "thumbs::mark_now")?;
     tx.execute("UPDATE thumb_now SET px = ?1, q = ?2", params![px, q])?;
     tx.execute("DELETE FROM thumb_drawing", [])?;
@@ -69,6 +82,20 @@ pub(crate) fn mark_now(c: &Connection, px: u32, q: u8) -> rusqlite::Result<()> {
         tx.execute("INSERT INTO thumb_drawing (kind, rev) VALUES (?1, ?2)", params![kind, rev])?;
     }
     tx.commit()
+}
+
+/// Mark an asset's thumbnail as made the way thumbnails are made now, for a file with nothing to draw a better one
+/// from: an Unreal pose, exported as bones alone, keeps the picture Unreal made of it. Left marked as it was made, it
+/// would be read again for a new one each time the server starts.
+pub(crate) fn keep(c: &Connection, id: &str) -> rusqlite::Result<()> {
+    c.prepare_cached(
+        "UPDATE assets SET thumb_drawn = MAX(thumb_drawn, COALESCE((SELECT rev FROM thumb_drawing WHERE kind = assets.kind),
+                                                                   (SELECT rev FROM thumb_drawing WHERE kind = '*'), 1)),
+                thumb_px = (SELECT px FROM thumb_now), thumb_q = (SELECT q FROM thumb_now)
+          WHERE id = ?1 AND thumb_hash IS NOT NULL AND thumb_source IS NULL",
+    )?
+    .execute([id])?;
+    Ok(())
 }
 
 /// Make again, in the background, the thumbnails made otherwise than they're made now. Asked for again while it
@@ -214,6 +241,10 @@ async fn fill(state: &AppState) -> Result<()> {
 /// Forget the AVIF copies of thumbnails made for browsers before thumbnails were WebP, returning their blobs (hash,
 /// size) to delete where nothing else uses them.
 fn take_avif(c: &Connection) -> rusqlite::Result<Vec<(String, i64)>> {
+    // Long gone, nearly always: then no write.
+    if !c.query_row("SELECT EXISTS (SELECT 1 FROM derivatives WHERE kind LIKE 'as:thumb.avif:%')", [], |r| r.get(0))? {
+        return Ok(Vec::new());
+    }
     let tx = db::transaction(c, "thumbs::take_avif")?;
     let blobs = tx
         .prepare(
@@ -232,6 +263,8 @@ fn take_avif(c: &Connection) -> rusqlite::Result<Vec<(String, i64)>> {
 fn stale(c: &Connection, px: u32, q: u8) -> rusqlite::Result<Vec<Stale>> {
     let current = "COALESCE((SELECT rev FROM thumb_drawing WHERE kind = a.kind),
                             (SELECT rev FROM thumb_drawing WHERE kind = '*'), 1)";
+    // Which are, from the index of how each was made (`assets_thumb_state`): SQLite went through every asset's row.
+    let current_s = current.replace("a.kind", "s.kind");
     let sql = format!(
         "SELECT a.id, a.pack_id, a.ext, a.thumb_hash, COALESCE(tb.size, 0), a.blob_hash, COALESCE(ob.size, 0),
                 a.thumb_drawn, {current}, a.thumb_px, a.thumb_q,
@@ -243,8 +276,10 @@ fn stale(c: &Connection, px: u32, q: u8) -> rusqlite::Result<Vec<Stale>> {
                 a.kind IN ('document', 'data', 'shader', 'other') AND a.ext <> 'pdf'
            FROM assets a JOIN packs p ON p.id = a.pack_id
            LEFT JOIN blobs tb ON tb.hash = a.thumb_hash LEFT JOIN blobs ob ON ob.hash = a.blob_hash
-          WHERE a.thumb_hash IS NOT NULL AND a.thumb_source IS NULL AND a.archived_at IS NULL
-            AND (a.thumb_drawn < {current} OR a.thumb_px IS NOT ?1 OR a.thumb_q IS NOT ?2)
+          WHERE a.rowid IN (
+                  SELECT s.rowid FROM assets s INDEXED BY assets_thumb_state
+                   WHERE s.thumb_hash IS NOT NULL AND s.thumb_source IS NULL AND s.archived_at IS NULL
+                     AND (s.thumb_drawn < {current_s} OR s.thumb_px IS NOT ?1 OR s.thumb_q IS NOT ?2))
           ORDER BY a.pack_id, a.path",
         crate::materials::IS_MATERIAL,
         crate::takes::IS_TAKE,
@@ -288,8 +323,8 @@ async fn redraw(state: &AppState, draw: Vec<Stale>) -> Result<()> {
     let queued = db::call(&state.pool, move |c| {
         let mut queued = 0;
         for (pack, ids) in &by_pack {
-            if !db::job_pending(c, crate::jobs::RETAG, Some(pack), None)? {
-                db::enqueue(c, crate::jobs::RETAG, Some(pack), &json!({ "assets": ids, "then_llm": false }))?;
+            let what = json!({ "assets": ids, "then_llm": false });
+            if db::enqueue_unless_pending(c, crate::jobs::RETAG, Some(pack), &what)? {
                 queued += 1;
             }
         }
@@ -489,6 +524,30 @@ mod tests {
         assert!(sharper.drawable && sharper.still && !sharper.text);
         assert_eq!(sharper.dims, Some((32, 32)));
         assert_eq!(sharper.redo(256, 75), Redo::Draw, "the stored one hasn't the detail for a higher quality");
+    }
+
+    #[test]
+    fn a_thumbnail_nothing_better_can_be_drawn_for_is_kept_for_good() {
+        let (_dir, pool) = db();
+        let c = pool.get().unwrap();
+        mark_now(&c, 512, 88).unwrap();
+        add(&c, "pose", "fbx", "model", Some("t1"));
+        add(&c, "bare", "fbx", "model", None);
+        add(&c, "seen", "fbx", "model", Some("t2"));
+        c.execute_batch(
+            "UPDATE assets SET thumb_drawn = 1, thumb_px = 256, thumb_q = 75;
+             UPDATE assets SET thumb_drawn = 0, thumb_px = NULL, thumb_q = NULL WHERE id = 'bare';
+             UPDATE assets SET thumb_source = 'browser' WHERE id = 'seen';",
+        )
+        .unwrap();
+        assert_eq!(stale(&c, 512, 88).unwrap().len(), 1, "the pose, drawn the old way");
+        for id in ["pose", "bare", "seen"] {
+            keep(&c, id).unwrap();
+        }
+        assert!(stale(&c, 512, 88).unwrap().is_empty(), "not looked for again when the server next starts");
+        assert_eq!(mark(&c, "pose"), (drawn("model"), Some(512), Some(88)));
+        assert_eq!(mark(&c, "bare"), (0, None, None), "no thumbnail, nothing to mark");
+        assert_eq!(mark(&c, "seen"), (1, Some(256), Some(75)), "a browser's stays as it is");
     }
 
     fn stale_one() -> Stale {

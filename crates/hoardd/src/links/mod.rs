@@ -137,24 +137,42 @@ fn stem(p: &str) -> &str {
 
 /// Whether a texture may be the one a model that names none wears: it's named after the model (`Barrel.fbx`,
 /// `Barrel_Albedo.png`) and sits in the model's own part of the pack, its folder's parent or below, so a "stairs"
-/// sprite in a 2D kit elsewhere in a bundle isn't painted on a 3D kit's stairs. Either name may start with a short
-/// prefix the other doesn't (`SM_Barrel.fbx`, `T_Barrel_D.png`; `jungle_girl.fbx`, `cw_jungle_girl.tga`).
+/// sprite in a 2D kit elsewhere in a bundle isn't painted on a 3D kit's stairs.
+#[cfg(test)]
 fn guessable(model: &str, texture: &str) -> bool {
+    guess_rank(model, texture).is_some()
+}
+
+/// How well a texture is named after a model that names none ([`guessable`]): 0 by its own name, 1 once a short prefix
+/// is taken off one name (`jungle_girl.fbx`, `cw_jungle_girl.tga`), or off both where the texture's says it's a
+/// texture (`SM_Barrel.fbx`, `T_Barrel_D.png`). Two that only share what follows their prefixes aren't one another's
+/// (`Orc_Sword.fbx`, `Elf_Sword.png`), and a texture named after the model as it is goes before one named so only
+/// without a prefix (`rock.png` before `big_rock.png`). None when it isn't a guess at all.
+fn guess_rank(model: &str, texture: &str) -> Option<u8> {
     let (ms, ts) = (stem(model).to_lowercase(), stem(texture).to_lowercase());
     let same =
         |m: &str, t: &str| t == m || t.strip_prefix(m).is_some_and(|rest| rest.starts_with(['_', '-', ' ', '.']));
-    let bare = |s: &str| -> String {
+    // The name without a short prefix, and the prefix.
+    let bare = |s: &str| -> (String, Option<String>) {
         s.split_once('_')
             .filter(|(p, rest)| {
                 (1..=3).contains(&p.len()) && p.bytes().all(|b| b.is_ascii_alphanumeric()) && rest.len() >= 3
             })
-            .map_or_else(|| s.to_owned(), |(_, rest)| rest.to_owned())
+            .map_or_else(|| (s.to_owned(), None), |(p, rest)| (rest.to_owned(), Some(p.to_owned())))
     };
-    let (mb, tb) = (bare(&ms), bare(&ts));
-    let named = same(&ms, &ts) || same(&mb, &ts) || same(&ms, &tb) || same(&mb, &tb);
+    let ((mb, _), (tb, tp)) = (bare(&ms), bare(&ts));
+    let texture_prefix = tp.as_deref().is_some_and(|p| matches!(p, "t" | "tx" | "tex"));
+    let rank = if same(&ms, &ts) {
+        0
+    } else if same(&mb, &ts) || same(&ms, &tb) || (texture_prefix && same(&mb, &tb)) {
+        1
+    } else {
+        return None;
+    };
     let parent = |p: &str| p.rsplit_once(['/', '\\']).map_or(String::new(), |(d, _)| d.to_lowercase());
     let (home, td) = (parent(&parent(model)), parent(texture));
-    named && (home.is_empty() || td == home || td.strip_prefix(&home).is_some_and(|rest| rest.starts_with(['/', '\\'])))
+    (home.is_empty() || td == home || td.strip_prefix(&home).is_some_and(|rest| rest.starts_with(['/', '\\'])))
+        .then_some(rank)
 }
 
 #[derive(Debug)]
@@ -294,6 +312,17 @@ pub(crate) fn link_pack(conn: &Connection, pack_id: &str, refs: &HashMap<String,
         }
     }
 
+    // Kiwicat's import options go with the model they're named after (`crate.glb.import` with `crate.glb`): only
+    // those were kept of the `.import` files, and read as data.
+    for (i, a) in assets.iter().enumerate() {
+        if a.kind == AssetKind::Data
+            && let Some(model) = crate::kiwicat::model_of(&a.path)
+            && let Some(&m) = by_path.get(model)
+        {
+            links.insert((m, i, LinkRel::Options));
+        }
+    }
+
     let models: Vec<usize> = (0..assets.len()).filter(|&i| assets[i].kind == AssetKind::Model).collect();
     // Models that reference no textures: guess from names ("Barrel.fbx" + "Barrel_Albedo.png").
     for &m in &models {
@@ -305,13 +334,16 @@ pub(crate) fn link_pack(conn: &Connection, pack_id: &str, refs: &HashMap<String,
         if stem(&assets[m].path).len() < 3 {
             continue;
         }
-        let guesses = assets
+        let ranked: Vec<(usize, u8)> = assets
             .iter()
             .enumerate()
-            .filter(|(_, a)| a.kind == AssetKind::Texture && guessable(&assets[m].path, &a.path))
-            .map(|(i, _)| i)
-            .take(MAX_GUESSES)
-            .collect::<Vec<_>>();
+            .filter(|(_, a)| a.kind == AssetKind::Texture)
+            .filter_map(|(i, a)| guess_rank(&assets[m].path, &a.path).map(|r| (i, r)))
+            .collect();
+        // Only the best named: a texture named after the model as it is, if there's one.
+        let best = ranked.iter().map(|(_, r)| *r).min();
+        let guesses =
+            ranked.into_iter().filter(|(_, r)| Some(*r) == best).map(|(i, _)| i).take(MAX_GUESSES).collect::<Vec<_>>();
         for t in guesses {
             links.insert((m, t, LinkRel::Guess));
         }

@@ -502,24 +502,40 @@ fn cache_dir(root: &Path) -> PathBuf {
 
 /// Empty the cache if it holds more than `max`: what packs already exported left there is never used again.
 fn trim_cache(root: &Path, max: u64) {
-    fn size(dir: &Path) -> u64 {
-        std::fs::read_dir(dir).map_or(0, |entries| {
-            entries
-                .flatten()
-                .map(|e| match e.metadata() {
-                    Ok(m) if m.is_dir() => size(&e.path()),
-                    Ok(m) => m.len(),
-                    Err(_) => 0,
-                })
-                .sum()
-        })
-    }
     let cache = cache_dir(root);
-    if size(&cache) > max
+    if dir_size(&cache) > max
         && let Err(error) = std::fs::remove_dir_all(&cache)
     {
         eprintln!("couldn't empty {}: {error}", cache.display());
     }
+}
+
+/// Empty the editor cache packs share in `work_dir` (a managed worker's [`WorkerArgs`] folder), when no editor is
+/// running: while the server waits for room, as nothing else frees what it holds. Returns the bytes freed.
+pub fn empty_cache(work_dir: &Path) -> u64 {
+    let cache = cache_dir(work_dir);
+    let size = dir_size(&cache);
+    match std::fs::remove_dir_all(&cache) {
+        Ok(()) => size,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => 0,
+        Err(error) => {
+            eprintln!("couldn't empty {}: {error}", cache.display());
+            0
+        }
+    }
+}
+
+fn dir_size(dir: &Path) -> u64 {
+    std::fs::read_dir(dir).map_or(0, |entries| {
+        entries
+            .flatten()
+            .map(|e| match e.metadata() {
+                Ok(m) if m.is_dir() => dir_size(&e.path()),
+                Ok(m) => m.len(),
+                Err(_) => 0,
+            })
+            .sum()
+    })
 }
 
 /// Keep what the editor would keep between runs out of its own folders: its derived data cache goes to `cache`
@@ -564,6 +580,7 @@ struct Ran {
     answered: HashSet<String>,
     /// The package it was exporting when it ended.
     on: Option<String>,
+    paused: bool,
     /// The last of the editor's output.
     tail: String,
 }
@@ -621,9 +638,10 @@ impl Export<'_> {
                 End::Finished => "finished",
                 End::Crashed => "crashed",
                 End::TimedOut => "ran out of time",
+                End::Paused => "stopped to free its memory",
             };
             println!("  editor {how} in {:.0}s", started.elapsed().as_secs_f32());
-            if ran.end != End::Finished {
+            if matches!(ran.end, End::Crashed | End::TimedOut) {
                 match &ran.on {
                     Some(package) => eprintln!("  it was exporting {package}"),
                     None => tail = ran.tail,
@@ -667,7 +685,8 @@ impl Export<'_> {
         self.args.room()?;
 
         let mut journal = Journal::new(self.out.join(JOURNAL));
-        let mut ran = Ran { end: End::TimedOut, answered: HashSet::new(), on: None, tail: String::new() };
+        let mut ran =
+            Ran { end: End::TimedOut, answered: HashSet::new(), on: None, paused: false, tail: String::new() };
         let mut child = cmd.spawn().with_context(|| format!("couldn't start {}", self.args.editor.display()))?;
         let deadline = tokio::time::sleep(Duration::from_secs(self.args.timeout));
         let full = out_of_room(self.args.room);
@@ -687,6 +706,9 @@ impl Export<'_> {
         };
         child.kill().await.ok();
         self.take_in(mode, journal.news()?, &mut ran).await;
+        if ran.paused && ran.end == End::Crashed {
+            ran.end = End::Paused;
+        }
         if let Some(full) = stopped {
             return Err(anyhow::Error::from(full).context("stopped Unreal Editor"));
         }
@@ -704,8 +726,12 @@ impl Export<'_> {
                     ran.on = Some(package);
                     continue;
                 }
-                Entry::Exported { package, file, .. } => {
-                    if let Err(error) = self.upload(mode, &package, &file).await {
+                Entry::Paused => {
+                    ran.paused = true;
+                    continue;
+                }
+                Entry::Exported { package, file, joined, .. } => {
+                    if let Err(error) = self.upload(mode, &package, &file, joined).await {
                         eprintln!("  {package}: {error:#}"); // it stays waiting, for the next sweep
                     }
                     package
@@ -720,12 +746,15 @@ impl Export<'_> {
         }
     }
 
-    async fn upload(&mut self, mode: Mode, package: &str, file: &str) -> Result<()> {
+    async fn upload(&mut self, mode: Mode, package: &str, file: &str, joined: Option<u32>) -> Result<()> {
         let Some(id) = self.by_package.get(package) else { return Ok(()) };
         let local = self.out.join(file);
         let ext = file.rsplit_once('.').map_or("bin", |(_, x)| x).to_ascii_lowercase();
         let bytes = tokio::fs::read(&local).await.with_context(|| format!("read {}", local.display()))?;
-        let converter = converter(&self.args.editor, self.args.project.as_deref(), mode);
+        let mut converter = converter(&self.args.editor, self.args.project.as_deref(), mode);
+        if let Some(channels) = joined {
+            converter = format!("{converter}; one file made of the {channels} it exported, one for each channel");
+        }
         let req = self
             .client
             .http
@@ -874,6 +903,17 @@ mod tests {
         assert!(file.is_file());
         trim_cache(root.path(), 99);
         assert!(!cache_dir(root.path()).exists());
+    }
+
+    #[test]
+    fn a_waiting_server_can_empty_the_editor_cache() {
+        let root = tempfile::tempdir().unwrap();
+        let file = cache_dir(root.path()).join("0/1/x.udd");
+        std::fs::create_dir_all(file.parent().unwrap()).unwrap();
+        std::fs::write(&file, [0u8; 100]).unwrap();
+        assert_eq!(empty_cache(root.path()), 100);
+        assert!(!cache_dir(root.path()).exists());
+        assert_eq!(empty_cache(root.path()), 0, "nothing left to free");
     }
 
     #[test]

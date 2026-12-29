@@ -25,6 +25,7 @@ const REL_LABEL: Record<Exclude<LinkRel, 'format'>, string> = {
   get sprite() { return t('asset-rel-sprite') },
   get sample() { return t('asset-rel-sample') },
   get part() { return t('song-section-part') },
+  get options() { return t('asset-rel-options') },
 }
 
 /** How a linked file relates to this one, in words (another format says which). */

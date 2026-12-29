@@ -13,6 +13,7 @@ import { applyToModel, wearLook } from './materialMaps'
 import { BLANK_PNG, BROWSER_IMAGES, IMAGE_EXTS, TgaOrImageLoader, extOf, loadModel, nameOf, sourceFor, stemOf, textureLinks, textureUrl } from './modelFiles'
 import { MAP_SLOTS, gray, roleOf, sanitize, sizeCheckers, standIn, toDress, toStandard, wearChecker, type AnyMaterial, type MapSlot } from './modelMaterials'
 import { PART_COLOR, bindClip, disposeObject, mergeStill, snapshotView } from './modelScene'
+import { importScale } from './importOptions'
 
 export type Background = 'checker' | 'dark' | 'gray' | 'light' | 'env'
 export const BACKGROUNDS: Background[] = ['checker', 'dark', 'gray', 'light', 'env']
@@ -334,6 +335,9 @@ export class ModelStage {
       track,
       lights: () => this.lights(),
     })
+    // Drawn at the size it's used at, which its import options say (Kiwicat's `scale`).
+    const used = importScale(full)
+    if (used) object.scale.multiply(new THREE.Vector3(...used))
     sizeCheckers(object)
     const guessed = dressed.guessed
     this.stopMaps = dressed.stop

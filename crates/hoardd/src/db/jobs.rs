@@ -28,6 +28,74 @@ pub(crate) fn job_pending(
         .query_row(params![kind, pack_id, path, value], |r| r.get(0))?)
 }
 
+/// Whether a job of this kind (for this pack, if given) is waiting to start. One running may have passed what changed,
+/// so it doesn't count.
+pub(crate) fn job_waiting(conn: &Connection, kind: &str, pack_id: Option<&str>) -> Result<bool> {
+    Ok(conn
+        .prepare_cached(
+            "SELECT EXISTS (SELECT 1 FROM jobs WHERE kind = ?1 AND status = 'queued' AND (?2 IS NULL OR pack_id = ?2))",
+        )?
+        .query_row(params![kind, pack_id], |r| r.get(0))?)
+}
+
+/// Run `f` with no other writer able to come between what it reads and what it writes: in the transaction already
+/// open, or one of its own. Looking for a job and then queueing it needs this, or two callers at once both find none.
+pub(crate) fn atomically<T>(
+    conn: &Connection,
+    operation: &'static str,
+    f: impl FnOnce(&Connection) -> Result<T>,
+) -> Result<T> {
+    if !conn.is_autocommit() {
+        return f(conn);
+    }
+    let tx = super::transaction(conn, operation)?;
+    let out = f(&tx)?;
+    tx.commit()?;
+    Ok(out)
+}
+
+/// Queue a job unless one like it is waiting to start, which will see whatever this was asked for. Returns whether it
+/// did.
+pub(crate) fn enqueue_once(
+    conn: &Connection,
+    kind: &str,
+    pack_id: Option<&str>,
+    payload: &serde_json::Value,
+) -> Result<bool> {
+    // Looked at first without the write lock: usually one is there, and nothing need wait.
+    if job_waiting(conn, kind, pack_id)? {
+        return Ok(false);
+    }
+    atomically(conn, "db::jobs::enqueue_once", |c| {
+        let queue = !job_waiting(c, kind, pack_id)?;
+        if queue {
+            enqueue(c, kind, pack_id, payload)?;
+        }
+        Ok(queue)
+    })
+}
+
+/// [`enqueue_once`], for work one already running covers too.
+pub(crate) fn enqueue_unless_pending(
+    conn: &Connection,
+    kind: &str,
+    pack_id: Option<&str>,
+    payload: &serde_json::Value,
+) -> Result<bool> {
+    if job_pending(conn, kind, pack_id, None)? {
+        return Ok(false);
+    }
+    atomically(conn, "db::jobs::enqueue_unless_pending", |c| {
+        let queue = !job_pending(c, kind, pack_id, None)?;
+        if queue {
+            enqueue(c, kind, pack_id, payload)?;
+        }
+        Ok(queue)
+    })
+}
+
+/// Queue a job, whatever is waiting already. For work another job would cover, use [`enqueue_once`] or
+/// [`enqueue_unless_pending`]; checking first and then calling this queues it twice when two callers check at once.
 pub(crate) fn enqueue(
     conn: &Connection,
     kind: &str,
@@ -46,6 +114,10 @@ pub(crate) fn enqueue(
 /// comes back from the editor in dozens of batches, each asking for this. One already running may have passed what
 /// changed, and one for just some files (`assets`) isn't enough, so neither counts. `then_llm` holds if anyone asked.
 pub(crate) fn enqueue_retag(conn: &Connection, pack_id: &str, then_llm: bool) -> Result<i64> {
+    atomically(conn, "db::jobs::enqueue_retag", |c| retag_whole(c, pack_id, then_llm))
+}
+
+fn retag_whole(conn: &Connection, pack_id: &str, then_llm: bool) -> Result<i64> {
     let waiting = conn
         .prepare_cached(
             "UPDATE jobs SET payload = CASE WHEN ?3 THEN json_set(payload, '$.then_llm', json('true')) ELSE payload END
@@ -64,6 +136,10 @@ pub(crate) fn enqueue_retag(conn: &Connection, pack_id: &str, then_llm: bool) ->
 /// Queue reading just these of a pack's files again. A read of the whole pack still waiting covers them, and they join
 /// one of some files still waiting.
 pub(crate) fn enqueue_retag_some(conn: &Connection, pack_id: &str, assets: &[String]) -> Result<i64> {
+    atomically(conn, "db::jobs::enqueue_retag_some", |c| retag_some(c, pack_id, assets))
+}
+
+fn retag_some(conn: &Connection, pack_id: &str, assets: &[String]) -> Result<i64> {
     let ids = serde_json::json!(assets);
     let waiting = conn
         .prepare_cached(
@@ -114,15 +190,18 @@ pub(crate) fn rank_sql(col: &str) -> String {
 /// [`claim_job_limited`].
 #[cfg(test)]
 pub(crate) fn claim_job(conn: &Connection, background_slots: usize) -> Result<Option<JobRow>> {
-    claim_job_limited(conn, background_slots, usize::MAX)
+    claim_job_limited(conn, background_slots, usize::MAX, false)
 }
 
 /// [`claim_job`], with at most `unreal_slots` Unreal conversions running at once: one takes far more memory and scratch
-/// space than other jobs, so the worker count alone would let several run out the machine together.
+/// space than other jobs, so the worker count alone would let several run out the machine together. While Unreal Editor
+/// is `exporting`, reading all of a pack waits until none of its files is left waiting for the editor: each batch that
+/// comes back asks for it again, and one that started before the last batch would run once more for it.
 pub(crate) fn claim_job_limited(
     conn: &Connection,
     background_slots: usize,
     unreal_slots: usize,
+    exporting: bool,
 ) -> Result<Option<JobRow>> {
     let now = now();
     // Looked for first: an UPDATE waits its turn to write even when it finds nothing, and the workers ask often.
@@ -139,7 +218,7 @@ pub(crate) fn claim_job_limited(
     let unreal = i64::try_from(unreal_slots).unwrap_or(i64::MAX);
     Ok(conn
         .prepare_cached(&CLAIM)?
-        .query_row(params![&now, crate::jobs::INGEST, slots, crate::jobs::UNREAL, unreal], |r| {
+        .query_row(params![&now, crate::jobs::INGEST, slots, crate::jobs::UNREAL, unreal, exporting], |r| {
             let payload: String = r.get(3)?;
             Ok(JobRow {
                 id: r.get(0)?,
@@ -153,10 +232,13 @@ pub(crate) fn claim_job_limited(
 }
 
 /// The UPDATE that claims a job for [`claim_job`]: `?1` now, `?2` the ingest kind, `?3` the background slots, `?4` the
-/// Unreal conversion kind, `?5` its slots. A background job over the whole library (embedding pictures, say) waits
+/// Unreal conversion kind, `?5` its slots, `?6` whether Unreal Editor is exporting. A background job over the whole library (embedding pictures, say) waits
 /// while the same one runs: each works through everything left, so two at once did the same work twice, and one was
 /// queued behind each new pack's thumbnails until three ran at once. The one running looks again for what's left
 /// before it ends, and the one waiting finds what came after.
+///
+/// A pack's materials wait until its see-through pictures are drawn again (see [`crate::see_through`]): spheres and
+/// models are drawn in those thumbnails, and going first, as they're the more urgent, they wore the old ones.
 static CLAIM: std::sync::LazyLock<String> = std::sync::LazyLock::new(|| {
     let background = crate::jobs::BACKGROUND.iter().map(|k| format!("'{k}'")).collect::<Vec<_>>().join(", ");
     format!(
@@ -166,6 +248,12 @@ static CLAIM: std::sync::LazyLock<String> = std::sync::LazyLock::new(|| {
                                 AND EXISTS (SELECT 1 FROM jobs r WHERE r.pack_id = q.pack_id AND r.status = 'running'))
                        AND NOT (q.kind = '{retag}' AND EXISTS (SELECT 1 FROM jobs r WHERE r.pack_id = q.pack_id
                                                                  AND r.kind = '{retag}' AND r.status = 'running'))
+                       AND NOT (?6 AND q.kind = '{retag}' AND json_type(q.payload, '$.assets') IS NULL
+                                AND EXISTS (SELECT 1 FROM assets a CROSS JOIN unreal_status u ON u.asset_id = a.id
+                                             WHERE a.pack_id = q.pack_id AND u.status = 'needs_editor'))
+                       AND NOT (q.kind = '{materials}' AND EXISTS (SELECT 1 FROM jobs r WHERE r.pack_id = q.pack_id
+                                                                     AND r.kind = '{see_through}'
+                                                                     AND r.status IN ('queued', 'running')))
                        AND NOT EXISTS (SELECT 1 FROM jobs replacement WHERE replacement.pack_id=q.pack_id AND replacement.id != q.id AND replacement.status IN ('queued','running') AND json_type(replacement.payload,'$.store_replace') IS NOT NULL AND q.kind != ?2)
                        AND NOT (q.pack_id IS NULL AND q.kind IN ({background})
                                 AND EXISTS (SELECT 1 FROM jobs r WHERE r.kind = q.kind AND r.pack_id IS NULL
@@ -176,7 +264,9 @@ static CLAIM: std::sync::LazyLock<String> = std::sync::LazyLock::new(|| {
                       ORDER BY {}, q.id LIMIT 1)
          RETURNING id, kind, pack_id, payload, attempts",
         rank_sql("q.kind"),
-        retag = crate::jobs::RETAG
+        retag = crate::jobs::RETAG,
+        materials = crate::jobs::MATERIALS,
+        see_through = crate::see_through::JOB
     )
 });
 
@@ -270,6 +360,62 @@ mod tests {
         assert_eq!(claim_job(&conn, 1).unwrap().unwrap().id, second);
     }
 
+    /// Models and spheres wear their maps' thumbnails, so those are drawn again first, though it's background work.
+    #[test]
+    fn a_packs_materials_wait_for_its_see_through_pictures() {
+        let conn = crate::db::test_library();
+        let add = |kind, pack| enqueue(&conn, kind, Some(pack), &serde_json::json!({})).unwrap();
+        let next = || claim_job(&conn, 1).unwrap().map(|j| j.id);
+        let pictures = add(crate::see_through::JOB, "p");
+        let models = add(crate::jobs::MATERIALS, "p");
+        let other = add(crate::jobs::MATERIALS, "q");
+        assert_eq!(next(), Some(other), "another pack's don't wait");
+        assert_eq!(next(), Some(pictures));
+        assert_eq!(next(), None, "still being drawn");
+        // Given up on, they're no longer waited for.
+        finish_job(&conn, pictures, Some("no"), None).unwrap();
+        assert_eq!(next(), Some(models));
+    }
+
+    /// Ten looks at what background work is left, held up together by a busy import, each found no sound job waiting
+    /// and queued one.
+    #[test]
+    fn many_asking_at_once_queue_one_job() {
+        const ASKING: usize = 6;
+        type Ask<'a> = &'a (dyn Fn(&Connection, &str) -> Result<()> + Sync);
+        let dir = tempfile::tempdir().unwrap();
+        let pool = crate::db::open(&dir.path().join("hoard.db"), &dir.path().join("backups")).unwrap();
+        let nothing = serde_json::json!({});
+        let ask: [(&str, Ask); 4] = [
+            (crate::jobs::SOUNDS, &|c, _| enqueue_once(c, crate::jobs::SOUNDS, None, &nothing).map(|_| ())),
+            (crate::jobs::RELOCATE, &|c, _| {
+                enqueue_unless_pending(c, crate::jobs::RELOCATE, None, &nothing).map(|_| ())
+            }),
+            (crate::jobs::RETAG, &|c, pack| enqueue_retag(c, pack, false).map(|_| ())),
+            (crate::jobs::RETAG, &|c, pack| enqueue_retag_some(c, pack, &["a".to_owned()]).map(|_| ())),
+        ];
+        let conn = pool.get().unwrap();
+        for (n, (kind, ask)) in ask.iter().enumerate() {
+            for round in 0..5 {
+                let pack = format!("{n}-{round}");
+                conn.execute("DELETE FROM jobs", []).unwrap();
+                let start = std::sync::Barrier::new(ASKING);
+                std::thread::scope(|s| {
+                    for _ in 0..ASKING {
+                        s.spawn(|| {
+                            let c = pool.get().unwrap();
+                            start.wait();
+                            ask(&c, &pack).unwrap();
+                        });
+                    }
+                });
+                let queued: i64 =
+                    conn.query_row("SELECT COUNT(*) FROM jobs WHERE kind = ?1", [kind], |r| r.get(0)).unwrap();
+                assert_eq!(queued, 1, "{kind}, round {round}");
+            }
+        }
+    }
+
     #[test]
     fn files_to_read_again_join_what_is_waiting() {
         let conn = crate::db::test_library();
@@ -341,11 +487,45 @@ mod tests {
                ('convert', 'c', '{}', 'queued', '0', 'x', 'x');",
         )
         .unwrap();
-        let next = |unreal| claim_job_limited(&conn, 8, unreal).unwrap().map(|j| j.kind);
+        let next = |unreal| claim_job_limited(&conn, 8, unreal, false).unwrap().map(|j| j.kind);
         assert_eq!(next(1).as_deref(), Some("unreal_convert"));
         assert_eq!(next(1).as_deref(), Some("convert"), "the second conversion waits for the first");
         assert_eq!(next(1), None);
         assert_eq!(next(2).as_deref(), Some("unreal_convert"));
+    }
+
+    /// While Unreal Editor exports a pack's files, reading all of that pack waits for the last of them: it's asked for
+    /// again as each batch comes back. Reading some of its files, another pack, or any pack once the editor stops,
+    /// doesn't wait.
+    #[test]
+    fn reading_a_whole_pack_waits_for_its_files_from_the_editor() {
+        let conn = crate::db::test_library();
+        conn.execute_batch(
+            "INSERT INTO packs (id, name, status, created_at) VALUES ('p', 'P', 'ready', 'x'), ('q', 'Q', 'ready', 'x');
+             INSERT INTO blobs (hash, size, created_at) VALUES ('h', 1, 'x');
+             INSERT INTO assets (id, pack_id, blob_hash, path, name, ext, kind, created_at, updated_at) VALUES
+               ('a', 'p', 'h', 'SM_A.uasset', 'SM_A', 'uasset', 'model', 'x', 'x');
+             INSERT INTO unreal_status (asset_id, status, updated_at) VALUES ('a', 'needs_editor', 'x');
+             INSERT INTO jobs (kind, pack_id, payload, status, run_after, created_at, updated_at) VALUES
+               ('retag', 'p', '{}', 'queued', '0', 'x', 'x'),
+               ('retag', 'p', '{\"assets\":[\"a\"]}', 'queued', '0', 'x', 'x'),
+               ('retag', 'q', '{}', 'queued', '0', 'x', 'x');",
+        )
+        .unwrap();
+        let next = |exporting| {
+            claim_job_limited(&conn, 8, usize::MAX, exporting).unwrap().map(|j| (j.pack_id.unwrap(), j.payload))
+        };
+        let (pack, payload) = next(true).unwrap();
+        assert_eq!((pack.as_str(), payload["assets"].is_array()), ("p", true), "some of its files don't wait");
+        conn.execute("UPDATE jobs SET status = 'done' WHERE status = 'running'", []).unwrap();
+        assert_eq!(next(true).unwrap().0, "q", "another pack doesn't wait");
+        conn.execute("UPDATE jobs SET status = 'done' WHERE status = 'running'", []).unwrap();
+        assert!(next(true).is_none(), "all of p waits while its file is exported");
+        conn.execute("UPDATE unreal_status SET status = 'failed'", []).unwrap();
+        assert_eq!(next(true).unwrap().0, "p", "and goes once none is left waiting");
+        conn.execute("UPDATE jobs SET status = 'queued' WHERE status = 'running'", []).unwrap();
+        conn.execute("UPDATE unreal_status SET status = 'needs_editor'", []).unwrap();
+        assert_eq!(next(false).unwrap().0, "p", "or once the editor isn't exporting");
     }
 
     #[test]

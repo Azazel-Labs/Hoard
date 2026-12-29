@@ -38,7 +38,7 @@ mod units;
 pub(crate) use files::serve_blob;
 pub(crate) use github::keep_fresh as keep_github_fresh;
 pub(crate) use packs::{default_pack_name, pack_name_from_files};
-pub(crate) use stats::keep_reports;
+pub(crate) use stats::{keep_reports, make_reports};
 
 /// Every operation of the API, in the order they're listed: the library's, then administering it, then what's each
 /// person's own.
@@ -155,6 +155,16 @@ pub(crate) fn operations() -> Vec<Operation> {
                  there came from something better.",
             )
             .limit(crate::previews::MAX_DRAWN_BYTES),
+        Editor
+            .put("/api/assets/{id}/motion", crate::browser_motion::put_motion)
+            .named(
+                "set_asset_motion",
+                "A 2D animation's moving thumbnail (Spine, DragonBones, Lottie, Aseprite or a sprite sheet) as a \
+                 browser recorded it: its frames as one PNG sheet (the body), `cols` across in reading order, with \
+                 each frame's time in `ms` (comma-separated milliseconds). Made into the looping animated WebP its \
+                 tile plays when pointed at, while moving thumbnails are on.",
+            )
+            .limit(crate::browser_motion::MAX_SHEET_BYTES),
         Editor
             .post("/api/assets/{id}/replace", convert::replace_asset)
             .named(

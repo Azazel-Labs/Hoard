@@ -114,6 +114,16 @@ fn unknown(material: &gltf::Material<'_>) -> bool {
         || !dressed && material.name().is_some_and(|n| stand_in(n, color))
 }
 
+/// The light a material gives off, when that's all the color it has: an unlit look written as glow over a black base (as
+/// converters to USD write one), which is solid black without it. Any other glow a file has of its own is left out, as
+/// it always was.
+fn glow_alone(material: &gltf::Material<'_>) -> Option<[f32; 3]> {
+    let [r, g, b, _] = material.pbr_metallic_roughness().base_color_factor();
+    let strength = material.emissive_strength().unwrap_or(1.0);
+    let glow = material.emissive_factor().map(|c| c * strength);
+    (r.max(g).max(b) < 0.001 && glow.iter().any(|&c| c > 0.0)).then_some(glow)
+}
+
 /// The checker's squares sized to what's drawn: a power of two near an eighth of its largest side, so it reads the
 /// same on a pebble and on a house, and two models of one kit alike.
 fn size_checkers(draws: &mut [Draw]) {
@@ -226,12 +236,16 @@ fn bake_mesh(mesh: &gltf::Mesh<'_>, world: Mat4, buffers: &[gltf::buffer::Data],
         let pbr = material.pbr_metallic_roughness();
         let (color, metal_rough, normal) =
             (pbr.base_color_texture(), pbr.metallic_roughness_texture(), material.normal_texture());
+        let dressed = Finish::of(&material);
+        let glow = if dressed.is_none() { glow_alone(&material) } else { None };
+        let glow_map = material.emissive_texture().filter(|_| dressed.is_some() || glow.is_some());
+        // The glow map is read where the color texture is. With no color texture, it's read where it says itself.
+        let read_by = color.as_ref().or(glow_map.as_ref().filter(|_| glow.is_some()));
         // Each texture reads its own coordinate set, placed by its own `KHR_texture_transform` (a fabric repeated
         // five times over, a detail normal map tiled finer than the color): applied here, once, rather than in the
         // shader. A role with no texture reads the first set as it is.
-        let places =
-            [color.as_ref().map(uv_place), metal_rough.as_ref().map(uv_place), normal.as_ref().map(normal_place)]
-                .map(|p| p.unwrap_or((0, UvPlace::IDENTITY)));
+        let places = [read_by.map(uv_place), metal_rough.as_ref().map(uv_place), normal.as_ref().map(normal_place)]
+            .map(|p| p.unwrap_or((0, UvPlace::IDENTITY)));
         let mut sets: Vec<(u32, Option<Vec<[f32; 2]>>)> = Vec::new();
         for (set, _) in places {
             if !sets.iter().any(|(s, _)| *s == set) {
@@ -252,7 +266,6 @@ fn bake_mesh(mesh: &gltf::Mesh<'_>, world: Mat4, buffers: &[gltf::buffer::Data],
                 uv: places.map(|place| uv(place, i)),
             })
             .collect();
-        let finish = Finish::of(&material);
         out.push(Draw {
             vertices,
             indices,
@@ -270,14 +283,14 @@ fn bake_mesh(mesh: &gltf::Mesh<'_>, world: Mat4, buffers: &[gltf::buffer::Data],
             normal_map: normal.as_ref().map(|t| t.texture().source().index()),
             normal_scale: normal.as_ref().map_or(1.0, gltf::material::NormalTexture::scale),
             sampling: [
-                color.as_ref().map(|t| sampling(&t.texture())),
+                read_by.map(|t| sampling(&t.texture())),
                 metal_rough.as_ref().map(|t| sampling(&t.texture())),
                 normal.as_ref().map(|t| sampling(&t.texture())),
             ]
             .map(Option::unwrap_or_default),
-            glow_map: finish.and(material.emissive_texture()).map(|t| t.texture().source().index()),
-            finish: finish.unwrap_or_default(),
-            checker: f32::from(u8::from(color.is_none() && unknown(&material))),
+            glow_map: glow_map.as_ref().map(|t| t.texture().source().index()),
+            finish: dressed.unwrap_or_else(|| Finish { glow: glow.unwrap_or_default(), ..Finish::default() }),
+            checker: f32::from(u8::from(color.is_none() && glow.is_none() && unknown(&material))),
         });
     }
 }
@@ -402,6 +415,47 @@ mod tests {
         assert!(super::unknown(&plain.materials().next().unwrap()), "as an exporter left it: a checker");
         let dressed = doc(r#","extras":{"hoard_finish":{"specular":0.5}}"#);
         assert!(!super::unknown(&dressed.materials().next().unwrap()), "the server put a material on it");
+    }
+
+    /// A model whose color is all in its glow (an unlit look, as converters to USD write one) glows; one with a color of
+    /// its own is drawn without its glow, as ever; and one the server dressed glows as its finish says.
+    #[test]
+    fn a_black_material_is_colored_by_its_glow() {
+        use base64::Engine as _;
+        let floats: [f32; 15] = [0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0];
+        let data = base64::engine::general_purpose::STANDARD.encode(bytemuck::cast_slice::<f32, u8>(&floats));
+        let draw = |material: &str| {
+            let gltf = format!(
+                r#"{{"asset":{{"version":"2.0"}},"scene":0,"scenes":[{{"nodes":[0]}}],"nodes":[{{"mesh":0}}],
+                "extensionsUsed":["KHR_texture_transform","KHR_materials_emissive_strength"],
+                "meshes":[{{"primitives":[{{"attributes":{{"POSITION":0,"TEXCOORD_0":1}},"material":0}}]}}],
+                "materials":[{{"name":"default","emissiveFactor":[1,0.5,0],
+                  "emissiveTexture":{{"index":0,"extensions":{{"KHR_texture_transform":{{"scale":[2,2]}}}}}},
+                  "extensions":{{"KHR_materials_emissive_strength":{{"emissiveStrength":2}}}},{material}}}],
+                "textures":[{{"source":0,"sampler":0}}],"samplers":[{{"wrapS":33071}}],"images":[{{"uri":"a.png"}}],
+                "accessors":[
+                  {{"bufferView":0,"componentType":5126,"count":3,"type":"VEC3","min":[0,0,0],"max":[1,1,0]}},
+                  {{"bufferView":0,"byteOffset":36,"componentType":5126,"count":3,"type":"VEC2"}}],
+                "bufferViews":[{{"buffer":0,"byteLength":60}}],
+                "buffers":[{{"byteLength":60,"uri":"data:application/octet-stream;base64,{data}"}}]}}"#
+            );
+            let g = gltf::Gltf::from_slice(gltf.as_bytes()).unwrap();
+            let buffers = gltf::import_buffers(&g.document, None, g.blob).unwrap();
+            bake(&g.document, &buffers).remove(0)
+        };
+        let black = draw(r#""pbrMetallicRoughness":{"baseColorFactor":[0,0,0,1]}"#);
+        assert_eq!((black.finish.glow, black.glow_map), ([2.0, 1.0, 0.0], Some(0)));
+        assert!(black.checker.abs() < f32::EPSILON, "its glow says what it looks like");
+        assert_eq!(black.vertices[1].uv[COLOR], [2.0, 0.0], "read where the glow map says");
+        assert_eq!(black.sampling[COLOR].wrap, [Wrap::Clamp, Wrap::Repeat]);
+        let colored = draw(r#""pbrMetallicRoughness":{"baseColorFactor":[0.5,0,0,1]}"#);
+        assert_eq!((colored.finish.glow, colored.glow_map), ([0.0; 3], None));
+        assert_eq!(colored.vertices[1].uv[COLOR], [1.0, 0.0]);
+        let dressed = draw(
+            r#""pbrMetallicRoughness":{"baseColorFactor":[0,0,0,1]},"extras":{"hoard_finish":{"specular":0.5,
+            "occlusion":0,"through":[0,0,0],"solid":1,"glow":[0,0,3]}}"#,
+        );
+        assert_eq!((dressed.finish.glow, dressed.glow_map), ([0.0, 0.0, 3.0], Some(0)));
     }
 
     fn near(a: [f32; 2], b: [f32; 2]) -> bool {

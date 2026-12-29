@@ -11,15 +11,26 @@ use super::asset_facing;
 pub(super) const ASSET_COLS: &str = "a.id, a.pack_id, p.name, a.name, a.path, a.ext, a.kind, a.category, a.description,
     a.blob_hash, b.size, a.thumb_hash IS NOT NULL, a.meta, a.created_at, a.updated_at, a.source_description,
     a.ai_description, COALESCE(a.archived_at, p.archived_at), substr(a.thumb_hash, 1, 12), a.thumb_source,
-    a.kind = 'animation' AND EXISTS (SELECT 1 FROM derivatives d WHERE d.asset_id = a.id AND d.kind = 'motion'),
+    (SELECT substr(d.blob_hash, 1, 12) FROM derivatives d WHERE d.asset_id = a.id AND d.kind = 'motion'),
     CASE WHEN a.kind = 'animation' THEN (SELECT MAX(json_extract(c.value, '$.secs')) FROM rigs r, json_each(r.rig, '$.clips') c
       WHERE r.asset_id = a.id AND json_extract(c.value, '$.secs') >= 0.1) END,
     a.reviewed_at, a.rating, a.license, a.source_url,
     CASE WHEN json_extract(a.meta, '$.take_of') IS NOT NULL THEN (SELECT COUNT(*) FROM assets t
-      WHERE json_extract(t.meta, '$.take_of') = json_extract(a.meta, '$.take_of') AND t.archived_at IS NULL) END";
+      WHERE json_extract(t.meta, '$.take_of') = json_extract(a.meta, '$.take_of') AND t.archived_at IS NULL) END,
+    CASE WHEN a.kind IN ('model', 'animation') THEN (SELECT json_extract(s.meta, '$.import_options')
+      FROM asset_links l JOIN assets s ON s.id = l.to_id
+      WHERE l.from_id IN (a.id, json_extract(a.meta, '$.piece_of')) AND l.rel = 'options'
+      ORDER BY l.from_id = a.id DESC LIMIT 1) END";
 
 pub(super) fn asset_from_row(r: &Row<'_>) -> rusqlite::Result<Asset> {
     let meta: String = r.get(12)?;
+    let mut meta: serde_json::Value = serde_json::from_str(&meta).unwrap_or_default();
+    // A model's import options, from the file beside it (see `kiwicat`): shown with it, and its size as it's used.
+    if let Some(options) = r.get::<_, Option<String>>(27)?.and_then(|o| crate::kiwicat::parse(o.as_bytes()))
+        && let Some(meta) = meta.as_object_mut()
+    {
+        crate::kiwicat::apply(meta, options);
+    }
     Ok(Asset {
         id: r.get(0)?,
         pack_id: r.get(1)?,
@@ -37,9 +48,10 @@ pub(super) fn asset_from_row(r: &Row<'_>) -> rusqlite::Result<Asset> {
         has_thumb: r.get(11)?,
         thumb_rev: r.get(18)?,
         thumb_source: r.get(19)?,
-        has_motion: r.get(20)?,
+        has_motion: r.get::<_, Option<String>>(20)?.is_some(),
+        motion_rev: r.get(20)?,
         clip_secs: r.get(21)?,
-        meta: serde_json::from_str(&meta).unwrap_or_default(),
+        meta,
         tags: Vec::new(),
         created_at: r.get(13)?,
         updated_at: r.get(14)?,

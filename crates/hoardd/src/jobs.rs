@@ -161,7 +161,8 @@ async fn next_job(state: &AppState) -> Result<Option<db::JobRow>> {
     // With more than one worker, one is kept from background work.
     let slots = now.workers.saturating_sub(1).max(1);
     let unreal = now.unreal_workers;
-    db::call(&state.pool, move |c| db::claim_job_limited(c, slots, unreal)).await
+    let exporting = crate::unreal_editor::exporting();
+    db::call(&state.pool, move |c| db::claim_job_limited(c, slots, unreal, exporting)).await
 }
 
 /// How a job reads in the activity list.
@@ -590,8 +591,7 @@ pub(crate) async fn read_unread_files(state: &AppState) -> Result<()> {
         let tx = db::transaction(c, "jobs::read_unread_files")?;
         let mut n = 0;
         for id in &ids {
-            if !db::job_pending(&tx, READ_FILES, Some(id), None)? {
-                db::enqueue(&tx, READ_FILES, Some(id), &serde_json::json!({}))?;
+            if db::enqueue_unless_pending(&tx, READ_FILES, Some(id), &serde_json::json!({}))? {
                 n += 1;
             }
         }

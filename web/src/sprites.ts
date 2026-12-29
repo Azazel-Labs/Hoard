@@ -1,7 +1,8 @@
 // Pictures that move: animated GIF, PNG and WebP files (the browser plays them), Aseprite files (played from the
 // server's sheet of their frames, with each frame's own time) and sprite sheets (frames cut from a grid, guessed
 // here from the sheet itself).
-import { fileUrl, type Asset } from './api'
+import { fileUrl, liteUrl, type Asset } from './api'
+import { withinLoop, type Reel } from './motion2d'
 
 /** Files the browser animates itself. */
 const NATIVE_ANIMATED = new Set(['gif', 'png', 'apng', 'webp'])
@@ -148,4 +149,87 @@ export function filledCells(pixels: Uint8ClampedArray, w: number, h: number, gri
     }
   }
   return out
+}
+
+/** The picture at most 512 px across, as pixels: enough to find a sheet's frames by. */
+export function sampleOf(img: HTMLImageElement): { px: Uint8ClampedArray; w: number; h: number } | null {
+  const s = Math.min(1, 512 / Math.max(img.naturalWidth, img.naturalHeight))
+  const [w, h] = [Math.max(1, Math.round(img.naturalWidth * s)), Math.max(1, Math.round(img.naturalHeight * s))]
+  const c = document.createElement('canvas')
+  ;[c.width, c.height] = [w, h]
+  const g = c.getContext('2d', { willReadFrequently: true })
+  if (!g) return null
+  g.imageSmoothingEnabled = false
+  g.drawImage(img, 0, 0, w, h)
+  return { px: g.getImageData(0, 0, w, h).data, w, h }
+}
+
+/** Pixel art, by its tags: drawn with hard edges. */
+export const isPixelArt = (a: Asset) => a.tags.some((t) => t.tag === 'style:pixel-art')
+
+/**
+ * A flipbook as a reel to record a moving thumbnail from (see `motion2d.ts`): cells of `img` (`cols` across, each
+ * `w`×`h`) played in `order`, each for its time in `ms`, cut at the longest loop recorded.
+ */
+export function flipbookReel(img: HTMLImageElement, cell: { w: number; h: number; cols: number }, order: number[], ms: number[], pixelArt: boolean): Reel {
+  const times = withinLoop(ms)
+  return {
+    width: cell.w,
+    height: cell.h,
+    ms: times,
+    pixelArt,
+    draw(ctx, i, w, h) {
+      const at = order[i]
+      ctx.drawImage(img, (at % cell.cols) * cell.w, Math.floor(at / cell.cols) * cell.h, cell.w, cell.h, 0, 0, w, h)
+    },
+  }
+}
+
+function loadImage(src: string): Promise<HTMLImageElement> {
+  return new Promise((resolve, reject) => {
+    const img = new Image()
+    img.decoding = 'async'
+    img.onload = () => resolve(img)
+    img.onerror = () => reject(new Error(`couldn't load ${src}`))
+    img.src = src
+  })
+}
+
+/** The frames an Aseprite file plays when nothing's picked: its first tagged animation, or all of them in turn. */
+export function asepriteOrder(a: Asset): number[] {
+  const n = Math.max(1, num(a.meta.frames))
+  const first = animations(a)[0]
+  return first ? sequence(Math.max(0, first.from), Math.min(n - 1, first.to), first.direction) : sequence(0, n - 1, 'forward')
+}
+
+/** How long an Aseprite file's frame `cell` shows, in milliseconds. */
+export function asepriteMs(a: Asset, cell: number): number {
+  const list = a.meta.frame_ms
+  return num(Array.isArray(list) ? list[cell] : undefined) || 100
+}
+
+/** An Aseprite file's first animation as a reel, from the server's sheet of its frames, at each frame's own time. */
+export async function asepriteReel(a: Asset): Promise<Reel | null> {
+  const img = await loadImage(framesUrl(a))
+  const n = Math.max(1, num(a.meta.frames))
+  const cell = { w: num(a.meta.width) || img.naturalWidth, h: num(a.meta.height) || img.naturalHeight, cols: Math.ceil(Math.sqrt(n)) }
+  const order = asepriteOrder(a)
+  return flipbookReel(img, cell, order, order.map((c) => asepriteMs(a, c)), true)
+}
+
+/** How fast a sprite sheet plays, which says nothing of its own. */
+export const SHEET_FPS = 10
+
+/** A sprite sheet as a reel: its frames as `guessGrid` finds them, at `SHEET_FPS`. */
+export async function sheetReel(a: Asset): Promise<Reel | null> {
+  const img = await loadImage(liteUrl(a))
+  const sample = sampleOf(img)
+  const grid = guessGrid(sample?.px ?? null, sample?.w ?? 0, sample?.h ?? 0, a.name, {
+    w: num(a.meta.width) || img.naturalWidth,
+    h: num(a.meta.height) || img.naturalHeight,
+  })
+  const cells = sample ? filledCells(sample.px, sample.w, sample.h, grid) : []
+  if (cells.length < 2) return null
+  const cell = { w: img.naturalWidth / grid.cols, h: img.naturalHeight / grid.rows, cols: grid.cols }
+  return flipbookReel(img, cell, cells, cells.map(() => 1000 / SHEET_FPS), isPixelArt(a))
 }

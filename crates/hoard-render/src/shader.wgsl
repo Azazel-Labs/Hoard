@@ -7,7 +7,7 @@ struct Globals { view_proj: mat4x4<f32>, light_dir: vec4<f32>, eye: vec4<f32> };
 // metallic-roughness texture's red shows, z = how solid the surface is to light coming through it, w = the size of
 // the checker's squares, for a surface whose material nobody knows (0 for none).
 // through: the color of light coming through (a leaf). glow: light given off, times the glow map. Only a material with a
-// `Finish` has any of these.
+// `Finish` has any of these, but for the glow of one that's black without it.
 struct Material {
     color: vec4<f32>,
     flags: vec4<f32>,

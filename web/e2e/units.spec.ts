@@ -10,6 +10,11 @@ interface Unit {
 
 test.describe('units', () => {
   test('make one with roles from the side panel, browse it, see it in the history', async ({ page, api, seed }) => {
+    // A failed attempt leaves its unit, and Brick wall and Grass ground in it, so the retry would find
+    // "Add to another unit": start from neither being in one.
+    for (const u of (await (await api.get('/api/units')).json()) as Unit[]) {
+      if (u.name.startsWith('E2E Unit ')) await api.delete(`/api/units/${u.id}`)
+    }
     const name = `E2E Unit ${unique()}`
     await openPack(page, seed.packs[TEXTURES], TEXTURES, '&sort=name')
     const panel = page.getByRole('complementary', { name: 'Asset details' })
@@ -70,18 +75,21 @@ test.describe('units', () => {
       .poll(async () => ((await (await api.get(`/api/units/${unit.id}`)).json()) as Unit).member_count)
       .toBe(1)
     await expect(assetCount(page)).toHaveText('1 asset')
+    await api.delete(`/api/units/${unit.id}`)
   })
 
   test('make one from an asset, and search by unit and role', async ({ page, api, seed }) => {
     await openPack(page, seed.packs[TEXTURES], TEXTURES, '&sort=name')
     const panel = page.getByRole('complementary', { name: 'Asset details' })
-    await tile(page, 'Grass ground').click()
-    await expect(panel.getByRole('heading', { name: 'Grass ground' })).toBeVisible()
+    // Not an asset the test above puts in a unit: the two run at once, and while this one's unit stood, that one's
+    // panel offered "Add to another unit" instead of "Add to unit".
+    await tile(page, 'Stone tile').click()
+    await expect(panel.getByRole('heading', { name: 'Stone tile' })).toBeVisible()
     await panel.getByRole('button', { name: 'Make a unit from this' }).click()
-    const toast = page.getByRole('status').filter({ hasText: /Made the unit Grass ground/ })
+    const toast = page.getByRole('status').filter({ hasText: /Made the unit Stone tile/ })
     await expect(toast).toBeVisible()
 
-    const made = ((await (await api.get('/api/units')).json()) as Unit[]).find((u) => u.name.startsWith('Grass ground'))!
+    const made = ((await (await api.get('/api/units')).json()) as Unit[]).find((u) => u.name.startsWith('Stone tile'))!
     expect(made.member_count).toBe(1)
     const total = async (roles: string) =>
       ((await (await api.get(`/api/assets?unit=${encodeURIComponent(made.name)}&roles=${roles}`)).json()) as { total: number }).total

@@ -316,6 +316,8 @@ pub(crate) struct Analysis {
     pub(crate) lite: Option<Vec<u8>>,
     /// A model's skeleton and clips, kept in `rigs`.
     pub(crate) rig: Option<crate::animations::Rig>,
+    /// A model file read whole that has no surfaces (only a pose or a clip), so no thumbnail can be drawn from it.
+    pub(crate) no_surfaces: bool,
 }
 
 /// Decide the kind from extension first, then magic bytes for unknown extensions.
@@ -351,6 +353,14 @@ pub(crate) fn analyze(path: &Path, root: &Path, kind: AssetKind, ext: &str) -> A
     let result = match kind {
         _ if matches!(ext, "uasset" | "umap") => analyze_unreal(path, ext, &mut a),
         _ if ext == "json" => analyze_converted_json(path, &mut a),
+        // Kiwicat's import options for the model beside it (only those are kept of the `.import` files).
+        _ if ext == "import" => {
+            if let Some(options) = crate::kiwicat::read(path) {
+                a.kind = Some(AssetKind::Data);
+                a.meta.insert("import_options".into(), Value::Object(options));
+            }
+            Ok(())
+        }
         AssetKind::Texture if matches!(ext, "psd" | "psb") => analyze_psd(path, &mut a),
         AssetKind::Texture if matches!(ext, "kra" | "ora") => analyze_layered_zip(path, &mut a),
         AssetKind::Model if ext == "blend" => analyze_blend(path, &mut a),

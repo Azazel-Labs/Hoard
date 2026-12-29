@@ -6,6 +6,7 @@ use anyhow::Result;
 use hoard_core::MaterialLook;
 use rusqlite::{Connection, params};
 
+use super::by_name::{Named, whole};
 use crate::db;
 use crate::materials::IS_MATERIAL;
 use crate::materials::names::{dir_key, dir_of, stem_of, words};
@@ -15,12 +16,13 @@ use crate::materials::unreal::Wear;
 /// Link the pack's models to the materials made for them: an OBJ to the swatches its `.mtl` defines, and by name,
 /// `Barrel.fbx` or `vlkhcbxia_LOD0.fbx` in the material's folder (or above it) to the `Barrel` or `vlkhcbxia`
 /// material. A model that links to a material's maps shows the material already; naming is for the models that name
-/// no textures, and whose slots `unreal` has nothing for.
+/// no textures, and whose slots neither `unreal` nor `by_name` has anything for.
 pub(in crate::materials) fn link_models(
     tx: &Connection,
     pack_id: &str,
     unreal: &Slotted,
     prefabs: &PrefabWear,
+    by_name: &Named,
 ) -> Result<()> {
     tx.execute(
         &format!(
@@ -41,7 +43,7 @@ pub(in crate::materials) fn link_models(
         ),
         [pack_id],
     )?;
-    let slotted = link_unity_slots(tx, pack_id, prefabs)?;
+    let slotted = link_unity_slots(tx, pack_id, prefabs, by_name)?;
     // Swatches go only where a `.mtl` puts them: a color has no name to match by.
     let materials: Vec<(String, String, String, bool)> = {
         let mut stmt = tx.prepare(&format!(
@@ -72,20 +74,22 @@ pub(in crate::materials) fn link_models(
     let keyed: Vec<(Vec<String>, String)> =
         materials.iter().map(|(_, path, ..)| (words(stem_of(path)), dir_key(dir_of(path)))).collect();
     for (model_id, model_path) in &models {
-        if stem_of(model_path).contains('@') || unreal.contains_key(model_id) {
+        if stem_of(model_path).contains('@') || unreal.contains_key(model_id) || by_name.wears(model_id) {
             continue;
         }
-        let model_words = words(stem_of(model_path));
-        let model_dir = dir_key(dir_of(model_path));
-        let below = format!("{model_dir}/");
+        // A piece of a GLB has the textures it wore in there: one with none (a soap dispenser) is a plain color, not
+        // the pack's `soap`.
+        let file = whole(model_path);
+        if file.len() < model_path.len() && file.to_lowercase().ends_with(".glb") {
+            continue;
+        }
+        let model = Namesake::new(model_path);
         for ((mat_id, _, maps, unity), (key, mat_dir)) in materials.iter().zip(&keyed) {
             // A model whose slots wear Unity's materials wears no others of Unity's by its file name.
             if *unity && slotted.contains(model_id) {
                 continue;
             }
-            let near = model_dir == *mat_dir || mat_dir.starts_with(&below) || model_dir.is_empty();
-            let named = !key.is_empty() && model_words.len() >= key.len() && model_words[..key.len()] == key[..];
-            if !(near && named) {
+            if !model.is_of(key, mat_dir) {
                 continue;
             }
             let uses_maps = maps.split(',').any(|t| links_to.exists(params![model_id, t]).unwrap_or(false));
@@ -95,6 +99,28 @@ pub(in crate::materials) fn link_models(
         }
     }
     Ok(())
+}
+
+/// A model, for seeing whether it's named after a material, as [`link_models`] matches them.
+pub(super) struct Namesake {
+    words: Vec<String>,
+    dir: String,
+    below: String,
+}
+
+impl Namesake {
+    pub(super) fn new(path: &str) -> Self {
+        let dir = dir_key(dir_of(path));
+        Self { words: words(stem_of(path)), below: format!("{dir}/"), dir }
+    }
+
+    /// Whether the material in the folder `dir` (see [`dir_key`]) whose name is these words is the model's.
+    pub(super) fn is_of(&self, key: &[String], dir: &str) -> bool {
+        (self.dir == dir || dir.starts_with(&self.below) || self.dir.is_empty())
+            && !key.is_empty()
+            && self.words.len() >= key.len()
+            && self.words[..key.len()] == *key
+    }
 }
 
 /// For each model (by id) exported from Unreal, the set (by path) each of its slots wears, and how it's drawn.
@@ -258,9 +284,15 @@ pub(in crate::materials) fn link_unreal_slots(
 /// (`unity_remaps`); for a model of one slot, the one the pack's prefabs draw it with (see [`PrefabWear`]); or else
 /// one named after the slot (or after the model and the slot, `Crate-Paint`) within the
 /// model's reach (see [`slot_reach`]), the nearest to the model where several are. Each model wearing them is linked
-/// to them, and `material_slots` in its meta says which slot wears which (by material id), for drawing it. Returns
-/// the models that wear any. Models exported from Unreal (with `slot_looks`) are left to [`link_unreal_slots`].
-pub(super) fn link_unity_slots(tx: &Connection, pack_id: &str, prefabs: &PrefabWear) -> Result<HashSet<String>> {
+/// to them, and `material_slots` in its meta says which slot wears which (by material id), for drawing it. Slots Unity
+/// has nothing for wear what's named after them (`named`). Returns the models that wear any. Models exported from Unreal
+/// (with `slot_looks`) are left to [`link_unreal_slots`].
+pub(super) fn link_unity_slots(
+    tx: &Connection,
+    pack_id: &str,
+    prefabs: &PrefabWear,
+    named: &Named,
+) -> Result<HashSet<String>> {
     let worn: HashMap<String, serde_json::Value> = tx
         .prepare(
             "SELECT id, json_extract(meta, '$.material_slots') FROM assets
@@ -285,18 +317,51 @@ pub(super) fn link_unity_slots(tx: &Connection, pack_id: &str, prefabs: &PrefabW
         ))?
         .query_map([pack_id], |r| Ok((r.get(0)?, r.get(1)?)))?
         .collect::<rusqlite::Result<_>>()?;
-    let mut slotted = HashSet::new();
-    // A thumbnail dressed in materials a model no longer wears is drawn again (see [`dress_models`]).
+    let mut wears = if unity.is_empty() { BTreeMap::new() } else { unity_slots(tx, pack_id, prefabs, &unity)? };
+    for (model, slots) in &named.0 {
+        let has = wears.entry(model.clone()).or_default();
+        for (slot, material) in slots {
+            if !has.contains_key(slot) {
+                has.insert(slot.clone(), material.as_str().into());
+            }
+        }
+    }
+    // A thumbnail dressed in materials a model no longer wears, or in one for all its slots before each had its own, is
+    // drawn again (see [`dress_models`]).
     let mut changed = tx.prepare_cached(
         "UPDATE assets SET meta = json_set(json_remove(meta, '$.thumb_dressed'), '$.redress', 1)
           WHERE id = ?1 AND thumb_hash IS json_extract(meta, '$.thumb_dressed')",
     )?;
-    if unity.is_empty() {
-        for id in worn.keys() {
-            changed.execute([id])?;
+    let mut insert = tx.prepare_cached(
+        "INSERT INTO asset_links (from_id, to_id, rel) VALUES (?1, ?2, 'material') ON CONFLICT DO NOTHING",
+    )?;
+    let mut save =
+        tx.prepare_cached("UPDATE assets SET meta = json_set(meta, '$.material_slots', json(?2)) WHERE id = ?1")?;
+    for (model, slots) in &wears {
+        for material in slots.values().filter_map(serde_json::Value::as_str) {
+            insert.execute(params![model, material])?;
         }
-        return Ok(slotted);
+        let slots = serde_json::Value::Object(slots.clone());
+        if worn.get(model) != Some(&slots) {
+            changed.execute([model])?;
+        }
+        save.execute(params![model, slots.to_string()])?;
     }
+    for model in worn.keys().filter(|m| !wears.contains_key(*m)) {
+        changed.execute([model])?;
+    }
+    Ok(wears.into_keys().collect())
+}
+
+/// Which of Unity's materials (`unity`: each one's id, and its `.mat`'s path) go in which slots, by model, for
+/// [`link_unity_slots`]. Models that wear none are left out.
+fn unity_slots(
+    tx: &Connection,
+    pack_id: &str,
+    prefabs: &PrefabWear,
+    unity: &[(String, String)],
+) -> Result<BTreeMap<String, serde_json::Map<String, serde_json::Value>>> {
+    let mut out = BTreeMap::new();
     let by_file: HashMap<&str, &str> = unity.iter().map(|(id, path)| (path.as_str(), id.as_str())).collect();
     let guids: HashMap<String, String> = tx
         .prepare("SELECT guid, path FROM unity_guids WHERE pack_id = ?1")?
@@ -315,11 +380,6 @@ pub(super) fn link_unity_slots(tx: &Connection, pack_id: &str, prefabs: &PrefabW
         )?
         .query_map([pack_id], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)))?
         .collect::<rusqlite::Result<_>>()?;
-    let mut insert = tx.prepare_cached(
-        "INSERT INTO asset_links (from_id, to_id, rel) VALUES (?1, ?2, 'material') ON CONFLICT DO NOTHING",
-    )?;
-    let mut save =
-        tx.prepare_cached("UPDATE assets SET meta = json_set(meta, '$.material_slots', json(?2)) WHERE id = ?1")?;
     for (model_id, model_path, names) in models {
         let names: Vec<String> = serde_json::from_str(&names).unwrap_or_default();
         let model_words = words(stem_of(&model_path));
@@ -358,26 +418,20 @@ pub(super) fn link_unity_slots(tx: &Connection, pack_id: &str, prefabs: &PrefabW
                     .map(|i| unity[i].0.as_str())
             };
             if let Some(mat_id) = remapped.or(from_prefabs).or_else(by_name) {
-                insert.execute(params![model_id, mat_id])?;
                 slots.insert(name, mat_id.into());
             }
         }
-        let slots = (!slots.is_empty()).then_some(serde_json::Value::Object(slots));
-        if worn.contains_key(&model_id) && worn.get(&model_id) != slots.as_ref() {
-            changed.execute([&model_id])?;
-        }
-        if let Some(slots) = slots {
-            save.execute(params![model_id, slots.to_string()])?;
-            slotted.insert(model_id);
+        if !slots.is_empty() {
+            out.insert(model_id, slots);
         }
     }
-    Ok(slotted)
+    Ok(out)
 }
 
 /// Where a material named after a model's slot may come from. In a Unity project, the project (the folder holding
 /// its `Assets`), as Unity looks for one no further; elsewhere, the model's own part of the pack, its folder's parent
 /// and below. Either way a bundle's other kits are out of reach: "skin" in one character kit isn't another's.
-fn slot_reach(model_dir: &[&str]) -> String {
+pub(super) fn slot_reach(model_dir: &[&str]) -> String {
     let end = match model_dir.iter().rposition(|s| s.eq_ignore_ascii_case("assets")) {
         Some(i) => i + 1,
         None => model_dir.len().saturating_sub(1),
@@ -386,7 +440,7 @@ fn slot_reach(model_dir: &[&str]) -> String {
 }
 
 /// Whether `dir` is `root` or a folder inside it, ignoring case.
-fn within(dir: &str, root: &str) -> bool {
+pub(super) fn within(dir: &str, root: &str) -> bool {
     dir.get(..root.len()).is_some_and(|head| head.eq_ignore_ascii_case(root))
         && (dir.len() == root.len() || dir.as_bytes()[root.len()] == b'/')
 }

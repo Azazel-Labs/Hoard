@@ -28,9 +28,15 @@ but concurrent counters, histories, and dismissals benefit from database transac
    3 levels deep), with `..`/absolute-path rejection and limits on expanded size and file count. A `.unitypackage`
    is rebuilt into its original `Assets/…` tree. `__MACOSX` and `.DS_Store` are dropped; Unity `.meta` files are read
    for their GUIDs and a model's material slots (so materials, prefabs and models link to theirs) and then dropped,
-   along with Godot `.import` files. Wrapper folders are collapsed and the innermost folder's name becomes the pack
-   name. A `.gltf` becomes a `.glb` with its `.bin` packed in when nothing is lost (no other glTF reads that `.bin`),
-   meshopt compression and all; its textures stay files beside it. Watched folders are never changed.
+   along with Godot `.import` files. A Kiwicat model's import options (`crate.glb.import` beside `crate.glb`, a JSON
+   object, where Godot's is INI-style text) are kept instead: linked to the model, hidden from the grid, shown in its
+   details and sent wherever it goes, beside it under their own name, except by `hoard sync` and the Godot plugin into
+   a Godot project, where Godot keeps its own. The model's listed size, the 3D views, its measured views, turntable
+   and placement use their `scale`, along the file's own axes, and so do the pieces cut from it (the file itself is
+   sent as it is). Wrapper folders are collapsed and the innermost folder's name becomes the pack name. A `.gltf`
+   becomes a `.glb` with its `.bin` packed in when nothing is lost (no other glTF reads that `.bin`, and no import
+   options name the `.gltf`), meshopt compression and all; its textures stay files beside it. Watched folders are
+   never changed.
 2. **Store.** Each file's BLAKE3 hash is its name in blob storage, so a file shared by ten packs is stored once,
    corruption is detectable, and blobs never change (cache them forever, back them up with any sync tool).
 3. **Analyze.**
@@ -44,9 +50,10 @@ but concurrent counters, histories, and dismissals benefit from database transac
      Meta), and the settings Stable Diffusion front ends keep in PNGs (AUTOMATIC1111, Forge, ComfyUI, InvokeAI,
      NovelAI, Fooocus). It's what the file declares: metadata can be stripped, and invisible watermarks such as
      Google's SynthID can only be read by their maker's detector.
-   - GPU textures, decoded in pure Rust: DDS (BC1-7, raw RGBA/BGRA, float, legacy DXT and bitmask formats) and KTX2
-     (BCn, ETC2/EAC, ASTC, raw, with zstd or zlib supercompression), with their GPU format and mip count, and so
-     are KTX 1, PowerVR (`.pvr`, with PVRTC and ETC1 too) and Valve's VTF. Basis Universal (KTX2 with BasisLZ/ETC1S
+   - GPU textures, decoded in pure Rust by [pixelsmelt](https://github.com/Azazel-Labs/pixelsmelt): DDS (BC1-7, raw
+     RGBA/BGRA, float, legacy DXT and bitmask formats) and KTX2 (BCn, ETC2/EAC, ASTC, raw, with zstd or zlib
+     supercompression), with their GPU format and mip count, and so are KTX 1, PowerVR (`.pvr`, with PVRTC and ETC1
+     too) and Valve's VTF. HDR ones (BC6H, float) are tone mapped as EXR is. Basis Universal (KTX2 with BasisLZ/ETC1S
      or UASTC, and `.basis` files) is transcoded in pure Rust too. Aseprite files show their first frame with frame,
      layer and animation-tag counts. Icons and cursors (ICO, CUR), QOI, PNM (`.ppm`, `.pgm`, `.pbm`) and PCX are
      pictures too, and so is JPEG XL, decoded in pure Rust. AVIF and HEIC (iPhone photos) are read by ffmpeg once
@@ -508,7 +515,9 @@ worked out again when the model's file, its front or its pack's facing changes.
   surface is for.
 - **Two frames.** Sizes, heights and `center_m` are in the measured views' frame (Y up, the pack's facing applied,
   turned so the front is +Z). `center_file_m` is the same point in the file's own coordinates, as an engine
-  importing the file places it. A surface's `id` comes from the file's, so setting a front keeps it.
+  importing the file places it. A surface's `id` comes from the file's, so setting a front keeps it. A model with
+  import options that scale it is worked out at that size (`frame.import_scale`), but `center_file_m` and the ids stay
+  in the file's own, unscaled coordinates.
 - **Meters.** Thresholds assume the file is in meters, as glTF says; a model exported 100 times too big is measured
   as it is.
 - **Room around it is never guessed.** `clearance` lists only what was written down.
@@ -1186,7 +1195,7 @@ for vector art and video, potions for sprite sheets, books for the rest). Each a
 added since you last looked is loot to collect, and **Collect** pours it in. The hoard is seen through an arcade screen
 (the button in its corner turns that off, for this browser) and can fill the screen. Under it are the library's totals.
 
-**The cache limit.** Settings → Performance → Cache limit (100 GB unless you change it) is the most room Hoard's
+**The cache limit.** Settings → Performance → Cache limit (200 GB unless you change it) is the most room Hoard's
 cache may take: everything it keeps besides the library and the database, which is thumbnails and previews, imports
 being unpacked, conversions' scratch, the Unreal export's throwaway projects, and the programs and models it
 downloads, the Unreal Editor it installed included. It's measured in the background, and the page shows how full it
@@ -1301,12 +1310,16 @@ Library and Account pages of Settings.
 - **Forgot your password?** On the server, `hoardd --reset-password <name>` prints a new one and signs that account out
   everywhere. In Docker: `docker compose exec hoard hoardd --reset-password <name>`.
 
-### Quicky access
+### Quick links
 
-Settings → Account → **Quicky** creates a copyable, single-use claim link. Choose its name, permissions, claim
-window (15 minutes by default), and inactivity limit (7 days by default). Creating the link allocates no access
-token. Opening it does not consume it: the recipient presses **Claim token**, then copies the token shown once.
-Pending links can be revoked; claimed tokens appear in the normal access-token list and can be revoked there.
+Settings → Account → **Access tokens** offers two ways to make a token, side by side: a **quick link** and a
+**long-lived token**. **Make a quick link** creates a copyable, single-use claim link in one click, with the defaults
+it states: what you can do or less (Can look by default), a claim window of 15 minutes and an inactivity limit of
+7 days. **Options** changes its name, permissions, claim window and inactivity limit. Creating the link allocates no
+access token. Opening it does not consume it: the recipient presses **Claim token**, then copies the token shown once,
+along with Hoard's MCP address, a Claude Code command that connects with the token, and the `hoard` CLI options.
+Links waiting to be claimed are listed above the tokens and can be revoked there; claimed tokens join the token list
+and can be revoked there too.
 
 For a script or assistant, take the code after `#` in the link and send JSON `{"code":"<code>"}` to
 `POST /api/auth/quicky/claim` at the same Hoard origin. No existing authentication is required: possession of the

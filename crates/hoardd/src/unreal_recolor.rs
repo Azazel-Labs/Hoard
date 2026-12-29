@@ -10,7 +10,6 @@ use hoard_core::AssetKind;
 use hoard_unreal::convert::{self, Outcome};
 use hoard_unreal::package::{recolor_png, written_here};
 use rusqlite::params;
-use serde_json::json;
 
 use crate::{AppState, db, jobs};
 
@@ -37,16 +36,24 @@ pub(crate) async fn run(state: AppState) {
 
 async fn recolor(state: &AppState) -> Result<usize> {
     let todo = db::call(&state.pool, |c| {
+        // Nearly always nothing: then no write waits its turn behind the others starting up, for nothing.
+        if !c.query_row("SELECT EXISTS (SELECT 1 FROM unreal_recolor)", [], |r| r.get::<_, bool>(0))? {
+            return Ok(Vec::new());
+        }
         // One whose asset has since gone or changed has nothing left to put right.
-        c.execute(
+        let tx = db::transaction(c, "unreal_recolor::forget_gone")?;
+        tx.execute(
             "DELETE FROM unreal_recolor WHERE NOT EXISTS (
                SELECT 1 FROM assets a JOIN asset_origin o ON o.asset_id = a.id
                 WHERE a.id = unreal_recolor.asset_id AND a.blob_hash = unreal_recolor.blob_hash)",
             [],
         )?;
+        tx.commit()?;
+        // From the list, in that order: left to itself, SQLite went through every asset or every converted file.
         let mut stmt = c.prepare(
             "SELECT r.asset_id, r.blob_hash, o.blob_hash, COALESCE(o.notes, ''), a.pack_id
-               FROM unreal_recolor r JOIN assets a ON a.id = r.asset_id JOIN asset_origin o ON o.asset_id = a.id",
+               FROM unreal_recolor r CROSS JOIN assets a ON a.id = r.asset_id
+               CROSS JOIN asset_origin o ON o.asset_id = a.id",
         )?;
         let rows = stmt
             .query_map([], |r| {
@@ -105,14 +112,7 @@ async fn recolor(state: &AppState) -> Result<usize> {
         // have read them before.
         db::call(&state.pool, move |c| {
             for p in &packs {
-                let waiting: bool = c
-                    .prepare_cached(
-                        "SELECT EXISTS (SELECT 1 FROM jobs WHERE pack_id = ?1 AND kind = ?2 AND status = 'queued')",
-                    )?
-                    .query_row(params![p, jobs::RETAG], |r| r.get(0))?;
-                if !waiting {
-                    db::enqueue(c, jobs::RETAG, Some(p), &json!({ "then_llm": false }))?;
-                }
+                db::enqueue_retag(c, p, false)?;
             }
             Ok(())
         })

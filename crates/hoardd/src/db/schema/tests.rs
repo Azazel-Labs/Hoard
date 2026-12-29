@@ -1339,6 +1339,34 @@ fn failed_animations_are_tried_again() {
     assert_eq!(waiting, "walk");
 }
 
+/// Every take made before takes copied out only their own clip's bytes is made again, whatever its file's format;
+/// nothing else is touched.
+#[test]
+fn takes_carrying_their_whole_file_are_made_again() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut conn = baseline_db(dir.path());
+    let step = MIGRATIONS
+        .iter()
+        .position(|m| m.contains("'$.take_from', '') WHERE json_extract(meta, '$.take_of') IS NOT NULL"))
+        .unwrap();
+    migrate(&mut conn, &dir.path().join("backups"), &MIGRATIONS[..step]).unwrap();
+    conn.execute_batch(
+        r#"INSERT INTO blobs (hash, size, created_at) VALUES ('h1', 1, 'x'), ('h2', 1, 'x'), ('h3', 1, 'x');
+         INSERT INTO assets (id, pack_id, blob_hash, path, name, ext, kind, meta, created_at, updated_at) VALUES
+           ('hero', 'p1', 'h1', 'hero.glb', 'hero', 'glb', 'model', '{}', 'x', 'x'),
+           ('run', 'p1', 'h2', 'hero@Run.glb', 'Run', 'glb', 'animation',
+              '{"take_of":"hero","take":"Run","take_from":"h1"}', 'x', 'x'),
+           ('jump', 'p1', 'h3', 'jump.glb', 'jump', 'glb', 'animation', '{"secs":1}', 'x', 'x');"#,
+    )
+    .unwrap();
+    migrate(&mut conn, &dir.path().join("backups"), &MIGRATIONS[..=step]).unwrap();
+    let meta =
+        |id: &str| -> String { conn.query_row("SELECT meta FROM assets WHERE id = ?1", [id], |r| r.get(0)).unwrap() };
+    assert_eq!(meta("run"), r#"{"take_of":"hero","take":"Run","take_from":""}"#);
+    assert_eq!(meta("hero"), "{}");
+    assert_eq!(meta("jump"), r#"{"secs":1}"#);
+}
+
 /// Packs with models exported from Unreal look for their materials again, unless about to.
 #[test]
 fn unreal_models_look_for_their_materials() {
@@ -1369,4 +1397,95 @@ fn unreal_models_look_for_their_materials() {
         .collect::<rusqlite::Result<_>>()
         .unwrap();
     assert_eq!(jobs, ["materials p1", "retag p2"]);
+}
+
+/// Unreal animations that failed as they loaded are tried again, but not one with no skeleton, nor another kind of asset.
+#[test]
+fn animations_that_failed_to_load_are_tried_again() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut conn = baseline_db(dir.path());
+    let step = MIGRATIONS.iter().position(|m| m.contains("errors as it loads passed over")).unwrap();
+    migrate(&mut conn, &dir.path().join("backups"), &MIGRATIONS[..step]).unwrap();
+    conn.execute_batch(
+        r#"INSERT INTO blobs (hash, size, created_at) VALUES ('h', 1, 'x');
+         INSERT INTO assets (id, pack_id, blob_hash, path, name, ext, kind, meta, created_at, updated_at) VALUES
+           ('idle', 'p1', 'h', 'idle', 'idle', 'uasset', 'animation', '{"ue_tags":{"Skeleton":"Skeleton''/Game/S.S''"}}', 'x', 'x'),
+           ('lost', 'p1', 'h', 'lost', 'lost', 'uasset', 'animation', '{"ue_tags":{"Skeleton":"None"}}', 'x', 'x'),
+           ('bare', 'p1', 'h', 'bare', 'bare', 'uasset', 'animation', '{}', 'x', 'x'),
+           ('mesh', 'p1', 'h', 'mesh', 'mesh', 'uasset', 'model', '{"ue_tags":{"Skeleton":"Skeleton''/Game/S.S''"}}', 'x', 'x');
+         INSERT INTO unreal_status (asset_id, status, class, reason, updated_at) VALUES
+           ('idle', 'failed', 'AnimSequence', 'x', 'x'), ('lost', 'failed', 'AnimSequence', 'x', 'x'),
+           ('bare', 'failed', 'AnimSequence', 'x', 'x'), ('mesh', 'failed', 'SkeletalMesh', 'x', 'x');"#,
+    )
+    .unwrap();
+    migrate(&mut conn, &dir.path().join("backups"), &MIGRATIONS[..=step]).unwrap();
+    let waiting: String = conn
+        .query_row("SELECT group_concat(asset_id) FROM unreal_status WHERE status = 'needs_editor'", [], |r| r.get(0))
+        .unwrap();
+    assert_eq!(waiting, "idle");
+}
+
+/// Models whose thumbnail came out all black are drawn again, in case their color is in their glow; those with any color
+/// in it, in a pack's materials or drawn from a `.blend` aren't.
+#[test]
+fn black_models_are_drawn_again() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut conn = baseline_db(dir.path());
+    let step = MIGRATIONS.iter().position(|m| m.contains("'[0-4]?0000??'")).unwrap();
+    migrate(&mut conn, &dir.path().join("backups"), &MIGRATIONS[..step]).unwrap();
+    conn.execute_batch(
+        r#"INSERT INTO blobs (hash, size, created_at) VALUES ('h', 1, 'x'), ('black', 1, 'x'), ('dark', 1, 'x'), ('red', 1, 'x');
+         INSERT INTO looks (thumb_hash, version, palette, descriptor, phash) VALUES
+           ('black', 1, x'000000ff', x'00', 0), ('dark', 1, x'2f0000cc42000033', x'00', 0),
+           ('red', 1, x'2f0000cc42300033', x'00', 0);
+         INSERT INTO assets (id, pack_id, blob_hash, path, name, ext, kind, meta, thumb_hash, created_at, updated_at) VALUES
+           ('bunny', 'p1', 'h', 'bunny.usdz', 'bunny', 'usdz', 'model', '{}', 'black', 'x', 'x'),
+           ('grass', 'p1', 'h', 'grass.fbx', 'grass', 'fbx', 'model', '{}', 'dark', 'x', 'x'),
+           ('shoe', 'p1', 'h', 'shoe.glb', 'shoe', 'glb', 'model', '{}', 'red', 'x', 'x'),
+           ('tire', 'p1', 'h', 'tire.fbx', 'tire', 'fbx', 'model', '{"thumb_dressed":"m"}', 'black', 'x', 'x'),
+           ('scene', 'p1', 'h', 'scene.blend', 'scene', 'blend', 'model', '{}', 'black', 'x', 'x'),
+           ('night', 'p1', 'h', 'night.png', 'night', 'png', 'texture', '{}', 'black', 'x', 'x');
+         UPDATE assets SET thumb_drawn = 2;"#,
+    )
+    .unwrap();
+    migrate(&mut conn, &dir.path().join("backups"), &MIGRATIONS[..=step]).unwrap();
+    let again: Vec<String> = conn
+        .prepare("SELECT id FROM assets WHERE thumb_drawn = 0 AND thumb_hash IS NOT NULL ORDER BY id")
+        .unwrap()
+        .query_map([], |r| r.get(0))
+        .unwrap()
+        .collect::<rusqlite::Result<_>>()
+        .unwrap();
+    assert_eq!(again, ["bunny", "grass"]);
+}
+
+/// GPU textures and cursors are read again, and what was made from them goes; other pictures are left be.
+#[test]
+fn gpu_textures_are_read_again() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut conn = baseline_db(dir.path());
+    let step = MIGRATIONS.iter().position(|m| m.contains("'vtf', 'cur'")).unwrap();
+    migrate(&mut conn, &dir.path().join("backups"), &MIGRATIONS[..step]).unwrap();
+    conn.execute_batch(
+        "PRAGMA foreign_keys = OFF;
+         DELETE FROM jobs;
+         UPDATE packs SET status = 'ready' WHERE id = 'p1';
+         INSERT INTO assets (id, pack_id, blob_hash, path, name, ext, kind, meta, created_at, updated_at) VALUES
+           ('leaf', 'p1', 'h1', 'leaf.dds', 'leaf', 'dds', 'texture', '{}', 'x', 'x'),
+           ('sky', 'p1', 'h2', 'sky.ktx2', 'sky', 'ktx2', 'texture', '{\"analysis_error\":\"no\"}', 'x', 'x'),
+           ('wall', 'p1', 'h3', 'wall.png', 'wall', 'png', 'texture', '{}', 'x', 'x');
+         INSERT INTO derivatives (asset_id, kind, blob_hash, created_at) VALUES
+           ('leaf', 'lite', 'd1', 'x'), ('leaf', 'as:png', 'd2', 'x'), ('wall', 'lite', 'd3', 'x');",
+    )
+    .unwrap();
+    migrate(&mut conn, &dir.path().join("backups"), &MIGRATIONS[..=step]).unwrap();
+    let strings = |sql: &str| -> Vec<String> {
+        conn.prepare(sql).unwrap().query_map([], |r| r.get(0)).unwrap().collect::<rusqlite::Result<_>>().unwrap()
+    };
+    assert_eq!(strings("SELECT asset_id || ' ' || kind FROM derivatives"), ["wall lite"]);
+    assert_eq!(
+        strings("SELECT e.value FROM jobs j, json_each(j.payload, '$.assets') e WHERE j.kind = 'retag' ORDER BY 1"),
+        ["leaf", "sky"]
+    );
+    assert_eq!(strings("SELECT json_type(payload, '$.then_llm') FROM jobs WHERE kind = 'retag'"), ["false"]);
 }

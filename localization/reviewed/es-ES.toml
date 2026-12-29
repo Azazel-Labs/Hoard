@@ -1,8 +1,8 @@
 version = 2
 
 [readme]
-source = "a45f04f33cd1c2aa2db2c7dee90eb4bea912c9879aa870c747efbb2004708b2d"
-translation = "baf0ac3cd85b69015dff972bf6af04a13f51937f8c2fd5b20046e7c57ac8f989"
+source = "93aabeec7105ee813b78a3e5c61c84c7d13525c8c50dd50e7aa7ce951f46c3c0"
+translation = "26cbaf10b944a067d2c31ec7884c0bd3e799f64fdb152dcb921346d8ea0ef276"
 
 [messages.about-blender]
 source = "Converts 3D models and makes their thumbnails."
@@ -137,12 +137,16 @@ source = "Claude and other AI apps"
 translation = "Claude y otras aplicaciones de IA"
 
 [messages.account-ai-apps-hint]
-source = "Connect Claude (or any MCP app) and it can search and fetch assets for you, and describe and tag what Hoard hasn’t yet. It signs in to Hoard the first time; you allow it here in the browser."
-translation = "Conecta Claude (o cualquier aplicación MCP) y podrá buscar y obtener recursos por ti, y describir y etiquetar lo que Hoard aún no ha hecho. Inicia sesión en Hoard la primera vez; tú lo permites aquí, en el navegador."
+source = "Add this address to Claude or any MCP app. The first time, you allow it here in the browser; then it can search, fetch, describe and tag assets as you."
+translation = "Añade esta dirección a Claude o a cualquier aplicación MCP. La primera vez la permites aquí, en el navegador; después puede buscar, obtener, describir y etiquetar recursos como tú."
 
 [messages.account-app-signin]
 source = "The Hoard app signs you in by itself, so there’s no password. Make an access token below for the engine plugins and the hoard command."
 translation = "La aplicación Hoard inicia sesión por ti, así que no hay contraseña. Crea abajo un token de acceso para los complementos de los motores y el comando hoard."
+
+[messages.account-bearer]
+source = "MCP clients and other programs send it in a header:"
+translation = "Los clientes MCP y otros programas lo envían en una cabecera:"
 
 [messages.account-change-password]
 source = "Change password"
@@ -171,6 +175,10 @@ translation = '{ " " }para iniciar sesión.{ " " }'
 [messages.account-claude-code-4]
 source = '{ " " }describes a pack.'
 translation = '{ " " }describe un paquete.'
+
+[messages.account-claude-setup]
+source = "How to add it to Claude"
+translation = "Cómo añadirla a Claude"
 
 [messages.account-cli-1]
 source = 'For the CLI:{ " " }'
@@ -252,6 +260,14 @@ translation = "Pueden buscar, ver la vista previa y descargar, pero no añadir, 
 source = "How they sign in"
 translation = "Cómo inicia sesión"
 
+[messages.account-lasting]
+source = "Long-lived token"
+translation = "Token de larga duración"
+
+[messages.account-lasting-intro]
+source = "For the command line, scripts and the Unreal worker. Shown once, then it works until you revoke it."
+translation = "Para la línea de comandos, scripts y el worker de Unreal. Se muestra una vez y funciona hasta que lo revoques."
+
 [messages.account-live]
 source = "Using Hoard now"
 translation = "Usando Hoard ahora"
@@ -263,10 +279,6 @@ translation = "Aplicaciones que han pedido algo a Hoard en los últimos 10 minut
 [messages.account-live-last]
 source = "last: { $what } · { $when } · requests: { $calls }"
 translation = "último: { $what } · { $when } · peticiones: { $calls }"
-
-[messages.account-live-none]
-source = "Nothing has asked Hoard for anything in the last 10 minutes."
-translation = "Nada ha pedido nada a Hoard en los últimos 10 minutos."
 
 [messages.account-load-failed]
 source = "Couldn't load accounts: { $error }"
@@ -496,17 +508,9 @@ translation = "Tokens de acceso"
 source = "You see everyone’s tokens and connected apps; others see their own."
 translation = "Ves los tokens y las aplicaciones conectadas de todos; los demás ven los suyos."
 
-[messages.account-tokens-hint-1]
-source = 'For the{ " " }'
-translation = 'Para la herramienta de línea de comandos{ " " }'
-
-[messages.account-tokens-hint-2]
-source = '{ " " }command line tool, scripts, MCP clients and the Unreal worker: they send it as{ " " }'
-translation = ', los scripts, los clientes MCP y el worker de Unreal: lo envían como{ " " }'
-
-[messages.account-tokens-hint-3]
-source = ". A token can do what you choose, up to what you can, but never manage accounts or tokens. One that only looks is enough to search and download, and to sync a project."
-translation = ". Un token puede hacer lo que elijas, hasta lo que puedes hacer tú, pero nunca gestionar cuentas ni tokens. Con uno que solo puede ver basta para buscar y descargar, y para sincronizar un proyecto."
+[messages.account-tokens-intro]
+source = "For what can’t sign in through the browser: scripts, the command line, MCP clients and the Unreal worker. Each can do what you choose, up to what you can, but never manage accounts or tokens."
+translation = "Para lo que no puede iniciar sesión en el navegador: scripts, la línea de comandos, clientes MCP y el worker de Unreal. Cada uno puede hacer lo que elijas, hasta lo que tú puedes, pero nunca gestionar cuentas ni tokens."
 
 [messages.account-what-can-do]
 source = "What { $name } can do"
@@ -2778,6 +2782,10 @@ translation = "Género"
 source = "HDR (preview is tone-mapped)"
 translation = "HDR (la vista previa tiene mapeo de tonos)"
 
+[messages.asset-meta-import-options]
+source = "Import options"
+translation = "Opciones de importación"
+
 [messages.asset-meta-key]
 source = "Key"
 translation = "Tonalidad"
@@ -3201,6 +3209,10 @@ translation = "archivo vinculado"
 [messages.asset-rel-material]
 source = "material file"
 translation = "archivo de material"
+
+[messages.asset-rel-options]
+source = "import options"
+translation = "opciones de importación"
 
 [messages.asset-rel-sample]
 source = "sample"
@@ -4935,6 +4947,10 @@ translation = "no se ha podido descargar { $model }: { $reason }"
 [messages.error-model-server-refused]
 source = "the model server: { $reason }"
 translation = "el servidor de modelos: { $reason }"
+
+[messages.error-motion-2d-only]
+source = "only 2D animations take a moving thumbnail recorded by a browser"
+translation = "solo las animaciones 2D aceptan una miniatura en movimiento grabada por un navegador"
 
 [messages.error-motion-fps]
 source = "moving thumbnails play at 12, 24 or 30 frames a second"
@@ -8641,8 +8657,8 @@ translation = """
     }"""
 
 [messages.news-cache-limit-body]
-source = "Hoard's cache, Unreal Editor included, stays under a limit you set in Performance: 100 GB to start with. At the limit, or when the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Unreal conversions also have their own limit there, one at a time to start with."
-translation = "La caché de Hoard, Unreal Editor incluido, se mantiene por debajo de un límite que eliges en Rendimiento: 100 GB para empezar. Al llegar al límite, o cuando se acaba el disco o la memoria, Hoard deja de empezar trabajo nuevo y lo mantiene todo en la cola, en vez de fallar un paquete tras otro. Las conversiones de Unreal también tienen ahí su propio límite, de una en una para empezar."
+source = "Hoard's cache, Unreal Editor included, stays under a limit you set in Performance: 200 GB to start with. At the limit, or when the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Unreal conversions also have their own limit there, one at a time to start with."
+translation = "La caché de Hoard, Unreal Editor incluido, se mantiene por debajo de un límite que eliges en Rendimiento: 200 GB para empezar. Al llegar al límite, o cuando se acaba el disco o la memoria, Hoard deja de empezar trabajo nuevo y lo mantiene todo en la cola, en vez de fallar un paquete tras otro. Las conversiones de Unreal también tienen ahí su propio límite, de una en una para empezar."
 
 [messages.news-cache-limit-title]
 source = "A limit on Hoard's cache"
@@ -8720,6 +8736,14 @@ translation = "Pon un archivo .hoardignore en la carpeta de un paquete, escrito 
 source = "Leave files out of a pack"
 translation = "Deja archivos fuera de un paquete"
 
+[messages.news-kiwicat-options-body]
+source = "The import options file beside a Kiwicat model (crate.glb.import) now goes with it in downloads and bundles. Its details list the options, and its size is shown at the scale they set. Watched folders pick them up on their next scan; uploaded packs need importing again."
+translation = "El archivo de opciones de importación junto a un modelo de Kiwicat (crate.glb.import) ahora lo acompaña en las descargas y los paquetes. Los detalles del modelo muestran las opciones, y su tamaño se muestra a la escala que fijan. Las carpetas vigiladas las recogen en su próximo escaneo; los paquetes subidos deben volver a importarse."
+
+[messages.news-kiwicat-options-title]
+source = "Kiwicat models keep their import options"
+translation = "Los modelos de Kiwicat conservan sus opciones de importación"
+
 [messages.news-look-again]
 source = "Look again"
 translation = "Volver a verlo"
@@ -8787,6 +8811,14 @@ translation = "Los modelos Collada, X3D, VRML, OFF y VRM, las animaciones BVH y 
 [messages.news-models-read-title]
 source = "More 3D formats, no Blender needed"
 translation = "Más formatos 3D, sin Blender"
+
+[messages.news-motion-2d-body]
+source = "With moving thumbnails on, Spine and DragonBones skeletons, Lottie animations, Aseprite files and sprite sheets play a short loop while you point at their tiles, as 3D animations do. Your browser records each one’s loop when you open it, or a whole pack’s with Make thumbnails in this browser."
+translation = "Con las miniaturas en movimiento activadas, los esqueletos de Spine y DragonBones, las animaciones Lottie, los archivos de Aseprite y las hojas de sprites reproducen un bucle corto mientras señalas su mosaico, como las animaciones 3D. Tu navegador graba el bucle de cada una cuando la abres, o el de un paquete entero con Crear miniaturas en este navegador."
+
+[messages.news-motion-2d-title]
+source = "2D animations move on their tiles"
+translation = "Las animaciones 2D se mueven en sus mosaicos"
 
 [messages.news-motion-fps-body]
 source = "Animation thumbnails can now be made at 12, 24 or 30 frames a second."
@@ -8869,24 +8901,24 @@ source = """
 { quicky-intro }
 
 # reference quicky-intro
-Share a single-use link. A token is created only when claimed and is removed after inactivity."""
+A single-use link to hand to an assistant or a teammate. Whoever claims it gets their own token, which goes away once it’s left unused."""
 translation = """
 { quicky-intro }
 
 # reference quicky-intro
-Comparte un enlace de un solo uso. El token se crea al canjearlo y se elimina tras un período de inactividad."""
+Un enlace de un solo uso para dárselo a un asistente o a un compañero. Quien lo canjee obtiene su propio token, que desaparece cuando deja de usarse."""
 
 [messages.news-quicky-access-title]
 source = """
 { quicky-title }
 
 # reference quicky-title
-Quicky"""
+Quick link"""
 translation = """
 { quicky-title }
 
 # reference quicky-title
-Quicky"""
+Enlace rápido"""
 
 [messages.news-quiet-tags-body]
 source = "The sidebar leaves out a tag every result already has, like sfx while you look at sounds; one you picked stays. Above the grid, clips stacked on their file’s tile are counted apart from supporting files."
@@ -9043,6 +9075,14 @@ translation = "Una ranura de un modelo cuyo material Hoard no ha encontrado, o q
 [messages.news-unknown-materials-title]
 source = "Find models missing their materials"
 translation = "Encuentra modelos a los que les faltan materiales"
+
+[messages.news-unreal-cache-body]
+source = "Unreal packs often carry Unreal Editor’s cache of prepared data (.ddp files), gigabytes that Unreal makes again from the pack. Hoard now leaves them out of new packs. To keep them, turn on Keep Unreal’s cache files in Adding packs."
+translation = "Los paquetes de Unreal suelen traer la caché de datos preparados de Unreal Editor (archivos .ddp), gigabytes que Unreal vuelve a generar a partir del paquete. Ahora Hoard los omite en los paquetes nuevos. Para conservarlos, activa Conservar los archivos de caché de Unreal en Añadir paquetes."
+
+[messages.news-unreal-cache-title]
+source = "Unreal’s cache files are left out"
+translation = "Se omiten los archivos de caché de Unreal"
 
 [messages.news-unreal-materials-body]
 source = "Models exported from Unreal packages show their materials, in thumbnails and in the 3D viewer. Each part wears its own, with leaves cut out and smoke see-through. Models already in your library are redrawn by themselves."
@@ -10572,16 +10612,16 @@ source = "Days without use"
 translation = "Días sin uso"
 
 [messages.quicky-expires]
-source = "Claim before { $at }"
-translation = "Canjear antes de { $at }"
+source = "Waiting to be claimed, until { $at }"
+translation = "Pendiente de canje, hasta { $at }"
 
 [messages.quicky-idle-note]
 source = "Removed after { $days } days without use."
 translation = "Se elimina tras { $days } días sin uso."
 
 [messages.quicky-intro]
-source = "Share a single-use link. A token is created only when claimed and is removed after inactivity."
-translation = "Comparte un enlace de un solo uso. El token se crea al canjearlo y se elimina tras un período de inactividad."
+source = "A single-use link to hand to an assistant or a teammate. Whoever claims it gets their own token, which goes away once it’s left unused."
+translation = "Un enlace de un solo uso para dárselo a un asistente o a un compañero. Quien lo canjee obtiene su propio token, que desaparece cuando deja de usarse."
 
 [messages.quicky-invalid]
 source = "This link has expired, was revoked, or has already been claimed."
@@ -10592,20 +10632,32 @@ source = "Use 1–1440 minutes to claim and 1–365 days of inactivity."
 translation = "Usa 1–1440 minutos para canjear y 1–365 días de inactividad."
 
 [messages.quicky-link]
-source = "Quicky"
-translation = "Quicky"
+source = "The quick link"
+translation = "El enlace rápido"
+
+[messages.quicky-made]
+source = "{ $name }: send this link to whoever should have access. It works once, until { $at }."
+translation = "{ $name }: envía este enlace a quien deba tener acceso. Funciona una vez, hasta { $at }."
 
 [messages.quicky-make]
-source = "Make quicky link"
-translation = "Crear enlace quicky"
+source = "Make a quick link"
+translation = "Crear un enlace rápido"
 
 [messages.quicky-minutes]
 source = "Minutes to claim"
 translation = "Minutos para canjear"
 
+[messages.quicky-options]
+source = "Options"
+translation = "Opciones"
+
+[messages.quicky-summary]
+source = "{ $role } · claim within { $minutes } · removed after { $days } without use"
+translation = "{ $role } · canjear en { $minutes } · se elimina tras { $days } sin uso"
+
 [messages.quicky-title]
-source = "Quicky"
-translation = "Quicky"
+source = "Quick link"
+translation = "Enlace rápido"
 
 [messages.report-close]
 source = "Close"
@@ -11884,6 +11936,10 @@ translation = "En la GPU: { $renderer }"
 [messages.settings-gpu-software]
 source = "No GPU found, so in software ({ $renderer })"
 translation = "No se ha encontrado ninguna GPU, así que por software ({ $renderer })"
+
+[messages.settings-keep-unreal-cache]
+source = "Keep Unreal’s cache files (.ddp)"
+translation = "Conservar los archivos de caché de Unreal (.ddp)"
 
 [messages.settings-limits]
 source = "Work and limits"

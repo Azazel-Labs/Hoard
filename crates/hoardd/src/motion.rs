@@ -184,33 +184,38 @@ struct Todo {
     still: bool,
 }
 
+/// The animations to draw: those lacking a still, or a motion thumbnail when `motion_on`, or with one from before the last
+/// fix to drawing. One that can't be read is left out until it can be: an Unreal montage or blend space only says which
+/// other animations to play, and has no file of its own to draw.
+fn to_draw(c: &rusqlite::Connection, motion_on: bool) -> Result<Vec<Todo>> {
+    let todo = c
+        .prepare(&format!(
+            "SELECT id, path, pack_id, motion, still FROM (
+               SELECT a.id, a.path, a.pack_id,
+                      ?1 AND NOT EXISTS (SELECT 1 FROM derivatives d
+                                         WHERE d.asset_id = a.id AND d.kind = 'motion' AND d.rev >= ?2) AS motion,
+                      a.thumb_source IS NULL
+                        AND NOT EXISTS (SELECT 1 FROM derivatives d
+                                        WHERE d.asset_id = a.id AND d.kind = 'still' AND d.rev >= ?2) AS still,
+                      EXISTS (SELECT 1 FROM derivatives d WHERE d.asset_id = a.id AND d.kind IN ('motion', 'still'))
+                        AS drawn
+                 FROM assets a WHERE a.kind = 'animation' AND a.archived_at IS NULL AND {readable})
+              WHERE motion OR still ORDER BY drawn, pack_id, path",
+            readable = crate::meshes::readable_sql()
+        ))?
+        .query_map(params![motion_on, DRAWN], |r| {
+            Ok(Todo { id: r.get(0)?, path: r.get(1)?, pack_id: r.get(2)?, motion: r.get(3)?, still: r.get(4)? })
+        })?
+        .collect::<rusqlite::Result<_>>()?;
+    Ok(todo)
+}
+
 async fn fill(state: &AppState) -> Result<()> {
     redraw_moved(state).await?;
     let motion_on = state.settings.get().motion_thumbs;
     // A thumbnail a browser drew is kept: it drew the clip mid-way too, with every texture. One drawn before the last
     // fix to drawing is drawn again; those not drawn at all go first.
-    let todo: Vec<Todo> = db::call(&state.pool, move |c| {
-        let rows = c
-            .prepare(
-                "SELECT id, path, pack_id, motion, still FROM (
-                   SELECT a.id, a.path, a.pack_id,
-                          ?1 AND NOT EXISTS (SELECT 1 FROM derivatives d
-                                             WHERE d.asset_id = a.id AND d.kind = 'motion' AND d.rev >= ?2) AS motion,
-                          a.thumb_source IS NULL
-                            AND NOT EXISTS (SELECT 1 FROM derivatives d
-                                            WHERE d.asset_id = a.id AND d.kind = 'still' AND d.rev >= ?2) AS still,
-                          EXISTS (SELECT 1 FROM derivatives d WHERE d.asset_id = a.id AND d.kind IN ('motion', 'still'))
-                            AS drawn
-                     FROM assets a WHERE a.kind = 'animation' AND a.archived_at IS NULL)
-                  WHERE motion OR still ORDER BY drawn, pack_id, path",
-            )?
-            .query_map(params![motion_on, DRAWN], |r| {
-                Ok(Todo { id: r.get(0)?, path: r.get(1)?, pack_id: r.get(2)?, motion: r.get(3)?, still: r.get(4)? })
-            })?
-            .collect::<rusqlite::Result<_>>()?;
-        Ok(rows)
-    })
-    .await?;
+    let todo: Vec<Todo> = db::call(&state.pool, move |c| to_draw(c, motion_on)).await?;
     let todo: Vec<Todo> = {
         let failed = FAILED.lock().unwrap_or_else(PoisonError::into_inner);
         let waiting = WAITING.lock().unwrap_or_else(PoisonError::into_inner);
@@ -478,23 +483,63 @@ fn timing(span: f64, fps: f64) -> (u32, u32) {
     (count, ((span / f64::from(count)) * 1000.0).round().max(1.0) as u32)
 }
 
-/// The frames as a looping, lossy animated WebP.
+/// The frames as a looping, lossy animated WebP, each shown for `ms` milliseconds.
 fn encode(frames: &[image::RgbaImage], ms: u32) -> Result<Vec<u8>> {
+    encode_timed(frames, &vec![ms; frames.len()], false)
+}
+
+/// The frames as a looping animated WebP, each shown for its own time in `ms` (one for each frame): lossy, or
+/// `lossless` for pixel art, whose hard edges lossy blurs.
+///
+/// libwebp times frames by when each starts, and gives the last the average of the others, so frames of different
+/// times are laid on a steady beat: a frame lasting two beats is given twice, which libwebp merges back into one.
+pub(crate) fn encode_timed(frames: &[image::RgbaImage], ms: &[u32], lossless: bool) -> Result<Vec<u8>> {
     let first = frames.first().context("no frames")?;
+    anyhow::ensure!(ms.len() == frames.len(), "{} frames but {} times", frames.len(), ms.len());
     let (w, h) = first.dimensions();
     let mut config = webp::WebPConfig::new().map_err(|()| anyhow!("libwebp has no settings"))?;
-    config.quality = QUALITY;
+    if lossless {
+        config.lossless = 1;
+        config.quality = 75.0;
+    } else {
+        config.quality = QUALITY;
+    }
     config.method = 4;
     let mut enc = webp::AnimEncoder::new(w, h, &config);
     enc.set_loop_count(0);
     enc.set_bgcolor([0, 0, 0, 0]);
+    let (beat, ms) = beat(ms);
     let mut at = 0i32;
-    for f in frames {
-        enc.add_frame(webp::AnimFrame::from_rgba(f.as_raw(), w, h, at));
-        at = at.saturating_add(i32::try_from(ms).unwrap_or(i32::MAX));
+    for (f, &t) in frames.iter().zip(&ms) {
+        anyhow::ensure!(f.dimensions() == (w, h), "frames of different sizes");
+        for _ in 0..(t / beat).max(1) {
+            enc.add_frame(webp::AnimFrame::from_rgba(f.as_raw(), w, h, at));
+            at = at.saturating_add(i32::try_from(beat).unwrap_or(i32::MAX));
+        }
     }
     let out = enc.try_encode().map_err(|e| anyhow!("encoding the animated WebP: {e:?}"))?;
     Ok(out.to_vec())
+}
+
+/// The steady beat frames lasting `ms` are laid on, and their times on it: their greatest common divisor, unless
+/// that would take more than a thousand beats, when the times are rounded to 10 ms first.
+fn beat(ms: &[u32]) -> (u32, Vec<u32>) {
+    const MAX_BEATS: u32 = 1000;
+    let gcd = |a: u32, b: u32| {
+        let (mut a, mut b) = (a, b);
+        while b != 0 {
+            (a, b) = (b, a % b);
+        }
+        a
+    };
+    let ms: Vec<u32> = ms.iter().map(|&t| t.max(1)).collect();
+    let total: u32 = ms.iter().sum();
+    let g = ms.iter().copied().fold(0, gcd).max(1);
+    if total / g <= MAX_BEATS {
+        return (g, ms);
+    }
+    let ms: Vec<u32> = ms.iter().map(|&t| (t.saturating_add(5) / 10 * 10).max(10)).collect();
+    (ms.iter().copied().fold(0, gcd).max(10), ms)
 }
 
 /// Copy clip `index` of `from` (a file of clips with no mesh) into `to` (a character), each channel moving the node
@@ -531,7 +576,7 @@ fn transplant(from: &Document, index: usize, to: &mut Document) -> Result<Option
         from_world.length(&pairs.iter().map(|p| p.0).collect()),
         to_world.length(&pairs.iter().map(|p| p.1).collect()),
     );
-    let ratio = (from_length > 1e-9 && to_length > 1e-9).then(|| to_length / from_length);
+    let ratio = (from_length > 1e-9 && to_length > 1e-9).then_some(to_length / from_length);
     let samplers = list(anim.get("samplers"));
     let mut copy = Copier::new(from, to);
     let (mut new_samplers, mut by_sampler, mut channels) = (Vec::new(), HashMap::new(), Vec::new());
@@ -919,6 +964,34 @@ mod tests {
             max.iter().zip([5.0, 1.0, 0.0]).all(|(a, b)| (a - b).abs() < 1e-4),
             "its bounds are scaled with it, not {max:?}"
         );
+    }
+
+    /// An Unreal montage or a Unity clip, which nothing converted, isn't tried at every start; it is once it's converted.
+    #[test]
+    fn only_animations_that_can_be_read_are_drawn() {
+        let dir = tempfile::tempdir().unwrap();
+        let pool = db::open(&dir.path().join("test.db"), &dir.path().join("backups")).unwrap();
+        let c = pool.get().unwrap();
+        c.execute_batch(
+            "INSERT INTO blobs (hash, size, created_at) VALUES ('h', 1, 'x');
+             INSERT INTO packs (id, name, status, created_at) VALUES ('p', 'P', 'ready', 'x');
+             INSERT INTO assets (id, pack_id, blob_hash, path, name, ext, kind, created_at, updated_at) VALUES
+               ('run', 'p', 'h', 'run.FBX', 'run', 'FBX', 'animation', 'x', 'x'),
+               ('drawn', 'p', 'h', 'drawn.glb', 'drawn', 'glb', 'animation', 'x', 'x'),
+               ('montage', 'p', 'h', 'montage.uasset', 'montage', 'uasset', 'animation', 'x', 'x'),
+               ('clip', 'p', 'h', 'clip.anim', 'clip', 'anim', 'animation', 'x', 'x'),
+               ('walk', 'p', 'h', 'walk.blend', 'walk', 'blend', 'animation', 'x', 'x');",
+        )
+        .unwrap();
+        c.execute(
+            "INSERT INTO derivatives (asset_id, kind, blob_hash, created_at, rev) VALUES
+               ('walk', 'glb', 'h', 'x', 0), ('drawn', 'still', 'h', 'x', ?1)",
+            [DRAWN],
+        )
+        .unwrap();
+        let ids = |motion| to_draw(&c, motion).unwrap().into_iter().map(|t| t.id).collect::<Vec<_>>();
+        assert_eq!(ids(false), ["run", "walk"]);
+        assert_eq!(ids(true), ["run", "walk", "drawn"]);
     }
 
     #[test]

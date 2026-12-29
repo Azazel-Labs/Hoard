@@ -32,13 +32,17 @@ pub(super) static SLOTS: tokio::sync::Semaphore = tokio::sync::Semaphore::const_
 pub(super) struct Look {
     pub(super) front: &'static str,
     pub(super) facing: hoard_core::Facing,
+    /// The scale it's used at, which its import options set (see `kiwicat`): it's measured at that size.
+    pub(super) scale: Option<[f64; 3]>,
 }
 
 impl Look {
-    /// The derivative kind of a picture of `base` drawn this way: `<base>~<turn>~<tilt>`, then `:<object>` for one
-    /// object's, then `@<side>` when a side other than +Z is the front.
+    /// The derivative kind of a picture of `base` drawn this way: `<base>~<turn>~<tilt>`, then `*<scale>` when its
+    /// import options scale it, then `:<object>` for one object's, then `@<side>` when a side other than +Z is the
+    /// front.
     pub(super) fn kind(self, base: &str, object: Option<&str>) -> String {
         let mut k = format!("{base}~{}~{}", self.facing.turn, self.facing.tilt);
+        k.push_str(&crate::kiwicat::kind_suffix(self.scale));
         if let Some(o) = object {
             k.push(':');
             k.push_str(o);
@@ -153,13 +157,13 @@ pub(super) async fn look_of(state: &AppState, id: &str, what: &'static str) -> A
                 |r| r.get(0),
             )
             .optional()?;
-        Ok(Some((front, db::asset_facing(c, &id2, &pack)?)))
+        Ok(Some((front, db::asset_facing(c, &id2, &pack)?, crate::kiwicat::scale_of(c, &id2)?)))
     })
     .await?;
-    let Some((front, facing)) = found else {
+    let Some((front, facing, scale)) = found else {
         return Err(AppError::not_found(tr!("error-derivative-not-found", kind = what, id = id.to_owned())));
     };
-    Ok(Look { front: front.as_deref().and_then(crate::physical::front_side).unwrap_or("+z"), facing })
+    Ok(Look { front: front.as_deref().and_then(crate::physical::front_side).unwrap_or("+z"), facing, scale })
 }
 
 /// One drawing of a picture at a time: whoever asks for one being drawn waits for it, then finds it kept.
@@ -206,21 +210,23 @@ pub(super) async fn asset_front(
 ) -> ApiResult<Response> {
     let look = look_of(&state, &id, "front").await?;
     let kind = look.kind(FRONT_KIND, None);
-    let hash = kept_or(&state, &id, &kind, false, || draw_front(&state, &id, look.front, &kind)).await?;
+    let hash = kept_or(&state, &id, &kind, false, || draw_front(&state, &id, look, &kind)).await?;
     crate::formats::touch_conversion(&state, &id, &kind);
     let mut resp = super::files::serve_blob(&state, &hash, &headers, "image/webp", None).await?;
     resp.headers_mut().insert(header::CACHE_CONTROL, HeaderValue::from_static("private, no-cache"));
     Ok(resp)
 }
 
-/// Draw model `id`'s front view alone, with `front` brought round to the front, and keep it as `kind`.
-async fn draw_front(state: &AppState, id: &str, front: &str, kind: &str) -> ApiResult<String> {
+/// Draw model `id`'s front view alone, as `look` has it (its front brought round to the front), and keep it as `kind`.
+async fn draw_front(state: &AppState, id: &str, look: Look, kind: &str) -> ApiResult<String> {
     let _slot = SLOTS.acquire().await.map_err(anyhow::Error::from)?;
     let Ready { dir, model, ext, facing, outfit, .. } = ready(state, id, "front").await?;
     let root = dir.path().to_owned();
-    let turn = crate::physical::turn_for(front);
+    let turn = crate::physical::turn_for(look.front);
     let drawn = crate::heavy::run("measured", move || {
-        crate::meshes::facing(facing, || crate::analyze::front_view(&model, &ext, &root, turn, outfit.as_ref()))
+        crate::kiwicat::scaled(look.scale, || {
+            crate::meshes::facing(facing, || crate::analyze::front_view(&model, &ext, &root, turn, outfit.as_ref()))
+        })
     })
     .await??;
     drop(dir);
@@ -350,8 +356,11 @@ async fn draw(state: &AppState, id: &str, object: Option<&str>, look: Look, kind
         words.extend(material_names(&model, &ext));
         let refs: Vec<&str> = words.iter().map(String::as_str).collect();
         let guess = crate::physical::guess(&refs);
-        let drawn = crate::meshes::facing(facing, || {
-            crate::analyze::measured_strip(&model, &ext, &root, wanted.as_deref(), turn, outfit.as_ref())
+        // At the size it's used at, which its import options set.
+        let drawn = crate::kiwicat::scaled(look.scale, || {
+            crate::meshes::facing(facing, || {
+                crate::analyze::measured_strip(&model, &ext, &root, wanted.as_deref(), turn, outfit.as_ref())
+            })
         });
         drawn.map(|d| d.map(|(bytes, m)| (bytes, m, guess)))
     })

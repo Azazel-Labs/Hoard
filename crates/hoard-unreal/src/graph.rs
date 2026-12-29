@@ -32,8 +32,9 @@ const INPUTS: [&str; 10] = [
     "Normal",
 ];
 /// Nodes followed for one input: a node used twice is followed twice, so a graph could otherwise go on without end. One
-/// material for everything (Synty's `M_GenericBase`) has hundreds, most of them behind switches its instances leave off.
-const MAX_NODES: usize = 1024;
+/// material for everything (Synty's `M_GenericBase`) has hundreds, most of them behind switches its instances leave off,
+/// and the Retro Eighties props' takes 2,632, most for a dust effect. Medieval Docks' never ends: over 100,000.
+const MAX_NODES: usize = 4096;
 /// Nodes behind one another. What's read is kept as JSON, which isn't read back when it's nested over 128 deep, and a node
 /// takes up to three levels of it.
 const MAX_DEPTH: usize = 40;
@@ -197,6 +198,13 @@ impl Function {
     }
 }
 
+/// Engine functions no pack has that give what one of their inputs (by ID, which engine content keeps) is given, near
+/// enough: `SpeedTreeColorVariation` only shifts a leaf's color a little at random.
+const PASSED_THROUGH: [(&str, &str); 1] = [(
+    "/Engine/Functions/Engine_MaterialFunctions01/SpeedTree/SpeedTreeColorVariation",
+    "bdad363e6e788a48aa48fff7d3f688d6",
+)];
+
 /// `e` with what each function does in place of the call to it. `find` gets a function by its object path; what one it
 /// doesn't have gives is [`Expr::Other`].
 pub fn expand(e: &Expr, find: &dyn Fn(&str) -> Option<Rc<Function>>) -> Expr {
@@ -230,6 +238,10 @@ impl Expansion<'_> {
             }
             Expr::Input { id, default } => given.get(id).cloned().unwrap_or_else(|| on(default)),
             Expr::Call { function, output, attribute, inputs } => {
+                let passed = PASSED_THROUGH.iter().find(|(f, _)| function.split('.').next() == Some(*f));
+                if let Some(given) = passed.and_then(|(_, input)| inputs.get(*input)) {
+                    return on(given);
+                }
                 let Some(f) = (self.find)(function).filter(|_| depth < MAX_CALLS) else { return Expr::Other };
                 let given = inputs.iter().map(|(id, e)| (id.clone(), on(e))).collect();
                 self.expand(&f.output(output, attribute.as_deref()), &given, depth + 1)
@@ -415,7 +427,15 @@ impl Graph {
                 let mut side =
                     |k: &str| Box::new(p.get(k).and_then(|l| self.link(l, attribute, left)).unwrap_or(Expr::Other));
                 let on = p.get("DefaultValue").and_then(Value::as_bool).unwrap_or(false);
-                Expr::Switch { name: name(), on, a: side("A"), b: side("B") }
+                // The side in use by default first: an effect that's off can be big enough to use up what's left.
+                let (a, b) = if on {
+                    let a = side("A");
+                    (a, side("B"))
+                } else {
+                    let b = side("B");
+                    (side("A"), b)
+                };
+                Expr::Switch { name: name(), on, a, b }
             }
             "FunctionInput" => {
                 let Some(id) = p.get("Id").and_then(Value::as_str) else { return Expr::Other };
@@ -656,6 +676,26 @@ mod tests {
         assert_eq!(follow(&g, &json!({ "node": null, "constant": 0.25 })), Some(Expr::Value([0.25; 4])));
     }
 
+    /// An effect that's off and never ends, beside what's drawn: Medieval Docks', and the Retro Eighties props' dust.
+    #[test]
+    fn what_is_switched_off_leaves_room_for_the_rest() {
+        let switch = |on: bool| {
+            let (a, b) = if on { (".Tex", ".Dust") } else { (".Dust", ".Tex") };
+            json!({ "ParameterName": "Use", "DefaultValue": on, "A": { "node": a }, "B": { "node": b } })
+        };
+        let g = graph(&[
+            ("Off", "StaticSwitchParameter", switch(false)),
+            ("On", "StaticSwitchParameter", switch(true)),
+            ("Dust", "LinearInterpolate", json!({ "A": { "node": ".Dust" }, "B": { "node": ".Dust" } })),
+            ("Tex", "TextureSample", json!({ "Texture": "/Game/T.T" })),
+        ]);
+        let tex = Expr::Texture { name: None, path: "/Game/T.T".into(), tiling: None };
+        let Some(Expr::Switch { b, .. }) = follow(&g, &json!({ "node": ".Off" })) else { panic!() };
+        assert_eq!(*b, tex);
+        let Some(Expr::Switch { a, .. }) = follow(&g, &json!({ "node": ".On" })) else { panic!() };
+        assert_eq!(*a, tex);
+    }
+
     /// Water: a texture sliding over the surface, repeated by two parameters, under foam near what it touches.
     #[test]
     fn a_tiled_texture_under_a_blend() {
@@ -683,6 +723,22 @@ mod tests {
         assert_eq!(follow(&g, &json!({ "node": ".Mix" })), Some(mix));
         assert_eq!(follow(&g, &json!({ "node": ".Warped" })), Some(tex(Expr::Other)));
         assert_eq!(follow(&g, &json!({ "node": ".Uv" })), Some(Expr::Other), "coordinates aren't a color");
+    }
+
+    /// A leaf's color through `SpeedTreeColorVariation`, which no pack has, is the color it's given.
+    #[test]
+    fn an_engine_function_passes_its_color_through() {
+        let color = Expr::Vector { name: "Leaf".into(), value: [0.0, 0.8, 0.2, 1.0] };
+        let (variation, input) = PASSED_THROUGH[0];
+        let call = |function: String| Expr::Call {
+            function,
+            output: "out".into(),
+            attribute: None,
+            inputs: [(input.to_owned(), color.clone())].into(),
+        };
+        let none = |_: &str| None;
+        assert_eq!(expand(&call(format!("{variation}.SpeedTreeColorVariation")), &none), color);
+        assert_eq!(expand(&call("/Game/Pack/MF_Other.MF_Other".into()), &none), Expr::Other);
     }
 
     #[test]

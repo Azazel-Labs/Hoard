@@ -1,8 +1,8 @@
 version = 2
 
 [readme]
-source = "a45f04f33cd1c2aa2db2c7dee90eb4bea912c9879aa870c747efbb2004708b2d"
-translation = "8adfd0aca20e1ff084e7198a4e00936b82cc0f50061570868629137641601f33"
+source = "93aabeec7105ee813b78a3e5c61c84c7d13525c8c50dd50e7aa7ce951f46c3c0"
+translation = "b5e40cf03097ba7b3647abb4fe2acb2c11bf97154c8dd04608024b57b65ecff4"
 
 [messages.about-blender]
 source = "Converts 3D models and makes their thumbnails."
@@ -137,12 +137,16 @@ source = "Claude and other AI apps"
 translation = "Claude та інші застосунки ШІ"
 
 [messages.account-ai-apps-hint]
-source = "Connect Claude (or any MCP app) and it can search and fetch assets for you, and describe and tag what Hoard hasn’t yet. It signs in to Hoard the first time; you allow it here in the browser."
-translation = "Підключіть Claude (або будь-який MCP-застосунок), і він зможе шукати й отримувати для вас ресурси, а також описувати й позначати тегами те, що Hoard ще не позначив. Під час першого звернення він входить у Hoard; дозвіл ви даєте тут, у браузері."
+source = "Add this address to Claude or any MCP app. The first time, you allow it here in the browser; then it can search, fetch, describe and tag assets as you."
+translation = "Додайте цю адресу в Claude або будь-який MCP-застосунок. Першого разу ви дозволяєте це тут, у браузері; потім він зможе від вашого імені шукати, отримувати, описувати й позначати тегами ресурси."
 
 [messages.account-app-signin]
 source = "The Hoard app signs you in by itself, so there’s no password. Make an access token below for the engine plugins and the hoard command."
 translation = "Застосунок Hoard сам виконує вхід, тому пароля немає. Створіть нижче токен доступу для плагінів рушіїв і команди hoard."
+
+[messages.account-bearer]
+source = "MCP clients and other programs send it in a header:"
+translation = "MCP-клієнти та інші програми надсилають його в заголовку:"
 
 [messages.account-change-password]
 source = "Change password"
@@ -171,6 +175,10 @@ translation = ', щоб увійти.{ " " }'
 [messages.account-claude-code-4]
 source = '{ " " }describes a pack.'
 translation = '{ " " }описує пакет.'
+
+[messages.account-claude-setup]
+source = "How to add it to Claude"
+translation = "Як додати її в Claude"
 
 [messages.account-cli-1]
 source = 'For the CLI:{ " " }'
@@ -252,6 +260,14 @@ translation = "Вони можуть шукати, переглядати й з�
 source = "How they sign in"
 translation = "Спосіб входу"
 
+[messages.account-lasting]
+source = "Long-lived token"
+translation = "Довготривалий токен"
+
+[messages.account-lasting-intro]
+source = "For the command line, scripts and the Unreal worker. Shown once, then it works until you revoke it."
+translation = "Для командного рядка, скриптів і воркера Unreal. Показується один раз і працює, доки ви його не відкличете."
+
 [messages.account-live]
 source = "Using Hoard now"
 translation = "Зараз користуються Hoard"
@@ -263,10 +279,6 @@ translation = "Застосунки, які зверталися до Hoard за
 [messages.account-live-last]
 source = "last: { $what } · { $when } · requests: { $calls }"
 translation = "останнє: { $what } · { $when } · запитів: { $calls }"
-
-[messages.account-live-none]
-source = "Nothing has asked Hoard for anything in the last 10 minutes."
-translation = "За останні 10 хвилин до Hoard ніхто не звертався."
 
 [messages.account-load-failed]
 source = "Couldn't load accounts: { $error }"
@@ -496,17 +508,9 @@ translation = "Токени доступу"
 source = "You see everyone’s tokens and connected apps; others see their own."
 translation = "Ви бачите токени й підключені застосунки всіх; інші бачать лише свої."
 
-[messages.account-tokens-hint-1]
-source = 'For the{ " " }'
-translation = 'Для інструмента командного рядка{ " " }'
-
-[messages.account-tokens-hint-2]
-source = '{ " " }command line tool, scripts, MCP clients and the Unreal worker: they send it as{ " " }'
-translation = ', скриптів, MCP-клієнтів і обробника Unreal: вони надсилають його як{ " " }'
-
-[messages.account-tokens-hint-3]
-source = ". A token can do what you choose, up to what you can, but never manage accounts or tokens. One that only looks is enough to search and download, and to sync a project."
-translation = ". Токен може робити те, що ви виберете, у межах ваших прав, але ніколи не керує обліковими записами чи токенами. Токена з правом лише переглядати досить для пошуку, завантаження й синхронізації проєкту."
+[messages.account-tokens-intro]
+source = "For what can’t sign in through the browser: scripts, the command line, MCP clients and the Unreal worker. Each can do what you choose, up to what you can, but never manage accounts or tokens."
+translation = "Для того, що не може ввійти через браузер: скриптів, командного рядка, MCP-клієнтів і воркера Unreal. Кожен токен може те, що ви виберете, не більше, ніж ви самі, але ніколи не керує обліковими записами й токенами."
 
 [messages.account-what-can-do]
 source = "What { $name } can do"
@@ -2862,6 +2866,10 @@ translation = "Жанр"
 source = "HDR (preview is tone-mapped)"
 translation = "HDR (попередній перегляд із тональною компресією)"
 
+[messages.asset-meta-import-options]
+source = "Import options"
+translation = "Параметри імпорту"
+
 [messages.asset-meta-key]
 source = "Key"
 translation = "Тональність"
@@ -3297,6 +3305,10 @@ translation = "пов’язаний файл"
 [messages.asset-rel-material]
 source = "material file"
 translation = "файл матеріалу"
+
+[messages.asset-rel-options]
+source = "import options"
+translation = "параметри імпорту"
 
 [messages.asset-rel-sample]
 source = "sample"
@@ -5051,6 +5063,10 @@ translation = "не вдалося завантажити { $model }: { $reason 
 [messages.error-model-server-refused]
 source = "the model server: { $reason }"
 translation = "сервер моделей: { $reason }"
+
+[messages.error-motion-2d-only]
+source = "only 2D animations take a moving thumbnail recorded by a browser"
+translation = "рухому мініатюру, записану браузером, приймають лише 2D-анімації"
 
 [messages.error-motion-fps]
 source = "moving thumbnails play at 12, 24 or 30 frames a second"
@@ -8810,8 +8826,8 @@ translation = """
     }"""
 
 [messages.news-cache-limit-body]
-source = "Hoard's cache, Unreal Editor included, stays under a limit you set in Performance: 100 GB to start with. At the limit, or when the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Unreal conversions also have their own limit there, one at a time to start with."
-translation = "Кеш Hoard, разом з Unreal Editor, не виходить за межу, яку ви задаєте в розділі Продуктивність: для початку 100 GB. На межі, або коли закінчується диск чи пам'ять, Hoard перестає починати нову роботу й тримає все в черзі, замість того щоб провалювати пакет за пакетом. Перетворення Unreal також мають там свою межу, для початку по одному за раз."
+source = "Hoard's cache, Unreal Editor included, stays under a limit you set in Performance: 200 GB to start with. At the limit, or when the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Unreal conversions also have their own limit there, one at a time to start with."
+translation = "Кеш Hoard, разом з Unreal Editor, не виходить за межу, яку ви задаєте в розділі Продуктивність: для початку 200 GB. На межі, або коли закінчується диск чи пам'ять, Hoard перестає починати нову роботу й тримає все в черзі, замість того щоб провалювати пакет за пакетом. Перетворення Unreal також мають там свою межу, для початку по одному за раз."
 
 [messages.news-cache-limit-title]
 source = "A limit on Hoard's cache"
@@ -8889,6 +8905,14 @@ translation = "Покладіть у теку пакета файл .hoardignore
 source = "Leave files out of a pack"
 translation = "Виключайте файли з пакета"
 
+[messages.news-kiwicat-options-body]
+source = "The import options file beside a Kiwicat model (crate.glb.import) now goes with it in downloads and bundles. Its details list the options, and its size is shown at the scale they set. Watched folders pick them up on their next scan; uploaded packs need importing again."
+translation = "Файл параметрів імпорту поруч із моделлю Kiwicat (crate.glb.import) тепер іде разом із нею у завантаженнях і наборах. У відомостях про модель перелічено параметри, а її розмір показано в заданому ними масштабі. Відстежувані теки підхоплять їх під час наступної перевірки; завантажені паки треба імпортувати знову."
+
+[messages.news-kiwicat-options-title]
+source = "Kiwicat models keep their import options"
+translation = "Моделі Kiwicat зберігають параметри імпорту"
+
 [messages.news-look-again]
 source = "Look again"
 translation = "Подивитися ще раз"
@@ -8958,6 +8982,14 @@ translation = "Моделі Collada, X3D, VRML, OFF і VRM, анімації BVH
 [messages.news-models-read-title]
 source = "More 3D formats, no Blender needed"
 translation = "Більше 3D-форматів, без Blender"
+
+[messages.news-motion-2d-body]
+source = "With moving thumbnails on, Spine and DragonBones skeletons, Lottie animations, Aseprite files and sprite sheets play a short loop while you point at their tiles, as 3D animations do. Your browser records each one’s loop when you open it, or a whole pack’s with Make thumbnails in this browser."
+translation = "Коли рухомі мініатюри ввімкнено, скелети Spine і DragonBones, анімації Lottie, файли Aseprite та спрайт-листи відтворюють короткий цикл, поки ви наводите вказівник на їхню плитку, як і 3D-анімації. Браузер записує цикл кожної, коли ви її відкриваєте, або всього пакета кнопкою «Створити мініатюри в цьому браузері»."
+
+[messages.news-motion-2d-title]
+source = "2D animations move on their tiles"
+translation = "2D-анімації рухаються на своїх плитках"
 
 [messages.news-motion-fps-body]
 source = "Animation thumbnails can now be made at 12, 24 or 30 frames a second."
@@ -9043,24 +9075,24 @@ source = """
 { quicky-intro }
 
 # reference quicky-intro
-Share a single-use link. A token is created only when claimed and is removed after inactivity."""
+A single-use link to hand to an assistant or a teammate. Whoever claims it gets their own token, which goes away once it’s left unused."""
 translation = """
 { quicky-intro }
 
 # reference quicky-intro
-Поділіться одноразовим посиланням. Токен створюється лише під час отримання та видаляється після періоду неактивності."""
+Одноразове посилання для асистента чи колеги. Той, хто його отримає, отримує власний токен, який зникає, якщо ним не користуються."""
 
 [messages.news-quicky-access-title]
 source = """
 { quicky-title }
 
 # reference quicky-title
-Quicky"""
+Quick link"""
 translation = """
 { quicky-title }
 
 # reference quicky-title
-Quicky"""
+Швидке посилання"""
 
 [messages.news-quiet-tags-body]
 source = "The sidebar leaves out a tag every result already has, like sfx while you look at sounds; one you picked stays. Above the grid, clips stacked on their file’s tile are counted apart from supporting files."
@@ -9219,6 +9251,14 @@ translation = "Слот моделі, матеріал якого Hoard не з�
 [messages.news-unknown-materials-title]
 source = "Find models missing their materials"
 translation = "Знаходьте моделі без матеріалів"
+
+[messages.news-unreal-cache-body]
+source = "Unreal packs often carry Unreal Editor’s cache of prepared data (.ddp files), gigabytes that Unreal makes again from the pack. Hoard now leaves them out of new packs. To keep them, turn on Keep Unreal’s cache files in Adding packs."
+translation = "Пакети Unreal часто містять кеш підготовлених даних Unreal Editor (файли .ddp) — гігабайти, які Unreal створює з пакета заново. Тепер Hoard не додає їх до нових пакетів. Щоб зберігати їх, увімкніть «Зберігати файли кешу Unreal» у розділі «Додавання пакетів»."
+
+[messages.news-unreal-cache-title]
+source = "Unreal’s cache files are left out"
+translation = "Файли кешу Unreal більше не додаються"
 
 [messages.news-unreal-materials-body]
 source = "Models exported from Unreal packages show their materials, in thumbnails and in the 3D viewer. Each part wears its own, with leaves cut out and smoke see-through. Models already in your library are redrawn by themselves."
@@ -10803,16 +10843,16 @@ source = "Days without use"
 translation = "Дні без використання"
 
 [messages.quicky-expires]
-source = "Claim before { $at }"
-translation = "Отримати до { $at }"
+source = "Waiting to be claimed, until { $at }"
+translation = "Очікує отримання, до { $at }"
 
 [messages.quicky-idle-note]
 source = "Removed after { $days } days without use."
 translation = "Видаляється після { $days } днів без використання."
 
 [messages.quicky-intro]
-source = "Share a single-use link. A token is created only when claimed and is removed after inactivity."
-translation = "Поділіться одноразовим посиланням. Токен створюється лише під час отримання та видаляється після періоду неактивності."
+source = "A single-use link to hand to an assistant or a teammate. Whoever claims it gets their own token, which goes away once it’s left unused."
+translation = "Одноразове посилання для асистента чи колеги. Той, хто його отримає, отримує власний токен, який зникає, якщо ним не користуються."
 
 [messages.quicky-invalid]
 source = "This link has expired, was revoked, or has already been claimed."
@@ -10823,20 +10863,32 @@ source = "Use 1–1440 minutes to claim and 1–365 days of inactivity."
 translation = "Укажіть 1–1440 хвилин для отримання та 1–365 днів неактивності."
 
 [messages.quicky-link]
-source = "Quicky"
-translation = "Quicky"
+source = "The quick link"
+translation = "Створене швидке посилання"
+
+[messages.quicky-made]
+source = "{ $name }: send this link to whoever should have access. It works once, until { $at }."
+translation = "{ $name }: надішліть це посилання тому, кому потрібен доступ. Воно спрацює один раз, до { $at }."
 
 [messages.quicky-make]
-source = "Make quicky link"
-translation = "Створити посилання quicky"
+source = "Make a quick link"
+translation = "Створити швидке посилання"
 
 [messages.quicky-minutes]
 source = "Minutes to claim"
 translation = "Хвилини для отримання"
 
+[messages.quicky-options]
+source = "Options"
+translation = "Параметри"
+
+[messages.quicky-summary]
+source = "{ $role } · claim within { $minutes } · removed after { $days } without use"
+translation = "{ $role } · отримати протягом { $minutes } · видаляється, якщо не використовується { $days }"
+
 [messages.quicky-title]
-source = "Quicky"
-translation = "Quicky"
+source = "Quick link"
+translation = "Швидке посилання"
 
 [messages.report-close]
 source = "Close"
@@ -12145,6 +12197,10 @@ translation = "На GPU: { $renderer }"
 [messages.settings-gpu-software]
 source = "No GPU found, so in software ({ $renderer })"
 translation = "GPU не знайдено, тому програмно ({ $renderer })"
+
+[messages.settings-keep-unreal-cache]
+source = "Keep Unreal’s cache files (.ddp)"
+translation = "Зберігати файли кешу Unreal (.ddp)"
 
 [messages.settings-limits]
 source = "Work and limits"

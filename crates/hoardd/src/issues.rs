@@ -670,21 +670,25 @@ fn redo(c: &Connection, st: &AppState, todo: &[Redo], forget: &[String]) -> Resu
             }
             Redo::Scan(loc) => crate::scan::enqueue(c, st, *loc, true)?,
             Redo::Retag(pack) => {
-                if !db::job_pending(c, jobs::RETAG, Some(pack), None)? {
-                    db::set_pack_status(c, pack, hoard_core::PackStatus::Ingesting, None)?;
-                    db::enqueue(c, jobs::RETAG, Some(pack), &json!({ "then_llm": false }))?;
-                }
+                db::atomically(c, "issues::retag", |c| {
+                    if !db::job_pending(c, jobs::RETAG, Some(pack), None)? {
+                        db::set_pack_status(c, pack, hoard_core::PackStatus::Ingesting, None)?;
+                        db::enqueue(c, jobs::RETAG, Some(pack), &json!({ "then_llm": false }))?;
+                    }
+                    Ok(())
+                })?;
             }
             Redo::Queue(kind, pack) => {
-                if !db::job_pending(c, kind, Some(pack), None)? {
-                    db::enqueue(c, kind, Some(pack), &json!({}))?;
-                }
+                db::enqueue_unless_pending(c, kind, Some(pack), &json!({}))?;
             }
             Redo::Convert(pack) => crate::convert::maybe_enqueue(st, c, pack)?,
             Redo::Unreal(pack) => {
-                if !db::job_pending(c, jobs::UNREAL, Some(pack), None)? {
-                    crate::extract::enqueue_with(st, c, pack, None)?;
-                }
+                db::atomically(c, "issues::unreal", |c| {
+                    if !db::job_pending(c, jobs::UNREAL, Some(pack), None)? {
+                        crate::extract::enqueue_with(st, c, pack, None)?;
+                    }
+                    Ok(())
+                })?;
             }
         }
     }
@@ -702,6 +706,12 @@ pub(crate) fn retry_what_ran_out(c: &Connection, st: &AppState) -> Result<usize>
     redo(c, st, &todo, &forget)?;
     Ok(todo.len())
 }
+
+/// The assets that couldn't be read or drawn, and why. Its WHERE is the `assets_errored` index's, word for word, so
+/// it reads only those rather than every asset's meta.
+const UNREADABLE: &str =
+    "SELECT pack_id, COALESCE(json_extract(meta, '$.analysis_error'), json_extract(meta, '$.thumb_error')) FROM assets
+      WHERE json_extract(meta, '$.analysis_error') IS NOT NULL OR json_extract(meta, '$.thumb_error') IS NOT NULL";
 
 /// What [`retry_what_ran_out`] does again, and the recorded issues that answers. A failed pack it starts again is
 /// marked busy here.
@@ -743,14 +753,8 @@ fn what_ran_out(c: &Connection, staging: &std::path::Path) -> Result<(Vec<Redo>,
     }
 
     // Files that couldn't be read or drawn: their pack is read again.
-    let unreadable: Vec<(String, String)> = c
-        .prepare(
-            "SELECT pack_id, COALESCE(json_extract(meta, '$.analysis_error'), json_extract(meta, '$.thumb_error'))
-               FROM assets
-              WHERE json_extract(meta, '$.analysis_error') IS NOT NULL OR json_extract(meta, '$.thumb_error') IS NOT NULL",
-        )?
-        .query_map([], |r| Ok((r.get(0)?, r.get(1)?)))?
-        .collect::<rusqlite::Result<_>>()?;
+    let unreadable: Vec<(String, String)> =
+        c.prepare(UNREADABLE)?.query_map([], |r| Ok((r.get(0)?, r.get(1)?)))?.collect::<rusqlite::Result<_>>()?;
     for (pack, error) in unreadable {
         if ran_out(&error) {
             add(Redo::Retag(pack));
@@ -791,6 +795,19 @@ fn what_ran_out(c: &Connection, staging: &std::path::Path) -> Result<(Vec<Redo>,
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn unreadable_assets_are_found_by_their_index() {
+        let c = db::test_library();
+        let plan: Vec<String> = c
+            .prepare(&format!("EXPLAIN QUERY PLAN {UNREADABLE}"))
+            .unwrap()
+            .query_map([], |r| r.get(3))
+            .unwrap()
+            .map(Result::unwrap)
+            .collect();
+        assert!(plan.iter().any(|p| p.contains("assets_errored")), "{plan:?}");
+    }
 
     fn pool() -> (tempfile::TempDir, db::Pool) {
         let dir = tempfile::tempdir().unwrap();

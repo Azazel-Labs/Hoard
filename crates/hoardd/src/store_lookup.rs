@@ -33,21 +33,28 @@ pub(crate) async fn start(state: &AppState) {
 /// Queue a lookup to run `after_secs` from now if there's a pack to look up, unless one is queued (or, with
 /// `or_running`, running). Returns whether it queued one.
 fn queue(c: &rusqlite::Connection, after_secs: i64, or_running: bool) -> Result<bool> {
-    let pending: bool = c.query_row(
-        "SELECT EXISTS (SELECT 1 FROM jobs WHERE kind = ?1 AND (status = 'queued' OR (?2 AND status = 'running')))",
-        params![jobs::STORE_LOOKUP, or_running],
-        |r| r.get(0),
-    )?;
-    if pending || (next_pack(c)?.is_none() && next_reread(c)?.is_none()) {
+    let pending = |c: &rusqlite::Connection| {
+        if or_running {
+            db::job_pending(c, jobs::STORE_LOOKUP, None, None)
+        } else {
+            db::job_waiting(c, jobs::STORE_LOOKUP, None)
+        }
+    };
+    if pending(c)? || (next_pack(c)?.is_none() && next_reread(c)?.is_none()) {
         return Ok(false);
     }
-    let id = db::enqueue(c, jobs::STORE_LOOKUP, None, &serde_json::json!({}))?;
-    if after_secs > 0 {
-        let at = (time::OffsetDateTime::now_utc() + time::Duration::seconds(after_secs))
-            .format(&time::format_description::well_known::Rfc3339)?;
-        c.execute("UPDATE jobs SET run_after = ?2 WHERE id = ?1", params![id, at])?;
-    }
-    Ok(true)
+    db::atomically(c, "store_lookup::queue", |c| {
+        if pending(c)? {
+            return Ok(false);
+        }
+        let id = db::enqueue(c, jobs::STORE_LOOKUP, None, &serde_json::json!({}))?;
+        if after_secs > 0 {
+            let at = (time::OffsetDateTime::now_utc() + time::Duration::seconds(after_secs))
+                .format(&time::format_description::well_known::Rfc3339)?;
+            c.execute("UPDATE jobs SET run_after = ?2 WHERE id = ?1", params![id, at])?;
+        }
+        Ok(true)
+    })
 }
 
 /// The next pack to look up: the newest without a store page that hasn't been looked up yet.

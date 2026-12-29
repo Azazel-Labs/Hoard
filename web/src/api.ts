@@ -5,7 +5,7 @@ import type {
   ArchiveCount, ArchiveItems, Asset, AssetKind, AssetPatch, BulkEdit, Change, Collection, Observation, ObservationSummary, Placement, ConversionPreview, ConversionRules,
   ConversionStatus, CopyGroups, CreditsRequest, Facet, Facing, FolderListing, LibraryStats, Pack, PackContext,
   Project, ProjectUse, SavedSearch, SearchParams, SearchResult, SheetData, Stats, StoreMatches, TagInfo, TagSuggestions, ThumbSource,
-  ThumbUpload, Unit, UnitRole, UnrealPackStatus, UsageItems, SongPart,
+  ThumbUpload, MotionUpload, Unit, UnitRole, UnrealPackStatus, UsageItems, SongPart,
 } from './types/library'
 import type {
   AccessToken, Account, AccountSource, ActivityItem, AuthConfig, AuthSettings, AuthStatus, CertCheck, ChatGptStatus,
@@ -121,6 +121,14 @@ export const api = {
       headers: { 'Content-Type': png.type || 'image/png' },
       body: png,
     }),
+  /** A 2D animation's moving thumbnail as this browser recorded it: its frames in one sheet, `cols` across in reading
+   *  order, each shown for its time in `ms`. Made only while moving thumbnails are on. */
+  putMotion: (id: string, sheet: Blob, cols: number, ms: number[], lossless: boolean) =>
+    request<MotionUpload>(`/api/assets/${id}/motion?cols=${cols}&ms=${ms.map((t) => Math.round(t)).join(',')}${lossless ? '&lossless=1' : ''}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'image/png' },
+      body: sheet,
+    }),
   /** A noise made into the microphone (WAV), read as the shape of a sound: what `imitation` takes to find sounds like it. */
   imitation: (wav: Blob) =>
     request<{ imitation: string; seconds: number }>('/api/imitation', {
@@ -174,6 +182,7 @@ export const api = {
     if (p.tags?.length) qs.set('tags', p.tags.join(','))
     if (p.pack) qs.set('pack', p.pack)
     if (p.pack && p.folder !== undefined) qs.set('folder', p.folder)
+    if (p.ext) qs.set('ext', p.ext)
     if (p.sort) qs.set('sort', p.sort)
     qs.set('limit', String(p.limit ?? 60))
     if (p.offset) qs.set('offset', String(p.offset))
@@ -545,8 +554,10 @@ export const originalUrl = (a: { id: string }) => `/api/assets/${a.id}/original`
 export const thumbUrl = (a: { id: string; thumb_rev?: string | null }) =>
   `/api/assets/${a.id}/thumb${a.thumb_rev ? `?v=${a.thumb_rev}` : ''}`
 /** An animation's looping movie (an animated WebP), when the server has made one. */
-export const motionUrl = (a: { id: string; has_motion?: boolean; thumb_rev?: string | null }) =>
-  a.has_motion ? `/api/assets/${a.id}/derivative/motion${a.thumb_rev ? `?v=${a.thumb_rev}` : ''}` : null
+export const motionUrl = (a: { id: string; has_motion?: boolean; motion_rev?: string | null; thumb_rev?: string | null }) => {
+  const v = a.motion_rev ?? a.thumb_rev
+  return a.has_motion ? `/api/assets/${a.id}/derivative/motion${v ? `?v=${v}` : ''}` : null
+}
 /** An image at most 2048 px on its longer side (the image itself when it's that small and browsers read it). */
 export const liteUrl = (a: { id: string }) => `/api/assets/${a.id}/lite`
 /** An asset and what it needs, zipped; with its animations, or (for an animation) with a character by id. */

@@ -34,7 +34,7 @@ const SAMPLE: usize = 200;
 
 /// The libraries that make what rules convert to, as `asset_origin.converter` names them. Keep in step with
 /// Cargo.lock (a test checks).
-const POLYSMELT: &str = "polysmelt 0.23.2";
+const POLYSMELT: &str = "polysmelt 0.24.2";
 const FLACENC: &str = "flacenc 0.5.1";
 
 /// The formats rules convert to.
@@ -191,7 +191,10 @@ fn candidates(conn: &Connection, exts: &[String], pack: Option<&str>) -> Result<
         "SELECT a.id, a.pack_id, p.name, a.path, a.ext, COALESCE(l.mode, '') = 'watched',
                 EXISTS (SELECT 1 FROM unity_guids u WHERE u.pack_id = a.pack_id AND u.path = a.path),
                 EXISTS (SELECT 1 FROM asset_links k JOIN assets f ON f.id = k.from_id
-                         WHERE k.to_id = a.id AND f.kind NOT IN ('model', 'animation')),
+                         WHERE k.to_id = a.id AND f.kind NOT IN ('model', 'animation'))
+                  -- Its import options (Kiwicat's `crate.gltf.import`) name it by its file name: renamed, they'd
+                  -- name nothing, and the options would still be applied to it here and lost everywhere else.
+                  OR EXISTS (SELECT 1 FROM asset_links k WHERE k.from_id = a.id AND k.rel = 'options'),
                 (SELECT d.blob_hash FROM derivatives d WHERE d.asset_id = a.id AND d.kind = 'glb'),
                 p.status = 'ready'
            FROM assets a JOIN packs p ON p.id = a.pack_id LEFT JOIN locations l ON l.id = p.location_id
@@ -332,13 +335,13 @@ pub(crate) struct Request {
 }
 
 fn enqueue(conn: &Connection, pack_id: &str, req: Request) -> Result<()> {
-    let queued: bool = conn.query_row(
-        "SELECT EXISTS (SELECT 1 FROM jobs WHERE kind = ?1 AND pack_id = ?2 AND status = 'queued')",
-        params![jobs::REFORMAT, pack_id],
-        |r| r.get(0),
-    )?;
-    if !queued || req.then_llm.is_some() {
-        db::enqueue(conn, jobs::REFORMAT, Some(pack_id), &serde_json::to_value(req)?)?;
+    // One that carries on adding the pack is queued whatever else is.
+    let carries_on = req.then_llm.is_some();
+    let req = serde_json::to_value(req)?;
+    if carries_on {
+        db::enqueue(conn, jobs::REFORMAT, Some(pack_id), &req)?;
+    } else {
+        db::enqueue_once(conn, jobs::REFORMAT, Some(pack_id), &req)?;
     }
     Ok(())
 }
@@ -591,10 +594,28 @@ pub(crate) fn expire(conn: &Connection, keep_days: u32) -> Result<usize> {
     let cutoff = time::OffsetDateTime::now_utc() - time::Duration::days(i64::from(keep_days));
     let cutoff = cutoff.format(&time::format_description::well_known::Rfc3339)?;
     // `db::now()` writes the same form, so the strings sort as the times do.
-    Ok(conn.execute(
-        "UPDATE asset_origin SET blob_hash = NULL WHERE method = 'rule' AND blob_hash IS NOT NULL AND converted_at < ?1",
-        [cutoff],
-    )?)
+    // Found by a read, then let go a few at a write: one UPDATE looking through every converted file held the write
+    // for over 5 s, though none had expired.
+    let ids: Vec<String> = conn
+        .prepare(
+            "SELECT asset_id FROM asset_origin WHERE method = 'rule' AND blob_hash IS NOT NULL AND converted_at < ?1",
+        )?
+        .query_map([&cutoff], |r| r.get(0))?
+        .collect::<rusqlite::Result<_>>()?;
+    let mut slices = db::Slices::new(conn, "reformat::expire");
+    let mut n = 0;
+    for id in &ids {
+        // Unless it changed since the read.
+        n += slices
+            .tx()?
+            .prepare_cached(
+                "UPDATE asset_origin SET blob_hash = NULL
+                  WHERE asset_id = ?1 AND method = 'rule' AND blob_hash IS NOT NULL AND converted_at < ?2",
+            )?
+            .execute(params![id, cutoff])?;
+    }
+    slices.commit()?;
+    Ok(n)
 }
 
 /// When the original of a file a rule converted is let go, while it's kept. A WAV made FLAC never is: it's made
@@ -718,6 +739,25 @@ mod tests {
         conn.execute("INSERT INTO kept_formats (asset_id) VALUES ('box')", []).unwrap();
         assert_eq!(preview(&conn, &rules).unwrap()["files"], 1, "one put back is left alone");
         assert_eq!(preview(&conn, &Rules::default()).unwrap()["files"], 0);
+    }
+
+    /// A model its import options name by its file name keeps it: converted, `crate.gltf.import` would name nothing.
+    #[test]
+    fn a_model_with_import_options_is_left_as_it_is() {
+        let conn = library();
+        conn.execute_batch(
+            "INSERT INTO assets (id, pack_id, blob_hash, path, name, ext, kind, meta, created_at, updated_at) VALUES
+               ('crate', 'p', 'h', 'crate.gltf', 'crate', 'gltf', 'model', '{}', 'x', 'x'),
+               ('crate-options', 'p', 'h', 'crate.gltf.import', 'crate.gltf', 'import', 'data', '{}', 'x', 'x'),
+               ('barrel', 'p', 'h', 'barrel.gltf', 'barrel', 'gltf', 'model', '{}', 'x', 'x');
+             INSERT INTO asset_links (from_id, to_id, rel) VALUES ('crate', 'crate-options', 'options');",
+        )
+        .unwrap();
+        let rules = Rules { rules: vec![rule(&["gltf"])], keep_days: 30 };
+        let p = preview(&conn, &rules).unwrap();
+        let paths: Vec<&str> = p["sample"].as_array().unwrap().iter().map(|s| s["path"].as_str().unwrap()).collect();
+        assert_eq!(paths, ["barrel.gltf"]);
+        assert_eq!(p["skipped"], json!({ "used": 1 }));
     }
 
     #[test]

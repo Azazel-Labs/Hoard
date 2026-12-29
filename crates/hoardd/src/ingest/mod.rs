@@ -26,7 +26,7 @@ use rules::{
     MapSets, UnityMeta, apply_pack_rules, could_be_texture, detect_pack_license, harvest_unity_meta, license_in,
 };
 use store::{Previews, insert_asset, insert_blob, save_readme, store_derivative, upload_all, write_tags};
-use unpack::{Budget, expand_archives, find_root, kept, listed, pack_gltfs, rel_of};
+use unpack::{Budget, expand_archives, find_root, kept, listed, optioned_models, pack_gltfs, rel_of};
 pub(crate) use unpack::{IGNORE_FILE, is_junk, pack_rels, safe_rel_path};
 
 /// Threads for per-file work: every core, up to 8.
@@ -265,7 +265,12 @@ pub(crate) fn ingest_pack(
     let UnityMeta { guids, remaps } = harvest_unity_meta(&root, &files);
     let known = db::known_paths(&conn, pack_id)?;
     if watched.is_none() {
-        let keep: HashSet<String> = known.iter().cloned().chain(guids.iter().map(|(path, _)| path.clone())).collect();
+        let keep: HashSet<String> = known
+            .iter()
+            .cloned()
+            .chain(guids.iter().map(|(path, _)| path.clone()))
+            .chain(optioned_models(&root, &files))
+            .collect();
         let n = pack_gltfs(&root, &files, &keep);
         if n > 0 {
             tracing::info!(pack = pack_id, models = n, "glTF models packed into GLB");
@@ -273,6 +278,9 @@ pub(crate) fn ingest_pack(
         }
     }
     files.retain(|f| kept(&root, f));
+    if !state.settings.get().keep_unreal_cache {
+        files.retain(|f| !unpack::is_unreal_cache(f));
+    }
     files.sort();
     let license = detect_pack_license(&root, &files);
     let readme = context::read_readmes(&root, &files);
@@ -513,7 +521,7 @@ pub(crate) fn finish_rules_stage(
 ) -> Result<()> {
     if want_llm && state.settings.get().llm_enabled() {
         db::set_pack_status(conn, pack_id, PackStatus::Analyzing, None)?;
-        db::enqueue(conn, "llm_tag", Some(pack_id), &serde_json::json!({}))?;
+        db::enqueue_once(conn, "llm_tag", Some(pack_id), &serde_json::json!({}))?;
         state.wake.notify_one();
     } else {
         db::set_pack_status(conn, pack_id, PackStatus::Ready, None)?;
@@ -714,6 +722,9 @@ pub(crate) fn retag_pack(state: &AppState, rt: &Handle, pack_id: &str, only: Opt
                     crate::thumbs::drawn(item.kind.as_str()),
                     item.analysis.description,
                 ])?;
+                if item.analysis.no_surfaces {
+                    crate::thumbs::keep(&tx, &id)?;
+                }
                 write_tags(&tx, &id, item.tags)?;
                 db::reindex_asset(&tx, &id)?;
                 // A converted model's rig comes from its conversion, and stays.

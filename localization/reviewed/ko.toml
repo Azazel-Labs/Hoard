@@ -1,8 +1,8 @@
 version = 2
 
 [readme]
-source = "a45f04f33cd1c2aa2db2c7dee90eb4bea912c9879aa870c747efbb2004708b2d"
-translation = "38bdec9eb815956b59e10bc7da10dd403a5fc8592f9ae49dacf82435d91781a9"
+source = "93aabeec7105ee813b78a3e5c61c84c7d13525c8c50dd50e7aa7ce951f46c3c0"
+translation = "2caea2ff820239906774bf9af9fee585b7e7c59f2c9646226dde504a03635541"
 
 [messages.about-blender]
 source = "Converts 3D models and makes their thumbnails."
@@ -137,12 +137,16 @@ source = "Claude and other AI apps"
 translation = "Claude 및 다른 AI 앱"
 
 [messages.account-ai-apps-hint]
-source = "Connect Claude (or any MCP app) and it can search and fetch assets for you, and describe and tag what Hoard hasn’t yet. It signs in to Hoard the first time; you allow it here in the browser."
-translation = "Claude(또는 MCP 앱)를 연결하면 대신 에셋을 검색하고 가져오며, Hoard가 아직 설명하거나 태그하지 않은 것을 설명하고 태그할 수 있습니다. 처음에 Hoard에 로그인하며, 여기 브라우저에서 허용하면 됩니다."
+source = "Add this address to Claude or any MCP app. The first time, you allow it here in the browser; then it can search, fetch, describe and tag assets as you."
+translation = "이 주소를 Claude 또는 MCP 앱에 추가하세요. 처음에는 여기 브라우저에서 허용하고, 그다음부터는 사용자로서 에셋을 검색하고 가져오고 설명하고 태그할 수 있습니다."
 
 [messages.account-app-signin]
 source = "The Hoard app signs you in by itself, so there’s no password. Make an access token below for the engine plugins and the hoard command."
 translation = "Hoard 앱이 알아서 로그인하므로 비밀번호가 없습니다. 엔진 플러그인과 hoard 명령에 쓸 액세스 토큰은 아래에서 만드세요."
+
+[messages.account-bearer]
+source = "MCP clients and other programs send it in a header:"
+translation = "MCP 클라이언트와 다른 프로그램은 다음 헤더로 보냅니다:"
 
 [messages.account-change-password]
 source = "Change password"
@@ -171,6 +175,10 @@ translation = '{ " " }명령으로 로그인합니다.{ " " }'
 [messages.account-claude-code-4]
 source = '{ " " }describes a pack.'
 translation = '{ " " }명령은 팩을 설명합니다.'
+
+[messages.account-claude-setup]
+source = "How to add it to Claude"
+translation = "Claude에 추가하는 방법"
 
 [messages.account-cli-1]
 source = 'For the CLI:{ " " }'
@@ -252,6 +260,14 @@ translation = "검색, 미리보기, 다운로드는 할 수 있지만, 무엇�
 source = "How they sign in"
 translation = "로그인 방식"
 
+[messages.account-lasting]
+source = "Long-lived token"
+translation = "장기 토큰"
+
+[messages.account-lasting-intro]
+source = "For the command line, scripts and the Unreal worker. Shown once, then it works until you revoke it."
+translation = "명령줄, 스크립트, Unreal 워커용입니다. 한 번만 표시되며 취소할 때까지 작동합니다."
+
 [messages.account-live]
 source = "Using Hoard now"
 translation = "지금 Hoard를 사용 중"
@@ -263,10 +279,6 @@ translation = "최근 10분 안에 Hoard에 무언가를 요청한 앱입니다.
 [messages.account-live-last]
 source = "last: { $what } · { $when } · requests: { $calls }"
 translation = "마지막: { $what } · { $when } · 요청: { $calls }"
-
-[messages.account-live-none]
-source = "Nothing has asked Hoard for anything in the last 10 minutes."
-translation = "최근 10분 안에 Hoard에 무언가를 요청한 것이 없습니다."
 
 [messages.account-load-failed]
 source = "Couldn't load accounts: { $error }"
@@ -496,17 +508,9 @@ translation = "액세스 토큰"
 source = "You see everyone’s tokens and connected apps; others see their own."
 translation = "모든 사람의 토큰과 연결된 앱이 보입니다. 다른 사람에게는 자기 것만 보입니다."
 
-[messages.account-tokens-hint-1]
-source = 'For the{ " " }'
-translation = '{ "" }'
-
-[messages.account-tokens-hint-2]
-source = '{ " " }command line tool, scripts, MCP clients and the Unreal worker: they send it as{ " " }'
-translation = '{ " " }명령줄 도구, 스크립트, MCP 클라이언트, Unreal 워커용입니다. 토큰은 다음과 같이 보냅니다:{ " " }'
-
-[messages.account-tokens-hint-3]
-source = ". A token can do what you choose, up to what you can, but never manage accounts or tokens. One that only looks is enough to search and download, and to sync a project."
-translation = ". 토큰은 내가 할 수 있는 범위 안에서 고른 일을 할 수 있지만, 계정이나 토큰은 절대 관리할 수 없습니다. 보기만 하는 토큰으로도 검색, 다운로드, 프로젝트 동기화를 할 수 있습니다."
+[messages.account-tokens-intro]
+source = "For what can’t sign in through the browser: scripts, the command line, MCP clients and the Unreal worker. Each can do what you choose, up to what you can, but never manage accounts or tokens."
+translation = "브라우저로 로그인할 수 없는 것을 위한 토큰입니다: 스크립트, 명령줄, MCP 클라이언트, Unreal 워커. 각각 사용자가 할 수 있는 범위 안에서 선택한 일을 할 수 있지만, 계정이나 토큰은 관리할 수 없습니다."
 
 [messages.account-what-can-do]
 source = "What { $name } can do"
@@ -2666,6 +2670,10 @@ translation = "장르"
 source = "HDR (preview is tone-mapped)"
 translation = "HDR(미리보기는 톤 매핑됨)"
 
+[messages.asset-meta-import-options]
+source = "Import options"
+translation = "가져오기 옵션"
+
 [messages.asset-meta-key]
 source = "Key"
 translation = "조성"
@@ -3068,6 +3076,10 @@ translation = "연결된 파일"
 [messages.asset-rel-material]
 source = "material file"
 translation = "머티리얼 파일"
+
+[messages.asset-rel-options]
+source = "import options"
+translation = "가져오기 옵션"
 
 [messages.asset-rel-sample]
 source = "sample"
@@ -4774,6 +4786,10 @@ translation = "{ $model }을(를) 다운로드할 수 없습니다: { $reason }"
 [messages.error-model-server-refused]
 source = "the model server: { $reason }"
 translation = "모델 서버: { $reason }"
+
+[messages.error-motion-2d-only]
+source = "only 2D animations take a moving thumbnail recorded by a browser"
+translation = "브라우저가 녹화한 움직이는 썸네일은 2D 애니메이션에만 쓸 수 있습니다"
 
 [messages.error-motion-fps]
 source = "moving thumbnails play at 12, 24 or 30 frames a second"
@@ -8405,8 +8421,8 @@ translation = """
     }"""
 
 [messages.news-cache-limit-body]
-source = "Hoard's cache, Unreal Editor included, stays under a limit you set in Performance: 100 GB to start with. At the limit, or when the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Unreal conversions also have their own limit there, one at a time to start with."
-translation = "Hoard 캐시는 Unreal Editor를 포함해 성능에서 정하는 한도 아래로 유지됩니다. 처음에는 100 GB입니다. 한도에 이르거나 디스크나 메모리가 부족해지면, Hoard는 팩을 하나씩 실패시키는 대신 새 작업을 시작하지 않고 모두 대기열에 둡니다. Unreal 변환도 그곳에 별도 한도가 있으며, 처음에는 한 번에 하나씩입니다."
+source = "Hoard's cache, Unreal Editor included, stays under a limit you set in Performance: 200 GB to start with. At the limit, or when the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Unreal conversions also have their own limit there, one at a time to start with."
+translation = "Hoard 캐시는 Unreal Editor를 포함해 성능에서 정하는 한도 아래로 유지됩니다. 처음에는 200 GB입니다. 한도에 이르거나 디스크나 메모리가 부족해지면, Hoard는 팩을 하나씩 실패시키는 대신 새 작업을 시작하지 않고 모두 대기열에 둡니다. Unreal 변환도 그곳에 별도 한도가 있으며, 처음에는 한 번에 하나씩입니다."
 
 [messages.news-cache-limit-title]
 source = "A limit on Hoard's cache"
@@ -8484,6 +8500,14 @@ translation = "팩 폴더에 .gitignore처럼 작성한 .hoardignore 파일을 �
 source = "Leave files out of a pack"
 translation = "팩에서 파일 제외하기"
 
+[messages.news-kiwicat-options-body]
+source = "The import options file beside a Kiwicat model (crate.glb.import) now goes with it in downloads and bundles. Its details list the options, and its size is shown at the scale they set. Watched folders pick them up on their next scan; uploaded packs need importing again."
+translation = "Kiwicat 모델 옆의 가져오기 옵션 파일(crate.glb.import)이 이제 다운로드와 번들에서 모델과 함께 전달됩니다. 모델 세부 정보에 옵션이 표시되고, 크기는 옵션이 정한 배율로 표시됩니다. 감시 폴더는 다음 검사 때 가져오며, 업로드한 팩은 다시 가져와야 합니다."
+
+[messages.news-kiwicat-options-title]
+source = "Kiwicat models keep their import options"
+translation = "Kiwicat 모델이 가져오기 옵션을 유지합니다"
+
 [messages.news-look-again]
 source = "Look again"
 translation = "다시 보기"
@@ -8550,6 +8574,14 @@ translation = "Collada, X3D, VRML, OFF, VRM 모델과 BVH 애니메이션, 가�
 [messages.news-models-read-title]
 source = "More 3D formats, no Blender needed"
 translation = "더 많은 3D 형식, Blender 없이"
+
+[messages.news-motion-2d-body]
+source = "With moving thumbnails on, Spine and DragonBones skeletons, Lottie animations, Aseprite files and sprite sheets play a short loop while you point at their tiles, as 3D animations do. Your browser records each one’s loop when you open it, or a whole pack’s with Make thumbnails in this browser."
+translation = "움직이는 썸네일을 켜면 Spine과 DragonBones 스켈레톤, Lottie 애니메이션, Aseprite 파일, 스프라이트 시트도 3D 애니메이션처럼 타일을 가리키는 동안 짧은 루프를 재생합니다. 브라우저는 열 때 각각의 루프를 녹화하며, 팩 전체는 '이 브라우저에서 썸네일 만들기'로 녹화합니다."
+
+[messages.news-motion-2d-title]
+source = "2D animations move on their tiles"
+translation = "2D 애니메이션도 타일에서 움직입니다"
 
 [messages.news-motion-fps-body]
 source = "Animation thumbnails can now be made at 12, 24 or 30 frames a second."
@@ -8632,24 +8664,24 @@ source = """
 { quicky-intro }
 
 # reference quicky-intro
-Share a single-use link. A token is created only when claimed and is removed after inactivity."""
+A single-use link to hand to an assistant or a teammate. Whoever claims it gets their own token, which goes away once it’s left unused."""
 translation = """
 { quicky-intro }
 
 # reference quicky-intro
-일회용 링크를 공유하세요. 토큰은 수령할 때만 생성되며 사용하지 않으면 삭제됩니다."""
+어시스턴트나 팀원에게 건넬 일회용 링크입니다. 링크를 수령한 사람은 자신의 토큰을 받으며, 사용하지 않으면 사라집니다."""
 
 [messages.news-quicky-access-title]
 source = """
 { quicky-title }
 
 # reference quicky-title
-Quicky"""
+Quick link"""
 translation = """
 { quicky-title }
 
 # reference quicky-title
-Quicky"""
+빠른 링크"""
 
 [messages.news-quiet-tags-body]
 source = "The sidebar leaves out a tag every result already has, like sfx while you look at sounds; one you picked stays. Above the grid, clips stacked on their file’s tile are counted apart from supporting files."
@@ -8805,6 +8837,14 @@ translation = "Hoard가 재질을 찾지 못한 모델 슬롯이나, 내보내�
 [messages.news-unknown-materials-title]
 source = "Find models missing their materials"
 translation = "재질이 빠진 모델 찾기"
+
+[messages.news-unreal-cache-body]
+source = "Unreal packs often carry Unreal Editor’s cache of prepared data (.ddp files), gigabytes that Unreal makes again from the pack. Hoard now leaves them out of new packs. To keep them, turn on Keep Unreal’s cache files in Adding packs."
+translation = "Unreal 팩에는 Unreal Editor가 미리 준비한 데이터의 캐시(.ddp 파일)가 들어 있는 경우가 많습니다. 수 기가바이트에 달하지만 Unreal이 팩에서 다시 만들 수 있습니다. 이제 Hoard는 새 팩에서 이 파일을 제외합니다. 유지하려면 팩 추가에서 Unreal 캐시 파일(.ddp) 유지를 켜세요."
+
+[messages.news-unreal-cache-title]
+source = "Unreal’s cache files are left out"
+translation = "Unreal 캐시 파일은 제외됩니다"
 
 [messages.news-unreal-materials-body]
 source = "Models exported from Unreal packages show their materials, in thumbnails and in the 3D viewer. Each part wears its own, with leaves cut out and smoke see-through. Models already in your library are redrawn by themselves."
@@ -10253,16 +10293,16 @@ source = "Days without use"
 translation = "미사용 기간(일)"
 
 [messages.quicky-expires]
-source = "Claim before { $at }"
-translation = "{ $at } 전에 수령"
+source = "Waiting to be claimed, until { $at }"
+translation = "수령 대기 중, { $at }까지"
 
 [messages.quicky-idle-note]
 source = "Removed after { $days } days without use."
 translation = "{ $days }일 동안 사용하지 않으면 삭제됩니다."
 
 [messages.quicky-intro]
-source = "Share a single-use link. A token is created only when claimed and is removed after inactivity."
-translation = "일회용 링크를 공유하세요. 토큰은 수령할 때만 생성되며 사용하지 않으면 삭제됩니다."
+source = "A single-use link to hand to an assistant or a teammate. Whoever claims it gets their own token, which goes away once it’s left unused."
+translation = "어시스턴트나 팀원에게 건넬 일회용 링크입니다. 링크를 수령한 사람은 자신의 토큰을 받으며, 사용하지 않으면 사라집니다."
 
 [messages.quicky-invalid]
 source = "This link has expired, was revoked, or has already been claimed."
@@ -10273,20 +10313,32 @@ source = "Use 1–1440 minutes to claim and 1–365 days of inactivity."
 translation = "수령 기한은 1~1440분, 미사용 기간은 1~365일로 설정하세요."
 
 [messages.quicky-link]
-source = "Quicky"
-translation = "Quicky"
+source = "The quick link"
+translation = "만든 빠른 링크"
+
+[messages.quicky-made]
+source = "{ $name }: send this link to whoever should have access. It works once, until { $at }."
+translation = "{ $name }: 접근 권한을 줄 사람에게 이 링크를 보내세요. { $at }까지 한 번만 작동합니다."
 
 [messages.quicky-make]
-source = "Make quicky link"
-translation = "quicky 링크 만들기"
+source = "Make a quick link"
+translation = "빠른 링크 만들기"
 
 [messages.quicky-minutes]
 source = "Minutes to claim"
 translation = "수령 기한(분)"
 
+[messages.quicky-options]
+source = "Options"
+translation = "옵션"
+
+[messages.quicky-summary]
+source = "{ $role } · claim within { $minutes } · removed after { $days } without use"
+translation = "{ $role } · { $minutes } 안에 수령 · { $days } 동안 사용하지 않으면 삭제"
+
 [messages.quicky-title]
-source = "Quicky"
-translation = "Quicky"
+source = "Quick link"
+translation = "빠른 링크"
 
 [messages.report-close]
 source = "Close"
@@ -11541,6 +11593,10 @@ translation = "GPU 사용: { $renderer }"
 [messages.settings-gpu-software]
 source = "No GPU found, so in software ({ $renderer })"
 translation = "GPU가 없어서 소프트웨어로 렌더링({ $renderer })"
+
+[messages.settings-keep-unreal-cache]
+source = "Keep Unreal’s cache files (.ddp)"
+translation = "Unreal 캐시 파일(.ddp) 유지"
 
 [messages.settings-limits]
 source = "Work and limits"

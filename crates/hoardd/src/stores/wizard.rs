@@ -196,7 +196,8 @@ fn publish(run: &Run, p: &Progress) {
     run.activity.detail(detail.join(" · "));
     // Files describe the current item's download, not completed imports. Leave unknown phases indeterminate.
     run.activity.fraction(
-        (!p.stopping && p.phase == "download" && p.files_total > 0).then(|| p.files_done as f32 / p.files_total as f32),
+        (!p.stopping && p.phase == "download" && p.files_total > 0)
+            .then_some(p.files_done as f32 / p.files_total as f32),
     );
 }
 pub(crate) fn update(f: impl FnOnce(&mut Progress)) {

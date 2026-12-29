@@ -1,4 +1,4 @@
-use super::{SLOT, Tool};
+use super::{Exporting, SLOT, Tool};
 use crate::tools::{self, Status};
 use anyhow::Result;
 use std::time::Duration;
@@ -70,6 +70,10 @@ async fn work(state: &crate::AppState, tool: Tool, generation: u64) -> Result<()
         }
     };
     let export = async {
+        // Before counting what's waiting: a UEFN copy's packages would be waited for and never exported.
+        if let Err(error) = crate::extract::forget_uefn_copies(state).await {
+            tracing::warn!(server_issue = true, %error, "couldn't forget UEFN copies' packages waiting for Unreal Editor");
+        }
         while SLOT.current(generation) {
             let left = waiting(state).await?;
             // Out of disk or memory, or with the cache at its limit, the editor waits with everything else (see `pause`).
@@ -77,6 +81,7 @@ async fn work(state: &crate::AppState, tool: Tool, generation: u64) -> Result<()
             if left > 0 && !crate::pause::is_paused() {
                 let activity =
                     crate::activity::start("unreal", format!("Exporting with Unreal Editor {}", tool.version), None);
+                let exporting = Exporting::start();
                 let exported = tokio::select! {
                     done = hoard::unreal_worker::run(&client, &args) => done,
                     never = show_progress(state, Tally { done: 0, left }) => match never {},
@@ -88,9 +93,20 @@ async fn work(state: &crate::AppState, tool: Tool, generation: u64) -> Result<()
                     }
                     tracing::warn!(server_issue = true, error = %format!("{error:#}"), "Unreal exports will retry");
                 }
+                drop(exporting);
                 drop(activity);
                 // Its throwaway project is gone: the room it took counts again at once.
                 crate::room::measure_soon();
+            }
+            // Waiting for room, with no editor running: the shader cache packs share counts against the limit, and
+            // nothing else empties it, so it would keep the server waiting until it stopped.
+            if crate::pause::is_paused() {
+                let work = scratch.path().to_owned();
+                let freed = tokio::task::spawn_blocking(move || hoard::unreal_worker::empty_cache(&work)).await?;
+                if freed > 0 {
+                    tracing::info!(freed = %crate::maintenance::human_bytes(freed), "emptied Unreal Editor's shader cache to make room");
+                    crate::room::measure_soon();
+                }
             }
             tokio::time::sleep(Duration::from_secs(60)).await;
         }

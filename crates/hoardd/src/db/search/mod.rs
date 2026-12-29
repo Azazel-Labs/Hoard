@@ -595,7 +595,7 @@ pub(crate) const LIVE: &str =
 /// (see `pieces`) by its pieces, which each link back to it, and the textures its pieces share go with them. (`+a.id` drops the column's text affinity, so the lookup
 /// can use the `take_of` and `piece_of` indexes instead of reading all of it for every animation and model.)
 ///
-/// What the links and material maps say is kept in `assets.supports` (migration 82, whose triggers keep it up to
+/// What the links and material maps say is kept in `assets.supports` (migrations 82 and 148, whose triggers keep it up to
 /// date): asked of every asset each time, it was most of a search's work. A new kind of link that makes a supporting
 /// file needs a migration that works it out afresh, and triggers that know it.
 pub(crate) const SUPPORTING: &str = "(a.supports
@@ -1069,7 +1069,7 @@ pub(crate) fn tag_counts(conn: &Connection, prefix: &str, anywhere: bool, limit:
 
 /// The assets in the archive: archived on their own, or in an archived pack. From the few archived ones and packs: left
 /// to itself, SQLite went through every asset in the library for them, most of a second.
-const ARCHIVED_IDS: &str = "SELECT id FROM assets INDEXED BY assets_archived WHERE archived_at IS NOT NULL
+pub(crate) const ARCHIVED_IDS: &str = "SELECT id FROM assets INDEXED BY assets_archived WHERE archived_at IS NOT NULL
      UNION ALL
      SELECT a.id FROM packs p CROSS JOIN assets a ON a.pack_id = p.id
       WHERE p.archived_at IS NOT NULL AND a.archived_at IS NULL";

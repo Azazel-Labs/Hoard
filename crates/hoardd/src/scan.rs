@@ -33,15 +33,21 @@ const FORGET_MISSING_AFTER: Duration = Duration::from_hours(72);
 /// Queue a scan of a watched location (a full one looks at every file), unless one is already waiting or running
 /// (two at once would both add the same new folders). A full scan asked for while a quick one waits makes it full.
 pub(crate) fn enqueue(c: &Connection, state: &AppState, location: i64, full: bool) -> Result<()> {
-    if !db::job_pending(c, jobs::SCAN, None, Some(("location", location)))? {
-        db::enqueue(c, jobs::SCAN, None, &json!({ "location": location, "full": full }))?;
+    let queued = db::atomically(c, "scan::enqueue", |c| {
+        let queue = !db::job_pending(c, jobs::SCAN, None, Some(("location", location)))?;
+        if queue {
+            db::enqueue(c, jobs::SCAN, None, &json!({ "location": location, "full": full }))?;
+        } else if full {
+            c.execute(
+                "UPDATE jobs SET payload = json_set(payload, '$.full', json('true'))
+                  WHERE kind = ?1 AND status = 'queued' AND json_extract(payload, '$.location') = ?2",
+                params![jobs::SCAN, location],
+            )?;
+        }
+        Ok(queue)
+    })?;
+    if queued {
         state.wake.notify_one();
-    } else if full {
-        c.execute(
-            "UPDATE jobs SET payload = json_set(payload, '$.full', json('true'))
-              WHERE kind = ?1 AND status = 'queued' AND json_extract(payload, '$.location') = ?2",
-            params![jobs::SCAN, location],
-        )?;
     }
     Ok(())
 }
@@ -347,7 +353,7 @@ fn catch_up(c: &Connection, pack_id: &str, dir: &Path) -> Result<bool> {
         db::enqueue(c, jobs::INGEST, Some(pack_id), &json!({ "auto_name": false }))?;
     } else if !gone.is_empty() {
         // Ingesting looks again for materials; with nothing to ingest, a material may have lost a map.
-        db::enqueue(c, jobs::MATERIALS, Some(pack_id), &json!({}))?;
+        db::enqueue_once(c, jobs::MATERIALS, Some(pack_id), &json!({}))?;
     }
     let changed = changed_in_place(c, pack_id, dir)?;
     if !changed.is_empty() {
@@ -356,7 +362,7 @@ fn catch_up(c: &Connection, pack_id: &str, dir: &Path) -> Result<bool> {
             files = changed.len(),
             "watched files changed where they sit; reading them again"
         );
-        db::enqueue(c, jobs::RETAG, Some(pack_id), &json!({ "assets": changed, "then_llm": false }))?;
+        db::enqueue_retag_some(c, pack_id, &changed)?;
     }
     c.prepare_cached("UPDATE packs SET dir_times = ?2 WHERE id = ?1")?.execute(params![pack_id, times])?;
     Ok(added || !gone.is_empty() || !changed.is_empty())

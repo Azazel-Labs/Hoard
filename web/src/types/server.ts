@@ -99,6 +99,9 @@ export interface AuthStatus {
   desktop?: boolean
   /** The desktop app as sold on Steam: its Steam app id. */
   steam_app?: number | null
+  /** While moving thumbnails are on (Settings → Thumbnails), the frames a second they play at: a browser records a
+   *  2D animation's at that rate. */
+  motion_fps?: number | null
 }
 
 /** Who checks an account's sign-in: Hoard, a directory (LDAP or Active Directory) or an OAuth provider. */
@@ -456,6 +459,8 @@ export interface Settings {
     guest_browsing: OptionSetting<boolean>
     /** Search the stores for packs' pages in the background. */
     store_lookup: OptionSetting<boolean>
+    /** Keep Unreal's derived-data cache files (.ddp) in packs. Off by default: Unreal makes them again. */
+    keep_unreal_cache: OptionSetting<boolean>
     thumb_quality: OptionSetting<ThumbQuality>
     thumb_size: OptionSetting<number>
     /** Make a short looping movie of each animation for its tile. Off by default: it takes space and time. */
@@ -639,6 +644,7 @@ export interface SettingsPatch {
   update_hook_auth?: string | null
   guest_browsing?: boolean | null
   store_lookup?: boolean | null
+  keep_unreal_cache?: boolean | null
   thumb_quality?: ThumbQuality | null
   thumb_size?: number | null
   motion_thumbs?: boolean | null

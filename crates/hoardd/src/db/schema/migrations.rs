@@ -13,6 +13,19 @@ macro_rules! needed_82 {
     };
 }
 
+/// [`needed_82`] with a model's import options (`options`, see `crate::kiwicat`) among the files another needs: what
+/// step 148 keeps in `assets.supports`. Frozen with that step, like it.
+macro_rules! needed_148 {
+    () => {
+        "(EXISTS (SELECT 1 FROM asset_links l WHERE l.to_id = assets.id
+              AND (l.rel IN ('buffer', 'sidecar', 'sprite', 'format', 'sample', 'options')
+                   OR (l.rel = 'material' AND assets.ext = 'mtl')
+                   OR (l.rel = 'texture' AND assets.kind = 'texture'
+                       AND EXISTS (SELECT 1 FROM assets s WHERE s.id = l.from_id AND s.kind = 'sheet'))))
+           OR EXISTS (SELECT 1 FROM material_maps m WHERE m.texture_id = assets.id))"
+    };
+}
+
 /// A pack's words for the search index besides its name, as step 97 has them: its tags (`:` and `-` as spaces, as
 /// an asset's are) and `unreal` where it has Unreal packages. Frozen with that step.
 macro_rules! pack_tags_97 {
@@ -1628,7 +1641,7 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
     "INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
        SELECT 'materials', p.id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
               strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
-       FROM packs p WHERE p.status = 'ready'
+       FROM packs p WHERE p.status = 'ready' AND p.archived_at IS NULL
         AND (EXISTS (SELECT 1 FROM assets a JOIN asset_links l ON l.from_id = a.id AND l.rel = 'material'
                        JOIN asset_origin o ON o.asset_id = l.to_id
                       WHERE a.pack_id = p.id AND a.kind = 'model'
@@ -1657,7 +1670,7 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
     "INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
        SELECT 'materials', p.id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
               strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
-       FROM packs p WHERE p.status = 'ready'
+       FROM packs p WHERE p.status = 'ready' AND p.archived_at IS NULL
         AND EXISTS (SELECT 1 FROM assets a WHERE a.pack_id = p.id AND a.ext = 'prefab')
         AND EXISTS (SELECT 1 FROM assets a WHERE a.pack_id = p.id AND a.ext = 'mat')
         AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'materials' AND j.pack_id = p.id
@@ -1671,7 +1684,7 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
     "INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
        SELECT 'materials', p.id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
               strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
-       FROM packs p WHERE p.status = 'ready'
+       FROM packs p WHERE p.status = 'ready' AND p.archived_at IS NULL
         AND EXISTS (SELECT 1 FROM assets a WHERE a.pack_id = p.id AND a.kind = 'model'
                       AND a.thumb_source = 'browser-partial'
                       AND EXISTS (SELECT 1 FROM asset_links l WHERE l.from_id = a.id AND l.rel IN ('material', 'texture')))
@@ -1687,7 +1700,7 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
      INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
        SELECT 'materials', p.id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
               strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
-       FROM packs p WHERE p.status = 'ready'
+       FROM packs p WHERE p.status = 'ready' AND p.archived_at IS NULL
         AND EXISTS (SELECT 1 FROM assets a WHERE a.pack_id = p.id AND a.kind = 'model'
                       AND json_type(a.meta, '$.material_slots') IS NOT NULL AND json_type(a.meta, '$.slot_looks') IS NULL
                       AND json_type(a.meta, '$.thumb_dressed') IS NULL AND a.thumb_hash IS NOT NULL)
@@ -1709,7 +1722,7 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
      INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
        SELECT 'materials', p.id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
               strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
-       FROM packs p WHERE p.status = 'ready'
+       FROM packs p WHERE p.status = 'ready' AND p.archived_at IS NULL
         AND EXISTS (SELECT 1 FROM assets a WHERE a.pack_id = p.id AND a.ext = 'mat')
         AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'materials' AND j.pack_id = p.id
                           AND j.status IN ('queued', 'running'));",
@@ -1727,7 +1740,7 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
      INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
        SELECT 'materials', p.id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
               strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
-       FROM packs p WHERE p.status = 'ready'
+       FROM packs p WHERE p.status = 'ready' AND p.archived_at IS NULL
         AND (EXISTS (SELECT 1 FROM assets a WHERE a.pack_id = p.id AND a.ext = 'mat')
              OR EXISTS (SELECT 1 FROM assets a, json_each(a.meta, '$.material_slots') s
                          WHERE a.pack_id = p.id AND a.kind = 'model'
@@ -1741,7 +1754,7 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
     "INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
        SELECT 'redraw_see_through', p.id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
               strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
-       FROM packs p WHERE p.status = 'ready'
+       FROM packs p WHERE p.status = 'ready' AND p.archived_at IS NULL
         AND EXISTS (SELECT 1 FROM assets a WHERE a.pack_id = p.id AND a.kind = 'texture'
                       AND json_extract(a.meta, '$.alpha') = 1 AND a.thumb_source IS NULL);",
     // 145: a Unity material none of whose textures is named as its color is read by its Shader Graph's wiring
@@ -1756,7 +1769,7 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
      INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
        SELECT 'materials', p.id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
               strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
-       FROM packs p WHERE p.status = 'ready'
+       FROM packs p WHERE p.status = 'ready' AND p.archived_at IS NULL
         AND EXISTS (SELECT 1 FROM assets a WHERE a.pack_id = p.id AND a.ext = 'shadergraph')
         AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'materials' AND j.pack_id = p.id
                           AND j.status IN ('queued', 'running'));",
@@ -1773,7 +1786,7 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
      INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
        SELECT 'materials', p.id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
               strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
-       FROM packs p WHERE p.status = 'ready' AND p.id IN (SELECT pack_id FROM mixed_unreal)
+       FROM packs p WHERE p.status = 'ready' AND p.archived_at IS NULL AND p.id IN (SELECT pack_id FROM mixed_unreal)
         AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'materials' AND j.pack_id = p.id
                           AND j.status IN ('queued', 'running'));
      DROP TABLE mixed_unreal;",
@@ -1783,11 +1796,283 @@ pub(in crate::db) const MIGRATIONS: &[&str] = &[
     "INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
        SELECT 'materials', p.id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
               strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
-       FROM packs p WHERE p.status = 'ready'
+       FROM packs p WHERE p.status = 'ready' AND p.archived_at IS NULL
         AND EXISTS (SELECT 1 FROM assets a JOIN derivatives d ON d.asset_id = a.id AND d.kind LIKE 'painted-%'
                      WHERE a.pack_id = p.id)
         AND EXISTS (SELECT 1 FROM asset_origin o JOIN assets a ON a.id = o.asset_id
                      WHERE a.pack_id = p.id AND o.class = 'Material')
         AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'materials' AND j.pack_id = p.id
                           AND j.status IN ('queued', 'running'));",
+    // 148: a model's import options (Kiwicat's `crate.glb.import`, linked as `options`) support it, as a glTF's buffers
+    // do: the triggers keeping `assets.supports` know them. None were kept before, so nothing is worked out again.
+    concat!(
+        "DROP TRIGGER asset_links_added;
+         DROP TRIGGER asset_links_gone;
+         DROP TRIGGER asset_links_changed;
+         DROP TRIGGER material_maps_added;
+         DROP TRIGGER material_maps_gone;
+         DROP TRIGGER material_maps_changed;
+         DROP TRIGGER assets_supports_kind;
+         CREATE TRIGGER asset_links_added AFTER INSERT ON asset_links BEGIN
+             UPDATE assets SET supports = ",
+        needed_148!(),
+        " WHERE id = new.to_id;
+         END;
+         CREATE TRIGGER asset_links_gone AFTER DELETE ON asset_links BEGIN
+             UPDATE assets SET supports = ",
+        needed_148!(),
+        " WHERE id = old.to_id;
+         END;
+         CREATE TRIGGER asset_links_changed AFTER UPDATE ON asset_links BEGIN
+             UPDATE assets SET supports = ",
+        needed_148!(),
+        " WHERE id IN (old.to_id, new.to_id);
+         END;
+         CREATE TRIGGER material_maps_added AFTER INSERT ON material_maps BEGIN
+             UPDATE assets SET supports = ",
+        needed_148!(),
+        " WHERE id = new.texture_id;
+         END;
+         CREATE TRIGGER material_maps_gone AFTER DELETE ON material_maps BEGIN
+             UPDATE assets SET supports = ",
+        needed_148!(),
+        " WHERE id = old.texture_id;
+         END;
+         CREATE TRIGGER material_maps_changed AFTER UPDATE ON material_maps BEGIN
+             UPDATE assets SET supports = ",
+        needed_148!(),
+        " WHERE id IN (old.texture_id, new.texture_id);
+         END;
+         CREATE TRIGGER assets_supports_kind AFTER UPDATE OF kind, ext ON assets
+           WHEN old.kind IS NOT new.kind OR old.ext IS NOT new.ext BEGIN
+             UPDATE assets SET supports = ",
+        needed_148!(),
+        " WHERE id = new.id OR id IN (SELECT to_id FROM asset_links WHERE from_id = new.id AND rel = 'texture');
+         END;"
+    ),
+    // 149: a map was shrunk weighted by its alpha whatever the alpha was for, so where it was wholly clear its color came
+    // out black: a metal map's or a color map's smoothness kept in its alpha, 0 where it's rough, made the metal and the
+    // color there black (`materials::shrink`). See-through pictures' thumbnails are drawn again (`crate::see_through`),
+    // and models dressed in a map with see-through pixels are dressed again. And models tagged `material:unknown` by a
+    // stand-in's name alone are looked at again.
+    "UPDATE assets SET meta = json_remove(meta, '$.thumb_weighted')
+      WHERE kind = 'texture' AND json_type(meta, '$.thumb_weighted') IS NOT NULL;
+     INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
+       SELECT 'redraw_see_through', p.id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
+              strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+       FROM packs p WHERE p.status = 'ready' AND p.archived_at IS NULL
+        AND EXISTS (SELECT 1 FROM assets a WHERE a.pack_id = p.id AND a.kind = 'texture'
+                      AND json_extract(a.meta, '$.alpha') = 1 AND a.thumb_source IS NULL)
+        AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'redraw_see_through' AND j.pack_id = p.id
+                          AND j.status IN ('queued', 'running'));
+     UPDATE assets SET meta = json_remove(meta, '$.thumb_dressed')
+      WHERE kind = 'model' AND json_type(meta, '$.thumb_dressed') IS NOT NULL
+        AND EXISTS (SELECT 1 FROM json_each(assets.meta, '$.material_slots') s
+                      JOIN material_maps m ON m.material_id = s.value JOIN assets t ON t.id = m.texture_id
+                     WHERE json_extract(t.meta, '$.alpha') = 1);
+     INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
+       SELECT 'materials', p.id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
+              strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+       FROM packs p WHERE p.status = 'ready' AND p.archived_at IS NULL
+        AND EXISTS (SELECT 1 FROM assets a WHERE a.pack_id = p.id AND a.kind = 'model'
+                      AND json_type(a.meta, '$.material_slots') IS NOT NULL
+                      AND json_type(a.meta, '$.thumb_dressed') IS NULL AND a.thumb_hash IS NOT NULL)
+        AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'materials' AND j.pack_id = p.id
+                          AND j.status IN ('queued', 'running'));
+     -- And `material:unknown` is only for models drawn in a checker: one with textures linked to it, whatever its slots
+     -- are named, wears them (`tagger::unknown_material`). Packs with a model so tagged look again.
+     INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
+       SELECT 'materials', p.id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
+              strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+       FROM packs p WHERE p.status = 'ready' AND p.archived_at IS NULL
+        AND EXISTS (SELECT 1 FROM assets a JOIN asset_tags t ON t.asset_id = a.id
+                     WHERE a.pack_id = p.id AND t.tag = 'material:unknown')
+        AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'materials' AND j.pack_id = p.id
+                          AND j.status IN ('queued', 'running'));",
+    // 150: a take copied out every buffer view its clip read whole, and a reader keeping every clip's keys in one view
+    // made each take carry the whole file (a file of 197 takes, 197 copies of it). Takes now copy out only their own
+    // clip's bytes (`meshes::own_bytes`): every take made before is made again when the server next starts (see
+    // `takes::backfill`), and the copies it no longer needs are let go.
+    "UPDATE assets SET meta = json_set(meta, '$.take_from', '') WHERE json_extract(meta, '$.take_of') IS NOT NULL;",
+    // 151: a leaf's color through the engine's `SpeedTreeColorVariation`, which no pack has, is the color it's given (a
+    // Cartoon Valley tree's leaves were drawn white), and a painted material lets light through by its Subsurface Color
+    // (a champagne bottle's wine). Packs with Unreal materials that use either are read again.
+    "INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
+       SELECT 'materials', p.id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
+              strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+       FROM packs p WHERE p.status = 'ready' AND p.archived_at IS NULL
+        AND EXISTS (SELECT 1 FROM asset_origin o JOIN assets a ON a.id = o.asset_id
+                     WHERE a.pack_id = p.id AND o.class = 'Material'
+                       AND (o.material LIKE '%SpeedTreeColorVariation%'
+                            OR (json_type(o.material, '$.SubsurfaceColor') IS NOT NULL
+                                AND EXISTS (SELECT 1 FROM assets x JOIN derivatives d ON d.asset_id = x.id
+                                             WHERE x.pack_id = p.id AND d.kind LIKE 'painted-%'))))
+        AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'materials' AND j.pack_id = p.id
+                          AND j.status IN ('queued', 'running'));",
+    // 152: Unreal's Two-Sided Foliage lets light through by its Subsurface Color, as its Subsurface model does, and one
+    // that's a texture is that texture's average color (Sunset's oak leaves are dark where lit, and green from the light
+    // through them). Which materials use the model is only in their files, so packs with Unreal materials are read
+    // again; only models whose looks change are drawn again.
+    "INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
+       SELECT 'materials', p.id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
+              strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+       FROM packs p WHERE p.status = 'ready' AND p.archived_at IS NULL
+        AND EXISTS (SELECT 1 FROM asset_origin o JOIN assets a ON a.id = o.asset_id
+                     WHERE a.pack_id = p.id AND o.class = 'Material')
+        AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'materials' AND j.pack_id = p.id
+                          AND j.status IN ('queued', 'running'));",
+    // 153: a Two-Sided Foliage leaf lets a quarter of its Subsurface Color through, and none with nothing wired there:
+    // at full strength, and with Unreal's default of white, Synty's leaves and sails were washed out where Unreal's
+    // thumbnails show no glow. Packs whose models were given light through in 152 are read again.
+    "INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
+       SELECT 'materials', p.id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
+              strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+       FROM packs p WHERE p.status = 'ready' AND p.archived_at IS NULL
+        AND EXISTS (SELECT 1 FROM assets a WHERE a.pack_id = p.id AND a.kind = 'model'
+                     AND json_extract(a.meta, '$.slot_looks') LIKE '%\"subsurface\"%')
+        AND EXISTS (SELECT 1 FROM asset_origin o JOIN assets a ON a.id = o.asset_id
+                     WHERE a.pack_id = p.id AND o.class = 'Material')
+        AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'materials' AND j.pack_id = p.id
+                          AND j.status IN ('queued', 'running'));",
+    // 154: a masked Unreal material is cut out by the texture wired to its Opacity Mask (the ivy's leaves, the Isometric
+    // trees' alpha map), which joins its set as the opacity map: the leaves were solid cards. Packs with a material
+    // wired so are read again.
+    "INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
+       SELECT 'materials', p.id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
+              strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+       FROM packs p WHERE p.status = 'ready' AND p.archived_at IS NULL
+        AND EXISTS (SELECT 1 FROM asset_origin o JOIN assets a ON a.id = o.asset_id
+                     WHERE a.pack_id = p.id AND o.class = 'Material'
+                       AND json_extract(o.material, '$.OpacityMask') LIKE '%\"texture\"%')
+        AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'materials' AND j.pack_id = p.id
+                          AND j.status IN ('queued', 'running'));",
+    // 155: a map that isn't a color map is scaled down as it is, not weighed by its alpha: an opacity map with alpha 0
+    // all over (the Underwater canes' `T_Cane_A`) came out black, cutting the whole model away. Models wearing an
+    // opacity map are drawn again.
+    "UPDATE assets SET meta = json_set(json_remove(meta, '$.thumb_dressed'), '$.redress', 1)
+      WHERE kind = 'model' AND json_type(meta, '$.thumb_dressed') IS NOT NULL
+        AND EXISTS (SELECT 1 FROM json_each(assets.meta, '$.material_slots') s
+                      JOIN material_maps m ON m.material_id = s.value AND m.role = 'opacity');
+     INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
+       SELECT 'materials', p.id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
+              strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+       FROM packs p WHERE p.status = 'ready' AND p.archived_at IS NULL
+        AND EXISTS (SELECT 1 FROM assets a WHERE a.pack_id = p.id AND a.kind = 'model'
+                     AND json_extract(a.meta, '$.redress') = 1)
+        AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'materials' AND j.pack_id = p.id
+                          AND j.status IN ('queued', 'running'));",
+    // 156: 149 drew models and materials again before the see-through maps they wear, whose thumbnails were still the old
+    // ones, black where clear (an oil bottle came out black). A pack's materials now wait for its pictures
+    // (`db::jobs::CLAIM`): those wearing such a map are drawn once more.
+    "UPDATE assets SET meta = json_remove(meta, '$.thumb_dressed')
+      WHERE kind = 'model' AND json_type(meta, '$.thumb_dressed') IS NOT NULL
+        AND (EXISTS (SELECT 1 FROM json_each(assets.meta, '$.material_slots') s
+                       JOIN material_maps m ON m.material_id = s.value JOIN assets t ON t.id = m.texture_id
+                      WHERE json_extract(t.meta, '$.alpha') = 1)
+             OR EXISTS (SELECT 1 FROM asset_links l JOIN material_maps m ON m.material_id = l.to_id
+                          JOIN assets t ON t.id = m.texture_id
+                         WHERE l.from_id = assets.id AND l.rel = 'material' AND json_extract(t.meta, '$.alpha') = 1)
+             OR EXISTS (SELECT 1 FROM asset_links l JOIN assets t ON t.id = l.to_id AND t.kind = 'texture'
+                         WHERE l.from_id = assets.id AND json_extract(t.meta, '$.alpha') = 1));
+     INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
+       SELECT 'materials', p.id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
+              strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+       FROM packs p WHERE p.status = 'ready' AND p.archived_at IS NULL
+        AND EXISTS (SELECT 1 FROM assets t JOIN material_maps m ON m.texture_id = t.id
+                     WHERE t.pack_id = p.id AND t.kind = 'texture' AND json_extract(t.meta, '$.alpha') = 1)
+        AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'materials' AND j.pack_id = p.id
+                          AND j.status IN ('queued', 'running'));",
+    // 157: a USD model in a folder with brackets in its name is read (`meshes::Unbracketed`): the `.usdz` of a Fab
+    // download (`Neko Cat [69bcb07a]`) was looked for at what comes before them. Packs with a USD file that couldn't be
+    // opened are analyzed again.
+    "UPDATE packs SET status = 'ingesting'
+       WHERE status = 'ready' AND archived_at IS NULL
+         AND EXISTS (SELECT 1 FROM assets a WHERE a.pack_id = packs.id
+                     AND a.ext IN ('usd', 'usda', 'usdc', 'usdz')
+                     AND json_extract(a.meta, '$.analysis_error') LIKE '%opening the USD stage%')
+         AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.pack_id = packs.id AND j.status IN ('queued', 'running'));
+     INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
+       SELECT 'retag', p.id, '{\"then_llm\":false}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
+              strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+       FROM packs p WHERE p.status = 'ingesting'
+         AND EXISTS (SELECT 1 FROM assets a WHERE a.pack_id = p.id
+                     AND a.ext IN ('usd', 'usda', 'usdc', 'usdz')
+                     AND json_extract(a.meta, '$.analysis_error') LIKE '%opening the USD stage%')
+         AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.pack_id = p.id AND j.status IN ('queued', 'running'));",
+    // 158: a model whose color is all in its glow (an unlit look, as converters to USD write one) is drawn glowing, where
+    // it came out solid black (`bake::glow_alone`). Nothing kept says which are: those not wearing a pack's materials
+    // whose thumbnail is all black and dark gray (its palette, see `looks::encode_palette`) are drawn again.
+    "UPDATE assets SET thumb_drawn = 0
+      WHERE kind = 'model' AND ext <> 'blend' AND thumb_source IS NULL AND archived_at IS NULL
+        AND json_type(meta, '$.thumb_dressed') IS NULL
+        AND thumb_hash IN (SELECT thumb_hash FROM looks
+                            WHERE hex(palette) GLOB '[0-4]?0000??' OR hex(palette) GLOB '[0-4]?0000??[0-4]?0000??');",
+    // 159: an Unreal animation that moves bones its skeleton no longer has is exported without them, where errors logged
+    // as it loaded made it fail (`tools/unreal_export.py`). Those that failed are tried again, but for any that name no
+    // skeleton, which can't be exported.
+    "UPDATE unreal_status SET status = 'needs_editor', reason = 'tried again, with errors as it loads passed over',
+            updated_at = strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+       WHERE status = 'failed' AND class = 'AnimSequence'
+         AND EXISTS (SELECT 1 FROM assets a WHERE a.id = unreal_status.asset_id
+                      AND COALESCE(json_extract(a.meta, '$.ue_tags.Skeleton'), 'None') <> 'None');",
+    // 160: big Unreal materials are followed further, what's on by default first, and one that still can't be followed
+    // wears the set it samples as much of as any other but sets more of itself: the Retro Eighties props were drawn in a
+    // checker, their material's dust effect, which is off, having used up all that was followed. The biggest are read
+    // again from the packages still kept, and packs with a model whose material wasn't worked out are gone through again.
+    "UPDATE asset_origin SET material = NULL
+       WHERE class = 'Material' AND length(material) > 30000
+         AND EXISTS (SELECT 1 FROM blobs b WHERE b.hash = asset_origin.blob_hash);
+     INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
+       SELECT 'materials', p.id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
+              strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+       FROM packs p WHERE p.status = 'ready' AND p.archived_at IS NULL
+         AND (EXISTS (SELECT 1 FROM assets a WHERE a.pack_id = p.id AND a.kind = 'model'
+                       AND json_type(a.meta, '$.unknown_slots') IS NOT NULL)
+              OR EXISTS (SELECT 1 FROM assets a JOIN asset_origin o ON o.asset_id = a.id WHERE a.pack_id = p.id
+                          AND o.class = 'Material' AND o.material IS NULL))
+         AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind IN ('materials', 'retag') AND j.pack_id = p.id
+                           AND j.status = 'queued');",
+    // 161: a model's material with no texture wears the pack's textures of its name (the Furry Girl's `Hair`, beside
+    // `Hair.png`). Packs with textures and models not from Unreal are gone through again.
+    "INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
+       SELECT 'materials', p.id, '{}', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
+              strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+       FROM packs p WHERE p.status = 'ready' AND p.archived_at IS NULL
+         AND EXISTS (SELECT 1 FROM assets t WHERE t.pack_id = p.id AND t.kind = 'texture')
+         AND EXISTS (SELECT 1 FROM assets a WHERE a.pack_id = p.id AND a.kind = 'model'
+                      AND a.ext IN ('fbx', 'obj', '3ds', 'glb')
+                      AND NOT EXISTS (SELECT 1 FROM asset_origin o WHERE o.asset_id = a.id AND o.ext = 'uasset'))
+         AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind IN ('materials', 'retag') AND j.pack_id = p.id
+                           AND j.status = 'queued');",
+    // 162: the assets that couldn't be read or drawn, which every start looks for (`issues::what_ran_out`). Found by
+    // going through every asset's meta, it took 25 s on a library of 612,000 before the server took requests.
+    "CREATE INDEX assets_errored ON assets(pack_id)
+       WHERE json_extract(meta, '$.analysis_error') IS NOT NULL OR json_extract(meta, '$.thumb_error') IS NOT NULL;",
+    // 163: what the looks, image search and sound search jobs have still to do, and have left over, found from indexes
+    // of the keys alone. Every few seconds while the library had nothing to do, those questions went through the
+    // tables' rows themselves (each with its vector or picture): 2 to 5 s a time on a library of 300,000 thumbnails.
+    // A look from before prints (72) is done again by its version, which is now all that says it's done.
+    "CREATE INDEX embeddings_model ON embeddings(model, thumb_hash);
+     CREATE INDEX sound_embeddings_model ON sound_embeddings(model, hash);
+     CREATE INDEX looks_version ON looks(thumb_hash, version);
+     UPDATE looks SET version = -1 WHERE print IS NULL;",
+    // 164: the thumbnails made otherwise than thumbnails are made now (`thumbs::stale`), asked at each start, found from
+    // an index of how each was made rather than every asset's row: 1 s warm, much longer cold.
+    "CREATE INDEX assets_thumb_state ON assets(thumb_px, thumb_q, thumb_drawn, kind)
+       WHERE thumb_hash IS NOT NULL AND thumb_source IS NULL AND archived_at IS NULL;",
+    // 165: GPU textures and cursors are read by pixelsmelt (`textures::smelt`), and look different: HDR ones (BC6H) were
+    // nearly black, BC4 was red where it's gray, BC1's see-through pixels were black, and a cursor could show a smaller
+    // picture than its best. Some that couldn't be read now are. Each is analyzed again, and what was made from one is
+    // made again when next asked for.
+    "DELETE FROM derivatives WHERE (kind = 'lite' OR kind LIKE 'as:%')
+       AND asset_id IN (SELECT id FROM assets WHERE ext IN ('dds', 'ktx', 'ktx2', 'pvr', 'vtf', 'cur'));
+     INSERT INTO jobs (kind, pack_id, payload, run_after, created_at, updated_at)
+       SELECT 'retag', p.id, json_object('assets', json_group_array(a.id), 'then_llm', json('false')),
+              strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
+              strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+       FROM packs p JOIN assets a ON a.pack_id = p.id
+      WHERE p.status = 'ready' AND p.archived_at IS NULL AND a.archived_at IS NULL
+        AND a.ext IN ('dds', 'ktx', 'ktx2', 'pvr', 'vtf', 'cur')
+        AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'retag' AND j.pack_id = p.id AND j.status = 'queued')
+      GROUP BY p.id;",
 ];

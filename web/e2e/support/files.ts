@@ -181,6 +181,37 @@ export function triangleGltf(): Buffer {
   return Buffer.from(JSON.stringify(gltf, null, 2))
 }
 
+/** A GLB of one triangle 1 m across each way. */
+export function meterGlb(): Buffer {
+  const bin = Buffer.from(new Float32Array([0, 0, 0, 1, 0, 0, 0, 1, 1]).buffer)
+  const json = Buffer.from(
+    JSON.stringify({
+      asset: { version: '2.0', generator: 'hoard e2e' },
+      scene: 0,
+      scenes: [{ nodes: [0] }],
+      nodes: [{ mesh: 0, name: 'crate' }],
+      meshes: [{ name: 'crate', primitives: [{ attributes: { POSITION: 0 } }] }],
+      buffers: [{ byteLength: bin.length }],
+      bufferViews: [{ buffer: 0, byteOffset: 0, byteLength: bin.length, target: 34962 }],
+      accessors: [{ bufferView: 0, componentType: 5126, count: 3, type: 'VEC3', min: [0, 0, 0], max: [1, 1, 1] }],
+    }),
+  )
+  const pad = (b: Buffer, fill: number) => Buffer.concat([b, Buffer.alloc((4 - (b.length % 4)) % 4, fill)])
+  const [j, b] = [pad(json, 0x20), pad(bin, 0)]
+  const chunk = (data: Buffer, type: string) => {
+    const head = Buffer.alloc(8)
+    head.writeUInt32LE(data.length, 0)
+    head.write(type, 4, 'latin1')
+    return Buffer.concat([head, data])
+  }
+  const body = Buffer.concat([chunk(j, 'JSON'), chunk(b, 'BIN\0')])
+  const header = Buffer.alloc(12)
+  header.write('glTF', 0, 'latin1')
+  header.writeUInt32LE(2, 4)
+  header.writeUInt32LE(12 + body.length, 8)
+  return Buffer.concat([header, body])
+}
+
 /** A square glTF with texture coordinates and no material of its own, its buffer in `<bin>` beside it. */
 export function quadGltf(bin: string): { gltf: Buffer; bin: Buffer } {
   const positions = new Float32Array([-1, 0, 0, 1, 0, 0, 1, 2, 0, -1, 2, 0])

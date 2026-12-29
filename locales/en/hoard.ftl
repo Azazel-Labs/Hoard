@@ -283,6 +283,7 @@ error-no-frame-sheet = no frame sheet: { $reason }
 error-thumbnail-source = unknown thumbnail source: { $source }
 error-thumbnail-too-big = that picture is too big for a thumbnail
 error-thumbnail-models-only = only models take a thumbnail drawn by a browser
+error-motion-2d-only = only 2D animations take a moving thumbnail recorded by a browser
 error-not-a-picture = not a picture Hoard can read: { $reason }
 error-project-name = a project needs a name of at most 200 characters
 error-project-too-big = at most a million assets in one project
@@ -1874,6 +1875,8 @@ asset-rel-variant = variant
 # A sprite sheet and a loose image that is one of its sprites, saved on its own as well.
 asset-rel-sprite = sprite
 asset-rel-sample = sample
+# A model and the file beside it holding the import options its author set (Kiwicat's crate.glb.import).
+asset-rel-options = import options
 # Beside a material this texture belongs to: what kind of map it is in it. $role is the map's role, lowercase ("normal").
 asset-role-map = { $role } map
 # Beside a material a model wears: how many maps it has.
@@ -2022,6 +2025,8 @@ asset-meta-meshes = Meshes
 asset-meta-materials = Materials
 asset-meta-animations = Animations
 asset-meta-skins = Skins
+# The options a model's author set for it in a file beside it (Kiwicat's crate.glb.import), listed by Kiwicat's own names.
+asset-meta-import-options = Import options
 asset-meta-unreal-asset = Unreal asset
 # $class is the Unreal asset class (StaticMesh); $engine the engine version (5.3).
 asset-meta-unreal-saved-with = { $class }, saved with UE { $engine }
@@ -3401,6 +3406,12 @@ experiment-far-copies = Far copies in the mesh explorer
 experiment-far-copies-what = Detailed models come as simpler copies the server makes on the fly, so more of a search shows sooner. Picking one loads it in full if it’s small enough; a bigger one has a button for that.
 experiment-tile-spin = Turn tiles under the pointer
 experiment-tile-spin-what = Rest the pointer on a model’s or material’s tile for a moment, then move it across: the model or sphere turns as it goes.
+news-unreal-cache-title = Unreal’s cache files are left out
+news-unreal-cache-body = Unreal packs often carry Unreal Editor’s cache of prepared data (.ddp files), gigabytes that Unreal makes again from the pack. Hoard now leaves them out of new packs. To keep them, turn on Keep Unreal’s cache files in Adding packs.
+news-motion-2d-title = 2D animations move on their tiles
+news-motion-2d-body = With moving thumbnails on, Spine and DragonBones skeletons, Lottie animations, Aseprite files and sprite sheets play a short loop while you point at their tiles, as 3D animations do. Your browser records each one’s loop when you open it, or a whole pack’s with Make thumbnails in this browser.
+news-kiwicat-options-title = Kiwicat models keep their import options
+news-kiwicat-options-body = The import options file beside a Kiwicat model (crate.glb.import) now goes with it in downloads and bundles. Its details list the options, and its size is shown at the scale they set. Watched folders pick them up on their next scan; uploaded packs need importing again.
 news-unknown-materials-title = Find models missing their materials
 news-unknown-materials-body = A model slot whose material Hoard couldn’t find, or that an exporter filled with a stand-in such as lambert1, is now drawn in a gray checker, as Unreal draws an empty slot, instead of plain white. Search for material:unknown to find them all.
 news-db-log-limit-title = A quicker library during long imports
@@ -3408,7 +3419,7 @@ news-db-log-limit-body = Hoard's database log no longer grows to gigabytes while
 news-workers-free-memory-title = Leave memory for other work
 news-workers-free-memory-body = Hoard can start more jobs at once only while there’s memory to spare. In Performance, set how many it may run and how much memory must be free to start each one past the first: it does more while the computer is idle and holds back while you’re using it.
 news-cache-limit-title = A limit on Hoard's cache
-news-cache-limit-body = Hoard's cache, Unreal Editor included, stays under a limit you set in Performance: 100 GB to start with. At the limit, or when the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Unreal conversions also have their own limit there, one at a time to start with.
+news-cache-limit-body = Hoard's cache, Unreal Editor included, stays under a limit you set in Performance: 200 GB to start with. At the limit, or when the disk or memory runs out, Hoard stops starting new work and keeps everything queued, instead of failing pack after pack. Unreal conversions also have their own limit there, one at a time to start with.
 news-songs-title = Songs in several parts
 news-songs-body = Music that comes as an intro, a loop, an instrumental version or separate layers shows as one song. Play its sections without gaps, keep the loop going, and switch versions mid-song. Put a wrong part right in its details, or pick sounds and group them yourself.
 news-unreal-materials-title = Unreal models in their own materials
@@ -3663,6 +3674,8 @@ settings-store-lookup = Look up store pages automatically
 settings-unreal = Unreal packages
 settings-unreal-reset = Unreal packages: back to the default
 settings-unreal-what = What to do with .uasset files.
+# A checkbox, off by default. .ddp files are Unreal Editor's cache of prepared data, which it can make again.
+settings-keep-unreal-cache = Keep Unreal’s cache files (.ddp)
 settings-conv = Conversion rules
 settings-conv-what = Convert files Hoard keeps to one format, such as every OBJ and FBX to GLB, so the library is all alike. The converted file takes the original’s place, with its name, tags, collections and links. Files in watched folders are never changed.
 # A checkbox that turns one conversion rule on or off.
@@ -4436,7 +4449,9 @@ account-password-placeholder = Password (8+ characters)
 account-what-they-can-do = What they can do
 account-add = Add
 account-ai-apps = Claude and other AI apps
-account-ai-apps-hint = Connect Claude (or any MCP app) and it can search and fetch assets for you, and describe and tag what Hoard hasn’t yet. It signs in to Hoard the first time; you allow it here in the browser.
+account-ai-apps-hint = Add this address to Claude or any MCP app. The first time, you allow it here in the browser; then it can search, fetch, describe and tag assets as you.
+# A fold that opens to the steps for Claude Code, claude.ai, Claude Desktop and Cowork.
+account-claude-setup = How to add it to Claude
 account-mcp-address = Hoard's MCP address
 account-copy = Copy
 # After "Claude Code:", in four parts around a command, a Copy button, "/mcp" and "/mcp__hoard__tag_pack".
@@ -4452,14 +4467,15 @@ account-connection-meta = for { $user } since { $since } · last used { $used }
 account-no-apps = No apps connected yet.
 account-live = Using Hoard now
 account-live-hint = Apps that have asked Hoard for something in the last 10 minutes. This keeps itself up to date.
-account-live-none = Nothing has asked Hoard for anything in the last 10 minutes.
 # $what is the name of what the app asked for (like search_assets), as it is; $when is like "12 seconds ago".
 account-live-last = last: { $what } · { $when } · requests: { $calls }
 account-tokens = Access tokens
-# In three parts around "hoard" and "Authorization: Bearer <token>", which stay as they are.
-account-tokens-hint-1 = For the{ " " }
-account-tokens-hint-2 = { " " }command line tool, scripts, MCP clients and the Unreal worker: they send it as{ " " }
-account-tokens-hint-3 = . A token can do what you choose, up to what you can, but never manage accounts or tokens. One that only looks is enough to search and download, and to sync a project.
+account-tokens-intro = For what can’t sign in through the browser: scripts, the command line, MCP clients and the Unreal worker. Each can do what you choose, up to what you can, but never manage accounts or tokens.
+# The second of the two ways to make a token, beside the quick link: one that lasts until it's revoked.
+account-lasting = Long-lived token
+account-lasting-intro = For the command line, scripts and the Unreal worker. Shown once, then it works until you revoke it.
+# Followed by "Authorization: Bearer <token>", which stays as it is.
+account-bearer = MCP clients and other programs send it in a header:
 account-tokens-admin = You see everyone’s tokens and connected apps; others see their own.
 # "<name>: copy it now. …" around the new token's name.
 account-made-before = { "" }
@@ -4739,19 +4755,27 @@ news-store-import-title = More stores in Hoard
 news-store-import-body = Import Fab and itch.io purchases, Poly Haven and ambientCG catalogs, and BlenderKit bookmarks from Settings → Adding. { store-wizard-help }
 store-wizard-progress = { $bytes } · { $seconds } · { upload-files-of }
 store-import-items = Items: { $done } / { $total }
-quicky-intro = Share a single-use link. A token is created only when claimed and is removed after inactivity.
+quicky-intro = A single-use link to hand to an assistant or a teammate. Whoever claims it gets their own token, which goes away once it’s left unused.
+# What a quick link will be, before it's made. $role is what it can do ("Can look"); $minutes and $days are already
+# written out with their units ("15 minutes", "7 days").
+quicky-summary = { $role } · claim within { $minutes } · removed after { $days } without use
+# Shows the quick link's name, permissions, claim window and inactivity limit.
+quicky-options = Options
+# $name is the link's name; $at is the date and time after which it can't be claimed.
+quicky-made = { $name }: send this link to whoever should have access. It works once, until { $at }.
 quicky-limits = Use 1–1440 minutes to claim and 1–365 days of inactivity.
 quicky-invalid = This link has expired, was revoked, or has already been claimed.
 quicky-minutes = Minutes to claim
 quicky-days = Days without use
-quicky-make = Make quicky link
-quicky-expires = Claim before { $at }
+quicky-make = Make a quick link
+# In the list of tokens, for a quick link nobody has claimed yet.
+quicky-expires = Waiting to be claimed, until { $at }
 quicky-idle-note = Removed after { $days } days without use.
 quicky-claim-hint = Claim once to receive your access token. Copy it before leaving this page.
 quicky-claim = Claim token
 unreal-epic = Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports.
-quicky-title = Quicky
-quicky-link = Quicky
+quicky-title = Quick link
+quicky-link = The quick link
 quicky-api = API
 news-quicky-access-title = { quicky-title }
 news-quicky-access-body = { quicky-intro }

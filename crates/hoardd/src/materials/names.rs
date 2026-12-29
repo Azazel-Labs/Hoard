@@ -435,6 +435,29 @@ pub(super) fn material_name(base: &str, dir: &str) -> String {
     if chosen.is_empty() { "Material".to_owned() } else { tagger::display_name(&chosen.join(" ")) }
 }
 
+/// A texture's tile among several over one model (UDIM), when its name ends in one, and the name without it:
+/// `Table_Normal.1001` is the first tile of `Table_Normal`.
+fn tile(stem: &str) -> Option<(&str, u32)> {
+    let (base, n) = stem.rsplit_once(['.', '_', '-'])?;
+    let tile = n.parse().ok().filter(|t| n.len() == 4 && (1001..1100).contains(t))?;
+    (!base.is_empty()).then_some((base, tile))
+}
+
+/// The name of each texture (by its path) without its extension, and without its tile when it's the only one: Substance
+/// numbers a map `1001` whether or not there are more. Where there are, one tile isn't the whole map, so they keep theirs.
+pub(super) fn map_stems<'a>(paths: &[&'a str]) -> Vec<&'a str> {
+    let key = |path: &str, base: &str| (dir_of(path).to_lowercase(), base.to_lowercase());
+    let several: HashSet<(String, String)> = paths
+        .iter()
+        .filter_map(|p| tile(stem_of(p)).filter(|(_, n)| *n > 1001).map(|(base, _)| key(p, base)))
+        .collect();
+    let stem = |p: &&'a str| match tile(stem_of(p)) {
+        Some((base, 1001)) if !several.contains(&key(p, base)) => base,
+        _ => stem_of(p),
+    };
+    paths.iter().map(stem).collect()
+}
+
 /// Group a pack's textures into materials. A material needs two kinds of map (a color map and a normal map,
 /// say); a set named only with one-letter or other loose words also needs a color or normal map among them.
 pub(crate) fn find(textures: &[Candidate<'_>]) -> Vec<Found> {
@@ -443,14 +466,15 @@ pub(crate) fn find(textures: &[Candidate<'_>]) -> Vec<Found> {
         name: MapName,
     }
     let series = tagger::lettered_series(textures.iter().map(|c| c.path));
+    let stems = map_stems(&textures.iter().map(|c| c.path).collect::<Vec<_>>());
     let mut groups: BTreeMap<(String, String), Vec<Member>> = BTreeMap::new();
-    for (idx, c) in textures.iter().enumerate() {
+    for (idx, (c, stem)) in textures.iter().zip(stems).enumerate() {
         if !tagger::could_be_map(c.path) {
             continue;
         }
-        let parsed = parse_map(stem_of(c.path)).filter(|name| {
+        let parsed = parse_map(stem).filter(|name| {
             // `extra_character_d` beside `extra_character_a`: variant d, not a diffuse map.
-            let letter = tokens(stem_of(c.path)).last().is_some_and(|t| t.text.len() == 1);
+            let letter = tokens(stem).last().is_some_and(|t| t.text.len() == 1);
             !(name.weak && letter && series.contains(&tagger::series_key(dir_of(c.path), &name.key)))
         });
         let name = match (parsed, c.listed) {
@@ -511,6 +535,17 @@ pub(crate) fn find(textures: &[Candidate<'_>]) -> Vec<Found> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_map_numbered_as_the_only_tile() {
+        let tea = found(&["tea/TABLE_base_color_1001.png", "tea/TABLE_normal_1001.png"]);
+        assert_eq!((tea.len(), tea[0].path.as_str(), tea[0].key.as_str()), (1, "tea/TABLE.material", "table"));
+        assert_eq!(found(&["tea/t_rug_BaseColor.1001.png", "tea/t_rug_Normal.1001.png"])[0].key, "t_rug");
+        // Several tiles are no one map.
+        let tiles = ["A_BaseColor.1001.png", "A_Normal.1001.png", "A_BaseColor.1002.png", "A_Normal.1002.png"];
+        assert_eq!(found(&tiles), []);
+        assert_eq!(map_stems(&["a/Level_1001.png", "a/Level_2048.png"]), ["Level", "Level_2048"]);
+    }
 
     #[test]
     fn a_normal_map_per_level_of_detail() {

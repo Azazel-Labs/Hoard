@@ -1,8 +1,8 @@
 version = 2
 
 [readme]
-source = "65147c52225b1821f79179f0454f6023010f595ea9ad214c237280e844baac3e"
-translation = "8034bfc2cb0df27fc190ecabfb3449073eb4904a9004368ca856937938d52a16"
+source = "93aabeec7105ee813b78a3e5c61c84c7d13525c8c50dd50e7aa7ce951f46c3c0"
+translation = "03b019a1ab3e76f97915a8e6ccf3bc134fccbd0256167eecfe5fe307a96358c8"
 
 [messages.about-blender]
 source = "Converts 3D models and makes their thumbnails."

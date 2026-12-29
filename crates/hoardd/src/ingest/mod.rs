@@ -25,7 +25,7 @@ use crate::{context, convert, issues, links};
 use rules::{
     MapSets, UnityMeta, apply_pack_rules, could_be_texture, detect_pack_license, harvest_unity_meta, license_in,
 };
-use store::{Previews, insert_asset, insert_blob, save_readme, store_derivative, upload_all, write_tags};
+use store::{insert_asset, insert_blob, save_readme, store_derivatives, upload_all, write_tags};
 use unpack::{Budget, expand_archives, find_root, kept, listed, optioned_models, pack_gltfs, rel_of};
 pub(crate) use unpack::{IGNORE_FILE, is_junk, pack_rels, safe_rel_path};
 
@@ -113,7 +113,8 @@ pub(crate) fn analyze_one(local: PathBuf, root: &Path, rel: String, blob: Option
     tagger::vocab_tags(&rel, kind, &mut tags);
     tagger::aside_tags(&rel, &mut tags);
     tagger::meta_tags(kind, &ext, &analysis.meta, &mut tags);
-    let refs = links::extract_refs(&local, &ext);
+    let refs =
+        if analysis.spine_json.is_some() { links::spine_refs(&local) } else { links::extract_refs(&local, &ext) };
     Ok(Item { asset_id: None, rel, ext, kind, local, blob, analysis, tags, category: String::new(), refs })
 }
 
@@ -686,12 +687,12 @@ pub(crate) fn retag_pack(state: &AppState, rt: &Handle, pack_id: &str, only: Opt
                 batch.iter().filter_map(|it| it.asset_id.as_ref()).map(|id| work.join(id)).collect();
             let now = db::now();
             let tx = db::transaction(&conn, "ingest::mod::retag_pack")?;
-            for (item, Previews { thumb, views, source, preview, lite }) in batch.into_iter().zip(previews) {
+            for (item, previews) in batch.into_iter().zip(previews) {
                 let id = item.asset_id.clone().unwrap_or_default();
                 if !still_has(&tx, &id, &item.blob.hash)? {
                     continue;
                 }
-                if let Some(t) = &thumb {
+                if let Some(t) = &previews.thumb {
                     insert_blob(&tx, t, &now)?;
                 }
                 // (Cached: the assets table's indexes and triggers make compiling these cost more than running them.)
@@ -714,7 +715,7 @@ pub(crate) fn retag_pack(state: &AppState, rt: &Handle, pack_id: &str, only: Opt
                     id,
                     serde_json::Value::Object(item.analysis.meta).to_string(),
                     item.kind.as_str(),
-                    thumb.as_ref().map(|t| t.hash.clone()),
+                    previews.thumb.as_ref().map(|t| t.hash.clone()),
                     tagger::fts_words(&item.rel),
                     human.contains(id.as_str()),
                     item.category,
@@ -731,10 +732,7 @@ pub(crate) fn retag_pack(state: &AppState, rt: &Handle, pack_id: &str, only: Opt
                 if item.analysis.rig.is_some() || !convert::CONVERTIBLE.contains(&item.ext.as_str()) {
                     crate::animations::store(&tx, &id, item.analysis.rig.as_ref())?;
                 }
-                store_derivative(&tx, &id, "views", views.as_ref(), &now)?;
-                store_derivative(&tx, &id, "source", source.as_ref(), &now)?;
-                store_derivative(&tx, &id, "preview", preview.as_ref(), &now)?;
-                store_derivative(&tx, &id, crate::previews::LITE, lite.as_ref(), &now)?;
+                store_derivatives(&tx, &id, &previews, &now)?;
                 if !item.refs.is_empty() {
                     refs.insert(id, item.refs);
                 }

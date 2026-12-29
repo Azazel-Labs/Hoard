@@ -8715,6 +8715,14 @@ translation = "分成前奏、循環、純音樂版本或個別音軌層的音�
 source = "Songs in several parts"
 translation = "由多個部分組成的樂曲"
 
+[messages.news-spine-skel-body]
+source = "Import the skeleton with its atlas and images. Open its details to switch skins and play animations."
+translation = "將骨架檔、圖集和圖片一起匯入，就能在詳細資料頁面切換外觀、播放動畫。"
+
+[messages.news-spine-skel-title]
+source = "Play Spine 4.2 .skel files"
+translation = "播放 Spine 4.2 的 .skel 檔案"
+
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"
 translation = "不再提示新功能"

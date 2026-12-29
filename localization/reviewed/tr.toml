@@ -8755,6 +8755,14 @@ translation = "Giriş, döngü, enstrümantal sürüm veya ayrı katmanlar hâli
 source = "Songs in several parts"
 translation = "Birkaç parçalı şarkılar"
 
+[messages.news-spine-skel-body]
+source = "Import the skeleton with its atlas and images. Open its details to switch skins and play animations."
+translation = "İskeleti atlası ve görselleriyle birlikte içe aktarın. Görünüm değiştirmek ve animasyonları oynatmak için iskeletin ayrıntılarını açın."
+
+[messages.news-spine-skel-title]
+source = "Play Spine 4.2 .skel files"
+translation = "Spine 4.2 .skel dosyalarını oynatın"
+
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"
 translation = "Yeni şeyleri işaretlemeyi bırak"

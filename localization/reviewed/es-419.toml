@@ -8923,6 +8923,14 @@ translation = "La música que viene como intro, bucle, versión instrumental o c
 source = "Songs in several parts"
 translation = "Canciones en varias partes"
 
+[messages.news-spine-skel-body]
+source = "Import the skeleton with its atlas and images. Open its details to switch skins and play animations."
+translation = "Importa el esqueleto con su atlas y sus imágenes. Abre los detalles para cambiar de apariencia y reproducir animaciones."
+
+[messages.news-spine-skel-title]
+source = "Play Spine 4.2 .skel files"
+translation = "Reproduce archivos .skel de Spine 4.2"
+
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"
 translation = "Dejar de señalar las novedades"

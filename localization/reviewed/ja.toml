@@ -8723,6 +8723,14 @@ translation = "イントロ、ループ、インストゥルメンタル版、�
 source = "Songs in several parts"
 translation = "複数のパートに分かれた曲"
 
+[messages.news-spine-skel-body]
+source = "Import the skeleton with its atlas and images. Open its details to switch skins and play animations."
+translation = "スケルトンをアトラスや画像と一緒にインポートします。詳細画面でスキンを切り替えたり、アニメーションを再生したりできます。"
+
+[messages.news-spine-skel-title]
+source = "Play Spine 4.2 .skel files"
+translation = "Spine 4.2 の .skel ファイルを再生"
+
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"
 translation = "新着を知らせない"

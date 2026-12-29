@@ -63,9 +63,8 @@ tagging gets against the plan's weekly cap. Claude is harder:
 
 ## Spine binary skeletons
 
-Spine skeletons exported as JSON play on their atlas in Hoard's own player. Still to read:
-
-- **Spine binary skeletons** (`.skel`): the same rig in Spine's binary export, read into the same player.
+Spine JSON and Spine 4.2 binary skeletons (`.skel`) play on their atlas in Hoard's own player. Other versions
+of the binary format still need readers.
 
 ## Unreal montages, poses and blend spaces
 

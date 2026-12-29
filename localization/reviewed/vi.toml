@@ -8709,6 +8709,14 @@ translation = "Nhạc được chia thành đoạn mở đầu, vòng lặp, b�
 source = "Songs in several parts"
 translation = "Bài nhạc gồm nhiều phần"
 
+[messages.news-spine-skel-body]
+source = "Import the skeleton with its atlas and images. Open its details to switch skins and play animations."
+translation = "Nhập bộ xương cùng với atlas và hình ảnh. Mở phần chi tiết của bộ xương để đổi trang phục và phát hoạt ảnh."
+
+[messages.news-spine-skel-title]
+source = "Play Spine 4.2 .skel files"
+translation = "Phát tệp .skel của Spine 4.2"
+
 [messages.news-stop-pointing]
 source = "Stop pointing out new things"
 translation = "Ngừng đánh dấu những điều mới"

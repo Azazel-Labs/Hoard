@@ -359,6 +359,12 @@ img.pixelated { image-rendering: pixelated; }
 .play:active, .check:active, .alike:active, .fav:active { scale: 0.92; transition-duration: 60ms; }
 .playing .play { background: var(--kind); border-color: var(--kind); color: var(--bg); }
 
+/* Turning off transitions alone leaves an instant jump on hover. */
+@media (prefers-reduced-motion: reduce) {
+  .tile:hover .art, .tile:hover .overlay { translate: none; }
+  .tile:hover img.loaded { scale: 1; }
+}
+
 /* Touch screens have no hover: keep the play button visible. */
 @media (hover: none) {
   .play { opacity: 1; }

@@ -1578,6 +1578,7 @@ const commands = computed<Command[]>(() => {
             <AssetTile
               v-if="a"
               :style="i < rising ? { '--i': i } : { animation: 'none' }"
+              :class="{ 'kind-filtered': filters.kind === a.kind }"
               :asset="a"
             :selected="selected?.id === a.id"
             :checked="allMatching || checkedSet.has(a.id)"

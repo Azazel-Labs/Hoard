@@ -20,7 +20,7 @@ use crate::i18n::tr;
 /// The derivative the whole file's strip is kept as: a conversion, so the conversion cache trims and remakes it like
 /// the others. Its number goes up when what's drawn or measured changes (the material guess, the volume), so strips
 /// and facts made before are made again when next asked for.
-pub(crate) const KIND: &str = "as:measured.3";
+pub(crate) const KIND: &str = "as:measured.4";
 
 /// Strips and front views drawn at once; more wait their turn. Each lays a model's files out and holds the renderer
 /// while it draws, so a page of front views asked for together is drawn a few at a time.
@@ -198,7 +198,7 @@ impl Drop for InFlight {
 
 /// The derivative a model's front view alone is kept as: the strip's front panel drawn on its own, with nothing behind
 /// the model.
-const FRONT_KIND: &str = "as:front.1";
+const FRONT_KIND: &str = "as:front.2";
 
 /// A model's flat front view alone (WebP, clear behind the model), as its measured strip shows it: the side a person set as its front, or
 /// glTF's +Z. For a grid of models seen from the front, where one turned the wrong way stands out. It changes when

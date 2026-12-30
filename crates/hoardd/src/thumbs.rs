@@ -35,7 +35,9 @@ use crate::{AppState, db};
 ///   surface catches the room's light the same way in every view, normal maps are drawn, and a surface marked
 ///   see-through (`BLEND`) is drawn solid where it is solid, the rest back to front, so a model no longer shows its
 ///   own inside through it.
-pub(crate) const DRAWN: &[(&str, i64)] = &[("model", 2)];
+/// - model 3: colors painted on a model's vertices (glTF's `COLOR_0`) are drawn, multiplying its material's, so a
+///   vertex-painted model on one plain material is no longer a white shape, and its palette has its paint in it.
+pub(crate) const DRAWN: &[(&str, i64)] = &[("model", 3)];
 /// The drawing of every thumbnail made before they were kept with theirs.
 pub(crate) const FIRST: i64 = 1;
 

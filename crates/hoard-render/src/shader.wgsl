@@ -28,6 +28,7 @@ struct Material {
 @group(1) @binding(7) var glow_tex: texture_2d<f32>;
 
 // Each texture has its own coordinates (its own set and KHR_texture_transform, applied when the model was baked).
+// color: the vertex's own color (glTF's COLOR_0), linear; its alpha is 1 on a solid (OPAQUE) surface.
 struct VOut {
     @builtin(position) pos: vec4<f32>,
     @location(0) n: vec3<f32>,
@@ -35,6 +36,7 @@ struct VOut {
     @location(2) world: vec3<f32>,
     @location(3) uv_mr: vec2<f32>,
     @location(4) uv_normal: vec2<f32>,
+    @location(5) color: vec4<f32>,
 };
 
 @vertex
@@ -44,6 +46,7 @@ fn vs(
     @location(2) uv: vec2<f32>,
     @location(3) uv_mr: vec2<f32>,
     @location(4) uv_normal: vec2<f32>,
+    @location(5) color: vec4<f32>,
 ) -> VOut {
     var o: VOut;
     o.pos = g.view_proj * vec4<f32>(p, 1.0);
@@ -52,6 +55,7 @@ fn vs(
     o.world = p;
     o.uv_mr = uv_mr;
     o.uv_normal = uv_normal;
+    o.color = color;
     return o;
 }
 
@@ -119,7 +123,9 @@ fn fs(i: VOut) -> @location(0) vec4<f32> {
     let sampled = textureSample(tex, samp, i.uv);
     let mr = textureSample(mr_tex, mr_samp, i.uv_mr);
     let glow = m.glow.rgb * textureSample(glow_tex, samp, i.uv).rgb;
-    var base = m.color * select(vec4<f32>(1.0), sampled, m.flags.x > 0.5);
+    // The material's color times its texture times the color painted on the vertices (glTF's COLOR_0, white where
+    // there's none), all linear.
+    var base = m.color * i.color * select(vec4<f32>(1.0), sampled, m.flags.x > 0.5);
     if (m.finish.w > 0.0) { base = vec4<f32>(checker(i.world, normalize(i.n), m.finish.w), 1.0); }
     if (m.flags.y > 0.0 && base.a < m.flags.y) { discard; }
     // The see-through part of a surface whose solid part was drawn already.

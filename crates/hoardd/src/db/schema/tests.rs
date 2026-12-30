@@ -1489,3 +1489,35 @@ fn gpu_textures_are_read_again() {
     );
     assert_eq!(strings("SELECT json_type(payload, '$.then_llm') FROM jobs WHERE kind = 'retag'"), ["false"]);
 }
+
+/// Models with bare materials have them read again, and their packs are gone through again: once, also where the step
+/// before queued some of the pack's files (whose job goes through all its materials).
+#[test]
+fn bare_materials_are_read_again_for_vertex_colors() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut conn = baseline_db(dir.path());
+    let step = MIGRATIONS.iter().position(|m| m.contains("json_remove(meta, '$.bare_slots')")).unwrap();
+    // From before the GPU textures' step, so both run in one upgrade.
+    let gpu = MIGRATIONS.iter().position(|m| m.contains("'vtf', 'cur'")).unwrap();
+    assert!(gpu < step);
+    migrate(&mut conn, &dir.path().join("backups"), &MIGRATIONS[..gpu]).unwrap();
+    conn.execute_batch(
+        r#"PRAGMA foreign_keys = OFF;
+         DELETE FROM jobs;
+         INSERT INTO packs (id, name, status, created_at) VALUES
+           ('bare', 'Bare', 'ready', 'x'), ('both', 'Both', 'ready', 'x'), ('none', 'None', 'ready', 'x');
+         INSERT INTO assets (id, pack_id, blob_hash, path, name, ext, kind, meta, created_at, updated_at) VALUES
+           ('crate', 'bare', 'h1', 'crate.glb', 'crate', 'glb', 'model', '{"bare_slots":["Paint"],"nodes":1}', 'x', 'x'),
+           ('barrel', 'both', 'h2', 'barrel.fbx', 'barrel', 'fbx', 'model', '{"bare_slots":["Wood"]}', 'x', 'x'),
+           ('leaf', 'both', 'h3', 'leaf.dds', 'leaf', 'dds', 'texture', '{}', 'x', 'x'),
+           ('chair', 'none', 'h4', 'chair.glb', 'chair', 'glb', 'model', '{"bare_slots":[]}', 'x', 'x');"#,
+    )
+    .unwrap();
+    migrate(&mut conn, &dir.path().join("backups"), &MIGRATIONS[..=step]).unwrap();
+    let strings = |sql: &str| -> Vec<String> {
+        conn.prepare(sql).unwrap().query_map([], |r| r.get(0)).unwrap().collect::<rusqlite::Result<_>>().unwrap()
+    };
+    assert_eq!(strings("SELECT pack_id || ' ' || kind FROM jobs ORDER BY 1"), ["bare materials", "both retag"]);
+    assert_eq!(strings("SELECT id FROM assets WHERE json_type(meta, '$.bare_slots') IS NOT NULL"), ["chair"]);
+    assert_eq!(strings("SELECT json_extract(meta, '$.nodes') || '' FROM assets WHERE id = 'crate'"), ["1"]);
+}

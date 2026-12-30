@@ -265,7 +265,7 @@ function onClick(e: MouseEvent) {
   position: relative; display: grid; place-items: center;
   aspect-ratio: 1; width: 100%; border-radius: var(--r-tile); overflow: hidden;
   border: 1px solid var(--line);
-  box-shadow: inset 0 3px 0 var(--kind), var(--ring), var(--lift), var(--stack, 0 0 #0000);
+  box-shadow: inset 0 3px 0 var(--stripe, var(--kind)), var(--ring), var(--lift), var(--stack, 0 0 #0000);
   transition:
     border-color var(--dur-1), box-shadow var(--dur-2) var(--ease-out),
     translate var(--dur-2) var(--ease-out), scale var(--dur-2) var(--ease-pop);
@@ -299,6 +299,9 @@ img.pixelated { image-rendering: pixelated; }
   padding: 0 0.35rem; border-radius: 3px;
   background: var(--kind); color: var(--bg); font-weight: 650; font-size: 0.72rem; line-height: 1.5;
 }
+/* After filtering by kind, keep its color in the extension and leave the picture clear. */
+.kind-filtered .art { --stripe: transparent; }
+.kind-filtered .ext { background: var(--panel); color: color-mix(in srgb, var(--kind) 65%, var(--text)); }
 /* A take standing for its file's others sits on a small pile of them. */
 .stack .art {
   --stack: 3px 3px 0 -1px var(--bg), 3px 3px 0 0 var(--line), 6px 6px 0 -1px var(--bg), 6px 6px 0 0 var(--line);
@@ -358,6 +361,12 @@ img.pixelated { image-rendering: pixelated; }
 .play:hover, .check:hover, .alike:hover, .fav:hover { border-color: var(--muted); scale: 1.1; }
 .play:active, .check:active, .alike:active, .fav:active { scale: 0.92; transition-duration: 60ms; }
 .playing .play { background: var(--kind); border-color: var(--kind); color: var(--bg); }
+
+/* Turning off transitions alone leaves an instant jump on hover. */
+@media (prefers-reduced-motion: reduce) {
+  .tile:hover .art, .tile:hover .overlay { translate: none; }
+  .tile:hover img.loaded { scale: 1; }
+}
 
 /* Touch screens have no hover: keep the play button visible. */
 @media (hover: none) {

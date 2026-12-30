@@ -237,6 +237,10 @@ const facetLabel = (ns: string, value: string) => (ns && ns !== 'tech' ? value.s
     </section>
     <section class="colors">
       <h3>{{ t('app-color') }}</h3>
+      <label class="sw pick" :class="{ on: filters.color && !COLOR_PRESETS.some((c) => c.hex === filters.color) }" :title="t('app-color-any')">
+        <span class="visually-hidden">{{ t('app-color-pick') }}</span>
+        <input type="color" :value="filters.color || '#808080'" @change="filters.color = ($event.target as HTMLInputElement).value" />
+      </label>
       <div class="swatches">
         <button
           v-for="c in COLOR_PRESETS"
@@ -249,10 +253,6 @@ const facetLabel = (ns: string, value: string) => (ns && ns !== 'tech' ? value.s
           :title="c.name()"
           @click="pickColor(c.hex)"
         />
-        <label class="sw pick" :class="{ on: filters.color && !COLOR_PRESETS.some((c) => c.hex === filters.color) }" :title="t('app-color-any')">
-          <span class="visually-hidden">{{ t('app-color-pick') }}</span>
-          <input type="color" :value="filters.color || '#808080'" @change="filters.color = ($event.target as HTMLInputElement).value" />
-        </label>
       </div>
     </section>
     <p v-if="!kindFacets.length && !loading" class="side-empty">{{ t('app-no-filters') }}</p>
@@ -320,8 +320,10 @@ const facetLabel = (ns: string, value: string) => (ns && ns !== 'tech' ? value.s
 .collections svg { flex: none; color: var(--muted); }
 .cname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .side section + section { margin-top: 1rem; }
-.side h3 { margin: 0 0 0.4rem; font-size: 0.75rem; font-weight: 650; color: var(--faint); }
-.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(1.45rem, 1fr)); gap: 0.3rem; }
+.side h3, .sw.pick { margin: 0 0 0.4rem; }
+.side h3 { font-size: 0.75rem; font-weight: 650; color: var(--faint); }
+.colors { display: grid; grid-template-columns: minmax(0, 1fr) max(24px, 1.5rem); align-items: center; }
+.swatches { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fill, minmax(1.45rem, 1fr)); gap: 0.3rem; }
 .sw {
   position: relative; aspect-ratio: 1; border: 0; padding: 0; border-radius: 50%; cursor: pointer;
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 18%, transparent);
@@ -333,6 +335,7 @@ const facetLabel = (ns: string, value: string) => (ns && ns !== 'tech' ? value.s
   display: block; overflow: hidden;
   background: conic-gradient(from 90deg, #e04040, #e0c040, #40c060, #40b0e0, #6050e0, #d040b0, #e04040);
 }
+.sw.pick:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
 .sw.pick input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; border: 0; padding: 0; }
 .group-head {
   display: flex; align-items: center; gap: 0.35rem; width: 100%; padding: 0; border: 0; background: none; cursor: pointer;
@@ -385,7 +388,7 @@ const facetLabel = (ns: string, value: string) => (ns && ns !== 'tech' ? value.s
 .more-facets { border-style: dashed; color: var(--muted); }
 /* Compact (Settings → Appearance): tighter rows and groups. */
 :root[data-density='compact'] .side section + section { margin-top: 0.6rem; }
-:root[data-density='compact'] .side h3 { margin-bottom: 0.25rem; }
+:root[data-density='compact'] .side :is(h3, .sw.pick) { margin-bottom: 0.25rem; }
 :root[data-density='compact'] .kinds button { padding-block: 0.15rem; }
 :root[data-density='compact'] .facet-tags { gap: 0.2rem; }
 

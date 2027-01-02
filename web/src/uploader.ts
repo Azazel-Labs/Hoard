@@ -8,7 +8,7 @@
 //   where it stopped, and packs that already finished aren't imported twice.
 import { ApiError, authHeaders, signInNeeded, type Pack } from './api'
 import { archiveOf, type UploadFile } from './drop'
-import { t } from './i18n'
+import { language, t } from './i18n'
 
 const SMALL = 4 * 1024 * 1024
 const BATCH_BYTES = 32 * 1024 * 1024
@@ -392,7 +392,7 @@ export function splitPerSubfolder(rootName: string, files: UploadFile[]): { name
   }
   const out = [...groups.entries()].map(([name, fs]) => ({ name, files: fs }))
   if (loose.length) out.push({ name: rootName, files: loose })
-  return out.sort((a, b) => a.name.localeCompare(b.name))
+  return out.sort((a, b) => a.name.localeCompare(b.name, language()))
 }
 
 /** Does this dropped group look like a folder of packs (2+ subfolders/archives at its top level)? */

@@ -10,7 +10,7 @@ import { archiveWithUndo } from '../archive'
 import { may, mayEdit } from '../auth'
 import { canDrawThumbs, cancelThumbRun, makePackThumbs, thumbRun } from '../browserThumbs'
 import { motionFps } from '../motion2d'
-import { t } from '../i18n'
+import { language, t } from '../i18n'
 import { lazy } from '../lazy'
 import { prefs } from '../prefs'
 import ShowcaseCover from './ShowcaseCover.vue'
@@ -127,7 +127,7 @@ const shown = computed(() => {
   const by: Record<PackSort, (a: Pack, b: Pack) => number> = {
     created: (a, b) => a.created_at.localeCompare(b.created_at),
     updated: (a, b) => (a.updated_at || a.created_at).localeCompare(b.updated_at || b.created_at),
-    name: (a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' }),
+    name: (a, b) => a.name.localeCompare(b.name, language(), { numeric: true, sensitivity: 'base' }),
     size: (a, b) => a.total_bytes - b.total_bytes,
     assets: (a, b) => a.asset_count - b.asset_count,
   }

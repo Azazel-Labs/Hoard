@@ -2,7 +2,7 @@ version = 2
 
 [readme]
 source = "93aabeec7105ee813b78a3e5c61c84c7d13525c8c50dd50e7aa7ce951f46c3c0"
-translation = "b15feaf2d0ffccdd31aa2d81209230f2c161fd1a45919e3ce40817dddeac2611"
+translation = "c7e6c9097d9e5406481749525ea8b1b16b4326a6a0933216bd49fecdbeefb8eb"
 
 [messages.about-blender]
 source = "Converts 3D models and makes their thumbnails."
@@ -170,7 +170,7 @@ translation = '，然後用{ " " }'
 
 [messages.account-claude-code-3]
 source = '{ " " }to sign in.{ " " }'
-translation = '{ " " }登入。{ " " }'
+translation = '{ " " }登入。'
 
 [messages.account-claude-code-4]
 source = '{ " " }describes a pack.'
@@ -266,7 +266,7 @@ translation = "長期權杖"
 
 [messages.account-lasting-intro]
 source = "For the command line, scripts and the Unreal worker. Shown once, then it works until you revoke it."
-translation = "用於命令列、指令碼和 Unreal 工作程式。只顯示一次，在你撤銷之前都有效。"
+translation = "用於命令列、指令碼和 Unreal 工作程序。只顯示一次，在你撤銷之前都有效。"
 
 [messages.account-live]
 source = "Using Hoard now"
@@ -510,7 +510,7 @@ translation = "你可以看到所有人的權杖與已連接的應用程式；�
 
 [messages.account-tokens-intro]
 source = "For what can’t sign in through the browser: scripts, the command line, MCP clients and the Unreal worker. Each can do what you choose, up to what you can, but never manage accounts or tokens."
-translation = "用於無法透過瀏覽器登入的情境：指令碼、命令列、MCP 用戶端和 Unreal 工作程式。每個權杖可以做你選擇的事，但不超過你自己的權限，也永遠不能管理帳號或權杖。"
+translation = "用於無法透過瀏覽器登入的情境：指令碼、命令列、MCP 用戶端和 Unreal 工作程序。每個權杖可以做你選擇的事，但不超過你自己的權限，也永遠不能管理帳號或權杖。"
 
 [messages.account-what-can-do]
 source = "What { $name } can do"
@@ -570,7 +570,7 @@ translation = "停止「{ $what }」"
 
 [messages.activity-stop-tagging]
 source = "Stop all AI tagging ({ $count })"
-translation = "停止所有 AI 標記 ({ $count })"
+translation = "停止所有 AI 標記（{ $count }）"
 
 [messages.activity-title]
 source = "Background activity"
@@ -658,11 +658,11 @@ translation = "著色器"
 
 [messages.api-kind-sheet]
 source = "Sprite sheets"
-translation = "精靈圖表"
+translation = "精靈圖集"
 
 [messages.api-kind-sheet-name]
 source = "sprite sheets"
-translation = "精靈圖表"
+translation = "精靈圖集"
 
 [messages.api-kind-texture]
 source = "Textures"
@@ -702,7 +702,7 @@ translation = "更多新增方式"
 
 [messages.app-alt-leave-out]
 source = "Alt-click to leave it out"
-translation = "Alt+點擊可排除"
+translation = "Alt+按一下可排除"
 
 [messages.app-archive]
 source = "Archive"
@@ -993,7 +993,7 @@ translation = "編輯…"
 
 [messages.app-edit-selected-title]
 source = "Change the tags and fields of all of them (E)"
-translation = "變更全部的標籤和欄位 (E)"
+translation = "變更全部的標籤和欄位（E）"
 
 [messages.app-explore-title]
 source = "Explore these models in 3D"
@@ -1249,7 +1249,7 @@ translation = "Blender 版本"
 
 [messages.app-ns-bpm]
 source = "Tempo"
-translation = "節奏"
+translation = "速度"
 
 [messages.app-ns-color]
 source = "Color"
@@ -1341,7 +1341,7 @@ translation = "Unreal 類別"
 
 [messages.app-ns-weight]
 source = "Weight"
-translation = "大小"
+translation = "字重"
 
 [messages.app-open-failed]
 source = "Couldn't open that asset: { $error }"
@@ -1377,7 +1377,7 @@ translation = "{ $when }同步"
 
 [messages.app-project-synced-by]
 source = "Synced { $when } by { $who }"
-translation = "{ $who } { $when }同步"
+translation = "{ $when }由 { $who } 同步"
 
 [messages.app-projects]
 source = "Projects"
@@ -1549,7 +1549,8 @@ source = """
     }"""
 translation = """
 { $count ->
-       *[other] 已選取 { $count } 個結果
+        [1] 已選取 { $count } 個結果
+       *[other] 已選取全部 { $count } 個結果
     }"""
 
 [messages.app-selected-label]
@@ -1662,7 +1663,7 @@ translation = "包含輔助檔案"
 
 [messages.app-supporting-title]
 source = "glTF buffers, material libraries, the maps of materials, materials only one model wears and the store files describing models. They come along when you download what uses them. A sprite sheet’s pages, and its sprites the pack has as separate images too, are shown with the sheet. An asset the pack has in several formats is shown once, in the format Hoard reads best."
-translation = "glTF 緩衝區、材質庫、材質的貼圖、只有一個模型使用的材質，以及描述模型的商店檔案。下載使用它們的素材時會一併附上。 精靈圖集的頁面，以及套件中也以單獨圖片存在的精靈，會與圖集一起顯示。 套件中有多種格式的資源只顯示一次，使用 Hoard 讀取得最好的格式。"
+translation = "glTF 緩衝區、材質庫、材質的貼圖、只有一個模型使用的材質，以及描述模型的商店檔案。下載使用它們的素材時會一併附上。精靈圖集的頁面，以及套件中也以單獨圖片存在的精靈，會與圖集一起顯示。套件中有多種格式的資源只顯示一次，使用 Hoard 讀取得最好的格式。"
 
 [messages.app-tags-copied]
 source = """
@@ -1682,7 +1683,7 @@ source = """
         [one] It already has those tags
        *[other] All { $count } already have those tags
     }"""
-translation = "這 { $count } 個素材都已有這些標籤"
+translation = "所選的 { $count } 個素材已有這些標籤"
 
 [messages.app-tags-paste-none]
 source = "No tags copied. Press C on an asset to copy its tags."
@@ -1770,10 +1771,7 @@ Added { $count ->
         [one] { $count } asset
        *[other] { $count } assets
     } to { $name }"""
-translation = """
-已將 { $count ->
-       *[other] { $count } 個素材
-    } 加入 { $name }"""
+translation = "已將 { $count } 個素材加入 { $name }"
 
 [messages.app-unit-made]
 source = """
@@ -1781,10 +1779,7 @@ Made the unit { $name } of { $count ->
         [one] { $count } asset
        *[other] { $count } assets
     }"""
-translation = """
-已用 { $count ->
-       *[other] { $count } 個素材
-    } 建立實體 { $name }"""
+translation = "已用 { $count } 個素材建立實體 { $name }"
 
 [messages.app-unit-removed]
 source = "Took { $count } out of { $name }"
@@ -1968,7 +1963,7 @@ translation = "圖塊"
 
 [messages.appearance-tiles-what]
 source = "What each tile in the library shows besides its picture."
-translation = "資料庫中每個圖塊除圖片外還顯示的內容。"
+translation = "素材庫中每個圖塊除圖片外還顯示的內容。"
 
 [messages.appearance-top-activity]
 source = "Background work"
@@ -2443,11 +2438,11 @@ translation = "檔案"
 
 [messages.asset-fit-animations]
 source = "Animations that fit ({ $count })"
-translation = "適用的動畫 ({ $count })"
+translation = "適用的動畫（{ $count }）"
 
 [messages.asset-fit-characters]
 source = "Characters it fits ({ $count })"
-translation = "適用的角色 ({ $count })"
+translation = "適用的角色（{ $count }）"
 
 [messages.asset-in-pack]
 source = "in"
@@ -2503,7 +2498,7 @@ translation = "材質檢視器"
 
 [messages.asset-lazy-sheet-view]
 source = "the sprite sheet viewer"
-translation = "精靈圖表檢視器"
+translation = "精靈圖集檢視器"
 
 [messages.asset-lazy-sprite-player]
 source = "the sprite player"
@@ -2845,7 +2840,7 @@ translation = "立體聲"
 
 [messages.asset-meta-tempo]
 source = "Tempo"
-translation = "節奏"
+translation = "速度"
 
 [messages.asset-meta-tempo-heard]
 source = "about { $bpm } BPM, as heard"
@@ -3208,7 +3203,7 @@ translation = "顯示標記器看到的四視圖"
 
 [messages.asset-shown-as]
 source = "Shown in the library as"
-translation = "在資源庫中顯示為"
+translation = "在素材庫中顯示為"
 
 [messages.asset-source]
 source = "Source"
@@ -3548,7 +3543,11 @@ translation = "只限符合的項目"
 
 [messages.auth-open-to-anyone]
 source = "Anyone with a { $provider } account can get in. Add viewer groups below, or turn this off and add people yourself."
-translation = "任何擁有 { $provider } 帳號的人都能進入。請在下方新增檢視者群組，或關閉此選項並自行新增使用者。"
+translation = """
+任何擁有 { $provider } 帳號的人都能進入。請在下方新增「{ auth-role-view }」群組，或關閉此選項並自行新增使用者。
+
+# reference auth-role-view
+可檢視"""
 
 [messages.auth-own-accounts-still-work]
 source = "Hoard’s own accounts still sign in with their own passwords, so a directory or provider that’s down or set up wrong can’t lock you out."
@@ -3576,7 +3575,7 @@ translation = "在 GitLab → Preferences → Applications（或你的執行個�
 
 [messages.auth-preset-google-note]
 source = "Make an OAuth client (Web application) in Google Cloud Console → APIs & Services → Credentials. Google sends no groups, so give roles in Settings → Account, and turn off making accounts at first sign-in unless anyone with a Google account should get in."
-translation = "在 Google Cloud Console → API 和服務 → 憑證 中建立 OAuth 用戶端（網頁應用程式）。Google 不會傳送群組，因此請在「設定 → 帳號」中指派角色，並關閉首次登入時建立帳號，除非任何擁有 Google 帳戶的人都應該能進入。"
+translation = "在 Google Cloud Console → API 和服務 → 憑證 中建立 OAuth 用戶端（網頁應用程式）。Google 不會傳送群組，因此請在「設定 → 帳號」中指派角色，並關閉首次登入時建立帳號，除非任何擁有 Google 帳號的人都應該能進入。"
 
 [messages.auth-preset-microsoft-note]
 source = "Register an app in Entra ID → App registrations (a Web redirect to the address below). Put your tenant ID in place of “organizations” to let only your organization in. For roles from groups, add the groups claim under Token configuration: it lists group IDs."
@@ -4218,7 +4217,7 @@ translation = "登入已取消"
 
 [messages.error-chatgpt-code-used]
 source = "the sign-in code was already used or has expired; sign in again"
-translation = "登入代碼已使用過或已過期；請重新登入"
+translation = "授權碼已使用過或已過期；請重新登入"
 
 [messages.error-chatgpt-cut-off]
 source = "the reply was cut off ({ $reason })"
@@ -4254,7 +4253,7 @@ translation = "OpenAI 一直拒絕 ChatGPT 登入；請從「設定 → AI 標�
 
 [messages.error-chatgpt-no-code]
 source = "the address has no sign-in code; copy the whole address"
-translation = "網址中沒有登入代碼；請複製完整網址"
+translation = "網址中沒有授權碼；請複製完整網址"
 
 [messages.error-chatgpt-no-id-token]
 source = "ChatGPT sent no ID token"
@@ -4690,7 +4689,7 @@ translation = "目錄伺服器的位址是空的"
 
 [messages.error-ldap-group-search]
 source = "looking for { $name }'s groups under { $base }"
-translation = "正在 { $base } 下尋找 { $name } 所屬的群組"
+translation = "在 { $base } 下尋找 { $name } 所屬的群組時發生錯誤"
 
 [messages.error-ldap-no-anonymous]
 source = "the directory doesn't allow looking people up anonymously ({ $reason })"
@@ -4710,7 +4709,7 @@ translation = "{ $server }：這是 LDAPS，不是 StartTLS"
 
 [messages.error-ldap-password-again]
 source = "Give the password of the account that looks people up again: the saved one is only sent to the servers it was given for"
-translation = "請再次提供用來查詢使用者的帳號密碼：已儲存的密碼只會傳送給當初提供它的伺服器"
+translation = "請再次提供用來查詢使用者的帳號密碼：已儲存的密碼只會傳送給當初為其設定的伺服器"
 
 [messages.error-ldap-password-check]
 source = "the directory wouldn't check { $name }'s password ({ $reason })"
@@ -4718,7 +4717,7 @@ translation = "目錄不願檢查 { $name } 的密碼（{ $reason }）"
 
 [messages.error-ldap-search]
 source = "looking for { $name } under { $base }"
-translation = "正在 { $base } 下尋找 { $name }"
+translation = "在 { $base } 下尋找 { $name } 時發生錯誤"
 
 [messages.error-ldap-server-form]
 source = "{ $server }: a directory server's address is host:port, ldap://… or ldaps://…"
@@ -4838,7 +4837,7 @@ translation = "{ $path } 沒有 SoundFont"
 
 [messages.error-not-a-character]
 source = "only a character can be the one its skeleton's animations play on"
-translation = "只有角色才能播放其骨架的動畫"
+translation = "只有角色才能作為其骨架動畫的播放對象"
 
 [messages.error-not-a-hash]
 source = "not a blake3 hex hash"
@@ -4962,11 +4961,11 @@ translation = "提供者沒有讓你登入：{ $reason }"
 
 [messages.error-oauth-response-type]
 source = "Hoard only hands out sign-in codes (response_type=code)."
-translation = "Hoard 只核發登入代碼（response_type=code）。"
+translation = "Hoard 只核發授權碼（response_type=code）。"
 
 [messages.error-oauth-secret-again]
 source = "Give the client secret again: the saved one is only sent to the token address it was given for"
-translation = "請再次提供用戶端密碼：已儲存的密碼只會傳送給當初提供它的權杖網址"
+translation = "請再次提供用戶端密碼：已儲存的密碼只會傳送給當初為其設定的權杖網址"
 
 [messages.error-oauth-token-refused]
 source = "The provider wouldn't finish the sign-in: { $reason }"
@@ -5334,7 +5333,7 @@ translation = "單次請求的素材太多"
 
 [messages.error-too-many-codes]
 source = "Too many wrong codes: wait { $seconds } seconds"
-translation = "錯誤的代碼太多次：請等待 { $seconds } 秒"
+translation = "設定碼輸入錯誤次數過多：請等待 { $seconds } 秒"
 
 [messages.error-too-many-hashes]
 source = "at most { $max } hashes at a time"
@@ -5486,7 +5485,7 @@ translation = "名稱與密碼不符"
 
 [messages.error-wrong-setup-code]
 source = "That isn't the setup code given to the server in HOARD_SETUP_CODE"
-translation = "這不是在 HOARD_SETUP_CODE 中提供給伺服器的設定代碼"
+translation = "這不是在 HOARD_SETUP_CODE 中提供給伺服器的設定碼"
 
 [messages.experiment-far-copies]
 source = "Far copies in the mesh explorer"
@@ -5686,7 +5685,7 @@ translation = """
 
 [messages.fab-signin-failed]
 source = "Epic sign-in failed. Open the sign-in page again for a fresh code."
-translation = "Epic 登入失敗。請重新開啟登入頁面取得新代碼。"
+translation = "Epic 登入失敗。請重新開啟登入頁面取得新的授權碼。"
 
 [messages.fab-sync]
 source = """
@@ -6389,7 +6388,7 @@ translation = "反向代理"
 
 [messages.https-get-tailscale-after]
 source = '{ " " }on the server and upload the two files. They last 90 days: run it again and upload them again before then.'
-translation = '{ " " }，並上傳這兩個檔案。它們的有效期為 90 天：請在到期前再次執行並重新上傳。'
+translation = "，並上傳這兩個檔案。它們的有效期為 90 天：請在到期前再次執行並重新上傳。"
 
 [messages.https-get-tailscale-before]
 source = 'turn on HTTPS for your tailnet, then run{ " " }'
@@ -6549,11 +6548,11 @@ translation = "已儲存。新的連線會使用新的憑證。"
 
 [messages.https-saved-cert-after]
 source = '{ " " }from { $issuer }, until { $date }. Paste a new one to replace it.'
-translation = '{ " " }，由 { $issuer } 簽發，有效期限至 { $date }。貼上新的憑證即可取代。'
+translation = "，由 { $issuer } 簽發，有效期限至 { $date }。貼上新的憑證即可取代。"
 
 [messages.https-saved-cert-before]
 source = 'Saved:{ " " }'
-translation = '已儲存：{ " " }'
+translation = "已儲存："
 
 [messages.https-self-signed]
 source = "It’s self-signed: browsers will warn about it."
@@ -7056,11 +7055,11 @@ translation = "資料夾"
 
 [messages.locations-kind-folder-hint]
 source = "On a disk or NAS share mounted into the container, or one that Dropbox, Google Drive, OneDrive or iCloud Drive keeps in sync. Hoard can keep files there, or watch packs you already have."
-translation = "在掛載到容器內的磁碟或 NAS 共用資料夾上，或由 Dropbox、Google Drive、OneDrive 或 iCloud Drive 同步的資料夾。Hoard 可以在那裡存放檔案，也可以關注你已有的資源包。"
+translation = "在掛載到容器內的磁碟或 NAS 共用資料夾上，或由 Dropbox、Google Drive、OneDrive 或 iCloud Drive 同步的資料夾。Hoard 可以在那裡存放檔案，也可以監看你已有的素材包。"
 
 [messages.locations-kind-folder-hint-desktop]
 source = "On this computer, another disk or a NAS share, or one that Dropbox, Google Drive, OneDrive or iCloud Drive keeps in sync. Hoard can keep files there, or watch packs you already have."
-translation = "在這台電腦、另一顆磁碟或 NAS 共用資料夾上，或由 Dropbox、Google Drive、OneDrive 或 iCloud Drive 同步的資料夾。Hoard 可以在那裡存放檔案，也可以關注你已有的資源包。"
+translation = "在這台電腦、另一顆磁碟或 NAS 共用資料夾上，或由 Dropbox、Google Drive、OneDrive 或 iCloud Drive 同步的資料夾。Hoard 可以在那裡存放檔案，也可以監看你已有的素材包。"
 
 [messages.locations-kind-question]
 source = "What kind of location is it?"
@@ -7096,7 +7095,7 @@ translation = "Hoard 管理的素材庫"
 
 [messages.locations-mode-managed]
 source = "Claim it: Hoard keeps my packs here"
-translation = "占為己有：Hoard 把我的素材包存放在這裡"
+translation = "由 Hoard 管理：把我的素材包存放在這裡"
 
 [messages.locations-mode-managed-hint]
 source = "Packs you upload or import are copied in, and Hoard keeps them in order. The folder is Hoard’s now, so leave its contents alone."
@@ -7108,7 +7107,7 @@ translation = "Hoard 應該如何處理這個資料夾？"
 
 [messages.locations-mode-watched]
 source = "Watch it: my packs are already here"
-translation = "看守：我的素材包已經在這裡"
+translation = "監看資料夾：我的素材包已經在這裡"
 
 [messages.locations-mode-watched-hint]
 source = "Each folder inside it becomes a pack. Hoard reads the files where they are and never changes, moves or deletes them, and picks up new folders as they appear."
@@ -7436,7 +7435,7 @@ translation = '{ " " }和{ " " }'
 
 [messages.maintenance-script-before]
 source = 'Backups and the damage check can also be run from a script:{ " " }'
-translation = '備份與損毀檢查也可以從指令碼執行：{ " " }'
+translation = "備份與損毀檢查也可以從指令碼執行："
 
 [messages.maintenance-script-comma]
 source = ',{ " " }'
@@ -7760,7 +7759,7 @@ translation = "正面"
 
 [messages.measured-front-file]
 source = "As the file has it (+z)"
-translation = "依檔案原樣 (+z)"
+translation = "依檔案原樣（+z）"
 
 [messages.measured-front-saved]
 source = "Front saved. The views turn to match."
@@ -8446,11 +8445,11 @@ translation = "關閉"
 
 [messages.news-db-log-limit-body]
 source = "Hoard's database log no longer grows to gigabytes while Hoard is busy, which slowed every page down. It's emptied once it passes a size you can set in Performance."
-translation = "Hoard 忙碌時，其資料庫日誌不再增長到數 GB 而拖慢每個頁面。超過你在「效能」中設定的大小時就會清空。"
+translation = "Hoard 忙碌時，其資料庫日誌不再膨脹到數 GB（這先前會拖慢每個頁面）。超過你在「效能」中設定的大小時就會清空。"
 
 [messages.news-db-log-limit-title]
 source = "A quicker library during long imports"
-translation = "長時間匯入時資料庫更快"
+translation = "長時間匯入時素材庫更快"
 
 [messages.news-download-fold-body]
 source = "In an asset’s details, the download buttons now sit at the end of the list, after everything else, and fold down to their heading. This browser remembers whether you left them folded."
@@ -8514,7 +8513,7 @@ translation = "將檔案排除在素材包之外"
 
 [messages.news-kiwicat-options-body]
 source = "The import options file beside a Kiwicat model (crate.glb.import) now goes with it in downloads and bundles. Its details list the options, and its size is shown at the scale they set. Watched folders pick them up on their next scan; uploaded packs need importing again."
-translation = "Kiwicat 模型旁的匯入選項檔案（crate.glb.import）現在會隨模型一起出現在下載與打包中。模型詳細資料會列出這些選項，尺寸也會依選項設定的縮放顯示。監看的資料夾會在下次掃描時收入它們；已上傳的資源包需要重新匯入。"
+translation = "Kiwicat 模型旁的匯入選項檔案（crate.glb.import）現在會隨模型一起出現在下載與打包中。模型詳細資料會列出這些選項，尺寸也會依選項設定的縮放顯示。監看的資料夾會在下次掃描時收入它們；已上傳的素材包需要重新匯入。"
 
 [messages.news-kiwicat-options-title]
 source = "Kiwicat models keep their import options"
@@ -8573,7 +8572,7 @@ translation = "在搜尋到的模型間飛行"
 
 [messages.news-model-fronts-body]
 source = "A button above the library shows every model from the side set as its front, so one facing the wrong way stands out."
-translation = "資料庫上方的按鈕會從設為正面的一側顯示每個模型，朝向不對的一眼就能看出。"
+translation = "素材庫上方的按鈕會從設為正面的一側顯示每個模型，朝向不對的一眼就能看出。"
 
 [messages.news-model-fronts-title]
 source = "See models from the front"
@@ -8589,7 +8588,7 @@ translation = "支援更多 3D 格式，無需 Blender"
 
 [messages.news-motion-2d-body]
 source = "With moving thumbnails on, Spine and DragonBones skeletons, Lottie animations, Aseprite files and sprite sheets play a short loop while you point at their tiles, as 3D animations do. Your browser records each one’s loop when you open it, or a whole pack’s with Make thumbnails in this browser."
-translation = "開啟動態縮圖後，Spine 和 DragonBones 骨架、Lottie 動畫、Aseprite 檔案和精靈圖表會像 3D 動畫一樣，在指標停在圖塊上時播放一段短循環。瀏覽器會在你開啟每個動畫時錄製它的循環，也可以用「在這個瀏覽器中製作縮圖」錄製整個資源包。"
+translation = "開啟動態縮圖後，Spine 和 DragonBones 骨架、Lottie 動畫、Aseprite 檔案和精靈圖集會像 3D 動畫一樣，在指標停在圖塊上時播放一段短循環。瀏覽器會在你開啟每個動畫時錄製它的循環，也可以用「在這個瀏覽器中製作縮圖」錄製整個素材包。"
 
 [messages.news-motion-2d-title]
 source = "2D animations move on their tiles"
@@ -8734,7 +8733,10 @@ Import Fab and itch.io purchases, Poly Haven and ambientCG catalogs, and Blender
 # reference store-wizard-help
 Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
 translation = """
-在設定 → 新增中匯入 Fab 和 itch.io 購買內容、Poly Haven 和 ambientCG 目錄以及 BlenderKit 收藏。 { store-wizard-help }
+在「設定 → { settings-page-adding }」中匯入 Fab 和 itch.io 購買內容、Poly Haven 和 ambientCG 目錄以及 BlenderKit 收藏。{ store-wizard-help }
+
+# reference settings-page-adding
+新增素材包
 
 # reference store-wizard-help
 選擇要一次性匯入的項目。預設選取新項目。即使刪除內容或登出，Hoard 仍會保留匯入歷史。不會自動同步任何內容。"""
@@ -8789,7 +8791,29 @@ translation = "文字大小與間距"
 
 [messages.news-themes-body]
 source = "Sky, Mint, Apricot and Lemon join the light themes and Midnight, Lagoon and Neon the dark, and the new look spreads out from the tile you pick."
-translation = "淺色主題新增 Sky、Mint、Apricot 和 Lemon，深色主題新增 Midnight、Lagoon 和 Neon，新外觀會從你選取的圖塊向外展開。"
+translation = """
+淺色主題新增{ theme-sky }、{ theme-mint }、{ theme-apricot }和{ theme-lemon }，深色主題新增{ theme-midnight }、{ theme-lagoon }和{ theme-neon }，新外觀會從你選取的圖塊向外展開。
+
+# reference theme-apricot
+杏色
+
+# reference theme-lagoon
+潟湖
+
+# reference theme-lemon
+檸檬
+
+# reference theme-midnight
+午夜
+
+# reference theme-mint
+薄荷
+
+# reference theme-neon
+霓虹
+
+# reference theme-sky
+晴空"""
 
 [messages.news-themes-title]
 source = "Ten light and ten dark themes"
@@ -8868,7 +8892,7 @@ translation = "不再收入 Unreal 的快取檔案"
 
 [messages.news-unreal-materials-body]
 source = "Models exported from Unreal packages show their materials, in thumbnails and in the 3D viewer. Each part wears its own, with leaves cut out and smoke see-through. Models already in your library are redrawn by themselves."
-translation = "從 Unreal 套件匯出的模型會在縮圖和 3D 檢視器中顯示其材質。每個部分都用自己的材質，樹葉依形狀鏤空，煙霧半透明。資料庫中已有的模型會自動重新繪製。"
+translation = "從 Unreal 套件匯出的模型會在縮圖和 3D 檢視器中顯示其材質。每個部分都用自己的材質，樹葉依形狀鏤空，煙霧半透明。素材庫中已有的模型會自動重新繪製。"
 
 [messages.news-unreal-materials-title]
 source = "Unreal models in their own materials"
@@ -8887,16 +8911,16 @@ If Epic requires a browser check, copy the Linux ZIP download link from its webs
 # reference unreal-epic
 Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
 translation = """
-{ unreal-epic } { unreal-browser-help } { settings-unreal-project-what }
+{ unreal-epic }{ unreal-browser-help }{ settings-unreal-project-what }
 
 # reference settings-unreal-project-what
-如果您的編輯器是為某個專案編譯的，請填寫該專案的名稱或 .uproject 檔案。匯出時會採用該專案的外掛程式設定。專案本身不會被開啟或變更。
+如果你的編輯器是為某個專案編譯的，請填寫該專案的名稱或 .uproject 檔案。匯出時會採用該專案的外掛程式設定。專案本身不會被開啟或變更。
 
 # reference unreal-browser-help
 如果 Epic 要求瀏覽器驗證，請從其網站複製 Linux ZIP 下載連結。此連結不會被儲存。
 
 # reference unreal-epic
-在「新增資源包 → Fab」中連接Epic。自動模式會下載Linux編輯器並執行待處理的匯出。"""
+在「新增素材包 → Fab」中連接 Epic。自動模式會下載 Linux 編輯器並執行待處理的匯出。"""
 
 [messages.news-unreal-project-title]
 source = "Unreal Editor"
@@ -11360,10 +11384,7 @@ source = """
         [one] It’s in one pack.
        *[other] They’re in { $packs } packs.
     } Each original is kept for { $days } days, and until then it can be put back from its page."""
-translation = """
-{ $packs ->
-       *[other] 它們位於 { $packs } 個素材包中。
-    }每個原始檔案會保留 { $days } 天，在此期間可從其頁面還原。"""
+translation = "位於 { $packs } 個素材包中。每個原始檔案會保留 { $days } 天，在此期間可從其頁面還原。"
 
 [messages.settings-conv-ask-busy]
 source = """
@@ -11764,11 +11785,11 @@ translation = '請用{ " " }'
 
 [messages.settings-local-start-developing]
 source = '{ " " }when developing), then{ " " }'
-translation = '）啟動它，然後{ " " }'
+translation = "）啟動它，然後"
 
 [messages.settings-local-start-or]
 source = '{ " " }(or{ " " }'
-translation = '{ " " }（開發時用{ " " }'
+translation = '（開發時用{ " " }'
 
 [messages.settings-local-start-retry]
 source = "try again"
@@ -11848,7 +11869,7 @@ translation = "動畫的動態縮圖"
 
 [messages.settings-motion-thumbs-what]
 source = "Each animation also gets a short looping movie of it playing, shown while you point at its tile. They take about 40 KB each and a while to make for a big library. Turning this off deletes them."
-translation = "每個動畫還會產生一段循環播放的短片，指向其圖塊時播放。每段約 40 KB，大型資源庫需要一段時間才能產生完。關閉後會刪除它們。"
+translation = "每個動畫還會產生一段循環播放的短片，指向其圖塊時播放。每段約 40 KB，大型素材庫需要一段時間才能產生完。關閉後會刪除它們。"
 
 [messages.settings-name]
 source = "Name"
@@ -11944,7 +11965,7 @@ translation = "巨龍"
 
 [messages.settings-page-dragon-blurb]
 source = "Your dragon’s hoard: every asset in the library is a piece of its treasure."
-translation = "你的巨龍的寶藏：資源庫裡的每個資源都是其中一件寶物。"
+translation = "你的巨龍的寶藏：素材庫裡的每個素材都是其中一件寶物。"
 
 [messages.settings-page-experimental]
 source = "Experimental"
@@ -12264,11 +12285,11 @@ translation = "範例"
 
 [messages.settings-tn-hint-map]
 source = '{ " " }what the map is for,{ " " }'
-translation = '{ " " }是貼圖的用途，{ " " }'
+translation = '{ " " }是貼圖的用途，'
 
 [messages.settings-tn-hint-name]
 source = '{ " " }the material,{ " " }'
-translation = '{ " " }是材質，{ " " }'
+translation = '{ " " }是材質，'
 
 [messages.settings-tn-hint-size]
 source = '{ " " }its size when the set comes in more than one (added on the end if the pattern leaves it out).'
@@ -12344,7 +12365,7 @@ translation = "Unreal 套件"
 
 [messages.settings-unreal-download]
 source = "Downloads the precompiled Linux x86-64 editor into Hoard’s tools folder. Allow tens of GB for the archive and installation."
-translation = "將預先編譯的Linux x86-64編輯器下載到Hoard工具資料夾。請為壓縮檔與安裝預留數十GB空間。"
+translation = "將預先編譯的 Linux x86-64 編輯器下載到 Hoard 工具資料夾。請為壓縮檔與安裝預留數十 GB 空間。"
 
 [messages.settings-unreal-editor-what]
 source = """
@@ -12356,11 +12377,11 @@ translation = """
 { unreal-epic }
 
 # reference unreal-epic
-在「新增資源包 → Fab」中連接Epic。自動模式會下載Linux編輯器並執行待處理的匯出。"""
+在「新增素材包 → Fab」中連接 Epic。自動模式會下載 Linux 編輯器並執行待處理的匯出。"""
 
 [messages.settings-unreal-github-again]
 source = "Get a new code"
-translation = "取得新代碼"
+translation = "取得新驗證碼"
 
 [messages.settings-unreal-github-as]
 source = "Connected as { $user }"
@@ -12404,15 +12425,15 @@ translation = "已在 GitHub 上取消登入。"
 
 [messages.settings-unreal-github-enter-code]
 source = "After clicking, GitHub opens in a new tab. Enter this code there."
-translation = "點擊後，GitHub 會在新分頁開啟。請在那裡輸入此代碼。"
+translation = "按一下後，GitHub 會在新分頁開啟。請在那裡輸入此驗證碼。"
 
 [messages.settings-unreal-github-expired]
 source = "That code has run out."
-translation = "此代碼已過期。"
+translation = "此驗證碼已過期。"
 
 [messages.settings-unreal-github-failed]
 source = "Couldn’t get a code from GitHub."
-translation = "無法從 GitHub 取得代碼。"
+translation = "無法從 GitHub 取得驗證碼。"
 
 [messages.settings-unreal-github-forget]
 source = "Disconnect"
@@ -12512,7 +12533,7 @@ translation = "Unreal 專案（選填）"
 
 [messages.settings-unreal-project-what]
 source = "If your editor was compiled for one project, give that project’s name or .uproject file. Exports then use its plugin choices. The project itself isn’t opened or changed."
-translation = "如果您的編輯器是為某個專案編譯的，請填寫該專案的名稱或 .uproject 檔案。匯出時會採用該專案的外掛程式設定。專案本身不會被開啟或變更。"
+translation = "如果你的編輯器是為某個專案編譯的，請填寫該專案的名稱或 .uproject 檔案。匯出時會採用該專案的外掛程式設定。專案本身不會被開啟或變更。"
 
 [messages.settings-unreal-replace]
 source = "Convert, drop originals"
@@ -12632,7 +12653,7 @@ translation = "Hoard 沒有回應：{ $error }"
 
 [messages.setup-watched-after]
 source = "; packs show up as it finds them. To upload as well, add a library Hoard keeps from Settings → Library locations."
-translation = '{ " " }；找到的素材包會陸續出現。若也要上傳，請在「設定 → 素材庫位置」中新增一個由 Hoard 保管的素材庫。'
+translation = "；找到的素材包會陸續出現。若也要上傳，請在「設定 → 素材庫位置」中新增一個由 Hoard 保管的素材庫。"
 
 [messages.setup-watched-before]
 source = 'Hoard is watching{ " " }'
@@ -12921,7 +12942,7 @@ translation = "設定碼"
 
 [messages.signin-setup-code-hint-after]
 source = "."
-translation = '{ " " }中取得的代碼。'
+translation = '{ " " }中取得的設定碼。'
 
 [messages.signin-setup-code-hint-before]
 source = 'The code this server was given in{ " " }'
@@ -13189,7 +13210,7 @@ translation = "有 { $count } 個檔案與其他檔案的位元組完全相同�
 
 [messages.stats-empty]
 source = "Nothing in the library yet. Add a pack and its numbers show up here."
-translation = "素材庫中還沒有任何內容。新增素材包後，它的數據就會顯示在這裡。"
+translation = "素材庫中還沒有任何內容。新增素材包後，它的資料就會顯示在這裡。"
 
 [messages.stats-file-types]
 source = "File types"
@@ -13291,11 +13312,11 @@ translation = "正在更新…"
 
 [messages.store-import-items]
 source = "Items: { $done } / { $total }"
-translation = "項目: { $done } / { $total }"
+translation = "項目：{ $done } / { $total }"
 
 [messages.store-phase-catalog]
 source = "Reading the library…"
-translation = "正在讀取資源庫…"
+translation = "正在讀取素材庫…"
 
 [messages.store-phase-download]
 source = "Downloading…"
@@ -13575,7 +13596,7 @@ translation = "我的"
 
 [messages.stores-blenderkit]
 source = "Import your bookmarked models and HDRIs using your BlenderKit API key. Paid assets require access on your account; scenes and procedural materials are skipped."
-translation = "使用 BlenderKit API 金鑰匯入已收藏的模型和 HDRI。付費資產需要你的帳號擁有存取權限；場景和程序化材質會被略過。"
+translation = "使用 BlenderKit API 金鑰匯入已收藏的模型和 HDRI。付費素材需要你的帳號擁有存取權限；場景和程序化材質會被略過。"
 
 [messages.stores-catalog]
 source = """
@@ -13599,7 +13620,7 @@ translation = "請檢查 API 金鑰和匯入選項。"
 
 [messages.stores-itch]
 source = "Import owned itch.io asset packs using your API key. Games and tools are skipped."
-translation = "使用 API 金鑰匯入你擁有的 itch.io 資產包。遊戲和工具會被略過。"
+translation = "使用 API 金鑰匯入你擁有的 itch.io 素材包。遊戲和工具會被略過。"
 
 [messages.stores-start]
 source = """
@@ -13961,7 +13982,7 @@ translation = "依名稱"
 
 [messages.tags-tree-goes-under]
 source = "goes under"
-translation = "放到"
+translation = "歸入"
 
 [messages.tags-tree-heading]
 source = "Broader and narrower"
@@ -14257,11 +14278,11 @@ translation = "無法開啟此頁面：{ $error }"
 
 [messages.text-page-source-title]
 source = "The page as written (R)"
-translation = "頁面的原始寫法 (R)"
+translation = "頁面的原始寫法（R）"
 
 [messages.text-page-title]
 source = "As a browser shows it from its folder, kept apart from Hoard (P)"
-translation = "如同瀏覽器從其所在資料夾開啟時的樣子，與 Hoard 隔離 (P)"
+translation = "如同瀏覽器從其所在資料夾開啟時的樣子，與 Hoard 隔離（P）"
 
 [messages.text-pretty]
 source = "Pretty"
@@ -14731,7 +14752,7 @@ translation = "Epic ZIP 下載連結"
 
 [messages.unreal-epic]
 source = "Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."
-translation = "在「新增資源包 → Fab」中連接Epic。自動模式會下載Linux編輯器並執行待處理的匯出。"
+translation = "在「新增素材包 → Fab」中連接 Epic。自動模式會下載 Linux 編輯器並執行待處理的匯出。"
 
 [messages.updates-auth]
 source = "Authorization"

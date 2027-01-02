@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, reactive, ref } from 'vue'
 import { api, type Asset, type AssetPatch, type Facet, type SearchParams } from '../api'
-import { t } from '../i18n'
+import { language, t } from '../i18n'
 import TagInput from './TagInput.vue'
 
 // Edit many assets at once. Each tag they carry is a checkbox: ticked on all, unticked on none, and in between when
@@ -46,7 +46,7 @@ onMounted(async () => {
   if (!props.query) {
     const counts = new Map<string, number>()
     for (const a of props.assets) for (const x of a.tags) counts.set(x.tag, (counts.get(x.tag) ?? 0) + 1)
-    startRows([...counts].map(([value, count]) => ({ value, count })).sort((a, b) => b.count - a.count || a.value.localeCompare(b.value)))
+    startRows([...counts].map(([value, count]) => ({ value, count })).sort((a, b) => b.count - a.count || a.value.localeCompare(b.value, language())))
     return
   }
   tagsLoading.value = true

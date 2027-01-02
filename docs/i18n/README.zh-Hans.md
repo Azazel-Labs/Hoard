@@ -9,7 +9,7 @@
 [![Discord](https://img.shields.io/badge/discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/bdwPUNwJv7)
 [![Demo](https://img.shields.io/badge/demo-try_it_online-e8a33d)](https://azazel-labs.github.io/Hoard/)
 
-**[安装](#installation)**
+**[安装 Hoard](#installation)**
 
 [English](../../README.md)&nbsp;· [Afrikaans](README.af.md)&nbsp;· [Català](README.ca.md)&nbsp;· [Čeština](README.cs.md)&nbsp;· [Dansk](README.da.md)&nbsp;· [Deutsch](README.de.md)&nbsp;· [Ελληνικά](README.el.md)&nbsp;· [Español&nbsp;(Latinoamérica)](README.es-419.md)&nbsp;· [Español&nbsp;(España)](README.es-ES.md)&nbsp;· [Suomi](README.fi.md)&nbsp;· [Français](README.fr.md)&nbsp;· [Magyar](README.hu.md)&nbsp;· [Bahasa&nbsp;Indonesia](README.id.md)&nbsp;· [Italiano](README.it.md)&nbsp;· [日&#8288;本&#8288;語](README.ja.md)&nbsp;· [한&#8288;국&#8288;어](README.ko.md)&nbsp;· [Norsk&nbsp;bokmål](README.nb.md)&nbsp;· [Nederlands](README.nl.md)&nbsp;· [Polski](README.pl.md)&nbsp;· [Português&nbsp;(Brasil)](README.pt-BR.md)&nbsp;· [Português&nbsp;(Portugal)](README.pt-PT.md)&nbsp;· [Română](README.ro.md)&nbsp;· [Русский](README.ru.md)&nbsp;· [Српски](README.sr-Cyrl.md)&nbsp;· [Svenska](README.sv.md)&nbsp;· [ไ&#8288;ท&#8288;ย](README.th.md)&nbsp;· [Türkçe](README.tr.md)&nbsp;· [Українська](README.uk.md)&nbsp;· [Tiếng&nbsp;Việt](README.vi.md)&nbsp;· 简&#8288;体&#8288;中&#8288;文&nbsp;· [繁&#8288;體&#8288;中&#8288;文](README.zh-Hant.md)
 
@@ -67,8 +67,7 @@ Hoard 是一个自托管的游戏资源库。丢进一个 zip、一个 Unity 包
 
 ### 会播放的精灵图集
 
-来自 TexturePacker、Starling、libGDX、Cocos2d 和 Godot 的图集会变成一个精灵图集，可播放其中的动画并列出其中的精灵。
-你可以为所用的引擎下载重新打包后的版本：共十种格式，每种格式只写入它能容纳的内容。
+来自 TexturePacker、Starling、libGDX、Cocos2d、Godot 和 DragonBones 的图集、Tiled 图块集、切分为精灵的 Unity 图片，以及仅标注网格规格的图块表，都会变成一个精灵图集，可播放其中的动画并列出其中的精灵。你可以为所用的引擎下载重新打包后的版本：共十种格式，每种格式只写入它能容纳的内容。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/sheet-dark.webp">
@@ -77,9 +76,7 @@ Hoard 是一个自托管的游戏资源库。丢进一个 zip、一个 Unity 包
 
 ### 看得见的声音
 
-每个声音都有一条按音色明亮程度着色的波形，所以清脆的打击声和绵长的环境声在播放之前看起来就不一样。Hoard
-会读取音效库元数据（UCS 分类、Soundminer 和 BaseHead 字段、循环点、速度、根音），并将 MIDI 和 tracker 音乐渲染出来，
-让它们像其他声音一样播放。
+每个声音都有一条按音色明亮程度着色的波形，所以清脆的打击声和绵长的环境声在播放之前看起来就不一样。Hoard 会读取音效库元数据（UCS 分类、Soundminer 和 BaseHead 字段、循环点、速度、根音），将 MIDI、tracker 音乐、芯片音乐以及游戏音频库（FMOD、Wwise）渲染出来，让它们像其他声音一样播放，乐器音色（SFZ、SF2）也会试奏几个音符。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/sound-dark.webp">
@@ -134,29 +131,23 @@ HTTP/3 均为内置功能。
 
 ## 安装
 
-- [安装桌面应用](#desktop) (Windows, macOS, Linux)
-- [使用 Docker 安装](#docker)
-- [从源代码构建](../DEVELOPMENT.md#build-from-source)
+选择适合你的 Hoard 运行方式：
+
+- **[桌面应用](#desktop)** — 在 Windows、macOS 或 Linux 上运行你自己的资源库。
+- **[Docker](#docker)** — 在你的服务器或 NAS 上运行共享资源库。
+- **[从源代码构建](../DEVELOPMENT.md#build-from-source)** — 用于开发或自定义构建。
 
 <a id="desktop"></a>
 
-### 安装桌面应用
+### 桌面应用
 
-从[最新版本](https://github.com/Azazel-Labs/Hoard/releases/latest)下载：Windows 用 `-setup.exe`，Apple 芯片的 macOS 用
-`.dmg`，Linux 用 `.AppImage` 或 `.deb`。在 Windows 上，它只为你一人安装，无需管理员权限。安装程序尚未经过 Apple 或
-Microsoft 签名，因此 Windows 会在运行安装程序前询问（更多信息 → 仍要运行），macOS 会在首次打开应用前询问
-（系统设置 → 隐私与安全性 → 仍要打开）。
-
-首次打开时，它会询问资源库放在哪里。其他一切都在“设置”中，和服务器上一样。
-
-此后它会自动保持最新，什么都不用点：新版本会在后台下载，并在你退出时安装，下次打开 Hoard 时就已经是新版本了。
-`.deb` 则通过安装下一个版本来更新。
+从[最新版本](https://github.com/Azazel-Labs/Hoard/releases/latest)下载：Windows 用 `-setup.exe`，Apple 芯片的 macOS 用 `.dmg`，Linux 用 `.AppImage` 或 `.deb`。安装后选择一个资源库文件夹即可。
 
 <a id="docker"></a>
 
-### 使用 Docker 安装
+### Docker
 
-将以下内容保存为 `compose.yml`：
+安装好 Docker 和 Docker Compose 后，将以下最小配置保存为 `compose.yml`。该镜像支持 amd64 和 arm64：
 
 ```yaml
 services:
@@ -165,9 +156,9 @@ services:
     image: ghcr.io/azazel-labs/hoard:latest
     restart: unless-stopped
     volumes:
-      - hoard-config:/config      # database, Settings, backups: small, back it up
-      - hoard-library:/library    # your files: big, put it on the disk with room
-      - hoard-cache:/cache        # thumbnails, uploads in progress, Blender/ffmpeg: fast disk, can be rebuilt
+      - hoard-config:/config      # 数据库、设置、备份：体积小，请定期备份
+      - hoard-library:/library    # 你的文件：体积大，请放在空间充足的磁盘上
+      - hoard-cache:/cache        # 缩略图、上传中的文件、Blender/ffmpeg：高速磁盘，可重建
     ports:
       - "4627:4627"
 
@@ -177,23 +168,28 @@ volumes:
   hoard-cache:
 ```
 
-每个卷也可以改为放在最合适的磁盘上的某个文件夹：`/mnt/big/hoard:/library` 会把你的文件放到大容量磁盘上，
-而数据库依然很小，便于备份。挂载的文件夹无需 chown：Hoard 会接管
-`/config` 和 `/cache`，并以 `/library` 的所有者身份运行（设置 `PUID` 和 `PGID` 可自行指定用户）。
-
-然后启动它：
+在包含 `compose.yml` 的文件夹中运行：
 
 ```sh
 docker compose up -d
 ```
 
-打开 `http://<host>:4627`，创建账户，在设置中选择 `/library`，然后添加第一个资产包。
+打开 `http://<host>:4627`，创建账户，在设置中选择 `/library`，然后拖入你的第一个资源包。如果 Docker 运行在本机，请打开 `http://localhost:4627`。
 
-[Docker + AI](../../deploy/compose.yml) · [Installation (English)](../INSTALLATION.md) · [Deployment (English)](../DEPLOYMENT.md)
+这三个卷分别存放你的设置和数据库（`/config`）、资源文件（`/library`）以及可重建的缓存（`/cache`）。如果想把资源放到指定磁盘，可将 `hoard-library:/library` 替换为文件夹映射，例如 `/mnt/big/hoard:/library`。
+
+如需可选的本地 AI 服务器，请使用 [deploy/compose.yml](../../deploy/compose.yml)。[安装与更新（英文）](../INSTALLATION.md) 涵盖安装程序详情和 GPU 配置；[部署指南（英文）](../DEPLOYMENT.md) 涵盖 NAS 存储、远程访问和备份。
 
 ## 文档
 
-[Reference (English)](../REFERENCE.md) · [Installation (English)](../INSTALLATION.md) · [API (English)](../API.md) · [Development (English)](../DEVELOPMENT.md) · [Store sync (English)](../STORE-SYNC.md)
+详细文档以英文维护：
+
+- [用户参考](../REFERENCE.md)：导入、搜索、转换以及在引擎中使用资源。
+- [商店同步](../STORE-SYNC.md)：将你的 Fab 资源库导入 Hoard，包括可移植的 Unreal 导出。
+- [API 参考](../API.md)：供集成与脚本使用的 HTTP 端点。
+- [部署指南](../DEPLOYMENT.md)：Docker、远程访问、存储与备份。
+- [开发指南](../DEVELOPMENT.md)：构建、测试与参与贡献。
+- [路线图](../roadmap.md)：接下来的开发计划。
 
 ## 翻译
 

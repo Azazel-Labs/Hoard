@@ -9,7 +9,7 @@
 [![Discord](https://img.shields.io/badge/discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/bdwPUNwJv7)
 [![Demo](https://img.shields.io/badge/demo-try_it_online-e8a33d)](https://azazel-labs.github.io/Hoard/)
 
-**[安裝](#installation)**
+**[安裝 Hoard](#installation)**
 
 [English](../../README.md)&nbsp;· [Afrikaans](README.af.md)&nbsp;· [Català](README.ca.md)&nbsp;· [Čeština](README.cs.md)&nbsp;· [Dansk](README.da.md)&nbsp;· [Deutsch](README.de.md)&nbsp;· [Ελληνικά](README.el.md)&nbsp;· [Español&nbsp;(Latinoamérica)](README.es-419.md)&nbsp;· [Español&nbsp;(España)](README.es-ES.md)&nbsp;· [Suomi](README.fi.md)&nbsp;· [Français](README.fr.md)&nbsp;· [Magyar](README.hu.md)&nbsp;· [Bahasa&nbsp;Indonesia](README.id.md)&nbsp;· [Italiano](README.it.md)&nbsp;· [日&#8288;本&#8288;語](README.ja.md)&nbsp;· [한&#8288;국&#8288;어](README.ko.md)&nbsp;· [Norsk&nbsp;bokmål](README.nb.md)&nbsp;· [Nederlands](README.nl.md)&nbsp;· [Polski](README.pl.md)&nbsp;· [Português&nbsp;(Brasil)](README.pt-BR.md)&nbsp;· [Português&nbsp;(Portugal)](README.pt-PT.md)&nbsp;· [Română](README.ro.md)&nbsp;· [Русский](README.ru.md)&nbsp;· [Српски](README.sr-Cyrl.md)&nbsp;· [Svenska](README.sv.md)&nbsp;· [ไ&#8288;ท&#8288;ย](README.th.md)&nbsp;· [Türkçe](README.tr.md)&nbsp;· [Українська](README.uk.md)&nbsp;· [Tiếng&nbsp;Việt](README.vi.md)&nbsp;· [简&#8288;体&#8288;中&#8288;文](README.zh-Hans.md)&nbsp;· 繁&#8288;體&#8288;中&#8288;文
 
@@ -17,7 +17,7 @@
 
 <h3 align="center">你擁有的每一個素材包，都能搜尋、預覽，而且離你的遊戲只差一次點擊。</h3>
 
-Hoard 是一套自行架設的遊戲素材庫。放入一個 zip、一個 Unity 套件、一份 Fab 下載內容，或一個裝著上萬個檔案的資料夾，Hoard 就會開始工作。模型帶著貼圖在 3D 中旋轉，零散的貼圖檔會組成材質，聲音會畫出自己的波形，精靈圖表會播放自己的動畫，而一切都會加上標籤，所以輸入 `footsteps gravel` 或 `rigged low-poly` 就能找到。接著它就會帶著所需的一切進入 Godot、Unity 或 Unreal。
+Hoard 是一套自行架設的遊戲素材庫。放入一個 zip、一個 Unity 套件、一份 Fab 下載內容，或一個裝著上萬個檔案的資料夾，Hoard 就會開始工作。模型帶著貼圖在 3D 中旋轉，零散的貼圖檔會組成材質，聲音會畫出自己的波形，精靈圖集會播放自己的動畫，而一切都會加上標籤，所以輸入 `footsteps gravel` 或 `rigged low-poly` 就能找到。接著它就會帶著所需的一切進入 Godot、Unity 或 Unreal。
 
 不用訂閱，不必上傳到任何人的雲端，也不按席次計價：在你自己的伺服器上跑一個 Docker 映像檔，或在你自己的電腦上裝一個應用程式，它就完全屬於你。你可以把它想成一個不用結帳的素材商店。
 
@@ -56,18 +56,18 @@ Hoard 是一套自行架設的遊戲素材庫。放入一個 zip、一個 Unity 
   <img alt="全螢幕檢視器中的磚牆材質，呈現在球體上，並附有顏色、法線、粗糙度與高度貼圖的開關" src="../img/material-light.webp">
 </picture>
 
-### 會動的精靈圖表
+### 會播放的精靈圖集
 
-來自 TexturePacker、Starling、libGDX、Cocos2d 與 Godot 的圖集會變成一份精靈圖表，能播放其中的動畫並列出其中的精靈。你可以下載專為所用引擎重新打包的版本：共十種格式，每種格式只會寫入它能容納的內容。
+來自 TexturePacker、Starling、libGDX、Cocos2d、Godot 與 DragonBones 的圖集、Tiled 圖塊集、切分為精靈的 Unity 圖片，以及僅附有網格說明的圖塊表，都會變成一份精靈圖集，能播放其中的動畫並列出其中的精靈。你可以下載專為所用引擎重新打包的版本：共十種格式，每種格式只會寫入它能容納的內容。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/sheet-dark.webp">
-  <img alt="以整頁顯示的角色精靈圖表，其中一段動畫正在播放，旁邊是它的標籤與下載格式" src="../img/sheet-light.webp">
+  <img alt="以整頁顯示的角色精靈圖集，其中一段動畫正在播放，旁邊是它的標籤與下載格式" src="../img/sheet-light.webp">
 </picture>
 
 ### 看得見的聲音
 
-每個聲音都有一條依音色明亮程度上色的波形，因此清脆的打擊聲和綿長的環境音在播放之前看起來就不一樣。Hoard 會讀取音效庫的中繼資料（UCS 分類、Soundminer 與 BaseHead 欄位、循環點、速度、根音），並將 MIDI 與 tracker 音樂算繪出來，讓它們像其他聲音一樣播放。
+每個聲音都有一條依音色明亮程度上色的波形，因此清脆的打擊聲和綿長的環境音在播放之前看起來就不一樣。Hoard 會讀取音效庫的中繼資料（UCS 分類、Soundminer 與 BaseHead 欄位、循環點、速度、根音），將 MIDI、tracker 音樂、晶片音樂以及遊戲音訊庫（FMOD、Wwise）算繪出來，讓它們像其他聲音一樣播放，樂器音色（SFZ、SF2）也會試奏幾個音符。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/sound-dark.webp">
@@ -87,7 +87,7 @@ Hoard 會離線自動為一切加上標籤：`tileable`、`res:2k`、`poly:low`�
 
 - **引擎外掛**支援 Godot 4、Unity、Unreal Engine 5 與 Lumina：在編輯器中瀏覽素材庫，按下「加入專案」即可。模型會連同貼圖一起放到正確的位置，並完成匯入。
 - **`hoard sync`** 會將專案指定的檔案精確拉取到專案中，並固定在鎖定檔裡，讓每位隊友與每台建置機器都拿到完全相同的位元組。
-- **下載為** GLB、PNG、WAV、MP3 或某種精靈圖表格式，即時轉換，貼圖名稱也會依照你工作室的命名慣例。
+- **下載為** GLB、PNG、WAV、MP3 或某種精靈圖集格式，即時轉換，貼圖名稱也會依照你工作室的命名慣例。
 - **AI 代理程式**可透過 MCP 搜尋、檢視與取得素材，還能以其登入所用帳號或權杖的權限，完成入口網站能做的其他任何操作。
 
 ### 只存一次，妥善保管
@@ -103,31 +103,29 @@ Hoard 會離線自動為一切加上標籤：`tileable`、`res:2k`、`poly:low`�
   <img alt="Windows 視窗中的 Hoard 桌面應用程式：格狀排列的素材庫模型，旁邊的 3D 預覽中開啟著 Littlest Tokyo，並列出它的標籤與下載選項" src="../img/desktop-light.webp">
 </picture>
 
-<sub>示範素材庫中大多是 CC0 作品：模型來自 [Poly Haven](https://polyhaven.com)（glTF 與 USD），掃描模型來自 [NASA](https://science.nasa.gov/resource/mars-perseverance-rover-3d-model/) 與 [史密森尼學會](https://3d.si.edu)，Flight Helmet 來自 [Khronos glTF 範例](https://github.com/KhronosGroup/glTF-Sample-Assets)，表面材質來自 [ambientCG](https://ambientcg.com)，聲音、精靈圖表與字型來自 [Kenney](https://kenney.nl)，動畫角色來自 [Quaternius](https://quaternius.com)。另有 Glen Fox 的 [Littlest Tokyo](https://www.artstation.com/artwork/1AGwX)（CC BY 4.0），以及來自 [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) 的人物與他們的動作捕捉資料（MIT）。這些圖片與社群預覽卡是由 `node web/scripts/readme-images.mts` 產生的。</sub>
+<sub>示範素材庫中大多是 CC0 作品：模型來自 [Poly Haven](https://polyhaven.com)（glTF 與 USD），掃描模型來自 [NASA](https://science.nasa.gov/resource/mars-perseverance-rover-3d-model/) 與 [史密森尼學會](https://3d.si.edu)，Flight Helmet 來自 [Khronos glTF 範例](https://github.com/KhronosGroup/glTF-Sample-Assets)，表面材質來自 [ambientCG](https://ambientcg.com)，聲音、精靈圖集與字型來自 [Kenney](https://kenney.nl)，動畫角色來自 [Quaternius](https://quaternius.com)。另有 Glen Fox 的 [Littlest Tokyo](https://www.artstation.com/artwork/1AGwX)（CC BY 4.0），以及來自 [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) 的人物與他們的動作捕捉資料（MIT）。這些圖片與社群預覽卡是由 `node web/scripts/readme-images.mts` 產生的。</sub>
 
 <a id="installation"></a>
 
 ## 安裝
 
-- [安裝桌面應用程式](#desktop) (Windows, macOS, Linux)
-- [使用 Docker 安裝](#docker)
-- [從原始碼建置](../DEVELOPMENT.md#build-from-source)
+選擇適合你的 Hoard 執行方式：
+
+- **[桌面應用程式](#desktop)** — 在 Windows、macOS 或 Linux 上執行你自己的素材庫。
+- **[Docker](#docker)** — 在你的伺服器或 NAS 上執行共用素材庫。
+- **[從原始碼建置](../DEVELOPMENT.md#build-from-source)** — 用於開發或自訂建置。
 
 <a id="desktop"></a>
 
-### 安裝桌面應用程式
+### 桌面應用程式
 
-從[最新版本](https://github.com/Azazel-Labs/Hoard/releases/latest)下載：Windows 用 `-setup.exe`，Apple 晶片的 macOS 用 `.dmg`，Linux 用 `.AppImage` 或 `.deb`。在 Windows 上，它只會為你一個人安裝，不需要系統管理員權限。安裝程式尚未經過 Apple 或 Microsoft 簽署，因此 Windows 會在執行安裝程式前詢問（其他資訊 → 仍要執行），macOS 則會在第一次開啟應用程式前詢問（系統設定 → 隱私權與安全性 → 強制打開）。
-
-第一次開啟時，它會詢問素材庫要放在哪裡。其他一切都在「設定」中，就像在伺服器上一樣。
-
-之後它會自動保持最新，什麼都不用點：新版本會在背景下載，並在你結束應用程式時安裝，下次開啟 Hoard 時就已經是新版本了。`.deb` 則要安裝下一版來更新。
+從[最新版本](https://github.com/Azazel-Labs/Hoard/releases/latest)下載：Windows 用 `-setup.exe`，Apple 晶片的 macOS 用 `.dmg`，Linux 用 `.AppImage` 或 `.deb`。安裝後選擇一個素材庫資料夾即可。
 
 <a id="docker"></a>
 
-### 使用 Docker 安裝
+### Docker
 
-將以下內容儲存為 `compose.yml`：
+安裝好 Docker 與 Docker Compose 後，將以下最小設定儲存為 `compose.yml`。此映像檔支援 amd64 與 arm64：
 
 ```yaml
 services:
@@ -136,9 +134,9 @@ services:
     image: ghcr.io/azazel-labs/hoard:latest
     restart: unless-stopped
     volumes:
-      - hoard-config:/config      # database, Settings, backups: small, back it up
-      - hoard-library:/library    # your files: big, put it on the disk with room
-      - hoard-cache:/cache        # thumbnails, uploads in progress, Blender/ffmpeg: fast disk, can be rebuilt
+      - hoard-config:/config      # 資料庫、設定、備份：容量小，請定期備份
+      - hoard-library:/library    # 你的檔案：容量大，請放在空間充足的磁碟上
+      - hoard-cache:/cache        # 縮圖、上傳中的檔案、Blender/ffmpeg：高速磁碟，可重建
     ports:
       - "4627:4627"
 
@@ -148,22 +146,28 @@ volumes:
   hoard-cache:
 ```
 
-每個磁碟區也可以改成放在最適合它的磁碟上的資料夾：`/mnt/big/hoard:/library` 會把你的檔案放在大容量磁碟上，而資料庫則維持小巧、容易備份。你掛載的資料夾不需要 chown：Hoard 會接管
-`/config` 與 `/cache`，並以 `/library` 的擁有者身分執行（設定 `PUID` 與 `PGID` 可自行指定使用者）。
-
-接著啟動它：
+在包含 `compose.yml` 的資料夾中執行：
 
 ```sh
 docker compose up -d
 ```
 
-開啟 `http://<host>:4627`，建立帳號，在設定中選擇 `/library`，然後新增第一個資產包。
+開啟 `http://<host>:4627`，建立帳號，在設定中選擇 `/library`，然後放入你的第一個素材包。如果 Docker 在這台電腦上執行，請開啟 `http://localhost:4627`。
 
-[Docker + AI](../../deploy/compose.yml) · [Installation (English)](../INSTALLATION.md) · [Deployment (English)](../DEPLOYMENT.md)
+這三個磁碟區分別存放你的設定與資料庫（`/config`）、素材檔案（`/library`）以及可重建的快取（`/cache`）。如果想將素材放在指定磁碟上，可將 `hoard-library:/library` 替換為資料夾對應，例如 `/mnt/big/hoard:/library`。
+
+如需選用的本機 AI 伺服器，請使用 [deploy/compose.yml](../../deploy/compose.yml)。[安裝與更新（英文）](../INSTALLATION.md) 涵蓋安裝程式細節與 GPU 設定；[部署指南（英文）](../DEPLOYMENT.md) 涵蓋 NAS 儲存空間、遠端存取與備份。
 
 ## 文件
 
-[Reference (English)](../REFERENCE.md) · [Installation (English)](../INSTALLATION.md) · [API (English)](../API.md) · [Development (English)](../DEVELOPMENT.md) · [Store sync (English)](../STORE-SYNC.md)
+詳細文件以英文維護：
+
+- [使用者參考](../REFERENCE.md)：匯入、搜尋、轉換以及在引擎中使用素材。
+- [商店同步](../STORE-SYNC.md)：將你的 Fab 素材庫匯入 Hoard，包括可攜式 Unreal 匯出。
+- [API 參考](../API.md)：供整合與指令碼使用的 HTTP 端點。
+- [部署指南](../DEPLOYMENT.md)：Docker、遠端存取、儲存空間與備份。
+- [開發指南](../DEVELOPMENT.md)：建置、測試與參與貢獻。
+- [路線圖](../roadmap.md)：接下來的開發計畫。
 
 ## 翻譯
 

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { api, type Asset, type AssetPatch } from '../api'
-import { t } from '../i18n'
+import { formatNumber, t } from '../i18n'
 import { showError, showOk } from '../ui'
 
 // A model's measured views (a 3/4 view, then flat front, right, back, left and top views over a metric grid), and what
@@ -156,7 +156,7 @@ function onKey(e: KeyboardEvent) {
 
 function shown(v: Valued | undefined, unit = ''): string {
   if (!v) return ''
-  if (typeof v.value === 'number') return `${v.source === 'estimated' ? '≈ ' : ''}${v.value.toLocaleString()}${unit}`
+  if (typeof v.value === 'number') return `${v.source === 'estimated' ? '≈ ' : ''}${formatNumber(v.value)}${unit}`
   return materialName(String(v.value))
 }
 /** Three significant figures: what a guess was worked out from, said no finer than it's worth. */

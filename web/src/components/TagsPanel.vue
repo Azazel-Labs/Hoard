@@ -4,7 +4,7 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import { api, type Facet } from '../api'
 import { setTagParents } from '../tagTree'
-import { formatNumber, t } from '../i18n'
+import { formatNumber, language, t } from '../i18n'
 import { markSeen } from '../news'
 import { prefs } from '../prefs'
 import { confirmDialog, showError, showOk } from '../ui'
@@ -51,7 +51,7 @@ watch(q, () => {
 
 /** The list in the order picked: as the server sends it (most used first), or A to Z. */
 const sorted = computed(() =>
-  tags.value && prefs.tagSort === 'name' ? [...tags.value].sort((a, b) => a.value.localeCompare(b.value)) : (tags.value ?? []),
+  tags.value && prefs.tagSort === 'name' ? [...tags.value].sort((a, b) => a.value.localeCompare(b.value, language())) : (tags.value ?? []),
 )
 const count = computed(() => new Map((tags.value ?? []).map((t) => [t.value, t.count])))
 

@@ -92,6 +92,8 @@ const NS_LABEL = (): Record<string, string> => ({
   format: t('app-ns-format'), weight: t('app-ns-weight'), tech: t('app-ns-tech'), blender: t('app-ns-blender'),
   depth: t('app-ns-depth'), ucs: t('app-ns-ucs'), bpm: t('app-ns-bpm'), root: t('app-ns-root'), level: t('app-ns-level'),
   ue: t('app-ns-ue'), engine: t('app-ns-engine'), extracted: t('app-ns-extracted'), script: t('app-ns-script'),
+  envelope: t('asset-meta-envelope'), tone: t('asset-meta-tone'), pitch: t('asset-meta-pitch'),
+  key: t('asset-meta-key'), artist: t('asset-meta-artist'),
 })
 // Plain tags that are measured facts rather than subjects; they get their own group so "Subject" stays useful.
 const TECH = new Set(['pot', 'square', 'alpha', 'mono', 'stereo', 'surround', 'tileable', 'frames', 'rigged', 'animated', 'loop', 'one-shot', 'clipped'])

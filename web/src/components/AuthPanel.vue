@@ -454,10 +454,9 @@ async function copyCallback() {
           <label for="oauth-groups">{{ t('auth-groups-from') }}</label>
           <input id="oauth-groups" v-model="cfg.oauth.groups_claim" class="field mono" :placeholder="t('auth-groups-from-placeholder')" autocomplete="off" spellcheck="false" />
           <label for="oauth-button">{{ t('auth-button') }}</label>
-          <div class="row">
-            <span class="what">{{ t('auth-sign-in-with') }}</span>
-            <input id="oauth-button" v-model="cfg.oauth.button" class="field grow" :placeholder="t('auth-button-placeholder')" maxlength="40" />
-          </div>
+          <input id="oauth-button" v-model="cfg.oauth.button" class="field" :placeholder="t('auth-button-placeholder')" maxlength="40" />
+          <span />
+          <small class="what">{{ t('signin-with', { provider: cfg.oauth.button.trim() || t('auth-button-placeholder') }) }}</small>
         </div>
       </section>
     </template>

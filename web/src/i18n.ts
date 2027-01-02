@@ -76,7 +76,7 @@ export function formatDate(date: Date | number | string, options?: Intl.DateTime
 
 // CLDR parents, checked after an exact match and before truncation (the same table as the server's `i18n.rs`).
 const PARENTS: [string, string[]][] = [
-  ['zh-Hans', ['zh-cn', 'zh-sg']],
+  ['zh-Hans', ['zh-cn', 'zh-my', 'zh-sg']],
   ['zh-Hant', ['zh-tw', 'zh-hk', 'zh-mo']],
   ['es-419', ['es-ar', 'es-bo', 'es-br', 'es-bz', 'es-cl', 'es-co', 'es-cr', 'es-cu', 'es-do', 'es-ec', 'es-gt', 'es-hn', 'es-jp', 'es-mx', 'es-ni', 'es-pa', 'es-pe', 'es-pr', 'es-py', 'es-sv', 'es-us', 'es-uy', 'es-ve']],
   ['pt-PT', ['pt-ao', 'pt-ch', 'pt-cv', 'pt-fr', 'pt-gq', 'pt-gw', 'pt-lu', 'pt-mo', 'pt-mz', 'pt-st', 'pt-tl']],

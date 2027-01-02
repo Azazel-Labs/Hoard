@@ -157,7 +157,7 @@ fn accepted(header: &str) -> Vec<String> {
 /// <https://github.com/unicode-org/cldr/blob/main/common/supplemental/supplementalData.xml>
 const PARENTS: &[(&str, &[&str])] = &[
     // Region-only locales for Chinese.
-    ("zh-Hans", &["zh-cn", "zh-sg"]),
+    ("zh-Hans", &["zh-cn", "zh-my", "zh-sg"]),
     ("zh-Hant", &["zh-tw", "zh-hk", "zh-mo"]),
     // parentLocales: Latin American Spanish, before the generic `es` fallback.
     (
@@ -232,6 +232,8 @@ mod tests {
             ("pt-AO", "pt-PT"),
             ("zh-TW", "zh-Hant"),
             ("zh-CN", "zh-Hans"),
+            ("zh-MY", "zh-Hans"),
+            ("zh-Hant-MY", "zh-Hant"),
             ("zh-Hant-HK", "zh-Hant"),
             ("sr-RS", "sr-Cyrl"),
             ("no", "nb"),

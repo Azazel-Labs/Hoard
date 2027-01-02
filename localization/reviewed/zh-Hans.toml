@@ -118,7 +118,7 @@ translation = "版本"
 
 [messages.about-what]
 source = "Hoard keeps game assets (models, textures, sounds, music, sprites and more) in one library you can search, preview and take from, shared with everyone you let in."
-translation = "Hoard 把游戏素材（模型、纹理、音效、音乐、精灵图等）放在一个资源库里，供你搜索、预览和取用，并与你允许访问的所有人共享。"
+translation = "Hoard 把游戏资源（模型、纹理、音效、音乐、精灵图等）放在一个资源库里，供你搜索、预览和取用，并与你允许访问的所有人共享。"
 
 [messages.account-add]
 source = "Add"
@@ -170,7 +170,7 @@ translation = '，然后运行{ " " }'
 
 [messages.account-claude-code-3]
 source = '{ " " }to sign in.{ " " }'
-translation = '{ " " }进行登录。{ " " }'
+translation = '{ " " }进行登录。'
 
 [messages.account-claude-code-4]
 source = '{ " " }describes a pack.'
@@ -266,7 +266,7 @@ translation = "长期令牌"
 
 [messages.account-lasting-intro]
 source = "For the command line, scripts and the Unreal worker. Shown once, then it works until you revoke it."
-translation = "用于命令行、脚本和 Unreal 工作器。只显示一次，在你撤销之前一直有效。"
+translation = "用于命令行、脚本和 Unreal 工作器。只显示一次，在你吊销之前一直有效。"
 
 [messages.account-live]
 source = "Using Hoard now"
@@ -570,7 +570,7 @@ translation = "停止“{ $what }”"
 
 [messages.activity-stop-tagging]
 source = "Stop all AI tagging ({ $count })"
-translation = "停止所有 AI 标注 ({ $count })"
+translation = "停止所有 AI 标注（{ $count }）"
 
 [messages.activity-title]
 source = "Background activity"
@@ -993,7 +993,7 @@ translation = "编辑…"
 
 [messages.app-edit-selected-title]
 source = "Change the tags and fields of all of them (E)"
-translation = "更改全部的标签和字段 (E)"
+translation = "更改全部的标签和字段（E）"
 
 [messages.app-explore-title]
 source = "Explore these models in 3D"
@@ -1377,7 +1377,7 @@ translation = "{ $when }同步"
 
 [messages.app-project-synced-by]
 source = "Synced { $when } by { $who }"
-translation = "{ $who } 于{ $when }同步"
+translation = "{ $when }由 { $who } 同步"
 
 [messages.app-projects]
 source = "Projects"
@@ -1549,7 +1549,8 @@ source = """
     }"""
 translation = """
 { $count ->
-       *[other] 已选 { $count } 个结果
+        [1] 已选 { $count } 个结果
+       *[other] 已选全部 { $count } 个结果
     }"""
 
 [messages.app-selected-label]
@@ -1662,7 +1663,7 @@ translation = "包括辅助文件"
 
 [messages.app-supporting-title]
 source = "glTF buffers, material libraries, the maps of materials, materials only one model wears and the store files describing models. They come along when you download what uses them. A sprite sheet’s pages, and its sprites the pack has as separate images too, are shown with the sheet. An asset the pack has in several formats is shown once, in the format Hoard reads best."
-translation = "glTF 缓冲区、材质库、材质的贴图、仅由一个模型使用的材质，以及描述模型的商店文件。下载使用它们的内容时会一并带上。 精灵图集的页面，以及包中也作为单独图片存在的精灵，会与图集一起显示。 包中有多种格式的资源只显示一次，使用 Hoard 读取得最好的格式。"
+translation = "glTF 缓冲区、材质库、材质的贴图、仅由一个模型使用的材质，以及描述模型的商店文件。下载使用它们的内容时会一并带上。精灵图集的页面，以及包中也作为单独图片存在的精灵，会与图集一起显示。包中有多种格式的资源只显示一次，使用 Hoard 读取得最好的格式。"
 
 [messages.app-tags-copied]
 source = """
@@ -1682,7 +1683,7 @@ source = """
         [one] It already has those tags
        *[other] All { $count } already have those tags
     }"""
-translation = "这 { $count } 个资源都已有这些标签"
+translation = "所选的 { $count } 个资源已有这些标签"
 
 [messages.app-tags-paste-none]
 source = "No tags copied. Press C on an asset to copy its tags."
@@ -1770,10 +1771,7 @@ Added { $count ->
         [one] { $count } asset
        *[other] { $count } assets
     } to { $name }"""
-translation = """
-已将 { $count ->
-       *[other] { $count } 个资源
-    } 添加到 { $name }"""
+translation = "已将 { $count } 个资源添加到 { $name }"
 
 [messages.app-unit-made]
 source = """
@@ -1781,10 +1779,7 @@ Made the unit { $name } of { $count ->
         [one] { $count } asset
        *[other] { $count } assets
     }"""
-translation = """
-已用 { $count ->
-       *[other] { $count } 个资源
-    } 创建实体 { $name }"""
+translation = "已用 { $count } 个资源创建实体 { $name }"
 
 [messages.app-unit-removed]
 source = "Took { $count } out of { $name }"
@@ -1948,7 +1943,7 @@ translation = "图片上的文件类型"
 
 [messages.appearance-tile-details]
 source = "Kind and size (pixels, length, triangles)"
-translation = "类型和尺寸（像素、时长、三角形）"
+translation = "类型和尺寸（像素、时长、三角面）"
 
 [messages.appearance-tile-motion]
 source = "Play animations while the pointer is over them"
@@ -2443,11 +2438,11 @@ translation = "文件"
 
 [messages.asset-fit-animations]
 source = "Animations that fit ({ $count })"
-translation = "适用的动画 ({ $count })"
+translation = "适用的动画（{ $count }）"
 
 [messages.asset-fit-characters]
 source = "Characters it fits ({ $count })"
-translation = "适用的角色 ({ $count })"
+translation = "适用的角色（{ $count }）"
 
 [messages.asset-in-pack]
 source = "in"
@@ -3542,7 +3537,11 @@ translation = "仅限匹配以下条件的条目"
 
 [messages.auth-open-to-anyone]
 source = "Anyone with a { $provider } account can get in. Add viewer groups below, or turn this off and add people yourself."
-translation = "任何拥有 { $provider } 账户的人都能进入。请在下方添加查看者组，或关闭此选项并自行添加用户。"
+translation = """
+任何拥有 { $provider } 账户的人都能进入。请在下方添加“{ auth-role-view }”组，或关闭此选项并自行添加用户。
+
+# reference auth-role-view
+可查看"""
 
 [messages.auth-own-accounts-still-work]
 source = "Hoard’s own accounts still sign in with their own passwords, so a directory or provider that’s down or set up wrong can’t lock you out."
@@ -4215,7 +4214,7 @@ translation = "登录已取消"
 
 [messages.error-chatgpt-code-used]
 source = "the sign-in code was already used or has expired; sign in again"
-translation = "登录代码已被使用或已过期；请重新登录"
+translation = "授权码已被使用或已过期；请重新登录"
 
 [messages.error-chatgpt-cut-off]
 source = "the reply was cut off ({ $reason })"
@@ -4251,7 +4250,7 @@ translation = "OpenAI 一直拒绝 ChatGPT 登录；请在“设置 → AI 标�
 
 [messages.error-chatgpt-no-code]
 source = "the address has no sign-in code; copy the whole address"
-translation = "地址中没有登录代码；请复制完整地址"
+translation = "地址中没有授权码；请复制完整地址"
 
 [messages.error-chatgpt-no-id-token]
 source = "ChatGPT sent no ID token"
@@ -4579,7 +4578,7 @@ translation = "证书不是有效的 PEM"
 
 [messages.error-https-certificate-mode]
 source = "A certificate goes with “My certificate”"
-translation = "选择“我的证书”时需要提供证书"
+translation = "自定义证书仅适用于“我的证书”模式"
 
 [messages.error-https-expired]
 source = "This certificate expired on { $date }"
@@ -4687,7 +4686,7 @@ translation = "有一个目录服务器地址为空"
 
 [messages.error-ldap-group-search]
 source = "looking for { $name }'s groups under { $base }"
-translation = "正在 { $base } 下查找 { $name } 所在的组"
+translation = "在 { $base } 下查找 { $name } 所在的组时出错"
 
 [messages.error-ldap-no-anonymous]
 source = "the directory doesn't allow looking people up anonymously ({ $reason })"
@@ -4707,7 +4706,7 @@ translation = "{ $server }：这是 LDAPS，不是 StartTLS"
 
 [messages.error-ldap-password-again]
 source = "Give the password of the account that looks people up again: the saved one is only sent to the servers it was given for"
-translation = "请重新输入用于查找用户的账户密码：已保存的密码只会发送给当初提供它的服务器"
+translation = "请重新输入查询账户的密码：已保存的密码只会发送给当初为其配置的服务器"
 
 [messages.error-ldap-password-check]
 source = "the directory wouldn't check { $name }'s password ({ $reason })"
@@ -4715,7 +4714,7 @@ translation = "目录服务拒绝验证 { $name } 的密码（{ $reason }）"
 
 [messages.error-ldap-search]
 source = "looking for { $name } under { $base }"
-translation = "正在 { $base } 下查找 { $name }"
+translation = "在 { $base } 下查找 { $name } 时出错"
 
 [messages.error-ldap-server-form]
 source = "{ $server }: a directory server's address is host:port, ldap://… or ldaps://…"
@@ -4835,7 +4834,7 @@ translation = "{ $path } 处没有 SoundFont"
 
 [messages.error-not-a-character]
 source = "only a character can be the one its skeleton's animations play on"
-translation = "只有角色才能播放其骨架的动画"
+translation = "只有角色模型才能作为其骨架动画的播放载体"
 
 [messages.error-not-a-hash]
 source = "not a blake3 hex hash"
@@ -4959,11 +4958,11 @@ translation = "提供方未让你登录：{ $reason }"
 
 [messages.error-oauth-response-type]
 source = "Hoard only hands out sign-in codes (response_type=code)."
-translation = "Hoard 只发放登录代码（response_type=code）。"
+translation = "Hoard 只发放授权码（response_type=code）。"
 
 [messages.error-oauth-secret-again]
 source = "Give the client secret again: the saved one is only sent to the token address it was given for"
-translation = "请重新输入客户端密钥：已保存的密钥只会发送给当初提供它的令牌地址"
+translation = "请重新输入客户端密钥：已保存的密钥只会发送给当初为其配置的令牌地址"
 
 [messages.error-oauth-token-refused]
 source = "The provider wouldn't finish the sign-in: { $reason }"
@@ -5331,7 +5330,7 @@ translation = "一次请求中的资源过多"
 
 [messages.error-too-many-codes]
 source = "Too many wrong codes: wait { $seconds } seconds"
-translation = "错误代码次数过多：请等待 { $seconds } 秒"
+translation = "设置码输入错误次数过多：请等待 { $seconds } 秒"
 
 [messages.error-too-many-hashes]
 source = "at most { $max } hashes at a time"
@@ -5483,7 +5482,7 @@ translation = "用户名和密码不匹配"
 
 [messages.error-wrong-setup-code]
 source = "That isn't the setup code given to the server in HOARD_SETUP_CODE"
-translation = "这不是通过 HOARD_SETUP_CODE 提供给服务器的设置代码"
+translation = "这不是通过 HOARD_SETUP_CODE 提供给服务器的设置码"
 
 [messages.experiment-far-copies]
 source = "Far copies in the mesh explorer"
@@ -5683,7 +5682,7 @@ translation = """
 
 [messages.fab-signin-failed]
 source = "Epic sign-in failed. Open the sign-in page again for a fresh code."
-translation = "Epic 登录失败。请重新打开登录页面获取新代码。"
+translation = "Epic 登录失败。请重新打开登录页面获取新的授权码。"
 
 [messages.fab-sync]
 source = """
@@ -7104,7 +7103,7 @@ translation = "由 Hoard 管理的资源库"
 
 [messages.locations-mode-managed]
 source = "Claim it: Hoard keeps my packs here"
-translation = "占为己有：Hoard 把我的资源包存放在这里"
+translation = "由 Hoard 托管：把我的资源包存放在这里"
 
 [messages.locations-mode-managed-hint]
 source = "Packs you upload or import are copied in, and Hoard keeps them in order. The folder is Hoard’s now, so leave its contents alone."
@@ -7116,7 +7115,7 @@ translation = "Hoard 应如何处理此文件夹？"
 
 [messages.locations-mode-watched]
 source = "Watch it: my packs are already here"
-translation = "看守：我的资源包已经在这里"
+translation = "监视文件夹：我的资源包已经在这里"
 
 [messages.locations-mode-watched-hint]
 source = "Each folder inside it becomes a pack. Hoard reads the files where they are and never changes, moves or deletes them, and picks up new folders as they appear."
@@ -7444,7 +7443,7 @@ translation = '{ " " }和{ " " }'
 
 [messages.maintenance-script-before]
 source = 'Backups and the damage check can also be run from a script:{ " " }'
-translation = '备份和损坏检查也可以通过脚本运行：{ " " }'
+translation = "备份和损坏检查也可以通过脚本运行："
 
 [messages.maintenance-script-comma]
 source = ',{ " " }'
@@ -7768,7 +7767,7 @@ translation = "正面"
 
 [messages.measured-front-file]
 source = "As the file has it (+z)"
-translation = "按文件原样 (+z)"
+translation = "按文件原样（+z）"
 
 [messages.measured-front-saved]
 source = "Front saved. The views turn to match."
@@ -7980,11 +7979,11 @@ translation = "恢复资源包中模型原来的朝向"
 
 [messages.model-frame]
 source = "Frame"
-translation = "框选"
+translation = "聚焦"
 
 [messages.model-frame-title]
 source = "Frame the model (F)"
-translation = "框选模型（F）"
+translation = "聚焦模型（F）"
 
 [messages.model-full-res]
 source = "Full-res"
@@ -8104,7 +8103,7 @@ translation = "背景"
 
 [messages.model-key-frame]
 source = "frame"
-translation = "框选"
+translation = "聚焦"
 
 [messages.model-key-full-res]
 source = "full-res textures"
@@ -8144,7 +8143,7 @@ translation = "线框"
 
 [messages.model-keys-mouse]
 source = "Drag to orbit · right-drag to pan · scroll to zoom · double-click to frame"
-translation = "拖动环绕 · 右键拖动平移 · 滚动缩放 · 双击框选"
+translation = "拖动环绕 · 右键拖动平移 · 滚动缩放 · 双击聚焦"
 
 [messages.model-length-cm]
 source = "{ NUMBER($n, maximumSignificantDigits: 3) } cm"
@@ -8454,11 +8453,11 @@ translation = "关闭"
 
 [messages.news-db-log-limit-body]
 source = "Hoard's database log no longer grows to gigabytes while Hoard is busy, which slowed every page down. It's emptied once it passes a size you can set in Performance."
-translation = "Hoard 忙碌时，其数据库日志不再增长到数 GB，从而拖慢每个页面。超过你在“性能”中设置的大小时就会清空。"
+translation = "Hoard 忙碌时，数据库日志不再膨胀到数 GB（此前这会拖慢所有页面）。超过你在“性能”中设置的上限时会自动清空。"
 
 [messages.news-db-log-limit-title]
 source = "A quicker library during long imports"
-translation = "长时间导入时资料库更快"
+translation = "长时间导入时资源库更快"
 
 [messages.news-download-fold-body]
 source = "In an asset’s details, the download buttons now sit at the end of the list, after everything else, and fold down to their heading. This browser remembers whether you left them folded."
@@ -8581,7 +8580,7 @@ translation = "在搜索到的模型间飞行"
 
 [messages.news-model-fronts-body]
 source = "A button above the library shows every model from the side set as its front, so one facing the wrong way stands out."
-translation = "资料库上方的按钮会从设为正面的一侧显示每个模型，朝向不对的一眼就能看出。"
+translation = "资源库上方的按钮会从设为正面的一侧显示每个模型，朝向不对的一眼就能看出。"
 
 [messages.news-model-fronts-title]
 source = "See models from the front"
@@ -8742,7 +8741,10 @@ Import Fab and itch.io purchases, Poly Haven and ambientCG catalogs, and Blender
 # reference store-wizard-help
 Choose items for a one-time import. New items are selected by default. Hoard remembers prior imports even after deletion or signing out. Nothing syncs automatically."""
 translation = """
-在设置 → 添加中导入 Fab 和 itch.io 购买内容、Poly Haven 和 ambientCG 目录以及 BlenderKit 收藏。 { store-wizard-help }
+在“设置 → { settings-page-adding }”中导入 Fab 和 itch.io 购买内容、Poly Haven 和 ambientCG 目录以及 BlenderKit 收藏。{ store-wizard-help }
+
+# reference settings-page-adding
+添加资源包
 
 # reference store-wizard-help
 选择要一次性导入的项目。默认选中新项目。即使删除内容或退出登录，Hoard 仍会保留导入历史。不会自动同步任何内容。"""
@@ -8797,7 +8799,29 @@ translation = "文字大小与间距"
 
 [messages.news-themes-body]
 source = "Sky, Mint, Apricot and Lemon join the light themes and Midnight, Lagoon and Neon the dark, and the new look spreads out from the tile you pick."
-translation = "浅色主题新增 Sky、Mint、Apricot 和 Lemon，深色主题新增 Midnight、Lagoon 和 Neon，新外观会从你选中的图块向外铺开。"
+translation = """
+浅色主题新增{ theme-sky }、{ theme-mint }、{ theme-apricot }和{ theme-lemon }，深色主题新增{ theme-midnight }、{ theme-lagoon }和{ theme-neon }，新外观会从你选中的图块向外铺开。
+
+# reference theme-apricot
+杏色
+
+# reference theme-lagoon
+潟湖
+
+# reference theme-lemon
+柠檬
+
+# reference theme-midnight
+午夜
+
+# reference theme-mint
+薄荷
+
+# reference theme-neon
+霓虹
+
+# reference theme-sky
+晴空"""
 
 [messages.news-themes-title]
 source = "Ten light and ten dark themes"
@@ -8895,16 +8919,16 @@ If Epic requires a browser check, copy the Linux ZIP download link from its webs
 # reference unreal-epic
 Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."""
 translation = """
-{ unreal-epic } { unreal-browser-help } { settings-unreal-project-what }
+{ unreal-epic }{ unreal-browser-help }{ settings-unreal-project-what }
 
 # reference settings-unreal-project-what
-如果您的编辑器是为某个项目编译的，请填写该项目的名称或 .uproject 文件。导出时将采用该项目的插件设置。项目本身不会被打开或更改。
+如果你的编辑器是为某个项目编译的，请填写该项目的名称或 .uproject 文件。导出时将采用该项目的插件设置。项目本身不会被打开或更改。
 
 # reference unreal-browser-help
 如果 Epic 要求浏览器验证，请从其网站复制 Linux ZIP 下载链接。此链接不会被保存。
 
 # reference unreal-epic
-在“添加资源包 → Fab”中连接Epic。自动模式会下载Linux编辑器并执行待处理的导出。"""
+在“添加资源包 → Fab”中连接 Epic。自动模式会下载 Linux 编辑器并执行待处理的导出。"""
 
 [messages.news-unreal-project-title]
 source = "Unreal Editor"
@@ -9618,7 +9642,7 @@ translation = "转换后丢弃原始 .uasset 文件"
 
 [messages.packs-unreal-discard-body]
 source = "The original .uasset files in { $name } go once converted. Unreal-only data in them, such as material graphs, is lost for good."
-translation = "{ $name } 中的原始 .uasset 文件在转换后将被删除。其中仅 Unreal 可用的数据（例如材质图表）将永久丢失。"
+translation = "{ $name } 中的原始 .uasset 文件在转换后将被删除。其中仅 Unreal 可用的数据（例如材质节点图）将永久丢失。"
 
 [messages.packs-unreal-discard-confirm]
 source = "Convert and discard"
@@ -9626,7 +9650,7 @@ translation = "转换并丢弃"
 
 [messages.packs-unreal-discard-hint]
 source = "Frees the space. Unreal-only data, such as material graphs, is lost."
-translation = "释放空间。仅 Unreal 可用的数据（例如材质图表）将会丢失。"
+translation = "释放空间。仅 Unreal 可用的数据（例如材质节点图）将会丢失。"
 
 [messages.packs-unreal-discard-title]
 source = "Discard the originals?"
@@ -11772,7 +11796,7 @@ translation = '请用{ " " }'
 
 [messages.settings-local-start-developing]
 source = '{ " " }when developing), then{ " " }'
-translation = '{ " " }），然后{ " " }'
+translation = "），然后"
 
 [messages.settings-local-start-or]
 source = '{ " " }(or{ " " }'
@@ -12272,11 +12296,11 @@ translation = "示例"
 
 [messages.settings-tn-hint-map]
 source = '{ " " }what the map is for,{ " " }'
-translation = '{ " " }贴图用途，{ " " }'
+translation = '{ " " }贴图用途，'
 
 [messages.settings-tn-hint-name]
 source = '{ " " }the material,{ " " }'
-translation = '{ " " }材质名称，{ " " }'
+translation = '{ " " }材质名称，'
 
 [messages.settings-tn-hint-size]
 source = '{ " " }its size when the set comes in more than one (added on the end if the pattern leaves it out).'
@@ -12352,7 +12376,7 @@ translation = "Unreal 包"
 
 [messages.settings-unreal-download]
 source = "Downloads the precompiled Linux x86-64 editor into Hoard’s tools folder. Allow tens of GB for the archive and installation."
-translation = "将预编译的Linux x86-64编辑器下载到Hoard工具文件夹。请为压缩包和安装预留数十GB空间。"
+translation = "将预编译的 Linux x86-64 编辑器下载到 Hoard 工具文件夹。请为压缩包和安装预留数十 GB 空间。"
 
 [messages.settings-unreal-editor-what]
 source = """
@@ -12364,11 +12388,11 @@ translation = """
 { unreal-epic }
 
 # reference unreal-epic
-在“添加资源包 → Fab”中连接Epic。自动模式会下载Linux编辑器并执行待处理的导出。"""
+在“添加资源包 → Fab”中连接 Epic。自动模式会下载 Linux 编辑器并执行待处理的导出。"""
 
 [messages.settings-unreal-github-again]
 source = "Get a new code"
-translation = "获取新代码"
+translation = "重新获取验证码"
 
 [messages.settings-unreal-github-as]
 source = "Connected as { $user }"
@@ -12376,7 +12400,7 @@ translation = "已以 { $user } 身份连接"
 
 [messages.settings-unreal-github-as-what]
 source = "Unreal Editor is downloaded as this GitHub account."
-translation = "Unreal Editor 以此 GitHub 账号下载。"
+translation = "Unreal Editor 以此 GitHub 账户下载。"
 
 [messages.settings-unreal-github-before]
 source = "Before you start"
@@ -12384,7 +12408,7 @@ translation = "开始之前"
 
 [messages.settings-unreal-github-before-what]
 source = "Link GitHub to your Epic Games account and accept the EpicGames invitation GitHub emails you."
-translation = "将 GitHub 关联到你的 Epic Games 账号，并接受 GitHub 通过邮件发给你的 EpicGames 邀请。"
+translation = "将 GitHub 关联到你的 Epic Games 账户，并接受 GitHub 通过邮件发给你的 EpicGames 邀请。"
 
 [messages.settings-unreal-github-change]
 source = "Change…"
@@ -12400,7 +12424,7 @@ translation = "连接 GitHub"
 
 [messages.settings-unreal-github-connect-why]
 source = "Epic shares Unreal Editor with GitHub accounts linked to Epic Games. Hoard asks only to read packages."
-translation = "Epic 向已关联 Epic Games 的 GitHub 账号提供 Unreal Editor。Hoard 只请求读取软件包。"
+translation = "Epic 向已关联 Epic Games 的 GitHub 账户提供 Unreal Editor。Hoard 只请求读取软件包。"
 
 [messages.settings-unreal-github-connected]
 source = "Connected as { $user }; trying the download again"
@@ -12412,15 +12436,15 @@ translation = "已在 GitHub 上取消登录。"
 
 [messages.settings-unreal-github-enter-code]
 source = "After clicking, GitHub opens in a new tab. Enter this code there."
-translation = "点击后，GitHub 会在新标签页中打开。在那里输入此代码。"
+translation = "点击后，GitHub 会在新标签页中打开。请在那里输入此验证码。"
 
 [messages.settings-unreal-github-expired]
 source = "That code has run out."
-translation = "该代码已过期。"
+translation = "该验证码已过期。"
 
 [messages.settings-unreal-github-failed]
 source = "Couldn’t get a code from GitHub."
-translation = "无法从 GitHub 获取代码。"
+translation = "无法从 GitHub 获取验证码。"
 
 [messages.settings-unreal-github-forget]
 source = "Disconnect"
@@ -12520,7 +12544,7 @@ translation = "Unreal 项目（可选）"
 
 [messages.settings-unreal-project-what]
 source = "If your editor was compiled for one project, give that project’s name or .uproject file. Exports then use its plugin choices. The project itself isn’t opened or changed."
-translation = "如果您的编辑器是为某个项目编译的，请填写该项目的名称或 .uproject 文件。导出时将采用该项目的插件设置。项目本身不会被打开或更改。"
+translation = "如果你的编辑器是为某个项目编译的，请填写该项目的名称或 .uproject 文件。导出时将采用该项目的插件设置。项目本身不会被打开或更改。"
 
 [messages.settings-unreal-replace]
 source = "Convert, drop originals"
@@ -12925,11 +12949,11 @@ translation = "至少 8 个字符。"
 
 [messages.signin-setup-code]
 source = "Setup code"
-translation = "设置代码"
+translation = "设置码"
 
 [messages.signin-setup-code-hint-after]
 source = "."
-translation = '{ " " }中为此服务器设置的代码。'
+translation = '{ " " }中为此服务器指定的设置码。'
 
 [messages.signin-setup-code-hint-before]
 source = 'The code this server was given in{ " " }'
@@ -13153,7 +13177,7 @@ translation = "行数"
 
 [messages.stats-archive]
 source = "In the archive"
-translation = "归档中"
+translation = "已归档"
 
 [messages.stats-as-of]
 source = "As of { $time }"
@@ -13299,7 +13323,7 @@ translation = "正在更新…"
 
 [messages.store-import-items]
 source = "Items: { $done } / { $total }"
-translation = "项目: { $done } / { $total }"
+translation = "项目：{ $done } / { $total }"
 
 [messages.store-phase-catalog]
 source = "Reading the library…"
@@ -13583,7 +13607,7 @@ translation = "我的"
 
 [messages.stores-blenderkit]
 source = "Import your bookmarked models and HDRIs using your BlenderKit API key. Paid assets require access on your account; scenes and procedural materials are skipped."
-translation = "使用 BlenderKit API 密钥导入已收藏的模型和 HDRI。付费资产需要你的账户拥有访问权限；场景和程序化材质会被跳过。"
+translation = "使用 BlenderKit API 密钥导入已收藏的模型和 HDRI。付费资源需要你的账户拥有访问权限；场景和程序化材质会被跳过。"
 
 [messages.stores-catalog]
 source = """
@@ -13607,7 +13631,7 @@ translation = "请检查 API 密钥和导入选项。"
 
 [messages.stores-itch]
 source = "Import owned itch.io asset packs using your API key. Games and tools are skipped."
-translation = "使用 API 密钥导入你拥有的 itch.io 资产包。游戏和工具会被跳过。"
+translation = "使用 API 密钥导入你拥有的 itch.io 资源包。游戏和工具会被跳过。"
 
 [messages.stores-start]
 source = """
@@ -13969,7 +13993,7 @@ translation = "按名称"
 
 [messages.tags-tree-goes-under]
 source = "goes under"
-translation = "放到"
+translation = "归入"
 
 [messages.tags-tree-heading]
 source = "Broader and narrower"
@@ -14265,11 +14289,11 @@ translation = "无法打开此页面：{ $error }"
 
 [messages.text-page-source-title]
 source = "The page as written (R)"
-translation = "页面的原始写法 (R)"
+translation = "页面的原始写法（R）"
 
 [messages.text-page-title]
 source = "As a browser shows it from its folder, kept apart from Hoard (P)"
-translation = "如同浏览器从其所在文件夹打开时的样子，与 Hoard 隔离 (P)"
+translation = "如同浏览器从其所在文件夹打开时的样子，与 Hoard 隔离（P）"
 
 [messages.text-pretty]
 source = "Pretty"
@@ -14401,7 +14425,7 @@ translation = "石墨"
 
 [messages.theme-lagoon]
 source = "Lagoon"
-translation = "泻湖"
+translation = "潟湖"
 
 [messages.theme-lemon]
 source = "Lemon"
@@ -14742,7 +14766,7 @@ translation = "Epic ZIP 下载链接"
 
 [messages.unreal-epic]
 source = "Connect Epic under Adding packs → Fab. Automatic downloads the Linux editor and runs pending exports."
-translation = "在“添加资源包 → Fab”中连接Epic。自动模式会下载Linux编辑器并执行待处理的导出。"
+translation = "在“添加资源包 → Fab”中连接 Epic。自动模式会下载 Linux 编辑器并执行待处理的导出。"
 
 [messages.updates-auth]
 source = "Authorization"
@@ -14846,7 +14870,7 @@ translation = '或者不设地址：持有访问令牌的脚本可以轮询{ " "
 
 [messages.updates-poll-until]
 source = '{ " " }until{ " " }'
-translation = '{ " " }，直到{ " " }'
+translation = '，直到{ " " }'
 
 [messages.updates-portainer]
 source = "A Portainer webhook"
